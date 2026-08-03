@@ -86,6 +86,7 @@ export const vendorAPI = {
 export const projectAPI = {
   getAll: (params) => api.get('/projects', { params }),
   getOne: (id) => api.get(`/projects/${id}`),
+  getById: (id) => api.get(`/projects/${id}`),
   create: (data) => api.post('/projects', data),
   update: (id, data) => api.put(`/projects/${id}`, data),
   delete: (id) => api.delete(`/projects/${id}`),
@@ -98,6 +99,7 @@ export const projectAPI = {
 export const builderAPI = {
   getAll: (params) => api.get('/builders', { params }),
   getOne: (id) => api.get(`/builders/${id}`),
+  getById: (id) => api.get(`/builders/${id}`),
   create: (data) => api.post('/builders', data),
   update: (id, data) => api.put(`/builders/${id}`, data),
   delete: (id) => api.delete(`/builders/${id}`),
@@ -114,8 +116,10 @@ export const agentAPI = {
 export const magazineAPI = {
   getAll: (params) => api.get('/magazine', { params }),
   getOne: (id) => api.get(`/magazine/${id}`),
+  getById: (id) => api.get(`/magazine/${id}`),
   create: (data) => api.post('/magazine', data),
   update: (id, data) => api.put(`/magazine/${id}`, data),
+  delete: (id) => api.delete(`/magazine/${id}`),
   getFeatured: () => api.get('/magazine/featured'),
   getTrending: () => api.get('/magazine/trending'),
   getCategories: () => api.get('/magazine/categories'),
@@ -125,6 +129,10 @@ export const magazineAPI = {
 export const auctionAPI = {
   getAll: (params) => api.get('/auctions', { params }),
   getOne: (id) => api.get(`/auctions/${id}`),
+  getById: (id) => api.get(`/auctions/${id}`),
+  create: (data) => api.post('/auctions', data),
+  update: (id, data) => api.put(`/auctions/${id}`, data),
+  delete: (id) => api.delete(`/auctions/${id}`),
   getUpcoming: () => api.get('/auctions/upcoming'),
   inquire: (id, data) => api.post(`/auctions/${id}/inquire`, data),
 };
@@ -157,6 +165,7 @@ export const notificationAPI = {
   getAll: (params) => api.get('/notifications', { params }),
   markRead: (id) => api.put(`/notifications/${id}/read`),
   markAllRead: () => api.put('/notifications/read-all'),
+  delete: (id) => api.delete(`/notifications/${id}`),
   registerFCM: (token) => api.post('/notifications/fcm-token', { token }),
 };
 
@@ -166,11 +175,14 @@ export const paymentAPI = {
   verify: (data) => api.post('/payments/verify', data),
   getSubscription: () => api.get('/payments/my-subscription'),
   getHistory: () => api.get('/payments/history'),
+  requestRefund: (data) => api.post('/payments/refund', data),
 };
 
 export const reviewAPI = {
   getAll: (params) => api.get('/reviews', { params }),
   create: (data) => api.post('/reviews', data),
+  update: (id, data) => api.put(`/reviews/${id}`, data),
+  delete: (id) => api.delete(`/reviews/${id}`),
   markHelpful: (id) => api.post(`/reviews/${id}/helpful`),
 };
 
@@ -179,6 +191,11 @@ export const uploadAPI = {
   propertyVideos: (formData) => api.post('/uploads/property-videos', formData, { headers: { 'Content-Type': 'multipart/form-data' } }),
   documents: (formData) => api.post('/uploads/documents', formData, { headers: { 'Content-Type': 'multipart/form-data' } }),
   profileImage: (formData) => api.post('/uploads/profile-image', formData, { headers: { 'Content-Type': 'multipart/form-data' } }),
+  vendorPortfolio: (formData) => api.post('/uploads/vendor-portfolio', formData, { headers: { 'Content-Type': 'multipart/form-data' } }),
+  projectMedia: (formData) => api.post('/uploads/project-media', formData, { headers: { 'Content-Type': 'multipart/form-data' } }),
+  magazineImages: (formData) => api.post('/uploads/magazine-images', formData, { headers: { 'Content-Type': 'multipart/form-data' } }),
+  floorPlans: (formData) => api.post('/uploads/floor-plans', formData, { headers: { 'Content-Type': 'multipart/form-data' } }),
+  brochures: (formData) => api.post('/uploads/brochures', formData, { headers: { 'Content-Type': 'multipart/form-data' } }),
 };
 
 export const adminAPI = {
@@ -190,21 +207,41 @@ export const adminAPI = {
   getModerationQueue: () => api.get('/admin/moderation-queue'),
   moderateProperty: (id, data) => api.put(`/admin/moderate/${id}`, data),
   toggleVerified: (id) => api.put(`/admin/verify-badge/${id}`),
-  bulkApprove: (ids) => api.post('/admin/bulk-approve', { propertyIds: ids }),
+  bulkApprove: (data) => api.post('/admin/bulk-approve', Array.isArray(data) ? { propertyIds: data } : data),
   getRevenue: (params) => api.get('/admin/revenue', { params }),
   getSubscriptions: (params) => api.get('/admin/subscriptions', { params }),
   getAnalytics: () => api.get('/admin/analytics'),
+  getPlatformAnalytics: () => api.get('/admin/analytics'),
+  manageBanners: (data) => api.post('/admin/banners', data),
+  manageSEO: (data) => api.post('/admin/seo', data),
   getAuditLogs: (params) => api.get('/admin/audit-logs', { params }),
   exportData: (params) => api.get('/admin/export', { params }),
 
-  // Admin-scoped entity CRUD. Prefer these over the public entity endpoints in
-  // admin screens: authority lives in the admin router's role guard rather than
-  // relying on each public controller's `|| admin` ownership branch.
-  // `type` is one of: properties | projects | vendors | builders.
+  // Admin-scoped entity CRUD.
   listEntities: (type, params) => api.get(`/admin/entities/${type}`, { params }),
   getEntity: (type, id) => api.get(`/admin/entities/${type}/${id}`),
   updateEntity: (type, id, data) => api.put(`/admin/entities/${type}/${id}`, data),
   deleteEntity: (type, id) => api.delete(`/admin/entities/${type}/${id}`),
+};
+
+export const userAPI = {
+  getProfile: () => api.get('/users/profile'),
+  updatePreferences: (data) => api.put('/users/preferences', data),
+  getAddresses: () => api.get('/users/addresses'),
+  addAddress: (data) => api.post('/users/addresses', data),
+  deleteAddress: (id) => api.delete(`/users/addresses/${id}`),
+  getSearchHistory: () => api.get('/users/search-history'),
+  clearSearchHistory: () => api.delete('/users/search-history'),
+};
+
+export const subscriptionAPI = {
+  getMy: () => api.get('/subscriptions/my'),
+  getHistory: () => api.get('/subscriptions/history'),
+  cancel: (id) => api.put(`/subscriptions/${id}/cancel`),
+};
+
+export const analyticsAPI = {
+  getDashboard: () => api.get('/analytics/dashboard'),
 };
 
 export const savedSearchAPI = {
