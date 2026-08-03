@@ -1,0 +1,109 @@
+import { useState } from 'react';
+import Link from 'next/link';
+import { useRouter } from 'next/router';
+import { useAuth } from '@/context/AuthContext';
+import toast from 'react-hot-toast';
+import { FiUser, FiMail, FiLock, FiPhone, FiEye, FiEyeOff } from 'react-icons/fi';
+import Logo from '@/components/layout/Logo';
+
+const roles = [
+  { id: 'buyer', label: 'Buyer', desc: 'Looking to buy or rent a property' },
+  { id: 'agent', label: 'Agent / Owner', desc: 'List and manage properties' },
+  { id: 'vendor', label: 'Vendor', desc: 'Offer property-related services' },
+  { id: 'builder', label: 'Builder', desc: 'Showcase development projects' },
+];
+
+export default function RegisterPage() {
+  const router = useRouter();
+  const { register } = useAuth();
+  const [formData, setFormData] = useState({ name: '', email: '', phone: '', password: '', role: 'buyer' });
+  const [showPassword, setShowPassword] = useState(false);
+  const [loading, setLoading] = useState(false);
+
+  const handleChange = (e) => setFormData({ ...formData, [e.target.name]: e.target.value });
+
+  const handleSubmit = async (e) => {
+    e.preventDefault();
+    if (formData.password.length < 6) return toast.error('Password must be at least 6 characters');
+    setLoading(true);
+    try {
+      await register(formData);
+      toast.success('Registration successful!');
+      router.push('/');
+    } catch (err) {
+      toast.error(err.response?.data?.message || 'Registration failed');
+    } finally {
+      setLoading(false);
+    }
+  };
+
+  return (
+    <div className="min-h-screen flex bg-sand-50 dark:bg-[var(--background)]">
+      <div className="hidden lg:flex lg:w-1/2 bg-gradient-to-br from-brand-700 to-brand-900 text-white p-12 flex-col justify-between">
+        <Link href="/" className="inline-flex" aria-label="Reality Snap home">
+          <Logo size={36} textClassName="text-white" accentClassName="text-brand-200" markClassName="text-white" />
+        </Link>
+        <div>
+          <h1 className="text-4xl font-bold mb-4">Join Reality Snap</h1>
+          <p className="text-brand-100 text-lg">Create your account to explore properties, connect with agents, and leverage AI-powered insights for smarter investment decisions.</p>
+        </div>
+        <p className="text-brand-200 text-sm">Trusted by 10,000+ users across Hyderabad</p>
+      </div>
+
+      <div className="flex-1 flex items-center justify-center p-8">
+        <div className="w-full max-w-md">
+          <Link href="/" className="lg:hidden inline-flex mb-8" aria-label="Reality Snap home">
+            <Logo size={36} textClassName="text-slate-900 dark:text-white" accentClassName="text-brand-500" />
+          </Link>
+
+          <h2 className="text-2xl font-bold text-slate-900 dark:text-white mb-2">Create Account</h2>
+          <p className="text-slate-500 dark:text-slate-400 mb-6">Fill in your details to get started</p>
+
+          <div className="mb-6">
+            <label className="block text-sm font-medium text-slate-700 dark:text-slate-300 mb-2">I am a</label>
+            <div className="grid grid-cols-2 gap-2">
+              {roles.map((role) => (
+                <button key={role.id} type="button" onClick={() => setFormData({ ...formData, role: role.id })} className={`p-3 rounded-xl text-left border transition ${formData.role === role.id ? 'border-brand-500 bg-brand-50 dark:bg-brand-900/20' : 'border-slate-200 dark:border-slate-700 hover:border-slate-300'}`}>
+                  <div className={`text-sm font-medium ${formData.role === role.id ? 'text-brand-600' : 'text-slate-700 dark:text-slate-300'}`}>{role.label}</div>
+                  <div className="text-xs text-slate-500 mt-0.5">{role.desc}</div>
+                </button>
+              ))}
+            </div>
+          </div>
+
+          <form onSubmit={handleSubmit} className="space-y-4">
+            <div>
+              <div className="relative">
+                <FiUser className="absolute left-3 top-1/2 -translate-y-1/2 text-slate-400" />
+                <input name="name" value={formData.name} onChange={handleChange} required placeholder="Full Name" className="w-full pl-10 pr-4 py-3 rounded-xl border border-slate-200 dark:border-slate-700 bg-white dark:bg-[var(--card)] text-slate-900 dark:text-white focus:ring-2 focus:ring-brand-500 outline-none" />
+              </div>
+            </div>
+            <div className="relative">
+              <FiMail className="absolute left-3 top-1/2 -translate-y-1/2 text-slate-400" />
+              <input name="email" type="email" value={formData.email} onChange={handleChange} required placeholder="Email Address" className="w-full pl-10 pr-4 py-3 rounded-xl border border-slate-200 dark:border-slate-700 bg-white dark:bg-[var(--card)] text-slate-900 dark:text-white focus:ring-2 focus:ring-brand-500 outline-none" />
+            </div>
+            <div className="relative">
+              <FiPhone className="absolute left-3 top-1/2 -translate-y-1/2 text-slate-400" />
+              <input name="phone" type="tel" value={formData.phone} onChange={handleChange} placeholder="Phone Number" className="w-full pl-10 pr-4 py-3 rounded-xl border border-slate-200 dark:border-slate-700 bg-white dark:bg-[var(--card)] text-slate-900 dark:text-white focus:ring-2 focus:ring-brand-500 outline-none" />
+            </div>
+            <div className="relative">
+              <FiLock className="absolute left-3 top-1/2 -translate-y-1/2 text-slate-400" />
+              <input name="password" type={showPassword ? 'text' : 'password'} value={formData.password} onChange={handleChange} required placeholder="Password (min 6 characters)" className="w-full pl-10 pr-12 py-3 rounded-xl border border-slate-200 dark:border-slate-700 bg-white dark:bg-[var(--card)] text-slate-900 dark:text-white focus:ring-2 focus:ring-brand-500 outline-none" />
+              <button type="button" onClick={() => setShowPassword(!showPassword)} className="absolute right-3 top-1/2 -translate-y-1/2 text-slate-400">
+                {showPassword ? <FiEyeOff size={18} /> : <FiEye size={18} />}
+              </button>
+            </div>
+
+            <button type="submit" disabled={loading} className="w-full py-3 bg-brand-600 text-white rounded-xl font-semibold hover:bg-brand-700 transition disabled:opacity-50">
+              {loading ? 'Creating Account...' : 'Create Account'}
+            </button>
+          </form>
+
+          <p className="text-center text-sm text-slate-500 dark:text-slate-400 mt-6">
+            Already have an account? <Link href="/auth/login" className="text-brand-600 font-medium hover:underline">Sign In</Link>
+          </p>
+        </div>
+      </div>
+    </div>
+  );
+}

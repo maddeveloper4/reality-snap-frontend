@@ -1,0 +1,126 @@
+import { useState } from 'react';
+import Link from 'next/link';
+import { useRouter } from 'next/router';
+import { useAuth } from '@/context/AuthContext';
+import toast from 'react-hot-toast';
+import { FiMail, FiLock, FiEye, FiEyeOff } from 'react-icons/fi';
+import Logo from '@/components/layout/Logo';
+
+const demoAccounts = [
+  { label: 'Buyer', email: process.env.NEXT_PUBLIC_DEMO_BUYER_EMAIL, password: process.env.NEXT_PUBLIC_DEMO_BUYER_PASSWORD, color: 'bg-brand-500' },
+  { label: 'Agent', email: process.env.NEXT_PUBLIC_DEMO_AGENT_EMAIL, password: process.env.NEXT_PUBLIC_DEMO_AGENT_PASSWORD, color: 'bg-ink-900' },
+  { label: 'Admin', email: process.env.NEXT_PUBLIC_DEMO_ADMIN_EMAIL, password: process.env.NEXT_PUBLIC_DEMO_ADMIN_PASSWORD, color: 'bg-orange-500' },
+  { label: 'Vendor', email: process.env.NEXT_PUBLIC_DEMO_VENDOR_EMAIL, password: process.env.NEXT_PUBLIC_DEMO_VENDOR_PASSWORD, color: 'bg-brand-700' },
+  { label: 'Builder', email: process.env.NEXT_PUBLIC_DEMO_BUILDER_EMAIL, password: process.env.NEXT_PUBLIC_DEMO_BUILDER_PASSWORD, color: 'bg-gold-600' },
+];
+
+export default function LoginPage() {
+  const router = useRouter();
+  const { login } = useAuth();
+  const [email, setEmail] = useState('');
+  const [password, setPassword] = useState('');
+  const [showPassword, setShowPassword] = useState(false);
+  const [loading, setLoading] = useState(false);
+
+  const handleLogin = async (e) => {
+    e.preventDefault();
+    setLoading(true);
+    try {
+      await login(email, password);
+      toast.success('Login successful!');
+      router.push(router.query.redirect || '/');
+    } catch (err) {
+      toast.error(err.response?.data?.message || 'Login failed');
+    } finally {
+      setLoading(false);
+    }
+  };
+
+  const handleDemoLogin = async (demoEmail, demoPassword) => {
+    setEmail(demoEmail);
+    setPassword(demoPassword);
+    setLoading(true);
+    try {
+      await login(demoEmail, demoPassword);
+      toast.success('Demo login successful!');
+      router.push('/');
+    } catch (err) {
+      toast.error(err.response?.data?.message || 'Demo login failed. Please run the seed script first.');
+    } finally {
+      setLoading(false);
+    }
+  };
+
+  return (
+    <div className="min-h-screen flex bg-sand-50 dark:bg-[var(--background)]">
+      <div className="hidden lg:flex lg:w-1/2 bg-gradient-to-br from-brand-700 to-brand-900 text-white p-12 flex-col justify-between">
+        <Link href="/" className="inline-flex" aria-label="Reality Snap home">
+          <Logo size={36} textClassName="text-white" accentClassName="text-brand-200" markClassName="text-white" />
+        </Link>
+        <div>
+          <h1 className="text-4xl font-bold mb-4">Welcome Back!</h1>
+          <p className="text-brand-200 text-lg">Access your dashboard, manage listings, track leads, and explore AI-powered property insights.</p>
+        </div>
+        <p className="text-brand-300 text-sm">Hyderabad&apos;s smartest real estate marketplace</p>
+      </div>
+
+      <div className="flex-1 flex items-center justify-center p-8">
+        <div className="w-full max-w-md">
+          <Link href="/" className="lg:hidden inline-flex mb-8" aria-label="Reality Snap home">
+            <Logo size={36} textClassName="text-slate-900 dark:text-white" accentClassName="text-brand-500" />
+          </Link>
+
+          <h2 className="text-2xl font-bold text-slate-900 dark:text-white mb-2">Sign In</h2>
+          <p className="text-slate-500 dark:text-slate-400 mb-8">Enter your credentials to access your account</p>
+
+          <form onSubmit={handleLogin} className="space-y-4">
+            <div>
+              <label className="block text-sm font-medium text-slate-700 dark:text-slate-300 mb-1">Email</label>
+              <div className="relative">
+                <FiMail className="absolute left-3 top-1/2 -translate-y-1/2 text-slate-400" />
+                <input type="email" value={email} onChange={(e) => setEmail(e.target.value)} required placeholder="your@email.com" className="w-full pl-10 pr-4 py-3 rounded-xl border border-slate-200 dark:border-slate-700 bg-white dark:bg-[var(--card)] text-slate-900 dark:text-white focus:ring-2 focus:ring-brand-500 outline-none" />
+              </div>
+            </div>
+
+            <div>
+              <label className="block text-sm font-medium text-slate-700 dark:text-slate-300 mb-1">Password</label>
+              <div className="relative">
+                <FiLock className="absolute left-3 top-1/2 -translate-y-1/2 text-slate-400" />
+                <input type={showPassword ? 'text' : 'password'} value={password} onChange={(e) => setPassword(e.target.value)} required placeholder="Your password" className="w-full pl-10 pr-12 py-3 rounded-xl border border-slate-200 dark:border-slate-700 bg-white dark:bg-[var(--card)] text-slate-900 dark:text-white focus:ring-2 focus:ring-brand-500 outline-none" />
+                <button type="button" onClick={() => setShowPassword(!showPassword)} className="absolute right-3 top-1/2 -translate-y-1/2 text-slate-400 hover:text-slate-600">
+                  {showPassword ? <FiEyeOff size={18} /> : <FiEye size={18} />}
+                </button>
+              </div>
+            </div>
+
+            <div className="flex justify-between items-center">
+              <label className="flex items-center gap-2 text-sm text-slate-600 dark:text-slate-400">
+                <input type="checkbox" className="rounded border-slate-300" /> Remember me
+              </label>
+              <Link href="/auth/forgot-password" className="text-sm text-brand-600 hover:underline">Forgot password?</Link>
+            </div>
+
+            <button type="submit" disabled={loading} className="w-full py-3 bg-brand-600 text-white rounded-xl font-semibold hover:bg-brand-700 transition disabled:opacity-50">
+              {loading ? 'Signing in...' : 'Sign In'}
+            </button>
+          </form>
+
+          <p className="text-center text-sm text-slate-500 dark:text-slate-400 mt-6">
+            Don&apos;t have an account? <Link href="/auth/register" className="text-brand-600 font-medium hover:underline">Sign Up</Link>
+          </p>
+
+          <div className="mt-8">
+            <p className="text-center text-sm text-slate-500 dark:text-slate-400 mb-3">Quick Demo Login</p>
+            <div className="flex flex-wrap gap-2 justify-center">
+              {demoAccounts.map((demo) => (
+                <button key={demo.label} onClick={() => handleDemoLogin(demo.email, demo.password)} className={`${demo.color} text-white px-4 py-2 rounded-lg text-xs font-medium hover:opacity-90 transition`}>
+                  {demo.label}
+                </button>
+              ))}
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  );
+}

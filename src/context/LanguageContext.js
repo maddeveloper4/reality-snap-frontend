@@ -1,0 +1,192 @@
+'use client';
+import { createContext, useContext, useState, useEffect, useCallback } from 'react';
+
+/**
+ * Dual-language support (English + Telugu) as required by the proposal.
+ * The dictionary covers the high-visibility UI surfaces (navigation, hero,
+ * footer, cookie consent, common actions). Any missing key falls back to the
+ * English string, then to the key itself, so untranslated screens never break.
+ */
+export const translations = {
+  en: {
+    // Navigation
+    'nav.buy': 'Buy',
+    'nav.rent': 'Rent',
+    'nav.sell': 'Sell',
+    'nav.projects': 'Projects',
+    'nav.vendors': 'Vendors',
+    'nav.builders': 'Builders',
+    'nav.brokers': 'Brokers',
+    'nav.auction': 'Auction',
+    'nav.magazine': 'Magazine',
+    'nav.login': 'Login',
+    'nav.register': 'Register',
+    'nav.dashboard': 'Dashboard',
+    'nav.profile': 'Profile',
+    'nav.settings': 'Settings',
+    'nav.adminPanel': 'Admin Panel',
+    'nav.logout': 'Logout',
+    'nav.notifications': 'Notifications',
+    'nav.saved': 'Saved Properties',
+    'nav.savedSearches': 'Saved Searches',
+    // Common actions
+    'common.search': 'Search',
+    'common.viewAll': 'View All',
+    'common.learnMore': 'Learn More',
+    'common.getStarted': 'Get Started',
+    // Hero
+    'home.hero.titleA': 'Find Your Dream',
+    'home.hero.titleB': 'Property',
+    'home.hero.subtitle': 'Explore thousands of verified properties across Hyderabad with AI-powered insights, investment scoring, and smart recommendations.',
+    'home.hero.searchPlaceholder': 'Search by locality, landmark or project name in Hyderabad...',
+    'home.search.buy': 'Buy',
+    'home.search.rent': 'Rent',
+    'home.search.projects': 'Projects',
+    'home.type.residential': 'Residential',
+    'home.type.commercial': 'Commercial',
+    'home.type.land': 'Land & Plots',
+    // Sections
+    'home.whyChoose.title': 'Why Choose Us',
+    'home.whyChoose.subtitle': 'AI-powered platform with verified listings and comprehensive tools for property buyers, sellers, and investors.',
+    'home.cities.title': 'Explore by Locality',
+    'home.cities.subtitle': "Find properties in Hyderabad's most sought-after localities",
+    'home.platform.title': 'Explore Our Platform',
+    'home.cta.title': 'Ready to Find Your Perfect Property?',
+    'home.cta.subtitle': "Join thousands of buyers and sellers on Hyderabad's smartest real estate platform.",
+    'home.cta.primary': 'Get Started Free',
+    'home.cta.secondary': 'Browse Properties',
+    // Cookie consent
+    'cookie.title': 'We value your privacy',
+    'cookie.body': 'We use cookies to enhance your browsing experience, serve personalised content, and analyse our traffic. You can choose which categories to allow.',
+    'cookie.necessary': 'Necessary',
+    'cookie.necessaryNote': 'Always on',
+    'cookie.analytics': 'Analytics',
+    'cookie.marketing': 'Marketing',
+    'cookie.acceptAll': 'Accept all',
+    'cookie.rejectAll': 'Reject all',
+    'cookie.savePrefs': 'Save preferences',
+    'cookie.privacyPolicy': 'Privacy Policy',
+    // Brokers
+    'brokers.title': 'Find a Broker',
+    'brokers.subtitle': 'Connect with verified real estate brokers and agents in Hyderabad. Browse active listings and get expert guidance for your next property.',
+    'brokers.searchPlaceholder': 'Search brokers by name...',
+    'brokers.cityPlaceholder': 'City',
+    'brokers.empty': 'No brokers found.',
+    'brokers.listings': 'Active Listings',
+    'brokers.contact': 'Contact',
+    'brokers.viewProfile': 'View Profile',
+  },
+  te: {
+    // Navigation
+    'nav.buy': 'కొనండి',
+    'nav.rent': 'అద్దె',
+    'nav.sell': 'అమ్మండి',
+    'nav.projects': 'ప్రాజెక్టులు',
+    'nav.vendors': 'విక్రేతలు',
+    'nav.builders': 'బిల్డర్లు',
+    'nav.brokers': 'బ్రోకర్లు',
+    'nav.auction': 'వేలం',
+    'nav.magazine': 'మ్యాగజైన్',
+    'nav.login': 'లాగిన్',
+    'nav.register': 'నమోదు',
+    'nav.dashboard': 'డాష్‌బోర్డ్',
+    'nav.profile': 'ప్రొఫైల్',
+    'nav.settings': 'సెట్టింగ్‌లు',
+    'nav.adminPanel': 'అడ్మిన్ ప్యానెల్',
+    'nav.logout': 'లాగ్ అవుట్',
+    'nav.notifications': 'నోటిఫికేషన్లు',
+    'nav.saved': 'సేవ్ చేసిన ఆస్తులు',
+    'nav.savedSearches': 'సేవ్ చేసిన శోధనలు',
+    // Common actions
+    'common.search': 'వెతకండి',
+    'common.viewAll': 'అన్నీ చూడండి',
+    'common.learnMore': 'మరింత తెలుసుకోండి',
+    'common.getStarted': 'ప్రారంభించండి',
+    // Hero
+    'home.hero.titleA': 'మీ కలల',
+    'home.hero.titleB': 'ఆస్తిని కనుగొనండి',
+    'home.hero.subtitle': 'AI ఆధారిత అంతర్దృష్టులు, పెట్టుబడి స్కోరింగ్ మరియు స్మార్ట్ సిఫార్సులతో హైదరాబాద్‌లో వేలాది ధృవీకరించబడిన ఆస్తులను అన్వేషించండి.',
+    'home.hero.searchPlaceholder': 'హైదరాబాద్‌లో ప్రాంతం, ల్యాండ్‌మార్క్ లేదా ప్రాజెక్ట్ పేరుతో వెతకండి...',
+    'home.search.buy': 'కొనండి',
+    'home.search.rent': 'అద్దె',
+    'home.search.projects': 'ప్రాజెక్టులు',
+    'home.type.residential': 'నివాస',
+    'home.type.commercial': 'వాణిజ్య',
+    'home.type.land': 'భూమి & ప్లాట్లు',
+    // Sections
+    'home.whyChoose.title': 'మమ్మల్ని ఎందుకు ఎంచుకోవాలి',
+    'home.whyChoose.subtitle': 'ఆస్తి కొనుగోలుదారులు, విక్రేతలు మరియు పెట్టుబడిదారుల కోసం ధృవీకరించబడిన లిస్టింగ్‌లు మరియు సమగ్ర సాధనాలతో AI ఆధారిత వేదిక.',
+    'home.cities.title': 'ప్రాంతం వారీగా అన్వేషించండి',
+    'home.cities.subtitle': 'హైదరాబాద్‌లోని అత్యంత ప్రముఖ ప్రాంతాలలో ఆస్తులను కనుగొనండి',
+    'home.platform.title': 'మా వేదికను అన్వేషించండి',
+    'home.cta.title': 'మీ సరైన ఆస్తిని కనుగొనడానికి సిద్ధంగా ఉన్నారా?',
+    'home.cta.subtitle': 'హైదరాబాద్‌లోని అత్యంత స్మార్ట్ రియల్ ఎస్టేట్ వేదికలో వేలాది మంది కొనుగోలుదారులు మరియు విక్రేతలతో చేరండి.',
+    'home.cta.primary': 'ఉచితంగా ప్రారంభించండి',
+    'home.cta.secondary': 'ఆస్తులను బ్రౌజ్ చేయండి',
+    // Cookie consent
+    'cookie.title': 'మీ గోప్యతకు మేము విలువ ఇస్తాము',
+    'cookie.body': 'మీ బ్రౌజింగ్ అనుభవాన్ని మెరుగుపరచడానికి, వ్యక్తిగతీకరించిన కంటెంట్‌ను అందించడానికి మరియు మా ట్రాఫిక్‌ను విశ్లేషించడానికి మేము కుకీలను ఉపయోగిస్తాము. ఏ వర్గాలను అనుమతించాలో మీరు ఎంచుకోవచ్చు.',
+    'cookie.necessary': 'అవసరమైనవి',
+    'cookie.necessaryNote': 'ఎల్లప్పుడూ ఆన్',
+    'cookie.analytics': 'విశ్లేషణలు',
+    'cookie.marketing': 'మార్కెటింగ్',
+    'cookie.acceptAll': 'అన్నీ అంగీకరించండి',
+    'cookie.rejectAll': 'అన్నీ తిరస్కరించండి',
+    'cookie.savePrefs': 'ప్రాధాన్యతలను సేవ్ చేయండి',
+    'cookie.privacyPolicy': 'గోప్యతా విధానం',
+    // Brokers
+    'brokers.title': 'బ్రోకర్‌ను కనుగొనండి',
+    'brokers.subtitle': 'హైదరాబాద్‌లో ధృవీకరించబడిన రియల్ ఎస్టేట్ బ్రోకర్లు మరియు ఏజెంట్లతో కనెక్ట్ అవ్వండి. యాక్టివ్ లిస్టింగ్‌లను బ్రౌజ్ చేయండి మరియు మీ తదుపరి ఆస్తి కోసం నిపుణుల మార్గదర్శకత్వాన్ని పొందండి.',
+    'brokers.searchPlaceholder': 'పేరుతో బ్రోకర్లను వెతకండి...',
+    'brokers.cityPlaceholder': 'నగరం',
+    'brokers.empty': 'బ్రోకర్లు కనుగొనబడలేదు.',
+    'brokers.listings': 'యాక్టివ్ లిస్టింగ్‌లు',
+    'brokers.contact': 'సంప్రదించండి',
+    'brokers.viewProfile': 'ప్రొఫైల్ చూడండి',
+  },
+};
+
+const LanguageContext = createContext(null);
+
+const STORAGE_KEY = 'lang';
+const SUPPORTED = ['en', 'te'];
+
+export function LanguageProvider({ children }) {
+  const [lang, setLangState] = useState('en');
+
+  // Hydrate from localStorage on mount (guarded for SSR/static export).
+  useEffect(() => {
+    try {
+      const stored = localStorage.getItem(STORAGE_KEY);
+      if (stored && SUPPORTED.includes(stored)) setLangState(stored);
+    } catch {}
+  }, []);
+
+  // Keep <html lang> in sync for accessibility/SEO.
+  useEffect(() => {
+    if (typeof document !== 'undefined') document.documentElement.lang = lang;
+  }, [lang]);
+
+  const setLang = useCallback((next) => {
+    if (!SUPPORTED.includes(next)) return;
+    setLangState(next);
+    try { localStorage.setItem(STORAGE_KEY, next); } catch {}
+  }, []);
+
+  const t = useCallback(
+    (key) => translations[lang]?.[key] ?? translations.en[key] ?? key,
+    [lang]
+  );
+
+  return (
+    <LanguageContext.Provider value={{ lang, setLang, t, languages: SUPPORTED }}>
+      {children}
+    </LanguageContext.Provider>
+  );
+}
+
+export const useLanguage = () => {
+  const ctx = useContext(LanguageContext);
+  if (!ctx) throw new Error('useLanguage must be used within LanguageProvider');
+  return ctx;
+};

@@ -1,0 +1,295 @@
+import { useState, useEffect } from 'react';
+import { useRouter } from 'next/router';
+import { useAuth } from '@/context/AuthContext';
+import { vendorAPI } from '@/services/api';
+import { VENDOR_CATEGORIES, VENDOR_PRICING_TYPES } from '@/utils/dashboardNav';
+import { HYDERABAD_LOCALITIES, CITY, STATE } from '@/utils/locations';
+import toast from 'react-hot-toast';
+import { FiArrowLeft, FiArrowRight, FiPlus, FiX, FiLock } from 'react-icons/fi';
+
+const steps = ['Business', 'Experience', 'Location & Contact', 'Pricing & Media', 'Review'];
+
+const emptyForm = {
+  companyName: '', category: 'interiors', description: '',
+  yearsInOperation: '', teamSize: '', cities: [], availability: true,
+  address: { street: '', city: CITY, state: STATE, pincode: '' },
+  contactEmail: '', contactPhone: '', whatsappNumber: '', website: '',
+  pricing: { type: 'per_project', startingPrice: '', currency: 'INR' },
+  logo: '', coverImage: '', portfolio: [],
+};
+
+export default function VendorListingPage() {
+  const router = useRouter();
+  const { id } = router.query;
+  const { user, loading: authLoading } = useAuth();
+  const [step, setStep] = useState(0);
+  const [loading, setLoading] = useState(false);
+  const [hydrating, setHydrating] = useState(false);
+  const [form, setForm] = useState(emptyForm);
+
+  // Guard: vendors only.
+  useEffect(() => {
+    if (authLoading) return;
+    if (!user) { router.replace('/auth/login?redirect=/dashboard/vendor-listing'); return; }
+    if (user.role !== 'vendor') router.replace('/dashboard');
+  }, [user, authLoading]);
+
+  // Edit mode: prefill from the vendor's own listings (scoped + no view increment).
+  useEffect(() => {
+    if (!id || !user) return;
+    setHydrating(true);
+    vendorAPI.getMyListings()
+      .then(({ data }) => {
+        const v = (data.data || []).find((x) => x._id === id);
+        if (!v) { toast.error('Listing not found'); router.replace('/dashboard/vendor-listings'); return; }
+        setForm({
+          companyName: v.companyName || '', category: v.category || 'interiors', description: v.description || '',
+          yearsInOperation: v.yearsInOperation ?? '', teamSize: v.teamSize ?? '', cities: v.cities || [],
+          availability: v.availability !== false,
+          address: { street: v.address?.street || '', city: CITY, state: STATE, pincode: v.address?.pincode || '' },
+          contactEmail: v.contactEmail || '', contactPhone: v.contactPhone || '',
+          whatsappNumber: v.whatsappNumber || '', website: v.website || '',
+          pricing: { type: v.pricing?.type || 'per_project', startingPrice: v.pricing?.startingPrice ?? '', currency: v.pricing?.currency || 'INR' },
+          logo: v.logo || '', coverImage: v.coverImage || '',
+          portfolio: (v.portfolio || []).map((p) => ({ title: p.title || '', description: p.description || '', image: p.images?.[0] || '' })),
+        });
+      })
+      .catch(() => { toast.error('Failed to load listing'); })
+      .finally(() => setHydrating(false));
+  }, [id, user]);
+
+  const updateForm = (field, value) => {
+    if (field.includes('.')) {
+      const [parent, child] = field.split('.');
+      setForm((f) => ({ ...f, [parent]: { ...f[parent], [child]: value } }));
+    } else {
+      setForm((f) => ({ ...f, [field]: value }));
+    }
+  };
+
+  const toggleCity = (city) => {
+    setForm((f) => ({ ...f, cities: f.cities.includes(city) ? f.cities.filter((c) => c !== city) : [...f.cities, city] }));
+  };
+
+  const addPortfolioItem = () => setForm((f) => ({ ...f, portfolio: [...f.portfolio, { title: '', description: '', image: '' }] }));
+  const updatePortfolioItem = (i, key, value) => setForm((f) => ({ ...f, portfolio: f.portfolio.map((p, j) => (j === i ? { ...p, [key]: value } : p)) }));
+  const removePortfolioItem = (i) => setForm((f) => ({ ...f, portfolio: f.portfolio.filter((_, j) => j !== i) }));
+
+  const buildPayload = () => ({
+    companyName: form.companyName,
+    category: form.category,
+    description: form.description,
+    yearsInOperation: form.yearsInOperation === '' ? undefined : Number(form.yearsInOperation),
+    teamSize: form.teamSize === '' ? undefined : Number(form.teamSize),
+    cities: form.cities,
+    availability: form.availability,
+    address: { street: form.address.street, city: CITY, state: STATE, pincode: form.address.pincode },
+    contactEmail: form.contactEmail,
+    contactPhone: form.contactPhone,
+    whatsappNumber: form.whatsappNumber,
+    website: form.website,
+    pricing: {
+      type: form.pricing.type,
+      startingPrice: form.pricing.startingPrice === '' ? undefined : Number(form.pricing.startingPrice),
+      currency: form.pricing.currency || 'INR',
+    },
+    logo: form.logo,
+    coverImage: form.coverImage,
+    portfolio: form.portfolio
+      .filter((p) => p.title || p.image)
+      .map((p) => ({ title: p.title, description: p.description, images: p.image ? [p.image] : [] })),
+  });
+
+  const handleSubmit = async () => {
+    if (!form.companyName.trim()) { toast.error('Company name is required'); setStep(0); return; }
+    if (!form.description.trim()) { toast.error('Description is required'); setStep(0); return; }
+    setLoading(true);
+    try {
+      const payload = buildPayload();
+      if (id) {
+        await vendorAPI.update(id, payload);
+        toast.success('Listing updated successfully!');
+      } else {
+        await vendorAPI.create(payload);
+        toast.success('Listing created successfully!');
+      }
+      router.push('/dashboard/vendor-listings');
+    } catch (err) {
+      toast.error(err.response?.data?.message || 'Failed to save listing');
+    } finally {
+      setLoading(false);
+    }
+  };
+
+  const inputClass = "w-full px-3 py-2.5 rounded-lg border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-800 text-slate-900 dark:text-white text-sm focus:ring-2 focus:ring-brand-500 outline-none";
+  const labelClass = "block text-sm font-medium text-slate-700 dark:text-slate-300 mb-1";
+  const lockedClass = "w-full px-3 py-2.5 rounded-lg border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-900/40 text-slate-500 text-sm flex items-center gap-2 cursor-not-allowed";
+
+  if (authLoading || !user || user.role !== 'vendor') return null;
+
+  return (
+    <div className="max-w-4xl mx-auto px-4 py-8">
+      <button onClick={() => router.push('/dashboard/vendor-listings')} className="flex items-center gap-2 text-sm text-slate-500 hover:text-brand-600 mb-6"><FiArrowLeft /> Back to My Listings</button>
+      <h1 className="text-2xl font-bold text-slate-900 dark:text-white mb-2">{id ? 'Edit Vendor Listing' : 'Create Vendor Listing'}</h1>
+      <p className="text-sm text-slate-500 mb-6">List your services so buyers and owners in Hyderabad can discover and contact you.</p>
+
+      {/* Progress */}
+      <div className="flex items-center gap-2 mb-8 overflow-x-auto">
+        {steps.map((s, i) => (
+          <div key={s} className="flex items-center gap-2">
+            <button onClick={() => setStep(i)} className={`px-3 py-1.5 rounded-full text-xs font-medium whitespace-nowrap ${i === step ? 'bg-brand-600 text-white' : i < step ? 'bg-green-100 text-green-700' : 'bg-slate-100 dark:bg-slate-800 text-slate-500'}`}>
+              {i + 1}. {s}
+            </button>
+            {i < steps.length - 1 && <div className="w-6 h-px bg-slate-300 dark:bg-slate-700"></div>}
+          </div>
+        ))}
+      </div>
+
+      <div className="bg-white dark:bg-slate-800 rounded-xl border border-slate-200 dark:border-slate-700 p-6">
+        {hydrating ? (
+          <div className="space-y-3">{[...Array(4)].map((_, i) => <div key={i} className="h-10 bg-slate-100 dark:bg-slate-700/50 rounded-lg animate-pulse"></div>)}</div>
+        ) : (
+          <>
+            {step === 0 && (
+              <div className="space-y-4">
+                <div>
+                  <label className={labelClass}>Company / Business Name *</label>
+                  <input value={form.companyName} onChange={(e) => updateForm('companyName', e.target.value)} placeholder="e.g. DesignCraft Interiors" className={inputClass} />
+                </div>
+                <div>
+                  <label className={labelClass}>Category *</label>
+                  <div className="grid grid-cols-2 md:grid-cols-3 gap-2">
+                    {VENDOR_CATEGORIES.map((c) => (
+                      <button key={c.id} type="button" onClick={() => updateForm('category', c.id)} className={`px-4 py-3 rounded-lg text-sm font-medium border ${form.category === c.id ? 'border-brand-500 bg-brand-50 dark:bg-brand-900/20 text-brand-600' : 'border-slate-200 dark:border-slate-700 text-slate-600 dark:text-slate-300'}`}>
+                        {c.name}
+                      </button>
+                    ))}
+                  </div>
+                </div>
+                <div>
+                  <label className={labelClass}>Description *</label>
+                  <textarea value={form.description} onChange={(e) => updateForm('description', e.target.value)} rows={4} placeholder="Describe your services, specialities, and what sets you apart..." className={inputClass} />
+                </div>
+              </div>
+            )}
+
+            {step === 1 && (
+              <div className="space-y-4">
+                <div className="grid grid-cols-2 gap-4">
+                  <div><label className={labelClass}>Years in Operation</label><input type="number" min="0" value={form.yearsInOperation} onChange={(e) => updateForm('yearsInOperation', e.target.value)} className={inputClass} /></div>
+                  <div><label className={labelClass}>Team Size</label><input type="number" min="0" value={form.teamSize} onChange={(e) => updateForm('teamSize', e.target.value)} className={inputClass} /></div>
+                </div>
+                <div>
+                  <label className={labelClass}>Service Areas (localities you cover)</label>
+                  <div className="flex flex-wrap gap-2">
+                    {HYDERABAD_LOCALITIES.map((loc) => (
+                      <button key={loc} type="button" onClick={() => toggleCity(loc)} className={`px-3 py-1.5 rounded-full text-xs font-medium border transition ${form.cities.includes(loc) ? 'border-brand-500 bg-brand-50 dark:bg-brand-900/20 text-brand-600' : 'border-slate-200 dark:border-slate-700 text-slate-500'}`}>{loc}</button>
+                    ))}
+                  </div>
+                </div>
+                <label className="flex items-center gap-3 text-sm text-slate-700 dark:text-slate-300 cursor-pointer">
+                  <input type="checkbox" checked={form.availability} onChange={(e) => updateForm('availability', e.target.checked)} className="rounded border-slate-300" />
+                  Currently available for new projects
+                </label>
+              </div>
+            )}
+
+            {step === 2 && (
+              <div className="space-y-4">
+                <div className="grid grid-cols-2 gap-4">
+                  <div className="col-span-2"><label className={labelClass}>Street / Office Address</label><input value={form.address.street} onChange={(e) => updateForm('address.street', e.target.value)} className={inputClass} /></div>
+                  <div>
+                    <label className={labelClass}>City *</label>
+                    <div className={lockedClass} title="This marketplace operates in Hyderabad only"><FiLock size={13} /> {CITY}</div>
+                  </div>
+                  <div>
+                    <label className={labelClass}>State *</label>
+                    <div className={lockedClass}><FiLock size={13} /> {STATE}</div>
+                  </div>
+                  <div><label className={labelClass}>Pincode</label><input value={form.address.pincode} onChange={(e) => updateForm('address.pincode', e.target.value)} className={inputClass} /></div>
+                </div>
+                <div className="grid grid-cols-2 gap-4 pt-2 border-t border-slate-100 dark:border-slate-700">
+                  <div><label className={labelClass}>Contact Email</label><input type="email" value={form.contactEmail} onChange={(e) => updateForm('contactEmail', e.target.value)} placeholder="contact@business.com" className={inputClass} /></div>
+                  <div><label className={labelClass}>Contact Phone</label><input value={form.contactPhone} onChange={(e) => updateForm('contactPhone', e.target.value)} placeholder="+91 98765 43210" className={inputClass} /></div>
+                  <div><label className={labelClass}>WhatsApp Number</label><input value={form.whatsappNumber} onChange={(e) => updateForm('whatsappNumber', e.target.value)} placeholder="+91 98765 43210" className={inputClass} /></div>
+                  <div><label className={labelClass}>Website</label><input value={form.website} onChange={(e) => updateForm('website', e.target.value)} placeholder="https://..." className={inputClass} /></div>
+                </div>
+              </div>
+            )}
+
+            {step === 3 && (
+              <div className="space-y-4">
+                <div className="grid grid-cols-2 gap-4">
+                  <div>
+                    <label className={labelClass}>Pricing Type</label>
+                    <select value={form.pricing.type} onChange={(e) => updateForm('pricing.type', e.target.value)} className={inputClass}>
+                      {VENDOR_PRICING_TYPES.map((p) => <option key={p.id} value={p.id}>{p.name}</option>)}
+                    </select>
+                  </div>
+                  <div><label className={labelClass}>Starting Price (INR)</label><input type="number" min="0" value={form.pricing.startingPrice} onChange={(e) => updateForm('pricing.startingPrice', e.target.value)} className={inputClass} /></div>
+                </div>
+                <div className="grid grid-cols-2 gap-4">
+                  <div><label className={labelClass}>Logo URL</label><input value={form.logo} onChange={(e) => updateForm('logo', e.target.value)} placeholder="https://..." className={inputClass} /></div>
+                  <div><label className={labelClass}>Cover Image URL</label><input value={form.coverImage} onChange={(e) => updateForm('coverImage', e.target.value)} placeholder="https://..." className={inputClass} /></div>
+                </div>
+                <div>
+                  <div className="flex items-center justify-between mb-2">
+                    <label className={labelClass + ' mb-0'}>Portfolio</label>
+                    <button type="button" onClick={addPortfolioItem} className="flex items-center gap-1 text-xs font-medium text-brand-600 hover:text-brand-700"><FiPlus size={14} /> Add Project</button>
+                  </div>
+                  {form.portfolio.length === 0 ? (
+                    <p className="text-xs text-slate-400">No portfolio projects added yet.</p>
+                  ) : (
+                    <div className="space-y-3">
+                      {form.portfolio.map((p, i) => (
+                        <div key={i} className="relative grid grid-cols-2 gap-3 p-3 rounded-lg border border-slate-200 dark:border-slate-700">
+                          <input value={p.title} onChange={(e) => updatePortfolioItem(i, 'title', e.target.value)} placeholder="Project title" className={inputClass} />
+                          <input value={p.image} onChange={(e) => updatePortfolioItem(i, 'image', e.target.value)} placeholder="Image URL" className={inputClass} />
+                          <input value={p.description} onChange={(e) => updatePortfolioItem(i, 'description', e.target.value)} placeholder="Short description" className={inputClass + ' col-span-2'} />
+                          <button type="button" onClick={() => removePortfolioItem(i)} className="absolute -top-2 -right-2 p-1 bg-red-500 text-white rounded-full"><FiX size={12} /></button>
+                        </div>
+                      ))}
+                    </div>
+                  )}
+                </div>
+              </div>
+            )}
+
+            {step === 4 && (
+              <div className="space-y-4">
+                <h3 className="font-semibold text-slate-900 dark:text-white">Review Your Listing</h3>
+                <div className="grid grid-cols-2 gap-4 text-sm">
+                  <div><span className="text-slate-500">Company:</span> <span className="font-medium text-slate-900 dark:text-white">{form.companyName || '—'}</span></div>
+                  <div><span className="text-slate-500">Category:</span> <span className="font-medium capitalize">{form.category?.replace(/_/g, ' ')}</span></div>
+                  <div><span className="text-slate-500">Experience:</span> <span className="font-medium">{form.yearsInOperation ? `${form.yearsInOperation} yrs` : '—'}</span></div>
+                  <div><span className="text-slate-500">Team Size:</span> <span className="font-medium">{form.teamSize || '—'}</span></div>
+                  <div><span className="text-slate-500">Service Areas:</span> <span className="font-medium">{form.cities.length ? form.cities.join(', ') : '—'}</span></div>
+                  <div><span className="text-slate-500">Pricing:</span> <span className="font-medium">{form.pricing.startingPrice ? `₹${Number(form.pricing.startingPrice).toLocaleString('en-IN')} / ${form.pricing.type.replace(/_/g, ' ')}` : '—'}</span></div>
+                  <div><span className="text-slate-500">Contact:</span> <span className="font-medium">{form.contactPhone || form.contactEmail || '—'}</span></div>
+                  <div><span className="text-slate-500">Portfolio:</span> <span className="font-medium">{form.portfolio.filter((p) => p.title || p.image).length} project(s)</span></div>
+                </div>
+                <p className="text-xs text-slate-400 pt-2 border-t border-slate-100 dark:border-slate-700">New listings are submitted for review and go live once approved.</p>
+              </div>
+            )}
+
+            {/* Navigation */}
+            <div className="flex justify-between mt-8 pt-6 border-t border-slate-100 dark:border-slate-700">
+              <button onClick={() => setStep(Math.max(0, step - 1))} disabled={step === 0} className="flex items-center gap-2 px-4 py-2 border border-slate-200 dark:border-slate-700 rounded-lg text-sm font-medium text-slate-600 dark:text-slate-300 disabled:opacity-50">
+                <FiArrowLeft size={16} /> Previous
+              </button>
+              {step < steps.length - 1 ? (
+                <button onClick={() => setStep(step + 1)} className="flex items-center gap-2 px-6 py-2 bg-brand-600 text-white rounded-lg text-sm font-medium hover:bg-brand-700">
+                  Next <FiArrowRight size={16} />
+                </button>
+              ) : (
+                <button onClick={handleSubmit} disabled={loading} className="px-8 py-2 bg-brand-600 text-white rounded-lg text-sm font-medium hover:bg-brand-700 disabled:opacity-50">
+                  {loading ? 'Saving...' : id ? 'Save Changes' : 'Publish Listing'}
+                </button>
+              )}
+            </div>
+          </>
+        )}
+      </div>
+    </div>
+  );
+}

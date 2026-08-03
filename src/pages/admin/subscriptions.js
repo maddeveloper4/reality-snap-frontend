@@ -1,0 +1,83 @@
+import { useState, useEffect } from 'react';
+import Link from 'next/link';
+import { useRouter } from 'next/router';
+import { useAuth } from '@/context/AuthContext';
+import { adminAPI } from '@/services/api';
+import { formatPrice, timeAgo } from '@/utils/cn';
+import Navbar from '@/components/layout/Navbar';
+import AdminSidebar from '@/components/layout/AdminSidebar';
+import { FiUsers, FiShield, FiDollarSign, FiTrendingUp, FiBarChart2, FiSettings, FiFileText, FiPackage, FiLogOut } from 'react-icons/fi';
+
+export default function AdminSubscriptions() {
+  const { user, loading: authLoading, logout } = useAuth();
+  const router = useRouter();
+  const [subscriptions, setSubscriptions] = useState([]);
+  const [loading, setLoading] = useState(true);
+
+  useEffect(() => {
+    if (!authLoading && (!user || user.role !== 'admin')) router.push('/auth/login');
+    if (user?.role === 'admin') fetchSubscriptions();
+  }, [user, authLoading]);
+
+  const fetchSubscriptions = async () => {
+    try {
+      const { data } = await adminAPI.getSubscriptions();
+      setSubscriptions(data.data || []);
+    } catch (err) { console.error(err); } finally { setLoading(false); }
+  };
+
+  if (authLoading || !user || user.role !== 'admin') return null;
+
+  const planCounts = subscriptions.reduce((acc, s) => { acc[s.plan] = (acc[s.plan] || 0) + 1; return acc; }, {});
+
+  return (
+    <div className="min-h-screen bg-slate-50 dark:bg-[var(--background)]">
+      <Navbar />
+      <div className="flex flex-col lg:flex-row">
+        <AdminSidebar />
+
+        <main className="flex-1 p-6">
+          <h1 className="text-2xl font-bold text-slate-900 dark:text-white mb-6">Subscriptions</h1>
+
+          <div className="grid sm:grid-cols-4 gap-4 mb-6">
+            {['free', 'silver', 'gold', 'platinum'].map((plan) => (
+              <div key={plan} className="bg-white dark:bg-slate-800 rounded-xl border border-slate-200 dark:border-slate-700 p-5">
+                <p className="text-sm text-slate-500 capitalize">{plan}</p>
+                <p className="text-2xl font-bold text-slate-900 dark:text-white">{planCounts[plan] || 0}</p>
+              </div>
+            ))}
+          </div>
+
+          <div className="bg-white dark:bg-slate-800 rounded-xl border border-slate-200 dark:border-slate-700 overflow-hidden">
+            <table className="w-full text-sm">
+              <thead><tr className="border-b border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-800">
+                <th className="text-left px-4 py-3 text-slate-500 font-medium">User</th>
+                <th className="text-left px-4 py-3 text-slate-500 font-medium">Plan</th>
+                <th className="text-left px-4 py-3 text-slate-500 font-medium">Status</th>
+                <th className="text-left px-4 py-3 text-slate-500 font-medium">Amount</th>
+                <th className="text-left px-4 py-3 text-slate-500 font-medium">Expires</th>
+              </tr></thead>
+              <tbody>
+                {subscriptions.map((sub) => (
+                  <tr key={sub._id} className="border-b border-slate-100 dark:border-slate-700/50">
+                    <td className="px-4 py-3">
+                      <div className="font-medium text-slate-900 dark:text-white">{sub.user?.name || 'N/A'}</div>
+                      <div className="text-xs text-slate-500">{sub.user?.email}</div>
+                    </td>
+                    <td className="px-4 py-3 capitalize font-medium text-slate-900 dark:text-white">{sub.plan}</td>
+                    <td className="px-4 py-3">
+                      <span className={`px-2 py-0.5 text-xs rounded-full font-medium ${sub.status === 'active' ? 'bg-green-100 text-green-700' : sub.status === 'expired' ? 'bg-red-100 text-red-700' : 'bg-slate-100 text-slate-700'}`}>{sub.status}</span>
+                    </td>
+                    <td className="px-4 py-3 text-slate-600 dark:text-slate-300">{formatPrice(sub.amount || 0)}</td>
+                    <td className="px-4 py-3 text-slate-500 text-xs">{sub.endDate ? new Date(sub.endDate).toLocaleDateString('en-IN') : 'N/A'}</td>
+                  </tr>
+                ))}
+              </tbody>
+            </table>
+            {subscriptions.length === 0 && !loading && <p className="text-center py-8 text-sm text-slate-500">No subscriptions found.</p>}
+          </div>
+        </main>
+      </div>
+    </div>
+  );
+}

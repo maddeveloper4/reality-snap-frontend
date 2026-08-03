@@ -1,0 +1,171 @@
+import { useState, useEffect } from 'react';
+import { useRouter } from 'next/router';
+import { projectAPI, reviewAPI } from '@/services/api';
+import { formatPrice } from '@/utils/cn';
+import { FiMapPin, FiCalendar, FiArrowLeft, FiCheckCircle, FiHome, FiLayers, FiShield, FiStar, FiPhone, FiClock } from 'react-icons/fi';
+
+export default function ProjectDetailPage() {
+  const router = useRouter();
+  const { id } = router.query;
+  const [project, setProject] = useState(null);
+  const [reviews, setReviews] = useState([]);
+  const [loading, setLoading] = useState(true);
+  const [showVisitModal, setShowVisitModal] = useState(false);
+  const [visitForm, setVisitForm] = useState({ preferredDate: '', preferredTime: '', notes: '' });
+
+  useEffect(() => { if (id) fetchProject(); }, [id]);
+
+  const fetchProject = async () => {
+    try {
+      const [projRes, reviewRes] = await Promise.all([
+        projectAPI.getById(id),
+        reviewAPI.getAll({ entityType: 'project', entity: id })
+      ]);
+      setProject(projRes.data.data);
+      setReviews(reviewRes.data.data || []);
+    } catch (err) { console.error(err); } finally { setLoading(false); }
+  };
+
+  const handleSiteVisit = async () => {
+    try {
+      await projectAPI.requestSiteVisit(id, visitForm);
+      setShowVisitModal(false);
+      setVisitForm({ preferredDate: '', preferredTime: '', notes: '' });
+    } catch (err) { console.error(err); }
+  };
+
+  if (loading) return (
+    <div className="max-w-6xl mx-auto px-4 py-8">
+      <div className="h-64 bg-slate-200 dark:bg-slate-800 rounded-xl animate-pulse mb-6"></div>
+      <div className="h-8 w-80 bg-slate-200 dark:bg-slate-800 rounded animate-pulse"></div>
+    </div>
+  );
+
+  if (!project) return <div className="text-center py-20"><p className="text-slate-500">Project not found.</p></div>;
+
+  return (
+    <div className="max-w-6xl mx-auto px-4 py-8">
+      <button onClick={() => router.back()} className="flex items-center gap-2 text-sm text-slate-500 hover:text-slate-700 mb-6"><FiArrowLeft /> Back to Projects</button>
+
+      {project.images?.length > 0 && (
+        <div className="grid grid-cols-2 md:grid-cols-4 gap-2 mb-6 rounded-xl overflow-hidden">
+          <div className="col-span-2 row-span-2"><img src={project.images[0].url} alt="" className="w-full h-full object-cover" /></div>
+          {project.images.slice(1, 5).map((img, i) => <div key={i} className="aspect-video bg-slate-200 dark:bg-slate-700"><img src={img.url} alt="" className="w-full h-full object-cover" /></div>)}
+        </div>
+      )}
+
+      <div className="grid lg:grid-cols-3 gap-6">
+        <div className="lg:col-span-2 space-y-6">
+          <div className="bg-white dark:bg-slate-800 rounded-xl border border-slate-200 dark:border-slate-700 p-6">
+            <div className="flex flex-wrap items-center gap-2 mb-3">
+              <span className={`px-2.5 py-1 text-xs rounded-full font-medium ${project.status === 'completed' ? 'bg-green-100 text-green-700' : project.status === 'ongoing' ? 'bg-brand-100 text-brand-700' : 'bg-amber-100 text-amber-700'}`}>{project.status}</span>
+              {project.reraNumber && <span className="px-2.5 py-1 text-xs rounded-full bg-brand-50 text-brand-700 flex items-center gap-1"><FiShield size={10} /> RERA: {project.reraNumber}</span>}
+            </div>
+            <h1 className="text-2xl font-bold text-slate-900 dark:text-white mb-2">{project.name}</h1>
+            {project.builder && <p className="text-sm text-slate-500 mb-1">by {project.builder.companyName || project.builder.name}</p>}
+            <p className="text-sm text-slate-500 flex items-center gap-1"><FiMapPin size={12} /> {project.address?.locality}, {project.address?.city}, {project.address?.state}</p>
+            {project.possessionDate && <p className="text-sm text-slate-500 flex items-center gap-1 mt-1"><FiCalendar size={12} /> Possession: {new Date(project.possessionDate).toLocaleDateString('en-IN', { month: 'long', year: 'numeric' })}</p>}
+            <p className="text-slate-600 dark:text-slate-300 text-sm leading-relaxed mt-4">{project.description}</p>
+          </div>
+
+          {project.configurations?.length > 0 && (
+            <div className="bg-white dark:bg-slate-800 rounded-xl border border-slate-200 dark:border-slate-700 p-6">
+              <h2 className="text-lg font-semibold text-slate-900 dark:text-white mb-4 flex items-center gap-2"><FiHome /> Configurations</h2>
+              <div className="overflow-x-auto">
+                <table className="w-full text-sm">
+                  <thead><tr className="border-b border-slate-200 dark:border-slate-700">
+                    <th className="text-left py-2 text-slate-500 font-medium">Type</th>
+                    <th className="text-left py-2 text-slate-500 font-medium">Super Built-up</th>
+                    <th className="text-left py-2 text-slate-500 font-medium">Carpet</th>
+                    <th className="text-left py-2 text-slate-500 font-medium">Price</th>
+                    <th className="text-left py-2 text-slate-500 font-medium">Available</th>
+                  </tr></thead>
+                  <tbody>
+                    {project.configurations.map((cfg, i) => (
+                      <tr key={i} className="border-b border-slate-100 dark:border-slate-700/50">
+                        <td className="py-3 font-medium text-slate-900 dark:text-white">{cfg.type}</td>
+                        <td className="py-3 text-slate-600 dark:text-slate-300">{cfg.superBuiltUp} sq ft</td>
+                        <td className="py-3 text-slate-600 dark:text-slate-300">{cfg.carpet} sq ft</td>
+                        <td className="py-3 font-semibold text-brand-600">{formatPrice(cfg.price)}</td>
+                        <td className="py-3 text-slate-600 dark:text-slate-300">{cfg.available}/{cfg.units}</td>
+                      </tr>
+                    ))}
+                  </tbody>
+                </table>
+              </div>
+            </div>
+          )}
+
+          <div className="grid sm:grid-cols-3 gap-4">
+            {project.totalUnits && <div className="bg-white dark:bg-slate-800 rounded-xl border border-slate-200 dark:border-slate-700 p-4 text-center"><FiHome className="mx-auto text-brand-500 mb-2" size={20} /><div className="text-xl font-bold text-slate-900 dark:text-white">{project.totalUnits}</div><div className="text-xs text-slate-500">Total Units</div></div>}
+            {project.totalTowers && <div className="bg-white dark:bg-slate-800 rounded-xl border border-slate-200 dark:border-slate-700 p-4 text-center"><FiLayers className="mx-auto text-brand-500 mb-2" size={20} /><div className="text-xl font-bold text-slate-900 dark:text-white">{project.totalTowers}</div><div className="text-xs text-slate-500">Towers</div></div>}
+            {project.totalFloors && <div className="bg-white dark:bg-slate-800 rounded-xl border border-slate-200 dark:border-slate-700 p-4 text-center"><FiLayers className="mx-auto text-brand-500 mb-2" size={20} /><div className="text-xl font-bold text-slate-900 dark:text-white">{project.totalFloors}</div><div className="text-xs text-slate-500">Floors</div></div>}
+          </div>
+
+          {project.timeline?.length > 0 && (
+            <div className="bg-white dark:bg-slate-800 rounded-xl border border-slate-200 dark:border-slate-700 p-6">
+              <h2 className="text-lg font-semibold text-slate-900 dark:text-white mb-4 flex items-center gap-2"><FiClock /> Construction Timeline</h2>
+              <div className="space-y-4">
+                {project.timeline.map((item, i) => (
+                  <div key={i} className="flex items-start gap-3">
+                    <div className={`w-3 h-3 rounded-full mt-1.5 ${item.status === 'completed' ? 'bg-brand-500' : item.status === 'ongoing' ? 'bg-gold-400' : 'bg-slate-300'}`}></div>
+                    <div>
+                      <p className="text-sm font-medium text-slate-900 dark:text-white">{item.milestone}</p>
+                      <p className="text-xs text-slate-500">{new Date(item.date).toLocaleDateString('en-IN')} — <span className="capitalize">{item.status}</span></p>
+                    </div>
+                  </div>
+                ))}
+              </div>
+            </div>
+          )}
+
+          {project.amenities?.length > 0 && (
+            <div className="bg-white dark:bg-slate-800 rounded-xl border border-slate-200 dark:border-slate-700 p-6">
+              <h2 className="text-lg font-semibold text-slate-900 dark:text-white mb-4">Amenities</h2>
+              <div className="flex flex-wrap gap-2">{project.amenities.map((a) => <span key={a} className="px-3 py-1.5 bg-slate-100 dark:bg-slate-700 rounded-full text-xs text-slate-600 dark:text-slate-300 capitalize">{a.replace(/_/g, ' ')}</span>)}</div>
+            </div>
+          )}
+
+          {project.bankPartners?.length > 0 && (
+            <div className="bg-white dark:bg-slate-800 rounded-xl border border-slate-200 dark:border-slate-700 p-6">
+              <h2 className="text-lg font-semibold text-slate-900 dark:text-white mb-4">Bank Partners</h2>
+              <div className="flex flex-wrap gap-3">{project.bankPartners.map((bank) => <span key={bank} className="px-4 py-2 bg-brand-50 dark:bg-brand-900/20 text-brand-700 dark:text-brand-300 rounded-lg text-sm font-medium">{bank}</span>)}</div>
+            </div>
+          )}
+        </div>
+
+        <div className="space-y-6">
+          <div className="bg-white dark:bg-slate-800 rounded-xl border border-slate-200 dark:border-slate-700 p-6 sticky top-24">
+            {project.configurations?.length > 0 && (
+              <div className="mb-4">
+                <p className="text-sm text-slate-500">Starting from</p>
+                <p className="text-2xl font-bold text-brand-600">{formatPrice(Math.min(...project.configurations.map(c => c.price)))}</p>
+              </div>
+            )}
+            <button onClick={() => setShowVisitModal(true)} className="w-full py-3 bg-brand-600 text-white rounded-lg font-medium hover:bg-brand-700 mb-3">Request Site Visit</button>
+            <a href={`tel:${project.builder?.contactInfo?.phone || ''}`} className="w-full py-3 border border-slate-200 dark:border-slate-700 rounded-lg font-medium text-sm flex items-center justify-center gap-2 hover:bg-slate-50 dark:hover:bg-slate-700"><FiPhone size={14} /> Call Builder</a>
+          </div>
+        </div>
+      </div>
+
+      {showVisitModal && (
+        <div className="fixed inset-0 bg-black/50 flex items-center justify-center z-50 p-4" onClick={() => setShowVisitModal(false)}>
+          <div className="bg-white dark:bg-slate-800 rounded-xl p-6 w-full max-w-md" onClick={(e) => e.stopPropagation()}>
+            <h3 className="text-lg font-semibold text-slate-900 dark:text-white mb-4">Request Site Visit</h3>
+            <div className="space-y-3">
+              <input type="date" value={visitForm.preferredDate} onChange={(e) => setVisitForm({ ...visitForm, preferredDate: e.target.value })} className="w-full px-3 py-2 rounded-lg border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-800 text-sm" />
+              <select value={visitForm.preferredTime} onChange={(e) => setVisitForm({ ...visitForm, preferredTime: e.target.value })} className="w-full px-3 py-2 rounded-lg border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-800 text-sm">
+                <option value="">Select time</option><option>9:00 AM</option><option>10:00 AM</option><option>11:00 AM</option><option>12:00 PM</option><option>2:00 PM</option><option>3:00 PM</option><option>4:00 PM</option>
+              </select>
+              <textarea value={visitForm.notes} onChange={(e) => setVisitForm({ ...visitForm, notes: e.target.value })} placeholder="Any specific requirements..." rows={3} className="w-full px-3 py-2 rounded-lg border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-800 text-sm" />
+            </div>
+            <div className="flex gap-3 mt-4">
+              <button onClick={() => setShowVisitModal(false)} className="flex-1 py-2.5 border border-slate-200 dark:border-slate-700 rounded-lg text-sm font-medium">Cancel</button>
+              <button onClick={handleSiteVisit} className="flex-1 py-2.5 bg-brand-600 text-white rounded-lg text-sm font-medium hover:bg-brand-700">Submit</button>
+            </div>
+          </div>
+        </div>
+      )}
+    </div>
+  );
+}

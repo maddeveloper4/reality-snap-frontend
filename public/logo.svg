@@ -1,0 +1,10 @@
+<svg width="232" height="48" viewBox="0 0 232 48" fill="none" xmlns="http://www.w3.org/2000/svg">
+  <rect width="48" height="48" rx="11" fill="#0ea800"/>
+  <path fill-rule="evenodd" clip-rule="evenodd" fill="#ffffff"
+    d="M24 9.5 L39 22.5 V34.8 a2.2 2.2 0 0 1 -2.2 2.2 H11.2 a2.2 2.2 0 0 1 -2.2 -2.2 V22.5 Z M24 22.9 a5.6 5.6 0 1 0 0 11.2 a5.6 5.6 0 1 0 0 -11.2 Z"/>
+  <circle cx="24" cy="28.5" r="2" fill="#ffffff"/>
+  <circle cx="26.2" cy="26.3" r="0.95" fill="#ffffff"/>
+  <text x="61" y="32" font-family="Poppins, 'Segoe UI', system-ui, -apple-system, sans-serif" font-size="25" font-weight="700" letter-spacing="-0.5">
+    <tspan fill="#0b2047">Reality</tspan><tspan fill="#0ea800"> Snap</tspan>
+  </text>
+</svg>

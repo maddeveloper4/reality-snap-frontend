@@ -1,0 +1,162 @@
+'use client';
+import { useState, useEffect } from 'react';
+import Link from 'next/link';
+import { useAuth } from '@/context/AuthContext';
+import { useLanguage } from '@/context/LanguageContext';
+import { useTheme } from 'next-themes';
+import { FiMenu, FiX, FiSun, FiMoon, FiBell, FiUser, FiChevronDown, FiLogOut, FiSettings, FiLayout, FiGlobe, FiHeart, FiBookmark } from 'react-icons/fi';
+import Logo from '@/components/layout/Logo';
+
+// Top-bar links, left cluster (per the 05 Jun design draft: Buy · Rent · Builders · Brokers · Vendors).
+// Projects / Auction / Maps / Magazine / Favorites live in the left SideRail.
+const navLinks = [
+  { href: '/properties?listingType=buy', key: 'nav.buy' },
+  { href: '/properties?listingType=rent', key: 'nav.rent' },
+  { href: '/builders', key: 'nav.builders' },
+  { href: '/brokers', key: 'nav.brokers' },
+  { href: '/vendors', key: 'nav.vendors' },
+];
+
+const langLabels = { en: 'EN', te: 'తె' };
+
+export default function Navbar() {
+  const { user, logout } = useAuth();
+  const { lang, setLang, t } = useLanguage();
+  const { theme, setTheme } = useTheme();
+  const [mobileOpen, setMobileOpen] = useState(false);
+  const [profileOpen, setProfileOpen] = useState(false);
+  const [langOpen, setLangOpen] = useState(false);
+  const [mounted, setMounted] = useState(false);
+
+  // next-themes resolves the theme on the client only; defer theme-dependent
+  // rendering until after mount to avoid a hydration mismatch.
+  useEffect(() => setMounted(true), []);
+
+  return (
+    <nav className="sticky top-0 z-50 bg-[var(--background)]/85 dark:bg-ink-900/85 backdrop-blur-md border-b border-[var(--border)]">
+      <div className="max-w-7xl mx-auto px-4">
+        {/* 3-column grid keeps the logo centred (draft) while nav sits left and actions right */}
+        <div className="grid grid-cols-[1fr_auto_1fr] items-center h-16 gap-3">
+          {/* Left — desktop nav + mobile hamburger */}
+          <div className="flex items-center gap-1 justify-self-start min-w-0">
+            <button onClick={() => setMobileOpen(!mobileOpen)} className="lg:hidden p-2 rounded-lg text-ink-400 hover:bg-sand-100 dark:hover:bg-white/5" aria-label="Toggle menu">
+              {mobileOpen ? <FiX size={20} /> : <FiMenu size={20} />}
+            </button>
+            <div className="hidden lg:flex items-center gap-1">
+              {navLinks.map((link) => (
+                <Link key={link.href} href={link.href} className="px-3 py-2 text-sm font-medium text-ink-500 dark:text-slate-300 hover:text-brand-600 dark:hover:text-brand-400 rounded-lg hover:bg-sand-50 dark:hover:bg-white/5 transition-colors">
+                  {t(link.key)}
+                </Link>
+              ))}
+            </div>
+          </div>
+
+          {/* Center — logo (Reality green / Snap dark, per draft) */}
+          <Link href="/" aria-label="Reality Snap home" className="justify-self-center">
+            <Logo size={36} textClassName="text-brand-500" accentClassName="text-ink-900 dark:text-white" />
+          </Link>
+
+          {/* Right — actions */}
+          <div className="flex items-center gap-2 justify-self-end min-w-0">
+            {/* Language selector (English / Telugu) */}
+            <div className="relative hidden lg:block">
+              <button onClick={() => setLangOpen(!langOpen)} aria-label="Select language" className="flex items-center gap-1.5 px-2.5 py-2 rounded-lg text-ink-400 hover:bg-sand-100 dark:hover:bg-white/5">
+                <FiGlobe size={18} />
+                <span className="text-xs font-semibold">{langLabels[lang]}</span>
+              </button>
+              {langOpen && (
+                <div className="absolute right-0 mt-2 w-40 bg-white dark:bg-ink-900 rounded-xl shadow-lg border border-ink-100 dark:border-white/10 py-1.5 z-50">
+                  {[{ code: 'en', label: 'English' }, { code: 'te', label: 'తెలుగు (Telugu)' }].map((l) => (
+                    <button key={l.code} onClick={() => { setLang(l.code); setLangOpen(false); }} className={`flex items-center justify-between w-full px-4 py-2 text-sm hover:bg-sand-50 dark:hover:bg-white/5 ${lang === l.code ? 'text-brand-600 font-semibold' : 'text-ink-600 dark:text-slate-200'}`}>
+                      {l.label} {lang === l.code && <span className="text-brand-600">✓</span>}
+                    </button>
+                  ))}
+                </div>
+              )}
+            </div>
+
+            <button onClick={() => setTheme(theme === 'dark' ? 'light' : 'dark')} aria-label="Toggle theme" className="p-2 rounded-lg text-ink-400 hover:bg-sand-100 dark:hover:bg-white/5">
+              {mounted && theme === 'dark' ? <FiSun size={18} /> : <FiMoon size={18} />}
+            </button>
+
+            {/* Post Property — outline pill (draft) */}
+            <Link href="/dashboard/create-listing" className="hidden lg:inline-flex items-center px-4 py-2 text-sm font-medium text-ink-600 dark:text-slate-200 border border-ink-200 dark:border-white/15 rounded-full hover:border-brand-400 hover:text-brand-600 dark:hover:text-brand-400 transition-colors">
+              Post Property
+            </Link>
+
+            {user ? (
+              <>
+                <Link href="/notifications" className="hidden sm:block p-2 rounded-lg text-ink-400 hover:bg-sand-100 dark:hover:bg-white/5 relative">
+                  <FiBell size={18} />
+                </Link>
+                <div className="relative">
+                  <button onClick={() => setProfileOpen(!profileOpen)} className="flex items-center gap-2 px-2 py-1.5 rounded-lg hover:bg-sand-100 dark:hover:bg-white/5">
+                    <div className="w-8 h-8 rounded-full bg-brand-500 flex items-center justify-center text-white text-sm font-medium">
+                      {user.name?.[0]?.toUpperCase()}
+                    </div>
+                    <FiChevronDown size={14} className="text-ink-300 hidden sm:block" />
+                  </button>
+                  {profileOpen && (
+                    <div className="absolute right-0 mt-2 w-56 bg-white dark:bg-ink-900 rounded-xl shadow-lg border border-ink-100 dark:border-white/10 py-2 animate-slide-up z-50">
+                      <div className="px-4 py-2 border-b border-ink-100 dark:border-white/10">
+                        <p className="text-sm font-medium text-ink-900 dark:text-white">{user.name}</p>
+                        <p className="text-xs text-ink-400">{user.email}</p>
+                      </div>
+                      <Link href="/dashboard" className="flex items-center gap-2 px-4 py-2 text-sm text-ink-600 dark:text-slate-200 hover:bg-sand-50 dark:hover:bg-white/5" onClick={() => setProfileOpen(false)}>
+                        <FiLayout size={16} /> {t('nav.dashboard')}
+                      </Link>
+                      <Link href="/profile" className="flex items-center gap-2 px-4 py-2 text-sm text-ink-600 dark:text-slate-200 hover:bg-sand-50 dark:hover:bg-white/5" onClick={() => setProfileOpen(false)}>
+                        <FiUser size={16} /> {t('nav.profile')}
+                      </Link>
+                      <Link href="/saved" className="flex items-center gap-2 px-4 py-2 text-sm text-ink-600 dark:text-slate-200 hover:bg-sand-50 dark:hover:bg-white/5" onClick={() => setProfileOpen(false)}>
+                        <FiHeart size={16} /> {t('nav.saved')}
+                      </Link>
+                      <Link href="/saved-searches" className="flex items-center gap-2 px-4 py-2 text-sm text-ink-600 dark:text-slate-200 hover:bg-sand-50 dark:hover:bg-white/5" onClick={() => setProfileOpen(false)}>
+                        <FiBookmark size={16} /> {t('nav.savedSearches')}
+                      </Link>
+                      <Link href="/dashboard/settings" className="flex items-center gap-2 px-4 py-2 text-sm text-ink-600 dark:text-slate-200 hover:bg-sand-50 dark:hover:bg-white/5" onClick={() => setProfileOpen(false)}>
+                        <FiSettings size={16} /> {t('nav.settings')}
+                      </Link>
+                      {user.role === 'admin' && (
+                        <Link href="/admin" className="flex items-center gap-2 px-4 py-2 text-sm text-brand-600 hover:bg-sand-50 dark:hover:bg-white/5" onClick={() => setProfileOpen(false)}>
+                          <FiSettings size={16} /> {t('nav.adminPanel')}
+                        </Link>
+                      )}
+                      <button onClick={() => { logout(); setProfileOpen(false); }} className="flex items-center gap-2 w-full px-4 py-2 text-sm text-orange-600 hover:bg-orange-50 dark:hover:bg-white/5">
+                        <FiLogOut size={16} /> {t('nav.logout')}
+                      </button>
+                    </div>
+                  )}
+                </div>
+              </>
+            ) : (
+              <div className="hidden sm:flex items-center gap-1.5">
+                <Link href="/auth/login" className="px-3 py-2 text-sm font-medium text-ink-500 dark:text-slate-300 hover:text-brand-600 transition-colors">{t('nav.login')}</Link>
+                <Link href="/auth/register" className="px-5 py-2 text-sm font-semibold bg-brand-500 text-white rounded-full hover:bg-brand-600 transition shadow-sm">{t('nav.register')}</Link>
+              </div>
+            )}
+          </div>
+        </div>
+      </div>
+
+      {mobileOpen && (
+        <div className="lg:hidden border-t border-[var(--border)] bg-white dark:bg-ink-900 px-4 py-3 space-y-1">
+          {navLinks.map((link) => (
+            <Link key={link.href} href={link.href} className="block px-3 py-2 text-sm font-medium text-ink-500 dark:text-slate-300 hover:bg-sand-50 dark:hover:bg-white/5 rounded-lg" onClick={() => setMobileOpen(false)}>
+              {t(link.key)}
+            </Link>
+          ))}
+          <Link href="/dashboard/create-listing" className="block px-3 py-2 text-sm font-medium text-brand-600 dark:text-brand-400 hover:bg-sand-50 dark:hover:bg-white/5 rounded-lg" onClick={() => setMobileOpen(false)}>
+            Post Property
+          </Link>
+          {!user && (
+            <div className="pt-2 mt-2 border-t border-[var(--border)] flex gap-2">
+              <Link href="/auth/login" onClick={() => setMobileOpen(false)} className="flex-1 text-center px-3 py-2 text-sm font-medium text-ink-600 dark:text-slate-200 border border-ink-200 dark:border-white/15 rounded-lg">{t('nav.login')}</Link>
+              <Link href="/auth/register" onClick={() => setMobileOpen(false)} className="flex-1 text-center px-3 py-2 text-sm font-semibold bg-brand-500 text-white rounded-lg">{t('nav.register')}</Link>
+            </div>
+          )}
+        </div>
+      )}
+    </nav>
+  );
+}

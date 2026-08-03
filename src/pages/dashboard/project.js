@@ -1,0 +1,298 @@
+import { useState, useEffect } from 'react';
+import { useRouter } from 'next/router';
+import Link from 'next/link';
+import { useAuth } from '@/context/AuthContext';
+import { projectAPI } from '@/services/api';
+import { getDashboardLinks } from '@/utils/dashboardNav';
+import { CITY, STATE, HYDERABAD_LOCALITIES } from '@/utils/locations';
+import { FiArrowLeft, FiArrowRight, FiCheck, FiLock } from 'react-icons/fi';
+
+/**
+ * Create / edit a development. Builders only — the API derives the owning
+ * Builder profile from the session, so this form never asks for it.
+ */
+const PROPERTY_TYPES = [
+  { value: 'residential', label: 'Residential' },
+  { value: 'commercial', label: 'Commercial' },
+  { value: 'mixed', label: 'Mixed Use' },
+];
+
+const STATUSES = [
+  { value: 'upcoming', label: 'Upcoming' },
+  { value: 'under_construction', label: 'Under Construction' },
+  { value: 'ready_to_move', label: 'Ready to Move' },
+  { value: 'completed', label: 'Completed' },
+];
+
+const STEPS = ['Basics', 'Location & Pricing', 'Details'];
+
+const emptyForm = {
+  name: '',
+  description: '',
+  propertyType: 'residential',
+  status: 'under_construction',
+  locality: '',
+  minPrice: '',
+  maxPrice: '',
+  totalUnits: '',
+  reraNumber: '',
+  amenities: '',
+};
+
+const inputClass =
+  'w-full px-3 py-2.5 rounded-lg border border-ink-200 dark:border-white/15 bg-white dark:bg-slate-800 text-sm outline-none focus:ring-2 focus:ring-brand-500';
+const labelClass = 'block text-sm font-medium text-ink-700 dark:text-slate-300 mb-1.5';
+const lockedClass =
+  'w-full px-3 py-2.5 rounded-lg border border-ink-200 dark:border-white/15 bg-ink-50 dark:bg-white/5 text-sm text-ink-400 flex items-center gap-2 cursor-not-allowed';
+
+export default function DashboardProject() {
+  const { user } = useAuth();
+  const router = useRouter();
+  const editId = router.query.id;
+
+  const [form, setForm] = useState(emptyForm);
+  const [step, setStep] = useState(0);
+  const [saving, setSaving] = useState(false);
+  const [error, setError] = useState('');
+
+  useEffect(() => {
+    if (!user) {
+      router.push('/auth/login');
+      return;
+    }
+    if (user.role !== 'builder' && user.role !== 'admin') router.replace('/dashboard');
+  }, [user]);
+
+  // Edit mode: load from the builder's own projects so we never read a
+  // development they don't own.
+  useEffect(() => {
+    if (!editId || !user) return;
+    (async () => {
+      try {
+        const { data } = await projectAPI.getMyProjects();
+        const p = (data?.data || []).find((x) => x._id === editId);
+        if (!p) return;
+        setForm({
+          name: p.name || '',
+          description: p.description || '',
+          propertyType: p.propertyType || 'residential',
+          status: p.status || 'under_construction',
+          locality: p.address?.locality || '',
+          minPrice: p.priceRange?.min ?? '',
+          maxPrice: p.priceRange?.max ?? '',
+          totalUnits: p.totalUnits ?? '',
+          reraNumber: p.reraNumber || '',
+          amenities: (p.amenities || []).join(', '),
+        });
+      } catch (err) {
+        console.error(err);
+      }
+    })();
+  }, [editId, user]);
+
+  const update = (key, value) => setForm((f) => ({ ...f, [key]: value }));
+
+  const buildPayload = () => ({
+    name: form.name.trim(),
+    description: form.description.trim(),
+    propertyType: form.propertyType,
+    status: form.status,
+    address: {
+      locality: form.locality,
+      city: CITY,
+      state: STATE,
+    },
+    priceRange: {
+      min: Number(form.minPrice) || 0,
+      max: Number(form.maxPrice) || 0,
+    },
+    ...(form.totalUnits !== '' && { totalUnits: Number(form.totalUnits) }),
+    ...(form.reraNumber.trim() && { reraNumber: form.reraNumber.trim() }),
+    ...(form.amenities.trim() && {
+      amenities: form.amenities.split(',').map((a) => a.trim()).filter(Boolean),
+    }),
+  });
+
+  // Each step gates the next so validation errors surface here, not from the API.
+  const stepValid = () => {
+    if (step === 0) return form.name.trim() && form.description.trim();
+    if (step === 1) {
+      const min = Number(form.minPrice);
+      const max = Number(form.maxPrice);
+      return form.locality && min > 0 && max > 0 && max >= min;
+    }
+    return true;
+  };
+
+  const handleSubmit = async () => {
+    setSaving(true);
+    setError('');
+    try {
+      const payload = buildPayload();
+      if (editId) await projectAPI.update(editId, payload);
+      else await projectAPI.create(payload);
+      router.push('/dashboard/projects');
+    } catch (err) {
+      console.error(err);
+      setError(err?.response?.data?.message || 'Could not save this project.');
+      setSaving(false);
+    }
+  };
+
+  if (!user) return null;
+
+  return (
+    <div className="max-w-7xl mx-auto px-4 py-8">
+      <div className="grid lg:grid-cols-[16rem_1fr] gap-6">
+        <aside className="hidden lg:block">
+          <div className="rounded-2xl border border-ink-100 dark:border-white/10 bg-white dark:bg-[var(--card)] p-3">
+            <nav className="space-y-1">
+              {getDashboardLinks(user.role).map(({ href, label, icon: Icon }) => (
+                <Link
+                  key={href}
+                  href={href}
+                  className={`flex items-center gap-3 px-3 py-2.5 rounded-lg text-sm font-medium transition ${
+                    router.pathname === href
+                      ? 'bg-brand-50 dark:bg-brand-500/15 text-brand-600'
+                      : 'text-ink-600 dark:text-slate-300 hover:bg-ink-50 dark:hover:bg-white/5'
+                  }`}
+                >
+                  <Icon size={18} /> {label}
+                </Link>
+              ))}
+            </nav>
+          </div>
+        </aside>
+
+        <main className="min-w-0">
+          <h1 className="text-2xl font-bold text-ink-900 dark:text-white mb-1">
+            {editId ? 'Edit Project' : 'Create Project'}
+          </h1>
+          <p className="text-sm text-ink-400 mb-6">
+            Step {step + 1} of {STEPS.length} — {STEPS[step]}
+          </p>
+
+          <div className="flex gap-2 mb-6">
+            {STEPS.map((label, i) => (
+              <div
+                key={label}
+                className={`h-1.5 flex-1 rounded-full ${i <= step ? 'bg-brand-500' : 'bg-ink-100 dark:bg-white/10'}`}
+              />
+            ))}
+          </div>
+
+          <div className="rounded-2xl border border-ink-100 dark:border-white/10 bg-white dark:bg-[var(--card)] p-5 md:p-6">
+            {step === 0 && (
+              <div className="space-y-4">
+                <div>
+                  <label className={labelClass}>Project name</label>
+                  <input value={form.name} onChange={(e) => update('name', e.target.value)} placeholder="e.g. Skyline Towers" className={inputClass} />
+                </div>
+                <div>
+                  <label className={labelClass}>Description</label>
+                  <textarea value={form.description} onChange={(e) => update('description', e.target.value)} rows={5} placeholder="What makes this development stand out?" className={inputClass} />
+                </div>
+                <div className="grid sm:grid-cols-2 gap-4">
+                  <div>
+                    <label className={labelClass}>Property type</label>
+                    <select value={form.propertyType} onChange={(e) => update('propertyType', e.target.value)} className={inputClass}>
+                      {PROPERTY_TYPES.map((t) => <option key={t.value} value={t.value}>{t.label}</option>)}
+                    </select>
+                  </div>
+                  <div>
+                    <label className={labelClass}>Construction status</label>
+                    <select value={form.status} onChange={(e) => update('status', e.target.value)} className={inputClass}>
+                      {STATUSES.map((s) => <option key={s.value} value={s.value}>{s.label}</option>)}
+                    </select>
+                  </div>
+                </div>
+              </div>
+            )}
+
+            {step === 1 && (
+              <div className="space-y-4">
+                <div className="grid sm:grid-cols-2 gap-4">
+                  <div>
+                    <label className={labelClass}>Locality</label>
+                    <select value={form.locality} onChange={(e) => update('locality', e.target.value)} className={inputClass}>
+                      <option value="">Select a locality</option>
+                      {HYDERABAD_LOCALITIES.map((l) => <option key={l} value={l}>{l}</option>)}
+                    </select>
+                  </div>
+                  <div>
+                    <label className={labelClass}>City</label>
+                    <div className={lockedClass} title="This marketplace operates in Hyderabad only">
+                      <FiLock size={13} /> {CITY}, {STATE}
+                    </div>
+                  </div>
+                </div>
+                <div className="grid sm:grid-cols-2 gap-4">
+                  <div>
+                    <label className={labelClass}>Price from (₹)</label>
+                    <input type="number" min="0" value={form.minPrice} onChange={(e) => update('minPrice', e.target.value)} placeholder="5000000" className={inputClass} />
+                  </div>
+                  <div>
+                    <label className={labelClass}>Price up to (₹)</label>
+                    <input type="number" min="0" value={form.maxPrice} onChange={(e) => update('maxPrice', e.target.value)} placeholder="9000000" className={inputClass} />
+                  </div>
+                </div>
+                {form.minPrice && form.maxPrice && Number(form.maxPrice) < Number(form.minPrice) && (
+                  <p className="text-sm text-orange-600">The upper price must be at least the lower price.</p>
+                )}
+              </div>
+            )}
+
+            {step === 2 && (
+              <div className="space-y-4">
+                <div className="grid sm:grid-cols-2 gap-4">
+                  <div>
+                    <label className={labelClass}>Total units <span className="text-ink-300">(optional)</span></label>
+                    <input type="number" min="0" value={form.totalUnits} onChange={(e) => update('totalUnits', e.target.value)} placeholder="240" className={inputClass} />
+                  </div>
+                  <div>
+                    <label className={labelClass}>RERA number <span className="text-ink-300">(optional)</span></label>
+                    <input value={form.reraNumber} onChange={(e) => update('reraNumber', e.target.value)} placeholder="P02400001234" className={inputClass} />
+                  </div>
+                </div>
+                <div>
+                  <label className={labelClass}>Amenities <span className="text-ink-300">(comma separated)</span></label>
+                  <input value={form.amenities} onChange={(e) => update('amenities', e.target.value)} placeholder="Clubhouse, Gym, Swimming Pool" className={inputClass} />
+                </div>
+              </div>
+            )}
+
+            {error && <p className="mt-4 text-sm text-orange-600">{error}</p>}
+
+            <div className="flex items-center justify-between mt-6 pt-5 border-t border-ink-100 dark:border-white/10">
+              <button
+                onClick={() => setStep((s) => Math.max(s - 1, 0))}
+                disabled={step === 0}
+                className="inline-flex items-center gap-2 px-4 py-2.5 rounded-lg border border-ink-200 dark:border-white/15 text-sm font-medium text-ink-600 dark:text-slate-300 disabled:opacity-40"
+              >
+                <FiArrowLeft size={15} /> Back
+              </button>
+
+              {step < STEPS.length - 1 ? (
+                <button
+                  onClick={() => setStep((s) => s + 1)}
+                  disabled={!stepValid()}
+                  className="inline-flex items-center gap-2 px-5 py-2.5 rounded-lg bg-brand-500 text-white text-sm font-semibold hover:bg-brand-600 disabled:opacity-40"
+                >
+                  Next <FiArrowRight size={15} />
+                </button>
+              ) : (
+                <button
+                  onClick={handleSubmit}
+                  disabled={saving}
+                  className="inline-flex items-center gap-2 px-5 py-2.5 rounded-lg bg-brand-500 text-white text-sm font-semibold hover:bg-brand-600 disabled:opacity-60"
+                >
+                  <FiCheck size={15} /> {saving ? 'Saving…' : editId ? 'Save changes' : 'Create project'}
+                </button>
+              )}
+            </div>
+          </div>
+        </main>
+      </div>
+    </div>
+  );
+}

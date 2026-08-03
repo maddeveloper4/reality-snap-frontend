@@ -1,0 +1,118 @@
+import { useState, useEffect } from 'react';
+import Link from 'next/link';
+import { useRouter } from 'next/router';
+import { useAuth } from '@/context/AuthContext';
+import { adminAPI } from '@/services/api';
+import { formatPrice } from '@/utils/cn';
+import Navbar from '@/components/layout/Navbar';
+import AdminSidebar from '@/components/layout/AdminSidebar';
+import { FiUsers, FiShield, FiDollarSign, FiTrendingUp, FiBarChart2, FiSettings, FiFileText, FiPackage, FiLogOut, FiCalendar } from 'react-icons/fi';
+
+export default function AdminRevenue() {
+  const { user, loading: authLoading, logout } = useAuth();
+  const router = useRouter();
+  const [revenue, setRevenue] = useState(null);
+  const [period, setPeriod] = useState('monthly');
+  const [loading, setLoading] = useState(true);
+
+  useEffect(() => {
+    if (!authLoading && (!user || user.role !== 'admin')) router.push('/auth/login');
+    if (user?.role === 'admin') fetchRevenue();
+  }, [user, authLoading, period]);
+
+  const fetchRevenue = async () => {
+    setLoading(true);
+    try {
+      const { data } = await adminAPI.getRevenue({ period });
+      setRevenue(data.data);
+    } catch (err) { console.error(err); } finally { setLoading(false); }
+  };
+
+  if (authLoading || !user || user.role !== 'admin') return null;
+
+  return (
+    <div className="min-h-screen bg-slate-50 dark:bg-[var(--background)]">
+      <Navbar />
+      <div className="flex flex-col lg:flex-row">
+        <AdminSidebar />
+
+        <main className="flex-1 p-6">
+          <div className="flex items-center justify-between mb-6">
+            <h1 className="text-2xl font-bold text-slate-900 dark:text-white">Revenue</h1>
+            <div className="flex gap-2">
+              {['daily', 'weekly', 'monthly'].map((p) => (
+                <button key={p} onClick={() => setPeriod(p)} className={`px-3 py-1.5 rounded-lg text-xs font-medium transition ${period === p ? 'bg-brand-600 text-white' : 'bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-300'}`}>{p.charAt(0).toUpperCase() + p.slice(1)}</button>
+              ))}
+            </div>
+          </div>
+
+          {loading ? (
+            <div className="grid sm:grid-cols-4 gap-4 mb-6">{[...Array(4)].map((_, i) => <div key={i} className="h-28 bg-slate-200 dark:bg-slate-800 rounded-xl animate-pulse"></div>)}</div>
+          ) : (
+            <>
+              <div className="grid sm:grid-cols-4 gap-4 mb-6">
+                <div className="bg-white dark:bg-slate-800 rounded-xl border border-slate-200 dark:border-slate-700 p-5">
+                  <p className="text-sm text-slate-500 mb-1">Total Revenue</p>
+                  <p className="text-2xl font-bold text-slate-900 dark:text-white">{formatPrice(revenue?.totalRevenue || 0)}</p>
+                </div>
+                <div className="bg-white dark:bg-slate-800 rounded-xl border border-slate-200 dark:border-slate-700 p-5">
+                  <p className="text-sm text-slate-500 mb-1">MRR</p>
+                  <p className="text-2xl font-bold text-green-600">{formatPrice(revenue?.mrr || 0)}</p>
+                </div>
+                <div className="bg-white dark:bg-slate-800 rounded-xl border border-slate-200 dark:border-slate-700 p-5">
+                  <p className="text-sm text-slate-500 mb-1">Transactions</p>
+                  <p className="text-2xl font-bold text-slate-900 dark:text-white">{revenue?.transactions || 0}</p>
+                </div>
+                <div className="bg-white dark:bg-slate-800 rounded-xl border border-slate-200 dark:border-slate-700 p-5">
+                  <p className="text-sm text-slate-500 mb-1">ARPU</p>
+                  <p className="text-2xl font-bold text-slate-900 dark:text-white">{formatPrice(revenue?.arpu || 0)}</p>
+                </div>
+              </div>
+
+              {revenue?.breakdown?.length > 0 && (
+                <div className="bg-white dark:bg-slate-800 rounded-xl border border-slate-200 dark:border-slate-700 p-6 mb-6">
+                  <h2 className="text-lg font-semibold text-slate-900 dark:text-white mb-4">Revenue Breakdown</h2>
+                  <div className="space-y-3">
+                    {revenue.breakdown.map((item, i) => (
+                      <div key={i} className="flex items-center justify-between p-3 bg-slate-50 dark:bg-slate-700/50 rounded-lg">
+                        <div>
+                          <p className="text-sm font-medium text-slate-900 dark:text-white">{item.label || item._id}</p>
+                          <p className="text-xs text-slate-500">{item.count} transactions</p>
+                        </div>
+                        <p className="font-semibold text-slate-900 dark:text-white">{formatPrice(item.total || item.amount)}</p>
+                      </div>
+                    ))}
+                  </div>
+                </div>
+              )}
+
+              {revenue?.recentPayments?.length > 0 && (
+                <div className="bg-white dark:bg-slate-800 rounded-xl border border-slate-200 dark:border-slate-700 p-6">
+                  <h2 className="text-lg font-semibold text-slate-900 dark:text-white mb-4">Recent Payments</h2>
+                  <table className="w-full text-sm">
+                    <thead><tr className="border-b border-slate-200 dark:border-slate-700">
+                      <th className="text-left py-2 text-slate-500 font-medium">User</th>
+                      <th className="text-left py-2 text-slate-500 font-medium">Plan</th>
+                      <th className="text-left py-2 text-slate-500 font-medium">Amount</th>
+                      <th className="text-left py-2 text-slate-500 font-medium">Date</th>
+                    </tr></thead>
+                    <tbody>
+                      {revenue.recentPayments.map((p, i) => (
+                        <tr key={i} className="border-b border-slate-100 dark:border-slate-700/50">
+                          <td className="py-2 text-slate-900 dark:text-white">{p.user?.name || 'N/A'}</td>
+                          <td className="py-2 capitalize text-slate-600 dark:text-slate-300">{p.plan}</td>
+                          <td className="py-2 font-medium">{formatPrice(p.amount)}</td>
+                          <td className="py-2 text-slate-500">{new Date(p.createdAt).toLocaleDateString('en-IN')}</td>
+                        </tr>
+                      ))}
+                    </tbody>
+                  </table>
+                </div>
+              )}
+            </>
+          )}
+        </main>
+      </div>
+    </div>
+  );
+}

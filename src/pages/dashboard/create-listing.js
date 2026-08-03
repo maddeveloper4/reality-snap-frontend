@@ -1,0 +1,243 @@
+import { useState, useEffect } from 'react';
+import { useRouter } from 'next/router';
+import { useAuth } from '@/context/AuthContext';
+import { propertyAPI } from '@/services/api';
+import { HYDERABAD_LOCALITIES, CITY, STATE } from '@/utils/locations';
+import toast from 'react-hot-toast';
+import { FiArrowLeft, FiArrowRight, FiUpload, FiPlus, FiX, FiLock } from 'react-icons/fi';
+
+const steps = ['Property Type', 'Details', 'Location', 'Media', 'Pricing', 'Review'];
+const amenitiesList = ['Gym', 'Swimming Pool', 'Parking', 'Security', 'Power Backup', 'Lift', 'Garden', 'Club House', 'Children Play Area', 'Sports Facility', 'Rain Water Harvesting', 'Fire Safety', 'Intercom', 'Gas Pipeline', 'Visitor Parking', 'Jogging Track'];
+
+export default function CreateListingPage() {
+  const router = useRouter();
+  const { user } = useAuth();
+  const [step, setStep] = useState(0);
+  const [loading, setLoading] = useState(false);
+
+  // Vendors manage service listings via the vendor flow, not property listings.
+  useEffect(() => {
+    if (user?.role === 'vendor') router.replace('/dashboard/vendor-listing');
+  }, [user]);
+  const [form, setForm] = useState({
+    title: '', description: '', propertyType: 'residential', propertySubType: 'apartment',
+    listingType: 'buy', price: '', size: '', sizeUnit: 'sqft', bedrooms: '', bathrooms: '',
+    balconies: '', floor: '', totalFloors: '', facing: '', age: '', possessionStatus: 'ready_to_move',
+    furnishing: 'semi_furnished', parking: { covered: 0, open: 0 }, amenities: [],
+    address: { street: '', locality: '', city: CITY, state: STATE, pincode: '', landmark: '' },
+    location: { coordinates: [0, 0] }, images: [], reraNumber: '',
+  });
+
+  const updateForm = (field, value) => {
+    if (field.includes('.')) {
+      const [parent, child] = field.split('.');
+      setForm({ ...form, [parent]: { ...form[parent], [child]: value } });
+    } else {
+      setForm({ ...form, [field]: value });
+    }
+  };
+
+  const toggleAmenity = (amenity) => {
+    const amenities = form.amenities.includes(amenity) ? form.amenities.filter((a) => a !== amenity) : [...form.amenities, amenity];
+    setForm({ ...form, amenities });
+  };
+
+  const handleSubmit = async () => {
+    setLoading(true);
+    try {
+      const { data } = await propertyAPI.create(form);
+      toast.success('Listing created successfully!');
+      router.push(`/properties/${data.data._id}`);
+    } catch (err) {
+      toast.error(err.response?.data?.message || 'Failed to create listing');
+    } finally {
+      setLoading(false);
+    }
+  };
+
+  const inputClass = "w-full px-3 py-2.5 rounded-lg border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-800 text-slate-900 dark:text-white text-sm focus:ring-2 focus:ring-brand-500 outline-none";
+  const labelClass = "block text-sm font-medium text-slate-700 dark:text-slate-300 mb-1";
+  const lockedClass = "w-full px-3 py-2.5 rounded-lg border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-900/40 text-slate-500 text-sm flex items-center gap-2 cursor-not-allowed";
+
+  return (
+    <div className="max-w-4xl mx-auto px-4 py-8">
+      <button onClick={() => router.back()} className="flex items-center gap-2 text-sm text-slate-500 hover:text-brand-600 mb-6"><FiArrowLeft /> Back</button>
+      <h1 className="text-2xl font-bold text-slate-900 dark:text-white mb-2">Create New Listing</h1>
+
+      {/* Progress */}
+      <div className="flex items-center gap-2 mb-8 overflow-x-auto">
+        {steps.map((s, i) => (
+          <div key={s} className="flex items-center gap-2">
+            <button onClick={() => setStep(i)} className={`px-3 py-1.5 rounded-full text-xs font-medium whitespace-nowrap ${i === step ? 'bg-brand-600 text-white' : i < step ? 'bg-green-100 text-green-700' : 'bg-slate-100 dark:bg-slate-800 text-slate-500'}`}>
+              {i + 1}. {s}
+            </button>
+            {i < steps.length - 1 && <div className="w-6 h-px bg-slate-300 dark:bg-slate-700"></div>}
+          </div>
+        ))}
+      </div>
+
+      <div className="bg-white dark:bg-slate-800 rounded-xl border border-slate-200 dark:border-slate-700 p-6">
+        {step === 0 && (
+          <div className="space-y-4">
+            <div>
+              <label className={labelClass}>Listing Type</label>
+              <div className="flex gap-2">
+                {['buy', 'rent'].map((t) => (
+                  <button key={t} onClick={() => updateForm('listingType', t)} className={`px-6 py-2 rounded-lg text-sm font-medium border ${form.listingType === t ? 'border-brand-500 bg-brand-50 dark:bg-brand-900/20 text-brand-600' : 'border-slate-200 dark:border-slate-700 text-slate-600 dark:text-slate-300'}`}>
+                    {t === 'buy' ? 'Sell' : 'Rent'}
+                  </button>
+                ))}
+              </div>
+            </div>
+            <div>
+              <label className={labelClass}>Property Type</label>
+              <div className="grid grid-cols-3 gap-2">
+                {['residential', 'commercial', 'land'].map((t) => (
+                  <button key={t} onClick={() => updateForm('propertyType', t)} className={`px-4 py-3 rounded-lg text-sm font-medium border capitalize ${form.propertyType === t ? 'border-brand-500 bg-brand-50 dark:bg-brand-900/20 text-brand-600' : 'border-slate-200 dark:border-slate-700 text-slate-600 dark:text-slate-300'}`}>
+                    {t}
+                  </button>
+                ))}
+              </div>
+            </div>
+            <div>
+              <label className={labelClass}>Sub Type</label>
+              <select value={form.propertySubType} onChange={(e) => updateForm('propertySubType', e.target.value)} className={inputClass}>
+                <option value="apartment">Apartment</option><option value="villa">Villa</option><option value="independent_house">Independent House</option>
+                <option value="penthouse">Penthouse</option><option value="studio">Studio</option><option value="office">Office</option>
+                <option value="shop">Shop</option><option value="warehouse">Warehouse</option><option value="residential_plot">Residential Plot</option>
+                <option value="commercial_plot">Commercial Plot</option><option value="agricultural_land">Agricultural Land</option>
+              </select>
+            </div>
+          </div>
+        )}
+
+        {step === 1 && (
+          <div className="space-y-4">
+            <div>
+              <label className={labelClass}>Title</label>
+              <input value={form.title} onChange={(e) => updateForm('title', e.target.value)} placeholder="e.g. Spacious 3 BHK Apartment in Jubilee Hills" className={inputClass} />
+            </div>
+            <div>
+              <label className={labelClass}>Description</label>
+              <textarea value={form.description} onChange={(e) => updateForm('description', e.target.value)} rows={4} placeholder="Describe the property in detail..." className={inputClass} />
+            </div>
+            <div className="grid grid-cols-2 md:grid-cols-4 gap-4">
+              <div><label className={labelClass}>Bedrooms</label><input type="number" value={form.bedrooms} onChange={(e) => updateForm('bedrooms', e.target.value)} className={inputClass} /></div>
+              <div><label className={labelClass}>Bathrooms</label><input type="number" value={form.bathrooms} onChange={(e) => updateForm('bathrooms', e.target.value)} className={inputClass} /></div>
+              <div><label className={labelClass}>Balconies</label><input type="number" value={form.balconies} onChange={(e) => updateForm('balconies', e.target.value)} className={inputClass} /></div>
+              <div><label className={labelClass}>Floor</label><input type="number" value={form.floor} onChange={(e) => updateForm('floor', e.target.value)} className={inputClass} /></div>
+            </div>
+            <div className="grid grid-cols-2 md:grid-cols-3 gap-4">
+              <div><label className={labelClass}>Facing</label><select value={form.facing} onChange={(e) => updateForm('facing', e.target.value)} className={inputClass}><option value="">Select</option><option value="north">North</option><option value="south">South</option><option value="east">East</option><option value="west">West</option><option value="north_east">North East</option><option value="north_west">North West</option><option value="south_east">South East</option><option value="south_west">South West</option></select></div>
+              <div><label className={labelClass}>Furnishing</label><select value={form.furnishing} onChange={(e) => updateForm('furnishing', e.target.value)} className={inputClass}><option value="furnished">Furnished</option><option value="semi_furnished">Semi Furnished</option><option value="unfurnished">Unfurnished</option></select></div>
+              <div><label className={labelClass}>Age</label><select value={form.age} onChange={(e) => updateForm('age', e.target.value)} className={inputClass}><option value="">Select</option><option value="under_construction">Under Construction</option><option value="less_than_1">Less than 1 year</option><option value="1_to_3">1-3 years</option><option value="3_to_5">3-5 years</option><option value="5_to_10">5-10 years</option><option value="more_than_10">10+ years</option></select></div>
+            </div>
+            <div>
+              <label className={labelClass}>Amenities</label>
+              <div className="flex flex-wrap gap-2">
+                {amenitiesList.map((a) => (
+                  <button key={a} type="button" onClick={() => toggleAmenity(a)} className={`px-3 py-1.5 rounded-full text-xs font-medium border transition ${form.amenities.includes(a) ? 'border-brand-500 bg-brand-50 dark:bg-brand-900/20 text-brand-600' : 'border-slate-200 dark:border-slate-700 text-slate-500'}`}>{a}</button>
+                ))}
+              </div>
+            </div>
+          </div>
+        )}
+
+        {step === 2 && (
+          <div className="space-y-4">
+            <div className="grid grid-cols-2 gap-4">
+              <div><label className={labelClass}>Street</label><input value={form.address.street} onChange={(e) => updateForm('address.street', e.target.value)} className={inputClass} /></div>
+              <div>
+                <label className={labelClass}>Locality *</label>
+                <input list="hyd-localities" value={form.address.locality} onChange={(e) => updateForm('address.locality', e.target.value)} required placeholder="e.g. Gachibowli" className={inputClass} />
+                <datalist id="hyd-localities">{HYDERABAD_LOCALITIES.map((loc) => <option key={loc} value={loc} />)}</datalist>
+              </div>
+              <div>
+                <label className={labelClass}>City *</label>
+                <div className={lockedClass} title="This marketplace operates in Hyderabad only"><FiLock size={13} /> {CITY}</div>
+              </div>
+              <div>
+                <label className={labelClass}>State *</label>
+                <div className={lockedClass}><FiLock size={13} /> {STATE}</div>
+              </div>
+              <div><label className={labelClass}>Pincode</label><input value={form.address.pincode} onChange={(e) => updateForm('address.pincode', e.target.value)} className={inputClass} /></div>
+              <div><label className={labelClass}>Landmark</label><input value={form.address.landmark} onChange={(e) => updateForm('address.landmark', e.target.value)} className={inputClass} /></div>
+            </div>
+            <div><label className={labelClass}>RERA Number</label><input value={form.reraNumber} onChange={(e) => updateForm('reraNumber', e.target.value)} placeholder="Optional" className={inputClass} /></div>
+          </div>
+        )}
+
+        {step === 3 && (
+          <div className="space-y-4">
+            <div className="border-2 border-dashed border-slate-300 dark:border-slate-600 rounded-xl p-8 text-center">
+              <FiUpload className="mx-auto text-slate-400 mb-3" size={32} />
+              <p className="text-sm text-slate-500 mb-2">Upload property images (JPEG, PNG, WebP)</p>
+              <p className="text-xs text-slate-400">Images below minimum resolution or with watermarks will be rejected</p>
+              <input type="file" multiple accept="image/*" className="mt-4" onChange={(e) => {
+                const files = Array.from(e.target.files);
+                const urls = files.map((f) => ({ url: URL.createObjectURL(f), caption: '', isPrimary: false }));
+                setForm({ ...form, images: [...form.images, ...urls] });
+              }} />
+            </div>
+            {form.images.length > 0 && (
+              <div className="grid grid-cols-4 gap-2">
+                {form.images.map((img, i) => (
+                  <div key={i} className="relative rounded-lg overflow-hidden h-24">
+                    <img src={img.url} alt="" className="w-full h-full object-cover" />
+                    <button onClick={() => setForm({ ...form, images: form.images.filter((_, j) => j !== i) })} className="absolute top-1 right-1 p-1 bg-red-500 text-white rounded-full"><FiX size={12} /></button>
+                  </div>
+                ))}
+              </div>
+            )}
+          </div>
+        )}
+
+        {step === 4 && (
+          <div className="space-y-4">
+            <div className="grid grid-cols-2 gap-4">
+              <div><label className={labelClass}>Price (INR) *</label><input type="number" value={form.price} onChange={(e) => updateForm('price', e.target.value)} required className={inputClass} /></div>
+              <div><label className={labelClass}>Size *</label><div className="flex gap-2"><input type="number" value={form.size} onChange={(e) => updateForm('size', e.target.value)} required className={inputClass} /><select value={form.sizeUnit} onChange={(e) => updateForm('sizeUnit', e.target.value)} className="px-3 py-2 rounded-lg border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-800 text-sm"><option value="sqft">sqft</option><option value="sqm">sqm</option><option value="acres">acres</option></select></div></div>
+            </div>
+            <div className="grid grid-cols-2 gap-4">
+              <div><label className={labelClass}>Covered Parking</label><input type="number" value={form.parking.covered} onChange={(e) => setForm({ ...form, parking: { ...form.parking, covered: e.target.value } })} className={inputClass} /></div>
+              <div><label className={labelClass}>Open Parking</label><input type="number" value={form.parking.open} onChange={(e) => setForm({ ...form, parking: { ...form.parking, open: e.target.value } })} className={inputClass} /></div>
+            </div>
+            <div><label className={labelClass}>Possession Status</label><select value={form.possessionStatus} onChange={(e) => updateForm('possessionStatus', e.target.value)} className={inputClass}><option value="ready_to_move">Ready to Move</option><option value="under_construction">Under Construction</option><option value="upcoming">Upcoming</option></select></div>
+          </div>
+        )}
+
+        {step === 5 && (
+          <div className="space-y-4">
+            <h3 className="font-semibold text-slate-900 dark:text-white">Review Your Listing</h3>
+            <div className="grid grid-cols-2 gap-4 text-sm">
+              <div><span className="text-slate-500">Title:</span> <span className="font-medium text-slate-900 dark:text-white">{form.title}</span></div>
+              <div><span className="text-slate-500">Type:</span> <span className="font-medium capitalize">{form.propertyType} - {form.propertySubType}</span></div>
+              <div><span className="text-slate-500">Price:</span> <span className="font-medium">{formatPrice(Number(form.price))}</span></div>
+              <div><span className="text-slate-500">Size:</span> <span className="font-medium">{form.size} {form.sizeUnit}</span></div>
+              <div><span className="text-slate-500">Location:</span> <span className="font-medium">{form.address.locality}, {form.address.city}</span></div>
+              <div><span className="text-slate-500">Bedrooms:</span> <span className="font-medium">{form.bedrooms} BHK</span></div>
+              <div><span className="text-slate-500">Images:</span> <span className="font-medium">{form.images.length} uploaded</span></div>
+              <div><span className="text-slate-500">Amenities:</span> <span className="font-medium">{form.amenities.length} selected</span></div>
+            </div>
+          </div>
+        )}
+
+        {/* Navigation */}
+        <div className="flex justify-between mt-8 pt-6 border-t border-slate-100 dark:border-slate-700">
+          <button onClick={() => setStep(Math.max(0, step - 1))} disabled={step === 0} className="flex items-center gap-2 px-4 py-2 border border-slate-200 dark:border-slate-700 rounded-lg text-sm font-medium text-slate-600 dark:text-slate-300 disabled:opacity-50">
+            <FiArrowLeft size={16} /> Previous
+          </button>
+          {step < steps.length - 1 ? (
+            <button onClick={() => setStep(step + 1)} className="flex items-center gap-2 px-6 py-2 bg-brand-600 text-white rounded-lg text-sm font-medium hover:bg-brand-700">
+              Next <FiArrowRight size={16} />
+            </button>
+          ) : (
+            <button onClick={handleSubmit} disabled={loading} className="px-8 py-2 bg-brand-600 text-white rounded-lg text-sm font-medium hover:bg-brand-700 disabled:opacity-50">
+              {loading ? 'Publishing...' : 'Publish Listing'}
+            </button>
+          )}
+        </div>
+      </div>
+    </div>
+  );
+}

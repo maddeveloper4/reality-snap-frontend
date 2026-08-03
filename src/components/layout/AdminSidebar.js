@@ -1,0 +1,90 @@
+'use client';
+import Link from 'next/link';
+import { useRouter } from 'next/router';
+import { useAuth } from '@/context/AuthContext';
+import {
+  FiUsers, FiShield, FiDollarSign, FiTrendingUp, FiBarChart2, FiFileText,
+  FiPackage, FiSettings, FiLogOut, FiHome, FiGrid, FiBriefcase, FiLayers,
+} from 'react-icons/fi';
+
+/**
+ * Single source of truth for admin navigation.
+ *
+ * Previously each of the admin pages carried its own copy of this list and its
+ * own <aside>, so adding a screen meant editing every file and mobile got no
+ * navigation at all (the sidebar was `hidden lg:block`). This component owns
+ * both the desktop rail and a scrollable mobile bar.
+ */
+export const adminLinks = [
+  { href: '/admin', label: 'Dashboard', icon: FiBarChart2 },
+  { href: '/admin/properties', label: 'Properties', icon: FiHome },
+  { href: '/admin/projects', label: 'Projects', icon: FiLayers },
+  { href: '/admin/vendors', label: 'Vendors', icon: FiBriefcase },
+  { href: '/admin/builders', label: 'Builders', icon: FiGrid },
+  { href: '/admin/users', label: 'User Management', icon: FiUsers },
+  { href: '/admin/moderation', label: 'Moderation Queue', icon: FiShield },
+  { href: '/admin/subscriptions', label: 'Subscriptions', icon: FiDollarSign },
+  { href: '/admin/revenue', label: 'Revenue', icon: FiTrendingUp },
+  { href: '/admin/analytics', label: 'Analytics', icon: FiBarChart2 },
+  { href: '/admin/magazine', label: 'Magazine CMS', icon: FiFileText },
+  { href: '/admin/auctions', label: 'Auctions', icon: FiPackage },
+  { href: '/admin/settings', label: 'Settings', icon: FiSettings },
+];
+
+export default function AdminSidebar() {
+  const router = useRouter();
+  const { logout } = useAuth();
+  const isActive = (href) => router.pathname === href;
+
+  return (
+    <>
+      {/* Desktop rail */}
+      <aside className="w-64 shrink-0 min-h-[calc(100vh-64px)] bg-white dark:bg-ink-900 border-r border-ink-100 dark:border-white/10 p-4 hidden lg:block">
+        <h2 className="text-xs font-semibold text-ink-300 uppercase tracking-wider mb-3 px-3">Admin Panel</h2>
+        <nav className="space-y-1">
+          {adminLinks.map(({ href, label, icon: Icon }) => (
+            <Link
+              key={href}
+              href={href}
+              aria-current={isActive(href) ? 'page' : undefined}
+              className={`flex items-center gap-3 px-3 py-2.5 rounded-lg text-sm font-medium transition ${
+                isActive(href)
+                  ? 'bg-brand-50 dark:bg-brand-500/15 text-brand-600 dark:text-brand-400'
+                  : 'text-ink-600 dark:text-slate-300 hover:bg-ink-50 dark:hover:bg-white/5'
+              }`}
+            >
+              <Icon size={18} /> {label}
+            </Link>
+          ))}
+        </nav>
+        <button
+          onClick={logout}
+          className="flex items-center gap-3 px-3 py-2.5 mt-4 text-sm font-medium text-orange-600 hover:bg-orange-50 dark:hover:bg-orange-500/10 rounded-lg w-full"
+        >
+          <FiLogOut size={18} /> Logout
+        </button>
+      </aside>
+
+      {/* Mobile bar — admin had no navigation at all below lg */}
+      <nav
+        aria-label="Admin sections"
+        className="lg:hidden sticky top-16 z-30 flex gap-2 overflow-x-auto scrollbar-hide border-b border-ink-100 dark:border-white/10 bg-[var(--background)]/95 backdrop-blur px-3 py-2"
+      >
+        {adminLinks.map(({ href, label, icon: Icon }) => (
+          <Link
+            key={href}
+            href={href}
+            aria-current={isActive(href) ? 'page' : undefined}
+            className={`inline-flex shrink-0 items-center gap-1.5 rounded-full px-3 py-1.5 text-xs font-semibold transition ${
+              isActive(href)
+                ? 'bg-brand-500 text-white'
+                : 'bg-ink-50 dark:bg-white/5 text-ink-600 dark:text-slate-300'
+            }`}
+          >
+            <Icon size={13} /> {label}
+          </Link>
+        ))}
+      </nav>
+    </>
+  );
+}

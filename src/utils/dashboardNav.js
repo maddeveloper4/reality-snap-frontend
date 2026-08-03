@@ -1,0 +1,61 @@
+import { FiBarChart2, FiPlus, FiList, FiUsers, FiCreditCard, FiSettings } from 'react-icons/fi';
+
+/**
+ * Role-aware dashboard sidebar links.
+ *
+ * Vendors are service providers, so their "listings" are Vendor profiles managed
+ * via /dashboard/vendor-listing(s) + vendorAPI, while agents/owners manage Property
+ * listings via /dashboard/create-listing + /dashboard/listings. Both flows are
+ * intentionally identical in shape (Overview, Create Listing, My Listings, Leads,
+ * Subscription, Settings) so the experience is the same across roles.
+ */
+export function getDashboardLinks(role) {
+  // Builders manage Projects, not Properties — pointing them at
+  // /dashboard/listings showed an always-empty property table.
+  if (role === 'builder') {
+    return [
+      { href: '/dashboard', label: 'Overview', icon: FiBarChart2 },
+      { href: '/dashboard/project', label: 'Create Project', icon: FiPlus },
+      { href: '/dashboard/projects', label: 'My Projects', icon: FiList },
+      { href: '/dashboard/leads', label: 'Leads & Inquiries', icon: FiUsers },
+      { href: '/dashboard/subscription', label: 'Subscription', icon: FiCreditCard },
+      { href: '/dashboard/settings', label: 'Settings', icon: FiSettings },
+    ];
+  }
+
+  if (role === 'vendor') {
+    return [
+      { href: '/dashboard', label: 'Overview', icon: FiBarChart2 },
+      { href: '/dashboard/vendor-listing', label: 'Create Listing', icon: FiPlus },
+      { href: '/dashboard/vendor-listings', label: 'My Listings', icon: FiList },
+      { href: '/dashboard/leads', label: 'Leads & Inquiries', icon: FiUsers },
+      { href: '/dashboard/subscription', label: 'Subscription', icon: FiCreditCard },
+      { href: '/dashboard/settings', label: 'Settings', icon: FiSettings },
+    ];
+  }
+  return [
+    { href: '/dashboard', label: 'Overview', icon: FiBarChart2 },
+    { href: '/dashboard/create-listing', label: 'Create Listing', icon: FiPlus },
+    { href: '/dashboard/listings', label: 'My Listings', icon: FiList },
+    { href: '/dashboard/leads', label: 'Leads & Inquiries', icon: FiUsers },
+    { href: '/dashboard/subscription', label: 'Subscription', icon: FiCreditCard },
+    { href: '/dashboard/settings', label: 'Settings', icon: FiSettings },
+  ];
+}
+
+export const VENDOR_CATEGORIES = [
+  { id: 'property_management', name: 'Property Management' },
+  { id: 'interiors', name: 'Interiors' },
+  { id: 'home_vastu', name: 'Home Vastu' },
+  { id: 'furniture', name: 'Furniture' },
+  { id: 'electrical', name: 'Electrical' },
+  { id: 'decor', name: 'Decor' },
+  { id: 'flooring_tiles', name: 'Flooring & Tiles' },
+];
+
+export const VENDOR_PRICING_TYPES = [
+  { id: 'per_project', name: 'Per Project' },
+  { id: 'per_day', name: 'Per Day' },
+  { id: 'hourly', name: 'Hourly' },
+  { id: 'custom', name: 'Custom' },
+];

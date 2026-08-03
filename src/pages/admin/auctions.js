@@ -1,0 +1,91 @@
+import { useState, useEffect } from 'react';
+import Link from 'next/link';
+import { useRouter } from 'next/router';
+import { useAuth } from '@/context/AuthContext';
+import { auctionAPI } from '@/services/api';
+import { formatPrice } from '@/utils/cn';
+import Navbar from '@/components/layout/Navbar';
+import AdminSidebar from '@/components/layout/AdminSidebar';
+import toast from 'react-hot-toast';
+import { FiUsers, FiShield, FiDollarSign, FiTrendingUp, FiBarChart2, FiSettings, FiFileText, FiPackage, FiLogOut, FiPlus, FiTrash2, FiEye } from 'react-icons/fi';
+
+export default function AdminAuctions() {
+  const { user, loading: authLoading, logout } = useAuth();
+  const router = useRouter();
+  const [auctions, setAuctions] = useState([]);
+  const [loading, setLoading] = useState(true);
+
+  useEffect(() => {
+    if (!authLoading && (!user || user.role !== 'admin')) router.push('/auth/login');
+    if (user?.role === 'admin') fetchAuctions();
+  }, [user, authLoading]);
+
+  const fetchAuctions = async () => {
+    try {
+      const { data } = await auctionAPI.getAll({ limit: 50 });
+      setAuctions(data.data || []);
+    } catch (err) { console.error(err); } finally { setLoading(false); }
+  };
+
+  const handleDelete = async (id) => {
+    if (!confirm('Delete this auction?')) return;
+    try {
+      await auctionAPI.delete(id);
+      setAuctions(auctions.filter(a => a._id !== id));
+      toast.success('Auction deleted');
+    } catch (err) { toast.error('Failed to delete'); }
+  };
+
+  if (authLoading || !user || user.role !== 'admin') return null;
+
+  return (
+    <div className="min-h-screen bg-slate-50 dark:bg-[var(--background)]">
+      <Navbar />
+      <div className="flex flex-col lg:flex-row">
+        <AdminSidebar />
+
+        <main className="flex-1 p-6">
+          <div className="flex items-center justify-between mb-6">
+            <h1 className="text-2xl font-bold text-slate-900 dark:text-white">Auction Management</h1>
+          </div>
+
+          <div className="bg-white dark:bg-slate-800 rounded-xl border border-slate-200 dark:border-slate-700 overflow-hidden">
+            <table className="w-full text-sm">
+              <thead><tr className="border-b border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-800">
+                <th className="text-left px-4 py-3 text-slate-500 font-medium">Title</th>
+                <th className="text-left px-4 py-3 text-slate-500 font-medium">Type</th>
+                <th className="text-left px-4 py-3 text-slate-500 font-medium">Reserve Price</th>
+                <th className="text-left px-4 py-3 text-slate-500 font-medium">Auction Date</th>
+                <th className="text-left px-4 py-3 text-slate-500 font-medium">Status</th>
+                <th className="text-right px-4 py-3 text-slate-500 font-medium">Actions</th>
+              </tr></thead>
+              <tbody>
+                {auctions.map((auction) => (
+                  <tr key={auction._id} className="border-b border-slate-100 dark:border-slate-700/50">
+                    <td className="px-4 py-3">
+                      <div className="font-medium text-slate-900 dark:text-white line-clamp-1">{auction.title}</div>
+                      <div className="text-xs text-slate-500">{auction.address?.city}</div>
+                    </td>
+                    <td className="px-4 py-3 capitalize text-slate-600 dark:text-slate-300">{auction.auctionType}</td>
+                    <td className="px-4 py-3 font-medium text-gold-600">{formatPrice(auction.reservePrice)}</td>
+                    <td className="px-4 py-3 text-slate-600 dark:text-slate-300">{new Date(auction.auctionDate).toLocaleDateString('en-IN')}</td>
+                    <td className="px-4 py-3">
+                      <span className={`px-2 py-0.5 text-xs rounded-full font-medium ${auction.status === 'upcoming' ? 'bg-brand-100 text-brand-700' : auction.status === 'active' ? 'bg-green-100 text-green-700' : 'bg-slate-100 text-slate-700'}`}>{auction.status}</span>
+                    </td>
+                    <td className="px-4 py-3 text-right">
+                      <div className="flex items-center justify-end gap-1">
+                        <Link href={`/auction/${auction._id}`} className="p-2 hover:bg-slate-100 dark:hover:bg-slate-700 rounded-lg"><FiEye size={14} /></Link>
+                        <button onClick={() => handleDelete(auction._id)} className="p-2 hover:bg-red-50 text-red-500 rounded-lg"><FiTrash2 size={14} /></button>
+                      </div>
+                    </td>
+                  </tr>
+                ))}
+              </tbody>
+            </table>
+            {auctions.length === 0 && !loading && <p className="text-center py-8 text-sm text-slate-500">No auctions found.</p>}
+          </div>
+        </main>
+      </div>
+    </div>
+  );
+}

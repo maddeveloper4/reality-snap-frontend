@@ -1,0 +1,171 @@
+@import "tailwindcss";
+
+@custom-variant dark (&:where(.dark, .dark *));
+
+/* ============================================================
+   Reality Snap design system — tokens sampled pixel-exact from the
+   "Realto Website-All Pages" reference export (31 screens, 1440px).
+   Signature green #0e9a00, deep navy headings #0a1f46, white cards on
+   pale mint/ice section bands, geometric sans throughout.
+   ============================================================ */
+@theme {
+  /* Brand — Realto signature green (#0e9a00 primary, sampled from CTAs) */
+  --color-brand-50:  #ebfbe6;  /* feature-chip bg (exact) */
+  --color-brand-100: #cdf5c2;
+  --color-brand-200: #9fe98d;
+  --color-brand-300: #63d84f;
+  --color-brand-400: #35bd20;
+  --color-brand-500: #0e9a00;  /* PRIMARY — CTAs, links, icons (exact) */
+  --color-brand-600: #0b7d00;  /* hover */
+  --color-brand-700: #0a6200;
+  --color-brand-800: #0d4a08;
+  --color-brand-900: #0f3a0d;
+  --color-brand-950: #06200a;
+
+  /* Section surfaces — the pale bands behind card grids (exact) */
+  --color-mint-50: #f1fff9;   /* "New Developments" band */
+  --color-mint-100: #e4fbef;
+  --color-ice-50:  #effdff;   /* footer band */
+
+  /* Ink — navy headings + slate body text */
+  --color-ink-50:  #f4f6f9;
+  --color-ink-100: #e6e9ed;  /* hairline border */
+  --color-ink-200: #d0d3d9;  /* border */
+  --color-ink-300: #a9afba;  /* muted text / icons */
+  --color-ink-400: #626a78;  /* secondary text */
+  --color-ink-500: #4b566b;
+  --color-ink-600: #3c475b;  /* PRIMARY text */
+  --color-ink-700: #2a3650;
+  --color-ink-800: #0f2a52;
+  --color-ink-900: #0a1f46;  /* Realto navy — headings (exact) */
+  --color-ink-950: #061530;
+
+  /* Cool neutral scale (replaces warm sand — kept for compatibility) */
+  --color-sand-50:  #fafbfc;
+  --color-sand-100: #f4f6f9;
+  --color-sand-200: #e6e9ed;
+  --color-sand-300: #d0d3d9;
+  --color-sand-400: #a9afba;
+  --color-sand-500: #626a78;
+
+  /* Accents — Domain yellow + orange */
+  --color-gold-300: #ffd789;
+  --color-gold-400: #ffc350;  /* Domain yellow */
+  --color-gold-500: #f0a500;
+  --color-gold-600: #cf8a00;
+  --color-orange-400: #ff7a52;
+  --color-orange-500: #ff5328; /* Domain orange — highlights / sold */
+  --color-orange-600: #e5391a;
+
+  /* Subtle warm cream — Domain editorial sections */
+  --color-cream-50:  #fffbf5;
+  --color-cream-100: #faf5f0;
+  --color-cream-200: #eeddd5;
+
+  /* Soft navy-tinted shadows */
+  --shadow-soft: 0 1px 2px rgba(11, 32, 71, 0.04), 0 6px 20px rgba(11, 32, 71, 0.06);
+  --shadow-lift: 0 14px 38px rgba(11, 32, 71, 0.12);
+}
+
+/* Fonts reference the next/font runtime variable, so they must be `inline`:
+   Tailwind v4 drops @theme values whose var() can't be resolved at build time.
+   The variable name MUST match the one declared in _app.js (`--font-inter`) —
+   a mismatch silently drops the webfont and falls back to the system UI sans.
+   Per the 05 Jun meeting the UI font is Inter; swap the import in _app.js to change it. */
+@theme inline {
+  --font-sans: var(--font-inter), ui-sans-serif, system-ui, -apple-system, "Segoe UI", sans-serif;
+  --font-serif: var(--font-inter), ui-sans-serif, system-ui, -apple-system, "Segoe UI", sans-serif;
+}
+
+:root {
+  --primary: #0e9a00;
+  --primary-dark: #0b7d00;
+  --primary-light: #35bd20;
+  --secondary: #0a1f46;
+  --accent: #ff5328;
+  --success: #0e9a00;
+  --warning: #ffc350;
+  --danger: #ff5328;
+  --background: #ffffff;
+  --foreground: #3c475b;
+  --card: #ffffff;
+  --card-foreground: #3c475b;
+  --muted: #fafbfc;
+  --muted-foreground: #626a78;
+  --border: #e6e9ed;
+}
+
+.dark {
+  --background: #0a1a33;
+  --foreground: #eef1f6;
+  --card: #11233f;
+  --card-foreground: #eef1f6;
+  --muted: #11233f;
+  --muted-foreground: #a9afba;
+  --border: #24344f;
+}
+
+@layer base {
+  body {
+    background-color: var(--background);
+    color: var(--foreground);
+    font-family: var(--font-inter), ui-sans-serif, system-ui, -apple-system, "Segoe UI", sans-serif;
+    -webkit-font-smoothing: antialiased;
+    text-rendering: optimizeLegibility;
+  }
+
+  /* One UI sans (Inter) for everything — bold, tight headings.
+     References the next/font variable directly so it works regardless of @theme inline. */
+  h1, h2, h3, h4 {
+    font-family: var(--font-inter), ui-sans-serif, system-ui, -apple-system, "Segoe UI", sans-serif;
+    font-weight: 700;
+    letter-spacing: -0.02em;
+    color: var(--secondary);
+  }
+
+  .dark h1, .dark h2, .dark h3, .dark h4 { color: #ffffff; }
+}
+
+.gradient-primary {
+  background: linear-gradient(135deg, #0ea800 0%, #1b7b10 100%);
+}
+
+.glass {
+  background: rgba(255, 255, 255, 0.1);
+  backdrop-filter: blur(10px);
+  border: 1px solid rgba(255, 255, 255, 0.15);
+}
+
+.property-card:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 12px 24px rgba(11, 32, 71, 0.1);
+}
+
+input[type="range"]::-webkit-slider-thumb {
+  -webkit-appearance: none;
+  width: 20px;
+  height: 20px;
+  border-radius: 50%;
+  background: var(--primary);
+  cursor: pointer;
+}
+
+.scrollbar-hide::-webkit-scrollbar {
+  display: none;
+}
+
+.line-clamp-2 {
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+}
+
+.animate-slide-up {
+  animation: slideUp 0.3s ease-out;
+}
+
+@keyframes slideUp {
+  from { opacity: 0; transform: translateY(20px); }
+  to { opacity: 1; transform: translateY(0); }
+}
