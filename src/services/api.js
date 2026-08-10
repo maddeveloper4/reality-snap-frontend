@@ -260,4 +260,8 @@ export const savedSearchAPI = {
   delete: (id) => api.delete(`/saved-searches/${id}`),
 };
 
+export const comparisonAPI = {
+  compare: (params) => api.get('/comparisons', { params }),
+};
+
 export default api;
