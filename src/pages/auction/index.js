@@ -59,7 +59,7 @@ export default function AuctionPage() {
       {/* Hero Section */}
       <div className="relative w-full h-[400px] bg-slate-900 overflow-hidden flex flex-col items-center justify-center">
         <div className="absolute inset-0 opacity-40 mix-blend-overlay">
-          <img src="/images/hero-banner.png" alt="Auctions Hero" className="w-full h-full object-cover" onError={(e) => e.target.style.display='none'} />
+          <img src="/images/banners/hero-banner.png" alt="Auctions Hero" className="w-full h-full object-cover" onError={(e) => e.target.style.display='none'} />
         </div>
         <div className="absolute inset-0 bg-gradient-to-t from-slate-900/80 via-transparent to-slate-900/40"></div>
         

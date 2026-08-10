@@ -127,7 +127,7 @@ export default function PropertiesPage() {
       <div className="relative w-full h-[400px] bg-[#183129] flex flex-col items-center justify-center mb-16">
         <div className="absolute inset-0 opacity-60 mix-blend-overlay">
           <img 
-            src={isRent ? "/images/rent-hero.png" : "/images/buy-hero.png"} 
+            src={isRent ? "/images/banners/rent-hero.png" : "/images/banners/buy-hero.png"} 
             alt="Hero" 
             className="w-full h-full object-cover" 
             onError={(e) => e.target.src='https://via.placeholder.com/1440x500'} 

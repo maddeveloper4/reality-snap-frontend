@@ -70,7 +70,7 @@ export default function SavedPage() {
       <div className="max-w-7xl mx-auto px-4 pt-6">
         <div className="w-full rounded-2xl overflow-hidden shadow-xl">
           <img 
-            src="/images/hero-banner.png" 
+            src="/images/banners/hero-banner.png" 
             alt="Skyline Residences - Live Elevated. Life Redefined." 
             className="w-full h-auto object-cover"
           />

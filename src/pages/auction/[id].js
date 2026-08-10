@@ -66,10 +66,10 @@ export default function AuctionDetailPage() {
         address: { locality: "Kokapet", city: "Hyderabad", state: "Telangana" },
         auctionId: "SBI/2024/45789",
         images: [
-          { url: "/images/hero-banner.png" },
-          { url: "/images/hero-banner.png" },
-          { url: "/images/hero-banner.png" },
-          { url: "/images/hero-banner.png" }
+          { url: "/images/banners/hero-banner.png" },
+          { url: "/images/banners/hero-banner.png" },
+          { url: "/images/banners/hero-banner.png" },
+          { url: "/images/banners/hero-banner.png" }
         ],
         bedrooms: 4,
         bathrooms: 4,
@@ -303,7 +303,7 @@ export default function AuctionDetailPage() {
             <div className="bg-white rounded-xl shadow-sm border border-slate-100 p-6">
               <h2 className="text-lg font-bold text-[#1D293D] mb-4">Property Location</h2>
               <div className="w-full h-[250px] bg-slate-200 rounded-lg overflow-hidden relative">
-                <img src="/images/map-placeholder.png" alt="Map" className="w-full h-full object-cover opacity-80" onError={(e) => { e.target.style.display='none'; e.target.nextSibling.style.display='flex' }} />
+                <img src="/images/properties/map-placeholder.png" alt="Map" className="w-full h-full object-cover opacity-80" onError={(e) => { e.target.style.display='none'; e.target.nextSibling.style.display='flex' }} />
                 <div className="absolute inset-0 items-center justify-center bg-slate-100 text-slate-400 font-medium hidden">Map View (Integrate Google/OSM)</div>
                 <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 text-[#FF1F2A]">
                   <FiMapPin size={32} className="fill-[#FF1F2A] text-white" />

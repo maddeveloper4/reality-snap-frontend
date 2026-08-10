@@ -42,7 +42,7 @@ export default function BrokerDetailPage() {
           state: 'Telangana',
           phone: '+91 98765 43210',
           email: 'neha.sharma@realitysnap.com',
-          avatar: '/images/agent-placeholder.png',
+          avatar: '/images/properties/agent-placeholder.png',
           createdAt: '2020-01-15T00:00:00.000Z'
         });
         setListings(Array(3).fill({
@@ -105,7 +105,7 @@ export default function BrokerDetailPage() {
           {/* Hero Banner */}
           <div className="bg-[#183129] rounded-2xl overflow-hidden relative mb-8 shadow-md">
             {/* Background Map Overlay (Subtle) */}
-            <div className="absolute inset-0 opacity-10 pointer-events-none" style={{ backgroundImage: 'url("/images/map-pattern.png")', backgroundSize: 'cover' }}></div>
+            <div className="absolute inset-0 opacity-10 pointer-events-none" style={{ backgroundImage: 'url("/images/properties/map-pattern.png")', backgroundSize: 'cover' }}></div>
             
             <div className="p-8 md:p-10 relative z-10 flex flex-col md:flex-row items-center md:items-start gap-8">
               

@@ -38,7 +38,7 @@ export default function BrokersPage() {
     state: 'Telangana',
     specialization: 'Residential Sales',
     dealsClosed: '300+',
-    avatar: '/images/agent-placeholder.png'
+    avatar: '/images/properties/agent-placeholder.png'
   });
 
   const displayAgents = brokers.length >= 4 ? brokers : dummyAgents.map((agent, i) => ({ ...agent, _id: `dummy${i}` }));
@@ -55,7 +55,7 @@ export default function BrokersPage() {
         {/* Hero Section */}
         <div className="relative w-full h-[450px] bg-slate-900 overflow-hidden flex flex-col items-center justify-center pt-8">
           <div className="absolute inset-0 opacity-60 mix-blend-overlay">
-            <img src="/images/agents-hero.png" alt="Agents Hero" className="w-full h-full object-cover" onError={(e) => e.target.src='https://via.placeholder.com/1200x500'} />
+            <img src="/images/banners/agents-hero.png" alt="Agents Hero" className="w-full h-full object-cover" onError={(e) => e.target.src='https://via.placeholder.com/1200x500'} />
           </div>
           <div className="absolute inset-0 bg-gradient-to-t from-slate-900/90 via-slate-900/40 to-slate-900/40"></div>
           

@@ -39,7 +39,7 @@ export default function BuildersPage() {
         {/* Hero Section */}
         <div className="relative w-full h-[400px] bg-slate-900 overflow-hidden flex flex-col items-center justify-center pt-8">
           <div className="absolute inset-0 opacity-50 mix-blend-overlay">
-            <img src="/images/builders-hero.png" alt="Builders Hero" className="w-full h-full object-cover" onError={(e) => e.target.src='https://via.placeholder.com/1200x500'} />
+            <img src="/images/banners/builders-hero.png" alt="Builders Hero" className="w-full h-full object-cover" onError={(e) => e.target.src='https://via.placeholder.com/1200x500'} />
           </div>
           <div className="absolute inset-0 bg-gradient-to-t from-slate-900/90 via-transparent to-slate-900/40"></div>
           

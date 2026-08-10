@@ -78,7 +78,7 @@ export default function BuilderDetailPage() {
           {/* Hero Banner with Inset Logo */}
           <div className="relative mb-16">
             <div className="w-full h-64 md:h-80 rounded-2xl overflow-hidden bg-slate-900 shadow-sm relative">
-              <img src="/images/hero-banner.png" alt="Builder Hero" className="w-full h-full object-cover opacity-80" onError={(e) => e.target.src='https://via.placeholder.com/1200x400'} />
+              <img src="/images/banners/hero-banner.png" alt="Builder Hero" className="w-full h-full object-cover opacity-80" onError={(e) => e.target.src='https://via.placeholder.com/1200x400'} />
               <div className="absolute inset-0 bg-gradient-to-t from-black/50 to-transparent"></div>
             </div>
             
