@@ -29,30 +29,8 @@ export default function VendorDetailPage() {
       setReviews(reviewRes.data.data || []);
     } catch (err) { 
       console.error(err);
-      // Fallback data if API fails to show the design perfectly
-      setVendor({
-        _id: id,
-        companyName: 'Modern Living Interiors',
-        isVerified: true,
-        logo: '/images/vendor-logo.png',
-        rating: 4.8,
-        totalReviews: 245,
-        address: { city: 'Madhapur, Hyderabad' },
-        description: 'Modern Living Interiors is a premium interior design studio based in Hyderabad, specializing in creating beautiful, functional, and timeless spaces. We offer end-to-end interior solutions for homes, apartments, villas, and commercial spaces with a perfect blend of aesthetics and practicality.',
-        experience: '7+ Years',
-        projectsCompleted: '120+',
-        pricing: { startingPrice: '₹2 Lakhs' },
-        category: 'Interiors',
-        subcategory: 'Home Interior Design',
-        workingHours: 'Mon - Sat: 9:00 AM - 7:00 PM',
-        contactInfo: { phone: '+91 98765 43210', website: 'www.modernlivinginteriors.com' },
-        services: ['Residential Interiors', 'Commercial Spaces', 'Turnkey Projects']
-      });
-      setReviews([
-        { _id: 'r1', user: { name: 'Rohit Sharma' }, rating: 5, comment: 'Excellent work by the team. Highly recommend them for residential interiors. They delivered on time and within budget.', project: 'Villa Interior', date: 'March 2024' },
-        { _id: 'r2', user: { name: 'Priya Reddy' }, rating: 4, comment: 'Very professional and creative design ideas. Understood our requirements perfectly.', project: 'Apartment Interior', date: 'January 2024' },
-        { _id: 'r3', user: { name: 'Arun Kumar' }, rating: 5, comment: 'Great attention to detail and premium finish. The end result was beyond our expectations.', project: 'Office Space', date: 'Dec 2023' },
-      ]);
+      setVendor(null);
+      setReviews([]);
     } finally { setLoading(false); }
   };
 
@@ -64,12 +42,8 @@ export default function VendorDetailPage() {
 
   if (!vendor) return <div className="text-center py-20"><p className="text-slate-500">Vendor not found.</p></div>;
 
-  const dummyGallery = Array(6).fill('https://via.placeholder.com/300x250');
-  const dummyProjects = [
-    { title: 'Palm Residency Project', location: 'Mega Hills, Madhapur', image: 'https://via.placeholder.com/400x300', tag: 'Residential' },
-    { title: 'Metropolitan Haven', location: 'HITECH City, Hyderabad', image: 'https://via.placeholder.com/400x300', tag: 'Commercial' },
-    { title: 'Serenity Towers', location: 'Gachibowli, Hyderabad', image: 'https://via.placeholder.com/400x300', tag: 'Residential' },
-  ];
+  const dummyGallery = [];
+  const dummyProjects = [];
 
   return (
     <>

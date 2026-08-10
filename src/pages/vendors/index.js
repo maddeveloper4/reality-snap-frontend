@@ -42,17 +42,7 @@ export default function VendorsPage() {
     } catch (err) { console.error(err); } finally { setLoading(false); }
   };
 
-  // Fallback dummy data if DB is empty to match Figma layout
-  const dummyVendors = [
-    { _id: 'dummy1', companyName: 'Modern Living Interiors', rating: 4.8, reviews: 342, address: { city: 'Madhapur, Hyderabad' }, image: 'https://via.placeholder.com/400x300', price: '₹2 Lakhs' },
-    { _id: 'dummy2', companyName: 'Elite Electrical Care', rating: 4.7, reviews: 215, address: { city: 'Kukatpally, Hyderabad' }, image: 'https://via.placeholder.com/400x300', price: '₹5,000' },
-    { _id: 'dummy3', companyName: 'Metro Tiles Company', rating: 4.6, reviews: 142, address: { city: 'Gachibowli, Hyderabad' }, image: 'https://via.placeholder.com/400x300', price: '₹1.5 Lakhs' },
-    { _id: 'dummy4', companyName: 'Real Estate Consulting', rating: 4.9, reviews: 412, address: { city: 'Banjara Hills, Hyderabad' }, image: 'https://via.placeholder.com/400x300', price: '₹2 Lakhs' },
-    { _id: 'dummy5', companyName: 'Vastu Properties', rating: 4.5, reviews: 89, address: { city: 'Jubilee Hills, Hyderabad' }, image: 'https://via.placeholder.com/400x300', price: '₹50,000' },
-    { _id: 'dummy6', companyName: 'NSS Housing & Infra', rating: 4.7, reviews: 231, address: { city: 'Banjara Hills, Hyderabad' }, image: 'https://via.placeholder.com/400x300', price: '₹80,000' },
-  ];
-
-  const displayVendors = vendors.length >= 6 ? vendors : dummyVendors;
+  const displayVendors = vendors;
 
   return (
     <>

@@ -33,33 +33,9 @@ export default function BuilderDetailPage() {
       setReviews(reviewRes.data.data || []);
     } catch (err) { 
       console.error(err);
-      // Fallback data if API fails to show the design perfectly
-      setBuilder({
-        _id: id,
-        companyName: 'Prestige Group',
-        isVerified: true,
-        logo: '/images/builder-logo.png', // Fallback handled in UI
-        establishedYear: 1986,
-        operatingCities: ['Bengaluru', 'Chennai', 'Hyderabad'],
-        rating: 4.8,
-        totalReviews: 342,
-        description: 'Prestige Group has firmly established itself as one of the leading and most successful developers of real estate in India by imprinting its indelible mark across all asset classes. Founded in 1986, a leap that has been inspired by CMD Irfan Razack and marshaled by his brothers Rezwan Razack and Noaman Razack.',
-        completedProjects: Array(134).fill({}),
-        ongoingProjects: Array(27).fill({}),
-        reraNumbers: ['PRM/KA/RERA/1251/310/PR/123456/000123'],
-        contactInfo: { phone: '+91 80 2559 1080', email: 'properties@prestigeconstructions.com', website: 'www.prestigeconstructions.com' },
-        founder: 'Irfan Razack'
-      });
-      setProjects([
-        { _id: '1', title: 'Prestige Falcon City', status: 'completed', address: { locality: 'Kanakapura Road', city: 'Bengaluru' }, images: [{url: 'https://via.placeholder.com/400x300'}] },
-        { _id: '2', title: 'Prestige Shantiniketan', status: 'completed', address: { locality: 'Whitefield', city: 'Bengaluru' }, images: [{url: 'https://via.placeholder.com/400x300'}] },
-        { _id: '3', title: 'Prestige Golfshire', status: 'ongoing', address: { locality: 'Nandi Hills', city: 'Bengaluru' }, images: [{url: 'https://via.placeholder.com/400x300'}] },
-      ]);
-      setReviews([
-        { _id: 'r1', user: { name: 'Rohit Sharma' }, rating: 5, comment: 'Excellent build quality and timely delivery. Very satisfied with the investment.', project: 'Prestige Falcon City', date: 'March 2024' },
-        { _id: 'r2', user: { name: 'Priya Reddy' }, rating: 4, comment: 'Beautiful amenities and well-maintained campus. The handover process was smooth.', project: 'Prestige Shantiniketan', date: 'January 2024' },
-        { _id: 'r3', user: { name: 'Arun Kumar' }, rating: 5, comment: 'Premium finishing and great location. The sales team was highly professional.', project: 'Prestige Golfshire', date: 'Dec 2023' },
-      ]);
+      setBuilder(null);
+      setProjects([]);
+      setReviews([]);
     } finally { setLoading(false); }
   };
 

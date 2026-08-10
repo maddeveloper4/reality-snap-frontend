@@ -25,21 +25,7 @@ export default function BuildersPage() {
     } catch (err) { console.error(err); } finally { setLoading(false); }
   };
 
-  // Fallback dummy data if DB is empty to match Figma layout
-  const dummyBuilders = Array(6).fill({
-    _id: 'dummy',
-    companyName: 'Prestige Group',
-    rating: 4.8,
-    reviews: 342,
-    location: 'Bengaluru, Karnataka',
-    projectsCompleted: 134,
-    ongoingProjects: 27,
-    hasRera: true,
-    logo: '/images/builder-logo.png',
-    projectImage: 'https://via.placeholder.com/600x400'
-  });
-
-  const displayBuilders = builders.length >= 3 ? builders : dummyBuilders.map((b, i) => ({ ...b, _id: `dummy${i}` }));
+  const displayBuilders = builders;
 
   return (
     <>
