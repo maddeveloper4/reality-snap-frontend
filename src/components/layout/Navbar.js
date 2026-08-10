@@ -107,9 +107,11 @@ export default function Navbar() {
             </button>
 
             {/* Post Property — outline pill (draft) */}
-            <Link href="/dashboard/create-listing" className="hidden lg:inline-flex items-center px-4 py-2 text-sm font-medium text-ink-600 dark:text-slate-200 border border-ink-200 dark:border-white/15 rounded-full hover:border-brand-400 hover:text-brand-600 dark:hover:text-brand-400 transition-colors">
-              Post Property
-            </Link>
+            {user && user.role !== 'buyer' && (
+              <Link href="/dashboard/create-listing" className="hidden lg:inline-flex items-center px-4 py-2 text-sm font-medium text-ink-600 dark:text-slate-200 border border-ink-200 dark:border-white/15 rounded-full hover:border-brand-400 hover:text-brand-600 dark:hover:text-brand-400 transition-colors">
+                Post Property
+              </Link>
+            )}
 
             {user ? (
               <>
@@ -173,9 +175,11 @@ export default function Navbar() {
               {t(link.key)}
             </Link>
           ))}
-          <Link href="/dashboard/create-listing" className="block px-3 py-2 text-sm font-medium text-brand-600 dark:text-brand-400 hover:bg-sand-50 dark:hover:bg-white/5 rounded-lg" onClick={() => setMobileOpen(false)}>
-            Post Property
-          </Link>
+          {user && user.role !== 'buyer' && (
+            <Link href="/dashboard/create-listing" className="block px-3 py-2 text-sm font-medium text-brand-600 dark:text-brand-400 hover:bg-sand-50 dark:hover:bg-white/5 rounded-lg" onClick={() => setMobileOpen(false)}>
+              Post Property
+            </Link>
+          )}
           {!user && (
             <div className="pt-2 mt-2 border-t border-[var(--border)] flex gap-2">
               <Link href="/auth/login" onClick={() => setMobileOpen(false)} className="flex-1 text-center px-3 py-2 text-sm font-medium text-ink-600 dark:text-slate-200 border border-ink-200 dark:border-white/15 rounded-lg">{t('nav.login')}</Link>
