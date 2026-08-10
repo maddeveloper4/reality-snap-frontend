@@ -48,6 +48,33 @@ export default function Navbar() {
                   {t(link.key)}
                 </Link>
               ))}
+              
+              {/* Explore Mega Menu */}
+              <div className="relative group">
+                <button className="flex items-center gap-1 px-3 py-2 text-sm font-medium text-ink-500 dark:text-slate-300 hover:text-brand-600 dark:hover:text-brand-400 rounded-lg hover:bg-sand-50 dark:hover:bg-white/5 transition-colors">
+                  Explore <FiChevronDown size={14} className="group-hover:rotate-180 transition-transform" />
+                </button>
+                <div className="absolute left-0 top-full pt-2 opacity-0 invisible group-hover:opacity-100 group-hover:visible transition-all duration-200 z-50">
+                  <div className="w-[400px] bg-white dark:bg-ink-900 rounded-xl shadow-xl border border-ink-100 dark:border-white/10 p-5 grid grid-cols-2 gap-6">
+                    <div>
+                      <h4 className="text-xs font-bold text-ink-400 uppercase tracking-wider mb-3">Discover</h4>
+                      <ul className="space-y-2 text-sm font-medium text-ink-700 dark:text-slate-300">
+                        <li><Link href="/projects?tab=new" className="hover:text-brand-600 transition-colors block py-1">New Projects</Link></li>
+                        <li><Link href="/properties?tier=featured" className="hover:text-brand-600 transition-colors block py-1">Featured Properties</Link></li>
+                        <li><Link href="/magazine" className="hover:text-brand-600 transition-colors block py-1">Real Estate News</Link></li>
+                      </ul>
+                    </div>
+                    <div>
+                      <h4 className="text-xs font-bold text-ink-400 uppercase tracking-wider mb-3">Trending</h4>
+                      <ul className="space-y-2 text-sm font-medium text-ink-700 dark:text-slate-300">
+                        <li><Link href="/builders" className="hover:text-brand-600 transition-colors block py-1">Top Builders</Link></li>
+                        <li><Link href="/explore/locations" className="hover:text-brand-600 transition-colors block py-1">Hot Locations</Link></li>
+                        <li><Link href="/auction" className="hover:text-brand-600 transition-colors block py-1">Live Auctions</Link></li>
+                      </ul>
+                    </div>
+                  </div>
+                </div>
+              </div>
             </div>
           </div>
 

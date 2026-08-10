@@ -15,6 +15,7 @@ export default function SavedPage() {
   const [loading, setLoading] = useState(true);
   const [activeTab, setActiveTab] = useState('All');
   const [sortOption, setSortOption] = useState('Recently Added');
+  const [isSortOpen, setIsSortOpen] = useState(false);
 
   useEffect(() => {
     if (!authLoading && !user) router.push('/auth/login');
@@ -49,11 +50,18 @@ export default function SavedPage() {
     { name: 'Commercial', count: 0 },
   ];
 
-  const filteredProperties = properties.filter(p => {
+  let filteredProperties = properties.filter(p => {
     if (activeTab === 'All') return true;
     if (activeTab === 'Buy') return p.listingType === 'buy';
     if (activeTab === 'Rent') return p.listingType === 'rent';
     return false;
+  });
+
+  filteredProperties = filteredProperties.sort((a, b) => {
+    if (sortOption === 'Recently Added') return new Date(b.createdAt || 0) - new Date(a.createdAt || 0);
+    if (sortOption === 'Oldest Added') return new Date(a.createdAt || 0) - new Date(b.createdAt || 0);
+    if (sortOption === 'Alphabetical (A-Z)') return (a.title || '').localeCompare(b.title || '');
+    return 0;
   });
 
   return (
@@ -88,11 +96,28 @@ export default function SavedPage() {
             ))}
           </div>
           
-          <div className="flex items-center gap-3">
+          <div className="relative flex items-center gap-3 z-20">
              <span className="text-sm text-slate-500">Sort by:</span>
-             <button className="flex items-center gap-2 bg-white px-4 py-2 border border-slate-200 rounded-lg text-sm text-[#1D293D] font-medium">
+             <button 
+               onClick={() => setIsSortOpen(!isSortOpen)}
+               className="flex items-center justify-between gap-2 bg-[#F8FAFC] px-4 py-2 rounded-lg text-sm text-[#1D293D] font-medium min-w-[160px]"
+             >
                {sortOption} <FiChevronDown />
              </button>
+             
+             {isSortOpen && (
+               <div className="absolute right-0 top-full mt-2 w-[200px] bg-white rounded-xl shadow-[0_4px_20px_rgba(0,0,0,0.08)] border border-slate-100 overflow-hidden py-2 z-30">
+                 {['Recently Added', 'Oldest Added', 'Alphabetical (A-Z)'].map(option => (
+                   <button
+                     key={option}
+                     onClick={() => { setSortOption(option); setIsSortOpen(false); }}
+                     className={`w-full text-left px-5 py-2 text-sm hover:bg-slate-50 transition-colors ${sortOption === option ? 'font-bold text-[#1D293D]' : 'font-medium text-[#1D293D]'}`}
+                   >
+                     {option}
+                   </button>
+                 ))}
+               </div>
+             )}
           </div>
         </div>
 
