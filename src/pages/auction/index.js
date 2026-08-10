@@ -3,7 +3,10 @@ import Link from 'next/link';
 import { auctionAPI } from '@/services/api';
 import { formatPrice } from '@/utils/cn';
 import { HYDERABAD_LOCALITIES, CITY } from '@/utils/locations';
-import { FiMapPin, FiCalendar, FiSearch, FiDollarSign, FiFileText, FiAlertCircle, FiLock } from 'react-icons/fi';
+import { 
+  FiMapPin, FiSearch, FiChevronDown, FiClock, FiHome
+} from 'react-icons/fi';
+import { MdAccountBalance } from 'react-icons/md';
 
 export default function AuctionPage() {
   const [auctions, setAuctions] = useState([]);
@@ -21,65 +24,251 @@ export default function AuctionPage() {
     } catch (err) { console.error(err); } finally { setLoading(false); }
   };
 
+  // Safe slice helpers for dummy sectioning
+  const liveAuctions = auctions.slice(0, 3);
+  const newlyAdded = auctions.slice(3, 7);
+  const soldAuctions = auctions.slice(7, 11);
+
+  // Fallback dummy data if DB is empty to match Figma layout
+  const dummyCards = Array(4).fill({
+    _id: 'dummy',
+    title: '4 BHK Apartment',
+    address: { locality: 'Gachibowli', city: 'Hyderabad' },
+    bankName: 'Bank of Baroda',
+    reservePrice: 16000000,
+    emdAmount: 1600000,
+    auctionDate: '2024-08-15T00:00:00Z',
+    status: 'upcoming'
+  });
+
+  const displayLive = liveAuctions.length === 3 ? liveAuctions : dummyCards.slice(0, 3);
+  const displayNew = newlyAdded.length === 4 ? newlyAdded : dummyCards;
+  const displaySold = soldAuctions.length === 4 ? soldAuctions : dummyCards.map(d => ({...d, status: 'sold'}));
+
+  const bankInstitutions = [
+    { name: 'State Bank of India', count: 430, color: 'text-[#007BFF]' },
+    { name: 'Bank of Baroda', count: 94, color: 'text-[#FF6600]' },
+    { name: 'Canara Bank', count: 120, color: 'text-[#0055A5]' },
+    { name: 'Axis Bank', count: 64, color: 'text-[#AE275F]' },
+    { name: 'ICICI Bank', count: 83, color: 'text-[#F03020]' }
+  ];
+
   return (
-    <div className="max-w-7xl mx-auto px-4 py-8">
-      {/* Hero */}
-      <div className="bg-gradient-to-br from-gold-500 to-orange-600 rounded-2xl p-8 md:p-12 text-white mb-8">
-        <h1 className="text-3xl font-bold mb-3">Auction Properties</h1>
-        <p className="text-white/90 max-w-xl mb-4">Bank-mandated and Debt Recovery Tribunal property auctions with legal documentation and auction schedules. A distinct investment opportunity at below-market prices.</p>
-        <div className="flex items-center gap-2 text-sm text-white/80"><FiAlertCircle /> Always verify legal documents independently before bidding</div>
+    <div className="bg-white min-h-screen">
+      
+      {/* Hero Section */}
+      <div className="relative w-full h-[400px] bg-slate-900 overflow-hidden flex flex-col items-center justify-center">
+        <div className="absolute inset-0 opacity-40 mix-blend-overlay">
+          <img src="/images/hero-banner.png" alt="Auctions Hero" className="w-full h-full object-cover" onError={(e) => e.target.style.display='none'} />
+        </div>
+        <div className="absolute inset-0 bg-gradient-to-t from-slate-900/80 via-transparent to-slate-900/40"></div>
+        
+        <div className="relative z-10 text-center px-4 max-w-4xl">
+          <h1 className="text-4xl md:text-5xl font-bold text-white mb-4 drop-shadow-md">Find Great Properties at Best Prices</h1>
+          <p className="text-lg text-white/90 drop-shadow mb-10">Explore bank NPA properties and auction properties for the best deals. Transparent process.</p>
+          
+          {/* Integrated Search Bar */}
+          <div className="bg-white p-2 rounded-xl shadow-2xl max-w-3xl mx-auto flex flex-col md:flex-row gap-2">
+            <div className="flex-1 flex items-center px-4 border border-slate-200 rounded-lg bg-slate-50 relative">
+              <FiSearch className="text-slate-400 absolute left-4" />
+              <input type="text" placeholder="Search by location, bank name..." className="w-full pl-8 py-3 bg-transparent text-sm focus:outline-none text-slate-700" />
+            </div>
+            
+            <div className="w-full md:w-48 relative border border-slate-200 rounded-lg bg-slate-50">
+              <select className="w-full appearance-none pl-4 pr-10 py-3 bg-transparent text-sm text-slate-700 focus:outline-none cursor-pointer">
+                <option value="">Auction type</option>
+                <option value="bank">Bank</option>
+                <option value="drt">DRT</option>
+              </select>
+              <FiChevronDown className="absolute right-4 top-1/2 -translate-y-1/2 text-slate-400 pointer-events-none" />
+            </div>
+
+            <div className="w-full md:w-40 relative border border-slate-200 rounded-lg bg-slate-50">
+              <select className="w-full appearance-none pl-4 pr-10 py-3 bg-transparent text-sm text-slate-700 focus:outline-none cursor-pointer">
+                <option value="">Price</option>
+                <option value="0-50L">Under 50L</option>
+                <option value="50L-1Cr">50L - 1Cr</option>
+              </select>
+              <FiChevronDown className="absolute right-4 top-1/2 -translate-y-1/2 text-slate-400 pointer-events-none" />
+            </div>
+
+            <button className="w-full md:w-auto px-8 py-3 bg-[#0E9B00] text-white font-bold rounded-lg hover:bg-[#0F7715] transition-colors flex items-center justify-center gap-2">
+              <FiSearch /> Search
+            </button>
+          </div>
+        </div>
       </div>
 
-      {/* Filters */}
-      <div className="flex flex-wrap gap-3 mb-8">
-        <div className="flex items-center gap-2 px-3 py-2.5 rounded-lg border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-900/40 text-sm text-slate-500 shrink-0" title="This marketplace operates in Hyderabad only">
-          <FiLock size={13} /> Hyderabad
-        </div>
-        <select value={filters.locality} onChange={(e) => setFilters({ ...filters, locality: e.target.value })} className="flex-1 min-w-[180px] px-4 py-2.5 rounded-lg border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-800 text-sm">
-          <option value="">All Localities</option>
-          {HYDERABAD_LOCALITIES.map((loc) => <option key={loc} value={loc}>{loc}</option>)}
-        </select>
-        <select value={filters.propertyType} onChange={(e) => setFilters({ ...filters, propertyType: e.target.value })} className="px-4 py-2.5 rounded-lg border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-800 text-sm">
-          <option value="">All Types</option><option value="residential">Residential</option><option value="commercial">Commercial</option><option value="land">Land</option><option value="industrial">Industrial</option>
-        </select>
-        <select value={filters.auctionType} onChange={(e) => setFilters({ ...filters, auctionType: e.target.value })} className="px-4 py-2.5 rounded-lg border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-800 text-sm">
-          <option value="">All Sources</option><option value="bank">Bank</option><option value="drt">DRT</option><option value="government">Government</option><option value="court">Court</option>
-        </select>
-        <button onClick={fetchAuctions} className="px-6 py-2.5 bg-orange-500 text-white rounded-lg text-sm font-medium hover:bg-orange-600">Search</button>
-      </div>
+      <div className="max-w-[1200px] mx-auto px-4 py-12 space-y-16">
+        
+        {/* Live & Upcoming Auctions (Featured 3 grid) */}
+        <section>
+          <div className="flex justify-between items-end mb-6">
+            <h2 className="text-xl font-bold text-[#1D293D]">Live & Upcoming Auctions</h2>
+            <Link href="#" className="text-sm font-bold text-[#0E9B00] hover:underline">View all</Link>
+          </div>
+          
+          <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-6">
+            {displayLive.map((item, idx) => (
+              <div key={idx} className="bg-white rounded-2xl shadow-sm border border-slate-100 overflow-hidden hover:shadow-md transition-shadow flex flex-col">
+                <div className="h-48 bg-slate-200 relative">
+                  <img src={item.images?.[0]?.url || 'https://via.placeholder.com/800x400'} alt="" className="w-full h-full object-cover" />
+                  <div className="absolute top-3 left-3 flex gap-2">
+                    <span className={`px-2.5 py-1 text-[10px] font-bold tracking-wider rounded-full uppercase ${idx === 0 ? 'bg-[#FF1F2A] text-white' : 'bg-white text-[#1D293D] shadow-sm'}`}>
+                      {idx === 0 ? 'Live Auction' : 'Upcoming'}
+                    </span>
+                  </div>
+                  <div className="absolute top-3 right-3 px-2.5 py-1 text-[10px] font-bold tracking-wider rounded-full bg-white text-[#1D293D] shadow-sm flex items-center gap-1">
+                    <FiClock size={10} /> 10 Aug 2024
+                  </div>
+                </div>
+                
+                <div className="p-5 flex-1 flex flex-col">
+                  <h3 className="font-bold text-[#1D293D] text-lg mb-2">{item.title}</h3>
+                  <div className="flex items-center gap-1 text-sm text-[#4B566B] mb-2">
+                    <FiMapPin className="text-[#0E9B00]" size={14} /> 
+                    {item.address?.locality}, {item.address?.city}
+                  </div>
+                  <div className="flex items-center gap-1.5 text-xs text-[#626A78] font-medium mb-4">
+                    <MdAccountBalance className="text-[#007BFF]" size={14} /> 
+                    {item.bankName || 'State Bank of India'}
+                  </div>
+                  
+                  <div className="grid grid-cols-2 gap-4 mb-5 pt-4 border-t border-slate-100">
+                    <div>
+                      <p className="text-[10px] text-[#626A78] uppercase tracking-wide mb-0.5">Reserve Price</p>
+                      <p className="font-bold text-[#1D293D] text-lg">{formatPrice(item.reservePrice)}</p>
+                    </div>
+                    <div className="text-right">
+                      <p className="text-[10px] text-[#626A78] uppercase tracking-wide mb-0.5">EMD Amount</p>
+                      <p className="font-bold text-[#1D293D]">{formatPrice(item.emdAmount)}</p>
+                    </div>
+                  </div>
+                  
+                  <div className="mt-auto flex items-center justify-between">
+                    <p className={`text-xs font-bold ${idx === 0 ? 'text-[#FF1F2A]' : 'text-[#0E9B00]'}`}>
+                      {idx === 0 ? '02 Days 14 Hrs 30 Mins' : '15 Days 14 Hrs 30 Mins'}
+                    </p>
+                    <Link href={`/auction/${item._id}`} className="px-4 py-1.5 border border-[#0E9B00] text-[#0E9B00] rounded-lg text-xs font-bold hover:bg-[#ECFCE6] transition-colors">
+                      View Details
+                    </Link>
+                  </div>
+                </div>
+              </div>
+            ))}
+          </div>
+        </section>
 
-      {/* Auction Grid */}
-      {loading ? (
-        <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-6">{[...Array(6)].map((_, i) => <div key={i} className="h-72 bg-slate-200 dark:bg-slate-800 rounded-xl animate-pulse"></div>)}</div>
-      ) : auctions.length === 0 ? (
-        <div className="text-center py-20"><p className="text-slate-500">No auctions found.</p></div>
-      ) : (
-        <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-6">
-          {auctions.map((auction) => (
-            <Link key={auction._id} href={`/auction/${auction._id}`} className="bg-white dark:bg-slate-800 rounded-xl border border-slate-200 dark:border-slate-700 overflow-hidden hover:shadow-lg transition">
-              <div className="h-40 bg-slate-200 dark:bg-slate-700 relative">
-                {auction.images?.[0] && <img src={auction.images[0].url} alt="" className="w-full h-full object-cover" />}
-                <div className="absolute top-3 left-3 flex gap-2">
-                  <span className="px-2 py-1 bg-gold-500 text-white text-xs rounded-full font-medium capitalize">{auction.auctionType}</span>
-                  <span className={`px-2 py-1 text-xs rounded-full font-medium ${auction.status === 'upcoming' ? 'bg-brand-500 text-white' : 'bg-orange-500 text-white'}`}>{auction.status}</span>
+        {/* Top Banks & Institutions */}
+        <section>
+          <div className="flex justify-between items-end mb-6">
+            <h2 className="text-xl font-bold text-[#1D293D]">Top Banks & Institutions</h2>
+            <Link href="#" className="text-sm font-bold text-[#0E9B00] hover:underline">View all</Link>
+          </div>
+          
+          <div className="flex flex-wrap gap-4 justify-between">
+            {bankInstitutions.map((bank, i) => (
+              <div key={i} className="flex-1 min-w-[180px] bg-white rounded-xl shadow-sm border border-slate-100 p-5 flex flex-col items-center justify-center text-center hover:shadow-md transition-shadow cursor-pointer">
+                <MdAccountBalance className={`${bank.color} mb-3`} size={32} />
+                <h4 className="font-bold text-[#1D293D] text-sm mb-1">{bank.name}</h4>
+                <p className="text-xs text-[#626A78]">{bank.count} Properties</p>
+              </div>
+            ))}
+          </div>
+        </section>
+
+        {/* Newly Added Auctions (4 grid) */}
+        <section>
+          <div className="flex justify-between items-end mb-6">
+            <h2 className="text-xl font-bold text-[#1D293D]">Newly Added Auctions</h2>
+            <Link href="#" className="text-sm font-bold text-[#0E9B00] hover:underline">View all</Link>
+          </div>
+          
+          <div className="grid sm:grid-cols-2 lg:grid-cols-4 gap-5">
+            {displayNew.map((item, idx) => (
+              <div key={idx} className="bg-white rounded-xl shadow-sm border border-slate-100 overflow-hidden hover:shadow-md transition-shadow">
+                <div className="h-32 bg-slate-200 relative">
+                  <img src={item.images?.[0]?.url || 'https://via.placeholder.com/400x300'} alt="" className="w-full h-full object-cover" />
+                  <div className="absolute top-2 left-2 px-2 py-0.5 text-[9px] font-bold tracking-wider rounded-full bg-white text-[#1D293D] shadow-sm uppercase">
+                    Upcoming
+                  </div>
+                </div>
+                
+                <div className="p-4">
+                  <h3 className="font-bold text-[#1D293D] text-sm mb-1 truncate">{item.title}</h3>
+                  <div className="flex items-center gap-1 text-xs text-[#4B566B] mb-2 truncate">
+                    <FiMapPin className="text-[#0E9B00] shrink-0" size={12} /> 
+                    {item.address?.locality}, {item.address?.city}
+                  </div>
+                  <div className="flex items-center gap-1.5 text-[10px] text-[#626A78] font-medium mb-3 truncate">
+                    <MdAccountBalance className="text-[#FF6600] shrink-0" size={12} /> 
+                    {item.bankName || 'Bank of Baroda'}
+                  </div>
+                  
+                  <div className="flex justify-between items-end">
+                    <div>
+                      <p className="text-[9px] text-[#626A78] uppercase mb-0.5">Reserve Price</p>
+                      <p className="font-bold text-[#1D293D] text-sm">{formatPrice(item.reservePrice)}</p>
+                    </div>
+                    <div className="text-right">
+                      <p className="text-[9px] text-[#626A78] uppercase mb-0.5">Auction Date</p>
+                      <p className="font-bold text-[#1D293D] text-xs">15 Aug 2024</p>
+                    </div>
+                  </div>
                 </div>
               </div>
-              <div className="p-4">
-                <h3 className="font-semibold text-slate-900 dark:text-white line-clamp-2">{auction.title}</h3>
-                <p className="text-sm text-slate-500 flex items-center gap-1 mt-1"><FiMapPin size={12} /> {[auction.address?.locality, auction.address?.city].filter(Boolean).join(', ')}</p>
-                <div className="mt-3 space-y-1.5 text-sm">
-                  <div className="flex justify-between"><span className="text-slate-500">Reserve Price</span><span className="font-semibold text-gold-600">{formatPrice(auction.reservePrice)}</span></div>
-                  <div className="flex justify-between"><span className="text-slate-500">EMD Amount</span><span className="font-medium text-slate-700 dark:text-slate-300">{formatPrice(auction.emdAmount)}</span></div>
-                  <div className="flex justify-between"><span className="text-slate-500">Auction Date</span><span className="font-medium text-slate-700 dark:text-slate-300 flex items-center gap-1"><FiCalendar size={12} /> {new Date(auction.auctionDate).toLocaleDateString('en-IN')}</span></div>
+            ))}
+          </div>
+        </section>
+
+        {/* Sold Auctions (4 grid) */}
+        <section>
+          <div className="flex justify-between items-end mb-6">
+            <h2 className="text-xl font-bold text-[#1D293D]">Sold Auctions</h2>
+            <Link href="#" className="text-sm font-bold text-[#0E9B00] hover:underline">View all</Link>
+          </div>
+          
+          <div className="grid sm:grid-cols-2 lg:grid-cols-4 gap-5">
+            {displaySold.map((item, idx) => (
+              <div key={idx} className="bg-white rounded-xl shadow-sm border border-slate-100 overflow-hidden hover:shadow-md transition-shadow relative">
+                {/* Sold Overlay */}
+                <div className="absolute inset-0 bg-white/40 z-10 pointer-events-none"></div>
+                
+                <div className="h-32 bg-slate-200 relative">
+                  <img src={item.images?.[0]?.url || 'https://via.placeholder.com/400x300'} alt="" className="w-full h-full object-cover grayscale" />
+                  <div className="absolute top-2 left-2 px-2 py-0.5 text-[9px] font-bold tracking-wider rounded-full bg-[#1D293D] text-white shadow-sm uppercase z-20">
+                    Sold
+                  </div>
                 </div>
-                {auction.legalDocuments?.length > 0 && (
-                  <div className="flex items-center gap-1 mt-3 text-xs text-green-600"><FiFileText size={12} /> {auction.legalDocuments.length} legal documents available</div>
-                )}
+                
+                <div className="p-4 opacity-80">
+                  <h3 className="font-bold text-[#1D293D] text-sm mb-1 truncate">{item.title}</h3>
+                  <div className="flex items-center gap-1 text-xs text-[#4B566B] mb-2 truncate">
+                    <FiMapPin className="text-slate-400 shrink-0" size={12} /> 
+                    {item.address?.locality}, {item.address?.city}
+                  </div>
+                  <div className="flex items-center gap-1.5 text-[10px] text-[#626A78] font-medium mb-3 truncate">
+                    <MdAccountBalance className="text-slate-400 shrink-0" size={12} /> 
+                    {item.bankName || 'Bank of Baroda'}
+                  </div>
+                  
+                  <div className="flex justify-between items-end">
+                    <div>
+                      <p className="text-[9px] text-[#626A78] uppercase mb-0.5">Sold Price</p>
+                      <p className="font-bold text-[#1D293D] text-sm">{formatPrice(item.reservePrice * 1.15)}</p>
+                    </div>
+                    <div className="text-right">
+                      <p className="text-[9px] text-[#626A78] uppercase mb-0.5">Auction Date</p>
+                      <p className="font-bold text-[#1D293D] text-xs">01 Jul 2024</p>
+                    </div>
+                  </div>
+                </div>
               </div>
-            </Link>
-          ))}
-        </div>
-      )}
+            ))}
+          </div>
+        </section>
+
+      </div>
     </div>
   );
 }
