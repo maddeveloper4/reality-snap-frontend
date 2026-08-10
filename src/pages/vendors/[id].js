@@ -65,7 +65,7 @@ export default function VendorDetailPage() {
 
           {/* Hero Banner Image */}
           <div className="w-full h-64 md:h-[400px] rounded-2xl overflow-hidden bg-slate-900 shadow-sm mb-8">
-            <img src="/images/vendor-detail-hero.png" alt="Vendor Project Hero" className="w-full h-full object-cover" onError={(e) => e.target.src='https://via.placeholder.com/1200x500'} />
+            <img src="/images/banners/vendor-detail-hero.png" alt="Vendor Project Hero" className="w-full h-full object-cover" onError={(e) => e.target.src='https://via.placeholder.com/1200x500'} />
           </div>
 
           {/* Vendor Header Info */}

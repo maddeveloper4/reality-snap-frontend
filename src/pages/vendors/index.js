@@ -56,7 +56,7 @@ export default function VendorsPage() {
         {/* Hero Section */}
         <div className="relative w-full h-[350px] bg-[#183129] overflow-hidden flex flex-col items-center justify-center pt-8">
           <div className="absolute inset-0 opacity-40 mix-blend-overlay">
-            <img src="/images/vendors-hero.png" alt="Vendors Hero" className="w-full h-full object-cover" onError={(e) => e.target.src='https://via.placeholder.com/1200x400'} />
+            <img src="/images/banners/vendors-hero.png" alt="Vendors Hero" className="w-full h-full object-cover" onError={(e) => e.target.src='https://via.placeholder.com/1200x400'} />
           </div>
           <div className="absolute inset-0 bg-gradient-to-t from-[#183129]/90 via-transparent to-[#183129]/40"></div>
           
