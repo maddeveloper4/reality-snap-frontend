@@ -1,6 +1,5 @@
 import { useState, useEffect } from 'react';
 import { useRouter } from 'next/router';
-import { useAuth } from '@/context/AuthContext';
 import { auctionAPI } from '@/services/api';
 import { formatPrice } from '@/utils/cn';
 import { 
@@ -14,7 +13,6 @@ import { FaBed, FaBath, FaVectorSquare, FaCar, FaBuilding, FaCompass } from 'rea
 export default function AuctionDetailPage() {
   const router = useRouter();
   const { id } = router.query;
-  const { user } = useAuth();
   const [auction, setAuction] = useState(null);
   const [loading, setLoading] = useState(true);
   const [showInquiry, setShowInquiry] = useState(false);
