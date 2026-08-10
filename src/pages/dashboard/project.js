@@ -5,7 +5,7 @@ import { useAuth } from '@/context/AuthContext';
 import { projectAPI } from '@/services/api';
 import { getDashboardLinks } from '@/utils/dashboardNav';
 import { CITY, STATE, HYDERABAD_LOCALITIES } from '@/utils/locations';
-import DashboardSidebar from '@/components/layout/DashboardSidebar';
+import { FiBarChart2, FiUsers, FiSettings, FiList, FiDollarSign, FiPlus, FiEdit2, FiTrash2, FiEye, FiHome, FiHeart, FiPhone, FiMail, FiDownload, FiFilter, FiCheck, FiStar, FiZap, FiAward, FiLock, FiBell, FiMoreVertical, FiMapPin, FiCheckCircle, FiClock, FiSearch, FiChevronDown, FiUploadCloud } from 'react-icons/fi';
 
 /**
  * Create / edit a development. Builders only — the API derives the owning
