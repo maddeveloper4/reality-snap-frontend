@@ -5,13 +5,16 @@ import { useAuth } from '@/context/AuthContext';
 import { propertyAPI } from '@/services/api';
 import { formatPrice, formatArea, timeAgo } from '@/utils/cn';
 import toast from 'react-hot-toast';
-import { FiMapPin, FiHeart, FiCheck, FiHome, FiGitMerge } from 'react-icons/fi';
+import { FiMapPin, FiHeart, FiCheck, FiHome, FiGitMerge, FiChevronDown } from 'react-icons/fi';
+import { FaBed, FaBath, FaHome } from 'react-icons/fa';
 
 export default function SavedPage() {
   const { user, loading: authLoading } = useAuth();
   const router = useRouter();
   const [properties, setProperties] = useState([]);
   const [loading, setLoading] = useState(true);
+  const [activeTab, setActiveTab] = useState('All');
+  const [sortOption, setSortOption] = useState('Recently Added');
 
   useEffect(() => {
     if (!authLoading && !user) router.push('/auth/login');
@@ -38,87 +41,141 @@ export default function SavedPage() {
 
   if (authLoading || !user) return null;
 
+  const tabs = [
+    { name: 'All', count: properties.length },
+    { name: 'Buy', count: properties.filter(p => p.listingType === 'buy').length },
+    { name: 'Rent', count: properties.filter(p => p.listingType === 'rent').length },
+    { name: 'New Projects', count: 0 },
+    { name: 'Commercial', count: 0 },
+  ];
+
+  const filteredProperties = properties.filter(p => {
+    if (activeTab === 'All') return true;
+    if (activeTab === 'Buy') return p.listingType === 'buy';
+    if (activeTab === 'Rent') return p.listingType === 'rent';
+    return false;
+  });
+
   return (
-    <div className="max-w-7xl mx-auto px-4 py-8">
-      <div className="flex items-center justify-between mb-6">
-        <div>
-          <h1 className="text-2xl font-bold text-slate-900 dark:text-white">Saved Properties</h1>
-          <p className="text-slate-500 text-sm mt-1">{properties.length} {properties.length === 1 ? 'property' : 'properties'} saved</p>
+    <div className="bg-[#F4F6F9] min-h-screen pb-12">
+      {/* Hero Section */}
+      <div className="max-w-7xl mx-auto px-4 pt-6">
+        <div className="w-full rounded-2xl overflow-hidden shadow-xl">
+          <img 
+            src="/images/hero-banner.png" 
+            alt="Skyline Residences - Live Elevated. Life Redefined." 
+            className="w-full h-auto object-cover"
+          />
         </div>
-        {properties.length > 1 && (
-          <Link href="/compare" className="flex items-center gap-2 px-4 py-2 border border-slate-200 dark:border-slate-700 rounded-lg text-sm font-medium text-slate-700 dark:text-slate-300 hover:bg-slate-50 dark:hover:bg-slate-800">
-            <FiGitMerge size={16} /> Compare
-          </Link>
-        )}
       </div>
 
-      {loading ? (
-        <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-6">
-          {[...Array(6)].map((_, i) => (
-            <div key={i} className="bg-white dark:bg-slate-800 rounded-xl overflow-hidden animate-pulse border border-slate-200 dark:border-slate-700">
-              <div className="h-48 bg-slate-200 dark:bg-slate-700"></div>
-              <div className="p-4 space-y-3">
-                <div className="h-4 bg-slate-200 dark:bg-slate-700 rounded w-3/4"></div>
-                <div className="h-6 bg-slate-200 dark:bg-slate-700 rounded w-1/2"></div>
-              </div>
-            </div>
-          ))}
-        </div>
-      ) : properties.length === 0 ? (
-        <div className="text-center py-20">
-          <div className="w-16 h-16 rounded-full bg-brand-50 dark:bg-brand-900/30 text-brand-600 flex items-center justify-center mx-auto mb-4">
-            <FiHeart size={28} />
-          </div>
-          <h3 className="text-lg font-medium text-slate-700 dark:text-slate-300">No saved properties yet</h3>
-          <p className="text-slate-500 mt-1 mb-6">Tap the heart on any listing to save it here for later.</p>
-          <Link href="/properties?listingType=buy" className="inline-block px-6 py-3 bg-brand-600 text-white rounded-lg font-medium hover:bg-brand-700 transition">Browse Properties</Link>
-        </div>
-      ) : (
-        <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-6">
-          {properties.map((property) => (
-            <div key={property._id} className="relative bg-white dark:bg-slate-800 rounded-xl overflow-hidden border border-slate-200 dark:border-slate-700 property-card transition-all duration-200 hover:shadow-lg">
+      {/* Filter Tabs and Main Content */}
+      <div className="max-w-7xl mx-auto px-4 mt-8">
+        <div className="flex flex-wrap items-center justify-between mb-8 gap-4">
+          <div className="flex flex-wrap items-center gap-2">
+            {tabs.map(tab => (
               <button
-                onClick={(e) => handleUnsave(e, property._id)}
-                aria-label="Remove from saved"
-                className="absolute top-3 right-3 z-10 w-8 h-8 rounded-full bg-white/90 dark:bg-slate-900/80 flex items-center justify-center text-brand-600 hover:bg-white shadow-sm"
+                key={tab.name}
+                onClick={() => setActiveTab(tab.name)}
+                className={`px-4 py-2 rounded-full text-sm font-medium transition-colors ${
+                  activeTab === tab.name 
+                    ? 'bg-[#0E9B00] text-white' 
+                    : 'bg-white text-[#4B566B] hover:bg-slate-50 border border-slate-200'
+                }`}
               >
-                <FiHeart size={16} className="fill-brand-600" />
+                {tab.name} ({tab.count})
               </button>
-              <Link href={`/properties/${property.slug || property._id}`} className="block">
-                <div className="relative h-48 bg-slate-200 dark:bg-slate-700">
+            ))}
+          </div>
+          
+          <div className="flex items-center gap-3">
+             <span className="text-sm text-slate-500">Sort by:</span>
+             <button className="flex items-center gap-2 bg-white px-4 py-2 border border-slate-200 rounded-lg text-sm text-[#1D293D] font-medium">
+               {sortOption} <FiChevronDown />
+             </button>
+          </div>
+        </div>
+
+        <h2 className="text-xl font-semibold text-[#1D293D] mb-6">{properties.length} Saved Properties</h2>
+
+        {loading ? (
+          <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-6">
+            {[...Array(6)].map((_, i) => (
+              <div key={i} className="bg-white rounded-xl overflow-hidden animate-pulse border border-[#E6E9ED]">
+                <div className="h-56 bg-slate-200"></div>
+                <div className="p-4 space-y-3">
+                  <div className="h-4 bg-slate-200 rounded w-3/4"></div>
+                  <div className="h-6 bg-slate-200 rounded w-1/2"></div>
+                </div>
+              </div>
+            ))}
+          </div>
+        ) : properties.length === 0 ? (
+          <div className="text-center py-20 bg-white rounded-xl shadow-sm border border-[#E6E9ED]">
+            <div className="w-16 h-16 rounded-full bg-brand-50 text-brand-600 flex items-center justify-center mx-auto mb-4">
+              <FiHeart size={28} />
+            </div>
+            <h3 className="text-lg font-medium text-[#1D293D]">No saved properties yet</h3>
+            <p className="text-slate-500 mt-1 mb-6">Tap the heart on any listing to save it here for later.</p>
+            <Link href="/properties?listingType=buy" className="inline-block px-6 py-3 bg-[#0E9B00] text-white rounded-lg font-medium hover:bg-[#0F7715] transition">Browse Properties</Link>
+          </div>
+        ) : (
+          <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-6">
+            {filteredProperties.map((property) => (
+              <div key={property._id} className="bg-white rounded-xl overflow-hidden border border-[#E6E9ED] hover:shadow-lg transition-all duration-300">
+                <div className="relative h-56">
                   {property.images?.[0] ? (
                     <img src={property.images[0].url} alt={property.title} className="w-full h-full object-cover" />
                   ) : (
-                    <div className="flex items-center justify-center h-full text-slate-400"><FiHome size={32} /></div>
+                    <div className="flex items-center justify-center h-full bg-slate-100 text-slate-400"><FiHome size={32} /></div>
                   )}
-                  <div className="absolute top-3 left-3 flex gap-2">
-                    {property.isVerified && <span className="px-2 py-1 bg-brand-500 text-white text-xs rounded-full flex items-center gap-1"><FiCheck size={10} /> Verified</span>}
-                    {property.listingTier === 'featured' && <span className="px-2 py-1 bg-gold-500 text-white text-xs rounded-full">Featured</span>}
+                  <div className="absolute top-3 left-3">
+                    <span className="px-3 py-1 bg-white/90 text-[#1D293D] text-xs font-semibold rounded-full shadow-sm">RERA</span>
                   </div>
-                  <div className="absolute bottom-3 left-3 px-2 py-1 bg-black/60 text-white text-xs rounded">{property.listingType === 'rent' ? 'Rent' : 'Buy'}</div>
+                  <button
+                    onClick={(e) => handleUnsave(e, property._id)}
+                    className="absolute top-3 right-3 w-8 h-8 rounded-full bg-white/90 flex items-center justify-center text-[#FF1F2A] hover:bg-white shadow-sm"
+                  >
+                    <FiHeart size={18} className="fill-[#FF1F2A]" />
+                  </button>
                 </div>
+                
                 <div className="p-4">
-                  <h3 className="font-semibold text-slate-900 dark:text-white line-clamp-2">{property.title}</h3>
-                  <p className="text-xl font-bold text-brand-600 mt-1">{formatPrice(property.price)}{property.listingType === 'rent' ? '/mo' : ''}</p>
-                  <div className="flex items-center gap-2 text-xs text-slate-500 mt-2">
-                    <FiMapPin size={12} />
+                  <h3 className="text-lg font-semibold text-[#1D293D] truncate">{property.title}</h3>
+                  <div className="flex items-center gap-1.5 text-xs text-slate-500 mt-2 mb-4">
+                    <FiMapPin size={12} className="text-[#0E9B00]" />
                     <span className="truncate">{property.address?.locality}, {property.address?.city}</span>
                   </div>
-                  <div className="flex gap-3 mt-3 text-xs text-slate-600 dark:text-slate-400">
-                    {property.bedrooms && <span>{property.bedrooms} BHK</span>}
-                    <span>{formatArea(property.size)}</span>
-                    {property.pricePerSqFt && <span>{formatPrice(property.pricePerSqFt)}/sqft</span>}
+                  
+                  <div className="flex gap-2 mb-4">
+                    {property.bedrooms && (
+                      <span className="flex items-center gap-1 px-3 py-1 bg-[#ECFCE6] text-[#0E9B00] rounded-full text-xs font-medium">
+                        <FaBed size={12} /> {property.bedrooms}
+                      </span>
+                    )}
+                    {property.bathrooms && (
+                      <span className="flex items-center gap-1 px-3 py-1 bg-[#ECFCE6] text-[#0E9B00] rounded-full text-xs font-medium">
+                        <FaBath size={12} /> {property.bathrooms}
+                      </span>
+                    )}
+                    <span className="flex items-center gap-1 px-3 py-1 bg-[#ECFCE6] text-[#0E9B00] rounded-full text-xs font-medium">
+                      <FaHome size={12} /> Villa
+                    </span>
                   </div>
-                  <div className="flex items-center justify-between mt-3 pt-3 border-t border-slate-100 dark:border-slate-700">
-                    <span className="text-xs text-slate-400">{timeAgo(property.createdAt)}</span>
-                    <span className="text-xs text-slate-500 capitalize">{property.furnishing?.replace('_', ' ')}</span>
+                  
+                  <div className="flex items-end justify-between mt-2 pt-4 border-t border-slate-100">
+                    <div>
+                      <p className="text-xs text-slate-500 mb-0.5">Price</p>
+                      <p className="text-lg font-bold text-[#1D293D]">{formatPrice(property.price)}</p>
+                    </div>
+                    <span className="text-xs text-slate-400 font-medium">{timeAgo(property.createdAt)}</span>
                   </div>
                 </div>
-              </Link>
-            </div>
-          ))}
-        </div>
-      )}
+              </div>
+            ))}
+          </div>
+        )}
+      </div>
     </div>
   );
 }
