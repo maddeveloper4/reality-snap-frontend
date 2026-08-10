@@ -146,9 +146,9 @@ export default function Navbar() {
                       <Link href="/dashboard/settings" className="flex items-center gap-2 px-4 py-2 text-sm text-ink-600 dark:text-slate-200 hover:bg-sand-50 dark:hover:bg-white/5" onClick={() => setProfileOpen(false)}>
                         <FiSettings size={16} /> {t('nav.settings')}
                       </Link>
-                      {user.role === 'admin' && (
+                      {['admin', 'moderator', 'content_manager'].includes(user.role) && (
                         <Link href="/admin" className="flex items-center gap-2 px-4 py-2 text-sm text-brand-600 hover:bg-sand-50 dark:hover:bg-white/5" onClick={() => setProfileOpen(false)}>
-                          <FiSettings size={16} /> {t('nav.adminPanel')}
+                          <FiSettings size={16} /> {user.role === 'admin' ? t('nav.adminPanel') : 'Staff Panel'}
                         </Link>
                       )}
                       <button onClick={() => { logout(); setProfileOpen(false); }} className="flex items-center gap-2 w-full px-4 py-2 text-sm text-orange-600 hover:bg-orange-50 dark:hover:bg-white/5">

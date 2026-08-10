@@ -15,26 +15,46 @@ import {
  * navigation at all (the sidebar was `hidden lg:block`). This component owns
  * both the desktop rail and a scrollable mobile bar.
  */
-export const adminLinks = [
-  { href: '/admin', label: 'Dashboard', icon: FiBarChart2 },
-  { href: '/admin/properties', label: 'Properties', icon: FiHome },
-  { href: '/admin/projects', label: 'Projects', icon: FiLayers },
-  { href: '/admin/vendors', label: 'Vendors', icon: FiBriefcase },
-  { href: '/admin/builders', label: 'Builders', icon: FiGrid },
-  { href: '/admin/users', label: 'User Management', icon: FiUsers },
-  { href: '/admin/moderation', label: 'Moderation Queue', icon: FiShield },
-  { href: '/admin/subscriptions', label: 'Subscriptions', icon: FiDollarSign },
-  { href: '/admin/revenue', label: 'Revenue', icon: FiTrendingUp },
-  { href: '/admin/analytics', label: 'Analytics', icon: FiBarChart2 },
-  { href: '/admin/magazine', label: 'Magazine CMS', icon: FiFileText },
-  { href: '/admin/auctions', label: 'Auctions', icon: FiPackage },
-  { href: '/admin/settings', label: 'Settings', icon: FiSettings },
-];
+export function getAdminLinks(role) {
+  if (role === 'moderator') {
+    return [
+      { href: '/admin', label: 'Dashboard', icon: FiBarChart2 },
+      { href: '/admin/moderation', label: 'Moderation Queue', icon: FiShield },
+    ];
+  }
+
+  if (role === 'content_manager') {
+    return [
+      { href: '/admin', label: 'Dashboard', icon: FiBarChart2 },
+      { href: '/admin/magazine', label: 'Magazine CMS', icon: FiFileText },
+    ];
+  }
+
+  return [
+    { href: '/admin', label: 'Dashboard', icon: FiBarChart2 },
+    { href: '/admin/properties', label: 'Properties', icon: FiHome },
+    { href: '/admin/projects', label: 'Projects', icon: FiLayers },
+    { href: '/admin/vendors', label: 'Vendors', icon: FiBriefcase },
+    { href: '/admin/builders', label: 'Builders', icon: FiGrid },
+    { href: '/admin/users', label: 'User Management', icon: FiUsers },
+    { href: '/admin/moderation', label: 'Moderation Queue', icon: FiShield },
+    { href: '/admin/subscriptions', label: 'Subscriptions', icon: FiDollarSign },
+    { href: '/admin/revenue', label: 'Revenue', icon: FiTrendingUp },
+    { href: '/admin/analytics', label: 'Analytics', icon: FiBarChart2 },
+    { href: '/admin/magazine', label: 'Magazine CMS', icon: FiFileText },
+    { href: '/admin/auctions', label: 'Auctions', icon: FiPackage },
+    { href: '/admin/settings', label: 'Settings', icon: FiSettings },
+  ];
+}
 
 export default function AdminSidebar() {
   const router = useRouter();
-  const { logout } = useAuth();
+  const { logout, user } = useAuth();
   const isActive = (href) => router.pathname === href;
+
+  if (!user) return null;
+
+  const adminLinks = getAdminLinks(user.role);
 
   return (
     <>

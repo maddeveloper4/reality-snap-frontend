@@ -16,7 +16,9 @@ export default function AdminDashboard() {
   const [loading, setLoading] = useState(true);
 
   useEffect(() => {
-    if (!authLoading && (!user || user.role !== 'admin')) router.push('/auth/login');
+    if (!authLoading && (!user || !['admin', 'moderator', 'content_manager'].includes(user.role))) {
+      router.push('/auth/login');
+    }
     if (user?.role === 'admin') fetchDashboard();
   }, [user, authLoading]);
 
@@ -35,7 +37,7 @@ export default function AdminDashboard() {
     } catch (err) { console.error(err); }
   };
 
-  if (authLoading || !user || user.role !== 'admin') return null;
+  if (authLoading || !user || !['admin', 'moderator', 'content_manager'].includes(user.role)) return null;
 
   return (
     <div className="min-h-screen bg-slate-50 dark:bg-[var(--background)]">

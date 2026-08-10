@@ -33,6 +33,16 @@ export function getDashboardLinks(role) {
       { href: '/dashboard/settings', label: 'Settings', icon: FiSettings },
     ];
   }
+  if (role === 'buyer') {
+    return [
+      { href: '/dashboard', label: 'Overview', icon: FiBarChart2 },
+      { href: '/dashboard/leads', label: 'My Leads & Inquiries', icon: FiUsers },
+      { href: '/saved', label: 'Saved Properties', icon: FiList },
+      { href: '/dashboard/settings', label: 'Settings', icon: FiSettings },
+    ];
+  }
+
+  // owner and agent get the standard property management dashboard
   return [
     { href: '/dashboard', label: 'Overview', icon: FiBarChart2 },
     { href: '/dashboard/create-listing', label: 'Create Listing', icon: FiPlus },

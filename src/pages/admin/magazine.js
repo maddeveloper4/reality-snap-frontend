@@ -18,7 +18,7 @@ export default function AdminMagazine() {
   const [form, setForm] = useState({ title: '', content: '', excerpt: '', category: 'news', tags: '', isFeatured: false, status: 'draft' });
 
   useEffect(() => {
-    if (!authLoading && (!user || user.role !== 'admin')) router.push('/auth/login');
+    if (!authLoading && (!user || !['admin', 'content_manager'].includes(user.role))) router.push('/auth/login');
     if (user?.role === 'admin') fetchArticles();
   }, [user, authLoading]);
 
@@ -47,7 +47,7 @@ export default function AdminMagazine() {
     } catch (err) { toast.error('Failed to delete'); }
   };
 
-  if (authLoading || !user || user.role !== 'admin') return null;
+  if (authLoading || !user || !['admin', 'content_manager'].includes(user.role)) return null;
 
   return (
     <div className="min-h-screen bg-slate-50 dark:bg-[var(--background)]">

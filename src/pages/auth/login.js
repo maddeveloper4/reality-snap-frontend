@@ -12,6 +12,9 @@ const demoAccounts = [
   { label: 'Admin', email: process.env.NEXT_PUBLIC_DEMO_ADMIN_EMAIL, password: process.env.NEXT_PUBLIC_DEMO_ADMIN_PASSWORD || 'password123', color: 'bg-orange-500' },
   { label: 'Vendor', email: process.env.NEXT_PUBLIC_DEMO_VENDOR_EMAIL, password: process.env.NEXT_PUBLIC_DEMO_VENDOR_PASSWORD || 'password123', color: 'bg-brand-700' },
   { label: 'Builder', email: process.env.NEXT_PUBLIC_DEMO_BUILDER_EMAIL, password: process.env.NEXT_PUBLIC_DEMO_BUILDER_PASSWORD || 'password123', color: 'bg-gold-600' },
+  { label: 'Owner', email: process.env.NEXT_PUBLIC_DEMO_OWNER_EMAIL, password: process.env.NEXT_PUBLIC_DEMO_OWNER_PASSWORD || 'password123', color: 'bg-slate-700' },
+  { label: 'Content Mgr', email: process.env.NEXT_PUBLIC_DEMO_CONTENT_MANAGER_EMAIL, password: process.env.NEXT_PUBLIC_DEMO_CONTENT_MANAGER_PASSWORD || 'password123', color: 'bg-purple-600' },
+  { label: 'Moderator', email: process.env.NEXT_PUBLIC_DEMO_MODERATOR_EMAIL, password: process.env.NEXT_PUBLIC_DEMO_MODERATOR_PASSWORD || 'password123', color: 'bg-blue-600' },
 ];
 
 export default function LoginPage() {
