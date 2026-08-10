@@ -7,10 +7,11 @@ import { FiUser, FiMail, FiLock, FiPhone, FiEye, FiEyeOff } from 'react-icons/fi
 import Logo from '@/components/layout/Logo';
 
 const roles = [
-  { id: 'buyer', label: 'Buyer', desc: 'Looking to buy or rent a property' },
-  { id: 'agent', label: 'Agent / Owner', desc: 'List and manage properties' },
-  { id: 'vendor', label: 'Vendor', desc: 'Offer property-related services' },
+  { id: 'buyer',   label: 'Buyer',   desc: 'Looking to buy or rent a property' },
+  { id: 'agent',   label: 'Agent',   desc: 'List & manage client properties' },
+  { id: 'owner',   label: 'Owner',   desc: 'List your own property directly' },
   { id: 'builder', label: 'Builder', desc: 'Showcase development projects' },
+  { id: 'vendor',  label: 'Vendor',  desc: 'Offer property-related services' },
 ];
 
 export default function RegisterPage() {
@@ -61,7 +62,7 @@ export default function RegisterPage() {
 
           <div className="mb-6">
             <label className="block text-sm font-medium text-slate-700 dark:text-slate-300 mb-2">I am a</label>
-            <div className="grid grid-cols-2 gap-2">
+            <div className="grid grid-cols-2 sm:grid-cols-3 gap-2">
               {roles.map((role) => (
                 <button key={role.id} type="button" onClick={() => setFormData({ ...formData, role: role.id })} className={`p-3 rounded-xl text-left border transition ${formData.role === role.id ? 'border-brand-500 bg-brand-50 dark:bg-brand-900/20' : 'border-slate-200 dark:border-slate-700 hover:border-slate-300'}`}>
                   <div className={`text-sm font-medium ${formData.role === role.id ? 'text-brand-600' : 'text-slate-700 dark:text-slate-300'}`}>{role.label}</div>

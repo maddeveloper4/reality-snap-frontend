@@ -202,7 +202,7 @@ export default function PropertiesPage() {
 
 
       {/* Page Content */}
-      <div className={view === 'map' ? 'max-w-[1440px] mx-auto px-4 py-6 mt-8' : 'max-w-[1200px] mx-auto px-4 pt-12 pb-20'}>
+      <div className={view === 'map' ? 'max-w-[1440px] mx-auto px-4 py-6 mt-8' : 'max-w-[1200px] mx-auto px-4 pt-20 pb-20'}>
         <div className="flex flex-wrap items-center justify-between gap-3 mb-6">
           <div>
             <p className="text-sm font-bold text-[#1D293D]">
