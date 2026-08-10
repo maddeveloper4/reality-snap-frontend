@@ -4,15 +4,8 @@ import { useRouter } from 'next/router';
 import { useAuth } from '@/context/AuthContext';
 import { leadAPI } from '@/services/api';
 import { timeAgo } from '@/utils/cn';
-import { FiPhone, FiMail, FiBarChart2, FiUsers, FiSettings, FiList, FiDollarSign, FiDownload, FiFilter } from 'react-icons/fi';
+ DashboardSidebar from '@/components/layout/DashboardSidebar';
 
-const sidebarLinks = [
-  { href: '/dashboard', label: 'Overview', icon: FiBarChart2 },
-  { href: '/dashboard/listings', label: 'My Listings', icon: FiList },
-  { href: '/dashboard/leads', label: 'Leads', icon: FiUsers },
-  { href: '/dashboard/subscription', label: 'Subscription', icon: FiDollarSign },
-  { href: '/dashboard/settings', label: 'Settings', icon: FiSettings },
-];
 
 const statusColors = {
   new: 'bg-brand-100 text-brand-700',
@@ -65,15 +58,7 @@ export default function DashboardLeads() {
   return (
     <div className="min-h-screen bg-slate-50 dark:bg-[var(--background)]">
       <div className="flex">
-        <aside className="w-64 min-h-[calc(100vh-64px)] bg-white dark:bg-slate-900 border-r border-slate-200 dark:border-slate-700 p-4 hidden lg:block">
-          <nav className="space-y-1">
-            {sidebarLinks.map(({ href, label, icon: Icon }) => (
-              <Link key={href} href={href} className={`flex items-center gap-3 px-3 py-2.5 rounded-lg text-sm font-medium transition ${router.pathname === href ? 'bg-brand-50 dark:bg-brand-900/20 text-brand-600' : 'text-slate-600 dark:text-slate-300 hover:bg-slate-50 dark:hover:bg-slate-800'}`}>
-                <Icon size={18} /> {label}
-              </Link>
-            ))}
-          </nav>
-        </aside>
+        <DashboardSidebar />
 
         <main className="flex-1 p-6">
           <div className="flex items-center justify-between mb-6">

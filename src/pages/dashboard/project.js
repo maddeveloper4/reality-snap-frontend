@@ -5,7 +5,7 @@ import { useAuth } from '@/context/AuthContext';
 import { projectAPI } from '@/services/api';
 import { getDashboardLinks } from '@/utils/dashboardNav';
 import { CITY, STATE, HYDERABAD_LOCALITIES } from '@/utils/locations';
-import { FiArrowLeft, FiArrowRight, FiCheck, FiLock } from 'react-icons/fi';
+ DashboardSidebar from '@/components/layout/DashboardSidebar';
 
 /**
  * Create / edit a development. Builders only — the API derives the owning
@@ -144,25 +144,7 @@ export default function DashboardProject() {
   return (
     <div className="max-w-7xl mx-auto px-4 py-8">
       <div className="grid lg:grid-cols-[16rem_1fr] gap-6">
-        <aside className="hidden lg:block">
-          <div className="rounded-2xl border border-ink-100 dark:border-white/10 bg-white dark:bg-[var(--card)] p-3">
-            <nav className="space-y-1">
-              {getDashboardLinks(user.role).map(({ href, label, icon: Icon }) => (
-                <Link
-                  key={href}
-                  href={href}
-                  className={`flex items-center gap-3 px-3 py-2.5 rounded-lg text-sm font-medium transition ${
-                    router.pathname === href
-                      ? 'bg-brand-50 dark:bg-brand-500/15 text-brand-600'
-                      : 'text-ink-600 dark:text-slate-300 hover:bg-ink-50 dark:hover:bg-white/5'
-                  }`}
-                >
-                  <Icon size={18} /> {label}
-                </Link>
-              ))}
-            </nav>
-          </div>
-        </aside>
+        <DashboardSidebar />
 
         <main className="min-w-0">
           <h1 className="text-2xl font-bold text-ink-900 dark:text-white mb-1">
