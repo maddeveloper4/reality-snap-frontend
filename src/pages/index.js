@@ -64,6 +64,13 @@ export default function HomePage() {
   const { t } = useLanguage();
   const [tab, setTab] = useState('buy');
   const [location, setLocation] = useState('');
+  const [isPropertyTypeOpen, setIsPropertyTypeOpen] = useState(false);
+  const [selectedTypes, setSelectedTypes] = useState({
+    'House/Villa': true, 'Flat/Apartment': true, 'Builder Floor': false, 'Farm House': false, 'Studio': false, 'Plot/Land': false, 'Serviced Apartments': false, 'Other': false
+  });
+  const [selectedCommercialTypes, setSelectedCommercialTypes] = useState({
+    'Ready to move offices': true, 'Shop & Retail': true, 'Warehouse': false, 'Agricultural/Farm Land': false, 'Factory & Manufacturing': false, 'Commercial Land': false, 'Industrial Land/Plots': false, 'Cold Storage': false, 'Hotel/Resorts': false
+  });
   const [properties, setProperties] = useState(fallbackProperties);
   const [articles, setArticles] = useState(fallbackArticles);
 
@@ -119,38 +126,66 @@ export default function HomePage() {
           </h1>
           
           <div className="w-[95%] max-w-[1000px] absolute -bottom-12 left-1/2 -translate-x-1/2">
-            <div className="flex px-4 md:px-6">
-               {SEARCH_TABS.map((s) => (
+            
+            {/* Search Tabs (Pills) */}
+            <div className="flex px-4 md:px-6 gap-2 mb-2">
+               {[{key: 'buy', label: 'Buy'}, {key: 'rent', label: 'Rent'}, {key: 'commercial', label: 'Commercial'}, {key: 'projects', label: 'New Homes'}].map((s) => (
                   <button 
                     key={s.key}
-                    onClick={() => setTab(s.key)}
-                    className={`px-6 py-3 font-bold rounded-t-xl transition-colors ${tab === s.key ? 'bg-[#0E9B00] text-white' : 'bg-white/95 hover:bg-white text-[#1D293D] hidden sm:block'}`}>
+                    onClick={() => { setTab(s.key); setIsPropertyTypeOpen(false); }}
+                    className={`px-5 py-2 text-xs font-bold rounded-full transition-colors ${tab === s.key ? 'bg-[#0E9B00] text-white shadow-md' : 'bg-white/95 hover:bg-white text-[#1D293D] shadow-sm hidden sm:block'}`}>
                     {s.label}
                   </button>
                ))}
             </div>
             
-            <form onSubmit={handleSearch} className="bg-white rounded-2xl shadow-xl p-3 flex flex-col md:flex-row gap-3 relative z-20">
-              <div className="w-full md:w-[220px] relative border border-slate-200 rounded-xl bg-slate-50 shrink-0">
-                <select className="w-full appearance-none pl-5 pr-10 py-4 bg-transparent text-sm text-[#1D293D] font-bold focus:outline-none cursor-pointer">
-                  <option value="">Property Types</option>
-                </select>
-                <FiChevronDown className="absolute right-4 top-1/2 -translate-y-1/2 text-slate-400 pointer-events-none" />
+            <form onSubmit={handleSearch} className="bg-white rounded-[20px] shadow-2xl p-2.5 flex flex-col md:flex-row gap-2 relative z-20">
+              
+              {/* Property Types Custom Dropdown */}
+              <div className="w-full md:w-[220px] relative border border-slate-100 rounded-xl bg-white hover:bg-slate-50 transition-colors shrink-0">
+                <button 
+                  type="button"
+                  onClick={() => setIsPropertyTypeOpen(!isPropertyTypeOpen)}
+                  className="w-full h-full px-5 py-3.5 text-xs text-[#1D293D] font-bold flex items-center justify-between focus:outline-none"
+                >
+                  {tab === 'commercial' ? 'Commercial Types' : 'Property Types'}
+                  <FiChevronDown className={`text-slate-400 transition-transform ${isPropertyTypeOpen ? 'rotate-180' : ''}`} />
+                </button>
+                
+                {isPropertyTypeOpen && (
+                  <div className="absolute top-full left-0 mt-2 w-full md:w-[600px] bg-white rounded-xl shadow-2xl border border-slate-100 p-6 z-[500] text-left">
+                     <div className="flex justify-between items-center mb-6">
+                        <span className="text-sm font-bold text-[#1D293D]">{tab === 'commercial' ? 'Commercial Types' : 'Property Types'}</span>
+                        <button type="button" className="text-xs font-bold text-[#0E9B00] hover:underline" onClick={() => tab === 'commercial' ? setSelectedCommercialTypes(Object.keys(selectedCommercialTypes).reduce((a, k) => ({...a, [k]: false}), {})) : setSelectedTypes(Object.keys(selectedTypes).reduce((a, k) => ({...a, [k]: false}), {}))}>Clear</button>
+                     </div>
+                     
+                     <div className="grid grid-cols-2 md:grid-cols-3 gap-y-4 gap-x-2">
+                        {Object.entries(tab === 'commercial' ? selectedCommercialTypes : selectedTypes).map(([label, checked]) => (
+                           <label key={label} className="flex items-center gap-3 cursor-pointer group">
+                              <div className={`w-4 h-4 rounded-full border flex items-center justify-center transition-colors ${checked ? 'bg-[#0E9B00] border-[#0E9B00]' : 'bg-slate-50 border-slate-200 group-hover:border-[#0E9B00]'}`}>
+                                {checked ? <FiCheck className="text-white size-3" /> : <div className="w-1.5 h-1.5 rounded-full bg-slate-300"></div>}
+                              </div>
+                              <span className="text-xs font-bold text-[#1D293D] group-hover:text-[#0E9B00] transition-colors">{label}</span>
+                           </label>
+                        ))}
+                     </div>
+                  </div>
+                )}
               </div>
               
-              <div className="flex-1 flex items-center px-4 border border-slate-200 rounded-xl bg-slate-50 relative">
-                <FiMapPin className="text-[#0E9B00] absolute left-4" />
+              <div className="flex-1 flex items-center px-4 border border-slate-100 rounded-xl bg-white relative hover:bg-slate-50 transition-colors">
+                <FiMapPin className="text-slate-300 absolute left-4" size={16} />
                 <input 
                   type="text" 
                   value={location} 
                   onChange={(e) => setLocation(e.target.value)}
                   placeholder="Search by location, landmark or project..." 
-                  className="w-full pl-8 py-4 bg-transparent text-sm focus:outline-none text-[#1D293D]" 
+                  className="w-full pl-8 py-3.5 bg-transparent text-xs font-bold focus:outline-none text-[#1D293D] placeholder-slate-400" 
                 />
               </div>
               
-              <button type="submit" className="w-full md:w-[140px] py-4 bg-[#0E9B00] text-white font-bold rounded-xl hover:bg-[#0F7715] transition-colors flex items-center justify-center gap-2 shrink-0">
-                <FiSearch /> Search
+              <button type="submit" className="w-full md:w-[130px] py-3.5 bg-[#0E9B00] text-white font-bold text-sm rounded-xl hover:bg-[#0F7715] transition-colors flex items-center justify-center gap-2 shrink-0">
+                <FiSearch size={16} /> Search
               </button>
             </form>
           </div>
