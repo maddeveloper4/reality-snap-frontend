@@ -14,8 +14,8 @@ import { formatPrice } from '@/utils/cn';
  */
 function Chip({ icon: Icon, children }) {
   return (
-    <span className="inline-flex items-center gap-1.5 rounded-full bg-brand-50 dark:bg-brand-500/10 px-3 py-1.5 text-xs font-medium text-ink-700 dark:text-slate-200">
-      <Icon size={14} className="text-ink-500 dark:text-slate-300" />
+    <span className="inline-flex items-center gap-1.5 rounded-full bg-[#ECFCE6] border border-[#0E9B00]/20 px-3 py-1.5 text-[11px] font-bold text-[#0E9B00]">
+      <Icon size={14} />
       {children}
     </span>
   );
@@ -130,7 +130,9 @@ export default function PropertyCard({
         <div className="mt-4 flex items-end justify-between gap-3 pt-1">
           <div>
             <p className="text-[11px] text-ink-400 dark:text-slate-400">Price</p>
-            <p className="text-lg font-bold text-ink-900 dark:text-white">{formatPrice(price)}</p>
+            <p className="text-lg font-bold text-ink-900 dark:text-white">
+              {formatPrice(price)}{property.listingType === 'rent' ? <span className="text-[11px] font-normal text-slate-500">/mo</span> : ''}
+            </p>
           </div>
 
           {cta ? (
