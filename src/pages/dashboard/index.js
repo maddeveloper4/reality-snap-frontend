@@ -6,7 +6,7 @@ import { propertyAPI, leadAPI, vendorAPI } from '@/services/api';
 import { formatPrice, timeAgo } from '@/utils/cn';
 import { getDashboardLinks, VENDOR_CATEGORIES } from '@/utils/dashboardNav';
 import { FiPlus, FiList, FiUsers, FiBarChart2, FiSettings, FiCreditCard, FiEye, FiMessageSquare, FiTrendingUp, FiPackage, FiEdit, FiTrash2, FiPause, FiPlay, FiBriefcase } from 'react-icons/fi';
- DashboardSidebar from '@/components/layout/DashboardSidebar';
+import DashboardSidebar from '@/components/layout/DashboardSidebar';
 
 export default function DashboardPage() {
   const { user, loading: authLoading } = useAuth();

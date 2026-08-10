@@ -4,7 +4,7 @@ import { useRouter } from 'next/router';
 import { useAuth } from '@/context/AuthContext';
 import { paymentAPI } from '@/services/api';
 import { formatPrice } from '@/utils/cn';
- DashboardSidebar from '@/components/layout/DashboardSidebar';
+import DashboardSidebar from '@/components/layout/DashboardSidebar';
 
 
 const planIcons = { free: FiStar, silver: FiZap, gold: FiAward, platinum: FiAward };

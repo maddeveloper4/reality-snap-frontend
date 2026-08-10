@@ -4,7 +4,7 @@ import { useRouter } from 'next/router';
 import { useAuth } from '@/context/AuthContext';
 import { authAPI } from '@/services/api';
 import toast from 'react-hot-toast';
- DashboardSidebar from '@/components/layout/DashboardSidebar';
+import DashboardSidebar from '@/components/layout/DashboardSidebar';
 
 
 export default function DashboardSettings() {

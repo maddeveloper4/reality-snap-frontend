@@ -5,7 +5,7 @@ import { useAuth } from '@/context/AuthContext';
 import { projectAPI } from '@/services/api';
 import { getDashboardLinks } from '@/utils/dashboardNav';
 import { CITY, STATE, HYDERABAD_LOCALITIES } from '@/utils/locations';
- DashboardSidebar from '@/components/layout/DashboardSidebar';
+import DashboardSidebar from '@/components/layout/DashboardSidebar';
 
 /**
  * Create / edit a development. Builders only — the API derives the owning

@@ -4,7 +4,7 @@ import { useRouter } from 'next/router';
 import { useAuth } from '@/context/AuthContext';
 import { leadAPI } from '@/services/api';
 import { timeAgo } from '@/utils/cn';
- DashboardSidebar from '@/components/layout/DashboardSidebar';
+import DashboardSidebar from '@/components/layout/DashboardSidebar';
 
 
 const statusColors = {

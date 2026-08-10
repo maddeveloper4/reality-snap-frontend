@@ -5,7 +5,7 @@ import { useAuth } from '@/context/AuthContext';
 import { projectAPI } from '@/services/api';
 import { getDashboardLinks } from '@/utils/dashboardNav';
 import { formatPrice } from '@/utils/cn';
- DashboardSidebar from '@/components/layout/DashboardSidebar';
+import DashboardSidebar from '@/components/layout/DashboardSidebar';
 
 /** A builder's own developments. Mirrors the vendor listings dashboard. */
 export default function DashboardProjects() {

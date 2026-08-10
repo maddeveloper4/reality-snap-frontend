@@ -5,7 +5,7 @@ import { useAuth } from '@/context/AuthContext';
 import { vendorAPI } from '@/services/api';
 import { getDashboardLinks, VENDOR_CATEGORIES } from '@/utils/dashboardNav';
 import { FiPlus, FiEdit2, FiTrash2, FiEye, FiBriefcase } from 'react-icons/fi';
- DashboardSidebar from '@/components/layout/DashboardSidebar';
+import DashboardSidebar from '@/components/layout/DashboardSidebar';
 
 const statusBadge = (status) => {
   const map = {
