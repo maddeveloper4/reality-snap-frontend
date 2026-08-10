@@ -19,7 +19,14 @@ api.interceptors.request.use((config) => {
 api.interceptors.response.use(
   (response) => response,
   async (error) => {
-    if (error.response?.status === 401) {
+    const originalRequest = error.config;
+    if (
+      error.response?.status === 401 && 
+      originalRequest && 
+      !originalRequest.url.includes('/auth/login') && 
+      !originalRequest.url.includes('/auth/register') && 
+      !originalRequest.url.includes('/auth/refresh-token')
+    ) {
       const refreshToken = localStorage.getItem('refreshToken');
       if (refreshToken) {
         try {
