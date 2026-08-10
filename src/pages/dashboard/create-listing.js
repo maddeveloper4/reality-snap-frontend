@@ -5,6 +5,8 @@ import { propertyAPI } from '@/services/api';
 import { HYDERABAD_LOCALITIES, CITY, STATE } from '@/utils/locations';
 import toast from 'react-hot-toast';
 import { FiArrowLeft, FiArrowRight, FiUpload, FiPlus, FiX, FiLock } from 'react-icons/fi';
+import DashboardSidebar from '@/components/layout/DashboardSidebar';
+import { formatPrice } from '@/utils/cn';
 
 const steps = ['Property Type', 'Details', 'Location', 'Media', 'Pricing', 'Review'];
 const amenitiesList = ['Gym', 'Swimming Pool', 'Parking', 'Security', 'Power Backup', 'Lift', 'Garden', 'Club House', 'Children Play Area', 'Sports Facility', 'Rain Water Harvesting', 'Fire Safety', 'Intercom', 'Gas Pipeline', 'Visitor Parking', 'Jogging Track'];
@@ -60,9 +62,14 @@ export default function CreateListingPage() {
   const lockedClass = "w-full px-3 py-2.5 rounded-lg border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-900/40 text-slate-500 text-sm flex items-center gap-2 cursor-not-allowed";
 
   return (
-    <div className="max-w-4xl mx-auto px-4 py-8">
-      <button onClick={() => router.back()} className="flex items-center gap-2 text-sm text-slate-500 hover:text-brand-600 mb-6"><FiArrowLeft /> Back</button>
-      <h1 className="text-2xl font-bold text-slate-900 dark:text-white mb-2">Create New Listing</h1>
+    <div className="min-h-screen bg-slate-50 dark:bg-[var(--background)]">
+      <div className="flex flex-col lg:flex-row gap-8">
+        <DashboardSidebar />
+        
+        <main className="flex-1 p-6 lg:p-8">
+          <div className="max-w-4xl mx-auto">
+            <button onClick={() => router.back()} className="flex items-center gap-2 text-sm text-slate-500 hover:text-brand-600 mb-6"><FiArrowLeft /> Back</button>
+            <h1 className="text-2xl font-bold text-slate-900 dark:text-white mb-2">Create New Listing</h1>
 
       {/* Progress */}
       <div className="flex items-center gap-2 mb-8 overflow-x-auto">
@@ -237,6 +244,10 @@ export default function CreateListingPage() {
             </button>
           )}
         </div>
+      </div>
+      
+          </div>
+        </main>
       </div>
     </div>
   );

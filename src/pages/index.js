@@ -23,7 +23,7 @@ const PropertyMap = dynamic(() => import('@/components/map/PropertyMap'), {
   ),
 });
 
-const HERO_IMAGE = '/images/home-hero.png'; // Will fallback to unspash if missing
+const HERO_IMAGE = 'https://images.unsplash.com/photo-1570129477492-45c003edd2be?auto=format&fit=crop&w=1920&q=80';
 
 const SEARCH_TABS = [
   { key: 'buy', label: 'Buy' },
@@ -276,9 +276,9 @@ export default function HomePage() {
           <h2 className="text-2xl font-bold text-[#1D293D] mb-8">Popular Builders</h2>
           <div className="grid md:grid-cols-3 gap-6">
             {[
-              { name: 'Aparna Constructions', verified: true, rating: 4.8, new: 12, ongoing: 3, logo: 'https://via.placeholder.com/100?text=AC', img: 'https://images.unsplash.com/photo-1545324418-cc1a3fa10c00?w=600&q=80' },
-              { name: 'My Home Group', verified: true, rating: 4.9, new: 8, ongoing: 5, logo: 'https://via.placeholder.com/100?text=MH', img: 'https://images.unsplash.com/photo-1486406146926-c627a92ad1ab?w=600&q=80' },
-              { name: 'Prestige Estates', verified: true, rating: 4.7, new: 15, ongoing: 2, logo: 'https://via.placeholder.com/100?text=PE', img: 'https://images.unsplash.com/photo-1522708323590-d24dbb6b0267?w=600&q=80' },
+              { name: 'Prestige Estates', verified: true, rating: 4.7, new: 15, ongoing: 2, logo: 'https://placehold.co/100x100?text=PE', img: 'https://images.unsplash.com/photo-1522708323590-d24dbb6b0267?w=600&q=80' },
+              { name: 'MyHome Constructions', verified: true, rating: 4.8, new: 8, ongoing: 4, logo: 'https://placehold.co/100x100?text=MH', img: 'https://images.unsplash.com/photo-1600596542815-ffad4c1539a9?w=600&q=80' },
+              { name: 'Aparna Constructions', verified: true, rating: 4.6, new: 12, ongoing: 5, logo: 'https://placehold.co/100x100?text=AC', img: 'https://images.unsplash.com/photo-1512917774080-9991f1c4c750?w=600&q=80' },
             ].map((builder, idx) => (
               <div key={idx} className="bg-white rounded-2xl border border-slate-200 shadow-sm overflow-hidden group">
                 <div className="h-32 relative bg-slate-200">
@@ -378,7 +378,7 @@ export default function HomePage() {
                 We take the guesswork out of property — verified listings, real market insight, and expert help from first search to final keys. Experience real estate without the hassle.
               </p>
               <div className="relative w-full aspect-square max-w-[400px] mx-auto">
-                 <img src="/images/why-us-house.png" alt="Why Choose Us" className="w-full h-full object-contain" onError={(e) => e.target.src='https://images.unsplash.com/photo-1512917774080-9991f1c4c750?w=600&q=80'} />
+                 <img src="https://images.unsplash.com/photo-1512917774080-9991f1c4c750?w=600&q=80" alt="Why Choose Us" className="w-full h-full object-contain" />
               </div>
             </div>
 
@@ -455,7 +455,7 @@ export default function HomePage() {
               </div>
               
               <div className="hidden lg:flex justify-end relative h-64">
-                <img src="/images/app-mockup.png" alt="App Mockup" className="absolute top-1/2 -translate-y-1/2 max-h-[150%] object-contain drop-shadow-2xl" onError={(e) => e.target.style.display='none'} />
+                <img src="https://images.unsplash.com/photo-1512917774080-9991f1c4c750?w=600&q=80" alt="App Mockup" className="absolute top-1/2 -translate-y-1/2 max-h-[150%] object-contain drop-shadow-2xl opacity-50" />
               </div>
             </div>
             
