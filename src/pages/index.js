@@ -110,11 +110,11 @@ export default function HomePage() {
         <div className="absolute inset-0 bg-gradient-to-t from-[#183129]/90 via-transparent to-[#183129]/40"></div>
         
         <div className="relative z-10 text-center px-4 w-full flex flex-col items-center pt-10">
-          <h1 className="text-4xl md:text-5xl font-bold text-white mb-14 drop-shadow-md">
+          <h1 className="text-4xl md:text-5xl font-bold text-white mb-8 drop-shadow-md">
             Find Your Dream Property
           </h1>
           
-          <div className="w-[95%] max-w-[1000px] absolute -bottom-12 left-1/2 -translate-x-1/2">
+          <div className="w-[95%] max-w-[1000px] mt-6">
             
             {/* Search Tabs (Pills) */}
             <div className="flex px-4 md:px-6 gap-2 mb-2">
@@ -182,7 +182,7 @@ export default function HomePage() {
       </section>
 
       {/* 2. MAP SEARCH SECTION */}
-      <section className="pt-28 pb-16">
+      <section className="py-16">
         <div className="max-w-[1200px] mx-auto px-4">
           <div className="grid lg:grid-cols-[1.5fr_2.5fr] gap-10 items-center">
             <div>
