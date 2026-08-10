@@ -33,17 +33,6 @@ const SEARCH_TABS = [
   { key: 'land', label: 'Plot/Land' },
 ];
 
-const fallbackProperties = [
-  { _id: 'f1', demo: true, title: 'Modern 4 BHK Villa', price: 85000000, listingType: 'buy', bedrooms: 4, bathrooms: 4, propertyType: 'Villa', size: 4200, coords: { lat: 17.4239, lng: 78.4738 }, address: { locality: 'Jubilee Hills', city: 'Hyderabad' }, isVerified: true, images: [{ url: 'https://images.unsplash.com/photo-1600585154340-be6161a56a0c?auto=format&fit=crop&w=900&q=80' }] },
-  { _id: 'f2', demo: true, title: 'Spacious 3 BHK Apartment', price: 12500000, listingType: 'buy', bedrooms: 3, bathrooms: 3, propertyType: 'Apartment', size: 1850, coords: { lat: 17.4401, lng: 78.3489 }, address: { locality: 'Gachibowli', city: 'Hyderabad' }, isVerified: true, images: [{ url: 'https://images.unsplash.com/photo-1522708323590-d24dbb6b0267?auto=format&fit=crop&w=900&q=80' }] },
-  { _id: 'f3', demo: true, title: 'Fully Furnished 2 BHK', price: 45000, listingType: 'rent', bedrooms: 2, bathrooms: 2, propertyType: 'Apartment', size: 1200, coords: { lat: 17.4435, lng: 78.3772 }, address: { locality: 'HITEC City', city: 'Hyderabad' }, isVerified: true, images: [{ url: 'https://images.unsplash.com/photo-1502672260266-1c1ef2d93688?auto=format&fit=crop&w=900&q=80' }] },
-];
-
-const fallbackArticles = [
-  { _id: 'a1', slug: '', title: 'Hyderabad Real Estate Outlook 2026', category: 'Market Reports', excerpt: 'Where prices are heading across the city’s top growth corridors this year.', image: 'https://images.unsplash.com/photo-1486406146926-c627a92ad1ab?auto=format&fit=crop&w=900&q=80' },
-  { _id: 'a2', slug: '', title: 'The First-Time Home Buyer’s Checklist', category: 'Buyer Guides', excerpt: 'From RERA checks to home-loan eligibility — everything before you sign.', image: 'https://images.unsplash.com/photo-1560518883-ce09059eeffa?auto=format&fit=crop&w=900&q=80' },
-  { _id: 'a3', slug: '', title: 'Top 5 Localities for Investment in Hyderabad', category: 'Investment Tips', excerpt: 'The micro-markets delivering the strongest rental yields and appreciation.', image: 'https://images.unsplash.com/photo-1448630360428-65456885c650?auto=format&fit=crop&w=900&q=80' },
-];
 
 function PropertyCard({ property }) {
   const href = property.demo ? '/properties' : `/properties/${property.slug || property._id}`;
@@ -71,8 +60,8 @@ export default function HomePage() {
   const [selectedCommercialTypes, setSelectedCommercialTypes] = useState({
     'Ready to move offices': true, 'Shop & Retail': true, 'Warehouse': false, 'Agricultural/Farm Land': false, 'Factory & Manufacturing': false, 'Commercial Land': false, 'Industrial Land/Plots': false, 'Cold Storage': false, 'Hotel/Resorts': false
   });
-  const [properties, setProperties] = useState(fallbackProperties);
-  const [articles, setArticles] = useState(fallbackArticles);
+  const [properties, setProperties] = useState([]);
+  const [articles, setArticles] = useState([]);
 
   useEffect(() => {
     let active = true;
@@ -207,7 +196,7 @@ export default function HomePage() {
             </div>
             
             <div className="relative h-[350px] rounded-2xl overflow-hidden border border-slate-200 shadow-sm bg-slate-100">
-               <PropertyMap properties={fallbackProperties} />
+               <PropertyMap properties={properties} />
                {/* Decorative Price Pins overlay simulation */}
                <div className="absolute top-1/3 left-1/4 px-2 py-1 bg-white shadow-md rounded border border-slate-200 text-xs font-bold text-[#1D293D] flex items-center gap-1 z-10"><span className="w-2 h-2 rounded-full bg-[#0E9B00]"></span> ₹85 Cr</div>
                <div className="absolute top-1/2 left-1/2 px-2 py-1 bg-[#0E9B00] shadow-md rounded border border-[#0E9B00] text-xs font-bold text-white flex items-center gap-1 z-10"><span className="w-2 h-2 rounded-full bg-white"></span> ₹1.2 Cr</div>

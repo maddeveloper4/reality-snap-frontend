@@ -4,7 +4,6 @@ import { useRouter } from 'next/router';
 import { useAuth } from '@/context/AuthContext';
 import { authAPI } from '@/services/api';
 import toast from 'react-hot-toast';
-import Navbar from '@/components/layout/Navbar';
 import { FiBarChart2, FiUsers, FiSettings, FiList, FiDollarSign, FiLock, FiTrash2, FiBell } from 'react-icons/fi';
 
 const sidebarLinks = [
@@ -44,7 +43,6 @@ export default function DashboardSettings() {
 
   return (
     <div className="min-h-screen bg-slate-50 dark:bg-[var(--background)]">
-      <Navbar />
       <div className="flex">
         <aside className="w-64 min-h-[calc(100vh-64px)] bg-white dark:bg-slate-900 border-r border-slate-200 dark:border-slate-700 p-4 hidden lg:block">
           <nav className="space-y-1">

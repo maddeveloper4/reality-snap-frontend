@@ -45,7 +45,7 @@ export default function DashboardPage() {
           totalListings: listingsRes.data.pagination?.total || 0,
           activeListings: listingsRes.data.data?.filter((l) => l.status === 'active').length || 0,
           totalViews: listingsRes.data.data?.reduce((sum, l) => sum + (l.views || 0), 0) || 0,
-          totalLeads: leadsRes.data.pagination?.total || 0,
+          totalLeads: listingsRes.data.pagination?.total || 0,
         });
       }
     } catch (err) {
@@ -75,7 +75,7 @@ export default function DashboardPage() {
       ];
 
   return (
-    <div className="max-w-7xl mx-auto px-4 py-8">
+    <div className="min-h-screen bg-slate-50 dark:bg-[var(--background)]">
       <div className="flex flex-col lg:flex-row gap-8">
         {/* Sidebar */}
         <aside className="lg:w-64 flex-shrink-0">
