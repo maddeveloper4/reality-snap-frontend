@@ -4,7 +4,7 @@ import Head from 'next/head';
 import { builderAPI } from '@/services/api';
 import { CITY } from '@/utils/locations';
 import { 
-  FiSearch, FiMapPin, FiStar, FiChevronDown, FiCheckCircle
+  FiSearch, FiMapPin, FiStar, FiChevronDown, FiCheckCircle, FiActivity
 } from 'react-icons/fi';
 import { MdOutlineBusiness } from 'react-icons/md';
 
