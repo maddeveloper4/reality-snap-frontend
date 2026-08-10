@@ -7,11 +7,11 @@ import { FiMail, FiLock, FiEye, FiEyeOff } from 'react-icons/fi';
 import Logo from '@/components/layout/Logo';
 
 const demoAccounts = [
-  { label: 'Buyer', email: process.env.NEXT_PUBLIC_DEMO_BUYER_EMAIL, password: process.env.NEXT_PUBLIC_DEMO_BUYER_PASSWORD, color: 'bg-brand-500' },
-  { label: 'Agent', email: process.env.NEXT_PUBLIC_DEMO_AGENT_EMAIL, password: process.env.NEXT_PUBLIC_DEMO_AGENT_PASSWORD, color: 'bg-ink-900' },
-  { label: 'Admin', email: process.env.NEXT_PUBLIC_DEMO_ADMIN_EMAIL, password: process.env.NEXT_PUBLIC_DEMO_ADMIN_PASSWORD, color: 'bg-orange-500' },
-  { label: 'Vendor', email: process.env.NEXT_PUBLIC_DEMO_VENDOR_EMAIL, password: process.env.NEXT_PUBLIC_DEMO_VENDOR_PASSWORD, color: 'bg-brand-700' },
-  { label: 'Builder', email: process.env.NEXT_PUBLIC_DEMO_BUILDER_EMAIL, password: process.env.NEXT_PUBLIC_DEMO_BUILDER_PASSWORD, color: 'bg-gold-600' },
+  { label: 'Buyer', email: process.env.NEXT_PUBLIC_DEMO_BUYER_EMAIL, password: process.env.NEXT_PUBLIC_DEMO_BUYER_PASSWORD || 'password123', color: 'bg-brand-500' },
+  { label: 'Agent', email: process.env.NEXT_PUBLIC_DEMO_AGENT_EMAIL, password: process.env.NEXT_PUBLIC_DEMO_AGENT_PASSWORD || 'password123', color: 'bg-ink-900' },
+  { label: 'Admin', email: process.env.NEXT_PUBLIC_DEMO_ADMIN_EMAIL, password: process.env.NEXT_PUBLIC_DEMO_ADMIN_PASSWORD || 'password123', color: 'bg-orange-500' },
+  { label: 'Vendor', email: process.env.NEXT_PUBLIC_DEMO_VENDOR_EMAIL, password: process.env.NEXT_PUBLIC_DEMO_VENDOR_PASSWORD || 'password123', color: 'bg-brand-700' },
+  { label: 'Builder', email: process.env.NEXT_PUBLIC_DEMO_BUILDER_EMAIL, password: process.env.NEXT_PUBLIC_DEMO_BUILDER_PASSWORD || 'password123', color: 'bg-gold-600' },
 ];
 
 export default function LoginPage() {
