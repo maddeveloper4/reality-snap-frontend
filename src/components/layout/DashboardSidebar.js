@@ -23,7 +23,7 @@ export default function DashboardSidebar() {
             <div className="text-xs text-slate-500 capitalize">{user.role}</div>
           </div>
         </div>
-        <nav className="space-y-1.5 px-3">
+        <nav className="flex flex-col gap-1.5 px-3">
           {sidebarLinks.map(({ href, label, icon: Icon }) => (
             <Link 
               key={href} 
