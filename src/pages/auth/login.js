@@ -27,9 +27,13 @@ export default function LoginPage() {
     e.preventDefault();
     setLoading(true);
     try {
-      await login(email, password);
+      const data = await login(email, password);
       toast.success('Login successful!');
-      router.push(router.query.redirect || '/');
+      if (['admin', 'moderator', 'content_manager'].includes(data.user.role)) {
+        router.push(router.query.redirect || '/admin');
+      } else {
+        router.push(router.query.redirect || '/');
+      }
     } catch (err) {
       toast.error(err.response?.data?.message || 'Login failed');
     } finally {
@@ -42,9 +46,13 @@ export default function LoginPage() {
     setPassword(demoPassword);
     setLoading(true);
     try {
-      await login(demoEmail, demoPassword);
+      const data = await login(demoEmail, demoPassword);
       toast.success('Demo login successful!');
-      router.push('/');
+      if (['admin', 'moderator', 'content_manager'].includes(data.user.role)) {
+        router.push('/admin');
+      } else {
+        router.push('/');
+      }
     } catch (err) {
       toast.error(err.response?.data?.message || 'Demo login failed. Please run the seed script first.');
     } finally {

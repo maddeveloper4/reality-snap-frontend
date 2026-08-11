@@ -18,8 +18,17 @@ export default function DashboardPage() {
   const [loading, setLoading] = useState(true);
 
   useEffect(() => {
-    if (!authLoading && !user) router.push('/auth/login?redirect=/dashboard');
-    if (user) fetchDashboard();
+    if (!authLoading && !user) {
+      router.push('/auth/login?redirect=/dashboard');
+      return;
+    }
+    if (user) {
+      if (['admin', 'moderator', 'content_manager'].includes(user.role)) {
+        router.push('/admin');
+        return;
+      }
+      fetchDashboard();
+    }
   }, [user, authLoading]);
 
   const fetchDashboard = async () => {

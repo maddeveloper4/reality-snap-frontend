@@ -131,9 +131,15 @@ export default function Navbar() {
                         <p className="text-sm font-medium text-ink-900 dark:text-white">{user.name}</p>
                         <p className="text-xs text-ink-400">{user.email}</p>
                       </div>
-                      <Link href="/dashboard" className="flex items-center gap-2 px-4 py-2 text-sm text-ink-600 dark:text-slate-200 hover:bg-sand-50 dark:hover:bg-white/5" onClick={() => setProfileOpen(false)}>
-                        <FiLayout size={16} /> {t('nav.dashboard')}
-                      </Link>
+                      {['admin', 'moderator', 'content_manager'].includes(user.role) ? (
+                        <Link href="/admin" className="flex items-center gap-2 px-4 py-2 text-sm text-ink-600 dark:text-slate-200 hover:bg-sand-50 dark:hover:bg-white/5" onClick={() => setProfileOpen(false)}>
+                          <FiLayout size={16} /> Admin Panel
+                        </Link>
+                      ) : (
+                        <Link href="/dashboard" className="flex items-center gap-2 px-4 py-2 text-sm text-ink-600 dark:text-slate-200 hover:bg-sand-50 dark:hover:bg-white/5" onClick={() => setProfileOpen(false)}>
+                          <FiLayout size={16} /> {t('nav.dashboard')}
+                        </Link>
+                      )}
                       <Link href="/profile" className="flex items-center gap-2 px-4 py-2 text-sm text-ink-600 dark:text-slate-200 hover:bg-sand-50 dark:hover:bg-white/5" onClick={() => setProfileOpen(false)}>
                         <FiUser size={16} /> {t('nav.profile')}
                       </Link>
