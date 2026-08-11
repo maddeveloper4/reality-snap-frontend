@@ -7,14 +7,12 @@ import { FiMail, FiLock, FiEye, FiEyeOff } from 'react-icons/fi';
 import Logo from '@/components/layout/Logo';
 
 const demoAccounts = [
-  { label: 'Buyer', email: process.env.NEXT_PUBLIC_DEMO_BUYER_EMAIL, password: process.env.NEXT_PUBLIC_DEMO_BUYER_PASSWORD || 'password123', color: 'bg-brand-500' },
-  { label: 'Agent', email: process.env.NEXT_PUBLIC_DEMO_AGENT_EMAIL, password: process.env.NEXT_PUBLIC_DEMO_AGENT_PASSWORD || 'password123', color: 'bg-ink-900' },
-  { label: 'Admin', email: process.env.NEXT_PUBLIC_DEMO_ADMIN_EMAIL, password: process.env.NEXT_PUBLIC_DEMO_ADMIN_PASSWORD || 'password123', color: 'bg-orange-500' },
-  { label: 'Vendor', email: process.env.NEXT_PUBLIC_DEMO_VENDOR_EMAIL, password: process.env.NEXT_PUBLIC_DEMO_VENDOR_PASSWORD || 'password123', color: 'bg-brand-700' },
-  { label: 'Builder', email: process.env.NEXT_PUBLIC_DEMO_BUILDER_EMAIL, password: process.env.NEXT_PUBLIC_DEMO_BUILDER_PASSWORD || 'password123', color: 'bg-gold-600' },
-  { label: 'Owner', email: process.env.NEXT_PUBLIC_DEMO_OWNER_EMAIL, password: process.env.NEXT_PUBLIC_DEMO_OWNER_PASSWORD || 'password123', color: 'bg-slate-700' },
-  { label: 'Content Mgr', email: process.env.NEXT_PUBLIC_DEMO_CONTENT_MANAGER_EMAIL, password: process.env.NEXT_PUBLIC_DEMO_CONTENT_MANAGER_PASSWORD || 'password123', color: 'bg-purple-600' },
-  { label: 'Moderator', email: process.env.NEXT_PUBLIC_DEMO_MODERATOR_EMAIL, password: process.env.NEXT_PUBLIC_DEMO_MODERATOR_PASSWORD || 'password123', color: 'bg-blue-600' },
+  { label: 'Buyer', email: process.env.NEXT_PUBLIC_DEMO_BUYER_EMAIL || 'buyer@demo.com', password: process.env.NEXT_PUBLIC_DEMO_BUYER_PASSWORD || 'Demo@123', color: 'bg-brand-500' },
+  { label: 'Agent', email: process.env.NEXT_PUBLIC_DEMO_AGENT_EMAIL || 'agent@demo.com', password: process.env.NEXT_PUBLIC_DEMO_AGENT_PASSWORD || 'Demo@123', color: 'bg-ink-900' },
+  { label: 'Admin', email: process.env.NEXT_PUBLIC_DEMO_ADMIN_EMAIL || 'admin@demo.com', password: process.env.NEXT_PUBLIC_DEMO_ADMIN_PASSWORD || 'Admin@123', color: 'bg-orange-500' },
+  { label: 'Vendor', email: process.env.NEXT_PUBLIC_DEMO_VENDOR_EMAIL || 'vendor@demo.com', password: process.env.NEXT_PUBLIC_DEMO_VENDOR_PASSWORD || 'Demo@123', color: 'bg-brand-700' },
+  { label: 'Builder', email: process.env.NEXT_PUBLIC_DEMO_BUILDER_EMAIL || 'builder@demo.com', password: process.env.NEXT_PUBLIC_DEMO_BUILDER_PASSWORD || 'Demo@123', color: 'bg-gold-600' },
+  { label: 'Owner', email: process.env.NEXT_PUBLIC_DEMO_OWNER_EMAIL || 'owner@demo.com', password: process.env.NEXT_PUBLIC_DEMO_OWNER_PASSWORD || 'Demo@123', color: 'bg-slate-700' }
 ];
 
 export default function LoginPage() {

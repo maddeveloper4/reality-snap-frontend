@@ -9,7 +9,7 @@ export default function ProfilePage() {
   const { user, updateUser } = useAuth();
   const router = useRouter();
   const [form, setForm] = useState({ name: user?.name || '', phone: user?.phone || '' });
-  const [prefs, setPrefs] = useState(user?.preferences || { language: 'en', theme: 'system', notifications: { email: true, sms: true, push: true, whatsapp: true } });
+  const [prefs, setPrefs] = useState(user?.preferences || { language: 'en', theme: 'system', notifications: true });
   const [loading, setLoading] = useState(false);
 
   useEffect(() => {
@@ -63,12 +63,10 @@ export default function ProfilePage() {
       <div className="bg-white dark:bg-slate-800 rounded-xl border border-slate-200 dark:border-slate-700 p-6 mb-6">
         <h3 className="font-semibold text-slate-900 dark:text-white mb-4 flex items-center gap-2"><FiShield /> Notification Preferences</h3>
         <div className="space-y-3">
-          {[['email', 'Email Notifications'], ['sms', 'SMS Notifications'], ['push', 'Push Notifications'], ['whatsapp', 'WhatsApp Notifications']].map(([key, label]) => (
-            <label key={key} className="flex items-center justify-between">
-              <span className="text-sm text-slate-700 dark:text-slate-300">{label}</span>
-              <input type="checkbox" checked={prefs.notifications?.[key]} onChange={(e) => setPrefs({ ...prefs, notifications: { ...prefs.notifications, [key]: e.target.checked } })} className="rounded" />
+            <label className="flex items-center justify-between">
+              <span className="text-sm text-slate-700 dark:text-slate-300">Enable Notifications</span>
+              <input type="checkbox" checked={!!prefs.notifications} onChange={(e) => setPrefs({ ...prefs, notifications: e.target.checked })} className="rounded" />
             </label>
-          ))}
         </div>
       </div>
 

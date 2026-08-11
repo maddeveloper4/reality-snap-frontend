@@ -68,7 +68,7 @@ export default function Navbar() {
                       <h4 className="text-xs font-bold text-ink-400 uppercase tracking-wider mb-3">Trending</h4>
                       <ul className="space-y-2 text-sm font-medium text-ink-700 dark:text-slate-300">
                         <li><Link href="/builders" className="hover:text-brand-600 transition-colors block py-1">Top Builders</Link></li>
-                        <li><Link href="/explore/locations" className="hover:text-brand-600 transition-colors block py-1">Hot Locations</Link></li>
+                        <li><Link href="/properties?view=map" className="hover:text-brand-600 transition-colors block py-1">Hot Locations</Link></li>
                         <li><Link href="/auction" className="hover:text-brand-600 transition-colors block py-1">Live Auctions</Link></li>
                       </ul>
                     </div>
