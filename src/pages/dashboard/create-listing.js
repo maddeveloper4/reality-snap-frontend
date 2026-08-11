@@ -47,7 +47,37 @@ export default function CreateListingPage() {
   const handleSubmit = async () => {
     setLoading(true);
     try {
-      const { data } = await propertyAPI.create(form);
+      const payload = {
+        title: form.title,
+        description: form.description,
+        propertyType: form.propertySubType, // Use the specific sub type
+        listingType: form.listingType === 'buy' ? 'sale' : form.listingType,
+        price: Number(form.price),
+        address: form.address,
+        location: form.location,
+        media: form.media,
+        amenities: form.amenities,
+        reraNumber: form.reraNumber,
+        features: {
+          bedrooms: Number(form.bedrooms) || 0,
+          bathrooms: Number(form.bathrooms) || 0,
+          balconies: Number(form.balconies) || 0,
+          floor: Number(form.floor) || 0,
+          totalFloors: form.totalFloors ? Number(form.totalFloors) : undefined,
+          facing: form.facing,
+          age: form.age,
+          possessionStatus: form.possessionStatus,
+          size: Number(form.size) || 0,
+          sizeUnit: form.sizeUnit,
+          furnishing: form.furnishing,
+          parking: {
+            covered: Number(form.parking.covered) || 0,
+            open: Number(form.parking.open) || 0
+          }
+        }
+      };
+
+      const { data } = await propertyAPI.create(payload);
       toast.success('Listing created successfully!');
       router.push(`/properties/${data.data._id}`);
     } catch (err) {
