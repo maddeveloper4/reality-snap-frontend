@@ -13,6 +13,13 @@ export default function ProfilePage() {
   const [loading, setLoading] = useState(false);
 
   useEffect(() => {
+    if (user) {
+      setForm({ name: user.name || '', phone: user.phone || '' });
+      setPrefs(user.preferences || { language: 'en', theme: 'system', notifications: true });
+    }
+  }, [user]);
+
+  useEffect(() => {
     if (!authLoading && !user) router.push('/auth/login');
   }, [user, authLoading, router]);
 

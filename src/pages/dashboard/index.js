@@ -23,10 +23,6 @@ export default function DashboardPage() {
       return;
     }
     if (user) {
-      if (['admin', 'moderator', 'content_manager'].includes(user.role)) {
-        router.push('/admin');
-        return;
-      }
       fetchDashboard();
     }
   }, [user, authLoading]);
