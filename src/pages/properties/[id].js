@@ -161,26 +161,26 @@ export default function PropertyDetailPage() {
                     <FiCheckCircle size={12} className="text-[#0E9B00]" /> RERA Approved
                   </span>
                )}
-               {property.images?.length > 0 ? (
-                 <img src={property.images[0]?.url} alt={property.title} className="w-full h-full object-cover" />
+               {property.media?.length > 0 ? (
+                 <img src={property.media[activeImageIndex]?.url} alt={property.title} className="w-full h-full object-cover" />
                ) : (
                  <div className="flex items-center justify-center h-full text-slate-300"><FiHome size={64} /></div>
                )}
             </div>
             
             <div className="grid grid-cols-4 gap-2 h-20 md:h-28">
-              {property.images?.slice(1, 5).map((img, i) => (
-                <div key={i} className="rounded-xl overflow-hidden relative group cursor-pointer bg-slate-100">
-                  <img src={img.url} alt="" className="w-full h-full object-cover group-hover:scale-105 transition-transform" />
-                  {i === 3 && property.images.length > 5 && (
-                    <div className="absolute inset-0 bg-black/60 flex items-center justify-center">
-                      <span className="text-white font-bold text-xs md:text-sm">{property.images.length - 1}+ Photos</span>
+              {property.media?.slice(1, 5).map((img, i) => (
+                <div key={i} className="aspect-[4/3] rounded-2xl overflow-hidden relative group cursor-pointer" onClick={() => setActiveImageIndex(i + 1)}>
+                  <img src={img.url} alt="" className="w-full h-full object-cover hover:scale-105 transition-transform" />
+                  {i === 3 && property.media.length > 5 && (
+                    <div className="absolute inset-0 bg-black/50 flex items-center justify-center">
+                      <span className="text-white font-bold text-xs md:text-sm">{property.media.length - 1}+ Photos</span>
                     </div>
                   )}
                 </div>
               ))}
               {/* Fill with placeholders if less than 5 images */}
-              {Array.from({ length: Math.max(0, 4 - (property.images?.length ? property.images.length - 1 : 0)) }).map((_, i) => (
+              {Array.from({ length: Math.max(0, 4 - (property.media?.length ? property.media.length - 1 : 0)) }).map((_, i) => (
                  <div key={`ph-${i}`} className="rounded-xl bg-slate-100 border border-slate-200"></div>
               ))}
             </div>

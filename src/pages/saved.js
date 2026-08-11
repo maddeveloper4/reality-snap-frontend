@@ -149,8 +149,8 @@ export default function SavedPage() {
             {filteredProperties.map((property) => (
               <div key={property._id} className="bg-white rounded-xl overflow-hidden border border-[#E6E9ED] hover:shadow-lg transition-all duration-300">
                 <div className="relative h-56">
-                  {property.images?.[0] ? (
-                    <img src={property.images[0].url} alt={property.title} className="w-full h-full object-cover" />
+                  {property.media?.[0] ? (
+                    <img src={property.media[0].url} alt={property.title} className="w-full h-full object-cover" />
                   ) : (
                     <div className="flex items-center justify-center h-full bg-slate-100 text-slate-400"><FiHome size={32} /></div>
                   )}

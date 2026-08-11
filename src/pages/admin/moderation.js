@@ -75,7 +75,7 @@ export default function AdminModeration() {
                 <div key={property._id} className="bg-white dark:bg-slate-800 rounded-xl border border-slate-200 dark:border-slate-700 p-6">
                   <div className="flex items-start gap-4">
                     <div className="w-24 h-24 rounded-lg bg-slate-200 dark:bg-slate-700 flex-shrink-0 overflow-hidden">
-                      {property.images?.[0] && <img src={property.images[0].url} alt="" className="w-full h-full object-cover" />}
+                      {property.media?.[0] && <img src={property.media[0].url} alt="" className="w-full h-full object-cover" />}
                     </div>
                     <div className="flex-1">
                       <div className="flex items-center gap-2 mb-1">

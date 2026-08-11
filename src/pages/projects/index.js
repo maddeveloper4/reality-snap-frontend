@@ -82,7 +82,7 @@ export default function ProjectsPage() {
           {projects.map((project) => (
             <Link key={project._id} href={`/projects/${project._id}`} className="bg-white dark:bg-slate-800 rounded-xl border border-slate-200 dark:border-slate-700 overflow-hidden hover:shadow-lg transition">
               <div className="h-48 bg-slate-200 dark:bg-slate-700">
-                {project.images?.[0] && <img src={project.images[0].url} alt={project.name} className="w-full h-full object-cover" />}
+                {project.media?.[0] && <img src={project.media[0].url} alt={project.name} className="w-full h-full object-cover" />}
               </div>
               <div className="p-4">
                 <div className="flex items-center gap-2 mb-2">

@@ -27,7 +27,7 @@ export default function CreateListingPage() {
     balconies: '', floor: '', totalFloors: '', facing: '', age: '', possessionStatus: 'ready_to_move',
     furnishing: 'semi_furnished', parking: { covered: 0, open: 0 }, amenities: [],
     address: { street: '', locality: '', city: CITY, state: STATE, pincode: '', landmark: '' },
-    location: { coordinates: [0, 0] }, images: [], reraNumber: '',
+    location: { coordinates: [0, 0] }, media: [], reraNumber: '',
   });
 
   const updateForm = (field, value) => {
@@ -183,15 +183,15 @@ export default function CreateListingPage() {
               <input type="file" multiple accept="image/*" className="mt-4" onChange={(e) => {
                 const files = Array.from(e.target.files);
                 const urls = files.map((f) => ({ url: URL.createObjectURL(f), caption: '', isPrimary: false }));
-                setForm({ ...form, images: [...form.images, ...urls] });
+                setForm({ ...form, media: [...form.media, ...urls] });
               }} />
             </div>
-            {form.images.length > 0 && (
+            {form.media.length > 0 && (
               <div className="grid grid-cols-4 gap-2">
-                {form.images.map((img, i) => (
+                {form.media.map((img, i) => (
                   <div key={i} className="relative rounded-lg overflow-hidden h-24">
                     <img src={img.url} alt="" className="w-full h-full object-cover" />
-                    <button onClick={() => setForm({ ...form, images: form.images.filter((_, j) => j !== i) })} className="absolute top-1 right-1 p-1 bg-red-500 text-white rounded-full"><FiX size={12} /></button>
+                    <button onClick={() => setForm({ ...form, media: form.media.filter((_, j) => j !== i) })} className="absolute top-1 right-1 p-1 bg-red-500 text-white rounded-full"><FiX size={12} /></button>
                   </div>
                 ))}
               </div>
@@ -223,7 +223,7 @@ export default function CreateListingPage() {
               <div><span className="text-slate-500">Size:</span> <span className="font-medium">{form.size} {form.sizeUnit}</span></div>
               <div><span className="text-slate-500">Location:</span> <span className="font-medium">{form.address.locality}, {form.address.city}</span></div>
               <div><span className="text-slate-500">Bedrooms:</span> <span className="font-medium">{form.bedrooms} BHK</span></div>
-              <div><span className="text-slate-500">Images:</span> <span className="font-medium">{form.images.length} uploaded</span></div>
+              <div><span className="text-slate-500">Images:</span> <span className="font-medium">{form.media.length} uploaded</span></div>
               <div><span className="text-slate-500">Amenities:</span> <span className="font-medium">{form.amenities.length} selected</span></div>
             </div>
           </div>

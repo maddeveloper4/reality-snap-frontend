@@ -100,7 +100,7 @@ export default function ComparePage() {
                   className={`shrink-0 w-40 text-left rounded-xl border-2 overflow-hidden transition ${active ? 'border-brand-500' : 'border-slate-200 dark:border-slate-700'} ${disabled ? 'opacity-40 cursor-not-allowed' : 'hover:border-brand-300'}`}
                 >
                   <div className="h-20 bg-slate-200 dark:bg-slate-700 relative">
-                    {p.images?.[0] ? <img src={p.images[0].url} alt="" className="w-full h-full object-cover" /> : <div className="flex items-center justify-center h-full text-slate-400"><FiHome size={20} /></div>}
+                    {p.media?.[0] ? <img src={p.media[0].url} alt="" className="w-full h-full object-cover" /> : <div className="flex items-center justify-center h-full text-slate-400"><FiHome size={20} /></div>}
                     {active && <span className="absolute top-1.5 right-1.5 w-5 h-5 rounded-full bg-brand-500 text-white flex items-center justify-center"><FiCheck size={12} /></span>}
                   </div>
                   <div className="p-2">
@@ -127,7 +127,7 @@ export default function ComparePage() {
                           <button onClick={() => toggle(p._id)} aria-label="Remove" className="absolute -top-2 -right-2 w-6 h-6 rounded-full bg-slate-100 dark:bg-slate-700 text-slate-500 hover:text-red-500 flex items-center justify-center"><FiX size={12} /></button>
                           <Link href={`/properties/${p.slug || p._id}`} className="block">
                             <div className="h-24 rounded-lg bg-slate-200 dark:bg-slate-700 overflow-hidden mb-2">
-                              {p.images?.[0] ? <img src={p.images[0].url} alt="" className="w-full h-full object-cover" /> : <div className="flex items-center justify-center h-full text-slate-400"><FiHome size={20} /></div>}
+                              {p.media?.[0] ? <img src={p.media[0].url} alt="" className="w-full h-full object-cover" /> : <div className="flex items-center justify-center h-full text-slate-400"><FiHome size={20} /></div>}
                             </div>
                             <p className="font-semibold text-slate-900 dark:text-white line-clamp-2 hover:text-brand-600">{p.title}</p>
                           </Link>

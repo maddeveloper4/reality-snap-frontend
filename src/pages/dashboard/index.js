@@ -143,7 +143,7 @@ export default function DashboardPage() {
                   <div key={listing._id} className="flex items-center justify-between p-3 rounded-lg hover:bg-slate-50 dark:hover:bg-slate-700/50">
                     <div className="flex items-center gap-3">
                       <div className="w-16 h-12 rounded-lg bg-slate-200 dark:bg-slate-700 overflow-hidden">
-                        {listing.images?.[0] && <img src={listing.images[0].url} alt="" className="w-full h-full object-cover" />}
+                        {listing.media?.[0] && <img src={listing.media[0].url} alt="" className="w-full h-full object-cover" />}
                       </div>
                       <div>
                         <Link href={`/properties/${listing._id}`} className="text-sm font-medium text-slate-900 dark:text-white hover:text-brand-600">{listing.title}</Link>

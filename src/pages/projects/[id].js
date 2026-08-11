@@ -47,10 +47,10 @@ export default function ProjectDetailPage() {
     <div className="max-w-6xl mx-auto px-4 py-8">
       <button onClick={() => router.back()} className="flex items-center gap-2 text-sm text-slate-500 hover:text-slate-700 mb-6"><FiArrowLeft /> Back to Projects</button>
 
-      {project.images?.length > 0 && (
+      {project.media?.length > 0 && (
         <div className="grid grid-cols-2 md:grid-cols-4 gap-2 mb-6 rounded-xl overflow-hidden">
-          <div className="col-span-2 row-span-2"><img src={project.images[0].url} alt="" className="w-full h-full object-cover" /></div>
-          {project.images.slice(1, 5).map((img, i) => <div key={i} className="aspect-video bg-slate-200 dark:bg-slate-700"><img src={img.url} alt="" className="w-full h-full object-cover" /></div>)}
+          <div className="col-span-2 row-span-2"><img src={project.media[0].url} alt="" className="w-full h-full object-cover" /></div>
+          {project.media.slice(1, 5).map((img, i) => <div key={i} className="aspect-video bg-slate-200 dark:bg-slate-700"><img src={img.url} alt="" className="w-full h-full object-cover" /></div>)}
         </div>
       )}
 
