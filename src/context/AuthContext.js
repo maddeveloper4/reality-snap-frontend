@@ -27,19 +27,21 @@ export function AuthProvider({ children }) {
   };
 
   const login = async (email, password) => {
-    const { data } = await authAPI.login({ email, password });
-    localStorage.setItem('token', data.token);
-    localStorage.setItem('refreshToken', data.refreshToken);
-    setUser(data.user);
-    return data;
+    const response = await authAPI.login({ email, password });
+    const payload = response.data.data;
+    localStorage.setItem('token', payload.accessToken);
+    localStorage.setItem('refreshToken', payload.refreshToken);
+    setUser(payload.user);
+    return payload;
   };
 
   const register = async (formData) => {
-    const { data } = await authAPI.register(formData);
-    localStorage.setItem('token', data.token);
-    localStorage.setItem('refreshToken', data.refreshToken);
-    setUser(data.user);
-    return data;
+    const response = await authAPI.register(formData);
+    const payload = response.data.data;
+    localStorage.setItem('token', payload.accessToken);
+    localStorage.setItem('refreshToken', payload.refreshToken);
+    setUser(payload.user);
+    return payload;
   };
 
   const logout = async () => {

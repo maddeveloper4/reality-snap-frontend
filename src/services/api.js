@@ -31,8 +31,10 @@ api.interceptors.response.use(
       if (refreshToken) {
         try {
           const res = await axios.post(`${API_URL}/auth/refresh-token`, { refreshToken });
-          localStorage.setItem('token', res.data.token);
-          error.config.headers.Authorization = `Bearer ${res.data.token}`;
+          const payload = res.data.data;
+          localStorage.setItem('token', payload.accessToken);
+          localStorage.setItem('refreshToken', payload.refreshToken);
+          error.config.headers.Authorization = `Bearer ${payload.accessToken}`;
           return api(error.config);
         } catch {
           localStorage.removeItem('token');
