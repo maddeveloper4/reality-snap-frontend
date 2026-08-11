@@ -25,12 +25,12 @@ api.interceptors.response.use(
       originalRequest && 
       !originalRequest.url.includes('/auth/login') && 
       !originalRequest.url.includes('/auth/register') && 
-      !originalRequest.url.includes('/auth/refresh-token')
+      !originalRequest.url.includes('/auth/refresh')
     ) {
       const refreshToken = localStorage.getItem('refreshToken');
       if (refreshToken) {
         try {
-          const res = await axios.post(`${API_URL}/auth/refresh-token`, { refreshToken });
+          const res = await axios.post(`${API_URL}/auth/refresh`, { refreshToken });
           const payload = res.data.data;
           localStorage.setItem('token', payload.accessToken);
           localStorage.setItem('refreshToken', payload.refreshToken);

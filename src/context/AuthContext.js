@@ -17,7 +17,7 @@ export function AuthProvider({ children }) {
       const token = localStorage.getItem('token');
       if (!token) { setLoading(false); return; }
       const { data } = await authAPI.getMe();
-      setUser(data.data);
+      setUser(data.data?.user || data.data);
     } catch {
       localStorage.removeItem('token');
       localStorage.removeItem('refreshToken');
