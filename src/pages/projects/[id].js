@@ -62,7 +62,7 @@ export default function ProjectDetailPage() {
               {project.reraNumber && <span className="px-2.5 py-1 text-xs rounded-full bg-brand-50 text-brand-700 flex items-center gap-1"><FiShield size={10} /> RERA: {project.reraNumber}</span>}
             </div>
             <h1 className="text-2xl font-bold text-slate-900 dark:text-white mb-2">{project.name}</h1>
-            {project.builder && <p className="text-sm text-slate-500 mb-1">by {project.builder.companyName || project.builder.name}</p>}
+            {project.builder && <p className="text-sm text-slate-500 mb-1">by {project.builder.name}</p>}
             <p className="text-sm text-slate-500 flex items-center gap-1"><FiMapPin size={12} /> {project.address?.locality}, {project.address?.city}, {project.address?.state}</p>
             {project.possessionDate && <p className="text-sm text-slate-500 flex items-center gap-1 mt-1"><FiCalendar size={12} /> Possession: {new Date(project.possessionDate).toLocaleDateString('en-IN', { month: 'long', year: 'numeric' })}</p>}
             <p className="text-slate-600 dark:text-slate-300 text-sm leading-relaxed mt-4">{project.description}</p>

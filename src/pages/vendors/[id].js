@@ -48,7 +48,7 @@ export default function VendorDetailPage() {
   return (
     <>
       <Head>
-        <title>{vendor.companyName} · Reality Snap</title>
+        <title>{vendor.name} · Reality Snap</title>
       </Head>
       
       <div className="bg-[#F4F6F9] min-h-screen pb-16">
@@ -60,7 +60,7 @@ export default function VendorDetailPage() {
             <span>&gt;</span>
             <Link href="/vendors" className="hover:text-[#0E9B00]">Vendors</Link>
             <span>&gt;</span>
-            <span className="text-slate-700 font-semibold">{vendor.companyName}</span>
+            <span className="text-slate-700 font-semibold">{vendor.name}</span>
           </div>
 
           {/* Hero Banner Image */}
@@ -72,7 +72,7 @@ export default function VendorDetailPage() {
           <div className="flex flex-col md:flex-row md:items-start justify-between gap-4 mb-8">
             <div>
               <div className="flex items-center gap-3 mb-1.5">
-                <h1 className="text-3xl font-bold text-[#1D293D]">{vendor.companyName}</h1>
+                <h1 className="text-3xl font-bold text-[#1D293D]">{vendor.name}</h1>
                 {vendor.isVerified && (
                   <span className="flex items-center gap-1.5 px-3 py-1 bg-[#ECFCE6] text-[#0E9B00] rounded-full text-xs font-bold">
                     <FiCheckCircle size={14} /> Verified
@@ -254,10 +254,10 @@ export default function VendorDetailPage() {
                 
                 <div className="flex items-center gap-4 p-4 bg-[#F4F6F9] rounded-xl mb-6">
                   <div className="w-12 h-12 bg-white rounded-full shadow-sm border border-slate-100 flex items-center justify-center text-[#1D293D] font-bold text-xl overflow-hidden">
-                     {vendor.logo ? <img src={vendor.logo} className="w-full h-full object-cover" alt="" /> : vendor.companyName[0]}
+                     {vendor.logo ? <img src={vendor.logo} className="w-full h-full object-cover" alt="" /> : vendor.name[0]}
                   </div>
                   <div>
-                    <p className="font-bold text-[#1D293D] text-sm">{vendor.companyName}</p>
+                    <p className="font-bold text-[#1D293D] text-sm">{vendor.name}</p>
                     <p className="text-xs text-[#626A78] flex items-center gap-1 mt-0.5"><FiPhone size={10} className="text-[#0E9B00]"/> {vendor.contactInfo?.phone}</p>
                   </div>
                 </div>

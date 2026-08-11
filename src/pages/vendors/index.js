@@ -224,8 +224,8 @@ export default function VendorsPage() {
                       <div key={vendor._id} className="bg-white rounded-2xl border border-slate-200 shadow-sm hover:shadow-lg transition-shadow flex flex-col group overflow-hidden relative">
                         
                         {/* Top Image */}
-                        <div className="h-48 bg-slate-200 relative overflow-hidden shrink-0">
-                          <img src={vendor.image || vendor.logo || `https://via.placeholder.com/600x400?text=${vendor.companyName}`} alt={vendor.companyName} className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500" />
+                        <div className="h-40 bg-slate-200 relative">
+                          <img src={vendor.image || vendor.logo || `https://via.placeholder.com/600x400?text=${vendor.name}`} alt={vendor.name} className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500" />
                           <div className="absolute top-3 left-3 bg-white px-2.5 py-1 rounded-full shadow-sm flex items-center gap-1.5">
                             <span className="w-2 h-2 rounded-full bg-[#FFB800]"></span>
                             <span className="text-[10px] font-bold text-[#1D293D] uppercase tracking-wider">{vendor.category || 'Interiors'}</span>
@@ -238,7 +238,8 @@ export default function VendorsPage() {
                         {/* Bottom Info */}
                         <div className="p-5 flex-1 flex flex-col bg-white">
                           <div className="flex justify-between items-start mb-2">
-                            <h3 className="text-base font-bold text-[#1D293D] truncate pr-2">{vendor.companyName}</h3>
+                            <h3 className="text-base font-bold text-[#1D293D] truncate pr-2">{vendor.name}</h3>
+                            {vendor.isVerified && <FiCheckCircle className="text-[#0E9B00] shrink-0" size={16}/>}
                           </div>
                           
                           <div className="flex items-center gap-1.5 text-xs text-[#626A78] mb-3">

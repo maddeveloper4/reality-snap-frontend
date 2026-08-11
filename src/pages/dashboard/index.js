@@ -126,7 +126,7 @@ export default function DashboardPage() {
                         {listing.logo ? <img src={listing.logo} alt="" className="w-full h-full object-cover" /> : <FiBriefcase size={18} />}
                       </div>
                       <div>
-                        <Link href={`/vendors/${listing._id}`} className="text-sm font-medium text-slate-900 dark:text-white hover:text-brand-600">{listing.companyName}</Link>
+                        <Link href={`/vendors/${listing._id}`} className="text-sm font-medium text-slate-900 dark:text-white hover:text-brand-600">{listing.name}</Link>
                         <div className="text-xs text-slate-500 capitalize">{(VENDOR_CATEGORIES.find((c) => c.id === listing.category)?.name || listing.category)} | {listing.views || 0} views</div>
                       </div>
                     </div>

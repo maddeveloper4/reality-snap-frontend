@@ -90,7 +90,7 @@ export default function VendorListingsPage() {
                   {listings.map((listing) => (
                     <tr key={listing._id} className="border-b border-slate-100 dark:border-slate-700/50 hover:bg-slate-50 dark:hover:bg-slate-700/30">
                       <td className="px-4 py-3">
-                        <div className="font-medium text-slate-900 dark:text-white line-clamp-1">{listing.companyName}</div>
+                        <div className="font-medium text-slate-900 dark:text-white line-clamp-1">{listing.name}</div>
                         <div className="text-xs text-slate-500">{listing.address?.city}</div>
                       </td>
                       <td className="px-4 py-3 text-slate-600 dark:text-slate-300 capitalize">{categoryName(listing.category)}</td>

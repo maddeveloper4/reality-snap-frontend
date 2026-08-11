@@ -10,7 +10,7 @@ import { FiArrowLeft, FiArrowRight, FiPlus, FiX, FiLock } from 'react-icons/fi';
 const steps = ['Business', 'Experience', 'Location & Contact', 'Pricing & Media', 'Review'];
 
 const emptyForm = {
-  companyName: '', category: 'interiors', description: '',
+  name: '', category: 'interiors', description: '',
   yearsInOperation: '', teamSize: '', cities: [], availability: true,
   address: { street: '', city: CITY, state: STATE, pincode: '' },
   contactEmail: '', contactPhone: '', whatsappNumber: '', website: '',
@@ -43,7 +43,7 @@ export default function VendorListingPage() {
         const v = (data.data || []).find((x) => x._id === id);
         if (!v) { toast.error('Listing not found'); router.replace('/dashboard/vendor-listings'); return; }
         setForm({
-          companyName: v.companyName || '', category: v.category || 'interiors', description: v.description || '',
+          name: v.name || '', category: v.category || 'interiors', description: v.description || '',
           yearsInOperation: v.yearsInOperation ?? '', teamSize: v.teamSize ?? '', cities: v.cities || [],
           availability: v.availability !== false,
           address: { street: v.address?.street || '', city: CITY, state: STATE, pincode: v.address?.pincode || '' },
@@ -76,7 +76,7 @@ export default function VendorListingPage() {
   const removePortfolioItem = (i) => setForm((f) => ({ ...f, portfolio: f.portfolio.filter((_, j) => j !== i) }));
 
   const buildPayload = () => ({
-    companyName: form.companyName,
+    name: form.name,
     category: form.category,
     description: form.description,
     yearsInOperation: form.yearsInOperation === '' ? undefined : Number(form.yearsInOperation),
@@ -101,7 +101,7 @@ export default function VendorListingPage() {
   });
 
   const handleSubmit = async () => {
-    if (!form.companyName.trim()) { toast.error('Company name is required'); setStep(0); return; }
+    if (!form.name.trim()) { toast.error('Company name is required'); setStep(0); return; }
     if (!form.description.trim()) { toast.error('Description is required'); setStep(0); return; }
     setLoading(true);
     try {
@@ -154,7 +154,7 @@ export default function VendorListingPage() {
               <div className="space-y-4">
                 <div>
                   <label className={labelClass}>Company / Business Name *</label>
-                  <input value={form.companyName} onChange={(e) => updateForm('companyName', e.target.value)} placeholder="e.g. DesignCraft Interiors" className={inputClass} />
+                  <input value={form.name} onChange={(e) => updateForm('name', e.target.value)} placeholder="e.g. DesignCraft Interiors" className={inputClass} />
                 </div>
                 <div>
                   <label className={labelClass}>Category *</label>
@@ -259,7 +259,7 @@ export default function VendorListingPage() {
               <div className="space-y-4">
                 <h3 className="font-semibold text-slate-900 dark:text-white">Review Your Listing</h3>
                 <div className="grid grid-cols-2 gap-4 text-sm">
-                  <div><span className="text-slate-500">Company:</span> <span className="font-medium text-slate-900 dark:text-white">{form.companyName || '—'}</span></div>
+                  <div><span className="text-slate-500">Company:</span> <span className="font-medium text-slate-900 dark:text-white">{form.name || '—'}</span></div>
                   <div><span className="text-slate-500">Category:</span> <span className="font-medium capitalize">{form.category?.replace(/_/g, ' ')}</span></div>
                   <div><span className="text-slate-500">Experience:</span> <span className="font-medium">{form.yearsInOperation ? `${form.yearsInOperation} yrs` : '—'}</span></div>
                   <div><span className="text-slate-500">Team Size:</span> <span className="font-medium">{form.teamSize || '—'}</span></div>

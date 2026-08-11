@@ -98,7 +98,7 @@ export default function ProjectsPage() {
                 </div>
                 <div className="flex items-center gap-3 mt-2 text-xs text-slate-500">
                   {project.possessionDate && <span className="flex items-center gap-1"><FiCalendar size={10} /> {new Date(project.possessionDate).toLocaleDateString('en-IN', { month: 'short', year: 'numeric' })}</span>}
-                  {project.builder?.companyName && <span>by {project.builder.companyName}</span>}
+                  {project.builder?.name && <span>by {project.builder.name}</span>}
                 </div>
               </div>
             </Link>
