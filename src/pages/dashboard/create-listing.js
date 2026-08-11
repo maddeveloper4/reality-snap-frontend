@@ -67,13 +67,9 @@ export default function CreateListingPage() {
           facing: form.facing,
           age: form.age,
           possessionStatus: form.possessionStatus,
-          size: Number(form.size) || 0,
-          sizeUnit: form.sizeUnit,
-          furnishing: form.furnishing,
-          parking: {
-            covered: Number(form.parking.covered) || 0,
-            open: Number(form.parking.open) || 0
-          }
+          areaSqFt: Number(form.size) || 0,
+          furnishing: form.furnishing.replace('_', '-'),
+          parking: (Number(form.parking.covered) || 0) + (Number(form.parking.open) || 0)
         }
       };
 

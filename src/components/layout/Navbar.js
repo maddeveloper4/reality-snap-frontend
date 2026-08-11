@@ -34,7 +34,7 @@ export default function Navbar() {
 
   return (
     <nav className="sticky top-0 z-50 bg-[var(--background)]/85 dark:bg-ink-900/85 backdrop-blur-md border-b border-[var(--border)]">
-      <div className="max-w-7xl mx-auto px-4">
+      <div className="w-full px-4 lg:px-6">
         {/* 3-column grid keeps the logo centred (draft) while nav sits left and actions right */}
         <div className="grid grid-cols-[1fr_auto_1fr] items-center h-16 gap-3">
           {/* Left — desktop nav + mobile hamburger */}
@@ -121,8 +121,11 @@ export default function Navbar() {
                 <div className="relative">
                   <button onClick={() => setProfileOpen(!profileOpen)} className="flex items-center gap-2 px-2 py-1.5 rounded-lg hover:bg-sand-100 dark:hover:bg-white/5">
                     <div className="w-8 h-8 rounded-full bg-brand-500 flex items-center justify-center text-white text-sm font-medium">
-                      {user.name?.[0]?.toUpperCase()}
+                      {(user.name || user.email || '?')[0].toUpperCase()}
                     </div>
+                    <span className="text-sm font-medium text-ink-700 dark:text-slate-200 hidden sm:block">
+                      {user.name || 'Profile'}
+                    </span>
                     <FiChevronDown size={14} className="text-ink-300 hidden sm:block" />
                   </button>
                   {profileOpen && (
