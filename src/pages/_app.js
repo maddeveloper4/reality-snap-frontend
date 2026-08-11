@@ -3,7 +3,7 @@ import { Inter } from 'next/font/google';
 import { ThemeProvider } from 'next-themes';
 import { AuthProvider } from '@/context/AuthContext';
 import { LanguageProvider } from '@/context/LanguageContext';
-import { Toaster } from 'react-hot-toast';
+import { Toaster, ToastBar, toast } from 'react-hot-toast';
 import Navbar from '@/components/layout/Navbar';
 import SideRail from '@/components/layout/SideRail';
 import MobileTabBar from '@/components/layout/MobileTabBar';
@@ -43,7 +43,27 @@ export default function App({ Component, pageProps }) {
             <Toaster position="top-right" toastOptions={{
               className: 'dark:bg-slate-800 dark:text-white',
               duration: 3000,
-            }} />
+            }}>
+              {(t) => (
+                <ToastBar toast={t}>
+                  {({ icon, message }) => (
+                    <>
+                      {icon}
+                      {message}
+                      {t.type !== 'loading' && (
+                        <button 
+                          onClick={() => toast.dismiss(t.id)} 
+                          className="ml-2 p-1 text-slate-400 hover:text-slate-600 dark:hover:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-700 rounded-full transition-colors"
+                          aria-label="Close"
+                        >
+                          <svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><line x1="18" y1="6" x2="6" y2="18"></line><line x1="6" y1="6" x2="18" y2="18"></line></svg>
+                        </button>
+                      )}
+                    </>
+                  )}
+                </ToastBar>
+              )}
+            </Toaster>
             {isNoLayout ? (
               <Component {...pageProps} />
             ) : (
