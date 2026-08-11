@@ -41,10 +41,10 @@ export default function AdminUsers() {
     fetchUsers();
   };
 
-  const toggleStatus = async (userId) => {
+  const toggleStatus = async (userId, currentIsActive) => {
     try {
-      await adminAPI.toggleUserStatus(userId);
-      setUsers(users.map(u => u._id === userId ? { ...u, isActive: !u.isActive } : u));
+      await adminAPI.toggleUserStatus(userId, !currentIsActive);
+      setUsers(users.map(u => u._id === userId ? { ...u, isActive: !currentIsActive } : u));
     } catch (err) { console.error(err); }
   };
 
@@ -102,7 +102,7 @@ export default function AdminUsers() {
                     </td>
                     <td className="px-4 py-3 text-slate-500 text-xs">{timeAgo(u.createdAt)}</td>
                     <td className="px-4 py-3 text-right">
-                      <button onClick={() => toggleStatus(u._id)} className={`px-3 py-1 text-xs rounded-lg font-medium ${u.isActive !== false ? 'bg-red-50 text-red-600 hover:bg-red-100' : 'bg-green-50 text-green-600 hover:bg-green-100'}`}>
+                      <button onClick={() => toggleStatus(u._id, u.isActive !== false)} className={`px-3 py-1 text-xs rounded-lg font-medium ${u.isActive !== false ? 'bg-red-50 text-red-600 hover:bg-red-100' : 'bg-green-50 text-green-600 hover:bg-green-100'}`}>
                         {u.isActive !== false ? 'Suspend' : 'Activate'}
                       </button>
                     </td>

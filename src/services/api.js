@@ -211,10 +211,10 @@ export const uploadAPI = {
 
 export const adminAPI = {
   getDashboard: () => api.get('/admin/dashboard'),
-  getUsers: (params) => api.get('/admin/users', { params }),
-  updateUser: (id, data) => api.put(`/admin/users/${id}`, data),
-  toggleUserStatus: (id) => api.put(`/admin/users/${id}/toggle-status`),
-  deleteUser: (id) => api.delete(`/admin/users/${id}`),
+  getUsers: (params) => api.get('/users', { params }),
+  updateUser: (id, data) => api.patch(`/users/${id}`, data),
+  toggleUserStatus: (id, isActive) => api.patch(`/users/${id}`, { isActive }),
+  deleteUser: (id) => api.delete(`/users/${id}`),
   getModerationQueue: () => api.get('/admin/moderation-queue'),
   moderateProperty: (id, data) => api.put(`/admin/moderate/${id}`, data),
   toggleVerified: (id) => api.put(`/admin/verify-badge/${id}`),
