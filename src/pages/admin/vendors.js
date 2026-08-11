@@ -15,7 +15,7 @@ export default function AdminVendors() {
           header: 'Business',
           render: (v) => (
             <div className="min-w-[200px]">
-              <div className="font-medium text-ink-900 dark:text-white line-clamp-1">{v.companyName}</div>
+              <div className="font-medium text-ink-900 dark:text-white line-clamp-1">{v.name}</div>
               <div className="text-xs text-ink-400">{v.contactEmail || v.contactPhone || '—'}</div>
             </div>
           ),

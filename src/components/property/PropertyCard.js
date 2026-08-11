@@ -41,7 +41,7 @@ export default function PropertyCard({
     _id,
     title,
     price,
-    images,
+    media,
     address,
     propertyType,
     bedrooms,
@@ -51,7 +51,7 @@ export default function PropertyCard({
   } = property;
 
   const link = href || `/properties/${_id}`;
-  const cover = images?.[0]?.url || images?.[0];
+  const cover = media?.[0]?.url || media?.[0];
   const locality = [address?.locality, address?.city].filter(Boolean).join(', ');
   const isLand = propertyType === 'land' || propertyType === 'plot';
 

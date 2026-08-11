@@ -93,28 +93,26 @@ export default function BuildersPage() {
                 <Link key={builder._id} href={`/builders/${builder._id}`} className="bg-white rounded-2xl border border-slate-200 shadow-sm hover:shadow-xl transition-shadow flex flex-col group overflow-hidden">
                   
                   {/* Top Half: Project Image & Logo */}
-                  <div className="relative h-48 w-full bg-slate-200 overflow-hidden shrink-0">
+                  <div className="h-48 bg-slate-200 relative overflow-hidden shrink-0">
                     <img 
-                      src={builder.projectImage || builder.images?.[0]?.url || `https://via.placeholder.com/600x400?text=${builder.companyName}`} 
-                      alt="" 
+                      src={builder.projectImage || builder.images?.[0]?.url || `https://via.placeholder.com/600x400?text=${builder.name}`} 
+                      alt={builder.name} 
                       className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500" 
                     />
                     
                     {/* Floating Builder Logo */}
-                    <div className="absolute -bottom-6 left-6 w-16 h-16 bg-white rounded-xl shadow-md border-2 border-white flex items-center justify-center overflow-hidden">
-                      {builder.logo ? (
-                        <img src={builder.logo} alt={builder.companyName} className="w-full h-full object-contain p-1" onError={(e) => { e.target.style.display='none'; e.target.nextSibling.style.display='flex' }} />
-                      ) : null}
-                      <div className="w-full h-full flex items-center justify-center bg-[#F4F6F9] text-[#0E9B00] font-bold text-xl" style={{ display: builder.logo ? 'none' : 'flex' }}>
-                        {builder.companyName?.[0]?.toUpperCase()}
-                      </div>
+                    <div className="absolute -bottom-6 left-6 w-16 h-16 bg-white rounded-xl shadow-sm border border-slate-200 overflow-hidden flex items-center justify-center text-[#1D293D] font-bold text-2xl">
+                      <img src={builder.logo} alt={builder.name} className="w-full h-full object-contain p-1" onError={(e) => { e.target.style.display='none'; e.target.nextSibling.style.display='flex' }} />
+                      <span className="hidden w-full h-full items-center justify-center bg-[#F4F6F9]">
+                        {builder.name?.[0]?.toUpperCase()}
+                      </span>
                     </div>
                   </div>
 
                   {/* Bottom Half: Builder Info */}
                   <div className="p-6 pt-10 flex-1 flex flex-col justify-between bg-white relative z-10">
-                    <div>
-                      <h3 className="text-lg font-bold text-[#1D293D] mb-1.5 truncate">{builder.companyName}</h3>
+                    <div className="flex-1 min-w-0">
+                      <h3 className="text-lg font-bold text-[#1D293D] mb-1.5 truncate">{builder.name}</h3>
                       
                       <div className="flex items-center gap-1.5 text-xs text-[#626A78] mb-3">
                         <FiStar className="text-yellow-400 fill-yellow-400" size={14} />

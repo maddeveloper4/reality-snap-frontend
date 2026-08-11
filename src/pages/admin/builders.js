@@ -16,7 +16,7 @@ export default function AdminBuilders() {
           render: (b) => (
             <div className="min-w-[200px]">
               <div className="font-medium text-ink-900 dark:text-white line-clamp-1">
-                {b.companyName || b.name}
+                {b.name}
               </div>
               <div className="text-xs text-ink-400">
                 {[b.address?.city, b.address?.state].filter(Boolean).join(', ') || '—'}

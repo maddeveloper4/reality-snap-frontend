@@ -27,7 +27,7 @@ export default function AdminProjects() {
           header: 'Builder',
           render: (p) => (
             <span className="text-ink-600 dark:text-slate-300">
-              {p.builder?.companyName || p.builderName || '—'}
+              {p.builder?.name || p.builderName || '—'}
             </span>
           ),
         },

@@ -68,7 +68,7 @@ export default function EntityAdminPage({
   }, [user, authLoading, page, q]);
 
   const handleDelete = async (row) => {
-    if (!confirm(`Delete "${row.title || row.companyName || row.name}"? This cannot be undone.`)) return;
+    if (!confirm(`Delete "${row.title || row.name}"? This cannot be undone.`)) return;
     try {
       await onDelete(row);
       setRows((rs) => rs.filter((r) => r._id !== row._id));

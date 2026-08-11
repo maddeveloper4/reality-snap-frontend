@@ -59,8 +59,8 @@ export default function BuilderDetailPage() {
   return (
     <>
       <Head>
-        <title>{builder.companyName} · Reality Snap</title>
-        <meta name="description" content={`View projects and reviews for ${builder.companyName} on Reality Snap.`} />
+        <title>{builder.name} · Reality Snap</title>
+        <meta name="description" content={`View projects and reviews for ${builder.name} on Reality Snap.`} />
       </Head>
       
       <div className="bg-[#F4F6F9] min-h-screen pb-16">
@@ -72,7 +72,7 @@ export default function BuilderDetailPage() {
             <span>&gt;</span>
             <Link href="/builders" className="hover:text-[#0E9B00]">Builders</Link>
             <span>&gt;</span>
-            <span className="text-slate-700 font-semibold">{builder.companyName}</span>
+            <span className="text-slate-700 font-semibold">{builder.name}</span>
           </div>
 
           {/* Hero Banner with Inset Logo */}
@@ -85,10 +85,10 @@ export default function BuilderDetailPage() {
             {/* Inset Logo */}
             <div className="absolute -bottom-10 left-8 md:left-12 w-32 h-32 bg-white rounded-2xl shadow-lg border-4 border-white overflow-hidden flex items-center justify-center">
               {builder.logo ? (
-                <img src={builder.logo} alt={builder.companyName} className="w-full h-full object-contain p-2" onError={(e) => { e.target.style.display='none'; e.target.nextSibling.style.display='flex' }} />
+                <img src={builder.logo} alt={builder.name} className="w-full h-full object-contain p-2" onError={(e) => { e.target.style.display='none'; e.target.nextSibling.style.display='flex' }} />
               ) : null}
-              <div className="w-full h-full flex items-center justify-center bg-[#F4F6F9] text-[#0E9B00] text-3xl font-bold" style={{ display: builder.logo ? 'none' : 'flex' }}>
-                {builder.companyName?.[0]?.toUpperCase()}
+              <div className="w-full h-full hidden items-center justify-center text-5xl font-bold text-slate-300" style={{ display: builder.logo ? 'none' : 'flex' }}>
+                {builder.name?.[0]?.toUpperCase()}
               </div>
             </div>
           </div>
@@ -97,7 +97,7 @@ export default function BuilderDetailPage() {
           <div className="flex flex-col md:flex-row md:items-start justify-between gap-4 mb-8 px-2 md:px-12">
             <div>
               <div className="flex items-center gap-3 mb-1">
-                <h1 className="text-3xl font-bold text-[#1D293D]">{builder.companyName}</h1>
+                <h1 className="text-3xl font-bold text-[#1D293D]">{builder.name}</h1>
                 {builder.isVerified && (
                   <span className="flex items-center gap-1.5 px-3 py-1 bg-[#ECFCE6] text-[#0E9B00] rounded-full text-xs font-bold">
                     <FiCheckCircle size={14} /> Verified
@@ -255,10 +255,10 @@ export default function BuilderDetailPage() {
                 
                 <div className="flex items-center gap-4 p-4 bg-[#F4F6F9] rounded-xl mb-6">
                   <div className="w-12 h-12 bg-white rounded-lg shadow-sm border border-slate-100 flex items-center justify-center text-[#1D293D] font-bold text-xl overflow-hidden">
-                     {builder.logo ? <img src={builder.logo} className="w-full h-full object-contain p-1" alt="" /> : builder.companyName[0]}
+                     {builder.logo ? <img src={builder.logo} className="w-full h-full object-contain p-1" alt="" /> : builder.name[0]}
                   </div>
                   <div>
-                    <p className="font-bold text-[#1D293D] text-sm">{builder.companyName}</p>
+                    <p className="font-bold text-[#1D293D] text-sm">{builder.name}</p>
                     <p className="text-xs text-[#626A78] flex items-center gap-1 mt-0.5"><FiPhone size={10} /> {builder.contactInfo?.phone}</p>
                   </div>
                 </div>
