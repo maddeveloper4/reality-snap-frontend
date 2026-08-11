@@ -134,15 +134,9 @@ export default function Navbar() {
                         <p className="text-sm font-medium text-ink-900 dark:text-white">{user.name}</p>
                         <p className="text-xs text-ink-400">{user.email}</p>
                       </div>
-                      {['admin', 'moderator', 'content_manager'].includes(user.role) ? (
-                        <Link href="/admin" className="flex items-center gap-2 px-4 py-2 text-sm text-ink-600 dark:text-slate-200 hover:bg-sand-50 dark:hover:bg-white/5" onClick={() => setProfileOpen(false)}>
-                          <FiLayout size={16} /> Admin Panel
-                        </Link>
-                      ) : (
-                        <Link href="/dashboard" className="flex items-center gap-2 px-4 py-2 text-sm text-ink-600 dark:text-slate-200 hover:bg-sand-50 dark:hover:bg-white/5" onClick={() => setProfileOpen(false)}>
-                          <FiLayout size={16} /> {t('nav.dashboard')}
-                        </Link>
-                      )}
+                      <Link href="/dashboard" className="flex items-center gap-2 px-4 py-2 text-sm text-ink-600 dark:text-slate-200 hover:bg-sand-50 dark:hover:bg-white/5" onClick={() => setProfileOpen(false)}>
+                        <FiLayout size={16} /> {t('nav.dashboard')}
+                      </Link>
                       <Link href="/profile" className="flex items-center gap-2 px-4 py-2 text-sm text-ink-600 dark:text-slate-200 hover:bg-sand-50 dark:hover:bg-white/5" onClick={() => setProfileOpen(false)}>
                         <FiUser size={16} /> {t('nav.profile')}
                       </Link>
@@ -157,7 +151,7 @@ export default function Navbar() {
                       </Link>
                       {['admin', 'moderator', 'content_manager'].includes(user.role) && (
                         <Link href="/admin" className="flex items-center gap-2 px-4 py-2 text-sm text-brand-600 hover:bg-sand-50 dark:hover:bg-white/5" onClick={() => setProfileOpen(false)}>
-                          <FiSettings size={16} /> {user.role === 'admin' ? t('nav.adminPanel') : 'Staff Panel'}
+                          <FiShield size={16} /> {user.role === 'admin' ? t('nav.adminPanel') || 'Admin Panel' : 'Staff Panel'}
                         </Link>
                       )}
                       <button onClick={() => { logout(); setProfileOpen(false); }} className="flex items-center gap-2 w-full px-4 py-2 text-sm text-orange-600 hover:bg-orange-50 dark:hover:bg-white/5">
