@@ -37,10 +37,10 @@ export default function ProfilePage() {
 
       <div className="bg-white dark:bg-slate-800 rounded-xl border border-slate-200 dark:border-slate-700 p-6 mb-6">
         <div className="flex items-center gap-4 mb-6">
-          <div className="w-16 h-16 rounded-full bg-brand-600 text-white flex items-center justify-center text-2xl font-bold">{user.name?.[0]?.toUpperCase()}</div>
+          <div className="w-16 h-16 rounded-full bg-brand-600 text-white flex items-center justify-center text-2xl font-bold">{(user.name || user.email || '?')[0].toUpperCase()}</div>
           <div>
-            <h2 className="text-lg font-semibold text-slate-900 dark:text-white">{user.name}</h2>
-            <p className="text-sm text-slate-500">{user.email} | <span className="capitalize">{user.role}</span></p>
+            <h2 className="text-lg font-semibold text-slate-900 dark:text-white">{user.name || 'Profile Name Not Set'}</h2>
+            <p className="text-sm text-slate-500">{user.email || 'No email provided'} | <span className="capitalize">{user.role || 'User'}</span></p>
           </div>
         </div>
 
