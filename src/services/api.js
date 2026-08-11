@@ -123,16 +123,16 @@ export const agentAPI = {
 };
 
 export const magazineAPI = {
-  getAll: (params) => api.get('/magazine', { params }),
-  getOne: (id) => api.get(`/magazine/${id}`),
-  getById: (id) => api.get(`/magazine/${id}`),
-  create: (data) => api.post('/magazine', data),
-  update: (id, data) => api.put(`/magazine/${id}`, data),
-  delete: (id) => api.delete(`/magazine/${id}`),
-  getFeatured: () => api.get('/magazine/featured'),
-  getTrending: () => api.get('/magazine/trending'),
-  getCategories: () => api.get('/magazine/categories'),
-  share: (id) => api.post(`/magazine/${id}/share`),
+  getAll: (params) => api.get('/content', { params }),
+  getOne: (id) => api.get(`/content/${id}`),
+  getById: (id) => api.get(`/content/${id}`),
+  create: (data) => api.post('/content', data),
+  update: (id, data) => api.patch(`/content/${id}`, data),
+  delete: (id) => api.delete(`/content/${id}`),
+  getFeatured: () => api.get('/content?category=magazine_edition'),
+  getTrending: () => api.get('/content?category=magazine_edition&sort=-views'),
+  getCategories: () => api.get('/content/categories'),
+  share: (id) => api.post(`/content/${id}/share`),
 };
 
 export const auctionAPI = {
