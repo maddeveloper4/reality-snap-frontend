@@ -6,16 +6,17 @@ import toast from 'react-hot-toast';
 import { FiUser, FiMail, FiPhone, FiSave, FiShield, FiGlobe } from 'react-icons/fi';
 
 export default function ProfilePage() {
-  const { user, updateUser } = useAuth();
+  const { user, updateUser, loading: authLoading } = useAuth();
   const router = useRouter();
   const [form, setForm] = useState({ name: user?.name || '', phone: user?.phone || '' });
   const [prefs, setPrefs] = useState(user?.preferences || { language: 'en', theme: 'system', notifications: true });
   const [loading, setLoading] = useState(false);
 
   useEffect(() => {
-    if (!user) router.push('/auth/login');
-  }, [user, router]);
+    if (!authLoading && !user) router.push('/auth/login');
+  }, [user, authLoading, router]);
 
+  if (authLoading) return <div className="p-8 text-center text-slate-500">Loading profile...</div>;
   if (!user) return null;
 
   const handleSave = async () => {
