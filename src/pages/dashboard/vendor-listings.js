@@ -56,7 +56,7 @@ export default function VendorListingsPage() {
 
   return (
     <div className="max-w-7xl mx-auto px-4 py-8">
-      <div className="flex flex-col lg:flex-row gap-8">
+      <div className="flex flex-col lg:flex-row gap-8 px-4 lg:px-8 py-8 max-w-7xl mx-auto">
         {/* Sidebar */}
         <DashboardSidebar />
 

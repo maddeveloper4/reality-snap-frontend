@@ -46,7 +46,7 @@ export default function DashboardListings() {
 
   return (
     <div className="min-h-screen bg-slate-50 dark:bg-[var(--background)]">
-      <div className="flex">
+      <div className="flex flex-col lg:flex-row gap-8 px-4 lg:px-8 py-8 max-w-7xl mx-auto">
         <DashboardSidebar />
 
         <main className="flex-1 p-6">

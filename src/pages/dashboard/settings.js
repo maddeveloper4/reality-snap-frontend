@@ -37,10 +37,10 @@ export default function DashboardSettings() {
 
   return (
     <div className="min-h-screen bg-slate-50 dark:bg-[var(--background)]">
-      <div className="flex">
+      <div className="flex flex-col lg:flex-row gap-8 px-4 lg:px-8 py-8 max-w-7xl mx-auto">
         <DashboardSidebar />
 
-        <main className="flex-1 p-6 max-w-3xl">
+        <main className="flex-1 max-w-3xl">
           <h1 className="text-2xl font-bold text-slate-900 dark:text-white mb-6">Settings</h1>
 
           <div className="bg-white dark:bg-slate-800 rounded-xl border border-slate-200 dark:border-slate-700 p-6 mb-6">
