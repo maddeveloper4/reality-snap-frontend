@@ -9,7 +9,7 @@ import {
 } from 'react-icons/fi';
 import { FaApple, FaGooglePlay } from 'react-icons/fa';
 import { useLanguage } from '@/context/LanguageContext';
-import { propertyAPI, magazineAPI } from '@/services/api';
+import { propertyAPI, magazineAPI, builderAPI, vendorAPI } from '@/services/api';
 import SharedPropertyCard from '@/components/property/PropertyCard';
 import { formatPrice } from '@/utils/cn';
 import { HYDERABAD_FEATURED_LOCALITIES } from '@/utils/locations';
@@ -62,6 +62,10 @@ export default function HomePage() {
   });
   const [properties, setProperties] = useState([]);
   const [articles, setArticles] = useState([]);
+  const [builders, setBuilders] = useState([]);
+  const [localities, setLocalities] = useState([]);
+  const [vendorCategories, setVendorCategories] = useState([]);
+  const [propertyTypes, setPropertyTypes] = useState([]);
 
   useEffect(() => {
     let active = true;
@@ -77,6 +81,18 @@ export default function HomePage() {
             _id: a._id, slug: a.slug || '', title: a.title, category: a.category || 'Article', excerpt: a.excerpt || a.summary || '', image: a.coverImage?.url || a.image || '',
           })));
         }
+      } catch { }
+      try {
+        const { data } = await builderAPI.getAll({ limit: 3 });
+        if (active && data?.data) setBuilders(data.data.slice(0, 3));
+      } catch { }
+      try {
+        const { data } = await propertyAPI.getLocalityStats();
+        if (active && data?.data) setLocalities(data.data.slice(0, 3));
+      } catch { }
+      try {
+        const { data } = await vendorAPI.getCategories();
+        if (active && data?.data) setVendorCategories(data.data.slice(0, 4));
       } catch { }
     })();
     return () => { active = false; };
@@ -222,14 +238,7 @@ export default function HomePage() {
         <div className="max-w-[1200px] mx-auto px-4">
           <h2 className="text-2xl font-bold text-[#1D293D] mb-8">Discover Properties By Type</h2>
           <div className="grid grid-cols-2 md:grid-cols-3 gap-4">
-            {[
-              { title: 'Villa', count: '1,200', img: 'https://images.unsplash.com/photo-1600596542815-ffad4c1539a9?w=600&q=80' },
-              { title: 'Independent House', count: '850', img: 'https://images.unsplash.com/photo-1512917774080-9991f1c4c750?w=600&q=80' },
-              { title: 'Residential Apartment', count: '4,500', img: 'https://images.unsplash.com/photo-1522708323590-d24dbb6b0267?w=600&q=80' },
-              { title: 'Builder Floor', count: '920', img: 'https://images.unsplash.com/photo-1486406146926-c627a92ad1ab?w=600&q=80' },
-              { title: 'Farm House', count: '140', img: 'https://images.unsplash.com/photo-1500382017468-9049fed747ef?w=600&q=80' },
-              { title: 'Plot/Land', count: '2,300', img: 'https://images.unsplash.com/photo-1448630360428-65456885c650?w=600&q=80' },
-            ].map((item, idx) => (
+            {propertyTypes.map((item, idx) => (
               <Link key={idx} href={`/properties?propertyType=${item.title.toLowerCase().split(' ')[0]}`} className="relative h-48 md:h-56 rounded-2xl overflow-hidden group">
                 <img src={item.img} alt={item.title} className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500" />
                 <div className="absolute inset-0 bg-gradient-to-t from-[#1D293D]/90 via-[#1D293D]/30 to-transparent"></div>
@@ -249,19 +258,15 @@ export default function HomePage() {
           <h2 className="text-2xl font-bold text-[#1D293D] mb-1">Properties In Area</h2>
           <p className="text-[#626A78] text-sm mb-8">Hand-picked, verified listings across Hyderabad's most sought-after localities.</p>
           <div className="grid md:grid-cols-3 gap-5">
-            {[
-              { title: 'Madhapur', count: '1219', img: 'https://images.unsplash.com/photo-1479839672679-a46483c0e7c8?w=800&q=80' },
-              { title: 'Gachibowli', count: '915', img: 'https://images.unsplash.com/photo-1577903808405-1a84f378a87b?w=800&q=80' },
-              { title: 'Jubilee Hills', count: '513', img: 'https://images.unsplash.com/photo-1605810230434-7631ac76ec81?w=800&q=80' },
-            ].map((loc, idx) => (
-              <Link key={idx} href={`/properties?locality=${loc.title}`} className="relative h-64 rounded-2xl overflow-hidden group">
-                <img src={loc.img} alt={loc.title} className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500" />
+            {localities.map((loc, idx) => (
+              <Link key={idx} href={`/properties?locality=${loc._id || loc.locality}`} className="relative h-64 rounded-2xl overflow-hidden group">
+                <img src={loc.image || 'https://placehold.co/800x600?text=Locality'} alt={loc._id || loc.locality} className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500" />
                 <div className="absolute inset-0 bg-gradient-to-t from-[#1D293D]/90 via-[#1D293D]/40 to-transparent"></div>
                 <div className="absolute bottom-5 left-5 text-white">
                   <div className="inline-flex items-center gap-1.5 px-3 py-1 bg-white/20 backdrop-blur rounded-full text-xs font-bold mb-2">
-                     <span className="w-1.5 h-1.5 rounded-full bg-[#0E9B00]"></span> {loc.count} Properties
+                     <span className="w-1.5 h-1.5 rounded-full bg-[#0E9B00]"></span> {loc.count || 0} Properties
                   </div>
-                  <h3 className="font-bold text-2xl">{loc.title}</h3>
+                  <h3 className="font-bold text-2xl">{loc._id || loc.locality}</h3>
                   <p className="text-xs text-white/80 mt-1 flex items-center gap-1"><FiMapPin size={12} className="text-[#0E9B00]"/> Hyderabad</p>
                 </div>
               </Link>
@@ -275,37 +280,29 @@ export default function HomePage() {
         <div className="max-w-[1200px] mx-auto px-4">
           <h2 className="text-2xl font-bold text-[#1D293D] mb-8">Popular Builders</h2>
           <div className="grid md:grid-cols-3 gap-6">
-            {[
-              { name: 'Prestige Estates', verified: true, rating: 4.7, new: 15, ongoing: 2, logo: 'https://placehold.co/100x100?text=PE', img: 'https://images.unsplash.com/photo-1522708323590-d24dbb6b0267?w=600&q=80' },
-              { name: 'MyHome Constructions', verified: true, rating: 4.8, new: 8, ongoing: 4, logo: 'https://placehold.co/100x100?text=MH', img: 'https://images.unsplash.com/photo-1600596542815-ffad4c1539a9?w=600&q=80' },
-              { name: 'Aparna Constructions', verified: true, rating: 4.6, new: 12, ongoing: 5, logo: 'https://placehold.co/100x100?text=AC', img: 'https://images.unsplash.com/photo-1512917774080-9991f1c4c750?w=600&q=80' },
-            ].map((builder, idx) => (
-              <div key={idx} className="bg-white rounded-2xl border border-slate-200 shadow-sm overflow-hidden group">
-                <div className="h-32 relative bg-slate-200">
-                   <img src={builder.img} className="w-full h-full object-cover group-hover:scale-105 transition-transform" alt="" />
-                   <div className="absolute -bottom-8 left-4 w-16 h-16 bg-white rounded-xl shadow-sm border border-slate-200 overflow-hidden flex items-center justify-center p-1">
-                      <img src={builder.logo} className="w-full h-full object-contain rounded-lg" alt="" />
-                   </div>
-                </div>
-                <div className="p-5 pt-10">
-                  <div className="flex justify-between items-start mb-4">
-                    <div>
-                      <h3 className="font-bold text-[#1D293D] text-lg flex items-center gap-1.5">{builder.name} {builder.verified && <FiCheckCircle className="text-[#0E9B00] size-4" />}</h3>
-                      <div className="flex items-center gap-1 mt-1 text-xs text-[#626A78]">
-                        <FiStar className="fill-yellow-400 text-yellow-400" size={12} /> <span className="font-bold text-[#1D293D]">{builder.rating}</span> Rating
-                      </div>
+            {builders.map((builder, idx) => (
+              <Link key={idx} href={`/builders/${builder._id}`} className="group bg-white rounded-2xl p-6 border border-slate-100 shadow-sm hover:shadow-xl transition-all duration-300">
+                <div className="flex items-start gap-4 mb-5">
+                  <div className="w-16 h-16 rounded-xl overflow-hidden shrink-0 border border-slate-100 bg-white">
+                    <img src={builder.logo?.url || builder.logo || `https://placehold.co/100x100?text=${builder.name?.substring(0, 2) || 'BL'}`} alt={builder.name} className="w-full h-full object-contain" />
+                  </div>
+                  <div>
+                    <h3 className="font-bold text-[#1D293D] text-lg group-hover:text-[#0E9B00] transition-colors">{builder.name}</h3>
+                    <div className="flex items-center gap-2 mt-1">
+                      {builder.isVerified && (
+                        <span className="flex items-center gap-1 text-[10px] font-bold text-[#0E9B00] bg-[#0E9B00]/10 px-2 py-0.5 rounded uppercase tracking-wider">
+                          <FiCheckCircle size={10} /> Verified
+                        </span>
+                      )}
+                      {builder.rating && (
+                        <span className="flex items-center gap-1 text-xs font-bold text-amber-500">
+                          <FiStar size={12} className="fill-current" /> {builder.rating}
+                        </span>
+                      )}
                     </div>
                   </div>
-                  <div className="flex gap-4 text-xs font-bold text-[#4B566B] mb-5">
-                    <div><span className="text-[#0E9B00] text-sm">{builder.new}</span> New Projects</div>
-                    <div className="w-[1px] bg-slate-200"></div>
-                    <div><span className="text-[#0E9B00] text-sm">{builder.ongoing}</span> Ongoing</div>
-                  </div>
-                  <Link href={`/builders`} className="block w-full text-center py-2.5 border border-[#0E9B00] text-[#0E9B00] font-bold text-xs rounded-xl hover:bg-[#ECFCE6] transition-colors">
-                    View Profile
-                  </Link>
                 </div>
-              </div>
+              </Link>
             ))}
           </div>
         </div>

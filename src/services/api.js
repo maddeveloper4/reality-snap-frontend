@@ -210,29 +210,29 @@ export const uploadAPI = {
 };
 
 export const adminAPI = {
-  getDashboard: () => api.get('/admin/dashboard-stats'), // fixed route
-  getUsers: (params) => Promise.resolve({ data: { data: [{ _id: '1', name: 'Mock User', email: 'mock@example.com', role: 'buyer', status: 'active', isVerified: false, createdAt: new Date().toISOString() }], meta: { page: 1, limit: 10, total: 1, totalPages: 1 } } }),
-  updateUser: (id, data) => Promise.resolve({ data: { message: 'User updated (Mock)' } }),
-  toggleUserStatus: (id) => Promise.resolve({ data: { message: 'Status toggled (Mock)' } }),
-  deleteUser: (id) => Promise.resolve({ data: { message: 'User deleted (Mock)' } }),
+  getDashboard: () => api.get('/admin/dashboard'),
+  getUsers: (params) => api.get('/admin/users', { params }),
+  updateUser: (id, data) => api.put(`/admin/users/${id}`, data),
+  toggleUserStatus: (id) => api.put(`/admin/users/${id}/toggle-status`),
+  deleteUser: (id) => api.delete(`/admin/users/${id}`),
   getModerationQueue: () => api.get('/admin/moderation-queue'),
-  moderateProperty: (id, data) => api.patch(`/admin/properties/${id}/verify`, { isVerified: data.action === 'approve' }),
-  toggleVerified: (id) => api.put(`/admin/users/${id}/verify-badge`),
+  moderateProperty: (id, data) => api.put(`/admin/moderate/${id}`, data),
+  toggleVerified: (id) => api.put(`/admin/verify-badge/${id}`),
   bulkApprove: (data) => api.post('/admin/bulk-approve', Array.isArray(data) ? { propertyIds: data } : data),
   getRevenue: (params) => api.get('/admin/revenue', { params }),
-  getSubscriptions: (params) => Promise.resolve({ data: { data: [], meta: { total: 0 } } }),
-  getAnalytics: () => Promise.resolve({ data: { data: { pageViews: 0, activeUsers: 0 } } }),
-  getPlatformAnalytics: () => Promise.resolve({ data: { data: { pageViews: 0, activeUsers: 0 } } }),
-  manageBanners: (data) => Promise.resolve({ data: { message: 'Banners updated (Mock)' } }),
-  manageSEO: (data) => Promise.resolve({ data: { message: 'SEO updated (Mock)' } }),
+  getSubscriptions: (params) => api.get('/admin/subscriptions', { params }),
+  getAnalytics: () => api.get('/admin/analytics'),
+  getPlatformAnalytics: () => api.get('/admin/analytics'),
+  manageBanners: (data) => api.post('/admin/banners', data),
+  manageSEO: (data) => api.post('/admin/seo', data),
   getAuditLogs: (params) => api.get('/admin/audit-logs', { params }),
   exportData: (params) => api.get('/admin/export', { params }),
 
   // Admin-scoped entity CRUD.
-  listEntities: (type, params) => Promise.resolve({ data: { data: [], meta: { total: 0, page: 1 } } }),
+  listEntities: (type, params) => api.get(`/admin/entities/${type}`, { params }),
   getEntity: (type, id) => api.get(`/admin/entities/${type}/${id}`),
   updateEntity: (type, id, data) => api.put(`/admin/entities/${type}/${id}`, data),
-  deleteEntity: (type, id) => Promise.resolve({ data: { message: 'Entity deleted (Mock)' } }),
+  deleteEntity: (type, id) => api.delete(`/admin/entities/${type}/${id}`),
 };
 
 export const userAPI = {
