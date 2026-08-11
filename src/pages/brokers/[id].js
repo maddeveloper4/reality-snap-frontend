@@ -243,7 +243,7 @@ export default function BrokerDetailPage() {
                   {listings.slice(0,3).map((property, idx) => (
                     <Link key={idx} href={`/properties/${property._id}`} className="block border border-slate-200 rounded-xl overflow-hidden hover:shadow-md transition-shadow group">
                       <div className="h-36 bg-slate-200 relative overflow-hidden">
-                        <img src={property.images?.[0]?.url || `https://via.placeholder.com/400x300?text=Property+${idx+1}`} alt="" className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500" />
+                        <img src={property.media?.[0]?.url || `https://via.placeholder.com/400x300?text=Property+${idx+1}`} alt="" className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500" />
                         <span className="absolute top-2 left-2 px-2.5 py-1 bg-white text-[#1D293D] text-[10px] font-bold rounded-full shadow-sm capitalize">
                           {property.status || 'Active'}
                         </span>

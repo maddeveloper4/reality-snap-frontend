@@ -187,7 +187,7 @@ export default function BuilderDetailPage() {
                   {projects.map((project, idx) => (
                     <Link key={idx} href={`/projects/${project._id}`} className="block border border-slate-200 rounded-xl overflow-hidden hover:shadow-md transition-shadow group">
                       <div className="h-36 bg-slate-200 relative overflow-hidden">
-                        <img src={project.images?.[0]?.url || `https://via.placeholder.com/400x300?text=Project+${idx+1}`} alt="" className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500" />
+                        <img src={project.media?.[0]?.url || `https://via.placeholder.com/400x300?text=Project+${idx+1}`} alt="" className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500" />
                         <span className="absolute top-2 left-2 px-2.5 py-1 bg-white text-[#1D293D] text-[10px] font-bold rounded-full shadow-sm capitalize">
                           {project.status || 'Ongoing'}
                         </span>
