@@ -4,7 +4,7 @@ import Link from 'next/link';
 import { useAuth } from '@/context/AuthContext';
 import { useLanguage } from '@/context/LanguageContext';
 import { useTheme } from 'next-themes';
-import { FiMenu, FiX, FiSun, FiMoon, FiBell, FiUser, FiChevronDown, FiLogOut, FiSettings, FiLayout, FiGlobe, FiHeart, FiBookmark } from 'react-icons/fi';
+import { FiMenu, FiX, FiSun, FiMoon, FiBell, FiUser, FiChevronDown, FiLogOut, FiSettings, FiLayout, FiGlobe, FiHeart, FiBookmark, FiShield } from 'react-icons/fi';
 import Logo from '@/components/layout/Logo';
 
 // Top-bar links, left cluster (per the 05 Jun design draft: Buy · Rent · Builders · Brokers · Vendors).
