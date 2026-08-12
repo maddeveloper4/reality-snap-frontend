@@ -7,15 +7,56 @@ import { useTheme } from 'next-themes';
 import { FiMenu, FiX, FiSun, FiMoon, FiBell, FiUser, FiChevronDown, FiLogOut, FiSettings, FiLayout, FiGlobe, FiHeart, FiBookmark, FiShield } from 'react-icons/fi';
 import Logo from '@/components/layout/Logo';
 
-// Top-bar links, left cluster (per the 05 Jun design draft: Buy · Rent · Builders · Brokers · Vendors).
-// Projects / Auction / Maps / Magazine / Favorites live in the left SideRail.
-const navLinks = [
-  { href: '/properties?listingType=buy', key: 'nav.buy' },
-  { href: '/properties?listingType=rent', key: 'nav.rent' },
-  { href: '/builders', key: 'nav.builders' },
-  { href: '/brokers', key: 'nav.brokers' },
-  { href: '/vendors', key: 'nav.vendors' },
-];
+// Dynamic Top-bar links based on role (per the 05 Jun design draft and roles.md).
+function getNavLinks(user) {
+  const role = user?.role || 'buyer';
+  
+  if (['admin', 'moderator', 'content_manager'].includes(role)) {
+    return [
+      { href: '/builders', key: 'nav.builders' },
+      { href: '/brokers', key: 'nav.brokers' },
+      { href: '/vendors', key: 'nav.vendors' },
+    ];
+  }
+  
+  if (['owner', 'agent'].includes(role)) {
+    return [
+      { href: '/dashboard/listings', key: 'nav.myProperties', label: 'My Properties' },
+      { href: '/dashboard/leads', key: 'nav.leads', label: 'Leads' },
+    ];
+  }
+  
+  if (role === 'builder') {
+    return [
+      { href: '/dashboard/projects', key: 'nav.myProjects', label: 'My Projects' },
+      { href: '/dashboard/leads', key: 'nav.leads', label: 'Leads' },
+    ];
+  }
+
+  if (role === 'vendor') {
+    return [
+      { href: '/dashboard/vendor-listings', key: 'nav.myServices', label: 'My Services' },
+      { href: '/dashboard/leads', key: 'nav.leads', label: 'Inquiries' },
+    ];
+  }
+  
+  // Default (buyer / guest)
+  return [
+    { href: '/properties?listingType=buy', key: 'nav.buy' },
+    { href: '/properties?listingType=rent', key: 'nav.rent' },
+    { href: '/builders', key: 'nav.builders' },
+    { href: '/brokers', key: 'nav.brokers' },
+    { href: '/vendors', key: 'nav.vendors' },
+  ];
+}
+
+function getNavCTA(user) {
+  if (!user || user.role === 'buyer' || ['admin', 'moderator', 'content_manager'].includes(user.role)) return null;
+  if (['owner', 'agent'].includes(user.role)) return { href: '/dashboard/create-listing', label: 'Post Property' };
+  if (user.role === 'builder') return { href: '/dashboard/project', label: 'Post Project' };
+  if (user.role === 'vendor') return { href: '/dashboard/vendor-listing', label: 'Post Service' };
+  return { href: '/dashboard/create-listing', label: 'Post Property' }; // fallback
+}
 
 const langLabels = { en: 'EN', te: 'తె' };
 
@@ -43,17 +84,9 @@ export default function Navbar() {
               {mobileOpen ? <FiX size={20} /> : <FiMenu size={20} />}
             </button>
             <div className="hidden lg:flex items-center gap-1">
-              {navLinks
-                .filter((link) => {
-                  const isAdmin = user && ['admin', 'moderator', 'content_manager'].includes(user.role);
-                  if (isAdmin && (link.key === 'nav.buy' || link.key === 'nav.rent')) {
-                    return false;
-                  }
-                  return true;
-                })
-                .map((link) => (
+              {getNavLinks(user).map((link) => (
                 <Link key={link.href} href={link.href} className="px-3 py-2 text-sm font-medium text-ink-500 dark:text-slate-300 hover:text-brand-600 dark:hover:text-brand-400 rounded-lg hover:bg-sand-50 dark:hover:bg-white/5 transition-colors">
-                  {t(link.key)}
+                  {link.label || t(link.key)}
                 </Link>
               ))}
               
@@ -121,9 +154,9 @@ export default function Navbar() {
               </Link>
             )}
 
-            {user && user.role !== 'buyer' && (
-              <Link href="/dashboard/create-listing" className="hidden lg:inline-flex items-center px-4 py-2 text-sm font-medium text-ink-600 dark:text-slate-200 border border-ink-200 dark:border-white/15 rounded-full hover:border-brand-400 hover:text-brand-600 dark:hover:text-brand-400 transition-colors">
-                Post Property
+            {getNavCTA(user) && (
+              <Link href={getNavCTA(user).href} className="hidden lg:inline-flex items-center px-4 py-2 text-sm font-medium text-ink-600 dark:text-slate-200 border border-ink-200 dark:border-white/15 rounded-full hover:border-brand-400 hover:text-brand-600 dark:hover:text-brand-400 transition-colors">
+                {getNavCTA(user).label}
               </Link>
             )}
 
@@ -187,22 +220,14 @@ export default function Navbar() {
 
       {mobileOpen && (
         <div className="lg:hidden border-t border-[var(--border)] bg-white dark:bg-ink-900 px-4 py-3 space-y-1">
-          {navLinks
-            .filter((link) => {
-              const isAdmin = user && ['admin', 'moderator', 'content_manager'].includes(user.role);
-              if (isAdmin && (link.key === 'nav.buy' || link.key === 'nav.rent')) {
-                return false;
-              }
-              return true;
-            })
-            .map((link) => (
+          {getNavLinks(user).map((link) => (
             <Link key={link.href} href={link.href} className="block px-3 py-2 text-sm font-medium text-ink-500 dark:text-slate-300 hover:bg-sand-50 dark:hover:bg-white/5 rounded-lg" onClick={() => setMobileOpen(false)}>
-              {t(link.key)}
+              {link.label || t(link.key)}
             </Link>
           ))}
-          {user && user.role !== 'buyer' && (
-            <Link href="/dashboard/create-listing" className="block px-3 py-2 text-sm font-medium text-brand-600 dark:text-brand-400 hover:bg-sand-50 dark:hover:bg-white/5 rounded-lg" onClick={() => setMobileOpen(false)}>
-              Post Property
+          {getNavCTA(user) && (
+            <Link href={getNavCTA(user).href} className="block px-3 py-2 text-sm font-medium text-brand-600 dark:text-brand-400 hover:bg-sand-50 dark:hover:bg-white/5 rounded-lg" onClick={() => setMobileOpen(false)}>
+              {getNavCTA(user).label}
             </Link>
           )}
           {!user && (

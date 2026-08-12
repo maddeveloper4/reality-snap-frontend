@@ -6,28 +6,70 @@ import { FiSearch, FiCompass, FiHeart, FiMapPin, FiBookOpen, FiShield } from 're
 import { FaGavel } from 'react-icons/fa';
 
 /**
- * Left-side vertical icon navigation (finalized in the 05 Jun meeting).
+ * Dynamic left-side vertical icon navigation
  * Sits beside the scrolling content on lg+ screens; on mobile the top Navbar's
  * hamburger menu covers the same destinations, so the rail is hidden there.
  */
-const railItems = [
-  { href: '/properties', label: 'Search', icon: FiSearch },
-  { href: '/projects', label: 'Explore Projects', icon: FiCompass },
-  { href: '/auction', label: 'Auction', icon: FaGavel },
-  { href: '/saved', label: 'Favorites', icon: FiHeart },
-  { href: '/properties?view=map', label: 'Maps', icon: FiMapPin },
-  { href: '/magazine', label: 'Magazine', icon: FiBookOpen },
-];
+function getRailItems(user) {
+  const role = user?.role || 'buyer';
+
+  const defaultItems = [
+    { href: '/properties', label: 'Search', icon: FiSearch },
+    { href: '/projects', label: 'Explore Projects', icon: FiCompass },
+    { href: '/auction', label: 'Auction', icon: FaGavel },
+    { href: '/saved', label: 'Favorites', icon: FiHeart },
+    { href: '/properties?view=map', label: 'Maps', icon: FiMapPin },
+    { href: '/magazine', label: 'Magazine', icon: FiBookOpen },
+  ];
+
+  if (['admin', 'moderator', 'content_manager'].includes(role)) {
+    return [
+      { href: '/properties', label: 'Search', icon: FiSearch },
+      { href: '/projects', label: 'Explore Projects', icon: FiCompass },
+      { href: '/auction', label: 'Auction', icon: FaGavel },
+      { href: '/properties?view=map', label: 'Maps', icon: FiMapPin },
+      { href: '/magazine', label: 'Magazine', icon: FiBookOpen },
+      { href: '/admin', label: 'Admin', icon: FiShield },
+    ];
+  }
+
+  if (['owner', 'agent'].includes(role)) {
+    return [
+      { href: '/dashboard', label: 'Dashboard', icon: FiSearch },
+      { href: '/dashboard/listings', label: 'Properties', icon: FiCompass },
+      { href: '/dashboard/leads', label: 'Leads', icon: FiHeart },
+      { href: '/properties?view=map', label: 'Maps', icon: FiMapPin },
+      { href: '/magazine', label: 'Magazine', icon: FiBookOpen },
+    ];
+  }
+
+  if (role === 'builder') {
+    return [
+      { href: '/dashboard', label: 'Dashboard', icon: FiSearch },
+      { href: '/dashboard/projects', label: 'Projects', icon: FiCompass },
+      { href: '/dashboard/leads', label: 'Leads', icon: FiHeart },
+      { href: '/properties?view=map', label: 'Maps', icon: FiMapPin },
+      { href: '/magazine', label: 'Magazine', icon: FiBookOpen },
+    ];
+  }
+
+  if (role === 'vendor') {
+    return [
+      { href: '/dashboard', label: 'Dashboard', icon: FiSearch },
+      { href: '/dashboard/vendor-listings', label: 'Services', icon: FiCompass },
+      { href: '/dashboard/leads', label: 'Inquiries', icon: FiHeart },
+      { href: '/magazine', label: 'Magazine', icon: FiBookOpen },
+    ];
+  }
+
+  return defaultItems;
+}
 
 export default function SideRail() {
   const router = useRouter();
   const { user } = useAuth();
   
-  // Conditionally add admin panel link
-  const items = [...railItems];
-  if (user && ['admin', 'moderator', 'content_manager'].includes(user.role)) {
-    items.push({ href: '/admin', label: 'Admin', icon: FiShield });
-  }
+  const items = getRailItems(user);
 
   return (
     <aside
