@@ -65,10 +65,10 @@ export default function PropertiesPage() {
     fetchProperties();
   }, [ready, filters.page, filters.sort, filters.listingType]);
 
-  const fetchProperties = async () => {
+  const fetchProperties = async (currentFilters = filters) => {
     setLoading(true);
     try {
-      const { sort, page, ...rest } = filters;
+      const { sort, page, ...rest } = currentFilters;
       const params = Object.fromEntries(Object.entries({ ...rest, city: CITY, sort, page }).filter(([_, v]) => v));
       const { data } = await propertyAPI.getAll(params);
       setProperties(data.data);
@@ -82,9 +82,16 @@ export default function PropertiesPage() {
 
   const handleFilter = (e) => {
     if(e) e.preventDefault();
-    setFilters({ ...filters, page: 1 });
-    fetchProperties();
+    const newFilters = { ...filters, page: 1 };
+    setFilters(newFilters);
+    fetchProperties(newFilters);
     setShowFilters(false);
+  };
+
+  const handleTabClick = (updates) => {
+    const newFilters = { ...filters, ...updates, page: 1 };
+    setFilters(newFilters);
+    fetchProperties(newFilters);
   };
 
   // Switch view and keep the URL shareable/back-navigable.
@@ -153,17 +160,31 @@ export default function PropertiesPage() {
             <div className="flex px-4 md:px-6">
                <button 
                 onClick={() => setFilters({...filters, listingType: 'buy'})}
-                className={`px-6 py-2.5 font-bold rounded-t-xl transition-colors ${!isRent ? 'bg-[#0E9B00] text-white' : 'bg-white/90 hover:bg-white text-[#1D293D]'}`}>
+                className={`px-6 py-2.5 font-bold rounded-t-xl transition-colors ${!isRent && !filters.propertyType && !filters.possessionStatus ? 'bg-[#0E9B00] text-white' : 'bg-white/90 hover:bg-white text-[#1D293D]'}`}>
                  Buy
                </button>
                <button 
                 onClick={() => setFilters({...filters, listingType: 'rent'})}
-                className={`px-6 py-2.5 font-bold rounded-t-xl transition-colors ${isRent ? 'bg-[#0E9B00] text-white' : 'bg-white/90 hover:bg-white text-[#1D293D]'}`}>
+                className={`px-6 py-2.5 font-bold rounded-t-xl transition-colors ${isRent && !filters.propertyType && !filters.possessionStatus ? 'bg-[#0E9B00] text-white' : 'bg-white/90 hover:bg-white text-[#1D293D]'}`}>
                  Rent
                </button>
-               <button className="hidden sm:block px-6 py-2.5 bg-white/90 hover:bg-white text-[#1D293D] font-bold rounded-t-xl transition-colors">Commercial</button>
-               <button className="hidden sm:block px-6 py-2.5 bg-white/90 hover:bg-white text-[#1D293D] font-bold rounded-t-xl transition-colors">New Homes</button>
-               {!isRent && <button className="hidden md:block px-6 py-2.5 bg-white/90 hover:bg-white text-[#1D293D] font-bold rounded-t-xl transition-colors">Plot/Land</button>}
+               <button 
+                onClick={() => handleTabClick({ propertyType: 'commercial', possessionStatus: '' })}
+                className={`hidden sm:block px-6 py-2.5 font-bold rounded-t-xl transition-colors ${filters.propertyType === 'commercial' ? 'bg-[#0E9B00] text-white' : 'bg-white/90 hover:bg-white text-[#1D293D]'}`}>
+                 Commercial
+               </button>
+               <button 
+                onClick={() => handleTabClick({ propertyType: 'residential', possessionStatus: 'ready_to_move' })}
+                className={`hidden sm:block px-6 py-2.5 font-bold rounded-t-xl transition-colors ${filters.possessionStatus === 'ready_to_move' ? 'bg-[#0E9B00] text-white' : 'bg-white/90 hover:bg-white text-[#1D293D]'}`}>
+                 New Homes
+               </button>
+               {!isRent && (
+                 <button 
+                  onClick={() => handleTabClick({ propertyType: 'land', possessionStatus: '' })}
+                  className={`hidden md:block px-6 py-2.5 font-bold rounded-t-xl transition-colors ${filters.propertyType === 'land' ? 'bg-[#0E9B00] text-white' : 'bg-white/90 hover:bg-white text-[#1D293D]'}`}>
+                   Plot/Land
+                 </button>
+               )}
             </div>
             
             {/* Search Bar */}
