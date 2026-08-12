@@ -32,18 +32,8 @@ export function getAdminLinks(role) {
 
   return [
     { href: '/admin', label: 'Dashboard', icon: FiBarChart2 },
-    { href: '/admin/properties', label: 'Properties', icon: FiHome },
-    { href: '/admin/projects', label: 'Projects', icon: FiLayers },
-    { href: '/admin/vendors', label: 'Vendors', icon: FiBriefcase },
-    { href: '/admin/builders', label: 'Builders', icon: FiGrid },
-    { href: '/admin/users', label: 'User Management', icon: FiUsers },
     { href: '/admin/moderation', label: 'Moderation Queue', icon: FiShield },
-    { href: '/admin/subscriptions', label: 'Subscriptions', icon: FiDollarSign },
     { href: '/admin/revenue', label: 'Revenue', icon: FiTrendingUp },
-    { href: '/admin/analytics', label: 'Analytics', icon: FiBarChart2 },
-    { href: '/admin/magazine', label: 'Magazine CMS', icon: FiFileText },
-    { href: '/admin/auctions', label: 'Auctions', icon: FiPackage },
-    { href: '/admin/settings', label: 'Settings', icon: FiSettings },
   ];
 }
 
