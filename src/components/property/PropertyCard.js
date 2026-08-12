@@ -1,7 +1,8 @@
 'use client';
 import { useState } from 'react';
 import Link from 'next/link';
-import { FiMapPin, FiHeart } from 'react-icons/fi';
+import { useAuth } from '@/context/AuthContext';
+import { FiMapPin, FiHeart, FiEdit2, FiTrash2 } from 'react-icons/fi';
 import { LuBedDouble, LuBath, LuRuler } from 'react-icons/lu';
 import { MdOutlineApartment } from 'react-icons/md';
 import { formatPrice } from '@/utils/cn';
@@ -34,6 +35,8 @@ export default function PropertyCard({
   const [localSaved, setLocalSaved] = useState(false);
   const isControlled = typeof onToggleSave === 'function';
   const isSaved = isControlled ? saved : localSaved;
+  const { user } = useAuth();
+  const isAdmin = user && ['admin', 'moderator', 'content_manager'].includes(user.role);
 
   if (!property) return null;
 
@@ -77,6 +80,36 @@ export default function PropertyCard({
           <span className="absolute left-3 top-3 rounded-full bg-white/95 px-3 py-1 text-[11px] font-semibold text-ink-900 shadow-sm backdrop-blur">
             {approvalLabel}
           </span>
+        )}
+
+        {isAdmin && (
+          <div className="absolute left-3 bottom-3 flex gap-2 z-10">
+            <button
+              onClick={(e) => {
+                e.preventDefault();
+                e.stopPropagation();
+                window.location.href = `/admin/properties/${_id}/edit`;
+              }}
+              className="grid h-8 w-8 place-items-center rounded-full bg-blue-500/90 text-white shadow-sm backdrop-blur transition hover:scale-105 active:scale-95"
+              title="Edit Property"
+            >
+              <FiEdit2 size={14} />
+            </button>
+            <button
+              onClick={(e) => {
+                e.preventDefault();
+                e.stopPropagation();
+                if (window.confirm('Delete this property?')) {
+                  console.log('Delete property', _id);
+                  // Implement actual delete logic here in the future
+                }
+              }}
+              className="grid h-8 w-8 place-items-center rounded-full bg-red-500/90 text-white shadow-sm backdrop-blur transition hover:scale-105 active:scale-95"
+              title="Delete Property"
+            >
+              <FiTrash2 size={14} />
+            </button>
+          </div>
         )}
 
         <button

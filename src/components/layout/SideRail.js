@@ -1,7 +1,8 @@
 'use client';
 import Link from 'next/link';
 import { useRouter } from 'next/router';
-import { FiSearch, FiCompass, FiHeart, FiMapPin, FiBookOpen } from 'react-icons/fi';
+import { useAuth } from '@/context/AuthContext';
+import { FiSearch, FiCompass, FiHeart, FiMapPin, FiBookOpen, FiShield } from 'react-icons/fi';
 import { FaGavel } from 'react-icons/fa';
 
 /**
@@ -20,14 +21,21 @@ const railItems = [
 
 export default function SideRail() {
   const router = useRouter();
+  const { user } = useAuth();
+  
+  // Conditionally add admin panel link
+  const items = [...railItems];
+  if (user && ['admin', 'moderator', 'content_manager'].includes(user.role)) {
+    items.push({ href: '/admin', label: 'Admin', icon: FiShield });
+  }
 
   return (
     <aside
       aria-label="Quick navigation"
       className="hidden lg:flex flex-col items-center gap-1 sticky top-16 self-start h-[calc(100vh-4rem)] w-20 shrink-0 border-r border-[var(--border)] bg-[var(--background)] py-6 z-40"
     >
-      {railItems.map(({ href, label, icon: Icon }) => {
-        const active = router.asPath === href || router.pathname === href;
+      {items.map(({ href, label, icon: Icon }) => {
+        const active = router.asPath === href || router.pathname === href || (href === '/admin' && router.pathname.startsWith('/admin'));
         return (
           <Link
             key={label}

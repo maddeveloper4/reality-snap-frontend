@@ -106,7 +106,13 @@ export default function Navbar() {
               {mounted && theme === 'dark' ? <FiSun size={18} /> : <FiMoon size={18} />}
             </button>
 
-            {/* Post Property — outline pill (draft) */}
+            {/* Post Property & Admin Panel */}
+            {user && ['admin', 'moderator', 'content_manager'].includes(user.role) && (
+              <Link href="/admin" className="hidden lg:inline-flex items-center gap-1.5 px-4 py-2 text-sm font-semibold bg-brand-50 text-brand-700 dark:bg-brand-500/20 dark:text-brand-300 rounded-full hover:bg-brand-100 dark:hover:bg-brand-500/30 transition-colors">
+                <FiShield size={16} /> Admin Panel
+              </Link>
+            )}
+
             {user && user.role !== 'buyer' && (
               <Link href="/dashboard/create-listing" className="hidden lg:inline-flex items-center px-4 py-2 text-sm font-medium text-ink-600 dark:text-slate-200 border border-ink-200 dark:border-white/15 rounded-full hover:border-brand-400 hover:text-brand-600 dark:hover:text-brand-400 transition-colors">
                 Post Property
