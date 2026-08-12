@@ -20,7 +20,7 @@ const PropertyMap = dynamic(() => import('@/components/map/PropertyMap'), {
 });
 
 const filterOptions = {
-  propertyType: [{ value: 'residential', label: 'Residential' }, { value: 'commercial', label: 'Commercial' }, { value: 'land', label: 'Land' }],
+  propertyType: [{ value: 'apartment', label: 'Apartment' }, { value: 'villa', label: 'Villa' }, { value: 'house', label: 'House' }, { value: 'commercial', label: 'Commercial' }, { value: 'land', label: 'Land' }],
   bedrooms: [{ value: '1', label: '1 BHK' }, { value: '2', label: '2 BHK' }, { value: '3', label: '3 BHK' }, { value: '4', label: '4 BHK' }, { value: '5', label: '5+ BHK' }],
   furnishing: [{ value: 'furnished', label: 'Furnished' }, { value: 'semi_furnished', label: 'Semi Furnished' }, { value: 'unfurnished', label: 'Unfurnished' }],
   possessionStatus: [{ value: 'ready_to_move', label: 'Ready to Move' }, { value: 'under_construction', label: 'Under Construction' }],
@@ -51,11 +51,25 @@ export default function PropertiesPage() {
     const hasLocality = !!(router.query.locality || router.query.city);
     if (router.query.view === 'map') setView('map');
     
+    // Sanitize old query parameters from bookmarks/history
+    let qListingType = router.query.listingType;
+    if (qListingType === 'buy') qListingType = 'sale';
+    
+    let qSort = router.query.sort;
+    if (qSort === '-createdAt') qSort = 'newest';
+    else if (qSort === 'price') qSort = 'price_asc';
+    else if (qSort === '-price') qSort = 'price_desc';
+    else if (qSort === '-views') qSort = 'views';
+    
+    let qPropertyType = router.query.propertyType;
+    if (qPropertyType === 'residential') qPropertyType = ''; // Sanitize old invalid type
+
     setFilters((f) => ({
       ...f,
-      listingType: router.query.listingType || (hasLocality ? '' : f.listingType),
-      propertyType: router.query.propertyType || f.propertyType,
+      listingType: qListingType || (hasLocality ? '' : f.listingType),
+      propertyType: qPropertyType || f.propertyType,
       locality: router.query.locality || router.query.city || f.locality,
+      sort: qSort || f.sort,
     }));
     setReady(true);
   }, [router.isReady, router.query]);
@@ -71,8 +85,8 @@ export default function PropertiesPage() {
       const { sort, page, ...rest } = currentFilters;
       const params = Object.fromEntries(Object.entries({ ...rest, city: CITY, sort, page }).filter(([_, v]) => v));
       const { data } = await propertyAPI.getAll(params);
-      setProperties(data.data);
-      setPagination(data.pagination);
+      setProperties(data.data || []);
+      setPagination(data.pagination || {});
     } catch (err) {
       console.error(err);
     } finally {
@@ -120,7 +134,7 @@ export default function PropertiesPage() {
 
   const isRent = filters.listingType === 'rent';
   
-  const heading = `Propert${pagination.total === 1 ? 'y' : 'ies'} ${
+  const heading = `Propert${pagination?.total === 1 ? 'y' : 'ies'} ${
     isRent ? 'for Rent' : 'for Sale'
   }${filters.locality ? ` in ${filters.locality}` : ' in Hyderabad'}`;
 
@@ -131,7 +145,8 @@ export default function PropertiesPage() {
       </Head>
 
       {/* Dynamic Hero Section */}
-      <div className="relative w-full h-[400px] bg-[#183129] flex flex-col items-center justify-center mb-16">
+      {view !== 'map' && (
+        <div className="relative w-full h-[400px] bg-[#183129] flex flex-col items-center justify-center mb-16">
         <div className="absolute inset-0 opacity-60 mix-blend-overlay">
           <img 
             src={isRent ? "/images/banners/rent-hero.png" : "/images/banners/buy-hero.png"} 
@@ -159,12 +174,12 @@ export default function PropertiesPage() {
             {/* Tabs */}
             <div className="flex px-4 md:px-6">
                <button 
-                onClick={() => setFilters({...filters, listingType: 'sale'})}
+                onClick={() => handleTabClick({ listingType: 'sale', propertyType: '', possessionStatus: '' })}
                 className={`px-6 py-2.5 font-bold rounded-t-xl transition-colors ${!isRent && !filters.propertyType && !filters.possessionStatus ? 'bg-[#0E9B00] text-white' : 'bg-white/90 hover:bg-white text-[#1D293D]'}`}>
                  Buy
                </button>
                <button 
-                onClick={() => setFilters({...filters, listingType: 'rent'})}
+                onClick={() => handleTabClick({ listingType: 'rent', propertyType: '', possessionStatus: '' })}
                 className={`px-6 py-2.5 font-bold rounded-t-xl transition-colors ${isRent && !filters.propertyType && !filters.possessionStatus ? 'bg-[#0E9B00] text-white' : 'bg-white/90 hover:bg-white text-[#1D293D]'}`}>
                  Rent
                </button>
@@ -174,17 +189,15 @@ export default function PropertiesPage() {
                  Commercial
                </button>
                <button 
-                onClick={() => handleTabClick({ propertyType: 'residential', possessionStatus: 'ready_to_move' })}
+                onClick={() => handleTabClick({ propertyType: '', possessionStatus: 'ready_to_move' })}
                 className={`hidden sm:block px-6 py-2.5 font-bold rounded-t-xl transition-colors ${filters.possessionStatus === 'ready_to_move' ? 'bg-[#0E9B00] text-white' : 'bg-white/90 hover:bg-white text-[#1D293D]'}`}>
                  New Homes
                </button>
-               {!isRent && (
-                 <button 
-                  onClick={() => handleTabClick({ propertyType: 'land', possessionStatus: '' })}
-                  className={`hidden md:block px-6 py-2.5 font-bold rounded-t-xl transition-colors ${filters.propertyType === 'land' ? 'bg-[#0E9B00] text-white' : 'bg-white/90 hover:bg-white text-[#1D293D]'}`}>
-                   Plot/Land
-                 </button>
-               )}
+               <button 
+                onClick={() => handleTabClick({ propertyType: 'land', possessionStatus: '' })}
+                className={`hidden md:block px-6 py-2.5 font-bold rounded-t-xl transition-colors ${filters.propertyType === 'land' ? 'bg-[#0E9B00] text-white' : 'bg-white/90 hover:bg-white text-[#1D293D]'}`}>
+                 Plot/Land
+               </button>
             </div>
             
             {/* Search Bar */}
@@ -196,9 +209,11 @@ export default function PropertiesPage() {
                   className="w-full appearance-none pl-5 pr-10 py-3.5 bg-transparent text-sm text-[#1D293D] font-bold focus:outline-none cursor-pointer"
                 >
                   <option value="">Property Types</option>
-                  <option value="residential">Residential</option>
+                  <option value="apartment">Apartment</option>
+                  <option value="villa">Villa</option>
+                  <option value="house">Independent House</option>
                   <option value="commercial">Commercial</option>
-                  <option value="land">Land</option>
+                  <option value="land">Plot / Land</option>
                 </select>
                 <FiChevronDown className="absolute right-4 top-1/2 -translate-y-1/2 text-slate-400 pointer-events-none" />
               </div>
@@ -219,7 +234,9 @@ export default function PropertiesPage() {
               </button>
             </form>
           </div>
-      </div>
+          </div>
+        </div>
+      )}
 
 
       {/* Page Content */}

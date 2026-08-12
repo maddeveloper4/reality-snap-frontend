@@ -29,21 +29,7 @@ export default function AuctionPage() {
   const newlyAdded = auctions.slice(3, 7);
   const soldAuctions = auctions.slice(7, 11);
 
-  // Fallback dummy data if DB is empty to match Figma layout
-  const dummyCards = Array(4).fill({
-    _id: 'dummy',
-    title: '4 BHK Apartment',
-    address: { locality: 'Gachibowli', city: 'Hyderabad' },
-    bankName: 'Bank of Baroda',
-    reservePrice: 16000000,
-    emdAmount: 1600000,
-    auctionDate: '2024-08-15T00:00:00Z',
-    status: 'upcoming'
-  });
 
-  const displayLive = liveAuctions.length === 3 ? liveAuctions : dummyCards.slice(0, 3);
-  const displayNew = newlyAdded.length === 4 ? newlyAdded : dummyCards;
-  const displaySold = soldAuctions.length === 4 ? soldAuctions : dummyCards.map(d => ({...d, status: 'sold'}));
 
   const bankInstitutions = [
     { name: 'State Bank of India', count: 430, color: 'text-[#007BFF]' },
@@ -101,15 +87,25 @@ export default function AuctionPage() {
 
       <div className="max-w-[1200px] mx-auto px-4 py-12 space-y-16">
         
-        {/* Live & Upcoming Auctions (Featured 3 grid) */}
-        <section>
-          <div className="flex justify-between items-end mb-6">
-            <h2 className="text-xl font-bold text-[#1D293D]">Live & Upcoming Auctions</h2>
-            <Link href="#" className="text-sm font-bold text-[#0E9B00] hover:underline">View all</Link>
+        {loading ? (
+          <div className="text-center py-20 text-slate-500">Loading auctions...</div>
+        ) : auctions.length === 0 ? (
+          <div className="text-center py-20 bg-white rounded-2xl border border-slate-100 shadow-sm">
+            <p className="text-lg font-bold text-[#1D293D] mb-2">No auctions found</p>
+            <p className="text-sm text-[#626A78]">Try adjusting your search filters or try a different location.</p>
           </div>
-          
-          <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-6">
-            {displayLive.map((item, idx) => (
+        ) : (
+          <>
+            {/* Live & Upcoming Auctions (Featured 3 grid) */}
+            {liveAuctions.length > 0 && (
+            <section>
+              <div className="flex justify-between items-end mb-6">
+                <h2 className="text-xl font-bold text-[#1D293D]">Live & Upcoming Auctions</h2>
+                <Link href="#" className="text-sm font-bold text-[#0E9B00] hover:underline">View all</Link>
+              </div>
+              
+              <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-6">
+                {liveAuctions.map((item, idx) => (
               <div key={idx} className="bg-white rounded-2xl shadow-sm border border-slate-100 overflow-hidden hover:shadow-md transition-shadow flex flex-col">
                 <div className="h-48 bg-slate-200 relative">
                   <img src={item.images?.[0]?.url || 'https://via.placeholder.com/800x400'} alt="" className="w-full h-full object-cover" />
@@ -178,6 +174,7 @@ export default function AuctionPage() {
         </section>
 
         {/* Newly Added Auctions (4 grid) */}
+        {newlyAdded.length > 0 && (
         <section>
           <div className="flex justify-between items-end mb-6">
             <h2 className="text-xl font-bold text-[#1D293D]">Newly Added Auctions</h2>
@@ -185,7 +182,7 @@ export default function AuctionPage() {
           </div>
           
           <div className="grid sm:grid-cols-2 lg:grid-cols-4 gap-5">
-            {displayNew.map((item, idx) => (
+            {newlyAdded.map((item, idx) => (
               <div key={idx} className="bg-white rounded-xl shadow-sm border border-slate-100 overflow-hidden hover:shadow-md transition-shadow">
                 <div className="h-32 bg-slate-200 relative">
                   <img src={item.images?.[0]?.url || 'https://via.placeholder.com/400x300'} alt="" className="w-full h-full object-cover" />
@@ -220,8 +217,10 @@ export default function AuctionPage() {
             ))}
           </div>
         </section>
+        )}
 
         {/* Sold Auctions (4 grid) */}
+        {soldAuctions.length > 0 && (
         <section>
           <div className="flex justify-between items-end mb-6">
             <h2 className="text-xl font-bold text-[#1D293D]">Sold Auctions</h2>
@@ -229,7 +228,7 @@ export default function AuctionPage() {
           </div>
           
           <div className="grid sm:grid-cols-2 lg:grid-cols-4 gap-5">
-            {displaySold.map((item, idx) => (
+            {soldAuctions.map((item, idx) => (
               <div key={idx} className="bg-white rounded-xl shadow-sm border border-slate-100 overflow-hidden hover:shadow-md transition-shadow relative">
                 {/* Sold Overlay */}
                 <div className="absolute inset-0 bg-white/40 z-10 pointer-events-none"></div>
@@ -267,6 +266,9 @@ export default function AuctionPage() {
             ))}
           </div>
         </section>
+        )}
+          </>
+        )}
 
       </div>
     </div>

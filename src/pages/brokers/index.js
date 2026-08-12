@@ -28,21 +28,6 @@ export default function BrokersPage() {
 
   const onSubmit = (e) => { e.preventDefault(); fetchBrokers(); };
 
-  // Fallback dummy data if DB is empty to match Figma layout
-  const dummyAgents = Array(8).fill({
-    _id: 'dummy',
-    name: 'Neha Sharma',
-    rating: 4.8,
-    reviews: 120,
-    city: 'Hyderabad',
-    state: 'Telangana',
-    specialization: 'Residential Sales',
-    dealsClosed: '300+',
-    avatar: '/images/properties/agent-placeholder.png'
-  });
-
-  const displayAgents = brokers.length >= 4 ? brokers : dummyAgents.map((agent, i) => ({ ...agent, _id: `dummy${i}` }));
-
   return (
     <>
       <Head>
@@ -142,9 +127,14 @@ export default function BrokersPage() {
             <div className="grid sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-6">
               {[...Array(8)].map((_, i) => <div key={i} className="h-80 bg-slate-200 rounded-2xl animate-pulse"></div>)}
             </div>
+          ) : brokers.length === 0 ? (
+            <div className="text-center py-20 bg-white rounded-2xl border border-slate-100 shadow-sm">
+              <p className="text-lg font-bold text-[#1D293D] mb-2">No agents found</p>
+              <p className="text-sm text-[#626A78]">Try adjusting your search filters or try a different location.</p>
+            </div>
           ) : (
             <div className="grid sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-6">
-              {displayAgents.map((agent) => (
+              {brokers.map((agent) => (
                 <Link key={agent._id} href={`/brokers/${agent._id}`} className="bg-white rounded-2xl border border-slate-200 overflow-hidden hover:shadow-lg transition-shadow group flex flex-col">
                   {/* Photo Top Half */}
                   <div className="h-48 bg-slate-200 relative overflow-hidden shrink-0">
