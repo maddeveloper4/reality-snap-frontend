@@ -24,7 +24,7 @@ const filterOptions = {
   bedrooms: [{ value: '1', label: '1 BHK' }, { value: '2', label: '2 BHK' }, { value: '3', label: '3 BHK' }, { value: '4', label: '4 BHK' }, { value: '5', label: '5+ BHK' }],
   furnishing: [{ value: 'furnished', label: 'Furnished' }, { value: 'semi_furnished', label: 'Semi Furnished' }, { value: 'unfurnished', label: 'Unfurnished' }],
   possessionStatus: [{ value: 'ready_to_move', label: 'Ready to Move' }, { value: 'under_construction', label: 'Under Construction' }],
-  sort: [{ value: '-createdAt', label: 'Newest First' }, { value: 'price', label: 'Price: Low to High' }, { value: '-price', label: 'Price: High to Low' }, { value: '-views', label: 'Most Popular' }],
+  sort: [{ value: 'newest', label: 'Newest First' }, { value: 'price_asc', label: 'Price: Low to High' }, { value: 'price_desc', label: 'Price: High to Low' }, { value: 'views', label: 'Most Popular' }],
 };
 
 export default function PropertiesPage() {
@@ -38,11 +38,11 @@ export default function PropertiesPage() {
   const [mobileMap, setMobileMap] = useState(false); // map view: which pane shows below lg
   const [activeMapDropdown, setActiveMapDropdown] = useState(null); // 'beds', 'type', 'more'
   const [filters, setFilters] = useState({
-    listingType: 'buy', // Default to buy
+    listingType: 'sale', // Default to sale
     propertyType: '',
     locality: '',
     minPrice: '', maxPrice: '', bedrooms: '', furnishing: '',
-    possessionStatus: '', isVerified: '', sort: '-createdAt', page: 1,
+    possessionStatus: '', isVerified: '', sort: 'newest', page: 1,
   });
 
   // Hydrate filters from the URL once the router is ready
@@ -159,7 +159,7 @@ export default function PropertiesPage() {
             {/* Tabs */}
             <div className="flex px-4 md:px-6">
                <button 
-                onClick={() => setFilters({...filters, listingType: 'buy'})}
+                onClick={() => setFilters({...filters, listingType: 'sale'})}
                 className={`px-6 py-2.5 font-bold rounded-t-xl transition-colors ${!isRent && !filters.propertyType && !filters.possessionStatus ? 'bg-[#0E9B00] text-white' : 'bg-white/90 hover:bg-white text-[#1D293D]'}`}>
                  Buy
                </button>

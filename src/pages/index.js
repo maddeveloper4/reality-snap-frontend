@@ -105,8 +105,9 @@ export default function HomePage() {
       router.push(q ? `/projects?locality=${encodeURIComponent(q)}` : '/projects');
       return;
     }
+    const getListingType = (t) => (t === 'buy' || t === 'commercial' || t === 'land' ? 'sale' : t);
     const params = new URLSearchParams(
-      tab === 'commercial' || tab === 'land' ? { listingType: 'buy', propertyType: tab } : { listingType: tab }
+      tab === 'commercial' || tab === 'land' ? { listingType: 'sale', propertyType: tab } : { listingType: getListingType(tab) }
     );
     if (q) params.set('locality', q);
     router.push(`/properties?${params.toString()}`);

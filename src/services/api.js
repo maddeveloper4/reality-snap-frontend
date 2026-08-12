@@ -121,6 +121,9 @@ export const builderAPI = {
 export const agentAPI = {
   getAll: (params) => api.get('/agents', { params }),
   getOne: (id) => api.get(`/agents/${id}`),
+  create: (data) => api.post('/agents', data),
+  update: (id, data) => api.patch(`/agents/${id}`, data),
+  delete: (id) => api.delete(`/agents/${id}`),
   getStats: (id) => api.get(`/agents/${id}/stats`),
 };
 
