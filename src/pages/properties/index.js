@@ -147,7 +147,7 @@ export default function PropertiesPage() {
         </div>
           
         {/* Integrated Search Widget */}
-        <div className="w-[95%] max-w-[1000px] absolute -bottom-10 left-1/2 -translate-x-1/2 z-20">
+        <div className="w-[95%] max-w-[1000px] absolute -bottom-10 left-0 right-0 mx-auto z-20">
             
             {/* Tabs */}
             <div className="flex px-4 md:px-6">
