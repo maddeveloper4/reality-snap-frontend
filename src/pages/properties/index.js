@@ -234,7 +234,6 @@ export default function PropertiesPage() {
               </button>
             </form>
           </div>
-          </div>
         </div>
       )}
 

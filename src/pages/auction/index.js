@@ -154,6 +154,7 @@ export default function AuctionPage() {
             ))}
           </div>
         </section>
+        )}
 
         {/* Top Banks & Institutions */}
         <section>
