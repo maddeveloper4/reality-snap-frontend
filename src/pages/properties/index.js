@@ -135,18 +135,19 @@ export default function PropertiesPage() {
         </div>
         <div className="absolute inset-0 bg-gradient-to-t from-[#183129]/90 via-[#183129]/40 to-transparent"></div>
         
-        <div className="relative z-10 text-center px-4 w-full flex flex-col items-center pt-8">
+        <div className="relative z-10 text-center px-4 w-full flex flex-col items-center pt-4 pb-16">
           <h1 className="text-4xl md:text-5xl font-bold text-white mb-4 drop-shadow-md">
             {isRent ? 'Properties for Rent' : 'Properties for Sale'}
           </h1>
-          <p className="text-sm md:text-base text-white/90 drop-shadow mb-12 max-w-2xl leading-relaxed">
+          <p className="text-sm md:text-base text-white/90 drop-shadow max-w-2xl leading-relaxed">
             {isRent 
               ? 'Find rental housing that suits you.' 
               : 'Fulfill your dream home, step in the achievement of the city center and luxury housing to the fullest.'}
           </p>
+        </div>
           
-          {/* Integrated Search Widget */}
-          <div className="w-[95%] max-w-[1000px] absolute -bottom-10 left-1/2 -translate-x-1/2">
+        {/* Integrated Search Widget */}
+        <div className="w-[95%] max-w-[1000px] absolute -bottom-10 left-1/2 -translate-x-1/2 z-20">
             
             {/* Tabs */}
             <div className="flex px-4 md:px-6">
@@ -197,7 +198,6 @@ export default function PropertiesPage() {
               </button>
             </form>
           </div>
-        </div>
       </div>
 
 
