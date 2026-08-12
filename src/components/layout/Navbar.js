@@ -43,7 +43,15 @@ export default function Navbar() {
               {mobileOpen ? <FiX size={20} /> : <FiMenu size={20} />}
             </button>
             <div className="hidden lg:flex items-center gap-1">
-              {navLinks.map((link) => (
+              {navLinks
+                .filter((link) => {
+                  const isAdmin = user && ['admin', 'moderator', 'content_manager'].includes(user.role);
+                  if (isAdmin && (link.key === 'nav.buy' || link.key === 'nav.rent')) {
+                    return false;
+                  }
+                  return true;
+                })
+                .map((link) => (
                 <Link key={link.href} href={link.href} className="px-3 py-2 text-sm font-medium text-ink-500 dark:text-slate-300 hover:text-brand-600 dark:hover:text-brand-400 rounded-lg hover:bg-sand-50 dark:hover:bg-white/5 transition-colors">
                   {t(link.key)}
                 </Link>
@@ -179,7 +187,15 @@ export default function Navbar() {
 
       {mobileOpen && (
         <div className="lg:hidden border-t border-[var(--border)] bg-white dark:bg-ink-900 px-4 py-3 space-y-1">
-          {navLinks.map((link) => (
+          {navLinks
+            .filter((link) => {
+              const isAdmin = user && ['admin', 'moderator', 'content_manager'].includes(user.role);
+              if (isAdmin && (link.key === 'nav.buy' || link.key === 'nav.rent')) {
+                return false;
+              }
+              return true;
+            })
+            .map((link) => (
             <Link key={link.href} href={link.href} className="block px-3 py-2 text-sm font-medium text-ink-500 dark:text-slate-300 hover:bg-sand-50 dark:hover:bg-white/5 rounded-lg" onClick={() => setMobileOpen(false)}>
               {t(link.key)}
             </Link>
