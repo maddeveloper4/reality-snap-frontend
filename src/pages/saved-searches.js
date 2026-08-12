@@ -117,7 +117,7 @@ export default function SavedSearchesPage() {
           </div>
           <h3 className="text-lg font-medium text-slate-700 dark:text-slate-300">No saved searches</h3>
           <p className="text-slate-500 mt-1 mb-6">Save a search to get notified when matching properties are listed.</p>
-          <Link href="/properties?listingType=buy" className="inline-block px-6 py-3 bg-brand-600 text-white rounded-lg font-medium hover:bg-brand-700 transition">Start Searching</Link>
+          <Link href="/properties?listingType=sale" className="inline-block px-6 py-3 bg-brand-600 text-white rounded-lg font-medium hover:bg-brand-700 transition">Start Searching</Link>
         </div>
       ) : (
         <div className="space-y-4">

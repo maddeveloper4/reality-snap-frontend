@@ -27,7 +27,7 @@ export default function Footer() {
           <div className="lg:col-span-2">
             <h3 className="font-semibold text-[#1D293D] mb-6">Properties</h3>
             <ul className="space-y-4 text-sm">
-              <li><Link href="/properties?listingType=buy" className="hover:text-[#0E9B00] transition-colors">Buy Property</Link></li>
+              <li><Link href="/properties?listingType=sale" className="hover:text-[#0E9B00] transition-colors">Buy Property</Link></li>
               <li><Link href="/properties?listingType=rent" className="hover:text-[#0E9B00] transition-colors">Rent Property</Link></li>
               <li><Link href="/properties?propertyType=commercial" className="hover:text-[#0E9B00] transition-colors">Commercial</Link></li>
               <li><Link href="/properties?propertyType=land" className="hover:text-[#0E9B00] transition-colors">Land & Plots</Link></li>

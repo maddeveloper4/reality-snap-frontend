@@ -3,7 +3,7 @@ import Link from 'next/link';
 import { FiHome, FiSearch, FiArrowLeft } from 'react-icons/fi';
 
 const quickLinks = [
-  { href: '/properties?listingType=buy', label: 'Buy' },
+  { href: '/properties?listingType=sale', label: 'Buy' },
   { href: '/properties?listingType=rent', label: 'Rent' },
   { href: '/projects', label: 'Projects' },
   { href: '/auction', label: 'Auctions' },
@@ -29,7 +29,7 @@ export default function NotFoundPage() {
           <Link href="/" className="flex items-center gap-2 px-6 py-3 bg-brand-600 text-white rounded-lg font-medium hover:bg-brand-700 transition">
             <FiHome size={16} /> Back to Home
           </Link>
-          <Link href="/properties?listingType=buy" className="flex items-center gap-2 px-6 py-3 border border-slate-200 dark:border-slate-700 text-slate-700 dark:text-slate-200 rounded-lg font-medium hover:bg-slate-50 dark:hover:bg-slate-800 transition">
+          <Link href="/properties?listingType=sale" className="flex items-center gap-2 px-6 py-3 border border-slate-200 dark:border-slate-700 text-slate-700 dark:text-slate-200 rounded-lg font-medium hover:bg-slate-50 dark:hover:bg-slate-800 transition">
             <FiSearch size={16} /> Browse Properties
           </Link>
         </div>

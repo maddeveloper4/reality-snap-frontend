@@ -112,7 +112,7 @@ export default function EMICalculatorPage() {
             </div>
             <FiArrowRight className="text-brand-600 group-hover:translate-x-0.5 transition shrink-0" />
           </Link>
-          <Link href="/properties?listingType=buy" className="flex items-center justify-between gap-4 bg-white dark:bg-slate-800 rounded-xl border border-slate-200 dark:border-slate-700 p-5 hover:shadow-md hover:border-brand-300 transition group">
+          <Link href="/properties?listingType=sale" className="flex items-center justify-between gap-4 bg-white dark:bg-slate-800 rounded-xl border border-slate-200 dark:border-slate-700 p-5 hover:shadow-md hover:border-brand-300 transition group">
             <div>
               <h3 className="font-semibold text-slate-900 dark:text-white">Browse properties for sale</h3>
               <p className="text-sm text-slate-500 mt-0.5">Explore verified homes in your budget.</p>

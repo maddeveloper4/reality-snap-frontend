@@ -42,7 +42,7 @@ function getNavLinks(user) {
   
   // Default (buyer / guest)
   return [
-    { href: '/properties?listingType=buy', key: 'nav.buy' },
+    { href: '/properties?listingType=sale', key: 'nav.buy' },
     { href: '/properties?listingType=rent', key: 'nav.rent' },
     { href: '/builders', key: 'nav.builders' },
     { href: '/brokers', key: 'nav.brokers' },

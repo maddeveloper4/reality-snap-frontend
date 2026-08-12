@@ -7,7 +7,7 @@ const groups = [
     icon: FiCompass,
     title: 'Explore',
     links: [
-      { href: '/properties?listingType=buy', label: 'Properties for Sale' },
+      { href: '/properties?listingType=sale', label: 'Properties for Sale' },
       { href: '/properties?listingType=rent', label: 'Properties for Rent' },
       { href: '/projects', label: 'New Projects' },
       { href: '/builders', label: 'Builders & Developers' },

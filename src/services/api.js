@@ -163,9 +163,10 @@ export const aiAPI = {
 };
 
 export const leadAPI = {
+  getAll: (params) => api.get('/leads', { params }),
   create: (data) => api.post('/leads', data),
   getMyLeads: (params) => api.get('/leads/my-leads', { params }),
-  updateStatus: (id, data) => api.put(`/leads/${id}/status`, data),
+  updateStatus: (id, data) => api.patch(`/leads/${id}/status`, data),
   export: () => api.get('/leads/export'),
 };
 

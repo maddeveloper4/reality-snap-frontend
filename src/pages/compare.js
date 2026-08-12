@@ -83,7 +83,7 @@ export default function ComparePage() {
           </div>
           <h3 className="text-lg font-medium text-slate-700 dark:text-slate-300">Nothing to compare yet</h3>
           <p className="text-slate-500 mt-1 mb-6">Save a few properties, then come back to compare them here.</p>
-          <Link href="/properties?listingType=buy" className="inline-block px-6 py-3 bg-brand-600 text-white rounded-lg font-medium hover:bg-brand-700 transition">Browse Properties</Link>
+          <Link href="/properties?listingType=sale" className="inline-block px-6 py-3 bg-brand-600 text-white rounded-lg font-medium hover:bg-brand-700 transition">Browse Properties</Link>
         </div>
       ) : (
         <>

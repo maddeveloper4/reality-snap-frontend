@@ -142,7 +142,7 @@ export default function SavedPage() {
             </div>
             <h3 className="text-lg font-medium text-[#1D293D]">No saved properties yet</h3>
             <p className="text-slate-500 mt-1 mb-6">Tap the heart on any listing to save it here for later.</p>
-            <Link href="/properties?listingType=buy" className="inline-block px-6 py-3 bg-[#0E9B00] text-white rounded-lg font-medium hover:bg-[#0F7715] transition">Browse Properties</Link>
+            <Link href="/properties?listingType=sale" className="inline-block px-6 py-3 bg-[#0E9B00] text-white rounded-lg font-medium hover:bg-[#0F7715] transition">Browse Properties</Link>
           </div>
         ) : (
           <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-6">
