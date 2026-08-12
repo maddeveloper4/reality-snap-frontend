@@ -259,12 +259,12 @@ export default function HomePage() {
           <p className="text-[#626A78] text-sm mb-8">Hand-picked, verified listings across Hyderabad's most sought-after localities.</p>
           <div className="grid md:grid-cols-3 gap-5">
             {localities.map((loc, idx) => (
-              <Link key={idx} href={`/properties?locality=${loc._id || loc.locality}`} className="relative h-64 rounded-2xl overflow-hidden group">
+              <Link key={idx} href={`/properties?locality=${encodeURIComponent(loc._id || loc.locality)}`} className="relative h-64 rounded-2xl overflow-hidden group">
                 <img src={loc.image || 'https://placehold.co/800x600?text=Locality'} alt={loc._id || loc.locality} className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500" />
                 <div className="absolute inset-0 bg-gradient-to-t from-[#1D293D]/90 via-[#1D293D]/40 to-transparent"></div>
                 <div className="absolute bottom-5 left-5 text-white">
                   <div className="inline-flex items-center gap-1.5 px-3 py-1 bg-white/20 backdrop-blur rounded-full text-xs font-bold mb-2">
-                     <span className="w-1.5 h-1.5 rounded-full bg-[#0E9B00]"></span> {loc.count || 0} Properties
+                     <span className="w-1.5 h-1.5 rounded-full bg-[#0E9B00]"></span> {loc.totalProperties || loc.count || 0} Properties
                   </div>
                   <h3 className="font-bold text-2xl">{loc._id || loc.locality}</h3>
                   <p className="text-xs text-white/80 mt-1 flex items-center gap-1"><FiMapPin size={12} className="text-[#0E9B00]"/> Hyderabad</p>
