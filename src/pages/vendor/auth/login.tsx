@@ -9,7 +9,7 @@ export default function VendorLogin() {
   const [error, setError] = useState('');
 
   useEffect(() => {
-    if (!loading && user) router.replace('/vendor/dashboard');
+    if (!loading && user) router.replace('/dashboard');
   }, [loading, user, router]);
 
   if (!loading && user) return null;
@@ -22,7 +22,7 @@ export default function VendorLogin() {
     e.preventDefault();
     try {
       await login(form.email, form.password);
-      router.push('/vendor/dashboard');
+      router.push('/dashboard');
     } catch (err: any) {
       setError(err.response?.data?.message || 'Login failed');
     }

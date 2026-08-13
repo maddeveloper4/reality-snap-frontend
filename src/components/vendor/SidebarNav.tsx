@@ -9,7 +9,7 @@ const SidebarNav: React.FC<SidebarNavProps> = ({ onLogout }) => {
   return (
     <nav className="space-y-2">
       <Link
-        href="/vendor/dashboard"
+        href="/dashboard"
         className="block py-2.5 px-4 rounded-lg hover:bg-indigo-50 dark:hover:bg-indigo-900/20 hover:text-indigo-600 dark:hover:text-indigo-400 text-ink-700 dark:text-slate-300 transition-all font-medium"
       >
         Dashboard
