@@ -2,7 +2,7 @@ import React, { useEffect, useState } from 'react';
 import { useRouter } from 'next/router';
 import VendorLayout from '@/components/vendor/VendorLayout';
 import MediaUploader from '@/components/common/MediaUploader';
-import { vendorListingAPI } from '@/services/api';
+import { vendorListingAPI, uploadAPI } from '@/services/api';
 
 export default function EditListing() {
   const router = useRouter();
@@ -52,13 +52,34 @@ export default function EditListing() {
     setSaving(true);
     setError('');
     try {
-      const payload = new FormData();
-      payload.append('title', form.title);
-      payload.append('description', form.description);
-      payload.append('price', form.price);
-      payload.append('city', form.city);
-      payload.append('state', form.state);
-      files.forEach((file) => payload.append('media', file));
+      let mediaUrls: any[] = [];
+      if (files.length > 0) {
+        const uploadData = new FormData();
+        files.forEach((file) => uploadData.append('media', file));
+        const uploadRes = await uploadAPI.propertyImages(uploadData);
+        const uploadedFiles = uploadRes.data?.data || [];
+        mediaUrls = uploadedFiles.map((url: string, index: number) => ({
+          url,
+          order: index,
+        }));
+      }
+
+      const payload: any = {
+        title: form.title,
+        description: form.description,
+        price: Number(form.price),
+        address: {
+          locality: form.city, // fallback
+          city: form.city,
+          state: form.state,
+          country: 'India'
+        }
+      };
+
+      if (mediaUrls.length > 0) {
+        payload.media = mediaUrls;
+      }
+
       await vendorListingAPI.updateListing(id, payload);
       router.push('/vendor/listings');
     } catch (err: any) {

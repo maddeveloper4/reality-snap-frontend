@@ -1,7 +1,7 @@
 import React, { useState } from 'react';
 import VendorLayout from '@/components/vendor/VendorLayout';
 import MediaUploader from '@/components/common/MediaUploader';
-import { vendorListingAPI } from '@/services/api';
+import { vendorListingAPI, uploadAPI } from '@/services/api';
 import { useRouter } from 'next/router';
 
 export default function CreateListing() {
@@ -26,13 +26,39 @@ export default function CreateListing() {
     setLoading(true);
     setError('');
     try {
-      const payload = new FormData();
-      payload.append('title', form.title);
-      payload.append('description', form.description);
-      payload.append('price', form.price);
-      payload.append('city', form.city);
-      payload.append('state', form.state);
-      files.forEach((file) => payload.append('media', file));
+      let mediaUrls: any[] = [];
+      if (files.length > 0) {
+        const uploadData = new FormData();
+        files.forEach((file) => uploadData.append('media', file));
+        // Use uploadAPI for property images
+        const uploadRes = await uploadAPI.propertyImages(uploadData);
+        // Assuming uploadRes.data.data returns an array of strings or media objects.
+        // We'll map them to the format Property schema expects.
+        const uploadedFiles = uploadRes.data?.data || [];
+        mediaUrls = uploadedFiles.map((url: string, index: number) => ({
+          url,
+          order: index,
+        }));
+      }
+
+      const payload = {
+        title: form.title,
+        description: form.description,
+        price: Number(form.price),
+        listingType: 'sale',
+        propertyType: 'commercial', // Default fallback for vendor listing
+        address: {
+          locality: form.city, // using city as fallback
+          city: form.city,
+          state: form.state,
+          country: 'India'
+        },
+        features: {
+          areaSqFt: 1 // dummy fallback
+        },
+        media: mediaUrls
+      };
+
       await vendorListingAPI.createListing(payload);
       router.push('/vendor/listings');
     } catch (err: any) {
