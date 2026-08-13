@@ -265,16 +265,20 @@ export const reviewAPI = {
   markHelpful: (id) => api.post(`/reviews/${id}/helpful`),
 };
 
+export const newsletterAPI = {
+  // Public subscription
+  subscribe: (data) => api.post('/newsletter/subscribe', data),
+  // Public unsubscription
+  unsubscribe: (data) => api.post('/newsletter/unsubscribe', data),
+  // Admin list of subscribers (optional)
+  getSubscribers: (params) => api.get('/newsletter/subscribers', { params })
+};
+
 export const uploadAPI = {
   propertyImages: (formData) => api.post('/uploads/property-images', formData, { headers: { 'Content-Type': 'multipart/form-data' } }),
   propertyVideos: (formData) => api.post('/uploads/property-videos', formData, { headers: { 'Content-Type': 'multipart/form-data' } }),
   documents: (formData) => api.post('/uploads/documents', formData, { headers: { 'Content-Type': 'multipart/form-data' } }),
   profileImage: (formData) => api.post('/uploads/profile-image', formData, { headers: { 'Content-Type': 'multipart/form-data' } }),
-  vendorPortfolio: (formData) => api.post('/uploads/vendor-portfolio', formData, { headers: { 'Content-Type': 'multipart/form-data' } }),
-  projectMedia: (formData) => api.post('/uploads/project-media', formData, { headers: { 'Content-Type': 'multipart/form-data' } }),
-  magazineImages: (formData) => api.post('/uploads/magazine-images', formData, { headers: { 'Content-Type': 'multipart/form-data' } }),
-  floorPlans: (formData) => api.post('/uploads/floor-plans', formData, { headers: { 'Content-Type': 'multipart/form-data' } }),
-  brochures: (formData) => api.post('/uploads/brochures', formData, { headers: { 'Content-Type': 'multipart/form-data' } }),
 };
 
 export const adminAPI = {
