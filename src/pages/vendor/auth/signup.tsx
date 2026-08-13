@@ -1,6 +1,6 @@
 import { useState } from 'react';
 import { useRouter } from 'next/router';
-import { vendorAPI } from '@/services/api';
+import { vendorAuthAPI } from '@/services/api';
 
 export default function VendorSignUp() {
   const router = useRouter();
@@ -14,7 +14,7 @@ export default function VendorSignUp() {
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
     try {
-      await vendorAPI.create(form);
+      await vendorAuthAPI.register(form);
       router.push('/vendor/auth/login');
     } catch (err: any) {
       setError(err.response?.data?.message || 'Signup failed');
