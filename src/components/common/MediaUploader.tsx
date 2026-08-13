@@ -44,13 +44,16 @@ export default function MediaUploader({ maxFiles = 5, accept = "image/*,video/*"
   const renderPreview = (file: File, idx: number) => {
     const url = URL.createObjectURL(file);
     const isImage = file.type.startsWith('image/');
+    const isVideo = file.type.startsWith('video/');
     return (
-      <div key={idx} className="relative w-24 h-24 mr-2 mb-2 rounded overflow-hidden border border-ink-200 dark:border-ink-700">
+      <div key={idx} className="relative w-24 h-24 mr-2 mb-2 rounded overflow-hidden border border-ink-200 dark:border-ink-700 bg-ink-100 dark:bg-ink-800">
         {isImage ? (
           <img src={url} alt={file.name} className="object-cover w-full h-full" />
+        ) : isVideo ? (
+          <video src={url} className="object-cover w-full h-full" controls muted />
         ) : (
-          <div className="flex items-center justify-center w-full h-full bg-ink-100 dark:bg-ink-800 text-sm text-ink-600 dark:text-ink-300">
-            {file.type.split('/')?.[0]}
+          <div className="flex items-center justify-center w-full h-full text-xs text-ink-600 dark:text-ink-300 p-1 text-center break-all">
+            {file.name}
           </div>
         )}
         <button
