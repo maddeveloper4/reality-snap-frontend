@@ -68,21 +68,16 @@ export default function App({ Component, pageProps }) {
               <Component {...pageProps} />
             ) : (
               <div className="min-h-screen flex flex-col bg-[var(--background)]">
-                {!isCustomLayout && <Navbar />}
-                {/* Left icon rail (lg+) sits beside the scrolling content; admin keeps its own chrome */}
-                <div className="flex flex-1 min-h-0">
-                  {!isCustomLayout && <SideRail />}
-                  <div className="flex-1 flex flex-col min-w-0">
-                    {/* pb clears the fixed mobile tab bar; lg+ uses the side rail instead */}
-                    <main className="flex-1 pb-16 lg:pb-0">
-                      <Component {...pageProps} />
-                    </main>
-                    {!isCustomLayout && <Footer />}
-                  </div>
-                </div>
-                {!isCustomLayout && <MobileTabBar />}
+                <Navbar />
+                {!isCustomLayout && <SideRail />}
+                {/* pb clears the fixed mobile tab bar; lg+ uses the side rail instead */}
+                <main className="flex-1 pb-16 lg:pb-0">
+                  <Component {...pageProps} />
+                </main>
+                {!isCustomLayout && <Footer />}
               </div>
             )}
+            {!isCustomLayout && <MobileTabBar />}
             <CookieConsent />
           </div>
         </AuthProvider>
