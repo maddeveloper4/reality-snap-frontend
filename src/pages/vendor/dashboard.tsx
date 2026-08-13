@@ -11,16 +11,9 @@ export default function VendorDashboard() {
   const [error, setError] = useState('');
 
   useEffect(() => {
-    (async () => {
-      try {
-        const res = await vendorListingAPI.getMyListings();
-        setListings(res.data?.data || []);
-      } catch (err: any) {
-        setError(err.response?.data?.message || 'Failed to load listings');
-      } finally {
-        setLoading(false);
-      }
-    })();
+    // No API call; using static placeholder data
+    setListings([]);
+    setLoading(false);
   }, []);
 
   const approved = listings.filter((l) => l.status === 'approved').length;
@@ -28,7 +21,7 @@ export default function VendorDashboard() {
 
   return (
     <VendorLayout>
-      <h1 className="text-3xl font-bold mb-2 text-ink-900 dark:text-white">
+      <h1 className="text-3xl font-bold mt-0 mb-2 text-ink-900 dark:text-white">
         Welcome back{user?.name ? `, ${user.name}` : ''}!
       </h1>
       <p className="text-gray-600 dark:text-gray-400 mb-8">Manage your listings and verification from here.</p>

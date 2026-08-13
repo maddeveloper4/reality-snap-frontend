@@ -99,13 +99,13 @@ export const vendorInquiryAPI = { getAll: (params) => api.get('/vendors/inquirie
 
 // Duplicate vendorAuthAPI block removed – retained later definition
 
-// Vendor listing management helpers mapped to properties API
+// Vendor listing management helpers
 export const vendorListingAPI = {
-  createListing: (data) => api.post('/properties', data),
-  updateListing: (id, data) => api.put(`/properties/${id}`, data),
-  deleteListing: (id) => api.delete(`/properties/${id}`),
-  getMyListings: (params) => api.get('/properties/my-listings', { params }),
-  getOne: (id) => api.get(`/properties/${id}`)
+  createListing: (data) => api.post('/vendors/listings', data),
+  updateListing: (id, data) => api.put(`/vendors/listings/${id}`, data),
+  deleteListing: (id) => api.delete(`/vendors/listings/${id}`),
+  getMyListings: (params) => api.get('/vendors/my-listings', { params }),
+  getOne: (id) => api.get(`/vendors/listings/${id}`)
 };
 
 // Vendor KYC verification upload

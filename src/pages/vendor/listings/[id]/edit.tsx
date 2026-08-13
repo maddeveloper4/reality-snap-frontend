@@ -2,7 +2,7 @@ import React, { useEffect, useState } from 'react';
 import { useRouter } from 'next/router';
 import VendorLayout from '@/components/vendor/VendorLayout';
 import MediaUploader from '@/components/common/MediaUploader';
-import { vendorListingAPI, uploadAPI } from '@/services/api';
+import { vendorListingAPI } from '@/services/api';
 
 export default function EditListing() {
   const router = useRouter();
