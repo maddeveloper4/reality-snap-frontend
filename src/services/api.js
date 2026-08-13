@@ -354,4 +354,14 @@ export const comparisonAPI = {
   compare: (data) => api.post('/comparisons', data),
 };
 
+// ------------------------------------------------------------------
+// Backend‑only routes (auto‑generated stubs)
+// These routes exist on the server but are not yet used in the frontend.
+// They are added as simple GET helpers; replace method/payload as needed.
+export const backendOnlyAPI = {
+  dashboardStats: (params) => api.get('/dashboard-stats', { params }),
+  moderationQueue: (params) => api.get('/moderation-queue', { params }),
+  // TODO: add remaining missing routes
+};
+
 export default api;
