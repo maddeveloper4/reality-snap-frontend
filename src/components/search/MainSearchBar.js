@@ -1,5 +1,6 @@
 'use client';
 import { useState } from 'react';
+import { useSearch } from '@/hooks/useSearch';
 import { FiSearch, FiChevronDown } from 'react-icons/fi';
 
 const RESIDENTIAL_TYPES = [
@@ -14,6 +15,7 @@ const COMMERCIAL_TYPES = [
 ];
 
 export default function MainSearchBar() {
+  const { performSearch, results, loading, error } = useSearch();
   const [activeTab, setActiveTab] = useState('Buy');
   const [dropdownOpen, setDropdownOpen] = useState(false);
   const [searchQuery, setSearchQuery] = useState('');
@@ -34,8 +36,8 @@ export default function MainSearchBar() {
   };
 
   const handleSearch = () => {
-    console.log("Searching for:", searchQuery, "Type:", activeTab, "Selected:", selectedTypes);
-    // Integration point for actual search logic
+    // Use the new search hook to perform a global search with pagination defaults
+    performSearch(searchQuery, { activeTab, selectedTypes });
   };
 
   const isCommercial = activeTab === 'Commercial';

@@ -140,6 +140,38 @@ export const magazineAPI = {
   share: (id) => api.post(`/content/${id}/share`),
 };
 
+// ------------------------------------------------------------------
+// Article API – CRUD operations for article/content entities
+export const articleAPI = {
+  // List articles with optional pagination, filters, etc.
+  list: (params) => api.get('/articles', { params }),
+  // Get a single article by its ID
+  get: (id) => api.get(`/articles/${id}`),
+  // Create a new article
+  create: (data) => api.post('/articles', data),
+  // Update an existing article
+  update: (id, data) => api.put(`/articles/${id}`, data),
+  // Delete an article
+  delete: (id) => api.delete(`/articles/${id}`),
+  // Convenience helpers for featured and trending articles
+  getFeatured: () => api.get('/articles?featured=true'),
+  getTrending: () => api.get('/articles?sort=-views'),
+};
+
+// Helper to fetch the next page of generic content listings (magazine, articles, etc.)
+/**
+ * Fetch the next page of a paginated content endpoint.
+ * @param {Function} fetchFn The API function that accepts a params object (e.g., magazineAPI.getAll or articleAPI.list).
+ * @param {number} currentPage The current page number (1‑based).
+ * @param {number} pageSize Number of items per page.
+ * @param {object} extraParams Additional query parameters to merge.
+ * @returns {Promise} Axios promise for the next page request.
+ */
+export const nextContent = (fetchFn, currentPage = 1, pageSize = 10, extraParams = {}) => {
+  const params = { page: currentPage + 1, limit: pageSize, ...extraParams };
+  return fetchFn(params);
+};
+
 export const auctionAPI = {
   getAll: (params) => api.get('/auctions', { params }),
   getOne: (id) => api.get(`/auctions/${id}`),
@@ -149,6 +181,8 @@ export const auctionAPI = {
   delete: (id) => api.delete(`/auctions/${id}`),
   getUpcoming: () => api.get('/auctions/upcoming'),
   inquire: (id, data) => api.post(`/auctions/${id}/inquire`, data),
+  register: (id) => api.post(`/auctions/${id}/register`),
+  placeBid: (id, data) => api.post(`/auctions/${id}/bid`, data),
 };
 
 export const aiAPI = {
@@ -170,7 +204,36 @@ export const leadAPI = {
   export: () => api.get('/leads/export'),
 };
 
+// ------------------------------------------------------------------
+// Search API – unified helpers with pagination defaults and abort support
+// Helper to merge default pagination parameters with caller‑provided ones.
+const withDefaults = (fn) => (params = {}, signal) => {
+  const defaults = { page: 1, limit: 20 };
+  const merged = { ...defaults, ...params };
+  return fn(merged, signal);
+};
+
+/**
+ * Global search across all indexed entities.
+ * @param {Object} params - Query params (e.g., { q: "studio", page, limit, sort }).
+ * @param {AbortSignal} [signal] - Optional abort signal to cancel the request.
+ * @returns {Promise} Axios promise resolving to the search results.
+ */
 export const searchAPI = {
+  globalSearch: withDefaults((p, s) => api.get('/search', { params: p, signal: s })),
+  /**
+   * Property‑specific search.
+   * @param {Object} params - Query params (e.g., { q, location, priceMin, priceMax, page, limit }).
+   * @param {AbortSignal} [signal] - Optional abort signal.
+   */
+  properties: withDefaults((p, s) => api.get('/search/properties', { params: p, signal: s })),
+  /**
+   * Autocomplete suggestions for the search box.
+   * @param {Object} params - Typically { q }.
+   * @param {AbortSignal} [signal] - Optional abort signal.
+   */
+  autocomplete: (params = {}, signal) => api.get('/search/autocomplete', { params, signal })
+};
   global: (params) => api.get('/search', { params }),
   properties: (params) => api.get('/search/properties', { params }),
   autocomplete: (params) => api.get('/search/autocomplete', { params }),
@@ -188,7 +251,8 @@ export const paymentAPI = {
   getPlans: () => api.get('/payments/plans'),
   createOrder: (data) => api.post('/payments/create-order', data),
   verify: (data) => api.post('/payments/verify', data),
-  getSubscription: () => api.get('/payments/my-subscription'),
+  upgradeListing: (data) => api.post('/payments/upgrade-listing', data),
+  getSubscription: () => api.get('/payments/subscription'),
   getHistory: () => api.get('/payments/history'),
   requestRefund: (data) => api.post('/payments/refund', data),
 };
@@ -250,9 +314,10 @@ export const userAPI = {
 };
 
 export const subscriptionAPI = {
-  getMy: () => api.get('/subscriptions/my'),
-  getHistory: () => api.get('/subscriptions/history'),
-  cancel: (id) => api.put(`/subscriptions/${id}/cancel`),
+  get: () => api.get('/payments/subscription'),
+  getMy: () => api.get('/payments/subscription/my'),
+  getHistory: () => api.get('/payments/subscription/history'),
+  cancel: (id) => api.put(`/payments/subscription/${id}/cancel`),
 };
 
 export const analyticsAPI = {

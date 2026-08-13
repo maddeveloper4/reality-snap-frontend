@@ -2,7 +2,7 @@ import { useState, useEffect, useMemo } from 'react';
 import { useRouter } from 'next/router';
 import Link from 'next/link';
 import { useAuth } from '@/context/AuthContext';
-import { propertyAPI } from '@/services/api';
+import { propertyAPI, comparisonAPI } from '@/services/api';
 import { formatPrice, formatArea, timeAgo } from '@/utils/cn';
 import { FiHome, FiX, FiCheck, FiGitMerge } from 'react-icons/fi';
 
@@ -42,7 +42,7 @@ export default function ComparePage() {
       const queryIds = typeof router.query.ids === 'string' ? router.query.ids.split(',').filter(Boolean) : [];
       const [savedRes, cmpRes] = await Promise.all([
         propertyAPI.getSaved().catch(() => ({ data: { data: [] } })),
-        queryIds.length ? propertyAPI.compare(queryIds.join(',')).catch(() => ({ data: { data: [] } })) : Promise.resolve({ data: { data: [] } }),
+        queryIds.length ? comparisonAPI.compare({ ids: queryIds }).catch(() => ({ data: { data: [] } })) : Promise.resolve({ data: { data: [] } }),
       ]);
       const saved = savedRes.data.data || [];
       const cmp = cmpRes.data.data || [];
