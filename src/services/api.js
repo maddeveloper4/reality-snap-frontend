@@ -330,6 +330,9 @@ export const adminAPI = {
   manageSEO: (data) => api.post('/admin/seo', data),
   getAuditLogs: (params) => api.get('/admin/audit-logs', { params }),
   exportData: (params) => api.get('/admin/export', { params }),
+  getPendingKYC: () => api.get('/admin/kyc/pending'),
+  approveKYC: (id) => api.patch(`/admin/kyc/${id}/approve`),
+  rejectKYC: (id, reason) => api.patch(`/admin/kyc/${id}/reject`, { reason }),
 
   // Admin-scoped entity CRUD.
   listEntities: (type, params) => api.get(`/admin/entities/${type}`, { params }),
