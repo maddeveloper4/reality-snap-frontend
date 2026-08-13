@@ -13,14 +13,13 @@ import {
 
 const categories = [
   { id: '', name: 'All', icon: <MdOutlineApps size={24} /> },
-  { id: 'home_decor', name: 'Home Decor', icon: <MdOutlineWidgets size={24} /> },
-  { id: 'property_management', name: 'Property Management', icon: <MdOutlineHouseSiding size={24} /> },
-  { id: 'interiors', name: 'Interiors', icon: <MdOutlineDesignServices size={24} /> },
-  { id: 'legal_services', name: 'Legal Services', icon: <MdOutlineGavel size={24} /> },
-  { id: 'furniture', name: 'Furniture', icon: <MdOutlineChair size={24} /> },
-  { id: 'electrical', name: 'Electrical', icon: <MdOutlineElectricalServices size={24} /> },
-  { id: 'flooring_tiles', name: 'Decor', icon: <MdOutlinePlumbing size={24} /> },
-  { id: 'flooring_tiles2', name: 'Flooring & Tiles', icon: <MdOutlinePlumbing size={24} /> },
+  { id: 'interior_design', name: 'Interior Design', icon: <MdOutlineDesignServices size={24} /> },
+  { id: 'legal_advisory', name: 'Legal Advisory', icon: <MdOutlineGavel size={24} /> },
+  { id: 'architecture', name: 'Architecture', icon: <MdOutlineHouseSiding size={24} /> },
+  { id: 'home_loans', name: 'Home Loans', icon: <MdOutlineWidgets size={24} /> },
+  { id: 'cleaning', name: 'Cleaning', icon: <MdOutlinePlumbing size={24} /> },
+  { id: 'packers_movers', name: 'Packers & Movers', icon: <MdOutlineChair size={24} /> },
+  { id: 'general_maintenance', name: 'General Maintenance', icon: <MdOutlineElectricalServices size={24} /> },
 ];
 
 export default function VendorsPage() {
@@ -63,7 +62,7 @@ export default function VendorsPage() {
           <div className="relative z-10 text-center px-4 w-full max-w-4xl flex flex-col items-center">
             <h1 className="text-4xl md:text-5xl font-bold text-white mb-4 drop-shadow-md">Vendors</h1>
             <p className="text-sm md:text-base text-white/90 drop-shadow-sm mb-12 max-w-2xl leading-relaxed">
-              Connect with trusted property-related services in Hyderabad across 7 categories. From interiors to property management, find the right professional for your needs.
+              Connect with trusted property-related services in Hyderabad across 7 categories. From interior design to general maintenance, find the right professional for your needs.
             </p>
             
             {/* Integrated Search Bar (Floating) */}
@@ -117,7 +116,7 @@ export default function VendorsPage() {
                 <div className={`mb-3 ${selectedCategory === cat.id ? 'text-[#0E9B00]' : 'text-[#4B566B]'}`}>
                   {cat.icon}
                 </div>
-                <span className={`text-[11px] font-bold px-1 ${selectedCategory === cat.id ? 'text-[#1D293D]' : 'text-[#626A78]'}`}>{cat.name}</span>
+                            <span className={`text-[11px] font-bold px-1 ${selectedCategory === cat.id ? 'text-[#1D293D]' : 'text-[#626A78]'}`}>{cat.name}</span>
               </button>
             ))}
           </div>
@@ -228,7 +227,7 @@ export default function VendorsPage() {
                           <img src={vendor.image || vendor.logo || `https://via.placeholder.com/600x400?text=${vendor.name}`} alt={vendor.name} className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500" />
                           <div className="absolute top-3 left-3 bg-white px-2.5 py-1 rounded-full shadow-sm flex items-center gap-1.5">
                             <span className="w-2 h-2 rounded-full bg-[#FFB800]"></span>
-                            <span className="text-[10px] font-bold text-[#1D293D] uppercase tracking-wider">{vendor.category || 'Interiors'}</span>
+                            <span className="text-[10px] font-bold text-[#1D293D] uppercase tracking-wider">{vendor.category?.replace(/_/g, ' ') || 'Interior Design'}</span>
                           </div>
                           <button className="absolute top-3 right-3 w-8 h-8 rounded-full bg-white/80 backdrop-blur-sm shadow-sm flex items-center justify-center text-slate-400 hover:text-[#FF1F2A] hover:bg-white transition-colors">
                             <FiHeart size={16} />

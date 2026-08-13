@@ -54,13 +54,13 @@ export function getDashboardLinks(role) {
 }
 
 export const VENDOR_CATEGORIES = [
-  { id: 'property_management', name: 'Property Management' },
-  { id: 'interiors', name: 'Interiors' },
-  { id: 'home_vastu', name: 'Home Vastu' },
-  { id: 'furniture', name: 'Furniture' },
-  { id: 'electrical', name: 'Electrical' },
-  { id: 'decor', name: 'Decor' },
-  { id: 'flooring_tiles', name: 'Flooring & Tiles' },
+  { id: 'interior_design', name: 'Interior Design' },
+  { id: 'legal_advisory', name: 'Legal Advisory' },
+  { id: 'architecture', name: 'Architecture' },
+  { id: 'home_loans', name: 'Home Loans' },
+  { id: 'cleaning', name: 'Cleaning' },
+  { id: 'packers_movers', name: 'Packers & Movers' },
+  { id: 'general_maintenance', name: 'General Maintenance' },
 ];
 
 export const VENDOR_PRICING_TYPES = [

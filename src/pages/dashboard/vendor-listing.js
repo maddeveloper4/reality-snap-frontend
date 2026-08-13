@@ -11,7 +11,7 @@ import DashboardSidebar from '@/components/layout/DashboardSidebar';
 const steps = ['Business', 'Experience', 'Location & Contact', 'Pricing & Media', 'Review'];
 
 const emptyForm = {
-  name: '', category: 'interiors', description: '',
+  name: '', category: 'interior_design', description: '',
   yearsInOperation: '', teamSize: '', cities: [], availability: true,
   address: { street: '', city: CITY, state: STATE, pincode: '' },
   contactEmail: '', contactPhone: '', whatsappNumber: '', website: '',
@@ -54,7 +54,7 @@ export default function VendorListingPage() {
         const v = (data.data || []).find((x) => x._id === id);
         if (!v) { toast.error('Listing not found'); router.replace('/dashboard/vendor-listings'); return; }
         setForm({
-          name: v.name || '', category: v.category || 'interiors', description: v.description || '',
+          name: v.name || '', category: v.category || 'interior_design', description: v.description || '',
           yearsInOperation: v.yearsInOperation ?? '', teamSize: v.teamSize ?? '', cities: v.cities || [],
           availability: v.availability !== false,
           address: { street: v.address?.street || '', city: CITY, state: STATE, pincode: v.address?.pincode || '' },
@@ -90,15 +90,11 @@ export default function VendorListingPage() {
     name: form.name,
     category: form.category,
     description: form.description,
-    yearsInOperation: form.yearsInOperation === '' ? undefined : Number(form.yearsInOperation),
-    teamSize: form.teamSize === '' ? undefined : Number(form.teamSize),
-    cities: form.cities,
-    availability: form.availability,
-    address: { street: form.address.street, city: CITY, state: STATE, pincode: form.address.pincode },
-    contactEmail: form.contactEmail,
-    contactPhone: form.contactPhone,
-    whatsappNumber: form.whatsappNumber,
-    website: form.website,
+    phone: form.contactPhone,
+    email: form.contactEmail,
+    website: form.website?.trim() || undefined,
+    city: CITY,
+    address: [form.address.street, form.address.pincode, form.address.city, form.address.state].filter(Boolean).join(', '),
     pricing: {
       type: form.pricing.type,
       startingPrice: form.pricing.startingPrice === '' ? undefined : Number(form.pricing.startingPrice),
@@ -114,6 +110,17 @@ export default function VendorListingPage() {
   const handleSubmit = async () => {
     if (!form.name.trim()) { toast.error('Company name is required'); setStep(0); return; }
     if (!form.description.trim()) { toast.error('Description is required'); setStep(0); return; }
+    if (!form.contactPhone.trim()) { toast.error('Contact phone is required'); setStep(2); return; }
+    if (!form.contactEmail.trim()) { toast.error('Contact email is required'); setStep(2); return; }
+    if (form.website.trim()) {
+      try {
+        new URL(form.website.trim());
+      } catch {
+        toast.error('Website must be a valid URL, like https://example.com');
+        setStep(2);
+        return;
+      }
+    }
     setLoading(true);
     try {
       const payload = buildPayload();
