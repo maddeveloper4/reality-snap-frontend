@@ -1,4 +1,4 @@
-import React from 'react';
+import React, { useEffect } from 'react';
 import { useRouter } from 'next/navigation';
 import SidebarNav from '@/components/vendor/SidebarNav';
 
@@ -8,6 +8,15 @@ import SidebarNav from '@/components/vendor/SidebarNav';
  */
 export default function VendorLayout({ children }: { children: React.ReactNode }) {
   const router = useRouter();
+  // Redirect unauthenticated users to login
+  useEffect(() => {
+    if (typeof window !== 'undefined') {
+      const token = localStorage.getItem('token');
+      if (!token) {
+        router.replace('/vendor/auth/login');
+      }
+    }
+  }, [router]);
   const handleLogout = () => {
     // Clear auth tokens (simple client‑side logout)
     if (typeof window !== 'undefined') {
