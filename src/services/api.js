@@ -94,6 +94,32 @@ export const vendorAPI = {
   requestQuote: (id, data) => api.post(`/vendors/${id}/quote`, data),
 };
 
+// Vendor inquiry helper (fetch inquiries for the logged‑in vendor)
+export const vendorInquiryAPI = { getAll: (params) => api.get('/vendors/inquiries', { params }) };
+
+// Duplicate vendorAuthAPI block removed – retained later definition
+
+// Vendor listing management helpers
+export const vendorListingAPI = {
+  createListing: (data) => api.post('/vendors/listings', data),
+  updateListing: (id, data) => api.put(`/vendors/listings/${id}`, data),
+  deleteListing: (id) => api.delete(`/vendors/listings/${id}`),
+  getMyListings: (params) => api.get('/vendors/my-listings', { params }),
+  getOne: (id) => api.get(`/vendors/listings/${id}`)
+};
+
+// Vendor KYC verification upload
+export const vendorVerificationAPI = {
+  uploadKYC: (formData) => api.post('/vendors/kyc', formData)
+};
+
+// Vendor authentication helpers
+export const vendorAuthAPI = {
+  register: (data) => api.post('/vendors/register', data),
+  login: (data) => api.post('/vendors/login', data),
+  logout: () => api.post('/vendors/logout')
+};
+
 export const projectAPI = {
   getAll: (params) => api.get('/projects', { params }),
   getOne: (id) => api.get(`/projects/${id}`),
