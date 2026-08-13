@@ -1,7 +1,7 @@
 import { useState, useEffect } from 'react';
 import { useRouter } from 'next/router';
 import { useAuth } from '@/context/AuthContext';
-import { vendorAPI } from '@/services/api';
+import { vendorAPI, userAPI } from '@/services/api';
 import { VENDOR_CATEGORIES, VENDOR_PRICING_TYPES } from '@/utils/dashboardNav';
 import { HYDERABAD_LOCALITIES, CITY, STATE } from '@/utils/locations';
 import toast from 'react-hot-toast';
@@ -26,6 +26,7 @@ export default function VendorListingPage() {
   const [step, setStep] = useState(0);
   const [loading, setLoading] = useState(false);
   const [hydrating, setHydrating] = useState(false);
+  const [kycStatus, setKycStatus] = useState('loading');
   const [form, setForm] = useState(emptyForm);
 
   // Guard: vendors only.
@@ -34,6 +35,15 @@ export default function VendorListingPage() {
     if (!user) { router.replace('/auth/login?redirect=/dashboard/vendor-listing'); return; }
     if (user.role !== 'vendor') router.replace('/dashboard');
   }, [user, authLoading]);
+
+  useEffect(() => {
+    if (!user || user.role !== 'vendor') return;
+    userAPI.getKYCStatus()
+      .then(({ data }) => {
+        setKycStatus(data.data?.status || 'unsubmitted');
+      })
+      .catch(() => setKycStatus('unsubmitted'));
+  }, [user]);
 
   // Edit mode: prefill from the vendor's own listings (scoped + no view increment).
   useEffect(() => {
@@ -127,6 +137,30 @@ export default function VendorListingPage() {
   const lockedClass = "w-full px-3 py-2.5 rounded-lg border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-900/40 text-slate-500 text-sm flex items-center gap-2 cursor-not-allowed";
 
   if (authLoading || !user || user.role !== 'vendor') return null;
+
+  if (kycStatus !== 'approved') {
+    return (
+      <div className="min-h-screen bg-slate-50 dark:bg-[var(--background)]">
+        <div className="flex flex-col lg:flex-row gap-8 px-4 lg:px-8 py-8 max-w-7xl mx-auto">
+          <DashboardSidebar />
+          <main className="flex-1 min-w-0">
+            <div className="max-w-3xl mx-auto bg-white dark:bg-slate-800 rounded-xl border border-slate-200 dark:border-slate-700 p-8">
+              <h1 className="text-2xl font-bold text-slate-900 dark:text-white mb-3">Vendor KYC Required</h1>
+              <p className="text-slate-600 dark:text-slate-300 mb-6">
+                You need an approved verification record before creating vendor listings.
+              </p>
+              <div className="rounded-lg border border-amber-200 bg-amber-50 dark:border-amber-900/40 dark:bg-amber-900/20 p-4 text-sm text-amber-900 dark:text-amber-100 mb-6">
+                Current status: <span className="font-semibold capitalize">{kycStatus}</span>
+              </div>
+              <p className="text-sm text-slate-500 dark:text-slate-400">
+                Submit your verification documents from the verification flow, then return here once approved.
+              </p>
+            </div>
+          </main>
+        </div>
+      </div>
+    );
+  }
 
   return (
     <div className="min-h-screen bg-slate-50 dark:bg-[var(--background)]">
