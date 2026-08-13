@@ -11,6 +11,7 @@ import Footer from '@/components/layout/Footer';
 import CookieConsent from '@/components/layout/CookieConsent';
 import Head from 'next/head';
 import { useRouter } from 'next/router';
+import { useEffect, useState } from 'react';
 
 // UI typeface — Inter (per 05 Jun meeting). Was Poppins (Domain F37 Bolton stand-in).
 const inter = Inter({
@@ -26,6 +27,11 @@ export default function App({ Component, pageProps }) {
   const router = useRouter();
   const isNoLayout = noLayoutRoutes.includes(router.pathname);
   const isCustomLayout = router.pathname.startsWith('/admin') || router.pathname.startsWith('/vendor');
+  const [mounted, setMounted] = useState(false);
+
+  useEffect(() => {
+    setMounted(true);
+  }, []);
 
   return (
     <ThemeProvider attribute="class" defaultTheme="system" enableSystem>
@@ -71,11 +77,13 @@ export default function App({ Component, pageProps }) {
             ) : (
               <div className="min-h-screen flex flex-col bg-[var(--background)]">
                 <Navbar />
-                {!isCustomLayout && <SideRail />}
-                {/* pb clears the fixed mobile tab bar; lg+ uses the side rail instead */}
-                <main className="flex-1 pb-16 lg:pb-0">
-                  <Component {...pageProps} />
-                </main>
+                <div className="flex flex-1 min-h-0">
+                  {mounted && !isCustomLayout && <SideRail />}
+                  {/* pb clears the fixed mobile tab bar; lg+ uses the side rail instead */}
+                  <main className="flex-1 min-w-0 pb-16 lg:pb-0">
+                    <Component {...pageProps} />
+                  </main>
+                </div>
                 {!isCustomLayout && <Footer />}
               </div>
             )}

@@ -6,6 +6,7 @@ import { VENDOR_CATEGORIES, VENDOR_PRICING_TYPES } from '@/utils/dashboardNav';
 import { HYDERABAD_LOCALITIES, CITY, STATE } from '@/utils/locations';
 import toast from 'react-hot-toast';
 import { FiArrowLeft, FiArrowRight, FiPlus, FiX, FiLock } from 'react-icons/fi';
+import DashboardSidebar from '@/components/layout/DashboardSidebar';
 
 const steps = ['Business', 'Experience', 'Location & Contact', 'Pricing & Media', 'Review'];
 
@@ -128,30 +129,34 @@ export default function VendorListingPage() {
   if (authLoading || !user || user.role !== 'vendor') return null;
 
   return (
-    <div className="max-w-4xl mx-auto px-4 py-8">
-      <button onClick={() => router.push('/dashboard/vendor-listings')} className="flex items-center gap-2 text-sm text-slate-500 hover:text-brand-600 mb-6"><FiArrowLeft /> Back to My Listings</button>
-      <h1 className="text-2xl font-bold text-slate-900 dark:text-white mb-2">{id ? 'Edit Vendor Listing' : 'Create Vendor Listing'}</h1>
-      <p className="text-sm text-slate-500 mb-6">List your services so buyers and owners in Hyderabad can discover and contact you.</p>
+    <div className="min-h-screen bg-slate-50 dark:bg-[var(--background)]">
+      <div className="flex flex-col lg:flex-row gap-8 px-4 lg:px-8 py-8 max-w-7xl mx-auto">
+        <DashboardSidebar />
 
-      {/* Progress */}
-      <div className="flex items-center gap-2 mb-8 overflow-x-auto">
-        {steps.map((s, i) => (
-          <div key={s} className="flex items-center gap-2">
-            <button onClick={() => setStep(i)} className={`px-3 py-1.5 rounded-full text-xs font-medium whitespace-nowrap ${i === step ? 'bg-brand-600 text-white' : i < step ? 'bg-green-100 text-green-700' : 'bg-slate-100 dark:bg-slate-800 text-slate-500'}`}>
-              {i + 1}. {s}
-            </button>
-            {i < steps.length - 1 && <div className="w-6 h-px bg-slate-300 dark:bg-slate-700"></div>}
-          </div>
-        ))}
-      </div>
+        <main className="flex-1 min-w-0">
+          <div className="max-w-4xl mx-auto px-0 py-0 lg:py-0">
+            <h1 className="text-2xl font-bold text-slate-900 dark:text-white mb-2">{id ? 'Edit Vendor Listing' : 'Create Vendor Listing'}</h1>
+            <p className="text-sm text-slate-500 mb-6">List your services so buyers and owners in Hyderabad can discover and contact you.</p>
 
-      <div className="bg-white dark:bg-slate-800 rounded-xl border border-slate-200 dark:border-slate-700 p-6">
-        {hydrating ? (
-          <div className="space-y-3">{[...Array(4)].map((_, i) => <div key={i} className="h-10 bg-slate-100 dark:bg-slate-700/50 rounded-lg animate-pulse"></div>)}</div>
-        ) : (
-          <>
-            {step === 0 && (
-              <div className="space-y-4">
+            {/* Progress */}
+            <div className="flex items-center gap-2 mb-8 overflow-x-auto">
+              {steps.map((s, i) => (
+                <div key={s} className="flex items-center gap-2">
+                  <button onClick={() => setStep(i)} className={`px-3 py-1.5 rounded-full text-xs font-medium whitespace-nowrap ${i === step ? 'bg-brand-600 text-white' : i < step ? 'bg-green-100 text-green-700' : 'bg-slate-100 dark:bg-slate-800 text-slate-500'}`}>
+                    {i + 1}. {s}
+                  </button>
+                  {i < steps.length - 1 && <div className="w-6 h-px bg-slate-300 dark:bg-slate-700"></div>}
+                </div>
+              ))}
+            </div>
+
+            <div className="bg-white dark:bg-slate-800 rounded-xl border border-slate-200 dark:border-slate-700 p-6">
+              {hydrating ? (
+                <div className="space-y-3">{[...Array(4)].map((_, i) => <div key={i} className="h-10 bg-slate-100 dark:bg-slate-700/50 rounded-lg animate-pulse"></div>)}</div>
+              ) : (
+                <>
+                  {step === 0 && (
+                    <div className="space-y-4">
                 <div>
                   <label className={labelClass}>Company / Business Name *</label>
                   <input value={form.name} onChange={(e) => updateForm('name', e.target.value)} placeholder="e.g. DesignCraft Interiors" className={inputClass} />
@@ -173,8 +178,8 @@ export default function VendorListingPage() {
               </div>
             )}
 
-            {step === 1 && (
-              <div className="space-y-4">
+                  {step === 1 && (
+                    <div className="space-y-4">
                 <div className="grid grid-cols-2 gap-4">
                   <div><label className={labelClass}>Years in Operation</label><input type="number" min="0" value={form.yearsInOperation} onChange={(e) => updateForm('yearsInOperation', e.target.value)} className={inputClass} /></div>
                   <div><label className={labelClass}>Team Size</label><input type="number" min="0" value={form.teamSize} onChange={(e) => updateForm('teamSize', e.target.value)} className={inputClass} /></div>
@@ -194,8 +199,8 @@ export default function VendorListingPage() {
               </div>
             )}
 
-            {step === 2 && (
-              <div className="space-y-4">
+                  {step === 2 && (
+                    <div className="space-y-4">
                 <div className="grid grid-cols-2 gap-4">
                   <div className="col-span-2"><label className={labelClass}>Street / Office Address</label><input value={form.address.street} onChange={(e) => updateForm('address.street', e.target.value)} className={inputClass} /></div>
                   <div>
@@ -217,8 +222,8 @@ export default function VendorListingPage() {
               </div>
             )}
 
-            {step === 3 && (
-              <div className="space-y-4">
+                  {step === 3 && (
+                    <div className="space-y-4">
                 <div className="grid grid-cols-2 gap-4">
                   <div>
                     <label className={labelClass}>Pricing Type</label>
@@ -255,8 +260,8 @@ export default function VendorListingPage() {
               </div>
             )}
 
-            {step === 4 && (
-              <div className="space-y-4">
+                  {step === 4 && (
+                    <div className="space-y-4">
                 <h3 className="font-semibold text-slate-900 dark:text-white">Review Your Listing</h3>
                 <div className="grid grid-cols-2 gap-4 text-sm">
                   <div><span className="text-slate-500">Company:</span> <span className="font-medium text-slate-900 dark:text-white">{form.name || '—'}</span></div>
@@ -272,23 +277,26 @@ export default function VendorListingPage() {
               </div>
             )}
 
-            {/* Navigation */}
-            <div className="flex justify-between mt-8 pt-6 border-t border-slate-100 dark:border-slate-700">
-              <button onClick={() => setStep(Math.max(0, step - 1))} disabled={step === 0} className="flex items-center gap-2 px-4 py-2 border border-slate-200 dark:border-slate-700 rounded-lg text-sm font-medium text-slate-600 dark:text-slate-300 disabled:opacity-50">
-                <FiArrowLeft size={16} /> Previous
-              </button>
-              {step < steps.length - 1 ? (
-                <button onClick={() => setStep(step + 1)} className="flex items-center gap-2 px-6 py-2 bg-brand-600 text-white rounded-lg text-sm font-medium hover:bg-brand-700">
-                  Next <FiArrowRight size={16} />
-                </button>
-              ) : (
-                <button onClick={handleSubmit} disabled={loading} className="px-8 py-2 bg-brand-600 text-white rounded-lg text-sm font-medium hover:bg-brand-700 disabled:opacity-50">
-                  {loading ? 'Saving...' : id ? 'Save Changes' : 'Publish Listing'}
-                </button>
+                  {/* Navigation */}
+                  <div className="flex justify-between mt-8 pt-6 border-t border-slate-100 dark:border-slate-700">
+                    <button onClick={() => setStep(Math.max(0, step - 1))} disabled={step === 0} className="flex items-center gap-2 px-4 py-2 border border-slate-200 dark:border-slate-700 rounded-lg text-sm font-medium text-slate-600 dark:text-slate-300 disabled:opacity-50">
+                      <FiArrowLeft size={16} /> Previous
+                    </button>
+                    {step < steps.length - 1 ? (
+                      <button onClick={() => setStep(step + 1)} className="flex items-center gap-2 px-6 py-2 bg-brand-600 text-white rounded-lg text-sm font-medium hover:bg-brand-700">
+                        Next <FiArrowRight size={16} />
+                      </button>
+                    ) : (
+                      <button onClick={handleSubmit} disabled={loading} className="px-8 py-2 bg-brand-600 text-white rounded-lg text-sm font-medium hover:bg-brand-700 disabled:opacity-50">
+                        {loading ? 'Saving...' : id ? 'Save Changes' : 'Publish Listing'}
+                      </button>
+                    )}
+                  </div>
+                </>
               )}
             </div>
-          </>
-        )}
+          </div>
+        </main>
       </div>
     </div>
   );
