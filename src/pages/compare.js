@@ -42,7 +42,7 @@ export default function ComparePage() {
       const queryIds = typeof router.query.ids === 'string' ? router.query.ids.split(',').filter(Boolean) : [];
       const [savedRes, cmpRes] = await Promise.all([
         propertyAPI.getSaved().catch(() => ({ data: { data: [] } })),
-        queryIds.length ? comparisonAPI.compare({ ids: queryIds }).catch(() => ({ data: { data: [] } })) : Promise.resolve({ data: { data: [] } }),
+        queryIds.length ? comparisonAPI.compare({ propertyIds: queryIds }).catch(() => ({ data: { data: [] } })) : Promise.resolve({ data: { data: [] } }),
       ]);
       const saved = savedRes.data.data || [];
       const cmp = cmpRes.data.data || [];

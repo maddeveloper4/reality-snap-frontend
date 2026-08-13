@@ -332,7 +332,8 @@ export const savedSearchAPI = {
 };
 
 export const comparisonAPI = {
-  compare: (params) => api.get('/comparisons', { params }),
+  // Compare multiple properties; expects a POST body with "propertyIds" array per backend validator.
+  compare: (data) => api.post('/comparisons', data),
 };
 
 export default api;
