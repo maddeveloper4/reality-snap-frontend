@@ -28,6 +28,7 @@ export function getDashboardLinks(role) {
       { href: '/dashboard', label: 'Overview', icon: FiBarChart2 },
       { href: '/dashboard/vendor-listing', label: 'Create Listing', icon: FiPlus },
       { href: '/dashboard/leads', label: 'Leads & Inquiries', icon: FiUsers },
+      { href: '/dashboard/vendor-verification', label: 'Verification', icon: FiCreditCard },
       { href: '/dashboard/subscription', label: 'Subscription', icon: FiCreditCard },
       { href: '/dashboard/settings', label: 'Settings', icon: FiSettings },
     ];

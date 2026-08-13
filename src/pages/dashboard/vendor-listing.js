@@ -158,7 +158,7 @@ export default function VendorListingPage() {
               <div className="mt-6 flex flex-wrap gap-3">
                 <button
                   type="button"
-                  onClick={() => router.push('/vendor/verification')}
+                  onClick={() => router.push('/dashboard/vendor-verification')}
                   className="inline-flex items-center gap-2 rounded-full bg-brand-600 px-5 py-3 text-sm font-semibold text-white shadow-sm transition hover:bg-brand-700"
                 >
                   <FiShield size={16} /> Go to Verification
