@@ -2,6 +2,7 @@ import React, { useEffect } from 'react';
 import { useRouter } from 'next/navigation';
 import SidebarNav from '@/components/vendor/SidebarNav';
 
+import { useAuth } from '@/context/AuthContext';
 /**
  * Vendor layout with a sidebar navigation.
  * Wraps page content and provides a consistent header/footer.
