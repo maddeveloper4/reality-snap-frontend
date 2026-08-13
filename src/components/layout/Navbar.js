@@ -35,7 +35,10 @@ function getNavLinks(user) {
 
   if (role === 'vendor') {
     return [
-      { href: '/dashboard/vendor-listings', key: 'nav.myServices', label: 'My Services' },
+      { href: '/dashboard', key: 'nav.dashboard', label: 'Dashboard' },
+      { href: '/dashboard/vendor-listings', key: 'nav.myServices', label: 'My Listings' },
+      { href: '/dashboard/vendor-listing', key: 'nav.createListing', label: 'Create Listing' },
+      { href: '/dashboard/vendor-verification', key: 'nav.verification', label: 'Verification' },
       { href: '/dashboard/leads', key: 'nav.leads', label: 'Inquiries' },
     ];
   }
