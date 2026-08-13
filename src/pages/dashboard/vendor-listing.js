@@ -5,7 +5,7 @@ import { vendorAPI, userAPI } from '@/services/api';
 import { VENDOR_CATEGORIES, VENDOR_PRICING_TYPES } from '@/utils/dashboardNav';
 import { HYDERABAD_LOCALITIES, CITY, STATE } from '@/utils/locations';
 import toast from 'react-hot-toast';
-import { FiArrowLeft, FiArrowRight, FiPlus, FiX, FiLock } from 'react-icons/fi';
+import { FiArrowLeft, FiArrowRight, FiPlus, FiX, FiLock, FiShield } from 'react-icons/fi';
 import DashboardSidebar from '@/components/layout/DashboardSidebar';
 
 const steps = ['Business', 'Experience', 'Location & Contact', 'Pricing & Media', 'Review'];
@@ -155,6 +155,22 @@ export default function VendorListingPage() {
               <p className="text-sm text-slate-500 dark:text-slate-400">
                 Submit your verification documents from the verification flow, then return here once approved.
               </p>
+              <div className="mt-6 flex flex-wrap gap-3">
+                <button
+                  type="button"
+                  onClick={() => router.push('/vendor/verification')}
+                  className="inline-flex items-center gap-2 rounded-full bg-brand-600 px-5 py-3 text-sm font-semibold text-white shadow-sm transition hover:bg-brand-700"
+                >
+                  <FiShield size={16} /> Go to Verification
+                </button>
+                <button
+                  type="button"
+                  onClick={() => router.push('/dashboard')}
+                  className="inline-flex items-center gap-2 rounded-full border border-ink-200 px-5 py-3 text-sm font-semibold text-ink-700 transition hover:bg-slate-50 dark:border-white/10 dark:text-slate-200 dark:hover:bg-white/5"
+                >
+                  <FiArrowLeft size={16} /> Back to Dashboard
+                </button>
+              </div>
             </div>
           </main>
         </div>

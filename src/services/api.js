@@ -341,6 +341,7 @@ export const adminAPI = {
 export const userAPI = {
   getProfile: () => api.get('/users/profile'),
   getKYCStatus: () => api.get('/users/kyc/status'),
+  submitKYC: (data) => api.post('/users/kyc', data),
   updatePreferences: (data) => api.put('/users/preferences', data),
   getAddresses: () => api.get('/users/addresses'),
   addAddress: (data) => api.post('/users/addresses', data),
