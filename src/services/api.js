@@ -234,10 +234,6 @@ export const searchAPI = {
    */
   autocomplete: (params = {}, signal) => api.get('/search/autocomplete', { params, signal })
 };
-  global: (params) => api.get('/search', { params }),
-  properties: (params) => api.get('/search/properties', { params }),
-  autocomplete: (params) => api.get('/search/autocomplete', { params }),
-};
 
 export const notificationAPI = {
   getAll: (params) => api.get('/notifications', { params }),
@@ -272,6 +268,15 @@ export const newsletterAPI = {
   unsubscribe: (data) => api.post('/newsletter/unsubscribe', data),
   // Admin list of subscribers (optional)
   getSubscribers: (params) => api.get('/newsletter/subscribers', { params })
+};
+
+export const supportAPI = {
+  createTicket: (data) => api.post('/support/tickets', data),
+  getMyTickets: (params) => api.get('/support/tickets/my-tickets', { params }),
+  getTicket: (id) => api.get(`/support/tickets/${id}`),
+  addReply: (ticketId, data) => api.post(`/support/tickets/${ticketId}/reply`, data),
+  updateStatus: (ticketId, data) => api.patch(`/support/tickets/${ticketId}/status`, data),
+  adminGetAll: (params) => api.get('/support/admin/tickets', { params })
 };
 
 export const uploadAPI = {
@@ -333,6 +338,15 @@ export const savedSearchAPI = {
   create: (data) => api.post('/saved-searches', data),
   update: (id, data) => api.put(`/saved-searches/${id}`, data),
   delete: (id) => api.delete(`/saved-searches/${id}`),
+};
+
+export const chatAPI = {
+  startConversation: (data) => api.post('/chat/conversations', data),
+  getUserConversations: (params) => api.get('/chat/conversations', { params }),
+  getConversation: (id) => api.get(`/chat/conversations/${id}`),
+  getMessages: (conversationId, params) => api.get(`/chat/conversations/${conversationId}/messages`, { params }),
+  sendMessage: (conversationId, data) => api.post(`/chat/conversations/${conversationId}/messages`, data),
+  markAsRead: (conversationId) => api.patch(`/chat/conversations/${conversationId}/read`),
 };
 
 export const comparisonAPI = {
