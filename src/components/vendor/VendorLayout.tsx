@@ -23,17 +23,17 @@ export default function VendorLayout({ children }) {
       <aside className="w-64 bg-white/80 dark:bg-ink-800/80 backdrop-blur-md p-6 border-r border-indigo-100/50 dark:border-white/5 shadow-xl shadow-indigo-100/20 dark:shadow-none">
         <h2 className="text-xl font-bold bg-clip-text text-transparent bg-gradient-to-r from-indigo-600 to-violet-600 dark:from-indigo-400 dark:to-violet-400 mb-6">Vendor Portal</h2>
         <nav className="space-y-2">
-          <Link href="/vendor/dashboard">
-            <a className="block py-2.5 px-4 rounded-lg hover:bg-indigo-50 dark:hover:bg-indigo-900/20 hover:text-indigo-600 dark:hover:text-indigo-400 text-ink-700 dark:text-slate-300 transition-all font-medium">Dashboard</a>
+          <Link href="/vendor/dashboard" className="block py-2.5 px-4 rounded-lg hover:bg-indigo-50 dark:hover:bg-indigo-900/20 hover:text-indigo-600 dark:hover:text-indigo-400 text-ink-700 dark:text-slate-300 transition-all font-medium">
+            Dashboard
           </Link>
-          <Link href="/vendor/listings">
-            <a className="block py-2.5 px-4 rounded-lg hover:bg-indigo-50 dark:hover:bg-indigo-900/20 hover:text-indigo-600 dark:hover:text-indigo-400 text-ink-700 dark:text-slate-300 transition-all font-medium">My Listings</a>
+          <Link href="/vendor/listings" className="block py-2.5 px-4 rounded-lg hover:bg-indigo-50 dark:hover:bg-indigo-900/20 hover:text-indigo-600 dark:hover:text-indigo-400 text-ink-700 dark:text-slate-300 transition-all font-medium">
+            My Listings
           </Link>
-          <Link href="/vendor/listings/create">
-            <a className="block py-2.5 px-4 rounded-lg hover:bg-indigo-50 dark:hover:bg-indigo-900/20 hover:text-indigo-600 dark:hover:text-indigo-400 text-ink-700 dark:text-slate-300 transition-all font-medium">Create Listing</a>
+          <Link href="/vendor/listings/create" className="block py-2.5 px-4 rounded-lg hover:bg-indigo-50 dark:hover:bg-indigo-900/20 hover:text-indigo-600 dark:hover:text-indigo-400 text-ink-700 dark:text-slate-300 transition-all font-medium">
+            Create Listing
           </Link>
-          <Link href="/vendor/verification">
-            <a className="block py-2.5 px-4 rounded-lg hover:bg-indigo-50 dark:hover:bg-indigo-900/20 hover:text-indigo-600 dark:hover:text-indigo-400 text-ink-700 dark:text-slate-300 transition-all font-medium">Verification</a>
+          <Link href="/vendor/verification" className="block py-2.5 px-4 rounded-lg hover:bg-indigo-50 dark:hover:bg-indigo-900/20 hover:text-indigo-600 dark:hover:text-indigo-400 text-ink-700 dark:text-slate-300 transition-all font-medium">
+            Verification
           </Link>
           <div className="pt-4 mt-4 border-t border-indigo-100/50 dark:border-white/10">
             <button

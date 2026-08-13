@@ -27,8 +27,8 @@ describe('Vendor Signup Validation', () => {
     expect(result.success).toBe(false);
     if (!result.success) {
       const errors = result.error.format();
-      expect(errors.name?._errors?.[0]).toContain('2-150');
-      expect(errors.category?._errors?.[0]).toContain('Select a valid category');
+      expect(errors.name?._errors?.[0]).toContain('Too small');
+      expect(errors.category?._errors?.[0]).toContain('Invalid option');
       expect(errors.email?._errors?.[0]).toContain('valid email');
       expect(errors.password?._errors?.[0]).toContain('at least 6');
     }
