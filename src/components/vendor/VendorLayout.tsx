@@ -39,7 +39,7 @@ export default function VendorLayout({ children }: { children: React.ReactNode }
       </aside>
 
       {/* Main content */}
-      <main className="flex-1 p-8 overflow-y-auto">
+        <main className="flex-1 pt-0 overflow-y-auto">
         {children}
       </main>
     </div>

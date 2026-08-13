@@ -66,6 +66,8 @@ export default function App({ Component, pageProps }) {
             </Toaster>
             {isNoLayout ? (
               <Component {...pageProps} />
+            ) : isCustomLayout ? (
+              <Component {...pageProps} />
             ) : (
               <div className="min-h-screen flex flex-col bg-[var(--background)]">
                 <Navbar />
