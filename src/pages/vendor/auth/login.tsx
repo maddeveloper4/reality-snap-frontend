@@ -1,11 +1,18 @@
-import { useState } from 'react';
+import { useState, useEffect } from 'react';
 import { useRouter } from 'next/router';
-import { vendorAuthAPI } from '@/services/api';
+import { useAuth } from '@/context/AuthContext';
 
 export default function VendorLogin() {
   const router = useRouter();
+  const { user, loading, login } = useAuth();
   const [form, setForm] = useState({ email: '', password: '' });
   const [error, setError] = useState('');
+
+  useEffect(() => {
+    if (!loading && user) router.replace('/vendor/dashboard');
+  }, [loading, user, router]);
+
+  if (!loading && user) return null;
 
   const handleChange = (e: React.ChangeEvent<HTMLInputElement>) => {
     setForm({ ...form, [e.target.name]: e.target.value });
@@ -14,7 +21,7 @@ export default function VendorLogin() {
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
     try {
-      await vendorAuthAPI.login(form);
+      await login(form.email, form.password);
       router.push('/vendor/dashboard');
     } catch (err: any) {
       setError(err.response?.data?.message || 'Login failed');
