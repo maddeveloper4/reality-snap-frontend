@@ -9,15 +9,18 @@ import { useAuth } from '@/context/AuthContext';
  */
 export default function VendorLayout({ children }: { children: React.ReactNode }) {
   const router = useRouter();
-  // Redirect unauthenticated users to login
+  const { user, loading, checkAuth } = useAuth();
+
   useEffect(() => {
-    if (typeof window !== 'undefined') {
-      const token = localStorage.getItem('token');
-      if (!token) {
-        router.replace('/vendor/auth/login');
-      }
+    if (loading) {
+      // Trigger auth check once on mount
+      checkAuth();
+      return;
     }
-  }, [router]);
+    if (!user) {
+      router.replace('/vendor/auth/login');
+    }
+  }, [router, user, loading, checkAuth]);
   const handleLogout = () => {
     // Clear auth tokens (simple client‑side logout)
     if (typeof window !== 'undefined') {
