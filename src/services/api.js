@@ -84,6 +84,7 @@ export const propertyAPI = {
 export const vendorAPI = {
   getAll: (params) => api.get('/vendors', { params }),
   getOne: (id) => api.get(`/vendors/${id}`),
+  getById: (id) => api.get(`/vendors/${id}`),
   create: (data) => api.post('/vendors', data),
   update: (id, data) => api.put(`/vendors/${id}`, data),
   delete: (id) => api.delete(`/vendors/${id}`),

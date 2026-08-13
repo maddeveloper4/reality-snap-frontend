@@ -22,7 +22,7 @@ export default function VendorDetailPage() {
   const fetchVendor = async () => {
     try {
       const [vendorRes, reviewRes] = await Promise.all([
-        vendorAPI.getById(id),
+        vendorAPI.getOne(id),
         reviewAPI.getAll({ entityType: 'vendor', entity: id })
       ]);
       setVendor(vendorRes.data.data);
