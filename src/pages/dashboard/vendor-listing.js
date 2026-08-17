@@ -1,7 +1,7 @@
 import { useState, useEffect } from 'react';
 import { useRouter } from 'next/router';
 import { useAuth } from '@/context/AuthContext';
-import { vendorAPI, userAPI } from '@/services/api';
+import { vendorAPI, userAPI, uploadAPI } from '@/services/api';
 import { VENDOR_CATEGORIES, VENDOR_PRICING_TYPES } from '@/utils/dashboardNav';
 import { HYDERABAD_LOCALITIES, CITY, STATE } from '@/utils/locations';
 import toast from 'react-hot-toast';
@@ -75,6 +75,34 @@ export default function VendorListingPage() {
       setForm((f) => ({ ...f, [parent]: { ...f[parent], [child]: value } }));
     } else {
       setForm((f) => ({ ...f, [field]: value }));
+    }
+  };
+
+  const handleFileUpload = async (file, field, index = null) => {
+    const toastId = toast.loading('Uploading image...');
+    try {
+      const formData = new FormData();
+      let res;
+      if (index !== null) {
+        formData.append('images', file);
+        res = await uploadAPI.propertyImages(formData);
+      } else {
+        formData.append('image', file);
+        res = await uploadAPI.profileImage(formData);
+      }
+      
+      const fileUrl = res.data?.data?.[0]?.url;
+      if (!fileUrl) throw new Error('Upload failed');
+      
+      if (index !== null) {
+        updatePortfolioItem(index, field, fileUrl);
+      } else {
+        updateForm(field, fileUrl);
+      }
+      toast.success('Image uploaded', { id: toastId });
+    } catch (err) {
+      toast.error('Failed to upload image', { id: toastId });
+      console.error(err);
     }
   };
 
@@ -296,8 +324,34 @@ export default function VendorListingPage() {
                   <div><label className={labelClass}>Starting Price (INR)</label><input type="number" min="0" value={form.pricing.startingPrice} onChange={(e) => updateForm('pricing.startingPrice', e.target.value)} className={inputClass} /></div>
                 </div>
                 <div className="grid grid-cols-2 gap-4">
-                  <div><label className={labelClass}>Logo URL</label><input value={form.logo} onChange={(e) => updateForm('logo', e.target.value)} placeholder="https://..." className={inputClass} /></div>
-                  <div><label className={labelClass}>Cover Image URL</label><input value={form.coverImage} onChange={(e) => updateForm('coverImage', e.target.value)} placeholder="https://..." className={inputClass} /></div>
+                  <div>
+                    <label className={labelClass}>Logo</label>
+                    <div className="flex items-center gap-2">
+                      <input 
+                        type="file" 
+                        accept="image/*"
+                        onChange={(e) => {
+                          if (e.target.files?.[0]) handleFileUpload(e.target.files[0], 'logo');
+                        }}
+                        className="text-xs file:mr-4 file:py-2 file:px-4 file:rounded-full file:border-0 file:text-xs file:font-semibold file:bg-brand-50 file:text-brand-700 hover:file:bg-brand-100 dark:file:bg-brand-900/20 dark:file:text-brand-300 w-full"
+                      />
+                      {form.logo && <span className="text-xs text-green-600 font-medium">Uploaded</span>}
+                    </div>
+                  </div>
+                  <div>
+                    <label className={labelClass}>Cover Image</label>
+                    <div className="flex items-center gap-2">
+                      <input 
+                        type="file" 
+                        accept="image/*"
+                        onChange={(e) => {
+                          if (e.target.files?.[0]) handleFileUpload(e.target.files[0], 'coverImage');
+                        }}
+                        className="text-xs file:mr-4 file:py-2 file:px-4 file:rounded-full file:border-0 file:text-xs file:font-semibold file:bg-brand-50 file:text-brand-700 hover:file:bg-brand-100 dark:file:bg-brand-900/20 dark:file:text-brand-300 w-full"
+                      />
+                      {form.coverImage && <span className="text-xs text-green-600 font-medium">Uploaded</span>}
+                    </div>
+                  </div>
                 </div>
                 <div>
                   <div className="flex items-center justify-between mb-2">
@@ -311,7 +365,17 @@ export default function VendorListingPage() {
                       {form.portfolio.map((p, i) => (
                         <div key={i} className="relative grid grid-cols-2 gap-3 p-3 rounded-lg border border-slate-200 dark:border-slate-700">
                           <input value={p.title} onChange={(e) => updatePortfolioItem(i, 'title', e.target.value)} placeholder="Project title" className={inputClass} />
-                          <input value={p.image} onChange={(e) => updatePortfolioItem(i, 'image', e.target.value)} placeholder="Image URL" className={inputClass} />
+                          <div className="flex items-center gap-2">
+                            <input 
+                              type="file" 
+                              accept="image/*"
+                              onChange={(e) => {
+                                if (e.target.files?.[0]) handleFileUpload(e.target.files[0], 'image', i);
+                              }}
+                              className="text-xs file:mr-4 file:py-2 file:px-4 file:rounded-full file:border-0 file:text-xs file:font-semibold file:bg-brand-50 file:text-brand-700 hover:file:bg-brand-100 dark:file:bg-brand-900/20 dark:file:text-brand-300"
+                            />
+                            {p.image && <span className="text-xs text-green-600 truncate max-w-[100px]">Uploaded</span>}
+                          </div>
                           <input value={p.description} onChange={(e) => updatePortfolioItem(i, 'description', e.target.value)} placeholder="Short description" className={inputClass + ' col-span-2'} />
                           <button type="button" onClick={() => removePortfolioItem(i)} className="absolute -top-2 -right-2 p-1 bg-red-500 text-white rounded-full"><FiX size={12} /></button>
                         </div>
