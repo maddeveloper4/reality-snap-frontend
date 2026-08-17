@@ -35,6 +35,7 @@ export default function PropertyDetailPage() {
   const [aiScore, setAiScore] = useState(null);
   const [emiData, setEmiData] = useState({ loanAmount: '', interestRate: '8.5', tenure: '240' });
   const [emiResult, setEmiResult] = useState(null);
+  const [activeImageIndex, setActiveImageIndex] = useState(0);
 
   useEffect(() => {
     if (id) {
