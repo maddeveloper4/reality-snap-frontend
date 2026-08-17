@@ -7,8 +7,8 @@ import { propertyAPI, aiAPI, leadAPI } from '@/services/api';
 import { useAuth } from '@/context/AuthContext';
 import { formatPrice, formatArea, timeAgo } from '@/utils/cn';
 import toast from 'react-hot-toast';
-import { 
-  FiMapPin, FiHeart, FiShare2, FiPhone, FiMessageSquare, FiFlag, 
+import {
+  FiMapPin, FiHeart, FiShare2, FiPhone, FiMessageSquare, FiFlag,
   FiCheck, FiHome, FiStar, FiShield, FiArrowLeft, FiCheckCircle, FiMap, FiX
 } from 'react-icons/fi';
 import PropertyCard from '@/components/property/PropertyCard';
@@ -22,20 +22,19 @@ export default function PropertyDetailPage() {
   const router = useRouter();
   const { id } = router.query;
   const { user } = useAuth();
-  
+
   const [property, setProperty] = useState(null);
   const [similarProperties, setSimilarProperties] = useState([]);
   const [loading, setLoading] = useState(true);
   const [saved, setSaved] = useState(false);
-  
+
   const [contactForm, setContactForm] = useState({ name: '', email: '', phone: '', message: "I'm interested in this property..." });
   const [sending, setSending] = useState(false);
-  
+
   // Existing state for tools (kept for functionality but pushed down)
   const [aiScore, setAiScore] = useState(null);
   const [emiData, setEmiData] = useState({ loanAmount: '', interestRate: '8.5', tenure: '240' });
   const [emiResult, setEmiResult] = useState(null);
-  const [showShareModal, setShowShareModal] = useState(false);
   const [showMapModal, setShowMapModal] = useState(false);
   const [activeImageIndex, setActiveImageIndex] = useState(0);
 
@@ -58,7 +57,7 @@ export default function PropertyDetailPage() {
       setLoading(false);
     }
   };
-  
+
   const fetchSimilarProperties = async () => {
     try {
       const { data } = await propertyAPI.getAll({ limit: 3 });
@@ -100,10 +99,10 @@ export default function PropertyDetailPage() {
 
   const calculateEMI = async () => {
     try {
-      const { data } = await aiAPI.getEMI({ 
-        principal: emiData.loanAmount || property.price * 0.8, 
-        rateOfInterest: emiData.interestRate, 
-        tenureYears: (emiData.tenure || 240) / 12 
+      const { data } = await aiAPI.getEMI({
+        principal: emiData.loanAmount || property.price * 0.8,
+        rateOfInterest: emiData.interestRate,
+        tenureYears: (emiData.tenure || 240) / 12
       });
       setEmiResult(data.data);
     } catch (err) {
@@ -117,8 +116,8 @@ export default function PropertyDetailPage() {
         <div className="h-8 bg-slate-200 rounded w-1/3"></div>
         <div className="h-[450px] bg-slate-200 rounded-2xl"></div>
         <div className="grid lg:grid-cols-3 gap-8">
-           <div className="lg:col-span-2 space-y-4"><div className="h-64 bg-slate-200 rounded-xl"></div></div>
-           <div className="h-96 bg-slate-200 rounded-xl"></div>
+          <div className="lg:col-span-2 space-y-4"><div className="h-64 bg-slate-200 rounded-xl"></div></div>
+          <div className="h-96 bg-slate-200 rounded-xl"></div>
         </div>
       </div>
     </div>
@@ -134,10 +133,10 @@ export default function PropertyDetailPage() {
       <Head>
         <title>{property.title} · Reality Snap</title>
       </Head>
-      
+
       <div className="bg-white min-h-screen pb-20">
         <div className="max-w-[1200px] mx-auto px-4 pt-6">
-          
+
           {/* Breadcrumb */}
           <div className="flex items-center gap-2 text-xs font-bold text-[#626A78] mb-6">
             <Link href="/" className="hover:text-[#0E9B00]">Home</Link>
@@ -146,35 +145,35 @@ export default function PropertyDetailPage() {
             <span>&gt;</span>
             <span className="text-[#1D293D] line-clamp-1">{property.title}</span>
           </div>
-          
+
           {/* Title Header */}
           <div className="flex justify-between items-start mb-6">
             <h1 className="text-3xl font-bold text-[#1D293D]">{property.title}</h1>
             <div className="flex gap-2 shrink-0">
-               <button onClick={handleSave} className="w-10 h-10 rounded-full border border-slate-200 flex items-center justify-center text-[#4B566B] hover:border-[#0E9B00] hover:text-[#0E9B00] transition-colors bg-white shadow-sm">
-                 <FiHeart size={18} fill={saved ? 'currentColor' : 'none'} className={saved ? 'text-[#0E9B00]' : ''} />
-               </button>
-               <button className="w-10 h-10 rounded-full border border-slate-200 flex items-center justify-center text-[#4B566B] hover:border-[#0E9B00] hover:text-[#0E9B00] transition-colors bg-white shadow-sm">
-                 <FiShare2 size={18} />
-               </button>
+              <button onClick={handleSave} className="w-10 h-10 rounded-full border border-slate-200 flex items-center justify-center text-[#4B566B] hover:border-[#0E9B00] hover:text-[#0E9B00] transition-colors bg-white shadow-sm">
+                <FiHeart size={18} fill={saved ? 'currentColor' : 'none'} className={saved ? 'text-[#0E9B00]' : ''} />
+              </button>
+              <button className="w-10 h-10 rounded-full border border-slate-200 flex items-center justify-center text-[#4B566B] hover:border-[#0E9B00] hover:text-[#0E9B00] transition-colors bg-white shadow-sm">
+                <FiShare2 size={18} />
+              </button>
             </div>
           </div>
 
           {/* Image Gallery */}
           <div className="mb-10">
             <div className="w-full h-[300px] md:h-[450px] rounded-2xl overflow-hidden bg-slate-100 mb-2 relative">
-               {property.isVerified && (
-                  <span className="absolute top-4 left-4 z-10 px-3 py-1 bg-white text-[#1D293D] text-[10px] font-bold rounded-full shadow-md uppercase tracking-wider flex items-center gap-1">
-                    <FiCheckCircle size={12} className="text-[#0E9B00]" /> RERA Approved
-                  </span>
-               )}
-               {property.media?.length > 0 ? (
-                 <img src={property.media[activeImageIndex]?.url} alt={property.title} className="w-full h-full object-cover" />
-               ) : (
-                 <div className="flex items-center justify-center h-full text-slate-300"><FiHome size={64} /></div>
-               )}
+              {property.isVerified && (
+                <span className="absolute top-4 left-4 z-10 px-3 py-1 bg-white text-[#1D293D] text-[10px] font-bold rounded-full shadow-md uppercase tracking-wider flex items-center gap-1">
+                  <FiCheckCircle size={12} className="text-[#0E9B00]" /> RERA Approved
+                </span>
+              )}
+              {property.media?.length > 0 ? (
+                <img src={property.media[activeImageIndex]?.url} alt={property.title} className="w-full h-full object-cover" />
+              ) : (
+                <div className="flex items-center justify-center h-full text-slate-300"><FiHome size={64} /></div>
+              )}
             </div>
-            
+
             <div className="grid grid-cols-4 gap-2 h-20 md:h-28">
               {property.media?.slice(1, 5).map((img, i) => (
                 <div key={i} className="aspect-[4/3] rounded-2xl overflow-hidden relative group cursor-pointer" onClick={() => setActiveImageIndex(i + 1)}>
@@ -188,22 +187,22 @@ export default function PropertyDetailPage() {
               ))}
               {/* Fill with placeholders if less than 5 images */}
               {Array.from({ length: Math.max(0, 4 - (property.media?.length ? property.media.length - 1 : 0)) }).map((_, i) => (
-                 <div key={`ph-${i}`} className="rounded-xl bg-slate-100 border border-slate-200"></div>
+                <div key={`ph-${i}`} className="rounded-xl bg-slate-100 border border-slate-200"></div>
               ))}
             </div>
           </div>
 
           {/* Main 2-Column Layout */}
           <div className="grid lg:grid-cols-3 gap-10">
-            
+
             {/* Left Column */}
             <div className="lg:col-span-2 space-y-10">
-              
+
               {/* Location & Quick Actions */}
               <div className="flex flex-col md:flex-row md:items-end justify-between gap-6 border-b border-slate-200 pb-8">
                 <div>
                   <p className="text-sm font-bold text-[#626A78] flex items-center gap-1.5 mb-2">
-                    <FiMapPin className="text-[#0E9B00]" size={16} /> 
+                    <FiMapPin className="text-[#0E9B00]" size={16} />
                     {property.address?.locality || 'Hyderabad'}, {property.address?.city || 'Telangana'}
                   </p>
                   <p className="text-3xl font-bold text-[#1D293D]">
@@ -222,21 +221,21 @@ export default function PropertyDetailPage() {
                   {property.description || 'A beautiful property located in a prime location. Contact us for more details.'}
                 </p>
               </div>
-              
+
               {/* Feature Highlights */}
               <div className="grid grid-cols-2 md:grid-cols-3 gap-4">
-                 <div className="flex items-center gap-2">
-                    <div className="w-6 h-6 rounded-full bg-[#ECFCE6] flex items-center justify-center text-[#0E9B00] shrink-0"><FiCheck size={12}/></div>
-                    <span className="text-sm font-bold text-[#1D293D]">Prime Location</span>
-                 </div>
-                 <div className="flex items-center gap-2">
-                    <div className="w-6 h-6 rounded-full bg-[#ECFCE6] flex items-center justify-center text-[#0E9B00] shrink-0"><FiCheck size={12}/></div>
-                    <span className="text-sm font-bold text-[#1D293D]">Premium Finishes</span>
-                 </div>
-                 <div className="flex items-center gap-2">
-                    <div className="w-6 h-6 rounded-full bg-[#ECFCE6] flex items-center justify-center text-[#0E9B00] shrink-0"><FiCheck size={12}/></div>
-                    <span className="text-sm font-bold text-[#1D293D]">{isLand ? 'Excellent Investment' : 'Spacious Layout'}</span>
-                 </div>
+                <div className="flex items-center gap-2">
+                  <div className="w-6 h-6 rounded-full bg-[#ECFCE6] flex items-center justify-center text-[#0E9B00] shrink-0"><FiCheck size={12} /></div>
+                  <span className="text-sm font-bold text-[#1D293D]">Prime Location</span>
+                </div>
+                <div className="flex items-center gap-2">
+                  <div className="w-6 h-6 rounded-full bg-[#ECFCE6] flex items-center justify-center text-[#0E9B00] shrink-0"><FiCheck size={12} /></div>
+                  <span className="text-sm font-bold text-[#1D293D]">Premium Finishes</span>
+                </div>
+                <div className="flex items-center gap-2">
+                  <div className="w-6 h-6 rounded-full bg-[#ECFCE6] flex items-center justify-center text-[#0E9B00] shrink-0"><FiCheck size={12} /></div>
+                  <span className="text-sm font-bold text-[#1D293D]">{isLand ? 'Excellent Investment' : 'Spacious Layout'}</span>
+                </div>
               </div>
 
               {/* Specifications / Details Table */}
@@ -255,16 +254,16 @@ export default function PropertyDetailPage() {
                         </div>
                       </>
                     )}
-                    
+
                     <div className="flex justify-between items-center py-2 border-b border-slate-200">
                       <span className="font-bold text-[#1D293D]">{isLand ? 'Plot Area' : 'Built-up Area'}</span>
                       <span className="text-[#626A78]">{property.features?.areaSqFt ? formatArea(property.features?.areaSqFt, property.sizeUnit || 'sqft') : 'N/A'}</span>
                     </div>
-                    
+
                     <div className="flex justify-between items-center py-2 border-b border-slate-200 md:border-transparent lg:border-slate-200">
                       <span className="font-bold text-[#1D293D]">Facing</span><span className="text-[#626A78] capitalize">{property.features?.facing?.replace(/_/g, ' ') || 'N/A'}</span>
                     </div>
-                    
+
                     {!isLand && (
                       <>
                         <div className="flex justify-between items-center py-2 border-b border-slate-200">
@@ -275,19 +274,19 @@ export default function PropertyDetailPage() {
                         </div>
                       </>
                     )}
-                    
+
                     <div className="flex justify-between items-center py-2 border-b border-slate-200">
                       <span className="font-bold text-[#1D293D]">Property Type</span><span className="text-[#626A78] capitalize">{property.propertyType || 'N/A'}</span>
                     </div>
-                    
+
                     <div className="flex justify-between items-center py-2 border-b border-slate-200 md:border-transparent lg:border-slate-200">
                       <span className="font-bold text-[#1D293D]">Possession Status</span><span className="text-[#626A78] capitalize">{property.features?.possessionStatus?.replace(/_/g, ' ') || 'Ready To Move'}</span>
                     </div>
-                    
+
                     <div className="flex justify-between items-center py-2 border-b border-slate-200">
                       <span className="font-bold text-[#1D293D]">Property Age</span><span className="text-[#626A78] capitalize">{property.age?.replace(/_/g, ' ') || 'N/A'}</span>
                     </div>
-                    
+
                     <div className="flex justify-between items-center py-2 border-b border-slate-200 md:border-transparent lg:border-slate-200">
                       <span className="font-bold text-[#1D293D]">RERA ID</span><span className="text-[#626A78]">{property.isVerified ? 'P02400001234' : 'N/A'}</span>
                     </div>
@@ -302,8 +301,8 @@ export default function PropertyDetailPage() {
                   <FiMapPin className="text-[#0E9B00]" size={16} /> {property.address?.locality || 'Hyderabad'}, {property.address?.city || 'Telangana'}
                 </p>
                 <div className="h-[250px] rounded-2xl overflow-hidden border border-slate-200 relative group z-0">
-                  <PropertyMap 
-                    properties={[{ ...property, coords: property.location?.coordinates ? { lng: property.location.coordinates[0], lat: property.location.coordinates[1] } : { lat: 17.3850, lng: 78.4867 } }]} 
+                  <PropertyMap
+                    properties={[{ ...property, coords: property.location?.coordinates ? { lng: property.location.coordinates[0], lat: property.location.coordinates[1] } : { lat: 17.3850, lng: 78.4867 } }]}
                     center={property.location?.coordinates ? { lng: property.location.coordinates[0], lat: property.location.coordinates[1] } : { lat: 17.3850, lng: 78.4867 }}
                     zoom={15}
                   />
@@ -315,7 +314,7 @@ export default function PropertyDetailPage() {
 
               {/* Functional Extras (EMI & AI Score) - Re-styled subtly so they don't break the new layout */}
               <div className="grid md:grid-cols-2 gap-6 pt-10 border-t border-slate-200">
-                
+
                 {/* EMI Calculator */}
                 {!isRent && (
                   <div className="bg-[#F4F6F9] rounded-2xl p-6">
@@ -336,13 +335,13 @@ export default function PropertyDetailPage() {
                     )}
                   </div>
                 )}
-                
+
                 {/* AI Score */}
                 {(aiScore || property.aiScore?.overall) && (
                   <div className="bg-[#F4F6F9] rounded-2xl p-6 flex flex-col items-center justify-center text-center">
                     <div className="flex items-center gap-2 mb-2">
-                       <FiStar className="text-[#0E9B00] fill-[#0E9B00]" size={16} />
-                       <h3 className="text-sm font-bold text-[#1D293D]">AI Investment Score</h3>
+                      <FiStar className="text-[#0E9B00] fill-[#0E9B00]" size={16} />
+                      <h3 className="text-sm font-bold text-[#1D293D]">AI Investment Score</h3>
                     </div>
                     <div className="w-16 h-16 rounded-full bg-[#0E9B00] text-white flex items-center justify-center text-2xl font-bold my-3 shadow-md">
                       {(aiScore || property.aiScore)?.overall || 8.5}
@@ -359,56 +358,56 @@ export default function PropertyDetailPage() {
 
             {/* Right Column (Sidebar) */}
             <div className="space-y-8">
-              
+
               {/* Sticky Contact Form */}
               <div className="bg-white rounded-2xl shadow-lg border border-slate-100 p-6 sticky top-24">
                 <h3 className="text-sm font-bold text-[#1D293D] mb-4">Contact us</h3>
-                
+
                 <div className="flex items-center gap-3 p-3 border border-slate-100 rounded-xl mb-6 shadow-sm">
                   <div className="w-12 h-12 bg-slate-800 rounded-full text-white flex items-center justify-center font-bold text-lg">
                     {property.owner?.name?.[0]?.toUpperCase() || 'A'}
                   </div>
                   <div>
                     <p className="font-bold text-[#1D293D] text-sm">{property.owner?.name || 'Agent Name'}</p>
-                    <p className="text-[10px] text-[#626A78] flex items-center gap-1 mt-0.5"><FiPhone size={10} className="text-[#0E9B00]"/> {property.owner?.phone || '+91 98765 43210'}</p>
+                    <p className="text-[10px] text-[#626A78] flex items-center gap-1 mt-0.5"><FiPhone size={10} className="text-[#0E9B00]" /> {property.owner?.phone || '+91 98765 43210'}</p>
                   </div>
                 </div>
 
                 <form onSubmit={handleContactSubmit} className="space-y-4">
                   <div>
                     <label className="block text-[11px] font-bold text-[#1D293D] mb-1.5">Name</label>
-                    <input 
-                      type="text" 
+                    <input
+                      type="text"
                       required
-                      placeholder="Your name" 
+                      placeholder="Your name"
                       className="w-full px-4 py-2.5 bg-white border border-slate-200 rounded-xl text-xs focus:outline-none focus:border-[#0E9B00]"
                       value={contactForm.name}
-                      onChange={e => setContactForm({...contactForm, name: e.target.value})}
+                      onChange={e => setContactForm({ ...contactForm, name: e.target.value })}
                     />
                   </div>
                   <div>
                     <label className="block text-[11px] font-bold text-[#1D293D] mb-1.5">Email</label>
-                    <input 
+                    <input
                       type="email"
-                      required 
-                      placeholder="Your email" 
+                      required
+                      placeholder="Your email"
                       className="w-full px-4 py-2.5 bg-white border border-slate-200 rounded-xl text-xs focus:outline-none focus:border-[#0E9B00]"
                       value={contactForm.email}
-                      onChange={e => setContactForm({...contactForm, email: e.target.value})}
+                      onChange={e => setContactForm({ ...contactForm, email: e.target.value })}
                     />
                   </div>
                   <div>
                     <label className="block text-[11px] font-bold text-[#1D293D] mb-1.5">Message</label>
-                    <textarea 
+                    <textarea
                       required
                       rows={4}
                       className="w-full px-4 py-3 bg-white border border-slate-200 rounded-xl text-xs focus:outline-none focus:border-[#0E9B00] resize-none"
                       value={contactForm.message}
-                      onChange={e => setContactForm({...contactForm, message: e.target.value})}
+                      onChange={e => setContactForm({ ...contactForm, message: e.target.value })}
                     ></textarea>
                   </div>
-                  <button 
-                    type="submit" 
+                  <button
+                    type="submit"
                     disabled={sending}
                     className="w-full py-3.5 bg-white border border-[#0E9B00] hover:bg-[#ECFCE6] text-[#0E9B00] font-bold text-xs rounded-xl transition-colors disabled:opacity-50"
                   >
@@ -425,8 +424,8 @@ export default function PropertyDetailPage() {
                     {property.amenities.slice(0, 8).map(amenity => (
                       <li key={amenity} className="flex items-center gap-3 text-xs font-bold text-[#1D293D]">
                         <div className="w-6 h-6 rounded-full bg-[#1D293D] text-white flex items-center justify-center shadow-sm">
-                           {/* Generic icon since we don't have mapping */}
-                           <FiCheck size={12} />
+                          {/* Generic icon since we don't have mapping */}
+                          <FiCheck size={12} />
                         </div>
                         {amenity}
                       </li>
@@ -446,11 +445,11 @@ export default function PropertyDetailPage() {
           <div className="bg-white w-full h-full max-w-6xl rounded-2xl overflow-hidden shadow-2xl relative flex flex-col">
             <div className="flex justify-between items-center p-4 border-b border-slate-100">
               <h3 className="font-bold text-lg">Location Map</h3>
-              <button onClick={() => setShowMapModal(false)} className="p-2 hover:bg-slate-100 rounded-full transition-colors"><FiX size={24}/></button>
+              <button onClick={() => setShowMapModal(false)} className="p-2 hover:bg-slate-100 rounded-full transition-colors"><FiX size={24} /></button>
             </div>
             <div className="flex-1 relative z-0">
-              <PropertyMap 
-                properties={[{ ...property, coords: property.location?.coordinates ? { lng: property.location.coordinates[0], lat: property.location.coordinates[1] } : { lat: 17.3850, lng: 78.4867 } }]} 
+              <PropertyMap
+                properties={[{ ...property, coords: property.location?.coordinates ? { lng: property.location.coordinates[0], lat: property.location.coordinates[1] } : { lat: 17.3850, lng: 78.4867 } }]}
                 center={property.location?.coordinates ? { lng: property.location.coordinates[0], lat: property.location.coordinates[1] } : { lat: 17.3850, lng: 78.4867 }}
                 zoom={16}
                 interactive={true}
@@ -467,7 +466,7 @@ export default function PropertyDetailPage() {
             <h2 className="text-xl font-bold text-[#1D293D] text-center mb-8">You might be interested in</h2>
             <div className="grid md:grid-cols-3 gap-6">
               {similarProperties.map((prop) => (
-                <PropertyCard key={prop._id} property={{...prop, area: prop.area ?? prop.size, approvalLabel: prop.isVerified ? 'RERA' : undefined}} />
+                <PropertyCard key={prop._id} property={{ ...prop, area: prop.area ?? prop.size, approvalLabel: prop.isVerified ? 'RERA' : undefined }} />
               ))}
             </div>
           </div>
