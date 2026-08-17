@@ -8,8 +8,8 @@ import { useAuth } from '@/context/AuthContext';
 import { formatPrice, formatArea, timeAgo } from '@/utils/cn';
 import toast from 'react-hot-toast';
 import {
-  FiMapPin, FiHeart, FiShare2, FiPhone, FiMessageSquare, FiFlag,
-  FiCheck, FiHome, FiStar, FiShield, FiArrowLeft, FiCheckCircle, FiMap, FiX
+  FiMapPin, FiHeart, FiShare2, FiPhone, 
+  FiCheck, FiHome, FiStar,  FiCheckCircle, FiMap, FiX
 } from 'react-icons/fi';
 import PropertyCard from '@/components/property/PropertyCard';
 
