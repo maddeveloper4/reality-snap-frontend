@@ -134,7 +134,7 @@ export default function VendorDetailPage() {
                       <FiBriefcase size={18} />
                     </div>
                     <div>
-                      <p className="text-lg font-bold text-[#1D293D]">{vendor.experience || '7+'}</p>
+                      <p className="text-lg font-bold text-[#1D293D]">{vendor.yearsInOperation || '7+'}</p>
                       <p className="text-[10px] text-[#626A78] uppercase tracking-wide">Years Experience</p>
                     </div>
                   </div>
@@ -336,7 +336,7 @@ export default function VendorDetailPage() {
                     <FiStar className="text-[#0E9B00] shrink-0 mt-0.5" size={16} />
                     <div className="flex-1 flex justify-between">
                       <span className="font-bold text-[#1D293D]">Experience</span>
-                      <span className="text-[#626A78] text-xs">{vendor.experience || '7+ Years'}</span>
+                      <span className="text-[#626A78] text-xs">{vendor.yearsInOperation ? `${vendor.yearsInOperation} Years` : '7+ Years'}</span>
                     </div>
                   </li>
                   <li className="flex gap-3 text-sm">
@@ -350,14 +350,14 @@ export default function VendorDetailPage() {
                     <FiPhone className="text-[#0E9B00] shrink-0 mt-0.5" size={16} />
                     <div className="flex-1 flex justify-between">
                       <span className="font-bold text-[#1D293D]">Phone</span>
-                      <a href={`tel:${vendor.contactInfo?.phone}`} className="text-[#007BFF] font-medium text-xs hover:underline">{vendor.contactInfo?.phone || '+91 98765 43210'}</a>
+                      <a href={`tel:${vendor.phone}`} className="text-[#007BFF] font-medium text-xs hover:underline">{vendor.phone || '+91 98765 43210'}</a>
                     </div>
                   </li>
                   <li className="flex gap-3 text-sm">
                     <FiGlobe className="text-[#0E9B00] shrink-0 mt-0.5" size={16} />
                     <div className="flex-1 flex justify-between">
                       <span className="font-bold text-[#1D293D]">Website</span>
-                      <a href={vendor.contactInfo?.website} className="text-[#007BFF] font-medium text-xs hover:underline line-clamp-1 text-right">{vendor.contactInfo?.website || 'Visit Website'}</a>
+                      <a href={vendor.website} className="text-[#007BFF] font-medium text-xs hover:underline line-clamp-1 text-right">{vendor.website || 'Visit Website'}</a>
                     </div>
                   </li>
                 </ul>
