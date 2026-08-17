@@ -288,7 +288,7 @@ export default function VendorDetailPage() {
                   </div>
                   <div>
                     <p className="font-bold text-[#1D293D] text-sm">{vendor.name}</p>
-                    <p className="text-xs text-[#626A78] flex items-center gap-1 mt-0.5"><FiPhone size={10} className="text-[#0E9B00]"/> {vendor.contactInfo?.phone}</p>
+                    <p className="text-xs text-[#626A78] flex items-center gap-1 mt-0.5"><FiPhone size={10} className="text-[#0E9B00]"/> {vendor.phone || 'Not provided'}</p>
                   </div>
                 </div>
 
