@@ -47,11 +47,23 @@ export default function VendorListingPage() {
 
   // Edit mode: prefill from the vendor's own listings (scoped + no view increment).
   useEffect(() => {
-    if (!id || !user) return;
+    if (!user) return;
     setHydrating(true);
     vendorAPI.getMyListings()
       .then(({ data }) => {
-        const v = (data.data || []).find((x) => x._id === id);
+        const listings = data.data || [];
+        if (!id) {
+          // Guard: Vendor trying to create a new listing but already has one
+          if (listings.length > 0) {
+            toast.success('You already have a vendor profile.');
+            router.replace('/dashboard/vendor-listings');
+            return;
+          }
+          setHydrating(false);
+          return;
+        }
+
+        const v = listings.find((x) => x._id === id);
         if (!v) { toast.error('Listing not found'); router.replace('/dashboard/vendor-listings'); return; }
         setForm({
           name: v.name || '', category: v.category || 'interior_design', description: v.description || '',
@@ -65,7 +77,7 @@ export default function VendorListingPage() {
           portfolio: (v.portfolio || []).map((p) => ({ title: p.title || '', description: p.description || '', images: p.images || [], videoUrls: p.videoUrls || [] })),
         });
       })
-      .catch(() => { toast.error('Failed to load listing'); })
+      .catch(() => { if (id) toast.error('Failed to load listing'); })
       .finally(() => setHydrating(false));
   }, [id, user]);
 
