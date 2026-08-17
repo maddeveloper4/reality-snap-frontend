@@ -62,7 +62,7 @@ export default function VendorListingPage() {
           whatsappNumber: v.whatsappNumber || '', website: v.website || '',
           pricing: { type: v.pricing?.type || 'per_project', startingPrice: v.pricing?.startingPrice ?? '', currency: v.pricing?.currency || 'INR' },
           logo: v.logo || '', coverImage: v.coverImage || '',
-          portfolio: (v.portfolio || []).map((p) => ({ title: p.title || '', description: p.description || '', image: p.images?.[0] || '' })),
+          portfolio: (v.portfolio || []).map((p) => ({ title: p.title || '', description: p.description || '', images: p.images || [], videoUrls: p.videoUrls || [] })),
         });
       })
       .catch(() => { toast.error('Failed to load listing'); })
@@ -110,9 +110,45 @@ export default function VendorListingPage() {
     setForm((f) => ({ ...f, cities: f.cities.includes(city) ? f.cities.filter((c) => c !== city) : [...f.cities, city] }));
   };
 
-  const addPortfolioItem = () => setForm((f) => ({ ...f, portfolio: [...f.portfolio, { title: '', description: '', image: '' }] }));
+  const addPortfolioItem = () => setForm((f) => ({ ...f, portfolio: [...f.portfolio, { title: '', description: '', images: [], videoUrls: [] }] }));
   const updatePortfolioItem = (i, key, value) => setForm((f) => ({ ...f, portfolio: f.portfolio.map((p, j) => (j === i ? { ...p, [key]: value } : p)) }));
   const removePortfolioItem = (i) => setForm((f) => ({ ...f, portfolio: f.portfolio.filter((_, j) => j !== i) }));
+
+  const handlePortfolioUpload = async (e, type, index) => {
+    const files = Array.from(e.target.files);
+    if (!files.length) return;
+    
+    const toastId = toast.loading(`Uploading ${files.length} ${type}(s)...`);
+    try {
+      const newUrls = [];
+      for (const file of files) {
+        const formData = new FormData();
+        let res;
+        if (type === 'video') {
+          formData.append('videos', file); // Adjust to whatever backend expects for videos
+          res = await uploadAPI.propertyVideos(formData);
+        } else {
+          formData.append('images', file);
+          res = await uploadAPI.propertyImages(formData);
+        }
+        const fileUrl = res.data?.data?.[0]?.url;
+        if (fileUrl) newUrls.push(fileUrl);
+      }
+      
+      setForm((f) => ({
+        ...f,
+        portfolio: f.portfolio.map((p, j) => {
+          if (j !== index) return p;
+          const key = type === 'video' ? 'videoUrls' : 'images';
+          return { ...p, [key]: [...(p[key] || []), ...newUrls] };
+        })
+      }));
+      toast.success('Upload complete', { id: toastId });
+    } catch (err) {
+      toast.error('Upload failed', { id: toastId });
+      console.error(err);
+    }
+  };
 
   const buildPayload = () => ({
     name: form.name,
@@ -136,8 +172,8 @@ export default function VendorListingPage() {
     logo: form.logo?.trim() || undefined,
     coverImage: form.coverImage?.trim() || undefined,
     portfolio: form.portfolio
-      .filter((p) => p.title || p.image)
-      .map((p) => ({ title: p.title, description: p.description, images: p.image ? [p.image] : [] })),
+      .filter((p) => p.title || (p.images && p.images.length > 0) || (p.videoUrls && p.videoUrls.length > 0))
+      .map((p) => ({ title: p.title, description: p.description, images: p.images || [], videoUrls: p.videoUrls || [] })),
   });
 
   const handleSubmit = async () => {
@@ -363,21 +399,37 @@ export default function VendorListingPage() {
                   ) : (
                     <div className="space-y-3">
                       {form.portfolio.map((p, i) => (
-                        <div key={i} className="relative grid grid-cols-2 gap-3 p-3 rounded-lg border border-slate-200 dark:border-slate-700">
+                        <div key={i} className="relative grid grid-cols-2 gap-3 p-4 rounded-xl border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-800/50">
                           <input value={p.title} onChange={(e) => updatePortfolioItem(i, 'title', e.target.value)} placeholder="Project title" className={inputClass} />
-                          <div className="flex items-center gap-2">
-                            <input 
-                              type="file" 
-                              accept="image/*"
-                              onChange={(e) => {
-                                if (e.target.files?.[0]) handleFileUpload(e.target.files[0], 'image', i);
-                              }}
-                              className="text-xs file:mr-4 file:py-2 file:px-4 file:rounded-full file:border-0 file:text-xs file:font-semibold file:bg-brand-50 file:text-brand-700 hover:file:bg-brand-100 dark:file:bg-brand-900/20 dark:file:text-brand-300"
-                            />
-                            {p.image && <span className="text-xs text-green-600 truncate max-w-[100px]">Uploaded</span>}
+                          <input value={p.description} onChange={(e) => updatePortfolioItem(i, 'description', e.target.value)} placeholder="Short description" className={inputClass} />
+                          
+                          <div className="col-span-2 grid grid-cols-2 gap-4 mt-2">
+                            {/* Images Upload */}
+                            <div className="bg-white dark:bg-slate-900 p-3 rounded-lg border border-slate-200 dark:border-slate-700">
+                              <label className="text-xs font-semibold mb-2 block">Images ({p.images?.length || 0})</label>
+                              <input 
+                                type="file" 
+                                accept="image/*"
+                                multiple
+                                onChange={(e) => handlePortfolioUpload(e, 'image', i)}
+                                className="text-xs file:mr-2 file:py-1 file:px-3 file:rounded-full file:border-0 file:text-[10px] file:font-semibold file:bg-brand-50 file:text-brand-700 w-full cursor-pointer"
+                              />
+                            </div>
+                            
+                            {/* Videos Upload */}
+                            <div className="bg-white dark:bg-slate-900 p-3 rounded-lg border border-slate-200 dark:border-slate-700">
+                              <label className="text-xs font-semibold mb-2 block">Videos ({p.videoUrls?.length || 0})</label>
+                              <input 
+                                type="file" 
+                                accept="video/*"
+                                multiple
+                                onChange={(e) => handlePortfolioUpload(e, 'video', i)}
+                                className="text-xs file:mr-2 file:py-1 file:px-3 file:rounded-full file:border-0 file:text-[10px] file:font-semibold file:bg-blue-50 file:text-blue-700 w-full cursor-pointer"
+                              />
+                            </div>
                           </div>
-                          <input value={p.description} onChange={(e) => updatePortfolioItem(i, 'description', e.target.value)} placeholder="Short description" className={inputClass + ' col-span-2'} />
-                          <button type="button" onClick={() => removePortfolioItem(i)} className="absolute -top-2 -right-2 p-1 bg-red-500 text-white rounded-full"><FiX size={12} /></button>
+                          
+                          <button type="button" onClick={() => removePortfolioItem(i)} className="absolute -top-2 -right-2 p-1.5 bg-red-500 hover:bg-red-600 text-white rounded-full shadow-sm transition-colors"><FiX size={14} /></button>
                         </div>
                       ))}
                     </div>

@@ -7,6 +7,7 @@ import {
   FiStar, FiMapPin, FiCheckCircle, FiPhone, FiMail, FiGlobe, 
   FiChevronLeft, FiChevronRight, FiClock, FiBriefcase, FiGrid
 } from 'react-icons/fi';
+import { getImageUrl } from '@/utils/media';
 
 export default function VendorDetailPage() {
   const router = useRouter();
@@ -46,7 +47,16 @@ export default function VendorDetailPage() {
 
   if (!vendor) return <div className="text-center py-20"><p className="text-slate-500">Vendor not found.</p></div>;
 
-  const dummyGallery = [];
+  const galleryImages = [];
+  const galleryVideos = [];
+  
+  if (vendor.portfolio && vendor.portfolio.length > 0) {
+    vendor.portfolio.forEach(item => {
+      if (item.images) galleryImages.push(...item.images);
+      if (item.videoUrl) galleryVideos.push(item.videoUrl);
+    });
+  }
+
   const dummyProjects = [];
 
   return (
@@ -69,7 +79,7 @@ export default function VendorDetailPage() {
 
           {/* Hero Banner Image */}
           <div className="w-full h-64 md:h-[400px] rounded-2xl overflow-hidden bg-slate-900 shadow-sm mb-8">
-            <img src="/images/banners/vendor-detail-hero.png" alt="Vendor Project Hero" className="w-full h-full object-cover" onError={(e) => e.target.src='https://via.placeholder.com/1200x500'} />
+            <img src={getImageUrl(vendor.coverImage) || "/images/banners/vendor-detail-hero.png"} alt="Vendor Project Hero" className="w-full h-full object-cover" onError={(e) => { e.target.onerror = null; e.target.src = '/images/banners/vendor-detail-hero.png'; }} />
           </div>
 
           {/* Vendor Header Info */}
@@ -156,23 +166,36 @@ export default function VendorDetailPage() {
                   <div className="flex items-center gap-4">
                     <h2 className="text-xl font-bold text-[#1D293D]">Gallery</h2>
                     <div className="flex gap-4 text-xs font-bold text-[#626A78]">
-                      <span className="flex items-center gap-1"><FiGrid /> Photos (12)</span>
-                      <span className="flex items-center gap-1"><FiStar /> Video (1)</span>
+                      <span className="flex items-center gap-1"><FiGrid /> Photos ({galleryImages.length})</span>
+                      <span className="flex items-center gap-1"><FiStar /> Video ({galleryVideos.length})</span>
                     </div>
                   </div>
                 </div>
                 
-                <div className="grid grid-cols-2 md:grid-cols-3 gap-4 mb-6">
-                  {dummyGallery.map((img, idx) => (
-                    <div key={idx} className="h-32 bg-slate-200 rounded-xl overflow-hidden">
-                      <img src={img} alt={`Gallery ${idx+1}`} className="w-full h-full object-cover hover:scale-105 transition-transform" />
-                    </div>
-                  ))}
-                </div>
+                {galleryImages.length > 0 || galleryVideos.length > 0 ? (
+                  <div className="grid grid-cols-2 md:grid-cols-3 gap-4 mb-6">
+                    {galleryImages.slice(0, 6).map((img, idx) => (
+                      <div key={idx} className="h-32 bg-slate-200 rounded-xl overflow-hidden">
+                        <img src={getImageUrl(img)} alt={`Gallery ${idx+1}`} className="w-full h-full object-cover hover:scale-105 transition-transform" />
+                      </div>
+                    ))}
+                    {galleryVideos.slice(0, 2).map((vid, idx) => (
+                      <div key={`vid-${idx}`} className="h-32 bg-slate-800 rounded-xl overflow-hidden">
+                        <video src={getImageUrl(vid)} className="w-full h-full object-cover opacity-80" muted />
+                      </div>
+                    ))}
+                  </div>
+                ) : (
+                  <div className="text-center py-8 bg-slate-50 rounded-xl mb-6">
+                    <p className="text-sm text-slate-500">No media in portfolio yet.</p>
+                  </div>
+                )}
                 
-                <button className="px-6 py-2 bg-white border border-[#0E9B00] text-[#0E9B00] text-sm font-bold rounded-lg hover:bg-[#ECFCE6] transition-colors">
-                  View More
-                </button>
+                {(galleryImages.length > 6 || galleryVideos.length > 2) && (
+                  <button className="px-6 py-2 bg-white border border-[#0E9B00] text-[#0E9B00] text-sm font-bold rounded-lg hover:bg-[#ECFCE6] transition-colors">
+                    View More
+                  </button>
+                )}
               </div>
 
               {/* Featured Projects */}
@@ -258,7 +281,7 @@ export default function VendorDetailPage() {
                 
                 <div className="flex items-center gap-4 p-4 bg-[#F4F6F9] rounded-xl mb-6">
                   <div className="w-12 h-12 bg-white rounded-full shadow-sm border border-slate-100 flex items-center justify-center text-[#1D293D] font-bold text-xl overflow-hidden">
-                     {vendor.logo ? <img src={vendor.logo} className="w-full h-full object-cover" alt="" /> : vendor.name[0]}
+                     {vendor.logo ? <img src={getImageUrl(vendor.logo)} className="w-full h-full object-cover" alt="" /> : vendor.name[0]}
                   </div>
                   <div>
                     <p className="font-bold text-[#1D293D] text-sm">{vendor.name}</p>
