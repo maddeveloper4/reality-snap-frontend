@@ -1,7 +1,7 @@
 import { useState, useEffect } from 'react';
 import { useRouter } from 'next/router';
 import { useAuth } from '@/context/AuthContext';
-import { propertyAPI } from '@/services/api';
+import { propertyAPI, uploadAPI } from '@/services/api';
 import { HYDERABAD_LOCALITIES, CITY, STATE } from '@/utils/locations';
 import toast from 'react-hot-toast';
 import { FiArrowLeft, FiArrowRight, FiUpload, FiX, FiLock } from 'react-icons/fi';
@@ -42,6 +42,43 @@ export default function CreateListingPage() {
   const toggleAmenity = (amenity) => {
     const amenities = form.amenities.includes(amenity) ? form.amenities.filter((a) => a !== amenity) : [...form.amenities, amenity];
     setForm({ ...form, amenities });
+  };
+
+  const handleFileUpload = async (files) => {
+    const validImages = [];
+    const validVideos = [];
+    for (const file of files) {
+      if (file.type.startsWith('image/')) validImages.push(file);
+      else if (file.type.startsWith('video/')) validVideos.push(file);
+    }
+    
+    if (validImages.length > 0) {
+      const toastId = toast.loading('Uploading images...');
+      try {
+        const formData = new FormData();
+        validImages.forEach(f => formData.append('images', f));
+        const res = await uploadAPI.propertyImages(formData);
+        const uploadedUrls = res.data.data.map(d => ({ url: d.url, caption: '', isPrimary: false, type: 'image' }));
+        setForm(f => ({ ...f, media: [...f.media, ...uploadedUrls] }));
+        toast.success('Images uploaded successfully', { id: toastId });
+      } catch (err) {
+        toast.error('Failed to upload images', { id: toastId });
+      }
+    }
+
+    if (validVideos.length > 0) {
+      const toastId = toast.loading('Uploading videos...');
+      try {
+        const formData = new FormData();
+        validVideos.forEach(f => formData.append('videos', f));
+        const res = await uploadAPI.propertyVideos(formData);
+        const uploadedUrls = res.data.data.map(d => ({ url: d.url, caption: '', isPrimary: false, type: 'video' }));
+        setForm(f => ({ ...f, media: [...f.media, ...uploadedUrls] }));
+        toast.success('Videos uploaded successfully', { id: toastId });
+      } catch (err) {
+        toast.error('Failed to upload videos', { id: toastId });
+      }
+    }
   };
 
   const handleSubmit = async () => {
@@ -204,19 +241,23 @@ export default function CreateListingPage() {
           <div className="space-y-4">
             <div className="border-2 border-dashed border-slate-300 dark:border-slate-600 rounded-xl p-8 text-center">
               <FiUpload className="mx-auto text-slate-400 mb-3" size={32} />
-              <p className="text-sm text-slate-500 mb-2">Upload property images (JPEG, PNG, WebP)</p>
+              <p className="text-sm text-slate-500 mb-2">Upload property images (JPEG, PNG, WebP) and videos (MP4)</p>
               <p className="text-xs text-slate-400">Images below minimum resolution or with watermarks will be rejected</p>
-              <input type="file" multiple accept="image/*" className="mt-4" onChange={(e) => {
-                const files = Array.from(e.target.files);
-                const urls = files.map((f) => ({ url: URL.createObjectURL(f), caption: '', isPrimary: false }));
-                setForm({ ...form, media: [...form.media, ...urls] });
+              <input type="file" multiple accept="image/*,video/mp4" className="mt-4" onChange={(e) => {
+                if (e.target.files?.length) {
+                  handleFileUpload(Array.from(e.target.files));
+                }
               }} />
             </div>
             {form.media.length > 0 && (
               <div className="grid grid-cols-4 gap-2">
-                {form.media.map((img, i) => (
-                  <div key={i} className="relative rounded-lg overflow-hidden h-24">
-                    <img src={img.url} alt="" className="w-full h-full object-cover" />
+                {form.media.map((item, i) => (
+                  <div key={i} className="relative rounded-lg overflow-hidden h-24 bg-slate-100 dark:bg-slate-800">
+                    {item.type === 'video' || item.url.match(/\.(mp4|webm)$/i) ? (
+                      <video src={item.url} className="w-full h-full object-cover" muted />
+                    ) : (
+                      <img src={item.url} alt="" className="w-full h-full object-cover" />
+                    )}
                     <button onClick={() => setForm({ ...form, media: form.media.filter((_, j) => j !== i) })} className="absolute top-1 right-1 p-1 bg-red-500 text-white rounded-full"><FiX size={12} /></button>
                   </div>
                 ))}

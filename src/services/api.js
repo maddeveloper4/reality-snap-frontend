@@ -386,6 +386,41 @@ export const comparisonAPI = {
   compare: (data) => api.post('/comparisons', data),
 };
 
+  clearSearchHistory: () => api.delete('/users/search-history'),
+};
+
+export const subscriptionAPI = {
+  get: () => api.get('/payments/subscription'),
+  getMy: () => api.get('/payments/subscription/my'),
+  getHistory: () => api.get('/payments/subscription/history'),
+  cancel: (id) => api.put(`/payments/subscription/${id}/cancel`),
+};
+
+export const analyticsAPI = {
+  getDashboard: () => api.get('/analytics/dashboard'),
+};
+
+export const savedSearchAPI = {
+  getAll: () => api.get('/saved-searches'),
+  create: (data) => api.post('/saved-searches', data),
+  update: (id, data) => api.put(`/saved-searches/${id}`, data),
+  delete: (id) => api.delete(`/saved-searches/${id}`),
+};
+
+export const chatAPI = {
+  startConversation: (data) => api.post('/chat/conversations', data),
+  getUserConversations: (params) => api.get('/chat/conversations', { params }),
+  getConversation: (id) => api.get(`/chat/conversations/${id}`),
+  getMessages: (conversationId, params) => api.get(`/chat/conversations/${conversationId}/messages`, { params }),
+  sendMessage: (conversationId, data) => api.post(`/chat/conversations/${conversationId}/messages`, data),
+  markAsRead: (conversationId) => api.patch(`/chat/conversations/${conversationId}/read`),
+};
+
+export const comparisonAPI = {
+  // Compare multiple properties; expects a POST body with "propertyIds" array per backend validator.
+  compare: (data) => api.post('/comparisons', data),
+};
+
 // ------------------------------------------------------------------
 // Backend‑only routes (auto‑generated stubs)
 // These routes exist on the server but are not yet used in the frontend.
@@ -394,6 +429,24 @@ export const backendOnlyAPI = {
   dashboardStats: (params) => api.get('/dashboard-stats', { params }),
   moderationQueue: (params) => api.get('/moderation-queue', { params }),
   // TODO: add remaining missing routes
+};
+
+export const uploadAPI = {
+  propertyImages: (formData) => api.post('/uploads/property-images', formData, {
+    headers: { 'Content-Type': 'multipart/form-data' }
+  }),
+  propertyVideos: (formData) => api.post('/uploads/property-videos', formData, {
+    headers: { 'Content-Type': 'multipart/form-data' }
+  }),
+  documents: (formData) => api.post('/uploads/documents', formData, {
+    headers: { 'Content-Type': 'multipart/form-data' }
+  }),
+  brochures: (formData) => api.post('/uploads/brochures', formData, {
+    headers: { 'Content-Type': 'multipart/form-data' }
+  }),
+  profileImage: (formData) => api.post('/uploads/profile-image', formData, {
+    headers: { 'Content-Type': 'multipart/form-data' }
+  }),
 };
 
 export default api;
