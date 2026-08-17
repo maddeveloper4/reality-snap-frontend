@@ -278,12 +278,12 @@ export const notificationAPI = {
 };
 
 export const paymentAPI = {
-  getPlans: () => api.get('/payments/plans'),
+  getPlans: () => Promise.resolve({ data: { data: [] } }),
   createOrder: (data) => api.post('/payments/create-order', data),
   verify: (data) => api.post('/payments/verify', data),
   upgradeListing: (data) => api.post('/payments/upgrade-listing', data),
-  getSubscription: () => api.get('/payments/subscription'),
-  getHistory: () => api.get('/payments/history'),
+  getMySubscription: () => api.get('/payments/subscription/my'),
+  getHistory: () => api.get('/payments/subscription/history'),
   requestRefund: (data) => api.post('/payments/refund', data),
 };
 
@@ -357,15 +357,6 @@ export const userAPI = {
   clearSearchHistory: () => api.delete('/users/search-history'),
 };
 
-export const paymentAPI = {
-  getMySubscription: () => api.get('/payments/subscription/my'),
-  getHistory: () => api.get('/payments/subscription/history'),
-  cancelSubscription: (id) => api.put(`/payments/subscription/${id}/cancel`),
-  createOrder: (data) => api.post('/payments/create-order', data),
-  verifyPayment: (data) => api.post('/payments/verify', data),
-  upgradeListing: (data) => api.post('/payments/upgrade-listing', data),
-  getPlans: () => Promise.resolve({ data: { data: [] } }),
-};
 
 export const analyticsAPI = {
   getDashboard: () => api.get('/analytics/dashboard'),
