@@ -3,7 +3,7 @@ import { useRouter } from 'next/router';
 import Link from 'next/link';
 import Head from 'next/head';
 import { vendorAPI, reviewAPI } from '@/services/api';
-import { FiStar, FiMapPin, FiMail, FiPhone, FiCheck, FiChevronRight, FiChevronLeft, FiGrid, FiClock, FiShield, FiBriefcase, FiX, FiCheckCircle } from 'react-icons/fi';
+import { FiStar, FiMapPin, FiMail, FiPhone, FiCheck, FiChevronRight, FiChevronLeft, FiGrid, FiClock, FiShield, FiBriefcase, FiX, FiCheckCircle, FiGlobe } from 'react-icons/fi';
 import toast from 'react-hot-toast';
 import WriteReviewModal from '@/components/reviews/WriteReviewModal';
 import { getImageUrl } from '@/utils/media';
