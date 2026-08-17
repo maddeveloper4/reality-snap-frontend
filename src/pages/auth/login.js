@@ -31,8 +31,10 @@ export default function LoginPage() {
       toast.success('Login successful!');
       if (['admin', 'moderator', 'content_manager'].includes(data.user.role)) {
         router.push(router.query.redirect || '/admin');
+      } else if (data.user.role === 'buyer') {
+        router.push(router.query.redirect || '/properties?listingType=sale');
       } else {
-        router.push(router.query.redirect || '/');
+        router.push(router.query.redirect || '/dashboard');
       }
     } catch (err) {
       toast.error(err.response?.data?.message || 'Login failed');
@@ -50,8 +52,10 @@ export default function LoginPage() {
       toast.success('Demo login successful!');
       if (['admin', 'moderator', 'content_manager'].includes(data.user.role)) {
         router.push('/admin');
+      } else if (data.user.role === 'buyer') {
+        router.push('/properties?listingType=sale');
       } else {
-        router.push('/');
+        router.push('/dashboard');
       }
     } catch (err) {
       toast.error(err.response?.data?.message || 'Demo login failed. Please run the seed script first.');

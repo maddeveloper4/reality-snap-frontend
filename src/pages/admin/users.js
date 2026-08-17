@@ -30,8 +30,8 @@ export default function AdminUsers() {
       if (roleFilter) params.role = roleFilter;
       if (search) params.search = search;
       const { data } = await adminAPI.getUsers(params);
-      setUsers(data.data);
-      setTotal(data.total || 0);
+      setUsers(data.data.users || []);
+      setTotal(data.data.pagination?.total || 0);
     } catch (err) { console.error(err); } finally { setLoading(false); }
   };
 
