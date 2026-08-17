@@ -1,7 +1,8 @@
 import { useState, useEffect } from 'react';
 import Link from 'next/link';
 import { supportAPI } from '@/services/api';
-import AdminLayout from '@/components/layout/AdminLayout';
+import Navbar from '@/components/layout/Navbar';
+import AdminSidebar from '@/components/layout/AdminSidebar';
 import { FiMessageSquare, FiClock, FiSearch, FiFilter } from 'react-icons/fi';
 import toast from 'react-hot-toast';
 
@@ -48,8 +49,12 @@ export default function AdminSupportPage() {
   };
 
   return (
-    <AdminLayout>
-      <div className="mb-8 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+    <div className="min-h-screen bg-slate-50 dark:bg-[var(--background)]">
+      <Navbar />
+      <div className="flex flex-col lg:flex-row">
+        <AdminSidebar />
+        <main className="flex-1 p-6">
+          <div className="mb-8 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
         <div>
           <h1 className="text-2xl font-bold text-slate-900 dark:text-white mb-1">Support Tickets</h1>
           <p className="text-sm text-slate-500">Manage and respond to user inquiries.</p>
@@ -146,6 +151,8 @@ export default function AdminSupportPage() {
           </table>
         </div>
       </div>
-    </AdminLayout>
+        </main>
+      </div>
+    </div>
   );
 }
