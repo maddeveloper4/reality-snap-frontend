@@ -242,30 +242,30 @@ export default function PropertyDetailPage() {
                     {!isLand && (
                       <>
                         <div className="flex justify-between items-center py-2 border-b border-slate-200">
-                          <span className="font-bold text-[#1D293D]">Bedrooms</span><span className="text-[#626A78]">{property.bedrooms || 'N/A'} BHK</span>
+                          <span className="font-bold text-[#1D293D]">Bedrooms</span><span className="text-[#626A78]">{property.features?.bedrooms || 'N/A'} BHK</span>
                         </div>
                         <div className="flex justify-between items-center py-2 border-b border-slate-200 md:border-transparent lg:border-slate-200">
-                          <span className="font-bold text-[#1D293D]">Bathrooms</span><span className="text-[#626A78]">{property.bathrooms || 'N/A'}</span>
+                          <span className="font-bold text-[#1D293D]">Bathrooms</span><span className="text-[#626A78]">{property.features?.bathrooms || 'N/A'}</span>
                         </div>
                       </>
                     )}
                     
                     <div className="flex justify-between items-center py-2 border-b border-slate-200">
                       <span className="font-bold text-[#1D293D]">{isLand ? 'Plot Area' : 'Built-up Area'}</span>
-                      <span className="text-[#626A78]">{property.size ? formatArea(property.size, property.sizeUnit) : 'N/A'}</span>
+                      <span className="text-[#626A78]">{property.features?.areaSqFt ? formatArea(property.features?.areaSqFt, property.sizeUnit || 'sqft') : 'N/A'}</span>
                     </div>
                     
                     <div className="flex justify-between items-center py-2 border-b border-slate-200 md:border-transparent lg:border-slate-200">
-                      <span className="font-bold text-[#1D293D]">Facing</span><span className="text-[#626A78] capitalize">{property.facing?.replace(/_/g, ' ') || 'N/A'}</span>
+                      <span className="font-bold text-[#1D293D]">Facing</span><span className="text-[#626A78] capitalize">{property.features?.facing?.replace(/_/g, ' ') || 'N/A'}</span>
                     </div>
                     
                     {!isLand && (
                       <>
                         <div className="flex justify-between items-center py-2 border-b border-slate-200">
-                          <span className="font-bold text-[#1D293D]">Car Parking</span><span className="text-[#626A78]">{property.parking?.covered ? 'Covered' : 'N/A'}</span>
+                          <span className="font-bold text-[#1D293D]">Car Parking</span><span className="text-[#626A78]">{property.features?.parking > 0 ? 'Covered' : 'N/A'}</span>
                         </div>
                         <div className="flex justify-between items-center py-2 border-b border-slate-200 md:border-transparent lg:border-slate-200">
-                          <span className="font-bold text-[#1D293D]">Furnishing</span><span className="text-[#626A78] capitalize">{property.furnishing?.replace(/_/g, ' ') || 'N/A'}</span>
+                          <span className="font-bold text-[#1D293D]">Furnishing</span><span className="text-[#626A78] capitalize">{property.features?.furnishing?.replace(/_/g, ' ') || 'N/A'}</span>
                         </div>
                       </>
                     )}
@@ -275,7 +275,7 @@ export default function PropertyDetailPage() {
                     </div>
                     
                     <div className="flex justify-between items-center py-2 border-b border-slate-200 md:border-transparent lg:border-slate-200">
-                      <span className="font-bold text-[#1D293D]">Possession Status</span><span className="text-[#626A78] capitalize">{property.possessionStatus?.replace(/_/g, ' ') || 'Ready To Move'}</span>
+                      <span className="font-bold text-[#1D293D]">Possession Status</span><span className="text-[#626A78] capitalize">{property.features?.possessionStatus?.replace(/_/g, ' ') || 'Ready To Move'}</span>
                     </div>
                     
                     <div className="flex justify-between items-center py-2 border-b border-slate-200">
