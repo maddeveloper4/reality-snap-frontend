@@ -397,22 +397,6 @@ export const backendOnlyAPI = {
   // TODO: add remaining missing routes
 };
 
-export const uploadAPI = {
-  propertyImages: (formData) => api.post('/uploads/property-images', formData, {
-    headers: { 'Content-Type': 'multipart/form-data' }
-  }),
-  propertyVideos: (formData) => api.post('/uploads/property-videos', formData, {
-    headers: { 'Content-Type': 'multipart/form-data' }
-  }),
-  documents: (formData) => api.post('/uploads/documents', formData, {
-    headers: { 'Content-Type': 'multipart/form-data' }
-  }),
-  brochures: (formData) => api.post('/uploads/brochures', formData, {
-    headers: { 'Content-Type': 'multipart/form-data' }
-  }),
-  profileImage: (formData) => api.post('/uploads/profile-image', formData, {
-    headers: { 'Content-Type': 'multipart/form-data' }
-  }),
-};
+
 
 export default api;
