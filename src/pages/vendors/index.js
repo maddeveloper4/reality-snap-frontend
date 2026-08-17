@@ -24,6 +24,7 @@ const categories = [
 
 export default function VendorsPage() {
   const [vendors, setVendors] = useState([]);
+  const [total, setTotal] = useState(0);
   const [loading, setLoading] = useState(true);
   const [selectedCategory, setSelectedCategory] = useState('');
   const [search, setSearch] = useState('');
@@ -33,11 +34,12 @@ export default function VendorsPage() {
   const fetchVendors = async () => {
     setLoading(true);
     try {
-      const params = { city: CITY };
+      const params = { city: CITY, limit: 50 };
       if (selectedCategory) params.category = selectedCategory;
       if (search) params.search = search;
       const { data } = await vendorAPI.getAll(params);
       setVendors(data.data || []);
+      setTotal(data.meta?.total ?? (data.data?.length || 0));
     } catch (err) { console.error(err); } finally { setLoading(false); }
   };
 
@@ -202,7 +204,7 @@ export default function VendorsPage() {
             {/* Vendor Grid */}
             <div className="flex-1">
               <div className="flex justify-between items-center mb-6">
-                <p className="text-sm font-bold text-[#1D293D]">350 Results</p>
+                <p className="text-sm font-bold text-[#1D293D]">{total} {total === 1 ? 'Result' : 'Results'}</p>
                 <div className="flex items-center gap-2 text-sm">
                   <span className="text-[#626A78]">Sort by:</span>
                   <select className="bg-transparent font-bold text-[#1D293D] focus:outline-none">
