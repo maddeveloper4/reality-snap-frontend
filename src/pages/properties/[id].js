@@ -357,10 +357,10 @@ export default function PropertyDetailPage() {
             </div>
 
             {/* Right Column (Sidebar) */}
-            <div className="space-y-8">
+            <div className="space-y-8 sticky top-24 self-start">
 
               {/* Sticky Contact Form */}
-              <div className="bg-white rounded-2xl shadow-lg border border-slate-100 p-6 sticky top-24">
+              <div className="bg-white rounded-2xl shadow-lg border border-slate-100 p-6">
                 <h3 className="text-sm font-bold text-[#1D293D] mb-4">Contact us</h3>
 
                 <div className="flex items-center gap-3 p-3 border border-slate-100 rounded-xl mb-6 shadow-sm">
