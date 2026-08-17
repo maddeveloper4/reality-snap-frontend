@@ -23,14 +23,20 @@ export default function BuilderDetailPage() {
 
   const fetchBuilder = async () => {
     try {
-      const [builderRes, projectRes, reviewRes] = await Promise.all([
+      const [builderRes, projectRes] = await Promise.all([
         builderAPI.getById(id),
-        builderAPI.getProjects(id),
-        reviewAPI.getAll({ entityType: 'builder', entity: id })
+        builderAPI.getProjects(id)
       ]);
       setBuilder(builderRes.data.data);
       setProjects(projectRes.data.data || []);
-      setReviews(reviewRes.data.data || []);
+
+      try {
+        const reviewRes = await reviewAPI.getAll({ targetType: 'builder', targetId: id });
+        setReviews(reviewRes.data.data || []);
+      } catch (reviewErr) {
+        console.warn('Failed to load reviews:', reviewErr);
+        setReviews([]);
+      }
     } catch (err) { 
       console.error(err);
       setBuilder(null);

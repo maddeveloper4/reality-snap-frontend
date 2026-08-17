@@ -91,7 +91,7 @@ export default function VendorListingsPage() {
                         <td className="px-4 py-3 text-slate-600 dark:text-slate-300">{listing.inquiries || 0}</td>
                         <td className="px-4 py-3">
                           <div className="flex items-center justify-end gap-2">
-                            <Link href={`/dashboard/vendor-listing?id=${listing._id}`} className="p-2 rounded-lg text-slate-500 hover:bg-slate-100 dark:hover:bg-white/10" title="View / Edit listing">
+                            <Link href={`/vendors/${listing._id}`} target="_blank" rel="noopener noreferrer" className="p-2 rounded-lg text-slate-500 hover:bg-slate-100 dark:hover:bg-white/10" title="View public listing">
                               <FiEye size={14} />
                             </Link>
                             <Link href={`/dashboard/vendor-listing?id=${listing._id}`} className="p-2 rounded-lg text-slate-500 hover:bg-slate-100 dark:hover:bg-white/10" title="Edit">

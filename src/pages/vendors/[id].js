@@ -21,12 +21,16 @@ export default function VendorDetailPage() {
 
   const fetchVendor = async () => {
     try {
-      const [vendorRes, reviewRes] = await Promise.all([
-        vendorAPI.getOne(id),
-        reviewAPI.getAll({ entityType: 'vendor', entity: id })
-      ]);
+      const vendorRes = await vendorAPI.getOne(id);
       setVendor(vendorRes.data.data);
-      setReviews(reviewRes.data.data || []);
+      
+      try {
+        const reviewRes = await reviewAPI.getAll({ targetType: 'vendor', targetId: id });
+        setReviews(reviewRes.data.data || []);
+      } catch (reviewErr) {
+        console.warn('Failed to load reviews:', reviewErr);
+        setReviews([]);
+      }
     } catch (err) { 
       console.error(err);
       setVendor(null);

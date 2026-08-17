@@ -17,12 +17,16 @@ export default function ProjectDetailPage() {
 
   const fetchProject = async () => {
     try {
-      const [projRes, reviewRes] = await Promise.all([
-        projectAPI.getById(id),
-        reviewAPI.getAll({ entityType: 'project', entity: id })
-      ]);
+      const projRes = await projectAPI.getById(id);
       setProject(projRes.data.data);
-      setReviews(reviewRes.data.data || []);
+
+      try {
+        const reviewRes = await reviewAPI.getAll({ targetType: 'project', targetId: id });
+        setReviews(reviewRes.data.data || []);
+      } catch (reviewErr) {
+        console.warn('Failed to load reviews:', reviewErr);
+        setReviews([]);
+      }
     } catch (err) { console.error(err); } finally { setLoading(false); }
   };
 
