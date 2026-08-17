@@ -90,14 +90,15 @@ function MapUpdater() {
   return null;
 }
 
-function LiveMap({ points, center, zoom }) {
+function LiveMap({ points, center, zoom, interactive }) {
   const [activeId, setActiveId] = useState(null);
 
   return (
     <MapContainer
       center={[center.lat, center.lng]}
       zoom={zoom}
-      scrollWheelZoom={false}
+      scrollWheelZoom={interactive}
+      dragging={interactive}
       style={containerStyle}
     >
       <MapUpdater />
@@ -141,9 +142,9 @@ function LiveMap({ points, center, zoom }) {
  * Designed to fill a positioned (relative) parent that sets the height.
  * Import client-side only (next/dynamic, ssr:false) since Maps needs `window`.
  */
-export default function PropertyMap({ properties = [], center = HYDERABAD_CENTER, zoom = 11 }) {
+export default function PropertyMap({ properties = [], center = HYDERABAD_CENTER, zoom = 11, interactive = false }) {
   const points = properties.filter((p) => p.coords && typeof p.coords.lat === 'number');
   // Nothing to plot → keep the illustrative preview rather than an empty map.
   if (points.length === 0) return <StaticMapFallback points={points} />;
-  return <LiveMap points={points} center={center} zoom={zoom} />;
+  return <LiveMap points={points} center={center} zoom={zoom} interactive={interactive} />;
 }
