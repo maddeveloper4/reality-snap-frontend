@@ -101,7 +101,7 @@ export default function PropertyDetailPage() {
       const { data } = await aiAPI.getEMI({ 
         principal: emiData.loanAmount || property.price * 0.8, 
         rateOfInterest: emiData.interestRate, 
-        tenureYears: emiData.tenure 
+        tenureYears: (emiData.tenure || 240) / 12 
       });
       setEmiResult(data.data);
     } catch (err) {
@@ -325,7 +325,7 @@ export default function PropertyDetailPage() {
                     {emiResult && (
                       <div className="mt-4 text-center">
                         <p className="text-[10px] text-[#626A78] uppercase">Monthly EMI</p>
-                        <p className="text-lg font-bold text-[#1D293D]">{formatPrice(emiResult.emi)}</p>
+                        <p className="text-lg font-bold text-[#1D293D]">{formatPrice(emiResult.monthlyEmi || emiResult.emi)}</p>
                       </div>
                     )}
                   </div>

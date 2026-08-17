@@ -285,6 +285,10 @@ export default function EditListingPage() {
               <div><label className={labelClass}>Pincode</label><input value={form.address.pincode} onChange={(e) => updateForm('address.pincode', e.target.value)} className={inputClass} /></div>
               <div><label className={labelClass}>Landmark</label><input value={form.address.landmark} onChange={(e) => updateForm('address.landmark', e.target.value)} className={inputClass} /></div>
             </div>
+            <div className="grid grid-cols-2 gap-4">
+              <div><label className={labelClass}>Latitude</label><input type="number" step="any" value={form.location?.coordinates[1] || 0} onChange={(e) => setForm({...form, location: { type: 'Point', coordinates: [form.location?.coordinates[0] || 0, Number(e.target.value)] }})} placeholder="e.g. 17.4326" className={inputClass} /></div>
+              <div><label className={labelClass}>Longitude</label><input type="number" step="any" value={form.location?.coordinates[0] || 0} onChange={(e) => setForm({...form, location: { type: 'Point', coordinates: [Number(e.target.value), form.location?.coordinates[1] || 0] }})} placeholder="e.g. 78.3811" className={inputClass} /></div>
+            </div>
             <div><label className={labelClass}>RERA Number</label><input value={form.reraNumber} onChange={(e) => updateForm('reraNumber', e.target.value)} placeholder="Optional" className={inputClass} /></div>
           </div>
         )}
