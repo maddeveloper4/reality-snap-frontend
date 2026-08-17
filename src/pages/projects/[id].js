@@ -3,6 +3,7 @@ import { useRouter } from 'next/router';
 import { projectAPI, reviewAPI } from '@/services/api';
 import { formatPrice } from '@/utils/cn';
 import { FiMapPin, FiCalendar, FiArrowLeft, FiCheckCircle, FiHome, FiLayers, FiShield, FiStar, FiPhone, FiClock } from 'react-icons/fi';
+import WriteReviewModal from '@/components/reviews/WriteReviewModal';
 
 export default function ProjectDetailPage() {
   const router = useRouter();
@@ -11,6 +12,7 @@ export default function ProjectDetailPage() {
   const [reviews, setReviews] = useState([]);
   const [loading, setLoading] = useState(true);
   const [showVisitModal, setShowVisitModal] = useState(false);
+  const [isReviewModalOpen, setIsReviewModalOpen] = useState(false);
   const [visitForm, setVisitForm] = useState({ preferredDate: '', preferredTime: '', notes: '' });
 
   useEffect(() => { if (id) fetchProject(); }, [id]);
@@ -135,7 +137,48 @@ export default function ProjectDetailPage() {
               <h2 className="text-lg font-semibold text-slate-900 dark:text-white mb-4">Bank Partners</h2>
               <div className="flex flex-wrap gap-3">{project.bankPartners.map((bank) => <span key={bank} className="px-4 py-2 bg-brand-50 dark:bg-brand-900/20 text-brand-700 dark:text-brand-300 rounded-lg text-sm font-medium">{bank}</span>)}</div>
             </div>
+            </div>
           )}
+
+          {/* Customer Reviews */}
+          <div className="bg-white dark:bg-slate-800 rounded-xl border border-slate-200 dark:border-slate-700 p-6 relative">
+            <div className="flex justify-between items-end mb-6">
+              <h2 className="text-lg font-semibold text-slate-900 dark:text-white">Customer Reviews</h2>
+              <button onClick={() => setIsReviewModalOpen(true)} className="px-4 py-2 bg-brand-600 text-white text-sm font-medium rounded-lg hover:bg-brand-700 transition-colors">
+                Write a Review
+              </button>
+            </div>
+            
+            {reviews.length > 0 ? (
+              <div className="space-y-4">
+                {reviews.map((review, i) => (
+                  <div key={i} className="p-4 rounded-xl bg-slate-50 dark:bg-slate-900 border border-slate-100 dark:border-slate-700">
+                    <div className="flex justify-between mb-2">
+                      <div className="flex items-center gap-2">
+                        <div className="w-8 h-8 rounded-full bg-brand-100 text-brand-600 flex items-center justify-center font-bold text-sm">
+                          {review.user?.name?.charAt(0) || 'U'}
+                        </div>
+                        <div>
+                          <p className="text-sm font-medium text-slate-900 dark:text-white">{review.user?.name || 'Anonymous'}</p>
+                          <p className="text-xs text-slate-500">{new Date(review.createdAt).toLocaleDateString('en-IN')}</p>
+                        </div>
+                      </div>
+                      <div className="flex gap-1">
+                        {[1, 2, 3, 4, 5].map((star) => (
+                          <FiStar key={star} size={14} className={star <= review.rating ? 'fill-yellow-400 text-yellow-400' : 'text-slate-300 dark:text-slate-600'} />
+                        ))}
+                      </div>
+                    </div>
+                    {review.comment && <p className="text-sm text-slate-600 dark:text-slate-300 mt-2">{review.comment}</p>}
+                  </div>
+                ))}
+              </div>
+            ) : (
+              <div className="text-center py-6 bg-slate-50 dark:bg-slate-900 rounded-xl border border-dashed border-slate-200 dark:border-slate-700">
+                <p className="text-sm text-slate-500">No reviews yet. Be the first to review!</p>
+              </div>
+            )}
+          </div>
         </div>
 
         <div className="space-y-6">
@@ -170,6 +213,19 @@ export default function ProjectDetailPage() {
           </div>
         </div>
       )}
+    </div>
+
+      <WriteReviewModal
+        isOpen={isReviewModalOpen}
+        onClose={() => setIsReviewModalOpen(false)}
+        targetType="project"
+        targetId={id}
+        onSuccess={() => {
+          reviewAPI.getAll({ targetType: 'project', targetId: id })
+            .then(res => setReviews(res.data?.data || []))
+            .catch(console.error);
+        }}
+      />
     </div>
   );
 }

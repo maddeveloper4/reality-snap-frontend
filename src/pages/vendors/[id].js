@@ -3,7 +3,9 @@ import { useRouter } from 'next/router';
 import Link from 'next/link';
 import Head from 'next/head';
 import { vendorAPI, reviewAPI } from '@/services/api';
-import { FiCheckCircle, FiStar, FiMapPin, FiMail, FiPhoneCall, FiChevronLeft, FiChevronRight, FiGrid, FiBriefcase, FiX, FiPhone, FiGlobe, FiClock } from 'react-icons/fi';
+import { FiStar, FiMapPin, FiMail, FiPhone, FiCheck, FiChevronRight, FiChevronLeft, FiGrid, FiClock, FiShield, FiBriefcase, FiX, FiCheckCircle } from 'react-icons/fi';
+import toast from 'react-hot-toast';
+import WriteReviewModal from '@/components/reviews/WriteReviewModal';
 import { getImageUrl } from '@/utils/media';
 
 export default function VendorDetailPage() {
@@ -15,6 +17,7 @@ export default function VendorDetailPage() {
   const [selectedMedia, setSelectedMedia] = useState(null);
   const [selectedProject, setSelectedProject] = useState(null);
   const [showAllProjects, setShowAllProjects] = useState(false);
+  const [isReviewModalOpen, setIsReviewModalOpen] = useState(false);
   
   const [contactForm, setContactForm] = useState({ name: '', email: '', message: '' });
 
@@ -248,7 +251,12 @@ export default function VendorDetailPage() {
               <div className="bg-white rounded-2xl shadow-sm border border-slate-100 p-8 relative">
                 <div className="flex justify-between items-end mb-6">
                   <h2 className="text-xl font-bold text-[#1D293D]">Customer Reviews</h2>
-                  <Link href="#" className="text-sm font-bold text-[#0E9B00] hover:underline">View All Reviews</Link>
+                  <div className="flex items-center gap-4">
+                    <button onClick={() => setIsReviewModalOpen(true)} className="px-4 py-2 bg-[#0E9B00] text-white text-sm font-bold rounded-lg hover:bg-[#0b8000] transition-colors">
+                      Write a Review
+                    </button>
+                    <Link href="#" className="text-sm font-bold text-[#0E9B00] hover:underline">View All Reviews</Link>
+                  </div>
                 </div>
                 
                 {reviews.length > 0 ? (
@@ -289,7 +297,7 @@ export default function VendorDetailPage() {
                   </div>
                 )}
                 
-                <button className="px-6 py-2 bg-[#0E9B00] text-white text-sm font-bold rounded-lg hover:bg-[#0F7715] transition-colors">
+                <button onClick={() => setIsReviewModalOpen(true)} className="px-6 py-2 bg-[#0E9B00] text-white text-sm font-bold rounded-lg hover:bg-[#0F7715] transition-colors">
                   Write a Review
                 </button>
               </div>
@@ -533,6 +541,19 @@ export default function VendorDetailPage() {
           </div>
         </div>
       )}
+
+      <WriteReviewModal
+        isOpen={isReviewModalOpen}
+        onClose={() => setIsReviewModalOpen(false)}
+        targetType="vendor"
+        targetId={id}
+        onSuccess={() => {
+          // Re-fetch reviews to show the new one
+          reviewAPI.getAll({ targetType: 'vendor', targetId: id })
+            .then(res => setReviews(res.data?.data || []))
+            .catch(console.error);
+        }}
+      />
     </>
   );
 }
