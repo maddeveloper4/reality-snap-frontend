@@ -357,17 +357,19 @@ export const userAPI = {
   clearSearchHistory: () => api.delete('/users/search-history'),
 };
 
-export const subscriptionAPI = {
-  get: () => api.get('/payments/subscription'),
-  getMy: () => api.get('/payments/subscription/my'),
+export const paymentAPI = {
+  getMySubscription: () => api.get('/payments/subscription/my'),
   getHistory: () => api.get('/payments/subscription/history'),
-  cancel: (id) => api.put(`/payments/subscription/${id}/cancel`),
+  cancelSubscription: (id) => api.put(`/payments/subscription/${id}/cancel`),
+  createOrder: (data) => api.post('/payments/create-order', data),
+  verifyPayment: (data) => api.post('/payments/verify', data),
+  upgradeListing: (data) => api.post('/payments/upgrade-listing', data),
+  getPlans: () => Promise.resolve({ data: { data: [] } }),
 };
 
 export const analyticsAPI = {
   getDashboard: () => api.get('/analytics/dashboard'),
 };
-
 export const savedSearchAPI = {
   getAll: () => api.get('/saved-searches'),
   create: (data) => api.post('/saved-searches', data),
