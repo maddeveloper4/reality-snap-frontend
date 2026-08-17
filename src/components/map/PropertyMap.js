@@ -1,7 +1,7 @@
 'use client';
 import { useState, useEffect } from 'react';
 import Link from 'next/link';
-import { MapContainer, TileLayer, Marker, Popup } from 'react-leaflet';
+import { MapContainer, TileLayer, Marker, Popup, useMap } from 'react-leaflet';
 import L from 'leaflet';
 import 'leaflet/dist/leaflet.css';
 import { FiMapPin } from 'react-icons/fi';
@@ -77,6 +77,19 @@ function priceIcon(label, active) {
   });
 }
 
+function MapUpdater() {
+  const map = useMap();
+  useEffect(() => {
+    // Leaflet often fails to calculate its size properly when rendered
+    // inside a modal or a container that animates its dimensions.
+    const timer = setTimeout(() => {
+      map.invalidateSize();
+    }, 250);
+    return () => clearTimeout(timer);
+  }, [map]);
+  return null;
+}
+
 function LiveMap({ points, center, zoom }) {
   const [activeId, setActiveId] = useState(null);
 
@@ -87,6 +100,7 @@ function LiveMap({ points, center, zoom }) {
       scrollWheelZoom={false}
       style={containerStyle}
     >
+      <MapUpdater />
       <TileLayer
         url={TILE_URL}
         attribution='&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> contributors'

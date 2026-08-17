@@ -307,7 +307,7 @@ export default function PropertyDetailPage() {
                     center={property.location?.coordinates ? { lng: property.location.coordinates[0], lat: property.location.coordinates[1] } : { lat: 17.3850, lng: 78.4867 }}
                     zoom={15}
                   />
-                  <button onClick={() => setShowMapModal(true)} className="absolute bottom-4 left-1/2 -translate-x-1/2 px-6 py-2 bg-[#0E9B00] text-white text-xs font-bold rounded-xl shadow-lg z-[400] flex items-center gap-2 hover:bg-[#0F7715] transition-colors">
+                  <button onClick={() => setShowMapModal(true)} className="absolute bottom-4 left-1/2 -translate-x-1/2 px-6 py-2 bg-[#0E9B00] text-white text-xs font-bold rounded-xl shadow-lg z-10 flex items-center gap-2 hover:bg-[#0F7715] transition-colors">
                     <FiMap /> Full Screen
                   </button>
                 </div>
