@@ -55,7 +55,7 @@ export default function VendorDetailPage() {
     });
   }
 
-  const dummyProjects = [];
+  const featuredProjects = vendor.portfolio?.slice(0, 3) || [];
 
   return (
     <>
@@ -208,22 +208,36 @@ export default function VendorDetailPage() {
                   <Link href="#" className="text-sm font-bold text-[#0E9B00] hover:underline">View All Projects</Link>
                 </div>
                 
-                <div className="grid md:grid-cols-3 gap-5">
-                  {dummyProjects.map((project, idx) => (
-                    <Link key={idx} href="#" className="block border border-slate-200 rounded-xl overflow-hidden hover:shadow-md transition-shadow group">
-                      <div className="h-32 bg-slate-200 relative overflow-hidden">
-                        <img src={project.image} alt="" className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500" />
-                        <span className="absolute top-2 left-2 px-2.5 py-1 bg-white text-[#1D293D] text-[10px] font-bold rounded-full shadow-sm capitalize">
-                          {project.tag}
-                        </span>
+                {featuredProjects.length > 0 ? (
+                  <div className="grid md:grid-cols-3 gap-5">
+                    {featuredProjects.map((project, idx) => (
+                      <div key={idx} className="block border border-slate-200 rounded-xl overflow-hidden hover:shadow-md transition-shadow group">
+                        <div className="h-32 bg-slate-200 relative overflow-hidden">
+                          {project.images?.[0] ? (
+                            <img src={getImageUrl(project.images[0])} alt={project.title} className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500" />
+                          ) : project.videoUrls?.[0] ? (
+                            <video src={getImageUrl(project.videoUrls[0])} className="w-full h-full object-cover opacity-80" muted />
+                          ) : (
+                            <div className="w-full h-full bg-slate-100 flex items-center justify-center text-slate-400"><FiGrid size={24} /></div>
+                          )}
+                          <span className="absolute top-2 left-2 px-2.5 py-1 bg-white text-[#1D293D] text-[10px] font-bold rounded-full shadow-sm capitalize">
+                            {vendor.category?.replace(/_/g, ' ') || 'Project'}
+                          </span>
+                        </div>
+                        <div className="p-4">
+                          <h3 className="font-bold text-[#1D293D] text-sm mb-1 truncate">{project.title}</h3>
+                          {project.description && (
+                            <p className="text-[11px] text-[#626A78] line-clamp-2 mt-1">{project.description}</p>
+                          )}
+                        </div>
                       </div>
-                      <div className="p-4">
-                        <h3 className="font-bold text-[#1D293D] text-sm mb-1 truncate">{project.title}</h3>
-                        <p className="text-[11px] text-[#626A78] flex items-center gap-1 truncate"><FiMapPin className="text-[#0E9B00]" /> {project.location}</p>
-                      </div>
-                    </Link>
-                  ))}
-                </div>
+                    ))}
+                  </div>
+                ) : (
+                  <div className="text-center py-8 bg-slate-50 rounded-xl border border-dashed border-slate-200">
+                    <p className="text-sm text-slate-500">No featured projects available.</p>
+                  </div>
+                )}
               </div>
 
               {/* Customer Reviews */}
@@ -233,40 +247,43 @@ export default function VendorDetailPage() {
                   <Link href="#" className="text-sm font-bold text-[#0E9B00] hover:underline">View All Reviews</Link>
                 </div>
                 
-                <div className="flex gap-4 overflow-hidden relative pb-2 mb-6">
-                  <button className="absolute left-0 top-1/2 -translate-y-1/2 w-8 h-8 rounded-full bg-white border border-slate-200 shadow-sm flex items-center justify-center text-slate-400 hover:text-[#0E9B00] hover:border-[#0E9B00] z-10 -ml-4">
-                    <FiChevronLeft />
-                  </button>
-                  
-                  {reviews.map((review, i) => (
-                    <div key={i} className="flex-1 min-w-[280px] border border-slate-200 rounded-xl p-5 bg-slate-50/50">
-                      <div className="flex items-center gap-3 mb-3">
-                        <div className="w-10 h-10 rounded-full bg-slate-800 text-white flex items-center justify-center font-bold text-sm">
-                          {review.user?.name?.charAt(0)}
+                {reviews.length > 0 ? (
+                  <div className="flex gap-4 overflow-hidden relative pb-2 mb-6">
+                    <button className="absolute left-0 top-1/2 -translate-y-1/2 w-8 h-8 rounded-full bg-white border border-slate-200 shadow-sm flex items-center justify-center text-slate-400 hover:text-[#0E9B00] hover:border-[#0E9B00] z-10 -ml-4">
+                      <FiChevronLeft />
+                    </button>
+                    
+                    {reviews.map((review, i) => (
+                      <div key={i} className="flex-1 min-w-[280px] border border-slate-200 rounded-xl p-5 bg-slate-50/50">
+                        <div className="flex items-center gap-3 mb-3">
+                          <div className="w-10 h-10 rounded-full bg-slate-800 text-white flex items-center justify-center font-bold text-sm">
+                            {review.user?.name?.charAt(0) || 'U'}
+                          </div>
+                          <div>
+                            <p className="font-bold text-[#1D293D] text-sm">{review.user?.name || 'User'}</p>
+                            <p className="text-[10px] text-[#626A78]">{new Date(review.createdAt).toLocaleDateString()}</p>
+                          </div>
                         </div>
-                        <div>
-                          <p className="font-bold text-[#1D293D] text-sm">{review.user?.name}</p>
-                          <p className="text-[10px] text-[#626A78]">{review.date}</p>
+                        <div className="flex gap-1 text-yellow-400 mb-2">
+                          {[...Array(5)].map((_, idx) => (
+                            <FiStar key={idx} className={idx < review.rating ? "fill-yellow-400" : "text-slate-300"} size={12} />
+                          ))}
                         </div>
+                        <p className="text-[11px] text-[#4B566B] leading-relaxed mb-4 line-clamp-3">
+                          "{review.comment}"
+                        </p>
                       </div>
-                      <div className="flex gap-1 text-yellow-400 mb-2">
-                        {[...Array(5)].map((_, idx) => (
-                          <FiStar key={idx} className={idx < review.rating ? "fill-yellow-400" : "text-slate-300"} size={12} />
-                        ))}
-                      </div>
-                      <p className="text-[11px] text-[#4B566B] leading-relaxed mb-4 line-clamp-3">
-                        "{review.comment}"
-                      </p>
-                      <div className="flex justify-between items-center text-[10px] text-[#626A78] pt-3 border-t border-slate-200">
-                        <span><span className="font-bold text-[#1D293D]">Project:</span> {review.project || 'Interior Design'}</span>
-                      </div>
-                    </div>
-                  ))}
-                  
-                  <button className="absolute right-0 top-1/2 -translate-y-1/2 w-8 h-8 rounded-full bg-[#0E9B00] text-white shadow-sm flex items-center justify-center hover:bg-[#0F7715] z-10 -mr-4">
-                    <FiChevronRight />
-                  </button>
-                </div>
+                    ))}
+                    
+                    <button className="absolute right-0 top-1/2 -translate-y-1/2 w-8 h-8 rounded-full bg-[#0E9B00] text-white shadow-sm flex items-center justify-center hover:bg-[#0F7715] z-10 -mr-4">
+                      <FiChevronRight />
+                    </button>
+                  </div>
+                ) : (
+                  <div className="text-center py-8 bg-slate-50 rounded-xl border border-dashed border-slate-200 mb-6">
+                    <p className="text-sm text-slate-500">No reviews yet for this vendor.</p>
+                  </div>
+                )}
                 
                 <button className="px-6 py-2 bg-[#0E9B00] text-white text-sm font-bold rounded-lg hover:bg-[#0F7715] transition-colors">
                   Write a Review
