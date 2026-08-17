@@ -87,7 +87,17 @@ export default function CreateListingPage() {
       const payload = {
         title: form.title,
         description: form.description,
-        propertyType: form.propertySubType, // Use the specific sub type
+        // Map frontend sub-type to backend allowed propertyType enum:
+        // ['apartment', 'villa', 'plot', 'commercial', 'office', 'land', 'house']
+        propertyType: (() => {
+          const t = form.propertySubType;
+          if (['apartment', 'penthouse', 'studio'].includes(t)) return 'apartment';
+          if (['independent_house'].includes(t)) return 'house';
+          if (['residential_plot', 'commercial_plot'].includes(t)) return 'plot';
+          if (['agricultural_land'].includes(t)) return 'land';
+          if (['shop', 'warehouse'].includes(t)) return 'commercial';
+          return t; // villa, office
+        })(),
         listingType: form.listingType === 'buy' ? 'sale' : form.listingType,
         price: Number(form.price),
         address: form.address,
@@ -99,11 +109,8 @@ export default function CreateListingPage() {
           bedrooms: Number(form.bedrooms) || 0,
           bathrooms: Number(form.bathrooms) || 0,
           balconies: Number(form.balconies) || 0,
-          floor: Number(form.floor) || 0,
+          floorNumber: Number(form.floor) || 0, // Backend expects floorNumber
           totalFloors: form.totalFloors ? Number(form.totalFloors) : undefined,
-          facing: form.facing,
-          age: form.age,
-          possessionStatus: form.possessionStatus,
           areaSqFt: Number(form.size) || 0,
           furnishing: form.furnishing.replace('_', '-'),
           parking: (Number(form.parking.covered) || 0) + (Number(form.parking.open) || 0)

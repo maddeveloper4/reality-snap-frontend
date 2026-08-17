@@ -163,6 +163,81 @@ export const magazineAPI = {
   delete: (id) => api.delete(`/content/${id}`),
   getFeatured: () => api.get('/content?category=magazine_edition'),
   getTrending: () => api.get('/content?category=magazine_edition&sort=-views'),
+  getCategories: () => api.get('/vendors/categories'),
+  getByCategory: (cat) => api.get(`/vendors/category/${cat}`),
+  getMyProfile: () => api.get('/vendors/my-profile'),
+  getMyListings: () => api.get('/vendors/my-listings'),
+  requestQuote: (id, data) => api.post(`/vendors/${id}/quote`, data),
+};
+
+// Vendor inquiry helper (fetch inquiries for the logged‑in vendor)
+export const vendorInquiryAPI = { getAll: (params) => api.get('/vendors/inquiries', { params }) };
+
+// Duplicate vendorAuthAPI block removed – retained later definition
+
+// Vendor listing management helpers
+export const vendorListingAPI = {
+  createListing: (data) => api.post('/vendors/listings', data),
+  updateListing: (id, data) => api.put(`/vendors/listings/${id}`, data),
+  deleteListing: (id) => api.delete(`/vendors/listings/${id}`),
+  getMyListings: (params) => api.get('/vendors/my-listings', { params }),
+  getOne: (id) => api.get(`/vendors/listings/${id}`)
+};
+
+// Vendor KYC verification upload
+export const vendorVerificationAPI = {
+  uploadKYC: (formData) => api.post('/vendors/kyc', formData)
+};
+
+// Vendor authentication helpers
+export const vendorAuthAPI = {
+  register: (data) => api.post('/vendors/register', data),
+  login: (data) => api.post('/vendors/login', data),
+  logout: () => api.post('/vendors/logout')
+};
+
+export const projectAPI = {
+  getAll: (params) => api.get('/projects', { params }),
+  getOne: (id) => api.get(`/projects/${id}`),
+  getById: (id) => api.get(`/projects/${id}`),
+  create: (data) => api.post('/projects', data),
+  update: (id, data) => api.put(`/projects/${id}`, data),
+  delete: (id) => api.delete(`/projects/${id}`),
+  getStats: () => api.get('/projects/stats'),
+  getMyProjects: () => api.get('/projects/my-projects'),
+  requestSiteVisit: (id, data) => api.post(`/projects/${id}/site-visit`, data),
+  getComparable: (id) => api.get(`/projects/${id}/comparable`),
+};
+
+export const builderAPI = {
+  getAll: (params) => api.get('/builders', { params }),
+  getOne: (id) => api.get(`/builders/${id}`),
+  getById: (id) => api.get(`/builders/${id}`),
+  create: (data) => api.post('/builders', data),
+  update: (id, data) => api.put(`/builders/${id}`, data),
+  delete: (id) => api.delete(`/builders/${id}`),
+  getProjects: (id) => api.get(`/builders/${id}/projects`),
+  getMyProfile: () => api.get('/builders/my-profile'),
+};
+
+export const agentAPI = {
+  getAll: (params) => api.get('/agents', { params }),
+  getOne: (id) => api.get(`/agents/${id}`),
+  create: (data) => api.post('/agents', data),
+  update: (id, data) => api.patch(`/agents/${id}`, data),
+  delete: (id) => api.delete(`/agents/${id}`),
+  getStats: (id) => api.get(`/agents/${id}/stats`),
+};
+
+export const magazineAPI = {
+  getAll: (params) => api.get('/content', { params }),
+  getOne: (id) => api.get(`/content/${id}`),
+  getById: (id) => api.get(`/content/${id}`),
+  create: (data) => api.post('/content', data),
+  update: (id, data) => api.patch(`/content/${id}`, data),
+  delete: (id) => api.delete(`/content/${id}`),
+  getFeatured: () => api.get('/content?category=magazine_edition'),
+  getTrending: () => api.get('/content?category=magazine_edition&sort=-views'),
   getCategories: () => api.get('/content/categories'),
   share: (id) => api.post(`/content/${id}/share`),
 };
@@ -171,18 +246,18 @@ export const magazineAPI = {
 // Article API – CRUD operations for article/content entities
 export const articleAPI = {
   // List articles with optional pagination, filters, etc.
-  list: (params) => api.get('/articles', { params }),
+  list: (params) => api.get('/content', { params }),
   // Get a single article by its ID
-  get: (id) => api.get(`/articles/${id}`),
+  get: (id) => api.get(`/content/${id}`),
   // Create a new article
-  create: (data) => api.post('/articles', data),
+  create: (data) => api.post('/content', data),
   // Update an existing article
-  update: (id, data) => api.put(`/articles/${id}`, data),
+  update: (id, data) => api.put(`/content/${id}`, data),
   // Delete an article
-  delete: (id) => api.delete(`/articles/${id}`),
+  delete: (id) => api.delete(`/content/${id}`),
   // Convenience helpers for featured and trending articles
-  getFeatured: () => api.get('/articles?featured=true'),
-  getTrending: () => api.get('/articles?sort=-views'),
+  getFeatured: () => api.get('/content?featured=true'),
+  getTrending: () => api.get('/content?sort=-views'),
 };
 
 // Helper to fetch the next page of generic content listings (magazine, articles, etc.)
@@ -320,13 +395,13 @@ export const adminAPI = {
   toggleUserStatus: (id, isActive) => api.patch(`/users/${id}`, { isActive }),
   deleteUser: (id) => api.delete(`/users/${id}`),
   getModerationQueue: () => api.get('/admin/moderation-queue'),
-  moderateProperty: (id, data) => api.put(`/admin/moderate/${id}`, data),
-  toggleVerified: (id) => api.put(`/admin/verify-badge/${id}`),
+  moderateProperty: (id, data) => api.patch(`/admin/properties/${id}/verify`, data),
+  toggleVerified: (id) => api.put(`/admin/users/${id}/verify-badge`),
   bulkApprove: (data) => api.post('/admin/bulk-approve', Array.isArray(data) ? { propertyIds: data } : data),
   getRevenue: (params) => api.get('/admin/revenue', { params }),
   getSubscriptions: (params) => api.get('/admin/subscriptions', { params }),
-  getAnalytics: () => api.get('/admin/analytics'),
-  getPlatformAnalytics: () => api.get('/admin/analytics'),
+  getAnalytics: () => api.get('/analytics'),
+  getPlatformAnalytics: () => api.get('/analytics'),
   manageBanners: (data) => api.post('/admin/banners', data),
   manageSEO: (data) => api.post('/admin/seo', data),
   getAuditLogs: (params) => api.get('/admin/audit-logs', { params }),
@@ -335,11 +410,7 @@ export const adminAPI = {
   approveKYC: (id) => api.patch(`/admin/kyc/${id}/approve`),
   rejectKYC: (id, reason) => api.patch(`/admin/kyc/${id}/reject`, { reason }),
 
-  // Admin-scoped entity CRUD.
-  listEntities: (type, params) => api.get(`/admin/entities/${type}`, { params }),
-  getEntity: (type, id) => api.get(`/admin/entities/${type}/${id}`),
-  updateEntity: (type, id, data) => api.put(`/admin/entities/${type}/${id}`, data),
-  deleteEntity: (type, id) => api.delete(`/admin/entities/${type}/${id}`),
+  // Admin-scoped entity CRUD. (Removed generic endpoints that don't match backend)
 };
 
 export const userAPI = {
