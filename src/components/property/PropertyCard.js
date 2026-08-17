@@ -47,11 +47,12 @@ export default function PropertyCard({
     media,
     address,
     propertyType,
-    bedrooms,
-    bathrooms,
-    area,
     approvalLabel,
   } = property;
+
+  const bedrooms = property.features?.bedrooms || property.bedrooms;
+  const bathrooms = property.features?.bathrooms || property.bathrooms;
+  const area = property.features?.areaSqFt || property.area;
 
   const link = href || `/properties/${_id}`;
   const cover = media?.[0]?.url || media?.[0];
