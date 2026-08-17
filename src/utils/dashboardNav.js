@@ -1,4 +1,4 @@
-import { FiBarChart2, FiPlus, FiList, FiUsers, FiCreditCard, FiSettings } from 'react-icons/fi';
+import { FiBarChart2, FiPlus, FiList, FiUsers, FiCreditCard, FiSettings, FiMessageSquare, FiHelpCircle } from 'react-icons/fi';
 
 /**
  * Role-aware dashboard sidebar links.
@@ -18,7 +18,9 @@ export function getDashboardLinks(role) {
       { href: '/dashboard/project', label: 'Create Project', icon: FiPlus },
       { href: '/dashboard/projects', label: 'My Projects', icon: FiList },
       { href: '/dashboard/leads', label: 'Leads & Inquiries', icon: FiUsers },
+      { href: '/dashboard/chat', label: 'Messages', icon: FiMessageSquare },
       { href: '/dashboard/subscription', label: 'Subscription', icon: FiCreditCard },
+      { href: '/dashboard/support', label: 'Help & Support', icon: FiHelpCircle },
       { href: '/dashboard/settings', label: 'Settings', icon: FiSettings },
     ];
   }
@@ -29,8 +31,10 @@ export function getDashboardLinks(role) {
       { href: '/dashboard/vendor-listing', label: 'Create Listing', icon: FiPlus },
       { href: '/dashboard/vendor-listings', label: 'My Listings', icon: FiList },
       { href: '/dashboard/leads', label: 'Leads & Inquiries', icon: FiUsers },
+      { href: '/dashboard/chat', label: 'Messages', icon: FiMessageSquare },
       { href: '/dashboard/vendor-verification', label: 'Verification', icon: FiCreditCard },
       { href: '/dashboard/subscription', label: 'Subscription', icon: FiCreditCard },
+      { href: '/dashboard/support', label: 'Help & Support', icon: FiHelpCircle },
       { href: '/dashboard/settings', label: 'Settings', icon: FiSettings },
     ];
   }
@@ -38,7 +42,9 @@ export function getDashboardLinks(role) {
     return [
       { href: '/dashboard', label: 'Overview', icon: FiBarChart2 },
       { href: '/dashboard/leads', label: 'My Leads & Inquiries', icon: FiUsers },
+      { href: '/dashboard/chat', label: 'Messages', icon: FiMessageSquare },
       { href: '/saved', label: 'Saved Properties', icon: FiList },
+      { href: '/dashboard/support', label: 'Help & Support', icon: FiHelpCircle },
       { href: '/dashboard/settings', label: 'Settings', icon: FiSettings },
     ];
   }
@@ -49,7 +55,9 @@ export function getDashboardLinks(role) {
     { href: '/dashboard/create-listing', label: 'Create Listing', icon: FiPlus },
     { href: '/dashboard/listings', label: 'My Listings', icon: FiList },
     { href: '/dashboard/leads', label: 'Leads & Inquiries', icon: FiUsers },
+    { href: '/dashboard/chat', label: 'Messages', icon: FiMessageSquare },
     { href: '/dashboard/subscription', label: 'Subscription', icon: FiCreditCard },
+    { href: '/dashboard/support', label: 'Help & Support', icon: FiHelpCircle },
     { href: '/dashboard/settings', label: 'Settings', icon: FiSettings },
   ];
 }

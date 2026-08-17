@@ -50,6 +50,7 @@ export default function ProjectDetailPage() {
   if (!project) return <div className="text-center py-20"><p className="text-slate-500">Project not found.</p></div>;
 
   return (
+    <>
     <div className="max-w-6xl mx-auto px-4 py-8">
       <button onClick={() => router.back()} className="flex items-center gap-2 text-sm text-slate-500 hover:text-slate-700 mb-6"><FiArrowLeft /> Back to Projects</button>
 
@@ -136,7 +137,6 @@ export default function ProjectDetailPage() {
             <div className="bg-white dark:bg-slate-800 rounded-xl border border-slate-200 dark:border-slate-700 p-6">
               <h2 className="text-lg font-semibold text-slate-900 dark:text-white mb-4">Bank Partners</h2>
               <div className="flex flex-wrap gap-3">{project.bankPartners.map((bank) => <span key={bank} className="px-4 py-2 bg-brand-50 dark:bg-brand-900/20 text-brand-700 dark:text-brand-300 rounded-lg text-sm font-medium">{bank}</span>)}</div>
-            </div>
             </div>
           )}
 
@@ -226,6 +226,6 @@ export default function ProjectDetailPage() {
             .catch(console.error);
         }}
       />
-    </div>
+    </>
   );
 }
