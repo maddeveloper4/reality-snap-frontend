@@ -357,10 +357,10 @@ export const userAPI = {
   clearSearchHistory: () => api.delete('/users/search-history'),
 };
 
-
 export const analyticsAPI = {
   getDashboard: () => api.get('/analytics/dashboard'),
 };
+
 export const savedSearchAPI = {
   getAll: () => api.get('/saved-searches'),
   create: (data) => api.post('/saved-searches', data),
@@ -378,21 +378,7 @@ export const chatAPI = {
 };
 
 export const comparisonAPI = {
-  // Compare multiple properties; expects a POST body with "propertyIds" array per backend validator.
   compare: (data) => api.post('/comparisons', data),
 };
-
-
-// ------------------------------------------------------------------
-// Backend‑only routes (auto‑generated stubs)
-// These routes exist on the server but are not yet used in the frontend.
-// They are added as simple GET helpers; replace method/payload as needed.
-export const backendOnlyAPI = {
-  dashboardStats: (params) => api.get('/dashboard-stats', { params }),
-  moderationQueue: (params) => api.get('/moderation-queue', { params }),
-  // TODO: add remaining missing routes
-};
-
-
 
 export default api;
