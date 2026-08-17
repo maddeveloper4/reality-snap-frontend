@@ -35,6 +35,20 @@ export default function VendorLogin() {
     }
   };
 
+  const handleDemoLogin = async () => {
+    const demoEmail = process.env.NEXT_PUBLIC_DEMO_VENDOR_EMAIL || 'vendor@demo.com';
+    const demoPassword = process.env.NEXT_PUBLIC_DEMO_VENDOR_PASSWORD || 'Demo@123';
+    setForm({ email: demoEmail, password: demoPassword });
+    setIsSubmitting(true);
+    try {
+      await login(demoEmail, demoPassword);
+      router.push('/dashboard');
+    } catch (err: any) {
+      setError(err.response?.data?.message || 'Demo login failed');
+      setIsSubmitting(false);
+    }
+  };
+
   return (
     <>
       <Head>
@@ -166,11 +180,28 @@ export default function VendorLogin() {
               </button>
             </form>
 
-            <div className="mt-10 text-center">
+            <div className="mt-8 pt-8 border-t border-slate-100">
+              <p className="text-center text-sm text-[#626A78] mb-4">Want to try it out first?</p>
+              <button 
+                onClick={handleDemoLogin}
+                type="button"
+                className="w-full py-3 bg-slate-100 hover:bg-slate-200 text-[#1D293D] rounded-xl font-bold transition-colors text-sm"
+              >
+                Login as Demo Vendor
+              </button>
+            </div>
+
+            <div className="mt-8 text-center space-y-3">
               <p className="text-sm text-[#626A78]">
                 Don't have a vendor account yet?{' '}
                 <Link href="/vendor/auth/signup" className="font-bold text-[#0E9B00] hover:underline">
                   Apply Now
+                </Link>
+              </p>
+              <p className="text-sm text-[#626A78]">
+                Not a vendor?{' '}
+                <Link href="/auth/login" className="font-bold text-[#1D293D] hover:underline">
+                  Go to General Login
                 </Link>
               </p>
             </div>
