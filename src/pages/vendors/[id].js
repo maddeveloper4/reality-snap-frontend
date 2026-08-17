@@ -276,10 +276,10 @@ export default function VendorDetailPage() {
             </div>
 
             {/* Right Column (Sidebar) */}
-            <div className="w-full lg:w-[350px] space-y-6">
+            <div className="w-full lg:w-[350px] space-y-6 sticky top-24 h-fit">
               
               {/* Contact Widget */}
-              <div className="bg-white rounded-2xl shadow-lg border border-slate-100 p-6 sticky top-24">
+              <div className="bg-white rounded-2xl shadow-lg border border-slate-100 p-6">
                 <h3 className="text-lg font-bold text-[#1D293D] mb-4">Contact Us</h3>
                 
                 <div className="flex items-center gap-4 p-4 bg-[#F4F6F9] rounded-xl mb-6">
