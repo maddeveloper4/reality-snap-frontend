@@ -1,12 +1,16 @@
 import { useState, useEffect } from 'react';
 import { useRouter } from 'next/router';
+import Head from 'next/head';
+import Link from 'next/link';
 import { useAuth } from '@/context/AuthContext';
+import { FiMail, FiLock, FiArrowRight, FiCheckCircle } from 'react-icons/fi';
 
 export default function VendorLogin() {
   const router = useRouter();
   const { user, loading, login } = useAuth();
   const [form, setForm] = useState({ email: '', password: '' });
   const [error, setError] = useState('');
+  const [isSubmitting, setIsSubmitting] = useState(false);
 
   useEffect(() => {
     if (!loading && user) router.replace('/dashboard');
@@ -16,48 +20,164 @@ export default function VendorLogin() {
 
   const handleChange = (e: React.ChangeEvent<HTMLInputElement>) => {
     setForm({ ...form, [e.target.name]: e.target.value });
+    if (error) setError('');
   };
 
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
+    setIsSubmitting(true);
     try {
       await login(form.email, form.password);
       router.push('/dashboard');
     } catch (err: any) {
-      setError(err.response?.data?.message || 'Login failed');
+      setError(err.response?.data?.message || 'Invalid email or password');
+      setIsSubmitting(false);
     }
   };
 
   return (
-    <div className="max-w-md mx-auto mt-12 p-6 bg-white dark:bg-ink-800 rounded-lg shadow-md">
-      <h2 className="text-2xl font-bold mb-4 text-ink-900 dark:text-white">Vendor Login</h2>
-      {error && <p className="text-red-600 mb-2">{error}</p>}
-      <form onSubmit={handleSubmit} className="space-y-4">
-        <input
-          name="email"
-          type="email"
-          placeholder="Email"
-          required
-          value={form.email}
-          onChange={handleChange}
-          className="w-full px-3 py-2 border rounded"
-        />
-        <input
-          name="password"
-          type="password"
-          placeholder="Password"
-          required
-          value={form.password}
-          onChange={handleChange}
-          className="w-full px-3 py-2 border rounded"
-        />
-        <button
-          type="submit"
-          className="w-full bg-indigo-600 hover:bg-indigo-700 text-white py-2 rounded transition"
-        >
-          Login
-        </button>
-      </form>
-    </div>
+    <>
+      <Head>
+        <title>Vendor Portal | Reality Snap</title>
+      </Head>
+      <div className="min-h-screen flex bg-white font-sans overflow-hidden">
+        
+        {/* Left Side - Image/Brand Area */}
+        <div className="hidden lg:flex lg:w-1/2 relative bg-slate-900">
+          <div className="absolute inset-0 bg-gradient-to-t from-slate-900 via-transparent to-transparent z-10" />
+          <img 
+            src="/images/bg/vendor_login_bg.jpg" 
+            alt="Luxury Architecture" 
+            className="absolute inset-0 w-full h-full object-cover opacity-90"
+          />
+          <div className="relative z-20 flex flex-col justify-between p-16 h-full">
+            <div>
+              <Link href="/" className="text-3xl font-black tracking-tighter text-white inline-flex items-center gap-2">
+                <div className="w-10 h-10 bg-[#0E9B00] rounded-xl flex items-center justify-center">
+                  <span className="text-white text-xl">R</span>
+                </div>
+                Reality Snap
+              </Link>
+            </div>
+            
+            <div className="max-w-md">
+              <h1 className="text-5xl font-bold text-white mb-6 leading-tight">Elevate your real estate business.</h1>
+              <p className="text-lg text-slate-300 mb-8 font-light">Access premium clientele, manage your luxury portfolio, and dominate your market with our exclusive vendor tools.</p>
+              
+              <div className="space-y-4">
+                <div className="flex items-center gap-4 text-white">
+                  <FiCheckCircle className="text-[#0E9B00]" size={24} />
+                  <span className="font-medium">Verified elite badge on your profile</span>
+                </div>
+                <div className="flex items-center gap-4 text-white">
+                  <FiCheckCircle className="text-[#0E9B00]" size={24} />
+                  <span className="font-medium">Direct leads from high-net-worth clients</span>
+                </div>
+                <div className="flex items-center gap-4 text-white">
+                  <FiCheckCircle className="text-[#0E9B00]" size={24} />
+                  <span className="font-medium">Advanced analytics and performance insights</span>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        {/* Right Side - Form Area */}
+        <div className="w-full lg:w-1/2 flex items-center justify-center p-8 sm:p-16 lg:p-24 bg-white relative">
+          
+          <Link href="/" className="lg:hidden absolute top-8 left-8 text-2xl font-black tracking-tighter text-[#1D293D] inline-flex items-center gap-2">
+            <div className="w-8 h-8 bg-[#0E9B00] rounded-lg flex items-center justify-center">
+              <span className="text-white text-sm">R</span>
+            </div>
+            Reality Snap
+          </Link>
+
+          <div className="w-full max-w-md">
+            <div className="mb-12">
+              <h2 className="text-3xl font-bold text-[#1D293D] mb-3">Welcome back</h2>
+              <p className="text-[#626A78]">Log in to your vendor dashboard to continue.</p>
+            </div>
+
+            <form onSubmit={handleSubmit} className="space-y-6">
+              
+              {error && (
+                <div className="p-4 bg-red-50 border border-red-100 rounded-xl flex items-start gap-3">
+                  <div className="w-6 h-6 rounded-full bg-red-100 flex flex-shrink-0 items-center justify-center text-red-600 mt-0.5">
+                    !
+                  </div>
+                  <p className="text-sm text-red-700 font-medium">{error}</p>
+                </div>
+              )}
+
+              <div className="space-y-5">
+                <div>
+                  <label className="block text-sm font-bold text-[#1D293D] mb-2">Email Address</label>
+                  <div className="relative group">
+                    <div className="absolute inset-y-0 left-0 pl-4 flex items-center pointer-events-none text-[#626A78] group-focus-within:text-[#0E9B00] transition-colors">
+                      <FiMail size={18} />
+                    </div>
+                    <input
+                      name="email"
+                      type="email"
+                      required
+                      value={form.email}
+                      onChange={handleChange}
+                      placeholder="Enter your email"
+                      className="w-full pl-12 pr-4 py-3.5 bg-[#F4F6F9] border-2 border-transparent focus:border-[#0E9B00]/30 focus:bg-white rounded-xl text-sm font-medium text-[#1D293D] outline-none transition-all placeholder:text-[#94A3B8]"
+                    />
+                  </div>
+                </div>
+
+                <div>
+                  <div className="flex justify-between items-center mb-2">
+                    <label className="block text-sm font-bold text-[#1D293D]">Password</label>
+                    <Link href="#" className="text-xs font-bold text-[#0E9B00] hover:underline">Forgot password?</Link>
+                  </div>
+                  <div className="relative group">
+                    <div className="absolute inset-y-0 left-0 pl-4 flex items-center pointer-events-none text-[#626A78] group-focus-within:text-[#0E9B00] transition-colors">
+                      <FiLock size={18} />
+                    </div>
+                    <input
+                      name="password"
+                      type="password"
+                      required
+                      value={form.password}
+                      onChange={handleChange}
+                      placeholder="••••••••"
+                      className="w-full pl-12 pr-4 py-3.5 bg-[#F4F6F9] border-2 border-transparent focus:border-[#0E9B00]/30 focus:bg-white rounded-xl text-sm font-medium text-[#1D293D] outline-none transition-all placeholder:text-[#94A3B8]"
+                    />
+                  </div>
+                </div>
+              </div>
+
+              <button
+                type="submit"
+                disabled={isSubmitting}
+                className="w-full relative flex items-center justify-center gap-2 py-4 bg-[#0E9B00] hover:bg-[#0F7715] text-white rounded-xl font-bold transition-all disabled:opacity-70 disabled:cursor-not-allowed group overflow-hidden"
+              >
+                {isSubmitting ? (
+                  <div className="w-5 h-5 border-2 border-white/30 border-t-white rounded-full animate-spin"></div>
+                ) : (
+                  <>
+                    <span className="relative z-10">Access Dashboard</span>
+                    <FiArrowRight className="relative z-10 group-hover:translate-x-1 transition-transform" />
+                  </>
+                )}
+              </button>
+            </form>
+
+            <div className="mt-10 text-center">
+              <p className="text-sm text-[#626A78]">
+                Don't have a vendor account yet?{' '}
+                <Link href="/vendor/auth/signup" className="font-bold text-[#0E9B00] hover:underline">
+                  Apply Now
+                </Link>
+              </p>
+            </div>
+            
+          </div>
+        </div>
+      </div>
+    </>
   );
 }
