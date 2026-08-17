@@ -3,7 +3,7 @@ import { useRouter } from 'next/router';
 import Link from 'next/link';
 import Head from 'next/head';
 import { vendorAPI, reviewAPI } from '@/services/api';
-import { FiCheckCircle, FiStar, FiMapPin, FiMail, FiPhoneCall, FiChevronLeft, FiChevronRight, FiGrid, FiBriefcase, FiX } from 'react-icons/fi';
+import { FiCheckCircle, FiStar, FiMapPin, FiMail, FiPhoneCall, FiChevronLeft, FiChevronRight, FiGrid, FiBriefcase, FiX, FiPhone, FiGlobe, FiClock } from 'react-icons/fi';
 import { getImageUrl } from '@/utils/media';
 
 export default function VendorDetailPage() {
