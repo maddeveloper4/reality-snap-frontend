@@ -13,6 +13,8 @@ export default function VendorDetailPage() {
   const [reviews, setReviews] = useState([]);
   const [loading, setLoading] = useState(true);
   const [selectedMedia, setSelectedMedia] = useState(null);
+  const [selectedProject, setSelectedProject] = useState(null);
+  const [showAllProjects, setShowAllProjects] = useState(false);
   
   const [contactForm, setContactForm] = useState({ name: '', email: '', message: '' });
 
@@ -205,13 +207,15 @@ export default function VendorDetailPage() {
               <div className="bg-white rounded-2xl shadow-sm border border-slate-100 p-8">
                 <div className="flex justify-between items-end mb-6">
                   <h2 className="text-xl font-bold text-[#1D293D]">Featured Projects</h2>
-                  <Link href="#" className="text-sm font-bold text-[#0E9B00] hover:underline">View All Projects</Link>
+                  {vendor.portfolio && vendor.portfolio.length > 3 && (
+                    <button onClick={() => setShowAllProjects(true)} className="text-sm font-bold text-[#0E9B00] hover:underline">View All Projects</button>
+                  )}
                 </div>
                 
                 {featuredProjects.length > 0 ? (
                   <div className="grid md:grid-cols-3 gap-5">
                     {featuredProjects.map((project, idx) => (
-                      <div key={idx} className="block border border-slate-200 rounded-xl overflow-hidden hover:shadow-md transition-shadow group">
+                      <div key={idx} onClick={() => setSelectedProject(project)} className="block border border-slate-200 rounded-xl overflow-hidden hover:shadow-md transition-shadow group cursor-pointer">
                         <div className="h-32 bg-slate-200 relative overflow-hidden">
                           {project.images?.[0] ? (
                             <img src={getImageUrl(project.images[0])} alt={project.title} className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500" />
@@ -436,6 +440,96 @@ export default function VendorDetailPage() {
             ) : (
               <img src={selectedMedia.url} className="max-w-full max-h-[85vh] object-contain rounded-xl shadow-2xl" alt="Gallery preview" />
             )}
+          </div>
+        </div>
+      )}
+
+      {/* Project Details Modal */}
+      {selectedProject && (
+        <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/50 backdrop-blur-sm" onClick={() => setSelectedProject(null)}>
+          <div className="bg-white rounded-2xl w-full max-w-4xl max-h-[90vh] overflow-hidden flex flex-col shadow-2xl relative" onClick={e => e.stopPropagation()}>
+            <button className="absolute top-4 right-4 w-8 h-8 flex items-center justify-center rounded-full bg-slate-100 text-slate-600 hover:bg-slate-200 z-10 transition-colors" onClick={() => setSelectedProject(null)}>
+              <FiX size={20} />
+            </button>
+            
+            <div className="p-6 md:p-8 border-b border-slate-100 shrink-0">
+              <span className="px-3 py-1 bg-[#ECFCE6] text-[#0E9B00] text-xs font-bold rounded-full mb-3 inline-block capitalize">
+                {vendor.category?.replace(/_/g, ' ') || 'Project'}
+              </span>
+              <h2 className="text-2xl font-bold text-[#1D293D] mb-2">{selectedProject.title}</h2>
+              {selectedProject.description && (
+                <p className="text-sm text-[#4B566B] leading-relaxed max-w-2xl">{selectedProject.description}</p>
+              )}
+            </div>
+            
+            <div className="p-6 md:p-8 overflow-y-auto bg-slate-50 flex-1">
+              <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
+                {selectedProject.images?.map((img, idx) => (
+                  <div key={`img-${idx}`} className="rounded-xl overflow-hidden bg-white shadow-sm border border-slate-200 cursor-pointer" onClick={() => setSelectedMedia({ type: 'image', url: getImageUrl(img) })}>
+                    <img src={getImageUrl(img)} alt={`Project image ${idx + 1}`} className="w-full h-64 object-cover hover:scale-105 transition-transform" />
+                  </div>
+                ))}
+                {selectedProject.videoUrls?.map((vid, idx) => (
+                  <div key={`vid-${idx}`} className="rounded-xl overflow-hidden bg-black shadow-sm border border-slate-200 cursor-pointer relative group" onClick={() => setSelectedMedia({ type: 'video', url: getImageUrl(vid) })}>
+                    <video src={getImageUrl(vid)} className="w-full h-64 object-cover opacity-80" muted />
+                    <div className="absolute inset-0 flex items-center justify-center pointer-events-none">
+                      <div className="w-12 h-12 bg-black/50 group-hover:bg-black/70 rounded-full flex items-center justify-center transition-colors">
+                        <div className="w-0 h-0 border-t-[8px] border-t-transparent border-l-[12px] border-l-white border-b-[8px] border-b-transparent ml-1"></div>
+                      </div>
+                    </div>
+                  </div>
+                ))}
+                {!selectedProject.images?.length && !selectedProject.videoUrls?.length && (
+                  <div className="col-span-full py-12 text-center text-slate-500 text-sm">
+                    No media available for this project.
+                  </div>
+                )}
+              </div>
+            </div>
+          </div>
+        </div>
+      )}
+
+      {/* All Projects Modal */}
+      {showAllProjects && (
+        <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/50 backdrop-blur-sm" onClick={() => setShowAllProjects(false)}>
+          <div className="bg-white rounded-2xl w-full max-w-5xl h-[85vh] overflow-hidden flex flex-col shadow-2xl relative" onClick={e => e.stopPropagation()}>
+            <div className="p-6 border-b border-slate-100 flex items-center justify-between shrink-0 sticky top-0 bg-white z-10">
+              <div>
+                <h2 className="text-xl font-bold text-[#1D293D]">{vendor.name}'s Portfolio</h2>
+                <p className="text-xs text-slate-500 mt-1">{vendor.portfolio?.length || 0} projects</p>
+              </div>
+              <button className="w-8 h-8 flex items-center justify-center rounded-full bg-slate-100 text-slate-600 hover:bg-slate-200 transition-colors" onClick={() => setShowAllProjects(false)}>
+                <FiX size={20} />
+              </button>
+            </div>
+            
+            <div className="p-6 md:p-8 overflow-y-auto bg-slate-50 flex-1">
+              <div className="grid md:grid-cols-3 gap-6">
+                {vendor.portfolio?.map((project, idx) => (
+                  <div key={idx} onClick={() => { setShowAllProjects(false); setSelectedProject(project); }} className="block bg-white border border-slate-200 rounded-xl overflow-hidden hover:shadow-lg hover:border-[#0E9B00]/30 transition-all cursor-pointer group">
+                    <div className="h-40 bg-slate-200 relative overflow-hidden">
+                      {project.images?.[0] ? (
+                        <img src={getImageUrl(project.images[0])} alt={project.title} className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500" />
+                      ) : project.videoUrls?.[0] ? (
+                        <video src={getImageUrl(project.videoUrls[0])} className="w-full h-full object-cover opacity-80" muted />
+                      ) : (
+                        <div className="w-full h-full bg-slate-100 flex items-center justify-center text-slate-400"><FiGrid size={24} /></div>
+                      )}
+                      <span className="absolute top-3 left-3 px-2.5 py-1 bg-white/90 backdrop-blur-sm text-[#1D293D] text-[10px] font-bold rounded-full shadow-sm capitalize">
+                        {vendor.category?.replace(/_/g, ' ') || 'Project'}
+                      </span>
+                    </div>
+                    <div className="p-5">
+                      <h3 className="font-bold text-[#1D293D] text-base mb-1.5 truncate group-hover:text-[#0E9B00] transition-colors">{project.title}</h3>
+                      {project.description && (
+                        <p className="text-[12px] text-[#626A78] line-clamp-2 leading-relaxed">{project.description}</p>
+                      )}
+                    </div>
+                  </div>
+                ))}
+              </div>
+            </div>
           </div>
         </div>
       )}
