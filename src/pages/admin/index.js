@@ -54,13 +54,13 @@ export default function AdminDashboard() {
           <div className="grid grid-cols-2 md:grid-cols-4 gap-4 mb-8">
             {[
               { label: 'Total Users', value: stats.totalUsers, icon: FiUsers, color: 'text-brand-600 bg-brand-50' },
-              { label: 'Active Listings', value: stats.activeListings, icon: FiList, color: 'text-ink-600 bg-ink-50' },
-              { label: 'Monthly Revenue', value: formatPrice(stats.monthlyRevenue || 0), icon: FiDollarSign, color: 'text-gold-600 bg-cream-100' },
+              { label: 'Total Projects', value: stats.totalProjects, icon: FiList, color: 'text-ink-600 bg-ink-50' },
+              { label: 'Total Revenue', value: formatPrice(stats.totalRevenue || 0), icon: FiDollarSign, color: 'text-gold-600 bg-cream-100' },
               { label: 'Active Subscriptions', value: stats.activeSubscriptions, icon: FiPackage, color: 'text-orange-600 bg-orange-50' },
               { label: 'Total Properties', value: stats.totalProperties, icon: FiHome, color: 'text-brand-600 bg-brand-50' },
-              { label: 'Monthly Leads', value: stats.monthlyLeads, icon: FiTrendingUp, color: 'text-ink-600 bg-ink-50' },
-              { label: 'Active Vendors', value: stats.totalVendors, icon: FiSettings, color: 'text-gold-600 bg-cream-100' },
-              { label: 'Daily Active Users', value: stats.dailyActiveUsers, icon: FiUsers, color: 'text-orange-600 bg-orange-50' },
+              { label: 'Total Leads', value: stats.totalLeads, icon: FiTrendingUp, color: 'text-ink-600 bg-ink-50' },
+              { label: 'Active Vendors', value: stats.totalVendors || 0, icon: FiSettings, color: 'text-gold-600 bg-cream-100' },
+              { label: 'Daily Active Users', value: stats.dailyActiveUsers || 0, icon: FiUsers, color: 'text-orange-600 bg-orange-50' },
             ].map(({ label, value, icon: Icon, color }) => (
               <div key={label} className="bg-white dark:bg-slate-800 rounded-xl border border-slate-200 dark:border-slate-700 p-4">
                 <div className={`w-10 h-10 rounded-lg ${color} dark:bg-opacity-20 flex items-center justify-center mb-3`}><Icon size={20} /></div>
