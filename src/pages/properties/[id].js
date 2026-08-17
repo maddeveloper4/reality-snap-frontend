@@ -68,9 +68,10 @@ export default function PropertyDetailPage() {
   const handleSave = async () => {
     if (!user) return router.push('/auth/login');
     try {
-      const { data } = await propertyAPI.save(property._id);
-      setSaved(data.saved);
-      toast.success(data.saved ? 'Property saved!' : 'Property unsaved');
+      const response = await propertyAPI.save(property._id);
+      const { isSaved } = response.data.data;
+      setSaved(isSaved);
+      toast.success(response.data.message);
     } catch (err) {
       toast.error('Failed to save property');
     }
