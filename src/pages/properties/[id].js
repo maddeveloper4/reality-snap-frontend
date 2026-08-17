@@ -98,7 +98,11 @@ export default function PropertyDetailPage() {
 
   const calculateEMI = async () => {
     try {
-      const { data } = await aiAPI.getEMI({ loanAmount: emiData.loanAmount || property.price * 0.8, interestRate: emiData.interestRate, tenure: emiData.tenure });
+      const { data } = await aiAPI.getEMI({ 
+        principal: emiData.loanAmount || property.price * 0.8, 
+        rateOfInterest: emiData.interestRate, 
+        tenureYears: emiData.tenure 
+      });
       setEmiResult(data.data);
     } catch (err) {
       toast.error('Failed to calculate EMI');
