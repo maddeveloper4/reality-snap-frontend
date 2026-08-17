@@ -406,7 +406,27 @@ export default function VendorListingPage() {
                           <div className="col-span-2 grid grid-cols-2 gap-4 mt-2">
                             {/* Images Upload */}
                             <div className="bg-white dark:bg-slate-900 p-3 rounded-lg border border-slate-200 dark:border-slate-700">
-                              <label className="text-xs font-semibold mb-2 block">Images ({p.images?.length || 0})</label>
+                              <div className="flex justify-between items-center mb-2">
+                                <label className="text-xs font-semibold block">Images ({p.images?.length || 0})</label>
+                              </div>
+                              
+                              {p.images && p.images.length > 0 && (
+                                <div className="grid grid-cols-4 gap-2 mb-3">
+                                  {p.images.map((imgUrl, imgIdx) => (
+                                    <div key={imgIdx} className="relative group aspect-square rounded-md overflow-hidden bg-slate-100 border border-slate-200">
+                                      <img src={imgUrl} className="w-full h-full object-cover" alt="Portfolio upload" />
+                                      <button 
+                                        type="button"
+                                        onClick={() => updatePortfolioItem(i, 'images', p.images.filter((_, idx) => idx !== imgIdx))}
+                                        className="absolute top-1 right-1 bg-red-500 text-white rounded-full p-0.5 opacity-0 group-hover:opacity-100 transition-opacity"
+                                      >
+                                        <FiX size={10} />
+                                      </button>
+                                    </div>
+                                  ))}
+                                </div>
+                              )}
+                              
                               <input 
                                 type="file" 
                                 accept="image/*"
@@ -418,7 +438,32 @@ export default function VendorListingPage() {
                             
                             {/* Videos Upload */}
                             <div className="bg-white dark:bg-slate-900 p-3 rounded-lg border border-slate-200 dark:border-slate-700">
-                              <label className="text-xs font-semibold mb-2 block">Videos ({p.videoUrls?.length || 0})</label>
+                              <div className="flex justify-between items-center mb-2">
+                                <label className="text-xs font-semibold block">Videos ({p.videoUrls?.length || 0})</label>
+                              </div>
+                              
+                              {p.videoUrls && p.videoUrls.length > 0 && (
+                                <div className="grid grid-cols-2 gap-2 mb-3">
+                                  {p.videoUrls.map((vidUrl, vidIdx) => (
+                                    <div key={vidIdx} className="relative group aspect-video rounded-md overflow-hidden bg-slate-800 border border-slate-200">
+                                      <video src={vidUrl} className="w-full h-full object-cover opacity-80" />
+                                      <button 
+                                        type="button"
+                                        onClick={() => updatePortfolioItem(i, 'videoUrls', p.videoUrls.filter((_, idx) => idx !== vidIdx))}
+                                        className="absolute top-1 right-1 bg-red-500 text-white rounded-full p-0.5 opacity-0 group-hover:opacity-100 transition-opacity z-10"
+                                      >
+                                        <FiX size={10} />
+                                      </button>
+                                      <div className="absolute inset-0 flex items-center justify-center pointer-events-none">
+                                        <div className="w-6 h-6 bg-black/50 rounded-full flex items-center justify-center">
+                                          <div className="w-0 h-0 border-t-[4px] border-t-transparent border-l-[6px] border-l-white border-b-[4px] border-b-transparent ml-0.5"></div>
+                                        </div>
+                                      </div>
+                                    </div>
+                                  ))}
+                                </div>
+                              )}
+                              
                               <input 
                                 type="file" 
                                 accept="video/*"

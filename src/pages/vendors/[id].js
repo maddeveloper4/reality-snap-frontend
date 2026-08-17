@@ -3,10 +3,7 @@ import { useRouter } from 'next/router';
 import Link from 'next/link';
 import Head from 'next/head';
 import { vendorAPI, reviewAPI } from '@/services/api';
-import { 
-  FiStar, FiMapPin, FiCheckCircle, FiPhone, FiMail, FiGlobe, 
-  FiChevronLeft, FiChevronRight, FiClock, FiBriefcase, FiGrid
-} from 'react-icons/fi';
+import { FiCheckCircle, FiStar, FiMapPin, FiMail, FiPhoneCall, FiChevronLeft, FiChevronRight, FiGrid, FiBriefcase, FiX } from 'react-icons/fi';
 import { getImageUrl } from '@/utils/media';
 
 export default function VendorDetailPage() {
@@ -15,6 +12,7 @@ export default function VendorDetailPage() {
   const [vendor, setVendor] = useState(null);
   const [reviews, setReviews] = useState([]);
   const [loading, setLoading] = useState(true);
+  const [selectedMedia, setSelectedMedia] = useState(null);
   
   const [contactForm, setContactForm] = useState({ name: '', email: '', message: '' });
 
@@ -52,8 +50,8 @@ export default function VendorDetailPage() {
   
   if (vendor.portfolio && vendor.portfolio.length > 0) {
     vendor.portfolio.forEach(item => {
-      if (item.images) galleryImages.push(...item.images);
-      if (item.videoUrl) galleryVideos.push(item.videoUrl);
+      if (item.images && Array.isArray(item.images)) galleryImages.push(...item.images);
+      if (item.videoUrls && Array.isArray(item.videoUrls)) galleryVideos.push(...item.videoUrls);
     });
   }
 
@@ -175,13 +173,18 @@ export default function VendorDetailPage() {
                 {galleryImages.length > 0 || galleryVideos.length > 0 ? (
                   <div className="grid grid-cols-2 md:grid-cols-3 gap-4 mb-6">
                     {galleryImages.slice(0, 6).map((img, idx) => (
-                      <div key={idx} className="h-32 bg-slate-200 rounded-xl overflow-hidden">
+                      <div key={idx} className="h-32 bg-slate-200 rounded-xl overflow-hidden cursor-pointer" onClick={() => setSelectedMedia({ type: 'image', url: getImageUrl(img) })}>
                         <img src={getImageUrl(img)} alt={`Gallery ${idx+1}`} className="w-full h-full object-cover hover:scale-105 transition-transform" />
                       </div>
                     ))}
                     {galleryVideos.slice(0, 2).map((vid, idx) => (
-                      <div key={`vid-${idx}`} className="h-32 bg-slate-800 rounded-xl overflow-hidden">
+                      <div key={`vid-${idx}`} className="h-32 bg-slate-800 rounded-xl overflow-hidden relative group cursor-pointer" onClick={() => setSelectedMedia({ type: 'video', url: getImageUrl(vid) })}>
                         <video src={getImageUrl(vid)} className="w-full h-full object-cover opacity-80" muted />
+                        <div className="absolute inset-0 flex items-center justify-center pointer-events-none">
+                          <div className="w-8 h-8 bg-black/50 group-hover:bg-black/70 rounded-full flex items-center justify-center transition-colors">
+                            <div className="w-0 h-0 border-t-[5px] border-t-transparent border-l-[8px] border-l-white border-b-[5px] border-b-transparent ml-1"></div>
+                          </div>
+                        </div>
                       </div>
                     ))}
                   </div>
@@ -403,6 +406,22 @@ export default function VendorDetailPage() {
           </div>
         </div>
       </div>
+      
+      {/* Fullscreen Media Lightbox */}
+      {selectedMedia && (
+        <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/90 backdrop-blur-sm" onClick={() => setSelectedMedia(null)}>
+          <button className="absolute top-6 right-6 text-white hover:text-red-500 transition-colors" onClick={() => setSelectedMedia(null)}>
+            <FiX size={32} />
+          </button>
+          <div className="max-w-5xl w-full max-h-[90vh] flex items-center justify-center" onClick={(e) => e.stopPropagation()}>
+            {selectedMedia.type === 'video' ? (
+              <video src={selectedMedia.url} controls autoPlay className="max-w-full max-h-[85vh] rounded-xl shadow-2xl bg-black" />
+            ) : (
+              <img src={selectedMedia.url} className="max-w-full max-h-[85vh] object-contain rounded-xl shadow-2xl" alt="Gallery preview" />
+            )}
+          </div>
+        </div>
+      )}
     </>
   );
 }
