@@ -342,7 +342,11 @@ export const adminAPI = {
   approveKYC: (id) => api.patch(`/admin/kyc/${id}/approve`),
   rejectKYC: (id, reason) => api.patch(`/admin/kyc/${id}/reject`, { reason }),
 
-  // Admin-scoped entity CRUD. (Removed generic endpoints that don't match backend)
+  // Entity Management (added in feature/bugs)
+  listEntities: (type, params) => api.get(`/admin/entities/${type}`, { params }),
+  getEntity: (type, id) => api.get(`/admin/entities/${type}/${id}`),
+  updateEntity: (type, id, data) => api.put(`/admin/entities/${type}/${id}`, data),
+  deleteEntity: (type, id) => api.delete(`/admin/entities/${type}/${id}`),
 };
 
 export const userAPI = {
