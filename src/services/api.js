@@ -170,77 +170,9 @@ export const magazineAPI = {
   requestQuote: (id, data) => api.post(`/vendors/${id}/quote`, data),
 };
 
-// Vendor inquiry helper (fetch inquiries for the logged‑in vendor)
-export const vendorInquiryAPI = { getAll: (params) => api.get('/vendors/inquiries', { params }) };
 
-// Duplicate vendorAuthAPI block removed – retained later definition
 
-// Vendor listing management helpers
-export const vendorListingAPI = {
-  createListing: (data) => api.post('/vendors/listings', data),
-  updateListing: (id, data) => api.put(`/vendors/listings/${id}`, data),
-  deleteListing: (id) => api.delete(`/vendors/listings/${id}`),
-  getMyListings: (params) => api.get('/vendors/my-listings', { params }),
-  getOne: (id) => api.get(`/vendors/listings/${id}`)
-};
 
-// Vendor KYC verification upload
-export const vendorVerificationAPI = {
-  uploadKYC: (formData) => api.post('/vendors/kyc', formData)
-};
-
-// Vendor authentication helpers
-export const vendorAuthAPI = {
-  register: (data) => api.post('/vendors/register', data),
-  login: (data) => api.post('/vendors/login', data),
-  logout: () => api.post('/vendors/logout')
-};
-
-export const projectAPI = {
-  getAll: (params) => api.get('/projects', { params }),
-  getOne: (id) => api.get(`/projects/${id}`),
-  getById: (id) => api.get(`/projects/${id}`),
-  create: (data) => api.post('/projects', data),
-  update: (id, data) => api.put(`/projects/${id}`, data),
-  delete: (id) => api.delete(`/projects/${id}`),
-  getStats: () => api.get('/projects/stats'),
-  getMyProjects: () => api.get('/projects/my-projects'),
-  requestSiteVisit: (id, data) => api.post(`/projects/${id}/site-visit`, data),
-  getComparable: (id) => api.get(`/projects/${id}/comparable`),
-};
-
-export const builderAPI = {
-  getAll: (params) => api.get('/builders', { params }),
-  getOne: (id) => api.get(`/builders/${id}`),
-  getById: (id) => api.get(`/builders/${id}`),
-  create: (data) => api.post('/builders', data),
-  update: (id, data) => api.put(`/builders/${id}`, data),
-  delete: (id) => api.delete(`/builders/${id}`),
-  getProjects: (id) => api.get(`/builders/${id}/projects`),
-  getMyProfile: () => api.get('/builders/my-profile'),
-};
-
-export const agentAPI = {
-  getAll: (params) => api.get('/agents', { params }),
-  getOne: (id) => api.get(`/agents/${id}`),
-  create: (data) => api.post('/agents', data),
-  update: (id, data) => api.patch(`/agents/${id}`, data),
-  delete: (id) => api.delete(`/agents/${id}`),
-  getStats: (id) => api.get(`/agents/${id}/stats`),
-};
-
-export const magazineAPI = {
-  getAll: (params) => api.get('/content', { params }),
-  getOne: (id) => api.get(`/content/${id}`),
-  getById: (id) => api.get(`/content/${id}`),
-  create: (data) => api.post('/content', data),
-  update: (id, data) => api.patch(`/content/${id}`, data),
-  delete: (id) => api.delete(`/content/${id}`),
-  getFeatured: () => api.get('/content?category=magazine_edition'),
-  getTrending: () => api.get('/content?category=magazine_edition&sort=-views'),
-  getCategories: () => api.get('/content/categories'),
-  share: (id) => api.post(`/content/${id}/share`),
-};
 
 // ------------------------------------------------------------------
 // Article API – CRUD operations for article/content entities
