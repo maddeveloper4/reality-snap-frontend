@@ -92,7 +92,13 @@ export default function CreateListingPage() {
         propertySubType: form.propertySubType,
         listingType: form.listingType === 'buy' ? 'sale' : form.listingType,
         price: Number(form.price),
-        address: form.address,
+        address: {
+          line1: [form.address.street, form.address.landmark].filter(Boolean).join(', '),
+          locality: form.address.locality,
+          city: form.address.city,
+          state: form.address.state,
+          pincode: form.address.pincode
+        },
         location: form.location,
         media: form.media,
         amenities: form.amenities,

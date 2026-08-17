@@ -35,6 +35,8 @@ export default function PropertyDetailPage() {
   const [aiScore, setAiScore] = useState(null);
   const [emiData, setEmiData] = useState({ loanAmount: '', interestRate: '8.5', tenure: '240' });
   const [emiResult, setEmiResult] = useState(null);
+  const [showShareModal, setShowShareModal] = useState(false);
+  const [showMapModal, setShowMapModal] = useState(false);
   const [activeImageIndex, setActiveImageIndex] = useState(0);
 
   useEffect(() => {
@@ -299,10 +301,14 @@ export default function PropertyDetailPage() {
                 <p className="text-sm font-bold text-[#4B566B] flex items-center gap-1.5 mb-4">
                   <FiMapPin className="text-[#0E9B00]" size={16} /> {property.address?.locality || 'Hyderabad'}, {property.address?.city || 'Telangana'}
                 </p>
-                <div className="h-[250px] rounded-2xl overflow-hidden border border-slate-200 relative">
-                  <PropertyMap properties={[{ ...property, coords: property.location?.coordinates ? { lng: property.location.coordinates[0], lat: property.location.coordinates[1] } : { lat: 17.3850, lng: 78.4867 } }]} />
-                  <button className="absolute bottom-4 left-1/2 -translate-x-1/2 px-6 py-2 bg-[#0E9B00] text-white text-xs font-bold rounded-xl shadow-lg z-10 flex items-center gap-2 hover:bg-[#0F7715] transition-colors">
-                    <FiMap /> Open on map
+                <div className="h-[250px] rounded-2xl overflow-hidden border border-slate-200 relative group">
+                  <PropertyMap 
+                    properties={[{ ...property, coords: property.location?.coordinates ? { lng: property.location.coordinates[0], lat: property.location.coordinates[1] } : { lat: 17.3850, lng: 78.4867 } }]} 
+                    center={property.location?.coordinates ? { lng: property.location.coordinates[0], lat: property.location.coordinates[1] } : { lat: 17.3850, lng: 78.4867 }}
+                    zoom={15}
+                  />
+                  <button onClick={() => setShowMapModal(true)} className="absolute bottom-4 left-1/2 -translate-x-1/2 px-6 py-2 bg-[#0E9B00] text-white text-xs font-bold rounded-xl shadow-lg z-[400] flex items-center gap-2 hover:bg-[#0F7715] transition-colors">
+                    <FiMap /> Full Screen
                   </button>
                 </div>
               </div>
@@ -433,6 +439,25 @@ export default function PropertyDetailPage() {
           </div>
         </div>
       </div>
+
+      {/* Full Screen Map Modal */}
+      {showMapModal && (
+        <div className="fixed inset-0 z-50 flex items-center justify-center bg-slate-900/80 p-4 sm:p-8 backdrop-blur-sm">
+          <div className="bg-white w-full h-full max-w-6xl rounded-2xl overflow-hidden shadow-2xl relative flex flex-col">
+            <div className="flex justify-between items-center p-4 border-b border-slate-100">
+              <h3 className="font-bold text-lg">Location Map</h3>
+              <button onClick={() => setShowMapModal(false)} className="p-2 hover:bg-slate-100 rounded-full transition-colors"><FiX size={24}/></button>
+            </div>
+            <div className="flex-1 relative z-0">
+              <PropertyMap 
+                properties={[{ ...property, coords: property.location?.coordinates ? { lng: property.location.coordinates[0], lat: property.location.coordinates[1] } : { lat: 17.3850, lng: 78.4867 } }]} 
+                center={property.location?.coordinates ? { lng: property.location.coordinates[0], lat: property.location.coordinates[1] } : { lat: 17.3850, lng: 78.4867 }}
+                zoom={16}
+              />
+            </div>
+          </div>
+        </div>
+      )}
 
       {/* 5. You might be interested in */}
       {similarProperties.length > 0 && (
