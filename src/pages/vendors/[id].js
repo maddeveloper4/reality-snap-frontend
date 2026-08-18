@@ -3,8 +3,8 @@ import { useRouter } from 'next/router';
 import Link from 'next/link';
 import Head from 'next/head';
 import { vendorAPI, reviewAPI } from '@/services/api';
-import { FiStar, FiMapPin, FiMail, FiPhone, FiCheck, FiChevronRight, FiChevronLeft, FiGrid, FiClock, FiShield, FiBriefcase, FiX, FiCheckCircle, FiGlobe } from 'react-icons/fi';
-import toast from 'react-hot-toast';
+import { FiStar, FiMapPin, FiPhone, FiCheck, FiChevronRight, FiChevronLeft, FiGrid, FiClock, FiShield, FiBriefcase, FiX, FiCheckCircle, FiGlobe } from 'react-icons/fi';
+
 import WriteReviewModal from '@/components/reviews/WriteReviewModal';
 import { getImageUrl } from '@/utils/media';
 
@@ -18,7 +18,7 @@ export default function VendorDetailPage() {
   const [selectedProject, setSelectedProject] = useState(null);
   const [showAllProjects, setShowAllProjects] = useState(false);
   const [isReviewModalOpen, setIsReviewModalOpen] = useState(false);
-  
+
   const [contactForm, setContactForm] = useState({ name: '', email: '', message: '' });
 
   useEffect(() => { if (id) fetchVendor(); }, [id]);
@@ -27,7 +27,7 @@ export default function VendorDetailPage() {
     try {
       const vendorRes = await vendorAPI.getOne(id);
       setVendor(vendorRes.data.data);
-      
+
       try {
         const reviewRes = await reviewAPI.getAll({ targetType: 'vendor', targetId: id });
         setReviews(reviewRes.data.data || []);
@@ -35,7 +35,7 @@ export default function VendorDetailPage() {
         console.warn('Failed to load reviews:', reviewErr);
         setReviews([]);
       }
-    } catch (err) { 
+    } catch (err) {
       console.error(err);
       setVendor(null);
       setReviews([]);
@@ -52,7 +52,7 @@ export default function VendorDetailPage() {
 
   const galleryImages = [];
   const galleryVideos = [];
-  
+
   if (vendor.portfolio && vendor.portfolio.length > 0) {
     vendor.portfolio.forEach(item => {
       if (item.images && Array.isArray(item.images)) galleryImages.push(...item.images);
@@ -67,10 +67,10 @@ export default function VendorDetailPage() {
       <Head>
         <title>{vendor.name} · Reality Snap</title>
       </Head>
-      
+
       <div className="bg-[#F4F6F9] min-h-screen pb-16">
         <div className="max-w-[1200px] mx-auto px-4 pt-6">
-          
+
           {/* Breadcrumb */}
           <div className="flex items-center gap-2 text-xs font-medium text-slate-500 mb-6">
             <Link href="/" className="hover:text-[#0E9B00]">Home</Link>
@@ -100,7 +100,7 @@ export default function VendorDetailPage() {
                 <FiMapPin className="text-[#0E9B00]" /> {vendor.address?.city || 'Hyderabad'}
               </p>
             </div>
-            
+
             <div className="flex items-center gap-2">
               <FiStar className="text-yellow-400 fill-yellow-400" size={20} />
               <span className="text-lg font-bold text-[#1D293D]">{vendor.rating?.toFixed(1) || '4.8'}</span>
@@ -110,10 +110,10 @@ export default function VendorDetailPage() {
 
           {/* Main 2-Column Layout */}
           <div className="flex flex-col lg:flex-row gap-8">
-            
+
             {/* Left Column */}
             <div className="flex-1 space-y-8">
-              
+
               {/* Pricing & CTA Banner */}
               <div className="bg-white rounded-2xl shadow-sm border border-slate-100 p-6 flex items-center justify-between">
                 <div>
@@ -131,7 +131,7 @@ export default function VendorDetailPage() {
                 <p className="text-sm text-[#4B566B] leading-relaxed mb-8">
                   {vendor.description}
                 </p>
-                
+
                 <div className="flex flex-wrap gap-4">
                   <div className="flex-1 min-w-[150px] flex items-center gap-4 bg-[#ECFCE6]/40 border border-[#0E9B00]/10 rounded-xl p-4">
                     <div className="w-10 h-10 rounded-full bg-[#ECFCE6] text-[#0E9B00] flex items-center justify-center shrink-0">
@@ -174,12 +174,12 @@ export default function VendorDetailPage() {
                     </div>
                   </div>
                 </div>
-                
+
                 {galleryImages.length > 0 || galleryVideos.length > 0 ? (
                   <div className="grid grid-cols-2 md:grid-cols-3 gap-4 mb-6">
                     {galleryImages.slice(0, 6).map((img, idx) => (
                       <div key={idx} className="h-32 bg-slate-200 rounded-xl overflow-hidden cursor-pointer" onClick={() => setSelectedMedia({ type: 'image', url: getImageUrl(img) })}>
-                        <img src={getImageUrl(img)} alt={`Gallery ${idx+1}`} className="w-full h-full object-cover hover:scale-105 transition-transform" />
+                        <img src={getImageUrl(img)} alt={`Gallery ${idx + 1}`} className="w-full h-full object-cover hover:scale-105 transition-transform" />
                       </div>
                     ))}
                     {galleryVideos.slice(0, 2).map((vid, idx) => (
@@ -198,7 +198,7 @@ export default function VendorDetailPage() {
                     <p className="text-sm text-slate-500">No media in portfolio yet.</p>
                   </div>
                 )}
-                
+
                 {(galleryImages.length > 6 || galleryVideos.length > 2) && (
                   <button className="px-6 py-2 bg-white border border-[#0E9B00] text-[#0E9B00] text-sm font-bold rounded-lg hover:bg-[#ECFCE6] transition-colors">
                     View More
@@ -214,7 +214,7 @@ export default function VendorDetailPage() {
                     <button onClick={() => setShowAllProjects(true)} className="text-sm font-bold text-[#0E9B00] hover:underline">View All Projects</button>
                   )}
                 </div>
-                
+
                 {featuredProjects.length > 0 ? (
                   <div className="grid md:grid-cols-3 gap-5">
                     {featuredProjects.map((project, idx) => (
@@ -258,13 +258,13 @@ export default function VendorDetailPage() {
                     <Link href="#" className="text-sm font-bold text-[#0E9B00] hover:underline">View All Reviews</Link>
                   </div>
                 </div>
-                
+
                 {reviews.length > 0 ? (
                   <div className="flex gap-4 overflow-hidden relative pb-2 mb-6">
                     <button className="absolute left-0 top-1/2 -translate-y-1/2 w-8 h-8 rounded-full bg-white border border-slate-200 shadow-sm flex items-center justify-center text-slate-400 hover:text-[#0E9B00] hover:border-[#0E9B00] z-10 -ml-4">
                       <FiChevronLeft />
                     </button>
-                    
+
                     {reviews.map((review, i) => (
                       <div key={i} className="flex-1 min-w-[280px] border border-slate-200 rounded-xl p-5 bg-slate-50/50">
                         <div className="flex items-center gap-3 mb-3">
@@ -286,7 +286,7 @@ export default function VendorDetailPage() {
                         </p>
                       </div>
                     ))}
-                    
+
                     <button className="absolute right-0 top-1/2 -translate-y-1/2 w-8 h-8 rounded-full bg-[#0E9B00] text-white shadow-sm flex items-center justify-center hover:bg-[#0F7715] z-10 -mr-4">
                       <FiChevronRight />
                     </button>
@@ -296,7 +296,7 @@ export default function VendorDetailPage() {
                     <p className="text-sm text-slate-500">No reviews yet for this vendor.</p>
                   </div>
                 )}
-                
+
                 <button onClick={() => setIsReviewModalOpen(true)} className="px-6 py-2 bg-[#0E9B00] text-white text-sm font-bold rounded-lg hover:bg-[#0F7715] transition-colors">
                   Write a Review
                 </button>
@@ -306,54 +306,54 @@ export default function VendorDetailPage() {
 
             {/* Right Column (Sidebar) */}
             <div className="w-full lg:w-[350px] space-y-6 sticky top-24 h-fit">
-              
+
               {/* Contact Widget */}
               <div className="bg-white rounded-2xl shadow-lg border border-slate-100 p-6">
                 <h3 className="text-lg font-bold text-[#1D293D] mb-4">Contact Us</h3>
-                
+
                 <div className="flex items-center gap-4 p-4 bg-[#F4F6F9] rounded-xl mb-6">
                   <div className="w-12 h-12 bg-white rounded-full shadow-sm border border-slate-100 flex items-center justify-center text-[#1D293D] font-bold text-xl overflow-hidden">
-                     {vendor.logo ? <img src={getImageUrl(vendor.logo)} className="w-full h-full object-cover" alt="" /> : vendor.name[0]}
+                    {vendor.logo ? <img src={getImageUrl(vendor.logo)} className="w-full h-full object-cover" alt="" /> : vendor.name[0]}
                   </div>
                   <div>
                     <p className="font-bold text-[#1D293D] text-sm">{vendor.name}</p>
-                    <p className="text-xs text-[#626A78] flex items-center gap-1 mt-0.5"><FiPhone size={10} className="text-[#0E9B00]"/> {vendor.phone || 'Not provided'}</p>
+                    <p className="text-xs text-[#626A78] flex items-center gap-1 mt-0.5"><FiPhone size={10} className="text-[#0E9B00]" /> {vendor.phone || 'Not provided'}</p>
                   </div>
                 </div>
 
                 <form onSubmit={(e) => e.preventDefault()} className="space-y-4">
                   <div>
                     <label className="block text-xs font-bold text-[#1D293D] mb-1.5">Name</label>
-                    <input 
-                      type="text" 
-                      placeholder="Your full name" 
+                    <input
+                      type="text"
+                      placeholder="Your full name"
                       className="w-full px-4 py-2.5 bg-[#F4F6F9] border border-slate-200 rounded-xl text-sm focus:outline-none focus:border-[#0E9B00] focus:ring-1 focus:ring-[#0E9B00]"
                       value={contactForm.name}
-                      onChange={e => setContactForm({...contactForm, name: e.target.value})}
+                      onChange={e => setContactForm({ ...contactForm, name: e.target.value })}
                     />
                   </div>
                   <div>
                     <label className="block text-xs font-bold text-[#1D293D] mb-1.5">Email</label>
-                    <input 
-                      type="email" 
-                      placeholder="Your email address" 
+                    <input
+                      type="email"
+                      placeholder="Your email address"
                       className="w-full px-4 py-2.5 bg-[#F4F6F9] border border-slate-200 rounded-xl text-sm focus:outline-none focus:border-[#0E9B00] focus:ring-1 focus:ring-[#0E9B00]"
                       value={contactForm.email}
-                      onChange={e => setContactForm({...contactForm, email: e.target.value})}
+                      onChange={e => setContactForm({ ...contactForm, email: e.target.value })}
                     />
                   </div>
                   <div>
                     <label className="block text-xs font-bold text-[#1D293D] mb-1.5">Message</label>
-                    <textarea 
-                      placeholder="I'm interested in..." 
+                    <textarea
+                      placeholder="I'm interested in..."
                       rows={4}
                       className="w-full px-4 py-3 bg-[#F4F6F9] border border-slate-200 rounded-xl text-sm focus:outline-none focus:border-[#0E9B00] focus:ring-1 focus:ring-[#0E9B00] resize-none"
                       value={contactForm.message}
-                      onChange={e => setContactForm({...contactForm, message: e.target.value})}
+                      onChange={e => setContactForm({ ...contactForm, message: e.target.value })}
                     ></textarea>
                   </div>
-                  <button 
-                    type="submit" 
+                  <button
+                    type="submit"
                     className="w-full py-3.5 bg-white border border-[#0E9B00] hover:bg-[#ECFCE6] text-[#0E9B00] font-bold text-sm rounded-xl transition-colors"
                   >
                     Send Message
@@ -409,7 +409,7 @@ export default function VendorDetailPage() {
                     </div>
                   </li>
                 </ul>
-                
+
                 <div className="mt-6 pt-5 border-t border-slate-100">
                   <h4 className="font-bold text-[#1D293D] text-sm mb-3">Our Services</h4>
                   <div className="flex flex-wrap gap-2">
@@ -428,7 +428,7 @@ export default function VendorDetailPage() {
           </div>
         </div>
       </div>
-      
+
       {/* Fullscreen Media Lightbox */}
       {selectedMedia && (
         <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/90 backdrop-blur-sm" onClick={() => setSelectedMedia(null)}>
@@ -452,7 +452,7 @@ export default function VendorDetailPage() {
             <button className="absolute top-4 right-4 w-8 h-8 flex items-center justify-center rounded-full bg-slate-100 text-slate-600 hover:bg-slate-200 z-10 transition-colors" onClick={() => setSelectedProject(null)}>
               <FiX size={20} />
             </button>
-            
+
             <div className="p-6 md:p-8 border-b border-slate-100 shrink-0">
               <span className="px-3 py-1 bg-[#ECFCE6] text-[#0E9B00] text-xs font-bold rounded-full mb-3 inline-block capitalize">
                 {vendor.category?.replace(/_/g, ' ') || 'Project'}
@@ -462,7 +462,7 @@ export default function VendorDetailPage() {
                 <p className="text-sm text-[#4B566B] leading-relaxed max-w-2xl">{selectedProject.description}</p>
               )}
             </div>
-            
+
             <div className="p-6 md:p-8 overflow-y-auto bg-slate-50 flex-1">
               <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
                 {selectedProject.images?.map((img, idx) => (
@@ -504,7 +504,7 @@ export default function VendorDetailPage() {
                 <FiX size={20} />
               </button>
             </div>
-            
+
             <div className="p-6 md:p-8 overflow-y-auto bg-slate-50 flex-1">
               <div className="grid md:grid-cols-3 gap-6">
                 {vendor.portfolio?.map((project, idx) => (
