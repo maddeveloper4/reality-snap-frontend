@@ -86,6 +86,9 @@ export default function PropertyDetailPage() {
         property: property._id,
         seller: property.owner?._id || null,
         type: 'property_inquiry',
+        name: contactForm.name,
+        email: contactForm.email,
+        phone: contactForm.phone,
         message: contactForm.message,
         contactMethod: 'in_app',
       });
@@ -395,6 +398,17 @@ export default function PropertyDetailPage() {
                       className="w-full px-4 py-2.5 bg-white border border-slate-200 rounded-xl text-xs focus:outline-none focus:border-[#0E9B00]"
                       value={contactForm.email}
                       onChange={e => setContactForm({ ...contactForm, email: e.target.value })}
+                    />
+                  </div>
+                  <div>
+                    <label className="block text-[11px] font-bold text-[#1D293D] mb-1.5">Phone</label>
+                    <input
+                      type="tel"
+                      required
+                      placeholder="Your phone number"
+                      className="w-full px-4 py-2.5 bg-white border border-slate-200 rounded-xl text-xs focus:outline-none focus:border-[#0E9B00]"
+                      value={contactForm.phone}
+                      onChange={e => setContactForm({ ...contactForm, phone: e.target.value })}
                     />
                   </div>
                   <div>
