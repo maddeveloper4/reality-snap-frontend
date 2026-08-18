@@ -17,16 +17,18 @@ export function AuthProvider({ children }) {
       const token = localStorage.getItem('token');
       if (!token) { setLoading(false); return; }
       
+      let isVendor = false;
       try {
+        const payload = JSON.parse(atob(token.split('.')[1]));
+        isVendor = payload.role === 'vendor' || payload.user?.role === 'vendor';
+      } catch (e) {}
+      
+      if (isVendor) {
+        const { data } = await vendorAPI.getMyProfile();
+        setUser(data.data?.vendor || data.data);
+      } else {
         const { data } = await authAPI.getMe();
         setUser(data.data?.user || data.data);
-      } catch (err) {
-        try {
-          const { data: vendorData } = await vendorAPI.getMyProfile();
-          setUser(vendorData.data?.vendor || vendorData.data);
-        } catch (vendorErr) {
-          throw err;
-        }
       }
     } catch {
       localStorage.removeItem('token');
