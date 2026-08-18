@@ -408,13 +408,6 @@ export default function VendorDetailPage() {
                       <a href={`tel:${vendor.phone}`} className="text-[#007BFF] font-medium text-xs hover:underline">{vendor.phone || '+91 98765 43210'}</a>
                     </div>
                   </li>
-                  <li className="flex gap-3 text-sm">
-                    <FiGlobe className="text-[#0E9B00] shrink-0 mt-0.5" size={16} />
-                    <div className="flex-1 flex justify-between">
-                      <span className="font-bold text-[#1D293D]">Website</span>
-                      <a href={vendor.website} className="text-[#007BFF] font-medium text-xs hover:underline line-clamp-1 text-right">{vendor.website || 'Visit Website'}</a>
-                    </div>
-                  </li>
                 </ul>
                 
                 <div className="mt-6 pt-5 border-t border-slate-100">
