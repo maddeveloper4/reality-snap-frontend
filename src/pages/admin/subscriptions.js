@@ -28,7 +28,11 @@ export default function AdminSubscriptions() {
 
   if (authLoading || !user || user.role !== 'admin') return null;
 
-  const planCounts = subscriptions.reduce((acc, s) => { acc[s.plan] = (acc[s.plan] || 0) + 1; return acc; }, {});
+  const planCounts = subscriptions.reduce((acc, sub) => { 
+    const plan = sub.subscription?.plan || sub.plan || 'free';
+    acc[plan] = (acc[plan] || 0) + 1; 
+    return acc; 
+  }, {});
 
   return (
     <div className="min-h-screen bg-slate-50 dark:bg-[var(--background)]">
@@ -58,20 +62,27 @@ export default function AdminSubscriptions() {
                 <th className="text-left px-4 py-3 text-slate-500 font-medium">Expires</th>
               </tr></thead>
               <tbody>
-                {subscriptions.map((sub) => (
+                {subscriptions.map((sub) => {
+                  const subPlan = sub.subscription?.plan || sub.plan || 'Free';
+                  const subStatus = sub.subscription?.status || sub.status || 'N/A';
+                  const subAmount = sub.subscription?.amount || sub.amount || 0;
+                  const expires = sub.subscription?.expiresAt || sub.subscription?.endDate || sub.endDate;
+                  
+                  return (
                   <tr key={sub._id} className="border-b border-slate-100 dark:border-slate-700/50">
                     <td className="px-4 py-3">
-                      <div className="font-medium text-slate-900 dark:text-white">{sub.user?.name || 'N/A'}</div>
-                      <div className="text-xs text-slate-500">{sub.user?.email}</div>
+                      <div className="font-medium text-slate-900 dark:text-white">{sub.name || sub.user?.name || 'N/A'}</div>
+                      <div className="text-xs text-slate-500">{sub.email || sub.user?.email}</div>
                     </td>
-                    <td className="px-4 py-3 capitalize font-medium text-slate-900 dark:text-white">{sub.plan}</td>
+                    <td className="px-4 py-3 capitalize font-medium text-slate-900 dark:text-white">{subPlan}</td>
                     <td className="px-4 py-3">
-                      <span className={`px-2 py-0.5 text-xs rounded-full font-medium ${sub.status === 'active' ? 'bg-green-100 text-green-700' : sub.status === 'expired' ? 'bg-red-100 text-red-700' : 'bg-slate-100 text-slate-700'}`}>{sub.status}</span>
+                      <span className={`px-2 py-0.5 text-xs rounded-full font-medium ${subStatus === 'active' ? 'bg-green-100 text-green-700' : subStatus === 'expired' ? 'bg-red-100 text-red-700' : 'bg-slate-100 text-slate-700'}`}>{subStatus}</span>
                     </td>
-                    <td className="px-4 py-3 text-slate-600 dark:text-slate-300">{formatPrice(sub.amount || 0)}</td>
-                    <td className="px-4 py-3 text-slate-500 text-xs">{sub.endDate ? new Date(sub.endDate).toLocaleDateString('en-IN') : 'N/A'}</td>
+                    <td className="px-4 py-3 text-slate-600 dark:text-slate-300">{formatPrice(subAmount)}</td>
+                    <td className="px-4 py-3 text-slate-500 text-xs">{expires ? new Date(expires).toLocaleDateString('en-IN') : 'N/A'}</td>
                   </tr>
-                ))}
+                  );
+                })}
               </tbody>
             </table>
             {subscriptions.length === 0 && !loading && <p className="text-center py-8 text-sm text-slate-500">No subscriptions found.</p>}
