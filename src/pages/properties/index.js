@@ -676,7 +676,7 @@ export default function PropertiesPage() {
                   property={{ ...property, area: property.area ?? property.size, approvalLabel: property.isVerified ? 'RERA' : undefined, listingType: filters.listingType }}
                   href={`/properties/${property.slug || property._id}`}
                   postedAgo={timeAgo(property.createdAt)}
-                  saved={user?.savedProperties?.includes(property._id)}
+                  saved={property.isSaved || user?.savedProperties?.includes(property._id)}
                   onToggleSave={handleToggleSave}
                 />
               ))}
