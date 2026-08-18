@@ -3,8 +3,10 @@ import dynamic from 'next/dynamic';
 import { useRouter } from 'next/router';
 import Link from 'next/link';
 import Head from 'next/head';
+import { useAuth } from '@/context/AuthContext';
 import { propertyAPI } from '@/services/api';
 import { formatPrice, formatArea, timeAgo } from '@/utils/cn';
+import toast from 'react-hot-toast';
 import { HYDERABAD_LOCALITIES, CITY } from '@/utils/locations';
 import PropertyCard from '@/components/property/PropertyCard';
 import { FiFilter, FiGrid, FiMap, FiMapPin, FiHeart, FiChevronDown, FiX, FiCheck, FiHome, FiLock, FiList, FiSearch } from 'react-icons/fi';
@@ -29,6 +31,7 @@ const filterOptions = {
 
 export default function PropertiesPage() {
   const router = useRouter();
+  const { user, checkAuth } = useAuth();
   const [properties, setProperties] = useState([]);
   const [loading, setLoading] = useState(true);
   const [pagination, setPagination] = useState({});
@@ -91,6 +94,21 @@ export default function PropertiesPage() {
       console.error(err);
     } finally {
       setLoading(false);
+    }
+  };
+
+  const handleToggleSave = async (property) => {
+    if (!user) {
+      toast.error('Please log in to save properties');
+      router.push('/auth/login');
+      return;
+    }
+    try {
+      await propertyAPI.save(property._id);
+      checkAuth(); // Refresh user state to update saved properties
+      toast.success('Saved properties updated');
+    } catch (err) {
+      toast.error('Failed to save property');
     }
   };
 
@@ -659,6 +677,8 @@ export default function PropertiesPage() {
                   property={{ ...property, area: property.area ?? property.size, approvalLabel: property.isVerified ? 'RERA' : undefined, listingType: filters.listingType }}
                   href={`/properties/${property.slug || property._id}`}
                   postedAgo={timeAgo(property.createdAt)}
+                  saved={user?.savedProperties?.includes(property._id)}
+                  onToggleSave={handleToggleSave}
                 />
               ))}
             </div>
