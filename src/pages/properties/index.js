@@ -89,7 +89,7 @@ export default function PropertiesPage() {
       const params = Object.fromEntries(Object.entries({ ...rest, city: CITY, sort, page }).filter(([_, v]) => v));
       const { data } = await propertyAPI.getAll(params);
       setProperties(data.data || []);
-      setPagination(data.pagination || {});
+      setPagination(data.meta || {});
     } catch (err) {
       console.error(err);
     } finally {
