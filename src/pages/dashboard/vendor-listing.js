@@ -376,11 +376,11 @@ export default function VendorListingPage() {
                 </div>
                 <div>
                   <div className="flex items-center justify-between mb-2">
-                    <label className={labelClass + ' mb-0'}>Portfolio</label>
+                    <label className={labelClass + ' mb-0'}>Projects</label>
                     <button type="button" onClick={addPortfolioItem} className="flex items-center gap-1 text-xs font-medium text-brand-600 hover:text-brand-700"><FiPlus size={14} /> Add Project</button>
                   </div>
                   {form.portfolio.length === 0 ? (
-                    <p className="text-xs text-slate-400">No portfolio projects added yet.</p>
+                    <p className="text-xs text-slate-400">No projects added yet.</p>
                   ) : (
                     <div className="space-y-3">
                       {form.portfolio.map((p, i) => (
@@ -479,7 +479,7 @@ export default function VendorListingPage() {
 
                   <div><span className="text-slate-500">Pricing:</span> <span className="font-medium">{form.pricing.startingPrice ? `₹${Number(form.pricing.startingPrice).toLocaleString('en-IN')} / ${form.pricing.type.replace(/_/g, ' ')}` : '—'}</span></div>
                   <div><span className="text-slate-500">Contact:</span> <span className="font-medium">{form.contactPhone || form.contactEmail || '—'}</span></div>
-                  <div><span className="text-slate-500">Portfolio:</span> <span className="font-medium">{form.portfolio.filter((p) => p.title || p.image).length} project(s)</span></div>
+                  <div><span className="text-slate-500">Projects:</span> <span className="font-medium">{form.portfolio.filter((p) => p.title || p.image).length} project(s)</span></div>
                 </div>
                 <p className="text-xs text-slate-400 pt-2 border-t border-slate-100 dark:border-slate-700">New listings are submitted for review and go live once approved.</p>
               </div>
