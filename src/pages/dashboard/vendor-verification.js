@@ -42,7 +42,7 @@ export default function VendorVerificationPage() {
     userAPI.getKYCStatus()
       .then(({ data }) => {
         setStatus(data.data?.status || 'unsubmitted');
-        setRejectReason(data.data?.rejectReason || data.data?.reason || '');
+        setRejectReason(data.data?.rejectionReason || data.data?.rejectReason || data.data?.reason || '');
       })
       .catch(() => setStatus('unsubmitted'));
   }, [user]);
@@ -50,13 +50,9 @@ export default function VendorVerificationPage() {
   const statusCopy = useMemo(() => {
     if (status === 'approved') return 'Your vendor verification is approved.';
     if (status === 'pending') return 'Your documents are under review.';
-    if (status === 'rejected') {
-      return rejectReason 
-        ? `Your last submission was rejected. Reason: ${rejectReason}`
-        : 'Your last submission was rejected. Please resubmit with clearer documents.';
-    }
+    if (status === 'rejected') return 'Your last submission was rejected. Please resubmit with clearer documents.';
     return 'Submit your business verification documents to unlock vendor listings.';
-  }, [status, rejectReason]);
+  }, [status]);
 
   const statusTone =
     status === 'approved'
@@ -119,12 +115,20 @@ export default function VendorVerificationPage() {
                   <h1 className="text-3xl font-bold tracking-tight text-ink-900 dark:text-white md:text-4xl">Vendor Verification</h1>
                   <p className="mt-3 max-w-2xl text-base leading-7 text-ink-600 dark:text-slate-300">{statusCopy}</p>
                 </div>
-                <div className={`inline-flex items-center gap-3 rounded-2xl border px-4 py-3 text-sm font-medium ${statusTone}`}>
-                  {statusIcon}
-                  <div>
-                    <div className="text-xs uppercase tracking-wide opacity-70">Current Status</div>
-                    <div className="font-semibold capitalize">{status}</div>
+                <div className="flex flex-col lg:items-end gap-3">
+                  <div className={`inline-flex items-center gap-3 rounded-2xl border px-4 py-3 text-sm font-medium w-fit ${statusTone}`}>
+                    {statusIcon}
+                    <div>
+                      <div className="text-xs uppercase tracking-wide opacity-70">Current Status</div>
+                      <div className="font-semibold capitalize">{status}</div>
+                    </div>
                   </div>
+                  {status === 'rejected' && rejectReason && (
+                    <div className="text-sm p-3 rounded-xl bg-rose-50 text-rose-800 border border-rose-200 lg:text-right max-w-sm dark:bg-rose-900/20 dark:border-rose-900/30 dark:text-rose-200">
+                      <span className="font-bold block mb-1">Reason for rejection:</span>
+                      {rejectReason}
+                    </div>
+                  )}
                 </div>
               </div>
             </div>
