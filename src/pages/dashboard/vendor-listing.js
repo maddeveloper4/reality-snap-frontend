@@ -14,7 +14,7 @@ const emptyForm = {
   name: '', category: 'interior_design', description: '',
   yearsInOperation: '', teamSize: '', cities: [], availability: true,
   address: { street: '', city: CITY, state: STATE, pincode: '' },
-  contactEmail: '', contactPhone: '', whatsappNumber: '', website: '',
+  contactEmail: '', contactPhone: '', whatsappNumber: '',
   pricing: { type: 'per_project', startingPrice: '', currency: 'INR' },
   logo: '', coverImage: '', portfolio: [],
 };
@@ -71,7 +71,7 @@ export default function VendorListingPage() {
           availability: v.availability !== false,
           address: { street: v.address ? v.address.split(', ')[0] || '' : '', city: CITY, state: STATE, pincode: v.address ? v.address.split(', ')[1] || '' : '' },
           contactEmail: v.email || '', contactPhone: v.phone || '',
-          whatsappNumber: v.whatsappNumber || '', website: v.website || '',
+          whatsappNumber: v.whatsappNumber || '',
           pricing: { type: v.pricing?.type || 'per_project', startingPrice: v.pricing?.startingPrice ?? '', currency: v.pricing?.currency || 'INR' },
           logo: v.logo || '', coverImage: v.coverImage || '',
           portfolio: (v.portfolio || []).map((p) => ({ title: p.title || '', description: p.description || '', images: p.images || [], videoUrls: p.videoUrls || [] })),
@@ -168,7 +168,6 @@ export default function VendorListingPage() {
     description: form.description,
     phone: form.contactPhone,
     email: form.contactEmail,
-    website: form.website?.trim() || undefined,
     city: CITY,
     address: [form.address.street, form.address.pincode, form.address.city, form.address.state].filter(Boolean).join(', '),
     yearsInOperation: form.yearsInOperation === '' ? undefined : Number(form.yearsInOperation),
@@ -193,15 +192,6 @@ export default function VendorListingPage() {
     if (!form.description.trim()) { toast.error('Description is required'); setStep(0); return; }
     if (!form.contactPhone.trim()) { toast.error('Contact phone is required'); setStep(2); return; }
     if (!form.contactEmail.trim()) { toast.error('Contact email is required'); setStep(2); return; }
-    if (form.website.trim()) {
-      try {
-        new URL(form.website.trim());
-      } catch {
-        toast.error('Website must be a valid URL, like https://example.com');
-        setStep(2);
-        return;
-      }
-    }
     setLoading(true);
     try {
       const payload = buildPayload();
@@ -355,7 +345,6 @@ export default function VendorListingPage() {
                   <div><label className={labelClass}>Contact Email</label><input type="email" value={form.contactEmail} onChange={(e) => updateForm('contactEmail', e.target.value)} placeholder="contact@business.com" className={inputClass} /></div>
                   <div><label className={labelClass}>Contact Phone</label><input value={form.contactPhone} onChange={(e) => updateForm('contactPhone', e.target.value)} placeholder="+91 98765 43210" className={inputClass} /></div>
                   <div><label className={labelClass}>WhatsApp Number</label><input value={form.whatsappNumber} onChange={(e) => updateForm('whatsappNumber', e.target.value)} placeholder="+91 98765 43210" className={inputClass} /></div>
-                  <div><label className={labelClass}>Website</label><input value={form.website} onChange={(e) => updateForm('website', e.target.value)} placeholder="https://..." className={inputClass} /></div>
                 </div>
               </div>
             )}
