@@ -213,7 +213,7 @@ export default function PropertyDetailPage() {
                     {formatPrice(property.price)}{isRent ? ' / month' : ''}
                   </p>
                 </div>
-                <button className="px-8 py-3 bg-[#0E9B00] text-white font-bold rounded-xl hover:bg-[#0F7715] transition-colors shadow-sm">
+                <button onClick={() => document.getElementById('contact-form')?.scrollIntoView({ behavior: 'smooth' })} className="px-8 py-3 bg-[#0E9B00] text-white font-bold rounded-xl hover:bg-[#0F7715] transition-colors shadow-sm">
                   Contact Agent
                 </button>
               </div>
@@ -363,8 +363,7 @@ export default function PropertyDetailPage() {
             {/* Right Column (Sidebar) */}
             <div className="space-y-8 sticky top-24 self-start">
 
-              {/* Sticky Contact Form */}
-              <div className="bg-white rounded-2xl shadow-lg border border-slate-100 p-6">
+              <div id="contact-form" className="bg-white rounded-2xl shadow-lg border border-slate-100 p-6">
                 <h3 className="text-sm font-bold text-[#1D293D] mb-4">Contact us</h3>
 
                 <div className="flex items-center gap-3 p-3 border border-slate-100 rounded-xl mb-6 shadow-sm">
