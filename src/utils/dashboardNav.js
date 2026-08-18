@@ -28,7 +28,7 @@ export function getDashboardLinks(role) {
   if (role === 'vendor') {
     return [
       { href: '/dashboard', label: 'Overview', icon: FiBarChart2 },
-      { href: '/dashboard/vendor-listing', label: 'Create Listing', icon: FiPlus },
+      { href: '/vendor/listings/create', label: 'Create Listing', icon: FiPlus },
       { href: '/dashboard/vendor-listings', label: 'My Listings', icon: FiList },
       { href: '/dashboard/leads', label: 'Leads & Inquiries', icon: FiUsers },
       { href: '/dashboard/chat', label: 'Messages', icon: FiMessageSquare },
