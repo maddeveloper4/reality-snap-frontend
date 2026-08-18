@@ -1,7 +1,9 @@
 import { useState, useEffect } from 'react';
+import Head from 'next/head';
 import { useRouter } from 'next/router';
 import { useAuth } from '@/context/AuthContext';
 import { vendorAPI, userAPI, uploadAPI } from '@/services/api';
+import { getImageUrl } from '@/utils/media';
 import { VENDOR_CATEGORIES, VENDOR_PRICING_TYPES } from '@/utils/dashboardNav';
 import { HYDERABAD_LOCALITIES, CITY, STATE } from '@/utils/locations';
 import toast from 'react-hot-toast';
@@ -399,7 +401,7 @@ export default function VendorListingPage() {
                                 <div className="grid grid-cols-4 gap-2 mb-3">
                                   {p.images.map((imgUrl, imgIdx) => (
                                     <div key={imgIdx} className="relative group aspect-square rounded-md overflow-hidden bg-slate-100 border border-slate-200">
-                                      <img src={imgUrl} className="w-full h-full object-cover" alt="Portfolio upload" />
+                                      <img src={getImageUrl(imgUrl)} className="w-full h-full object-cover" alt="Portfolio upload" />
                                       <button 
                                         type="button"
                                         onClick={() => updatePortfolioItem(i, 'images', p.images.filter((_, idx) => idx !== imgIdx))}
@@ -431,7 +433,7 @@ export default function VendorListingPage() {
                                 <div className="grid grid-cols-2 gap-2 mb-3">
                                   {p.videoUrls.map((vidUrl, vidIdx) => (
                                     <div key={vidIdx} className="relative group aspect-video rounded-md overflow-hidden bg-slate-800 border border-slate-200">
-                                      <video src={vidUrl} className="w-full h-full object-cover opacity-80" />
+                                      <video src={getImageUrl(vidUrl)} className="w-full h-full object-cover opacity-80" />
                                       <button 
                                         type="button"
                                         onClick={() => updatePortfolioItem(i, 'videoUrls', p.videoUrls.filter((_, idx) => idx !== vidIdx))}
