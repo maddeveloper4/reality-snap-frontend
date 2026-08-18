@@ -11,6 +11,7 @@ export default function VendorVerificationPage() {
   const router = useRouter();
   const { user, loading: authLoading } = useAuth();
   const [status, setStatus] = useState<'loading' | 'unsubmitted' | 'pending' | 'approved' | 'rejected'>('loading');
+  const [rejectReason, setRejectReason] = useState('');
   const [docType, setDocType] = useState<KycDocType>('business_registration');
   const [docNumberMasked, setDocNumberMasked] = useState('');
   const [frontFile, setFrontFile] = useState<File | null>(null);
@@ -26,16 +27,23 @@ export default function VendorVerificationPage() {
   useEffect(() => {
     if (!user) return;
     userAPI.getKYCStatus()
-      .then(({ data }) => setStatus(data.data?.status || 'unsubmitted'))
+      .then(({ data }) => {
+        setStatus(data.data?.status || 'unsubmitted');
+        setRejectReason(data.data?.rejectReason || data.data?.reason || '');
+      })
       .catch(() => setStatus('unsubmitted'));
   }, [user]);
 
   const statusCopy = useMemo(() => {
     if (status === 'approved') return 'Your vendor verification is approved.';
     if (status === 'pending') return 'Your documents are under review.';
-    if (status === 'rejected') return 'Your last submission was rejected. Please resubmit with clearer documents.';
+    if (status === 'rejected') {
+      return rejectReason 
+        ? `Your last submission was rejected. Reason: ${rejectReason}`
+        : 'Your last submission was rejected. Please resubmit with clearer documents.';
+    }
     return 'Submit your business verification documents to unlock vendor listings.';
-  }, [status]);
+  }, [status, rejectReason]);
 
   const statusTone =
     status === 'approved'
