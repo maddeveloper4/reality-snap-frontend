@@ -47,10 +47,10 @@ export default function DashboardPage() {
         setListings(listingsRes.data.data);
         setLeads(leadsRes.data.data);
         setStats({
-          totalListings: listingsRes.data.pagination?.total || 0,
+          totalListings: listingsRes.data.data?.length || 0,
           activeListings: listingsRes.data.data?.filter((l) => l.status === 'active').length || 0,
           totalViews: listingsRes.data.data?.reduce((sum, l) => sum + (l.views || 0), 0) || 0,
-          totalLeads: listingsRes.data.pagination?.total || 0,
+          totalLeads: leadsRes.data.data?.length || 0,
         });
       }
     } catch (err) {
