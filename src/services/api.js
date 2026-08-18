@@ -163,11 +163,6 @@ export const magazineAPI = {
   delete: (id) => api.delete(`/content/${id}`),
   getFeatured: () => api.get('/content?category=magazine_edition'),
   getTrending: () => api.get('/content?category=magazine_edition&sort=-views'),
-  getCategories: () => api.get('/vendors/categories'),
-  getByCategory: (cat) => api.get(`/vendors/category/${cat}`),
-  getMyProfile: () => api.get('/vendors/my-profile'),
-  getMyListings: () => api.get('/vendors/my-listings'),
-  requestQuote: (id, data) => api.post(`/vendors/${id}/quote`, data),
 };
 
 

@@ -17,6 +17,7 @@ export default function BrokerDetailPage() {
   const { t } = useLanguage();
   const [agent, setAgent] = useState(null);
   const [listings, setListings] = useState([]);
+  const [stats, setStats] = useState(null);
   const [loading, setLoading] = useState(true);
   const [notFound, setNotFound] = useState(false);
   
@@ -28,9 +29,21 @@ export default function BrokerDetailPage() {
     (async () => {
       setLoading(true);
       try {
-        const { data } = await agentAPI.getOne(id);
-        setAgent(data.data.agent);
-        setListings(data.data.listings || []);
+        const [agentRes, statsRes] = await Promise.all([
+          agentAPI.getOne(id).catch(() => ({ data: { data: {} } })),
+          agentAPI.getStats(id).catch(() => ({ data: { data: null } }))
+        ]);
+        
+        if (agentRes.data?.data?.agent) {
+          setAgent(agentRes.data.data.agent);
+          setListings(agentRes.data.data.listings || []);
+        } else {
+          throw new Error("Agent not found in API, falling back to dummy");
+        }
+        
+        if (statsRes.data?.data) {
+          setStats(statsRes.data.data);
+        }
       } catch (err) {
         console.error(err);
         // Load dummy data if API fails to show the new design
@@ -144,15 +157,15 @@ export default function BrokerDetailPage() {
                 {/* Stats Row */}
                 <div className="flex flex-wrap justify-center md:justify-start gap-6 md:gap-12 mt-10 pt-6 border-t border-white/10">
                   <div>
-                    <p className="text-2xl font-bold">570+</p>
+                    <p className="text-2xl font-bold">{stats?.dealsClosed || agent.dealsClosed || '570+'}</p>
                     <p className="text-xs text-white/60 font-medium uppercase tracking-wider mt-1">Closed Sales</p>
                   </div>
                   <div>
-                    <p className="text-2xl font-bold">11+</p>
+                    <p className="text-2xl font-bold">{stats?.experienceYears || agent.yearsInOperation || '11+'}</p>
                     <p className="text-xs text-white/60 font-medium uppercase tracking-wider mt-1">Years Experience</p>
                   </div>
                   <div>
-                    <p className="text-2xl font-bold">{listings.length || '20+'}</p>
+                    <p className="text-2xl font-bold">{stats?.activeListings || listings.length || '20+'}</p>
                     <p className="text-xs text-white/60 font-medium uppercase tracking-wider mt-1">Active Listings</p>
                   </div>
                   <div>
