@@ -17,14 +17,17 @@ const planColors = {
 };
 
 export default function DashboardSubscription() {
-  const { user } = useAuth();
+  const { user, loading: authLoading } = useAuth();
   const router = useRouter();
   const [subscription, setSubscription] = useState(null);
   const [plans, setPlans] = useState([]);
   const [history, setHistory] = useState([]);
   const [loading, setLoading] = useState(true);
 
-  useEffect(() => { if (!user) router.push('/auth/login'); else fetchData(); }, [user]);
+  useEffect(() => { 
+    if (!authLoading && !user) router.push('/auth/login'); 
+    else if (user) fetchData(); 
+  }, [user, authLoading]);
 
   const fetchData = async () => {
     try {

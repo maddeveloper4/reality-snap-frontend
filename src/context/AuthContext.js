@@ -16,20 +16,8 @@ export function AuthProvider({ children }) {
     try {
       const token = localStorage.getItem('token');
       if (!token) { setLoading(false); return; }
-      
-      let isVendor = false;
-      try {
-        const payload = JSON.parse(atob(token.split('.')[1]));
-        isVendor = payload.role === 'vendor' || payload.user?.role === 'vendor';
-      } catch (e) {}
-      
-      if (isVendor) {
-        const { data } = await vendorAPI.getMyProfile();
-        setUser(data.data?.vendor || data.data);
-      } else {
-        const { data } = await authAPI.getMe();
-        setUser(data.data?.user || data.data);
-      }
+      const { data } = await authAPI.getMe();
+      setUser(data.data?.user || data.data);
     } catch {
       localStorage.removeItem('token');
       localStorage.removeItem('refreshToken');
