@@ -120,9 +120,9 @@ export default function VendorDetailPage() {
                   <p className="text-xs font-bold text-[#626A78] uppercase mb-0.5">Starting From:</p>
                   <p className="text-2xl font-bold text-[#1D293D]">{vendor.pricing?.startingPrice || vendor.price || '₹2 Lakhs'}</p>
                 </div>
-                <button className="px-8 py-3 bg-[#0E9B00] hover:bg-[#0F7715] text-white font-bold rounded-xl transition-colors">
+                <a href={`tel:${vendor.phone}`} className="inline-block px-8 py-3 bg-[#0E9B00] hover:bg-[#0F7715] text-white font-bold rounded-xl transition-colors text-center">
                   Call Now
-                </button>
+                </a>
               </div>
 
               {/* About Section */}
