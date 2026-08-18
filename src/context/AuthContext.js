@@ -1,6 +1,6 @@
 'use client';
 import { createContext, useContext, useState, useEffect } from 'react';
-import { authAPI } from '@/services/api';
+import { authAPI, vendorAPI, vendorAuthAPI } from '@/services/api';
 
 const AuthContext = createContext(null);
 
@@ -16,8 +16,18 @@ export function AuthProvider({ children }) {
     try {
       const token = localStorage.getItem('token');
       if (!token) { setLoading(false); return; }
-      const { data } = await authAPI.getMe();
-      setUser(data.data?.user || data.data);
+      
+      try {
+        const { data } = await authAPI.getMe();
+        setUser(data.data?.user || data.data);
+      } catch (err) {
+        try {
+          const { data: vendorData } = await vendorAPI.getMyProfile();
+          setUser(vendorData.data?.vendor || vendorData.data);
+        } catch (vendorErr) {
+          throw err;
+        }
+      }
     } catch {
       localStorage.removeItem('token');
       localStorage.removeItem('refreshToken');
@@ -26,12 +36,12 @@ export function AuthProvider({ children }) {
     }
   };
 
-  const login = async (email, password) => {
-    const response = await authAPI.login({ email, password });
+  const login = async (email, password, isVendor = false) => {
+    const response = isVendor ? await vendorAuthAPI.login({ email, password }) : await authAPI.login({ email, password });
     const payload = response.data.data;
     localStorage.setItem('token', payload.accessToken);
     localStorage.setItem('refreshToken', payload.refreshToken);
-    setUser(payload.user);
+    setUser(payload.user || payload.vendor);
     return payload;
   };
 

@@ -230,7 +230,7 @@ export const leadAPI = {
   create: (data) => api.post('/leads', data),
   getMyLeads: (params) => api.get('/leads/my-leads', { params }),
   updateStatus: (id, data) => api.patch(`/leads/${id}/status`, data),
-  export: () => api.get('/leads/export'),
+  export: (params) => api.get('/leads/export', { params }),
 };
 
 // ------------------------------------------------------------------

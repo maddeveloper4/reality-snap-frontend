@@ -27,7 +27,7 @@ export default function VendorLogin() {
     e.preventDefault();
     setIsSubmitting(true);
     try {
-      await login(form.email, form.password);
+      await login(form.email, form.password, true);
       router.push('/dashboard');
     } catch (err: any) {
       setError(err.response?.data?.message || 'Invalid email or password');
@@ -41,7 +41,7 @@ export default function VendorLogin() {
     setForm({ email: demoEmail, password: demoPassword });
     setIsSubmitting(true);
     try {
-      await login(demoEmail, demoPassword);
+      await login(demoEmail, demoPassword, true);
       router.push('/dashboard');
     } catch (err: any) {
       setError(err.response?.data?.message || 'Demo login failed');
