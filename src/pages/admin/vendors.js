@@ -14,6 +14,9 @@ export default function AdminVendors() {
   const [kycItems, setKycItems] = useState([]);
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState('');
+  const [selectedKycItem, setSelectedKycItem] = useState(null);
+  const [isRejectDialogOpen, setIsRejectDialogOpen] = useState(false);
+  const [rejectReason, setRejectReason] = useState('');
 
   useEffect(() => {
     if (authLoading) return;
@@ -45,13 +48,16 @@ export default function AdminVendors() {
   const handleApprove = async (id) => {
     await adminAPI.approveKYC(id);
     setKycItems((items) => items.filter((item) => item._id !== id));
+    setSelectedKycItem(null);
   };
 
-  const handleReject = async (id) => {
-    const reason = window.prompt('Reason for rejection?', 'Documents unclear or incomplete');
-    if (reason === null) return;
-    await adminAPI.rejectKYC(id, reason || 'Documents unclear or incomplete');
-    setKycItems((items) => items.filter((item) => item._id !== id));
+  const handleRejectSubmit = async () => {
+    if (!rejectReason.trim() || !selectedKycItem) return;
+    await adminAPI.rejectKYC(selectedKycItem._id, rejectReason);
+    setKycItems((items) => items.filter((item) => item._id !== selectedKycItem._id));
+    setIsRejectDialogOpen(false);
+    setSelectedKycItem(null);
+    setRejectReason('');
   };
 
   if (authLoading || !user || user.role !== 'admin') return null;
@@ -140,19 +146,8 @@ export default function AdminVendors() {
                         <div className="mt-2 text-sm text-ink-600 dark:text-slate-300">Document: {item.docNumberMasked || '—'}</div>
                       </div>
                       <div className="flex flex-wrap gap-2">
-                        <a href={item.frontImageUrl} target="_blank" rel="noreferrer" className="rounded-lg border border-ink-200 px-3 py-2 text-sm text-ink-600 hover:bg-ink-50 dark:border-white/10 dark:text-slate-300 dark:hover:bg-white/5">
-                          Front
-                        </a>
-                        {item.backImageUrl && (
-                          <a href={item.backImageUrl} target="_blank" rel="noreferrer" className="rounded-lg border border-ink-200 px-3 py-2 text-sm text-ink-600 hover:bg-ink-50 dark:border-white/10 dark:text-slate-300 dark:hover:bg-white/5">
-                            Back
-                          </a>
-                        )}
-                        <button onClick={() => handleApprove(item._id)} className="inline-flex items-center gap-2 rounded-lg bg-brand-600 px-3 py-2 text-sm font-semibold text-white hover:bg-brand-700">
-                          <FiCheck size={14} /> Approve
-                        </button>
-                        <button onClick={() => handleReject(item._id)} className="inline-flex items-center gap-2 rounded-lg border border-orange-200 bg-orange-50 px-3 py-2 text-sm font-semibold text-orange-700 hover:bg-orange-100 dark:border-orange-900/40 dark:bg-orange-900/20 dark:text-orange-200">
-                          <FiX size={14} /> Reject
+                        <button onClick={() => setSelectedKycItem(item)} className="inline-flex items-center gap-2 rounded-lg bg-ink-100 px-4 py-2 text-sm font-semibold text-ink-900 hover:bg-ink-200 dark:bg-white/10 dark:text-white dark:hover:bg-white/20">
+                          View
                         </button>
                       </div>
                     </div>
@@ -163,6 +158,88 @@ export default function AdminVendors() {
           </section>
         </main>
       </div>
+
+      {/* View Modal */}
+      {selectedKycItem && !isRejectDialogOpen && (
+        <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/50 backdrop-blur-sm">
+          <div className="bg-white dark:bg-[var(--card)] rounded-2xl w-full max-w-2xl max-h-[90vh] overflow-y-auto p-6 shadow-xl relative">
+            <button onClick={() => setSelectedKycItem(null)} className="absolute top-4 right-4 text-ink-500 hover:text-ink-700">
+              <FiX size={24} />
+            </button>
+            <h2 className="text-xl font-bold mb-4">KYC Details</h2>
+            
+            <div className="grid grid-cols-2 gap-4 mb-6">
+              <div>
+                <p className="text-xs text-ink-500">Name</p>
+                <p className="font-medium">{selectedKycItem.user?.name || 'Unknown'}</p>
+              </div>
+              <div>
+                <p className="text-xs text-ink-500">Email</p>
+                <p className="font-medium">{selectedKycItem.user?.email || '—'}</p>
+              </div>
+              <div>
+                <p className="text-xs text-ink-500">Document Type</p>
+                <p className="font-medium capitalize">{String(selectedKycItem.docType || '').replace(/_/g, ' ')}</p>
+              </div>
+              <div>
+                <p className="text-xs text-ink-500">Document Number</p>
+                <p className="font-medium">{selectedKycItem.docNumberMasked || '—'}</p>
+              </div>
+            </div>
+
+            <div className="space-y-4 mb-8">
+              <div>
+                <h3 className="font-semibold mb-2">Front Image</h3>
+                <img src={selectedKycItem.frontImageUrl} alt="Front" className="w-full max-h-64 object-contain bg-ink-50 dark:bg-black/20 rounded-lg border border-ink-200 dark:border-white/10" />
+              </div>
+              {selectedKycItem.backImageUrl && (
+                <div>
+                  <h3 className="font-semibold mb-2">Back Image</h3>
+                  <img src={selectedKycItem.backImageUrl} alt="Back" className="w-full max-h-64 object-contain bg-ink-50 dark:bg-black/20 rounded-lg border border-ink-200 dark:border-white/10" />
+                </div>
+              )}
+            </div>
+
+            <div className="flex justify-end gap-3 pt-4 border-t border-ink-100 dark:border-white/10">
+              <button onClick={() => setIsRejectDialogOpen(true)} className="px-6 py-2 rounded-xl border border-orange-200 bg-orange-50 text-orange-700 font-semibold hover:bg-orange-100 dark:bg-orange-900/20 dark:border-orange-900/40 dark:text-orange-300 dark:hover:bg-orange-900/40">
+                Reject
+              </button>
+              <button onClick={() => handleApprove(selectedKycItem._id)} className="px-6 py-2 rounded-xl bg-brand-600 text-white font-semibold hover:bg-brand-700">
+                Approve
+              </button>
+            </div>
+          </div>
+        </div>
+      )}
+
+      {/* Reject Reason Dialog */}
+      {isRejectDialogOpen && (
+        <div className="fixed inset-0 z-[60] flex items-center justify-center p-4 bg-black/50 backdrop-blur-sm">
+          <div className="bg-white dark:bg-[var(--card)] rounded-2xl w-full max-w-md p-6 shadow-xl relative">
+            <h2 className="text-xl font-bold mb-4 text-orange-600 dark:text-orange-400">Reject KYC</h2>
+            <p className="text-sm text-ink-600 dark:text-slate-300 mb-4">Please specify a reason for rejecting this KYC submission.</p>
+            <textarea
+              className="w-full p-3 border border-ink-200 dark:border-white/10 dark:bg-black/20 rounded-xl mb-4 focus:ring-2 focus:ring-brand-500 outline-none text-ink-900 dark:text-white"
+              rows={4}
+              placeholder="e.g., Documents unclear or incomplete"
+              value={rejectReason}
+              onChange={(e) => setRejectReason(e.target.value)}
+            />
+            <div className="flex justify-end gap-3">
+              <button onClick={() => setIsRejectDialogOpen(false)} className="px-4 py-2 font-medium text-ink-600 dark:text-slate-300 hover:bg-ink-50 dark:hover:bg-white/10 rounded-xl">
+                Cancel
+              </button>
+              <button 
+                onClick={handleRejectSubmit} 
+                disabled={!rejectReason.trim()}
+                className="px-6 py-2 rounded-xl bg-orange-600 text-white font-semibold hover:bg-orange-700 disabled:opacity-50"
+              >
+                Confirm Reject
+              </button>
+            </div>
+          </div>
+        </div>
+      )}
     </div>
   );
 }
