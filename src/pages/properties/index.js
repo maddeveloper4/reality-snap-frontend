@@ -5,7 +5,7 @@ import Link from 'next/link';
 import Head from 'next/head';
 import { useAuth } from '@/context/AuthContext';
 import { propertyAPI } from '@/services/api';
-import { formatPrice, formatArea, timeAgo } from '@/utils/cn';
+import { timeAgo } from '@/utils/cn';
 import toast from 'react-hot-toast';
 import { HYDERABAD_LOCALITIES, CITY } from '@/utils/locations';
 import PropertyCard from '@/components/property/PropertyCard';
@@ -53,17 +53,17 @@ export default function PropertiesPage() {
     if (!router.isReady) return;
     const hasLocality = !!(router.query.locality || router.query.city);
     if (router.query.view === 'map') setView('map');
-    
+
     // Sanitize old query parameters from bookmarks/history
     let qListingType = router.query.listingType;
     if (qListingType === 'buy') qListingType = 'sale';
-    
+
     let qSort = router.query.sort;
     if (qSort === '-createdAt') qSort = 'newest';
     else if (qSort === 'price') qSort = 'price_asc';
     else if (qSort === '-price') qSort = 'price_desc';
     else if (qSort === '-views') qSort = 'views';
-    
+
     let qPropertyType = router.query.propertyType;
     if (qPropertyType === 'residential') qPropertyType = ''; // Sanitize old invalid type
 
@@ -113,7 +113,7 @@ export default function PropertiesPage() {
   };
 
   const handleFilter = (e) => {
-    if(e) e.preventDefault();
+    if (e) e.preventDefault();
     const newFilters = { ...filters, page: 1 };
     setFilters(newFilters);
     fetchProperties(newFilters);
@@ -151,10 +151,9 @@ export default function PropertiesPage() {
   );
 
   const isRent = filters.listingType === 'rent';
-  
-  const heading = `Propert${pagination?.total === 1 ? 'y' : 'ies'} ${
-    isRent ? 'for Rent' : 'for Sale'
-  }${filters.locality ? ` in ${filters.locality}` : ' in Hyderabad'}`;
+
+  const heading = `Propert${pagination?.total === 1 ? 'y' : 'ies'} ${isRent ? 'for Rent' : 'for Sale'
+    }${filters.locality ? ` in ${filters.locality}` : ' in Hyderabad'}`;
 
   return (
     <>
@@ -165,65 +164,65 @@ export default function PropertiesPage() {
       {/* Dynamic Hero Section */}
       {view !== 'map' && (
         <div className="relative w-full h-[400px] bg-[#183129] flex flex-col items-center justify-center mb-16">
-        <div className="absolute inset-0 opacity-60 mix-blend-overlay">
-          <img 
-            src={isRent ? "/images/banners/rent-hero.png" : "/images/banners/buy-hero.png"} 
-            alt="Hero" 
-            className="w-full h-full object-cover" 
-            onError={(e) => e.target.src='https://via.placeholder.com/1440x500'} 
-          />
-        </div>
-        <div className="absolute inset-0 bg-gradient-to-t from-[#183129]/90 via-[#183129]/40 to-transparent"></div>
-        
-        <div className="relative z-10 text-center px-4 w-full flex flex-col items-center pt-4 pb-16">
-          <h1 className="text-4xl md:text-5xl font-bold text-white mb-4 drop-shadow-md">
-            {isRent ? 'Properties for Rent' : 'Properties for Sale'}
-          </h1>
-          <p className="text-sm md:text-base text-white/90 drop-shadow max-w-2xl leading-relaxed">
-            {isRent 
-              ? 'Find rental housing that suits you.' 
-              : 'Fulfill your dream home, step in the achievement of the city center and luxury housing to the fullest.'}
-          </p>
-        </div>
-          
-        {/* Integrated Search Widget */}
-        <div className="w-[95%] max-w-[1000px] absolute -bottom-10 left-0 right-0 mx-auto z-20">
-            
+          <div className="absolute inset-0 opacity-60 mix-blend-overlay">
+            <img
+              src={isRent ? "/images/banners/rent-hero.png" : "/images/banners/buy-hero.png"}
+              alt="Hero"
+              className="w-full h-full object-cover"
+              onError={(e) => e.target.src = 'https://via.placeholder.com/1440x500'}
+            />
+          </div>
+          <div className="absolute inset-0 bg-gradient-to-t from-[#183129]/90 via-[#183129]/40 to-transparent"></div>
+
+          <div className="relative z-10 text-center px-4 w-full flex flex-col items-center pt-4 pb-16">
+            <h1 className="text-4xl md:text-5xl font-bold text-white mb-4 drop-shadow-md">
+              {isRent ? 'Properties for Rent' : 'Properties for Sale'}
+            </h1>
+            <p className="text-sm md:text-base text-white/90 drop-shadow max-w-2xl leading-relaxed">
+              {isRent
+                ? 'Find rental housing that suits you.'
+                : 'Fulfill your dream home, step in the achievement of the city center and luxury housing to the fullest.'}
+            </p>
+          </div>
+
+          {/* Integrated Search Widget */}
+          <div className="w-[95%] max-w-[1000px] absolute -bottom-10 left-0 right-0 mx-auto z-20">
+
             {/* Tabs */}
             <div className="flex px-4 md:px-6">
-               <button 
+              <button
                 onClick={() => handleTabClick({ listingType: 'sale', propertyType: '', possessionStatus: '' })}
                 className={`px-6 py-2.5 font-bold rounded-t-xl transition-colors ${!isRent && !filters.propertyType && !filters.possessionStatus ? 'bg-[#0E9B00] text-white' : 'bg-white/90 hover:bg-white text-[#1D293D]'}`}>
-                 Buy
-               </button>
-               <button 
+                Buy
+              </button>
+              <button
                 onClick={() => handleTabClick({ listingType: 'rent', propertyType: '', possessionStatus: '' })}
                 className={`px-6 py-2.5 font-bold rounded-t-xl transition-colors ${isRent && !filters.propertyType && !filters.possessionStatus ? 'bg-[#0E9B00] text-white' : 'bg-white/90 hover:bg-white text-[#1D293D]'}`}>
-                 Rent
-               </button>
-               <button 
+                Rent
+              </button>
+              <button
                 onClick={() => handleTabClick({ propertyType: 'commercial', possessionStatus: '' })}
                 className={`hidden sm:block px-6 py-2.5 font-bold rounded-t-xl transition-colors ${filters.propertyType === 'commercial' ? 'bg-[#0E9B00] text-white' : 'bg-white/90 hover:bg-white text-[#1D293D]'}`}>
-                 Commercial
-               </button>
-               <button 
+                Commercial
+              </button>
+              <button
                 onClick={() => handleTabClick({ propertyType: '', possessionStatus: 'ready_to_move' })}
                 className={`hidden sm:block px-6 py-2.5 font-bold rounded-t-xl transition-colors ${filters.possessionStatus === 'ready_to_move' ? 'bg-[#0E9B00] text-white' : 'bg-white/90 hover:bg-white text-[#1D293D]'}`}>
-                 New Homes
-               </button>
-               <button 
+                New Homes
+              </button>
+              <button
                 onClick={() => handleTabClick({ propertyType: 'land', possessionStatus: '' })}
                 className={`hidden md:block px-6 py-2.5 font-bold rounded-t-xl transition-colors ${filters.propertyType === 'land' ? 'bg-[#0E9B00] text-white' : 'bg-white/90 hover:bg-white text-[#1D293D]'}`}>
-                 Plot/Land
-               </button>
+                Plot/Land
+              </button>
             </div>
-            
+
             {/* Search Bar */}
             <form onSubmit={handleFilter} className="bg-white rounded-2xl shadow-xl p-2.5 flex flex-col md:flex-row gap-2 relative z-20">
               <div className="w-full md:w-[220px] relative border border-slate-200 rounded-xl bg-slate-50 shrink-0">
-                <select 
+                <select
                   value={filters.propertyType}
-                  onChange={(e) => setFilters({...filters, propertyType: e.target.value})}
+                  onChange={(e) => setFilters({ ...filters, propertyType: e.target.value })}
                   className="w-full appearance-none pl-5 pr-10 py-3.5 bg-transparent text-sm text-[#1D293D] font-bold focus:outline-none cursor-pointer"
                 >
                   <option value="">Property Types</option>
@@ -235,18 +234,18 @@ export default function PropertiesPage() {
                 </select>
                 <FiChevronDown className="absolute right-4 top-1/2 -translate-y-1/2 text-slate-400 pointer-events-none" />
               </div>
-              
+
               <div className="flex-1 flex items-center px-4 border border-slate-200 rounded-xl bg-slate-50 relative">
                 <FiMapPin className="text-[#0E9B00] absolute left-4" />
-                <input 
-                  type="text" 
-                  value={filters.locality} 
-                  onChange={(e) => setFilters({...filters, locality: e.target.value})}
-                  placeholder="Search by location, landmark or project..." 
-                  className="w-full pl-8 py-3.5 bg-transparent text-sm focus:outline-none text-[#1D293D]" 
+                <input
+                  type="text"
+                  value={filters.locality}
+                  onChange={(e) => setFilters({ ...filters, locality: e.target.value })}
+                  placeholder="Search by location, landmark or project..."
+                  className="w-full pl-8 py-3.5 bg-transparent text-sm focus:outline-none text-[#1D293D]"
                 />
               </div>
-              
+
               <button type="submit" className="w-full md:w-[140px] py-3.5 bg-[#0E9B00] text-white font-bold rounded-xl hover:bg-[#0F7715] transition-colors flex items-center justify-center gap-2 shrink-0">
                 <FiSearch /> Search
               </button>
@@ -264,7 +263,7 @@ export default function PropertiesPage() {
               {(pagination.total || 0).toLocaleString('en-IN')} results <span className="text-slate-300 mx-1">|</span> <span className="font-medium text-[#626A78]">{heading}</span>
             </p>
           </div>
-          
+
           <div className="flex flex-wrap gap-2">
             <div className="inline-flex rounded-lg border border-slate-200 p-0.5" role="group">
               <button
@@ -280,11 +279,11 @@ export default function PropertiesPage() {
                 <FiMap size={15} /> Map
               </button>
             </div>
-            
+
             <button onClick={() => setShowFilters(!showFilters)} className={`flex items-center gap-2 px-4 py-1.5 border rounded-lg text-sm font-bold transition-colors ${showFilters ? 'bg-[#ECFCE6] border-[#0E9B00]/30 text-[#0E9B00]' : 'border-slate-200 bg-white text-[#4B566B] hover:bg-slate-50'}`}>
               <FiFilter size={16} /> Filters
             </button>
-            
+
             <div className="relative border border-slate-200 rounded-lg bg-white">
               <select value={filters.sort} onChange={(e) => { setFilters({ ...filters, sort: e.target.value }); fetchProperties(); }} className="appearance-none pl-4 pr-9 py-1.5 bg-transparent text-sm font-bold text-[#4B566B] focus:outline-none cursor-pointer">
                 {filterOptions.sort.map((opt) => <option key={opt.value} value={opt.value}>{opt.label}</option>)}
@@ -351,7 +350,7 @@ export default function PropertiesPage() {
                 </label>
               </div>
             </div>
-            
+
             <div className="flex justify-end gap-3 mt-6 pt-6 border-t border-slate-100">
               <button onClick={() => { setFilters({ ...filters, propertyType: '', locality: '', minPrice: '', maxPrice: '', bedrooms: '', furnishing: '', possessionStatus: '', isVerified: '' }); }} className="px-6 py-2.5 bg-white border border-slate-200 rounded-xl text-sm font-bold text-[#4B566B] hover:bg-slate-50">
                 Clear Filters
@@ -389,284 +388,284 @@ export default function PropertiesPage() {
         ) : view === 'map' ? (
           /* FULL SCREEN MAP SEARCH */
           <div className="fixed inset-0 top-[72px] z-10 bg-slate-100 flex">
-             {/* The Map Background */}
-             <div className="absolute inset-0">
-               <PropertyMap properties={mapPoints} />
-               {mapPoints.length === 0 && (
-                 <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 bg-white/95 px-6 py-4 rounded-xl shadow-lg text-center text-sm font-bold text-slate-500 z-[400]">
-                   None of these listings have map coordinates yet.
-                 </div>
-               )}
-             </div>
-             
-             {/* Floating UI Elements Over Map */}
-             <div className="relative z-[400] w-full h-full pointer-events-none">
-                
-                {/* Top Controls Overlay (Search & Filters) */}
-                <div className="absolute top-4 left-4 right-4 pointer-events-auto flex justify-center z-50">
-                   <div className="bg-white rounded-xl shadow-[0_4px_20px_-4px_rgba(0,0,0,0.1)] border border-slate-100 p-2 flex flex-col md:flex-row gap-2 max-w-[900px] w-full">
-                      
-                      <div className="flex-[1.5] flex items-center px-4 border border-slate-200 rounded-lg bg-slate-50 relative">
-                        <FiMapPin className="text-[#0E9B00] absolute left-4" />
-                        <input 
-                          type="text" 
-                          value={filters.locality} 
-                          onChange={(e) => setFilters({...filters, locality: e.target.value})}
-                          placeholder="Santa Monica CA" 
-                          className="w-full pl-8 py-2.5 bg-transparent text-sm font-bold focus:outline-none text-[#1D293D]" 
-                        />
-                        <button onClick={() => setFilters({...filters, locality: ''})} className="absolute right-4 text-slate-400 hover:text-slate-600"><FiX size={16} /></button>
-                      </div>
-
-                      <div className="w-[100px] relative border border-slate-200 rounded-lg bg-slate-50">
-                        <select className="w-full appearance-none pl-3 pr-8 py-2.5 bg-transparent text-xs font-bold text-[#1D293D] focus:outline-none cursor-pointer">
-                          <option>Buy</option>
-                          <option>Rent</option>
-                        </select>
-                        <FiChevronDown className="absolute right-3 top-1/2 -translate-y-1/2 text-slate-400 pointer-events-none size-3" />
-                      </div>
-
-                      <div className="w-[100px] relative border border-slate-200 rounded-lg bg-slate-50">
-                        <select className="w-full appearance-none pl-3 pr-8 py-2.5 bg-transparent text-xs font-bold text-[#1D293D] focus:outline-none cursor-pointer">
-                          <option>Price</option>
-                        </select>
-                        <FiChevronDown className="absolute right-3 top-1/2 -translate-y-1/2 text-slate-400 pointer-events-none size-3" />
-                      </div>
-
-                      {/* Beds & Baths Dropdown */}
-                      <div className="relative">
-                        <button 
-                          onClick={() => setActiveMapDropdown(activeMapDropdown === 'beds' ? null : 'beds')}
-                          className={`w-[130px] h-full px-3 py-2.5 border rounded-lg text-xs font-bold flex justify-between items-center transition-colors ${activeMapDropdown === 'beds' ? 'bg-[#ECFCE6] border-[#0E9B00]/30 text-[#0E9B00]' : 'border-slate-200 bg-slate-50 text-[#1D293D] hover:bg-slate-100'}`}
-                        >
-                          Beds & baths <FiChevronDown className="size-3 text-slate-400" />
-                        </button>
-                        
-                        {activeMapDropdown === 'beds' && (
-                          <div className="absolute top-full left-0 mt-2 w-[280px] bg-white rounded-xl shadow-2xl border border-slate-100 p-5 z-[500]">
-                            <div className="mb-5">
-                               <label className="block text-sm font-bold text-[#1D293D] mb-3">Bedrooms</label>
-                               <div className="flex items-center gap-2">
-                                  <button className="w-8 h-8 rounded-full border border-slate-200 flex items-center justify-center text-slate-400 hover:bg-slate-50">-</button>
-                                  <div className="flex-1 flex gap-1">
-                                     {['Any', '1', '2', '3', '4', '5+'].map(b => (
-                                       <button key={b} className={`flex-1 py-1.5 rounded-full text-xs font-bold ${b === '3' ? 'bg-[#1D293D] text-white' : 'bg-slate-50 text-[#626A78] hover:bg-slate-100'}`}>{b}</button>
-                                     ))}
-                                  </div>
-                                  <button className="w-8 h-8 rounded-full border border-slate-200 flex items-center justify-center text-slate-400 hover:bg-slate-50">+</button>
-                               </div>
-                            </div>
-                            <div className="mb-6">
-                               <label className="block text-sm font-bold text-[#1D293D] mb-3">Bathrooms</label>
-                               <div className="flex items-center gap-2">
-                                  <button className="w-8 h-8 rounded-full border border-slate-200 flex items-center justify-center text-slate-400 hover:bg-slate-50">-</button>
-                                  <div className="flex-1 flex gap-1">
-                                     {['Any', '1', '2', '3', '4', '5+'].map(b => (
-                                       <button key={b} className={`flex-1 py-1.5 rounded-full text-xs font-bold ${b === '2' ? 'bg-[#1D293D] text-white' : 'bg-slate-50 text-[#626A78] hover:bg-slate-100'}`}>{b}</button>
-                                     ))}
-                                  </div>
-                                  <button className="w-8 h-8 rounded-full border border-slate-200 flex items-center justify-center text-slate-400 hover:bg-slate-50">+</button>
-                               </div>
-                            </div>
-                            <button onClick={() => setActiveMapDropdown(null)} className="w-full py-2.5 bg-[#0E9B00] text-white rounded-lg text-sm font-bold hover:bg-[#0F7715]">Apply</button>
-                          </div>
-                        )}
-                      </div>
-
-                      {/* Property Type Dropdown */}
-                      <div className="relative">
-                        <button 
-                          onClick={() => setActiveMapDropdown(activeMapDropdown === 'type' ? null : 'type')}
-                          className={`w-[130px] h-full px-3 py-2.5 border rounded-lg text-xs font-bold flex justify-between items-center transition-colors ${activeMapDropdown === 'type' ? 'bg-[#ECFCE6] border-[#0E9B00]/30 text-[#0E9B00]' : 'border-slate-200 bg-slate-50 text-[#1D293D] hover:bg-slate-100'}`}
-                        >
-                          Property type <FiChevronDown className="size-3 text-slate-400" />
-                        </button>
-                        
-                        {activeMapDropdown === 'type' && (
-                          <div className="absolute top-full left-0 mt-2 w-[220px] bg-white rounded-xl shadow-2xl border border-slate-100 p-5 z-[500]">
-                            <div className="space-y-3 mb-5">
-                               {[
-                                 { label: 'House/Villa', checked: true },
-                                 { label: 'Apartments', checked: true },
-                                 { label: 'Builder Floor', checked: false },
-                                 { label: 'Farm House', checked: false },
-                                 { label: 'Studio', checked: false },
-                                 { label: 'Plot/Land', checked: false }
-                               ].map((pt, i) => (
-                                 <label key={i} className="flex items-center gap-3 cursor-pointer group">
-                                    <div className={`w-4 h-4 rounded-sm border flex items-center justify-center ${pt.checked ? 'bg-[#0E9B00] border-[#0E9B00]' : 'border-slate-300 group-hover:border-[#0E9B00]'}`}>
-                                      {pt.checked && <FiCheck className="text-white size-3" />}
-                                    </div>
-                                    <span className="text-sm text-[#1D293D]">{pt.label}</span>
-                                 </label>
-                               ))}
-                            </div>
-                            <button onClick={() => setActiveMapDropdown(null)} className="w-full py-2.5 bg-[#0E9B00] text-white rounded-lg text-sm font-bold hover:bg-[#0F7715]">Apply</button>
-                          </div>
-                        )}
-                      </div>
-                      
-                      {/* More Filters Modal/Dropdown */}
-                      <div className="relative">
-                        <button 
-                          onClick={() => setActiveMapDropdown(activeMapDropdown === 'more' ? null : 'more')}
-                          className={`px-4 py-2.5 border rounded-lg text-xs font-bold flex items-center justify-center gap-1.5 transition-colors ${activeMapDropdown === 'more' ? 'bg-[#ECFCE6] border-[#0E9B00]/30 text-[#0E9B00]' : 'border-slate-200 bg-white text-[#1D293D] hover:bg-slate-50'}`}
-                        >
-                          <FiFilter size={14}/> 3 Filters
-                        </button>
-                        
-                        {activeMapDropdown === 'more' && (
-                          <div className="absolute top-full right-0 mt-2 w-[380px] bg-white rounded-xl shadow-2xl border border-slate-100 p-6 z-[500] max-h-[70vh] overflow-y-auto custom-scrollbar">
-                            
-                            <div className="space-y-6 mb-8">
-                               <div>
-                                 <label className="block text-xs font-bold text-[#1D293D] mb-3">Sale Type</label>
-                                 <div className="flex gap-2">
-                                    <button className="px-4 py-2 bg-[#1D293D] text-white rounded-full text-[11px] font-bold">New Properties</button>
-                                    <button className="px-4 py-2 bg-slate-50 text-[#626A78] rounded-full text-[11px] font-bold border border-slate-100">Resale Properties</button>
-                                 </div>
-                               </div>
-
-                               <div>
-                                 <label className="block text-xs font-bold text-[#1D293D] mb-3">Possession</label>
-                                 <div className="flex flex-wrap gap-2">
-                                    <button className="px-3 py-1.5 bg-slate-50 text-[#626A78] rounded-full text-[11px] font-bold border border-slate-100">Under Construction</button>
-                                    <button className="px-3 py-1.5 bg-[#1D293D] text-white rounded-full text-[11px] font-bold">Ready to move</button>
-                                    <button className="px-3 py-1.5 bg-slate-50 text-[#626A78] rounded-full text-[11px] font-bold border border-slate-100">In 1 year</button>
-                                    <button className="px-3 py-1.5 bg-slate-50 text-[#626A78] rounded-full text-[11px] font-bold border border-slate-100">In 2 years</button>
-                                 </div>
-                               </div>
-
-                               <div>
-                                 <label className="block text-xs font-bold text-[#1D293D] mb-3">BHK Type</label>
-                                 <div className="flex gap-1.5">
-                                    {['1 RK', '1 BHK', '2 BHK', '3 BHK', '3+ BHK'].map((b, i) => (
-                                      <button key={b} className={`flex-1 py-1.5 rounded-md text-[10px] font-bold border flex items-center justify-center gap-1 ${i === 0 ? 'bg-[#1D293D] text-white border-[#1D293D]' : 'bg-white text-[#626A78] border-slate-200'}`}>
-                                         {i === 0 && <FiCheck size={10} />} {b}
-                                      </button>
-                                    ))}
-                                 </div>
-                               </div>
-
-                               <div>
-                                 <label className="block text-xs font-bold text-[#1D293D] mb-3">Property Age</label>
-                                 <div className="grid grid-cols-3 gap-2">
-                                    <button className="py-2 bg-[#1D293D] text-white rounded-lg text-[10px] font-bold">Less than 1 year</button>
-                                    <button className="py-2 bg-slate-50 text-[#626A78] rounded-lg text-[10px] font-bold border border-slate-100">Less than 3 years</button>
-                                    <button className="py-2 bg-slate-50 text-[#626A78] rounded-lg text-[10px] font-bold border border-slate-100">Less than 5 years</button>
-                                    <button className="py-2 bg-slate-50 text-[#626A78] rounded-lg text-[10px] font-bold border border-slate-100">Less than 10 years</button>
-                                    <button className="py-2 bg-slate-50 text-[#626A78] rounded-lg text-[10px] font-bold border border-slate-100">More than 10 years</button>
-                                 </div>
-                               </div>
-
-                               <div>
-                                 <div className="flex justify-between items-center mb-3">
-                                   <label className="block text-xs font-bold text-[#1D293D]">Square feet</label>
-                                   <span className="text-xs font-bold text-[#1D293D]">0 - 4500 sqft <FiChevronDown className="inline size-3"/></span>
-                                 </div>
-                                 <div className="w-full h-1 bg-slate-200 rounded-full relative mt-4">
-                                    <div className="absolute left-0 right-[20%] top-0 bottom-0 bg-[#334155] rounded-full"></div>
-                                    <div className="absolute left-0 top-1/2 -translate-y-1/2 w-4 h-4 bg-white border-2 border-[#334155] rounded-full shadow cursor-grab"></div>
-                                    <div className="absolute right-[20%] top-1/2 -translate-y-1/2 w-4 h-4 bg-white border-2 border-[#334155] rounded-full shadow cursor-grab translate-x-1/2"></div>
-                                 </div>
-                               </div>
-
-                               <div>
-                                 <div className="flex justify-between items-center mb-3">
-                                   <label className="block text-xs font-bold text-[#1D293D]">Built-up Area</label>
-                                   <span className="text-xs font-bold text-[#1D293D]">600 - 3000 sqft <FiChevronDown className="inline size-3"/></span>
-                                 </div>
-                                 <div className="w-full h-1 bg-slate-200 rounded-full relative mt-4">
-                                    <div className="absolute left-[10%] right-[30%] top-0 bottom-0 bg-[#334155] rounded-full"></div>
-                                    <div className="absolute left-[10%] top-1/2 -translate-y-1/2 w-4 h-4 bg-white border-2 border-[#334155] rounded-full shadow cursor-grab -translate-x-1/2"></div>
-                                    <div className="absolute right-[30%] top-1/2 -translate-y-1/2 w-4 h-4 bg-white border-2 border-[#334155] rounded-full shadow cursor-grab translate-x-1/2"></div>
-                                 </div>
-                               </div>
-
-                               <div>
-                                 <label className="block text-xs font-bold text-[#1D293D] mb-3">Amenities</label>
-                                 <div className="flex flex-wrap gap-2">
-                                    {['Parking', 'Lift', 'Gas Pipeline', 'Gym', 'Gated Community', 'Swimming Pool', 'Security'].map((am, i) => (
-                                      <button key={am} className={`px-3 py-1.5 rounded-full text-[11px] font-bold border flex items-center gap-1 ${i === 0 ? 'bg-[#1D293D] text-white border-[#1D293D]' : 'bg-white text-[#626A78] border-slate-200'}`}>
-                                         {i === 0 && <FiCheck size={10} />} {am}
-                                      </button>
-                                    ))}
-                                 </div>
-                               </div>
-
-                               <div>
-                                 <label className="block text-xs font-bold text-[#1D293D] mb-3">Furnishing Status</label>
-                                 <div className="flex gap-2">
-                                    <button className="px-4 py-2 bg-[#1D293D] text-white rounded-full text-[11px] font-bold flex items-center gap-1"><FiCheck size={12}/> Furnished</button>
-                                    <button className="px-4 py-2 bg-white text-[#626A78] rounded-full text-[11px] font-bold border border-slate-200">Unfurnished</button>
-                                    <button className="px-4 py-2 bg-white text-[#626A78] rounded-full text-[11px] font-bold border border-slate-200">Semi-furnished</button>
-                                 </div>
-                               </div>
-
-                               <div>
-                                 <label className="block text-xs font-bold text-[#1D293D] mb-3">Listed By</label>
-                                 <div className="flex gap-2">
-                                    <button className="px-4 py-2 bg-[#1D293D] text-white rounded-full text-[11px] font-bold flex items-center gap-1"><FiCheck size={12}/> Dealer</button>
-                                    <button className="px-4 py-2 bg-white text-[#626A78] rounded-full text-[11px] font-bold border border-slate-200">Owner</button>
-                                    <button className="px-4 py-2 bg-white text-[#626A78] rounded-full text-[11px] font-bold border border-slate-200">Builder</button>
-                                    <button className="px-4 py-2 bg-white text-[#626A78] rounded-full text-[11px] font-bold border border-slate-200">Agent</button>
-                                 </div>
-                               </div>
-                               
-                               <label className="flex items-center gap-2 cursor-pointer group mt-2 border-t border-slate-100 pt-6">
-                                  <div className="w-8 h-4 bg-[#0E9B00] rounded-full relative">
-                                    <div className="absolute right-1 top-0.5 w-3 h-3 bg-white rounded-full"></div>
-                                  </div>
-                                  <span className="text-sm font-bold text-[#1D293D]">RERA Approved only</span>
-                               </label>
-
-                            </div>
-
-                            <button onClick={() => setActiveMapDropdown(null)} className="w-full py-3 bg-[#0E9B00] text-white rounded-xl text-sm font-bold hover:bg-[#0F7715] sticky bottom-0">Apply</button>
-                          </div>
-                        )}
-                      </div>
-                      
-                      <button className="px-4 py-2.5 bg-[#0E9B00] text-white rounded-lg text-xs font-bold hover:bg-[#0F7715] ml-auto shrink-0">
-                         Save search
-                      </button>
-
-                   </div>
+            {/* The Map Background */}
+            <div className="absolute inset-0">
+              <PropertyMap properties={mapPoints} />
+              {mapPoints.length === 0 && (
+                <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 bg-white/95 px-6 py-4 rounded-xl shadow-lg text-center text-sm font-bold text-slate-500 z-[400]">
+                  None of these listings have map coordinates yet.
                 </div>
+              )}
+            </div>
 
-                {/* Nearby Places Floating Panel */}
-                <div className="absolute top-24 right-4 pointer-events-auto bg-white rounded-xl shadow-lg border border-slate-200 w-[300px] overflow-hidden">
-                   <div className="p-4 border-b border-slate-100">
-                     <h3 className="font-bold text-[#1D293D] mb-3">Nearby Places</h3>
-                     <div className="flex items-center px-3 border border-slate-200 rounded-lg bg-slate-50 relative">
-                        <FiSearch className="text-slate-400" size={14} />
-                        <input type="text" placeholder="Search locations..." className="w-full pl-2 py-2 bg-transparent text-xs focus:outline-none text-[#1D293D]" />
-                     </div>
-                   </div>
-                   <div className="p-2 max-h-[300px] overflow-y-auto">
-                     <ul className="space-y-1 text-sm">
-                        {[
-                          { name: 'HITEC City', dist: '4.5 km' },
-                          { name: 'Madhapur Metro Station', dist: '1.2 km' },
-                          { name: 'Delhi Public School', dist: '2.1 km' },
-                          { name: 'Care Hospitals', dist: '3.4 km' },
-                          { name: 'Inorbit Mall', dist: '2.8 km' },
-                          { name: 'Gachibowli', dist: '9.2 km' },
-                        ].map((place, i) => (
-                           <li key={i} className="flex justify-between items-center py-2 px-3 hover:bg-slate-50 rounded-lg cursor-pointer">
-                              <span className="flex items-center gap-2 font-bold text-[#1D293D] text-xs"><div className="w-1.5 h-1.5 bg-[#0E9B00] rounded-full"></div> {place.name}</span>
-                              <span className="text-[10px] text-[#626A78] font-bold">{place.dist}</span>
-                           </li>
-                        ))}
-                     </ul>
-                   </div>
+            {/* Floating UI Elements Over Map */}
+            <div className="relative z-[400] w-full h-full pointer-events-none">
+
+              {/* Top Controls Overlay (Search & Filters) */}
+              <div className="absolute top-4 left-4 right-4 pointer-events-auto flex justify-center z-50">
+                <div className="bg-white rounded-xl shadow-[0_4px_20px_-4px_rgba(0,0,0,0.1)] border border-slate-100 p-2 flex flex-col md:flex-row gap-2 max-w-[900px] w-full">
+
+                  <div className="flex-[1.5] flex items-center px-4 border border-slate-200 rounded-lg bg-slate-50 relative">
+                    <FiMapPin className="text-[#0E9B00] absolute left-4" />
+                    <input
+                      type="text"
+                      value={filters.locality}
+                      onChange={(e) => setFilters({ ...filters, locality: e.target.value })}
+                      placeholder="Santa Monica CA"
+                      className="w-full pl-8 py-2.5 bg-transparent text-sm font-bold focus:outline-none text-[#1D293D]"
+                    />
+                    <button onClick={() => setFilters({ ...filters, locality: '' })} className="absolute right-4 text-slate-400 hover:text-slate-600"><FiX size={16} /></button>
+                  </div>
+
+                  <div className="w-[100px] relative border border-slate-200 rounded-lg bg-slate-50">
+                    <select className="w-full appearance-none pl-3 pr-8 py-2.5 bg-transparent text-xs font-bold text-[#1D293D] focus:outline-none cursor-pointer">
+                      <option>Buy</option>
+                      <option>Rent</option>
+                    </select>
+                    <FiChevronDown className="absolute right-3 top-1/2 -translate-y-1/2 text-slate-400 pointer-events-none size-3" />
+                  </div>
+
+                  <div className="w-[100px] relative border border-slate-200 rounded-lg bg-slate-50">
+                    <select className="w-full appearance-none pl-3 pr-8 py-2.5 bg-transparent text-xs font-bold text-[#1D293D] focus:outline-none cursor-pointer">
+                      <option>Price</option>
+                    </select>
+                    <FiChevronDown className="absolute right-3 top-1/2 -translate-y-1/2 text-slate-400 pointer-events-none size-3" />
+                  </div>
+
+                  {/* Beds & Baths Dropdown */}
+                  <div className="relative">
+                    <button
+                      onClick={() => setActiveMapDropdown(activeMapDropdown === 'beds' ? null : 'beds')}
+                      className={`w-[130px] h-full px-3 py-2.5 border rounded-lg text-xs font-bold flex justify-between items-center transition-colors ${activeMapDropdown === 'beds' ? 'bg-[#ECFCE6] border-[#0E9B00]/30 text-[#0E9B00]' : 'border-slate-200 bg-slate-50 text-[#1D293D] hover:bg-slate-100'}`}
+                    >
+                      Beds & baths <FiChevronDown className="size-3 text-slate-400" />
+                    </button>
+
+                    {activeMapDropdown === 'beds' && (
+                      <div className="absolute top-full left-0 mt-2 w-[280px] bg-white rounded-xl shadow-2xl border border-slate-100 p-5 z-[500]">
+                        <div className="mb-5">
+                          <label className="block text-sm font-bold text-[#1D293D] mb-3">Bedrooms</label>
+                          <div className="flex items-center gap-2">
+                            <button className="w-8 h-8 rounded-full border border-slate-200 flex items-center justify-center text-slate-400 hover:bg-slate-50">-</button>
+                            <div className="flex-1 flex gap-1">
+                              {['Any', '1', '2', '3', '4', '5+'].map(b => (
+                                <button key={b} className={`flex-1 py-1.5 rounded-full text-xs font-bold ${b === '3' ? 'bg-[#1D293D] text-white' : 'bg-slate-50 text-[#626A78] hover:bg-slate-100'}`}>{b}</button>
+                              ))}
+                            </div>
+                            <button className="w-8 h-8 rounded-full border border-slate-200 flex items-center justify-center text-slate-400 hover:bg-slate-50">+</button>
+                          </div>
+                        </div>
+                        <div className="mb-6">
+                          <label className="block text-sm font-bold text-[#1D293D] mb-3">Bathrooms</label>
+                          <div className="flex items-center gap-2">
+                            <button className="w-8 h-8 rounded-full border border-slate-200 flex items-center justify-center text-slate-400 hover:bg-slate-50">-</button>
+                            <div className="flex-1 flex gap-1">
+                              {['Any', '1', '2', '3', '4', '5+'].map(b => (
+                                <button key={b} className={`flex-1 py-1.5 rounded-full text-xs font-bold ${b === '2' ? 'bg-[#1D293D] text-white' : 'bg-slate-50 text-[#626A78] hover:bg-slate-100'}`}>{b}</button>
+                              ))}
+                            </div>
+                            <button className="w-8 h-8 rounded-full border border-slate-200 flex items-center justify-center text-slate-400 hover:bg-slate-50">+</button>
+                          </div>
+                        </div>
+                        <button onClick={() => setActiveMapDropdown(null)} className="w-full py-2.5 bg-[#0E9B00] text-white rounded-lg text-sm font-bold hover:bg-[#0F7715]">Apply</button>
+                      </div>
+                    )}
+                  </div>
+
+                  {/* Property Type Dropdown */}
+                  <div className="relative">
+                    <button
+                      onClick={() => setActiveMapDropdown(activeMapDropdown === 'type' ? null : 'type')}
+                      className={`w-[130px] h-full px-3 py-2.5 border rounded-lg text-xs font-bold flex justify-between items-center transition-colors ${activeMapDropdown === 'type' ? 'bg-[#ECFCE6] border-[#0E9B00]/30 text-[#0E9B00]' : 'border-slate-200 bg-slate-50 text-[#1D293D] hover:bg-slate-100'}`}
+                    >
+                      Property type <FiChevronDown className="size-3 text-slate-400" />
+                    </button>
+
+                    {activeMapDropdown === 'type' && (
+                      <div className="absolute top-full left-0 mt-2 w-[220px] bg-white rounded-xl shadow-2xl border border-slate-100 p-5 z-[500]">
+                        <div className="space-y-3 mb-5">
+                          {[
+                            { label: 'House/Villa', checked: true },
+                            { label: 'Apartments', checked: true },
+                            { label: 'Builder Floor', checked: false },
+                            { label: 'Farm House', checked: false },
+                            { label: 'Studio', checked: false },
+                            { label: 'Plot/Land', checked: false }
+                          ].map((pt, i) => (
+                            <label key={i} className="flex items-center gap-3 cursor-pointer group">
+                              <div className={`w-4 h-4 rounded-sm border flex items-center justify-center ${pt.checked ? 'bg-[#0E9B00] border-[#0E9B00]' : 'border-slate-300 group-hover:border-[#0E9B00]'}`}>
+                                {pt.checked && <FiCheck className="text-white size-3" />}
+                              </div>
+                              <span className="text-sm text-[#1D293D]">{pt.label}</span>
+                            </label>
+                          ))}
+                        </div>
+                        <button onClick={() => setActiveMapDropdown(null)} className="w-full py-2.5 bg-[#0E9B00] text-white rounded-lg text-sm font-bold hover:bg-[#0F7715]">Apply</button>
+                      </div>
+                    )}
+                  </div>
+
+                  {/* More Filters Modal/Dropdown */}
+                  <div className="relative">
+                    <button
+                      onClick={() => setActiveMapDropdown(activeMapDropdown === 'more' ? null : 'more')}
+                      className={`px-4 py-2.5 border rounded-lg text-xs font-bold flex items-center justify-center gap-1.5 transition-colors ${activeMapDropdown === 'more' ? 'bg-[#ECFCE6] border-[#0E9B00]/30 text-[#0E9B00]' : 'border-slate-200 bg-white text-[#1D293D] hover:bg-slate-50'}`}
+                    >
+                      <FiFilter size={14} /> 3 Filters
+                    </button>
+
+                    {activeMapDropdown === 'more' && (
+                      <div className="absolute top-full right-0 mt-2 w-[380px] bg-white rounded-xl shadow-2xl border border-slate-100 p-6 z-[500] max-h-[70vh] overflow-y-auto custom-scrollbar">
+
+                        <div className="space-y-6 mb-8">
+                          <div>
+                            <label className="block text-xs font-bold text-[#1D293D] mb-3">Sale Type</label>
+                            <div className="flex gap-2">
+                              <button className="px-4 py-2 bg-[#1D293D] text-white rounded-full text-[11px] font-bold">New Properties</button>
+                              <button className="px-4 py-2 bg-slate-50 text-[#626A78] rounded-full text-[11px] font-bold border border-slate-100">Resale Properties</button>
+                            </div>
+                          </div>
+
+                          <div>
+                            <label className="block text-xs font-bold text-[#1D293D] mb-3">Possession</label>
+                            <div className="flex flex-wrap gap-2">
+                              <button className="px-3 py-1.5 bg-slate-50 text-[#626A78] rounded-full text-[11px] font-bold border border-slate-100">Under Construction</button>
+                              <button className="px-3 py-1.5 bg-[#1D293D] text-white rounded-full text-[11px] font-bold">Ready to move</button>
+                              <button className="px-3 py-1.5 bg-slate-50 text-[#626A78] rounded-full text-[11px] font-bold border border-slate-100">In 1 year</button>
+                              <button className="px-3 py-1.5 bg-slate-50 text-[#626A78] rounded-full text-[11px] font-bold border border-slate-100">In 2 years</button>
+                            </div>
+                          </div>
+
+                          <div>
+                            <label className="block text-xs font-bold text-[#1D293D] mb-3">BHK Type</label>
+                            <div className="flex gap-1.5">
+                              {['1 RK', '1 BHK', '2 BHK', '3 BHK', '3+ BHK'].map((b, i) => (
+                                <button key={b} className={`flex-1 py-1.5 rounded-md text-[10px] font-bold border flex items-center justify-center gap-1 ${i === 0 ? 'bg-[#1D293D] text-white border-[#1D293D]' : 'bg-white text-[#626A78] border-slate-200'}`}>
+                                  {i === 0 && <FiCheck size={10} />} {b}
+                                </button>
+                              ))}
+                            </div>
+                          </div>
+
+                          <div>
+                            <label className="block text-xs font-bold text-[#1D293D] mb-3">Property Age</label>
+                            <div className="grid grid-cols-3 gap-2">
+                              <button className="py-2 bg-[#1D293D] text-white rounded-lg text-[10px] font-bold">Less than 1 year</button>
+                              <button className="py-2 bg-slate-50 text-[#626A78] rounded-lg text-[10px] font-bold border border-slate-100">Less than 3 years</button>
+                              <button className="py-2 bg-slate-50 text-[#626A78] rounded-lg text-[10px] font-bold border border-slate-100">Less than 5 years</button>
+                              <button className="py-2 bg-slate-50 text-[#626A78] rounded-lg text-[10px] font-bold border border-slate-100">Less than 10 years</button>
+                              <button className="py-2 bg-slate-50 text-[#626A78] rounded-lg text-[10px] font-bold border border-slate-100">More than 10 years</button>
+                            </div>
+                          </div>
+
+                          <div>
+                            <div className="flex justify-between items-center mb-3">
+                              <label className="block text-xs font-bold text-[#1D293D]">Square feet</label>
+                              <span className="text-xs font-bold text-[#1D293D]">0 - 4500 sqft <FiChevronDown className="inline size-3" /></span>
+                            </div>
+                            <div className="w-full h-1 bg-slate-200 rounded-full relative mt-4">
+                              <div className="absolute left-0 right-[20%] top-0 bottom-0 bg-[#334155] rounded-full"></div>
+                              <div className="absolute left-0 top-1/2 -translate-y-1/2 w-4 h-4 bg-white border-2 border-[#334155] rounded-full shadow cursor-grab"></div>
+                              <div className="absolute right-[20%] top-1/2 -translate-y-1/2 w-4 h-4 bg-white border-2 border-[#334155] rounded-full shadow cursor-grab translate-x-1/2"></div>
+                            </div>
+                          </div>
+
+                          <div>
+                            <div className="flex justify-between items-center mb-3">
+                              <label className="block text-xs font-bold text-[#1D293D]">Built-up Area</label>
+                              <span className="text-xs font-bold text-[#1D293D]">600 - 3000 sqft <FiChevronDown className="inline size-3" /></span>
+                            </div>
+                            <div className="w-full h-1 bg-slate-200 rounded-full relative mt-4">
+                              <div className="absolute left-[10%] right-[30%] top-0 bottom-0 bg-[#334155] rounded-full"></div>
+                              <div className="absolute left-[10%] top-1/2 -translate-y-1/2 w-4 h-4 bg-white border-2 border-[#334155] rounded-full shadow cursor-grab -translate-x-1/2"></div>
+                              <div className="absolute right-[30%] top-1/2 -translate-y-1/2 w-4 h-4 bg-white border-2 border-[#334155] rounded-full shadow cursor-grab translate-x-1/2"></div>
+                            </div>
+                          </div>
+
+                          <div>
+                            <label className="block text-xs font-bold text-[#1D293D] mb-3">Amenities</label>
+                            <div className="flex flex-wrap gap-2">
+                              {['Parking', 'Lift', 'Gas Pipeline', 'Gym', 'Gated Community', 'Swimming Pool', 'Security'].map((am, i) => (
+                                <button key={am} className={`px-3 py-1.5 rounded-full text-[11px] font-bold border flex items-center gap-1 ${i === 0 ? 'bg-[#1D293D] text-white border-[#1D293D]' : 'bg-white text-[#626A78] border-slate-200'}`}>
+                                  {i === 0 && <FiCheck size={10} />} {am}
+                                </button>
+                              ))}
+                            </div>
+                          </div>
+
+                          <div>
+                            <label className="block text-xs font-bold text-[#1D293D] mb-3">Furnishing Status</label>
+                            <div className="flex gap-2">
+                              <button className="px-4 py-2 bg-[#1D293D] text-white rounded-full text-[11px] font-bold flex items-center gap-1"><FiCheck size={12} /> Furnished</button>
+                              <button className="px-4 py-2 bg-white text-[#626A78] rounded-full text-[11px] font-bold border border-slate-200">Unfurnished</button>
+                              <button className="px-4 py-2 bg-white text-[#626A78] rounded-full text-[11px] font-bold border border-slate-200">Semi-furnished</button>
+                            </div>
+                          </div>
+
+                          <div>
+                            <label className="block text-xs font-bold text-[#1D293D] mb-3">Listed By</label>
+                            <div className="flex gap-2">
+                              <button className="px-4 py-2 bg-[#1D293D] text-white rounded-full text-[11px] font-bold flex items-center gap-1"><FiCheck size={12} /> Dealer</button>
+                              <button className="px-4 py-2 bg-white text-[#626A78] rounded-full text-[11px] font-bold border border-slate-200">Owner</button>
+                              <button className="px-4 py-2 bg-white text-[#626A78] rounded-full text-[11px] font-bold border border-slate-200">Builder</button>
+                              <button className="px-4 py-2 bg-white text-[#626A78] rounded-full text-[11px] font-bold border border-slate-200">Agent</button>
+                            </div>
+                          </div>
+
+                          <label className="flex items-center gap-2 cursor-pointer group mt-2 border-t border-slate-100 pt-6">
+                            <div className="w-8 h-4 bg-[#0E9B00] rounded-full relative">
+                              <div className="absolute right-1 top-0.5 w-3 h-3 bg-white rounded-full"></div>
+                            </div>
+                            <span className="text-sm font-bold text-[#1D293D]">RERA Approved only</span>
+                          </label>
+
+                        </div>
+
+                        <button onClick={() => setActiveMapDropdown(null)} className="w-full py-3 bg-[#0E9B00] text-white rounded-xl text-sm font-bold hover:bg-[#0F7715] sticky bottom-0">Apply</button>
+                      </div>
+                    )}
+                  </div>
+
+                  <button className="px-4 py-2.5 bg-[#0E9B00] text-white rounded-lg text-xs font-bold hover:bg-[#0F7715] ml-auto shrink-0">
+                    Save search
+                  </button>
+
                 </div>
+              </div>
 
-                {/* Close Map Button (Return to Grid) */}
-                <button onClick={() => changeView('grid')} className="absolute bottom-6 left-1/2 -translate-x-1/2 pointer-events-auto px-6 py-3 bg-[#1D293D] text-white rounded-full font-bold text-sm shadow-xl flex items-center gap-2 hover:bg-black transition-colors">
-                   <FiList size={16} /> Return to Grid View
-                </button>
-             </div>
+              {/* Nearby Places Floating Panel */}
+              <div className="absolute top-24 right-4 pointer-events-auto bg-white rounded-xl shadow-lg border border-slate-200 w-[300px] overflow-hidden">
+                <div className="p-4 border-b border-slate-100">
+                  <h3 className="font-bold text-[#1D293D] mb-3">Nearby Places</h3>
+                  <div className="flex items-center px-3 border border-slate-200 rounded-lg bg-slate-50 relative">
+                    <FiSearch className="text-slate-400" size={14} />
+                    <input type="text" placeholder="Search locations..." className="w-full pl-2 py-2 bg-transparent text-xs focus:outline-none text-[#1D293D]" />
+                  </div>
+                </div>
+                <div className="p-2 max-h-[300px] overflow-y-auto">
+                  <ul className="space-y-1 text-sm">
+                    {[
+                      { name: 'HITEC City', dist: '4.5 km' },
+                      { name: 'Madhapur Metro Station', dist: '1.2 km' },
+                      { name: 'Delhi Public School', dist: '2.1 km' },
+                      { name: 'Care Hospitals', dist: '3.4 km' },
+                      { name: 'Inorbit Mall', dist: '2.8 km' },
+                      { name: 'Gachibowli', dist: '9.2 km' },
+                    ].map((place, i) => (
+                      <li key={i} className="flex justify-between items-center py-2 px-3 hover:bg-slate-50 rounded-lg cursor-pointer">
+                        <span className="flex items-center gap-2 font-bold text-[#1D293D] text-xs"><div className="w-1.5 h-1.5 bg-[#0E9B00] rounded-full"></div> {place.name}</span>
+                        <span className="text-[10px] text-[#626A78] font-bold">{place.dist}</span>
+                      </li>
+                    ))}
+                  </ul>
+                </div>
+              </div>
+
+              {/* Close Map Button (Return to Grid) */}
+              <button onClick={() => changeView('grid')} className="absolute bottom-6 left-1/2 -translate-x-1/2 pointer-events-auto px-6 py-3 bg-[#1D293D] text-white rounded-full font-bold text-sm shadow-xl flex items-center gap-2 hover:bg-black transition-colors">
+                <FiList size={16} /> Return to Grid View
+              </button>
+            </div>
           </div>
         ) : (
           <>
