@@ -18,8 +18,8 @@ export default function VendorDetailPage() {
   const [selectedProject, setSelectedProject] = useState(null);
   const [showAllProjects, setShowAllProjects] = useState(false);
   const [isReviewModalOpen, setIsReviewModalOpen] = useState(false);
-
-  const [contactForm, setContactForm] = useState({ name: '', email: '', message: '' });
+  const [showQuoteModal, setShowQuoteModal] = useState(false);
+  const [quoteForm, setQuoteForm] = useState({ name: '', email: '', phone: '', message: '' });
 
   useEffect(() => { if (id) fetchVendor(); }, [id]);
 
@@ -42,9 +42,54 @@ export default function VendorDetailPage() {
     } finally { setLoading(false); }
   };
 
+  const handleRequestQuote = async () => {
+    try {
+      await vendorAPI.requestQuote(id, quoteForm);
+      setShowQuoteModal(false);
+      setQuoteForm({ name: '', email: '', phone: '', message: '' });
+    } catch (err) { console.error(err); }
+  };
+
   if (loading) return (
     <div className="max-w-6xl mx-auto px-4 py-8">
       <div className="h-64 bg-slate-200 rounded-xl animate-pulse mb-6"></div>
+      {/* Quote Modal */}
+      {showQuoteModal && (
+        <div className="fixed inset-0 bg-black/60 backdrop-blur-sm flex items-center justify-center z-50 p-4" onClick={() => setShowQuoteModal(false)}>
+          <div className="bg-white rounded-2xl p-8 w-full max-w-md shadow-2xl transform transition-all" onClick={(e) => e.stopPropagation()}>
+            <div className="flex items-center justify-between mb-6">
+              <h3 className="text-xl font-bold text-[#1D293D]">Request a Quote</h3>
+              <button onClick={() => setShowQuoteModal(false)} className="text-slate-400 hover:text-slate-600"><FiX size={24} /></button>
+            </div>
+            <p className="text-sm text-[#4B566B] mb-6">Provide your details to get a customized quote from {vendor.name}.</p>
+            
+            <div className="space-y-4">
+              <div>
+                <label className="block text-xs font-semibold text-[#1D293D] mb-1.5">Your Name</label>
+                <input type="text" value={quoteForm.name} onChange={e => setQuoteForm({...quoteForm, name: e.target.value})} className="w-full px-4 py-2.5 rounded-xl border border-slate-200 text-sm focus:outline-none focus:border-[#0E9B00]" placeholder="John Doe" />
+              </div>
+              <div>
+                <label className="block text-xs font-semibold text-[#1D293D] mb-1.5">Email Address</label>
+                <input type="email" value={quoteForm.email} onChange={e => setQuoteForm({...quoteForm, email: e.target.value})} className="w-full px-4 py-2.5 rounded-xl border border-slate-200 text-sm focus:outline-none focus:border-[#0E9B00]" placeholder="john@example.com" />
+              </div>
+              <div>
+                <label className="block text-xs font-semibold text-[#1D293D] mb-1.5">Phone Number</label>
+                <input type="tel" value={quoteForm.phone} onChange={e => setQuoteForm({...quoteForm, phone: e.target.value})} className="w-full px-4 py-2.5 rounded-xl border border-slate-200 text-sm focus:outline-none focus:border-[#0E9B00]" placeholder="+91 98765 43210" />
+              </div>
+              <div>
+                <label className="block text-xs font-semibold text-[#1D293D] mb-1.5">Message / Requirements</label>
+                <textarea value={quoteForm.message} onChange={e => setQuoteForm({...quoteForm, message: e.target.value})} rows={3} className="w-full px-4 py-2.5 rounded-xl border border-slate-200 text-sm focus:outline-none focus:border-[#0E9B00] resize-none" placeholder="Describe your requirements..."></textarea>
+              </div>
+            </div>
+
+            <div className="flex gap-4 mt-8">
+              <button onClick={() => setShowQuoteModal(false)} className="flex-1 py-3 bg-slate-100 text-[#4B566B] rounded-xl text-sm font-bold hover:bg-slate-200 transition-colors">Cancel</button>
+              <button onClick={handleRequestQuote} disabled={!quoteForm.name || !quoteForm.phone} className="flex-1 py-3 bg-[#0E9B00] text-white rounded-xl text-sm font-bold hover:bg-[#0F7715] shadow-md transition-colors disabled:opacity-50">Submit Request</button>
+            </div>
+          </div>
+        </div>
+      )}
+
     </div>
   );
 
@@ -120,9 +165,14 @@ export default function VendorDetailPage() {
                   <p className="text-xs font-bold text-[#626A78] uppercase mb-0.5">Starting From:</p>
                   <p className="text-2xl font-bold text-[#1D293D]">{vendor.pricing?.startingPrice || vendor.price || '₹2 Lakhs'}</p>
                 </div>
-                <a href={`tel:${vendor.phone}`} className="inline-block px-8 py-3 bg-[#0E9B00] hover:bg-[#0F7715] text-white font-bold rounded-xl transition-colors text-center">
-                  Call Now
-                </a>
+                <div className="flex gap-3">
+                  <button onClick={() => setShowQuoteModal(true)} className="px-8 py-3 bg-white border border-[#0E9B00] text-[#0E9B00] hover:bg-[#ECFCE6] font-bold rounded-xl transition-colors">
+                    Get Quote
+                  </button>
+                  <a href={`tel:${vendor.phone}`} className="inline-block px-8 py-3 bg-[#0E9B00] hover:bg-[#0F7715] text-white font-bold rounded-xl transition-colors text-center">
+                    Call Now
+                  </a>
+                </div>
               </div>
 
               {/* About Section */}

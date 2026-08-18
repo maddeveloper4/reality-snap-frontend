@@ -3,7 +3,7 @@ import DashboardSidebar from '@/components/layout/DashboardSidebar';
 import Link from 'next/link';
 import { useRouter } from 'next/router';
 import { useAuth } from '@/context/AuthContext';
-import { leadAPI } from '@/services/api';
+import { leadAPI, vendorInquiryAPI } from '@/services/api';
 import { timeAgo } from '@/utils/cn';
 import { FiBarChart2, FiUsers, FiSettings, FiList, FiDollarSign, FiPlus, FiEdit2, FiTrash2, FiEye, FiHome, FiHeart, FiPhone, FiMail, FiDownload, FiFilter, FiCheck, FiStar, FiZap, FiAward, FiLock, FiBell, FiMoreVertical, FiMapPin, FiCheckCircle, FiClock, FiSearch, FiChevronDown, FiUploadCloud } from 'react-icons/fi';
 
@@ -28,7 +28,14 @@ export default function DashboardLeads() {
   const fetchLeads = async () => {
     try {
       const params = statusFilter ? { status: statusFilter } : {};
-      const { data } = await leadAPI.getMyLeads(params);
+      let data;
+      if (user?.role === 'vendor') {
+        const res = await vendorInquiryAPI.getAll(params);
+        data = res.data;
+      } else {
+        const res = await leadAPI.getMyLeads(params);
+        data = res.data;
+      }
       setLeads(data.data);
     } catch (err) { console.error(err); } finally { setLoading(false); }
   };
