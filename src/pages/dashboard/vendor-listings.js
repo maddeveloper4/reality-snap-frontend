@@ -54,7 +54,7 @@ export default function VendorListingsPage() {
               <h1 className="text-2xl font-bold text-slate-900 dark:text-white">My Listings</h1>
               <p className="text-sm text-slate-500">Manage your vendor service listings.</p>
             </div>
-            <Link href="/vendor/listings/create" className="inline-flex items-center gap-2 rounded-lg bg-brand-600 px-4 py-2.5 text-sm font-semibold text-white hover:bg-brand-700">
+            <Link href="/dashboard/vendor-listing" className="inline-flex items-center gap-2 rounded-lg bg-brand-600 px-4 py-2.5 text-sm font-semibold text-white hover:bg-brand-700">
               <FiPlus size={16} /> Create Listing
             </Link>
           </div>
