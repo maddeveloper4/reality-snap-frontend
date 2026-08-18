@@ -5,7 +5,8 @@ import { useAuth } from '@/context/AuthContext';
 import Navbar from '@/components/layout/Navbar';
 import AdminSidebar from '@/components/layout/AdminSidebar';
 import { adminAPI, vendorAPI } from '@/services/api';
-import { FiCheck, FiX, FiExternalLink, FiClock, FiShield } from 'react-icons/fi';
+import { getImageUrl } from '@/utils/media';
+import { FiCheck, FiX, FiExternalLink, FiClock, FiShield, FiMaximize2 } from 'react-icons/fi';
 
 export default function AdminVendors() {
   const { user, loading: authLoading } = useAuth();
@@ -162,45 +163,72 @@ export default function AdminVendors() {
       {/* View Modal */}
       {selectedKycItem && !isRejectDialogOpen && (
         <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/50 backdrop-blur-sm">
-          <div className="bg-white dark:bg-[var(--card)] rounded-2xl w-full max-w-2xl max-h-[90vh] overflow-y-auto p-6 shadow-xl relative">
-            <button onClick={() => setSelectedKycItem(null)} className="absolute top-4 right-4 text-ink-500 hover:text-ink-700">
-              <FiX size={24} />
-            </button>
-            <h2 className="text-xl font-bold mb-4">KYC Details</h2>
+          <div className="bg-white dark:bg-[var(--card)] rounded-2xl w-full max-w-4xl max-h-[90vh] overflow-hidden flex flex-col shadow-xl relative">
+            <div className="p-6 border-b border-ink-100 dark:border-white/10 shrink-0 flex justify-between items-center">
+              <h2 className="text-xl font-bold">KYC Details</h2>
+              <button onClick={() => setSelectedKycItem(null)} className="text-ink-500 hover:text-ink-700">
+                <FiX size={24} />
+              </button>
+            </div>
             
-            <div className="grid grid-cols-2 gap-4 mb-6">
-              <div>
-                <p className="text-xs text-ink-500">Name</p>
-                <p className="font-medium">{selectedKycItem.user?.name || 'Unknown'}</p>
-              </div>
-              <div>
-                <p className="text-xs text-ink-500">Email</p>
-                <p className="font-medium">{selectedKycItem.user?.email || '—'}</p>
-              </div>
-              <div>
-                <p className="text-xs text-ink-500">Document Type</p>
-                <p className="font-medium capitalize">{String(selectedKycItem.docType || '').replace(/_/g, ' ')}</p>
-              </div>
-              <div>
-                <p className="text-xs text-ink-500">Document Number</p>
-                <p className="font-medium">{selectedKycItem.docNumberMasked || '—'}</p>
-              </div>
-            </div>
-
-            <div className="space-y-4 mb-8">
-              <div>
-                <h3 className="font-semibold mb-2">Front Image</h3>
-                <img src={selectedKycItem.frontImageUrl} alt="Front" className="w-full max-h-64 object-contain bg-ink-50 dark:bg-black/20 rounded-lg border border-ink-200 dark:border-white/10" />
-              </div>
-              {selectedKycItem.backImageUrl && (
+            <div className="p-6 overflow-y-auto flex-1">
+              <div className="grid grid-cols-2 lg:grid-cols-4 gap-4 mb-8">
                 <div>
-                  <h3 className="font-semibold mb-2">Back Image</h3>
-                  <img src={selectedKycItem.backImageUrl} alt="Back" className="w-full max-h-64 object-contain bg-ink-50 dark:bg-black/20 rounded-lg border border-ink-200 dark:border-white/10" />
+                  <p className="text-xs text-ink-500">Name</p>
+                  <p className="font-medium">{selectedKycItem.user?.name || 'Unknown'}</p>
                 </div>
-              )}
+                <div>
+                  <p className="text-xs text-ink-500">Email</p>
+                  <p className="font-medium truncate" title={selectedKycItem.user?.email}>{selectedKycItem.user?.email || '—'}</p>
+                </div>
+                <div>
+                  <p className="text-xs text-ink-500">Document Type</p>
+                  <p className="font-medium capitalize">{String(selectedKycItem.docType || '').replace(/_/g, ' ')}</p>
+                </div>
+                <div>
+                  <p className="text-xs text-ink-500">Document Number</p>
+                  <p className="font-medium">{selectedKycItem.docNumberMasked || '—'}</p>
+                </div>
+              </div>
+
+              <div className="space-y-8">
+                <div>
+                  <div className="flex items-center justify-between mb-3">
+                    <h3 className="font-semibold text-lg">Front Document</h3>
+                    <a href={getImageUrl(selectedKycItem.frontImageUrl)} target="_blank" rel="noreferrer" className="inline-flex items-center gap-1.5 text-brand-600 hover:text-brand-700 text-sm font-medium">
+                      <FiMaximize2 size={14} /> Open Full Size
+                    </a>
+                  </div>
+                  <div className="w-full h-[500px] bg-ink-50 dark:bg-black/20 rounded-xl border border-ink-200 dark:border-white/10 overflow-hidden">
+                    {selectedKycItem.frontImageUrl?.toLowerCase().endsWith('.pdf') ? (
+                      <iframe src={getImageUrl(selectedKycItem.frontImageUrl)} className="w-full h-full" title="Front Document" />
+                    ) : (
+                      <img src={getImageUrl(selectedKycItem.frontImageUrl)} alt="Front" className="w-full h-full object-contain" />
+                    )}
+                  </div>
+                </div>
+                
+                {selectedKycItem.backImageUrl && (
+                  <div>
+                    <div className="flex items-center justify-between mb-3">
+                      <h3 className="font-semibold text-lg">Back Document</h3>
+                      <a href={getImageUrl(selectedKycItem.backImageUrl)} target="_blank" rel="noreferrer" className="inline-flex items-center gap-1.5 text-brand-600 hover:text-brand-700 text-sm font-medium">
+                        <FiMaximize2 size={14} /> Open Full Size
+                      </a>
+                    </div>
+                    <div className="w-full h-[500px] bg-ink-50 dark:bg-black/20 rounded-xl border border-ink-200 dark:border-white/10 overflow-hidden">
+                      {selectedKycItem.backImageUrl?.toLowerCase().endsWith('.pdf') ? (
+                        <iframe src={getImageUrl(selectedKycItem.backImageUrl)} className="w-full h-full" title="Back Document" />
+                      ) : (
+                        <img src={getImageUrl(selectedKycItem.backImageUrl)} alt="Back" className="w-full h-full object-contain" />
+                      )}
+                    </div>
+                  </div>
+                )}
+              </div>
             </div>
 
-            <div className="flex justify-end gap-3 pt-4 border-t border-ink-100 dark:border-white/10">
+            <div className="p-6 bg-ink-50/50 dark:bg-white/5 border-t border-ink-100 dark:border-white/10 shrink-0 flex justify-end gap-3">
               <button onClick={() => setIsRejectDialogOpen(true)} className="px-6 py-2 rounded-xl border border-orange-200 bg-orange-50 text-orange-700 font-semibold hover:bg-orange-100 dark:bg-orange-900/20 dark:border-orange-900/40 dark:text-orange-300 dark:hover:bg-orange-900/40">
                 Reject
               </button>
