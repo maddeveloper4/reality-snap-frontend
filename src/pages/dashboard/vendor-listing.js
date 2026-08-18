@@ -12,7 +12,7 @@ const steps = ['Business', 'Experience', 'Location & Contact', 'Pricing & Media'
 
 const emptyForm = {
   name: '', category: 'interior_design', description: '',
-  yearsInOperation: '', teamSize: '', cities: [], availability: true,
+  yearsInOperation: '', teamSize: '', availability: true,
   address: { street: '', city: CITY, state: STATE, pincode: '' },
   contactEmail: '', contactPhone: '', whatsappNumber: '',
   pricing: { type: 'per_project', startingPrice: '', currency: 'INR' },
@@ -53,12 +53,6 @@ export default function VendorListingPage() {
       .then(({ data }) => {
         const listings = data.data || [];
         if (!id) {
-          // Guard: Vendor trying to create a new listing but already has one
-          if (listings.length > 0) {
-            toast.success('You already have a vendor profile.');
-            router.replace('/dashboard/vendor-listings');
-            return;
-          }
           setHydrating(false);
           return;
         }
@@ -67,7 +61,7 @@ export default function VendorListingPage() {
         if (!v) { toast.error('Listing not found'); router.replace('/dashboard/vendor-listings'); return; }
         setForm({
           name: v.name || '', category: v.category || 'interior_design', description: v.description || '',
-          yearsInOperation: v.yearsInOperation ?? '', teamSize: v.teamSize ?? '', cities: v.cities || [],
+          yearsInOperation: v.yearsInOperation ?? '', teamSize: v.teamSize ?? '',
           availability: v.availability !== false,
           address: { street: v.address ? v.address.split(', ')[0] || '' : '', city: CITY, state: STATE, pincode: v.address ? v.address.split(', ')[1] || '' : '' },
           contactEmail: v.email || '', contactPhone: v.phone || '',
@@ -118,9 +112,7 @@ export default function VendorListingPage() {
     }
   };
 
-  const toggleCity = (city) => {
-    setForm((f) => ({ ...f, cities: f.cities.includes(city) ? f.cities.filter((c) => c !== city) : [...f.cities, city] }));
-  };
+
 
   const addPortfolioItem = () => setForm((f) => ({ ...f, portfolio: [...f.portfolio, { title: '', description: '', images: [], videoUrls: [] }] }));
   const updatePortfolioItem = (i, key, value) => setForm((f) => ({ ...f, portfolio: f.portfolio.map((p, j) => (j === i ? { ...p, [key]: value } : p)) }));
@@ -172,7 +164,6 @@ export default function VendorListingPage() {
     address: [form.address.street, form.address.pincode, form.address.city, form.address.state].filter(Boolean).join(', '),
     yearsInOperation: form.yearsInOperation === '' ? undefined : Number(form.yearsInOperation),
     teamSize: form.teamSize === '' ? undefined : Number(form.teamSize),
-    cities: form.cities,
     availability: form.availability,
     whatsappNumber: form.whatsappNumber?.trim() || undefined,
     pricing: {
@@ -312,14 +303,7 @@ export default function VendorListingPage() {
                   <div><label className={labelClass}>Years in Operation</label><input type="number" min="0" value={form.yearsInOperation} onChange={(e) => updateForm('yearsInOperation', e.target.value)} className={inputClass} /></div>
                   <div><label className={labelClass}>Team Size</label><input type="number" min="0" value={form.teamSize} onChange={(e) => updateForm('teamSize', e.target.value)} className={inputClass} /></div>
                 </div>
-                <div>
-                  <label className={labelClass}>Service Areas (localities you cover)</label>
-                  <div className="flex flex-wrap gap-2">
-                    {HYDERABAD_LOCALITIES.map((loc) => (
-                      <button key={loc} type="button" onClick={() => toggleCity(loc)} className={`px-3 py-1.5 rounded-full text-xs font-medium border transition ${form.cities.includes(loc) ? 'border-brand-500 bg-brand-50 dark:bg-brand-900/20 text-brand-600' : 'border-slate-200 dark:border-slate-700 text-slate-500'}`}>{loc}</button>
-                    ))}
-                  </div>
-                </div>
+
                 <label className="flex items-center gap-3 text-sm text-slate-700 dark:text-slate-300 cursor-pointer">
                   <input type="checkbox" checked={form.availability} onChange={(e) => updateForm('availability', e.target.checked)} className="rounded border-slate-300" />
                   Currently available for new projects
@@ -492,7 +476,7 @@ export default function VendorListingPage() {
                   <div><span className="text-slate-500">Category:</span> <span className="font-medium capitalize">{form.category?.replace(/_/g, ' ')}</span></div>
                   <div><span className="text-slate-500">Experience:</span> <span className="font-medium">{form.yearsInOperation ? `${form.yearsInOperation} yrs` : '—'}</span></div>
                   <div><span className="text-slate-500">Team Size:</span> <span className="font-medium">{form.teamSize || '—'}</span></div>
-                  <div><span className="text-slate-500">Service Areas:</span> <span className="font-medium">{form.cities.length ? form.cities.join(', ') : '—'}</span></div>
+
                   <div><span className="text-slate-500">Pricing:</span> <span className="font-medium">{form.pricing.startingPrice ? `₹${Number(form.pricing.startingPrice).toLocaleString('en-IN')} / ${form.pricing.type.replace(/_/g, ' ')}` : '—'}</span></div>
                   <div><span className="text-slate-500">Contact:</span> <span className="font-medium">{form.contactPhone || form.contactEmail || '—'}</span></div>
                   <div><span className="text-slate-500">Portfolio:</span> <span className="font-medium">{form.portfolio.filter((p) => p.title || p.image).length} project(s)</span></div>
