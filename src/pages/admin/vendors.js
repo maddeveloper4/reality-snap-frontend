@@ -191,15 +191,15 @@ export default function AdminVendors() {
                 </div>
               </div>
 
-              <div className="space-y-8">
-                <div>
+              <div className="flex flex-col lg:flex-row gap-6">
+                <div className="flex-1 min-w-0">
                   <div className="flex items-center justify-between mb-3">
                     <h3 className="font-semibold text-lg">Front Document</h3>
                     <a href={getImageUrl(selectedKycItem.frontImageUrl)} target="_blank" rel="noreferrer" className="inline-flex items-center gap-1.5 text-brand-600 hover:text-brand-700 text-sm font-medium">
                       <FiMaximize2 size={14} /> Open Full Size
                     </a>
                   </div>
-                  <div className="w-full h-[500px] bg-ink-50 dark:bg-black/20 rounded-xl border border-ink-200 dark:border-white/10 overflow-hidden">
+                  <div className="w-full h-[400px] bg-ink-50 dark:bg-black/20 rounded-xl border border-ink-200 dark:border-white/10 overflow-hidden">
                     {selectedKycItem.frontImageUrl?.toLowerCase().endsWith('.pdf') ? (
                       <iframe src={getImageUrl(selectedKycItem.frontImageUrl)} className="w-full h-full" title="Front Document" />
                     ) : (
@@ -209,14 +209,14 @@ export default function AdminVendors() {
                 </div>
                 
                 {selectedKycItem.backImageUrl && (
-                  <div>
+                  <div className="flex-1 min-w-0">
                     <div className="flex items-center justify-between mb-3">
                       <h3 className="font-semibold text-lg">Back Document</h3>
                       <a href={getImageUrl(selectedKycItem.backImageUrl)} target="_blank" rel="noreferrer" className="inline-flex items-center gap-1.5 text-brand-600 hover:text-brand-700 text-sm font-medium">
                         <FiMaximize2 size={14} /> Open Full Size
                       </a>
                     </div>
-                    <div className="w-full h-[500px] bg-ink-50 dark:bg-black/20 rounded-xl border border-ink-200 dark:border-white/10 overflow-hidden">
+                    <div className="w-full h-[400px] bg-ink-50 dark:bg-black/20 rounded-xl border border-ink-200 dark:border-white/10 overflow-hidden">
                       {selectedKycItem.backImageUrl?.toLowerCase().endsWith('.pdf') ? (
                         <iframe src={getImageUrl(selectedKycItem.backImageUrl)} className="w-full h-full" title="Back Document" />
                       ) : (
