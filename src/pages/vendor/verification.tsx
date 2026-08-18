@@ -116,9 +116,9 @@ export default function VendorVerificationPage() {
                 </div>
               </div>
               {status === 'rejected' && rejectReason && (
-                <div className="text-sm p-3 rounded-xl bg-rose-50 text-rose-800 border border-rose-200 lg:text-right max-w-sm dark:bg-rose-900/20 dark:border-rose-900/30 dark:text-rose-200">
-                  <span className="font-bold block mb-1">Reason for rejection:</span>
-                  {rejectReason}
+                <div className="text-sm p-3 rounded-xl bg-rose-50 border border-rose-200 lg:text-right max-w-sm dark:bg-rose-900/20 dark:border-rose-900/30">
+                  <span className="font-bold block mb-1 text-rose-800 dark:text-rose-200">Reason for rejection:</span>
+                  <span className="text-slate-700 dark:text-slate-300">{rejectReason}</span>
                 </div>
               )}
             </div>
