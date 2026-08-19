@@ -191,16 +191,17 @@ export default function PropertiesPage() {
 
       {/* Dynamic Hero Section */}
       {view !== 'map' && (
-        <div className="relative w-full h-[400px] bg-[#183129] flex flex-col items-center justify-center mb-16">
-          <div className="absolute inset-0 opacity-60 mix-blend-overlay">
+        <div className="relative w-full h-[400px] flex flex-col items-center justify-center mb-16">
+          <div className="absolute inset-0">
             <img
-              src={isRent ? "/images/banners/rent-hero.png" : "/images/banners/buy-hero.png"}
+              src="/images/banners/hero-bg.png"
               alt="Hero"
               className="w-full h-full object-cover"
               onError={(e) => e.target.src = 'https://via.placeholder.com/1440x500'}
             />
           </div>
-          <div className="absolute inset-0 bg-gradient-to-t from-[#183129]/90 via-[#183129]/40 to-transparent"></div>
+          {/* Slight dark overlay for text readability, removing the heavy green gradient */}
+          <div className="absolute inset-0 bg-black/40"></div>
 
           <div className="relative z-10 text-center px-4 w-full flex flex-col items-center pt-4 pb-16">
             <h1 className="text-4xl md:text-5xl font-bold text-white mb-4 drop-shadow-md">

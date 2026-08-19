@@ -164,7 +164,6 @@ export default function PropertyDetailPage() {
                 <FiShare2 size={18} />
               </button>
             </div>
-            </div>
           </div>
 
           {/* Admin Moderation Action Bar */}
