@@ -241,13 +241,13 @@ export default function PropertiesPage() {
       {view !== 'map' && (
         <div className="absolute top-0 left-0 right-0 h-[calc(100vh-64px)] z-0">
           <img
-            src="/images/banners/hero-bg.png"
+            src={isRent ? "/images/rent-hero.jpg" : "/images/banners/hero-bg.png"}
             alt="Hero"
             className="w-full h-full object-cover"
             onError={(e) => e.target.src = 'https://via.placeholder.com/1440x500'}
           />
           {/* Slight dark overlay for text readability */}
-          <div className="absolute inset-0 bg-black/40"></div>
+          <div className="absolute inset-0" style={{ backgroundColor: 'rgba(0, 44, 27, 0.43)' }}></div>
         </div>
       )}
 
