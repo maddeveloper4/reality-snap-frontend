@@ -110,7 +110,7 @@ export default function EditListingPage() {
         setForm(f => ({ ...f, media: [...f.media, ...uploadedUrls] }));
         toast.success('Images uploaded successfully', { id: toastId });
       } catch (err) {
-        toast.error('Failed to upload images', { id: toastId });
+        toast.error(err.response?.data?.message || 'Failed to upload images', { id: toastId });
       }
     }
 
@@ -124,7 +124,7 @@ export default function EditListingPage() {
         setForm(f => ({ ...f, media: [...f.media, ...uploadedUrls] }));
         toast.success('Videos uploaded successfully', { id: toastId });
       } catch (err) {
-        toast.error('Failed to upload videos', { id: toastId });
+        toast.error(err.response?.data?.message || 'Failed to upload videos', { id: toastId });
       }
     }
   };
