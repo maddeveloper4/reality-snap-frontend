@@ -368,6 +368,14 @@ export const adminAPI = {
   getEntity: (type, id) => api.get(`/admin/entities/${type}/${id}`),
   updateEntity: (type, id, data) => api.put(`/admin/entities/${type}/${id}`, data),
   deleteEntity: (type, id) => api.delete(`/admin/entities/${type}/${id}`),
+
+  // RBAC Roles
+  getRoles: () => api.get('/admin/roles'),
+  getRole: (id) => api.get(`/admin/roles/${id}`),
+  createRole: (data) => api.post('/admin/roles', data),
+  updateRole: (id, data) => api.put(`/admin/roles/${id}`, data),
+  deleteRole: (id) => api.delete(`/admin/roles/${id}`),
+  assignRole: (userId, roleId) => api.post(`/admin/users/${userId}/assign-role`, { roleId }),
 };
 
 export const userAPI = {
