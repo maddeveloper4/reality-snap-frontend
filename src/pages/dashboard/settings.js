@@ -7,7 +7,7 @@ import { useRouter } from 'next/router';
 import { useAuth } from '@/context/AuthContext';
 import { authAPI } from '@/services/api';
 import toast from 'react-hot-toast';
-
+import { FiLock, FiBell, FiTrash2 } from 'react-icons/fi';
 
 
 export default function DashboardSettings() {

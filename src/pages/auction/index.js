@@ -1,8 +1,6 @@
 import { useState, useEffect } from 'react';
 import Head from 'next/head';
 import Link from 'next/link';
-import Navbar from '@/components/layout/Navbar';
-import Footer from '@/components/layout/Footer';
 import { auctionAPI } from '@/services/api';
 import { formatPrice } from '@/utils/cn';
 import { CITY } from '@/utils/locations';
@@ -220,21 +218,21 @@ export default function AuctionPage() {
       </Head>
 
       <div className="bg-[#F7F9FC] min-h-screen">
-        <Navbar />
 
-        {/* ── Hero ── */}
-        <section className="relative w-full h-[480px] overflow-hidden flex items-center justify-center">
-          {/* BG image */}
-          <img
-            src="/images/auction-hero.jpg"
-            alt="Auction hero"
-            className="absolute inset-0 w-full h-full object-cover object-center"
-          />
-          {/* Dark overlay */}
-          <div className="absolute inset-0 bg-gradient-to-r from-slate-900/85 via-slate-900/60 to-slate-900/20" />
+      {/* ── Hero ── */}
+      <section className="relative w-full h-[500px] overflow-hidden">
+        {/* BG image */}
+        <img
+          src="/images/auction-hero.jpg"
+          alt="Auction hero"
+          className="absolute inset-0 w-full h-full object-cover object-center"
+        />
+        {/* Dark overlay */}
+        <div className="absolute inset-0 bg-gradient-to-r from-slate-900/85 via-slate-900/60 to-slate-900/20" />
 
-          {/* Hero Content */}
-          <div className="relative z-10 text-left px-6 w-full max-w-5xl mx-auto">
+        {/* Hero Content — centered in normal flow */}
+        <div className="relative z-10 h-full flex flex-col items-center justify-center px-6">
+          <div className="w-full max-w-5xl mx-auto flex flex-col items-start">
             <div className="inline-flex items-center gap-2 bg-white/10 backdrop-blur-sm text-white px-4 py-1.5 rounded-full text-xs font-bold mb-5 border border-white/20">
               <MdGavel size={14} /> Bank &amp; DRT Auction Properties
             </div>
@@ -245,7 +243,7 @@ export default function AuctionPage() {
               Explore verified bank, DRT and private auction properties. Transparent process, guaranteed titles.
             </p>
 
-            {/* Search Bar */}
+            {/* Search Bar — in normal flow, centered */}
             <div className="bg-white rounded-xl shadow-2xl w-full max-w-3xl flex flex-col md:flex-row items-stretch overflow-hidden border border-slate-100">
               <div className="flex-1 flex items-center px-4 py-1 border-b md:border-b-0 md:border-r border-slate-100">
                 <FiSearch className="text-slate-400 shrink-0 mr-3" size={18} />
@@ -291,7 +289,8 @@ export default function AuctionPage() {
               </button>
             </div>
           </div>
-        </section>
+        </div>
+      </section>
 
         {/* ── Main Content ── */}
         <div className="max-w-[1200px] mx-auto px-4 py-12 space-y-14">
@@ -420,7 +419,6 @@ export default function AuctionPage() {
           )}
         </div>
 
-        <Footer />
       </div>
     </>
   );
