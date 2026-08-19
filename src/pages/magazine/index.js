@@ -3,6 +3,7 @@ import Link from 'next/link';
 import Head from 'next/head';
 import { magazineAPI } from '@/services/api';
 import { timeAgo } from '@/utils/cn';
+import FloatingSearchBar from '@/components/common/FloatingSearchBar';
 
 const categories = [
   { id: '', name: 'All' }, 
@@ -42,35 +43,56 @@ export default function MagazinePage() {
         <title>Magazine · Reality Snap</title>
       </Head>
 
-      {/* Hero Section */}
-      <section className="relative w-full h-[400px] mb-8">
-        <div className="absolute inset-0 bg-slate-900">
-           <img src="https://images.unsplash.com/photo-1542435503-956c2ea40c4e?auto=format&fit=crop&w=1920&q=80" alt="Magazine" className="w-full h-full object-cover opacity-60 mix-blend-overlay" />
-        </div>
-        <div className="absolute inset-0 bg-gradient-to-t from-black/80 via-black/40 to-transparent flex flex-col items-center justify-center text-center px-4">
-           <h1 className="text-4xl md:text-5xl font-bold text-white mb-4 drop-shadow-md">Magazine</h1>
-           <p className="text-white/90 text-sm md:text-base max-w-2xl drop-shadow">Market reports, buyer guides, investment tips, and area insights for the Hyderabad real estate market.</p>
-        </div>
-      </section>
+      {/* Dynamic Hero Section */}
+      <div className="absolute top-0 left-0 right-0 h-[700px] z-0">
+        <img
+          src="/images/magazine-hero.png"
+          alt="Magazine Hero"
+          className="w-full h-full object-cover"
+          onError={(e) => e.target.src = 'https://via.placeholder.com/1440x700'}
+        />
+        <div className="absolute inset-0" style={{ backgroundColor: 'rgba(0, 44, 27, 0.43)' }}></div>
+      </div>
 
-      <div className="max-w-[1200px] mx-auto px-4">
-        
-        {/* Categories (Pills) */}
-        <div className="flex flex-wrap items-center justify-center gap-3 mb-12">
-          {categories.map((cat) => (
-            <button 
-              key={cat.id} 
-              onClick={() => setActiveCategory(cat.id)} 
-              className={`px-6 py-2 rounded-full text-xs font-bold transition-colors ${
-                activeCategory === cat.id 
-                  ? 'bg-[#0E9B00] text-white shadow-sm' 
-                  : 'bg-white border border-slate-200 text-[#4B566B] hover:border-[#0E9B00] hover:text-[#0E9B00]'
-              }`}
-            >
-              {cat.name}
-            </button>
-          ))}
+      {/* Content Wrapper */}
+      <div className="relative z-10 w-full flex flex-col pt-[64px]">
+        {/* Hero Text Spacer */}
+        <div className="h-[350px] flex flex-col items-center justify-center px-4 text-center">
+          <h1 className="text-4xl md:text-5xl font-bold text-white mb-4 drop-shadow-md">
+            Magazine
+          </h1>
+          <p className="text-sm md:text-base text-white/90 drop-shadow max-w-2xl leading-relaxed">
+            Market reports, buyer guides, investment tips, and area insights for the Hyderabad real estate market.
+          </p>
         </div>
+
+        {/* Integrated Tabs Widget (Floating) */}
+        <div className="relative z-50">
+          <FloatingSearchBar>
+            {(isFloating) => (
+              <div className={`w-[95%] max-w-[800px] mx-auto bg-white transition-all duration-300 ${isFloating ? 'p-0 flex justify-center' : 'rounded-2xl shadow-[0_8px_30px_rgba(0,0,0,0.12)] p-4 md:p-6 flex flex-wrap items-center justify-center gap-3'}`}>
+                {categories.map((cat) => (
+                  <button 
+                    key={cat.id} 
+                    onClick={() => setActiveCategory(cat.id)} 
+                    className={`px-6 py-2 rounded-full text-sm font-bold transition-colors ${isFloating ? 'mx-1' : ''} ${
+                      activeCategory === cat.id 
+                        ? 'bg-[#0E9B00] text-white shadow-sm' 
+                        : 'bg-slate-100 border border-transparent text-[#4B566B] hover:bg-slate-200'
+                    }`}
+                  >
+                    {cat.name}
+                  </button>
+                ))}
+              </div>
+            )}
+          </FloatingSearchBar>
+        </div>
+        
+        {/* Spacer to complete hero height minus text spacer minus widget */}
+        <div className="h-[200px]"></div>
+
+        <div className="max-w-[1200px] mx-auto px-4 w-full">
 
         {/* Article Grid */}
         {loading ? (
@@ -124,6 +146,7 @@ export default function MagazinePage() {
           </div>
         </div>
         
+        </div>
       </div>
     </div>
   );
