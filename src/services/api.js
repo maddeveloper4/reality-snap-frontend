@@ -236,8 +236,9 @@ export const aiAPI = {
   generateStaging: (id, data) => api.post(`/ai/staging/${id}`, data),
   getRecommendations: () => api.get('/ai/recommendations'),
   getProjectReport: (id) => api.get(`/ai/project-report/${id}`),
-  getEMI: (params) => api.get('/ai/emi-calculator', { params }),
+  getEMI: (data) => api.post('/ai/emi-calculator', data),
   getAffordability: (params) => api.get('/ai/affordability', { params }),
+  getValuation: (data) => api.post('/ai/valuation', data),
 };
 
 export const leadAPI = {
@@ -282,8 +283,11 @@ export const searchAPI = {
 
 export const notificationAPI = {
   getAll: (params) => api.get('/notifications', { params }),
+  getUnreadCount: () => api.get('/notifications/unread-count'),
   markRead: (id) => api.put(`/notifications/${id}/read`),
+  markAsRead: (id) => api.patch(`/notifications/${id}/read`),
   markAllRead: () => api.put('/notifications/read-all'),
+  markAllAsRead: () => api.post('/notifications/mark-all-read'),
   delete: (id) => api.delete(`/notifications/${id}`),
   registerFCM: (token) => api.post('/notifications/fcm-token', { token }),
 };
@@ -397,21 +401,12 @@ export const comparisonAPI = {
   compare: (data) => api.post('/comparisons', data),
 };
 
-export const notificationAPI = {
-  getAll: (params) => api.get('/notifications', { params }),
-  getUnreadCount: () => api.get('/notifications/unread-count'),
-  markAsRead: (id) => api.patch(`/notifications/${id}/read`),
-  markAllAsRead: () => api.post('/notifications/mark-all-read'),
-};
 
-export const builderAPI = {
-  getAll: (params) => api.get('/builders', { params }),
-  getById: (id) => api.get(`/builders/${id}`),
-};
-
-export const aiAPI = {
-  getEMI: (data) => api.post('/ai/emi-calculator', data),
-  getValuation: (data) => api.post('/ai/valuation', data),
+export const leadWebhookAPI = {
+  getAll: () => api.get('/leads/webhooks'),
+  create: (data) => api.post('/leads/webhooks', data),
+  test: (id) => api.post(`/leads/webhooks/${id}/test`),
+  delete: (id) => api.delete(`/leads/webhooks/${id}`),
 };
 
 export default api;

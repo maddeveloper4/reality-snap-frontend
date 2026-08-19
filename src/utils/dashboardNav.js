@@ -1,4 +1,4 @@
-import { FiBarChart2, FiPlus, FiList, FiUsers, FiCreditCard, FiSettings, FiMessageSquare, FiHelpCircle } from 'react-icons/fi';
+import { FiBarChart2, FiPlus, FiList, FiUsers, FiCreditCard, FiSettings, FiMessageSquare, FiHelpCircle, FiGlobe } from 'react-icons/fi';
 
 /**
  * Role-aware dashboard sidebar links.
@@ -20,6 +20,7 @@ export function getDashboardLinks(role) {
       { href: '/dashboard/leads', label: 'Leads & Inquiries', icon: FiUsers },
       { href: '/dashboard/chat', label: 'Messages', icon: FiMessageSquare },
       { href: '/dashboard/subscription', label: 'Subscription', icon: FiCreditCard },
+      { href: '/dashboard/webhooks', label: 'Webhooks', icon: FiGlobe },
       { href: '/dashboard/support', label: 'Help & Support', icon: FiHelpCircle },
       { href: '/dashboard/settings', label: 'Settings', icon: FiSettings },
     ];
@@ -34,6 +35,7 @@ export function getDashboardLinks(role) {
       { href: '/dashboard/chat', label: 'Messages', icon: FiMessageSquare },
       { href: '/dashboard/vendor-verification', label: 'Verification', icon: FiCreditCard },
       { href: '/dashboard/subscription', label: 'Subscription', icon: FiCreditCard },
+      { href: '/dashboard/webhooks', label: 'Webhooks', icon: FiGlobe },
       { href: '/dashboard/support', label: 'Help & Support', icon: FiHelpCircle },
       { href: '/dashboard/settings', label: 'Settings', icon: FiSettings },
     ];
@@ -57,6 +59,7 @@ export function getDashboardLinks(role) {
     { href: '/dashboard/leads', label: 'Leads & Inquiries', icon: FiUsers },
     { href: '/dashboard/chat', label: 'Messages', icon: FiMessageSquare },
     { href: '/dashboard/subscription', label: 'Subscription', icon: FiCreditCard },
+    { href: '/dashboard/webhooks', label: 'Webhooks', icon: FiGlobe },
     { href: '/dashboard/support', label: 'Help & Support', icon: FiHelpCircle },
     { href: '/dashboard/settings', label: 'Settings', icon: FiSettings },
   ];
