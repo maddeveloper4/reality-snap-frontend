@@ -71,22 +71,25 @@ export default function VendorsPage() {
       
       <div className="bg-[#F4F6F9] min-h-screen pb-20">
         
-        {/* Hero Section */}
-        <div className="relative w-full min-h-[calc(100vh-64px)] flex flex-col items-center justify-center pt-8 pb-10">
-          <div className="absolute inset-0 bg-[#183129]">
-            <img src="/images/banners/vendors-bg.png" alt="Vendors Hero" className="w-full h-full object-cover opacity-80" onError={(e) => e.target.src='https://via.placeholder.com/1200x400'} />
-            <div className="absolute inset-0 bg-gradient-to-t from-[#183129]/80 to-transparent mix-blend-multiply"></div>
-          </div>
+        {/* Hero Background (Absolutely positioned behind everything) */}
+        <div className="absolute top-0 left-0 right-0 h-[calc(100vh-64px)] bg-[#183129] z-0">
+          <img src="/images/banners/vendors-bg.png" alt="Vendors Hero" className="w-full h-full object-cover opacity-80" onError={(e) => e.target.src='https://via.placeholder.com/1200x400'} />
+          <div className="absolute inset-0 bg-gradient-to-t from-[#183129]/80 to-transparent mix-blend-multiply"></div>
+        </div>
+
+        {/* Content Wrapper */}
+        <div className="relative z-10 w-full flex flex-col">
           
-          <div className="relative z-10 text-center px-4 w-full max-w-4xl flex flex-col items-center">
+          {/* Hero Text Spacer */}
+          <div className="h-[calc(50vh-32px)] flex flex-col items-center justify-end px-4 text-center pb-8">
             <h1 className="text-4xl md:text-5xl font-bold text-white mb-4 drop-shadow-lg">Vendors</h1>
-            <p className="text-sm md:text-base text-white/95 drop-shadow-lg mb-6 max-w-2xl leading-relaxed">
+            <p className="text-sm md:text-base text-white/95 drop-shadow-lg max-w-2xl leading-relaxed">
               Connect with trusted property-related vendors in Hyderabad across 7 categories. From interiors to property management, find the right professional for your needs.
             </p>
           </div>
 
-          {/* Integrated Search Bar (Floating in Center) */}
-          <div className="w-[95%] max-w-[1000px] relative z-20 mt-8">
+          {/* Sticky Search Bar */}
+          <div className="w-[95%] max-w-[1000px] mx-auto sticky top-[80px] z-50">
             <form onSubmit={(e) => { e.preventDefault(); fetchVendors(); setIsRatingOpen(false); }} className="bg-white p-4 md:p-6 rounded-2xl shadow-xl w-full flex flex-col md:flex-row gap-4">
               
               <div className="flex-1 flex items-center px-4 border border-slate-200 rounded-xl bg-white relative">
@@ -145,9 +148,12 @@ export default function VendorsPage() {
               </button>
             </form>
           </div>
-        </div>
 
-        <div className="max-w-[1200px] mx-auto px-4 mt-8">
+          {/* Spacer to complete hero height */}
+          <div className="h-[calc(50vh-120px)]"></div>
+
+          <div className="w-full bg-[#F4F6F9] relative z-10 pt-8">
+            <div className="max-w-[1200px] mx-auto px-4">
           
           {/* Categories Grid */}
           <div className="grid grid-cols-2 sm:grid-cols-4 lg:grid-cols-5 xl:grid-cols-8 gap-4 mb-16 justify-center">
@@ -335,6 +341,7 @@ export default function VendorsPage() {
               )}
             </div>
 
+            </div>
           </div>
         </div>
       </div>
