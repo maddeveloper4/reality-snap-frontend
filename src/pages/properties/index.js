@@ -180,6 +180,39 @@ export default function PropertiesPage() {
 
   const isRent = filters.listingType === 'rent';
 
+  const getHeroText = () => {
+    if (filters.propertyType === 'commercial') {
+      return {
+        title: 'Commercial Properties',
+        subtitle: 'Find top commercial spaces, offices, and retail locations for your business.'
+      };
+    }
+    if (filters.propertyType === 'land') {
+      return {
+        title: 'Plots & Land',
+        subtitle: 'Find the perfect plot to build your dream home or for secure investment.'
+      };
+    }
+    if (filters.possessionStatus === 'ready_to_move') {
+      return {
+        title: 'New Homes',
+        subtitle: 'Discover newly built, ready-to-move homes with modern amenities.'
+      };
+    }
+    if (isRent) {
+      return {
+        title: 'Properties for Rent',
+        subtitle: 'Find rental housing that suits you.'
+      };
+    }
+    return {
+      title: 'Properties for Sale',
+      subtitle: 'Fulfill your dream home, step in the achievement of the city center and luxury housing to the fullest.'
+    };
+  };
+
+  const heroData = getHeroText();
+
   const heading = `Propert${pagination?.total === 1 ? 'y' : 'ies'} ${isRent ? 'for Rent' : 'for Sale'
     }${filters.locality ? ` in ${filters.locality}` : ' in Hyderabad'}`;
 
@@ -203,21 +236,22 @@ export default function PropertiesPage() {
           {/* Slight dark overlay for text readability, removing the heavy green gradient */}
           <div className="absolute inset-0 bg-black/40"></div>
 
-          <div className="relative z-10 text-center px-4 w-full flex flex-col items-center pt-4 pb-16">
+          <div className="relative z-10 text-center px-4 w-full flex flex-col items-center pt-4 pb-6">
             <h1 className="text-4xl md:text-5xl font-bold text-white mb-4 drop-shadow-md">
-              {isRent ? 'Properties for Rent' : 'Properties for Sale'}
+              {heroData.title}
             </h1>
             <p className="text-sm md:text-base text-white/90 drop-shadow max-w-2xl leading-relaxed">
-              {isRent
-                ? 'Find rental housing that suits you.'
-                : 'Fulfill your dream home, step in the achievement of the city center and luxury housing to the fullest.'}
+              {heroData.subtitle}
             </p>
           </div>
+        </div>
+      )}
 
-          {/* Integrated Search Widget */}
-          <div className="w-[95%] max-w-[1000px] relative z-20 bg-white rounded-2xl shadow-xl p-6 md:p-8 mt-12 mb-[-80px]">
-            
-            {/* Tabs */}
+      {/* Integrated Search Widget (Now Sticky & Floating) */}
+      {view !== 'map' && (
+        <div className="sticky top-[80px] z-40 w-[95%] max-w-[1000px] mx-auto bg-white rounded-2xl shadow-[0_8px_30px_rgba(0,0,0,0.12)] p-6 md:p-8 mt-[-120px] mb-12">
+          
+          {/* Tabs */}
             <div className="flex flex-wrap gap-3">
               <button
                 onClick={() => handleTabClick({ listingType: 'sale', propertyType: '', possessionStatus: '' })}
@@ -280,12 +314,10 @@ export default function PropertiesPage() {
               </button>
             </form>
           </div>
-        </div>
       )}
 
-
-      {/* Page Content */}
-      <div className={view === 'map' ? 'max-w-[1440px] mx-auto px-4 py-6 mt-8' : 'max-w-[1200px] mx-auto px-4 pt-20 pb-20'}>
+      {/* Main Content Area */}
+      <div className={view === 'map' ? 'max-w-[1440px] mx-auto px-4 py-6 mt-8' : 'max-w-[1200px] mx-auto px-4 pt-8 pb-20'}>
         <div className="flex flex-wrap items-center justify-between gap-3 mb-6">
           <div>
             <p className="text-sm font-bold text-[#1D293D]">
