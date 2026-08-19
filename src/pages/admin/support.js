@@ -1,15 +1,19 @@
 import { useState, useEffect } from 'react';
-import Link from 'next/link';
 import { supportAPI } from '@/services/api';
 import Navbar from '@/components/layout/Navbar';
 import AdminSidebar from '@/components/layout/AdminSidebar';
-import { FiMessageSquare, FiClock, FiSearch, FiFilter } from 'react-icons/fi';
+import { FiMessageSquare, FiClock, FiSearch, FiFilter, FiX, FiSend, FiUser } from 'react-icons/fi';
 import toast from 'react-hot-toast';
 
 export default function AdminSupportPage() {
   const [tickets, setTickets] = useState([]);
   const [loading, setLoading] = useState(true);
   const [statusFilter, setStatusFilter] = useState('');
+  
+  // Modal state
+  const [selectedTicket, setSelectedTicket] = useState(null);
+  const [reply, setReply] = useState('');
+  const [sending, setSending] = useState(false);
 
   useEffect(() => {
     fetchTickets();
@@ -43,8 +47,39 @@ export default function AdminSupportPage() {
       await supportAPI.updateStatus(id, { status });
       toast.success('Status updated');
       fetchTickets();
+      if (selectedTicket && selectedTicket._id === id) {
+        setSelectedTicket({ ...selectedTicket, status });
+      }
     } catch (err) {
       toast.error('Failed to update status');
+    }
+  };
+
+  const openTicket = async (ticket) => {
+    try {
+      // In a real scenario, this might need an admin-specific endpoint 
+      // if the user endpoint is locked, but since admin roles usually bypass ownership checks:
+      const { data } = await supportAPI.getTicket(ticket._id);
+      setSelectedTicket(data.data);
+    } catch (err) {
+      toast.error('Failed to load ticket details');
+    }
+  };
+
+  const handleReply = async (e) => {
+    e.preventDefault();
+    if (!reply.trim() || !selectedTicket) return;
+    
+    setSending(true);
+    try {
+      await supportAPI.addReply(selectedTicket._id, { message: reply });
+      setReply('');
+      toast.success('Reply sent');
+      openTicket(selectedTicket);
+    } catch (err) {
+      toast.error('Failed to send reply');
+    } finally {
+      setSending(false);
     }
   };
 
@@ -140,9 +175,9 @@ export default function AdminSupportPage() {
                       {new Date(ticket.updatedAt).toLocaleDateString()}
                     </td>
                     <td className="px-6 py-4 text-right">
-                      <Link href={`/dashboard/support/${ticket._id}`} className="text-brand-600 hover:text-brand-700 font-medium">
+                      <button onClick={() => openTicket(ticket)} className="text-brand-600 hover:text-brand-700 font-medium bg-brand-50 px-4 py-2 rounded-lg">
                         View Thread
-                      </Link>
+                      </button>
                     </td>
                   </tr>
                 ))
@@ -153,6 +188,81 @@ export default function AdminSupportPage() {
       </div>
         </main>
       </div>
+
+      {/* Ticket Modal */}
+      {selectedTicket && (
+        <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-slate-900/50 backdrop-blur-sm">
+          <div className="bg-white dark:bg-slate-800 rounded-2xl shadow-xl w-full max-w-3xl flex flex-col max-h-[90vh]">
+            
+            {/* Header */}
+            <div className="flex items-center justify-between p-6 border-b border-slate-200 dark:border-slate-700">
+              <div>
+                <h2 className="text-xl font-bold text-slate-900 dark:text-white mb-1">{selectedTicket.subject}</h2>
+                <div className="flex items-center gap-3 text-sm text-slate-500">
+                  <span>#{selectedTicket._id.slice(-6).toUpperCase()}</span>
+                  <span className={`px-2 py-0.5 rounded-full text-xs font-medium capitalize ${getStatusColor(selectedTicket.status)}`}>
+                    {selectedTicket.status.replace('_', ' ')}
+                  </span>
+                </div>
+              </div>
+              <button onClick={() => setSelectedTicket(null)} className="p-2 text-slate-400 hover:bg-slate-100 rounded-lg transition-colors">
+                <FiX size={24} />
+              </button>
+            </div>
+
+            {/* Messages */}
+            <div className="flex-1 overflow-y-auto p-6 space-y-6">
+              <div className="bg-slate-50 dark:bg-slate-700/30 rounded-xl p-4">
+                <div className="flex items-center gap-2 mb-2">
+                  <div className="w-8 h-8 rounded-full bg-slate-200 flex items-center justify-center"><FiUser /></div>
+                  <div>
+                    <div className="text-sm font-bold">{selectedTicket.name || 'User'}</div>
+                    <div className="text-xs text-slate-500">{new Date(selectedTicket.createdAt).toLocaleString()}</div>
+                  </div>
+                </div>
+                <p className="text-slate-700 dark:text-slate-300 text-sm whitespace-pre-wrap">{selectedTicket.description}</p>
+              </div>
+
+              {selectedTicket.replies?.map((msg, i) => (
+                <div key={i} className={`flex flex-col ${msg.isAdmin ? 'items-end' : 'items-start'}`}>
+                  <div className={`max-w-[80%] rounded-2xl p-4 ${msg.isAdmin ? 'bg-brand-600 text-white rounded-br-sm' : 'bg-slate-100 dark:bg-slate-700 text-slate-900 dark:text-white rounded-bl-sm'}`}>
+                    <div className="text-xs opacity-70 mb-1 font-medium">{msg.isAdmin ? 'Support Team' : (selectedTicket.name || 'User')}</div>
+                    <p className="text-sm whitespace-pre-wrap">{msg.message}</p>
+                  </div>
+                  <div className="text-[10px] text-slate-400 mt-1">{new Date(msg.createdAt).toLocaleString()}</div>
+                </div>
+              ))}
+            </div>
+
+            {/* Reply Form */}
+            {(selectedTicket.status !== 'closed' && selectedTicket.status !== 'resolved') ? (
+              <form onSubmit={handleReply} className="p-6 border-t border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-900 rounded-b-2xl">
+                <div className="flex items-end gap-4">
+                  <div className="flex-1">
+                    <textarea 
+                      value={reply}
+                      onChange={(e) => setReply(e.target.value)}
+                      placeholder="Type your reply to the user..."
+                      className="w-full bg-white dark:bg-slate-800 border border-slate-200 dark:border-slate-700 rounded-xl px-4 py-3 text-sm focus:outline-none focus:ring-2 focus:ring-brand-500 resize-none h-24"
+                    />
+                  </div>
+                  <button 
+                    type="submit" 
+                    disabled={sending || !reply.trim()}
+                    className="px-6 py-3 bg-brand-600 text-white font-bold rounded-xl hover:bg-brand-700 transition-colors disabled:opacity-50 disabled:cursor-not-allowed flex items-center gap-2 h-12"
+                  >
+                    {sending ? 'Sending...' : <><FiSend /> Send</>}
+                  </button>
+                </div>
+              </form>
+            ) : (
+              <div className="p-6 border-t border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-900 rounded-b-2xl text-center text-slate-500 text-sm">
+                This ticket is {selectedTicket.status} and cannot receive new replies.
+              </div>
+            )}
+          </div>
+        </div>
+      )}
     </div>
   );
 }
