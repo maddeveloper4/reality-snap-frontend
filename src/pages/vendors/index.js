@@ -12,14 +12,14 @@ import {
 } from 'react-icons/md';
 
 const categories = [
-  { id: '', name: 'All', icon: <MdOutlineApps size={24} /> },
-  { id: 'interior_design', name: 'Interior Design', icon: <MdOutlineDesignServices size={24} /> },
-  { id: 'legal_advisory', name: 'Legal Advisory', icon: <MdOutlineGavel size={24} /> },
-  { id: 'architecture', name: 'Architecture', icon: <MdOutlineHouseSiding size={24} /> },
-  { id: 'home_loans', name: 'Home Loans', icon: <MdOutlineWidgets size={24} /> },
-  { id: 'cleaning', name: 'Cleaning', icon: <MdOutlinePlumbing size={24} /> },
-  { id: 'packers_movers', name: 'Packers & Movers', icon: <MdOutlineChair size={24} /> },
-  { id: 'general_maintenance', name: 'General Maintenance', icon: <MdOutlineElectricalServices size={24} /> },
+  { id: '', name: 'All', icon: <MdOutlineApps size={28} />, iconColor: 'text-[#0E9B00]', bg: 'bg-[#F4FDF4]' },
+  { id: 'interior_design', name: 'Interior Design', icon: <MdOutlineDesignServices size={28} />, iconColor: 'text-blue-500', bg: 'bg-blue-50' },
+  { id: 'legal_advisory', name: 'Legal Advisory', icon: <MdOutlineGavel size={28} />, iconColor: 'text-purple-500', bg: 'bg-purple-50' },
+  { id: 'architecture', name: 'Architecture', icon: <MdOutlineHouseSiding size={28} />, iconColor: 'text-slate-500', bg: 'bg-slate-50' },
+  { id: 'home_loans', name: 'Home Loans', icon: <MdOutlineWidgets size={28} />, iconColor: 'text-indigo-500', bg: 'bg-indigo-50' },
+  { id: 'cleaning', name: 'Cleaning', icon: <MdOutlinePlumbing size={28} />, iconColor: 'text-teal-500', bg: 'bg-teal-50' },
+  { id: 'packers_movers', name: 'Packers & Movers', icon: <MdOutlineChair size={28} />, iconColor: 'text-stone-500', bg: 'bg-stone-50' },
+  { id: 'general_maintenance', name: 'General Maintenance', icon: <MdOutlineElectricalServices size={28} />, iconColor: 'text-emerald-500', bg: 'bg-emerald-50' },
 ];
 
 export default function VendorsPage() {
@@ -72,15 +72,15 @@ export default function VendorsPage() {
       <div className="bg-[#F4F6F9] min-h-screen pb-20">
         
         {/* Hero Section */}
-        <div className="relative w-full min-h-[450px] bg-[#183129] flex flex-col items-center justify-center pt-8 pb-20 mb-20">
-          <div className="absolute inset-0">
-            <img src="/images/banners/vendors-bg.png" alt="Vendors Hero" className="w-full h-full object-cover mix-blend-overlay opacity-60" onError={(e) => e.target.src='https://via.placeholder.com/1200x400'} />
+        <div className="relative w-full h-[400px] flex flex-col items-center justify-center pt-8 pb-10 mb-20">
+          <div className="absolute inset-0 bg-[#183129]">
+            <img src="/images/banners/vendors-bg.png" alt="Vendors Hero" className="w-full h-full object-cover opacity-80" onError={(e) => e.target.src='https://via.placeholder.com/1200x400'} />
+            <div className="absolute inset-0 bg-gradient-to-t from-[#183129]/80 to-transparent mix-blend-multiply"></div>
           </div>
-          <div className="absolute inset-0 bg-black/20"></div>
           
-          <div className="relative z-10 text-center px-4 w-full max-w-4xl flex flex-col items-center pb-12">
-            <h1 className="text-4xl md:text-5xl font-bold text-white mb-4 drop-shadow-md">Vendors</h1>
-            <p className="text-sm md:text-base text-white/90 drop-shadow-sm mb-6 max-w-2xl leading-relaxed">
+          <div className="relative z-10 text-center px-4 w-full max-w-4xl flex flex-col items-center">
+            <h1 className="text-4xl md:text-5xl font-bold text-white mb-4 drop-shadow-lg">Vendors</h1>
+            <p className="text-sm md:text-base text-white/95 drop-shadow-lg mb-6 max-w-2xl leading-relaxed">
               Connect with trusted property-related vendors in Hyderabad across 7 categories. From interiors to property management, find the right professional for your needs.
             </p>
           </div>
@@ -150,17 +150,19 @@ export default function VendorsPage() {
         <div className="max-w-[1200px] mx-auto px-4 mt-8">
           
           {/* Categories Grid */}
-          <div className="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-5 xl:grid-cols-9 gap-4 mb-16">
+          <div className="grid grid-cols-2 sm:grid-cols-4 lg:grid-cols-5 xl:grid-cols-8 gap-4 mb-16 justify-center">
             {categories.map((cat) => (
               <button 
                 key={cat.id || 'all'} 
                 onClick={() => setSelectedCategory(cat.id)} 
-                className={`aspect-square p-4 rounded-2xl border flex flex-col items-center justify-center text-center transition-all bg-white ${selectedCategory === cat.id ? 'border-[#0E9B00] shadow-sm' : 'border-slate-200 hover:border-[#0E9B00]/50'}`}
+                className={`flex flex-col items-center justify-center text-center transition-all bg-white rounded-3xl p-6 ${selectedCategory === cat.id ? 'border-2 border-[#0E9B00] shadow-md' : 'border border-slate-100 hover:border-slate-300 shadow-sm'}`}
               >
-                <div className={`mb-3 ${selectedCategory === cat.id ? 'text-[#0E9B00]' : 'text-[#4B566B]'}`}>
-                  {cat.icon}
+                <div className={`w-14 h-14 rounded-full flex items-center justify-center mb-3 transition-colors ${selectedCategory === cat.id ? cat.bg : 'bg-slate-50'}`}>
+                  <div className={selectedCategory === cat.id ? cat.iconColor : 'text-slate-400'}>
+                    {cat.icon}
+                  </div>
                 </div>
-                <span className={`text-[11px] font-bold px-1 ${selectedCategory === cat.id ? 'text-[#1D293D]' : 'text-[#626A78]'}`}>{cat.name}</span>
+                <span className={`text-[12px] font-bold px-1 ${selectedCategory === cat.id ? 'text-[#1D293D]' : 'text-[#626A78]'}`}>{cat.name}</span>
               </button>
             ))}
           </div>
