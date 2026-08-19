@@ -13,15 +13,25 @@ L.Icon.Default.mergeOptions({
   shadowUrl: 'https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.7.1/images/marker-shadow.png',
 });
 
-// Create a custom icon
-const customIcon = new L.Icon({
-  iconUrl: 'https://raw.githubusercontent.com/pointhi/leaflet-color-markers/master/img/marker-icon-2x-green.png',
-  shadowUrl: 'https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.7.1/images/marker-shadow.png',
-  iconSize: [25, 41],
-  iconAnchor: [12, 41],
-  popupAnchor: [1, -34],
-  shadowSize: [41, 41]
-});
+// Create a custom photo icon for each property
+const createPhotoIcon = (property) => {
+  const imageUrl = property.images?.[0]?.url || 'https://via.placeholder.com/150';
+  
+  return new L.divIcon({
+    className: 'bg-transparent border-none',
+    html: `
+      <div class="relative w-12 h-12">
+        <div class="absolute inset-0 bg-white rounded-lg shadow-lg border-2 border-white overflow-hidden transition-transform duration-200 hover:scale-110 hover:border-brand-500 hover:z-50 cursor-pointer">
+          <img src="${imageUrl}" class="w-full h-full object-cover" alt="Property marker" />
+        </div>
+        <div class="absolute -bottom-2 left-1/2 -translate-x-1/2 w-0 h-0 border-l-[6px] border-l-transparent border-r-[6px] border-r-transparent border-t-[8px] border-t-white drop-shadow-md"></div>
+      </div>
+    `,
+    iconSize: [48, 56],
+    iconAnchor: [24, 56],
+    popupAnchor: [0, -56],
+  });
+};
 
 // Component to dynamically fit bounds of all markers
 function MapBounds({ properties }) {
@@ -70,7 +80,7 @@ export default function PropertyMap({ properties }) {
             <Marker 
               key={property._id} 
               position={[property.location.coordinates[1], property.location.coordinates[0]]}
-              icon={customIcon}
+              icon={createPhotoIcon(property)}
             >
               <Popup className="property-popup">
                 <div className="w-48 overflow-hidden rounded-xl">
