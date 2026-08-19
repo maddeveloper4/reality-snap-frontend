@@ -37,11 +37,11 @@ export default function BuildersPage() {
       <div className="bg-[#F4F6F9] min-h-screen pb-20">
         
         {/* Hero Section */}
-        <div className="relative w-full h-[400px] bg-slate-900 overflow-hidden flex flex-col items-center justify-center pt-8">
-          <div className="absolute inset-0 opacity-50 mix-blend-overlay">
-            <img src="/images/banners/builders-hero.png" alt="Builders Hero" className="w-full h-full object-cover" onError={(e) => e.target.src='https://via.placeholder.com/1200x500'} />
+        <div className="relative w-full h-[calc(100vh-60px)] lg:h-[calc(100vh-80px)] overflow-hidden flex flex-col items-center justify-center pt-8">
+          <div className="absolute inset-0">
+            <img src="/images/banners/builders-hero.jpg" alt="Builders Hero" className="w-full h-full object-cover" onError={(e) => e.target.src='https://via.placeholder.com/1200x500'} />
           </div>
-          <div className="absolute inset-0 bg-gradient-to-t from-slate-900/90 via-transparent to-slate-900/40"></div>
+          <div className="absolute inset-0 pointer-events-none" style={{ backgroundColor: 'rgba(0, 44, 27, 0.43)' }}></div>
           
           <div className="relative z-10 text-center px-4 w-full max-w-4xl flex flex-col items-center">
             <h1 className="text-4xl md:text-5xl font-bold text-white mb-4 drop-shadow-md">Builder Directory</h1>
@@ -50,7 +50,7 @@ export default function BuildersPage() {
             </p>
             
             {/* Integrated Search Bar */}
-            <form onSubmit={(e) => { e.preventDefault(); fetchBuilders(); }} className="bg-white p-2 rounded-xl shadow-2xl w-full max-w-3xl flex flex-col md:flex-row gap-2">
+            <form onSubmit={(e) => { e.preventDefault(); fetchBuilders(); }} className="bg-white p-2 rounded-xl shadow-2xl w-full max-w-3xl flex flex-col md:flex-row gap-2 translate-y-1/2 absolute -bottom-10 lg:-bottom-6">
               <div className="w-full md:w-48 relative border border-slate-200 rounded-lg bg-slate-50 shrink-0">
                 <FiMapPin className="text-[#0E9B00] absolute left-4 top-1/2 -translate-y-1/2" />
                 <select className="w-full appearance-none pl-10 pr-10 py-3 bg-transparent text-sm text-[#1D293D] font-bold focus:outline-none cursor-pointer">
@@ -80,7 +80,7 @@ export default function BuildersPage() {
         </div>
 
         {/* Top Builders Grid */}
-        <div className="max-w-[1200px] mx-auto px-4 mt-12">
+        <div className="max-w-[1200px] mx-auto px-4 mt-20">
           <h2 className="text-2xl font-bold text-[#1D293D] mb-8">Top Builders</h2>
           
           {loading ? (
