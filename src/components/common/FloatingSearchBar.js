@@ -1,27 +1,31 @@
 import { useState, useEffect, useRef } from 'react';
-import { FiSearch } from 'react-icons/fi';
 
 /**
- * Wraps a hero searchbar so it:
- * 1. Renders in normal flow inside the hero (children)
- * 2. Becomes a sticky floating bar below the navbar once the hero scrolls out of view
+ * Makes the SAME searchbar float/stick below the navbar when the user
+ * scrolls past the hero — no duplicate element.
  *
  * Usage:
- *   <FloatingSearchBar stickyContent={<YourCompactSearchBar />}>
- *     <YourFullHeroSearchBar />
+ *   <FloatingSearchBar>
+ *     <YourSearchBarJSX />
  *   </FloatingSearchBar>
  */
-export default function FloatingSearchBar({ children, stickyContent }) {
-  const heroRef = useRef(null);
+export default function FloatingSearchBar({ children }) {
+  const wrapperRef = useRef(null);
   const [isFloating, setIsFloating] = useState(false);
+  const [placeholderHeight, setPlaceholderHeight] = useState(0);
 
   useEffect(() => {
     const handleScroll = () => {
-      if (!heroRef.current) return;
-      const { bottom } = heroRef.current.getBoundingClientRect();
-      // Float once the hero searchbar has scrolled above the viewport
-      setIsFloating(bottom < 60);
+      if (!wrapperRef.current) return;
+      const rect = wrapperRef.current.getBoundingClientRect();
+      // Once the top of the bar goes above navbar (60px), fix it
+      setIsFloating(rect.top < 60);
     };
+
+    // Capture original height for placeholder
+    if (wrapperRef.current) {
+      setPlaceholderHeight(wrapperRef.current.offsetHeight);
+    }
 
     window.addEventListener('scroll', handleScroll, { passive: true });
     return () => window.removeEventListener('scroll', handleScroll);
@@ -29,24 +33,31 @@ export default function FloatingSearchBar({ children, stickyContent }) {
 
   return (
     <>
-      {/* Hero anchor — rendered in normal document flow */}
-      <div ref={heroRef}>
-        {children}
-      </div>
+      {/* Invisible placeholder keeps the hero layout intact when bar is fixed */}
+      {isFloating && (
+        <div style={{ height: placeholderHeight }} aria-hidden="true" />
+      )}
 
-      {/* Sticky floating bar that appears when hero is out of view */}
+      {/* The actual searchbar — switches between static and fixed */}
       <div
-        className={`fixed top-[60px] left-0 right-0 z-40 transition-all duration-300 ${
+        ref={wrapperRef}
+        className={
           isFloating
-            ? 'opacity-100 translate-y-0 pointer-events-auto'
-            : 'opacity-0 -translate-y-3 pointer-events-none'
-        }`}
-        style={{ paddingLeft: '56px' }} // account for the left side icon nav width
+            ? 'fixed z-50 bg-white/95 backdrop-blur-md shadow-lg border-b border-slate-100 py-3 px-4 transition-all duration-300'
+            : 'relative transition-all duration-300'
+        }
+        style={
+          isFloating
+            ? {
+                top: '60px',
+                left: '56px', // account for the icon sidebar
+                right: '0px',
+              }
+            : {}
+        }
       >
-        <div className="bg-white/95 backdrop-blur-md shadow-lg border-b border-slate-200">
-          <div className="max-w-5xl mx-auto px-4 py-2">
-            {stickyContent}
-          </div>
+        <div className={isFloating ? 'max-w-5xl mx-auto' : 'w-full'}>
+          {children}
         </div>
       </div>
     </>

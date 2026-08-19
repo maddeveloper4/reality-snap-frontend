@@ -51,17 +51,7 @@ export default function BuildersPage() {
             </p>
             
             {/* Integrated Search Bar */}
-            <FloatingSearchBar
-              stickyContent={
-                <form onSubmit={(e) => { e.preventDefault(); fetchBuilders(); }} className="flex items-center gap-2 w-full">
-                  <div className="flex-1 flex items-center px-3 border border-slate-200 rounded-lg bg-slate-50">
-                    <FiSearch className="text-slate-400 shrink-0 mr-2" size={15} />
-                    <input type="text" value={search} onChange={(e) => setSearch(e.target.value)} placeholder="Search by builder, or project..." className="w-full py-2 bg-transparent text-sm focus:outline-none text-[#1D293D]" />
-                  </div>
-                  <button type="submit" className="px-6 py-2 bg-[#0E9B00] text-white font-bold rounded-lg text-sm hover:bg-[#0F7715] transition-colors">Search</button>
-                </form>
-              }
-            >
+            <FloatingSearchBar>
               <form onSubmit={(e) => { e.preventDefault(); fetchBuilders(); }} className="bg-white p-2 rounded-xl shadow-2xl w-full max-w-3xl flex flex-col md:flex-row gap-2 mt-4">
                 <div className="w-full md:w-48 relative border border-slate-200 rounded-lg bg-slate-50 shrink-0">
                   <FiMapPin className="text-[#0E9B00] absolute left-4 top-1/2 -translate-y-1/2" />
