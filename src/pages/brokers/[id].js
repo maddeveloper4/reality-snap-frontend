@@ -4,11 +4,11 @@ import Link from 'next/link';
 import Head from 'next/head';
 import { agentAPI } from '@/services/api';
 import { useLanguage } from '@/context/LanguageContext';
-import { formatPrice } from '@/utils/cn';
-import { 
-  FiArrowLeft, FiPhone, FiMail, FiMapPin, FiCheckCircle, 
+
+import {
+  FiMapPin, FiCheckCircle,
   FiCalendar, FiHome, FiStar, FiCheck, FiChevronLeft, FiChevronRight,
-  FiBriefcase, FiTag, FiMessageSquare, FiAward, FiShield
+  FiBriefcase, FiMessageSquare, FiShield
 } from 'react-icons/fi';
 
 export default function BrokerDetailPage() {
@@ -20,7 +20,7 @@ export default function BrokerDetailPage() {
   const [stats, setStats] = useState(null);
   const [loading, setLoading] = useState(true);
   const [notFound, setNotFound] = useState(false);
-  
+
   // Contact Form State
   const [contactForm, setContactForm] = useState({ name: '', email: '', message: '' });
 
@@ -33,14 +33,14 @@ export default function BrokerDetailPage() {
           agentAPI.getOne(id).catch(() => ({ data: { data: {} } })),
           agentAPI.getStats(id).catch(() => ({ data: { data: null } }))
         ]);
-        
+
         if (agentRes.data?.data?.agent) {
           setAgent(agentRes.data.data.agent);
           setListings(agentRes.data.data.listings || []);
         } else {
           throw new Error("Agent not found in API, falling back to dummy");
         }
-        
+
         if (statsRes.data?.data) {
           setStats(statsRes.data.data);
         }
@@ -63,7 +63,7 @@ export default function BrokerDetailPage() {
           title: 'Aero Residency Project',
           price: 24000000,
           address: { locality: 'Kukatpally', city: 'Hyderabad' },
-          images: [{url: 'https://via.placeholder.com/400x300'}],
+          images: [{ url: 'https://via.placeholder.com/400x300' }],
           status: 'under-construction',
           propertyType: 'apartment'
         }));
@@ -102,10 +102,10 @@ export default function BrokerDetailPage() {
         <title>{agent.name} · Reality Snap</title>
         <meta name="description" content={`${agent.name} — verified real estate ${agent.role} on Reality Snap.`} />
       </Head>
-      
+
       <div className="bg-[#F4F6F9] min-h-screen pb-16">
         <div className="max-w-[1200px] mx-auto px-4 pt-6">
-          
+
           {/* Breadcrumb */}
           <div className="flex items-center gap-2 text-xs font-medium text-slate-500 mb-6">
             <Link href="/" className="hover:text-[#0E9B00]">Home</Link>
@@ -119,20 +119,20 @@ export default function BrokerDetailPage() {
           <div className="bg-[#183129] rounded-2xl overflow-hidden relative mb-8 shadow-md">
             {/* Background Map Overlay (Subtle) */}
             <div className="absolute top-0 right-0 bottom-0 w-2/3 opacity-30 pointer-events-none" style={{ backgroundImage: 'url("/images/banners/agent-detail-bg.png")', backgroundSize: 'cover', backgroundPosition: 'center', WebkitMaskImage: 'linear-gradient(to left, rgba(0,0,0,1), rgba(0,0,0,0))' }}></div>
-            
+
             <div className="p-8 md:p-10 relative z-10 flex flex-col md:flex-row items-center md:items-start gap-8">
-              
+
               {/* Agent Photo */}
               <div className="w-40 h-40 md:w-48 md:h-48 rounded-2xl overflow-hidden border-4 border-white/10 shrink-0 bg-slate-200">
                 {agent.avatar ? (
-                  <img src={agent.avatar} alt={agent.name} className="w-full h-full object-cover" onError={(e) => e.target.src='https://via.placeholder.com/200'} />
+                  <img src={agent.avatar} alt={agent.name} className="w-full h-full object-cover" onError={(e) => e.target.src = 'https://via.placeholder.com/200'} />
                 ) : (
                   <div className="w-full h-full flex items-center justify-center bg-[#0E9B00] text-white text-5xl font-bold">
                     {agent.name?.[0]?.toUpperCase()}
                   </div>
                 )}
               </div>
-              
+
               {/* Agent Info */}
               <div className="flex-1 text-center md:text-left text-white mt-2">
                 <div className="flex flex-col md:flex-row items-center md:items-start justify-between gap-4">
@@ -142,18 +142,18 @@ export default function BrokerDetailPage() {
                     </div>
                     <h1 className="text-3xl md:text-4xl font-bold mb-1">{agent.name}</h1>
                     <p className="text-white/80 font-medium mb-3">{agent.role || 'Residential Sales Consultant'}</p>
-                    
+
                     <div className="flex flex-wrap items-center justify-center md:justify-start gap-4 text-sm text-white/90">
                       <span className="flex items-center gap-1.5"><FiMapPin className="text-white/80" /> {agent.city || 'Hyderabad'}, {agent.state || 'Telangana'}</span>
                       <span className="flex items-center gap-1.5 text-yellow-400 font-bold"><FiStar className="fill-yellow-400" /> 4.8 <span className="text-white/80 font-normal">(122 reviews)</span></span>
                     </div>
                   </div>
-                  
+
                   <button className="px-6 py-2 bg-white text-[#183129] font-bold rounded-full hover:bg-slate-100 transition shadow-sm hidden md:block">
                     Call Now
                   </button>
                 </div>
-                
+
                 {/* Stats Row */}
                 <div className="flex flex-wrap justify-center md:justify-start gap-6 md:gap-12 mt-10 pt-6 border-t border-white/10">
                   <div>
@@ -173,24 +173,24 @@ export default function BrokerDetailPage() {
                     <p className="text-xs text-white/60 font-medium capitalize mt-1">Total Sales</p>
                   </div>
                 </div>
-                
+
               </div>
             </div>
           </div>
 
           {/* Main 2-Column Layout */}
           <div className="flex flex-col lg:flex-row gap-8">
-            
+
             {/* Left Column */}
             <div className="flex-1 space-y-8">
-              
+
               {/* About Section */}
               <div className="bg-white rounded-2xl shadow-sm border border-slate-100 p-8">
                 <h2 className="text-xl font-bold text-[#1D293D] mb-4">About {firstName}</h2>
                 <p className="text-sm text-[#4B566B] leading-relaxed mb-8">
                   {firstName} has over 11 years of extensive real estate experience, specializing in premium residential properties across Hyderabad. With a deep understanding of local market trends and property valuations, {firstName} is committed to providing transparent, end-to-end real estate solutions for buyers, sellers, and investors.
                 </p>
-                
+
                 <div className="grid sm:grid-cols-2 gap-y-4 gap-x-8 text-sm">
                   <div className="flex items-start gap-3">
                     <FiBriefcase className="text-[#0E9B00] mt-0.5 shrink-0" size={16} />
@@ -225,7 +225,7 @@ export default function BrokerDetailPage() {
                     </span>
                   ))}
                 </div>
-                
+
                 <h3 className="text-sm font-bold text-[#1D293D] mb-4">Why choose {agent.name}?</h3>
                 <ul className="space-y-3">
                   {[
@@ -245,6 +245,65 @@ export default function BrokerDetailPage() {
                 </ul>
               </div>
 
+            </div>
+
+            {/* Right Column (Sidebar) */}
+            <div className="w-full lg:w-[350px]">
+              <div className="sticky top-24">
+                
+                {/* Contact Widget */}
+                <div className="bg-white rounded-2xl shadow-sm border border-slate-100 p-8">
+                  <h3 className="text-xl font-bold text-[#1D293D] mb-4">Contact us</h3>
+                  
+                  <div className="mb-6">
+                    <p className="font-bold text-[#1D293D] text-sm mb-1.5">{agent.name}</p>
+                    <div className="space-y-1.5">
+                      <a href={`tel:${agent.phone}`} className="flex items-center gap-2 text-sm text-[#4B566B] hover:text-[#0E9B00] transition-colors">
+                        <FiPhone size={14} className="text-[#626A78]" /> {agent.phone}
+                      </a>
+                      <a href={`mailto:${agent.email}`} className="flex items-center gap-2 text-sm text-[#4B566B] hover:text-[#0E9B00] transition-colors">
+                        <FiMail size={14} className="text-[#626A78]" /> <span className="line-clamp-1">{agent.email}</span>
+                      </a>
+                    </div>
+                  </div>
+
+                  <form onSubmit={(e) => e.preventDefault()} className="space-y-4">
+                    <div>
+                      <label className="block text-xs font-bold text-[#1D293D] mb-1.5">Name</label>
+                      <input 
+                        type="text" 
+                        placeholder="Your full name" 
+                        className="w-full px-4 py-2.5 bg-white border border-slate-200 rounded-lg text-sm focus:outline-none focus:border-[#0E9B00]"
+                        value={contactForm.name}
+                        onChange={e => setContactForm({...contactForm, name: e.target.value})}
+                      />
+                    </div>
+                    <div>
+                      <label className="block text-xs font-bold text-[#1D293D] mb-1.5">Email</label>
+                      <input 
+                        type="email" 
+                        placeholder="Your email" 
+                        className="w-full px-4 py-2.5 bg-white border border-slate-200 rounded-lg text-sm focus:outline-none focus:border-[#0E9B00]"
+                        value={contactForm.email}
+                        onChange={e => setContactForm({...contactForm, email: e.target.value})}
+                      />
+                    </div>
+                    <div>
+                      <label className="block text-xs font-bold text-[#1D293D] mb-1.5">Message</label>
+                      <textarea 
+                        placeholder="Your message" 
+                        rows={4}
+                        className="w-full px-4 py-3 bg-white border border-slate-200 rounded-lg text-sm focus:outline-none focus:border-[#0E9B00] resize-none"
+                        value={contactForm.message}
+                        onChange={e => setContactForm({...contactForm, message: e.target.value})}
+                      ></textarea>
+                    </div>
+                    <button 
+                      type="submit" 
+                      className="w-full py-2.5 mt-2 bg-white border border-[#0E9B00] text-[#0E9B00] font-bold text-sm rounded-full hover:bg-[#ECFCE6] transition-colors"
+                    >
+                      Send Message
+                    </button>
                   </form>
 
                 </div>
@@ -255,8 +314,8 @@ export default function BrokerDetailPage() {
 
           {/* Full Width Sections Below */}
           <div className="mt-8 space-y-8">
-            {/* Properties Listed */}
-            <div className="bg-transparent">
+        {/* Properties Listed */ }
+        < div className = "bg-transparent" >
               <div className="flex justify-between items-end mb-6 border-b border-slate-200 pb-2">
                 <h2 className="text-xl font-bold text-[#1D293D]">Properties Listed By {firstName} ({listings.length || 56})</h2>
                 <Link href="#" className="text-sm font-bold text-[#0E9B00] hover:underline mb-1">View All</Link>
@@ -278,10 +337,10 @@ export default function BrokerDetailPage() {
                   </Link>
                 ))}
               </div>
-            </div>
+            </div >
 
-            {/* Customer Reviews */}
-            <div className="bg-transparent pt-4">
+    {/* Customer Reviews */ }
+    < div className = "bg-transparent pt-4" >
               <div className="flex justify-between items-end mb-6 border-b border-slate-200 pb-2">
                 <h2 className="text-xl font-bold text-[#1D293D]">Customer Reviews</h2>
                 <Link href="#" className="text-sm font-bold text-[#0E9B00] hover:underline mb-1">View All Reviews</Link>
@@ -323,10 +382,10 @@ export default function BrokerDetailPage() {
                   <FiChevronRight />
                 </button>
               </div>
-            </div>
+            </div >
 
-            {/* Q&A */}
-            <div className="bg-transparent pt-4 pb-12">
+    {/* Q&A */ }
+    < div className = "bg-transparent pt-4 pb-12" >
               <h2 className="text-xl font-bold text-[#1D293D] mb-6 border-b border-slate-200 pb-2">Questions & Answers (03)</h2>
               
               <div className="space-y-6 max-w-4xl">
@@ -343,10 +402,10 @@ export default function BrokerDetailPage() {
                   <p className="text-sm text-[#4B566B]">Yes, I assist my clients with loan documentation and connect them with trusted lenders.</p>
                 </div>
               </div>
-            </div>
-          </div>
-        </div>
-      </div>
+            </div >
+          </div >
+        </div >
+      </div >
     </>
   );
 }
