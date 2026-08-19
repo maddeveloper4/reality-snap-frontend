@@ -1,5 +1,5 @@
 import { useEffect, useState } from 'react';
-import { MapContainer, TileLayer, Marker, Popup, useMap } from 'react-leaflet';
+import { MapContainer, TileLayer, Marker, Popup, useMap, useMapEvents, Polygon } from 'react-leaflet';
 import 'leaflet/dist/leaflet.css';
 import L from 'leaflet';
 import Link from 'next/link';
@@ -55,9 +55,29 @@ function MapBounds({ properties }) {
   return null;
 }
 
-export default function PropertyMap({ properties }) {
+// Component to handle map clicks for drawing polygons
+function MapClickHandler({ points, setPoints, isDrawing, onChange }) {
+  useMapEvents({
+    click(e) {
+      if (!isDrawing) return;
+      const newPoints = [...points, [e.latlng.lat, e.latlng.lng]];
+      setPoints(newPoints);
+      if (onChange) onChange(newPoints);
+    },
+  });
+  return null;
+}
+
+export default function PropertyMap({ properties, isDrawingMode, onPolygonChange, polygonPoints = [] }) {
   // Default to a generic center if no properties
   const center = [20.5937, 78.9629]; // India center
+  
+  const [points, setPoints] = useState(polygonPoints);
+
+  // Sync prop changes
+  useEffect(() => {
+    setPoints(polygonPoints);
+  }, [polygonPoints]);
   
   return (
     <div className="w-full h-full relative z-0">
@@ -72,6 +92,24 @@ export default function PropertyMap({ properties }) {
           attribution='&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> contributors'
           url="https://{s}.basemaps.cartocdn.com/rastertiles/voyager/{z}/{x}/{y}{r}.png"
         />
+        
+        <MapClickHandler 
+          points={points} 
+          setPoints={setPoints} 
+          isDrawing={isDrawingMode} 
+          onChange={onPolygonChange} 
+        />
+
+        {points.length > 0 && (
+          <>
+            {points.map((p, i) => (
+              <Marker key={`pt-${i}`} position={p} opacity={isDrawingMode ? 1 : 0.5} />
+            ))}
+            {points.length >= 3 && (
+              <Polygon positions={points} color="#4f46e5" fillColor="#4f46e5" fillOpacity={0.2} />
+            )}
+          </>
+        )}
         
         {properties.map(property => {
           if (!property.location?.coordinates || property.location.coordinates.length < 2) return null;

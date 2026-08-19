@@ -71,6 +71,7 @@ export const propertyAPI = {
   getFeatured: () => api.get('/properties/featured'),
   getNearby: (params) => api.get('/properties/nearby', { params }),
   getMap: (params) => api.get('/properties/map', { params }),
+  searchPolygon: (data) => api.post('/properties/search-polygon', data),
   compare: (ids) => api.get('/properties/compare', { params: { ids } }),
   save: (id) => api.post(`/users/save-property/${id}`),
   getSaved: () => api.get('/properties/saved'),
@@ -95,6 +96,10 @@ export const vendorAPI = {
   getMyProfile: () => api.get('/vendors/my-profile'),
   getMyListings: () => api.get('/vendors/my-listings'),
   requestQuote: (id, data) => api.post(`/vendors/${id}/quote`, data),
+  getSlots: (id, params) => api.get(`/vendors/${id}/slots`, { params }),
+  addSlots: (id, data) => api.post(`/vendors/${id}/slots`, data),
+  bookSlot: (id, data) => api.post(`/vendors/${id}/book-slot`, data),
+  updateSlotStatus: (id, slotId, data) => api.patch(`/vendors/${id}/slots/${slotId}`, data),
 };
 
 // Vendor inquiry helper (fetch inquiries for the logged‑in vendor)
@@ -142,9 +147,13 @@ export const builderAPI = {
   getById: (id) => api.get(`/builders/${id}`),
   create: (data) => api.post('/builders', data),
   update: (id, data) => api.put(`/builders/${id}`, data),
+  verify: (id, data) => api.patch(`/builders/${id}/verify`, data),
   delete: (id) => api.delete(`/builders/${id}`),
   getProjects: (id) => api.get(`/builders/${id}/projects`),
   getMyProfile: () => api.get('/builders/my-profile'),
+  addAward: (id, data) => api.post(`/builders/${id}/awards`, data),
+  verifyAward: (id, awardId, data) => api.patch(`/builders/${id}/awards/${awardId}/verify`, data),
+  removeAward: (id, awardId) => api.delete(`/builders/${id}/awards/${awardId}`),
 };
 
 export const agentAPI = {
@@ -155,6 +164,8 @@ export const agentAPI = {
   delete: (id) => api.delete(`/agents/${id}`),
   getStats: (id) => api.get(`/agents/${id}/stats`),
 };
+
+
 
 export const magazineAPI = {
   getAll: (params) => api.get('/content', { params }),
@@ -212,8 +223,12 @@ export const auctionAPI = {
   delete: (id) => api.delete(`/auctions/${id}`),
   getUpcoming: () => api.get('/auctions/upcoming'),
   inquire: (id, data) => api.post(`/auctions/${id}/inquire`, data),
-  register: (id) => api.post(`/auctions/${id}/register`),
+  register: (id, data) => api.post(`/auctions/${id}/register`, data),
   placeBid: (id, data) => api.post(`/auctions/${id}/bid`, data),
+  lockEmd: (id, data) => api.post(`/auctions/${id}/lock-emd`, data),
+  getMyRegistration: (id) => api.get(`/auctions/${id}/my-registration`),
+  getRegistrations: (id) => api.get(`/auctions/${id}/registrations`),
+  settleEscrow: (id, regId, data) => api.post(`/auctions/${id}/registrations/${regId}/settle`, data),
 };
 
 export const aiAPI = {
@@ -223,8 +238,9 @@ export const aiAPI = {
   generateStaging: (id, data) => api.post(`/ai/staging/${id}`, data),
   getRecommendations: () => api.get('/ai/recommendations'),
   getProjectReport: (id) => api.get(`/ai/project-report/${id}`),
-  getEMI: (params) => api.get('/ai/emi-calculator', { params }),
+  getEMI: (data) => api.post('/ai/emi-calculator', data),
   getAffordability: (params) => api.get('/ai/affordability', { params }),
+  getValuation: (data) => api.post('/ai/valuation', data),
 };
 
 export const leadAPI = {
@@ -269,10 +285,15 @@ export const searchAPI = {
 
 export const notificationAPI = {
   getAll: (params) => api.get('/notifications', { params }),
+  getUnreadCount: () => api.get('/notifications/unread-count'),
   markRead: (id) => api.put(`/notifications/${id}/read`),
+  markAsRead: (id) => api.patch(`/notifications/${id}/read`),
   markAllRead: () => api.put('/notifications/read-all'),
+  markAllAsRead: () => api.post('/notifications/mark-all-read'),
   delete: (id) => api.delete(`/notifications/${id}`),
   registerFCM: (token) => api.post('/notifications/fcm-token', { token }),
+  getPreferences: () => api.get('/notifications/preferences'),
+  updatePreferences: (data) => api.put('/notifications/preferences', data),
 };
 
 export const paymentAPI = {
@@ -308,7 +329,11 @@ export const supportAPI = {
   getTicket: (id) => api.get(`/support/tickets/${id}`),
   addReply: (ticketId, data) => api.post(`/support/tickets/${ticketId}/reply`, data),
   updateStatus: (ticketId, data) => api.patch(`/support/tickets/${ticketId}/status`, data),
-  adminGetAll: (params) => api.get('/support/admin/tickets', { params })
+  adminGetAll: (params) => api.get('/support/admin/tickets', { params }),
+  escalate: (id, data) => api.post(`/support/tickets/${id}/escalate`, data),
+  getSlaBreached: (params) => api.get('/support/admin/tickets/sla-breached', { params }),
+  reply: (id, data) => api.post(`/support/tickets/${id}/reply`, data),
+  getAdminTickets: (params) => api.get('/support/admin/tickets', { params })
 };
 
 export const uploadAPI = {
@@ -345,6 +370,14 @@ export const adminAPI = {
   getEntity: (type, id) => api.get(`/admin/entities/${type}/${id}`),
   updateEntity: (type, id, data) => api.put(`/admin/entities/${type}/${id}`, data),
   deleteEntity: (type, id) => api.delete(`/admin/entities/${type}/${id}`),
+
+  // RBAC Roles
+  getRoles: () => api.get('/admin/roles'),
+  getRole: (id) => api.get(`/admin/roles/${id}`),
+  createRole: (data) => api.post('/admin/roles', data),
+  updateRole: (id, data) => api.put(`/admin/roles/${id}`, data),
+  deleteRole: (id) => api.delete(`/admin/roles/${id}`),
+  assignRole: (userId, roleId) => api.post(`/admin/users/${userId}/assign-role`, { roleId }),
 };
 
 export const userAPI = {
@@ -361,6 +394,8 @@ export const userAPI = {
 
 export const analyticsAPI = {
   getDashboard: () => api.get('/analytics/dashboard'),
+  getHotspots: (params) => api.get('/analytics/hotspots', { params }),
+  getForecast: (locality, params) => api.get(`/analytics/forecast/${encodeURIComponent(locality)}`, { params }),
 };
 
 export const savedSearchAPI = {
@@ -376,11 +411,20 @@ export const chatAPI = {
   getConversation: (id) => api.get(`/chat/conversations/${id}`),
   getMessages: (conversationId, params) => api.get(`/chat/conversations/${conversationId}/messages`, { params }),
   sendMessage: (conversationId, data) => api.post(`/chat/conversations/${conversationId}/messages`, data),
+  sendAttachment: (conversationId, formData) => api.post(`/chat/conversations/${conversationId}/attachment`, formData, { headers: { 'Content-Type': 'multipart/form-data' } }),
   markAsRead: (conversationId) => api.patch(`/chat/conversations/${conversationId}/read`),
 };
 
 export const comparisonAPI = {
   compare: (data) => api.post('/comparisons', data),
+};
+
+
+export const leadWebhookAPI = {
+  getAll: () => api.get('/leads/webhooks'),
+  create: (data) => api.post('/leads/webhooks', data),
+  test: (id) => api.post(`/leads/webhooks/${id}/test`),
+  delete: (id) => api.delete(`/leads/webhooks/${id}`),
 };
 
 export default api;

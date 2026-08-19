@@ -1,5 +1,6 @@
 import { useState, useEffect } from 'react';
 import { useRouter } from 'next/router';
+import dynamic from 'next/dynamic';
 import { useAuth } from '@/context/AuthContext';
 import { propertyAPI, uploadAPI } from '@/services/api';
 import { HYDERABAD_LOCALITIES, CITY, STATE } from '@/utils/locations';
@@ -10,6 +11,11 @@ import { formatPrice } from '@/utils/cn';
 
 const steps = ['Property Type', 'Details', 'Location', 'Media', 'Pricing', 'Review'];
 const amenitiesList = ['Gym', 'Swimming Pool', 'Parking', 'Security', 'Power Backup', 'Lift', 'Garden', 'Club House', 'Children Play Area', 'Sports Facility', 'Rain Water Harvesting', 'Fire Safety', 'Intercom', 'Gas Pipeline', 'Visitor Parking', 'Jogging Track'];
+
+const MapPolygonDrawer = dynamic(() => import('@/components/map/MapPolygonDrawer'), {
+  ssr: false,
+  loading: () => <div className="w-full h-[400px] bg-slate-100 animate-pulse rounded-xl flex items-center justify-center">Loading map...</div>
+});
 
 export default function CreateListingPage() {
   const router = useRouter();
@@ -27,7 +33,7 @@ export default function CreateListingPage() {
     balconies: '', floor: '', totalFloors: '', facing: '', age: '', possessionStatus: 'ready_to_move',
     furnishing: 'semi_furnished', parking: { covered: 0, open: 0 }, amenities: [],
     address: { street: '', locality: '', city: CITY, state: STATE, pincode: '', landmark: '' },
-    location: { coordinates: [0, 0] }, media: [], reraNumber: '',
+    location: { coordinates: [0, 0] }, rawPolygonPoints: [], media: [], reraNumber: '',
   });
 
   const updateForm = (field, value) => {
@@ -62,7 +68,7 @@ export default function CreateListingPage() {
         setForm(f => ({ ...f, media: [...f.media, ...uploadedUrls] }));
         toast.success('Images uploaded successfully', { id: toastId });
       } catch (err) {
-        toast.error('Failed to upload images', { id: toastId });
+        toast.error(err.response?.data?.message || 'Failed to upload images', { id: toastId });
       }
     }
 
@@ -76,7 +82,7 @@ export default function CreateListingPage() {
         setForm(f => ({ ...f, media: [...f.media, ...uploadedUrls] }));
         toast.success('Videos uploaded successfully', { id: toastId });
       } catch (err) {
-        toast.error('Failed to upload videos', { id: toastId });
+        toast.error(err.response?.data?.message || 'Failed to upload videos', { id: toastId });
       }
     }
   };
@@ -84,6 +90,23 @@ export default function CreateListingPage() {
   const handleSubmit = async () => {
     setLoading(true);
     try {
+      let parcelPolygon = undefined;
+      
+      if (form.rawPolygonPoints && form.rawPolygonPoints.length >= 3) {
+        // Convert Leaflet [lat, lng] to MongoDB GeoJSON [lng, lat]
+        const ring = form.rawPolygonPoints.map(p => [p[1], p[0]]);
+        
+        // Ensure polygon is closed (first point matches last point)
+        if (ring[0][0] !== ring[ring.length - 1][0] || ring[0][1] !== ring[ring.length - 1][1]) {
+          ring.push([...ring[0]]);
+        }
+        
+        parcelPolygon = {
+          type: 'Polygon',
+          coordinates: [ring]
+        };
+      }
+
       const payload = {
         title: form.title,
         description: form.description,
@@ -101,6 +124,7 @@ export default function CreateListingPage() {
           pincode: form.address.pincode
         },
         location: form.location,
+        parcelPolygon,
         media: form.media,
         amenities: form.amenities,
         reraNumber: form.reraNumber,
@@ -244,7 +268,18 @@ export default function CreateListingPage() {
               <div><label className={labelClass}>Pincode</label><input value={form.address.pincode} onChange={(e) => updateForm('address.pincode', e.target.value)} className={inputClass} /></div>
             <div><label className={labelClass}>Landmark</label><input value={form.address.landmark} onChange={(e) => updateForm('address.landmark', e.target.value)} className={inputClass} /></div>
             </div>
-            <div className="grid grid-cols-2 gap-4">
+            
+            <div>
+              <label className={labelClass}>Property Boundary (Optional)</label>
+              <p className="text-xs text-slate-500 mb-3">Draw the boundary of your property on the map. This will automatically set your location coordinates.</p>
+              <MapPolygonDrawer 
+                initialPoints={form.rawPolygonPoints}
+                onChange={(points) => updateForm('rawPolygonPoints', points)}
+                onPointChange={(latlng) => setForm(f => ({...f, location: { type: 'Point', coordinates: [latlng[1], latlng[0]] }}))}
+              />
+            </div>
+            
+            <div className="grid grid-cols-2 gap-4 mt-4">
               <div><label className={labelClass}>Latitude</label><input type="number" step="any" value={form.location.coordinates[1]} onChange={(e) => setForm({...form, location: { type: 'Point', coordinates: [form.location.coordinates[0], Number(e.target.value)] }})} placeholder="e.g. 17.4326" className={inputClass} /></div>
               <div><label className={labelClass}>Longitude</label><input type="number" step="any" value={form.location.coordinates[0]} onChange={(e) => setForm({...form, location: { type: 'Point', coordinates: [Number(e.target.value), form.location.coordinates[1]] }})} placeholder="e.g. 78.3811" className={inputClass} /></div>
             </div>

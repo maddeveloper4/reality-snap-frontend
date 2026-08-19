@@ -10,6 +10,7 @@ import SideRail from '@/components/layout/SideRail';
 import MobileTabBar from '@/components/layout/MobileTabBar';
 import Footer from '@/components/layout/Footer';
 import CookieConsent from '@/components/layout/CookieConsent';
+import FloatingChatWidget from '@/components/chat/FloatingChatWidget';
 import Head from 'next/head';
 import { useRouter } from 'next/router';
 import { useEffect, useState } from 'react';
@@ -94,6 +95,7 @@ export default function App({ Component, pageProps }) {
             )}
             {!isCustomLayout && <MobileTabBar />}
             <CookieConsent />
+            {mounted && <FloatingChatWidget />}
           </div>
         </AuthProvider>
       </LanguageProvider>

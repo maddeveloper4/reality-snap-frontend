@@ -12,6 +12,7 @@ export default function AdminUsers() {
   const { user, loading: authLoading, logout } = useAuth();
   const router = useRouter();
   const [users, setUsers] = useState([]);
+  const [adminRoles, setAdminRoles] = useState([]);
   const [loading, setLoading] = useState(true);
   const [search, setSearch] = useState('');
   const [roleFilter, setRoleFilter] = useState('');
@@ -20,8 +21,18 @@ export default function AdminUsers() {
 
   useEffect(() => {
     if (!authLoading && (!user || user.role !== 'admin')) router.push('/auth/login');
-    if (user?.role === 'admin') fetchUsers();
+    if (user?.role === 'admin') {
+      fetchUsers();
+      fetchAdminRoles();
+    }
   }, [user, authLoading, page, roleFilter]);
+
+  const fetchAdminRoles = async () => {
+    try {
+      const { data } = await adminAPI.getRoles();
+      setAdminRoles(data.data || []);
+    } catch (err) {}
+  };
 
   const fetchUsers = async () => {
     setLoading(true);
@@ -52,6 +63,13 @@ export default function AdminUsers() {
     try {
       await adminAPI.updateUser(userId, { role });
       setUsers(users.map(u => u._id === userId ? { ...u, role } : u));
+    } catch (err) { console.error(err); }
+  };
+
+  const updateAdminRole = async (userId, roleId) => {
+    try {
+      await adminAPI.assignRole(userId, roleId);
+      setUsers(users.map(u => u._id === userId ? { ...u, adminRole: roleId } : u));
     } catch (err) { console.error(err); }
   };
 
@@ -93,9 +111,21 @@ export default function AdminUsers() {
                       <div className="text-xs text-slate-500">{u.email}</div>
                     </td>
                     <td className="px-4 py-3">
-                      <select value={u.role} onChange={(e) => updateRole(u._id, e.target.value)} className="px-2 py-1 text-xs rounded border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-800 capitalize">
-                        {['buyer', 'agent', 'owner', 'vendor', 'builder', 'moderator', 'admin'].map(r => <option key={r} value={r}>{r}</option>)}
-                      </select>
+                      <div className="flex flex-col gap-2">
+                        <select value={u.role} onChange={(e) => updateRole(u._id, e.target.value)} className="px-2 py-1 text-xs rounded border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-800 capitalize w-full">
+                          {['buyer', 'agent', 'owner', 'vendor', 'builder', 'admin'].map(r => <option key={r} value={r}>{r}</option>)}
+                        </select>
+                        {u.role === 'admin' && (
+                          <select 
+                            value={u.adminRole?._id || u.adminRole || ''} 
+                            onChange={(e) => updateAdminRole(u._id, e.target.value)} 
+                            className="px-2 py-1 text-xs rounded border border-brand-200 bg-brand-50 text-brand-700 font-medium capitalize w-full"
+                          >
+                            <option value="">No Custom Role</option>
+                            {adminRoles.map(r => <option key={r._id} value={r._id}>{r.name}</option>)}
+                          </select>
+                        )}
+                      </div>
                     </td>
                     <td className="px-4 py-3">
                       <span className={`px-2 py-0.5 text-xs rounded-full font-medium ${u.isActive !== false ? 'bg-green-100 text-green-700' : 'bg-red-100 text-red-700'}`}>{u.isActive !== false ? 'Active' : 'Suspended'}</span>

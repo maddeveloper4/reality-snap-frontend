@@ -109,7 +109,7 @@ export default function VendorListingPage() {
       }
       toast.success('Image uploaded', { id: toastId });
     } catch (err) {
-      toast.error('Failed to upload image', { id: toastId });
+      toast.error(err.response?.data?.message || 'Failed to upload image', { id: toastId });
       console.error(err);
     }
   };
@@ -151,7 +151,7 @@ export default function VendorListingPage() {
       }));
       toast.success('Upload complete', { id: toastId });
     } catch (err) {
-      toast.error('Upload failed', { id: toastId });
+      toast.error(err.response?.data?.message || 'Upload failed', { id: toastId });
       console.error(err);
     }
   };

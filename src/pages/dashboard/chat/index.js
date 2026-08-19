@@ -1,8 +1,9 @@
 import { useState, useEffect, useRef } from 'react';
 import { useAuth } from '@/context/AuthContext';
 import { chatAPI } from '@/services/api';
+import { useSocket } from '@/hooks/useSocket';
 import DashboardSidebar from '@/components/layout/DashboardSidebar';
-import { FiSend, FiMessageSquare, FiUser, FiInfo } from 'react-icons/fi';
+import { FiSend, FiMessageSquare, FiUser, FiInfo, FiPaperclip, FiX, FiFile } from 'react-icons/fi';
 import toast from 'react-hot-toast';
 
 export default function ChatInboxPage() {
@@ -13,19 +14,36 @@ export default function ChatInboxPage() {
   const [newMessage, setNewMessage] = useState('');
   const [loading, setLoading] = useState(true);
   const [sending, setSending] = useState(false);
+  const [attachment, setAttachment] = useState(null);
   const messagesEndRef = useRef(null);
+  const fileInputRef = useRef(null);
+  const socket = useSocket();
 
   useEffect(() => {
     fetchConversations();
-    // Setting up simple polling for now, could be replaced with WebSockets
-    const interval = setInterval(() => {
-      fetchConversations(false);
-      if (activeConversation) {
+  }, []);
+
+  // Socket setup for active conversation
+  useEffect(() => {
+    if (!socket || !activeConversation) return;
+
+    socket.emit('chat:join', { conversationId: activeConversation._id });
+
+    const handleNewMessage = (payload) => {
+      // payload could be { message, conversation }
+      if (payload.conversationId === activeConversation._id || payload.message?.conversation === activeConversation._id) {
         fetchMessages(activeConversation._id, false);
       }
-    }, 10000);
-    return () => clearInterval(interval);
-  }, [activeConversation]);
+      fetchConversations(false);
+    };
+
+    socket.on('chat:new_message', handleNewMessage);
+
+    return () => {
+      socket.off('chat:new_message', handleNewMessage);
+      socket.emit('chat:leave', { conversationId: activeConversation._id });
+    };
+  }, [socket, activeConversation]);
 
   useEffect(() => {
     scrollToBottom();
@@ -69,12 +87,20 @@ export default function ChatInboxPage() {
 
   const handleSendMessage = async (e) => {
     e.preventDefault();
-    if (!newMessage.trim() || !activeConversation) return;
+    if ((!newMessage.trim() && !attachment) || !activeConversation) return;
 
     setSending(true);
     try {
-      await chatAPI.sendMessage(activeConversation._id, { content: newMessage });
+      if (attachment) {
+        const formData = new FormData();
+        formData.append('file', attachment);
+        if (newMessage.trim()) formData.append('caption', newMessage.trim());
+        await chatAPI.sendAttachment(activeConversation._id, formData);
+      } else {
+        await chatAPI.sendMessage(activeConversation._id, { content: newMessage });
+      }
       setNewMessage('');
+      setAttachment(null);
       fetchMessages(activeConversation._id, false);
       fetchConversations(false);
     } catch (err) {
@@ -206,13 +232,34 @@ export default function ChatInboxPage() {
                           <div className="w-8 flex-shrink-0"></div>
                         )}
                         <div className={`flex flex-col gap-1 ${isMe ? 'items-end' : 'items-start'}`}>
-                          <div className={`px-4 py-2.5 rounded-2xl text-sm whitespace-pre-wrap ${
-                            isMe 
-                              ? 'bg-brand-600 text-white rounded-br-sm shadow-sm' 
-                              : 'bg-white dark:bg-slate-800 border border-slate-200 dark:border-slate-700 text-slate-800 dark:text-slate-200 rounded-bl-sm shadow-sm'
-                          }`}>
-                            {msg.content}
-                          </div>
+                          {msg.attachments && msg.attachments.length > 0 && (
+                            <div className="flex flex-col gap-1 mb-1 max-w-[240px] sm:max-w-sm">
+                              {msg.attachments.map((att, i) => (
+                                att.fileType?.includes('image') || att.fileName?.match(/\.(jpg|jpeg|png|webp|gif)$/i) ? (
+                                  <a key={i} href={att.url} target="_blank" rel="noreferrer" className="block rounded-xl overflow-hidden border border-slate-200 dark:border-slate-700 shadow-sm relative group">
+                                    <img src={att.url} alt="Attachment" className="max-w-full h-auto max-h-48 object-contain bg-white dark:bg-slate-900" />
+                                    <div className="absolute inset-0 bg-black/40 flex items-center justify-center opacity-0 group-hover:opacity-100 transition-opacity">
+                                      <FiInfo className="text-white" size={24} />
+                                    </div>
+                                  </a>
+                                ) : (
+                                  <a key={i} href={att.url} target="_blank" rel="noreferrer" className="flex items-center gap-2 p-3 rounded-xl bg-slate-100 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 hover:bg-slate-200 dark:hover:bg-slate-700 transition-colors text-sm text-brand-600 font-medium">
+                                    <FiFile className="text-slate-500 shrink-0" size={18} />
+                                    <span className="truncate max-w-[200px]">{att.fileName || 'Download File'}</span>
+                                  </a>
+                                )
+                              ))}
+                            </div>
+                          )}
+                          {msg.content && (
+                            <div className={`px-4 py-2.5 rounded-2xl text-sm whitespace-pre-wrap ${
+                              isMe 
+                                ? 'bg-brand-600 text-white rounded-br-sm shadow-sm' 
+                                : 'bg-white dark:bg-slate-800 border border-slate-200 dark:border-slate-700 text-slate-800 dark:text-slate-200 rounded-bl-sm shadow-sm'
+                            }`}>
+                              {msg.content}
+                            </div>
+                          )}
                           <span className="text-[10px] text-slate-400 px-1">
                             {new Date(msg.createdAt).toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' })}
                           </span>
@@ -223,14 +270,43 @@ export default function ChatInboxPage() {
                   <div ref={messagesEndRef} />
                 </div>
 
+                {/* Attachment Preview Area */}
+                {attachment && (
+                  <div className="px-4 py-3 bg-slate-50 dark:bg-slate-800/50 border-t border-slate-200 dark:border-slate-700 flex items-center gap-3">
+                    <div className="flex items-center gap-2 px-3 py-1.5 bg-white dark:bg-slate-700 rounded-lg border border-slate-200 dark:border-slate-600 text-sm font-medium text-slate-700 dark:text-slate-200 shadow-sm">
+                      <FiFile className="text-brand-600" />
+                      <span className="truncate max-w-[200px]">{attachment.name}</span>
+                      <button type="button" onClick={() => setAttachment(null)} className="ml-2 p-0.5 text-slate-400 hover:text-red-500 transition-colors rounded-full hover:bg-slate-100 dark:hover:bg-slate-600"><FiX size={14} /></button>
+                    </div>
+                  </div>
+                )}
+
                 {/* Input Area */}
                 <div className="p-4 bg-white dark:bg-slate-800 border-t border-slate-200 dark:border-slate-700">
-                  <form onSubmit={handleSendMessage} className="flex gap-2">
+                  <form onSubmit={handleSendMessage} className="flex gap-2 items-center">
+                    <input 
+                      type="file" 
+                      ref={fileInputRef} 
+                      className="hidden" 
+                      onChange={(e) => {
+                        if (e.target.files?.[0]) setAttachment(e.target.files[0]);
+                        e.target.value = ''; // Reset to allow selecting the same file again
+                      }}
+                      accept="image/*,.pdf"
+                    />
+                    <button 
+                      type="button" 
+                      onClick={() => fileInputRef.current?.click()}
+                      className="p-2.5 text-slate-400 hover:text-brand-600 hover:bg-brand-50 dark:hover:bg-brand-500/10 rounded-full transition-colors shrink-0"
+                      title="Attach file"
+                    >
+                      <FiPaperclip size={20} />
+                    </button>
                     <input
                       type="text"
                       value={newMessage}
                       onChange={(e) => setNewMessage(e.target.value)}
-                      placeholder="Type a message..."
+                      placeholder={attachment ? "Add a caption..." : "Type a message..."}
                       className="flex-1 px-4 py-2.5 rounded-full border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-900/50 text-slate-900 dark:text-white focus:outline-none focus:ring-2 focus:ring-brand-500/20 focus:border-brand-500 transition-colors text-sm"
                     />
                     <button

@@ -1,6 +1,8 @@
 import { useState, useEffect } from 'react';
 import { useRouter } from 'next/router';
 import { auctionAPI } from '@/services/api';
+import { useAuth } from '@/context/AuthContext';
+import toast from 'react-hot-toast';
 import { formatPrice } from '@/utils/cn';
 import { 
   FiArrowLeft, FiMapPin, FiCalendar, FiFileText, 
@@ -18,12 +20,18 @@ export default function AuctionDetailPage() {
   const [showInquiry, setShowInquiry] = useState(false);
   const [inquiryMsg, setInquiryMsg] = useState('');
   
+  const { user } = useAuth();
+  const [myRegistration, setMyRegistration] = useState(null);
+  const [showEMDModal, setShowEMDModal] = useState(false);
+  const [txnId, setTxnId] = useState('');
+  const [registrations, setRegistrations] = useState([]);
+  
   // Timer State
   const [timeLeft, setTimeLeft] = useState({ days: 0, hours: 0, minutes: 0, seconds: 0 });
 
   useEffect(() => { 
     if (id) fetchAuction(); 
-  }, [id]);
+  }, [id, user]);
 
   useEffect(() => {
     if (!auction?.schedule?.endTime) return;
@@ -56,6 +64,20 @@ export default function AuctionDetailPage() {
     try {
       const { data } = await auctionAPI.getById(id);
       setAuction(data.data);
+
+      if (user) {
+        try {
+          const regRes = await auctionAPI.getMyRegistration(id);
+          setMyRegistration(regRes.data.data);
+        } catch(e) {}
+        
+        if (user.role === 'admin') {
+          try {
+            const allRegs = await auctionAPI.getRegistrations(id);
+            setRegistrations(allRegs.data?.data || []);
+          } catch(e) {}
+        }
+      }
     } catch (err) { 
       console.error(err); 
       // Fallback dummy data if API fails to show the design
@@ -108,8 +130,41 @@ export default function AuctionDetailPage() {
   };
 
   const handleRegister = async () => {
-    // Re-using the inquiry flow for now as requested
-    setShowInquiry(true);
+    if (!user) {
+      toast.error('Please log in to register.');
+      return;
+    }
+    try {
+      const res = await auctionAPI.registerForAuction(id, {});
+      setMyRegistration(res.data.data);
+      toast.success('Successfully registered for auction!');
+    } catch (err) {
+      toast.error('Failed to register');
+    }
+  };
+
+  const handleLockEMD = async (e) => {
+    e.preventDefault();
+    try {
+      const res = await auctionAPI.lockEmd(id, { depositTransactionId: txnId });
+      setMyRegistration(res.data.registration);
+      setShowEMDModal(false);
+      setTxnId('');
+      toast.success('EMD Locked Successfully!');
+      fetchAuction();
+    } catch (err) {
+      toast.error('Failed to lock EMD');
+    }
+  };
+
+  const handleSettleEscrow = async (regId, status) => {
+    try {
+      await auctionAPI.settleEscrow(id, regId, { status, transactionId: `TXN-${Date.now()}` });
+      toast.success(`Escrow marked as ${status}`);
+      fetchAuction();
+    } catch (err) {
+      toast.error('Failed to settle escrow');
+    }
   };
 
   const submitInquiry = async () => {
@@ -311,6 +366,29 @@ export default function AuctionDetailPage() {
               </div>
             </div>
 
+            {/* Admin EMD Settlements */}
+            {user?.role === 'admin' && registrations.length > 0 && (
+              <div className="bg-white rounded-xl shadow-sm border border-slate-100 p-6">
+                <h2 className="text-lg font-bold text-[#1D293D] mb-4">EMD Registrations (Admin)</h2>
+                <div className="space-y-4">
+                  {registrations.map(reg => (
+                    <div key={reg._id} className="flex items-center justify-between p-4 bg-slate-50 border border-slate-200 rounded-lg">
+                      <div>
+                        <p className="text-sm font-bold text-[#1D293D]">{reg.user?.name || 'User'}</p>
+                        <p className="text-xs text-[#626A78] capitalize mt-0.5">Status: {reg.status.replace(/_/g, ' ')}</p>
+                      </div>
+                      {reg.status === 'emd_locked' && (
+                        <div className="flex gap-2">
+                          <button onClick={() => handleSettleEscrow(reg._id, 'escrow_captured')} className="px-3 py-1.5 bg-[#0E9B00] text-white text-xs font-bold rounded hover:bg-[#0F7715]">Capture</button>
+                          <button onClick={() => handleSettleEscrow(reg._id, 'escrow_refunded')} className="px-3 py-1.5 bg-slate-600 text-white text-xs font-bold rounded hover:bg-slate-700">Refund</button>
+                        </div>
+                      )}
+                    </div>
+                  ))}
+                </div>
+              </div>
+            )}
+
           </div>
 
           {/* Right Column */}
@@ -371,9 +449,24 @@ export default function AuctionDetailPage() {
               <button className="w-full flex items-center justify-center gap-2 py-3 bg-white border border-[#0E9B00] text-[#0E9B00] rounded-lg text-sm font-semibold mb-3 hover:bg-[#ECFCE6] transition-colors">
                 <FiDownload /> Download Brochure
               </button>
-              <button onClick={handleRegister} className="w-full py-3 bg-[#0E9B00] text-white rounded-lg text-sm font-semibold hover:bg-[#0F7715] shadow-md transition-colors">
-                Register
-              </button>
+
+              {!myRegistration ? (
+                <button onClick={handleRegister} className="w-full py-3 bg-[#0E9B00] text-white rounded-lg text-sm font-semibold hover:bg-[#0F7715] shadow-md transition-colors">
+                  Initiate EMD Registration
+                </button>
+              ) : myRegistration.status === 'registered' || myRegistration.status === 'pending_emd' ? (
+                <button onClick={() => setShowEMDModal(true)} className="w-full py-3 bg-[#FF9800] text-white rounded-lg text-sm font-semibold hover:bg-[#F57C00] shadow-md transition-colors">
+                  Lock EMD Deposit
+                </button>
+              ) : myRegistration.status === 'emd_locked' ? (
+                <div className="w-full py-3 bg-[#ECFCE6] text-[#0E9B00] border border-[#0E9B00]/20 rounded-lg text-sm font-bold text-center">
+                  EMD Locked - Eligible to Bid
+                </div>
+              ) : (
+                <div className="w-full py-3 bg-slate-100 text-slate-600 border border-slate-200 rounded-lg text-sm font-bold text-center capitalize">
+                  Status: {myRegistration.status?.replace(/_/g, ' ')}
+                </div>
+              )}
             </div>
 
             {/* Bidding Information */}
@@ -462,6 +555,34 @@ export default function AuctionDetailPage() {
               <button onClick={() => setShowInquiry(false)} className="flex-1 py-3 bg-slate-100 text-[#4B566B] rounded-xl text-sm font-bold hover:bg-slate-200 transition-colors">Cancel</button>
               <button onClick={submitInquiry} className="flex-1 py-3 bg-[#0E9B00] text-white rounded-xl text-sm font-bold hover:bg-[#0F7715] shadow-md transition-colors">Submit</button>
             </div>
+          </div>
+        </div>
+      )}
+
+      {/* EMD Modal */}
+      {showEMDModal && (
+        <div className="fixed inset-0 bg-black/60 backdrop-blur-sm flex items-center justify-center z-50 p-4" onClick={() => setShowEMDModal(false)}>
+          <div className="bg-white rounded-2xl p-8 w-full max-w-md shadow-2xl transform transition-all" onClick={(e) => e.stopPropagation()}>
+            <div className="flex items-center gap-3 mb-6">
+              <div className="w-10 h-10 bg-[#FF9800]/10 rounded-full flex items-center justify-center text-[#FF9800]">
+                <FiAlertCircle size={20} />
+              </div>
+              <h3 className="text-xl font-bold text-[#1D293D]">Lock EMD Deposit</h3>
+            </div>
+            <p className="text-sm text-[#4B566B] mb-4">Enter a transaction ID to simulate locking your earnest money deposit of <strong>{formatPrice(auction.emdAmount)}</strong>.</p>
+            <form onSubmit={handleLockEMD}>
+              <input 
+                type="text" required
+                value={txnId} 
+                onChange={(e) => setTxnId(e.target.value)} 
+                placeholder="e.g. TXN9876543210" 
+                className="w-full px-4 py-3 mb-6 rounded-xl border border-slate-200 text-sm focus:outline-none focus:border-[#0E9B00] focus:ring-1 focus:ring-[#0E9B00]" 
+              />
+              <div className="flex gap-4 mt-2">
+                <button type="button" onClick={() => setShowEMDModal(false)} className="flex-1 py-3 bg-slate-100 text-[#4B566B] rounded-xl text-sm font-bold hover:bg-slate-200 transition-colors">Cancel</button>
+                <button type="submit" className="flex-1 py-3 bg-[#FF9800] text-white rounded-xl text-sm font-bold hover:bg-[#F57C00] shadow-md transition-colors">Lock Funds</button>
+              </div>
+            </form>
           </div>
         </div>
       )}

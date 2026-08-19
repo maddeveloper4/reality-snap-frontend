@@ -5,7 +5,7 @@ import Navbar from '@/components/layout/Navbar';
 import Link from 'next/link';
 import { useRouter } from 'next/router';
 import { useAuth } from '@/context/AuthContext';
-import { authAPI } from '@/services/api';
+import { authAPI, notificationAPI } from '@/services/api';
 import toast from 'react-hot-toast';
 import { FiLock, FiBell, FiTrash2 } from 'react-icons/fi';
 
@@ -15,9 +15,25 @@ export default function DashboardSettings() {
   const router = useRouter();
   const [passwordForm, setPasswordForm] = useState({ currentPassword: '', newPassword: '', confirmPassword: '' });
   const [loading, setLoading] = useState(false);
+  const [preferences, setPreferences] = useState(null);
+  const [prefLoading, setPrefLoading] = useState(true);
 
   useEffect(() => {
-    if (!user) router.push('/auth/login');
+    if (!user) {
+      router.push('/auth/login');
+      return;
+    }
+    const fetchPrefs = async () => {
+      try {
+        const { data } = await notificationAPI.getPreferences();
+        setPreferences(data.data);
+      } catch (err) {
+        console.error('Failed to load preferences', err);
+      } finally {
+        setPrefLoading(false);
+      }
+    };
+    fetchPrefs();
   }, [user, router]);
 
   if (!user) return null;
@@ -35,6 +51,19 @@ export default function DashboardSettings() {
     } catch (err) {
       toast.error(err.response?.data?.message || 'Failed to change password');
     } finally { setLoading(false); }
+  };
+
+  const handleSavePreferences = async () => {
+    try {
+      await notificationAPI.updatePreferences({
+        channels: preferences.channels,
+        categories: preferences.categories,
+        frequency: preferences.frequency
+      });
+      toast.success('Notification preferences updated');
+    } catch (err) {
+      toast.error('Failed to update preferences');
+    }
   };
 
   const isAdmin = user?.role === 'admin' || user?.role === 'superadmin';
@@ -61,8 +90,58 @@ export default function DashboardSettings() {
       </div>
 
       <div className="bg-white dark:bg-slate-800 rounded-xl border border-slate-200 dark:border-slate-700 p-6 mb-6">
-        <h2 className="text-lg font-semibold text-slate-900 dark:text-white mb-4 flex items-center gap-2"><FiBell /> Notification Settings</h2>
-        <p className="text-sm text-slate-500 mb-4">Manage your notification preferences from your <Link href="/profile" className="text-brand-600 hover:underline">profile page</Link>.</p>
+        <h2 className="text-lg font-semibold text-slate-900 dark:text-white mb-4 flex items-center gap-2"><FiBell className="text-brand-600" /> Notification Preferences</h2>
+        {prefLoading ? (
+           <div className="animate-pulse flex flex-col gap-4">
+             <div className="h-6 bg-slate-200 dark:bg-slate-700 rounded w-1/4"></div>
+             <div className="h-20 bg-slate-200 dark:bg-slate-700 rounded w-full"></div>
+           </div>
+        ) : preferences ? (
+          <div className="space-y-6 max-w-2xl">
+            {/* Delivery Channels */}
+            <div>
+               <h3 className="text-sm font-bold text-slate-700 dark:text-slate-300 mb-3">Delivery Channels</h3>
+               <div className="flex flex-wrap gap-4">
+                 {Object.entries(preferences.channels).map(([key, value]) => (
+                    <label key={key} className="flex items-center gap-2 cursor-pointer">
+                      <input type="checkbox" checked={value} onChange={(e) => setPreferences({...preferences, channels: {...preferences.channels, [key]: e.target.checked}})} className="rounded text-brand-600 focus:ring-brand-500 w-4 h-4" />
+                      <span className="text-sm text-slate-600 dark:text-slate-400 capitalize">{key}</span>
+                    </label>
+                 ))}
+               </div>
+            </div>
+
+            {/* Notification Categories */}
+            <div>
+               <h3 className="text-sm font-bold text-slate-700 dark:text-slate-300 mb-3">Alert Categories</h3>
+               <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                 {Object.entries(preferences.categories).map(([key, value]) => (
+                    <label key={key} className="flex items-center gap-2 cursor-pointer">
+                      <input type="checkbox" checked={value} onChange={(e) => setPreferences({...preferences, categories: {...preferences.categories, [key]: e.target.checked}})} className="rounded text-brand-600 focus:ring-brand-500 w-4 h-4" />
+                      <span className="text-sm text-slate-600 dark:text-slate-400 capitalize">{key.replace(/([A-Z])/g, ' $1').trim()}</span>
+                    </label>
+                 ))}
+               </div>
+            </div>
+
+            {/* Frequency */}
+            <div>
+               <h3 className="text-sm font-bold text-slate-700 dark:text-slate-300 mb-3">Digest Frequency</h3>
+               <select value={preferences.frequency} onChange={(e) => setPreferences({...preferences, frequency: e.target.value})} className="w-full sm:w-64 px-3 py-2 rounded-lg border border-slate-300 dark:border-slate-600 bg-white dark:bg-slate-900 text-sm focus:outline-none focus:border-brand-500">
+                  <option value="instant">Instant Alerts</option>
+                  <option value="daily">Daily Digest</option>
+                  <option value="weekly">Weekly Digest</option>
+                  <option value="muted">Muted (Do Not Disturb)</option>
+               </select>
+            </div>
+
+            <div className="pt-2">
+              <button onClick={handleSavePreferences} className="px-6 py-2.5 bg-brand-600 text-white rounded-lg text-sm font-medium hover:bg-brand-700">Save Preferences</button>
+            </div>
+          </div>
+        ) : (
+          <p className="text-sm text-slate-500">Unable to load preferences.</p>
+        )}
       </div>
 
       <div className="bg-white dark:bg-slate-800 rounded-xl border border-red-200 dark:border-red-800 p-6">

@@ -1,7 +1,9 @@
 'use client';
-import { useState } from 'react';
+import { useState, useEffect, useRef } from 'react';
 import { useSearch } from '@/hooks/useSearch';
-import { FiSearch, FiChevronDown } from 'react-icons/fi';
+import { useAuth } from '@/context/AuthContext';
+import { searchAPI, savedSearchAPI } from '@/services/api';
+import { FiSearch, FiChevronDown, FiClock, FiTrendingUp, FiMapPin, FiBookmark } from 'react-icons/fi';
 
 const RESIDENTIAL_TYPES = [
   'Flat/Apartment', 'House/Villa', 'Builder Floor', 'Farm House', 
@@ -16,12 +18,71 @@ const COMMERCIAL_TYPES = [
 
 export default function MainSearchBar() {
   const { performSearch, results, loading, error } = useSearch();
+  const { user } = useAuth();
   const [activeTab, setActiveTab] = useState('Buy');
   const [dropdownOpen, setDropdownOpen] = useState(false);
   const [searchQuery, setSearchQuery] = useState('');
   
+  // Search suggestions state
+  const [showSuggestions, setShowSuggestions] = useState(false);
+  const [frequentSearches, setFrequentSearches] = useState([]);
+  const [suggestions, setSuggestions] = useState([]);
+  const [savedSearches, setSavedSearches] = useState([]);
+  const [loadingSuggestions, setLoadingSuggestions] = useState(false);
+  
+  const searchContainerRef = useRef(null);
+  
   // Selected types
   const [selectedTypes, setSelectedTypes] = useState([]);
+
+  useEffect(() => {
+    const handleClickOutside = (event) => {
+      if (searchContainerRef.current && !searchContainerRef.current.contains(event.target)) {
+        setShowSuggestions(false);
+      }
+    };
+    document.addEventListener('mousedown', handleClickOutside);
+    return () => document.removeEventListener('mousedown', handleClickOutside);
+  }, []);
+
+  useEffect(() => {
+    fetchInitialData();
+  }, [user]);
+
+  const fetchInitialData = async () => {
+    try {
+      const freqRes = await searchAPI.getFrequent();
+      setFrequentSearches(freqRes.data?.data || []);
+      
+      if (user) {
+        const savedRes = await savedSearchAPI.getAll();
+        setSavedSearches(savedRes.data?.data || []);
+      }
+    } catch (err) {
+      console.warn('Failed to fetch initial search data:', err);
+    }
+  };
+
+  useEffect(() => {
+    if (!searchQuery.trim()) {
+      setSuggestions([]);
+      return;
+    }
+    
+    const delayDebounceFn = setTimeout(async () => {
+      setLoadingSuggestions(true);
+      try {
+        const res = await searchAPI.autocomplete({ q: searchQuery });
+        setSuggestions(res.data?.data || []);
+      } catch (err) {
+        console.warn('Failed to fetch autocomplete suggestions:', err);
+      } finally {
+        setLoadingSuggestions(false);
+      }
+    }, 300);
+
+    return () => clearTimeout(delayDebounceFn);
+  }, [searchQuery]);
 
   const toggleType = (type) => {
     if (selectedTypes.includes(type)) {
@@ -36,8 +97,14 @@ export default function MainSearchBar() {
   };
 
   const handleSearch = () => {
-    // Use the new search hook to perform a global search with pagination defaults
+    setShowSuggestions(false);
     performSearch(searchQuery, { activeTab, selectedTypes });
+  };
+
+  const handleSuggestionClick = (text) => {
+    setSearchQuery(text);
+    setShowSuggestions(false);
+    performSearch(text, { activeTab, selectedTypes });
   };
 
   const isCommercial = activeTab === 'Commercial';
@@ -119,15 +186,103 @@ export default function MainSearchBar() {
         <div className="hidden md:block w-px h-8 bg-slate-200"></div>
 
         {/* Search Input */}
-        <div className="flex-1 w-full relative">
+        <div className="flex-1 w-full relative" ref={searchContainerRef}>
           <input 
             type="text" 
             placeholder="Search by location, landmark or project..." 
             value={searchQuery}
             onChange={(e) => setSearchQuery(e.target.value)}
+            onFocus={() => setShowSuggestions(true)}
             className="w-full px-4 py-3 bg-transparent text-sm text-[#1D293D] placeholder-slate-400 focus:outline-none"
             onKeyDown={(e) => e.key === 'Enter' && handleSearch()}
           />
+          
+          {/* Suggestions Dropdown */}
+          {showSuggestions && (
+            <div className="absolute top-full left-0 right-0 mt-2 bg-white rounded-xl shadow-xl border border-slate-100 py-3 z-50 max-h-80 overflow-y-auto">
+              {!searchQuery.trim() ? (
+                <>
+                  {user && savedSearches.length > 0 && (
+                    <div className="mb-4">
+                      <div className="px-4 mb-2 text-xs font-bold text-slate-400 uppercase tracking-wider flex items-center gap-2">
+                        <FiBookmark /> Saved Searches
+                      </div>
+                      {savedSearches.slice(0, 3).map((saved, idx) => (
+                        <div 
+                          key={idx} 
+                          onClick={() => handleSuggestionClick(saved.title || saved.filters?.city || 'Saved Search')}
+                          className="px-4 py-2 hover:bg-slate-50 cursor-pointer flex items-center gap-3 group"
+                        >
+                          <div className="w-8 h-8 rounded-full bg-blue-50 text-blue-600 flex items-center justify-center shrink-0">
+                            <FiBookmark size={14} />
+                          </div>
+                          <div className="truncate">
+                            <p className="text-sm font-medium text-slate-700 group-hover:text-blue-600 transition-colors truncate">{saved.title || 'Saved Search'}</p>
+                            <p className="text-xs text-slate-500 truncate">{saved.filters?.city} {saved.filters?.locality && `, ${saved.filters.locality}`}</p>
+                          </div>
+                        </div>
+                      ))}
+                    </div>
+                  )}
+
+                  {frequentSearches.length > 0 && (
+                    <div>
+                      <div className="px-4 mb-2 text-xs font-bold text-slate-400 uppercase tracking-wider flex items-center gap-2">
+                        <FiTrendingUp /> Trending Searches
+                      </div>
+                      {frequentSearches.slice(0, 5).map((freq, idx) => {
+                        const label = freq.query || freq.locality || freq.city || freq._id?.locality;
+                        return label ? (
+                          <div 
+                            key={idx} 
+                            onClick={() => handleSuggestionClick(label)}
+                            className="px-4 py-2 hover:bg-slate-50 cursor-pointer flex items-center gap-3 group"
+                          >
+                            <div className="w-8 h-8 rounded-full bg-brand-50 text-brand-600 flex items-center justify-center shrink-0">
+                              <FiTrendingUp size={14} />
+                            </div>
+                            <span className="text-sm font-medium text-slate-700 group-hover:text-brand-600 transition-colors">
+                              {label}
+                            </span>
+                          </div>
+                        ) : null;
+                      })}
+                    </div>
+                  )}
+                </>
+              ) : (
+                <div>
+                  {loadingSuggestions ? (
+                    <div className="px-4 py-3 text-sm text-slate-500 text-center">Loading suggestions...</div>
+                  ) : suggestions.length > 0 ? (
+                    suggestions.map((sugg, idx) => (
+                      <div 
+                        key={idx} 
+                        onClick={() => handleSuggestionClick(sugg.title || sugg.locality || sugg.city)}
+                        className="px-4 py-2 hover:bg-slate-50 cursor-pointer flex items-center gap-3 group"
+                      >
+                        <div className="w-8 h-8 rounded-full bg-slate-100 text-slate-500 flex items-center justify-center shrink-0">
+                          {sugg.type === 'project' ? <FiSearch size={14} /> : <FiMapPin size={14} />}
+                        </div>
+                        <div className="truncate">
+                          <p className="text-sm font-medium text-slate-700 group-hover:text-brand-600 transition-colors truncate">
+                            {sugg.title || sugg.locality || sugg.city}
+                          </p>
+                          {(sugg.city || sugg.locality) && (
+                            <p className="text-xs text-slate-500 truncate">
+                              {sugg.type === 'project' ? 'Project' : 'Location'} {sugg.locality && `· ${sugg.locality}`} {sugg.city && `· ${sugg.city}`}
+                            </p>
+                          )}
+                        </div>
+                      </div>
+                    ))
+                  ) : (
+                    <div className="px-4 py-3 text-sm text-slate-500 text-center">No suggestions found for "{searchQuery}"</div>
+                  )}
+                </div>
+              )}
+            </div>
+          )}
         </div>
 
         {/* Search Button */}
@@ -141,3 +296,4 @@ export default function MainSearchBar() {
     </div>
   );
 }
+
