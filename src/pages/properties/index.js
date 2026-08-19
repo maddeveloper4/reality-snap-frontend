@@ -270,7 +270,7 @@ export default function PropertiesPage() {
             <div className="relative z-50">
               <FloatingSearchBar>
                 {(isFloating) => (
-                  <div className={`w-[95%] max-w-[1000px] mx-auto bg-white transition-all duration-300 ${isFloating ? 'p-0' : 'rounded-2xl shadow-[0_8px_30px_rgba(0,0,0,0.12)] p-6 md:p-8'}`}>
+                  <div className="w-[95%] max-w-[1000px] mx-auto bg-white transition-all duration-300 rounded-2xl shadow-[0_8px_30px_rgba(0,0,0,0.12)] p-6 md:p-8">
                     
                     {/* Tabs */}
                     <div className="flex flex-wrap gap-3">
@@ -302,12 +302,12 @@ export default function PropertiesPage() {
                     </div>
 
                     {/* Search Bar */}
-                    <form onSubmit={handleFilter} className={`flex flex-col md:flex-row gap-4 relative z-20 ${isFloating ? 'mt-3' : 'mt-6'}`}>
+                    <form onSubmit={handleFilter} className="flex flex-col md:flex-row gap-4 relative z-20 mt-6">
                       <div className="w-full md:w-[240px] relative border border-slate-200 rounded-xl bg-white shrink-0">
                         <select
                           value={filters.propertyType}
                           onChange={(e) => setFilters({ ...filters, propertyType: e.target.value })}
-                          className={`w-full appearance-none pl-5 pr-10 bg-transparent text-sm text-[#4B566B] font-bold focus:outline-none cursor-pointer ${isFloating ? 'py-2.5' : 'py-3.5'}`}
+                          className={`w-full appearance-none pl-5 pr-10 bg-transparent text-sm text-[#4B566B] font-bold focus:outline-none cursor-pointer py-3.5`}
                         >
                           <option value="">Property Types</option>
                           <option value="apartment">Apartment</option>
@@ -328,7 +328,7 @@ export default function PropertiesPage() {
                           onFocus={() => setIsSearchFocused(true)}
                           onBlur={() => setTimeout(() => setIsSearchFocused(false), 200)}
                           placeholder="Search by location, landmark or project..."
-                          className={`w-full pl-8 bg-transparent text-sm focus:outline-none text-[#1D293D] ${isFloating ? 'py-2.5' : 'py-3.5'}`}
+                          className={`w-full pl-8 bg-transparent text-sm focus:outline-none text-[#1D293D] py-3.5`}
                         />
                         
                         {/* Smart Autocomplete Dropdown */}
@@ -365,7 +365,7 @@ export default function PropertiesPage() {
                         )}
                       </div>
 
-                      <button type="submit" className={`w-full md:w-auto px-8 bg-[#0E9B00] text-white font-bold rounded-xl hover:bg-[#0F7715] transition-colors shrink-0 ${isFloating ? 'py-2.5' : 'py-3.5'}`}>
+                      <button type="submit" className={`w-full md:w-auto px-8 bg-[#0E9B00] text-white font-bold rounded-xl hover:bg-[#0F7715] transition-colors shrink-0 py-3.5`}>
                         Search
                       </button>
                     </form>

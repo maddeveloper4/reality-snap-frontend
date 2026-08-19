@@ -34,12 +34,12 @@ export default function FloatingSearchBar({ children }) {
         className={`
           transition-all duration-300
           ${isFloating
-            ? 'fixed z-40 left-0 lg:left-20 right-0 top-[60px] bg-white/95 backdrop-blur-md shadow-lg border-b border-slate-200 py-3 px-6'
+            ? 'fixed z-50 left-0 lg:left-20 right-0 top-[80px]'
             : 'relative w-full'
           }
         `}
       >
-        <div className={isFloating ? 'max-w-5xl mx-auto' : 'w-full'}>
+        <div className={isFloating ? 'w-full' : 'w-full'}>
           {typeof children === 'function' ? children(isFloating) : children}
         </div>
       </div>
