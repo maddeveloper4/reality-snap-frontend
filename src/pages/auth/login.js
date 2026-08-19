@@ -2,6 +2,8 @@ import { useState } from 'react';
 import Link from 'next/link';
 import { useRouter } from 'next/router';
 import { useAuth } from '@/context/AuthContext';
+import { GoogleLogin } from '@react-oauth/google';
+import { authAPI } from '@/services/api';
 import toast from 'react-hot-toast';
 import { FiMail, FiLock, FiEye, FiEyeOff } from 'react-icons/fi';
 import Logo from '@/components/layout/Logo';
@@ -118,9 +120,23 @@ export default function LoginPage() {
             </button>
           </form>
 
-          <p className="text-center text-sm text-slate-500 dark:text-slate-400 mt-6">
+          <p className="text-center text-sm text-slate-500 dark:text-slate-400 mt-6 mb-6">
             Don&apos;t have an account? <Link href="/auth/register" className="text-brand-600 font-medium hover:underline">Sign Up</Link>
           </p>
+
+          <div className="flex items-center gap-4 mb-6">
+            <div className="flex-1 h-px bg-slate-200 dark:bg-slate-700"></div>
+            <span className="text-sm text-slate-400">or continue with</span>
+            <div className="flex-1 h-px bg-slate-200 dark:bg-slate-700"></div>
+          </div>
+
+          <div className="flex justify-center mb-8">
+            <GoogleLogin
+              onSuccess={handleGoogleSuccess}
+              onError={() => toast.error('Google Login Failed')}
+              useOneTap
+            />
+          </div>
 
           <div className="mt-8">
             <p className="text-center text-sm text-slate-500 dark:text-slate-400 mb-3">Quick Demo Login</p>

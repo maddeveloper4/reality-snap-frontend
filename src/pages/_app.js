@@ -3,6 +3,7 @@ import { Inter } from 'next/font/google';
 import { ThemeProvider } from 'next-themes';
 import { AuthProvider } from '@/context/AuthContext';
 import { LanguageProvider } from '@/context/LanguageContext';
+import { GoogleOAuthProvider } from '@react-oauth/google';
 import { Toaster, ToastBar, toast } from 'react-hot-toast';
 import Navbar from '@/components/layout/Navbar';
 import SideRail from '@/components/layout/SideRail';
@@ -22,6 +23,7 @@ const inter = Inter({
 });
 
 const noLayoutRoutes = ['/auth/login', '/auth/register', '/auth/forgot-password'];
+const GOOGLE_CLIENT_ID = process.env.NEXT_PUBLIC_GOOGLE_CLIENT_ID || '';
 
 export default function App({ Component, pageProps }) {
   const router = useRouter();
@@ -34,8 +36,9 @@ export default function App({ Component, pageProps }) {
   }, []);
 
   return (
-    <ThemeProvider attribute="class" defaultTheme="system" enableSystem>
-      <LanguageProvider>
+    <GoogleOAuthProvider clientId={GOOGLE_CLIENT_ID}>
+      <ThemeProvider attribute="class" defaultTheme="system" enableSystem>
+        <LanguageProvider>
         <AuthProvider>
           <Head>
             <title>Reality Snap - Find Your Dream Property in Hyderabad</title>
@@ -95,5 +98,6 @@ export default function App({ Component, pageProps }) {
         </AuthProvider>
       </LanguageProvider>
     </ThemeProvider>
+    </GoogleOAuthProvider>
   );
 }
