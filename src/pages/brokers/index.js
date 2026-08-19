@@ -38,22 +38,22 @@ export default function BrokersPage() {
       <div className="bg-[#F4F6F9] min-h-screen pb-20">
         
         {/* Hero Section */}
-        <div className="relative w-full h-[450px] bg-slate-900 overflow-hidden flex flex-col items-center justify-center pt-8">
-          <div className="absolute inset-0 opacity-60 mix-blend-overlay">
-            <img src="/images/banners/agents-hero.png" alt="Agents Hero" className="w-full h-full object-cover" onError={(e) => e.target.src='https://via.placeholder.com/1200x500'} />
+        <div className="relative w-full h-[550px] bg-[#3B6265] overflow-hidden flex flex-col items-center justify-center pt-8">
+          <div className="absolute inset-0">
+            <img src="/images/banners/agents-hero.png" alt="Agents Hero" className="w-full h-full object-cover opacity-60 mix-blend-multiply" onError={(e) => e.target.src='https://via.placeholder.com/1200x500'} />
           </div>
-          <div className="absolute inset-0 bg-gradient-to-t from-slate-900/90 via-slate-900/40 to-slate-900/40"></div>
+          <div className="absolute inset-0 bg-gradient-to-t from-[#3B6265]/80 via-transparent to-transparent"></div>
           
-          <div className="relative z-10 text-center px-4 w-full max-w-5xl flex flex-col items-center">
+          <div className="relative z-10 text-center px-4 w-full max-w-5xl flex flex-col items-center mt-8">
             <h1 className="text-4xl md:text-5xl font-bold text-white mb-4 drop-shadow-md">Find Expert Agents</h1>
             <p className="text-lg text-white/90 drop-shadow mb-6">Connect with verified agents who can help you buy, rent or sell perfect property.</p>
             
-            <button className="px-6 py-2.5 bg-transparent border-2 border-white text-white font-bold rounded-full hover:bg-white hover:text-slate-900 transition-colors mb-12">
+            <button className="px-6 py-2.5 bg-transparent border-2 border-white text-white font-bold rounded-full hover:bg-white hover:text-slate-900 transition-colors mb-16">
               Become an Agent
             </button>
             
             {/* Integrated Search Bar */}
-            <form onSubmit={onSubmit} className="bg-white p-2 rounded-xl shadow-2xl w-full max-w-4xl flex flex-col md:flex-row items-center divide-y md:divide-y-0 md:divide-x divide-slate-200">
+            <form onSubmit={onSubmit} className="bg-white p-2 rounded-xl shadow-2xl w-full max-w-4xl flex flex-col md:flex-row items-center divide-y md:divide-y-0 md:divide-x divide-slate-200 translate-y-1/2">
               <div className="flex-1 w-full flex items-center px-4 relative">
                 <FiMapPin className="text-slate-400 absolute left-4" />
                 <input 
@@ -92,37 +92,8 @@ export default function BrokersPage() {
           </div>
         </div>
 
-        {/* Value Prop Overlapping Cards */}
-        <div className="max-w-[1200px] mx-auto px-4 relative -mt-16 z-20 mb-16">
-          <div className="grid md:grid-cols-3 gap-6">
-            <div className="bg-white rounded-xl shadow-xl shadow-black/5 border border-slate-100 p-8 flex flex-col items-center text-center hover:-translate-y-1 transition-transform">
-              <div className="w-14 h-14 bg-[#ECFCE6] text-[#0E9B00] rounded-full flex items-center justify-center mb-5">
-                <FiHome size={28} />
-              </div>
-              <h3 className="font-bold text-[#1D293D] text-base">Looking to sell?</h3>
-              <p className="text-sm text-[#626A78] mt-2">Get a free appraisal</p>
-            </div>
-            
-            <div className="bg-white rounded-xl shadow-xl shadow-black/5 border border-slate-100 p-8 flex flex-col items-center text-center hover:-translate-y-1 transition-transform">
-              <div className="w-14 h-14 bg-[#ECFCE6] text-[#0E9B00] rounded-full flex items-center justify-center mb-5">
-                <FiTrendingUp size={28} />
-              </div>
-              <h3 className="font-bold text-[#1D293D] text-base">Follow your property</h3>
-              <p className="text-sm text-[#626A78] mt-2">to understand its value</p>
-            </div>
-            
-            <div className="bg-white rounded-xl shadow-xl shadow-black/5 border border-slate-100 p-8 flex flex-col items-center text-center hover:-translate-y-1 transition-transform">
-              <div className="w-14 h-14 bg-[#ECFCE6] text-[#0E9B00] rounded-full flex items-center justify-center mb-5">
-                <FiActivity size={28} />
-              </div>
-              <h3 className="font-bold text-[#1D293D] text-base">See recently sold</h3>
-              <p className="text-sm text-[#626A78] mt-2">properties in your area</p>
-            </div>
-          </div>
-        </div>
-
         {/* All Agents Grid */}
-        <div className="max-w-[1200px] mx-auto px-4">
+        <div className="max-w-[1200px] mx-auto px-4 mt-12">
           <h2 className="text-2xl font-bold text-[#1D293D] mb-8">All Agents</h2>
           
           {loading ? (

@@ -118,7 +118,7 @@ export default function BrokerDetailPage() {
           {/* Hero Banner */}
           <div className="bg-[#183129] rounded-2xl overflow-hidden relative mb-8 shadow-md">
             {/* Background Map Overlay (Subtle) */}
-            <div className="absolute inset-0 opacity-10 pointer-events-none" style={{ backgroundImage: 'url("/images/properties/map-pattern.png")', backgroundSize: 'cover' }}></div>
+            <div className="absolute top-0 right-0 bottom-0 w-2/3 opacity-30 pointer-events-none" style={{ backgroundImage: 'url("/images/banners/agent-detail-bg.png")', backgroundSize: 'cover', backgroundPosition: 'center', WebkitMaskImage: 'linear-gradient(to left, rgba(0,0,0,1), rgba(0,0,0,0))' }}></div>
             
             <div className="p-8 md:p-10 relative z-10 flex flex-col md:flex-row items-center md:items-start gap-8">
               
@@ -245,160 +245,105 @@ export default function BrokerDetailPage() {
                 </ul>
               </div>
 
-              {/* Properties Listed */}
-              <div className="bg-white rounded-2xl shadow-sm border border-slate-100 p-8">
-                <div className="flex justify-between items-end mb-6">
-                  <h2 className="text-xl font-bold text-[#1D293D]">Properties Listed By {firstName} ({listings.length || 20})</h2>
-                  <Link href="#" className="text-sm font-bold text-[#0E9B00] hover:underline">View All</Link>
-                </div>
-                
-                <div className="grid md:grid-cols-3 gap-5">
-                  {listings.slice(0,3).map((property, idx) => (
-                    <Link key={idx} href={`/properties/${property._id}`} className="block border border-slate-200 rounded-xl overflow-hidden hover:shadow-md transition-shadow group">
-                      <div className="h-36 bg-slate-200 relative overflow-hidden">
-                        <img src={property.media?.[0]?.url || `https://via.placeholder.com/400x300?text=Property+${idx+1}`} alt="" className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500" />
-                        <span className="absolute top-2 left-2 px-2.5 py-1 bg-white text-[#1D293D] text-[10px] font-bold rounded-full shadow-sm capitalize">
-                          {property.status || 'Active'}
-                        </span>
-                      </div>
-                      <div className="p-4">
-                        <h3 className="font-bold text-[#1D293D] text-sm mb-1 truncate">{property.title}</h3>
-                        <p className="text-xs text-[#626A78] flex items-center gap-1 truncate"><FiMapPin className="text-[#0E9B00]" /> {property.address?.locality}, {property.address?.city}</p>
-                      </div>
-                    </Link>
-                  ))}
-                </div>
-              </div>
-
-              {/* Customer Reviews */}
-              <div className="bg-white rounded-2xl shadow-sm border border-slate-100 p-8 relative">
-                <div className="flex justify-between items-end mb-6">
-                  <h2 className="text-xl font-bold text-[#1D293D]">Customer Reviews</h2>
-                  <Link href="#" className="text-sm font-bold text-[#0E9B00] hover:underline">View All Reviews</Link>
-                </div>
-                
-                <div className="flex gap-4 overflow-hidden relative pb-2">
-                  <button className="absolute left-0 top-1/2 -translate-y-1/2 w-8 h-8 rounded-full bg-white border border-slate-200 shadow-sm flex items-center justify-center text-slate-400 hover:text-[#0E9B00] hover:border-[#0E9B00] z-10 -ml-4">
-                    <FiChevronLeft />
-                  </button>
-                  
-                  {dummyReviews.map((review, i) => (
-                    <div key={i} className="flex-1 min-w-[280px] border border-slate-200 rounded-xl p-5 bg-slate-50/50">
-                      <div className="flex items-center gap-3 mb-3">
-                        <div className="w-10 h-10 rounded-full bg-slate-800 text-white flex items-center justify-center font-bold text-sm">
-                          {review.name.charAt(0)}
-                        </div>
-                        <div>
-                          <p className="font-bold text-[#1D293D] text-sm">{review.name}</p>
-                          <p className="text-[10px] text-[#626A78]">{review.location}</p>
-                        </div>
-                      </div>
-                      <div className="flex gap-1 text-yellow-400 mb-2">
-                        {[...Array(5)].map((_, idx) => (
-                          <FiStar key={idx} className={idx < review.rating ? "fill-yellow-400" : "text-slate-300"} size={12} />
-                        ))}
-                      </div>
-                      <p className="text-xs text-[#4B566B] leading-relaxed mb-4 line-clamp-3">
-                        "{review.text}"
-                      </p>
-                      <div className="flex justify-between items-center text-[10px] text-[#626A78] pt-3 border-t border-slate-200">
-                        <span><span className="font-semibold">Project:</span> {review.project}</span>
-                        <span><span className="font-semibold">Completed:</span> {review.date}</span>
-                      </div>
-                    </div>
-                  ))}
-                  
-                  <button className="absolute right-0 top-1/2 -translate-y-1/2 w-8 h-8 rounded-full bg-[#0E9B00] text-white shadow-sm flex items-center justify-center hover:bg-[#0F7715] z-10 -mr-4">
-                    <FiChevronRight />
-                  </button>
-                </div>
-              </div>
-
-              {/* Q&A */}
-              <div className="bg-white rounded-2xl shadow-sm border border-slate-100 p-8">
-                <h2 className="text-xl font-bold text-[#1D293D] mb-6">Questions & Answers (Q/A)</h2>
-                
-                <div className="space-y-6">
-                  <div className="pb-6 border-b border-slate-100 last:border-0 last:pb-0">
-                    <h4 className="font-bold text-[#1D293D] text-sm mb-2">Q: What are the best areas to invest in Hyderabad right now?</h4>
-                    <p className="text-sm text-[#4B566B]">A: Kokapet, Gachibowli, and Financial District are top premium investment pockets with great ROI.</p>
-                  </div>
-                  <div className="pb-6 border-b border-slate-100 last:border-0 last:pb-0">
-                    <h4 className="font-bold text-[#1D293D] text-sm mb-2">Q: What is the average property price in Gachibowli?</h4>
-                    <p className="text-sm text-[#4B566B]">A: The average price for a premium 3BHK apartment in Gachibowli is between ₹2.5Cr and ₹3.5Cr.</p>
-                  </div>
-                  <div className="pb-6 border-b border-slate-100 last:border-0 last:pb-0">
-                    <h4 className="font-bold text-[#1D293D] text-sm mb-2">Q: Do you help with home loan assistance?</h4>
-                    <p className="text-sm text-[#4B566B]">A: Yes, I have direct tie-ups with SBI, HDFC, and ICICI Bank to provide seamless home loan assistance.</p>
-                  </div>
-                </div>
-              </div>
-
-            </div>
-
-            {/* Right Column (Sidebar) */}
-            <div className="w-full lg:w-[350px]">
-              <div className="sticky top-24">
-                
-                {/* Contact Widget */}
-                <div className="bg-white rounded-2xl shadow-sm border border-slate-100 p-8">
-                  <h3 className="text-xl font-bold text-[#1D293D] mb-4">Contact us</h3>
-                  
-                  <div className="mb-6">
-                    <p className="font-bold text-[#1D293D] text-sm mb-1.5">{agent.name}</p>
-                    <div className="space-y-1.5">
-                      <a href={`tel:${agent.phone}`} className="flex items-center gap-2 text-sm text-[#4B566B] hover:text-[#0E9B00] transition-colors">
-                        <FiPhone size={14} className="text-[#626A78]" /> {agent.phone}
-                      </a>
-                      <a href={`mailto:${agent.email}`} className="flex items-center gap-2 text-sm text-[#4B566B] hover:text-[#0E9B00] transition-colors">
-                        <FiMail size={14} className="text-[#626A78]" /> <span className="line-clamp-1">{agent.email}</span>
-                      </a>
-                    </div>
-                  </div>
-
-                  <form onSubmit={(e) => e.preventDefault()} className="space-y-4">
-                    <div>
-                      <label className="block text-xs font-bold text-[#1D293D] mb-1.5">Name</label>
-                      <input 
-                        type="text" 
-                        placeholder="Your full name" 
-                        className="w-full px-4 py-2.5 bg-white border border-slate-200 rounded-lg text-sm focus:outline-none focus:border-[#0E9B00]"
-                        value={contactForm.name}
-                        onChange={e => setContactForm({...contactForm, name: e.target.value})}
-                      />
-                    </div>
-                    <div>
-                      <label className="block text-xs font-bold text-[#1D293D] mb-1.5">Email</label>
-                      <input 
-                        type="email" 
-                        placeholder="Your email" 
-                        className="w-full px-4 py-2.5 bg-white border border-slate-200 rounded-lg text-sm focus:outline-none focus:border-[#0E9B00]"
-                        value={contactForm.email}
-                        onChange={e => setContactForm({...contactForm, email: e.target.value})}
-                      />
-                    </div>
-                    <div>
-                      <label className="block text-xs font-bold text-[#1D293D] mb-1.5">Message</label>
-                      <textarea 
-                        placeholder="Your message" 
-                        rows={4}
-                        className="w-full px-4 py-3 bg-white border border-slate-200 rounded-lg text-sm focus:outline-none focus:border-[#0E9B00] resize-none"
-                        value={contactForm.message}
-                        onChange={e => setContactForm({...contactForm, message: e.target.value})}
-                      ></textarea>
-                    </div>
-                    <button 
-                      type="submit" 
-                      className="w-full py-2.5 mt-2 bg-white border border-[#0E9B00] text-[#0E9B00] font-bold text-sm rounded-full hover:bg-[#ECFCE6] transition-colors"
-                    >
-                      Send Message
-                    </button>
                   </form>
 
                 </div>
               </div>
             </div>
 
+          </div>
+
+          {/* Full Width Sections Below */}
+          <div className="mt-8 space-y-8">
+            {/* Properties Listed */}
+            <div className="bg-transparent">
+              <div className="flex justify-between items-end mb-6 border-b border-slate-200 pb-2">
+                <h2 className="text-xl font-bold text-[#1D293D]">Properties Listed By {firstName} ({listings.length || 56})</h2>
+                <Link href="#" className="text-sm font-bold text-[#0E9B00] hover:underline mb-1">View All</Link>
+              </div>
+              
+              <div className="grid md:grid-cols-3 gap-6">
+                {listings.slice(0,3).map((property, idx) => (
+                  <Link key={idx} href={`/properties/${property._id}`} className="block bg-white border border-slate-200 rounded-xl overflow-hidden hover:shadow-md transition-shadow group">
+                    <div className="h-48 bg-slate-200 relative overflow-hidden">
+                      <img src={property.media?.[0]?.url || `https://via.placeholder.com/400x300?text=Property+${idx+1}`} alt="" className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500" />
+                      <span className="absolute top-3 left-3 px-3 py-1 bg-white/90 backdrop-blur-sm text-[#1D293D] text-[10px] font-bold rounded-full shadow-sm capitalize">
+                        {property.status || 'Residential'}
+                      </span>
+                    </div>
+                    <div className="p-5">
+                      <h3 className="font-bold text-[#1D293D] text-sm mb-2 truncate">{property.title}</h3>
+                      <p className="text-xs text-[#626A78] flex items-center gap-1.5 truncate"><FiMapPin className="text-[#0E9B00]" size={14} /> {property.address?.locality}, {property.address?.city}</p>
+                    </div>
+                  </Link>
+                ))}
+              </div>
+            </div>
+
+            {/* Customer Reviews */}
+            <div className="bg-transparent pt-4">
+              <div className="flex justify-between items-end mb-6 border-b border-slate-200 pb-2">
+                <h2 className="text-xl font-bold text-[#1D293D]">Customer Reviews</h2>
+                <Link href="#" className="text-sm font-bold text-[#0E9B00] hover:underline mb-1">View All Reviews</Link>
+              </div>
+              
+              <div className="flex gap-6 overflow-hidden relative pb-4">
+                <button className="absolute left-0 top-1/2 -translate-y-1/2 w-8 h-8 rounded-full bg-slate-200 shadow-sm flex items-center justify-center text-slate-500 hover:text-white hover:bg-[#0E9B00] z-10 transition-colors">
+                  <FiChevronLeft />
+                </button>
+                
+                {dummyReviews.map((review, i) => (
+                  <div key={i} className="flex-1 min-w-[320px] border border-slate-200 rounded-2xl p-6 bg-white shadow-sm">
+                    <div className="flex items-center gap-3 mb-4">
+                      <div className="w-10 h-10 rounded-full bg-[#1D293D] text-white flex items-center justify-center font-bold text-sm overflow-hidden">
+                        {review.name.charAt(0)}
+                      </div>
+                      <div>
+                        <p className="font-bold text-[#1D293D] text-sm">{review.name}</p>
+                        <p className="text-[10px] text-[#626A78]">{review.location}</p>
+                      </div>
+                    </div>
+                    <div className="flex gap-1 text-yellow-400 mb-3">
+                      <span className="text-xs font-bold text-[#1D293D] mr-1">5.0</span>
+                      {[...Array(5)].map((_, idx) => (
+                        <FiStar key={idx} className={idx < review.rating ? "fill-yellow-400" : "text-slate-300"} size={12} />
+                      ))}
+                    </div>
+                    <p className="text-xs text-[#4B566B] leading-relaxed mb-5">
+                      {review.text}
+                    </p>
+                    <div className="flex flex-col gap-1 text-[10px] text-[#1D293D]">
+                      <span><span className="font-bold text-[#1D293D]">Project:</span> {review.project}</span>
+                      <span><span className="font-bold text-[#1D293D]">Completed:</span> {review.date}</span>
+                    </div>
+                  </div>
+                ))}
+                
+                <button className="absolute right-0 top-1/2 -translate-y-1/2 w-8 h-8 rounded-full bg-[#0E9B00] text-white shadow-sm flex items-center justify-center hover:bg-[#0F7715] z-10 transition-colors">
+                  <FiChevronRight />
+                </button>
+              </div>
+            </div>
+
+            {/* Q&A */}
+            <div className="bg-transparent pt-4 pb-12">
+              <h2 className="text-xl font-bold text-[#1D293D] mb-6 border-b border-slate-200 pb-2">Questions & Answers (03)</h2>
+              
+              <div className="space-y-6 max-w-4xl">
+                <div className="pb-6 border-b border-slate-200 last:border-0 last:pb-0">
+                  <h4 className="font-bold text-[#1D293D] text-sm mb-2">Q1. What are the best areas to invest in Hyderabad right now?</h4>
+                  <p className="text-sm text-[#4B566B]">Kokapet, Gachibowli, and Financial District are currently best for investment with good ROI.</p>
+                </div>
+                <div className="pb-6 border-b border-slate-200 last:border-0 last:pb-0">
+                  <h4 className="font-bold text-[#1D293D] text-sm mb-2">Q2. What is the average property price in Gachibowli?</h4>
+                  <p className="text-sm text-[#4B566B]">The average price for 3 BHK apartment in Gachibowli is between ₹90 Lakh and ₹1.5 Cr.</p>
+                </div>
+                <div className="pb-6 border-b border-slate-200 last:border-0 last:pb-0">
+                  <h4 className="font-bold text-[#1D293D] text-sm mb-2">Q3. Do you help with home loan assistance?</h4>
+                  <p className="text-sm text-[#4B566B]">Yes, I assist my clients with loan documentation and connect them with trusted lenders.</p>
+                </div>
+              </div>
+            </div>
           </div>
         </div>
       </div>
