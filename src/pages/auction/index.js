@@ -47,7 +47,7 @@ function AuctionCardLarge({ item, idx }) {
     ? new Date(Date.now() + 2 * 86400000 + 14 * 3600000)
     : new Date(Date.now() + (15 + idx * 5) * 86400000);
 
-  const imgUrl = item.images?.[0]?.url || `https://picsum.photos/seed/${item._id || idx}a/800/500`;
+  const imgUrl = item.images?.[0]?.url || '';
 
   return (
     <div className="bg-white rounded-2xl shadow-sm border border-slate-100 overflow-hidden hover:shadow-lg transition-shadow duration-300 flex flex-col group">
@@ -125,7 +125,7 @@ function AuctionCardLarge({ item, idx }) {
 
 // --- Auction Card (Small) ---
 function AuctionCardSmall({ item, idx, sold }) {
-  const imgUrl = item.images?.[0]?.url || `https://picsum.photos/seed/${item._id || idx}b/400/300`;
+  const imgUrl = item.images?.[0]?.url || '';
   const price = sold
     ? (item.startingBid || item.reservePrice || 15000000) * 1.15
     : item.startingBid || item.reservePrice || 15000000;
@@ -226,7 +226,7 @@ export default function AuctionPage() {
         <section className="relative w-full h-[480px] overflow-hidden flex items-center justify-center">
           {/* BG image */}
           <img
-            src="https://images.unsplash.com/photo-1568992688065-536aad8a12f6?w=1600&q=80"
+            src="/images/auction-hero.jpg"
             alt="Auction hero"
             className="absolute inset-0 w-full h-full object-cover object-center"
           />
