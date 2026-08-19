@@ -2,13 +2,14 @@ import { useState, useEffect } from 'react';
 import { supportAPI } from '@/services/api';
 import Navbar from '@/components/layout/Navbar';
 import AdminSidebar from '@/components/layout/AdminSidebar';
-import { FiMessageSquare, FiClock, FiSearch, FiFilter, FiX, FiSend, FiUser } from 'react-icons/fi';
+import { FiMessageSquare, FiClock, FiSearch, FiFilter, FiX, FiSend, FiUser, FiAlertTriangle } from 'react-icons/fi';
 import toast from 'react-hot-toast';
 
 export default function AdminSupportPage() {
   const [tickets, setTickets] = useState([]);
   const [loading, setLoading] = useState(true);
   const [statusFilter, setStatusFilter] = useState('');
+  const [activeTab, setActiveTab] = useState('all'); // 'all' or 'sla'
   
   // Modal state
   const [selectedTicket, setSelectedTicket] = useState(null);
@@ -17,14 +18,20 @@ export default function AdminSupportPage() {
 
   useEffect(() => {
     fetchTickets();
-  }, [statusFilter]);
+  }, [statusFilter, activeTab]);
 
   const fetchTickets = async () => {
     try {
+      setLoading(true);
       const params = {};
       if (statusFilter) params.status = statusFilter;
-      const { data } = await supportAPI.adminGetAll(params);
-      setTickets(data.data || []);
+      let res;
+      if (activeTab === 'sla') {
+        res = await supportAPI.getSlaBreached(params);
+      } else {
+        res = await supportAPI.getAdminTickets(params);
+      }
+      setTickets(res.data?.data || []);
     } catch (err) {
       toast.error('Failed to load tickets');
     } finally {
@@ -117,6 +124,21 @@ export default function AdminSupportPage() {
         </div>
       </div>
 
+      <div className="flex gap-6 mb-4 border-b border-slate-200 dark:border-slate-700">
+        <button 
+          onClick={() => setActiveTab('all')} 
+          className={`pb-3 font-medium text-sm border-b-2 transition-colors ${activeTab === 'all' ? 'border-brand-600 text-brand-600' : 'border-transparent text-slate-500 hover:text-slate-700 dark:hover:text-slate-300'}`}
+        >
+          All Tickets
+        </button>
+        <button 
+          onClick={() => setActiveTab('sla')} 
+          className={`pb-3 font-medium text-sm border-b-2 transition-colors flex items-center gap-2 ${activeTab === 'sla' ? 'border-red-600 text-red-600' : 'border-transparent text-slate-500 hover:text-slate-700 dark:hover:text-slate-300'}`}
+        >
+          <FiAlertTriangle /> SLA Breached
+        </button>
+      </div>
+
       <div className="bg-white dark:bg-slate-800 rounded-2xl border border-slate-200 dark:border-slate-700 overflow-hidden">
         <div className="overflow-x-auto">
           <table className="w-full text-left text-sm">
@@ -172,7 +194,17 @@ export default function AdminSupportPage() {
                       </select>
                     </td>
                     <td className="px-6 py-4 text-slate-500 text-xs whitespace-nowrap">
-                      {new Date(ticket.updatedAt).toLocaleDateString()}
+                      <div>{new Date(ticket.updatedAt).toLocaleDateString()}</div>
+                      {ticket.isEscalated && (
+                         <div className="text-red-600 font-bold mt-1 flex items-center gap-1">
+                           <FiAlertTriangle size={12}/> Escalated
+                         </div>
+                      )}
+                      {ticket.slaDueAt && ticket.status !== 'resolved' && ticket.status !== 'closed' && (
+                         <div className="text-red-500 font-medium mt-1">
+                           Due: {new Date(ticket.slaDueAt).toLocaleString([], { dateStyle: 'short', timeStyle: 'short' })}
+                         </div>
+                      )}
                     </td>
                     <td className="px-6 py-4 text-right">
                       <button onClick={() => openTicket(ticket)} className="text-brand-600 hover:text-brand-700 font-medium bg-brand-50 px-4 py-2 rounded-lg">

@@ -327,7 +327,11 @@ export const supportAPI = {
   getTicket: (id) => api.get(`/support/tickets/${id}`),
   addReply: (ticketId, data) => api.post(`/support/tickets/${ticketId}/reply`, data),
   updateStatus: (ticketId, data) => api.patch(`/support/tickets/${ticketId}/status`, data),
-  adminGetAll: (params) => api.get('/support/admin/tickets', { params })
+  adminGetAll: (params) => api.get('/support/admin/tickets', { params }),
+  escalate: (id, data) => api.post(`/support/tickets/${id}/escalate`, data),
+  getSlaBreached: (params) => api.get('/support/admin/tickets/sla-breached', { params }),
+  reply: (id, data) => api.post(`/support/tickets/${id}/reply`, data),
+  getAdminTickets: (params) => api.get('/support/admin/tickets', { params })
 };
 
 export const uploadAPI = {
