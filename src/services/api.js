@@ -361,6 +361,7 @@ export const userAPI = {
 
 export const analyticsAPI = {
   getDashboard: () => api.get('/analytics/dashboard'),
+  getHotspots: (params) => api.get('/analytics/hotspots', { params }),
 };
 
 export const savedSearchAPI = {
