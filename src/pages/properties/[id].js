@@ -157,7 +157,10 @@ export default function PropertyDetailPage() {
               <button onClick={handleSave} className="w-10 h-10 rounded-full border border-slate-200 flex items-center justify-center text-[#4B566B] hover:border-[#0E9B00] hover:text-[#0E9B00] transition-colors bg-white shadow-sm">
                 <FiHeart size={18} fill={saved ? 'currentColor' : 'none'} className={saved ? 'text-[#0E9B00]' : ''} />
               </button>
-              <button className="w-10 h-10 rounded-full border border-slate-200 flex items-center justify-center text-[#4B566B] hover:border-[#0E9B00] hover:text-[#0E9B00] transition-colors bg-white shadow-sm">
+              <button 
+                onClick={() => { navigator.clipboard.writeText(window.location.href); toast.success('Link copied to clipboard!'); }}
+                className="w-10 h-10 rounded-full border border-slate-200 flex items-center justify-center text-[#4B566B] hover:border-[#0E9B00] hover:text-[#0E9B00] transition-colors bg-white shadow-sm"
+              >
                 <FiShare2 size={18} />
               </button>
             </div>
@@ -213,9 +216,11 @@ export default function PropertyDetailPage() {
                     {formatPrice(property.price)}{isRent ? ' / month' : ''}
                   </p>
                 </div>
-                <button onClick={() => document.getElementById('contact-form')?.scrollIntoView({ behavior: 'smooth' })} className="px-8 py-3 bg-[#0E9B00] text-white font-bold rounded-xl hover:bg-[#0F7715] transition-colors shadow-sm">
-                  Contact Agent
-                </button>
+                {user?.role !== 'vendor' && (
+                  <button onClick={() => document.getElementById('contact-form')?.scrollIntoView({ behavior: 'smooth' })} className="px-8 py-3 bg-[#0E9B00] text-white font-bold rounded-xl hover:bg-[#0F7715] transition-colors shadow-sm">
+                    Contact Agent
+                  </button>
+                )}
               </div>
 
               {/* Description */}

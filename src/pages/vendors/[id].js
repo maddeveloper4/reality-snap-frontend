@@ -266,9 +266,11 @@ export default function VendorDetailPage() {
                 <div className="flex justify-between items-end mb-6">
                   <h2 className="text-xl font-bold text-[#1D293D]">Customer Reviews</h2>
                   <div className="flex items-center gap-4">
-                    <button onClick={() => setIsReviewModalOpen(true)} className="px-4 py-2 bg-[#0E9B00] text-white text-sm font-bold rounded-lg hover:bg-[#0b8000] transition-colors">
-                      Write a Review
-                    </button>
+                    {user?.role !== 'admin' && (
+                      <button onClick={() => setIsReviewModalOpen(true)} className="px-4 py-2 bg-[#0E9B00] text-white text-sm font-bold rounded-lg hover:bg-[#0b8000] transition-colors">
+                        Write a Review
+                      </button>
+                    )}
                     <Link href="#" className="text-sm font-bold text-[#0E9B00] hover:underline">View All Reviews</Link>
                   </div>
                 </div>
@@ -311,9 +313,11 @@ export default function VendorDetailPage() {
                   </div>
                 )}
 
-                <button onClick={() => setIsReviewModalOpen(true)} className="px-6 py-2 bg-[#0E9B00] text-white text-sm font-bold rounded-lg hover:bg-[#0F7715] transition-colors">
-                  Write a Review
-                </button>
+                {user?.role !== 'admin' && (
+                  <button onClick={() => setIsReviewModalOpen(true)} className="px-6 py-2 bg-[#0E9B00] text-white text-sm font-bold rounded-lg hover:bg-[#0F7715] transition-colors">
+                    Write a Review
+                  </button>
+                )}
               </div>
 
             </div>

@@ -4,7 +4,7 @@ import { useRouter } from 'next/router';
 import Link from 'next/link';
 import Head from 'next/head';
 import { useAuth } from '@/context/AuthContext';
-import { propertyAPI } from '@/services/api';
+import { propertyAPI, savedSearchAPI } from '@/services/api';
 import { timeAgo } from '@/utils/cn';
 import toast from 'react-hot-toast';
 import { HYDERABAD_LOCALITIES, CITY } from '@/utils/locations';
@@ -109,6 +109,35 @@ export default function PropertiesPage() {
       toast.success('Saved properties updated');
     } catch (err) {
       toast.error('Failed to save property');
+    }
+  };
+
+  const handleSaveSearch = async () => {
+    if (!user) {
+      toast.error('Please log in to save searches');
+      router.push('/auth/login');
+      return;
+    }
+    try {
+      await savedSearchAPI.create({
+        filters: {
+          listingType: filters.listingType,
+          propertyType: filters.propertyType,
+          locality: filters.locality,
+          city: CITY,
+          priceMin: filters.minPrice,
+          priceMax: filters.maxPrice,
+          bedrooms: filters.bedrooms,
+          furnishing: filters.furnishing,
+          possessionStatus: filters.possessionStatus,
+          isVerified: filters.isVerified === 'true'
+        },
+        alertEnabled: true,
+        alertFrequency: 'daily'
+      });
+      toast.success('Search saved successfully');
+    } catch (err) {
+      toast.error('Failed to save search');
     }
   };
 
@@ -626,7 +655,7 @@ export default function PropertiesPage() {
                     )}
                   </div>
 
-                  <button className="px-4 py-2.5 bg-[#0E9B00] text-white rounded-lg text-xs font-bold hover:bg-[#0F7715] ml-auto shrink-0">
+                  <button onClick={handleSaveSearch} className="px-4 py-2.5 bg-[#0E9B00] text-white rounded-lg text-xs font-bold hover:bg-[#0F7715] ml-auto shrink-0">
                     Save search
                   </button>
 

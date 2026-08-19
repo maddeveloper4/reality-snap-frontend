@@ -32,7 +32,7 @@ export default function ProjectsPage() {
   const fetchProjects = async () => {
     setLoading(true);
     try {
-      const params = Object.fromEntries(Object.entries({ ...filters, city: CITY }).filter(([_, v]) => v));
+      const params = Object.fromEntries(Object.entries({ ...filters }).filter(([_, v]) => v));
       const { data } = await projectAPI.getAll(params);
       setProjects(data.data);
     } catch (err) { console.error(err); } finally { setLoading(false); }

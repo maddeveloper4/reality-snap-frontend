@@ -141,7 +141,8 @@ export default function EditListingPage() {
         listingType: form.listingType === 'buy' ? 'sale' : form.listingType,
         price: Number(form.price),
         address: {
-          line1: [form.address.street, form.address.landmark].filter(Boolean).join(', '),
+          line1: form.address.street,
+          landmark: form.address.landmark,
           locality: form.address.locality,
           city: form.address.city,
           state: form.address.state,
