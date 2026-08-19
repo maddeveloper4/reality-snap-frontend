@@ -191,7 +191,7 @@ export default function PropertiesPage() {
 
       {/* Dynamic Hero Section */}
       {view !== 'map' && (
-        <div className="relative w-full h-[400px] flex flex-col items-center justify-center mb-28">
+        <div className="relative w-full min-h-[500px] flex flex-col items-center justify-center pt-8 pb-32 mb-20">
           <div className="absolute inset-0">
             <img
               src="/images/banners/hero-bg.png"
@@ -215,7 +215,7 @@ export default function PropertiesPage() {
           </div>
 
           {/* Integrated Search Widget */}
-          <div className="w-[95%] max-w-[1000px] absolute -bottom-20 left-0 right-0 mx-auto z-20 bg-white rounded-2xl shadow-xl p-6 md:p-8">
+          <div className="w-[95%] max-w-[1000px] relative z-20 bg-white rounded-2xl shadow-xl p-6 md:p-8 mt-12 mb-[-80px]">
             
             {/* Tabs */}
             <div className="flex flex-wrap gap-3">
