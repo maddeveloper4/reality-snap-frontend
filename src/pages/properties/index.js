@@ -712,15 +712,33 @@ export default function PropertiesPage() {
             </div>
 
             {/* Pagination */}
-            {pagination.pages > 1 && (
-              <div className="flex justify-center gap-2 mt-12">
-                {Array.from({ length: Math.min(pagination.pages, 10) }, (_, i) => (
-                  <button key={i} onClick={() => { setFilters({ ...filters, page: i + 1 }); fetchProperties(); }} className={`w-10 h-10 rounded-lg text-sm font-bold transition flex items-center justify-center ${filters.page === i + 1 ? 'bg-[#0E9B00] text-white' : 'bg-white border border-slate-200 text-[#4B566B] hover:border-[#0E9B00] hover:text-[#0E9B00]'}`}>
-                    {i + 1}
-                  </button>
-                ))}
-              </div>
-            )}
+            <div className="flex justify-center items-center gap-2 mt-12 mb-8">
+              <button 
+                onClick={() => { setFilters({ ...filters, page: Math.max(1, filters.page - 1) }); fetchProperties(); }}
+                disabled={filters.page === 1}
+                className="px-4 py-2 rounded-lg text-sm font-bold transition flex items-center justify-center bg-white border border-slate-200 text-[#4B566B] hover:border-[#0E9B00] hover:text-[#0E9B00] disabled:opacity-50 disabled:cursor-not-allowed"
+              >
+                Previous
+              </button>
+              
+              {Array.from({ length: Math.max(1, Math.min(pagination.pages || 1, 10)) }, (_, i) => (
+                <button 
+                  key={i} 
+                  onClick={() => { setFilters({ ...filters, page: i + 1 }); fetchProperties(); }} 
+                  className={`w-10 h-10 rounded-lg text-sm font-bold transition flex items-center justify-center ${filters.page === i + 1 ? 'bg-[#0E9B00] text-white' : 'bg-white border border-slate-200 text-[#4B566B] hover:border-[#0E9B00] hover:text-[#0E9B00]'}`}
+                >
+                  {i + 1}
+                </button>
+              ))}
+              
+              <button 
+                onClick={() => { setFilters({ ...filters, page: Math.min(pagination.pages || 1, filters.page + 1) }); fetchProperties(); }}
+                disabled={filters.page >= (pagination.pages || 1)}
+                className="px-4 py-2 rounded-lg text-sm font-bold transition flex items-center justify-center bg-white border border-slate-200 text-[#4B566B] hover:border-[#0E9B00] hover:text-[#0E9B00] disabled:opacity-50 disabled:cursor-not-allowed"
+              >
+                Next
+              </button>
+            </div>
           </>
         )}
       </div>

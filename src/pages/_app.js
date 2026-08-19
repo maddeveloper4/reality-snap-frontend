@@ -80,11 +80,13 @@ export default function App({ Component, pageProps }) {
                 <div className="flex flex-1 min-h-0">
                   {mounted && !isCustomLayout && <SideRail />}
                   {/* pb clears the fixed mobile tab bar; lg+ uses the side rail instead */}
-                  <main className="flex-1 min-w-0 pb-16 lg:pb-0">
-                    <Component {...pageProps} />
-                  </main>
+                  <div className="flex-1 flex flex-col min-w-0">
+                    <main className="flex-1 pb-16 lg:pb-0">
+                      <Component {...pageProps} />
+                    </main>
+                    {!isCustomLayout && <Footer />}
+                  </div>
                 </div>
-                {!isCustomLayout && <Footer />}
               </div>
             )}
             {!isCustomLayout && <MobileTabBar />}
