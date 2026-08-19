@@ -48,24 +48,24 @@ export default function BrokersPage() {
             <h1 className="text-4xl md:text-5xl font-bold text-white mb-4 drop-shadow-md">Find Expert Agents</h1>
             <p className="text-lg text-white/90 drop-shadow mb-6">Connect with verified agents who can help you buy, rent or sell perfect property.</p>
             
-            <button className="px-6 py-2.5 bg-transparent border-2 border-white text-white font-bold rounded-lg hover:bg-white hover:text-slate-900 transition-colors mb-12">
-              Become an agent
+            <button className="px-6 py-2.5 bg-transparent border-2 border-white text-white font-bold rounded-full hover:bg-white hover:text-slate-900 transition-colors mb-12">
+              Become an Agent
             </button>
             
             {/* Integrated Search Bar */}
-            <form onSubmit={onSubmit} className="bg-white p-2 rounded-xl shadow-2xl w-full flex flex-col md:flex-row gap-2">
-              <div className="flex-1 flex items-center px-4 border border-slate-200 rounded-lg bg-slate-50 relative">
+            <form onSubmit={onSubmit} className="bg-white p-2 rounded-xl shadow-2xl w-full max-w-4xl flex flex-col md:flex-row items-center divide-y md:divide-y-0 md:divide-x divide-slate-200">
+              <div className="flex-1 w-full flex items-center px-4 relative">
                 <FiMapPin className="text-slate-400 absolute left-4" />
                 <input 
                   type="text" 
                   placeholder="Search by location"
                   value={search}
                   onChange={(e) => setSearch(e.target.value)}
-                  className="w-full bg-transparent text-sm focus:outline-none pl-6 text-[#1D293D] placeholder-slate-400 py-3"
+                  className="w-full bg-transparent text-sm focus:outline-none pl-8 py-3 text-[#1D293D] placeholder-slate-400"
                 />
               </div>
               
-              <div className="w-full md:w-56 relative border border-slate-200 rounded-lg bg-slate-50">
+              <div className="w-full md:w-56 relative px-2">
                 <select className="w-full appearance-none pl-4 pr-10 py-3 bg-transparent text-sm text-[#1D293D] focus:outline-none cursor-pointer">
                   <option value="">Property Type</option>
                   <option value="residential">Residential</option>
@@ -74,7 +74,7 @@ export default function BrokersPage() {
                 <FiChevronDown className="absolute right-4 top-1/2 -translate-y-1/2 text-slate-400 pointer-events-none" />
               </div>
 
-              <div className="w-full md:w-48 relative border border-slate-200 rounded-lg bg-slate-50">
+              <div className="w-full md:w-48 relative px-2">
                 <select className="w-full appearance-none pl-4 pr-10 py-3 bg-transparent text-sm text-[#1D293D] focus:outline-none cursor-pointer">
                   <option value="">Price</option>
                   <option value="0-50L">Under 50L</option>
@@ -83,38 +83,40 @@ export default function BrokersPage() {
                 <FiChevronDown className="absolute right-4 top-1/2 -translate-y-1/2 text-slate-400 pointer-events-none" />
               </div>
 
-              <button type="submit" className="w-full md:w-auto px-8 py-3 bg-[#0E9B00] text-white font-bold rounded-lg hover:bg-[#0F7715] transition-colors flex items-center justify-center gap-2">
-                <FiSearch /> Search
-              </button>
+              <div className="p-2 w-full md:w-auto shrink-0">
+                <button type="submit" className="w-full md:w-auto px-8 py-2.5 bg-transparent border-2 border-[#0E9B00] text-[#0E9B00] font-bold rounded-lg hover:bg-[#ECFCE6] transition-colors flex items-center justify-center gap-2">
+                  <FiSearch /> Search
+                </button>
+              </div>
             </form>
           </div>
         </div>
 
         {/* Value Prop Overlapping Cards */}
-        <div className="max-w-[1200px] mx-auto px-4 relative -mt-8 z-20 mb-16">
+        <div className="max-w-[1200px] mx-auto px-4 relative -mt-16 z-20 mb-16">
           <div className="grid md:grid-cols-3 gap-6">
-            <div className="bg-white rounded-xl shadow-lg border border-slate-100 p-6 flex flex-col items-center text-center hover:-translate-y-1 transition-transform">
-              <div className="w-12 h-12 bg-[#ECFCE6] text-[#0E9B00] rounded-full flex items-center justify-center mb-4">
-                <FiHome size={24} />
+            <div className="bg-white rounded-xl shadow-xl shadow-black/5 border border-slate-100 p-8 flex flex-col items-center text-center hover:-translate-y-1 transition-transform">
+              <div className="w-14 h-14 bg-[#ECFCE6] text-[#0E9B00] rounded-full flex items-center justify-center mb-5">
+                <FiHome size={28} />
               </div>
-              <h3 className="font-bold text-[#1D293D] text-sm">Looking to sell?</h3>
-              <p className="text-xs text-[#626A78] mt-1">Get a free appraisal</p>
+              <h3 className="font-bold text-[#1D293D] text-base">Looking to sell?</h3>
+              <p className="text-sm text-[#626A78] mt-2">Get a free appraisal</p>
             </div>
             
-            <div className="bg-white rounded-xl shadow-lg border border-slate-100 p-6 flex flex-col items-center text-center hover:-translate-y-1 transition-transform">
-              <div className="w-12 h-12 bg-[#ECFCE6] text-[#0E9B00] rounded-full flex items-center justify-center mb-4">
-                <FiTrendingUp size={24} />
+            <div className="bg-white rounded-xl shadow-xl shadow-black/5 border border-slate-100 p-8 flex flex-col items-center text-center hover:-translate-y-1 transition-transform">
+              <div className="w-14 h-14 bg-[#ECFCE6] text-[#0E9B00] rounded-full flex items-center justify-center mb-5">
+                <FiTrendingUp size={28} />
               </div>
-              <h3 className="font-bold text-[#1D293D] text-sm">Value your property</h3>
-              <p className="text-xs text-[#626A78] mt-1">To understand its value</p>
+              <h3 className="font-bold text-[#1D293D] text-base">Follow your property</h3>
+              <p className="text-sm text-[#626A78] mt-2">to understand its value</p>
             </div>
             
-            <div className="bg-white rounded-xl shadow-lg border border-slate-100 p-6 flex flex-col items-center text-center hover:-translate-y-1 transition-transform">
-              <div className="w-12 h-12 bg-[#ECFCE6] text-[#0E9B00] rounded-full flex items-center justify-center mb-4">
-                <FiActivity size={24} />
+            <div className="bg-white rounded-xl shadow-xl shadow-black/5 border border-slate-100 p-8 flex flex-col items-center text-center hover:-translate-y-1 transition-transform">
+              <div className="w-14 h-14 bg-[#ECFCE6] text-[#0E9B00] rounded-full flex items-center justify-center mb-5">
+                <FiActivity size={28} />
               </div>
-              <h3 className="font-bold text-[#1D293D] text-sm">See recently sold</h3>
-              <p className="text-xs text-[#626A78] mt-1">Properties in your area</p>
+              <h3 className="font-bold text-[#1D293D] text-base">See recently sold</h3>
+              <p className="text-sm text-[#626A78] mt-2">properties in your area</p>
             </div>
           </div>
         </div>
