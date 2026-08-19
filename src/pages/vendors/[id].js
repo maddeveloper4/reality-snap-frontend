@@ -1,5 +1,6 @@
 import { useState, useEffect } from 'react';
 import { useRouter } from 'next/router';
+import { useAuth } from '@/context/AuthContext';
 import Link from 'next/link';
 import Head from 'next/head';
 import { vendorAPI, reviewAPI } from '@/services/api';
@@ -10,6 +11,7 @@ import { getImageUrl } from '@/utils/media';
 
 export default function VendorDetailPage() {
   const router = useRouter();
+  const { user } = useAuth();
   const { id } = router.query;
   const [vendor, setVendor] = useState(null);
   const [reviews, setReviews] = useState([]);
