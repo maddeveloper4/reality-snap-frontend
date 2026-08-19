@@ -3,7 +3,7 @@ import dynamic from 'next/dynamic';
 import { useRouter } from 'next/router';
 import Head from 'next/head';
 import { useAuth } from '@/context/AuthContext';
-import { propertyAPI, savedSearchAPI } from '@/services/api';
+import { propertyAPI, savedSearchAPI, searchAPI } from '@/services/api';
 import { timeAgo } from '@/utils/cn';
 import toast from 'react-hot-toast';
 import { HYDERABAD_LOCALITIES, CITY } from '@/utils/locations';
@@ -46,6 +46,8 @@ export default function PropertiesPage() {
     minPrice: '', maxPrice: '', bedrooms: '', furnishing: '',
     possessionStatus: '', isVerified: '', sort: 'newest', page: 1,
   });
+  const [frequentSearches, setFrequentSearches] = useState(null);
+  const [isSearchFocused, setIsSearchFocused] = useState(false);
 
   // Hydrate filters from the URL once the router is ready
   useEffect(() => {
@@ -75,6 +77,19 @@ export default function PropertiesPage() {
     }));
     setReady(true);
   }, [router.isReady, router.query]);
+
+  useEffect(() => {
+    fetchFrequentSearches();
+  }, []);
+
+  const fetchFrequentSearches = async () => {
+    try {
+      const { data } = await searchAPI.getFrequent();
+      setFrequentSearches(data.data);
+    } catch (err) {
+      console.error(err);
+    }
+  };
 
   useEffect(() => {
     if (!ready) return;
@@ -304,9 +319,44 @@ export default function PropertiesPage() {
                 type="text"
                 value={filters.locality}
                 onChange={(e) => setFilters({ ...filters, locality: e.target.value })}
+                onFocus={() => setIsSearchFocused(true)}
+                onBlur={() => setTimeout(() => setIsSearchFocused(false), 200)}
                 placeholder="Search by location, landmark or project..."
                 className="w-full pl-8 py-3.5 bg-transparent text-sm focus:outline-none text-[#1D293D]"
               />
+              
+              {/* Smart Autocomplete Dropdown */}
+              {isSearchFocused && frequentSearches && (
+                <div className="absolute top-[110%] left-0 w-full md:w-[450px] bg-white rounded-xl shadow-[0_10px_40px_rgba(0,0,0,0.1)] border border-slate-100 p-4 z-[60] flex flex-col gap-4 text-left max-h-[350px] overflow-y-auto">
+                  
+                  {frequentSearches.trendingLocalities?.length > 0 && (
+                    <div>
+                      <h4 className="text-xs font-bold text-slate-400 uppercase tracking-wider mb-2">Trending Localities</h4>
+                      <div className="flex flex-wrap gap-2">
+                        {frequentSearches.trendingLocalities.map((loc, i) => (
+                          <button key={i} type="button" onClick={() => { setFilters({ ...filters, locality: loc.locality }); setIsSearchFocused(false); }} className="px-3 py-1.5 bg-slate-50 hover:bg-slate-100 border border-slate-100 rounded-lg text-sm text-slate-700 transition-colors">
+                            <FiMapPin className="inline mr-1 text-slate-400" size={12} /> {loc.locality}
+                          </button>
+                        ))}
+                      </div>
+                    </div>
+                  )}
+
+                  {frequentSearches.popularCategories?.length > 0 && (
+                    <div>
+                      <h4 className="text-xs font-bold text-slate-400 uppercase tracking-wider mb-2">Popular Searches</h4>
+                      <div className="flex flex-col gap-1">
+                        {frequentSearches.popularCategories.map((cat, i) => (
+                          <button key={i} type="button" onClick={() => { setFilters({ ...filters, [cat.type]: cat.query }); setIsSearchFocused(false); }} className="px-3 py-2 text-left hover:bg-slate-50 rounded-lg text-sm text-slate-700 transition-colors flex items-center justify-between">
+                            <span><FiSearch className="inline mr-2 text-slate-400" size={14} /> {cat.label}</span>
+                          </button>
+                        ))}
+                      </div>
+                    </div>
+                  )}
+                  
+                </div>
+              )}
             </div>
 
             <button type="submit" className="w-full md:w-[140px] py-3.5 bg-[#0E9B00] text-white font-bold rounded-xl hover:bg-[#0F7715] transition-colors flex items-center justify-center gap-2 shrink-0">

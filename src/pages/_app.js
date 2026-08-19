@@ -26,7 +26,7 @@ const noLayoutRoutes = ['/auth/login', '/auth/register', '/auth/forgot-password'
 export default function App({ Component, pageProps }) {
   const router = useRouter();
   const isNoLayout = noLayoutRoutes.includes(router.pathname);
-  const isCustomLayout = router.pathname.startsWith('/admin') || router.pathname.startsWith('/vendor');
+  const isCustomLayout = router.pathname.startsWith('/admin') || router.pathname.startsWith('/vendor/') || router.pathname === '/vendor';
   const [mounted, setMounted] = useState(false);
 
   useEffect(() => {

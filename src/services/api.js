@@ -262,7 +262,8 @@ export const searchAPI = {
    * @param {Object} params - Typically { q }.
    * @param {AbortSignal} [signal] - Optional abort signal.
    */
-  autocomplete: (params = {}, signal) => api.get('/search/autocomplete', { params, signal })
+  autocomplete: (params = {}, signal) => api.get('/search/autocomplete', { params, signal }),
+  getFrequent: () => api.get('/search/frequent'),
 };
 
 export const notificationAPI = {
@@ -379,10 +380,6 @@ export const chatAPI = {
 
 export const comparisonAPI = {
   compare: (data) => api.post('/comparisons', data),
-};
-
-export const searchAPI = {
-  getFrequent: () => api.get('/search/frequent'),
 };
 
 export default api;
