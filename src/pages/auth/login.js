@@ -66,6 +66,24 @@ export default function LoginPage() {
     }
   };
 
+  const handleGoogleSuccess = async (credentialResponse) => {
+    setLoading(true);
+    try {
+      const res = await authAPI.googleAuth({ token: credentialResponse.credential });
+      const data = res.data.data;
+      
+      localStorage.setItem('token', data.accessToken);
+      if (data.refreshToken) localStorage.setItem('refreshToken', data.refreshToken);
+      
+      toast.success('Google Login successful!');
+      window.location.href = router.query.redirect || (data.user.role === 'buyer' ? '/properties?listingType=sale' : '/dashboard');
+    } catch (err) {
+      toast.error(err.response?.data?.message || 'Google Login failed');
+    } finally {
+      setLoading(false);
+    }
+  };
+
   return (
     <div className="min-h-screen flex bg-sand-50 dark:bg-[var(--background)]">
       <div className="hidden lg:flex lg:w-1/2 bg-gradient-to-br from-brand-700 to-brand-900 text-white p-12 flex-col justify-between">
