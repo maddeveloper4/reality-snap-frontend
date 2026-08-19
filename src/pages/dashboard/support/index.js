@@ -1,16 +1,26 @@
 import { useState, useEffect } from 'react';
 import Link from 'next/link';
+import { useRouter } from 'next/router';
+import { useAuth } from '@/context/AuthContext';
 import { supportAPI } from '@/services/api';
 import DashboardSidebar from '@/components/layout/DashboardSidebar';
 import { FiPlus, FiMessageSquare, FiClock, FiCheckCircle } from 'react-icons/fi';
 
 export default function SupportDashboard() {
+  const router = useRouter();
+  const { user, loading: authLoading } = useAuth();
   const [tickets, setTickets] = useState([]);
   const [loading, setLoading] = useState(true);
 
   useEffect(() => {
-    fetchTickets();
-  }, []);
+    if (!authLoading) {
+      if (user?.role === 'admin') {
+        router.push('/admin/support');
+      } else {
+        fetchTickets();
+      }
+    }
+  }, [user, authLoading]);
 
   const fetchTickets = async () => {
     try {

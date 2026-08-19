@@ -164,7 +164,29 @@ export default function PropertyDetailPage() {
                 <FiShare2 size={18} />
               </button>
             </div>
+            </div>
           </div>
+
+          {/* Admin Moderation Action Bar */}
+          {user?.role === 'admin' && (
+            <div className="bg-yellow-50 border border-yellow-200 rounded-xl p-4 mb-6 flex flex-wrap items-center justify-between gap-4">
+              <div>
+                <h3 className="font-bold text-yellow-800 text-sm">Admin Moderation Tools</h3>
+                <p className="text-xs text-yellow-700">You are viewing this property as an administrator.</p>
+              </div>
+              <div className="flex gap-2">
+                <button className="px-4 py-2 bg-white border border-slate-200 text-[#1D293D] font-bold text-xs rounded-lg hover:bg-slate-50 transition-colors">
+                  Audit History
+                </button>
+                <button className="px-4 py-2 bg-white border border-red-200 text-red-600 font-bold text-xs rounded-lg hover:bg-red-50 transition-colors">
+                  Suspend Listing
+                </button>
+                <button className="px-4 py-2 bg-[#0E9B00] text-white font-bold text-xs rounded-lg hover:bg-[#0F7715] transition-colors">
+                  Verify Listing
+                </button>
+              </div>
+            </div>
+          )}
 
           {/* Image Gallery */}
           <div className="mb-10">
@@ -216,7 +238,7 @@ export default function PropertyDetailPage() {
                     {formatPrice(property.price)}{isRent ? ' / month' : ''}
                   </p>
                 </div>
-                {user?.role !== 'vendor' && (
+                {user?.role !== 'vendor' && user?.role !== 'admin' && (
                   <button onClick={() => document.getElementById('contact-form')?.scrollIntoView({ behavior: 'smooth' })} className="px-8 py-3 bg-[#0E9B00] text-white font-bold rounded-xl hover:bg-[#0F7715] transition-colors shadow-sm">
                     Contact Agent
                   </button>
@@ -367,73 +389,74 @@ export default function PropertyDetailPage() {
 
             {/* Right Column (Sidebar) */}
             <div className="space-y-8 sticky top-24 self-start">
+              {user?.role !== 'vendor' && user?.role !== 'admin' && (
+                <div id="contact-form" className="bg-white rounded-2xl shadow-lg border border-slate-100 p-6">
+                  <h3 className="text-sm font-bold text-[#1D293D] mb-4">Contact us</h3>
 
-              <div id="contact-form" className="bg-white rounded-2xl shadow-lg border border-slate-100 p-6">
-                <h3 className="text-sm font-bold text-[#1D293D] mb-4">Contact us</h3>
+                  <div className="flex items-center gap-3 p-3 border border-slate-100 rounded-xl mb-6 shadow-sm">
+                    <div className="w-12 h-12 bg-slate-800 rounded-full text-white flex items-center justify-center font-bold text-lg">
+                      {property.owner?.name?.[0]?.toUpperCase() || 'A'}
+                    </div>
+                    <div>
+                      <p className="font-bold text-[#1D293D] text-sm">{property.owner?.name || 'Agent Name'}</p>
+                      <p className="text-[10px] text-[#626A78] flex items-center gap-1 mt-0.5"><FiPhone size={10} className="text-[#0E9B00]" /> {property.owner?.phone || '+91 98765 43210'}</p>
+                    </div>
+                  </div>
 
-                <div className="flex items-center gap-3 p-3 border border-slate-100 rounded-xl mb-6 shadow-sm">
-                  <div className="w-12 h-12 bg-slate-800 rounded-full text-white flex items-center justify-center font-bold text-lg">
-                    {property.owner?.name?.[0]?.toUpperCase() || 'A'}
-                  </div>
-                  <div>
-                    <p className="font-bold text-[#1D293D] text-sm">{property.owner?.name || 'Agent Name'}</p>
-                    <p className="text-[10px] text-[#626A78] flex items-center gap-1 mt-0.5"><FiPhone size={10} className="text-[#0E9B00]" /> {property.owner?.phone || '+91 98765 43210'}</p>
-                  </div>
+                  <form onSubmit={handleContactSubmit} className="space-y-4">
+                    <div>
+                      <label className="block text-[11px] font-bold text-[#1D293D] mb-1.5">Name</label>
+                      <input
+                        type="text"
+                        required
+                        placeholder="Your name"
+                        className="w-full px-4 py-2.5 bg-white border border-slate-200 rounded-xl text-xs focus:outline-none focus:border-[#0E9B00]"
+                        value={contactForm.name}
+                        onChange={e => setContactForm({ ...contactForm, name: e.target.value })}
+                      />
+                    </div>
+                    <div>
+                      <label className="block text-[11px] font-bold text-[#1D293D] mb-1.5">Email</label>
+                      <input
+                        type="email"
+                        required
+                        placeholder="Your email"
+                        className="w-full px-4 py-2.5 bg-white border border-slate-200 rounded-xl text-xs focus:outline-none focus:border-[#0E9B00]"
+                        value={contactForm.email}
+                        onChange={e => setContactForm({ ...contactForm, email: e.target.value })}
+                      />
+                    </div>
+                    <div>
+                      <label className="block text-[11px] font-bold text-[#1D293D] mb-1.5">Phone</label>
+                      <input
+                        type="tel"
+                        required
+                        placeholder="Your phone number"
+                        className="w-full px-4 py-2.5 bg-white border border-slate-200 rounded-xl text-xs focus:outline-none focus:border-[#0E9B00]"
+                        value={contactForm.phone}
+                        onChange={e => setContactForm({ ...contactForm, phone: e.target.value })}
+                      />
+                    </div>
+                    <div>
+                      <label className="block text-[11px] font-bold text-[#1D293D] mb-1.5">Message</label>
+                      <textarea
+                        required
+                        rows={4}
+                        className="w-full px-4 py-3 bg-white border border-slate-200 rounded-xl text-xs focus:outline-none focus:border-[#0E9B00] resize-none"
+                        value={contactForm.message}
+                        onChange={e => setContactForm({ ...contactForm, message: e.target.value })}
+                      ></textarea>
+                    </div>
+                    <button
+                      type="submit"
+                      disabled={sending}
+                      className="w-full py-3.5 bg-white border border-[#0E9B00] hover:bg-[#ECFCE6] text-[#0E9B00] font-bold text-xs rounded-xl transition-colors disabled:opacity-50"
+                    >
+                      {sending ? 'Sending...' : 'Send Message'}
+                    </button>
+                  </form>
                 </div>
-
-                <form onSubmit={handleContactSubmit} className="space-y-4">
-                  <div>
-                    <label className="block text-[11px] font-bold text-[#1D293D] mb-1.5">Name</label>
-                    <input
-                      type="text"
-                      required
-                      placeholder="Your name"
-                      className="w-full px-4 py-2.5 bg-white border border-slate-200 rounded-xl text-xs focus:outline-none focus:border-[#0E9B00]"
-                      value={contactForm.name}
-                      onChange={e => setContactForm({ ...contactForm, name: e.target.value })}
-                    />
-                  </div>
-                  <div>
-                    <label className="block text-[11px] font-bold text-[#1D293D] mb-1.5">Email</label>
-                    <input
-                      type="email"
-                      required
-                      placeholder="Your email"
-                      className="w-full px-4 py-2.5 bg-white border border-slate-200 rounded-xl text-xs focus:outline-none focus:border-[#0E9B00]"
-                      value={contactForm.email}
-                      onChange={e => setContactForm({ ...contactForm, email: e.target.value })}
-                    />
-                  </div>
-                  <div>
-                    <label className="block text-[11px] font-bold text-[#1D293D] mb-1.5">Phone</label>
-                    <input
-                      type="tel"
-                      required
-                      placeholder="Your phone number"
-                      className="w-full px-4 py-2.5 bg-white border border-slate-200 rounded-xl text-xs focus:outline-none focus:border-[#0E9B00]"
-                      value={contactForm.phone}
-                      onChange={e => setContactForm({ ...contactForm, phone: e.target.value })}
-                    />
-                  </div>
-                  <div>
-                    <label className="block text-[11px] font-bold text-[#1D293D] mb-1.5">Message</label>
-                    <textarea
-                      required
-                      rows={4}
-                      className="w-full px-4 py-3 bg-white border border-slate-200 rounded-xl text-xs focus:outline-none focus:border-[#0E9B00] resize-none"
-                      value={contactForm.message}
-                      onChange={e => setContactForm({ ...contactForm, message: e.target.value })}
-                    ></textarea>
-                  </div>
-                  <button
-                    type="submit"
-                    disabled={sending}
-                    className="w-full py-3.5 bg-white border border-[#0E9B00] hover:bg-[#ECFCE6] text-[#0E9B00] font-bold text-xs rounded-xl transition-colors disabled:opacity-50"
-                  >
-                    {sending ? 'Sending...' : 'Send Message'}
-                  </button>
-                </form>
-              </div>
+              )}
 
               {/* Key Amenities */}
               {!isLand && property.amenities?.length > 0 && (

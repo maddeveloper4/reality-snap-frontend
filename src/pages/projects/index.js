@@ -12,7 +12,7 @@ export default function ProjectsPage() {
   const [stats, setStats] = useState({});
   const [loading, setLoading] = useState(true);
   const [ready, setReady] = useState(false);
-  const [filters, setFilters] = useState({ locality: '', propertyType: '', status: '' });
+  const [filters, setFilters] = useState({ city: '', locality: '', propertyType: '', status: '' });
 
   useEffect(() => { fetchStats(); }, []);
 
@@ -20,7 +20,8 @@ export default function ProjectsPage() {
     if (!router.isReady) return;
     setFilters((f) => ({
       ...f,
-      locality: router.query.locality || router.query.city || f.locality,
+      city: router.query.city || f.city,
+      locality: router.query.locality || f.locality,
       propertyType: router.query.propertyType || f.propertyType,
       status: router.query.status || f.status,
     }));
@@ -56,13 +57,20 @@ export default function ProjectsPage() {
 
       {/* Filters */}
       <div className="flex flex-wrap gap-3 mb-8">
-        <div className="flex items-center gap-2 px-3 py-2.5 rounded-lg border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-900/40 text-sm text-slate-500 shrink-0" title="This marketplace operates in Hyderabad only">
-          <FiLock size={13} /> Hyderabad
-        </div>
-        <select value={filters.locality} onChange={(e) => setFilters({ ...filters, locality: e.target.value })} className="flex-1 min-w-[180px] px-4 py-2.5 rounded-lg border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-800 text-sm">
-          <option value="">All Localities</option>
-          {HYDERABAD_LOCALITIES.map((loc) => <option key={loc} value={loc}>{loc}</option>)}
-        </select>
+        <input 
+          type="text" 
+          placeholder="Enter City" 
+          value={filters.city} 
+          onChange={(e) => setFilters({ ...filters, city: e.target.value })} 
+          className="flex-1 min-w-[140px] px-4 py-2.5 rounded-lg border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-800 text-sm placeholder-slate-400"
+        />
+        <input 
+          type="text" 
+          placeholder="Enter Locality" 
+          value={filters.locality} 
+          onChange={(e) => setFilters({ ...filters, locality: e.target.value })} 
+          className="flex-1 min-w-[140px] px-4 py-2.5 rounded-lg border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-800 text-sm placeholder-slate-400"
+        />
         <select value={filters.propertyType} onChange={(e) => setFilters({ ...filters, propertyType: e.target.value })} className="px-4 py-2.5 rounded-lg border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-800 text-sm">
           <option value="">All Types</option><option value="residential">Residential</option><option value="commercial">Commercial</option><option value="mixed">Mixed</option>
         </select>
