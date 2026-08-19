@@ -244,18 +244,8 @@ export default function AuctionPage() {
               Explore verified bank, DRT and private auction properties. Transparent process, guaranteed titles.
             </p>
 
-            {/* Search Bar — wrapped in FloatingSearchBar for sticky float on scroll */}
-            <FloatingSearchBar
-              stickyContent={
-                <div className="flex items-center gap-2 w-full">
-                  <div className="flex-1 flex items-center px-3 border border-slate-200 rounded-lg bg-slate-50">
-                    <FiSearch className="text-slate-400 shrink-0 mr-2" size={15} />
-                    <input type="text" value={searchQuery} onChange={e => setSearchQuery(e.target.value)} placeholder="Search by location, bank or property type..." className="w-full py-2 bg-transparent text-sm focus:outline-none text-[#1D293D]" />
-                  </div>
-                  <button onClick={fetchAuctions} className="px-6 py-2 bg-[#0E9B00] text-white font-bold rounded-lg text-sm hover:bg-[#0c8700] transition-colors flex items-center gap-1"><FiSearch size={14}/> Search</button>
-                </div>
-              }
-            >
+            {/* Search Bar */}
+            <FloatingSearchBar>
               <div className="bg-white rounded-xl shadow-2xl w-full max-w-3xl flex flex-col md:flex-row items-stretch overflow-hidden border border-slate-100">
                 <div className="flex-1 flex items-center px-4 py-1 border-b md:border-b-0 md:border-r border-slate-100">
                   <FiSearch className="text-slate-400 shrink-0 mr-3" size={18} />

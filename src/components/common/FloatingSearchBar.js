@@ -1,65 +1,53 @@
 import { useState, useEffect, useRef } from 'react';
 
 /**
- * Makes the SAME searchbar float/stick below the navbar when the user
- * scrolls past the hero — no duplicate element.
- *
- * Usage:
- *   <FloatingSearchBar>
- *     <YourSearchBarJSX />
- *   </FloatingSearchBar>
+ * Makes the SAME searchbar float/stick below the navbar when scrolled past.
+ * Uses a sentinel anchor so positioning never flickers.
  */
 export default function FloatingSearchBar({ children }) {
-  const wrapperRef = useRef(null);
+  const sentinelRef = useRef(null); // Invisible anchor placed above the searchbar
   const [isFloating, setIsFloating] = useState(false);
-  const [placeholderHeight, setPlaceholderHeight] = useState(0);
 
   useEffect(() => {
-    const handleScroll = () => {
-      if (!wrapperRef.current) return;
-      const rect = wrapperRef.current.getBoundingClientRect();
-      // Once the top of the bar goes above navbar (60px), fix it
-      setIsFloating(rect.top < 60);
-    };
+    const observer = new IntersectionObserver(
+      ([entry]) => {
+        // Float when the sentinel has left the viewport top
+        setIsFloating(!entry.isIntersecting);
+      },
+      {
+        rootMargin: '-60px 0px 0px 0px', // account for 60px navbar height
+        threshold: 0,
+      }
+    );
 
-    // Capture original height for placeholder
-    if (wrapperRef.current) {
-      setPlaceholderHeight(wrapperRef.current.offsetHeight);
-    }
-
-    window.addEventListener('scroll', handleScroll, { passive: true });
-    return () => window.removeEventListener('scroll', handleScroll);
+    if (sentinelRef.current) observer.observe(sentinelRef.current);
+    return () => observer.disconnect();
   }, []);
 
   return (
-    <>
-      {/* Invisible placeholder keeps the hero layout intact when bar is fixed */}
-      {isFloating && (
-        <div style={{ height: placeholderHeight }} aria-hidden="true" />
-      )}
+    <div className="relative">
+      {/* Invisible sentinel sits just above the searchbar */}
+      <div ref={sentinelRef} aria-hidden="true" className="absolute top-0 h-1 w-full pointer-events-none" />
 
-      {/* The actual searchbar — switches between static and fixed */}
+      {/* Floating wrapper */}
       <div
-        ref={wrapperRef}
-        className={
-          isFloating
-            ? 'fixed z-50 bg-white/95 backdrop-blur-md shadow-lg border-b border-slate-100 py-3 px-4 transition-all duration-300'
-            : 'relative transition-all duration-300'
-        }
-        style={
-          isFloating
-            ? {
-                top: '60px',
-                left: '56px', // account for the icon sidebar
-                right: '0px',
-              }
-            : {}
-        }
+        className={`
+          transition-all duration-300
+          ${isFloating
+            ? 'fixed z-40 left-14 right-0 top-[60px] bg-white/95 backdrop-blur-md shadow-lg border-b border-slate-200 py-3 px-6'
+            : 'relative w-full'
+          }
+        `}
       >
         <div className={isFloating ? 'max-w-5xl mx-auto' : 'w-full'}>
           {children}
         </div>
       </div>
-    </>
+
+      {/* Placeholder to prevent layout jump when bar is fixed */}
+      {isFloating && (
+        <div className="h-16 w-full" aria-hidden="true" />
+      )}
+    </div>
   );
 }

@@ -58,17 +58,7 @@ export default function BrokersPage() {
             )}
             
             {/* Integrated Search Bar */}
-            <FloatingSearchBar
-              stickyContent={
-                <form onSubmit={onSubmit} className="flex items-center gap-2 w-full">
-                  <div className="flex-1 flex items-center px-3 border border-slate-200 rounded-lg bg-slate-50">
-                    <FiSearch className="text-slate-400 shrink-0 mr-2" size={15} />
-                    <input type="text" value={search} onChange={(e) => setSearch(e.target.value)} placeholder="Search by location or agent name..." className="w-full py-2 bg-transparent text-sm focus:outline-none text-[#1D293D]" />
-                  </div>
-                  <button type="submit" className="px-6 py-2 bg-[#0E9B00] text-white font-bold rounded-lg text-sm hover:bg-[#0F7715] transition-colors flex items-center gap-1"><FiSearch size={14}/> Search</button>
-                </form>
-              }
-            >
+            <FloatingSearchBar>
               <form onSubmit={onSubmit} className="bg-white p-2 rounded-xl shadow-2xl w-full max-w-4xl flex flex-col md:flex-row items-center divide-y md:divide-y-0 md:divide-x divide-slate-200 mt-4">
                 <div className="flex-1 w-full flex items-center px-4 relative">
                   <FiMapPin className="text-slate-400 absolute left-4" />
