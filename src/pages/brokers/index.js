@@ -40,11 +40,11 @@ export default function BrokersPage() {
       <div className="bg-[#F4F6F9] min-h-screen pb-20">
         
         {/* Hero Section */}
-        <div className="relative w-full h-[calc(100vh-60px)] lg:h-[calc(100vh-80px)] bg-[#3B6265] overflow-hidden flex flex-col items-center justify-center pt-8">
+        <div className="relative w-full h-[calc(100vh-60px)] lg:h-[calc(100vh-80px)] overflow-hidden flex flex-col items-center justify-center pt-8">
           <div className="absolute inset-0">
-            <img src="/images/banners/agents-hero.png" alt="Agents Hero" className="w-full h-full object-cover opacity-60 mix-blend-multiply" onError={(e) => e.target.src='https://via.placeholder.com/1200x500'} />
+            <img src="/images/banners/agents-hero.png" alt="Agents Hero" className="w-full h-full object-cover" onError={(e) => e.target.src='https://via.placeholder.com/1200x500'} />
           </div>
-          <div className="absolute inset-0 bg-gradient-to-t from-[#3B6265]/80 via-transparent to-transparent"></div>
+          <div className="absolute inset-0 pointer-events-none" style={{ backgroundColor: 'rgba(0, 44, 27, 0.43)' }}></div>
           
           <div className="relative z-10 text-center px-4 w-full max-w-5xl flex flex-col items-center mt-8">
             <h1 className="text-4xl md:text-5xl font-bold text-white mb-4 drop-shadow-md">Find Expert Agents</h1>
