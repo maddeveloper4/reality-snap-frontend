@@ -1,6 +1,8 @@
 import { useState, useEffect } from 'react';
 import { useRouter } from 'next/router';
 import { auctionAPI } from '@/services/api';
+import { useAuth } from '@/context/AuthContext';
+import toast from 'react-hot-toast';
 import { formatPrice } from '@/utils/cn';
 import { 
   FiArrowLeft, FiMapPin, FiCalendar, FiFileText, 
@@ -18,12 +20,18 @@ export default function AuctionDetailPage() {
   const [showInquiry, setShowInquiry] = useState(false);
   const [inquiryMsg, setInquiryMsg] = useState('');
   
+  const { user } = useAuth();
+  const [myRegistration, setMyRegistration] = useState(null);
+  const [showEMDModal, setShowEMDModal] = useState(false);
+  const [txnId, setTxnId] = useState('');
+  const [registrations, setRegistrations] = useState([]);
+  
   // Timer State
   const [timeLeft, setTimeLeft] = useState({ days: 0, hours: 0, minutes: 0, seconds: 0 });
 
   useEffect(() => { 
     if (id) fetchAuction(); 
-  }, [id]);
+  }, [id, user]);
 
   useEffect(() => {
     if (!auction?.schedule?.endTime) return;
@@ -56,6 +64,20 @@ export default function AuctionDetailPage() {
     try {
       const { data } = await auctionAPI.getById(id);
       setAuction(data.data);
+
+      if (user) {
+        try {
+          const regRes = await auctionAPI.getMyRegistration(id);
+          setMyRegistration(regRes.data.data);
+        } catch(e) {}
+        
+        if (user.role === 'admin') {
+          try {
+            const allRegs = await auctionAPI.getRegistrations(id);
+            setRegistrations(allRegs.data?.data || []);
+          } catch(e) {}
+        }
+      }
     } catch (err) { 
       console.error(err); 
       // Fallback dummy data if API fails to show the design
@@ -108,8 +130,41 @@ export default function AuctionDetailPage() {
   };
 
   const handleRegister = async () => {
-    // Re-using the inquiry flow for now as requested
-    setShowInquiry(true);
+    if (!user) {
+      toast.error('Please log in to register.');
+      return;
+    }
+    try {
+      const res = await auctionAPI.registerForAuction(id, {});
+      setMyRegistration(res.data.data);
+      toast.success('Successfully registered for auction!');
+    } catch (err) {
+      toast.error('Failed to register');
+    }
+  };
+
+  const handleLockEMD = async (e) => {
+    e.preventDefault();
+    try {
+      const res = await auctionAPI.lockEmd(id, { depositTransactionId: txnId });
+      setMyRegistration(res.data.registration);
+      setShowEMDModal(false);
+      setTxnId('');
+      toast.success('EMD Locked Successfully!');
+      fetchAuction();
+    } catch (err) {
+      toast.error('Failed to lock EMD');
+    }
+  };
+
+  const handleSettleEscrow = async (regId, status) => {
+    try {
+      await auctionAPI.settleEscrow(id, regId, { status, transactionId: `TXN-${Date.now()}` });
+      toast.success(`Escrow marked as ${status}`);
+      fetchAuction();
+    } catch (err) {
+      toast.error('Failed to settle escrow');
+    }
   };
 
   const submitInquiry = async () => {

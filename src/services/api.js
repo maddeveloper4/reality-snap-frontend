@@ -96,6 +96,10 @@ export const vendorAPI = {
   getMyProfile: () => api.get('/vendors/my-profile'),
   getMyListings: () => api.get('/vendors/my-listings'),
   requestQuote: (id, data) => api.post(`/vendors/${id}/quote`, data),
+  getSlots: (id, params) => api.get(`/vendors/${id}/slots`, { params }),
+  addSlots: (id, data) => api.post(`/vendors/${id}/slots`, data),
+  bookSlot: (id, data) => api.post(`/vendors/${id}/book-slot`, data),
+  updateSlotStatus: (id, slotId, data) => api.patch(`/vendors/${id}/slots/${slotId}`, data),
 };
 
 // Vendor inquiry helper (fetch inquiries for the logged‑in vendor)
@@ -217,8 +221,12 @@ export const auctionAPI = {
   delete: (id) => api.delete(`/auctions/${id}`),
   getUpcoming: () => api.get('/auctions/upcoming'),
   inquire: (id, data) => api.post(`/auctions/${id}/inquire`, data),
-  register: (id) => api.post(`/auctions/${id}/register`),
+  register: (id, data) => api.post(`/auctions/${id}/register`, data),
   placeBid: (id, data) => api.post(`/auctions/${id}/bid`, data),
+  lockEmd: (id, data) => api.post(`/auctions/${id}/lock-emd`, data),
+  getMyRegistration: (id) => api.get(`/auctions/${id}/my-registration`),
+  getRegistrations: (id) => api.get(`/auctions/${id}/registrations`),
+  settleEscrow: (id, regId, data) => api.post(`/auctions/${id}/registrations/${regId}/settle`, data),
 };
 
 export const aiAPI = {
