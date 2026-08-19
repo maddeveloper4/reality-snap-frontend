@@ -237,36 +237,38 @@ export default function PropertiesPage() {
         <title>{isRent ? 'Properties for Rent' : 'Properties for Sale'} · Reality Snap</title>
       </Head>
 
-      {/* Dynamic Hero Section */}
+      {/* Dynamic Hero Section (Full Page + Sticky Search) */}
       {view !== 'map' && (
-        <div className="relative w-full min-h-[calc(100vh-180px)] flex flex-col items-center justify-center pt-8 pb-32">
-          <div className="absolute inset-0">
+        <>
+          {/* Hero Background (Absolutely positioned behind everything) */}
+          <div className="absolute top-0 left-0 right-0 h-[calc(100vh-64px)] z-0">
             <img
               src="/images/banners/hero-bg.png"
               alt="Hero"
               className="w-full h-full object-cover"
               onError={(e) => e.target.src = 'https://via.placeholder.com/1440x500'}
             />
+            {/* Slight dark overlay for text readability */}
+            <div className="absolute inset-0 bg-black/40"></div>
           </div>
-          {/* Slight dark overlay for text readability, removing the heavy green gradient */}
-          <div className="absolute inset-0 bg-black/40"></div>
 
-          <div className="relative z-10 text-center px-4 w-full flex flex-col items-center pt-4 pb-6">
-            <h1 className="text-4xl md:text-5xl font-bold text-white mb-4 drop-shadow-md">
-              {heroData.title}
-            </h1>
-            <p className="text-sm md:text-base text-white/90 drop-shadow max-w-2xl leading-relaxed">
-              {heroData.subtitle}
-            </p>
-          </div>
-        </div>
-      )}
+          {/* Content Wrapper */}
+          <div className="relative z-10 w-full flex flex-col">
+            
+            {/* Hero Text Spacer */}
+            <div className="h-[calc(50vh-32px)] flex flex-col items-center justify-end px-4 text-center pb-8">
+              <h1 className="text-4xl md:text-5xl font-bold text-white mb-4 drop-shadow-md">
+                {heroData.title}
+              </h1>
+              <p className="text-sm md:text-base text-white/90 drop-shadow max-w-2xl leading-relaxed">
+                {heroData.subtitle}
+              </p>
+            </div>
 
-      {/* Integrated Search Widget (Overlapping) */}
-      {view !== 'map' && (
-        <div className="relative z-40 w-[95%] max-w-[1000px] mx-auto bg-white rounded-2xl shadow-[0_8px_30px_rgba(0,0,0,0.12)] p-6 md:p-8 mt-[-80px] mb-12">
-
-          {/* Tabs */}
+            {/* Integrated Search Widget (Sticky in Center) */}
+            <div className="relative z-50 w-[95%] max-w-[1000px] mx-auto bg-white rounded-2xl shadow-[0_8px_30px_rgba(0,0,0,0.12)] p-6 md:p-8 sticky top-[80px]">
+              
+              {/* Tabs */}
           <div className="flex flex-wrap gap-3">
             <button
               onClick={() => handleTabClick({ listingType: 'sale', propertyType: '', possessionStatus: '' })}
@@ -364,10 +366,16 @@ export default function PropertiesPage() {
             </button>
           </form>
         </div>
+        
+        {/* Spacer to complete hero height */}
+        <div className="h-[calc(50vh-160px)]"></div>
+        </div>
+        </>
       )}
 
       {/* Main Content Area */}
-      <div className={view === 'map' ? 'max-w-[1440px] mx-auto px-4 py-6 mt-8' : 'max-w-[1200px] mx-auto px-4 pt-8 pb-20'}>
+      <div className={`relative z-10 bg-[#F4F6F9] ${view === 'map' ? 'max-w-[1440px] mx-auto px-4 py-6 mt-8' : 'w-full pt-12 pb-20'}`}>
+        <div className={view === 'map' ? 'w-full' : 'max-w-[1200px] mx-auto px-4'}>
         <div className="flex flex-wrap items-center justify-between gap-3 mb-6">
           <div>
             <p className="text-sm font-bold text-[#1D293D]">
