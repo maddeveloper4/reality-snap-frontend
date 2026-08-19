@@ -224,7 +224,7 @@ export default function PropertiesPage() {
 
       {/* Dynamic Hero Section */}
       {view !== 'map' && (
-        <div className="relative w-full min-h-[calc(100vh-64px)] flex flex-col items-center justify-center pt-8 pb-32">
+        <div className="relative w-full min-h-[calc(100vh-180px)] flex flex-col items-center justify-center pt-8 pb-32">
           <div className="absolute inset-0">
             <img
               src="/images/banners/hero-bg.png"
@@ -247,9 +247,9 @@ export default function PropertiesPage() {
         </div>
       )}
 
-      {/* Integrated Search Widget (Now Sticky & Floating) */}
+      {/* Integrated Search Widget (Overlapping) */}
       {view !== 'map' && (
-        <div className="sticky top-[80px] z-40 w-[95%] max-w-[1000px] mx-auto bg-white rounded-2xl shadow-[0_8px_30px_rgba(0,0,0,0.12)] p-6 md:p-8 mt-[-200px] mb-12">
+        <div className="relative z-40 w-[95%] max-w-[1000px] mx-auto bg-white rounded-2xl shadow-[0_8px_30px_rgba(0,0,0,0.12)] p-6 md:p-8 mt-[-80px] mb-12">
 
           {/* Tabs */}
           <div className="flex flex-wrap gap-3">
