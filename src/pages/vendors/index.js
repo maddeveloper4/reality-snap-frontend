@@ -72,7 +72,7 @@ export default function VendorsPage() {
       <div className="bg-[#F4F6F9] min-h-screen pb-20">
         
         {/* Hero Section */}
-        <div className="relative w-full h-[400px] flex flex-col items-center justify-center pt-8 pb-10 mb-20">
+        <div className="relative w-full min-h-[calc(100vh-64px)] flex flex-col items-center justify-center pt-8 pb-10">
           <div className="absolute inset-0 bg-[#183129]">
             <img src="/images/banners/vendors-bg.png" alt="Vendors Hero" className="w-full h-full object-cover opacity-80" onError={(e) => e.target.src='https://via.placeholder.com/1200x400'} />
             <div className="absolute inset-0 bg-gradient-to-t from-[#183129]/80 to-transparent mix-blend-multiply"></div>
@@ -85,8 +85,8 @@ export default function VendorsPage() {
             </p>
           </div>
 
-          {/* Integrated Search Bar (Floating) */}
-          <div className="w-[95%] max-w-[1000px] absolute -bottom-10 left-0 right-0 mx-auto z-20">
+          {/* Integrated Search Bar (Floating in Center) */}
+          <div className="w-[95%] max-w-[1000px] relative z-20 mt-8">
             <form onSubmit={(e) => { e.preventDefault(); fetchVendors(); setIsRatingOpen(false); }} className="bg-white p-4 md:p-6 rounded-2xl shadow-xl w-full flex flex-col md:flex-row gap-4">
               
               <div className="flex-1 flex items-center px-4 border border-slate-200 rounded-xl bg-white relative">
