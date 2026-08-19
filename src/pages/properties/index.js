@@ -239,22 +239,23 @@ export default function PropertiesPage() {
 
       {/* Dynamic Hero Section (Full Page + Sticky Search) */}
       {view !== 'map' && (
-        <>
-          {/* Hero Background (Absolutely positioned behind everything) */}
-          <div className="absolute top-0 left-0 right-0 h-[calc(100vh-64px)] z-0">
-            <img
-              src="/images/banners/hero-bg.png"
-              alt="Hero"
-              className="w-full h-full object-cover"
-              onError={(e) => e.target.src = 'https://via.placeholder.com/1440x500'}
-            />
-            {/* Slight dark overlay for text readability */}
-            <div className="absolute inset-0 bg-black/40"></div>
-          </div>
+        <div className="absolute top-0 left-0 right-0 h-[calc(100vh-64px)] z-0">
+          <img
+            src="/images/banners/hero-bg.png"
+            alt="Hero"
+            className="w-full h-full object-cover"
+            onError={(e) => e.target.src = 'https://via.placeholder.com/1440x500'}
+          />
+          {/* Slight dark overlay for text readability */}
+          <div className="absolute inset-0 bg-black/40"></div>
+        </div>
+      )}
 
-          {/* Content Wrapper */}
-          <div className="relative z-10 w-full flex flex-col">
-            
+      {/* Content Wrapper */}
+      <div className="relative z-10 w-full flex flex-col">
+        
+        {view !== 'map' && (
+          <>
             {/* Hero Text Spacer */}
             <div className="h-[calc(50vh-32px)] flex flex-col items-center justify-end px-4 text-center pb-8">
               <h1 className="text-4xl md:text-5xl font-bold text-white mb-4 drop-shadow-md">
@@ -369,7 +370,6 @@ export default function PropertiesPage() {
         
         {/* Spacer to complete hero height */}
         <div className="h-[calc(50vh-160px)]"></div>
-        </div>
         </>
       )}
 
@@ -831,6 +831,9 @@ export default function PropertiesPage() {
             </div>
           </>
         )}
+      </div>
+      </div>
+      </div>
       </div>
       </div>
     </>
