@@ -71,6 +71,7 @@ export const propertyAPI = {
   getFeatured: () => api.get('/properties/featured'),
   getNearby: (params) => api.get('/properties/nearby', { params }),
   getMap: (params) => api.get('/properties/map', { params }),
+  searchPolygon: (data) => api.post('/properties/search-polygon', data),
   compare: (ids) => api.get('/properties/compare', { params: { ids } }),
   save: (id) => api.post(`/users/save-property/${id}`),
   getSaved: () => api.get('/properties/saved'),

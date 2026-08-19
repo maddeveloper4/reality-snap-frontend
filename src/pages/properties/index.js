@@ -50,6 +50,10 @@ export default function PropertiesPage() {
   const [frequentSearches, setFrequentSearches] = useState(null);
   const [isSearchFocused, setIsSearchFocused] = useState(false);
 
+  // Polygon Search State
+  const [polygonPoints, setPolygonPoints] = useState([]);
+  const [isDrawingMode, setIsDrawingMode] = useState(false);
+
   // Hydrate filters from the URL once the router is ready
   useEffect(() => {
     if (!router.isReady) return;
@@ -97,14 +101,28 @@ export default function PropertiesPage() {
     fetchProperties();
   }, [ready, filters.page, filters.sort, filters.listingType]);
 
-  const fetchProperties = async (currentFilters = filters) => {
+  const fetchProperties = async (currentFilters = filters, currentPolygon = polygonPoints) => {
     setLoading(true);
     try {
       const { sort, page, ...rest } = currentFilters;
       const params = Object.fromEntries(Object.entries({ ...rest, city: CITY, sort, page }).filter(([_, v]) => v));
-      const { data } = await propertyAPI.getAll(params);
-      setProperties(data.data || []);
-      setPagination(data.meta || {});
+      
+      let res;
+      if (currentPolygon && currentPolygon.length >= 3) {
+        // Map Leaflet [lat, lng] to MongoDB [lng, lat]
+        const geoJsonPolygon = currentPolygon.map(p => [p[1], p[0]]);
+        const first = geoJsonPolygon[0];
+        const last = geoJsonPolygon[geoJsonPolygon.length - 1];
+        if (first[0] !== last[0] || first[1] !== last[1]) {
+          geoJsonPolygon.push(first);
+        }
+        res = await propertyAPI.searchPolygon({ ...params, polygon: geoJsonPolygon });
+      } else {
+        res = await propertyAPI.getAll(params);
+      }
+      
+      setProperties(res.data?.data || []);
+      setPagination(res.data?.meta || {});
     } catch (err) {
       console.error(err);
     } finally {
@@ -514,7 +532,12 @@ export default function PropertiesPage() {
           <div className="fixed inset-0 top-[72px] z-10 bg-slate-100 flex">
             {/* The Map Background */}
             <div className="absolute inset-0">
-              <PropertyMap properties={mapPoints} />
+              <PropertyMap 
+                properties={mapPoints} 
+                isDrawingMode={isDrawingMode}
+                onPolygonChange={setPolygonPoints}
+                polygonPoints={polygonPoints}
+              />
               {mapPoints.length === 0 && (
                 <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 bg-white/95 px-6 py-4 rounded-xl shadow-lg text-center text-sm font-bold text-slate-500 z-[400]">
                   None of these listings have map coordinates yet.
@@ -524,6 +547,37 @@ export default function PropertiesPage() {
 
             {/* Floating UI Elements Over Map */}
             <div className="relative z-[400] w-full h-full pointer-events-none">
+
+              {/* Polygon Draw Controls */}
+              <div className="absolute top-24 left-4 pointer-events-auto flex flex-col gap-2 z-50">
+                <button 
+                  onClick={() => {
+                    const newDrawingMode = !isDrawingMode;
+                    setIsDrawingMode(newDrawingMode);
+                    if (!newDrawingMode && polygonPoints.length >= 3) {
+                      fetchProperties(filters, polygonPoints);
+                    } else if (newDrawingMode && polygonPoints.length > 0) {
+                      setPolygonPoints([]);
+                    }
+                  }}
+                  className={`px-4 py-2.5 rounded-xl shadow-lg border text-sm font-bold transition-colors ${isDrawingMode ? 'bg-[#0E9B00] text-white border-[#0E9B00]' : 'bg-white text-[#1D293D] border-slate-200 hover:bg-slate-50'}`}
+                >
+                  {isDrawingMode ? 'Finish Drawing' : 'Draw Area'}
+                </button>
+                
+                {polygonPoints.length > 0 && !isDrawingMode && (
+                  <button
+                    onClick={() => {
+                      setPolygonPoints([]);
+                      setIsDrawingMode(false);
+                      setTimeout(() => fetchProperties(filters, []), 0);
+                    }}
+                    className="px-4 py-2.5 bg-white text-red-600 border border-slate-200 rounded-xl shadow-lg hover:bg-slate-50 text-sm font-bold"
+                  >
+                    Clear Area
+                  </button>
+                )}
+              </div>
 
               {/* Top Controls Overlay (Search & Filters) */}
               <div className="absolute top-4 left-4 right-4 pointer-events-auto flex justify-center z-50">
