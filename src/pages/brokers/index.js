@@ -45,8 +45,8 @@ export default function BrokersPage() {
           <div className="absolute inset-0 bg-gradient-to-t from-slate-900/90 via-slate-900/40 to-slate-900/40"></div>
           
           <div className="relative z-10 text-center px-4 w-full max-w-5xl flex flex-col items-center">
-            <h1 className="text-4xl md:text-5xl font-bold text-white mb-4 drop-shadow-md">{t('brokers.title')}</h1>
-            <p className="text-lg text-white/90 drop-shadow mb-6">{t('brokers.subtitle')}</p>
+            <h1 className="text-4xl md:text-5xl font-bold text-white mb-4 drop-shadow-md">Find Expert Agents</h1>
+            <p className="text-lg text-white/90 drop-shadow mb-6">Connect with verified agents who can help you buy, rent or sell perfect property.</p>
             
             <button className="px-6 py-2.5 bg-transparent border-2 border-white text-white font-bold rounded-lg hover:bg-white hover:text-slate-900 transition-colors mb-12">
               Become an agent
@@ -58,7 +58,7 @@ export default function BrokersPage() {
                 <FiMapPin className="text-slate-400 absolute left-4" />
                 <input 
                   type="text" 
-                  placeholder={t('brokers.searchPlaceholder')}
+                  placeholder="Search by location"
                   value={search}
                   onChange={(e) => setSearch(e.target.value)}
                   className="w-full bg-transparent text-sm focus:outline-none pl-6 text-[#1D293D] placeholder-slate-400 py-3"
