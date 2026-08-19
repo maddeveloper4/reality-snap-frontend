@@ -1,15 +1,31 @@
-import { useState } from 'react';
+import { useState, useEffect } from 'react';
 import Head from 'next/head';
+import { useRouter } from 'next/router';
 import Navbar from '@/components/layout/Navbar';
 import Footer from '@/components/layout/Footer';
 import { paymentAPI } from '@/services/api';
+import { useAuth } from '@/context/AuthContext';
 import { FiCheck, FiStar } from 'react-icons/fi';
 import toast from 'react-hot-toast';
 
+const loadRazorpay = () => {
+  return new Promise((resolve) => {
+    if (window.Razorpay) return resolve(true);
+    const script = document.createElement('script');
+    script.src = 'https://checkout.razorpay.com/v1/checkout.js';
+    script.onload = () => resolve(true);
+    script.onerror = () => resolve(false);
+    document.body.appendChild(script);
+  });
+};
+
 export default function PricingPage() {
+  const router = useRouter();
+  const { user } = useAuth();
   const [billingCycle, setBillingCycle] = useState('monthly');
   const [plans, setPlans] = useState([]);
   const [loading, setLoading] = useState(true);
+  const [isProcessing, setIsProcessing] = useState(false);
 
   useEffect(() => {
     paymentAPI.getPlans()
@@ -18,9 +34,78 @@ export default function PricingPage() {
       .finally(() => setLoading(false));
   }, []);
 
-  const handleSubscribe = (planId) => {
-    // Dummy handler for now
-    toast.success(`Successfully subscribed to ${planId} plan!`);
+  const handleSubscribe = async (plan) => {
+    const planId = plan.id || plan._id;
+    if (plan.monthlyPrice === 0) {
+      toast.success('Free plan activated!');
+      return router.push('/dashboard');
+    }
+
+    if (!user) {
+      toast.error('Please log in to subscribe.');
+      return router.push('/login');
+    }
+    
+    setIsProcessing(true);
+    try {
+      const res = await loadRazorpay();
+      if (!res) {
+        toast.error('Razorpay SDK failed to load. Are you offline?');
+        setIsProcessing(false);
+        return;
+      }
+      
+      const { data } = await paymentAPI.createOrder({ planId, billingCycle });
+      const order = data?.data || data;
+      
+      if (!order || !order.id) {
+         toast.error('Failed to initialize order');
+         setIsProcessing(false);
+         return;
+      }
+
+      const options = {
+        key: process.env.NEXT_PUBLIC_RAZORPAY_KEY_ID || 'rzp_test_dummy',
+        amount: order.amount,
+        currency: order.currency,
+        name: 'Reality Snap',
+        description: `Subscription to ${plan.name} Plan`,
+        order_id: order.id,
+        handler: async function (response) {
+          try {
+            toast.loading('Verifying payment...', { id: 'payment-verify' });
+            await paymentAPI.verify({
+              razorpay_payment_id: response.razorpay_payment_id,
+              razorpay_order_id: response.razorpay_order_id,
+              razorpay_signature: response.razorpay_signature,
+            });
+            toast.success(`Successfully subscribed to ${plan.name}!`, { id: 'payment-verify' });
+            router.push('/dashboard');
+          } catch (err) {
+            toast.error('Payment verification failed.', { id: 'payment-verify' });
+          }
+        },
+        prefill: {
+          name: user.name || '',
+          email: user.email || '',
+          contact: user.phone || ''
+        },
+        theme: {
+          color: '#0E9B00'
+        }
+      };
+      
+      const paymentObject = new window.Razorpay(options);
+      paymentObject.on('payment.failed', function (response) {
+        toast.error(`Payment failed: ${response.error.description}`);
+      });
+      paymentObject.open();
+    } catch (err) {
+      console.error(err);
+      toast.error('Failed to initiate payment.');
+    } finally {
+      setIsProcessing(false);
+    }
   };
 
   return (
@@ -94,14 +179,15 @@ export default function PricingPage() {
                   </ul>
                   
                   <button
-                    onClick={() => handleSubscribe(plan.id || plan._id)}
-                    className={`mt-auto w-full rounded-lg px-4 py-3 text-center text-sm font-bold transition-colors ${
+                    onClick={() => handleSubscribe(plan)}
+                    disabled={isProcessing}
+                    className={`mt-auto w-full rounded-lg px-4 py-3 text-center text-sm font-bold transition-colors disabled:opacity-50 ${
                       plan.popular 
                         ? 'bg-brand-600 text-white hover:bg-brand-700' 
                         : 'bg-slate-100 text-slate-900 hover:bg-slate-200'
                     }`}
                   >
-                    {plan.monthlyPrice === 0 ? 'Get Started' : 'Subscribe Now'}
+                    {isProcessing ? 'Processing...' : (plan.monthlyPrice === 0 ? 'Get Started' : 'Subscribe Now')}
                   </button>
                 </div>
               ))}
