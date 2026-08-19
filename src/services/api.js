@@ -290,6 +290,8 @@ export const notificationAPI = {
   markAllAsRead: () => api.post('/notifications/mark-all-read'),
   delete: (id) => api.delete(`/notifications/${id}`),
   registerFCM: (token) => api.post('/notifications/fcm-token', { token }),
+  getPreferences: () => api.get('/notifications/preferences'),
+  updatePreferences: (data) => api.put('/notifications/preferences', data),
 };
 
 export const paymentAPI = {
@@ -394,6 +396,7 @@ export const chatAPI = {
   getConversation: (id) => api.get(`/chat/conversations/${id}`),
   getMessages: (conversationId, params) => api.get(`/chat/conversations/${conversationId}/messages`, { params }),
   sendMessage: (conversationId, data) => api.post(`/chat/conversations/${conversationId}/messages`, data),
+  sendAttachment: (conversationId, formData) => api.post(`/chat/conversations/${conversationId}/attachment`, formData, { headers: { 'Content-Type': 'multipart/form-data' } }),
   markAsRead: (conversationId) => api.patch(`/chat/conversations/${conversationId}/read`),
 };
 
