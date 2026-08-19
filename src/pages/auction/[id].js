@@ -366,6 +366,29 @@ export default function AuctionDetailPage() {
               </div>
             </div>
 
+            {/* Admin EMD Settlements */}
+            {user?.role === 'admin' && registrations.length > 0 && (
+              <div className="bg-white rounded-xl shadow-sm border border-slate-100 p-6">
+                <h2 className="text-lg font-bold text-[#1D293D] mb-4">EMD Registrations (Admin)</h2>
+                <div className="space-y-4">
+                  {registrations.map(reg => (
+                    <div key={reg._id} className="flex items-center justify-between p-4 bg-slate-50 border border-slate-200 rounded-lg">
+                      <div>
+                        <p className="text-sm font-bold text-[#1D293D]">{reg.user?.name || 'User'}</p>
+                        <p className="text-xs text-[#626A78] capitalize mt-0.5">Status: {reg.status.replace(/_/g, ' ')}</p>
+                      </div>
+                      {reg.status === 'emd_locked' && (
+                        <div className="flex gap-2">
+                          <button onClick={() => handleSettleEscrow(reg._id, 'escrow_captured')} className="px-3 py-1.5 bg-[#0E9B00] text-white text-xs font-bold rounded hover:bg-[#0F7715]">Capture</button>
+                          <button onClick={() => handleSettleEscrow(reg._id, 'escrow_refunded')} className="px-3 py-1.5 bg-slate-600 text-white text-xs font-bold rounded hover:bg-slate-700">Refund</button>
+                        </div>
+                      )}
+                    </div>
+                  ))}
+                </div>
+              </div>
+            )}
+
           </div>
 
           {/* Right Column */}
@@ -426,9 +449,24 @@ export default function AuctionDetailPage() {
               <button className="w-full flex items-center justify-center gap-2 py-3 bg-white border border-[#0E9B00] text-[#0E9B00] rounded-lg text-sm font-semibold mb-3 hover:bg-[#ECFCE6] transition-colors">
                 <FiDownload /> Download Brochure
               </button>
-              <button onClick={handleRegister} className="w-full py-3 bg-[#0E9B00] text-white rounded-lg text-sm font-semibold hover:bg-[#0F7715] shadow-md transition-colors">
-                Register
-              </button>
+
+              {!myRegistration ? (
+                <button onClick={handleRegister} className="w-full py-3 bg-[#0E9B00] text-white rounded-lg text-sm font-semibold hover:bg-[#0F7715] shadow-md transition-colors">
+                  Initiate EMD Registration
+                </button>
+              ) : myRegistration.status === 'registered' || myRegistration.status === 'pending_emd' ? (
+                <button onClick={() => setShowEMDModal(true)} className="w-full py-3 bg-[#FF9800] text-white rounded-lg text-sm font-semibold hover:bg-[#F57C00] shadow-md transition-colors">
+                  Lock EMD Deposit
+                </button>
+              ) : myRegistration.status === 'emd_locked' ? (
+                <div className="w-full py-3 bg-[#ECFCE6] text-[#0E9B00] border border-[#0E9B00]/20 rounded-lg text-sm font-bold text-center">
+                  EMD Locked - Eligible to Bid
+                </div>
+              ) : (
+                <div className="w-full py-3 bg-slate-100 text-slate-600 border border-slate-200 rounded-lg text-sm font-bold text-center capitalize">
+                  Status: {myRegistration.status?.replace(/_/g, ' ')}
+                </div>
+              )}
             </div>
 
             {/* Bidding Information */}
@@ -517,6 +555,34 @@ export default function AuctionDetailPage() {
               <button onClick={() => setShowInquiry(false)} className="flex-1 py-3 bg-slate-100 text-[#4B566B] rounded-xl text-sm font-bold hover:bg-slate-200 transition-colors">Cancel</button>
               <button onClick={submitInquiry} className="flex-1 py-3 bg-[#0E9B00] text-white rounded-xl text-sm font-bold hover:bg-[#0F7715] shadow-md transition-colors">Submit</button>
             </div>
+          </div>
+        </div>
+      )}
+
+      {/* EMD Modal */}
+      {showEMDModal && (
+        <div className="fixed inset-0 bg-black/60 backdrop-blur-sm flex items-center justify-center z-50 p-4" onClick={() => setShowEMDModal(false)}>
+          <div className="bg-white rounded-2xl p-8 w-full max-w-md shadow-2xl transform transition-all" onClick={(e) => e.stopPropagation()}>
+            <div className="flex items-center gap-3 mb-6">
+              <div className="w-10 h-10 bg-[#FF9800]/10 rounded-full flex items-center justify-center text-[#FF9800]">
+                <FiAlertCircle size={20} />
+              </div>
+              <h3 className="text-xl font-bold text-[#1D293D]">Lock EMD Deposit</h3>
+            </div>
+            <p className="text-sm text-[#4B566B] mb-4">Enter a transaction ID to simulate locking your earnest money deposit of <strong>{formatPrice(auction.emdAmount)}</strong>.</p>
+            <form onSubmit={handleLockEMD}>
+              <input 
+                type="text" required
+                value={txnId} 
+                onChange={(e) => setTxnId(e.target.value)} 
+                placeholder="e.g. TXN9876543210" 
+                className="w-full px-4 py-3 mb-6 rounded-xl border border-slate-200 text-sm focus:outline-none focus:border-[#0E9B00] focus:ring-1 focus:ring-[#0E9B00]" 
+              />
+              <div className="flex gap-4 mt-2">
+                <button type="button" onClick={() => setShowEMDModal(false)} className="flex-1 py-3 bg-slate-100 text-[#4B566B] rounded-xl text-sm font-bold hover:bg-slate-200 transition-colors">Cancel</button>
+                <button type="submit" className="flex-1 py-3 bg-[#FF9800] text-white rounded-xl text-sm font-bold hover:bg-[#F57C00] shadow-md transition-colors">Lock Funds</button>
+              </div>
+            </form>
           </div>
         </div>
       )}
