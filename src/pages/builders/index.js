@@ -37,22 +37,20 @@ export default function BuildersPage() {
       <div className="bg-[#F4F6F9] min-h-screen pb-20">
         
         {/* Hero Section */}
-        <div className="relative w-full h-[calc(100vh-60px)] lg:h-[calc(100vh-80px)] flex flex-col items-center justify-center pt-8">
-          <div className="absolute inset-0 overflow-hidden">
+        <div className="relative w-full h-[calc(100vh-60px)] lg:h-[calc(100vh-80px)] overflow-hidden flex flex-col items-center justify-center pt-8">
+          <div className="absolute inset-0">
             <img src="/images/banners/builders-hero.jpg" alt="Builders Hero" className="w-full h-full object-cover" onError={(e) => e.target.src='https://via.placeholder.com/1200x500'} />
-            <div className="absolute inset-0 pointer-events-none" style={{ backgroundColor: 'rgba(0, 44, 27, 0.43)' }}></div>
           </div>
+          <div className="absolute inset-0 pointer-events-none" style={{ backgroundColor: 'rgba(0, 44, 27, 0.43)' }}></div>
           
-          <div className="relative z-10 text-center px-4 w-full max-w-4xl flex flex-col items-center -mt-16">
+          <div className="relative z-10 text-center px-4 w-full max-w-4xl flex flex-col items-center">
             <h1 className="text-4xl md:text-5xl font-bold text-white mb-4 drop-shadow-md">Builder Directory</h1>
-            <p className="text-sm md:text-base text-white/90 drop-shadow-sm mb-4 max-w-2xl leading-relaxed">
+            <p className="text-sm md:text-base text-white/90 drop-shadow-sm mb-12 max-w-2xl leading-relaxed">
               Research verified builder profiles with completed, ongoing, and upcoming projects. Check RERA credentials and buyer reviews before investing.
             </p>
-          </div>
             
-          {/* Integrated Search Bar Floating at Bottom */}
-          <div className="absolute bottom-0 left-1/2 -translate-x-1/2 translate-y-1/2 w-full max-w-3xl px-4 z-20">
-            <form onSubmit={(e) => { e.preventDefault(); fetchBuilders(); }} className="bg-white p-2 rounded-xl shadow-2xl w-full flex flex-col md:flex-row gap-2">
+            {/* Integrated Search Bar */}
+            <form onSubmit={(e) => { e.preventDefault(); fetchBuilders(); }} className="bg-white p-2 rounded-xl shadow-2xl w-full max-w-3xl flex flex-col md:flex-row gap-2 mt-4">
               <div className="w-full md:w-48 relative border border-slate-200 rounded-lg bg-slate-50 shrink-0">
                 <FiMapPin className="text-[#0E9B00] absolute left-4 top-1/2 -translate-y-1/2" />
                 <select className="w-full appearance-none pl-10 pr-10 py-3 bg-transparent text-sm text-[#1D293D] font-bold focus:outline-none cursor-pointer">

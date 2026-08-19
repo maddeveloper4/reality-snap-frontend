@@ -40,26 +40,24 @@ export default function BrokersPage() {
       <div className="bg-[#F4F6F9] min-h-screen pb-20">
         
         {/* Hero Section */}
-        <div className="relative w-full h-[calc(100vh-60px)] lg:h-[calc(100vh-80px)] flex flex-col items-center justify-center pt-8">
-          <div className="absolute inset-0 overflow-hidden">
+        <div className="relative w-full h-[calc(100vh-60px)] lg:h-[calc(100vh-80px)] overflow-hidden flex flex-col items-center justify-center pt-8">
+          <div className="absolute inset-0">
             <img src="/images/banners/agents-hero.png" alt="Agents Hero" className="w-full h-full object-cover" onError={(e) => e.target.src='https://via.placeholder.com/1200x500'} />
-            <div className="absolute inset-0 pointer-events-none" style={{ backgroundColor: 'rgba(0, 44, 27, 0.43)' }}></div>
           </div>
+          <div className="absolute inset-0 pointer-events-none" style={{ backgroundColor: 'rgba(0, 44, 27, 0.43)' }}></div>
           
-          <div className="relative z-10 text-center px-4 w-full max-w-5xl flex flex-col items-center -mt-16">
+          <div className="relative z-10 text-center px-4 w-full max-w-5xl flex flex-col items-center">
             <h1 className="text-4xl md:text-5xl font-bold text-white mb-4 drop-shadow-md">Find Expert Agents</h1>
             <p className="text-lg text-white/90 drop-shadow mb-8">Connect with verified agents who can help you buy, rent or sell perfect property.</p>
             
             {(!user || user.role === 'user') && (
-              <Link href="/auth/register" className="px-6 py-2.5 bg-transparent border-2 border-white text-white font-bold rounded-full hover:bg-white hover:text-slate-900 transition-colors">
+              <Link href="/auth/register" className="px-6 py-2.5 bg-transparent border-2 border-white text-white font-bold rounded-full hover:bg-white hover:text-slate-900 transition-colors mb-12">
                 Become an Agent
               </Link>
             )}
-          </div>
             
-          {/* Integrated Search Bar Floating at Bottom */}
-          <div className="absolute bottom-0 left-1/2 -translate-x-1/2 translate-y-1/2 w-full max-w-4xl px-4 z-20">
-            <form onSubmit={onSubmit} className="bg-white p-2 rounded-xl shadow-2xl w-full flex flex-col md:flex-row items-center divide-y md:divide-y-0 md:divide-x divide-slate-200">
+            {/* Integrated Search Bar */}
+            <form onSubmit={onSubmit} className="bg-white p-2 rounded-xl shadow-2xl w-full max-w-4xl flex flex-col md:flex-row items-center divide-y md:divide-y-0 md:divide-x divide-slate-200 mt-4">
               <div className="flex-1 w-full flex items-center px-4 relative">
                 <FiMapPin className="text-slate-400 absolute left-4" />
                 <input 
