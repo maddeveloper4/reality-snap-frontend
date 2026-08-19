@@ -404,4 +404,14 @@ export const notificationAPI = {
   markAllAsRead: () => api.post('/notifications/mark-all-read'),
 };
 
+export const builderAPI = {
+  getAll: (params) => api.get('/builders', { params }),
+  getById: (id) => api.get(`/builders/${id}`),
+};
+
+export const aiAPI = {
+  getEMI: (data) => api.post('/ai/emi-calculator', data),
+  getValuation: (data) => api.post('/ai/valuation', data),
+};
+
 export default api;
