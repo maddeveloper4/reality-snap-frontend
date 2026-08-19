@@ -3,6 +3,7 @@ import Link from 'next/link';
 import Head from 'next/head';
 import { builderAPI } from '@/services/api';
 import { CITY } from '@/utils/locations';
+import FloatingSearchBar from '@/components/common/FloatingSearchBar';
 import { 
   FiSearch, FiMapPin, FiStar, FiChevronDown, FiCheckCircle, FiActivity
 } from 'react-icons/fi';
@@ -50,32 +51,44 @@ export default function BuildersPage() {
             </p>
             
             {/* Integrated Search Bar */}
-            <form onSubmit={(e) => { e.preventDefault(); fetchBuilders(); }} className="bg-white p-2 rounded-xl shadow-2xl w-full max-w-3xl flex flex-col md:flex-row gap-2 mt-4">
-              <div className="w-full md:w-48 relative border border-slate-200 rounded-lg bg-slate-50 shrink-0">
-                <FiMapPin className="text-[#0E9B00] absolute left-4 top-1/2 -translate-y-1/2" />
-                <select className="w-full appearance-none pl-10 pr-10 py-3 bg-transparent text-sm text-[#1D293D] font-bold focus:outline-none cursor-pointer">
-                  <option value="Hyderabad">Hyderabad</option>
-                  <option value="Bengaluru">Bengaluru</option>
-                  <option value="Mumbai">Mumbai</option>
-                </select>
-                <FiChevronDown className="absolute right-4 top-1/2 -translate-y-1/2 text-slate-400 pointer-events-none" />
-              </div>
+            <FloatingSearchBar
+              stickyContent={
+                <form onSubmit={(e) => { e.preventDefault(); fetchBuilders(); }} className="flex items-center gap-2 w-full">
+                  <div className="flex-1 flex items-center px-3 border border-slate-200 rounded-lg bg-slate-50">
+                    <FiSearch className="text-slate-400 shrink-0 mr-2" size={15} />
+                    <input type="text" value={search} onChange={(e) => setSearch(e.target.value)} placeholder="Search by builder, or project..." className="w-full py-2 bg-transparent text-sm focus:outline-none text-[#1D293D]" />
+                  </div>
+                  <button type="submit" className="px-6 py-2 bg-[#0E9B00] text-white font-bold rounded-lg text-sm hover:bg-[#0F7715] transition-colors">Search</button>
+                </form>
+              }
+            >
+              <form onSubmit={(e) => { e.preventDefault(); fetchBuilders(); }} className="bg-white p-2 rounded-xl shadow-2xl w-full max-w-3xl flex flex-col md:flex-row gap-2 mt-4">
+                <div className="w-full md:w-48 relative border border-slate-200 rounded-lg bg-slate-50 shrink-0">
+                  <FiMapPin className="text-[#0E9B00] absolute left-4 top-1/2 -translate-y-1/2" />
+                  <select className="w-full appearance-none pl-10 pr-10 py-3 bg-transparent text-sm text-[#1D293D] font-bold focus:outline-none cursor-pointer">
+                    <option value="Hyderabad">Hyderabad</option>
+                    <option value="Bengaluru">Bengaluru</option>
+                    <option value="Mumbai">Mumbai</option>
+                  </select>
+                  <FiChevronDown className="absolute right-4 top-1/2 -translate-y-1/2 text-slate-400 pointer-events-none" />
+                </div>
 
-              <div className="flex-1 flex items-center px-4 border border-slate-200 rounded-lg bg-slate-50 relative">
-                <FiSearch className="text-slate-400 absolute left-4" />
-                <input 
-                  type="text" 
-                  value={search} 
-                  onChange={(e) => setSearch(e.target.value)} 
-                  placeholder="Search by builder, or project..." 
-                  className="w-full pl-8 py-3 bg-transparent text-sm focus:outline-none text-[#1D293D]" 
-                />
-              </div>
+                <div className="flex-1 flex items-center px-4 border border-slate-200 rounded-lg bg-slate-50 relative">
+                  <FiSearch className="text-slate-400 absolute left-4" />
+                  <input 
+                    type="text" 
+                    value={search} 
+                    onChange={(e) => setSearch(e.target.value)} 
+                    placeholder="Search by builder, or project..." 
+                    className="w-full pl-8 py-3 bg-transparent text-sm focus:outline-none text-[#1D293D]" 
+                  />
+                </div>
 
-              <button type="submit" className="w-full md:w-auto px-8 py-3 bg-[#0E9B00] text-white font-bold rounded-lg hover:bg-[#0F7715] transition-colors">
-                Search
-              </button>
-            </form>
+                <button type="submit" className="w-full md:w-auto px-8 py-3 bg-[#0E9B00] text-white font-bold rounded-lg hover:bg-[#0F7715] transition-colors">
+                  Search
+                </button>
+              </form>
+            </FloatingSearchBar>
           </div>
         </div>
 

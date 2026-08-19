@@ -5,6 +5,7 @@ import { agentAPI } from '@/services/api';
 import { useLanguage } from '@/context/LanguageContext';
 import { useAuth } from '@/context/AuthContext';
 import { CITY } from '@/utils/locations';
+import FloatingSearchBar from '@/components/common/FloatingSearchBar';
 import { 
   FiSearch, FiMapPin, FiStar, FiHome, FiTrendingUp, FiActivity, FiChevronDown
 } from 'react-icons/fi';
@@ -57,42 +58,54 @@ export default function BrokersPage() {
             )}
             
             {/* Integrated Search Bar */}
-            <form onSubmit={onSubmit} className="bg-white p-2 rounded-xl shadow-2xl w-full max-w-4xl flex flex-col md:flex-row items-center divide-y md:divide-y-0 md:divide-x divide-slate-200 mt-4">
-              <div className="flex-1 w-full flex items-center px-4 relative">
-                <FiMapPin className="text-slate-400 absolute left-4" />
-                <input 
-                  type="text" 
-                  placeholder="Search by location"
-                  value={search}
-                  onChange={(e) => setSearch(e.target.value)}
-                  className="w-full bg-transparent text-sm focus:outline-none pl-8 py-3 text-[#1D293D] placeholder-slate-400"
-                />
-              </div>
-              
-              <div className="w-full md:w-56 relative px-2">
-                <select className="w-full appearance-none pl-4 pr-10 py-3 bg-transparent text-sm text-[#1D293D] focus:outline-none cursor-pointer">
-                  <option value="">Property Type</option>
-                  <option value="residential">Residential</option>
-                  <option value="commercial">Commercial</option>
-                </select>
-                <FiChevronDown className="absolute right-4 top-1/2 -translate-y-1/2 text-slate-400 pointer-events-none" />
-              </div>
+            <FloatingSearchBar
+              stickyContent={
+                <form onSubmit={onSubmit} className="flex items-center gap-2 w-full">
+                  <div className="flex-1 flex items-center px-3 border border-slate-200 rounded-lg bg-slate-50">
+                    <FiSearch className="text-slate-400 shrink-0 mr-2" size={15} />
+                    <input type="text" value={search} onChange={(e) => setSearch(e.target.value)} placeholder="Search by location or agent name..." className="w-full py-2 bg-transparent text-sm focus:outline-none text-[#1D293D]" />
+                  </div>
+                  <button type="submit" className="px-6 py-2 bg-[#0E9B00] text-white font-bold rounded-lg text-sm hover:bg-[#0F7715] transition-colors flex items-center gap-1"><FiSearch size={14}/> Search</button>
+                </form>
+              }
+            >
+              <form onSubmit={onSubmit} className="bg-white p-2 rounded-xl shadow-2xl w-full max-w-4xl flex flex-col md:flex-row items-center divide-y md:divide-y-0 md:divide-x divide-slate-200 mt-4">
+                <div className="flex-1 w-full flex items-center px-4 relative">
+                  <FiMapPin className="text-slate-400 absolute left-4" />
+                  <input 
+                    type="text" 
+                    placeholder="Search by location"
+                    value={search}
+                    onChange={(e) => setSearch(e.target.value)}
+                    className="w-full bg-transparent text-sm focus:outline-none pl-8 py-3 text-[#1D293D] placeholder-slate-400"
+                  />
+                </div>
+                
+                <div className="w-full md:w-56 relative px-2">
+                  <select className="w-full appearance-none pl-4 pr-10 py-3 bg-transparent text-sm text-[#1D293D] focus:outline-none cursor-pointer">
+                    <option value="">Property Type</option>
+                    <option value="residential">Residential</option>
+                    <option value="commercial">Commercial</option>
+                  </select>
+                  <FiChevronDown className="absolute right-4 top-1/2 -translate-y-1/2 text-slate-400 pointer-events-none" />
+                </div>
 
-              <div className="w-full md:w-48 relative px-2">
-                <select className="w-full appearance-none pl-4 pr-10 py-3 bg-transparent text-sm text-[#1D293D] focus:outline-none cursor-pointer">
-                  <option value="">Price</option>
-                  <option value="0-50L">Under 50L</option>
-                  <option value="50L-1Cr">50L - 1Cr</option>
-                </select>
-                <FiChevronDown className="absolute right-4 top-1/2 -translate-y-1/2 text-slate-400 pointer-events-none" />
-              </div>
+                <div className="w-full md:w-48 relative px-2">
+                  <select className="w-full appearance-none pl-4 pr-10 py-3 bg-transparent text-sm text-[#1D293D] focus:outline-none cursor-pointer">
+                    <option value="">Price</option>
+                    <option value="0-50L">Under 50L</option>
+                    <option value="50L-1Cr">50L - 1Cr</option>
+                  </select>
+                  <FiChevronDown className="absolute right-4 top-1/2 -translate-y-1/2 text-slate-400 pointer-events-none" />
+                </div>
 
-              <div className="p-2 w-full md:w-auto shrink-0">
-                <button type="submit" className="w-full md:w-auto px-8 py-2.5 bg-transparent border-2 border-[#0E9B00] text-[#0E9B00] font-bold rounded-lg hover:bg-[#ECFCE6] transition-colors flex items-center justify-center gap-2">
-                  <FiSearch /> Search
-                </button>
-              </div>
-            </form>
+                <div className="p-2 w-full md:w-auto shrink-0">
+                  <button type="submit" className="w-full md:w-auto px-8 py-2.5 bg-transparent border-2 border-[#0E9B00] text-[#0E9B00] font-bold rounded-lg hover:bg-[#ECFCE6] transition-colors flex items-center justify-center gap-2">
+                    <FiSearch /> Search
+                  </button>
+                </div>
+              </form>
+            </FloatingSearchBar>
           </div>
         </div>
 

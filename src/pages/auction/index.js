@@ -1,6 +1,7 @@
 import { useState, useEffect } from 'react';
 import Head from 'next/head';
 import Link from 'next/link';
+import FloatingSearchBar from '@/components/common/FloatingSearchBar';
 import { auctionAPI } from '@/services/api';
 import { formatPrice } from '@/utils/cn';
 import { CITY } from '@/utils/locations';
@@ -243,51 +244,63 @@ export default function AuctionPage() {
               Explore verified bank, DRT and private auction properties. Transparent process, guaranteed titles.
             </p>
 
-            {/* Search Bar — in normal flow, centered */}
-            <div className="bg-white rounded-xl shadow-2xl w-full max-w-3xl flex flex-col md:flex-row items-stretch overflow-hidden border border-slate-100">
-              <div className="flex-1 flex items-center px-4 py-1 border-b md:border-b-0 md:border-r border-slate-100">
-                <FiSearch className="text-slate-400 shrink-0 mr-3" size={18} />
-                <input
-                  type="text"
-                  value={searchQuery}
-                  onChange={e => setSearchQuery(e.target.value)}
-                  placeholder="Search by location, bank or property type..."
-                  className="w-full py-3 bg-transparent text-sm focus:outline-none text-[#1D293D] placeholder-slate-400"
-                />
-              </div>
-              <div className="w-full md:w-44 relative border-b md:border-b-0 md:border-r border-slate-100">
-                <select
-                  value={auctionType}
-                  onChange={e => setAuctionType(e.target.value)}
-                  className="w-full h-full appearance-none pl-4 pr-9 py-3 bg-transparent text-sm text-[#1D293D] focus:outline-none cursor-pointer"
+            {/* Search Bar — wrapped in FloatingSearchBar for sticky float on scroll */}
+            <FloatingSearchBar
+              stickyContent={
+                <div className="flex items-center gap-2 w-full">
+                  <div className="flex-1 flex items-center px-3 border border-slate-200 rounded-lg bg-slate-50">
+                    <FiSearch className="text-slate-400 shrink-0 mr-2" size={15} />
+                    <input type="text" value={searchQuery} onChange={e => setSearchQuery(e.target.value)} placeholder="Search by location, bank or property type..." className="w-full py-2 bg-transparent text-sm focus:outline-none text-[#1D293D]" />
+                  </div>
+                  <button onClick={fetchAuctions} className="px-6 py-2 bg-[#0E9B00] text-white font-bold rounded-lg text-sm hover:bg-[#0c8700] transition-colors flex items-center gap-1"><FiSearch size={14}/> Search</button>
+                </div>
+              }
+            >
+              <div className="bg-white rounded-xl shadow-2xl w-full max-w-3xl flex flex-col md:flex-row items-stretch overflow-hidden border border-slate-100">
+                <div className="flex-1 flex items-center px-4 py-1 border-b md:border-b-0 md:border-r border-slate-100">
+                  <FiSearch className="text-slate-400 shrink-0 mr-3" size={18} />
+                  <input
+                    type="text"
+                    value={searchQuery}
+                    onChange={e => setSearchQuery(e.target.value)}
+                    placeholder="Search by location, bank or property type..."
+                    className="w-full py-3 bg-transparent text-sm focus:outline-none text-[#1D293D] placeholder-slate-400"
+                  />
+                </div>
+                <div className="w-full md:w-44 relative border-b md:border-b-0 md:border-r border-slate-100">
+                  <select
+                    value={auctionType}
+                    onChange={e => setAuctionType(e.target.value)}
+                    className="w-full h-full appearance-none pl-4 pr-9 py-3 bg-transparent text-sm text-[#1D293D] focus:outline-none cursor-pointer"
+                  >
+                    <option value="">Auction Type</option>
+                    <option value="bank">Bank Auction</option>
+                    <option value="drt">DRT Auction</option>
+                    <option value="private">Private Auction</option>
+                  </select>
+                  <FiChevronDown className="absolute right-3 top-1/2 -translate-y-1/2 text-slate-400 pointer-events-none" size={14} />
+                </div>
+                <div className="w-full md:w-36 relative border-b md:border-b-0 md:border-r border-slate-100">
+                  <select
+                    value={priceRange}
+                    onChange={e => setPriceRange(e.target.value)}
+                    className="w-full h-full appearance-none pl-4 pr-9 py-3 bg-transparent text-sm text-[#1D293D] focus:outline-none cursor-pointer"
+                  >
+                    <option value="">Price</option>
+                    <option value="0-50L">Under 50L</option>
+                    <option value="50L-1Cr">50L – 1Cr</option>
+                    <option value="1Cr+">1Cr+</option>
+                  </select>
+                  <FiChevronDown className="absolute right-3 top-1/2 -translate-y-1/2 text-slate-400 pointer-events-none" size={14} />
+                </div>
+                <button
+                  onClick={fetchAuctions}
+                  className="px-8 py-3 bg-[#0E9B00] text-white font-bold text-sm hover:bg-[#0c8700] transition-colors flex items-center justify-center gap-2 shrink-0"
                 >
-                  <option value="">Auction Type</option>
-                  <option value="bank">Bank Auction</option>
-                  <option value="drt">DRT Auction</option>
-                  <option value="private">Private Auction</option>
-                </select>
-                <FiChevronDown className="absolute right-3 top-1/2 -translate-y-1/2 text-slate-400 pointer-events-none" size={14} />
+                  <FiSearch size={16} /> Search
+                </button>
               </div>
-              <div className="w-full md:w-36 relative border-b md:border-b-0 md:border-r border-slate-100">
-                <select
-                  value={priceRange}
-                  onChange={e => setPriceRange(e.target.value)}
-                  className="w-full h-full appearance-none pl-4 pr-9 py-3 bg-transparent text-sm text-[#1D293D] focus:outline-none cursor-pointer"
-                >
-                  <option value="">Price</option>
-                  <option value="0-50L">Under 50L</option>
-                  <option value="50L-1Cr">50L – 1Cr</option>
-                  <option value="1Cr+">1Cr+</option>
-                </select>
-                <FiChevronDown className="absolute right-3 top-1/2 -translate-y-1/2 text-slate-400 pointer-events-none" size={14} />
-              </div>
-              <button
-                onClick={fetchAuctions}
-                className="px-8 py-3 bg-[#0E9B00] text-white font-bold text-sm hover:bg-[#0c8700] transition-colors flex items-center justify-center gap-2 shrink-0"
-              >
-                <FiSearch size={16} /> Search
-              </button>
-            </div>
+            </FloatingSearchBar>
           </div>
         </div>
       </section>
