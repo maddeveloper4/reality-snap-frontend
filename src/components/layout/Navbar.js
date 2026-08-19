@@ -95,9 +95,9 @@ export default function Navbar() {
               
               {/* Explore Mega Menu */}
               <div className="relative group">
-                <button className="flex items-center gap-1 px-3 py-2 text-sm font-medium text-ink-500 dark:text-slate-300 hover:text-brand-600 dark:hover:text-brand-400 rounded-lg hover:bg-sand-50 dark:hover:bg-white/5 transition-colors">
+                <Link href="/explore" className="flex items-center gap-1 px-3 py-2 text-sm font-medium text-ink-500 dark:text-slate-300 hover:text-brand-600 dark:hover:text-brand-400 rounded-lg hover:bg-sand-50 dark:hover:bg-white/5 transition-colors">
                   Explore <FiChevronDown size={14} className="group-hover:rotate-180 transition-transform" />
-                </button>
+                </Link>
                 <div className="absolute left-0 top-full pt-2 opacity-0 invisible group-hover:opacity-100 group-hover:visible transition-all duration-200 z-50">
                   <div className="w-[400px] bg-white dark:bg-ink-900 rounded-xl shadow-xl border border-ink-100 dark:border-white/10 p-5 grid grid-cols-2 gap-6">
                     <div>

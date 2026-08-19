@@ -79,6 +79,7 @@ export const propertyAPI = {
   upgrade: (id, data) => api.put(`/properties/${id}/upgrade`, data),
   report: (id, data) => api.post(`/properties/${id}/report`, data),
   getLocalityStats: (params) => api.get('/properties/locality-stats', { params }),
+  getExploreBundle: (params) => api.get('/properties/explore-bundle', { params }),
 };
 
 export const vendorAPI = {
@@ -378,6 +379,10 @@ export const chatAPI = {
 
 export const comparisonAPI = {
   compare: (data) => api.post('/comparisons', data),
+};
+
+export const searchAPI = {
+  getFrequent: () => api.get('/search/frequent'),
 };
 
 export default api;
