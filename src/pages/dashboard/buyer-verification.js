@@ -4,7 +4,7 @@ import { useRouter } from 'next/router';
 import { useAuth } from '@/context/AuthContext';
 import { userAPI } from '@/services/api';
 import DashboardSidebar from '@/components/layout/DashboardSidebar';
-import { FiUploadCloud, FiCheckCircle, FiShield, FiAlertCircle } from 'react-icons/fi';
+import { FiUploadCloud, FiCheckCircle, FiShield, FiAlertCircle, FiClock } from 'react-icons/fi';
 import toast from 'react-hot-toast';
 
 export default function BuyerVerificationPage() {
