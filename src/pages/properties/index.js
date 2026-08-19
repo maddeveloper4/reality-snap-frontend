@@ -224,7 +224,7 @@ export default function PropertiesPage() {
 
       {/* Dynamic Hero Section */}
       {view !== 'map' && (
-        <div className="relative w-full min-h-[calc(100vh-64px)] flex flex-col items-center justify-center pt-8 pb-32 mb-20">
+        <div className="relative w-full min-h-[calc(100vh-64px)] flex flex-col items-center justify-center pt-8 pb-32">
           <div className="absolute inset-0">
             <img
               src="/images/banners/hero-bg.png"
@@ -249,71 +249,71 @@ export default function PropertiesPage() {
 
       {/* Integrated Search Widget (Now Sticky & Floating) */}
       {view !== 'map' && (
-        <div className="sticky top-[80px] z-40 w-[95%] max-w-[1000px] mx-auto bg-white rounded-2xl shadow-[0_8px_30px_rgba(0,0,0,0.12)] p-6 md:p-8 mt-[-120px] mb-12">
-          
+        <div className="sticky top-[80px] z-40 w-[95%] max-w-[1000px] mx-auto bg-white rounded-2xl shadow-[0_8px_30px_rgba(0,0,0,0.12)] p-6 md:p-8 mt-[-200px] mb-12">
+
           {/* Tabs */}
-            <div className="flex flex-wrap gap-3">
-              <button
-                onClick={() => handleTabClick({ listingType: 'sale', propertyType: '', possessionStatus: '' })}
-                className={`px-6 py-2 text-sm font-bold rounded-full transition-colors ${!isRent && !filters.propertyType && !filters.possessionStatus ? 'bg-[#0E9B00] text-white shadow-sm' : 'bg-[#F4F6F9] hover:bg-slate-200 text-[#4B566B]'}`}>
-                Buy
-              </button>
-              <button
-                onClick={() => handleTabClick({ listingType: 'rent', propertyType: '', possessionStatus: '' })}
-                className={`px-6 py-2 text-sm font-bold rounded-full transition-colors ${isRent && !filters.propertyType && !filters.possessionStatus ? 'bg-[#0E9B00] text-white shadow-sm' : 'bg-[#F4F6F9] hover:bg-slate-200 text-[#4B566B]'}`}>
-                Rent
-              </button>
-              <button
-                onClick={() => handleTabClick({ propertyType: 'commercial', possessionStatus: '' })}
-                className={`px-6 py-2 text-sm font-bold rounded-full transition-colors ${filters.propertyType === 'commercial' ? 'bg-[#0E9B00] text-white shadow-sm' : 'bg-[#F4F6F9] hover:bg-slate-200 text-[#4B566B]'}`}>
-                Commercial
-              </button>
-              <button
-                onClick={() => handleTabClick({ propertyType: '', possessionStatus: 'ready_to_move' })}
-                className={`px-6 py-2 text-sm font-bold rounded-full transition-colors ${filters.possessionStatus === 'ready_to_move' ? 'bg-[#0E9B00] text-white shadow-sm' : 'bg-[#F4F6F9] hover:bg-slate-200 text-[#4B566B]'}`}>
-                New Homes
-              </button>
-              <button
-                onClick={() => handleTabClick({ propertyType: 'land', possessionStatus: '' })}
-                className={`px-6 py-2 text-sm font-bold rounded-full transition-colors ${filters.propertyType === 'land' ? 'bg-[#0E9B00] text-white shadow-sm' : 'bg-[#F4F6F9] hover:bg-slate-200 text-[#4B566B]'}`}>
-                Plot/Land
-              </button>
+          <div className="flex flex-wrap gap-3">
+            <button
+              onClick={() => handleTabClick({ listingType: 'sale', propertyType: '', possessionStatus: '' })}
+              className={`px-6 py-2 text-sm font-bold rounded-full transition-colors ${!isRent && !filters.propertyType && !filters.possessionStatus ? 'bg-[#0E9B00] text-white shadow-sm' : 'bg-[#F4F6F9] hover:bg-slate-200 text-[#4B566B]'}`}>
+              Buy
+            </button>
+            <button
+              onClick={() => handleTabClick({ listingType: 'rent', propertyType: '', possessionStatus: '' })}
+              className={`px-6 py-2 text-sm font-bold rounded-full transition-colors ${isRent && !filters.propertyType && !filters.possessionStatus ? 'bg-[#0E9B00] text-white shadow-sm' : 'bg-[#F4F6F9] hover:bg-slate-200 text-[#4B566B]'}`}>
+              Rent
+            </button>
+            <button
+              onClick={() => handleTabClick({ propertyType: 'commercial', possessionStatus: '' })}
+              className={`px-6 py-2 text-sm font-bold rounded-full transition-colors ${filters.propertyType === 'commercial' ? 'bg-[#0E9B00] text-white shadow-sm' : 'bg-[#F4F6F9] hover:bg-slate-200 text-[#4B566B]'}`}>
+              Commercial
+            </button>
+            <button
+              onClick={() => handleTabClick({ propertyType: '', possessionStatus: 'ready_to_move' })}
+              className={`px-6 py-2 text-sm font-bold rounded-full transition-colors ${filters.possessionStatus === 'ready_to_move' ? 'bg-[#0E9B00] text-white shadow-sm' : 'bg-[#F4F6F9] hover:bg-slate-200 text-[#4B566B]'}`}>
+              New Homes
+            </button>
+            <button
+              onClick={() => handleTabClick({ propertyType: 'land', possessionStatus: '' })}
+              className={`px-6 py-2 text-sm font-bold rounded-full transition-colors ${filters.propertyType === 'land' ? 'bg-[#0E9B00] text-white shadow-sm' : 'bg-[#F4F6F9] hover:bg-slate-200 text-[#4B566B]'}`}>
+              Plot/Land
+            </button>
+          </div>
+
+          {/* Search Bar */}
+          <form onSubmit={handleFilter} className="flex flex-col md:flex-row gap-4 mt-6 relative z-20">
+            <div className="w-full md:w-[240px] relative border border-slate-200 rounded-xl bg-white shrink-0">
+              <select
+                value={filters.propertyType}
+                onChange={(e) => setFilters({ ...filters, propertyType: e.target.value })}
+                className="w-full appearance-none pl-5 pr-10 py-3.5 bg-transparent text-sm text-[#4B566B] font-bold focus:outline-none cursor-pointer"
+              >
+                <option value="">Property Types</option>
+                <option value="apartment">Apartment</option>
+                <option value="villa">Villa</option>
+                <option value="house">Independent House</option>
+                <option value="commercial">Commercial</option>
+                <option value="land">Plot / Land</option>
+              </select>
+              <FiChevronDown className="absolute right-4 top-1/2 -translate-y-1/2 text-slate-400 pointer-events-none" />
             </div>
 
-            {/* Search Bar */}
-            <form onSubmit={handleFilter} className="flex flex-col md:flex-row gap-4 mt-6 relative z-20">
-              <div className="w-full md:w-[240px] relative border border-slate-200 rounded-xl bg-white shrink-0">
-                <select
-                  value={filters.propertyType}
-                  onChange={(e) => setFilters({ ...filters, propertyType: e.target.value })}
-                  className="w-full appearance-none pl-5 pr-10 py-3.5 bg-transparent text-sm text-[#4B566B] font-bold focus:outline-none cursor-pointer"
-                >
-                  <option value="">Property Types</option>
-                  <option value="apartment">Apartment</option>
-                  <option value="villa">Villa</option>
-                  <option value="house">Independent House</option>
-                  <option value="commercial">Commercial</option>
-                  <option value="land">Plot / Land</option>
-                </select>
-                <FiChevronDown className="absolute right-4 top-1/2 -translate-y-1/2 text-slate-400 pointer-events-none" />
-              </div>
+            <div className="flex-1 flex items-center px-4 border border-slate-200 rounded-xl bg-white relative">
+              <FiMapPin className="text-slate-400 absolute left-4" />
+              <input
+                type="text"
+                value={filters.locality}
+                onChange={(e) => setFilters({ ...filters, locality: e.target.value })}
+                placeholder="Search by location, landmark or project..."
+                className="w-full pl-8 py-3.5 bg-transparent text-sm focus:outline-none text-[#1D293D]"
+              />
+            </div>
 
-              <div className="flex-1 flex items-center px-4 border border-slate-200 rounded-xl bg-white relative">
-                <FiMapPin className="text-slate-400 absolute left-4" />
-                <input
-                  type="text"
-                  value={filters.locality}
-                  onChange={(e) => setFilters({ ...filters, locality: e.target.value })}
-                  placeholder="Search by location, landmark or project..."
-                  className="w-full pl-8 py-3.5 bg-transparent text-sm focus:outline-none text-[#1D293D]"
-                />
-              </div>
-
-              <button type="submit" className="w-full md:w-[140px] py-3.5 bg-[#0E9B00] text-white font-bold rounded-xl hover:bg-[#0F7715] transition-colors flex items-center justify-center gap-2 shrink-0">
-                <FiSearch /> Search
-              </button>
-            </form>
-          </div>
+            <button type="submit" className="w-full md:w-[140px] py-3.5 bg-[#0E9B00] text-white font-bold rounded-xl hover:bg-[#0F7715] transition-colors flex items-center justify-center gap-2 shrink-0">
+              <FiSearch /> Search
+            </button>
+          </form>
+        </div>
       )}
 
       {/* Main Content Area */}
