@@ -1,7 +1,6 @@
 import { useState, useEffect, useMemo } from 'react';
 import dynamic from 'next/dynamic';
 import { useRouter } from 'next/router';
-import Link from 'next/link';
 import Head from 'next/head';
 import { useAuth } from '@/context/AuthContext';
 import { propertyAPI, savedSearchAPI } from '@/services/api';
@@ -713,25 +712,25 @@ export default function PropertiesPage() {
 
             {/* Pagination */}
             <div className="flex justify-center items-center gap-2 mt-12 mb-8">
-              <button 
+              <button
                 onClick={() => { setFilters({ ...filters, page: Math.max(1, filters.page - 1) }); fetchProperties(); }}
                 disabled={filters.page === 1}
                 className="px-4 py-2 rounded-lg text-sm font-bold transition flex items-center justify-center bg-white border border-slate-200 text-[#4B566B] hover:border-[#0E9B00] hover:text-[#0E9B00] disabled:opacity-50 disabled:cursor-not-allowed"
               >
                 Previous
               </button>
-              
+
               {Array.from({ length: Math.max(1, Math.min(pagination.pages || 1, 10)) }, (_, i) => (
-                <button 
-                  key={i} 
-                  onClick={() => { setFilters({ ...filters, page: i + 1 }); fetchProperties(); }} 
+                <button
+                  key={i}
+                  onClick={() => { setFilters({ ...filters, page: i + 1 }); fetchProperties(); }}
                   className={`w-10 h-10 rounded-lg text-sm font-bold transition flex items-center justify-center ${filters.page === i + 1 ? 'bg-[#0E9B00] text-white' : 'bg-white border border-slate-200 text-[#4B566B] hover:border-[#0E9B00] hover:text-[#0E9B00]'}`}
                 >
                   {i + 1}
                 </button>
               ))}
-              
-              <button 
+
+              <button
                 onClick={() => { setFilters({ ...filters, page: Math.min(pagination.pages || 1, filters.page + 1) }); fetchProperties(); }}
                 disabled={filters.page >= (pagination.pages || 1)}
                 className="px-4 py-2 rounded-lg text-sm font-bold transition flex items-center justify-center bg-white border border-slate-200 text-[#4B566B] hover:border-[#0E9B00] hover:text-[#0E9B00] disabled:opacity-50 disabled:cursor-not-allowed"
