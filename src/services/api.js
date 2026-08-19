@@ -143,9 +143,13 @@ export const builderAPI = {
   getById: (id) => api.get(`/builders/${id}`),
   create: (data) => api.post('/builders', data),
   update: (id, data) => api.put(`/builders/${id}`, data),
+  verify: (id, data) => api.patch(`/builders/${id}/verify`, data),
   delete: (id) => api.delete(`/builders/${id}`),
   getProjects: (id) => api.get(`/builders/${id}/projects`),
   getMyProfile: () => api.get('/builders/my-profile'),
+  addAward: (id, data) => api.post(`/builders/${id}/awards`, data),
+  verifyAward: (id, awardId, data) => api.patch(`/builders/${id}/awards/${awardId}/verify`, data),
+  removeAward: (id, awardId) => api.delete(`/builders/${id}/awards/${awardId}`),
 };
 
 export const agentAPI = {
