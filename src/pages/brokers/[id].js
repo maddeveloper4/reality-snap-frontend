@@ -137,40 +137,40 @@ export default function BrokerDetailPage() {
               <div className="flex-1 text-center md:text-left text-white mt-2">
                 <div className="flex flex-col md:flex-row items-center md:items-start justify-between gap-4">
                   <div>
-                    <div className="inline-flex items-center gap-1.5 px-3 py-1 bg-white/10 rounded-full text-xs font-bold text-white mb-3 backdrop-blur-sm">
+                    <div className="inline-flex items-center gap-1.5 px-3 py-1 bg-white/20 rounded-lg text-xs font-bold text-white mb-3 backdrop-blur-sm">
                       <FiCheckCircle className="text-[#0E9B00]" size={14} /> Verified
                     </div>
                     <h1 className="text-3xl md:text-4xl font-bold mb-1">{agent.name}</h1>
-                    <p className="text-white/80 font-medium mb-3">{agent.role || 'Real Estate Consultant'}</p>
+                    <p className="text-white/80 font-medium mb-3">{agent.role || 'Residential Sales Consultant'}</p>
                     
                     <div className="flex flex-wrap items-center justify-center md:justify-start gap-4 text-sm text-white/90">
-                      <span className="flex items-center gap-1.5"><FiMapPin className="text-[#0E9B00]" /> {agent.city || 'Hyderabad'}, {agent.state || 'Telangana'}</span>
-                      <span className="flex items-center gap-1.5"><FiStar className="text-yellow-400 fill-yellow-400" /> 4.8 (120 Reviews)</span>
+                      <span className="flex items-center gap-1.5"><FiMapPin className="text-white/80" /> {agent.city || 'Hyderabad'}, {agent.state || 'Telangana'}</span>
+                      <span className="flex items-center gap-1.5 text-yellow-400 font-bold"><FiStar className="fill-yellow-400" /> 4.8 <span className="text-white/80 font-normal">(122 reviews)</span></span>
                     </div>
                   </div>
                   
-                  <button className="px-8 py-3 bg-white text-[#183129] font-bold rounded-xl hover:bg-slate-100 transition shadow-sm hidden md:block">
-                    Contact
+                  <button className="px-6 py-2 bg-white text-[#183129] font-bold rounded-full hover:bg-slate-100 transition shadow-sm hidden md:block">
+                    Call Now
                   </button>
                 </div>
                 
                 {/* Stats Row */}
                 <div className="flex flex-wrap justify-center md:justify-start gap-6 md:gap-12 mt-10 pt-6 border-t border-white/10">
                   <div>
-                    <p className="text-2xl font-bold">{stats?.dealsClosed || agent.dealsClosed || '570+'}</p>
-                    <p className="text-xs text-white/60 font-medium uppercase tracking-wider mt-1">Closed Sales</p>
+                    <p className="text-2xl font-bold">{stats?.dealsClosed || agent.dealsClosed || '500+'}</p>
+                    <p className="text-xs text-white/60 font-medium capitalize mt-1">Deals Closed</p>
                   </div>
                   <div>
-                    <p className="text-2xl font-bold">{stats?.experienceYears || agent.yearsInOperation || '11+'}</p>
-                    <p className="text-xs text-white/60 font-medium uppercase tracking-wider mt-1">Years Experience</p>
+                    <p className="text-2xl font-bold">{stats?.experienceYears || agent.yearsInOperation || '5+'}</p>
+                    <p className="text-xs text-white/60 font-medium capitalize mt-1">Years Experience</p>
                   </div>
                   <div>
-                    <p className="text-2xl font-bold">{stats?.activeListings || listings.length || '20+'}</p>
-                    <p className="text-xs text-white/60 font-medium uppercase tracking-wider mt-1">Active Listings</p>
+                    <p className="text-2xl font-bold">20+</p>
+                    <p className="text-xs text-white/60 font-medium capitalize mt-1">Expert Designers</p>
                   </div>
                   <div>
-                    <p className="text-2xl font-bold text-yellow-400 flex items-center gap-1.5"><FiAward /> Premium</p>
-                    <p className="text-xs text-white/60 font-medium uppercase tracking-wider mt-1">Agent Status</p>
+                    <p className="text-2xl font-bold flex items-center gap-1.5">₹100 Cr+</p>
+                    <p className="text-xs text-white/60 font-medium capitalize mt-1">Total Sales</p>
                   </div>
                 </div>
                 
@@ -341,24 +341,19 @@ export default function BrokerDetailPage() {
               <div className="sticky top-24">
                 
                 {/* Contact Widget */}
-                <div className="bg-white rounded-2xl shadow-lg border border-slate-100 p-6">
-                  <h3 className="text-lg font-bold text-[#1D293D] mb-4">Contact {firstName}</h3>
+                <div className="bg-white rounded-2xl shadow-sm border border-slate-100 p-8">
+                  <h3 className="text-xl font-bold text-[#1D293D] mb-4">Contact us</h3>
                   
-                  <div className="space-y-3 mb-6 pb-6 border-b border-slate-100">
-                    <a href={`tel:${agent.phone}`} className="flex items-center gap-3 p-3 bg-[#F4F6F9] rounded-xl hover:bg-[#ECFCE6] hover:text-[#0E9B00] group transition-colors">
-                      <div className="w-10 h-10 bg-white rounded-lg shadow-sm flex items-center justify-center text-[#4B566B] group-hover:text-[#0E9B00] transition-colors"><FiPhone size={18} /></div>
-                      <div>
-                        <p className="text-[10px] text-[#626A78] font-medium uppercase tracking-wide">Phone Number</p>
-                        <p className="font-bold text-[#1D293D] text-sm">{agent.phone}</p>
-                      </div>
-                    </a>
-                    <a href={`mailto:${agent.email}`} className="flex items-center gap-3 p-3 bg-[#F4F6F9] rounded-xl hover:bg-[#ECFCE6] hover:text-[#0E9B00] group transition-colors">
-                      <div className="w-10 h-10 bg-white rounded-lg shadow-sm flex items-center justify-center text-[#4B566B] group-hover:text-[#0E9B00] transition-colors"><FiMail size={18} /></div>
-                      <div>
-                        <p className="text-[10px] text-[#626A78] font-medium uppercase tracking-wide">Email Address</p>
-                        <p className="font-bold text-[#1D293D] text-sm line-clamp-1">{agent.email}</p>
-                      </div>
-                    </a>
+                  <div className="mb-6">
+                    <p className="font-bold text-[#1D293D] text-sm mb-1.5">{agent.name}</p>
+                    <div className="space-y-1.5">
+                      <a href={`tel:${agent.phone}`} className="flex items-center gap-2 text-sm text-[#4B566B] hover:text-[#0E9B00] transition-colors">
+                        <FiPhone size={14} className="text-[#626A78]" /> {agent.phone}
+                      </a>
+                      <a href={`mailto:${agent.email}`} className="flex items-center gap-2 text-sm text-[#4B566B] hover:text-[#0E9B00] transition-colors">
+                        <FiMail size={14} className="text-[#626A78]" /> <span className="line-clamp-1">{agent.email}</span>
+                      </a>
+                    </div>
                   </div>
 
                   <form onSubmit={(e) => e.preventDefault()} className="space-y-4">
@@ -367,7 +362,7 @@ export default function BrokerDetailPage() {
                       <input 
                         type="text" 
                         placeholder="Your full name" 
-                        className="w-full px-4 py-2.5 bg-[#F4F6F9] border border-slate-200 rounded-xl text-sm focus:outline-none focus:border-[#0E9B00] focus:ring-1 focus:ring-[#0E9B00]"
+                        className="w-full px-4 py-2.5 bg-white border border-slate-200 rounded-lg text-sm focus:outline-none focus:border-[#0E9B00]"
                         value={contactForm.name}
                         onChange={e => setContactForm({...contactForm, name: e.target.value})}
                       />
@@ -376,8 +371,8 @@ export default function BrokerDetailPage() {
                       <label className="block text-xs font-bold text-[#1D293D] mb-1.5">Email</label>
                       <input 
                         type="email" 
-                        placeholder="Your email address" 
-                        className="w-full px-4 py-2.5 bg-[#F4F6F9] border border-slate-200 rounded-xl text-sm focus:outline-none focus:border-[#0E9B00] focus:ring-1 focus:ring-[#0E9B00]"
+                        placeholder="Your email" 
+                        className="w-full px-4 py-2.5 bg-white border border-slate-200 rounded-lg text-sm focus:outline-none focus:border-[#0E9B00]"
                         value={contactForm.email}
                         onChange={e => setContactForm({...contactForm, email: e.target.value})}
                       />
@@ -385,16 +380,16 @@ export default function BrokerDetailPage() {
                     <div>
                       <label className="block text-xs font-bold text-[#1D293D] mb-1.5">Message</label>
                       <textarea 
-                        placeholder="I'm interested in..." 
+                        placeholder="Your message" 
                         rows={4}
-                        className="w-full px-4 py-3 bg-[#F4F6F9] border border-slate-200 rounded-xl text-sm focus:outline-none focus:border-[#0E9B00] focus:ring-1 focus:ring-[#0E9B00] resize-none"
+                        className="w-full px-4 py-3 bg-white border border-slate-200 rounded-lg text-sm focus:outline-none focus:border-[#0E9B00] resize-none"
                         value={contactForm.message}
                         onChange={e => setContactForm({...contactForm, message: e.target.value})}
                       ></textarea>
                     </div>
                     <button 
                       type="submit" 
-                      className="w-full py-3.5 bg-[#0E9B00] hover:bg-[#0F7715] text-white font-bold text-sm rounded-xl shadow-md transition-colors"
+                      className="w-full py-2.5 mt-2 bg-white border border-[#0E9B00] text-[#0E9B00] font-bold text-sm rounded-full hover:bg-[#ECFCE6] transition-colors"
                     >
                       Send Message
                     </button>
