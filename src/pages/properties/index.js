@@ -191,7 +191,7 @@ export default function PropertiesPage() {
 
       {/* Dynamic Hero Section */}
       {view !== 'map' && (
-        <div className="relative w-full min-h-[500px] flex flex-col items-center justify-center pt-8 pb-32 mb-20">
+        <div className="relative w-full min-h-[calc(100vh-80px)] flex flex-col items-center justify-center pt-8 pb-32 mb-20">
           <div className="absolute inset-0">
             <img
               src="/images/banners/hero-bg.png"

@@ -1,4 +1,4 @@
-import { useState, useEffect } from 'react';
+import { useState, useEffect, useRef } from 'react';
 import Link from 'next/link';
 import Head from 'next/head';
 import { vendorAPI } from '@/services/api';
@@ -28,6 +28,22 @@ export default function VendorsPage() {
   const [loading, setLoading] = useState(true);
   const [selectedCategory, setSelectedCategory] = useState('');
   const [search, setSearch] = useState('');
+  
+  // Custom dropdown states
+  const [isRatingOpen, setIsRatingOpen] = useState(false);
+  const [rating, setRating] = useState('');
+  const ratingRef = useRef(null);
+
+  // Close dropdown when clicking outside
+  useEffect(() => {
+    function handleClickOutside(event) {
+      if (ratingRef.current && !ratingRef.current.contains(event.target)) {
+        setIsRatingOpen(false);
+      }
+    }
+    document.addEventListener("mousedown", handleClickOutside);
+    return () => document.removeEventListener("mousedown", handleClickOutside);
+  }, []);
 
   useEffect(() => { fetchVendors(); }, [selectedCategory]);
 
@@ -37,6 +53,7 @@ export default function VendorsPage() {
       const params = { city: CITY, limit: 50 };
       if (selectedCategory) params.category = selectedCategory;
       if (search) params.search = search;
+      if (rating) params.rating = rating;
       const { data } = await vendorAPI.getAll(params);
       setVendors(data.data || []);
       setTotal(data.meta?.total ?? (data.data?.length || 0));
@@ -55,42 +72,67 @@ export default function VendorsPage() {
       <div className="bg-[#F4F6F9] min-h-screen pb-20">
         
         {/* Hero Section */}
-        <div className="relative w-full h-[350px] bg-[#183129] overflow-hidden flex flex-col items-center justify-center pt-8">
-          <div className="absolute inset-0 opacity-40 mix-blend-overlay">
-            <img src="/images/banners/vendors-hero.png" alt="Vendors Hero" className="w-full h-full object-cover" onError={(e) => e.target.src='https://via.placeholder.com/1200x400'} />
+        <div className="relative w-full min-h-[450px] bg-[#183129] flex flex-col items-center justify-center pt-8 pb-20 mb-20">
+          <div className="absolute inset-0">
+            <img src="/images/banners/vendors-bg.png" alt="Vendors Hero" className="w-full h-full object-cover mix-blend-overlay opacity-60" onError={(e) => e.target.src='https://via.placeholder.com/1200x400'} />
           </div>
-          <div className="absolute inset-0 bg-gradient-to-t from-[#183129]/90 via-transparent to-[#183129]/40"></div>
+          <div className="absolute inset-0 bg-black/20"></div>
           
-          <div className="relative z-10 text-center px-4 w-full max-w-4xl flex flex-col items-center">
+          <div className="relative z-10 text-center px-4 w-full max-w-4xl flex flex-col items-center pb-12">
             <h1 className="text-4xl md:text-5xl font-bold text-white mb-4 drop-shadow-md">Vendors</h1>
-            <p className="text-sm md:text-base text-white/90 drop-shadow-sm mb-12 max-w-2xl leading-relaxed">
-              Connect with trusted property-related services in Hyderabad across 7 categories. From interior design to general maintenance, find the right professional for your needs.
+            <p className="text-sm md:text-base text-white/90 drop-shadow-sm mb-6 max-w-2xl leading-relaxed">
+              Connect with trusted property-related vendors in Hyderabad across 7 categories. From interiors to property management, find the right professional for your needs.
             </p>
-            
-            {/* Integrated Search Bar (Floating) */}
-            <form onSubmit={(e) => { e.preventDefault(); fetchVendors(); }} className="bg-white p-2 rounded-xl shadow-2xl w-full max-w-4xl flex flex-col md:flex-row gap-2 absolute -bottom-8">
-              <div className="flex-1 flex items-center px-4 border border-slate-200 rounded-lg bg-slate-50 relative">
-                <FiSearch className="text-[#0E9B00] absolute left-4" />
+          </div>
+
+          {/* Integrated Search Bar (Floating) */}
+          <div className="w-[95%] max-w-[1000px] absolute -bottom-10 left-0 right-0 mx-auto z-20">
+            <form onSubmit={(e) => { e.preventDefault(); fetchVendors(); setIsRatingOpen(false); }} className="bg-white p-4 md:p-6 rounded-2xl shadow-xl w-full flex flex-col md:flex-row gap-4">
+              
+              <div className="flex-1 flex items-center px-4 border border-slate-200 rounded-xl bg-white relative">
+                <FiMapPin className="text-slate-400 absolute left-4" />
                 <input 
                   type="text" 
                   value={search} 
                   onChange={(e) => setSearch(e.target.value)} 
                   placeholder="Search by location..." 
-                  className="w-full pl-8 py-3 bg-transparent text-sm focus:outline-none text-[#1D293D]" 
+                  className="w-full pl-8 py-3.5 bg-transparent text-sm focus:outline-none text-[#1D293D]" 
                 />
               </div>
 
-              <div className="w-full md:w-48 relative border border-slate-200 rounded-lg bg-slate-50">
-                <select className="w-full appearance-none pl-4 pr-10 py-3 bg-transparent text-sm text-[#1D293D] font-medium focus:outline-none cursor-pointer">
-                  <option value="">Rating</option>
-                  <option value="4">4+ Stars</option>
-                  <option value="3">3+ Stars</option>
-                </select>
-                <FiChevronDown className="absolute right-4 top-1/2 -translate-y-1/2 text-slate-400 pointer-events-none" />
+              {/* Custom Rating Dropdown */}
+              <div className="w-full md:w-56 relative border border-slate-200 rounded-xl bg-white" ref={ratingRef}>
+                <div 
+                  className="w-full h-full flex items-center justify-between px-5 py-3.5 cursor-pointer"
+                  onClick={() => setIsRatingOpen(!isRatingOpen)}
+                >
+                  <span className="text-sm font-bold text-[#4B566B]">
+                    {rating ? `${rating} Stars & Up` : 'Rating'}
+                  </span>
+                  <FiChevronDown className="text-slate-400" />
+                </div>
+                
+                {isRatingOpen && (
+                  <div className="absolute top-full left-0 mt-2 w-full bg-white border border-slate-100 shadow-xl rounded-xl py-2 z-50">
+                    <div className="px-4 py-2 hover:bg-slate-50 cursor-pointer flex items-center justify-between" onClick={() => { setRating(''); setIsRatingOpen(false); }}>
+                      <span className="text-sm font-bold text-[#1D293D]">All Ratings</span>
+                    </div>
+                    {[5, 4, 3, 2, 1].map(num => (
+                      <div key={num} className="px-4 py-2 hover:bg-slate-50 cursor-pointer flex items-center gap-2" onClick={() => { setRating(num.toString()); setIsRatingOpen(false); }}>
+                        <span className="text-sm font-bold text-[#1D293D]">{num}</span>
+                        <div className="flex gap-0.5">
+                          {[...Array(5)].map((_, i) => (
+                            <FiStar key={i} size={14} className={i < num ? "fill-[#0E9B00] text-[#0E9B00]" : "fill-slate-200 text-slate-200"} />
+                          ))}
+                        </div>
+                      </div>
+                    ))}
+                  </div>
+                )}
               </div>
 
-              <div className="w-full md:w-56 relative border border-slate-200 rounded-lg bg-slate-50">
-                <select className="w-full appearance-none pl-4 pr-10 py-3 bg-transparent text-sm text-[#1D293D] font-medium focus:outline-none cursor-pointer">
+              <div className="w-full md:w-56 relative border border-slate-200 rounded-xl bg-white">
+                <select className="w-full appearance-none pl-5 pr-10 py-3.5 bg-transparent text-sm text-[#4B566B] font-bold focus:outline-none cursor-pointer">
                   <option value="">Specialization</option>
                   <option value="residential">Residential</option>
                   <option value="commercial">Commercial</option>
@@ -98,27 +140,27 @@ export default function VendorsPage() {
                 <FiChevronDown className="absolute right-4 top-1/2 -translate-y-1/2 text-slate-400 pointer-events-none" />
               </div>
 
-              <button type="submit" className="w-full md:w-32 py-3 bg-white border border-[#0E9B00] text-[#0E9B00] font-bold rounded-lg hover:bg-[#ECFCE6] transition-colors">
-                Search
+              <button type="submit" className="w-full md:w-[140px] py-3.5 bg-white border-2 border-[#0E9B00] text-[#0E9B00] font-bold rounded-xl hover:bg-[#ECFCE6] transition-colors flex items-center justify-center gap-2 shrink-0">
+                <FiSearch /> Search
               </button>
             </form>
           </div>
         </div>
 
-        <div className="max-w-[1200px] mx-auto px-4 mt-20">
+        <div className="max-w-[1200px] mx-auto px-4 mt-8">
           
           {/* Categories Grid */}
-          <div className="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-5 xl:grid-cols-9 gap-4 mb-12">
+          <div className="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-5 xl:grid-cols-9 gap-4 mb-16">
             {categories.map((cat) => (
               <button 
                 key={cat.id || 'all'} 
                 onClick={() => setSelectedCategory(cat.id)} 
-                className={`py-5 px-2 rounded-2xl border flex flex-col items-center justify-center text-center transition-all ${selectedCategory === cat.id ? 'border-[#0E9B00] bg-[#ECFCE6]/30 shadow-sm' : 'border-slate-200 bg-white hover:border-[#0E9B00]/50'}`}
+                className={`aspect-square p-4 rounded-2xl border flex flex-col items-center justify-center text-center transition-all bg-white ${selectedCategory === cat.id ? 'border-[#0E9B00] shadow-sm' : 'border-slate-200 hover:border-[#0E9B00]/50'}`}
               >
                 <div className={`mb-3 ${selectedCategory === cat.id ? 'text-[#0E9B00]' : 'text-[#4B566B]'}`}>
                   {cat.icon}
                 </div>
-                            <span className={`text-[11px] font-bold px-1 ${selectedCategory === cat.id ? 'text-[#1D293D]' : 'text-[#626A78]'}`}>{cat.name}</span>
+                <span className={`text-[11px] font-bold px-1 ${selectedCategory === cat.id ? 'text-[#1D293D]' : 'text-[#626A78]'}`}>{cat.name}</span>
               </button>
             ))}
           </div>
