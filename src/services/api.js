@@ -159,6 +159,21 @@ export const builderAPI = {
 export const agentAPI = {
   getAll: (params) => api.get('/agents', { params }),
   getOne: (id) => api.get(`/agents/${id}`),
+};
+
+export const searchAPI = {
+  getFrequent: () => api.get('/search/frequent'),
+  autocomplete: (params) => api.get('/search/autocomplete', { params }),
+  globalSearch: (params) => api.get('/search', { params }),
+  getProperties: (params) => api.get('/search/properties', { params }),
+};
+
+export const savedSearchAPI = {
+  getAll: () => api.get('/saved-searches'),
+  create: (data) => api.post('/saved-searches', data),
+  update: (id, data) => api.put(`/saved-searches/${id}`, data),
+  delete: (id) => api.delete(`/saved-searches/${id}`),
+};
   create: (data) => api.post('/agents', data),
   update: (id, data) => api.patch(`/agents/${id}`, data),
   delete: (id) => api.delete(`/agents/${id}`),
