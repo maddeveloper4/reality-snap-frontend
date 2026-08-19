@@ -3,7 +3,7 @@ import { useRouter } from 'next/router';
 import Link from 'next/link';
 import Head from 'next/head';
 import dynamic from 'next/dynamic';
-import { propertyAPI, aiAPI, leadAPI } from '@/services/api';
+import { propertyAPI, aiAPI, leadAPI, analyticsAPI } from '@/services/api';
 import { useAuth } from '@/context/AuthContext';
 import { formatPrice, formatArea, timeAgo } from '@/utils/cn';
 import toast from 'react-hot-toast';
@@ -40,6 +40,10 @@ export default function PropertyDetailPage() {
   const [showMapModal, setShowMapModal] = useState(false);
   const [activeImageIndex, setActiveImageIndex] = useState(0);
 
+  // New Forecast State
+  const [forecast, setForecast] = useState(null);
+  const [forecastLoading, setForecastLoading] = useState(false);
+
   useEffect(() => {
     if (id) {
       fetchProperty();
@@ -54,6 +58,7 @@ export default function PropertyDetailPage() {
       setProperty(data.data);
       if (user) setSaved(user.savedProperties?.includes(data.data._id));
       if (data.data.aiScore?.overall) setAiScore(data.data.aiScore);
+      if (data.data.address?.locality) fetchForecast(data.data.address.locality);
     } catch (err) {
       toast.error('Property not found');
     } finally {
@@ -79,6 +84,18 @@ export default function PropertyDetailPage() {
       }, 1000);
     } finally {
       setValLoading(false);
+    }
+  };
+
+  const fetchForecast = async (locality) => {
+    setForecastLoading(true);
+    try {
+      const { data } = await analyticsAPI.getForecast(locality);
+      setForecast(data.data);
+    } catch (err) {
+      console.log('No forecast available for this locality');
+    } finally {
+      setForecastLoading(false);
     }
   };
 
@@ -461,6 +478,49 @@ export default function PropertyDetailPage() {
                 </div>
 
               </div>
+
+              {/* Locality Appreciation Forecast */}
+              {forecastLoading ? (
+                <div className="mt-6 bg-white border border-slate-200 rounded-2xl p-6 shadow-sm animate-pulse">
+                  <div className="h-6 bg-slate-200 rounded w-1/3 mb-6"></div>
+                  <div className="grid md:grid-cols-3 gap-4">
+                    <div className="h-24 bg-slate-100 rounded-xl"></div>
+                    <div className="h-24 bg-slate-100 rounded-xl"></div>
+                    <div className="h-24 bg-slate-100 rounded-xl"></div>
+                  </div>
+                </div>
+              ) : forecast ? (
+                <div className="mt-6 bg-white border border-slate-200 rounded-2xl p-6 shadow-sm">
+                  <h3 className="text-lg font-bold text-[#1D293D] mb-2">Locality Appreciation Forecast</h3>
+                  <p className="text-sm text-slate-500 mb-6">{forecast.metrics?.outlookSummary}</p>
+                  
+                  <div className="grid md:grid-cols-3 gap-4 mb-6">
+                    <div className="bg-slate-50 p-4 rounded-xl border border-slate-100">
+                      <p className="text-xs uppercase text-slate-500 font-bold mb-1">Avg Price / Sq.Ft</p>
+                      <p className="text-lg font-bold text-[#1D293D]">₹{forecast.currentMarket?.avgPricePerSqFt?.toLocaleString() || '-'}</p>
+                    </div>
+                    <div className="bg-slate-50 p-4 rounded-xl border border-slate-100">
+                      <p className="text-xs uppercase text-slate-500 font-bold mb-1">Demand Velocity</p>
+                      <p className="text-lg font-bold text-[#1D293D]">{forecast.currentMarket?.demandVelocity || '-'}x</p>
+                    </div>
+                    <div className="bg-brand-50 p-4 rounded-xl border border-brand-100">
+                      <p className="text-xs uppercase text-brand-600 font-bold mb-1">Investment Rating</p>
+                      <p className="text-lg font-bold text-brand-700">{forecast.metrics?.investmentRating || 'Neutral'}</p>
+                    </div>
+                  </div>
+
+                  <h4 className="text-sm font-bold text-[#1D293D] mb-4">Capital Growth Projections</h4>
+                  <div className="flex flex-col md:flex-row gap-4">
+                    {forecast.projections?.map((proj, i) => (
+                      <div key={i} className="flex-1 bg-white border border-slate-100 shadow-sm rounded-xl p-4 text-center">
+                        <div className="text-xs text-slate-500 font-medium mb-2">{proj.period.replace('_', ' ').toUpperCase()} ({proj.targetYear})</div>
+                        <div className="text-2xl font-extrabold text-green-600 mb-1">+{proj.appreciationPercent}%</div>
+                        <div className="text-xs text-slate-500">Est. ₹{proj.projectedPricePerSqFt?.toLocaleString()} / sq.ft</div>
+                      </div>
+                    ))}
+                  </div>
+                </div>
+              ) : null}
 
             </div>
 
