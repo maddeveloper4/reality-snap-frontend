@@ -3,6 +3,7 @@ import Link from 'next/link';
 import Head from 'next/head';
 import { agentAPI } from '@/services/api';
 import { useLanguage } from '@/context/LanguageContext';
+import { useAuth } from '@/context/AuthContext';
 import { CITY } from '@/utils/locations';
 import { 
   FiSearch, FiMapPin, FiStar, FiHome, FiTrendingUp, FiActivity, FiChevronDown
@@ -10,6 +11,7 @@ import {
 
 export default function BrokersPage() {
   const { t } = useLanguage();
+  const { user } = useAuth();
   const [brokers, setBrokers] = useState([]);
   const [loading, setLoading] = useState(true);
   const [search, setSearch] = useState('');
@@ -38,7 +40,7 @@ export default function BrokersPage() {
       <div className="bg-[#F4F6F9] min-h-screen pb-20">
         
         {/* Hero Section */}
-        <div className="relative w-full h-[550px] bg-[#3B6265] overflow-hidden flex flex-col items-center justify-center pt-8">
+        <div className="relative w-full h-[calc(100vh-60px)] lg:h-[calc(100vh-80px)] bg-[#3B6265] overflow-hidden flex flex-col items-center justify-center pt-8">
           <div className="absolute inset-0">
             <img src="/images/banners/agents-hero.png" alt="Agents Hero" className="w-full h-full object-cover opacity-60 mix-blend-multiply" onError={(e) => e.target.src='https://via.placeholder.com/1200x500'} />
           </div>
@@ -48,9 +50,11 @@ export default function BrokersPage() {
             <h1 className="text-4xl md:text-5xl font-bold text-white mb-4 drop-shadow-md">Find Expert Agents</h1>
             <p className="text-lg text-white/90 drop-shadow mb-6">Connect with verified agents who can help you buy, rent or sell perfect property.</p>
             
-            <button className="px-6 py-2.5 bg-transparent border-2 border-white text-white font-bold rounded-full hover:bg-white hover:text-slate-900 transition-colors mb-16">
-              Become an Agent
-            </button>
+            {(!user || user.role === 'user') && (
+              <Link href="/auth/register" className="px-6 py-2.5 bg-transparent border-2 border-white text-white font-bold rounded-full hover:bg-white hover:text-slate-900 transition-colors mb-16">
+                Become an Agent
+              </Link>
+            )}
             
             {/* Integrated Search Bar */}
             <form onSubmit={onSubmit} className="bg-white p-2 rounded-xl shadow-2xl w-full max-w-4xl flex flex-col md:flex-row items-center divide-y md:divide-y-0 md:divide-x divide-slate-200 translate-y-1/2">
