@@ -2,6 +2,8 @@ import { useState } from 'react';
 import Link from 'next/link';
 import { useRouter } from 'next/router';
 import { useAuth } from '@/context/AuthContext';
+import { GoogleLogin } from '@react-oauth/google';
+import { authAPI } from '@/services/api';
 import toast from 'react-hot-toast';
 import { FiMail, FiLock, FiEye, FiEyeOff } from 'react-icons/fi';
 import Logo from '@/components/layout/Logo';
@@ -64,6 +66,24 @@ export default function LoginPage() {
     }
   };
 
+  const handleGoogleSuccess = async (credentialResponse) => {
+    setLoading(true);
+    try {
+      const res = await authAPI.googleAuth({ token: credentialResponse.credential });
+      const data = res.data.data;
+      
+      localStorage.setItem('token', data.accessToken);
+      if (data.refreshToken) localStorage.setItem('refreshToken', data.refreshToken);
+      
+      toast.success('Google Login successful!');
+      window.location.href = router.query.redirect || (data.user.role === 'buyer' ? '/properties?listingType=sale' : '/dashboard');
+    } catch (err) {
+      toast.error(err.response?.data?.message || 'Google Login failed');
+    } finally {
+      setLoading(false);
+    }
+  };
+
   return (
     <div className="min-h-screen flex bg-sand-50 dark:bg-[var(--background)]">
       <div className="hidden lg:flex lg:w-1/2 bg-gradient-to-br from-brand-700 to-brand-900 text-white p-12 flex-col justify-between">
@@ -118,9 +138,23 @@ export default function LoginPage() {
             </button>
           </form>
 
-          <p className="text-center text-sm text-slate-500 dark:text-slate-400 mt-6">
+          <p className="text-center text-sm text-slate-500 dark:text-slate-400 mt-6 mb-6">
             Don&apos;t have an account? <Link href="/auth/register" className="text-brand-600 font-medium hover:underline">Sign Up</Link>
           </p>
+
+          <div className="flex items-center gap-4 mb-6">
+            <div className="flex-1 h-px bg-slate-200 dark:bg-slate-700"></div>
+            <span className="text-sm text-slate-400">or continue with</span>
+            <div className="flex-1 h-px bg-slate-200 dark:bg-slate-700"></div>
+          </div>
+
+          <div className="flex justify-center mb-8">
+            <GoogleLogin
+              onSuccess={handleGoogleSuccess}
+              onError={() => toast.error('Google Login Failed')}
+              useOneTap
+            />
+          </div>
 
           <div className="mt-8">
             <p className="text-center text-sm text-slate-500 dark:text-slate-400 mb-3">Quick Demo Login</p>

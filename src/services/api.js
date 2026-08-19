@@ -50,6 +50,7 @@ api.interceptors.response.use(
 export const authAPI = {
   register: (data) => api.post('/auth/register', data),
   login: (data) => api.post('/auth/login', data),
+  googleAuth: (data) => api.post('/auth/google', data),
   logout: () => api.post('/auth/logout'),
   getMe: () => api.get('/users/profile'),
   verifyEmail: (data) => api.post('/auth/verify-email', data),
@@ -79,6 +80,7 @@ export const propertyAPI = {
   upgrade: (id, data) => api.put(`/properties/${id}/upgrade`, data),
   report: (id, data) => api.post(`/properties/${id}/report`, data),
   getLocalityStats: (params) => api.get('/properties/locality-stats', { params }),
+  getExploreBundle: (params) => api.get('/properties/explore-bundle', { params }),
 };
 
 export const vendorAPI = {
@@ -261,7 +263,8 @@ export const searchAPI = {
    * @param {Object} params - Typically { q }.
    * @param {AbortSignal} [signal] - Optional abort signal.
    */
-  autocomplete: (params = {}, signal) => api.get('/search/autocomplete', { params, signal })
+  autocomplete: (params = {}, signal) => api.get('/search/autocomplete', { params, signal }),
+  getFrequent: () => api.get('/search/frequent'),
 };
 
 export const notificationAPI = {
@@ -273,7 +276,7 @@ export const notificationAPI = {
 };
 
 export const paymentAPI = {
-  getPlans: () => Promise.resolve({ data: { data: [] } }),
+  getPlans: () => api.get('/payments/plans'),
   createOrder: (data) => api.post('/payments/create-order', data),
   verify: (data) => api.post('/payments/verify', data),
   upgradeListing: (data) => api.post('/payments/upgrade-listing', data),
@@ -347,7 +350,7 @@ export const adminAPI = {
 export const userAPI = {
   getProfile: () => api.get('/users/profile'),
   getKYCStatus: () => api.get('/users/kyc/status'),
-  submitKYC: (data) => api.post('/users/kyc', data),
+  submitKYC: (data) => api.post('/users/kyc', data, { headers: { 'Content-Type': 'multipart/form-data' } }),
   updatePreferences: (data) => api.put('/users/preferences', data),
   getAddresses: () => api.get('/users/addresses'),
   addAddress: (data) => api.post('/users/addresses', data),

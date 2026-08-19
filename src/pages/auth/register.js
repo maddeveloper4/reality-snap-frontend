@@ -2,6 +2,8 @@ import { useState } from 'react';
 import Link from 'next/link';
 import { useRouter } from 'next/router';
 import { useAuth } from '@/context/AuthContext';
+import { GoogleLogin } from '@react-oauth/google';
+import { authAPI } from '@/services/api';
 import toast from 'react-hot-toast';
 import { FiUser, FiMail, FiLock, FiPhone, FiEye, FiEyeOff } from 'react-icons/fi';
 import Logo from '@/components/layout/Logo';
@@ -33,6 +35,24 @@ export default function RegisterPage() {
       router.push('/');
     } catch (err) {
       toast.error(err.response?.data?.message || 'Registration failed');
+    } finally {
+      setLoading(false);
+    }
+  };
+
+  const handleGoogleSuccess = async (credentialResponse) => {
+    setLoading(true);
+    try {
+      const res = await authAPI.googleAuth({ token: credentialResponse.credential, role: formData.role });
+      const data = res.data.data;
+      
+      localStorage.setItem('token', data.accessToken);
+      if (data.refreshToken) localStorage.setItem('refreshToken', data.refreshToken);
+      
+      toast.success('Registration successful with Google!');
+      window.location.href = data.user.role === 'buyer' ? '/properties?listingType=sale' : '/dashboard';
+    } catch (err) {
+      toast.error(err.response?.data?.message || 'Google Registration failed');
     } finally {
       setLoading(false);
     }
@@ -100,9 +120,23 @@ export default function RegisterPage() {
             </button>
           </form>
 
-          <p className="text-center text-sm text-slate-500 dark:text-slate-400 mt-6">
+          <p className="text-center text-sm text-slate-500 dark:text-slate-400 mt-6 mb-6">
             Already have an account? <Link href="/auth/login" className="text-brand-600 font-medium hover:underline">Sign In</Link>
           </p>
+
+          <div className="flex items-center gap-4 mb-6">
+            <div className="flex-1 h-px bg-slate-200 dark:bg-slate-700"></div>
+            <span className="text-sm text-slate-400">or continue with</span>
+            <div className="flex-1 h-px bg-slate-200 dark:bg-slate-700"></div>
+          </div>
+
+          <div className="flex justify-center mb-4">
+            <GoogleLogin
+              onSuccess={handleGoogleSuccess}
+              onError={() => toast.error('Google Registration Failed')}
+              useOneTap
+            />
+          </div>
         </div>
       </div>
     </div>

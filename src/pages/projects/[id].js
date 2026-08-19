@@ -4,10 +4,12 @@ import { projectAPI, reviewAPI } from '@/services/api';
 import { formatPrice } from '@/utils/cn';
 import { FiMapPin, FiCalendar, FiArrowLeft, FiCheckCircle, FiHome, FiLayers, FiShield, FiStar, FiPhone, FiClock } from 'react-icons/fi';
 import WriteReviewModal from '@/components/reviews/WriteReviewModal';
+import { useAuth } from '@/context/AuthContext';
 
 export default function ProjectDetailPage() {
   const router = useRouter();
   const { id } = router.query;
+  const { user } = useAuth();
   const [project, setProject] = useState(null);
   const [reviews, setReviews] = useState([]);
   const [loading, setLoading] = useState(true);
@@ -144,9 +146,11 @@ export default function ProjectDetailPage() {
           <div className="bg-white dark:bg-slate-800 rounded-xl border border-slate-200 dark:border-slate-700 p-6 relative">
             <div className="flex justify-between items-end mb-6">
               <h2 className="text-lg font-semibold text-slate-900 dark:text-white">Customer Reviews</h2>
-              <button onClick={() => setIsReviewModalOpen(true)} className="px-4 py-2 bg-brand-600 text-white text-sm font-medium rounded-lg hover:bg-brand-700 transition-colors">
-                Write a Review
-              </button>
+              {user?.role !== 'admin' && (
+                <button onClick={() => setIsReviewModalOpen(true)} className="px-4 py-2 bg-brand-600 text-white text-sm font-medium rounded-lg hover:bg-brand-700 transition-colors">
+                  Write a Review
+                </button>
+              )}
             </div>
             
             {reviews.length > 0 ? (

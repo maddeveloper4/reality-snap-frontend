@@ -95,9 +95,9 @@ export default function Navbar() {
               
               {/* Explore Mega Menu */}
               <div className="relative group">
-                <button className="flex items-center gap-1 px-3 py-2 text-sm font-medium text-ink-500 dark:text-slate-300 hover:text-brand-600 dark:hover:text-brand-400 rounded-lg hover:bg-sand-50 dark:hover:bg-white/5 transition-colors">
+                <Link href="/properties" className="flex items-center gap-1 px-3 py-2 text-sm font-medium text-ink-500 dark:text-slate-300 hover:text-brand-600 dark:hover:text-brand-400 rounded-lg hover:bg-sand-50 dark:hover:bg-white/5 transition-colors">
                   Explore <FiChevronDown size={14} className="group-hover:rotate-180 transition-transform" />
-                </button>
+                </Link>
                 <div className="absolute left-0 top-full pt-2 opacity-0 invisible group-hover:opacity-100 group-hover:visible transition-all duration-200 z-50">
                   <div className="w-[400px] bg-white dark:bg-ink-900 rounded-xl shadow-xl border border-ink-100 dark:border-white/10 p-5 grid grid-cols-2 gap-6">
                     <div>
@@ -150,13 +150,6 @@ export default function Navbar() {
               {mounted && theme === 'dark' ? <FiSun size={18} /> : <FiMoon size={18} />}
             </button>
 
-            {/* Post Property & Admin Panel */}
-            {user && ['admin', 'moderator', 'content_manager'].includes(user.role) && (
-              <Link href="/admin" className="hidden lg:inline-flex items-center gap-1.5 px-4 py-2 text-sm font-semibold bg-brand-50 text-brand-700 dark:bg-brand-500/20 dark:text-brand-300 rounded-full hover:bg-brand-100 dark:hover:bg-brand-500/30 transition-colors">
-                <FiShield size={16} /> Admin Panel
-              </Link>
-            )}
-
             {getNavCTA(user) && (
               <Link href={getNavCTA(user).href} className="hidden lg:inline-flex items-center px-4 py-2 text-sm font-medium text-ink-600 dark:text-slate-200 border border-ink-200 dark:border-white/15 rounded-full hover:border-brand-400 hover:text-brand-600 dark:hover:text-brand-400 transition-colors">
                 {getNavCTA(user).label}
@@ -184,9 +177,7 @@ export default function Navbar() {
                         <p className="text-sm font-medium text-ink-900 dark:text-white">{user.name}</p>
                         <p className="text-xs text-ink-400">{user.email}</p>
                       </div>
-                      <Link href="/dashboard" className="flex items-center gap-2 px-4 py-2 text-sm text-ink-600 dark:text-slate-200 hover:bg-sand-50 dark:hover:bg-white/5" onClick={() => setProfileOpen(false)}>
-                        <FiLayout size={16} /> {t('nav.dashboard')}
-                      </Link>
+
                       <Link href="/profile" className="flex items-center gap-2 px-4 py-2 text-sm text-ink-600 dark:text-slate-200 hover:bg-sand-50 dark:hover:bg-white/5" onClick={() => setProfileOpen(false)}>
                         <FiUser size={16} /> {t('nav.profile')}
                       </Link>

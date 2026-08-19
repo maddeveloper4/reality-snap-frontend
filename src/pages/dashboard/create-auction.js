@@ -1,0 +1,179 @@
+import { useState, useEffect } from 'react';
+import Head from 'next/head';
+import { useRouter } from 'next/router';
+import { useAuth } from '@/context/AuthContext';
+import { propertyAPI, auctionAPI } from '@/services/api';
+import DashboardSidebar from '@/components/layout/DashboardSidebar';
+import { FiDollarSign, FiCalendar, FiHome, FiAlertCircle } from 'react-icons/fi';
+import toast from 'react-hot-toast';
+
+export default function CreateAuctionPage() {
+  const { user } = useAuth();
+  const router = useRouter();
+  const [loading, setLoading] = useState(false);
+  const [myProperties, setMyProperties] = useState([]);
+  
+  const [form, setForm] = useState({
+    propertyId: '',
+    reservePrice: '',
+    startDate: '',
+    endDate: '',
+    termsAccepted: false
+  });
+
+  useEffect(() => {
+    if (user) {
+      propertyAPI.getMyListings()
+        .then(res => setMyProperties(res.data.data || []))
+        .catch(err => toast.error('Failed to load your properties.'));
+    }
+  }, [user]);
+
+  const handleSubmit = async (e) => {
+    e.preventDefault();
+    if (!form.propertyId || !form.reservePrice || !form.startDate || !form.endDate || !form.termsAccepted) {
+      toast.error('Please complete all fields and accept the terms.');
+      return;
+    }
+    
+    if (new Date(form.startDate) >= new Date(form.endDate)) {
+      toast.error('End date must be after start date.');
+      return;
+    }
+
+    setLoading(true);
+    try {
+      await auctionAPI.create(form);
+      toast.success('Auction created successfully! Waiting for admin approval.');
+      router.push('/dashboard');
+    } catch (error) {
+      toast.error('Failed to create auction.');
+    } finally {
+      setLoading(false);
+    }
+  };
+
+  if (!user) return null;
+
+  return (
+    <>
+      <Head>
+        <title>Create Auction - Reality Snap Dashboard</title>
+      </Head>
+      
+      <div className="min-h-screen bg-slate-50 flex flex-col md:flex-row">
+        <DashboardSidebar />
+        
+        <main className="flex-1 p-4 md:p-8">
+          <div className="max-w-3xl mx-auto">
+            
+            <div className="mb-8">
+              <h1 className="text-2xl font-bold text-slate-900 mb-2">Create New Auction</h1>
+              <p className="text-slate-600 text-sm">
+                List your property for auction to find the best buyers quickly.
+              </p>
+            </div>
+
+            <div className="bg-amber-50 border border-amber-200 rounded-lg p-4 mb-6 flex gap-3">
+              <FiAlertCircle className="text-amber-600 w-5 h-5 shrink-0 mt-0.5" />
+              <div className="text-sm text-amber-800">
+                <p className="font-semibold mb-1">Important Note</p>
+                <p>Auctions require administrative approval before they go live. A non-refundable processing fee may apply based on your subscription tier.</p>
+              </div>
+            </div>
+
+            <div className="bg-white rounded-xl shadow-sm border border-slate-200 p-6">
+              <form onSubmit={handleSubmit} className="space-y-6">
+                
+                <div>
+                  <label className="block text-sm font-medium text-slate-700 mb-2">Select Property</label>
+                  <div className="relative">
+                    <FiHome className="absolute left-3 top-1/2 -translate-y-1/2 text-slate-400" />
+                    <select 
+                      value={form.propertyId}
+                      onChange={(e) => setForm({...form, propertyId: e.target.value})}
+                      className="w-full pl-10 pr-4 py-2.5 rounded-lg border border-slate-300 focus:ring-2 focus:ring-brand-500 focus:border-brand-500 text-sm appearance-none bg-white"
+                    >
+                      <option value="">-- Choose a property --</option>
+                      {myProperties.map(p => (
+                        <option key={p._id || p.id} value={p._id || p.id}>{p.title || p.name}</option>
+                      ))}
+                    </select>
+                  </div>
+                  <p className="text-xs text-slate-500 mt-2">Only verified properties can be auctioned.</p>
+                </div>
+
+                <div>
+                  <label className="block text-sm font-medium text-slate-700 mb-2">Reserve Price (₹)</label>
+                  <div className="relative">
+                    <FiDollarSign className="absolute left-3 top-1/2 -translate-y-1/2 text-slate-400" />
+                    <input 
+                      type="number" 
+                      placeholder="e.g. 15000000"
+                      value={form.reservePrice}
+                      onChange={(e) => setForm({...form, reservePrice: e.target.value})}
+                      className="w-full pl-10 pr-4 py-2.5 rounded-lg border border-slate-300 focus:ring-2 focus:ring-brand-500 focus:border-brand-500 text-sm"
+                    />
+                  </div>
+                  <p className="text-xs text-slate-500 mt-2">The minimum acceptable bid for this property.</p>
+                </div>
+
+                <div className="grid md:grid-cols-2 gap-6">
+                  <div>
+                    <label className="block text-sm font-medium text-slate-700 mb-2">Start Date</label>
+                    <div className="relative">
+                      <FiCalendar className="absolute left-3 top-1/2 -translate-y-1/2 text-slate-400" />
+                      <input 
+                        type="datetime-local" 
+                        value={form.startDate}
+                        onChange={(e) => setForm({...form, startDate: e.target.value})}
+                        className="w-full pl-10 pr-4 py-2.5 rounded-lg border border-slate-300 focus:ring-2 focus:ring-brand-500 focus:border-brand-500 text-sm"
+                      />
+                    </div>
+                  </div>
+                  
+                  <div>
+                    <label className="block text-sm font-medium text-slate-700 mb-2">End Date</label>
+                    <div className="relative">
+                      <FiCalendar className="absolute left-3 top-1/2 -translate-y-1/2 text-slate-400" />
+                      <input 
+                        type="datetime-local" 
+                        value={form.endDate}
+                        onChange={(e) => setForm({...form, endDate: e.target.value})}
+                        className="w-full pl-10 pr-4 py-2.5 rounded-lg border border-slate-300 focus:ring-2 focus:ring-brand-500 focus:border-brand-500 text-sm"
+                      />
+                    </div>
+                  </div>
+                </div>
+
+                <div className="pt-4 flex items-start gap-3">
+                  <input
+                    type="checkbox"
+                    id="termsAccepted"
+                    checked={form.termsAccepted}
+                    onChange={(e) => setForm({...form, termsAccepted: e.target.checked})}
+                    className="mt-1 h-4 w-4 text-brand-600 focus:ring-brand-500 border-slate-300 rounded"
+                  />
+                  <label htmlFor="termsAccepted" className="text-sm text-slate-600">
+                    I confirm that I have the legal right to auction this property and agree to the <a href="/terms" className="text-brand-600 hover:underline" target="_blank" rel="noopener noreferrer">Auction Terms and Conditions</a>.
+                  </label>
+                </div>
+
+                <div className="pt-4 border-t border-slate-100 flex justify-end gap-3">
+                  <button type="button" onClick={() => router.push('/dashboard')} className="px-5 py-2.5 rounded-lg border border-slate-300 text-sm font-medium text-slate-700 hover:bg-slate-50">
+                    Cancel
+                  </button>
+                  <button type="submit" disabled={loading} className="px-5 py-2.5 rounded-lg bg-brand-600 text-white text-sm font-medium hover:bg-brand-700 disabled:opacity-50">
+                    {loading ? 'Submitting...' : 'Create Auction'}
+                  </button>
+                </div>
+
+              </form>
+            </div>
+            
+          </div>
+        </main>
+      </div>
+    </>
+  );
+}

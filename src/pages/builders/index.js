@@ -3,6 +3,7 @@ import Link from 'next/link';
 import Head from 'next/head';
 import { builderAPI } from '@/services/api';
 import { CITY } from '@/utils/locations';
+import FloatingSearchBar from '@/components/common/FloatingSearchBar';
 import { 
   FiSearch, FiMapPin, FiStar, FiChevronDown, FiCheckCircle, FiActivity
 } from 'react-icons/fi';
@@ -37,50 +38,52 @@ export default function BuildersPage() {
       <div className="bg-[#F4F6F9] min-h-screen pb-20">
         
         {/* Hero Section */}
-        <div className="relative w-full h-[400px] bg-slate-900 overflow-hidden flex flex-col items-center justify-center pt-8">
-          <div className="absolute inset-0 opacity-50 mix-blend-overlay">
-            <img src="/images/banners/builders-hero.png" alt="Builders Hero" className="w-full h-full object-cover" onError={(e) => e.target.src='https://via.placeholder.com/1200x500'} />
+        <div className="relative w-full h-[calc(100vh-60px)] lg:h-[calc(100vh-80px)] overflow-hidden flex flex-col items-center justify-center pt-8">
+          <div className="absolute inset-0">
+            <img src="/images/banners/builders-hero.jpg" alt="Builders Hero" className="w-full h-full object-cover" onError={(e) => e.target.src='https://via.placeholder.com/1200x500'} />
           </div>
-          <div className="absolute inset-0 bg-gradient-to-t from-slate-900/90 via-transparent to-slate-900/40"></div>
+          <div className="absolute inset-0 pointer-events-none" style={{ backgroundColor: 'rgba(0, 44, 27, 0.43)' }}></div>
           
           <div className="relative z-10 text-center px-4 w-full max-w-4xl flex flex-col items-center">
             <h1 className="text-4xl md:text-5xl font-bold text-white mb-4 drop-shadow-md">Builder Directory</h1>
-            <p className="text-sm md:text-base text-white/90 drop-shadow-sm mb-10 max-w-2xl leading-relaxed">
+            <p className="text-sm md:text-base text-white/90 drop-shadow-sm mb-12 max-w-2xl leading-relaxed">
               Research verified builder profiles with completed, ongoing, and upcoming projects. Check RERA credentials and buyer reviews before investing.
             </p>
             
             {/* Integrated Search Bar */}
-            <form onSubmit={(e) => { e.preventDefault(); fetchBuilders(); }} className="bg-white p-2 rounded-xl shadow-2xl w-full max-w-3xl flex flex-col md:flex-row gap-2">
-              <div className="w-full md:w-48 relative border border-slate-200 rounded-lg bg-slate-50 shrink-0">
-                <FiMapPin className="text-[#0E9B00] absolute left-4 top-1/2 -translate-y-1/2" />
-                <select className="w-full appearance-none pl-10 pr-10 py-3 bg-transparent text-sm text-[#1D293D] font-bold focus:outline-none cursor-pointer">
-                  <option value="Hyderabad">Hyderabad</option>
-                  <option value="Bengaluru">Bengaluru</option>
-                  <option value="Mumbai">Mumbai</option>
-                </select>
-                <FiChevronDown className="absolute right-4 top-1/2 -translate-y-1/2 text-slate-400 pointer-events-none" />
-              </div>
+            <FloatingSearchBar>
+              <form onSubmit={(e) => { e.preventDefault(); fetchBuilders(); }} className="bg-white p-2 rounded-xl shadow-2xl w-full max-w-3xl flex flex-col md:flex-row gap-2 mt-4">
+                <div className="w-full md:w-48 relative border border-slate-200 rounded-lg bg-slate-50 shrink-0">
+                  <FiMapPin className="text-[#0E9B00] absolute left-4 top-1/2 -translate-y-1/2" />
+                  <select className="w-full appearance-none pl-10 pr-10 py-3 bg-transparent text-sm text-[#1D293D] font-bold focus:outline-none cursor-pointer">
+                    <option value="Hyderabad">Hyderabad</option>
+                    <option value="Bengaluru">Bengaluru</option>
+                    <option value="Mumbai">Mumbai</option>
+                  </select>
+                  <FiChevronDown className="absolute right-4 top-1/2 -translate-y-1/2 text-slate-400 pointer-events-none" />
+                </div>
 
-              <div className="flex-1 flex items-center px-4 border border-slate-200 rounded-lg bg-slate-50 relative">
-                <FiSearch className="text-slate-400 absolute left-4" />
-                <input 
-                  type="text" 
-                  value={search} 
-                  onChange={(e) => setSearch(e.target.value)} 
-                  placeholder="Search by builder, or project..." 
-                  className="w-full pl-8 py-3 bg-transparent text-sm focus:outline-none text-[#1D293D]" 
-                />
-              </div>
+                <div className="flex-1 flex items-center px-4 border border-slate-200 rounded-lg bg-slate-50 relative">
+                  <FiSearch className="text-slate-400 absolute left-4" />
+                  <input 
+                    type="text" 
+                    value={search} 
+                    onChange={(e) => setSearch(e.target.value)} 
+                    placeholder="Search by builder, or project..." 
+                    className="w-full pl-8 py-3 bg-transparent text-sm focus:outline-none text-[#1D293D]" 
+                  />
+                </div>
 
-              <button type="submit" className="w-full md:w-auto px-8 py-3 bg-[#0E9B00] text-white font-bold rounded-lg hover:bg-[#0F7715] transition-colors">
-                Search
-              </button>
-            </form>
+                <button type="submit" className="w-full md:w-auto px-8 py-3 bg-[#0E9B00] text-white font-bold rounded-lg hover:bg-[#0F7715] transition-colors">
+                  Search
+                </button>
+              </form>
+            </FloatingSearchBar>
           </div>
         </div>
 
         {/* Top Builders Grid */}
-        <div className="max-w-[1200px] mx-auto px-4 mt-12">
+        <div className="max-w-[1200px] mx-auto px-4 mt-20">
           <h2 className="text-2xl font-bold text-[#1D293D] mb-8">Top Builders</h2>
           
           {loading ? (

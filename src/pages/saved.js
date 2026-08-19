@@ -16,6 +16,7 @@ export default function SavedPage() {
   const [activeTab, setActiveTab] = useState('All');
   const [sortOption, setSortOption] = useState('Recently Added');
   const [isSortOpen, setIsSortOpen] = useState(false);
+  const [searchQuery, setSearchQuery] = useState('');
 
   useEffect(() => {
     if (!authLoading && !user) router.push('/auth/login');
@@ -51,10 +52,21 @@ export default function SavedPage() {
   ];
 
   let filteredProperties = properties.filter(p => {
-    if (activeTab === 'All') return true;
-    if (activeTab === 'Buy') return p.listingType === 'buy';
-    if (activeTab === 'Rent') return p.listingType === 'rent';
-    return false;
+    let matchTab = false;
+    if (activeTab === 'All') matchTab = true;
+    else if (activeTab === 'Buy') matchTab = p.listingType === 'buy';
+    else if (activeTab === 'Rent') matchTab = p.listingType === 'rent';
+    
+    let matchSearch = true;
+    if (searchQuery.trim()) {
+      const q = searchQuery.toLowerCase();
+      const titleMatch = (p.title || '').toLowerCase().includes(q);
+      const localityMatch = (p.address?.locality || '').toLowerCase().includes(q);
+      const cityMatch = (p.address?.city || '').toLowerCase().includes(q);
+      matchSearch = titleMatch || localityMatch || cityMatch;
+    }
+    
+    return matchTab && matchSearch;
   });
 
   filteredProperties = filteredProperties.sort((a, b) => {
@@ -68,7 +80,7 @@ export default function SavedPage() {
     <div className="bg-[#F4F6F9] min-h-screen pb-12">
       {/* Hero Section */}
       <div className="max-w-7xl mx-auto px-4 pt-6">
-        <div className="w-full rounded-2xl overflow-hidden shadow-xl">
+        <div className="w-full rounded-none overflow-hidden shadow-xl">
           <img 
             src="/images/banners/hero-banner.png" 
             alt="Skyline Residences - Live Elevated. Life Redefined." 
@@ -118,6 +130,24 @@ export default function SavedPage() {
                  ))}
                </div>
              )}
+          </div>
+        </div>
+
+        {/* Search Bar Row */}
+        <div className="mb-8">
+          <div className="relative max-w-md">
+            <div className="absolute inset-y-0 left-0 pl-3 flex items-center pointer-events-none">
+              <svg className="h-5 w-5 text-slate-400" viewBox="0 0 20 20" fill="currentColor">
+                <path fillRule="evenodd" d="M8 4a4 4 0 100 8 4 4 0 000-8zM2 8a6 6 0 1110.89 3.476l4.817 4.817a1 1 0 01-1.414 1.414l-4.816-4.816A6 6 0 012 8z" clipRule="evenodd" />
+              </svg>
+            </div>
+            <input
+              type="text"
+              placeholder="Search saved properties by name or locality..."
+              value={searchQuery}
+              onChange={(e) => setSearchQuery(e.target.value)}
+              className="block w-full pl-10 pr-3 py-2 border border-slate-200 rounded-lg leading-5 bg-white placeholder-slate-400 focus:outline-none focus:ring-1 focus:ring-[#0E9B00] focus:border-[#0E9B00] sm:text-sm transition-colors"
+            />
           </div>
         </div>
 

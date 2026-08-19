@@ -1,11 +1,13 @@
 import { useState, useEffect } from 'react';
 import DashboardSidebar from '@/components/layout/DashboardSidebar';
+import AdminSidebar from '@/components/layout/AdminSidebar';
+import Navbar from '@/components/layout/Navbar';
 import Link from 'next/link';
 import { useRouter } from 'next/router';
 import { useAuth } from '@/context/AuthContext';
 import { authAPI } from '@/services/api';
 import toast from 'react-hot-toast';
-import { FiBarChart2, FiUsers, FiSettings, FiList, FiDollarSign, FiPlus, FiEdit2, FiTrash2, FiEye, FiHome, FiHeart, FiPhone, FiMail, FiDownload, FiFilter, FiCheck, FiStar, FiZap, FiAward, FiLock, FiBell, FiMoreVertical, FiMapPin, FiCheckCircle, FiClock, FiSearch, FiChevronDown, FiUploadCloud } from 'react-icons/fi';
+import { FiLock, FiBell, FiTrash2 } from 'react-icons/fi';
 
 
 export default function DashboardSettings() {
@@ -35,43 +37,64 @@ export default function DashboardSettings() {
     } finally { setLoading(false); }
   };
 
+  const isAdmin = user?.role === 'admin' || user?.role === 'superadmin';
+
+  const settingsContent = (
+    <>
+      <div className="bg-white dark:bg-slate-800 rounded-xl border border-slate-200 dark:border-slate-700 p-6 mb-6">
+        <h2 className="text-lg font-semibold text-slate-900 dark:text-white mb-4 flex items-center gap-2"><FiLock /> Change Password</h2>
+        <div className="space-y-3 max-w-md">
+          <div>
+            <label className="block text-sm text-slate-600 dark:text-slate-400 mb-1">Current Password</label>
+            <input type="password" value={passwordForm.currentPassword} onChange={(e) => setPasswordForm({ ...passwordForm, currentPassword: e.target.value })} className="w-full px-3 py-2.5 rounded-lg border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-800 text-sm" />
+          </div>
+          <div>
+            <label className="block text-sm text-slate-600 dark:text-slate-400 mb-1">New Password</label>
+            <input type="password" value={passwordForm.newPassword} onChange={(e) => setPasswordForm({ ...passwordForm, newPassword: e.target.value })} className="w-full px-3 py-2.5 rounded-lg border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-800 text-sm" />
+          </div>
+          <div>
+            <label className="block text-sm text-slate-600 dark:text-slate-400 mb-1">Confirm New Password</label>
+            <input type="password" value={passwordForm.confirmPassword} onChange={(e) => setPasswordForm({ ...passwordForm, confirmPassword: e.target.value })} className="w-full px-3 py-2.5 rounded-lg border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-800 text-sm" />
+          </div>
+          <button onClick={handlePasswordChange} disabled={loading} className="px-6 py-2.5 bg-brand-600 text-white rounded-lg text-sm font-medium hover:bg-brand-700 disabled:opacity-50">{loading ? 'Saving...' : 'Update Password'}</button>
+        </div>
+      </div>
+
+      <div className="bg-white dark:bg-slate-800 rounded-xl border border-slate-200 dark:border-slate-700 p-6 mb-6">
+        <h2 className="text-lg font-semibold text-slate-900 dark:text-white mb-4 flex items-center gap-2"><FiBell /> Notification Settings</h2>
+        <p className="text-sm text-slate-500 mb-4">Manage your notification preferences from your <Link href="/profile" className="text-brand-600 hover:underline">profile page</Link>.</p>
+      </div>
+
+      <div className="bg-white dark:bg-slate-800 rounded-xl border border-red-200 dark:border-red-800 p-6">
+        <h2 className="text-lg font-semibold text-red-600 mb-2 flex items-center gap-2"><FiTrash2 /> Danger Zone</h2>
+        <p className="text-sm text-slate-500 mb-4">Once you delete your account, there is no going back. Please be certain.</p>
+        <button className="px-6 py-2.5 border border-red-300 text-red-600 rounded-lg text-sm font-medium hover:bg-red-50 dark:hover:bg-red-900/10">Delete Account</button>
+      </div>
+    </>
+  );
+
+  if (isAdmin) {
+    return (
+      <div className="min-h-screen bg-slate-50 dark:bg-[var(--background)]">
+        <Navbar />
+        <div className="flex flex-col lg:flex-row">
+          <AdminSidebar />
+          <main className="flex-1 p-6 max-w-3xl">
+            <h1 className="text-2xl font-bold text-slate-900 dark:text-white mb-6">Settings</h1>
+            {settingsContent}
+          </main>
+        </div>
+      </div>
+    );
+  }
+
   return (
     <div className="min-h-screen bg-slate-50 dark:bg-[var(--background)]">
       <div className="flex flex-col lg:flex-row gap-8 px-4 lg:px-8 py-8 max-w-7xl mx-auto">
         <DashboardSidebar />
-
         <main className="flex-1 max-w-3xl">
           <h1 className="text-2xl font-bold text-slate-900 dark:text-white mb-6">Settings</h1>
-
-          <div className="bg-white dark:bg-slate-800 rounded-xl border border-slate-200 dark:border-slate-700 p-6 mb-6">
-            <h2 className="text-lg font-semibold text-slate-900 dark:text-white mb-4 flex items-center gap-2"><FiLock /> Change Password</h2>
-            <div className="space-y-3 max-w-md">
-              <div>
-                <label className="block text-sm text-slate-600 dark:text-slate-400 mb-1">Current Password</label>
-                <input type="password" value={passwordForm.currentPassword} onChange={(e) => setPasswordForm({ ...passwordForm, currentPassword: e.target.value })} className="w-full px-3 py-2.5 rounded-lg border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-800 text-sm" />
-              </div>
-              <div>
-                <label className="block text-sm text-slate-600 dark:text-slate-400 mb-1">New Password</label>
-                <input type="password" value={passwordForm.newPassword} onChange={(e) => setPasswordForm({ ...passwordForm, newPassword: e.target.value })} className="w-full px-3 py-2.5 rounded-lg border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-800 text-sm" />
-              </div>
-              <div>
-                <label className="block text-sm text-slate-600 dark:text-slate-400 mb-1">Confirm New Password</label>
-                <input type="password" value={passwordForm.confirmPassword} onChange={(e) => setPasswordForm({ ...passwordForm, confirmPassword: e.target.value })} className="w-full px-3 py-2.5 rounded-lg border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-800 text-sm" />
-              </div>
-              <button onClick={handlePasswordChange} disabled={loading} className="px-6 py-2.5 bg-brand-600 text-white rounded-lg text-sm font-medium hover:bg-brand-700 disabled:opacity-50">{loading ? 'Saving...' : 'Update Password'}</button>
-            </div>
-          </div>
-
-          <div className="bg-white dark:bg-slate-800 rounded-xl border border-slate-200 dark:border-slate-700 p-6 mb-6">
-            <h2 className="text-lg font-semibold text-slate-900 dark:text-white mb-4 flex items-center gap-2"><FiBell /> Notification Settings</h2>
-            <p className="text-sm text-slate-500 mb-4">Manage your notification preferences from your <Link href="/profile" className="text-brand-600 hover:underline">profile page</Link>.</p>
-          </div>
-
-          <div className="bg-white dark:bg-slate-800 rounded-xl border border-red-200 dark:border-red-800 p-6">
-            <h2 className="text-lg font-semibold text-red-600 mb-2 flex items-center gap-2"><FiTrash2 /> Danger Zone</h2>
-            <p className="text-sm text-slate-500 mb-4">Once you delete your account, there is no going back. Please be certain.</p>
-            <button className="px-6 py-2.5 border border-red-300 text-red-600 rounded-lg text-sm font-medium hover:bg-red-50 dark:hover:bg-red-900/10">Delete Account</button>
-          </div>
+          {settingsContent}
         </main>
       </div>
     </div>
