@@ -397,4 +397,11 @@ export const comparisonAPI = {
   compare: (data) => api.post('/comparisons', data),
 };
 
+export const notificationAPI = {
+  getAll: (params) => api.get('/notifications', { params }),
+  getUnreadCount: () => api.get('/notifications/unread-count'),
+  markAsRead: (id) => api.patch(`/notifications/${id}/read`),
+  markAllAsRead: () => api.post('/notifications/mark-all-read'),
+};
+
 export default api;

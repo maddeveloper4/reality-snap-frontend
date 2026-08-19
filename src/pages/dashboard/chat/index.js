@@ -1,6 +1,7 @@
 import { useState, useEffect, useRef } from 'react';
 import { useAuth } from '@/context/AuthContext';
 import { chatAPI } from '@/services/api';
+import { useSocket } from '@/hooks/useSocket';
 import DashboardSidebar from '@/components/layout/DashboardSidebar';
 import { FiSend, FiMessageSquare, FiUser, FiInfo } from 'react-icons/fi';
 import toast from 'react-hot-toast';
@@ -14,18 +15,33 @@ export default function ChatInboxPage() {
   const [loading, setLoading] = useState(true);
   const [sending, setSending] = useState(false);
   const messagesEndRef = useRef(null);
+  const socket = useSocket();
 
   useEffect(() => {
     fetchConversations();
-    // Setting up simple polling for now, could be replaced with WebSockets
-    const interval = setInterval(() => {
-      fetchConversations(false);
-      if (activeConversation) {
+  }, []);
+
+  // Socket setup for active conversation
+  useEffect(() => {
+    if (!socket || !activeConversation) return;
+
+    socket.emit('chat:join', { conversationId: activeConversation._id });
+
+    const handleNewMessage = (payload) => {
+      // payload could be { message, conversation }
+      if (payload.conversationId === activeConversation._id || payload.message?.conversation === activeConversation._id) {
         fetchMessages(activeConversation._id, false);
       }
-    }, 10000);
-    return () => clearInterval(interval);
-  }, [activeConversation]);
+      fetchConversations(false);
+    };
+
+    socket.on('chat:new_message', handleNewMessage);
+
+    return () => {
+      socket.off('chat:new_message', handleNewMessage);
+      socket.emit('chat:leave', { conversationId: activeConversation._id });
+    };
+  }, [socket, activeConversation]);
 
   useEffect(() => {
     scrollToBottom();

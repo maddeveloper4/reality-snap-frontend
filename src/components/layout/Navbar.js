@@ -4,7 +4,9 @@ import Link from 'next/link';
 import { useAuth } from '@/context/AuthContext';
 import { useLanguage } from '@/context/LanguageContext';
 import { useTheme } from 'next-themes';
-import { FiMenu, FiX, FiSun, FiMoon, FiBell, FiUser, FiChevronDown, FiLogOut, FiSettings, FiLayout, FiGlobe, FiHeart, FiBookmark, FiShield } from 'react-icons/fi';
+import { useSocket } from '@/hooks/useSocket';
+import { notificationAPI } from '@/services/api';
+import { FiMenu, FiX, FiSun, FiMoon, FiBell, FiUser, FiChevronDown, FiLogOut, FiSettings, FiLayout, FiGlobe, FiHeart, FiBookmark, FiShield, FiMessageSquare, FiTrendingUp } from 'react-icons/fi';
 import Logo from '@/components/layout/Logo';
 
 // Dynamic Top-bar links based on role (per the 05 Jun design draft and roles.md).
@@ -69,12 +71,55 @@ export default function Navbar() {
   const { theme, setTheme } = useTheme();
   const [mobileOpen, setMobileOpen] = useState(false);
   const [profileOpen, setProfileOpen] = useState(false);
+  const [notificationsOpen, setNotificationsOpen] = useState(false);
   const [langOpen, setLangOpen] = useState(false);
   const [mounted, setMounted] = useState(false);
+  const [notifications, setNotifications] = useState([]);
+  const [unreadCount, setUnreadCount] = useState(0);
+  
+  const socket = useSocket();
 
-  // next-themes resolves the theme on the client only; defer theme-dependent
-  // rendering until after mount to avoid a hydration mismatch.
   useEffect(() => setMounted(true), []);
+
+  useEffect(() => {
+    if (user) {
+      fetchNotifications();
+    }
+  }, [user]);
+
+  useEffect(() => {
+    if (!socket || !user) return;
+
+    const handleNewNotification = (payload) => {
+      setNotifications(prev => [payload, ...prev]);
+      setUnreadCount(prev => prev + 1);
+    };
+
+    socket.on('notification:new', handleNewNotification);
+
+    return () => {
+      socket.off('notification:new', handleNewNotification);
+    };
+  }, [socket, user]);
+
+  const fetchNotifications = async () => {
+    try {
+      const { data } = await notificationAPI.getAll({ limit: 5 });
+      setNotifications(data.data || []);
+      const countRes = await notificationAPI.getUnreadCount();
+      setUnreadCount(countRes.data?.data?.count || 0);
+    } catch (e) {
+      console.warn('Failed to fetch notifications');
+    }
+  };
+
+  const markAsRead = async (id) => {
+    try {
+      await notificationAPI.markAsRead(id);
+      setNotifications(prev => prev.map(n => n._id === id ? { ...n, read: true } : n));
+      setUnreadCount(prev => Math.max(0, prev - 1));
+    } catch (e) {}
+  };
 
   return (
     <nav className="sticky top-0 z-50 bg-[var(--background)]/85 dark:bg-ink-900/85 backdrop-blur-md border-b border-[var(--border)]">
@@ -158,11 +203,64 @@ export default function Navbar() {
 
             {user ? (
               <>
-                <Link href="/notifications" className="hidden sm:block p-2 rounded-lg text-ink-400 hover:bg-sand-100 dark:hover:bg-white/5 relative">
-                  <FiBell size={18} />
-                </Link>
+                <div className="relative hidden sm:block">
+                  <button 
+                    onClick={() => {
+                      setNotificationsOpen(!notificationsOpen);
+                      if (profileOpen) setProfileOpen(false);
+                    }} 
+                    className="p-2 rounded-lg text-ink-400 hover:bg-sand-100 dark:hover:bg-white/5 relative"
+                  >
+                    <FiBell size={18} />
+                    {unreadCount > 0 && (
+                      <span className="absolute top-1 right-1 w-2.5 h-2.5 bg-red-500 rounded-full border-2 border-white dark:border-ink-900"></span>
+                    )}
+                  </button>
+                  {notificationsOpen && (
+                    <div className="absolute right-0 mt-2 w-80 bg-white dark:bg-ink-900 rounded-xl shadow-lg border border-ink-100 dark:border-white/10 py-2 animate-slide-up z-50">
+                      <div className="px-4 py-3 border-b border-ink-100 dark:border-white/10 flex justify-between items-center">
+                        <h3 className="text-sm font-bold text-ink-900 dark:text-white">Notifications</h3>
+                        {unreadCount > 0 && (
+                          <span className="text-xs text-brand-600 cursor-pointer" onClick={() => {}}>Mark all as read</span>
+                        )}
+                      </div>
+                      <div className="max-h-80 overflow-y-auto">
+                        {notifications.length === 0 ? (
+                          <div className="p-4 text-center text-sm text-ink-400">No new notifications</div>
+                        ) : (
+                          notifications.map((notif) => (
+                            <div 
+                              key={notif._id} 
+                              onClick={() => { if(!notif.read) markAsRead(notif._id); }}
+                              className={`p-4 border-b border-ink-50 dark:border-white/5 cursor-pointer hover:bg-sand-50 dark:hover:bg-white/5 ${!notif.read ? 'bg-brand-50/30 dark:bg-brand-900/10' : ''}`}
+                            >
+                              <div className="flex gap-3">
+                                <div className={`w-8 h-8 rounded-full flex items-center justify-center shrink-0 ${!notif.read ? 'bg-brand-100 text-brand-600' : 'bg-sand-100 text-ink-400'}`}>
+                                  {notif.type === 'message' ? <FiMessageSquare size={14} /> : notif.type === 'auction' ? <FiTrendingUp size={14} /> : <FiBell size={14} />}
+                                </div>
+                                <div>
+                                  <p className={`text-sm ${!notif.read ? 'font-semibold text-ink-900 dark:text-white' : 'text-ink-700 dark:text-slate-300'}`}>{notif.title}</p>
+                                  <p className="text-xs text-ink-500 dark:text-slate-400 mt-0.5 line-clamp-2">{notif.message}</p>
+                                  <p className="text-[10px] text-ink-400 mt-1">{new Date(notif.createdAt).toLocaleDateString()}</p>
+                                </div>
+                              </div>
+                            </div>
+                          ))
+                        )}
+                      </div>
+                      <div className="px-4 py-2 border-t border-ink-100 dark:border-white/10 text-center">
+                        <Link href="/notifications" onClick={() => setNotificationsOpen(false)} className="text-xs font-semibold text-brand-600 hover:text-brand-700">
+                          View All
+                        </Link>
+                      </div>
+                    </div>
+                  )}
+                </div>
                 <div className="relative">
-                  <button onClick={() => setProfileOpen(!profileOpen)} className="flex items-center gap-2 px-2 py-1.5 rounded-lg hover:bg-sand-100 dark:hover:bg-white/5">
+                  <button onClick={() => {
+                    setProfileOpen(!profileOpen);
+                    if (notificationsOpen) setNotificationsOpen(false);
+                  }} className="flex items-center gap-2 px-2 py-1.5 rounded-lg hover:bg-sand-100 dark:hover:bg-white/5">
                     <div className="w-8 h-8 rounded-full bg-brand-500 flex items-center justify-center text-white text-sm font-medium">
                       {(user.name || user.email || '?')[0].toUpperCase()}
                     </div>
