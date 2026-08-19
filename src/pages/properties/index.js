@@ -832,6 +832,7 @@ export default function PropertiesPage() {
           </>
         )}
       </div>
+      </div>
     </>
   );
 }
