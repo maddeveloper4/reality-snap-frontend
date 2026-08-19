@@ -273,7 +273,7 @@ export const notificationAPI = {
 };
 
 export const paymentAPI = {
-  getPlans: () => Promise.resolve({ data: { data: [] } }),
+  getPlans: () => api.get('/payments/plans'),
   createOrder: (data) => api.post('/payments/create-order', data),
   verify: (data) => api.post('/payments/verify', data),
   upgradeListing: (data) => api.post('/payments/upgrade-listing', data),
