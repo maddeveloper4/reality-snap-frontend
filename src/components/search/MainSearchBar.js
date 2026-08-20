@@ -2,8 +2,8 @@
 import { useState, useEffect, useRef } from 'react';
 import { useSearch } from '@/hooks/useSearch';
 import { useAuth } from '@/context/AuthContext';
-import { searchAPI, savedSearchAPI } from '@/services/api';
-import { FiSearch, FiChevronDown, FiClock, FiTrendingUp, FiMapPin, FiBookmark, FiFilter, FiX } from 'react-icons/fi';
+import { searchAPI, savedSearchAPI, userAPI } from '@/services/api';
+import { FiSearch, FiChevronDown, FiClock, FiTrendingUp, FiMapPin, FiBookmark, FiFilter, FiX, FiTrash2 } from 'react-icons/fi';
 
 const RESIDENTIAL_TYPES = [
   'Flat/Apartment', 'House/Villa', 'Builder Floor', 'Farm House', 
@@ -28,6 +28,7 @@ export default function MainSearchBar() {
   const [frequentSearches, setFrequentSearches] = useState([]);
   const [suggestions, setSuggestions] = useState([]);
   const [savedSearches, setSavedSearches] = useState([]);
+  const [searchHistory, setSearchHistory] = useState([]);
   const [loadingSuggestions, setLoadingSuggestions] = useState(false);
   
   const searchContainerRef = useRef(null);
@@ -57,6 +58,13 @@ export default function MainSearchBar() {
       if (user) {
         const savedRes = await savedSearchAPI.getAll();
         setSavedSearches(savedRes.data?.data || []);
+        
+        try {
+          const histRes = await userAPI.getSearchHistory();
+          setSearchHistory(histRes.data?.data || []);
+        } catch (err) {
+          console.warn('Failed to fetch search history:', err);
+        }
       }
     } catch (err) {
       console.warn('Failed to fetch initial search data:', err);
@@ -99,6 +107,16 @@ export default function MainSearchBar() {
   const handleSearch = () => {
     setShowSuggestions(false);
     performSearch(searchQuery, { activeTab, selectedTypes });
+  };
+
+  const handleClearHistory = async (e) => {
+    e.stopPropagation();
+    try {
+      await userAPI.clearSearchHistory();
+      setSearchHistory([]);
+    } catch (err) {
+      console.warn('Failed to clear history', err);
+    }
   };
 
   const handleSuggestionClick = (text) => {
@@ -224,6 +242,34 @@ export default function MainSearchBar() {
                           <div className="truncate">
                             <p className="text-sm font-medium text-slate-700 group-hover:text-blue-600 transition-colors truncate">{saved.title || 'Saved Search'}</p>
                             <p className="text-xs text-slate-500 truncate">{saved.filters?.city} {saved.filters?.locality && `, ${saved.filters.locality}`}</p>
+                          </div>
+                        </div>
+                      ))}
+                    </div>
+                  )}
+
+                  {user && searchHistory.length > 0 && (
+                    <div className="mb-4">
+                      <div className="px-4 mb-2 text-xs font-bold text-slate-400 uppercase tracking-wider flex items-center justify-between">
+                        <div className="flex items-center gap-2">
+                          <FiClock /> Recent Searches
+                        </div>
+                        <button onClick={handleClearHistory} className="flex items-center gap-1 text-slate-400 hover:text-red-500 transition-colors">
+                          <FiTrash2 size={12} /> Clear
+                        </button>
+                      </div>
+                      {searchHistory.slice(0, 3).map((hist, idx) => (
+                        <div 
+                          key={`hist-${idx}`} 
+                          onClick={() => handleSuggestionClick(hist.query || hist.filters?.city || 'Search')}
+                          className="px-4 py-2 hover:bg-slate-50 cursor-pointer flex items-center gap-3 group"
+                        >
+                          <div className="w-8 h-8 rounded-full bg-slate-100 text-slate-500 flex items-center justify-center shrink-0">
+                            <FiClock size={14} />
+                          </div>
+                          <div className="truncate">
+                            <p className="text-sm font-medium text-slate-700 group-hover:text-brand-600 transition-colors truncate">{hist.query || hist.filters?.city || 'Search'}</p>
+                            <span className="text-xs text-slate-400">{new Date(hist.createdAt).toLocaleDateString()}</span>
                           </div>
                         </div>
                       ))}

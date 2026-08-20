@@ -5,9 +5,9 @@ import Navbar from '@/components/layout/Navbar';
 import Link from 'next/link';
 import { useRouter } from 'next/router';
 import { useAuth } from '@/context/AuthContext';
-import { authAPI, notificationAPI } from '@/services/api';
+import { authAPI, notificationAPI, userAPI } from '@/services/api';
 import toast from 'react-hot-toast';
-import { FiLock, FiBell, FiTrash2 } from 'react-icons/fi';
+import { FiLock, FiBell, FiTrash2, FiMapPin, FiPlus } from 'react-icons/fi';
 
 
 export default function DashboardSettings() {
@@ -17,6 +17,10 @@ export default function DashboardSettings() {
   const [loading, setLoading] = useState(false);
   const [preferences, setPreferences] = useState(null);
   const [prefLoading, setPrefLoading] = useState(true);
+  const [addresses, setAddresses] = useState([]);
+  const [addressForm, setAddressForm] = useState({ label: '', street: '', city: '', state: '', zip: '', isDefault: false });
+  const [showAddressForm, setShowAddressForm] = useState(false);
+  const [addrLoading, setAddrLoading] = useState(false);
 
   useEffect(() => {
     if (authLoading) return;
@@ -34,7 +38,16 @@ export default function DashboardSettings() {
         setPrefLoading(false);
       }
     };
+    const fetchAddresses = async () => {
+      try {
+        const { data } = await userAPI.getAddresses();
+        setAddresses(data.data || []);
+      } catch (err) {
+        console.warn('Failed to load addresses', err);
+      }
+    };
     fetchPrefs();
+    fetchAddresses();
   }, [user, router]);
 
   if (!user) return null;
@@ -64,6 +77,33 @@ export default function DashboardSettings() {
       toast.success('Notification preferences updated');
     } catch (err) {
       toast.error('Failed to update preferences');
+    }
+  };
+
+  const handleAddAddress = async (e) => {
+    e.preventDefault();
+    setAddrLoading(true);
+    try {
+      const { data } = await userAPI.addAddress(addressForm);
+      setAddresses([...addresses, data.data]);
+      toast.success('Address added successfully');
+      setAddressForm({ label: '', street: '', city: '', state: '', zip: '', isDefault: false });
+      setShowAddressForm(false);
+    } catch (err) {
+      toast.error('Failed to add address');
+    } finally {
+      setAddrLoading(false);
+    }
+  };
+
+  const handleDeleteAddress = async (id) => {
+    if (!confirm('Delete this address?')) return;
+    try {
+      await userAPI.deleteAddress(id);
+      setAddresses(addresses.filter(a => a._id !== id));
+      toast.success('Address deleted');
+    } catch (err) {
+      toast.error('Failed to delete address');
     }
   };
 
@@ -142,6 +182,79 @@ export default function DashboardSettings() {
           </div>
         ) : (
           <p className="text-sm text-slate-500">Unable to load preferences.</p>
+        )}
+      </div>
+
+      <div className="bg-white dark:bg-slate-800 rounded-xl border border-slate-200 dark:border-slate-700 p-6 mb-6">
+        <div className="flex items-center justify-between mb-4">
+          <h2 className="text-lg font-semibold text-slate-900 dark:text-white flex items-center gap-2">
+            <FiMapPin className="text-brand-600" /> Address Book
+          </h2>
+          <button 
+            onClick={() => setShowAddressForm(!showAddressForm)} 
+            className="text-sm font-medium text-brand-600 hover:text-brand-700 flex items-center gap-1"
+          >
+            <FiPlus /> Add New
+          </button>
+        </div>
+
+        {showAddressForm && (
+          <form onSubmit={handleAddAddress} className="mb-6 bg-slate-50 dark:bg-slate-900 p-4 rounded-xl border border-slate-200 dark:border-slate-700 space-y-4">
+            <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
+              <div>
+                <label className="block text-sm text-slate-600 dark:text-slate-400 mb-1">Label (e.g. Home, Office)</label>
+                <input required type="text" value={addressForm.label} onChange={(e) => setAddressForm({...addressForm, label: e.target.value})} className="w-full px-3 py-2 rounded-lg border border-slate-300 dark:border-slate-600 bg-white dark:bg-slate-800 text-sm" />
+              </div>
+              <div>
+                <label className="block text-sm text-slate-600 dark:text-slate-400 mb-1">Street Address</label>
+                <input required type="text" value={addressForm.street} onChange={(e) => setAddressForm({...addressForm, street: e.target.value})} className="w-full px-3 py-2 rounded-lg border border-slate-300 dark:border-slate-600 bg-white dark:bg-slate-800 text-sm" />
+              </div>
+              <div>
+                <label className="block text-sm text-slate-600 dark:text-slate-400 mb-1">City</label>
+                <input required type="text" value={addressForm.city} onChange={(e) => setAddressForm({...addressForm, city: e.target.value})} className="w-full px-3 py-2 rounded-lg border border-slate-300 dark:border-slate-600 bg-white dark:bg-slate-800 text-sm" />
+              </div>
+              <div>
+                <label className="block text-sm text-slate-600 dark:text-slate-400 mb-1">State / Province</label>
+                <input required type="text" value={addressForm.state} onChange={(e) => setAddressForm({...addressForm, state: e.target.value})} className="w-full px-3 py-2 rounded-lg border border-slate-300 dark:border-slate-600 bg-white dark:bg-slate-800 text-sm" />
+              </div>
+              <div>
+                <label className="block text-sm text-slate-600 dark:text-slate-400 mb-1">Zip / Postal Code</label>
+                <input required type="text" value={addressForm.zip} onChange={(e) => setAddressForm({...addressForm, zip: e.target.value})} className="w-full px-3 py-2 rounded-lg border border-slate-300 dark:border-slate-600 bg-white dark:bg-slate-800 text-sm" />
+              </div>
+              <div className="flex items-center mt-6">
+                <label className="flex items-center gap-2 cursor-pointer">
+                  <input type="checkbox" checked={addressForm.isDefault} onChange={(e) => setAddressForm({...addressForm, isDefault: e.target.checked})} className="rounded text-brand-600" />
+                  <span className="text-sm text-slate-600 dark:text-slate-400">Set as default</span>
+                </label>
+              </div>
+            </div>
+            <div className="flex justify-end gap-2 pt-2">
+              <button type="button" onClick={() => setShowAddressForm(false)} className="px-4 py-2 text-sm text-slate-600 hover:bg-slate-200 dark:hover:bg-slate-800 rounded-lg">Cancel</button>
+              <button type="submit" disabled={addrLoading} className="px-4 py-2 bg-brand-600 text-white rounded-lg text-sm font-medium hover:bg-brand-700 disabled:opacity-50">Save Address</button>
+            </div>
+          </form>
+        )}
+
+        {addresses.length === 0 ? (
+          <p className="text-sm text-slate-500">No addresses saved yet.</p>
+        ) : (
+          <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
+            {addresses.map((addr) => (
+              <div key={addr._id} className="p-4 rounded-xl border border-slate-200 dark:border-slate-700 relative group">
+                <div className="flex justify-between items-start mb-2">
+                  <h3 className="font-bold text-slate-800 dark:text-slate-200 flex items-center gap-2">
+                    {addr.label}
+                    {addr.isDefault && <span className="text-[10px] bg-brand-100 text-brand-700 px-2 py-0.5 rounded-full">Default</span>}
+                  </h3>
+                  <button onClick={() => handleDeleteAddress(addr._id)} className="text-slate-400 hover:text-red-500 opacity-0 group-hover:opacity-100 transition-opacity">
+                    <FiTrash2 size={14} />
+                  </button>
+                </div>
+                <p className="text-sm text-slate-600 dark:text-slate-400">{addr.street}</p>
+                <p className="text-sm text-slate-600 dark:text-slate-400">{addr.city}, {addr.state} {addr.zip}</p>
+              </div>
+            ))}
+          </div>
         )}
       </div>
 
