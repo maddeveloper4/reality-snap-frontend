@@ -7,7 +7,7 @@ import { useAuth } from '@/context/AuthContext';
 import { CITY } from '@/utils/locations';
 import FloatingSearchBar from '@/components/common/FloatingSearchBar';
 import { 
-  FiSearch, FiMapPin, FiStar, FiHome, FiTrendingUp, FiActivity, FiChevronDown
+  FiSearch, FiMapPin, FiStar, FiHome, FiTrendingUp, FiActivity, FiChevronDown, FiFilter
 } from 'react-icons/fi';
 
 export default function BrokersPage() {
@@ -89,8 +89,11 @@ export default function BrokersPage() {
                   <FiChevronDown className="absolute right-4 top-1/2 -translate-y-1/2 text-slate-400 pointer-events-none" />
                 </div>
 
-                <div className="p-2 w-full md:w-auto shrink-0">
-                  <button type="submit" className="w-full md:w-auto px-8 py-2.5 bg-transparent border-2 border-[#0E9B00] text-[#0E9B00] font-bold rounded-lg hover:bg-[#ECFCE6] transition-colors flex items-center justify-center gap-2">
+                <div className="p-2 w-full md:w-auto shrink-0 flex gap-2">
+                  <button type="button" className="flex-1 md:w-auto px-6 py-2.5 bg-slate-100 border-2 border-slate-200 text-slate-700 font-bold rounded-lg hover:bg-slate-200 transition-colors flex items-center justify-center gap-2">
+                    <FiFilter /> Filters
+                  </button>
+                  <button type="submit" className="flex-1 md:w-auto px-8 py-2.5 bg-transparent border-2 border-[#0E9B00] text-[#0E9B00] font-bold rounded-lg hover:bg-[#ECFCE6] transition-colors flex items-center justify-center gap-2">
                     <FiSearch /> Search
                   </button>
                 </div>
