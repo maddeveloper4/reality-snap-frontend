@@ -49,7 +49,20 @@ export default function CreateAuctionPage() {
 
     setLoading(true);
     try {
-      await auctionAPI.create(form);
+      const selectedProperty = myProperties.find(p => (p._id || p.id) === form.propertyId);
+      const title = selectedProperty?.title ? `Auction: ${selectedProperty.title}` : `Auction Property ${form.propertyId.substring(0, 6)}`;
+      
+      const payload = {
+        property: form.propertyId,
+        title: title,
+        startingBid: Number(form.reservePrice), // Using reserve price as starting bid for simplicity
+        reservePrice: Number(form.reservePrice),
+        minBidIncrement: 50000, // Hardcoded default minimum increment
+        startTime: new Date(form.startDate).toISOString(),
+        endTime: new Date(form.endDate).toISOString()
+      };
+
+      await auctionAPI.create(payload);
       toast.success('Auction created successfully! Waiting for admin approval.');
       router.push('/dashboard');
     } catch (error) {
