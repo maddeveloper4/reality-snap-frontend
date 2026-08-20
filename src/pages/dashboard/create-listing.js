@@ -53,9 +53,13 @@ export default function CreateListingPage() {
   const handleFileUpload = async (files) => {
     const validImages = [];
     const validVideos = [];
+    const allowedImageTypes = ['image/jpeg', 'image/png', 'image/webp'];
+    const allowedVideoTypes = ['video/mp4'];
+    
     for (const file of files) {
-      if (file.type.startsWith('image/')) validImages.push(file);
-      else if (file.type.startsWith('video/')) validVideos.push(file);
+      if (allowedImageTypes.includes(file.type)) validImages.push(file);
+      else if (allowedVideoTypes.includes(file.type)) validVideos.push(file);
+      else toast.error(`File ${file.name} has an unsupported format and was skipped.`);
     }
     
     if (validImages.length > 0) {

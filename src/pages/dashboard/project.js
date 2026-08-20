@@ -97,6 +97,7 @@ export default function DashboardProject() {
   const buildPayload = () => ({
     name: form.name.trim(),
     description: form.description.trim(),
+    projectType: form.propertyType,
     propertyType: form.propertyType,
     status: form.status,
     address: {
@@ -105,14 +106,12 @@ export default function DashboardProject() {
       state: STATE,
     },
     priceRange: {
-      min: Number(form.minPrice) || 0,
-      max: Number(form.maxPrice) || 0,
+      min: Number(form.minPrice) || undefined,
+      max: Number(form.maxPrice) || undefined,
     },
-    ...(form.totalUnits !== '' && { totalUnits: Number(form.totalUnits) }),
-    ...(form.reraNumber.trim() && { reraNumber: form.reraNumber.trim() }),
-    ...(form.amenities.trim() && {
-      amenities: form.amenities.split(',').map((a) => a.trim()).filter(Boolean),
-    }),
+    totalUnits: form.totalUnits ? Number(form.totalUnits) : undefined,
+    reraNumber: form.reraNumber?.trim() || undefined,
+    amenities: form.amenities.split(',').map((a) => a.trim()).filter(Boolean),
   });
 
   // Each step gates the next so validation errors surface here, not from the API.
