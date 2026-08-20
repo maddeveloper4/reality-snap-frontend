@@ -25,6 +25,9 @@ export default function AuctionDetailPage() {
   const [showRegModal, setShowRegModal] = useState(false);
   const [regLoading, setRegLoading] = useState(false);
   const [isRegistered, setIsRegistered] = useState(false);
+  const [showBidModal, setShowBidModal] = useState(false);
+  const [bidAmount, setBidAmount] = useState('');
+  const [bidLoading, setBidLoading] = useState(false);
   
   // Document Viewer State
   const [viewDocument, setViewDocument] = useState(null);
@@ -77,6 +80,28 @@ export default function AuctionDetailPage() {
       toast.error(err.response?.data?.message || 'Failed to register');
     } finally {
       setRegLoading(false);
+    }
+  };
+  const handlePlaceBid = async () => {
+    if (!user) {
+      toast.error('Please login to place a bid');
+      router.push('/auth/login');
+      return;
+    }
+    
+    setBidLoading(true);
+    try {
+      await auctionAPI.placeBid(auction._id, { bidAmount: Number(bidAmount) });
+      toast.success('Bid placed successfully!');
+      setShowBidModal(false);
+      setBidAmount('');
+      // Reload auction data to show updated bid
+      const res = await auctionAPI.getById(id);
+      setAuction(res.data?.data || null);
+    } catch (err) {
+      toast.error(err.response?.data?.message || 'Failed to place bid');
+    } finally {
+      setBidLoading(false);
     }
   };
 
@@ -275,12 +300,21 @@ export default function AuctionDetailPage() {
                       <FiDownload /> Download Brochure
                     </button>
                     {isRegistered ? (
-                      <button 
-                        className="w-full bg-slate-100 text-slate-600 font-bold rounded-xl py-4 flex items-center justify-center gap-2 cursor-not-allowed border border-slate-200"
-                        disabled
-                      >
-                        <FiCheckCircle size={18} className="text-green-600" /> Already Registered
-                      </button>
+                      auction.status === 'live' ? (
+                        <button 
+                          className="w-full bg-brand-600 text-white font-bold rounded-xl py-4 hover:bg-brand-700 transition-colors shadow-md shadow-brand-600/20 flex items-center justify-center gap-2 text-lg"
+                          onClick={() => setShowBidModal(true)}
+                        >
+                          Place Bid
+                        </button>
+                      ) : (
+                        <button 
+                          className="w-full bg-slate-100 text-slate-600 font-bold rounded-xl py-4 flex items-center justify-center gap-2 cursor-not-allowed border border-slate-200"
+                          disabled
+                        >
+                          <FiCheckCircle size={18} className="text-green-600" /> Already Registered
+                        </button>
+                      )
                     ) : (
                       <button 
                         className="w-full bg-green-600 text-white font-bold rounded-xl py-4 hover:bg-green-700 transition-colors shadow-md shadow-green-600/20"
@@ -319,6 +353,29 @@ export default function AuctionDetailPage() {
                   </div>
                 </div>
               </div>
+
+              {/* Bid History Feed */}
+              {auction.bids && auction.bids.length > 0 && (
+                <div className="bg-white rounded-2xl p-6 shadow-sm border border-slate-200">
+                  <div className="flex justify-between items-end mb-4 pb-2 border-b border-slate-100">
+                    <h3 className="font-bold text-slate-900">Bid History</h3>
+                    <span className="text-xs font-bold text-brand-600 bg-brand-50 px-2 py-1 rounded">{auction.bids.length} Bids</span>
+                  </div>
+                  <div className="space-y-3 max-h-[300px] overflow-y-auto pr-2 custom-scrollbar">
+                    {[...auction.bids].sort((a, b) => new Date(b.createdAt) - new Date(a.createdAt)).map((bid, idx) => (
+                      <div key={bid._id || idx} className="flex justify-between items-center p-3 bg-slate-50 border border-slate-100 rounded-xl">
+                        <div>
+                          <p className="font-bold text-slate-900">{formatPrice(bid.amount)}</p>
+                          <p className="text-[10px] text-slate-500">{new Date(bid.createdAt).toLocaleString('en-IN', { month: 'short', day: 'numeric', hour: '2-digit', minute: '2-digit' })}</p>
+                        </div>
+                        {idx === 0 ? (
+                          <span className="text-[10px] font-bold text-emerald-700 bg-emerald-100 px-2 py-1 rounded">Highest</span>
+                        ) : null}
+                      </div>
+                    ))}
+                  </div>
+                </div>
+              )}
 
               {/* Legal Documents */}
               {auction.documents?.length > 0 && (
@@ -388,6 +445,60 @@ export default function AuctionDetailPage() {
                 <button onClick={() => setShowRegModal(false)} className="px-5 py-2.5 rounded-lg border border-slate-300 text-sm font-medium text-slate-700 hover:bg-slate-50">Cancel</button>
                 <button onClick={handleRegister} disabled={regLoading} className="px-5 py-2.5 rounded-lg bg-green-600 text-white text-sm font-medium hover:bg-green-700 disabled:opacity-50">
                   {regLoading ? 'Registering...' : 'Confirm Registration'}
+                </button>
+              </div>
+            </div>
+          </div>
+        </div>
+      )}
+
+      {/* Place Bid Modal */}
+      {showBidModal && (
+        <div className="fixed inset-0 z-50 flex items-center justify-center bg-slate-900/60 p-4 backdrop-blur-sm">
+          <div className="bg-white w-full max-w-md rounded-2xl overflow-hidden shadow-2xl">
+            <div className="flex justify-between items-center p-6 border-b border-slate-100">
+              <h3 className="font-bold text-lg text-slate-900">Place Your Bid</h3>
+              <button onClick={() => setShowBidModal(false)} className="p-2 text-slate-400 hover:bg-slate-100 rounded-full transition-colors"><FiX size={20} /></button>
+            </div>
+            <div className="p-6">
+              <div className="bg-slate-50 rounded-xl p-4 border border-slate-100 mb-6 flex justify-between items-center">
+                <div>
+                  <p className="text-xs text-slate-500 font-bold uppercase mb-1">Current Highest Bid</p>
+                  <p className="text-xl font-black text-slate-900">{formatPrice(auction.currentHighestBid || auction.reservePrice)}</p>
+                </div>
+                <div className="text-right">
+                  <p className="text-xs text-slate-500 font-bold uppercase mb-1">Min. Increment</p>
+                  <p className="text-sm font-bold text-brand-600">+{formatPrice(auction.bidIncrement || 500000)}</p>
+                </div>
+              </div>
+              
+              <div className="mb-6">
+                <label className="block text-sm font-bold text-slate-700 mb-2">Your Bid Amount</label>
+                <div className="relative">
+                  <span className="absolute left-4 top-1/2 -translate-y-1/2 text-slate-500 font-bold">₹</span>
+                  <input 
+                    type="number"
+                    className="w-full pl-8 pr-4 py-3 bg-white border-2 border-slate-200 rounded-xl font-bold text-lg focus:outline-none focus:border-brand-500"
+                    placeholder="Enter amount"
+                    value={bidAmount}
+                    onChange={(e) => setBidAmount(e.target.value)}
+                    min={(auction.currentHighestBid || auction.reservePrice) + (auction.bidIncrement || 500000)}
+                    step={auction.bidIncrement || 500000}
+                  />
+                </div>
+                <p className="text-xs text-slate-500 mt-2">
+                  Minimum acceptable bid: {formatPrice((auction.currentHighestBid || auction.reservePrice) + (auction.bidIncrement || 500000))}
+                </p>
+              </div>
+
+              <div className="flex justify-end gap-3">
+                <button onClick={() => setShowBidModal(false)} className="px-5 py-2.5 rounded-lg border border-slate-300 text-sm font-medium text-slate-700 hover:bg-slate-50">Cancel</button>
+                <button 
+                  onClick={handlePlaceBid} 
+                  disabled={bidLoading || !bidAmount || Number(bidAmount) < ((auction.currentHighestBid || auction.reservePrice) + (auction.bidIncrement || 500000))} 
+                  className="px-5 py-2.5 rounded-lg bg-brand-600 text-white text-sm font-medium hover:bg-brand-700 disabled:opacity-50"
+                >
+                  {bidLoading ? 'Placing Bid...' : 'Submit Bid'}
                 </button>
               </div>
             </div>
