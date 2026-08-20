@@ -50,6 +50,8 @@ export function getDashboardLinks(role) {
       { href: '/dashboard/chat', label: 'Messages', icon: FiMessageSquare },
       { href: '/dashboard/reviews', label: 'My Reviews', icon: FiStar },
       { href: '/saved', label: 'Saved Properties', icon: FiList },
+      { href: '/saved-searches', label: 'Saved Searches', icon: FiList },
+      { href: '/notifications', label: 'Notifications', icon: FiFileText },
       { href: '/dashboard/support', label: 'Help & Support', icon: FiHelpCircle },
       { href: '/dashboard/settings', label: 'Settings', icon: FiSettings },
     ];
