@@ -289,11 +289,6 @@ export default function PropertyDetailPage() {
                     {formatPrice(property.price)}{isRent ? ' / month' : ''}
                   </p>
                 </div>
-                {user?.role !== 'vendor' && user?.role !== 'admin' && (
-                  <button onClick={() => document.getElementById('contact-form')?.scrollIntoView({ behavior: 'smooth' })} className="px-8 py-3 bg-[#0E9B00] text-white font-bold rounded-xl hover:bg-[#0F7715] transition-colors shadow-sm">
-                    Contact Agent
-                  </button>
-                )}
               </div>
 
               {/* Description */}
