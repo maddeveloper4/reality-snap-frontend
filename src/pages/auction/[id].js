@@ -1,10 +1,16 @@
 import React, { useEffect, useState } from 'react';
 import Head from 'next/head';
 import { useRouter } from 'next/router';
+import dynamic from 'next/dynamic';
 import { auctionAPI } from '@/services/api';
 import AuctionTimer from '@/components/auction/AuctionTimer';
 import { formatPrice } from '@/utils/cn';
-import { FiMapPin, FiDownload, FiCheckCircle, FiFileText } from 'react-icons/fi';
+import { FiMapPin, FiDownload, FiCheckCircle, FiFileText, FiMap } from 'react-icons/fi';
+
+const PropertyMap = dynamic(() => import('@/components/map/PropertyMap'), {
+  ssr: false,
+  loading: () => <div className="h-full w-full bg-slate-100 animate-pulse"></div>,
+});
 
 export default function AuctionDetailPage() {
   const router = useRouter();
@@ -158,14 +164,15 @@ export default function AuctionDetailPage() {
               </div>
             </div>
 
-            {/* Property Location Map (Mock) */}
+            {/* Property Location Map */}
             <div className="bg-white rounded-2xl p-6 shadow-sm border border-slate-200">
                <h2 className="text-xl font-bold text-slate-900 mb-6 border-b border-slate-100 pb-4">Property Location</h2>
-               <div className="w-full h-64 bg-slate-200 rounded-xl overflow-hidden relative flex items-center justify-center border border-slate-300">
-                  <span className="text-slate-500 font-bold">Interactive Map Placeholder</span>
-                  <div className="absolute top-1/2 left-1/2 transform -translate-x-1/2 -translate-y-1/2">
-                    <FiMapPin className="text-4xl text-red-500 drop-shadow-md" />
-                  </div>
+               <div className="w-full h-64 bg-slate-200 rounded-xl overflow-hidden relative border border-slate-300 z-0">
+                  <PropertyMap
+                    properties={[{ ...auction.property, coords: auction.property?.location?.coordinates ? { lng: auction.property.location.coordinates[0], lat: auction.property.location.coordinates[1] } : { lat: 17.3850, lng: 78.4867 } }]}
+                    center={auction.property?.location?.coordinates ? { lng: auction.property.location.coordinates[0], lat: auction.property.location.coordinates[1] } : { lat: 17.3850, lng: 78.4867 }}
+                    zoom={15}
+                  />
                </div>
             </div>
             
