@@ -23,6 +23,8 @@ export default function DashboardSubscription() {
   const [plans, setPlans] = useState([]);
   const [history, setHistory] = useState([]);
   const [loading, setLoading] = useState(true);
+  const [refundId, setRefundId] = useState(null);
+  const [refundReason, setRefundReason] = useState('');
 
   useEffect(() => { 
     if (!authLoading && !user) router.push('/auth/login'); 
@@ -59,6 +61,19 @@ export default function DashboardSubscription() {
       const rzp = new window.Razorpay(options);
       rzp.open();
     } catch (err) { console.error(err); }
+  };
+
+  const handleRefund = async (e) => {
+    e.preventDefault();
+    if (!refundReason.trim()) return;
+    try {
+      await paymentAPI.requestRefund({ subscriptionId: refundId, reason: refundReason });
+      setHistory(history.map(h => h._id === refundId ? { ...h, status: 'refund_requested' } : h));
+      setRefundId(null);
+      setRefundReason('');
+    } catch (err) {
+      console.error(err);
+    }
   };
 
   if (!user) return null;
@@ -130,6 +145,7 @@ export default function DashboardSubscription() {
                   <th className="text-left py-2 text-slate-500 font-medium">Plan</th>
                   <th className="text-left py-2 text-slate-500 font-medium">Amount</th>
                   <th className="text-left py-2 text-slate-500 font-medium">Status</th>
+                  <th className="text-right py-2 text-slate-500 font-medium">Action</th>
                 </tr></thead>
                 <tbody>
                   {history.map((h) => (
@@ -137,7 +153,18 @@ export default function DashboardSubscription() {
                       <td className="py-3 text-slate-600 dark:text-slate-300">{new Date(h.createdAt).toLocaleDateString('en-IN')}</td>
                       <td className="py-3 text-slate-900 dark:text-white capitalize">{h.plan}</td>
                       <td className="py-3 font-medium text-slate-900 dark:text-white">{formatPrice(h.amount)}</td>
-                      <td className="py-3"><span className={`px-2 py-0.5 text-xs rounded-full ${h.status === 'captured' ? 'bg-green-100 text-green-700' : 'bg-slate-100 text-slate-700'}`}>{h.status}</span></td>
+                      <td className="py-3">
+                        <span className={`px-2 py-0.5 text-xs rounded-full ${h.status === 'captured' ? 'bg-green-100 text-green-700' : h.status === 'refund_requested' ? 'bg-amber-100 text-amber-700' : 'bg-slate-100 text-slate-700'}`}>
+                          {h.status}
+                        </span>
+                      </td>
+                      <td className="py-3 text-right">
+                        {h.status === 'captured' && (
+                          <button onClick={() => setRefundId(h._id)} className="text-xs text-brand-600 hover:text-brand-700 font-medium">
+                            Request Refund
+                          </button>
+                        )}
+                      </td>
                     </tr>
                   ))}
                 </tbody>
@@ -146,6 +173,32 @@ export default function DashboardSubscription() {
           )}
         </main>
       </div>
+
+      {refundId && (
+        <div className="fixed inset-0 bg-slate-900/50 z-50 flex items-center justify-center p-4 backdrop-blur-sm">
+          <div className="bg-white dark:bg-slate-800 rounded-xl p-6 w-full max-w-md shadow-2xl">
+            <h3 className="text-lg font-bold text-slate-900 dark:text-white mb-4">Request Refund</h3>
+            <p className="text-sm text-slate-500 mb-4">Are you sure you want to request a refund for this subscription payment?</p>
+            <form onSubmit={handleRefund}>
+              <div className="mb-4">
+                <label className="block text-sm font-medium mb-1">Reason for Refund</label>
+                <textarea
+                  required
+                  rows="3"
+                  className="w-full px-3 py-2 border rounded-lg dark:bg-slate-900 dark:border-slate-700 focus:outline-none focus:border-brand-500 text-sm"
+                  placeholder="Tell us why you are requesting a refund..."
+                  value={refundReason}
+                  onChange={e => setRefundReason(e.target.value)}
+                ></textarea>
+              </div>
+              <div className="flex justify-end gap-3">
+                <button type="button" onClick={() => setRefundId(null)} className="px-4 py-2 border rounded-lg hover:bg-slate-50 dark:hover:bg-slate-700 text-sm">Cancel</button>
+                <button type="submit" className="px-4 py-2 bg-brand-600 text-white rounded-lg hover:bg-brand-700 text-sm">Submit Request</button>
+              </div>
+            </form>
+          </div>
+        </div>
+      )}
     </div>
   );
 }
