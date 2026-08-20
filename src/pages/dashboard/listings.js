@@ -85,7 +85,7 @@ export default function DashboardListings() {
                       <td className="px-4 py-3 font-medium text-slate-900 dark:text-white">{formatPrice(listing.price)}</td>
                       <td className="px-4 py-3">
                         <select value={listing.status} onChange={(e) => handleStatusChange(listing._id, e.target.value)} className="px-2 py-1 text-xs rounded-full border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-800">
-                          <option value="available">Available</option><option value="sold">Sold</option><option value="rented">Rented</option><option value="pending">Pending</option>
+                          <option value="available">Available</option><option value="sold">Sold</option><option value="rented">Rented</option><option value="pending">Pending</option><option value="in-auction" disabled>In Auction</option>
                         </select>
                       </td>
                       <td className="px-4 py-3 text-slate-600 dark:text-slate-300">{listing.analytics?.views || 0}</td>

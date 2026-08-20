@@ -26,7 +26,10 @@ export default function EditAuctionPage() {
     status: '',
     termsAccepted: false
   });
-  const [documents, setDocuments] = useState([]);
+  const [existingDocuments, setExistingDocuments] = useState([]);
+  const [newDocFile, setNewDocFile] = useState(null);
+  const [newDocCategory, setNewDocCategory] = useState('property_details');
+  const [uploadingDoc, setUploadingDoc] = useState(false);
 
   useEffect(() => {
     if (authLoading) return;
@@ -43,6 +46,8 @@ export default function EditAuctionPage() {
         if (id) {
           const aucRes = await auctionAPI.getOne(id);
           const auction = aucRes.data.data;
+          
+          setExistingDocuments(auction.documents || []);
           
           setForm({
             propertyId: typeof auction.property === 'object' ? auction.property._id : auction.property,
@@ -65,6 +70,43 @@ export default function EditAuctionPage() {
     fetchData();
   }, [user, authLoading, id, router]);
 
+  const handleDeleteDocument = async (docId) => {
+    if (!confirm('Are you sure you want to delete this document?')) return;
+    try {
+      await auctionAPI.deleteDocument(id, docId);
+      setExistingDocuments(existingDocuments.filter(d => (d._id || d.id) !== docId));
+      toast.success('Document deleted');
+    } catch (err) {
+      toast.error('Failed to delete document');
+    }
+  };
+
+  const handleUploadDocument = async () => {
+    if (!newDocFile) return toast.error('Select a file first');
+    setUploadingDoc(true);
+    try {
+      const formData = new FormData();
+      formData.append('documents', newDocFile);
+      const uploadRes = await import('@/services/api').then(m => m.uploadAPI.documents(formData));
+      const urls = uploadRes.data?.urls || uploadRes.data?.data?.urls || [];
+      const url = urls[0];
+
+      if (url) {
+        // Wait, backend might return the document inside docRes.data.data or docRes.data.data.documents.
+        // Let's just refetch or optimistically add it.
+        const res = await auctionAPI.addDocument(id, { name: newDocFile.name, url, category: newDocCategory });
+        // The backend `addAuctionDocumentController` returns the updated auction
+        setExistingDocuments(res.data.data.documents || []);
+        setNewDocFile(null);
+        toast.success('Document added successfully');
+      }
+    } catch (err) {
+      toast.error(err.response?.data?.message || 'Failed to upload document');
+    } finally {
+      setUploadingDoc(false);
+    }
+  };
+
   const handleSubmit = async (e) => {
     e.preventDefault();
     if (!form.propertyId || !form.reservePrice || !form.startDate || !form.endDate || !form.termsAccepted) {
@@ -79,17 +121,8 @@ export default function EditAuctionPage() {
 
     setLoading(true);
     try {
-      let uploadedDocs = [];
-      if (documents.length > 0) {
-        const formData = new FormData();
-        documents.forEach(file => formData.append('documents', file)); // Backend expects 'documents'
-        const res = await import('@/services/api').then(m => m.uploadAPI.documents(formData));
-        const urls = res.data?.urls || res.data?.data?.urls || [];
-        uploadedDocs = documents.map((file, i) => ({
-          name: file.name,
-          url: urls[i] || 'https://via.placeholder.com/150'
-        }));
-      }
+      // Remove the bulk document upload from standard save. We manage docs separately now.
+
 
       const payload = {
         property: form.propertyId,
@@ -101,10 +134,8 @@ export default function EditAuctionPage() {
         status: form.status || undefined
       };
       
-      // Only include documents if new ones are uploaded
-      if (uploadedDocs.length > 0) {
-        payload.documents = uploadedDocs;
-      }
+      // Documents are managed separately, no need to include them in the general update payload.
+
 
       await auctionAPI.update(id, payload);
       toast.success('Auction updated successfully!');
@@ -249,14 +280,63 @@ export default function EditAuctionPage() {
                   />
                 </div>
 
-                <div>
-                  <label className="block text-sm font-medium text-slate-700 mb-2">Update Legal & Property Documents</label>
-                  <MediaUploader
-                    maxFiles={5}
-                    accept="application/pdf,.doc,.docx"
-                    onChange={(files) => setDocuments(files)}
-                  />
-                  <p className="text-xs text-slate-500 mt-2">Uploading new documents will replace the existing ones. Leave empty to keep existing documents.</p>
+                <div className="pt-6 border-t border-slate-100">
+                  <h3 className="text-lg font-bold text-slate-900 mb-4">Manage Documents</h3>
+                  
+                  {existingDocuments.length > 0 ? (
+                    <div className="space-y-3 mb-6">
+                      {existingDocuments.map((doc, idx) => (
+                        <div key={doc._id || idx} className="flex items-center justify-between p-3 bg-slate-50 border border-slate-200 rounded-lg">
+                          <div>
+                            <p className="font-bold text-sm text-slate-800">{doc.name}</p>
+                            <p className="text-xs text-slate-500 capitalize">{doc.category?.replace('_', ' ')}</p>
+                          </div>
+                          <div className="flex gap-2">
+                            <a href={doc.url} target="_blank" rel="noopener noreferrer" className="text-sm text-brand-600 hover:underline">View</a>
+                            <button type="button" onClick={() => handleDeleteDocument(doc._id)} className="text-sm text-red-600 hover:underline">Delete</button>
+                          </div>
+                        </div>
+                      ))}
+                    </div>
+                  ) : (
+                    <p className="text-sm text-slate-500 mb-6">No documents attached to this auction yet.</p>
+                  )}
+
+                  <div className="bg-slate-50 p-4 rounded-xl border border-slate-200">
+                    <h4 className="text-sm font-bold text-slate-800 mb-3">Add New Document</h4>
+                    <div className="flex flex-col md:flex-row gap-3">
+                      <div className="flex-1">
+                        <select 
+                          value={newDocCategory} 
+                          onChange={e => setNewDocCategory(e.target.value)}
+                          className="w-full px-3 py-2 rounded border border-slate-300 text-sm focus:outline-none focus:border-brand-500"
+                        >
+                          <option value="auction_notice">Auction Notice</option>
+                          <option value="property_details">Property Details</option>
+                          <option value="sale_terms">Sale Terms</option>
+                          <option value="emd_details">EMD Details</option>
+                          <option value="title_report">Title Report</option>
+                          <option value="other">Other</option>
+                        </select>
+                      </div>
+                      <div className="flex-1">
+                        <input 
+                          type="file"
+                          accept="application/pdf,.doc,.docx,image/*"
+                          onChange={e => setNewDocFile(e.target.files[0])}
+                          className="w-full text-sm text-slate-500 file:mr-4 file:py-2 file:px-4 file:rounded file:border-0 file:text-sm file:font-semibold file:bg-brand-50 file:text-brand-700 hover:file:bg-brand-100"
+                        />
+                      </div>
+                      <button 
+                        type="button" 
+                        onClick={handleUploadDocument}
+                        disabled={uploadingDoc || !newDocFile}
+                        className="px-4 py-2 bg-brand-600 text-white text-sm font-bold rounded hover:bg-brand-700 disabled:opacity-50 shrink-0"
+                      >
+                        {uploadingDoc ? 'Uploading...' : 'Upload'}
+                      </button>
+                    </div>
+                  </div>
                 </div>
 
                 <div className="pt-4 flex items-start gap-3">

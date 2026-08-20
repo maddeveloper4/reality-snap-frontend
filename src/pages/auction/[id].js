@@ -80,6 +80,24 @@ export default function AuctionDetailPage() {
     }
   };
 
+  const handleDownloadBrochure = async () => {
+    try {
+      const toastId = toast.loading('Downloading brochure...');
+      const response = await auctionAPI.downloadBrochure(id);
+      const url = window.URL.createObjectURL(new Blob([response.data]));
+      const link = document.createElement('a');
+      link.href = url;
+      link.setAttribute('download', `auction-brochure-${id}.pdf`);
+      document.body.appendChild(link);
+      link.click();
+      link.parentNode.removeChild(link);
+      toast.success('Downloaded!', { id: toastId });
+    } catch (err) {
+      toast.error('Brochure not available');
+    }
+  };
+
+
   if (loading) return <div className="min-h-screen pt-32 flex items-center justify-center text-slate-500 font-bold text-xl">Loading auction details...</div>;
   if (!auction) return <div className="min-h-screen pt-32 flex items-center justify-center text-red-500 font-bold text-xl">Auction not found!</div>;
 
@@ -253,7 +271,7 @@ export default function AuctionDetailPage() {
                   <AuctionTimer startTime={auction.startTime} endTime={auction.endTime} status={auction.status} />
                   
                   <div className="mt-8 space-y-3">
-                    <button className="w-full bg-white border border-brand-200 text-brand-600 font-bold rounded-xl py-4 flex items-center justify-center gap-2 hover:bg-brand-50 transition-colors shadow-sm">
+                    <button onClick={handleDownloadBrochure} className="w-full bg-white border border-brand-200 text-brand-600 font-bold rounded-xl py-4 flex items-center justify-center gap-2 hover:bg-brand-50 transition-colors shadow-sm">
                       <FiDownload /> Download Brochure
                     </button>
                     {isRegistered ? (

@@ -82,6 +82,9 @@ export const propertyAPI = {
   report: (id, data) => api.post(`/properties/${id}/report`, data),
   getLocalityStats: (params) => api.get('/properties/locality-stats', { params }),
   getExploreBundle: (params) => api.get('/properties/explore-bundle', { params }),
+  getSold: (params) => api.get('/properties/sold', { params }),
+  getRented: (params) => api.get('/properties/rented', { params }),
+  getInAuction: (params) => api.get('/properties/in-auction', { params }),
 };
 
 export const vendorAPI = {
@@ -230,6 +233,9 @@ export const auctionAPI = {
   getMyAuctions: () => api.get('/auctions/my-auctions'),
   getRegistrations: (id) => api.get(`/auctions/${id}/registrations`),
   settleEscrow: (id, regId, data) => api.post(`/auctions/${id}/registrations/${regId}/settle`, data),
+  downloadBrochure: (id) => api.get(`/auctions/${id}/brochure`, { responseType: 'blob' }),
+  addDocument: (id, data) => api.post(`/auctions/${id}/documents`, data),
+  deleteDocument: (id, docId) => api.delete(`/auctions/${id}/documents/${docId}`),
 };
 
 export const aiAPI = {

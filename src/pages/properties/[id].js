@@ -239,6 +239,35 @@ export default function PropertyDetailPage() {
             </div>
           )}
 
+          {/* Lifecycle Status Banner */}
+          {(property.status === 'in-auction' || property.status === 'sold' || property.status === 'rented') && (
+            <div className={`mb-6 p-4 rounded-xl border flex items-center justify-between shadow-sm ${
+              property.status === 'sold' || property.status === 'rented' 
+                ? 'bg-slate-50 border-slate-200' 
+                : 'bg-red-50 border-red-200'
+            }`}>
+              <div>
+                <h3 className={`font-bold text-lg ${
+                  property.status === 'sold' || property.status === 'rented' ? 'text-slate-800' : 'text-red-700'
+                }`}>
+                  {property.status === 'sold' ? 'This Property is Sold' : property.status === 'rented' ? 'This Property is Rented' : 'This Property is Under Auction'}
+                </h3>
+                <p className={`text-sm ${
+                  property.status === 'sold' || property.status === 'rented' ? 'text-slate-600' : 'text-red-600'
+                }`}>
+                  {property.status === 'in-auction' 
+                    ? 'Standard buying and renting inquiries are temporarily paused.' 
+                    : 'This property is no longer available.'}
+                </p>
+              </div>
+              {property.status === 'in-auction' && (
+                <Link href={`/auction/${property.activeAuction || ''}`} className="px-5 py-2 bg-red-600 text-white font-bold rounded-lg shadow hover:bg-red-700 transition-colors">
+                  View Auction
+                </Link>
+              )}
+            </div>
+          )}
+
           {/* Image Gallery */}
           <div className="mb-10">
             <div className="w-full h-[300px] md:h-[450px] rounded-2xl overflow-hidden bg-slate-100 mb-2 relative">
@@ -552,8 +581,9 @@ export default function PropertyDetailPage() {
                       <input
                         type="text"
                         required
+                        disabled={property.status !== 'available'}
                         placeholder="Your name"
-                        className="w-full px-4 py-2.5 bg-white border border-slate-200 rounded-xl text-xs focus:outline-none focus:border-[#0E9B00]"
+                        className="w-full px-4 py-2.5 bg-white border border-slate-200 rounded-xl text-xs focus:outline-none focus:border-[#0E9B00] disabled:opacity-60 disabled:bg-slate-50"
                         value={contactForm.name}
                         onChange={e => setContactForm({ ...contactForm, name: e.target.value })}
                       />
@@ -563,8 +593,9 @@ export default function PropertyDetailPage() {
                       <input
                         type="email"
                         required
+                        disabled={property.status !== 'available'}
                         placeholder="Your email"
-                        className="w-full px-4 py-2.5 bg-white border border-slate-200 rounded-xl text-xs focus:outline-none focus:border-[#0E9B00]"
+                        className="w-full px-4 py-2.5 bg-white border border-slate-200 rounded-xl text-xs focus:outline-none focus:border-[#0E9B00] disabled:opacity-60 disabled:bg-slate-50"
                         value={contactForm.email}
                         onChange={e => setContactForm({ ...contactForm, email: e.target.value })}
                       />
@@ -574,8 +605,9 @@ export default function PropertyDetailPage() {
                       <input
                         type="tel"
                         required
+                        disabled={property.status !== 'available'}
                         placeholder="Your phone number"
-                        className="w-full px-4 py-2.5 bg-white border border-slate-200 rounded-xl text-xs focus:outline-none focus:border-[#0E9B00]"
+                        className="w-full px-4 py-2.5 bg-white border border-slate-200 rounded-xl text-xs focus:outline-none focus:border-[#0E9B00] disabled:opacity-60 disabled:bg-slate-50"
                         value={contactForm.phone}
                         onChange={e => setContactForm({ ...contactForm, phone: e.target.value })}
                       />
@@ -584,18 +616,19 @@ export default function PropertyDetailPage() {
                       <label className="block text-[11px] font-bold text-[#1D293D] mb-1.5">Message</label>
                       <textarea
                         required
+                        disabled={property.status !== 'available'}
                         rows={4}
-                        className="w-full px-4 py-3 bg-white border border-slate-200 rounded-xl text-xs focus:outline-none focus:border-[#0E9B00] resize-none"
+                        className="w-full px-4 py-3 bg-white border border-slate-200 rounded-xl text-xs focus:outline-none focus:border-[#0E9B00] resize-none disabled:opacity-60 disabled:bg-slate-50"
                         value={contactForm.message}
                         onChange={e => setContactForm({ ...contactForm, message: e.target.value })}
                       ></textarea>
                     </div>
                     <button
                       type="submit"
-                      disabled={sending}
-                      className="w-full py-3.5 bg-white border border-[#0E9B00] hover:bg-[#ECFCE6] text-[#0E9B00] font-bold text-xs rounded-xl transition-colors disabled:opacity-50"
+                      disabled={sending || property.status !== 'available'}
+                      className="w-full py-3.5 bg-white border border-[#0E9B00] hover:bg-[#ECFCE6] text-[#0E9B00] font-bold text-xs rounded-xl transition-colors disabled:opacity-50 disabled:hover:bg-white disabled:cursor-not-allowed"
                     >
-                      {sending ? 'Sending...' : 'Send Message'}
+                      {property.status === 'in-auction' ? 'Currently Under Auction' : property.status === 'sold' || property.status === 'rented' ? 'Not Available' : sending ? 'Sending...' : 'Send Message'}
                     </button>
                   </form>
                 </div>
