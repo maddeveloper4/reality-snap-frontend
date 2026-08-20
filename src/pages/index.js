@@ -1,8 +1,6 @@
 import { useEffect, useState } from 'react';
 import Head from 'next/head';
 import Link from 'next/link';
-import Navbar from '@/components/layout/Navbar';
-import Footer from '@/components/layout/Footer';
 import MainSearchBar from '@/components/search/MainSearchBar';
 import { analyticsAPI, builderAPI, propertyAPI } from '@/services/api';
 import { FiTrendingUp, FiMapPin, FiStar, FiArrowRight } from 'react-icons/fi';
@@ -37,12 +35,11 @@ export default function LandingPage() {
       <Head>
         <title>Reality Snap - The Smarter Way to Buy, Sell & Invest</title>
       </Head>
-      <Navbar />
       
       {/* Hero Section */}
       <div className="relative pt-32 pb-20 lg:pt-48 lg:pb-32 overflow-hidden flex flex-col items-center justify-center text-center px-4">
         <div className="absolute inset-0 z-0">
-          <img src="/images/hero-bg.jpg" alt="Hero Background" className="w-full h-full object-cover" onError={e => e.target.src = 'https://images.unsplash.com/photo-1600596542815-ffad4c1539a9?auto=format&fit=crop&w=1920&q=80'} />
+          <img src="https://images.unsplash.com/photo-1600596542815-ffad4c1539a9?auto=format&fit=crop&w=1920&q=80" alt="Hero Background" className="w-full h-full object-cover" />
           <div className="absolute inset-0 bg-black/50"></div>
         </div>
         
@@ -141,8 +138,6 @@ export default function LandingPage() {
           ))}
         </div>
       </div>
-
-      <Footer />
     </div>
   );
 }
