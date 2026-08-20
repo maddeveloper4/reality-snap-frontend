@@ -105,9 +105,9 @@ export default function Navbar() {
   const fetchNotifications = async () => {
     try {
       const { data } = await notificationAPI.getAll({ limit: 5 });
-      setNotifications(data.data || []);
-      const countRes = await notificationAPI.getUnreadCount();
-      setUnreadCount(countRes.data?.data?.count || 0);
+      const fetchedNotifications = data?.data || [];
+      setNotifications(fetchedNotifications);
+      setUnreadCount(fetchedNotifications.filter(n => !n.read).length);
     } catch (e) {
       console.warn('Failed to fetch notifications');
     }
