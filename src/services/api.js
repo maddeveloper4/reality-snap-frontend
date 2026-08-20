@@ -338,10 +338,10 @@ export const supportAPI = {
 };
 
 export const uploadAPI = {
-  propertyImages: (formData) => api.post('/uploads/property-images', formData, { headers: { 'Content-Type': 'multipart/form-data' } }),
-  propertyVideos: (formData) => api.post('/uploads/property-videos', formData, { headers: { 'Content-Type': 'multipart/form-data' } }),
-  documents: (formData) => api.post('/uploads/documents', formData, { headers: { 'Content-Type': 'multipart/form-data' } }),
-  profileImage: (formData) => api.post('/uploads/profile-image', formData, { headers: { 'Content-Type': 'multipart/form-data' } }),
+  propertyImages: (formData) => api.post('/uploads/property-images', formData),
+  propertyVideos: (formData) => api.post('/uploads/property-videos', formData),
+  documents: (formData) => api.post('/uploads/documents', formData),
+  profileImage: (formData) => api.post('/uploads/profile-image', formData),
 };
 
 export const adminAPI = {

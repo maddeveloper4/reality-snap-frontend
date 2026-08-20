@@ -82,7 +82,7 @@ export default function EditAuctionPage() {
       let uploadedDocs = [];
       if (documents.length > 0) {
         const formData = new FormData();
-        documents.forEach(file => formData.append('files', file));
+        documents.forEach(file => formData.append('documents', file)); // Backend expects 'documents'
         const res = await import('@/services/api').then(m => m.uploadAPI.documents(formData));
         const urls = res.data?.urls || res.data?.data?.urls || [];
         uploadedDocs = documents.map((file, i) => ({
