@@ -39,28 +39,6 @@ export default function MagazineSection({ articles = [] }) {
          </div>
       </div>
       
-      {/* Featured Guides Row */}
-      <div className="grid grid-cols-1 md:grid-cols-3 gap-6 mb-12">
-         {/* Buyer Guides Row */}
-         <div className="bg-white border border-slate-200 rounded-2xl p-6 hover:shadow-lg transition-shadow">
-            <p className="text-brand-600 text-xs font-bold uppercase tracking-wider mb-2">Buyer Guides</p>
-            <h3 className="font-bold text-slate-900 text-lg mb-2">First-Time Buyer Guide</h3>
-            <p className="text-sm text-slate-500 mb-4">Step-by-step walkthrough of the property purchase process in Hyderabad.</p>
-            <Link href="#" className="text-brand-600 text-sm font-bold flex items-center gap-1">Read Guide <FiArrowRight/></Link>
-         </div>
-         <div className="bg-white border border-slate-200 rounded-2xl p-6 hover:shadow-lg transition-shadow">
-            <p className="text-brand-600 text-xs font-bold uppercase tracking-wider mb-2">Buyer Guides</p>
-            <h3 className="font-bold text-slate-900 text-lg mb-2">NRI Buying Guide</h3>
-            <p className="text-sm text-slate-500 mb-4">FEMA guidelines, taxation, and documentation for NRI property purchases.</p>
-            <Link href="#" className="text-brand-600 text-sm font-bold flex items-center gap-1">Read Guide <FiArrowRight/></Link>
-         </div>
-         <div className="bg-white border border-slate-200 rounded-2xl p-6 hover:shadow-lg transition-shadow">
-            <p className="text-brand-600 text-xs font-bold uppercase tracking-wider mb-2">Buyer Guides</p>
-            <h3 className="font-bold text-slate-900 text-lg mb-2">Home Loan Walkthrough</h3>
-            <p className="text-sm text-slate-500 mb-4">Eligibility criteria, documents, comparing offers, and the application process.</p>
-            <Link href="#" className="text-brand-600 text-sm font-bold flex items-center gap-1">Read Guide <FiArrowRight/></Link>
-         </div>
-      </div>
 
       {/* Standard Articles Row */}
       <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
