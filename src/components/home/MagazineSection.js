@@ -65,14 +65,18 @@ export default function MagazineSection({ articles = [] }) {
       {/* Standard Articles Row */}
       <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
         {articles.map((art, i) => (
-          <Link href="#" key={i} className="group border border-slate-200 rounded-2xl overflow-hidden hover:shadow-xl transition-all">
-            <div className="h-48 relative overflow-hidden">
-               <img src={art.image} alt={art.title} className="w-full h-full object-cover group-hover:scale-110 transition-transform duration-500" />
+          <Link href={`/magazine/${art.slug || art._id}`} key={i} className="group border border-slate-200 rounded-2xl overflow-hidden hover:shadow-xl transition-all">
+            <div className="h-48 relative overflow-hidden bg-slate-100">
+               <img 
+                 src={art.image || art.coverImage?.url || 'https://images.unsplash.com/photo-1560518883-ce09059eeffa?auto=format&fit=crop&w=600&q=80'} 
+                 alt={art.title} 
+                 className="w-full h-full object-cover group-hover:scale-110 transition-transform duration-500" 
+               />
             </div>
             <div className="p-6 bg-white">
-              <span className="text-xs font-bold text-brand-600 uppercase tracking-wider">{art.category}</span>
+              <span className="text-xs font-bold text-brand-600 uppercase tracking-wider">{art.category?.replace('_', ' ') || 'Article'}</span>
               <h3 className="font-bold text-slate-900 text-lg mb-2 mt-1">{art.title}</h3>
-              <p className="text-sm text-slate-500 line-clamp-2">{art.desc}</p>
+              <p className="text-sm text-slate-500 line-clamp-2">{art.desc || art.content}</p>
             </div>
           </Link>
         ))}
