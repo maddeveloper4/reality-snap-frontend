@@ -1,4 +1,4 @@
-import { FiBarChart2, FiPlus, FiList, FiUsers, FiCreditCard, FiSettings, FiMessageSquare, FiHelpCircle, FiGlobe, FiDollarSign, FiBriefcase, FiShield } from 'react-icons/fi';
+import { FiBarChart2, FiPlus, FiList, FiUsers, FiCreditCard, FiSettings, FiMessageSquare, FiHelpCircle, FiGlobe, FiDollarSign, FiBriefcase, FiShield, FiFileText } from 'react-icons/fi';
 
 /**
  * Role-aware dashboard sidebar links.
@@ -65,6 +65,7 @@ export function getDashboardLinks(role) {
     { href: '/dashboard/webhooks', label: 'Webhooks', icon: FiGlobe },
     { href: '/dashboard/support', label: 'Help & Support', icon: FiHelpCircle },
     { href: '/dashboard/settings', label: 'Settings', icon: FiSettings },
+    ...(role === 'admin' ? [{ href: '/dashboard/magazine', label: 'Magazine CMS', icon: FiFileText }] : []),
   ];
 }
 
