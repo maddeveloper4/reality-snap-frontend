@@ -186,7 +186,7 @@ export default function AuctionDetailPage() {
                       <p className="text-sm text-slate-500">{auction.bankDetails?.branch || 'Secunderabad Circle'}</p>
                     </div>
                   </div>
-                  <button className="text-brand-600 font-bold text-sm border border-brand-200 rounded-lg px-4 py-2 hover:bg-brand-50 transition-colors">Contact Bank</button>
+                  <a href={`mailto:${auction.bankDetails?.email || 'recovery@bank.com'}?subject=Inquiry regarding Auction ID: ${auction.auctionId || auction._id}`} className="inline-block text-center text-brand-600 font-bold text-sm border border-brand-200 rounded-lg px-4 py-2 hover:bg-brand-50 transition-colors">Contact Bank</a>
                 </div>
                 
                 <div className="flex-1 space-y-4">
