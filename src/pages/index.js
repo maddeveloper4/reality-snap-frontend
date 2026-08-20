@@ -70,7 +70,7 @@ export default function LandingPage() {
         </div>
         
         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
-          {properties.length === 0 ? (
+          {!Array.isArray(properties) || properties.length === 0 ? (
             <div className="col-span-full py-10 text-center text-slate-500">No properties available</div>
           ) : (
             properties.map(p => (
@@ -98,7 +98,7 @@ export default function LandingPage() {
           </div>
           
           <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
-            {hotspots.length === 0 ? (
+            {!Array.isArray(hotspots) || hotspots.length === 0 ? (
                <div className="col-span-full py-10 text-center text-slate-500">No hotspot data available yet.</div>
             ) : hotspots.map((spot, i) => (
               <Link href={`/properties?city=${spot.city}&locality=${spot.locality}`} key={i} className="relative h-64 rounded-2xl overflow-hidden group">
@@ -121,7 +121,7 @@ export default function LandingPage() {
         </div>
         
         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
-          {builders.length === 0 ? (
+          {!Array.isArray(builders) || builders.length === 0 ? (
              <div className="col-span-full py-10 text-center text-slate-500">No builder profiles found.</div>
           ) : builders.map(builder => (
             <Link href={`/builders/${builder._id}`} key={builder._id} className="border border-slate-200 rounded-2xl p-6 text-center hover:shadow-xl transition-all hover:-translate-y-1 bg-white">
