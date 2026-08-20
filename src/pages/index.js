@@ -44,7 +44,7 @@ export default function LandingPage() {
       </Head>
       
       <HeroSection />
-      <MapPreviewSection />
+      <MapPreviewSection properties={properties} />
       <NewDevelopmentsSection properties={properties} />
       <PropertyTypesSection />
       <PopularLocalitiesSection hotspots={hotspots} />

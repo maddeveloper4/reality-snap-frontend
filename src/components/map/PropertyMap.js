@@ -68,7 +68,7 @@ function MapClickHandler({ points, setPoints, isDrawing, onChange }) {
   return null;
 }
 
-export default function PropertyMap({ properties, isDrawingMode, onPolygonChange, polygonPoints = [] }) {
+export default function PropertyMap({ properties = [], isDrawingMode, onPolygonChange, polygonPoints = [] }) {
   // Default to a generic center if no properties
   const center = [20.5937, 78.9629]; // India center
   
@@ -111,7 +111,7 @@ export default function PropertyMap({ properties, isDrawingMode, onPolygonChange
           </>
         )}
         
-        {properties.map(property => {
+        {(Array.isArray(properties) ? properties : []).map(property => {
           if (!property.location?.coordinates || property.location.coordinates.length < 2) return null;
           
           return (

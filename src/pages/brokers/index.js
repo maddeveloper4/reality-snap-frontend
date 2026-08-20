@@ -6,8 +6,8 @@ import { useLanguage } from '@/context/LanguageContext';
 import { useAuth } from '@/context/AuthContext';
 import { CITY } from '@/utils/locations';
 import FloatingSearchBar from '@/components/common/FloatingSearchBar';
-import { 
-  FiSearch, FiMapPin, FiStar, FiHome, FiTrendingUp, FiActivity, FiChevronDown, FiFilter, FiX
+import {
+  FiSearch, FiMapPin, FiStar, FiChevronDown, FiFilter, FiX
 } from 'react-icons/fi';
 
 export default function BrokersPage() {
@@ -37,33 +37,33 @@ export default function BrokersPage() {
         <title>Find Expert Agents · Reality Snap</title>
         <meta name="description" content="Connect with verified agents who can help you buy, sell or rent property." />
       </Head>
-      
+
       <div className="bg-[#F4F6F9] min-h-screen pb-20">
-        
+
         {/* Hero Section */}
         <div className="relative w-full h-[calc(100vh-60px)] lg:h-[calc(100vh-80px)] overflow-hidden flex flex-col items-center justify-center pt-8">
           <div className="absolute inset-0">
-            <img src="/images/banners/agents-hero.png" alt="Agents Hero" className="w-full h-full object-cover" onError={(e) => e.target.src='https://via.placeholder.com/1200x500'} />
+            <img src="/images/banners/agents-hero.png" alt="Agents Hero" className="w-full h-full object-cover" onError={(e) => e.target.src = 'https://via.placeholder.com/1200x500'} />
           </div>
           <div className="absolute inset-0 pointer-events-none" style={{ backgroundColor: 'rgba(0, 44, 27, 0.43)' }}></div>
-          
+
           <div className="relative z-40 text-center px-4 w-full max-w-5xl flex flex-col items-center">
             <h1 className="text-4xl md:text-5xl font-bold text-white mb-4 drop-shadow-md">Find Expert Agents</h1>
             <p className="text-lg text-white/90 drop-shadow mb-8">Connect with verified agents who can help you buy, rent or sell perfect property.</p>
-            
+
             {(!user || user.role === 'user') && (
               <Link href="/auth/register" className="px-6 py-2.5 bg-transparent border-2 border-white text-white font-bold rounded-full hover:bg-white hover:text-slate-900 transition-colors mb-12">
                 Become an Agent
               </Link>
             )}
-            
+
             {/* Integrated Search Bar */}
             <FloatingSearchBar>
               <form onSubmit={onSubmit} className="bg-white p-2 rounded-xl shadow-2xl w-full max-w-4xl flex flex-col md:flex-row items-center divide-y md:divide-y-0 md:divide-x divide-slate-200 mt-4">
                 <div className="flex-1 w-full flex items-center px-4 relative">
                   <FiMapPin className="text-slate-400 absolute left-4" />
-                  <input 
-                    type="text" 
+                  <input
+                    type="text"
                     placeholder="Search by location"
                     value={search}
                     onChange={(e) => setSearch(e.target.value)}
@@ -75,7 +75,7 @@ export default function BrokersPage() {
                     </button>
                   )}
                 </div>
-                
+
                 <div className="w-full md:w-56 relative px-2">
                   <select className="w-full appearance-none pl-4 pr-10 py-3 bg-transparent text-sm text-[#1D293D] focus:outline-none cursor-pointer">
                     <option value="">Property Type</option>
@@ -110,7 +110,7 @@ export default function BrokersPage() {
         {/* All Agents Grid */}
         <div className="max-w-[1200px] mx-auto px-4 mt-12">
           <h2 className="text-2xl font-bold text-[#1D293D] mb-8">All Agents</h2>
-          
+
           {loading ? (
             <div className="grid sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-6">
               {[...Array(8)].map((_, i) => <div key={i} className="h-80 bg-slate-200 rounded-2xl animate-pulse"></div>)}
@@ -127,14 +127,14 @@ export default function BrokersPage() {
                   {/* Photo Top Half */}
                   <div className="h-48 bg-slate-200 relative overflow-hidden shrink-0">
                     {agent.avatar ? (
-                      <img src={agent.avatar} alt={agent.name} className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500" onError={(e) => e.target.src='https://via.placeholder.com/300'} />
+                      <img src={agent.avatar} alt={agent.name} className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500" onError={(e) => e.target.src = 'https://via.placeholder.com/300'} />
                     ) : (
                       <div className="w-full h-full flex items-center justify-center bg-[#1D293D] text-white text-4xl font-bold">
                         {agent.name?.[0]?.toUpperCase()}
                       </div>
                     )}
                   </div>
-                  
+
                   {/* Info Bottom Half */}
                   <div className="p-5 flex-1 flex flex-col justify-between">
                     <div>

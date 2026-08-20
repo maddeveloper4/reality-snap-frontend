@@ -18,7 +18,7 @@ export default function HeroSection() {
         <p className="text-lg md:text-xl mb-10 drop-shadow max-w-2xl mx-auto text-white">
           Explore thousands of verified properties across Hyderabad with AI-powered insights, investment scoring, and smart recommendations.
         </p>
-        <div className="w-full max-w-3xl mx-auto bg-white rounded-2xl p-2 shadow-2xl">
+        <div className="w-full max-w-4xl mx-auto">
           <MainSearchBar />
         </div>
       </div>
