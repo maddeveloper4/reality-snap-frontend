@@ -1,5 +1,6 @@
-import React from 'react';
+import React, { useState, useEffect } from 'react';
 import Head from 'next/head';
+import { analyticsAPI, builderAPI, propertyAPI } from '@/services/api';
 
 import HeroSection from '@/components/home/HeroSection';
 import MapPreviewSection from '@/components/home/MapPreviewSection';
@@ -13,6 +14,29 @@ import MagazineSection from '@/components/home/MagazineSection';
 import MobileAppCTASection from '@/components/home/MobileAppCTASection';
 
 export default function LandingPage() {
+  const [builders, setBuilders] = useState([]);
+  const [hotspots, setHotspots] = useState([]);
+  const [properties, setProperties] = useState([]);
+  
+  useEffect(() => {
+    // Fetch Top Builders
+    builderAPI.getAll({ limit: 3, sort: '-rating' }).then(res => {
+      setBuilders(res.data?.data || []);
+    }).catch(() => {});
+    
+    // Fetch Hot Locations
+    analyticsAPI.getHotspots({ limit: 3 }).then(res => {
+      setHotspots(res.data?.data || []);
+    }).catch(() => {});
+    
+    // Fetch Featured Properties
+    if (propertyAPI.getAll) {
+      propertyAPI.getAll({ limit: 3, isFeatured: true }).then(res => {
+        setProperties(res.data?.data || []);
+      }).catch(() => {});
+    }
+  }, []);
+
   return (
     <div className="bg-white min-h-screen">
       <Head>
@@ -21,10 +45,10 @@ export default function LandingPage() {
       
       <HeroSection />
       <MapPreviewSection />
-      <NewDevelopmentsSection />
+      <NewDevelopmentsSection properties={properties} />
       <PropertyTypesSection />
-      <PopularLocalitiesSection />
-      <PopularBuildersSection />
+      <PopularLocalitiesSection hotspots={hotspots} />
+      <PopularBuildersSection builders={builders} />
       <ExplorePlatformSection />
       <WhyChooseUsSection />
       <MagazineSection />

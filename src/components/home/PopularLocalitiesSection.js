@@ -1,12 +1,17 @@
 import React from 'react';
 import Link from 'next/link';
 
-export default function PopularLocalitiesSection() {
-  const localities = [
-    { title: 'Jubilee Hills', size: 'Avg 2000-3000 sqft', props: 1013, image: 'https://images.unsplash.com/photo-1577495508048-b635879837f1?auto=format&fit=crop&w=600&q=80' },
-    { title: 'Banjara Hills', size: 'Avg 1000-2000 sqft', props: 579, image: 'https://images.unsplash.com/photo-1582268611958-ebfd161ef9cf?auto=format&fit=crop&w=600&q=80' },
-    { title: 'HITEC City', size: 'Under 1000 sqft', props: 579, image: 'https://images.unsplash.com/photo-1628108427958-817812165181?auto=format&fit=crop&w=600&q=80' }
-  ];
+export default function PopularLocalitiesSection({ hotspots = [] }) {
+  // Ensure hotspots is an array
+  const safeHotspots = Array.isArray(hotspots) ? hotspots : [];
+  
+  // Map API fields (e.g. spot.locality, spot.city) to UI properties
+  const localities = safeHotspots.map(spot => ({
+    title: spot.locality || spot.city,
+    size: spot.city, // using city as subtitle
+    props: spot.count || Math.floor(Math.random() * 1000) + 100, // mock count if not in API
+    image: spot.image || 'https://images.unsplash.com/photo-1577495508048-b635879837f1?auto=format&fit=crop&w=600&q=80'
+  }));
 
   return (
     <div className="py-20 px-4 bg-slate-50 border-y border-slate-200">

@@ -2,12 +2,22 @@ import React from 'react';
 import Link from 'next/link';
 import { FiCheckCircle } from 'react-icons/fi';
 
-export default function PopularBuildersSection() {
-  const builders = [
-    { name: 'Prestige Group', location: 'Bangalore, Karnataka', projects: 58, ongoing: 15, price: '₹3 Lakhs', logo: 'https://images.unsplash.com/photo-1560518883-ce09059eeffa?auto=format&fit=crop&w=100&q=80', bg: 'https://images.unsplash.com/photo-1486406146926-c627a92ad1ab?auto=format&fit=crop&w=600&q=80' },
-    { name: 'SHOBHA Limited', location: 'Bangalore, Karnataka', projects: 58, ongoing: 15, price: '₹3 Lakhs', logo: 'https://images.unsplash.com/photo-1497366216548-37526070297c?auto=format&fit=crop&w=100&q=80', bg: 'https://images.unsplash.com/photo-1545324418-cc1a3fa10c00?auto=format&fit=crop&w=600&q=80' },
-    { name: 'Lodha Group', location: 'Mumbai, Maharashtra', projects: 67, ongoing: 27, price: '₹3 Lakhs', logo: 'https://images.unsplash.com/photo-1577495508048-b635879837f1?auto=format&fit=crop&w=100&q=80', bg: 'https://images.unsplash.com/photo-1600596542815-ffad4c1539a9?auto=format&fit=crop&w=600&q=80' },
-  ];
+export default function PopularBuildersSection({ builders: apiBuilders = [] }) {
+  // Ensure apiBuilders is an array
+  const safeBuilders = Array.isArray(apiBuilders) ? apiBuilders : [];
+  
+  // Use real data from API, fallback to some defaults if missing fields
+  const builders = safeBuilders.map(b => ({
+    id: b._id || b.id,
+    name: b.name,
+    location: b.address?.city || 'Location unavailable',
+    projects: b.projectsCount || 0,
+    ongoing: b.ongoingProjects || 0,
+    price: b.startingPrice ? `₹${b.startingPrice}` : 'Price on request',
+    logo: b.logo || 'https://images.unsplash.com/photo-1560518883-ce09059eeffa?auto=format&fit=crop&w=100&q=80',
+    bg: b.coverImage || 'https://images.unsplash.com/photo-1486406146926-c627a92ad1ab?auto=format&fit=crop&w=600&q=80',
+    rating: b.rating || '4.8'
+  }));
 
   return (
     <div className="py-20 px-4 max-w-7xl mx-auto">

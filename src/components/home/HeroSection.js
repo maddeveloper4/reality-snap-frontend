@@ -14,8 +14,8 @@ export default function HeroSection() {
       </div>
       
       <div className="relative z-10 w-full max-w-4xl mx-auto text-white">
-        <h1 className="text-4xl md:text-6xl font-bold mb-6 drop-shadow-md">Find Your Dream Property</h1>
-        <p className="text-lg md:text-xl text-white/90 mb-10 drop-shadow max-w-2xl mx-auto">
+        <h1 className="text-4xl md:text-6xl font-bold mb-6 drop-shadow-md text-white">Find Your Dream Property</h1>
+        <p className="text-lg md:text-xl mb-10 drop-shadow max-w-2xl mx-auto text-white">
           Explore thousands of verified properties across Hyderabad with AI-powered insights, investment scoring, and smart recommendations.
         </p>
         <div className="w-full max-w-3xl mx-auto bg-white rounded-2xl p-2 shadow-2xl">
