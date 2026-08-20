@@ -346,8 +346,13 @@ export default function PropertiesPage() {
                           onFocus={() => setIsSearchFocused(true)}
                           onBlur={() => setTimeout(() => setIsSearchFocused(false), 200)}
                           placeholder="Search by location, landmark or project..."
-                          className={`w-full pl-8 bg-transparent text-sm focus:outline-none text-[#1D293D] py-3.5`}
+                          className={`w-full pl-8 pr-10 bg-transparent text-sm focus:outline-none text-[#1D293D] py-3.5`}
                         />
+                        {filters.locality && (
+                          <button type="button" onClick={() => setFilters({ ...filters, locality: '' })} className="absolute right-4 text-slate-400 hover:text-slate-600 focus:outline-none flex items-center justify-center p-1">
+                            <FiX size={16} />
+                          </button>
+                        )}
                         
                         {/* Smart Autocomplete Dropdown */}
                         {isSearchFocused && frequentSearches && (

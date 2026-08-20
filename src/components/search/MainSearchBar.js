@@ -3,7 +3,7 @@ import { useState, useEffect, useRef } from 'react';
 import { useSearch } from '@/hooks/useSearch';
 import { useAuth } from '@/context/AuthContext';
 import { searchAPI, savedSearchAPI } from '@/services/api';
-import { FiSearch, FiChevronDown, FiClock, FiTrendingUp, FiMapPin, FiBookmark, FiFilter } from 'react-icons/fi';
+import { FiSearch, FiChevronDown, FiClock, FiTrendingUp, FiMapPin, FiBookmark, FiFilter, FiX } from 'react-icons/fi';
 
 const RESIDENTIAL_TYPES = [
   'Flat/Apartment', 'House/Villa', 'Builder Floor', 'Farm House', 
@@ -193,9 +193,14 @@ export default function MainSearchBar() {
             value={searchQuery}
             onChange={(e) => setSearchQuery(e.target.value)}
             onFocus={() => setShowSuggestions(true)}
-            className="w-full px-4 py-3 bg-transparent text-sm text-[#1D293D] placeholder-slate-400 focus:outline-none"
+            className="w-full pl-4 pr-10 py-3 bg-transparent text-sm text-[#1D293D] placeholder-slate-400 focus:outline-none"
             onKeyDown={(e) => e.key === 'Enter' && handleSearch()}
           />
+          {searchQuery && (
+            <button type="button" onClick={() => { setSearchQuery(''); setShowSuggestions(false); }} className="absolute right-3 top-1/2 -translate-y-1/2 text-slate-400 hover:text-slate-600 focus:outline-none flex items-center justify-center p-1 bg-white rounded-full">
+              <FiX size={16} />
+            </button>
+          )}
           
           {/* Suggestions Dropdown */}
           {showSuggestions && (

@@ -7,7 +7,7 @@ import { useAuth } from '@/context/AuthContext';
 import { CITY } from '@/utils/locations';
 import FloatingSearchBar from '@/components/common/FloatingSearchBar';
 import { 
-  FiSearch, FiMapPin, FiStar, FiHome, FiTrendingUp, FiActivity, FiChevronDown, FiFilter
+  FiSearch, FiMapPin, FiStar, FiHome, FiTrendingUp, FiActivity, FiChevronDown, FiFilter, FiX
 } from 'react-icons/fi';
 
 export default function BrokersPage() {
@@ -67,8 +67,13 @@ export default function BrokersPage() {
                     placeholder="Search by location"
                     value={search}
                     onChange={(e) => setSearch(e.target.value)}
-                    className="w-full bg-transparent text-sm focus:outline-none pl-8 py-3 text-[#1D293D] placeholder-slate-400"
+                    className="w-full bg-transparent text-sm focus:outline-none pl-8 pr-10 py-3 text-[#1D293D] placeholder-slate-400"
                   />
+                  {search && (
+                    <button type="button" onClick={() => setSearch('')} className="absolute right-4 text-slate-400 hover:text-slate-600 focus:outline-none flex items-center justify-center p-1">
+                      <FiX size={16} />
+                    </button>
+                  )}
                 </div>
                 
                 <div className="w-full md:w-56 relative px-2">

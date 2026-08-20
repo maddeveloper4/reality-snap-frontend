@@ -5,7 +5,7 @@ import { builderAPI } from '@/services/api';
 import { CITY } from '@/utils/locations';
 import FloatingSearchBar from '@/components/common/FloatingSearchBar';
 import { 
-  FiSearch, FiMapPin, FiStar, FiChevronDown, FiCheckCircle, FiActivity, FiFilter
+  FiSearch, FiMapPin, FiStar, FiChevronDown, FiCheckCircle, FiActivity, FiFilter, FiX
 } from 'react-icons/fi';
 import { MdOutlineBusiness } from 'react-icons/md';
 
@@ -70,8 +70,13 @@ export default function BuildersPage() {
                     value={search} 
                     onChange={(e) => setSearch(e.target.value)} 
                     placeholder="Search by builder, or project..." 
-                    className="w-full pl-8 py-3 bg-transparent text-sm focus:outline-none text-[#1D293D]" 
+                    className="w-full pl-8 pr-10 py-3 bg-transparent text-sm focus:outline-none text-[#1D293D]" 
                   />
+                  {search && (
+                    <button type="button" onClick={() => setSearch('')} className="absolute right-4 text-slate-400 hover:text-slate-600 focus:outline-none flex items-center justify-center p-1">
+                      <FiX size={16} />
+                    </button>
+                  )}
                 </div>
 
                 <div className="flex gap-2 w-full md:w-auto shrink-0 mt-2 md:mt-0">
