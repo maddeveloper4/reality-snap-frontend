@@ -91,6 +91,7 @@ export default function DashboardListings() {
                       <td className="px-4 py-3 text-slate-600 dark:text-slate-300">{listing.analytics?.inquiries || 0}</td>
                       <td className="px-4 py-3">
                         <div className="flex items-center justify-end gap-1">
+                          <Link href={`/dashboard/create-auction?propertyId=${listing._id}`} className="p-2 hover:bg-amber-50 text-amber-600 rounded-lg" title="Create Auction"><FiDollarSign size={14} /></Link>
                           <Link href={`/dashboard/edit-listing/${listing._id}`} className="p-2 hover:bg-blue-50 text-blue-500 rounded-lg" title="Edit"><FiEdit2 size={14} /></Link>
                           <Link href={`/properties/${listing.slug || listing._id}`} className="p-2 hover:bg-slate-100 dark:hover:bg-slate-700 rounded-lg" title="View"><FiEye size={14} /></Link>
                           <button onClick={() => handleDelete(listing._id)} className="p-2 hover:bg-red-50 text-red-500 rounded-lg" title="Delete"><FiTrash2 size={14} /></button>

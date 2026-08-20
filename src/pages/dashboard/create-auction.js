@@ -29,6 +29,12 @@ export default function CreateAuctionPage() {
     }
   }, [user]);
 
+  useEffect(() => {
+    if (router.query.propertyId) {
+      setForm(prev => ({ ...prev, propertyId: router.query.propertyId }));
+    }
+  }, [router.query.propertyId]);
+
   const handleSubmit = async (e) => {
     e.preventDefault();
     if (!form.propertyId || !form.reservePrice || !form.startDate || !form.endDate || !form.termsAccepted) {
