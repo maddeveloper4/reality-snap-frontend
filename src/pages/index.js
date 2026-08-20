@@ -37,7 +37,7 @@ export default function LandingPage() {
       }).catch(() => {});
       
       // Fetch Newest Properties
-      propertyAPI.getAll({ limit: 6, sort: '-createdAt' }).then(res => {
+      propertyAPI.getAll({ limit: 6, sort: 'newest' }).then(res => {
         setNewProperties(res.data?.data || []);
       }).catch(() => {});
     }
