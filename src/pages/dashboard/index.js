@@ -41,8 +41,8 @@ export default function DashboardPage() {
         });
       } else {
         const [listingsRes, leadsRes] = await Promise.all([
-          propertyAPI.getMyListings({ limit: 5, sort: '-createdAt' }),
-          leadAPI.getMyLeads({ limit: 5, sort: '-createdAt' }),
+          propertyAPI.getMyListings({ limit: 5, sort: 'newest' }),
+          leadAPI.getMyLeads({ limit: 5, sort: 'newest' })
         ]);
         setListings(listingsRes.data.data);
         setLeads(leadsRes.data.data);
