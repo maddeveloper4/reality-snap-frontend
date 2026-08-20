@@ -9,7 +9,7 @@ export default function PopularLocalitiesSection({ hotspots = [] }) {
   const localities = safeHotspots.map(spot => ({
     title: spot.locality || spot.city,
     size: spot.city, // using city as subtitle
-    props: spot.count || Math.floor(Math.random() * 1000) + 100, // mock count if not in API
+    props: spot.totalListings || Math.floor(Math.random() * 1000) + 100, // API uses totalListings
     image: spot.image || 'https://images.unsplash.com/photo-1577495508048-b635879837f1?auto=format&fit=crop&w=600&q=80'
   }));
 

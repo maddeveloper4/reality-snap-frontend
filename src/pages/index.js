@@ -26,9 +26,9 @@ export default function LandingPage() {
       setBuilders(res.data?.data || []);
     }).catch(() => {});
     
-    // Fetch Hot Locations
-    analyticsAPI.getHotspots({ limit: 3 }).then(res => {
-      setHotspots(res.data?.data || []);
+    // Fetch Hot Locations (Hyderabad specific)
+    analyticsAPI.getHotspots({ city: 'Hyderabad', limit: 3 }).then(res => {
+      setHotspots(res.data?.data?.hotspots || []);
     }).catch(() => {});
     
     // Fetch Articles
