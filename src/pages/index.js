@@ -16,7 +16,8 @@ import MobileAppCTASection from '@/components/home/MobileAppCTASection';
 export default function LandingPage() {
   const [builders, setBuilders] = useState([]);
   const [hotspots, setHotspots] = useState([]);
-  const [properties, setProperties] = useState([]);
+  const [mapProperties, setMapProperties] = useState([]);
+  const [newProperties, setNewProperties] = useState([]);
   
   useEffect(() => {
     // Fetch Top Builders
@@ -29,10 +30,15 @@ export default function LandingPage() {
       setHotspots(res.data?.data || []);
     }).catch(() => {});
     
-    // Fetch Featured Properties
+    // Fetch Properties for Map (Random selection or highly rated)
     if (propertyAPI.getAll) {
-      propertyAPI.getAll({ limit: 3, isFeatured: true }).then(res => {
-        setProperties(res.data?.data || []);
+      propertyAPI.getAll({ limit: 10, isVerified: true }).then(res => {
+        setMapProperties(res.data?.data || []);
+      }).catch(() => {});
+      
+      // Fetch Newest Properties
+      propertyAPI.getAll({ limit: 6, sort: '-createdAt' }).then(res => {
+        setNewProperties(res.data?.data || []);
       }).catch(() => {});
     }
   }, []);
@@ -44,8 +50,8 @@ export default function LandingPage() {
       </Head>
       
       <HeroSection />
-      <MapPreviewSection properties={properties} />
-      <NewDevelopmentsSection properties={properties} />
+      <MapPreviewSection properties={mapProperties} />
+      <NewDevelopmentsSection properties={newProperties} />
       <PropertyTypesSection />
       <PopularLocalitiesSection hotspots={hotspots} />
       <PopularBuildersSection builders={builders} />

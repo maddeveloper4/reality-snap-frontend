@@ -59,7 +59,7 @@ function MapBounds({ properties }) {
           hasValidCoords = true;
         }
       });
-      if (hasValidCoords) {
+      if (hasValidCoords && bounds.isValid()) {
         map.fitBounds(bounds, { padding: [50, 50], maxZoom: 15 });
       }
     }
