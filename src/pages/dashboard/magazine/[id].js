@@ -4,7 +4,7 @@ import Link from 'next/link';
 import { useAuth } from '@/context/AuthContext';
 import DashboardSidebar from '@/components/layout/DashboardSidebar';
 import Navbar from '@/components/layout/Navbar';
-import { magazineAPI, api } from '@/services/api';
+import api, { magazineAPI } from '@/services/api';
 import toast from 'react-hot-toast';
 import { FiSave, FiArrowLeft, FiImage } from 'react-icons/fi';
 
