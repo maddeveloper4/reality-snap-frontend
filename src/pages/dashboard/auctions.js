@@ -5,7 +5,7 @@ import { useRouter } from 'next/router';
 import { useAuth } from '@/context/AuthContext';
 import { auctionAPI } from '@/services/api';
 import { formatPrice } from '@/utils/cn';
-import { FiDollarSign, FiEye, FiTrash2, FiPlus } from 'react-icons/fi';
+import { FiDollarSign, FiEye, FiTrash2, FiPlus, FiEdit2 } from 'react-icons/fi';
 
 export default function DashboardAuctions() {
   const { user, loading: authLoading } = useAuth();
@@ -108,6 +108,9 @@ export default function DashboardAuctions() {
                           <div className="flex items-center justify-end gap-1">
                             <Link href={`/auction/${auction._id}`} className="p-2 hover:bg-slate-100 dark:hover:bg-slate-700 rounded-lg text-slate-600" title="View Auction Page">
                               <FiEye size={16} />
+                            </Link>
+                            <Link href={`/dashboard/edit-auction/${auction._id}`} className="p-2 hover:bg-slate-100 dark:hover:bg-slate-700 rounded-lg text-brand-600" title="Edit Auction">
+                              <FiEdit2 size={16} />
                             </Link>
                             <button onClick={() => handleDelete(auction._id)} className="p-2 hover:bg-red-50 text-red-500 rounded-lg" title="Delete">
                               <FiTrash2 size={16} />
