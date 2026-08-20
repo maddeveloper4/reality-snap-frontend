@@ -23,7 +23,7 @@ const inter = Inter({
   display: 'swap',
 });
 
-const noLayoutRoutes = ['/auth/login', '/auth/register', '/auth/forgot-password'];
+const noLayoutRoutes = ['/auth/login', '/auth/register', '/auth/forgot-password', '/auth/reset-password', '/auth/verify-email'];
 const GOOGLE_CLIENT_ID = process.env.NEXT_PUBLIC_GOOGLE_CLIENT_ID || '';
 
 export default function App({ Component, pageProps }) {

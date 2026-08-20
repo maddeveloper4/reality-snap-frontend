@@ -52,6 +52,7 @@ export function getDashboardLinks(role) {
       { href: '/saved', label: 'Saved Properties', icon: FiList },
       { href: '/saved-searches', label: 'Saved Searches', icon: FiList },
       { href: '/notifications', label: 'Notifications', icon: FiFileText },
+      { href: '/dashboard/buyer-verification', label: 'KYC Verification', icon: FiShield },
       { href: '/dashboard/support', label: 'Help & Support', icon: FiHelpCircle },
       { href: '/dashboard/settings', label: 'Settings', icon: FiSettings },
     ];
