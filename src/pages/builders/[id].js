@@ -21,13 +21,9 @@ export default function BuilderDetailPage() {
   const [loading, setLoading] = useState(true);
   
   const { user } = useAuth();
-  const isAdmin = user?.role === 'admin';
   
   const [contactForm, setContactForm] = useState({ name: '', email: '', message: '' });
 
-  // Awards state
-  const [showAwardModal, setShowAwardModal] = useState(false);
-  const [newAward, setNewAward] = useState({ title: '', issuedBy: '', year: new Date().getFullYear(), category: 'architecture', certificateUrl: '' });
 
   useEffect(() => { if (id) fetchBuilder(); }, [id]);
 
@@ -53,42 +49,6 @@ export default function BuilderDetailPage() {
       setProjects([]);
       setReviews([]);
     } finally { setLoading(false); }
-  };
-  const handleVerifyAward = async (awardId) => {
-    try {
-      await builderAPI.verifyAward(id, awardId, { isVerified: true });
-      toast.success('Award verified');
-      fetchBuilder();
-    } catch (err) {
-      toast.error('Failed to verify award');
-    }
-  };
-
-  const handleRemoveAward = async (awardId) => {
-    if (!window.confirm('Are you sure you want to remove this award?')) return;
-    try {
-      await builderAPI.removeAward(id, awardId);
-      toast.success('Award removed');
-      fetchBuilder();
-    } catch (err) {
-      toast.error('Failed to remove award');
-    }
-  };
-
-  const handleAddAward = async (e) => {
-    e.preventDefault();
-    try {
-      await builderAPI.addAward(id, {
-        ...newAward,
-        year: Number(newAward.year)
-      });
-      toast.success('Award added successfully');
-      setShowAwardModal(false);
-      setNewAward({ title: '', issuedBy: '', year: new Date().getFullYear(), category: 'architecture', certificateUrl: '' });
-      fetchBuilder();
-    } catch (err) {
-      toast.error(err.response?.data?.message || 'Failed to add award');
-    }
   };
   if (loading) return (
     <div className="max-w-6xl mx-auto px-4 py-8">
@@ -231,11 +191,6 @@ export default function BuilderDetailPage() {
               <div className="bg-white rounded-2xl shadow-sm border border-slate-100 p-8">
                 <div className="flex justify-between items-end mb-6">
                   <h2 className="text-xl font-bold text-[#1D293D]">Awards & Accreditations</h2>
-                  {(isAdmin || user?.role === 'builder') && (
-                    <button onClick={() => setShowAwardModal(true)} className="text-sm font-bold text-[#0E9B00] flex items-center gap-1 hover:underline">
-                      <FiPlus /> Add Award
-                    </button>
-                  )}
                 </div>
                 
                 {builder.awards?.length > 0 ? (
@@ -254,19 +209,6 @@ export default function BuilderDetailPage() {
                           <p className="text-xs text-[#626A78] mb-1">Issued by: <span className="font-medium text-[#1D293D]">{award.issuedBy}</span></p>
                           <p className="text-xs text-[#626A78]">Year: {award.year} • Category: <span className="capitalize">{award.category?.replace('_', ' ')}</span></p>
                         </div>
-                        
-                        {(isAdmin || user?.role === 'builder') && (
-                          <div className="mt-4 pt-3 border-t border-slate-100 flex gap-2 justify-end">
-                            {isAdmin && !award.isVerified && (
-                              <button onClick={() => handleVerifyAward(award._id)} className="px-3 py-1.5 bg-[#ECFCE6] text-[#0E9B00] rounded text-xs font-bold hover:bg-[#d8f5ce]">
-                                Verify
-                              </button>
-                            )}
-                            <button onClick={() => handleRemoveAward(award._id)} className="px-3 py-1.5 bg-red-50 text-red-600 rounded text-xs font-bold hover:bg-red-100 flex items-center gap-1">
-                              <FiTrash2 size={12} /> Remove
-                            </button>
-                          </div>
-                        )}
                       </div>
                     ))}
                   </div>
@@ -444,95 +386,6 @@ export default function BuilderDetailPage() {
         </div>
       </div>
 
-      {/* Add Award Modal */}
-      {showAwardModal && (
-        <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/50 backdrop-blur-sm">
-          <div className="bg-white rounded-2xl shadow-xl w-full max-w-md overflow-hidden">
-            <div className="px-6 py-4 border-b border-slate-100 flex justify-between items-center">
-              <h3 className="font-bold text-[#1D293D] text-lg">Add New Award</h3>
-              <button onClick={() => setShowAwardModal(false)} className="text-slate-400 hover:text-slate-600">
-                <FiX size={20} />
-              </button>
-            </div>
-            
-            <form onSubmit={handleAddAward} className="p-6 space-y-4">
-              <div>
-                <label className="block text-xs font-bold text-[#1D293D] mb-1.5">Award Title</label>
-                <input 
-                  type="text" 
-                  required
-                  className="w-full px-4 py-2.5 bg-[#F4F6F9] border border-slate-200 rounded-xl text-sm focus:outline-none focus:border-[#0E9B00]"
-                  value={newAward.title}
-                  onChange={e => setNewAward({...newAward, title: e.target.value})}
-                  placeholder="e.g. CREDAI Excellence Award"
-                />
-              </div>
-              
-              <div>
-                <label className="block text-xs font-bold text-[#1D293D] mb-1.5">Issued By</label>
-                <input 
-                  type="text" 
-                  required
-                  className="w-full px-4 py-2.5 bg-[#F4F6F9] border border-slate-200 rounded-xl text-sm focus:outline-none focus:border-[#0E9B00]"
-                  value={newAward.issuedBy}
-                  onChange={e => setNewAward({...newAward, issuedBy: e.target.value})}
-                  placeholder="e.g. CREDAI National Conclave"
-                />
-              </div>
-
-              <div className="flex gap-4">
-                <div className="flex-1">
-                  <label className="block text-xs font-bold text-[#1D293D] mb-1.5">Year</label>
-                  <input 
-                    type="number" 
-                    required
-                    min="1900"
-                    max={new Date().getFullYear()}
-                    className="w-full px-4 py-2.5 bg-[#F4F6F9] border border-slate-200 rounded-xl text-sm focus:outline-none focus:border-[#0E9B00]"
-                    value={newAward.year}
-                    onChange={e => setNewAward({...newAward, year: e.target.value})}
-                  />
-                </div>
-                <div className="flex-1">
-                  <label className="block text-xs font-bold text-[#1D293D] mb-1.5">Category</label>
-                  <select 
-                    className="w-full px-4 py-2.5 bg-[#F4F6F9] border border-slate-200 rounded-xl text-sm focus:outline-none focus:border-[#0E9B00]"
-                    value={newAward.category}
-                    onChange={e => setNewAward({...newAward, category: e.target.value})}
-                  >
-                    <option value="architecture">Architecture</option>
-                    <option value="sustainability">Sustainability</option>
-                    <option value="innovation">Innovation</option>
-                    <option value="safety">Safety</option>
-                    <option value="luxury">Luxury</option>
-                    <option value="other">Other</option>
-                  </select>
-                </div>
-              </div>
-
-              <div>
-                <label className="block text-xs font-bold text-[#1D293D] mb-1.5">Certificate URL (Optional)</label>
-                <input 
-                  type="url" 
-                  className="w-full px-4 py-2.5 bg-[#F4F6F9] border border-slate-200 rounded-xl text-sm focus:outline-none focus:border-[#0E9B00]"
-                  value={newAward.certificateUrl}
-                  onChange={e => setNewAward({...newAward, certificateUrl: e.target.value})}
-                  placeholder="https://example.com/certificate.pdf"
-                />
-              </div>
-
-              <div className="pt-4 flex gap-3">
-                <button type="button" onClick={() => setShowAwardModal(false)} className="flex-1 py-3 text-[#626A78] font-bold text-sm bg-slate-100 hover:bg-slate-200 rounded-xl transition-colors">
-                  Cancel
-                </button>
-                <button type="submit" className="flex-1 py-3 bg-[#0E9B00] text-white font-bold text-sm hover:bg-[#0F7715] rounded-xl transition-colors">
-                  Add Award
-                </button>
-              </div>
-            </form>
-          </div>
-        </div>
-      )}
     </>
   );
 }

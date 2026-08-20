@@ -1,4 +1,4 @@
-import { FiBarChart2, FiPlus, FiList, FiUsers, FiCreditCard, FiSettings, FiMessageSquare, FiHelpCircle, FiGlobe, FiDollarSign } from 'react-icons/fi';
+import { FiBarChart2, FiPlus, FiList, FiUsers, FiCreditCard, FiSettings, FiMessageSquare, FiHelpCircle, FiGlobe, FiDollarSign, FiBriefcase, FiShield } from 'react-icons/fi';
 
 /**
  * Role-aware dashboard sidebar links.
@@ -19,6 +19,7 @@ export function getDashboardLinks(role) {
       { href: '/dashboard/projects', label: 'My Projects', icon: FiList },
       { href: '/dashboard/leads', label: 'Leads & Inquiries', icon: FiUsers },
       { href: '/dashboard/chat', label: 'Messages', icon: FiMessageSquare },
+      { href: '/dashboard/builder-profile', label: 'Builder Profile', icon: FiBriefcase },
       { href: '/dashboard/subscription', label: 'Subscription', icon: FiCreditCard },
       { href: '/dashboard/webhooks', label: 'Webhooks', icon: FiGlobe },
       { href: '/dashboard/support', label: 'Help & Support', icon: FiHelpCircle },
@@ -33,7 +34,7 @@ export function getDashboardLinks(role) {
       { href: '/dashboard/vendor-listings', label: 'My Listings', icon: FiList },
       { href: '/dashboard/leads', label: 'Leads & Inquiries', icon: FiUsers },
       { href: '/dashboard/chat', label: 'Messages', icon: FiMessageSquare },
-      { href: '/dashboard/vendor-verification', label: 'Verification', icon: FiCreditCard },
+      { href: '/dashboard/vendor-verification', label: 'Verification', icon: FiShield },
       { href: '/dashboard/subscription', label: 'Subscription', icon: FiCreditCard },
       { href: '/dashboard/webhooks', label: 'Webhooks', icon: FiGlobe },
       { href: '/dashboard/support', label: 'Help & Support', icon: FiHelpCircle },
@@ -59,6 +60,7 @@ export function getDashboardLinks(role) {
     { href: '/dashboard/auctions', label: 'My Auctions', icon: FiDollarSign },
     { href: '/dashboard/leads', label: 'Leads & Inquiries', icon: FiUsers },
     { href: '/dashboard/chat', label: 'Messages', icon: FiMessageSquare },
+    ...(role === 'agent' ? [{ href: '/dashboard/agent-profile', label: 'Agent Profile', icon: FiShield }] : []),
     { href: '/dashboard/subscription', label: 'Subscription', icon: FiCreditCard },
     { href: '/dashboard/webhooks', label: 'Webhooks', icon: FiGlobe },
     { href: '/dashboard/support', label: 'Help & Support', icon: FiHelpCircle },
