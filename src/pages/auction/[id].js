@@ -22,6 +22,7 @@ export default function AuctionDetailPage() {
   const [loading, setLoading] = useState(true);
   const [showRegModal, setShowRegModal] = useState(false);
   const [regLoading, setRegLoading] = useState(false);
+  const [isRegistered, setIsRegistered] = useState(false);
 
   useEffect(() => {
     if (!id) return;
@@ -41,6 +42,19 @@ export default function AuctionDetailPage() {
     fetchAuction();
   }, [id]);
 
+  useEffect(() => {
+    if (!id || !user) return;
+    const fetchRegistration = async () => {
+      try {
+        const regRes = await auctionAPI.getMyRegistration(id);
+        setIsRegistered(regRes.data?.data?.isRegistered || false);
+      } catch (err) {
+        console.error("Error fetching registration:", err);
+      }
+    };
+    fetchRegistration();
+  }, [id, user]);
+
   const handleRegister = async () => {
     if (!user) {
       toast.error('Please login to register for auctions');
@@ -52,6 +66,7 @@ export default function AuctionDetailPage() {
     try {
       await auctionAPI.register(auction._id, {}); 
       toast.success('Successfully registered for auction! EMD instructions sent to email.');
+      setIsRegistered(true);
       setShowRegModal(false);
     } catch (err) {
       toast.error(err.response?.data?.message || 'Failed to register');
@@ -218,7 +233,7 @@ export default function AuctionDetailPage() {
                     </div>
                     <div>
                       <p className="text-xs text-slate-500 font-medium mb-1">EMD Amount</p>
-                      <p className="text-xl font-black text-slate-900">{formatPrice(auction.emdAmount)}</p>
+                      <p className="text-xl font-black text-slate-900">{formatPrice(auction.emdAmount || (auction.reservePrice * 0.1) || (auction.startingBid * 0.1))}</p>
                     </div>
                     <div>
                       <p className="text-xs text-slate-500 font-medium mb-1">Auction Date</p>
@@ -236,12 +251,21 @@ export default function AuctionDetailPage() {
                     <button className="w-full bg-white border border-brand-200 text-brand-600 font-bold rounded-xl py-4 flex items-center justify-center gap-2 hover:bg-brand-50 transition-colors shadow-sm">
                       <FiDownload /> Download Brochure
                     </button>
-                    <button 
-                      className="w-full bg-green-600 text-white font-bold rounded-xl py-4 hover:bg-green-700 transition-colors shadow-md shadow-green-600/20"
-                      onClick={() => setShowRegModal(true)}
-                    >
-                      Register for Auction
-                    </button>
+                    {isRegistered ? (
+                      <button 
+                        className="w-full bg-slate-100 text-slate-600 font-bold rounded-xl py-4 flex items-center justify-center gap-2 cursor-not-allowed border border-slate-200"
+                        disabled
+                      >
+                        <FiCheckCircle size={18} className="text-green-600" /> Already Registered
+                      </button>
+                    ) : (
+                      <button 
+                        className="w-full bg-green-600 text-white font-bold rounded-xl py-4 hover:bg-green-700 transition-colors shadow-md shadow-green-600/20"
+                        onClick={() => setShowRegModal(true)}
+                      >
+                        Register for Auction
+                      </button>
+                    )}
                   </div>
                 </div>
               </div>
