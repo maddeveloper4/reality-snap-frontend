@@ -15,7 +15,7 @@ L.Icon.Default.mergeOptions({
 
 // Create a custom photo icon for each property
 const createPhotoIcon = (property) => {
-  const imageUrl = property.images?.[0]?.url || '';
+  const imageUrl = property.media?.[0]?.url || property.images?.[0]?.url || '';
   
   // A clean, simple house SVG icon to use as a fallback
   const houseSvg = `
@@ -30,12 +30,11 @@ const createPhotoIcon = (property) => {
     html: `
       <div class="relative w-12 h-12">
         <div class="absolute inset-0 bg-white rounded-lg shadow-lg border-2 border-white overflow-hidden transition-transform duration-200 hover:scale-110 hover:border-brand-500 hover:z-50 cursor-pointer flex items-center justify-center bg-slate-50">
-          <!-- The fallback icon sits behind the image -->
-          <div class="absolute inset-0 flex items-center justify-center">
-            ${houseSvg}
-          </div>
-          <!-- The actual image, if it exists. If it fails, it hides itself to reveal the SVG -->
-          ${imageUrl ? `<img src="${imageUrl}" class="absolute inset-0 w-full h-full object-cover z-10" alt="Property marker" onerror="this.style.display='none'" />` : ''}
+          <!-- The fallback icon or the actual image -->
+          ${imageUrl 
+            ? `<img src="${imageUrl}" class="absolute inset-0 w-full h-full object-cover z-10 bg-white" alt="Property marker" onerror="this.style.display='none'" />` 
+            : `<div class="absolute inset-0 flex items-center justify-center">${houseSvg}</div>`
+          }
         </div>
         <div class="absolute -bottom-2 left-1/2 -translate-x-1/2 w-0 h-0 border-l-[6px] border-l-transparent border-r-[6px] border-r-transparent border-t-[8px] border-t-white drop-shadow-md"></div>
       </div>
@@ -135,9 +134,9 @@ export default function PropertyMap({ properties = [], isDrawingMode, onPolygonC
             >
               <Popup className="property-popup">
                 <div className="w-48 overflow-hidden rounded-xl">
-                  {property.images && property.images[0] && (
+                  {(property.media?.[0] || property.images?.[0]) && (
                     <div className="h-24 w-full bg-slate-200 relative">
-                      <img src={property.images[0].url} alt={property.title} className="w-full h-full object-cover" />
+                      <img src={property.media?.[0]?.url || property.images?.[0]?.url} alt={property.title} className="w-full h-full object-cover" />
                     </div>
                   )}
                   <div className="p-3">

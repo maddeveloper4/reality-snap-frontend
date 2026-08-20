@@ -88,7 +88,7 @@ export default function AuctionDetailPage() {
   const bank = auction.bankDetails?.name || 'Bank/Institution';
   const auctionDate = auction.startTime ? new Date(auction.startTime).toLocaleDateString('en-IN', { day: '2-digit', month: 'short', year: 'numeric' }) : 'TBD';
   const auctionTime = auction.startTime ? new Date(auction.startTime).toLocaleTimeString('en-IN', { hour: '2-digit', minute: '2-digit' }) : 'TBD';
-  const images = auction.property?.images || [];
+  const images = auction.property?.media || auction.property?.images || [];
   const mainImage = images[0]?.url || 'https://images.unsplash.com/photo-1600596542815-ffad4c1539a9?auto=format&fit=crop&w=1200&q=80';
 
   return (
