@@ -1,6 +1,6 @@
 import React, { useState, useEffect } from 'react';
 import Head from 'next/head';
-import { analyticsAPI, builderAPI, propertyAPI } from '@/services/api';
+import { analyticsAPI, builderAPI, propertyAPI, contentAPI } from '@/services/api';
 
 import HeroSection from '@/components/home/HeroSection';
 import MapPreviewSection from '@/components/home/MapPreviewSection';
@@ -16,12 +16,20 @@ export default function LandingPage() {
   const [builders, setBuilders] = useState([]);
   const [mapProperties, setMapProperties] = useState([]);
   const [newProperties, setNewProperties] = useState([]);
+  const [articles, setArticles] = useState([]);
   
   useEffect(() => {
     // Fetch Top Builders
     builderAPI.getAll({ limit: 3, sort: '-rating' }).then(res => {
       setBuilders(res.data?.data || []);
     }).catch(() => {});
+    
+    // Fetch Articles
+    if (contentAPI) {
+      contentAPI.getArticles({ limit: 3, status: 'published' }).then(res => {
+        setArticles(res.data?.data || []);
+      }).catch(() => {});
+    }
     
     // Fetch Properties for Map (Random selection or highly rated)
     if (propertyAPI.getAll) {
@@ -49,7 +57,7 @@ export default function LandingPage() {
       <PopularBuildersSection builders={builders} />
       <ExplorePlatformSection />
       <WhyChooseUsSection />
-      <MagazineSection />
+      <MagazineSection articles={articles} />
       <MobileAppCTASection />
       
     </div>
