@@ -30,16 +30,16 @@ export default function MapPreviewSection({ properties = [] }) {
             {properties.slice(0, 3).map((prop, i) => (
               <Link href={`/properties/${prop._id}`} key={i} className="flex gap-4 bg-white p-4 rounded-2xl border border-slate-200 hover:shadow-lg transition-all group">
                 <div className="w-28 h-28 rounded-xl overflow-hidden bg-slate-100 flex-shrink-0">
-                  <img src={prop.images?.[0]?.url || 'https://via.placeholder.com/150'} alt={prop.title} className="w-full h-full object-cover group-hover:scale-110 transition-transform duration-500" />
+                  <img src={prop.media?.[0]?.url || prop.images?.[0]?.url || 'https://via.placeholder.com/150'} alt={prop.title} className="w-full h-full object-cover group-hover:scale-110 transition-transform duration-500" />
                 </div>
                 <div className="flex flex-col justify-center flex-1">
                   <h4 className="font-bold text-slate-900 text-sm line-clamp-1 mb-1">{prop.title}</h4>
                   <p className="text-xs text-slate-500 line-clamp-2 mb-2">{prop.description || prop.location?.address}</p>
                   <p className="font-bold text-brand-600 text-sm mb-2">{prop.price ? `₹${(prop.price/10000000).toFixed(2)} Cr` : 'Price on Request'}</p>
                   <div className="flex gap-2 text-xs font-bold text-slate-600">
-                    <span className="flex items-center gap-1 bg-slate-100 px-2 py-0.5 rounded-md">🛏 {prop.bedrooms || 0}</span>
-                    <span className="flex items-center gap-1 bg-slate-100 px-2 py-0.5 rounded-md">🚿 {prop.bathrooms || 0}</span>
-                    <span className="bg-slate-100 px-2 py-0.5 rounded-md truncate max-w-[80px]">{prop.propertyType?.replace('_', ' ')}</span>
+                    <span className="flex items-center gap-1 bg-slate-100 px-2 py-0.5 rounded-md">🛏 {prop.bedrooms || prop.features?.bedrooms || 0}</span>
+                    <span className="flex items-center gap-1 bg-slate-100 px-2 py-0.5 rounded-md">🚿 {prop.bathrooms || prop.features?.bathrooms || 0}</span>
+                    <span className="bg-slate-100 px-2 py-0.5 rounded-md truncate max-w-[80px] capitalize">{prop.propertyType?.replace('_', ' ')}</span>
                   </div>
                 </div>
               </Link>
