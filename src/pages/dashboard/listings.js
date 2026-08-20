@@ -3,7 +3,7 @@ import DashboardSidebar from '@/components/layout/DashboardSidebar';
 import Link from 'next/link';
 import { useRouter } from 'next/router';
 import { useAuth } from '@/context/AuthContext';
-import { propertyAPI, aiAPI } from '@/services/api';
+import { propertyAPI, aiAPI, paymentAPI } from '@/services/api';
 import { formatPrice } from '@/utils/cn';
 import { FiDollarSign, FiPlus, FiEdit2, FiTrash2, FiEye, FiHome, FiHeart, FiPhone, FiMail, FiDownload, FiFilter, FiCheck, FiStar, FiZap, FiAward, FiLock, FiBell, FiMoreVertical, FiMapPin, FiCheckCircle, FiClock, FiSearch, FiChevronDown, FiUploadCloud, FiImage, FiX } from 'react-icons/fi';
 import toast from 'react-hot-toast';
@@ -22,6 +22,12 @@ export default function DashboardListings() {
   const [stagingFile, setStagingFile] = useState(null);
   const [stagingResult, setStagingResult] = useState(null);
   const [isStaging, setIsStaging] = useState(false);
+
+  // Boost/Upgrade Listing State
+  const [showBoostModal, setShowBoostModal] = useState(false);
+  const [boostProperty, setBoostProperty] = useState(null);
+  const [boostPlan, setBoostPlan] = useState('featured');
+  const [boosting, setBoosting] = useState(false);
 
   useEffect(() => {
     if (authLoading) return;
@@ -74,6 +80,38 @@ export default function DashboardListings() {
     }
   };
 
+  const handleBoostListing = async (e) => {
+    e.preventDefault();
+    setBoosting(true);
+    try {
+      const { data } = await paymentAPI.upgradeListing({ propertyId: boostProperty._id, plan: boostPlan });
+      // If Razorpay order is returned, open payment
+      if (data.data?.orderId) {
+        const options = {
+          key: process.env.NEXT_PUBLIC_RAZORPAY_KEY,
+          amount: data.data.amount,
+          currency: 'INR',
+          name: 'Reality Snap',
+          description: `Boost listing: ${boostPlan}`,
+          order_id: data.data.orderId,
+          handler: async (response) => {
+            await paymentAPI.verify({ ...response, propertyId: boostProperty._id, plan: boostPlan });
+            toast.success('Listing boosted successfully!');
+            setShowBoostModal(false);
+          },
+        };
+        new window.Razorpay(options).open();
+      } else {
+        toast.success('Listing upgraded successfully!');
+        setShowBoostModal(false);
+      }
+    } catch (err) {
+      toast.error('Failed to boost listing. Please try again.');
+    } finally {
+      setBoosting(false);
+    }
+  };
+
   if (!user) return null;
 
   return (
@@ -123,6 +161,7 @@ export default function DashboardListings() {
                       <td className="px-4 py-3 text-slate-600 dark:text-slate-300">{listing.analytics?.inquiries || 0}</td>
                       <td className="px-4 py-3">
                         <div className="flex items-center justify-end gap-1">
+                          <button onClick={() => { setBoostProperty(listing); setShowBoostModal(true); }} className="p-2 hover:bg-amber-50 text-amber-500 rounded-lg" title="Boost Listing"><FiZap size={14} /></button>
                           <button onClick={() => { setStagingProperty(listing); setStagingResult(null); setStagingFile(null); setShowStagingModal(true); }} className="p-2 hover:bg-purple-50 text-purple-600 rounded-lg" title="AI Virtual Staging"><FiImage size={14} /></button>
                           <Link href={`/dashboard/create-auction?propertyId=${listing._id}`} className="p-2 hover:bg-amber-50 text-amber-600 rounded-lg" title="Create Auction"><FiDollarSign size={14} /></Link>
                           <Link href={`/dashboard/edit-listing/${listing._id}`} className="p-2 hover:bg-blue-50 text-blue-500 rounded-lg" title="Edit"><FiEdit2 size={14} /></Link>
@@ -197,6 +236,45 @@ export default function DashboardListings() {
                   </div>
                 </div>
               )}
+            </div>
+          </div>
+        </div>
+      )}
+
+      {/* Boost Listing Modal */}
+      {showBoostModal && boostProperty && (
+        <div className="fixed inset-0 bg-slate-900/60 z-50 flex items-center justify-center p-4 backdrop-blur-sm">
+          <div className="bg-white dark:bg-slate-800 rounded-2xl w-full max-w-md overflow-hidden shadow-2xl">
+            <div className="flex justify-between items-center p-4 border-b border-slate-100 dark:border-slate-700">
+              <h2 className="text-lg font-bold flex items-center gap-2"><FiZap className="text-amber-500" /> Boost Listing</h2>
+              <button onClick={() => setShowBoostModal(false)} className="p-2 hover:bg-slate-100 dark:hover:bg-slate-700 rounded-full"><FiX /></button>
+            </div>
+            <div className="p-6">
+              <p className="text-sm text-slate-500 mb-1">Boosting:</p>
+              <p className="font-bold text-slate-900 dark:text-white mb-6 line-clamp-1">{boostProperty.title}</p>
+              <form onSubmit={handleBoostListing} className="space-y-4">
+                <div className="space-y-3">
+                  {[
+                    { id: 'featured', label: 'Featured', price: '₹999/week', desc: 'Highlighted on search results and homepage' },
+                    { id: 'premium', label: 'Premium', price: '₹2,499/week', desc: 'Top placement + Featured badge + Priority leads' },
+                    { id: 'platinum', label: 'Platinum', price: '₹4,999/week', desc: 'All Premium + Social promotion + Dedicated manager' },
+                  ].map(plan => (
+                    <label key={plan.id} className={`flex items-start gap-3 border rounded-xl p-4 cursor-pointer transition-colors ${boostPlan === plan.id ? 'border-amber-500 bg-amber-50 dark:bg-amber-900/20' : 'border-slate-200 dark:border-slate-700 hover:border-amber-300'}`}>
+                      <input type="radio" name="plan" value={plan.id} checked={boostPlan === plan.id} onChange={() => setBoostPlan(plan.id)} className="mt-1" />
+                      <div className="flex-1">
+                        <div className="flex justify-between items-center">
+                          <span className="font-bold text-slate-900 dark:text-white">{plan.label}</span>
+                          <span className="font-bold text-amber-600">{plan.price}</span>
+                        </div>
+                        <p className="text-xs text-slate-500 mt-0.5">{plan.desc}</p>
+                      </div>
+                    </label>
+                  ))}
+                </div>
+                <button type="submit" disabled={boosting} className="w-full py-3 bg-amber-500 hover:bg-amber-600 text-white font-bold rounded-xl disabled:opacity-50 flex items-center justify-center gap-2">
+                  <FiZap /> {boosting ? 'Processing...' : 'Boost Now'}
+                </button>
+              </form>
             </div>
           </div>
         </div>
