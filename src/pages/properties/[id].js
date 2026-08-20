@@ -67,9 +67,20 @@ export default function PropertyDetailPage() {
   };
 
   const fetchValuation = async () => {
+    if (!property) return;
     setValLoading(true);
     try {
-      const { data } = await aiAPI.getValuation({ propertyId: id });
+      const payload = {
+        locality: property.address?.locality || property.address?.city || 'Unknown',
+        city: property.address?.city || 'Hyderabad',
+        areaSqFt: property.area?.superBuiltup || property.area?.carpet || property.area?.plot || 1000,
+        propertyType: property.propertyType || 'apartment',
+        bedrooms: property.bedrooms || 3,
+        bathrooms: property.bathrooms || 3,
+        ageYears: property.age || 5,
+        amenities: property.amenities || []
+      };
+      const { data } = await aiAPI.getValuation(payload);
       setAiValuation(data.data);
     } catch (err) {
       // Mock data if API is not yet implemented
