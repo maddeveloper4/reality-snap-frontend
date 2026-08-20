@@ -25,6 +25,12 @@ export default function AuctionDetailPage() {
   const [showRegModal, setShowRegModal] = useState(false);
   const [regLoading, setRegLoading] = useState(false);
   const [isRegistered, setIsRegistered] = useState(false);
+  const [registration, setRegistration] = useState(null);
+  const [emdStatus, setEmdStatus] = useState('pending');
+  const [showEmdModal, setShowEmdModal] = useState(false);
+  const [emdLoading, setEmdLoading] = useState(false);
+  const [showEscrowModal, setShowEscrowModal] = useState(false);
+  const [escrowLoading, setEscrowLoading] = useState(false);
   const [showBidModal, setShowBidModal] = useState(false);
   const [bidAmount, setBidAmount] = useState('');
   const [bidLoading, setBidLoading] = useState(false);
@@ -56,6 +62,8 @@ export default function AuctionDetailPage() {
       try {
         const regRes = await auctionAPI.getMyRegistration(id);
         setIsRegistered(regRes.data?.data?.isRegistered || false);
+        setRegistration(regRes.data?.data?.registration || null);
+        setEmdStatus(regRes.data?.data?.registration?.emdStatus || 'pending');
       } catch (err) {
         console.error("Error fetching registration:", err);
       }
@@ -73,7 +81,7 @@ export default function AuctionDetailPage() {
     setRegLoading(true);
     try {
       await auctionAPI.register(auction._id, {}); 
-      toast.success('Successfully registered for auction! EMD instructions sent to email.');
+      toast.success('Successfully registered for auction! Please pay your EMD.');
       setIsRegistered(true);
       setShowRegModal(false);
     } catch (err) {
@@ -82,6 +90,38 @@ export default function AuctionDetailPage() {
       setRegLoading(false);
     }
   };
+
+  const handleLockEmd = async () => {
+    if (!user) return;
+    setEmdLoading(true);
+    try {
+      await auctionAPI.lockEmd(auction._id, { paymentMethod: 'online' });
+      toast.success('EMD Paid successfully! You are now eligible to bid.');
+      setEmdStatus('locked');
+      setShowEmdModal(false);
+    } catch (err) {
+      toast.error(err.response?.data?.message || 'Failed to process EMD payment');
+    } finally {
+      setEmdLoading(false);
+    }
+  };
+
+  const handleSettleEscrow = async () => {
+    if (!user || !registration) return;
+    setEscrowLoading(true);
+    try {
+      await auctionAPI.settleEscrow(auction._id, registration._id, { paymentMethod: 'online' });
+      toast.success('Escrow settled successfully!');
+      setShowEscrowModal(false);
+      const regRes = await auctionAPI.getMyRegistration(id);
+      setRegistration(regRes.data?.data?.registration || null);
+    } catch (err) {
+      toast.error(err.response?.data?.message || 'Failed to settle escrow');
+    } finally {
+      setEscrowLoading(false);
+    }
+  };
+
   const handlePlaceBid = async () => {
     if (!user) {
       toast.error('Please login to place a bid');
@@ -300,19 +340,42 @@ export default function AuctionDetailPage() {
                       <FiDownload /> Download Brochure
                     </button>
                     {isRegistered ? (
-                      auction.status === 'live' ? (
+                      auction.status === 'live' && emdStatus === 'locked' ? (
                         <button 
                           className="w-full bg-brand-600 text-white font-bold rounded-xl py-4 hover:bg-brand-700 transition-colors shadow-md shadow-brand-600/20 flex items-center justify-center gap-2 text-lg"
                           onClick={() => setShowBidModal(true)}
                         >
                           Place Bid
                         </button>
+                      ) : auction.status === 'completed' && (registration?.status === 'won' || auction?.winningBid?.bidder === user?._id) ? (
+                        registration?.escrowSettled ? (
+                          <button 
+                            className="w-full bg-slate-100 text-green-700 font-bold rounded-xl py-4 flex items-center justify-center gap-2 cursor-not-allowed border border-green-200"
+                            disabled
+                          >
+                            <FiCheckCircle size={18} /> Escrow Settled
+                          </button>
+                        ) : (
+                          <button 
+                            className="w-full bg-purple-600 text-white font-bold rounded-xl py-4 hover:bg-purple-700 transition-colors shadow-md shadow-purple-600/20 flex items-center justify-center gap-2 text-lg animate-pulse"
+                            onClick={() => setShowEscrowModal(true)}
+                          >
+                            Action Required: Settle Escrow
+                          </button>
+                        )
+                      ) : emdStatus === 'pending' && auction.status !== 'completed' ? (
+                        <button 
+                          className="w-full bg-amber-500 text-white font-bold rounded-xl py-4 hover:bg-amber-600 transition-colors shadow-md shadow-amber-500/20 flex items-center justify-center gap-2"
+                          onClick={() => setShowEmdModal(true)}
+                        >
+                          Pay EMD to Bid
+                        </button>
                       ) : (
                         <button 
                           className="w-full bg-slate-100 text-slate-600 font-bold rounded-xl py-4 flex items-center justify-center gap-2 cursor-not-allowed border border-slate-200"
                           disabled
                         >
-                          <FiCheckCircle size={18} className="text-green-600" /> Already Registered
+                          <FiCheckCircle size={18} className="text-green-600" /> {auction.status === 'completed' ? 'Auction Completed' : 'EMD Locked & Registered'}
                         </button>
                       )
                     ) : (
@@ -499,6 +562,85 @@ export default function AuctionDetailPage() {
                   className="px-5 py-2.5 rounded-lg bg-brand-600 text-white text-sm font-medium hover:bg-brand-700 disabled:opacity-50"
                 >
                   {bidLoading ? 'Placing Bid...' : 'Submit Bid'}
+                </button>
+              </div>
+            </div>
+          </div>
+        </div>
+      )}
+
+      {/* Pay EMD Modal */}
+      {showEmdModal && (
+        <div className="fixed inset-0 z-50 flex items-center justify-center bg-slate-900/60 p-4 backdrop-blur-sm">
+          <div className="bg-white w-full max-w-md rounded-2xl overflow-hidden shadow-2xl">
+            <div className="flex justify-between items-center p-6 border-b border-slate-100">
+              <h3 className="font-bold text-lg text-slate-900">Pay Earnest Money Deposit</h3>
+              <button onClick={() => setShowEmdModal(false)} className="p-2 text-slate-400 hover:bg-slate-100 rounded-full transition-colors"><FiX size={20} /></button>
+            </div>
+            <div className="p-6">
+              <div className="bg-slate-50 rounded-xl p-4 border border-slate-100 mb-6 flex justify-between items-center">
+                <div>
+                  <p className="text-xs text-slate-500 font-bold uppercase mb-1">EMD Amount Due</p>
+                  <p className="text-2xl font-black text-slate-900">{formatPrice(auction.emdAmount || (auction.reservePrice * 0.1) || 500000)}</p>
+                </div>
+              </div>
+              <p className="text-sm text-slate-600 mb-6 leading-relaxed">
+                To participate in the live auction, you must lock in your EMD. This amount is fully refundable if you do not win the auction. 
+              </p>
+              <div className="bg-amber-50 text-amber-700 text-xs p-4 rounded-xl border border-amber-200 mb-6">
+                <strong>Simulated Payment:</strong> In a real environment, this would open a Razorpay or Stripe checkout. Click 'Pay Now' to simulate a successful transaction.
+              </div>
+              <div className="flex justify-end gap-3">
+                <button onClick={() => setShowEmdModal(false)} className="px-5 py-2.5 rounded-lg border border-slate-300 text-sm font-medium text-slate-700 hover:bg-slate-50">Cancel</button>
+                <button 
+                  onClick={handleLockEmd} 
+                  disabled={emdLoading} 
+                  className="px-5 py-2.5 rounded-lg bg-amber-500 text-white text-sm font-bold hover:bg-amber-600 disabled:opacity-50"
+                >
+                  {emdLoading ? 'Processing...' : 'Pay Now'}
+                </button>
+              </div>
+            </div>
+          </div>
+        </div>
+      )}
+
+      {/* Escrow Settlement Modal */}
+      {showEscrowModal && (
+        <div className="fixed inset-0 z-50 flex items-center justify-center bg-slate-900/60 p-4 backdrop-blur-sm">
+          <div className="bg-white w-full max-w-md rounded-2xl overflow-hidden shadow-2xl">
+            <div className="flex justify-between items-center p-6 border-b border-slate-100">
+              <h3 className="font-bold text-lg text-slate-900">Settle Escrow Account</h3>
+              <button onClick={() => setShowEscrowModal(false)} className="p-2 text-slate-400 hover:bg-slate-100 rounded-full transition-colors"><FiX size={20} /></button>
+            </div>
+            <div className="p-6">
+              <div className="bg-slate-50 rounded-xl p-4 border border-slate-100 mb-6 space-y-3">
+                <div className="flex justify-between items-center text-sm">
+                  <span className="text-slate-500 font-medium">Winning Bid</span>
+                  <span className="font-bold text-slate-900">{formatPrice(auction.winningBid?.amount || auction.currentHighestBid)}</span>
+                </div>
+                <div className="flex justify-between items-center text-sm">
+                  <span className="text-slate-500 font-medium">EMD Locked (Already Paid)</span>
+                  <span className="font-bold text-green-600">- {formatPrice(auction.emdAmount || (auction.reservePrice * 0.1) || 500000)}</span>
+                </div>
+                <div className="pt-3 border-t border-slate-200 flex justify-between items-center">
+                  <span className="text-slate-700 font-bold">Remaining Balance Due</span>
+                  <span className="text-xl font-black text-brand-600">
+                    {formatPrice((auction.winningBid?.amount || auction.currentHighestBid) - (auction.emdAmount || (auction.reservePrice * 0.1) || 500000))}
+                  </span>
+                </div>
+              </div>
+              <p className="text-sm text-slate-600 mb-6 leading-relaxed">
+                Congratulations on winning! Please complete the escrow settlement to transfer funds and begin the property handover process.
+              </p>
+              <div className="flex justify-end gap-3">
+                <button onClick={() => setShowEscrowModal(false)} className="px-5 py-2.5 rounded-lg border border-slate-300 text-sm font-medium text-slate-700 hover:bg-slate-50">Cancel</button>
+                <button 
+                  onClick={handleSettleEscrow} 
+                  disabled={escrowLoading} 
+                  className="px-5 py-2.5 rounded-lg bg-purple-600 text-white text-sm font-bold hover:bg-purple-700 disabled:opacity-50"
+                >
+                  {escrowLoading ? 'Processing...' : 'Settle Now'}
                 </button>
               </div>
             </div>
