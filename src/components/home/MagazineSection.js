@@ -2,12 +2,11 @@ import React from 'react';
 import Link from 'next/link';
 import { FiArrowRight } from 'react-icons/fi';
 
-export default function MagazineSection() {
-  const articles = [
-    { title: 'Top 10 Home Buying Mistakes to Avoid', category: 'Buyer Guides', image: 'https://images.unsplash.com/photo-1560518883-ce09059eeffa?auto=format&fit=crop&w=600&q=80', desc: 'Etiam eget elementum elit. Aenean dignissim dapibus vestibulum' },
-    { title: 'How to Stage Your Home for a Quick Sale', category: 'Selling Tips', image: 'https://images.unsplash.com/photo-1497366216548-37526070297c?auto=format&fit=crop&w=600&q=80', desc: 'Etiam eget elementum elit. Aenean dignissim dapibus vestibulum' },
-    { title: '5 Tips for First-Time Home Sellers', category: 'Selling Tips', image: 'https://images.unsplash.com/photo-1486406146926-c627a92ad1ab?auto=format&fit=crop&w=600&q=80', desc: 'Etiam eget elementum elit. Aenean dignissim dapibus vestibulum' }
-  ];
+export default function MagazineSection({ articles = [] }) {
+  if (!articles || articles.length === 0) {
+    return null;
+  }
+
 
   return (
     <div className="py-20 px-4 max-w-7xl mx-auto">
