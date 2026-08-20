@@ -288,7 +288,7 @@ export default function PropertiesPage() {
             <div className="relative z-50">
               <FloatingSearchBar>
                 {(isFloating) => (
-                  <div className="w-[95%] max-w-[1000px] mx-auto bg-white transition-all duration-300 rounded-2xl shadow-[0_8px_30px_rgba(0,0,0,0.12)] p-6 md:p-8">
+                  <div className={`w-full max-w-[1000px] mx-auto bg-white transition-all duration-300 shadow-[0_8px_30px_rgba(0,0,0,0.12)] ${isFloating ? 'p-3 md:p-4 rounded-xl border border-slate-200' : 'p-6 md:p-8 rounded-2xl w-[95%]'}`}>
                     
                     {/* Tabs */}
                     <div className="flex flex-wrap gap-3">

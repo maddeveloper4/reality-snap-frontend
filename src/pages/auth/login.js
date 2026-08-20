@@ -9,12 +9,28 @@ import { FiMail, FiLock, FiEye, FiEyeOff } from 'react-icons/fi';
 import Logo from '@/components/layout/Logo';
 
 const demoAccounts = [
-  { label: 'Buyer', email: process.env.NEXT_PUBLIC_DEMO_BUYER_EMAIL || 'buyer@demo.com', password: process.env.NEXT_PUBLIC_DEMO_BUYER_PASSWORD || 'Demo@123', color: 'bg-brand-500' },
-  { label: 'Agent', email: process.env.NEXT_PUBLIC_DEMO_AGENT_EMAIL || 'agent@demo.com', password: process.env.NEXT_PUBLIC_DEMO_AGENT_PASSWORD || 'Demo@123', color: 'bg-ink-900' },
-  { label: 'Admin', email: process.env.NEXT_PUBLIC_DEMO_ADMIN_EMAIL || 'admin@demo.com', password: process.env.NEXT_PUBLIC_DEMO_ADMIN_PASSWORD || 'Admin@123', color: 'bg-orange-500' },
-  { label: 'Vendor', email: process.env.NEXT_PUBLIC_DEMO_VENDOR_EMAIL || 'vendor@demo.com', password: process.env.NEXT_PUBLIC_DEMO_VENDOR_PASSWORD || 'Demo@123', color: 'bg-brand-700' },
-  { label: 'Builder', email: process.env.NEXT_PUBLIC_DEMO_BUILDER_EMAIL || 'builder@demo.com', password: process.env.NEXT_PUBLIC_DEMO_BUILDER_PASSWORD || 'Demo@123', color: 'bg-gold-600' },
-  { label: 'Owner', email: process.env.NEXT_PUBLIC_DEMO_OWNER_EMAIL || 'owner@demo.com', password: process.env.NEXT_PUBLIC_DEMO_OWNER_PASSWORD || 'Demo@123', color: 'bg-slate-700' }
+  // Admin
+  { label: 'Admin', email: 'admin@mailinator.com', password: 'Admin@123', color: 'bg-red-500' },
+  // Agents
+  { label: 'Agent (Lead)', email: 'agent@mailinator.com', password: 'Demo@123', color: 'bg-ink-900' },
+  { label: 'Agent (Luxury)', email: 'natasha.mehta@mailinator.com', password: 'Demo@123', color: 'bg-ink-700' },
+  { label: 'Agent (Commercial)', email: 'priya.sundaram@mailinator.com', password: 'Demo@123', color: 'bg-ink-800' },
+  // Builders
+  { label: 'Builder (Prestige)', email: 'builder@mailinator.com', password: 'Demo@123', color: 'bg-gold-600' },
+  { label: 'Builder (DLF Luxury)', email: 'dlf.sales@mailinator.com', password: 'Demo@123', color: 'bg-gold-700' },
+  { label: 'Builder (Sobha)', email: 'sobha.projects@mailinator.com', password: 'Demo@123', color: 'bg-gold-500' },
+  // Vendors
+  { label: 'Vendor (Turnkey)', email: 'vendor@mailinator.com', password: 'Demo@123', color: 'bg-brand-700' },
+  { label: 'Vendor (Legal)', email: 'legal@mailinator.com', password: 'Demo@123', color: 'bg-brand-800' },
+  { label: 'Vendor (Architect)', email: 'contact.metaphor@mailinator.com', password: 'Demo@123', color: 'bg-brand-600' },
+  // Owners
+  { label: 'Owner (Sale)', email: 'owner@mailinator.com', password: 'Demo@123', color: 'bg-slate-700' },
+  { label: 'Owner (Rental)', email: 'meenakshi.iyer@mailinator.com', password: 'Demo@123', color: 'bg-slate-600' },
+  // Buyers
+  { label: 'Buyer (Primary)', email: 'buyer@mailinator.com', password: 'Demo@123', color: 'bg-brand-500' },
+  { label: 'Buyer (Resident)', email: 'ananya.rao@mailinator.com', password: 'Demo@123', color: 'bg-brand-400' },
+  { label: 'Buyer (Commercial)', email: 'sneha.kapoor@mailinator.com', password: 'Demo@123', color: 'bg-brand-300' },
+  { label: 'Buyer (HNW)', email: 'rohan.chawla@mailinator.com', password: 'Demo@123', color: 'bg-brand-600' }
 ];
 
 export default function LoginPage() {
