@@ -18,6 +18,7 @@ export default function ProjectDetailPage() {
   const [visitForm, setVisitForm] = useState({ preferredDate: '', preferredTime: '', notes: '' });
   const [aiReport, setAiReport] = useState(null);
   const [reportLoading, setReportLoading] = useState(false);
+  const [comparableProjects, setComparableProjects] = useState([]);
 
   useEffect(() => { if (id) fetchProject(); }, [id]);
 
@@ -35,6 +36,11 @@ export default function ProjectDetailPage() {
       }
       
       fetchAiReport(id);
+
+      // Fetch comparable projects
+      projectAPI.getComparable(id).then(res => {
+        setComparableProjects(res.data?.data || []);
+      }).catch(() => {});
     } catch (err) { console.error(err); } finally { setLoading(false); }
   };
 
@@ -274,6 +280,41 @@ export default function ProjectDetailPage() {
         </div>
       )}
     </div>
+
+    {/* Comparable Projects */}
+    {comparableProjects.length > 0 && (
+      <div className="max-w-6xl mx-auto px-4 pb-12">
+        <h2 className="text-2xl font-bold text-slate-900 dark:text-white mb-6">Similar Projects Nearby</h2>
+        <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-6">
+          {comparableProjects.slice(0, 3).map(p => (
+            <a key={p._id} href={`/projects/${p._id}`} className="block bg-white dark:bg-slate-800 rounded-xl border border-slate-200 dark:border-slate-700 overflow-hidden hover:shadow-lg transition-shadow group">
+              <div className="h-40 bg-slate-200 dark:bg-slate-700 overflow-hidden">
+                {p.media?.[0] && <img src={p.media[0].url} alt={p.name} className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-300" />}
+              </div>
+              <div className="p-4">
+                <h3 className="font-bold text-slate-900 dark:text-white mb-1 line-clamp-1">{p.name}</h3>
+                <p className="text-sm text-slate-500 flex items-center gap-1 mb-2">
+                  <FiMapPin size={12} /> {p.location?.locality}, {p.location?.city}
+                </p>
+                {p.configurations?.length > 0 && (
+                  <p className="text-brand-600 font-bold text-sm">
+                    From {formatPrice(Math.min(...p.configurations.map(c => c.price)))}
+                  </p>
+                )}
+                <div className="flex items-center justify-between mt-2">
+                  <span className={`text-xs px-2 py-0.5 rounded-full font-medium ${
+                    p.status === 'ongoing' ? 'bg-green-100 text-green-700' :
+                    p.status === 'upcoming' ? 'bg-blue-100 text-blue-700' :
+                    'bg-slate-100 text-slate-600'
+                  } capitalize`}>{p.status}</span>
+                  {p.builder?.name && <span className="text-xs text-slate-400">{p.builder.name}</span>}
+                </div>
+              </div>
+            </a>
+          ))}
+        </div>
+      </div>
+    )}
 
       <WriteReviewModal
         isOpen={isReviewModalOpen}
