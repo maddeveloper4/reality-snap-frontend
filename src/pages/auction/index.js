@@ -19,7 +19,7 @@ export default function AuctionLandingPage() {
         // Fetch Newly Added (sort by createdAt desc)
         const newRes = await auctionAPI.getAll({ sort: '-createdAt', limit: 4 }).catch(() => ({ data: { data: [] } }));
         // Fetch Sold
-        const soldRes = await auctionAPI.getAll({ status: 'sold', limit: 4 }).catch(() => ({ data: { data: [] } }));
+        const soldRes = await auctionAPI.getAll({ status: 'completed', limit: 4 }).catch(() => ({ data: { data: [] } }));
         
         setUpcomingAuctions(Array.isArray(upcomingRes.data?.data) ? upcomingRes.data.data : []);
         setNewlyAdded(Array.isArray(newRes.data?.data) ? newRes.data.data : []);

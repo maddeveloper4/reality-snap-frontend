@@ -5,7 +5,9 @@ import dynamic from 'next/dynamic';
 import { auctionAPI } from '@/services/api';
 import AuctionTimer from '@/components/auction/AuctionTimer';
 import { formatPrice } from '@/utils/cn';
-import { FiMapPin, FiDownload, FiCheckCircle, FiFileText, FiMap } from 'react-icons/fi';
+import { FiMapPin, FiDownload, FiCheckCircle, FiFileText, FiMap, FiX } from 'react-icons/fi';
+import { useAuth } from '@/context/AuthContext';
+import toast from 'react-hot-toast';
 
 const PropertyMap = dynamic(() => import('@/components/map/PropertyMap'), {
   ssr: false,
@@ -15,8 +17,11 @@ const PropertyMap = dynamic(() => import('@/components/map/PropertyMap'), {
 export default function AuctionDetailPage() {
   const router = useRouter();
   const { id } = router.query;
+  const { user } = useAuth();
   const [auction, setAuction] = useState(null);
   const [loading, setLoading] = useState(true);
+  const [showRegModal, setShowRegModal] = useState(false);
+  const [regLoading, setRegLoading] = useState(false);
 
   useEffect(() => {
     if (!id) return;
@@ -35,6 +40,25 @@ export default function AuctionDetailPage() {
     
     fetchAuction();
   }, [id]);
+
+  const handleRegister = async () => {
+    if (!user) {
+      toast.error('Please login to register for auctions');
+      router.push('/auth/login');
+      return;
+    }
+    
+    setRegLoading(true);
+    try {
+      await auctionAPI.register(auction._id, {}); 
+      toast.success('Successfully registered for auction! EMD instructions sent to email.');
+      setShowRegModal(false);
+    } catch (err) {
+      toast.error(err.response?.data?.message || 'Failed to register');
+    } finally {
+      setRegLoading(false);
+    }
+  };
 
   if (loading) return <div className="min-h-screen pt-32 flex items-center justify-center text-slate-500 font-bold text-xl">Loading auction details...</div>;
   if (!auction) return <div className="min-h-screen pt-32 flex items-center justify-center text-red-500 font-bold text-xl">Auction not found!</div>;
@@ -214,7 +238,7 @@ export default function AuctionDetailPage() {
                     </button>
                     <button 
                       className="w-full bg-green-600 text-white font-bold rounded-xl py-4 hover:bg-green-700 transition-colors shadow-md shadow-green-600/20"
-                      onClick={() => alert("Registration Flow Modal triggered here")}
+                      onClick={() => setShowRegModal(true)}
                     >
                       Register for Auction
                     </button>
@@ -250,37 +274,61 @@ export default function AuctionDetailPage() {
               </div>
 
               {/* Legal Documents */}
-              <div className="bg-white rounded-2xl p-6 shadow-sm border border-slate-200">
-                <h3 className="font-bold text-slate-900 mb-4 pb-2 border-b border-slate-100">Legal Documents</h3>
-                <div className="space-y-3">
-                  {[
-                    { name: 'Auction Notice', size: '2.45 MB' },
-                    { name: 'Property Details', size: '912 KB' },
-                    { name: 'Sale Terms & Conditions', size: '1.20 MB' },
-                    { name: 'EMD Payment Details', size: '150 KB' },
-                    { name: 'Title Report', size: '3.12 MB' }
-                  ].map((doc, idx) => (
-                    <div key={idx} className="flex items-center justify-between p-3 rounded-xl border border-slate-100 hover:border-brand-200 hover:bg-brand-50/50 cursor-pointer transition-colors group">
-                      <div className="flex items-center gap-3">
-                        <div className="w-10 h-10 rounded-lg bg-slate-100 flex items-center justify-center text-slate-500 group-hover:text-brand-500 group-hover:bg-brand-100 transition-colors">
-                          <FiFileText />
+              {auction.documents?.length > 0 && (
+                <div className="bg-white rounded-2xl p-6 shadow-sm border border-slate-200">
+                  <h3 className="font-bold text-slate-900 mb-4 pb-2 border-b border-slate-100">Legal Documents</h3>
+                  <div className="space-y-3">
+                    {auction.documents.map((doc, idx) => (
+                      <div key={idx} className="flex items-center justify-between p-3 rounded-xl border border-slate-100 hover:border-brand-200 hover:bg-brand-50/50 cursor-pointer transition-colors group">
+                        <div className="flex items-center gap-3">
+                          <div className="w-10 h-10 rounded-lg bg-slate-100 flex items-center justify-center text-slate-500 group-hover:text-brand-500 group-hover:bg-brand-100 transition-colors">
+                            <FiFileText />
+                          </div>
+                          <div>
+                            <p className="font-bold text-sm text-slate-800">{doc.name}</p>
+                            <p className="text-xs text-slate-500">PDF Document</p>
+                          </div>
                         </div>
-                        <div>
-                          <p className="font-bold text-sm text-slate-800">{doc.name}</p>
-                          <p className="text-xs text-slate-500">PDF • {doc.size}</p>
-                        </div>
+                        <a href={doc.url} target="_blank" rel="noopener noreferrer" className="p-2 text-slate-400 group-hover:text-brand-600">
+                          <FiDownload />
+                        </a>
                       </div>
-                      <FiDownload className="text-slate-400 group-hover:text-brand-600" />
-                    </div>
-                  ))}
+                    ))}
+                  </div>
                 </div>
-              </div>
+              )}
 
             </div>
           </div>
           
         </div>
       </div>
+
+      {/* Registration Modal */}
+      {showRegModal && (
+        <div className="fixed inset-0 z-50 flex items-center justify-center bg-slate-900/60 p-4 backdrop-blur-sm">
+          <div className="bg-white w-full max-w-md rounded-2xl overflow-hidden shadow-2xl">
+            <div className="flex justify-between items-center p-6 border-b border-slate-100">
+              <h3 className="font-bold text-lg text-slate-900">Register for Auction</h3>
+              <button onClick={() => setShowRegModal(false)} className="p-2 text-slate-400 hover:bg-slate-100 rounded-full transition-colors"><FiX size={20} /></button>
+            </div>
+            <div className="p-6">
+              <p className="text-sm text-slate-600 mb-6">
+                By registering for this auction, you are expressing your intent to bid. You will need to pay the EMD amount of <strong className="text-slate-900">{formatPrice(auction.emdAmount || 0)}</strong> to be fully approved for bidding.
+              </p>
+              <div className="bg-amber-50 text-amber-700 text-xs p-4 rounded-xl border border-amber-200 mb-6">
+                <strong>Note:</strong> Instructions for EMD payment and document verification will be sent to your registered email after this step.
+              </div>
+              <div className="flex justify-end gap-3">
+                <button onClick={() => setShowRegModal(false)} className="px-5 py-2.5 rounded-lg border border-slate-300 text-sm font-medium text-slate-700 hover:bg-slate-50">Cancel</button>
+                <button onClick={handleRegister} disabled={regLoading} className="px-5 py-2.5 rounded-lg bg-green-600 text-white text-sm font-medium hover:bg-green-700 disabled:opacity-50">
+                  {regLoading ? 'Registering...' : 'Confirm Registration'}
+                </button>
+              </div>
+            </div>
+          </div>
+        </div>
+      )}
     </div>
   );
 }
