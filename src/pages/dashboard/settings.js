@@ -7,7 +7,7 @@ import { useRouter } from 'next/router';
 import { useAuth } from '@/context/AuthContext';
 import { authAPI, notificationAPI, userAPI } from '@/services/api';
 import toast from 'react-hot-toast';
-import { FiLock, FiBell, FiTrash2, FiMapPin, FiPlus } from 'react-icons/fi';
+import { FiLock, FiBell, FiTrash2, FiMapPin, FiPlus, FiPhone, FiCheckCircle } from 'react-icons/fi';
 
 
 export default function DashboardSettings() {
@@ -21,6 +21,12 @@ export default function DashboardSettings() {
   const [addressForm, setAddressForm] = useState({ label: '', street: '', city: '', state: '', zip: '', isDefault: false });
   const [showAddressForm, setShowAddressForm] = useState(false);
   const [addrLoading, setAddrLoading] = useState(false);
+  // Phone OTP state
+  const [phone, setPhone] = useState('');
+  const [otp, setOtp] = useState('');
+  const [otpSent, setOtpSent] = useState(false);
+  const [phoneLoading, setPhoneLoading] = useState(false);
+  const [phoneVerified, setPhoneVerified] = useState(false);
 
   useEffect(() => {
     if (authLoading) return;
@@ -104,6 +110,36 @@ export default function DashboardSettings() {
       toast.success('Address deleted');
     } catch (err) {
       toast.error('Failed to delete address');
+    }
+  };
+
+  const handleSendOTP = async (e) => {
+    e.preventDefault();
+    if (!phone.trim()) return toast.error('Enter a valid phone number');
+    setPhoneLoading(true);
+    try {
+      await authAPI.sendPhoneOTP({ phone });
+      setOtpSent(true);
+      toast.success('OTP sent to ' + phone);
+    } catch (err) {
+      toast.error(err.response?.data?.message || 'Failed to send OTP');
+    } finally {
+      setPhoneLoading(false);
+    }
+  };
+
+  const handleVerifyOTP = async (e) => {
+    e.preventDefault();
+    if (!otp.trim()) return toast.error('Enter the OTP');
+    setPhoneLoading(true);
+    try {
+      await authAPI.verifyPhone({ phone, otp });
+      setPhoneVerified(true);
+      toast.success('Phone number verified successfully!');
+    } catch (err) {
+      toast.error(err.response?.data?.message || 'Invalid OTP. Please try again.');
+    } finally {
+      setPhoneLoading(false);
     }
   };
 
@@ -254,6 +290,56 @@ export default function DashboardSettings() {
                 <p className="text-sm text-slate-600 dark:text-slate-400">{addr.city}, {addr.state} {addr.zip}</p>
               </div>
             ))}
+          </div>
+        )}
+      </div>
+
+      <div className="bg-white dark:bg-slate-800 rounded-xl border border-slate-200 dark:border-slate-700 p-6 mb-6">
+        <h2 className="text-lg font-semibold text-slate-900 dark:text-white mb-1 flex items-center gap-2"><FiPhone className="text-brand-600" /> Phone Verification</h2>
+        <p className="text-sm text-slate-500 mb-4">Verify your phone number to secure your account and receive important alerts.</p>
+        {phoneVerified ? (
+          <div className="flex items-center gap-2 text-green-600 font-medium">
+            <FiCheckCircle /> Phone number verified!
+          </div>
+        ) : (
+          <div className="space-y-3 max-w-sm">
+            <form onSubmit={otpSent ? handleVerifyOTP : handleSendOTP}>
+              <div className="flex gap-2 mb-3">
+                <input
+                  type="tel"
+                  placeholder="+91 9876543210"
+                  value={phone}
+                  onChange={e => setPhone(e.target.value)}
+                  disabled={otpSent}
+                  className="flex-1 px-3 py-2.5 rounded-lg border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-800 text-sm disabled:opacity-60"
+                />
+                {!otpSent && (
+                  <button type="submit" disabled={phoneLoading} className="px-4 py-2.5 bg-brand-600 text-white rounded-lg text-sm font-medium hover:bg-brand-700 disabled:opacity-50 whitespace-nowrap">
+                    {phoneLoading ? 'Sending...' : 'Send OTP'}
+                  </button>
+                )}
+              </div>
+              {otpSent && (
+                <div className="flex gap-2">
+                  <input
+                    type="text"
+                    placeholder="Enter 6-digit OTP"
+                    maxLength={6}
+                    value={otp}
+                    onChange={e => setOtp(e.target.value)}
+                    className="flex-1 px-3 py-2.5 rounded-lg border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-800 text-sm tracking-widest"
+                  />
+                  <button type="submit" disabled={phoneLoading} className="px-4 py-2.5 bg-green-600 text-white rounded-lg text-sm font-medium hover:bg-green-700 disabled:opacity-50">
+                    {phoneLoading ? 'Verifying...' : 'Verify'}
+                  </button>
+                </div>
+              )}
+              {otpSent && (
+                <button type="button" onClick={() => { setOtpSent(false); setOtp(''); }} className="text-xs text-brand-600 hover:underline mt-1">
+                  Change number / Resend OTP
+                </button>
+              )}
+            </form>
           </div>
         )}
       </div>
