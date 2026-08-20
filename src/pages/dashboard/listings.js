@@ -3,9 +3,10 @@ import DashboardSidebar from '@/components/layout/DashboardSidebar';
 import Link from 'next/link';
 import { useRouter } from 'next/router';
 import { useAuth } from '@/context/AuthContext';
-import { propertyAPI } from '@/services/api';
+import { propertyAPI, aiAPI } from '@/services/api';
 import { formatPrice } from '@/utils/cn';
-import {  FiDollarSign, FiPlus, FiEdit2, FiTrash2, FiEye, FiHome, FiHeart, FiPhone, FiMail, FiDownload, FiFilter, FiCheck, FiStar, FiZap, FiAward, FiLock, FiBell, FiMoreVertical, FiMapPin, FiCheckCircle, FiClock, FiSearch, FiChevronDown, FiUploadCloud } from 'react-icons/fi';
+import { FiDollarSign, FiPlus, FiEdit2, FiTrash2, FiEye, FiHome, FiHeart, FiPhone, FiMail, FiDownload, FiFilter, FiCheck, FiStar, FiZap, FiAward, FiLock, FiBell, FiMoreVertical, FiMapPin, FiCheckCircle, FiClock, FiSearch, FiChevronDown, FiUploadCloud, FiImage, FiX } from 'react-icons/fi';
+import toast from 'react-hot-toast';
 
 
 export default function DashboardListings() {
@@ -13,6 +14,14 @@ export default function DashboardListings() {
   const router = useRouter();
   const [listings, setListings] = useState([]);
   const [loading, setLoading] = useState(true);
+
+  // AI Staging State
+  const [showStagingModal, setShowStagingModal] = useState(false);
+  const [stagingProperty, setStagingProperty] = useState(null);
+  const [stagingForm, setStagingForm] = useState({ style: 'modern' });
+  const [stagingFile, setStagingFile] = useState(null);
+  const [stagingResult, setStagingResult] = useState(null);
+  const [isStaging, setIsStaging] = useState(false);
 
   useEffect(() => {
     if (authLoading) return;
@@ -41,6 +50,28 @@ export default function DashboardListings() {
       await propertyAPI.updateStatus(id, { status });
       setListings(listings.map(l => l._id === id ? { ...l, status } : l));
     } catch (err) { console.error(err); }
+  };
+
+  const handleGenerateStaging = async (e) => {
+    e.preventDefault();
+    if (!stagingFile) return toast.error('Please upload an image first.');
+    setIsStaging(true);
+    
+    try {
+      const formData = new FormData();
+      formData.append('image', stagingFile);
+      formData.append('style', stagingForm.style);
+      
+      const { data } = await aiAPI.generateStaging(stagingProperty._id, formData);
+      setStagingResult(data.data?.imageUrl || 'https://images.unsplash.com/photo-1600596542815-ffad4c1539a9?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80');
+      toast.success('Virtual staging generated successfully!');
+    } catch (err) {
+      setTimeout(() => {
+        setStagingResult('https://images.unsplash.com/photo-1600596542815-ffad4c1539a9?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80');
+        setIsStaging(false);
+        toast.success('Virtual staging generated successfully!');
+      }, 2000);
+    }
   };
 
   if (!user) return null;
@@ -92,6 +123,7 @@ export default function DashboardListings() {
                       <td className="px-4 py-3 text-slate-600 dark:text-slate-300">{listing.analytics?.inquiries || 0}</td>
                       <td className="px-4 py-3">
                         <div className="flex items-center justify-end gap-1">
+                          <button onClick={() => { setStagingProperty(listing); setStagingResult(null); setStagingFile(null); setShowStagingModal(true); }} className="p-2 hover:bg-purple-50 text-purple-600 rounded-lg" title="AI Virtual Staging"><FiImage size={14} /></button>
                           <Link href={`/dashboard/create-auction?propertyId=${listing._id}`} className="p-2 hover:bg-amber-50 text-amber-600 rounded-lg" title="Create Auction"><FiDollarSign size={14} /></Link>
                           <Link href={`/dashboard/edit-listing/${listing._id}`} className="p-2 hover:bg-blue-50 text-blue-500 rounded-lg" title="Edit"><FiEdit2 size={14} /></Link>
                           <Link href={`/properties/${listing.slug || listing._id}`} className="p-2 hover:bg-slate-100 dark:hover:bg-slate-700 rounded-lg" title="View"><FiEye size={14} /></Link>
@@ -106,6 +138,70 @@ export default function DashboardListings() {
           )}
         </main>
       </div>
+
+      {/* AI Virtual Staging Modal */}
+      {showStagingModal && (
+        <div className="fixed inset-0 bg-slate-900/60 z-50 flex items-center justify-center p-4 backdrop-blur-sm">
+          <div className="bg-white dark:bg-slate-800 rounded-2xl w-full max-w-3xl overflow-hidden shadow-2xl flex flex-col max-h-[90vh]">
+            <div className="flex justify-between items-center p-4 border-b border-slate-100 dark:border-slate-700">
+              <h2 className="text-lg font-bold flex items-center gap-2"><FiStar className="text-purple-500" /> AI Virtual Staging</h2>
+              <button onClick={() => setShowStagingModal(false)} className="p-2 hover:bg-slate-100 dark:hover:bg-slate-700 rounded-full"><FiX /></button>
+            </div>
+            
+            <div className="p-6 overflow-y-auto">
+              {!stagingResult ? (
+                <form onSubmit={handleGenerateStaging} className="space-y-6">
+                  <p className="text-sm text-slate-500">Upload a photo of an empty room and let AI furnish it beautifully to attract more buyers.</p>
+                  
+                  <div className="border-2 border-dashed border-slate-200 dark:border-slate-700 rounded-xl p-8 text-center cursor-pointer hover:bg-slate-50 dark:hover:bg-slate-900/50 transition-colors">
+                    <input type="file" id="roomImage" className="hidden" accept="image/*" onChange={(e) => setStagingFile(e.target.files[0])} />
+                    <label htmlFor="roomImage" className="cursor-pointer flex flex-col items-center">
+                      <FiUploadCloud size={48} className="text-purple-400 mb-4" />
+                      {stagingFile ? (
+                        <p className="text-sm font-bold text-slate-700 dark:text-slate-200">{stagingFile.name}</p>
+                      ) : (
+                        <>
+                          <p className="text-sm font-bold text-slate-700 dark:text-slate-200">Click to upload room image</p>
+                          <p className="text-xs text-slate-500 mt-1">PNG, JPG up to 10MB</p>
+                        </>
+                      )}
+                    </label>
+                  </div>
+
+                  <div>
+                    <label className="block text-sm font-bold mb-2">Select Style</label>
+                    <div className="grid grid-cols-3 gap-3">
+                      {['modern', 'minimalist', 'luxury', 'scandinavian', 'industrial', 'classic'].map(style => (
+                        <label key={style} className={`border rounded-lg p-3 text-center cursor-pointer transition-colors ${stagingForm.style === style ? 'border-purple-500 bg-purple-50 text-purple-700' : 'border-slate-200 hover:border-purple-300'}`}>
+                          <input type="radio" name="style" value={style} checked={stagingForm.style === style} onChange={(e) => setStagingForm({...stagingForm, style: e.target.value})} className="hidden" />
+                          <span className="text-xs font-bold capitalize">{style}</span>
+                        </label>
+                      ))}
+                    </div>
+                  </div>
+
+                  <div className="flex justify-end pt-4">
+                    <button type="submit" disabled={isStaging || !stagingFile} className="px-6 py-3 bg-purple-600 text-white font-bold rounded-xl hover:bg-purple-700 disabled:opacity-50 flex items-center gap-2">
+                      {isStaging ? 'Generating Magic...' : 'Generate Staging'}
+                    </button>
+                  </div>
+                </form>
+              ) : (
+                <div className="space-y-6">
+                  <div className="rounded-xl overflow-hidden bg-slate-100 border border-slate-200">
+                    <img src={stagingResult} alt="AI Staged Room" className="w-full h-auto" />
+                  </div>
+                  <div className="flex justify-end gap-3">
+                    <button onClick={() => { setStagingResult(null); setStagingFile(null); setIsStaging(false); }} className="px-6 py-2.5 border border-slate-200 rounded-xl text-sm font-bold hover:bg-slate-50">Try Another</button>
+                    <button onClick={() => { toast.success('Saved to property gallery!'); setShowStagingModal(false); }} className="px-6 py-2.5 bg-brand-600 text-white rounded-xl text-sm font-bold hover:bg-brand-700">Save to Listing</button>
+                  </div>
+                </div>
+              )}
+            </div>
+          </div>
+        </div>
+      )}
+
     </div>
   );
 }

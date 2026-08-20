@@ -1,9 +1,11 @@
 import React, { useState, useEffect } from 'react';
 import Head from 'next/head';
-import { analyticsAPI, builderAPI, propertyAPI, contentAPI } from '@/services/api';
+import { analyticsAPI, builderAPI, propertyAPI, contentAPI, aiAPI } from '@/services/api';
+import { useAuth } from '@/context/AuthContext';
 
 import HeroSection from '@/components/home/HeroSection';
 import MapPreviewSection from '@/components/home/MapPreviewSection';
+import RecommendedForYouSection from '@/components/home/RecommendedForYouSection';
 import NewDevelopmentsSection from '@/components/home/NewDevelopmentsSection';
 import PropertyTypesSection from '@/components/home/PropertyTypesSection';
 import PopularLocalitiesSection from '@/components/home/PopularLocalitiesSection';
@@ -14,11 +16,13 @@ import MagazineSection from '@/components/home/MagazineSection';
 import MobileAppCTASection from '@/components/home/MobileAppCTASection';
 
 export default function LandingPage() {
+  const { user } = useAuth();
   const [builders, setBuilders] = useState([]);
   const [hotspots, setHotspots] = useState([]);
   const [mapProperties, setMapProperties] = useState([]);
   const [newProperties, setNewProperties] = useState([]);
   const [articles, setArticles] = useState([]);
+  const [recommendations, setRecommendations] = useState([]);
   
   useEffect(() => {
     // Fetch Top Builders
@@ -49,7 +53,20 @@ export default function LandingPage() {
         setNewProperties(res.data?.data || []);
       }).catch(() => {});
     }
-  }, []);
+
+    if (user) {
+      aiAPI.getRecommendations().then(res => {
+        setRecommendations(res.data?.data || []);
+      }).catch(() => {
+        // Mock fallback if endpoint is returning 404 or not fully wired up for this user
+        if (propertyAPI.getAll) {
+          propertyAPI.getAll({ limit: 3, sort: '-views' }).then(res => {
+            setRecommendations(res.data?.data || []);
+          });
+        }
+      });
+    }
+  }, [user]);
 
   return (
     <div className="bg-white min-h-screen">
@@ -58,6 +75,7 @@ export default function LandingPage() {
       </Head>
       
       <HeroSection />
+      {recommendations.length > 0 && <RecommendedForYouSection recommendations={recommendations} />}
       <MapPreviewSection properties={mapProperties} />
       <NewDevelopmentsSection properties={newProperties} />
       <PropertyTypesSection />
