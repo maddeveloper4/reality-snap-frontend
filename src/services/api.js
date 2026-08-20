@@ -434,4 +434,12 @@ export const leadWebhookAPI = {
   delete: (id) => api.delete(`/leads/webhooks/${id}`),
 };
 
+export const contentAPI = {
+  getArticles: (params) => api.get('/content', { params }),
+  getArticle: (slug) => api.get(`/content/${slug}`),
+  getFeatured: () => api.get('/content/featured'),
+  getTrending: () => api.get('/content/trending'),
+  getCategories: () => api.get('/content/categories'),
+};
+
 export default api;
