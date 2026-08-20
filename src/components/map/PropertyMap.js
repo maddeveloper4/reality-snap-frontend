@@ -76,8 +76,8 @@ export default function PropertyMap({ properties = [], isDrawingMode, onPolygonC
 
   // Sync prop changes
   useEffect(() => {
-    setPoints(polygonPoints);
-  }, [polygonPoints]);
+    setPoints(polygonPoints || []);
+  }, [JSON.stringify(polygonPoints)]);
   
   return (
     <div className="w-full h-full relative z-0">

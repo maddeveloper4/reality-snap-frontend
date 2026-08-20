@@ -8,7 +8,7 @@ import toast from 'react-hot-toast';
 
 export default function NewTicketPage() {
   const router = useRouter();
-  const { user } = useAuth();
+  const { user, loading: authLoading } = useAuth();
   
   const [form, setForm] = useState({
     name: '',

@@ -8,7 +8,7 @@ import { FiUploadCloud, FiCheckCircle, FiShield, FiAlertCircle, FiClock } from '
 import toast from 'react-hot-toast';
 
 export default function BuyerVerificationPage() {
-  const { user } = useAuth();
+  const { user, loading: authLoading } = useAuth();
   const router = useRouter();
   const [loading, setLoading] = useState(false);
   const [status, setStatus] = useState('unverified'); // 'unverified', 'pending', 'verified'
@@ -56,7 +56,8 @@ export default function BuyerVerificationPage() {
     }
   };
 
-  if (!user) return null;
+  if (authLoading) return;
+    if (!user) return null;
 
   return (
     <>

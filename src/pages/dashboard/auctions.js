@@ -8,12 +8,13 @@ import { formatPrice } from '@/utils/cn';
 import { FiDollarSign, FiEye, FiTrash2, FiPlus } from 'react-icons/fi';
 
 export default function DashboardAuctions() {
-  const { user } = useAuth();
+  const { user, loading: authLoading } = useAuth();
   const router = useRouter();
   const [auctions, setAuctions] = useState([]);
   const [loading, setLoading] = useState(true);
 
   useEffect(() => {
+    if (authLoading) return;
     if (!user) router.push('/auth/login');
     else if (user.role === 'vendor' || user.role === 'buyer') router.replace('/dashboard');
     else fetchAuctions();

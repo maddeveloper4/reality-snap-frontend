@@ -8,7 +8,7 @@ import { FiDollarSign, FiCalendar, FiHome, FiAlertCircle } from 'react-icons/fi'
 import toast from 'react-hot-toast';
 
 export default function CreateAuctionPage() {
-  const { user } = useAuth();
+  const { user, loading: authLoading } = useAuth();
   const router = useRouter();
   const [loading, setLoading] = useState(false);
   const [myProperties, setMyProperties] = useState([]);
@@ -72,7 +72,8 @@ export default function CreateAuctionPage() {
     }
   };
 
-  if (!user) return null;
+  if (authLoading) return;
+    if (!user) return null;
 
   return (
     <>

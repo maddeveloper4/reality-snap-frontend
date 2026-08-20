@@ -11,7 +11,7 @@ import { FiLock, FiBell, FiTrash2 } from 'react-icons/fi';
 
 
 export default function DashboardSettings() {
-  const { user } = useAuth();
+  const { user, loading: authLoading } = useAuth();
   const router = useRouter();
   const [passwordForm, setPasswordForm] = useState({ currentPassword: '', newPassword: '', confirmPassword: '' });
   const [loading, setLoading] = useState(false);
@@ -19,6 +19,7 @@ export default function DashboardSettings() {
   const [prefLoading, setPrefLoading] = useState(true);
 
   useEffect(() => {
+    if (authLoading) return;
     if (!user) {
       router.push('/auth/login');
       return;

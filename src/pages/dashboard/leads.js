@@ -17,13 +17,14 @@ const statusColors = {
 };
 
 export default function DashboardLeads() {
-  const { user } = useAuth();
+  const { user, loading: authLoading } = useAuth();
   const router = useRouter();
   const [leads, setLeads] = useState([]);
   const [loading, setLoading] = useState(true);
   const [statusFilter, setStatusFilter] = useState('');
 
-  useEffect(() => { if (!user) router.push('/auth/login'); else fetchLeads(); }, [user]);
+  useEffect(() => { if (authLoading) return;
+    if (!user) router.push('/auth/login'); else fetchLeads(); }, [user]);
 
   const fetchLeads = async () => {
     try {
@@ -61,7 +62,8 @@ export default function DashboardLeads() {
     } catch (err) { console.error(err); }
   };
 
-  if (!user) return null;
+  if (authLoading) return;
+    if (!user) return null;
 
   return (
     <div className="min-h-screen bg-slate-50 dark:bg-[var(--background)]">

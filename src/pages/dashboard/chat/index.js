@@ -7,7 +7,7 @@ import { FiSend, FiMessageSquare, FiUser, FiInfo, FiPaperclip, FiX, FiFile } fro
 import toast from 'react-hot-toast';
 
 export default function ChatInboxPage() {
-  const { user } = useAuth();
+  const { user, loading: authLoading } = useAuth();
   const [conversations, setConversations] = useState([]);
   const [activeConversation, setActiveConversation] = useState(null);
   const [messages, setMessages] = useState([]);

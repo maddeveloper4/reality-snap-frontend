@@ -9,7 +9,7 @@ import toast from 'react-hot-toast';
 export default function TicketDetailPage() {
   const router = useRouter();
   const { id } = router.query;
-  const { user } = useAuth();
+  const { user, loading: authLoading } = useAuth();
   
   const [ticket, setTicket] = useState(null);
   const [loading, setLoading] = useState(true);

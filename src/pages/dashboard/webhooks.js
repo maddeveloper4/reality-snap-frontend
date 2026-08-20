@@ -8,7 +8,7 @@ import toast from 'react-hot-toast';
 import { FiGlobe, FiPlus, FiTrash2, FiPlayCircle, FiCheckCircle } from 'react-icons/fi';
 
 export default function DashboardWebhooks() {
-  const { user } = useAuth();
+  const { user, loading: authLoading } = useAuth();
   const [webhooks, setWebhooks] = useState([]);
   const [loading, setLoading] = useState(true);
   const [formOpen, setFormOpen] = useState(false);
@@ -63,7 +63,8 @@ export default function DashboardWebhooks() {
     }
   };
 
-  if (!user) return null;
+  if (authLoading) return;
+    if (!user) return null;
 
   const isAdmin = user.role === 'admin' || user.role === 'superadmin';
 

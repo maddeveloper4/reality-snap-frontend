@@ -47,7 +47,7 @@ const lockedClass =
   'w-full px-3 py-2.5 rounded-lg border border-ink-200 dark:border-white/15 bg-ink-50 dark:bg-white/5 text-sm text-ink-400 flex items-center gap-2 cursor-not-allowed';
 
 export default function DashboardProject() {
-  const { user } = useAuth();
+  const { user, loading: authLoading } = useAuth();
   const router = useRouter();
   const editId = router.query.id;
 
@@ -57,6 +57,7 @@ export default function DashboardProject() {
   const [error, setError] = useState('');
 
   useEffect(() => {
+    if (authLoading) return;
     if (!user) {
       router.push('/auth/login');
       return;
@@ -140,7 +141,8 @@ export default function DashboardProject() {
     }
   };
 
-  if (!user) return null;
+  if (authLoading) return;
+    if (!user) return null;
 
   return (
     <div className="max-w-7xl mx-auto px-4 py-8">

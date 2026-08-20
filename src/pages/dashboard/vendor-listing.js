@@ -49,6 +49,7 @@ export default function VendorListingPage() {
 
   // Edit mode: prefill from the vendor's own listings (scoped + no view increment).
   useEffect(() => {
+    if (authLoading) return;
     if (!user) return;
     setHydrating(true);
     vendorAPI.getMyListings()
