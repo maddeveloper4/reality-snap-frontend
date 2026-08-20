@@ -9,6 +9,8 @@ import { FiMapPin, FiDownload, FiCheckCircle, FiFileText, FiMap, FiX } from 'rea
 import { useAuth } from '@/context/AuthContext';
 import toast from 'react-hot-toast';
 
+import DocumentViewerModal from '@/components/common/DocumentViewerModal';
+
 const PropertyMap = dynamic(() => import('@/components/map/PropertyMap'), {
   ssr: false,
   loading: () => <div className="h-full w-full bg-slate-100 animate-pulse"></div>,
@@ -23,6 +25,9 @@ export default function AuctionDetailPage() {
   const [showRegModal, setShowRegModal] = useState(false);
   const [regLoading, setRegLoading] = useState(false);
   const [isRegistered, setIsRegistered] = useState(false);
+  
+  // Document Viewer State
+  const [viewDocument, setViewDocument] = useState(null);
 
   useEffect(() => {
     if (!id) return;
@@ -303,17 +308,27 @@ export default function AuctionDetailPage() {
                   <h3 className="font-bold text-slate-900 mb-4 pb-2 border-b border-slate-100">Legal Documents</h3>
                   <div className="space-y-3">
                     {auction.documents.map((doc, idx) => (
-                      <div key={idx} className="flex items-center justify-between p-3 rounded-xl border border-slate-100 hover:border-brand-200 hover:bg-brand-50/50 cursor-pointer transition-colors group">
+                      <div 
+                        key={idx} 
+                        onClick={() => setViewDocument(doc)}
+                        className="flex items-center justify-between p-3 rounded-xl border border-slate-100 hover:border-brand-200 hover:bg-brand-50/50 cursor-pointer transition-colors group"
+                      >
                         <div className="flex items-center gap-3">
                           <div className="w-10 h-10 rounded-lg bg-slate-100 flex items-center justify-center text-slate-500 group-hover:text-brand-500 group-hover:bg-brand-100 transition-colors">
                             <FiFileText />
                           </div>
                           <div>
                             <p className="font-bold text-sm text-slate-800">{doc.name}</p>
-                            <p className="text-xs text-slate-500">PDF Document</p>
+                            <p className="text-xs text-slate-500">Document</p>
                           </div>
                         </div>
-                        <a href={doc.url} target="_blank" rel="noopener noreferrer" className="p-2 text-slate-400 group-hover:text-brand-600">
+                        <a 
+                          href={doc.url} 
+                          target="_blank" 
+                          rel="noopener noreferrer" 
+                          onClick={(e) => e.stopPropagation()}
+                          className="p-2 text-slate-400 group-hover:text-brand-600"
+                        >
                           <FiDownload />
                         </a>
                       </div>
@@ -327,6 +342,14 @@ export default function AuctionDetailPage() {
           
         </div>
       </div>
+
+      <DocumentViewerModal 
+        isOpen={!!viewDocument}
+        documentUrl={viewDocument?.url}
+        documentName={viewDocument?.name}
+        onClose={() => setViewDocument(null)}
+      />
+
 
       {/* Registration Modal */}
       {showRegModal && (
