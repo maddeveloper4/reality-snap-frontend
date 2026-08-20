@@ -143,26 +143,7 @@ export default function MagazinePage() {
             </div>
           )}
 
-          {/* Buyer Guides Section */}
-          <div className="pt-10 border-t border-slate-200">
-            <h2 className="text-xl font-bold text-[#1D293D] mb-6">Buyer Guides</h2>
-            <div className="grid md:grid-cols-3 gap-6">
-              {[
-                { title: 'First-Time Buyer Guide', desc: 'Step-by-step walkthrough of the property purchase process in Hyderabad.', bg: 'bg-[#4B566B]' },
-                { title: 'NRI Buying Guide', desc: 'FEMA guidelines, taxation, and documentation for NRI property purchases.', bg: 'bg-[#1D293D]' },
-                { title: 'Home Loan Walkthrough', desc: 'Eligibility criteria, documents, comparing offers, and the application process.', bg: 'bg-[#334155]' },
-              ].map((guide, i) => (
-                <div key={i} className={`relative overflow-hidden rounded-2xl p-8 ${guide.bg} text-white shadow-md group`}>
-                  <div className="absolute top-0 right-0 w-32 h-32 bg-white/5 rounded-full blur-2xl -mr-10 -mt-10"></div>
-                  <h3 className="font-bold text-lg mb-3 relative z-10">{guide.title}</h3>
-                  <p className="text-xs text-white/80 mb-6 relative z-10 leading-relaxed">{guide.desc}</p>
-                  <button className="px-5 py-2 bg-white/10 hover:bg-white/20 border border-white/20 rounded-lg text-xs font-bold transition-colors relative z-10 backdrop-blur-sm">
-                    Read Guide
-                  </button>
-                </div>
-              ))}
-            </div>
-          </div>
+
 
         </div>
       </div>
