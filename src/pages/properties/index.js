@@ -271,7 +271,7 @@ export default function PropertiesPage() {
       )}
 
       {/* Content Wrapper */}
-      <div className="relative z-10 w-full flex flex-col">
+      <div className="relative z-40 w-full flex flex-col">
         
         {view !== 'map' && (
           <>

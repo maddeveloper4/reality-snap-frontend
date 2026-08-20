@@ -503,7 +503,7 @@ export default function VendorDetailPage() {
                     <FiClock className="text-[#0E9B00] shrink-0 mt-0.5" size={16} />
                     <div className="flex-1 flex justify-between">
                       <span className="font-bold text-[#1D293D]">Working Hours</span>
-                      <span className="text-[#626A78] text-xs text-right">{vendor.workingHours || 'Mon - Sat: 9:00 AM - 7:00 PM'}</span>
+                      <span className="text-[#626A78] text-xs text-right">{typeof vendor.workingHours === 'object' && vendor.workingHours !== null ? `${vendor.workingHours.start || '9:00 AM'} - ${vendor.workingHours.end || '7:00 PM'}` : (vendor.workingHours || 'Mon - Sat: 9:00 AM - 7:00 PM')}</span>
                     </div>
                   </li>
                   <li className="flex gap-3 text-sm">

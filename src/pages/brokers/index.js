@@ -47,7 +47,7 @@ export default function BrokersPage() {
           </div>
           <div className="absolute inset-0 pointer-events-none" style={{ backgroundColor: 'rgba(0, 44, 27, 0.43)' }}></div>
           
-          <div className="relative z-10 text-center px-4 w-full max-w-5xl flex flex-col items-center">
+          <div className="relative z-40 text-center px-4 w-full max-w-5xl flex flex-col items-center">
             <h1 className="text-4xl md:text-5xl font-bold text-white mb-4 drop-shadow-md">Find Expert Agents</h1>
             <p className="text-lg text-white/90 drop-shadow mb-8">Connect with verified agents who can help you buy, rent or sell perfect property.</p>
             

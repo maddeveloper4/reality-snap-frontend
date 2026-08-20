@@ -44,7 +44,7 @@ export default function BuildersPage() {
           </div>
           <div className="absolute inset-0 pointer-events-none" style={{ backgroundColor: 'rgba(0, 44, 27, 0.43)' }}></div>
           
-          <div className="relative z-10 text-center px-4 w-full max-w-4xl flex flex-col items-center">
+          <div className="relative z-40 text-center px-4 w-full max-w-4xl flex flex-col items-center">
             <h1 className="text-4xl md:text-5xl font-bold text-white mb-4 drop-shadow-md">Builder Directory</h1>
             <p className="text-sm md:text-base text-white/90 drop-shadow-sm mb-12 max-w-2xl leading-relaxed">
               Research verified builder profiles with completed, ongoing, and upcoming projects. Check RERA credentials and buyer reviews before investing.
