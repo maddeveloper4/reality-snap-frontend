@@ -1,4 +1,4 @@
-import { FiBarChart2, FiPlus, FiList, FiUsers, FiCreditCard, FiSettings, FiMessageSquare, FiHelpCircle, FiGlobe } from 'react-icons/fi';
+import { FiBarChart2, FiPlus, FiList, FiUsers, FiCreditCard, FiSettings, FiMessageSquare, FiHelpCircle, FiGlobe, FiDollarSign } from 'react-icons/fi';
 
 /**
  * Role-aware dashboard sidebar links.
@@ -56,6 +56,7 @@ export function getDashboardLinks(role) {
     { href: '/dashboard', label: 'Overview', icon: FiBarChart2 },
     { href: '/dashboard/create-listing', label: 'Create Listing', icon: FiPlus },
     { href: '/dashboard/listings', label: 'My Listings', icon: FiList },
+    { href: '/dashboard/auctions', label: 'My Auctions', icon: FiDollarSign },
     { href: '/dashboard/leads', label: 'Leads & Inquiries', icon: FiUsers },
     { href: '/dashboard/chat', label: 'Messages', icon: FiMessageSquare },
     { href: '/dashboard/subscription', label: 'Subscription', icon: FiCreditCard },
