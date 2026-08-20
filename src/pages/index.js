@@ -32,7 +32,7 @@ export default function LandingPage() {
     
     // Fetch Properties for Map (Random selection or highly rated)
     if (propertyAPI.getAll) {
-      propertyAPI.getAll({ limit: 10, isVerified: true }).then(res => {
+      propertyAPI.getAll({ limit: 10 }).then(res => {
         setMapProperties(res.data?.data || []);
       }).catch(() => {});
       
