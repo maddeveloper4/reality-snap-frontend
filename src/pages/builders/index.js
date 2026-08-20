@@ -5,7 +5,7 @@ import { builderAPI } from '@/services/api';
 import { CITY } from '@/utils/locations';
 import FloatingSearchBar from '@/components/common/FloatingSearchBar';
 import { 
-  FiSearch, FiMapPin, FiStar, FiChevronDown, FiCheckCircle, FiActivity
+  FiSearch, FiMapPin, FiStar, FiChevronDown, FiCheckCircle, FiActivity, FiFilter
 } from 'react-icons/fi';
 import { MdOutlineBusiness } from 'react-icons/md';
 
@@ -74,9 +74,14 @@ export default function BuildersPage() {
                   />
                 </div>
 
-                <button type="submit" className="w-full md:w-auto px-8 py-3 bg-[#0E9B00] text-white font-bold rounded-lg hover:bg-[#0F7715] transition-colors">
-                  Search
-                </button>
+                <div className="flex gap-2 w-full md:w-auto shrink-0 mt-2 md:mt-0">
+                  <button type="button" className="flex-1 md:w-auto px-6 bg-slate-100 text-slate-700 font-bold rounded-lg hover:bg-slate-200 transition-colors py-3 border border-slate-200 flex items-center justify-center gap-2">
+                    <FiFilter size={16} /> Filters
+                  </button>
+                  <button type="submit" className="flex-1 md:w-auto px-8 bg-[#0E9B00] text-white font-bold rounded-lg hover:bg-[#0F7715] transition-colors py-3 flex items-center justify-center gap-2">
+                    <FiSearch size={16} /> Search
+                  </button>
+                </div>
               </form>
             </FloatingSearchBar>
           </div>

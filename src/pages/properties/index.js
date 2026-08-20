@@ -383,9 +383,14 @@ export default function PropertiesPage() {
                         )}
                       </div>
 
-                      <button type="submit" className={`w-full md:w-auto px-8 bg-[#0E9B00] text-white font-bold rounded-xl hover:bg-[#0F7715] transition-colors shrink-0 py-3.5`}>
-                        Search
-                      </button>
+                      <div className="flex gap-2 w-full md:w-auto shrink-0 mt-4 md:mt-0">
+                        <button type="button" onClick={() => { setShowFilters(true); window.scrollTo({ top: 500, behavior: 'smooth' }); }} className="flex-1 md:w-auto px-6 bg-slate-100 text-slate-700 font-bold rounded-xl hover:bg-slate-200 transition-colors py-3.5 border border-slate-200 flex items-center justify-center gap-2">
+                          <FiFilter size={16} /> Filters
+                        </button>
+                        <button type="submit" className={`flex-1 md:w-auto px-8 bg-[#0E9B00] text-white font-bold rounded-xl hover:bg-[#0F7715] transition-colors py-3.5 flex items-center justify-center gap-2`}>
+                          <FiSearch size={16} /> Search
+                        </button>
+                      </div>
                     </form>
                   </div>
                 )}

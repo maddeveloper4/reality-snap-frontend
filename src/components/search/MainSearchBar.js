@@ -3,7 +3,7 @@ import { useState, useEffect, useRef } from 'react';
 import { useSearch } from '@/hooks/useSearch';
 import { useAuth } from '@/context/AuthContext';
 import { searchAPI, savedSearchAPI } from '@/services/api';
-import { FiSearch, FiChevronDown, FiClock, FiTrendingUp, FiMapPin, FiBookmark } from 'react-icons/fi';
+import { FiSearch, FiChevronDown, FiClock, FiTrendingUp, FiMapPin, FiBookmark, FiFilter } from 'react-icons/fi';
 
 const RESIDENTIAL_TYPES = [
   'Flat/Apartment', 'House/Villa', 'Builder Floor', 'Farm House', 
@@ -285,13 +285,21 @@ export default function MainSearchBar() {
           )}
         </div>
 
-        {/* Search Button */}
-        <button 
-          onClick={handleSearch}
-          className="w-full md:w-auto bg-[#0E9B00] hover:bg-[#0F7715] text-white px-8 py-3 rounded-lg text-sm font-bold flex items-center justify-center gap-2 transition-colors shadow-sm"
-        >
-          <FiSearch size={16} /> Search
-        </button>
+        {/* Search Buttons */}
+        <div className="flex gap-2 w-full md:w-auto">
+          <button 
+            type="button"
+            className="w-full md:w-auto bg-slate-100 hover:bg-slate-200 text-slate-700 px-6 py-3 rounded-lg text-sm font-bold flex items-center justify-center gap-2 transition-colors border border-slate-200 shadow-sm"
+          >
+            <FiFilter size={16} /> Filters
+          </button>
+          <button 
+            onClick={handleSearch}
+            className="w-full md:w-auto bg-[#0E9B00] hover:bg-[#0F7715] text-white px-8 py-3 rounded-lg text-sm font-bold flex items-center justify-center gap-2 transition-colors shadow-sm"
+          >
+            <FiSearch size={16} /> Search
+          </button>
+        </div>
       </div>
     </div>
   );
