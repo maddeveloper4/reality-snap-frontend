@@ -573,7 +573,6 @@ export default function PropertyDetailPage() {
                       zoom={16}
                       interactive={false}
                     />
-                    <div className="absolute inset-0 bg-white/10 backdrop-blur-[1px]"></div>
                   </div>
 
                   <div className="mt-4">
