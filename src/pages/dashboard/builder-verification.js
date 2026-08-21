@@ -3,7 +3,7 @@ import { useRouter } from 'next/router';
 import { useAuth } from '@/context/AuthContext';
 import DashboardSidebar from '@/components/layout/DashboardSidebar';
 import Navbar from '@/components/layout/Navbar';
-import { builderAPI } from '@/services/api';
+import { builderAPI, uploadAPI } from '@/services/api';
 import toast from 'react-hot-toast';
 import { FiCheckCircle, FiBriefcase } from 'react-icons/fi';
 
@@ -16,10 +16,18 @@ export default function BuilderVerificationPage() {
     city: '',
     description: '',
     contactEmail: '',
-    contactPhone: ''
+    contactPhone: '',
+    website: '',
+    totalProjects: 0,
+    completedProjects: 0,
+    ongoingProjects: 0,
+    logo: null
   });
   const [submitting, setSubmitting] = useState(false);
+  const [uploadingLogo, setUploadingLogo] = useState(false);
   const [hasProfile, setHasProfile] = useState(false);
+  const [isEditing, setIsEditing] = useState(false);
+  const [profileId, setProfileId] = useState(null);
   const [loading, setLoading] = useState(true);
 
   useEffect(() => {
@@ -35,11 +43,46 @@ export default function BuilderVerificationPage() {
       .then(({ data }) => {
         if (data.data) {
           setHasProfile(true);
+          setProfileId(data.data._id);
+          setForm({
+            name: data.data.name || '',
+            establishedYear: data.data.establishedYear || '',
+            city: data.data.city || '',
+            description: data.data.description || '',
+            contactEmail: data.data.contactEmail || '',
+            contactPhone: data.data.contactPhone || '',
+            website: data.data.website || '',
+            totalProjects: data.data.totalProjects || 0,
+            completedProjects: data.data.completedProjects || 0,
+            ongoingProjects: data.data.ongoingProjects || 0,
+            logo: data.data.logo || null
+          });
         }
       })
       .catch(() => {})
       .finally(() => setLoading(false));
   }, [user]);
+
+  const handleLogoUpload = async (e) => {
+    const file = e.target.files?.[0];
+    if (!file) return;
+
+    const formData = new FormData();
+    formData.append('image', file);
+
+    setUploadingLogo(true);
+    try {
+      const res = await uploadAPI.uploadProfileImage(formData);
+      if (res.data.data?.[0]) {
+        setForm(prev => ({ ...prev, logo: res.data.data[0] }));
+        toast.success('Logo uploaded');
+      }
+    } catch (err) {
+      toast.error('Failed to upload logo');
+    } finally {
+      setUploadingLogo(false);
+    }
+  };
 
   const handleSubmit = async (e) => {
     e.preventDefault();
@@ -52,9 +95,15 @@ export default function BuilderVerificationPage() {
         owner: user._id
       };
       
-      await builderAPI.create(payload);
-      setHasProfile(true);
-      toast.success('Builder profile submitted successfully!');
+      if (hasProfile && profileId) {
+        await builderAPI.update(profileId, payload);
+        toast.success('Builder profile updated successfully!');
+        setIsEditing(false);
+      } else {
+        await builderAPI.create(payload);
+        setHasProfile(true);
+        toast.success('Builder profile submitted successfully!');
+      }
     } catch (err) {
       toast.error(err?.response?.data?.message || 'Failed to submit profile');
     } finally {
@@ -74,13 +123,21 @@ export default function BuilderVerificationPage() {
             <h1 className="text-3xl font-extrabold text-slate-900 dark:text-white mb-2">Builder Profile Setup</h1>
             <p className="text-slate-600 dark:text-slate-400 mb-8">Set up your developer profile to list new residential and commercial projects.</p>
             
-            {hasProfile ? (
-              <div className="border border-emerald-200 bg-emerald-50 text-emerald-900 p-6 rounded-xl flex items-start gap-4">
-                <FiCheckCircle size={24} className="text-emerald-500 mt-1" />
-                <div>
-                  <h3 className="font-bold text-lg mb-1">Profile Submitted</h3>
-                  <p className="text-sm opacity-90">Your builder profile is active. You can now start adding your new projects to the platform.</p>
+            {hasProfile && !isEditing ? (
+              <div className="border border-emerald-200 bg-emerald-50 text-emerald-900 p-6 rounded-xl flex items-start justify-between gap-4">
+                <div className="flex items-start gap-4">
+                  <FiCheckCircle size={24} className="text-emerald-500 mt-1" />
+                  <div>
+                    <h3 className="font-bold text-lg mb-1">Profile Submitted</h3>
+                    <p className="text-sm opacity-90">Your builder profile is active. You can now start adding your new projects to the platform.</p>
+                  </div>
                 </div>
+                <button 
+                  onClick={() => setIsEditing(true)}
+                  className="px-4 py-2 bg-white text-emerald-700 font-bold text-sm rounded-lg border border-emerald-200 hover:bg-emerald-100 transition-colors whitespace-nowrap"
+                >
+                  Edit Profile
+                </button>
               </div>
             ) : (
               <div className="bg-white dark:bg-slate-800 rounded-2xl border border-slate-200 dark:border-slate-700 p-8 shadow-sm">
@@ -160,6 +217,72 @@ export default function BuilderVerificationPage() {
                   </div>
 
                   <div>
+                    <label className="block text-sm font-semibold text-slate-700 dark:text-slate-300 mb-1.5">Website (Optional)</label>
+                    <input 
+                      type="url" 
+                      value={form.website} 
+                      onChange={e => setForm({...form, website: e.target.value})} 
+                      className="w-full px-4 py-3 rounded-xl border border-slate-200 focus:border-brand-500 focus:ring-1 focus:ring-brand-500 dark:bg-slate-900 dark:border-slate-700 dark:text-white"
+                      placeholder="e.g. https://www.prestigegroup.com"
+                    />
+                  </div>
+
+                  <div className="grid grid-cols-3 gap-4">
+                    <div>
+                      <label className="block text-sm font-semibold text-slate-700 dark:text-slate-300 mb-1.5">Total Projects</label>
+                      <input 
+                        type="number" 
+                        min="0"
+                        value={form.totalProjects} 
+                        onChange={e => setForm({...form, totalProjects: Number(e.target.value)})} 
+                        className="w-full px-4 py-3 rounded-xl border border-slate-200 focus:border-brand-500 focus:ring-1 focus:ring-brand-500 dark:bg-slate-900 dark:border-slate-700 dark:text-white"
+                      />
+                    </div>
+                    <div>
+                      <label className="block text-sm font-semibold text-slate-700 dark:text-slate-300 mb-1.5">Completed</label>
+                      <input 
+                        type="number" 
+                        min="0"
+                        value={form.completedProjects} 
+                        onChange={e => setForm({...form, completedProjects: Number(e.target.value)})} 
+                        className="w-full px-4 py-3 rounded-xl border border-slate-200 focus:border-brand-500 focus:ring-1 focus:ring-brand-500 dark:bg-slate-900 dark:border-slate-700 dark:text-white"
+                      />
+                    </div>
+                    <div>
+                      <label className="block text-sm font-semibold text-slate-700 dark:text-slate-300 mb-1.5">Ongoing</label>
+                      <input 
+                        type="number" 
+                        min="0"
+                        value={form.ongoingProjects} 
+                        onChange={e => setForm({...form, ongoingProjects: Number(e.target.value)})} 
+                        className="w-full px-4 py-3 rounded-xl border border-slate-200 focus:border-brand-500 focus:ring-1 focus:ring-brand-500 dark:bg-slate-900 dark:border-slate-700 dark:text-white"
+                      />
+                    </div>
+                  </div>
+
+                  <div>
+                    <label className="block text-sm font-semibold text-slate-700 dark:text-slate-300 mb-1.5">Company Logo</label>
+                    <div className="flex items-center gap-4">
+                      {form.logo && (
+                        <div className="w-16 h-16 rounded-lg overflow-hidden border border-slate-200 relative">
+                          <img src={form.logo.url || form.logo} alt="Logo" className="w-full h-full object-cover" />
+                          <button 
+                            type="button"
+                            onClick={() => setForm({...form, logo: null})}
+                            className="absolute top-0 right-0 bg-red-500 text-white p-0.5 rounded-bl-lg text-[10px]"
+                          >
+                            ×
+                          </button>
+                        </div>
+                      )}
+                      <label className="px-4 py-2 border border-slate-200 dark:border-slate-700 rounded-lg text-sm font-semibold cursor-pointer hover:bg-slate-50 dark:hover:bg-slate-800 transition-colors">
+                        {uploadingLogo ? 'Uploading...' : form.logo ? 'Change Logo' : 'Upload Logo'}
+                        <input type="file" className="hidden" accept="image/*" onChange={handleLogoUpload} disabled={uploadingLogo} />
+                      </label>
+                    </div>
+                  </div>
+
+                  <div>
                     <label className="block text-sm font-semibold text-slate-700 dark:text-slate-300 mb-1.5">Company Description</label>
                     <textarea 
                       required
@@ -170,14 +293,23 @@ export default function BuilderVerificationPage() {
                     />
                   </div>
 
-                  <div className="pt-4">
+                  <div className="pt-4 space-y-3">
                     <button 
                       type="submit" 
                       disabled={submitting}
                       className="w-full bg-brand-600 text-white font-bold py-3.5 rounded-xl hover:bg-brand-700 transition-colors disabled:opacity-50 flex justify-center"
                     >
-                      {submitting ? 'Submitting...' : 'Submit Profile Setup'}
+                      {submitting ? 'Submitting...' : (hasProfile ? 'Update Profile' : 'Submit Profile Setup')}
                     </button>
+                    {hasProfile && (
+                      <button 
+                        type="button" 
+                        onClick={() => setIsEditing(false)}
+                        className="w-full bg-transparent text-slate-500 font-bold py-3.5 rounded-xl hover:bg-slate-50 border border-slate-200 transition-colors"
+                      >
+                        Cancel
+                      </button>
+                    )}
                   </div>
                 </form>
               </div>
