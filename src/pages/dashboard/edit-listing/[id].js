@@ -22,6 +22,7 @@ export default function EditListingPage() {
   const { user, loading: authLoading } = useAuth();
   const [step, setStep] = useState(0);
   const [loading, setLoading] = useState(false);
+  const [isFetching, setIsFetching] = useState(true);
   const [uploadProgress, setUploadProgress] = useState(0);
   const [isUploading, setIsUploading] = useState(false);
 
@@ -83,7 +84,7 @@ export default function EditListingPage() {
     } catch (err) {
       toast.error('Failed to load property details');
     } finally {
-      setLoading(false);
+      setIsFetching(false);
     }
   };
 
@@ -250,8 +251,13 @@ export default function EditListingPage() {
       <div className="flex flex-col lg:flex-row gap-8 px-4 lg:px-8 py-8 max-w-7xl mx-auto">
         <DashboardSidebar />
         
-        <main className="flex-1 p-6 lg:p-8">
-          <div className="max-w-4xl mx-auto">
+        {isFetching ? (
+          <main className="flex-1 p-6 lg:p-8 flex items-center justify-center">
+            <div className="w-10 h-10 border-4 border-slate-200 border-t-brand-600 rounded-full animate-spin"></div>
+          </main>
+        ) : (
+          <main className="flex-1 p-6 lg:p-8">
+            <div className="max-w-4xl mx-auto">
             <button onClick={() => router.back()} className="flex items-center gap-2 text-sm text-slate-500 hover:text-brand-600 mb-6"><FiArrowLeft /> Back</button>
             <h1 className="text-2xl font-bold text-slate-900 dark:text-white mb-2">Edit Listing</h1>
 
@@ -497,10 +503,10 @@ export default function EditListingPage() {
           )}
         </div>
       </div>
-      
-          </div>
-        </main>
       </div>
-    </div>
+    </main>
+    )}
+  </div>
+</div>
   );
 }
