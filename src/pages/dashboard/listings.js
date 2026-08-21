@@ -38,8 +38,8 @@ export default function DashboardListings() {
 
   const fetchListings = async () => {
     try {
-      const { data } = await propertyAPI.getAgentListings();
-      setListings(data.data.properties);
+      const { data } = await propertyAPI.getMyListings();
+      setListings(data.data || []);
     } catch (err) {
       toast.error('Failed to load listings');
     } finally {
@@ -138,13 +138,13 @@ export default function DashboardListings() {
   }
 
   return (
-    <div className="min-h-screen flex bg-slate-50 dark:bg-slate-900">
-      <DashboardSidebar />
-      <div className="flex-1 overflow-x-hidden">
-        <div className="p-8 max-w-7xl mx-auto">
+    <div className="min-h-screen bg-slate-50 dark:bg-[var(--background)]">
+      <div className="flex flex-col lg:flex-row gap-8 px-4 lg:px-8 py-8 max-w-7xl mx-auto">
+        <DashboardSidebar />
+        <main className="flex-1 p-6 overflow-x-hidden">
           <div className="flex justify-between items-center mb-8">
             <div>
-              <h1 className="text-3xl font-bold text-slate-900 dark:text-white">My Listings</h1>
+              <h1 className="text-2xl font-bold text-slate-900 dark:text-white">My Listings</h1>
               <p className="text-slate-500 dark:text-slate-400 mt-1">Manage and optimize your property portfolio</p>
             </div>
             <Link href="/dashboard/create-listing" className="bg-brand-600 text-white px-6 py-3 rounded-xl font-bold hover:bg-brand-700 transition flex items-center gap-2 shadow-lg shadow-brand-500/20">
@@ -175,7 +175,9 @@ export default function DashboardListings() {
                         </div>
                         <div>
                           <p className="font-bold text-slate-900 dark:text-white line-clamp-1">{property.title}</p>
-                          <p className="text-sm text-slate-500 dark:text-slate-400">{property.location?.locality}, {property.location?.city}</p>
+                          <p className="text-sm text-slate-500 dark:text-slate-400">
+                            {[property.location?.locality, property.location?.city].filter(Boolean).join(', ') || 'Location not specified'}
+                          </p>
                           <p className="text-brand-600 dark:text-brand-400 font-bold text-sm mt-0.5">{formatPrice(property.price)}</p>
                         </div>
                       </div>
@@ -240,7 +242,7 @@ export default function DashboardListings() {
               </tbody>
             </table>
           </div>
-        </div>
+        </main>
       </div>
 
       {/* Virtual Staging Modal */}
