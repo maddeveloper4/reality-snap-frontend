@@ -247,8 +247,8 @@ export default function PropertyDetailPage() {
             {/* Huge Main Image */}
             <div className="w-full h-[400px] md:h-[500px] rounded-[24px] overflow-hidden relative cursor-pointer shadow-sm mb-4">
               {property.media?.length > 0 ? (
-                property.media[activeImageIndex]?.type === 'video' || property.media[activeImageIndex]?.url?.match(/\.(mp4|webm)$/i) ? (
-                  <video src={property.media[activeImageIndex]?.url} controls className="w-full h-full object-cover bg-black" />
+                property.media[activeImageIndex]?.type === 'video' || property.media[activeImageIndex]?.url?.match(/\.(mp4|webm|mov|m4v|ogg|mkv)$/i) ? (
+                  <video src={property.media[activeImageIndex]?.url} controls autoPlay muted loop className="w-full h-full object-cover bg-black" />
                 ) : (
                   <img src={property.media[activeImageIndex]?.url} className="w-full h-full object-cover" />
                 )
@@ -262,17 +262,19 @@ export default function PropertyDetailPage() {
             {/* Tabs */}
             <div className="flex items-center gap-6 mb-6 px-2 border-b border-slate-200">
               <div className="flex items-center gap-2 text-[13px] font-extrabold text-[#1D293D] border-b-[3px] border-[#1D293D] pb-3 cursor-pointer">
-                <FiBox size={16} /> Photos ({property.media?.filter(m => m.type === 'image' || !m.url?.match(/\.(mp4|webm)$/i)).length || 0})
+                <FiBox size={16} /> Photos ({property.media?.filter(m => m.type === 'image' || !m.url?.match(/\.(mp4|webm|mov|m4v|ogg|mkv)$/i)).length || 0})
               </div>
               <div className="flex items-center gap-2 text-[13px] font-extrabold text-[#626A78] hover:text-[#1D293D] pb-3 cursor-pointer transition-colors">
-                <FiBox size={16} /> Video ({property.media?.filter(m => m.type === 'video' || m.url?.match(/\.(mp4|webm)$/i)).length || 0})
+                <FiBox size={16} /> Video ({property.media?.filter(m => m.type === 'video' || m.url?.match(/\.(mp4|webm|mov|m4v|ogg|mkv)$/i)).length || 0})
               </div>
             </div>
 
             {/* Horizontal Thumbnail Carousel */}
             {property.media?.length > 1 && (
               <div className="flex items-center gap-4">
-                <button className="w-10 h-10 shrink-0 rounded-full bg-[#E9ECEF] hover:bg-slate-300 flex items-center justify-center text-slate-500 transition-colors">
+                <button 
+                  onClick={() => setActiveImageIndex(prev => (prev > 0 ? prev - 1 : property.media.length - 1))}
+                  className="w-10 h-10 shrink-0 rounded-full bg-[#E9ECEF] hover:bg-slate-300 flex items-center justify-center text-slate-500 transition-colors">
                   <FiArrowLeft size={18} />
                 </button>
 
@@ -282,8 +284,15 @@ export default function PropertyDetailPage() {
                       const originalIdx = property.media.findIndex(m => m.url === img.url);
                       if (originalIdx !== -1) setActiveImageIndex(originalIdx);
                     }}>
-                      {img.type === 'video' || img.url?.match(/\.(mp4|webm)$/i) ? (
-                        <video src={img.url} className="w-full h-full object-cover opacity-80" />
+                      {img.type === 'video' || img.url?.match(/\.(mp4|webm|mov|m4v|ogg|mkv)$/i) ? (
+                        <>
+                          <video src={img.url} className="w-full h-full object-cover opacity-80" />
+                          <div className="absolute inset-0 flex items-center justify-center bg-black/20 group-hover:bg-black/10 transition-colors">
+                            <div className="w-8 h-8 rounded-full bg-white/90 flex items-center justify-center text-[#1D293D] shadow-sm">
+                              <svg className="w-4 h-4 ml-0.5" fill="currentColor" viewBox="0 0 24 24"><path d="M8 5v14l11-7z" /></svg>
+                            </div>
+                          </div>
+                        </>
                       ) : (
                         <img src={img.url} className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500" />
                       )}
@@ -291,7 +300,9 @@ export default function PropertyDetailPage() {
                   ))}
                 </div>
 
-                <button className="w-10 h-10 shrink-0 rounded-full bg-[#032D60] hover:bg-[#021d3d] flex items-center justify-center text-white shadow-md transition-colors">
+                <button 
+                  onClick={() => setActiveImageIndex(prev => (prev < property.media.length - 1 ? prev + 1 : 0))}
+                  className="w-10 h-10 shrink-0 rounded-full bg-[#032D60] hover:bg-[#021d3d] flex items-center justify-center text-white shadow-md transition-colors">
                   <FiArrowRight size={18} />
                 </button>
               </div>
