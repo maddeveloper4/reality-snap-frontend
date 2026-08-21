@@ -113,12 +113,20 @@ export default function EditListingPage() {
       else toast.error(`File ${file.name} has an unsupported format and was skipped.`);
     }
     
+    setIsUploading(true);
+    setUploadProgress(0);
+
     if (validImages.length > 0) {
       const toastId = toast.loading('Uploading images...');
       try {
         const formData = new FormData();
         validImages.forEach(f => formData.append('images', f));
-        const res = await uploadAPI.propertyImages(formData);
+        const res = await uploadAPI.propertyImages(formData, {
+          onUploadProgress: (progressEvent) => {
+            const percentCompleted = Math.round((progressEvent.loaded * 100) / progressEvent.total);
+            setUploadProgress(percentCompleted);
+          }
+        });
         const uploadedUrls = res.data.data.map(d => ({ url: d.url, caption: '', isPrimary: false, type: 'image' }));
         setForm(f => ({ ...f, media: [...f.media, ...uploadedUrls] }));
         toast.success('Images uploaded successfully', { id: toastId });
@@ -128,11 +136,17 @@ export default function EditListingPage() {
     }
 
     if (validVideos.length > 0) {
+      setUploadProgress(0); // Reset for videos
       const toastId = toast.loading('Uploading videos...');
       try {
         const formData = new FormData();
         validVideos.forEach(f => formData.append('videos', f));
-        const res = await uploadAPI.propertyVideos(formData);
+        const res = await uploadAPI.propertyVideos(formData, {
+          onUploadProgress: (progressEvent) => {
+            const percentCompleted = Math.round((progressEvent.loaded * 100) / progressEvent.total);
+            setUploadProgress(percentCompleted);
+          }
+        });
         const uploadedUrls = res.data.data.map(d => ({ url: d.url, caption: '', isPrimary: false, type: 'video' }));
         setForm(f => ({ ...f, media: [...f.media, ...uploadedUrls] }));
         toast.success('Videos uploaded successfully', { id: toastId });
@@ -140,6 +154,8 @@ export default function EditListingPage() {
         toast.error(err.response?.data?.message || 'Failed to upload videos', { id: toastId });
       }
     }
+    
+    setIsUploading(false);
   };
 
   const handleSubmit = async () => {
