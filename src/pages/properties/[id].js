@@ -297,13 +297,13 @@ export default function PropertyDetailPage() {
                     </button>
                   )}
 
-                  <div className="flex-1 flex gap-4 overflow-hidden h-[80px] md:h-[120px]">
+                  <div className="flex-1 grid grid-cols-4 gap-4 overflow-hidden h-[80px] md:h-[120px]">
                     {tabMedia.slice(0, 4).map((img, idx) => {
                       const originalIdx = property.media.findIndex(m => m.url === img.url);
                       const isActive = originalIdx === activeImageIndex;
                       
                       return (
-                        <div key={idx} className={`flex-1 rounded-[16px] overflow-hidden relative cursor-pointer shadow-sm group border-[3px] transition-all ${isActive ? 'border-[#1D293D]' : 'border-transparent'}`} onClick={() => {
+                        <div key={idx} className={`rounded-[16px] overflow-hidden relative cursor-pointer shadow-sm group border-[3px] transition-all ${isActive ? 'border-[#1D293D]' : 'border-transparent'}`} onClick={() => {
                           if (originalIdx !== -1) setActiveImageIndex(originalIdx);
                         }}>
                           {img.type === 'video' || img.url?.match(/\.(mp4|webm|mov|m4v|ogg|mkv)$/i) ? (
