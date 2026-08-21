@@ -30,44 +30,37 @@ export default function ExplorePlatformSection() {
         
         {/* Right Stacked Cards */}
         <div className="flex-1 flex flex-col gap-4">
-          <Link href="/brokers" className="bg-white rounded-[24px] p-5 shadow-[0_8px_30px_rgb(0,0,0,0.04)] flex items-center justify-between hover:-translate-y-1 transition-transform border border-slate-50 group flex-1">
-             <div className="flex items-center gap-4">
-                <div className="w-16 h-16 bg-slate-50 rounded-xl flex items-center justify-center flex-shrink-0">
-                  {/* Replace with actual image in production, using icon for now */}
-                  <FiUsers className="w-8 h-8 text-brand-600" />
-                </div>
+          <Link href="/brokers" className="bg-white rounded-[24px] p-3 shadow-[0_8px_30px_rgb(0,0,0,0.04)] flex items-center justify-between hover:-translate-y-1 transition-transform border border-slate-50 group flex-1">
+             <div className="flex items-center gap-5">
+                <img src="/images/explore-brokers.png" alt="Brokers & Agents" className="w-[132px] h-[120px] rounded-[16px] object-cover flex-shrink-0" />
                 <div>
                   <h3 className="text-[17px] font-bold text-slate-900 mb-1">Brokers & Agents</h3>
                   <p className="text-slate-500 text-[13px] leading-snug max-w-[280px] line-clamp-2">Connect with verified brokers and agents, browse active listings, and get expert guidance.</p>
                 </div>
              </div>
-             <span className="text-slate-300 group-hover:text-brand-500 transition-colors hidden md:block text-2xl font-light">›</span>
+             <span className="text-slate-300 group-hover:text-brand-500 transition-colors hidden md:block text-2xl font-light pr-4">›</span>
           </Link>
           
-          <Link href="/auction" className="bg-white rounded-[24px] p-5 shadow-[0_8px_30px_rgb(0,0,0,0.04)] flex items-center justify-between hover:-translate-y-1 transition-transform border border-slate-50 group flex-1">
-             <div className="flex items-center gap-4">
-                <div className="w-16 h-16 bg-slate-50 rounded-xl flex items-center justify-center flex-shrink-0">
-                  <FiTag className="w-8 h-8 text-brand-600" />
-                </div>
+          <Link href="/auction" className="bg-white rounded-[24px] p-3 shadow-[0_8px_30px_rgb(0,0,0,0.04)] flex items-center justify-between hover:-translate-y-1 transition-transform border border-slate-50 group flex-1">
+             <div className="flex items-center gap-5">
+                <img src="/images/explore-auction.png" alt="Auction Properties" className="w-[132px] h-[120px] rounded-[16px] object-cover flex-shrink-0" />
                 <div>
                   <h3 className="text-[17px] font-bold text-slate-900 mb-1">Auction Properties</h3>
                   <p className="text-slate-500 text-[13px] leading-snug max-w-[280px] line-clamp-2">Discover verified bank and DRT auction properties. Find high-value investment opportunities...</p>
                 </div>
              </div>
-             <span className="text-slate-300 group-hover:text-brand-500 transition-colors hidden md:block text-2xl font-light">›</span>
+             <span className="text-slate-300 group-hover:text-brand-500 transition-colors hidden md:block text-2xl font-light pr-4">›</span>
           </Link>
           
-          <Link href="/ai-insights" className="bg-white rounded-[24px] p-5 shadow-[0_8px_30px_rgb(0,0,0,0.04)] flex items-center justify-between hover:-translate-y-1 transition-transform border border-slate-50 group flex-1">
-             <div className="flex items-center gap-4">
-                <div className="w-16 h-16 bg-slate-50 rounded-xl flex items-center justify-center flex-shrink-0">
-                  <FiCpu className="w-8 h-8 text-brand-600" />
-                </div>
+          <Link href="/ai-insights" className="bg-white rounded-[24px] p-3 shadow-[0_8px_30px_rgb(0,0,0,0.04)] flex items-center justify-between hover:-translate-y-1 transition-transform border border-slate-50 group flex-1">
+             <div className="flex items-center gap-5">
+                <img src="/images/explore-ai.png" alt="AI Scoring" className="w-[132px] h-[120px] rounded-[16px] object-cover flex-shrink-0" />
                 <div>
                   <h3 className="text-[17px] font-bold text-slate-900 mb-1">AI Scoring</h3>
                   <p className="text-slate-500 text-[13px] leading-snug max-w-[280px] line-clamp-2">Make smarter property decisions with AI insights. Analyze every property with data-driven confidence.</p>
                 </div>
              </div>
-             <span className="text-slate-300 group-hover:text-brand-500 transition-colors hidden md:block text-2xl font-light">›</span>
+             <span className="text-slate-300 group-hover:text-brand-500 transition-colors hidden md:block text-2xl font-light pr-4">›</span>
           </Link>
         </div>
       </div>

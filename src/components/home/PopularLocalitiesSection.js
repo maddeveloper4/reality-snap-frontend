@@ -2,16 +2,25 @@ import React from 'react';
 import Link from 'next/link';
 import ImageWithFallback from '@/components/common/ImageWithFallback';
 
+const FALLBACK_IMAGES = [
+  'https://images.unsplash.com/photo-1600596542815-ffad4c1539a9?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80',
+  'https://images.unsplash.com/photo-1512917774080-9991f1c4c750?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80',
+  'https://images.unsplash.com/photo-1486406146926-c627a92ad1ab?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80',
+  'https://images.unsplash.com/photo-1449844908441-8829872d2607?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80',
+  'https://images.unsplash.com/photo-1518780664697-55e3ad937233?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80',
+  'https://images.unsplash.com/photo-1545324418-cc1a3fa10c00?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80'
+];
+
 export default function PopularLocalitiesSection({ hotspots = [] }) {
   // Ensure hotspots is an array
   const safeHotspots = Array.isArray(hotspots) ? hotspots : [];
   
   // Map API fields (e.g. spot.locality, spot.city) to UI properties
-  const localities = safeHotspots.map(spot => ({
+  const localities = safeHotspots.map((spot, i) => ({
     title: spot.locality || spot.city,
     size: spot.city, // using city as subtitle
     props: spot.totalListings || Math.floor(Math.random() * 1000) + 100, // API uses totalListings
-    image: spot.image
+    image: spot.image || FALLBACK_IMAGES[i % FALLBACK_IMAGES.length]
   }));
 
   return (
