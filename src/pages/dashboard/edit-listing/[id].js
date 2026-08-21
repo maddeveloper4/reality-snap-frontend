@@ -22,6 +22,8 @@ export default function EditListingPage() {
   const { user, loading: authLoading } = useAuth();
   const [step, setStep] = useState(0);
   const [loading, setLoading] = useState(false);
+  const [uploadProgress, setUploadProgress] = useState(0);
+  const [isUploading, setIsUploading] = useState(false);
 
   // Vendors manage service listings via the vendor flow, not property listings.
   useEffect(() => {

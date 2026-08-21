@@ -22,6 +22,8 @@ export default function CreateListingPage() {
   const { user, loading: authLoading } = useAuth();
   const [step, setStep] = useState(0);
   const [loading, setLoading] = useState(false);
+  const [uploadProgress, setUploadProgress] = useState(0);
+  const [isUploading, setIsUploading] = useState(false);
 
   // Vendors manage service listings via the vendor flow, not property listings.
   useEffect(() => {
@@ -62,12 +64,20 @@ export default function CreateListingPage() {
       else toast.error(`File ${file.name} has an unsupported format and was skipped.`);
     }
     
+    setIsUploading(true);
+    setUploadProgress(0);
+
     if (validImages.length > 0) {
       const toastId = toast.loading('Uploading images...');
       try {
         const formData = new FormData();
         validImages.forEach(f => formData.append('images', f));
-        const res = await uploadAPI.propertyImages(formData);
+        const res = await uploadAPI.propertyImages(formData, {
+          onUploadProgress: (progressEvent) => {
+            const percentCompleted = Math.round((progressEvent.loaded * 100) / progressEvent.total);
+            setUploadProgress(percentCompleted);
+          }
+        });
         const uploadedUrls = res.data.data.map(d => ({ url: d.url, caption: '', isPrimary: false, type: 'image' }));
         setForm(f => ({ ...f, media: [...f.media, ...uploadedUrls] }));
         toast.success('Images uploaded successfully', { id: toastId });
@@ -77,11 +87,17 @@ export default function CreateListingPage() {
     }
 
     if (validVideos.length > 0) {
+      setUploadProgress(0); // Reset for videos
       const toastId = toast.loading('Uploading videos...');
       try {
         const formData = new FormData();
         validVideos.forEach(f => formData.append('videos', f));
-        const res = await uploadAPI.propertyVideos(formData);
+        const res = await uploadAPI.propertyVideos(formData, {
+          onUploadProgress: (progressEvent) => {
+            const percentCompleted = Math.round((progressEvent.loaded * 100) / progressEvent.total);
+            setUploadProgress(percentCompleted);
+          }
+        });
         const uploadedUrls = res.data.data.map(d => ({ url: d.url, caption: '', isPrimary: false, type: 'video' }));
         setForm(f => ({ ...f, media: [...f.media, ...uploadedUrls] }));
         toast.success('Videos uploaded successfully', { id: toastId });
@@ -89,6 +105,8 @@ export default function CreateListingPage() {
         toast.error(err.response?.data?.message || 'Failed to upload videos', { id: toastId });
       }
     }
+    
+    setIsUploading(false);
   };
 
   const handleSubmit = async () => {
@@ -295,13 +313,34 @@ export default function CreateListingPage() {
           <div className="space-y-4">
             <div className="border-2 border-dashed border-slate-300 dark:border-slate-600 rounded-xl p-8 text-center">
               <FiUpload className="mx-auto text-slate-400 mb-3" size={32} />
-              <p className="text-sm text-slate-500 mb-2">Upload property images (JPEG, PNG, WebP) and videos (MP4)</p>
-              <p className="text-xs text-slate-400">Images below minimum resolution or with watermarks will be rejected</p>
-              <input type="file" multiple accept="image/*,video/mp4" className="mt-4" onChange={(e) => {
-                if (e.target.files?.length) {
-                  handleFileUpload(Array.from(e.target.files));
-                }
-              }} />
+              <p className="text-sm font-medium text-slate-700 dark:text-slate-300 mb-1">Upload Property Media</p>
+              <p className="text-xs text-slate-500 mb-6">JPEG, PNG, WebP (Max 10MB) • MP4 (Max 100MB)<br />Images with watermarks will be rejected</p>
+              
+              <div className="relative inline-block">
+                <button type="button" disabled={isUploading} className="px-6 py-2.5 bg-brand-50 hover:bg-brand-100 border border-brand-200 text-brand-700 font-semibold text-sm rounded-lg transition-colors cursor-pointer disabled:opacity-50 disabled:cursor-not-allowed">
+                  {isUploading ? 'Uploading...' : 'Choose Files'}
+                </button>
+                <input type="file" multiple accept="image/*,video/mp4" disabled={isUploading} className="absolute inset-0 w-full h-full opacity-0 cursor-pointer disabled:cursor-not-allowed" onChange={(e) => {
+                  if (e.target.files?.length) {
+                    handleFileUpload(Array.from(e.target.files));
+                    e.target.value = '';
+                  }
+                }} />
+              </div>
+              
+              {isUploading && (
+                <div className="mt-6 max-w-sm mx-auto">
+                  <div className="flex justify-between text-xs font-bold text-slate-600 mb-1.5">
+                    <span>Uploading files...</span>
+                    <span className="text-brand-600">{uploadProgress}%</span>
+                  </div>
+                  <div className="w-full bg-slate-100 rounded-full h-2.5 overflow-hidden border border-slate-200/50">
+                    <div className="bg-brand-600 h-full transition-all duration-300 ease-out relative" style={{ width: `${uploadProgress}%` }}>
+                      <div className="absolute inset-0 bg-white/20 animate-pulse"></div>
+                    </div>
+                  </div>
+                </div>
+              )}
             </div>
             {form.media.length > 0 && (
               <div className="grid grid-cols-4 gap-2">
