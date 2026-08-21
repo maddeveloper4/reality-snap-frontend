@@ -1,69 +1,70 @@
 import React from 'react';
 import Link from 'next/link';
 import { FiUsers, FiTool, FiTag, FiCpu } from 'react-icons/fi';
+import { FaHome, FaMapMarkerAlt, FaSmile, FaStar } from 'react-icons/fa';
 
 export default function ExplorePlatformSection() {
   return (
     <div className="py-20 px-4 max-w-7xl mx-auto">
       <div className="text-center mb-12">
-        <h2 className="text-3xl font-bold text-slate-900">Explore Our Platform</h2>
-        <p className="text-slate-500 mt-2">One platform for all your real estate needs</p>
+        <h2 className="text-[28px] md:text-[32px] font-extrabold text-[#111827] mb-2">Explore Our Platform</h2>
       </div>
       
-      <div className="flex flex-col lg:flex-row gap-6">
+      <div className="flex flex-col lg:flex-row gap-6 mb-20">
         {/* Featured Left Card - Vendors */}
-        <Link href="/vendors" className="flex-1 bg-[#eaf4ea] rounded-3xl p-8 md:p-10 flex flex-col justify-between hover:shadow-xl transition-shadow border border-slate-100 min-h-[400px] relative overflow-hidden group">
+        <Link href="/vendors" className="flex-[1.5] bg-[#f0f8f1] rounded-[24px] p-8 md:p-10 flex flex-col justify-between hover:shadow-xl transition-shadow border border-slate-100 min-h-[420px] relative overflow-hidden group">
+          <div className="absolute inset-0 bg-[url('/images/vendor-marketplace.jpg')] bg-cover bg-right z-0 transition-transform duration-700 group-hover:scale-105"></div>
+          <div className="absolute inset-0 bg-gradient-to-r from-[#f0f8f1] via-[#f0f8f1]/95 to-transparent w-full md:w-3/4 z-0"></div>
+          
           <div className="relative z-10 w-full max-w-sm">
-            <h3 className="text-3xl font-bold text-slate-900 mb-3">Vendors Marketplace</h3>
-            <p className="text-slate-700 mb-6 leading-relaxed">Property management, interiors, vastu, furniture, electrical, decor, flooring & tiles.</p>
+            <h3 className="text-2xl font-bold text-slate-900 mb-3">Vendors Marketplace</h3>
+            <p className="text-slate-600 mb-6 leading-relaxed text-[15px]">Property management, interiors, vastu, furniture, electrical, decor, flooring & tiles.</p>
             <div className="flex flex-col gap-3 mb-8">
-               <span className="flex items-center gap-2 font-bold text-green-800 text-sm"><FiTool className="text-green-600"/> 1200+ Verified Vendors</span>
-               <span className="flex items-center gap-2 font-bold text-green-800 text-sm"><FiTool className="text-green-600"/> Transparent Pricing</span>
-               <span className="flex items-center gap-2 font-bold text-green-800 text-sm"><FiTool className="text-green-600"/> Quality Services</span>
+               <span className="flex items-center gap-2 font-bold text-green-800 text-[13px]"><FiTool className="text-green-600"/> 1200+ Verified Vendors</span>
+               <span className="flex items-center gap-2 font-bold text-green-800 text-[13px]"><FiTool className="text-green-600"/> Transparent Pricing</span>
+               <span className="flex items-center gap-2 font-bold text-green-800 text-[13px]"><FiTool className="text-green-600"/> Quality Services</span>
             </div>
-            <button className="bg-green-600 text-white px-6 py-3 rounded-full font-bold shadow-md hover:bg-green-700 transition-colors text-sm">Explore Marketplace</button>
-          </div>
-          <div className="absolute right-0 bottom-0 w-2/3 h-full mix-blend-multiply flex justify-end items-end opacity-90 transition-transform duration-500 group-hover:scale-105 pointer-events-none">
-             <div className="w-full h-full rounded-tl-full bg-gradient-to-br from-green-300 via-green-100 to-transparent opacity-60"></div>
+            <button className="bg-[#0E9B00] text-white px-6 py-2.5 rounded-lg font-bold shadow hover:bg-[#0F7715] transition-colors text-sm w-max">Explore Marketplace</button>
           </div>
         </Link>
         
         {/* Right Stacked Cards */}
         <div className="flex-1 flex flex-col gap-4">
-          <Link href="/brokers" className="bg-slate-50 rounded-3xl p-5 md:p-6 flex items-center justify-between hover:bg-slate-100 transition-colors border border-slate-100 group flex-1">
-             <div className="flex items-center gap-5">
-                <div className="w-16 h-16 md:w-20 md:h-20 bg-white rounded-2xl shadow-sm flex items-center justify-center flex-shrink-0">
-                  <FiUsers className="w-8 h-8 md:w-10 md:h-10 text-brand-500" />
+          <Link href="/brokers" className="bg-white rounded-[24px] p-5 shadow-[0_8px_30px_rgb(0,0,0,0.04)] flex items-center justify-between hover:-translate-y-1 transition-transform border border-slate-50 group flex-1">
+             <div className="flex items-center gap-4">
+                <div className="w-16 h-16 bg-slate-50 rounded-xl flex items-center justify-center flex-shrink-0">
+                  {/* Replace with actual image in production, using icon for now */}
+                  <FiUsers className="w-8 h-8 text-brand-600" />
                 </div>
                 <div>
-                  <h3 className="text-lg md:text-xl font-bold text-slate-900 mb-1">Brokers & Agents</h3>
-                  <p className="text-slate-500 text-xs md:text-sm max-w-[280px] line-clamp-2">Connect with all verified brokers and agents, browse active listings, and get expert guidance.</p>
+                  <h3 className="text-[17px] font-bold text-slate-900 mb-1">Brokers & Agents</h3>
+                  <p className="text-slate-500 text-[13px] leading-snug max-w-[280px] line-clamp-2">Connect with verified brokers and agents, browse active listings, and get expert guidance.</p>
                 </div>
              </div>
              <span className="text-slate-300 group-hover:text-brand-500 transition-colors hidden md:block text-2xl font-light">›</span>
           </Link>
           
-          <Link href="/auction" className="bg-slate-50 rounded-3xl p-5 md:p-6 flex items-center justify-between hover:bg-slate-100 transition-colors border border-slate-100 group flex-1">
-             <div className="flex items-center gap-5">
-                <div className="w-16 h-16 md:w-20 md:h-20 bg-white rounded-2xl shadow-sm flex items-center justify-center flex-shrink-0">
-                  <FiTag className="w-8 h-8 md:w-10 md:h-10 text-brand-500" />
+          <Link href="/auction" className="bg-white rounded-[24px] p-5 shadow-[0_8px_30px_rgb(0,0,0,0.04)] flex items-center justify-between hover:-translate-y-1 transition-transform border border-slate-50 group flex-1">
+             <div className="flex items-center gap-4">
+                <div className="w-16 h-16 bg-slate-50 rounded-xl flex items-center justify-center flex-shrink-0">
+                  <FiTag className="w-8 h-8 text-brand-600" />
                 </div>
                 <div>
-                  <h3 className="text-lg md:text-xl font-bold text-slate-900 mb-1">Auction Properties</h3>
-                  <p className="text-slate-500 text-xs md:text-sm max-w-[280px] line-clamp-2">Discover verified bank and DRT auction properties. Find high-value investment opportunities...</p>
+                  <h3 className="text-[17px] font-bold text-slate-900 mb-1">Auction Properties</h3>
+                  <p className="text-slate-500 text-[13px] leading-snug max-w-[280px] line-clamp-2">Discover verified bank and DRT auction properties. Find high-value investment opportunities...</p>
                 </div>
              </div>
              <span className="text-slate-300 group-hover:text-brand-500 transition-colors hidden md:block text-2xl font-light">›</span>
           </Link>
           
-          <Link href="/ai-insights" className="bg-slate-50 rounded-3xl p-5 md:p-6 flex items-center justify-between hover:bg-slate-100 transition-colors border border-slate-100 group flex-1">
-             <div className="flex items-center gap-5">
-                <div className="w-16 h-16 md:w-20 md:h-20 bg-white rounded-2xl shadow-sm flex items-center justify-center flex-shrink-0">
-                  <FiCpu className="w-8 h-8 md:w-10 md:h-10 text-brand-500" />
+          <Link href="/ai-insights" className="bg-white rounded-[24px] p-5 shadow-[0_8px_30px_rgb(0,0,0,0.04)] flex items-center justify-between hover:-translate-y-1 transition-transform border border-slate-50 group flex-1">
+             <div className="flex items-center gap-4">
+                <div className="w-16 h-16 bg-slate-50 rounded-xl flex items-center justify-center flex-shrink-0">
+                  <FiCpu className="w-8 h-8 text-brand-600" />
                 </div>
                 <div>
-                  <h3 className="text-lg md:text-xl font-bold text-slate-900 mb-1">AI Scoring</h3>
-                  <p className="text-slate-500 text-xs md:text-sm max-w-[280px] line-clamp-2">Make smarter property decisions with AI insights. Analyze every property with data-driven...</p>
+                  <h3 className="text-[17px] font-bold text-slate-900 mb-1">AI Scoring</h3>
+                  <p className="text-slate-500 text-[13px] leading-snug max-w-[280px] line-clamp-2">Make smarter property decisions with AI insights. Analyze every property with data-driven confidence.</p>
                 </div>
              </div>
              <span className="text-slate-300 group-hover:text-brand-500 transition-colors hidden md:block text-2xl font-light">›</span>
@@ -71,22 +72,38 @@ export default function ExplorePlatformSection() {
         </div>
       </div>
       
-      <div className="mt-16 flex flex-wrap justify-center gap-8 md:gap-16 text-center border-t border-slate-200 pt-10">
-        <div>
-           <p className="text-3xl font-extrabold text-brand-600">50,000+</p>
-           <p className="text-sm font-semibold text-slate-500 uppercase tracking-wide">Properties Listed</p>
+      {/* Stats Cards Section */}
+      <div className="grid grid-cols-2 md:grid-cols-4 gap-6 max-w-5xl mx-auto">
+        <div className="bg-white p-8 rounded-[24px] shadow-[0_8px_30px_rgb(0,0,0,0.04)] flex flex-col items-center justify-center text-center">
+          <div className="w-12 h-12 bg-green-50 text-[#0E9B00] rounded-full flex items-center justify-center mb-4">
+            <FaHome size={20} />
+          </div>
+          <p className="text-2xl md:text-[28px] font-extrabold text-[#194082] mb-1">50,000+</p>
+          <p className="text-[10px] font-bold text-slate-400 uppercase tracking-wider">Properties Listed</p>
         </div>
-        <div>
-           <p className="text-3xl font-extrabold text-brand-600">30+</p>
-           <p className="text-sm font-semibold text-slate-500 uppercase tracking-wide">Prime Locations</p>
+        
+        <div className="bg-white p-8 rounded-[24px] shadow-[0_8px_30px_rgb(0,0,0,0.04)] flex flex-col items-center justify-center text-center">
+          <div className="w-12 h-12 bg-green-50 text-[#0E9B00] rounded-full flex items-center justify-center mb-4">
+            <FaMapMarkerAlt size={20} />
+          </div>
+          <p className="text-2xl md:text-[28px] font-extrabold text-[#194082] mb-1">30+</p>
+          <p className="text-[10px] font-bold text-slate-400 uppercase tracking-wider">Prime Locations</p>
         </div>
-        <div>
-           <p className="text-3xl font-extrabold text-brand-600">10,000+</p>
-           <p className="text-sm font-semibold text-slate-500 uppercase tracking-wide">Happy Buyers</p>
+        
+        <div className="bg-white p-8 rounded-[24px] shadow-[0_8px_30px_rgb(0,0,0,0.04)] flex flex-col items-center justify-center text-center">
+          <div className="w-12 h-12 bg-green-50 text-[#0E9B00] rounded-full flex items-center justify-center mb-4">
+            <FaSmile size={20} />
+          </div>
+          <p className="text-2xl md:text-[28px] font-extrabold text-[#194082] mb-1">10,000+</p>
+          <p className="text-[10px] font-bold text-slate-400 uppercase tracking-wider">Happy Buyers</p>
         </div>
-        <div>
-           <p className="text-3xl font-extrabold text-brand-600">5,000+</p>
-           <p className="text-sm font-semibold text-slate-500 uppercase tracking-wide">Verified Brokers</p>
+        
+        <div className="bg-white p-8 rounded-[24px] shadow-[0_8px_30px_rgb(0,0,0,0.04)] flex flex-col items-center justify-center text-center">
+          <div className="w-12 h-12 bg-green-50 text-[#0E9B00] rounded-full flex items-center justify-center mb-4">
+            <FaStar size={20} />
+          </div>
+          <p className="text-2xl md:text-[28px] font-extrabold text-[#194082] mb-1">5,000+</p>
+          <p className="text-[10px] font-bold text-slate-400 uppercase tracking-wider">Verified Brokers</p>
         </div>
       </div>
     </div>
