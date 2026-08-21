@@ -117,10 +117,6 @@ export default function MapPolygonDrawer({
         />
         
         <MapFitter boundsPoints={initialPoints} />
-          setPoints={setPoints} 
-          isDrawing={isDrawing} 
-          onChange={onChange} 
-        />
         
         {points.length > 0 && (
           <>
