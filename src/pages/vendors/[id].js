@@ -148,7 +148,7 @@ export default function VendorDetailPage() {
           </div>
 
           {/* Vendor Header Info */}
-          <div className="flex flex-col md:flex-row md:items-start justify-between gap-4 mb-8">
+          <div className="bg-white border-[6px] border-dashed border-[#0066FF] p-4 flex flex-col md:flex-row md:items-center justify-between gap-4 mb-8">
             <div>
               <div className="flex items-center gap-3 mb-1.5">
                 <h1 className="text-3xl font-bold text-[#1D293D]">{vendor.name}</h1>
@@ -158,15 +158,15 @@ export default function VendorDetailPage() {
                   </span>
                 )}
               </div>
-              <p className="text-sm text-[#626A78] flex items-center gap-1.5">
-                <FiMapPin className="text-[#0E9B00]" /> {vendor.address?.city || 'Hyderabad'}
+              <p className="text-sm text-[#1D293D] font-medium flex items-center gap-1.5">
+                <FiMapPin className="text-[#0E9B00]" /> {vendor.address?.city || 'Mega Hills, Madhapur, Hyderabad'}
               </p>
             </div>
 
-            <div className="flex items-center gap-2">
-              <FiStar className="text-yellow-400 fill-yellow-400" size={20} />
-              <span className="text-lg font-bold text-[#1D293D]">{vendor.rating?.toFixed(1) || '4.8'}</span>
-              <span className="text-sm text-[#626A78]">({vendor.totalReviews || 0} Reviews)</span>
+            <div className="flex items-center gap-2 pr-2">
+              <FiStar className="text-yellow-400 fill-yellow-400" size={24} />
+              <span className="text-xl font-bold text-[#1D293D]">{vendor.rating?.toFixed(1) || '4.8'}</span>
+              <span className="text-sm font-medium text-[#626A78]">({vendor.totalReviews || 245} Reviews)</span>
             </div>
           </div>
 
@@ -179,14 +179,11 @@ export default function VendorDetailPage() {
               {/* Pricing & CTA Banner */}
               <div className="bg-white rounded-2xl shadow-sm border border-slate-100 p-6 flex items-center justify-between">
                 <div>
-                  <p className="text-xs font-bold text-[#626A78] uppercase mb-0.5">Starting From:</p>
-                  <p className="text-2xl font-bold text-[#1D293D]">{vendor.pricing?.startingPrice || vendor.price || '₹2 Lakhs'}</p>
+                  <p className="text-xs font-bold text-[#626A78] mb-1">Starting from</p>
+                  <p className="text-2xl font-bold text-[#1D293D]">₹{vendor.pricing?.startingPrice || vendor.price || '3 Lakhs'}</p>
                 </div>
                 <div className="flex gap-3">
-                  <button onClick={() => setShowQuoteModal(true)} className="px-8 py-3 bg-white border border-[#0E9B00] text-[#0E9B00] hover:bg-[#ECFCE6] font-bold rounded-xl transition-colors">
-                    Get Quote
-                  </button>
-                  <a href={`tel:${vendor.phone}`} className="inline-block px-8 py-3 bg-[#0E9B00] hover:bg-[#0F7715] text-white font-bold rounded-xl transition-colors text-center">
+                  <a href={`tel:${vendor.phone}`} className="inline-block px-10 py-3 bg-[#0E9B00] hover:bg-[#0F7715] text-white font-bold rounded-full transition-colors text-center text-sm shadow-sm shadow-[#0E9B00]/20">
                     Call Now
                   </a>
                 </div>
@@ -206,25 +203,25 @@ export default function VendorDetailPage() {
                     </div>
                     <div>
                       <p className="text-lg font-bold text-[#1D293D]">{vendor.projectsCompleted || '120+'}</p>
-                      <p className="text-[10px] text-[#626A78] uppercase tracking-wide">Projects Completed</p>
+                      <p className="text-xs text-[#626A78]">Projects Completed</p>
                     </div>
                   </div>
                   <div className="flex-1 min-w-[150px] flex items-center gap-4 bg-[#ECFCE6]/40 border border-[#0E9B00]/10 rounded-xl p-4">
                     <div className="w-10 h-10 rounded-full bg-[#ECFCE6] text-[#0E9B00] flex items-center justify-center shrink-0">
-                      <FiBriefcase size={18} />
+                      <FiClock size={18} />
                     </div>
                     <div>
                       <p className="text-lg font-bold text-[#1D293D]">{vendor.yearsInOperation || '7+'}</p>
-                      <p className="text-[10px] text-[#626A78] uppercase tracking-wide">Years Experience</p>
+                      <p className="text-xs text-[#626A78]">Years Experience</p>
                     </div>
                   </div>
                   <div className="flex-1 min-w-[150px] flex items-center gap-4 bg-[#ECFCE6]/40 border border-[#0E9B00]/10 rounded-xl p-4">
                     <div className="w-10 h-10 rounded-full bg-[#ECFCE6] text-[#0E9B00] flex items-center justify-center shrink-0">
-                      <FiGrid size={18} />
+                      <FiShield size={18} />
                     </div>
                     <div>
-                      <p className="text-lg font-bold text-[#1D293D]">{vendor.services?.length || '10+'}</p>
-                      <p className="text-[10px] text-[#626A78] uppercase tracking-wide">Expert In Options</p>
+                      <p className="text-lg font-bold text-[#1D293D]">{vendor.services?.length || '30+'}</p>
+                      <p className="text-xs text-[#626A78]">Expert Designers</p>
                     </div>
                   </div>
                 </div>
@@ -232,14 +229,11 @@ export default function VendorDetailPage() {
 
               {/* Gallery Section */}
               <div className="bg-white rounded-2xl shadow-sm border border-slate-100 p-8">
-                <div className="flex justify-between items-end mb-6">
-                  <div className="flex items-center gap-4">
-                    <h2 className="text-xl font-bold text-[#1D293D]">Gallery</h2>
-                    <div className="flex gap-4 text-xs font-bold text-[#626A78]">
-                      <span className="flex items-center gap-1"><FiGrid /> Photos ({galleryImages.length})</span>
-                      <span className="flex items-center gap-1"><FiStar /> Video ({galleryVideos.length})</span>
-                    </div>
-                  </div>
+                <h2 className="text-xl font-bold text-[#1D293D] mb-4">Gallery</h2>
+                
+                <div className="flex gap-6 text-sm font-bold text-[#626A78] border-b border-slate-100 mb-6">
+                  <span className="flex items-center gap-1.5 pb-2 border-b-2 border-[#1D293D] text-[#1D293D] cursor-pointer"><FiGrid /> Photos ({galleryImages.length})</span>
+                  <span className="flex items-center gap-1.5 pb-2 border-b-2 border-transparent hover:text-[#1D293D] cursor-pointer"><FiStar /> Video ({galleryVideos.length})</span>
                 </div>
 
                 {galleryImages.length > 0 || galleryVideos.length > 0 ? (
