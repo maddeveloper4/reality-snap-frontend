@@ -306,14 +306,18 @@ export default function PropertyDetailPage() {
 
           {/* Image Gallery */}
           <div className="mb-10">
-            <div className="w-full h-[300px] md:h-[450px] rounded-2xl overflow-hidden bg-slate-100 mb-2 relative">
+            <div className="w-full h-[300px] md:h-[450px] rounded-2xl overflow-hidden bg-slate-100 mb-2 relative group">
               {property.isVerified && (
                 <span className="absolute top-4 left-4 z-10 px-3 py-1 bg-white text-[#1D293D] text-[10px] font-bold rounded-full shadow-md uppercase tracking-wider flex items-center gap-1">
                   <FiCheckCircle size={12} className="text-[#0E9B00]" /> RERA Approved
                 </span>
               )}
               {property.media?.length > 0 ? (
-                <img src={property.media[activeImageIndex]?.url} alt={property.title} className="w-full h-full object-cover" />
+                property.media[activeImageIndex]?.type === 'video' || property.media[activeImageIndex]?.url?.match(/\.(mp4|webm)$/i) ? (
+                  <video src={property.media[activeImageIndex]?.url} controls autoPlay muted loop className="w-full h-full object-cover bg-black" />
+                ) : (
+                  <img src={property.media[activeImageIndex]?.url} alt={property.title} className="w-full h-full object-cover" />
+                )
               ) : (
                 <div className="flex items-center justify-center h-full text-slate-300"><FiHome size={64} /></div>
               )}
@@ -323,10 +327,21 @@ export default function PropertyDetailPage() {
               {property.media?.filter((_, idx) => idx !== activeImageIndex).slice(0, 4).map((img, i) => {
                 const originalIndex = property.media.findIndex(m => m.url === img.url);
                 return (
-                  <div key={originalIndex} className="aspect-[4/3] rounded-2xl overflow-hidden relative group cursor-pointer" onClick={() => setActiveImageIndex(originalIndex)}>
-                    <img src={img.url} alt="" className="w-full h-full object-cover hover:scale-105 transition-transform" />
+                  <div key={originalIndex} className="aspect-[4/3] rounded-2xl overflow-hidden relative group cursor-pointer bg-slate-900" onClick={() => setActiveImageIndex(originalIndex)}>
+                    {img.type === 'video' || img.url?.match(/\.(mp4|webm)$/i) ? (
+                      <>
+                        <video src={img.url} className="w-full h-full object-cover opacity-80 group-hover:scale-105 transition-transform" muted />
+                        <div className="absolute inset-0 flex items-center justify-center pointer-events-none">
+                          <div className="w-8 h-8 rounded-full bg-black/50 flex items-center justify-center text-white backdrop-blur-sm">
+                            <div className="w-0 h-0 border-t-4 border-t-transparent border-l-[6px] border-l-white border-b-4 border-b-transparent ml-1"></div>
+                          </div>
+                        </div>
+                      </>
+                    ) : (
+                      <img src={img.url} alt="" className="w-full h-full object-cover hover:scale-105 transition-transform" />
+                    )}
                     {i === 3 && property.media.length > 5 && (
-                      <div className="absolute inset-0 bg-black/50 flex items-center justify-center">
+                      <div className="absolute inset-0 bg-black/50 flex items-center justify-center z-10">
                         <span className="text-white font-bold text-xs md:text-sm">{property.media.length - 1}+ Photos</span>
                       </div>
                     )}

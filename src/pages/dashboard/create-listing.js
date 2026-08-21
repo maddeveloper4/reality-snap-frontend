@@ -19,7 +19,7 @@ const MapPolygonDrawer = dynamic(() => import('@/components/map/MapPolygonDrawer
 
 export default function CreateListingPage() {
   const router = useRouter();
-  const { user, loading: authLoading } = useAuth();
+  const { user } = useAuth();
   const [step, setStep] = useState(0);
   const [loading, setLoading] = useState(false);
   const [uploadProgress, setUploadProgress] = useState(0);
