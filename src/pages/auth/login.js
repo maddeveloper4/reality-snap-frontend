@@ -174,10 +174,12 @@ export default function LoginPage() {
 
           <div className="mt-8">
             <p className="text-center text-sm text-slate-500 dark:text-slate-400 mb-3">Quick Demo Login</p>
-            <div className="flex flex-wrap gap-2 justify-center">
+            <div className="grid grid-cols-2 md:grid-cols-3 gap-2">
               {demoAccounts.map((demo) => (
-                <button key={demo.label} onClick={() => handleDemoLogin(demo.email, demo.password)} className={`${demo.color} text-white px-4 py-2 rounded-lg text-xs font-medium hover:opacity-90 transition`}>
-                  {demo.label}
+                <button key={demo.label} onClick={() => handleDemoLogin(demo.email, demo.password)} className={`${demo.color} text-white p-2 rounded-md text-xs hover:opacity-90 transition flex flex-col items-center justify-center text-center shadow-sm overflow-hidden`}>
+                  <span className="font-bold truncate w-full">{demo.label}</span>
+                  <span className="text-[10px] font-normal opacity-90 mt-0.5 truncate w-full">{demo.email}</span>
+                  <span className="text-[10px] font-normal opacity-75 truncate w-full">Pwd: {demo.password}</span>
                 </button>
               ))}
             </div>
