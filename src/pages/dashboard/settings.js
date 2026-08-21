@@ -1,8 +1,7 @@
 import { useState, useEffect } from 'react';
 import DashboardSidebar from '@/components/layout/DashboardSidebar';
 import AdminSidebar from '@/components/layout/AdminSidebar';
-import Navbar from '@/components/layout/Navbar';
-import Link from 'next/link';
+
 import { useRouter } from 'next/router';
 import { useAuth } from '@/context/AuthContext';
 import { authAPI, notificationAPI, userAPI } from '@/services/api';
@@ -169,47 +168,47 @@ export default function DashboardSettings() {
       <div className="bg-white dark:bg-slate-800 rounded-xl border border-slate-200 dark:border-slate-700 p-6 mb-6">
         <h2 className="text-lg font-semibold text-slate-900 dark:text-white mb-4 flex items-center gap-2"><FiBell className="text-brand-600" /> Notification Preferences</h2>
         {prefLoading ? (
-           <div className="animate-pulse flex flex-col gap-4">
-             <div className="h-6 bg-slate-200 dark:bg-slate-700 rounded w-1/4"></div>
-             <div className="h-20 bg-slate-200 dark:bg-slate-700 rounded w-full"></div>
-           </div>
+          <div className="animate-pulse flex flex-col gap-4">
+            <div className="h-6 bg-slate-200 dark:bg-slate-700 rounded w-1/4"></div>
+            <div className="h-20 bg-slate-200 dark:bg-slate-700 rounded w-full"></div>
+          </div>
         ) : preferences ? (
           <div className="space-y-6 max-w-2xl">
             {/* Delivery Channels */}
             <div>
-               <h3 className="text-sm font-bold text-slate-700 dark:text-slate-300 mb-3">Delivery Channels</h3>
-               <div className="flex flex-wrap gap-4">
-                 {Object.entries(preferences.channels).map(([key, value]) => (
-                    <label key={key} className="flex items-center gap-2 cursor-pointer">
-                      <input type="checkbox" checked={value} onChange={(e) => setPreferences({...preferences, channels: {...preferences.channels, [key]: e.target.checked}})} className="rounded text-brand-600 focus:ring-brand-500 w-4 h-4" />
-                      <span className="text-sm text-slate-600 dark:text-slate-400 capitalize">{key}</span>
-                    </label>
-                 ))}
-               </div>
+              <h3 className="text-sm font-bold text-slate-700 dark:text-slate-300 mb-3">Delivery Channels</h3>
+              <div className="flex flex-wrap gap-4">
+                {Object.entries(preferences.channels).map(([key, value]) => (
+                  <label key={key} className="flex items-center gap-2 cursor-pointer">
+                    <input type="checkbox" checked={value} onChange={(e) => setPreferences({ ...preferences, channels: { ...preferences.channels, [key]: e.target.checked } })} className="rounded text-brand-600 focus:ring-brand-500 w-4 h-4" />
+                    <span className="text-sm text-slate-600 dark:text-slate-400 capitalize">{key}</span>
+                  </label>
+                ))}
+              </div>
             </div>
 
             {/* Notification Categories */}
             <div>
-               <h3 className="text-sm font-bold text-slate-700 dark:text-slate-300 mb-3">Alert Categories</h3>
-               <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
-                 {Object.entries(preferences.categories).map(([key, value]) => (
-                    <label key={key} className="flex items-center gap-2 cursor-pointer">
-                      <input type="checkbox" checked={value} onChange={(e) => setPreferences({...preferences, categories: {...preferences.categories, [key]: e.target.checked}})} className="rounded text-brand-600 focus:ring-brand-500 w-4 h-4" />
-                      <span className="text-sm text-slate-600 dark:text-slate-400 capitalize">{key.replace(/([A-Z])/g, ' $1').trim()}</span>
-                    </label>
-                 ))}
-               </div>
+              <h3 className="text-sm font-bold text-slate-700 dark:text-slate-300 mb-3">Alert Categories</h3>
+              <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                {Object.entries(preferences.categories).map(([key, value]) => (
+                  <label key={key} className="flex items-center gap-2 cursor-pointer">
+                    <input type="checkbox" checked={value} onChange={(e) => setPreferences({ ...preferences, categories: { ...preferences.categories, [key]: e.target.checked } })} className="rounded text-brand-600 focus:ring-brand-500 w-4 h-4" />
+                    <span className="text-sm text-slate-600 dark:text-slate-400 capitalize">{key.replace(/([A-Z])/g, ' $1').trim()}</span>
+                  </label>
+                ))}
+              </div>
             </div>
 
             {/* Frequency */}
             <div>
-               <h3 className="text-sm font-bold text-slate-700 dark:text-slate-300 mb-3">Digest Frequency</h3>
-               <select value={preferences.frequency} onChange={(e) => setPreferences({...preferences, frequency: e.target.value})} className="w-full sm:w-64 px-3 py-2 rounded-lg border border-slate-300 dark:border-slate-600 bg-white dark:bg-slate-900 text-sm focus:outline-none focus:border-brand-500">
-                  <option value="instant">Instant Alerts</option>
-                  <option value="daily">Daily Digest</option>
-                  <option value="weekly">Weekly Digest</option>
-                  <option value="muted">Muted (Do Not Disturb)</option>
-               </select>
+              <h3 className="text-sm font-bold text-slate-700 dark:text-slate-300 mb-3">Digest Frequency</h3>
+              <select value={preferences.frequency} onChange={(e) => setPreferences({ ...preferences, frequency: e.target.value })} className="w-full sm:w-64 px-3 py-2 rounded-lg border border-slate-300 dark:border-slate-600 bg-white dark:bg-slate-900 text-sm focus:outline-none focus:border-brand-500">
+                <option value="instant">Instant Alerts</option>
+                <option value="daily">Daily Digest</option>
+                <option value="weekly">Weekly Digest</option>
+                <option value="muted">Muted (Do Not Disturb)</option>
+              </select>
             </div>
 
             <div className="pt-2">
@@ -226,8 +225,8 @@ export default function DashboardSettings() {
           <h2 className="text-lg font-semibold text-slate-900 dark:text-white flex items-center gap-2">
             <FiMapPin className="text-brand-600" /> Address Book
           </h2>
-          <button 
-            onClick={() => setShowAddressForm(!showAddressForm)} 
+          <button
+            onClick={() => setShowAddressForm(!showAddressForm)}
             className="text-sm font-medium text-brand-600 hover:text-brand-700 flex items-center gap-1"
           >
             <FiPlus /> Add New
@@ -239,27 +238,27 @@ export default function DashboardSettings() {
             <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
               <div>
                 <label className="block text-sm text-slate-600 dark:text-slate-400 mb-1">Label (e.g. Home, Office)</label>
-                <input required type="text" value={addressForm.label} onChange={(e) => setAddressForm({...addressForm, label: e.target.value})} className="w-full px-3 py-2 rounded-lg border border-slate-300 dark:border-slate-600 bg-white dark:bg-slate-800 text-sm" />
+                <input required type="text" value={addressForm.label} onChange={(e) => setAddressForm({ ...addressForm, label: e.target.value })} className="w-full px-3 py-2 rounded-lg border border-slate-300 dark:border-slate-600 bg-white dark:bg-slate-800 text-sm" />
               </div>
               <div>
                 <label className="block text-sm text-slate-600 dark:text-slate-400 mb-1">Street Address</label>
-                <input required type="text" value={addressForm.street} onChange={(e) => setAddressForm({...addressForm, street: e.target.value})} className="w-full px-3 py-2 rounded-lg border border-slate-300 dark:border-slate-600 bg-white dark:bg-slate-800 text-sm" />
+                <input required type="text" value={addressForm.street} onChange={(e) => setAddressForm({ ...addressForm, street: e.target.value })} className="w-full px-3 py-2 rounded-lg border border-slate-300 dark:border-slate-600 bg-white dark:bg-slate-800 text-sm" />
               </div>
               <div>
                 <label className="block text-sm text-slate-600 dark:text-slate-400 mb-1">City</label>
-                <input required type="text" value={addressForm.city} onChange={(e) => setAddressForm({...addressForm, city: e.target.value})} className="w-full px-3 py-2 rounded-lg border border-slate-300 dark:border-slate-600 bg-white dark:bg-slate-800 text-sm" />
+                <input required type="text" value={addressForm.city} onChange={(e) => setAddressForm({ ...addressForm, city: e.target.value })} className="w-full px-3 py-2 rounded-lg border border-slate-300 dark:border-slate-600 bg-white dark:bg-slate-800 text-sm" />
               </div>
               <div>
                 <label className="block text-sm text-slate-600 dark:text-slate-400 mb-1">State / Province</label>
-                <input required type="text" value={addressForm.state} onChange={(e) => setAddressForm({...addressForm, state: e.target.value})} className="w-full px-3 py-2 rounded-lg border border-slate-300 dark:border-slate-600 bg-white dark:bg-slate-800 text-sm" />
+                <input required type="text" value={addressForm.state} onChange={(e) => setAddressForm({ ...addressForm, state: e.target.value })} className="w-full px-3 py-2 rounded-lg border border-slate-300 dark:border-slate-600 bg-white dark:bg-slate-800 text-sm" />
               </div>
               <div>
                 <label className="block text-sm text-slate-600 dark:text-slate-400 mb-1">Zip / Postal Code</label>
-                <input required type="text" value={addressForm.zip} onChange={(e) => setAddressForm({...addressForm, zip: e.target.value})} className="w-full px-3 py-2 rounded-lg border border-slate-300 dark:border-slate-600 bg-white dark:bg-slate-800 text-sm" />
+                <input required type="text" value={addressForm.zip} onChange={(e) => setAddressForm({ ...addressForm, zip: e.target.value })} className="w-full px-3 py-2 rounded-lg border border-slate-300 dark:border-slate-600 bg-white dark:bg-slate-800 text-sm" />
               </div>
               <div className="flex items-center mt-6">
                 <label className="flex items-center gap-2 cursor-pointer">
-                  <input type="checkbox" checked={addressForm.isDefault} onChange={(e) => setAddressForm({...addressForm, isDefault: e.target.checked})} className="rounded text-brand-600" />
+                  <input type="checkbox" checked={addressForm.isDefault} onChange={(e) => setAddressForm({ ...addressForm, isDefault: e.target.checked })} className="rounded text-brand-600" />
                   <span className="text-sm text-slate-600 dark:text-slate-400">Set as default</span>
                 </label>
               </div>
