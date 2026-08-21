@@ -1,6 +1,7 @@
 import React from 'react';
 import Link from 'next/link';
 import { FiArrowRight } from 'react-icons/fi';
+import ImageWithFallback from '@/components/common/ImageWithFallback';
 
 export default function MagazineSection({ articles = [] }) {
   if (!articles || articles.length === 0) {
@@ -45,8 +46,8 @@ export default function MagazineSection({ articles = [] }) {
         {articles.map((art, i) => (
           <Link href={`/magazine/${art.slug || art._id}`} key={i} className="group border border-slate-200 rounded-2xl overflow-hidden hover:shadow-xl transition-all">
             <div className="h-48 relative overflow-hidden bg-slate-100">
-               <img 
-                 src={art.image || art.coverImage?.url || 'https://images.unsplash.com/photo-1560518883-ce09059eeffa?auto=format&fit=crop&w=600&q=80'} 
+               <ImageWithFallback 
+                 src={art.image || art.coverImage?.url} 
                  alt={art.title} 
                  className="w-full h-full object-cover group-hover:scale-110 transition-transform duration-500" 
                />

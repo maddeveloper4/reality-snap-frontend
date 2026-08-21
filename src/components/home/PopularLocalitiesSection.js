@@ -1,5 +1,6 @@
 import React from 'react';
 import Link from 'next/link';
+import ImageWithFallback from '@/components/common/ImageWithFallback';
 
 export default function PopularLocalitiesSection({ hotspots = [] }) {
   // Ensure hotspots is an array
@@ -10,7 +11,7 @@ export default function PopularLocalitiesSection({ hotspots = [] }) {
     title: spot.locality || spot.city,
     size: spot.city, // using city as subtitle
     props: spot.totalListings || Math.floor(Math.random() * 1000) + 100, // API uses totalListings
-    image: spot.image || 'https://images.unsplash.com/photo-1577495508048-b635879837f1?auto=format&fit=crop&w=600&q=80'
+    image: spot.image
   }));
 
   return (
@@ -23,8 +24,8 @@ export default function PopularLocalitiesSection({ hotspots = [] }) {
         
         <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
           {localities.map((loc, i) => (
-            <Link href={`/properties?locality=${loc.title}`} key={i} className="group relative h-64 rounded-2xl overflow-hidden shadow-sm">
-              <img src={loc.image} alt={loc.title} className="w-full h-full object-cover group-hover:scale-110 transition-transform duration-500" />
+            <Link href={`/properties?locality=${loc.title}`} key={i} className="group relative h-64 rounded-2xl overflow-hidden shadow-sm bg-slate-100">
+              <ImageWithFallback src={loc.image} alt={loc.title} className="w-full h-full object-cover group-hover:scale-110 transition-transform duration-500" />
               <div className="absolute inset-0 bg-gradient-to-t from-black/80 via-black/20 to-transparent"></div>
               <div className="absolute inset-0 p-6 flex flex-col justify-end">
                 <div className="bg-white/20 backdrop-blur w-fit px-3 py-1 rounded-full text-white text-xs font-bold mb-2">

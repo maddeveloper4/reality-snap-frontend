@@ -4,6 +4,7 @@ import Head from 'next/head';
 import Link from 'next/link';
 import { magazineAPI } from '@/services/api';
 import { FiArrowLeft, FiChevronLeft, FiChevronRight, FiZoomIn, FiZoomOut } from 'react-icons/fi';
+import ImageWithFallback from '@/components/common/ImageWithFallback';
 
 export default function MagazineViewerPage() {
   const router = useRouter();
@@ -70,7 +71,7 @@ export default function MagazineViewerPage() {
                 
                 {article.coverImage && (
                   <div className="w-full h-[250px] bg-slate-100 mb-6 relative">
-                     <img src={article.coverImage.url} alt="" className="w-full h-full object-cover" />
+                     <ImageWithFallback src={article.coverImage.url} alt="" className="w-full h-full object-cover" />
                   </div>
                 )}
                 
@@ -85,7 +86,7 @@ export default function MagazineViewerPage() {
                 </div>
                 
                 <div className="w-full h-[250px] bg-slate-100 mb-8 relative">
-                   <img src="https://images.unsplash.com/photo-1600596542815-ffad4c1539a9?auto=format&fit=crop&w=800&q=80" alt="" className="w-full h-full object-cover" />
+                   <ImageWithFallback src={null} alt="" className="w-full h-full object-cover" />
                 </div>
                 
                 <div className="text-center mb-6">

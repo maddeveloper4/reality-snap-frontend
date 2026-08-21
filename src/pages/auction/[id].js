@@ -10,6 +10,7 @@ import { useAuth } from '@/context/AuthContext';
 import toast from 'react-hot-toast';
 
 import DocumentViewerModal from '@/components/common/DocumentViewerModal';
+import ImageWithFallback from '@/components/common/ImageWithFallback';
 
 const PropertyMap = dynamic(() => import('@/components/map/PropertyMap'), {
   ssr: false,
@@ -172,7 +173,7 @@ export default function AuctionDetailPage() {
   const auctionDate = auction.startTime ? new Date(auction.startTime).toLocaleDateString('en-IN', { day: '2-digit', month: 'short', year: 'numeric' }) : 'TBD';
   const auctionTime = auction.startTime ? new Date(auction.startTime).toLocaleTimeString('en-IN', { hour: '2-digit', minute: '2-digit' }) : 'TBD';
   const images = auction.property?.media || auction.property?.images || [];
-  const mainImage = images[0]?.url || 'https://images.unsplash.com/photo-1600596542815-ffad4c1539a9?auto=format&fit=crop&w=1200&q=80';
+  const mainImage = images[0]?.url;
 
   return (
     <div className="bg-slate-50 min-h-screen pb-20 pt-24 lg:pt-32">
@@ -216,13 +217,13 @@ export default function AuctionDetailPage() {
             {/* Gallery */}
             <div className="bg-white rounded-2xl p-4 shadow-sm border border-slate-200">
               <div className="h-[400px] md:h-[500px] rounded-xl overflow-hidden mb-4 bg-slate-100">
-                <img src={mainImage} alt={title} className="w-full h-full object-cover" />
+                <ImageWithFallback src={mainImage} alt={title} className="w-full h-full object-cover" />
               </div>
               {images.length > 1 && (
                 <div className="flex gap-4 overflow-x-auto pb-2">
                   {images.slice(1, 5).map((img, i) => (
                     <div key={i} className="w-32 h-24 flex-shrink-0 rounded-lg overflow-hidden border border-slate-200 bg-slate-100">
-                      <img src={img.url} alt="thumbnail" className="w-full h-full object-cover" />
+                      <ImageWithFallback src={img.url} alt="thumbnail" className="w-full h-full object-cover" />
                     </div>
                   ))}
                 </div>

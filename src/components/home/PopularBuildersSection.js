@@ -1,6 +1,7 @@
 import React from 'react';
 import Link from 'next/link';
 import { FiCheckCircle } from 'react-icons/fi';
+import ImageWithFallback from '@/components/common/ImageWithFallback';
 
 export default function PopularBuildersSection({ builders: apiBuilders = [] }) {
   // Ensure apiBuilders is an array
@@ -14,8 +15,8 @@ export default function PopularBuildersSection({ builders: apiBuilders = [] }) {
     projects: b.projectsCount || 0,
     ongoing: b.ongoingProjects || 0,
     price: b.startingPrice ? `₹${b.startingPrice}` : 'Price on request',
-    logo: b.logo || 'https://images.unsplash.com/photo-1560518883-ce09059eeffa?auto=format&fit=crop&w=100&q=80',
-    bg: b.coverImage || 'https://images.unsplash.com/photo-1486406146926-c627a92ad1ab?auto=format&fit=crop&w=600&q=80',
+    logo: b.logo,
+    bg: b.coverImage,
     rating: b.rating || '4.8'
   }));
 
@@ -29,10 +30,10 @@ export default function PopularBuildersSection({ builders: apiBuilders = [] }) {
       <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
         {builders.map((b, i) => (
           <div key={i} className="border border-slate-200 rounded-2xl overflow-hidden bg-white hover:shadow-xl transition-all">
-            <div className="h-40 relative">
-              <img src={b.bg} className="w-full h-full object-cover" alt="Builder Project" />
+            <div className="h-40 relative bg-slate-100">
+              <ImageWithFallback src={b.bg} className="w-full h-full object-cover" alt="Builder Project" />
               <div className="absolute -bottom-8 left-6 w-16 h-16 bg-white rounded-xl shadow border border-slate-100 overflow-hidden p-1">
-                <img src={b.logo} className="w-full h-full object-cover rounded-lg" alt="Logo" />
+                <ImageWithFallback src={b.logo} className="w-full h-full object-cover rounded-lg" alt="Logo" />
               </div>
             </div>
             <div className="pt-10 p-6">

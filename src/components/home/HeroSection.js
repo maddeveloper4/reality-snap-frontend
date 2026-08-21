@@ -4,13 +4,9 @@ import MainSearchBar from '@/components/search/MainSearchBar';
 export default function HeroSection() {
   return (
     <div className="relative pt-32 pb-20 lg:pt-48 lg:pb-32 overflow-hidden flex flex-col items-center justify-center text-center px-4">
-      <div className="absolute inset-0 z-0">
-        <img 
-          src="https://images.unsplash.com/photo-1512917774080-9991f1c4c750?auto=format&fit=crop&w=1920&q=80" 
-          alt="Hero Background" 
-          className="w-full h-full object-cover" 
-        />
-        <div className="absolute inset-0 bg-black/50"></div>
+      <div className="absolute inset-0 z-0 bg-gradient-to-br from-brand-900 via-slate-900 to-ink-900">
+        <div className="absolute inset-0 bg-[url('/noise.png')] opacity-10 mix-blend-overlay"></div>
+        <div className="absolute inset-0 bg-gradient-to-b from-transparent to-slate-900/60"></div>
       </div>
       
       <div className="relative z-10 w-full max-w-4xl mx-auto text-white">

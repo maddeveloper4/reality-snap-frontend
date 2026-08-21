@@ -2,6 +2,7 @@ import React from 'react';
 import Link from 'next/link';
 import { FiMapPin } from 'react-icons/fi';
 import { formatPrice } from '@/utils/cn';
+import ImageWithFallback from '@/components/common/ImageWithFallback';
 
 export default function AuctionCard({ auction }) {
   // Safe defaults
@@ -13,12 +14,12 @@ export default function AuctionCard({ auction }) {
   const emdAmount = auction?.emdAmount || 0;
   const auctionDate = auction?.startTime ? new Date(auction.startTime).toLocaleDateString('en-IN', { day: '2-digit', month: 'short', year: 'numeric' }) : 'TBD';
   const status = auction?.status || 'upcoming';
-  const image = auction?.property?.images?.[0]?.url || 'https://images.unsplash.com/photo-1600596542815-ffad4c1539a9?auto=format&fit=crop&w=600&q=80';
+  const image = auction?.property?.images?.[0]?.url;
 
   return (
     <div className="bg-white border border-slate-200 rounded-2xl overflow-hidden hover:shadow-xl transition-shadow flex flex-col h-full">
       <div className="relative h-48 bg-slate-100">
-        <img src={image} alt={title} className="w-full h-full object-cover" />
+        <ImageWithFallback src={image} alt={title} className="w-full h-full object-cover" />
         
         {/* Status Badge */}
         <div className={`absolute top-3 left-3 px-2 py-1 text-xs font-bold rounded text-white ${status === 'live' ? 'bg-red-500' : status === 'upcoming' ? 'bg-blue-500' : 'bg-slate-500'}`}>

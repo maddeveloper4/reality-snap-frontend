@@ -1,7 +1,7 @@
 import React from 'react';
 import Link from 'next/link';
 import { FiArrowRight } from 'react-icons/fi';
-// import PropertyCard from '@/components/property/PropertyCard'; // Assume this exists or build inline for now
+import ImageWithFallback from '@/components/common/ImageWithFallback';
 
 export default function NewDevelopmentsSection({ properties = [] }) {
   // Ensure properties is an array
@@ -15,7 +15,7 @@ export default function NewDevelopmentsSection({ properties = [] }) {
     type: p.propertyType || 'Property',
     beds: p.bedrooms || p.features?.bedrooms || 1,
     baths: p.bathrooms || p.features?.bathrooms || 1,
-    image: p.media?.[0]?.url || p.images?.[0]?.url || 'https://images.unsplash.com/photo-1600596542815-ffad4c1539a9?auto=format&fit=crop&w=600&q=80'
+    image: p.media?.[0]?.url || p.images?.[0]?.url
   }));
 
   return (
@@ -35,8 +35,8 @@ export default function NewDevelopmentsSection({ properties = [] }) {
       <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
         {displayProperties.map(p => (
           <Link href={`/properties/${p.id}`} key={p.id} className="group border border-slate-100 rounded-[32px] overflow-hidden hover:shadow-xl transition-all bg-white flex flex-col p-4">
-            <div className="h-[220px] relative overflow-hidden rounded-2xl">
-               <img src={p.image} alt={p.title} className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500" />
+            <div className="h-[220px] relative overflow-hidden rounded-2xl bg-slate-100">
+               <ImageWithFallback src={p.image} alt={p.title} className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500" />
                <div className="absolute top-3 left-3 bg-white px-2.5 py-1 rounded-full flex items-center gap-1 shadow-sm">
                  <span className="w-2 h-2 rounded-full bg-green-500"></span>
                  <span className="text-[10px] font-extrabold text-slate-800 tracking-wide">RERA</span>

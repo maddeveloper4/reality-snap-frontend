@@ -3,6 +3,7 @@ import Head from 'next/head';
 import Link from 'next/link';
 import { auctionAPI } from '@/services/api';
 import AuctionCard from '@/components/auction/AuctionCard';
+import ImageWithFallback from '@/components/common/ImageWithFallback';
 
 export default function AuctionLandingPage() {
   const [upcomingAuctions, setUpcomingAuctions] = useState([]);
@@ -36,11 +37,11 @@ export default function AuctionLandingPage() {
 
   // Mock banks data based on the mockup
   const topBanks = [
-    { name: 'State Bank of India', props: 42, logo: 'https://images.unsplash.com/photo-1614028674026-a65e31bfd27c?auto=format&fit=crop&w=100&q=80' },
-    { name: 'Bank of Baroda', props: 26, logo: 'https://images.unsplash.com/photo-1620288627223-53302f4e8c74?auto=format&fit=crop&w=100&q=80' },
-    { name: 'Canara Bank', props: 23, logo: 'https://images.unsplash.com/photo-1601597111158-2fceff292cdc?auto=format&fit=crop&w=100&q=80' },
-    { name: 'Axis Bank', props: 14, logo: 'https://images.unsplash.com/photo-1611162616475-46b635cb6868?auto=format&fit=crop&w=100&q=80' },
-    { name: 'ICICI Bank', props: 22, logo: 'https://images.unsplash.com/photo-1616469829581-73993eb86b02?auto=format&fit=crop&w=100&q=80' }
+    { name: 'State Bank of India', props: 42, logo: null },
+    { name: 'Bank of Baroda', props: 26, logo: null },
+    { name: 'Canara Bank', props: 23, logo: null },
+    { name: 'Axis Bank', props: 14, logo: null },
+    { name: 'ICICI Bank', props: 22, logo: null }
   ];
 
   return (
@@ -51,9 +52,9 @@ export default function AuctionLandingPage() {
       
       {/* Hero Section */}
       <div className="relative pt-32 pb-20 lg:pt-48 lg:pb-32 overflow-hidden flex flex-col items-center justify-center text-center px-4">
-        <div className="absolute inset-0 z-0">
-          <img src="https://images.unsplash.com/photo-1574362848149-11496d93a7c7?auto=format&fit=crop&w=1920&q=80" alt="Auction Hero Background" className="w-full h-full object-cover" />
-          <div className="absolute inset-0 bg-black/60"></div>
+        <div className="absolute inset-0 z-0 bg-gradient-to-br from-brand-900 via-slate-900 to-ink-900">
+          <div className="absolute inset-0 bg-[url('/noise.png')] opacity-10 mix-blend-overlay"></div>
+          <div className="absolute inset-0 bg-gradient-to-b from-transparent to-slate-900/50"></div>
         </div>
         
         <div className="relative z-10 w-full max-w-4xl mx-auto text-white">
@@ -113,8 +114,8 @@ export default function AuctionLandingPage() {
           <div className="flex flex-wrap gap-4 justify-center lg:justify-between">
             {topBanks.map((bank, i) => (
               <div key={i} className="bg-white border border-slate-200 rounded-2xl p-6 flex flex-col items-center justify-center w-full sm:w-[48%] lg:w-[18%] hover:shadow-lg transition-shadow cursor-pointer">
-                <div className="w-12 h-12 rounded-full overflow-hidden mb-3 border border-slate-100 shadow-sm">
-                  <img src={bank.logo} alt={bank.name} className="w-full h-full object-cover" />
+                <div className="w-12 h-12 rounded-full overflow-hidden mb-3 border border-slate-100 shadow-sm bg-slate-50">
+                  <ImageWithFallback src={bank.logo} alt={bank.name} className="w-full h-full object-cover" />
                 </div>
                 <h3 className="font-bold text-slate-800 text-center text-sm mb-1">{bank.name}</h3>
                 <p className="text-xs text-slate-500">{bank.props} Properties</p>
