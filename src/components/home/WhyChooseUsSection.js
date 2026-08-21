@@ -12,9 +12,14 @@ export default function WhyChooseUsSection() {
             AI-powered platform with verified listings and comprehensive tools for property buyers, sellers, and investors.
           </p>
           
-          {/* Decorative Home Image */}
-          <div className="relative w-full max-w-md mx-auto lg:mx-0 aspect-[4/3] rounded-3xl overflow-hidden shadow-2xl">
-            <img src="https://images.unsplash.com/photo-1600596542815-ffad4c1539a9?auto=format&fit=crop&w=800&q=80" className="w-full h-full object-cover" alt="Modern House" />
+          {/* Decorative Brand Block */}
+          <div className="relative w-full max-w-md mx-auto lg:mx-0 aspect-[4/3] rounded-3xl overflow-hidden shadow-2xl bg-gradient-to-br from-brand-500 via-brand-600 to-slate-900 p-8 flex items-center justify-center">
+            <div className="absolute inset-0 bg-[url('/noise.png')] opacity-20 mix-blend-overlay"></div>
+            <div className="relative z-10 w-24 h-24 bg-white/10 backdrop-blur-md rounded-2xl border border-white/20 flex items-center justify-center shadow-2xl">
+               <span className="text-white text-4xl font-extrabold tracking-tighter">RS</span>
+            </div>
+            <div className="absolute -bottom-12 -right-12 w-48 h-48 bg-white/10 rounded-full blur-2xl"></div>
+            <div className="absolute -top-12 -left-12 w-32 h-32 bg-brand-400/30 rounded-full blur-xl"></div>
           </div>
         </div>
         

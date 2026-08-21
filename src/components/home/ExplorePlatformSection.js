@@ -24,7 +24,7 @@ export default function ExplorePlatformSection() {
             <button className="bg-green-600 text-white px-6 py-3 rounded-full font-bold shadow-md hover:bg-green-700 transition-colors text-sm">Explore Marketplace</button>
           </div>
           <div className="absolute right-0 bottom-0 w-2/3 h-full mix-blend-multiply flex justify-end items-end opacity-90 transition-transform duration-500 group-hover:scale-105 pointer-events-none">
-             <img src="https://images.unsplash.com/photo-1555041469-a586c61ea9bc?auto=format&fit=crop&w=600&q=80" alt="Vendor Services" className="object-cover w-full h-full rounded-tl-full opacity-60" />
+             <div className="w-full h-full rounded-tl-full bg-gradient-to-br from-green-300 via-green-100 to-transparent opacity-60"></div>
           </div>
         </Link>
         

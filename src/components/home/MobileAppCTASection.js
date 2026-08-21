@@ -5,9 +5,7 @@ import { FiCheck } from 'react-icons/fi';
 export default function MobileAppCTASection() {
   return (
     <div className="relative py-24 px-4 overflow-hidden bg-brand-50">
-      <div className="absolute top-0 right-0 w-1/2 h-full opacity-10 pointer-events-none">
-         <img src="https://images.unsplash.com/photo-1558036117-15d82a90b9b1?auto=format&fit=crop&w=1200&q=80" className="w-full h-full object-cover" alt="Background" />
-      </div>
+      <div className="absolute top-0 right-0 w-full h-full bg-gradient-to-bl from-brand-200/40 via-brand-50/10 to-transparent pointer-events-none"></div>
 
       <div className="max-w-7xl mx-auto flex flex-col md:flex-row items-center gap-12 relative z-10">
         <div className="flex-1 w-full text-center md:text-left">
@@ -42,7 +40,42 @@ export default function MobileAppCTASection() {
         </div>
         
         <div className="flex-1 w-full max-w-sm relative hidden md:block">
-           <img src="https://images.unsplash.com/photo-1512917774080-9991f1c4c750?auto=format&fit=crop&w=400&q=80" className="w-full h-full object-cover rounded-[3rem] shadow-2xl border-[12px] border-white scale-110" alt="Mobile App Screen" />
+           <div className="w-full aspect-[9/19] bg-slate-50 rounded-[3rem] shadow-2xl border-[12px] border-slate-900 scale-110 overflow-hidden relative">
+             {/* iPhone Notch */}
+             <div className="absolute top-0 inset-x-0 h-6 bg-slate-900 rounded-b-xl w-32 mx-auto z-20"></div>
+             
+             {/* Mock App Header */}
+             <div className="w-full h-[40%] bg-brand-600 rounded-b-[2rem] p-6 text-white flex flex-col justify-end pb-12 relative">
+               <div className="w-12 h-12 bg-white/20 backdrop-blur rounded-full mb-4"></div>
+               <div className="h-4 bg-white/50 w-3/4 rounded mb-2"></div>
+               <div className="h-4 bg-white/30 w-1/2 rounded"></div>
+             </div>
+             
+             {/* Mock App Content */}
+             <div className="px-6 -mt-6 space-y-4 relative z-10">
+               <div className="w-full h-24 bg-white shadow-xl shadow-slate-200/50 rounded-xl border border-slate-100 flex p-3 gap-3">
+                 <div className="w-16 h-full bg-slate-100 rounded-lg"></div>
+                 <div className="flex-1 space-y-2 py-1">
+                   <div className="h-3 bg-slate-200 w-full rounded"></div>
+                   <div className="h-3 bg-slate-200 w-2/3 rounded"></div>
+                 </div>
+               </div>
+               <div className="w-full h-24 bg-white shadow-xl shadow-slate-200/50 rounded-xl border border-slate-100 flex p-3 gap-3">
+                 <div className="w-16 h-full bg-slate-100 rounded-lg"></div>
+                 <div className="flex-1 space-y-2 py-1">
+                   <div className="h-3 bg-slate-200 w-full rounded"></div>
+                   <div className="h-3 bg-slate-200 w-2/3 rounded"></div>
+                 </div>
+               </div>
+               <div className="w-full h-24 bg-white shadow-xl shadow-slate-200/50 rounded-xl border border-slate-100 flex p-3 gap-3">
+                 <div className="w-16 h-full bg-slate-100 rounded-lg"></div>
+                 <div className="flex-1 space-y-2 py-1">
+                   <div className="h-3 bg-slate-200 w-full rounded"></div>
+                   <div className="h-3 bg-slate-200 w-2/3 rounded"></div>
+                 </div>
+               </div>
+             </div>
+           </div>
         </div>
       </div>
     </div>
