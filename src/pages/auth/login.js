@@ -8,6 +8,15 @@ import toast from 'react-hot-toast';
 import { FiMail, FiLock, FiEye, FiEyeOff } from 'react-icons/fi';
 import Logo from '@/components/layout/Logo';
 
+const seededAccounts = [
+  { label: 'Admin (Ready)', email: 'admin@demo.com', password: 'Admin@123', color: 'bg-red-500' },
+  { label: 'Agent (Ready)', email: 'agent@demo.com', password: 'Demo@123', color: 'bg-ink-900' },
+  { label: 'Builder (Ready)', email: 'builder@demo.com', password: 'Demo@123', color: 'bg-gold-600' },
+  { label: 'Vendor (Ready)', email: 'vendor@demo.com', password: 'Demo@123', color: 'bg-brand-700' },
+  { label: 'Owner (Ready)', email: 'owner@demo.com', password: 'Demo@123', color: 'bg-slate-700' },
+  { label: 'Buyer (Ready)', email: 'buyer@demo.com', password: 'Demo@123', color: 'bg-brand-500' }
+];
+
 const demoAccounts = [
   // Admin
   { label: 'Admin', email: 'admin@mailinator.com', password: 'Admin@123', color: 'bg-red-500' },
@@ -172,16 +181,40 @@ export default function LoginPage() {
             />
           </div>
 
-          <div className="mt-8">
-            <p className="text-center text-sm text-slate-500 dark:text-slate-400 mb-3">Quick Demo Login</p>
-            <div className="grid grid-cols-2 md:grid-cols-3 gap-2">
-              {demoAccounts.map((demo) => (
-                <button key={demo.label} onClick={() => handleDemoLogin(demo.email, demo.password)} className={`${demo.color} text-white p-2 rounded-md text-xs hover:opacity-90 transition flex flex-col items-center justify-center text-center shadow-sm overflow-hidden`}>
-                  <span className="font-bold truncate w-full">{demo.label}</span>
-                  <span className="text-[10px] font-normal opacity-90 mt-0.5 truncate w-full">{demo.email}</span>
-                  <span className="text-[10px] font-normal opacity-75 truncate w-full">Pwd: {demo.password}</span>
-                </button>
-              ))}
+          <div className="mt-8 max-w-4xl mx-auto">
+            <p className="text-center text-sm text-slate-500 dark:text-slate-400 mb-6">Quick Demo Login</p>
+            <div className="grid grid-cols-1 lg:grid-cols-2 gap-8 lg:gap-12">
+              
+              {/* Left Side: Seeded Accounts */}
+              <div className="bg-slate-50 dark:bg-slate-800/50 p-4 rounded-xl border border-slate-100 dark:border-slate-800">
+                <p className="text-sm font-semibold text-slate-700 dark:text-slate-300 mb-4 flex items-center justify-between">
+                  <span>Ready to Use (Seeded)</span>
+                  <span className="text-[10px] bg-green-100 text-green-700 px-2 py-0.5 rounded-full">Works Now</span>
+                </p>
+                <div className="grid grid-cols-2 gap-2">
+                  {seededAccounts.map((demo) => (
+                    <button key={demo.label} onClick={() => handleDemoLogin(demo.email, demo.password)} className={`${demo.color} text-white p-2.5 rounded-lg text-xs hover:opacity-90 transition flex flex-col items-center justify-center text-center shadow-md border border-white/20 relative overflow-hidden group`}>
+                      <span className="font-bold truncate w-full">{demo.label}</span>
+                      <span className="text-[10px] font-medium opacity-90 mt-1 truncate w-full">{demo.email}</span>
+                      <span className="text-[10px] font-normal opacity-75 truncate w-full">Pwd: {demo.password}</span>
+                    </button>
+                  ))}
+                </div>
+              </div>
+
+              {/* Right Side: Mailinator Accounts */}
+              <div>
+                <p className="text-sm font-semibold text-slate-500 mb-4">Unseeded Variations</p>
+                <div className="grid grid-cols-2 sm:grid-cols-3 gap-2 opacity-70">
+                  {demoAccounts.map((demo) => (
+                    <button key={demo.label} onClick={() => handleDemoLogin(demo.email, demo.password)} className={`${demo.color} text-white p-2 rounded-md text-[10px] hover:opacity-100 transition flex flex-col items-center justify-center text-center`}>
+                      <span className="font-bold truncate w-full">{demo.label}</span>
+                      <span className="text-[9px] opacity-80 mt-0.5 truncate w-full">{demo.email}</span>
+                    </button>
+                  ))}
+                </div>
+              </div>
+
             </div>
           </div>
         </div>
