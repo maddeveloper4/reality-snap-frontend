@@ -334,9 +334,15 @@ export const paymentAPI = {
   getPlans: () => api.get('/payments/plans'),
   createOrder: (data) => api.post('/payments/create-order', data),
   verify: (data) => api.post('/payments/verify', data),
+  verifyStripe: (data) => api.post('/payments/verify-stripe', data),
+  applyCoupon: (data) => api.post('/payments/apply-coupon', data),
+  getActiveCoupons: () => api.get('/payments/coupons/active'),
+  getInvoice: (transactionId) => api.get(`/payments/invoice/${transactionId}`, { responseType: 'blob' }),
   upgradeListing: (data) => api.post('/payments/upgrade-listing', data),
   getMySubscription: () => api.get('/payments/subscription/my'),
   getHistory: () => api.get('/payments/subscription/history'),
+  cancelSubscription: () => api.post('/payments/subscription/cancel'),
+  renewSubscription: () => api.post('/payments/subscription/renew'),
   requestRefund: (data) => api.post('/payments/refund', data),
 };
 
