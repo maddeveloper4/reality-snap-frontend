@@ -129,7 +129,6 @@ export default function ArticleEditor() {
 
   return (
     <div className="min-h-screen bg-slate-50 dark:bg-slate-900 flex flex-col">
-      <Navbar />
       <div className="flex-1 max-w-7xl w-full mx-auto flex flex-col md:flex-row">
         <DashboardSidebar />
         
