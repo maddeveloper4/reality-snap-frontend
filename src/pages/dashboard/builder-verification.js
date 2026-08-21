@@ -95,6 +95,15 @@ export default function BuilderVerificationPage() {
         owner: user._id
       };
       
+      // Cleanup for Zod validation
+      if (!payload.website) {
+        delete payload.website;
+      }
+      
+      if (payload.logo && typeof payload.logo === 'object') {
+        payload.logo = payload.logo.url;
+      }
+      
       if (hasProfile && profileId) {
         await builderAPI.update(profileId, payload);
         toast.success('Builder profile updated successfully!');
