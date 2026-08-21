@@ -87,6 +87,7 @@ export default function AdminMagazine() {
                     <td className="px-4 py-3 text-right">
                       <div className="flex items-center justify-end gap-1">
                         <Link href={`/magazine/${article._id}`} className="p-2 hover:bg-slate-100 dark:hover:bg-slate-700 rounded-lg"><FiEye size={14} /></Link>
+                        <Link href={`/dashboard/magazine/${article._id}`} className="p-2 hover:bg-slate-100 dark:hover:bg-slate-700 text-brand-600 rounded-lg"><FiEdit2 size={14} /></Link>
                         <button onClick={() => handleDelete(article._id)} className="p-2 hover:bg-red-50 text-red-500 rounded-lg"><FiTrash2 size={14} /></button>
                       </div>
                     </td>
