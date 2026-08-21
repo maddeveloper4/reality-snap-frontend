@@ -29,7 +29,7 @@ export default function PopularBuildersSection({ builders: apiBuilders = [] }) {
       
       <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
         {builders.map((b, i) => (
-          <div key={i} className="border border-slate-200 rounded-2xl overflow-hidden bg-white hover:shadow-xl transition-all">
+          <Link key={i} href={`/builders/${b.id}`} className="block border border-slate-200 rounded-2xl overflow-hidden bg-white hover:shadow-xl transition-all">
             <div className="h-40 relative bg-slate-100">
               <ImageWithFallback src={b.bg} className="w-full h-full object-cover" alt="Builder Project" />
               <div className="absolute -bottom-8 left-6 w-16 h-16 bg-white rounded-xl shadow border border-slate-100 overflow-hidden p-1">
@@ -62,7 +62,7 @@ export default function PopularBuildersSection({ builders: apiBuilders = [] }) {
                 <span>3 days ago</span>
               </div>
             </div>
-          </div>
+          </Link>
         ))}
       </div>
     </div>
