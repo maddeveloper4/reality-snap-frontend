@@ -39,7 +39,7 @@ export default function LandingPage() {
     
     // Fetch Magazine Editions
     if (magazineAPI) {
-      magazineAPI.getAll({ limit: 3, status: 'published', category: 'magazine_edition' }).then(res => {
+      magazineAPI.getAll({ limit: 3, status: 'published' }).then(res => {
         setArticles(res.data?.data || []);
       }).catch(() => {});
     }

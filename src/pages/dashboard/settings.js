@@ -355,7 +355,6 @@ export default function DashboardSettings() {
   if (isAdmin) {
     return (
       <div className="min-h-screen bg-slate-50 dark:bg-[var(--background)]">
-        <Navbar />
         <div className="flex flex-col lg:flex-row">
           <AdminSidebar />
           <main className="flex-1 p-6 max-w-3xl">
