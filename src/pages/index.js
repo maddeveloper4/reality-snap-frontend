@@ -1,6 +1,6 @@
 import React, { useState, useEffect } from 'react';
 import Head from 'next/head';
-import { analyticsAPI, builderAPI, propertyAPI, contentAPI, aiAPI } from '@/services/api';
+import { analyticsAPI, builderAPI, propertyAPI, contentAPI, magazineAPI, aiAPI } from '@/services/api';
 import { useAuth } from '@/context/AuthContext';
 
 import HeroSection from '@/components/home/HeroSection';
@@ -37,9 +37,9 @@ export default function LandingPage() {
       setHotspots(res.data?.data?.hotspots || []);
     }).catch(() => {});
     
-    // Fetch Articles
-    if (contentAPI) {
-      contentAPI.getArticles({ limit: 3, status: 'published' }).then(res => {
+    // Fetch Magazine Editions
+    if (magazineAPI) {
+      magazineAPI.getAll({ limit: 3, status: 'published', category: 'magazine_edition' }).then(res => {
         setArticles(res.data?.data || []);
       }).catch(() => {});
     }

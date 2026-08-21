@@ -2,29 +2,10 @@ import React from 'react';
 import Link from 'next/link';
 import ImageWithFallback from '@/components/common/ImageWithFallback';
 
-const FALLBACK_ARTICLES = [
-  {
-    title: 'Top 10 Home Buying Mistakes to Avoid',
-    desc: 'Etiam eget elementum elit. Aenean dignissim dapibus vestibulum',
-    image: 'https://images.unsplash.com/photo-1560518883-ce09059eeffa?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80',
-    category: 'Guides'
-  },
-  {
-    title: 'How to Stage Your Home for a Quick Sale',
-    desc: 'Etiam eget elementum elit. Aenean dignissim dapibus vestibulum',
-    image: 'https://images.unsplash.com/photo-1512917774080-9991f1c4c750?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80',
-    category: 'Tips'
-  },
-  {
-    title: '5 Tips for First-Time Home Sellers',
-    desc: 'Etiam eget elementum elit. Aenean dignissim dapibus vestibulum',
-    image: 'https://images.unsplash.com/photo-1484154218962-a197022b5858?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80',
-    category: 'Insights'
-  }
-];
-
 export default function MagazineSection({ articles = [] }) {
-  const displayArticles = articles.length > 0 ? articles.slice(0, 3) : FALLBACK_ARTICLES;
+  if (!articles || articles.length === 0) {
+    return null;
+  }
 
   return (
     <div className="py-20 px-4 max-w-6xl mx-auto">
@@ -49,7 +30,7 @@ export default function MagazineSection({ articles = [] }) {
 
       {/* Articles Grid */}
       <div className="grid grid-cols-1 md:grid-cols-3 gap-8">
-        {displayArticles.map((art, i) => (
+        {articles.slice(0, 3).map((art, i) => (
           <Link href={`/magazine/${art.slug || art._id || i}`} key={i} className="group block">
             <div className="aspect-[3/2] relative overflow-hidden rounded-[24px] bg-slate-100 mb-5 shadow-[0_8px_30px_rgb(0,0,0,0.04)]">
                <ImageWithFallback 
