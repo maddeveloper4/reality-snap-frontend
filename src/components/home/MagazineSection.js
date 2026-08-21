@@ -6,19 +6,19 @@ const FALLBACK_ARTICLES = [
   {
     title: 'Top 10 Home Buying Mistakes to Avoid',
     desc: 'Etiam eget elementum elit. Aenean dignissim dapibus vestibulum',
-    image: '/images/magazine-1.jpg',
+    image: 'https://images.unsplash.com/photo-1560518883-ce09059eeffa?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80',
     category: 'Guides'
   },
   {
     title: 'How to Stage Your Home for a Quick Sale',
     desc: 'Etiam eget elementum elit. Aenean dignissim dapibus vestibulum',
-    image: '/images/magazine-2.jpg',
+    image: 'https://images.unsplash.com/photo-1512917774080-9991f1c4c750?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80',
     category: 'Tips'
   },
   {
     title: '5 Tips for First-Time Home Sellers',
     desc: 'Etiam eget elementum elit. Aenean dignissim dapibus vestibulum',
-    image: '/images/magazine-3.jpg',
+    image: 'https://images.unsplash.com/photo-1484154218962-a197022b5858?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80',
     category: 'Insights'
   }
 ];
