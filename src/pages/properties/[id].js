@@ -249,7 +249,7 @@ export default function PropertyDetailPage() {
             <div className="w-full h-[400px] md:h-[500px] rounded-[24px] overflow-hidden relative cursor-pointer shadow-sm mb-4">
               {property.media?.length > 0 ? (
                 property.media[activeImageIndex]?.type === 'video' || property.media[activeImageIndex]?.url?.match(/\.(mp4|webm|mov|m4v|ogg|mkv)$/i) ? (
-                  <video src={property.media[activeImageIndex]?.url} controls autoPlay muted loop className="w-full h-full object-cover bg-black" />
+                  <video src={property.media[activeImageIndex]?.url} controls className="w-full h-full object-cover bg-black" />
                 ) : (
                   <img src={property.media[activeImageIndex]?.url} className="w-full h-full object-cover" />
                 )
