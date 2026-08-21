@@ -6,7 +6,8 @@ export default function FinalCTASection() {
   return (
     <div className="relative py-24 px-4 overflow-hidden bg-cover bg-center" style={{ backgroundImage: "url('/images/final-cta-bg.jpg')" }}>
       {/* Dark green overlay to match Figma */}
-      <div className="absolute inset-0 bg-brand-900/85"></div>
+      <div className="absolute inset-0 bg-[#0f3a1e]/95"></div>
+      <div className="absolute inset-0 bg-gradient-to-t from-transparent to-[#0f3a1e]/80"></div>
       
       <div className="max-w-3xl mx-auto text-center relative z-10">
         <h2 className="text-[32px] md:text-[40px] font-bold text-white mb-4 leading-tight">
