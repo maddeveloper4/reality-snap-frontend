@@ -368,9 +368,15 @@ export default function PropertyDetailPage() {
                   <p className="text-[13px] font-bold text-[#1D293D] mb-1">Price:</p>
                   <p className="text-2xl font-extrabold text-[#1D293D]">{formatPrice(property.price)}</p>
                 </div>
-                <button className="px-8 py-3.5 bg-[#0E9B00] text-white font-bold text-sm rounded-xl shadow-[0_4px_14px_rgba(14,155,0,0.25)] hover:bg-[#0c8a00] transition-colors">
-                  Call Owner
-                </button>
+                {property.owner?.phone ? (
+                  <a href={`tel:${property.owner.phone}`} className="px-8 py-3.5 bg-[#0E9B00] text-white font-bold text-sm rounded-xl shadow-[0_4px_14px_rgba(14,155,0,0.25)] hover:bg-[#0c8a00] transition-colors inline-block">
+                    Call Owner
+                  </a>
+                ) : (
+                  <button disabled className="px-8 py-3.5 bg-[#0E9B00] opacity-50 text-white font-bold text-sm rounded-xl shadow-[0_4px_14px_rgba(14,155,0,0.25)] cursor-not-allowed">
+                    Call Owner
+                  </button>
+                )}
               </div>
 
               {/* Highlights */}
