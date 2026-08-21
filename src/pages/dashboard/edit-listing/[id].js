@@ -380,7 +380,7 @@ export default function EditListingPage() {
               {isUploading && (
                 <div className="mt-6 max-w-sm mx-auto">
                   <div className="flex justify-between text-xs font-bold text-slate-600 mb-1.5">
-                    <span>Uploading files...</span>
+                    <span>{uploadProgress === 100 ? 'Processing media...' : 'Uploading files...'}</span>
                     <span className="text-brand-600">{uploadProgress}%</span>
                   </div>
                   <div className="w-full bg-slate-100 rounded-full h-2.5 overflow-hidden border border-slate-200/50">
