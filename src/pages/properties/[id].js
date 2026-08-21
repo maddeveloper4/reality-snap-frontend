@@ -43,6 +43,7 @@ export default function PropertyDetailPage() {
   const [emiResult, setEmiResult] = useState(null);
   const [showMapModal, setShowMapModal] = useState(false);
   const [activeImageIndex, setActiveImageIndex] = useState(0);
+  const [activeMediaTab, setActiveMediaTab] = useState('photos');
 
   // New Forecast State
   const [forecast, setForecast] = useState(null);
@@ -261,52 +262,77 @@ export default function PropertyDetailPage() {
 
             {/* Tabs */}
             <div className="flex items-center gap-6 mb-6 px-2 border-b border-slate-200">
-              <div className="flex items-center gap-2 text-[13px] font-extrabold text-[#1D293D] border-b-[3px] border-[#1D293D] pb-3 cursor-pointer">
+              <div 
+                onClick={() => {
+                  setActiveMediaTab('photos');
+                  const firstPhoto = property.media?.findIndex(m => m.type === 'image' || !m.url?.match(/\.(mp4|webm|mov|m4v|ogg|mkv)$/i));
+                  if (firstPhoto !== -1 && firstPhoto !== undefined) setActiveImageIndex(firstPhoto);
+                }}
+                className={`flex items-center gap-2 text-[13px] font-extrabold pb-3 cursor-pointer transition-colors ${activeMediaTab === 'photos' ? 'text-[#1D293D] border-b-[3px] border-[#1D293D]' : 'text-[#626A78] hover:text-[#1D293D]'}`}>
                 <FiBox size={16} /> Photos ({property.media?.filter(m => m.type === 'image' || !m.url?.match(/\.(mp4|webm|mov|m4v|ogg|mkv)$/i)).length || 0})
               </div>
-              <div className="flex items-center gap-2 text-[13px] font-extrabold text-[#626A78] hover:text-[#1D293D] pb-3 cursor-pointer transition-colors">
+              <div 
+                onClick={() => {
+                  setActiveMediaTab('videos');
+                  const firstVideo = property.media?.findIndex(m => m.type === 'video' || m.url?.match(/\.(mp4|webm|mov|m4v|ogg|mkv)$/i));
+                  if (firstVideo !== -1 && firstVideo !== undefined) setActiveImageIndex(firstVideo);
+                }}
+                className={`flex items-center gap-2 text-[13px] font-extrabold pb-3 cursor-pointer transition-colors ${activeMediaTab === 'videos' ? 'text-[#1D293D] border-b-[3px] border-[#1D293D]' : 'text-[#626A78] hover:text-[#1D293D]'}`}>
                 <FiBox size={16} /> Video ({property.media?.filter(m => m.type === 'video' || m.url?.match(/\.(mp4|webm|mov|m4v|ogg|mkv)$/i)).length || 0})
               </div>
             </div>
 
             {/* Horizontal Thumbnail Carousel */}
-            {property.media?.length > 1 && (
-              <div className="flex items-center gap-4">
-                <button 
-                  onClick={() => setActiveImageIndex(prev => (prev > 0 ? prev - 1 : property.media.length - 1))}
-                  className="w-10 h-10 shrink-0 rounded-full bg-[#E9ECEF] hover:bg-slate-300 flex items-center justify-center text-slate-500 transition-colors">
-                  <FiArrowLeft size={18} />
-                </button>
+            {(() => {
+              const tabMedia = property.media?.filter((img) => activeMediaTab === 'photos' ? (img.type === 'image' || !img.url?.match(/\.(mp4|webm|mov|m4v|ogg|mkv)$/i)) : (img.type === 'video' || img.url?.match(/\.(mp4|webm|mov|m4v|ogg|mkv)$/i))) || [];
+              if (tabMedia.length === 0) return null;
 
-                <div className="flex-1 flex gap-4 overflow-hidden h-[80px] md:h-[120px]">
-                  {property.media.filter((_, i) => i !== activeImageIndex).slice(0, 3).map((img, idx) => (
-                    <div key={idx} className="flex-1 rounded-[16px] overflow-hidden relative cursor-pointer shadow-sm group" onClick={() => {
+              return (
+                <div className="flex items-center gap-4">
+                  {tabMedia.length > 1 && (
+                    <button 
+                      onClick={() => setActiveImageIndex(prev => (prev > 0 ? prev - 1 : property.media.length - 1))}
+                      className="w-10 h-10 shrink-0 rounded-full bg-[#E9ECEF] hover:bg-slate-300 flex items-center justify-center text-slate-500 transition-colors">
+                      <FiArrowLeft size={18} />
+                    </button>
+                  )}
+
+                  <div className="flex-1 flex gap-4 overflow-hidden h-[80px] md:h-[120px]">
+                    {tabMedia.slice(0, 4).map((img, idx) => {
                       const originalIdx = property.media.findIndex(m => m.url === img.url);
-                      if (originalIdx !== -1) setActiveImageIndex(originalIdx);
-                    }}>
-                      {img.type === 'video' || img.url?.match(/\.(mp4|webm|mov|m4v|ogg|mkv)$/i) ? (
-                        <>
-                          <video src={img.url} className="w-full h-full object-cover opacity-80" />
-                          <div className="absolute inset-0 flex items-center justify-center bg-black/20 group-hover:bg-black/10 transition-colors">
-                            <div className="w-8 h-8 rounded-full bg-white/90 flex items-center justify-center text-[#1D293D] shadow-sm">
-                              <svg className="w-4 h-4 ml-0.5" fill="currentColor" viewBox="0 0 24 24"><path d="M8 5v14l11-7z" /></svg>
-                            </div>
-                          </div>
-                        </>
-                      ) : (
-                        <img src={img.url} className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500" />
-                      )}
-                    </div>
-                  ))}
-                </div>
+                      const isActive = originalIdx === activeImageIndex;
+                      
+                      return (
+                        <div key={idx} className={`flex-1 rounded-[16px] overflow-hidden relative cursor-pointer shadow-sm group border-[3px] transition-all ${isActive ? 'border-[#1D293D]' : 'border-transparent'}`} onClick={() => {
+                          if (originalIdx !== -1) setActiveImageIndex(originalIdx);
+                        }}>
+                          {img.type === 'video' || img.url?.match(/\.(mp4|webm|mov|m4v|ogg|mkv)$/i) ? (
+                            <>
+                              <video src={img.url} className={`w-full h-full object-cover transition-opacity ${isActive ? 'opacity-100' : 'opacity-80 group-hover:opacity-100'}`} />
+                              <div className="absolute inset-0 flex items-center justify-center bg-black/20 group-hover:bg-black/10 transition-colors">
+                                <div className="w-8 h-8 rounded-full bg-white/90 flex items-center justify-center text-[#1D293D] shadow-sm">
+                                  <svg className="w-4 h-4 ml-0.5" fill="currentColor" viewBox="0 0 24 24"><path d="M8 5v14l11-7z" /></svg>
+                                </div>
+                              </div>
+                            </>
+                          ) : (
+                            <img src={img.url} className={`w-full h-full object-cover transition-transform duration-500 ${isActive ? '' : 'group-hover:scale-105'} ${isActive ? 'opacity-100' : 'opacity-80 group-hover:opacity-100'}`} />
+                          )}
+                        </div>
+                      );
+                    })}
+                  </div>
 
-                <button 
-                  onClick={() => setActiveImageIndex(prev => (prev < property.media.length - 1 ? prev + 1 : 0))}
-                  className="w-10 h-10 shrink-0 rounded-full bg-[#032D60] hover:bg-[#021d3d] flex items-center justify-center text-white shadow-md transition-colors">
-                  <FiArrowRight size={18} />
-                </button>
-              </div>
-            )}
+                  {tabMedia.length > 1 && (
+                    <button 
+                      onClick={() => setActiveImageIndex(prev => (prev < property.media.length - 1 ? prev + 1 : 0))}
+                      className="w-10 h-10 shrink-0 rounded-full bg-[#032D60] hover:bg-[#021d3d] flex items-center justify-center text-white shadow-md transition-colors">
+                      <FiArrowRight size={18} />
+                    </button>
+                  )}
+                </div>
+              );
+            })()}
           </div>
 
 

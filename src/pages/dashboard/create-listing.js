@@ -276,11 +276,29 @@ export default function CreateListingPage() {
             </div>
             <div>
               <label className={labelClass}>Amenities</label>
-              <div className="flex flex-wrap gap-2">
+              <div className="flex flex-wrap gap-2 mb-3">
                 {amenitiesList.map((a) => (
                   <button key={a} type="button" onClick={() => toggleAmenity(a)} className={`px-3 py-1.5 rounded-full text-xs font-medium border transition ${form.amenities.includes(a) ? 'border-brand-500 bg-brand-50 dark:bg-brand-900/20 text-brand-600' : 'border-slate-200 dark:border-slate-700 text-slate-500'}`}>{a}</button>
                 ))}
+                {form.amenities.filter(a => !amenitiesList.includes(a)).map(a => (
+                  <button key={a} type="button" onClick={() => toggleAmenity(a)} className={`px-3 py-1.5 rounded-full text-xs font-medium border transition border-brand-500 bg-brand-50 dark:bg-brand-900/20 text-brand-600`}>{a} <span className="ml-1 text-[10px]">✕</span></button>
+                ))}
               </div>
+              <input 
+                type="text" 
+                placeholder="Type a custom amenity and press Enter..." 
+                className={inputClass} 
+                onKeyDown={(e) => {
+                  if (e.key === 'Enter') {
+                    e.preventDefault();
+                    const val = e.target.value.trim();
+                    if (val && !form.amenities.includes(val)) {
+                      setForm({ ...form, amenities: [...form.amenities, val] });
+                    }
+                    e.target.value = '';
+                  }
+                }}
+              />
             </div>
           </div>
         )}
