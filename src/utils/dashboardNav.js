@@ -1,4 +1,4 @@
-import { FiBarChart2, FiPlus, FiList, FiUsers, FiCreditCard, FiSettings, FiMessageSquare, FiHelpCircle, FiGlobe, FiDollarSign, FiBriefcase, FiShield, FiFileText, FiStar } from 'react-icons/fi';
+import { FiBarChart2, FiPlus, FiList, FiUsers, FiCreditCard, FiSettings, FiMessageSquare, FiHelpCircle, FiGlobe, FiDollarSign, FiBriefcase, FiShield, FiFileText, FiStar, FiCpu, FiTrendingUp } from 'react-icons/fi';
 
 /**
  * Role-aware dashboard sidebar links.
@@ -20,6 +20,8 @@ export function getDashboardLinks(role) {
       { href: '/dashboard/leads', label: 'Leads & Inquiries', icon: FiUsers },
       { href: '/dashboard/chat', label: 'Messages', icon: FiMessageSquare },
       { href: '/dashboard/reviews', label: 'Customer Reviews', icon: FiStar },
+      { href: '/dashboard/ai', label: 'AI Analytics', icon: FiCpu },
+      { href: '/dashboard/ads', label: 'Ad Campaigns', icon: FiTrendingUp },
       { href: '/dashboard/builder-profile', label: 'Builder Profile', icon: FiBriefcase },
       { href: '/dashboard/subscription', label: 'Subscription', icon: FiCreditCard },
       { href: '/dashboard/webhooks', label: 'Webhooks', icon: FiGlobe },
@@ -67,6 +69,8 @@ export function getDashboardLinks(role) {
     { href: '/dashboard/leads', label: 'Leads & Inquiries', icon: FiUsers },
     { href: '/dashboard/chat', label: 'Messages', icon: FiMessageSquare },
     { href: '/dashboard/reviews', label: 'My Reviews', icon: FiStar },
+    { href: '/dashboard/ai', label: 'AI Analytics', icon: FiCpu },
+    { href: '/dashboard/ads', label: 'Ad Campaigns', icon: FiTrendingUp },
     ...(role === 'agent' ? [{ href: '/dashboard/agent-profile', label: 'Agent Profile', icon: FiShield }] : []),
     { href: '/dashboard/subscription', label: 'Subscription', icon: FiCreditCard },
     { href: '/dashboard/webhooks', label: 'Webhooks', icon: FiGlobe },

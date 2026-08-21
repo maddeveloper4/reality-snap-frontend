@@ -256,15 +256,25 @@ export const auctionAPI = {
 };
 
 export const aiAPI = {
-  getInvestmentScore: (id) => api.get(`/ai/investment-score/${id}`),
-  getGrowthPrediction: (id) => api.get(`/ai/growth-prediction/${id}`),
-  getLegalAnalysis: (id) => api.get(`/ai/legal-analysis/${id}`),
-  generateStaging: (id, data) => api.post(`/ai/staging/${id}`, data),
-  getRecommendations: () => api.get('/ai/recommendations'),
+  getInvestmentScore: (propertyId) => api.get(`/ai/investment-score/${propertyId}`),
+  getGrowthPrediction: (propertyId) => api.get(`/ai/growth-prediction/${propertyId}`),
+  getLegalAnalysis: (propertyId) => api.get(`/ai/legal-analysis/${propertyId}`),
+  getVastuAnalysis: (propertyId) => api.get(`/ai/vastu-analysis/${propertyId}`),
+  getRentalForecast: (propertyId) => api.get(`/ai/rental-forecast/${propertyId}`),
+  getNeighborhoodScoreByProperty: (propertyId) => api.get(`/ai/neighborhood-score/${propertyId}`),
+  getNeighborhoodScore: (params) => api.get(`/ai/neighborhood-score`, { params }),
+  getNegotiationInsights: (data) => api.post(`/ai/negotiation-insights`, data),
+  getValuation: (data) => api.post(`/ai/valuation`, data),
+  getMarketTrends: (params) => api.get(`/ai/market-trends`, { params }),
+  generateDescription: (data) => api.post(`/ai/generate-description`, data),
+  chat: (data) => api.post(`/ai/chat`, data),
+  getRecommendations: (data) => api.post(`/ai/recommendations`, data),
+  generateStaging: (propertyId, data, config) => propertyId 
+    ? api.post(`/ai/staging/${propertyId}`, data, config)
+    : api.post(`/ai/staging`, data, config),
   getProjectReport: (id) => api.get(`/ai/project-report/${id}`),
-  getEMI: (data) => api.post('/ai/emi-calculator', data),
-  getAffordability: (params) => api.get('/ai/affordability', { params }),
-  getValuation: (data) => api.post('/ai/valuation', data),
+  getEmiCalculator: (params) => api.get(`/ai/emi-calculator`, { params }),
+  getAffordability: (params) => api.get(`/ai/affordability`, { params }),
 };
 
 export const leadAPI = {
@@ -467,5 +477,26 @@ export const contentAPI = {
   getCategories: () => api.get('/content/categories'),
 };
 
+export const adAPI = {
+  getActiveAds: (params) => api.get('/ads/active', { params }),
+  getSponsoredListings: (params) => api.get('/ads/sponsored-listings', { params }),
+  clickCampaign: (id) => api.post(`/ads/${id}/click`),
+  recordImpression: (id) => api.post(`/ads/${id}/impression`),
+  batchImpressions: (data) => api.post(`/ads/impressions/batch`, data),
+  clickVariant: (id, creativeId) => api.post(`/ads/${id}/creatives/${creativeId}/click`),
+  recordVariantImpression: (id, creativeId) => api.post(`/ads/${id}/creatives/${creativeId}/impression`),
+  getMyAds: (params) => api.get('/ads/my-ads', { params }),
+  getCampaign: (id) => api.get(`/ads/${id}`),
+  getAnalytics: (id) => api.get(`/ads/${id}/analytics`),
+  getAbTest: (id) => api.get(`/ads/${id}/ab-test`),
+  createCampaign: (data) => api.post('/ads', data),
+  updateCampaign: (id, data) => api.patch(`/ads/${id}`, data),
+  updateStatus: (id, status) => api.patch(`/ads/${id}/status`, { status }),
+  deleteCampaign: (id) => api.delete(`/ads/${id}`),
+  addCreative: (id, data) => api.post(`/ads/${id}/creatives`, data),
+  updateCreative: (id, creativeId, data) => api.patch(`/ads/${id}/creatives/${creativeId}`, data),
+  deleteCreative: (id, creativeId) => api.delete(`/ads/${id}/creatives/${creativeId}`),
+  getAdminOverview: (params) => api.get('/ads/admin/overview', { params }),
+};
 
 export default api;
