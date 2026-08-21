@@ -320,16 +320,19 @@ export default function PropertyDetailPage() {
             </div>
 
             <div className="grid grid-cols-4 gap-2 h-20 md:h-28">
-              {property.media?.slice(1, 5).map((img, i) => (
-                <div key={i} className="aspect-[4/3] rounded-2xl overflow-hidden relative group cursor-pointer" onClick={() => setActiveImageIndex(i + 1)}>
-                  <img src={img.url} alt="" className="w-full h-full object-cover hover:scale-105 transition-transform" />
-                  {i === 3 && property.media.length > 5 && (
-                    <div className="absolute inset-0 bg-black/50 flex items-center justify-center">
-                      <span className="text-white font-bold text-xs md:text-sm">{property.media.length - 1}+ Photos</span>
-                    </div>
-                  )}
-                </div>
-              ))}
+              {property.media?.filter((_, idx) => idx !== activeImageIndex).slice(0, 4).map((img, i) => {
+                const originalIndex = property.media.findIndex(m => m.url === img.url);
+                return (
+                  <div key={originalIndex} className="aspect-[4/3] rounded-2xl overflow-hidden relative group cursor-pointer" onClick={() => setActiveImageIndex(originalIndex)}>
+                    <img src={img.url} alt="" className="w-full h-full object-cover hover:scale-105 transition-transform" />
+                    {i === 3 && property.media.length > 5 && (
+                      <div className="absolute inset-0 bg-black/50 flex items-center justify-center">
+                        <span className="text-white font-bold text-xs md:text-sm">{property.media.length - 1}+ Photos</span>
+                      </div>
+                    )}
+                  </div>
+                );
+              })}
               {/* Fill with placeholders if less than 5 images */}
               {Array.from({ length: Math.max(0, 4 - (property.media?.length ? property.media.length - 1 : 0)) }).map((_, i) => (
                 <div key={`ph-${i}`} className="rounded-xl bg-slate-100 border border-slate-200"></div>

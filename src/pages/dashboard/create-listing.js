@@ -306,13 +306,23 @@ export default function CreateListingPage() {
             {form.media.length > 0 && (
               <div className="grid grid-cols-4 gap-2">
                 {form.media.map((item, i) => (
-                  <div key={i} className="relative rounded-lg overflow-hidden h-24 bg-slate-100 dark:bg-slate-800">
+                  <div key={i} className="relative rounded-lg overflow-hidden h-24 bg-slate-100 dark:bg-slate-800 group">
                     {item.type === 'video' || item.url.match(/\.(mp4|webm)$/i) ? (
                       <video src={item.url} className="w-full h-full object-cover" muted />
                     ) : (
                       <img src={item.url} alt="" className="w-full h-full object-cover" />
                     )}
-                    <button onClick={() => setForm({ ...form, media: form.media.filter((_, j) => j !== i) })} className="absolute top-1 right-1 p-1 bg-red-500 text-white rounded-full"><FiX size={12} /></button>
+                    <button onClick={() => setForm({ ...form, media: form.media.filter((_, j) => j !== i) })} className="absolute top-1 right-1 p-1 bg-red-500 text-white rounded-full z-10 opacity-0 group-hover:opacity-100 transition-opacity"><FiX size={12} /></button>
+                    {i === 0 ? (
+                      <span className="absolute bottom-1 left-1 px-2 py-0.5 bg-brand-600 text-white text-[10px] font-bold rounded shadow-sm">Cover</span>
+                    ) : (
+                      <button type="button" onClick={() => {
+                        const newMedia = [...form.media];
+                        const [moved] = newMedia.splice(i, 1);
+                        newMedia.unshift(moved);
+                        setForm({...form, media: newMedia});
+                      }} className="absolute bottom-1 left-1 px-2 py-0.5 bg-slate-900/60 hover:bg-brand-600 text-white text-[10px] rounded opacity-0 group-hover:opacity-100 transition-all shadow-sm">Make Cover</button>
+                    )}
                   </div>
                 ))}
               </div>
