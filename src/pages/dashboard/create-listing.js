@@ -58,9 +58,24 @@ export default function CreateListingPage() {
     const allowedImageTypes = ['image/jpeg', 'image/png', 'image/webp'];
     const allowedVideoTypes = ['video/mp4'];
     
+    const MAX_IMAGE_SIZE = Number(process.env.NEXT_PUBLIC_MAX_FILE_SIZE_MB || 10) * 1024 * 1024;
+    const MAX_VIDEO_SIZE = Number(process.env.NEXT_PUBLIC_MAX_VIDEO_SIZE_MB || 100) * 1024 * 1024;
+    
     for (const file of files) {
-      if (allowedImageTypes.includes(file.type)) validImages.push(file);
-      else if (allowedVideoTypes.includes(file.type)) validVideos.push(file);
+      if (allowedImageTypes.includes(file.type)) {
+        if (file.size > MAX_IMAGE_SIZE) {
+          toast.error(`Image ${file.name} exceeds the ${process.env.NEXT_PUBLIC_MAX_FILE_SIZE_MB || 10}MB limit.`);
+        } else {
+          validImages.push(file);
+        }
+      }
+      else if (allowedVideoTypes.includes(file.type)) {
+        if (file.size > MAX_VIDEO_SIZE) {
+          toast.error(`Video ${file.name} exceeds the ${process.env.NEXT_PUBLIC_MAX_VIDEO_SIZE_MB || 100}MB limit.`);
+        } else {
+          validVideos.push(file);
+        }
+      }
       else toast.error(`File ${file.name} has an unsupported format and was skipped.`);
     }
     
