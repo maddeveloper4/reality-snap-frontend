@@ -1,61 +1,66 @@
 import React from 'react';
 import Link from 'next/link';
-import { FiArrowRight } from 'react-icons/fi';
 import ImageWithFallback from '@/components/common/ImageWithFallback';
 
-export default function MagazineSection({ articles = [] }) {
-  if (!articles || articles.length === 0) {
-    return null;
+const FALLBACK_ARTICLES = [
+  {
+    title: 'Top 10 Home Buying Mistakes to Avoid',
+    desc: 'Etiam eget elementum elit. Aenean dignissim dapibus vestibulum',
+    image: '/images/magazine-1.jpg',
+    category: 'Guides'
+  },
+  {
+    title: 'How to Stage Your Home for a Quick Sale',
+    desc: 'Etiam eget elementum elit. Aenean dignissim dapibus vestibulum',
+    image: '/images/magazine-2.jpg',
+    category: 'Tips'
+  },
+  {
+    title: '5 Tips for First-Time Home Sellers',
+    desc: 'Etiam eget elementum elit. Aenean dignissim dapibus vestibulum',
+    image: '/images/magazine-3.jpg',
+    category: 'Insights'
   }
+];
 
+export default function MagazineSection({ articles = [] }) {
+  const displayArticles = articles.length > 0 ? articles.slice(0, 3) : FALLBACK_ARTICLES;
 
   return (
-    <div className="py-20 px-4 max-w-7xl mx-auto">
-      <div className="flex justify-between items-end mb-10">
-        <div className="max-w-2xl">
-          <h2 className="text-3xl font-bold text-slate-900 mb-2 flex items-center gap-2">
-            <span className="bg-brand-500 text-white w-8 h-8 rounded-full flex items-center justify-center text-sm">M</span> 
-            Magazine
-          </h2>
-          <p className="text-slate-500">Market reports, buyer guides, investment tips, and area insights for the Hyderabad real estate market.</p>
-        </div>
-        <Link href="/magazine" className="text-brand-600 font-semibold hover:text-brand-700 items-center gap-1 hidden md:flex">
-          View All <FiArrowRight />
-        </Link>
+    <div className="py-20 px-4 max-w-6xl mx-auto">
+      <div className="mb-10">
+        <h2 className="text-[32px] font-extrabold text-[#111827] mb-3">
+          Magazine
+        </h2>
+        <p className="text-[15px] text-slate-500 max-w-2xl leading-relaxed">
+          Market reports, buyer guides, investment tips, and area insights for the Hyderabad real estate market.
+        </p>
       </div>
       
-      {/* Search / Nav */}
-      <div className="flex flex-wrap items-center justify-between mb-8 pb-4 border-b border-slate-200 gap-4">
-         <div className="flex gap-6 text-sm font-semibold text-slate-500 overflow-x-auto">
-            <span className="text-brand-600 border-b-2 border-brand-600 pb-2 cursor-pointer whitespace-nowrap">All</span>
-            <span className="hover:text-brand-600 cursor-pointer whitespace-nowrap">News</span>
-            <span className="hover:text-brand-600 cursor-pointer whitespace-nowrap">Market Reports</span>
-            <span className="hover:text-brand-600 cursor-pointer whitespace-nowrap">Buyer Guides</span>
-            <span className="hover:text-brand-600 cursor-pointer whitespace-nowrap">Investment Tips</span>
-            <span className="hover:text-brand-600 cursor-pointer whitespace-nowrap">Area Insights</span>
-         </div>
-         <div className="relative">
-            <input type="text" placeholder="Search articles..." className="pl-4 pr-10 py-2 bg-slate-50 border border-slate-200 rounded-full text-sm focus:outline-none focus:ring-2 focus:ring-brand-500" />
-            <button className="absolute right-3 top-2.5 text-brand-600 font-bold text-xs">Search</button>
-         </div>
+      {/* Filter Pills */}
+      <div className="flex flex-wrap gap-3 mb-10 overflow-x-auto pb-2">
+        <button className="bg-[#0E9B00] text-white px-5 py-2 rounded-full text-xs font-bold whitespace-nowrap">All</button>
+        <button className="bg-slate-50 text-slate-500 hover:bg-slate-100 px-5 py-2 rounded-full text-xs font-bold whitespace-nowrap transition-colors">News</button>
+        <button className="bg-slate-50 text-slate-500 hover:bg-slate-100 px-5 py-2 rounded-full text-xs font-bold whitespace-nowrap transition-colors">Market Reports</button>
+        <button className="bg-slate-50 text-slate-500 hover:bg-slate-100 px-5 py-2 rounded-full text-xs font-bold whitespace-nowrap transition-colors">Buyer Guides</button>
+        <button className="bg-slate-50 text-slate-500 hover:bg-slate-100 px-5 py-2 rounded-full text-xs font-bold whitespace-nowrap transition-colors">Investment Tips</button>
+        <button className="bg-slate-50 text-slate-500 hover:bg-slate-100 px-5 py-2 rounded-full text-xs font-bold whitespace-nowrap transition-colors">Area Insights</button>
       </div>
-      
 
-      {/* Standard Articles Row */}
-      <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
-        {articles.map((art, i) => (
-          <Link href={`/magazine/${art.slug || art._id}`} key={i} className="group border border-slate-200 rounded-2xl overflow-hidden hover:shadow-xl transition-all">
-            <div className="h-48 relative overflow-hidden bg-slate-100">
+      {/* Articles Grid */}
+      <div className="grid grid-cols-1 md:grid-cols-3 gap-8">
+        {displayArticles.map((art, i) => (
+          <Link href={`/magazine/${art.slug || art._id || i}`} key={i} className="group block">
+            <div className="aspect-[3/2] relative overflow-hidden rounded-[24px] bg-slate-100 mb-5 shadow-[0_8px_30px_rgb(0,0,0,0.04)]">
                <ImageWithFallback 
-                 src={art.image || art.coverImage?.url} 
+                 src={art.image || art.coverImage?.url || '/images/hero-bg.jpg'} 
                  alt={art.title} 
-                 className="w-full h-full object-cover group-hover:scale-110 transition-transform duration-500" 
+                 className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-700" 
                />
             </div>
-            <div className="p-6 bg-white">
-              <span className="text-xs font-bold text-brand-600 uppercase tracking-wider">{art.category?.replace('_', ' ') || 'Article'}</span>
-              <h3 className="font-bold text-slate-900 text-lg mb-2 mt-1">{art.title}</h3>
-              <p className="text-sm text-slate-500 line-clamp-2">{art.desc || art.content}</p>
+            <div>
+              <h3 className="font-bold text-[#194082] text-xl mb-3 leading-snug group-hover:text-[#0E9B00] transition-colors">{art.title}</h3>
+              <p className="text-[13px] text-slate-500 line-clamp-2 leading-relaxed">{art.desc || art.content}</p>
             </div>
           </Link>
         ))}
