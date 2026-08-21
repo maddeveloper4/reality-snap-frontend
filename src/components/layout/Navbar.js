@@ -16,7 +16,7 @@ function getNavLinks(user) {
   if (['admin', 'moderator', 'content_manager'].includes(role)) {
     return [
       { href: '/builders', key: 'nav.builders' },
-      { href: '/brokers', key: 'nav.brokers' },
+      { href: '/brokers', key: 'nav.brokers', label: 'Agents' },
       { href: '/vendors', key: 'nav.vendors' },
     ];
   }
@@ -47,16 +47,17 @@ function getNavLinks(user) {
   
   // Default (buyer / guest)
   return [
-    { href: '/properties?listingType=sale', key: 'nav.buy' },
-    { href: '/properties?listingType=rent', key: 'nav.rent' },
-    { href: '/builders', key: 'nav.builders' },
-    { href: '/brokers', key: 'nav.brokers' },
-    { href: '/vendors', key: 'nav.vendors' },
+    { href: '/properties?listingType=sale', key: 'nav.buy', label: 'Buy' },
+    { href: '/properties?listingType=rent', key: 'nav.rent', label: 'Rent' },
+    { href: '/builders', key: 'nav.builders', label: 'Builders' },
+    { href: '/brokers', key: 'nav.brokers', label: 'Agents' },
+    { href: '/vendors', key: 'nav.vendors', label: 'Vendors' },
   ];
 }
 
 function getNavCTA(user) {
-  if (!user || user.role === 'buyer' || ['admin', 'moderator', 'content_manager'].includes(user.role)) return null;
+  if (!user) return { href: '/auth/login', label: 'Post Property' };
+  if (user.role === 'buyer' || ['admin', 'moderator', 'content_manager'].includes(user.role)) return null;
   if (['owner', 'agent'].includes(user.role)) return { href: '/dashboard/create-listing', label: 'Post Property' };
   if (user.role === 'builder') return { href: '/dashboard/project', label: 'Post Project' };
   if (user.role === 'vendor') return { href: '/dashboard/vendor-listing', label: 'Post Service' };
@@ -122,7 +123,7 @@ export default function Navbar() {
   };
 
   return (
-    <nav className="sticky top-0 z-50 bg-[var(--background)]/85 dark:bg-ink-900/85 backdrop-blur-md border-b border-[var(--border)]">
+    <nav className="sticky top-0 z-50 bg-[var(--background)]/85 dark:bg-ink-900/85 backdrop-blur-md border-b-4 border-[#007BFF]">
       <div className="w-full px-4 lg:px-6">
         {/* 3-column grid keeps the logo centred (draft) while nav sits left and actions right */}
         <div className="grid grid-cols-[1fr_auto_1fr] items-center h-16 gap-3">
