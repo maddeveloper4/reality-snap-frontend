@@ -10,9 +10,11 @@ import toast from 'react-hot-toast';
 import {
   FiMapPin, FiHeart, FiShare, FiPhone,
   FiCheck, FiHome, FiStar, FiCheckCircle, FiMap, FiX, FiShield, FiTrendingUp, FiBriefcase,
-  FiBox, FiLayers, FiCompass, FiGrid, FiArrowRight, FiArrowLeft, FiFileText, FiDownload, FiSearch
+  FiBox, FiLayers, FiCompass, FiGrid, FiArrowRight, FiArrowLeft, FiFileText, FiDownload, FiSearch, FiCopy
 } from 'react-icons/fi';
 import { FaBed, FaBath, FaCar } from 'react-icons/fa';
+import { IoDiamondOutline, IoBedOutline, IoLocationOutline, IoCarOutline } from 'react-icons/io5';
+import { MdPool, MdOutlineBalcony, MdOutlineStorefront } from 'react-icons/md';
 import { BsBank } from 'react-icons/bs';
 import { RiAuctionLine } from 'react-icons/ri';
 import PropertyCard from '@/components/property/PropertyCard';
@@ -410,7 +412,7 @@ export default function PropertyDetailPage() {
                 {property.address && (
                   <div className="flex gap-4">
                     <div className="w-10 h-10 rounded-full bg-[#344186] flex items-center justify-center text-white shrink-0 mt-1 shadow-md">
-                      <FiMapPin size={18} />
+                      <IoLocationOutline size={22} />
                     </div>
                     <div>
                       <h3 className="text-lg font-bold text-[#1D293D] mb-2">Prime Location</h3>
@@ -424,18 +426,30 @@ export default function PropertyDetailPage() {
                 {(property.features?.bedrooms || property.features?.bathrooms) && (
                   <div className="flex gap-4">
                     <div className="w-10 h-10 rounded-full bg-[#344186] flex items-center justify-center text-white shrink-0 mt-1 shadow-md">
-                      <FaBed size={18} />
+                      <IoBedOutline size={22} />
                     </div>
                     <div>
                       <h3 className="text-lg font-bold text-[#1D293D] mb-2">
-                        {property.features?.bedrooms ? `${property.features.bedrooms}-Bedroom Layout` : 'Room Layout'}
+                        {property.features?.bedrooms ? `Spacious ${property.features.bedrooms}-Room Layout` : 'Spacious Room Layout'}
                       </h3>
                       <p className="text-[#626A78] text-sm leading-relaxed">
-                        {[property.features?.bedrooms && `${property.features.bedrooms} bedrooms`, property.features?.bathrooms && `${property.features.bathrooms} bathrooms`].filter(Boolean).join(', ')}
+                        Thoughtfully designed living spaces with {[property.features?.bedrooms && `${property.features.bedrooms} bedrooms`, property.features?.bathrooms && `${property.features.bathrooms} bathrooms`].filter(Boolean).join(' and ')}.
                       </p>
                     </div>
                   </div>
                 )}
+
+                <div className="flex gap-4">
+                  <div className="w-10 h-10 rounded-full bg-[#344186] flex items-center justify-center text-white shrink-0 mt-1 shadow-md">
+                    <IoDiamondOutline size={20} />
+                  </div>
+                  <div>
+                    <h3 className="text-lg font-bold text-[#1D293D] mb-2">Luxury Interior Finish</h3>
+                    <p className="text-[#626A78] text-sm leading-relaxed">
+                      Premium materials including wood, stone and designer furnishings from world-renowned brands.
+                    </p>
+                  </div>
+                </div>
               </div>
 
               
@@ -753,7 +767,14 @@ export default function PropertyDetailPage() {
                       </div>
                       <div>
                         {property.owner?.name && <p className="font-bold text-[#1D293D] text-[15px]">{property.owner.name}</p>}
-                        {property.owner?.phone && <p className="text-[13px] text-[#344186] font-bold flex items-center gap-1.5 mt-0.5"><FiPhone size={14} className="text-[#344186]" /> {property.owner.phone}</p>}
+                        {property.owner?.phone && (
+                          <div className="flex items-center gap-2 mt-0.5">
+                            <p className="text-[13px] text-[#344186] font-bold flex items-center gap-1.5"><FiPhone size={14} className="text-[#344186]" /> {property.owner.phone}</p>
+                            <button onClick={() => { navigator.clipboard.writeText(property.owner.phone); toast.success('Phone number copied!'); }} className="text-slate-400 hover:text-[#344186] transition-colors p-1" title="Copy phone number">
+                              <FiCopy size={14} />
+                            </button>
+                          </div>
+                        )}
                       </div>
                     </div>
 
@@ -806,21 +827,21 @@ export default function PropertyDetailPage() {
 
                   {/* Key Amenities Card */}
                   {(!isLand && property.amenities?.length > 0) && (
-                    <div className="bg-white rounded-[20px] shadow-[0_2px_10px_rgba(0,0,0,0.03)] border border-slate-100/50 p-6 md:p-8">
+                    <div className="bg-white rounded-[20px] shadow-[0_2px_10px_rgba(0,0,0,0.03)] border border-slate-100/50 p-6 md:p-8 mt-6">
                       <h3 className="text-lg font-extrabold text-[#1D293D] mb-6">Key Amenities</h3>
                       <ul className="space-y-5">
                         {property.amenities.slice(0, 6).map((amenity, i) => {
-                          // Try to map icons based on name
                           let Icon = FiCheck;
                           const lower = amenity.toLowerCase();
-                          if (lower.includes('car') || lower.includes('parking')) Icon = FaCar;
-                          if (lower.includes('pool')) Icon = FiBox; // dummy
-                          if (lower.includes('balcony') || lower.includes('terrace')) Icon = FiHome;
+                          if (lower.includes('car') || lower.includes('parking')) Icon = IoCarOutline;
+                          else if (lower.includes('pool')) Icon = MdPool;
+                          else if (lower.includes('balcony')) Icon = MdOutlineBalcony;
+                          else if (lower.includes('terrace')) Icon = MdOutlineStorefront;
 
                           return (
-                            <li key={i} className="flex items-center gap-4 text-sm font-bold text-[#1D293D]">
-                              <div className="w-10 h-10 rounded-full bg-[#344186] text-white flex items-center justify-center shadow-md">
-                                <Icon size={16} />
+                            <li key={i} className="flex items-center gap-4 text-[15px] font-bold text-[#1D293D]">
+                              <div className="w-10 h-10 rounded-full bg-[#344186] text-white flex items-center justify-center shadow-sm shrink-0">
+                                <Icon size={20} />
                               </div>
                               <span className="capitalize">{amenity}</span>
                             </li>
