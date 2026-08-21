@@ -4,29 +4,35 @@ import ImageWithFallback from '@/components/common/ImageWithFallback';
 
 export default function PropertyTypesSection() {
   const types = [
-    { title: 'Villas', count: '6,300+', image: null },
-    { title: 'Residential Apartments', count: '16,000+', image: null },
-    { title: 'Commercial Offices & Shops', count: '4,000+', image: null },
-    { title: 'New Projects', count: '600+', image: null },
-    { title: 'Plots / Lands', count: '16,000+', image: null },
-    { title: 'Auction Properties', count: '1,900+', image: null },
+    { title: 'Villas', count: '6,300+', image: 'https://images.unsplash.com/photo-1600596542815-ffad4c1539a9?w=800&q=80' },
+    { title: 'Residential\nApartments', count: '16,000+', image: 'https://images.unsplash.com/photo-1545324418-cc1a3fa10c00?w=800&q=80' },
+    { title: 'Commercial\nOffices & Shops', count: '4,000+', image: 'https://images.unsplash.com/photo-1497366216548-37526070297c?w=800&q=80' },
+    { title: 'New\nProjects', count: '600+', image: 'https://images.unsplash.com/photo-1486406146926-c627a92ad1ab?w=800&q=80' },
+    { title: 'Plots / Lands', count: '16,000+', image: 'https://images.unsplash.com/photo-1500382017468-9049fed747ef?w=800&q=80' },
+    { title: 'Auction\nProperties', count: '1,900+', image: 'https://images.unsplash.com/photo-1589829085413-56de8ae18c73?w=800&q=80' },
   ];
 
   return (
-    <div className="py-20 px-4 max-w-7xl mx-auto">
-      <div className="text-center mb-12">
-        <h2 className="text-3xl font-bold text-slate-900">Discover Properties by Type</h2>
-        <p className="text-slate-500 mt-2">Find properties in Hyderabad's most sought-after categories</p>
+    <div className="py-24 px-4 max-w-5xl mx-auto">
+      <div className="mb-12 text-left">
+        <h2 className="text-[28px] md:text-[32px] font-extrabold text-[#111827]">Discover Properties by Type</h2>
       </div>
       
-      <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
+      <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-8">
         {types.map((type, i) => (
-          <Link href={`/properties?type=${type.title}`} key={i} className="group relative h-48 rounded-2xl overflow-hidden bg-slate-100">
-            <ImageWithFallback src={type.image} alt={type.title} className="w-full h-full object-cover group-hover:scale-110 transition-transform duration-500" />
-            <div className="absolute inset-0 bg-black/40 group-hover:bg-black/50 transition-colors"></div>
+          <Link href={`/properties?type=${type.title.replace('\n', ' ')}`} key={i} className="group relative aspect-[4/3] sm:aspect-square lg:aspect-[4/5] rounded-[24px] overflow-hidden bg-slate-100 shadow-sm hover:shadow-md transition-shadow">
+            <ImageWithFallback src={type.image} alt={type.title.replace('\n', ' ')} className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-700 ease-in-out" />
+            
+            {/* Gradient overlay just at the bottom for text readability */}
+            <div className="absolute inset-0 bg-gradient-to-t from-[#000000]/90 via-[#000000]/30 to-transparent opacity-80"></div>
+            
             <div className="absolute inset-0 p-6 flex flex-col justify-end">
-              <h3 className="text-white font-bold text-xl">{type.title}</h3>
-              <p className="text-white/80 text-sm">{type.count} Properties</p>
+              <h3 className="text-white font-bold text-[22px] md:text-[24px] leading-[1.2] mb-1.5 whitespace-pre-line">
+                {type.title}
+              </h3>
+              <p className="text-white/80 text-[13px] font-medium tracking-wide">
+                {type.count} Properties
+              </p>
             </div>
           </Link>
         ))}

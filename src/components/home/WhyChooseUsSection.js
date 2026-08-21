@@ -1,59 +1,61 @@
 import React from 'react';
 import { FiCheckCircle, FiSearch, FiMap, FiTrendingUp } from 'react-icons/fi';
+import ImageWithFallback from '@/components/common/ImageWithFallback';
 
 export default function WhyChooseUsSection() {
   return (
-    <div className="py-20 px-4 bg-slate-50 border-y border-slate-200">
-      <div className="max-w-7xl mx-auto flex flex-col lg:flex-row gap-12 items-center">
+    <div className="py-24 px-4 bg-slate-50/50">
+      <div className="max-w-6xl mx-auto flex flex-col lg:flex-row gap-16 items-center">
+        {/* Left Side: Text and Image */}
         <div className="flex-1 w-full text-center lg:text-left">
-          <p className="text-brand-600 font-bold uppercase tracking-wider text-sm mb-2">why choose us</p>
-          <h2 className="text-3xl lg:text-4xl font-bold text-slate-900 mb-6">Why Choose Reality Snap?</h2>
-          <p className="text-slate-600 mb-8 max-w-lg mx-auto lg:mx-0">
+          <h2 className="text-[28px] md:text-[32px] font-extrabold text-[#111827] mb-6">
+            Why Choose Reality Snap?
+          </h2>
+          <p className="text-slate-500 mb-10 max-w-lg mx-auto lg:mx-0 text-[15px] leading-relaxed">
             AI-powered platform with verified listings and comprehensive tools for property buyers, sellers, and investors.
           </p>
           
-          {/* Decorative Brand Block */}
-          <div className="relative w-full max-w-md mx-auto lg:mx-0 aspect-[4/3] rounded-3xl overflow-hidden shadow-2xl bg-gradient-to-br from-brand-500 via-brand-600 to-slate-900 p-8 flex items-center justify-center">
-            <div className="absolute inset-0 bg-[url('/noise.png')] opacity-20 mix-blend-overlay"></div>
-            <div className="relative z-10 w-24 h-24 bg-white/10 backdrop-blur-md rounded-2xl border border-white/20 flex items-center justify-center shadow-2xl">
-               <span className="text-white text-4xl font-extrabold tracking-tighter">RS</span>
-            </div>
-            <div className="absolute -bottom-12 -right-12 w-48 h-48 bg-white/10 rounded-full blur-2xl"></div>
-            <div className="absolute -top-12 -left-12 w-32 h-32 bg-brand-400/30 rounded-full blur-xl"></div>
+          <div className="relative w-full max-w-xl mx-auto lg:mx-0">
+            <ImageWithFallback 
+              src="/images/why-choose-us.png" 
+              alt="Modern House" 
+              className="w-full h-auto object-contain" 
+            />
           </div>
         </div>
         
-        <div className="flex-1 w-full grid grid-cols-1 sm:grid-cols-2 gap-6">
-          <div className="bg-white p-8 rounded-3xl border border-slate-100 shadow-sm text-center hover:-translate-y-1 transition-transform">
-            <div className="w-12 h-12 bg-green-50 text-brand-600 rounded-full flex items-center justify-center mx-auto mb-4">
+        {/* Right Side: 2x2 Grid of Cards */}
+        <div className="flex-1 w-full grid grid-cols-1 sm:grid-cols-2 gap-6 lg:gap-8">
+          <div className="bg-white p-8 rounded-[24px] shadow-[0_8px_30px_rgb(0,0,0,0.04)] text-center hover:-translate-y-1 transition-transform">
+            <div className="w-14 h-14 bg-green-100 text-green-600 rounded-full flex items-center justify-center mx-auto mb-5">
                <FiSearch className="w-6 h-6" />
             </div>
-            <h3 className="font-bold text-slate-900 mb-2">AI-Powered Search</h3>
-            <p className="text-sm text-slate-500">Smart recommendations based on your preferences and browsing patterns.</p>
+            <h3 className="font-bold text-slate-900 mb-3 text-[17px]">AI-Powered Search</h3>
+            <p className="text-[13px] text-slate-500 leading-relaxed">Smart recommendations based on your preferences and browsing patterns.</p>
           </div>
           
-          <div className="bg-white p-8 rounded-3xl border border-slate-100 shadow-sm text-center hover:-translate-y-1 transition-transform">
-            <div className="w-12 h-12 bg-blue-50 text-blue-600 rounded-full flex items-center justify-center mx-auto mb-4">
+          <div className="bg-white p-8 rounded-[24px] shadow-[0_8px_30px_rgb(0,0,0,0.04)] text-center hover:-translate-y-1 transition-transform">
+            <div className="w-14 h-14 bg-blue-100 text-blue-600 rounded-full flex items-center justify-center mx-auto mb-5">
                <FiCheckCircle className="w-6 h-6" />
             </div>
-            <h3 className="font-bold text-slate-900 mb-2">Verified Listings</h3>
-            <p className="text-sm text-slate-500">Every listing goes through an ownership document verification process.</p>
+            <h3 className="font-bold text-slate-900 mb-3 text-[17px]">Verified Listings</h3>
+            <p className="text-[13px] text-slate-500 leading-relaxed">Every listing goes through an ownership document verification process.</p>
           </div>
           
-          <div className="bg-white p-8 rounded-3xl border border-slate-100 shadow-sm text-center hover:-translate-y-1 transition-transform">
-            <div className="w-12 h-12 bg-purple-50 text-purple-600 rounded-full flex items-center justify-center mx-auto mb-4">
+          <div className="bg-white p-8 rounded-[24px] shadow-[0_8px_30px_rgb(0,0,0,0.04)] text-center hover:-translate-y-1 transition-transform">
+            <div className="w-14 h-14 bg-purple-100 text-purple-600 rounded-full flex items-center justify-center mx-auto mb-5">
                <FiMap className="w-6 h-6" />
             </div>
-            <h3 className="font-bold text-slate-900 mb-2">Map Discovery</h3>
-            <p className="text-sm text-slate-500">Interactive map with price pins, satellite view, and nearby landmarks.</p>
+            <h3 className="font-bold text-slate-900 mb-3 text-[17px]">Map Discovery</h3>
+            <p className="text-[13px] text-slate-500 leading-relaxed">Interactive map with price pins, satellite view, and nearby landmarks.</p>
           </div>
           
-          <div className="bg-white p-8 rounded-3xl border border-slate-100 shadow-sm text-center hover:-translate-y-1 transition-transform">
-            <div className="w-12 h-12 bg-amber-50 text-amber-600 rounded-full flex items-center justify-center mx-auto mb-4">
+          <div className="bg-white p-8 rounded-[24px] shadow-[0_8px_30px_rgb(0,0,0,0.04)] text-center hover:-translate-y-1 transition-transform">
+            <div className="w-14 h-14 bg-teal-100 text-teal-600 rounded-full flex items-center justify-center mx-auto mb-5">
                <FiTrendingUp className="w-6 h-6" />
             </div>
-            <h3 className="font-bold text-slate-900 mb-2">Investment Insights</h3>
-            <p className="text-sm text-slate-500">AI-generated investment score (1-10) for every property with detailed analysis.</p>
+            <h3 className="font-bold text-slate-900 mb-3 text-[17px]">Investment Insights</h3>
+            <p className="text-[13px] text-slate-500 leading-relaxed">AI-generated investment score (1-10) for every property with detailed analysis.</p>
           </div>
         </div>
       </div>
