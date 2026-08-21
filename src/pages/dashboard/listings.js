@@ -126,16 +126,7 @@ export default function DashboardListings() {
     }
   };
 
-  if (loading) {
-    return (
-      <div className="min-h-screen flex bg-slate-50 dark:bg-slate-900">
-        <DashboardSidebar />
-        <div className="flex-1 flex items-center justify-center">
-          <div className="animate-spin rounded-full h-12 w-12 border-t-2 border-b-2 border-brand-500"></div>
-        </div>
-      </div>
-    );
-  }
+  // Loading state will be handled inside the main layout
 
   return (
     <div className="min-h-screen bg-slate-50 dark:bg-[var(--background)]">
@@ -152,96 +143,104 @@ export default function DashboardListings() {
             </Link>
           </div>
 
-          <div className="bg-white dark:bg-slate-800 rounded-2xl shadow-sm border border-slate-200 dark:border-slate-700 overflow-hidden">
-            <table className="w-full text-left border-collapse">
-              <thead>
-                <tr className="bg-slate-50 dark:bg-slate-800/50 border-b border-slate-200 dark:border-slate-700 text-xs uppercase tracking-wider text-slate-500 dark:text-slate-400 font-bold">
-                  <th className="p-4">Property</th>
-                  <th className="p-4">Status</th>
-                  <th className="p-4">Views/Leads</th>
-                  <th className="p-4">AI Score</th>
-                  <th className="p-4 text-right">Actions</th>
-                </tr>
-              </thead>
-              <tbody className="divide-y divide-slate-100 dark:divide-slate-700/50">
-                {listings.map(property => (
-                  <tr key={property._id} className="hover:bg-slate-50/50 dark:hover:bg-slate-800/50 transition">
-                    <td className="p-4">
-                      <div className="flex items-center gap-4">
-                        <div className="w-16 h-16 rounded-xl bg-slate-100 overflow-hidden shrink-0">
-                          {property.media?.images?.[0] ? (
-                            <img src={property.media.images[0].url} alt="" className="w-full h-full object-cover" />
-                          ) : <div className="w-full h-full flex items-center justify-center text-slate-400"><FiHome /></div>}
-                        </div>
-                        <div>
-                          <p className="font-bold text-slate-900 dark:text-white line-clamp-1">{property.title}</p>
-                          <p className="text-sm text-slate-500 dark:text-slate-400">
-                            {[property.location?.locality, property.location?.city].filter(Boolean).join(', ') || 'Location not specified'}
-                          </p>
-                          <p className="text-brand-600 dark:text-brand-400 font-bold text-sm mt-0.5">{formatPrice(property.price)}</p>
-                        </div>
-                      </div>
-                    </td>
-                    <td className="p-4">
-                      <select
-                        value={property.status}
-                        onChange={(e) => handleStatusChange(property._id, e.target.value)}
-                        className={`text-xs font-bold px-3 py-1.5 rounded-full border-none focus:ring-2 focus:ring-brand-500 outline-none ${
-                          property.status === 'available' ? 'bg-green-100 text-green-700 dark:bg-green-900/30 dark:text-green-400' :
-                          property.status === 'in-auction' ? 'bg-purple-100 text-purple-700 dark:bg-purple-900/30 dark:text-purple-400' :
-                          (property.status === 'sold' || property.status === 'rented') ? 'bg-slate-100 text-slate-700 dark:bg-slate-700 dark:text-slate-300' :
-                          'bg-amber-100 text-amber-700 dark:bg-amber-900/30 dark:text-amber-400'
-                        }`}
-                      >
-                        <option value="available">Available</option>
-                        <option value="pending">Pending</option>
-                        <option value="sold">Sold</option>
-                        <option value="rented">Rented</option>
-                        <option value="in-auction" disabled>In Auction</option>
-                      </select>
-                    </td>
-                    <td className="p-4">
-                      <div className="flex flex-col gap-1">
-                        <span className="text-sm font-medium"><FiEye className="inline mr-1 text-slate-400" /> {property.stats?.views || 0}</span>
-                        <span className="text-sm font-medium"><FiStar className="inline mr-1 text-brand-400" /> {property.stats?.saves || 0}</span>
-                      </div>
-                    </td>
-                    <td className="p-4">
-                      <div className="flex items-center gap-2">
-                        <div className="w-10 h-10 rounded-full bg-gradient-to-br from-indigo-500 to-purple-600 text-white flex items-center justify-center font-bold text-sm shadow-sm">
-                          {property.aiScores?.overall || 85}
-                        </div>
-                        <span className="text-xs text-slate-500 font-medium">Excellent</span>
-                      </div>
-                    </td>
-                    <td className="p-4 text-right">
-                      <div className="flex items-center justify-end gap-2">
-                        <button onClick={() => { setStagingProperty(property); setShowStagingModal(true); }} className="p-2 text-purple-600 hover:bg-purple-50 dark:hover:bg-purple-900/20 rounded-lg tooltip-trigger" title="AI Virtual Staging">
-                          <FiImage size={18} />
-                        </button>
-                        <button onClick={() => { setBoostProperty(property); setShowBoostModal(true); }} className="p-2 text-amber-500 hover:bg-amber-50 dark:hover:bg-amber-900/20 rounded-lg tooltip-trigger" title="Boost Listing">
-                          <FiZap size={18} />
-                        </button>
-                        <Link href={`/dashboard/edit-listing/${property._id}`} className="p-2 text-brand-600 hover:bg-brand-50 dark:hover:bg-brand-900/20 rounded-lg">
-                          <FiEdit2 size={18} />
-                        </Link>
-                        <button onClick={() => handleDelete(property._id)} className="p-2 text-red-500 hover:bg-red-50 dark:hover:bg-red-900/20 rounded-lg">
-                          <FiTrash2 size={18} />
-                        </button>
-                      </div>
-                    </td>
+          {loading ? (
+            <div className="space-y-3">
+              {[...Array(5)].map((_, i) => (
+                <div key={i} className="h-20 bg-slate-200 dark:bg-slate-800 rounded-xl animate-pulse"></div>
+              ))}
+            </div>
+          ) : (
+            <div className="bg-white dark:bg-slate-800 rounded-2xl shadow-sm border border-slate-200 dark:border-slate-700 overflow-hidden">
+              <table className="w-full text-left border-collapse">
+                <thead>
+                  <tr className="bg-slate-50 dark:bg-slate-800/50 border-b border-slate-200 dark:border-slate-700 text-xs uppercase tracking-wider text-slate-500 dark:text-slate-400 font-bold">
+                    <th className="p-4">Property</th>
+                    <th className="p-4">Status</th>
+                    <th className="p-4">Views/Leads</th>
+                    <th className="p-4">AI Score</th>
+                    <th className="p-4 text-right">Actions</th>
                   </tr>
-                ))}
-                {listings.length === 0 && (
-                  <tr>
-                    <td colSpan="5" className="p-8 text-center text-slate-500">
-                      No properties found. Add your first listing!
-                    </td>
-                  </tr>
-                )}
-              </tbody>
-            </table>
-          </div>
+                </thead>
+                <tbody className="divide-y divide-slate-100 dark:divide-slate-700/50">
+                  {listings.map(property => (
+                    <tr key={property._id} className="hover:bg-slate-50/50 dark:hover:bg-slate-800/50 transition">
+                      <td className="p-4">
+                        <div className="flex items-center gap-4">
+                          <div className="w-16 h-16 rounded-xl bg-slate-100 overflow-hidden shrink-0">
+                            {property.media?.images?.[0] ? (
+                              <img src={property.media.images[0].url} alt="" className="w-full h-full object-cover" />
+                            ) : <div className="w-full h-full flex items-center justify-center text-slate-400"><FiHome /></div>}
+                          </div>
+                          <div>
+                            <p className="font-bold text-slate-900 dark:text-white line-clamp-1">{property.title}</p>
+                            <p className="text-sm text-slate-500 dark:text-slate-400">
+                              {[property.location?.locality, property.location?.city].filter(Boolean).join(', ') || 'Location not specified'}
+                            </p>
+                            <p className="text-brand-600 dark:text-brand-400 font-bold text-sm mt-0.5">{formatPrice(property.price)}</p>
+                          </div>
+                        </div>
+                      </td>
+                      <td className="p-4">
+                        <select
+                          value={property.status}
+                          onChange={(e) => handleStatusChange(property._id, e.target.value)}
+                          className={`text-xs font-bold px-3 py-1.5 rounded-full border-none focus:ring-2 focus:ring-brand-500 outline-none ${
+                            property.status === 'available' ? 'bg-green-100 text-green-700 dark:bg-green-900/30 dark:text-green-400' :
+                            property.status === 'in-auction' ? 'bg-purple-100 text-purple-700 dark:bg-purple-900/30 dark:text-purple-400' :
+                            (property.status === 'sold' || property.status === 'rented') ? 'bg-slate-100 text-slate-700 dark:bg-slate-700 dark:text-slate-300' :
+                            'bg-amber-100 text-amber-700 dark:bg-amber-900/30 dark:text-amber-400'
+                          }`}
+                        >
+                          <option value="available">Available</option>
+                          <option value="pending">Pending</option>
+                          <option value="sold">Sold</option>
+                          <option value="rented">Rented</option>
+                          <option value="in-auction" disabled>In Auction</option>
+                        </select>
+                      </td>
+                      <td className="p-4">
+                        <div className="flex flex-col gap-1">
+                          <span className="text-sm font-medium"><FiEye className="inline mr-1 text-slate-400" /> {property.stats?.views || 0}</span>
+                          <span className="text-sm font-medium"><FiStar className="inline mr-1 text-brand-400" /> {property.stats?.saves || 0}</span>
+                        </div>
+                      </td>
+                      <td className="p-4">
+                        <div className="flex items-center gap-2">
+                          <div className="w-10 h-10 rounded-full bg-gradient-to-br from-indigo-500 to-purple-600 text-white flex items-center justify-center font-bold text-sm shadow-sm">
+                            {property.aiScores?.overall || 85}
+                          </div>
+                          <span className="text-xs text-slate-500 font-medium">Excellent</span>
+                        </div>
+                      </td>
+                      <td className="p-4 text-right">
+                        <div className="flex items-center justify-end gap-2">
+                          <button onClick={() => { setStagingProperty(property); setShowStagingModal(true); }} className="p-2 text-purple-600 hover:bg-purple-50 dark:hover:bg-purple-900/20 rounded-lg tooltip-trigger" title="AI Virtual Staging">
+                            <FiImage size={18} />
+                          </button>
+                          <button onClick={() => { setBoostProperty(property); setShowBoostModal(true); }} className="p-2 text-amber-500 hover:bg-amber-50 dark:hover:bg-amber-900/20 rounded-lg tooltip-trigger" title="Boost Listing">
+                            <FiZap size={18} />
+                          </button>
+                          <Link href={`/dashboard/edit-listing/${property._id}`} className="p-2 text-brand-600 hover:bg-brand-50 dark:hover:bg-brand-900/20 rounded-lg">
+                            <FiEdit2 size={18} />
+                          </Link>
+                          <button onClick={() => handleDelete(property._id)} className="p-2 text-red-500 hover:bg-red-50 dark:hover:bg-red-900/20 rounded-lg">
+                            <FiTrash2 size={18} />
+                          </button>
+                        </div>
+                      </td>
+                    </tr>
+                  ))}
+                  {listings.length === 0 && (
+                    <tr>
+                      <td colSpan="5" className="p-8 text-center text-slate-500">
+                        No properties found. Add your first listing!
+                      </td>
+                    </tr>
+                  )}
+                </tbody>
+              </table>
+            </div>
+          )}
         </main>
       </div>
 
