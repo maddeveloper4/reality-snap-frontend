@@ -426,7 +426,12 @@ export default function CreateListingPage() {
               <div><span className="text-slate-500">Size:</span> <span className="font-medium">{form.size} {form.sizeUnit}</span></div>
               <div><span className="text-slate-500">Location:</span> <span className="font-medium">{form.address.locality}, {form.address.city}</span></div>
               <div><span className="text-slate-500">Bedrooms:</span> <span className="font-medium">{form.bedrooms} BHK</span></div>
-              <div><span className="text-slate-500">Images:</span> <span className="font-medium">{form.media.length} uploaded</span></div>
+              <div>
+                <span className="text-slate-500">Media:</span>{' '}
+                <span className="font-medium">
+                  {form.media.filter(m => m.type !== 'video' && !m.url.match(/\.(mp4|webm)$/i)).length} images, {form.media.filter(m => m.type === 'video' || m.url.match(/\.(mp4|webm)$/i)).length} videos
+                </span>
+              </div>
               <div><span className="text-slate-500">Amenities:</span> <span className="font-medium">{form.amenities.length} selected</span></div>
             </div>
           </div>
