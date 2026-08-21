@@ -15,6 +15,8 @@ import WhyChooseUsSection from '@/components/home/WhyChooseUsSection';
 import MagazineSection from '@/components/home/MagazineSection';
 import MobileAppCTASection from '@/components/home/MobileAppCTASection';
 
+import FinalCTASection from '@/components/home/FinalCTASection';
+
 export default function LandingPage() {
   const { user } = useAuth();
   const [builders, setBuilders] = useState([]);
@@ -85,6 +87,7 @@ export default function LandingPage() {
       <WhyChooseUsSection />
       <MagazineSection articles={articles} />
       <MobileAppCTASection />
+      <FinalCTASection />
       
     </div>
   );
