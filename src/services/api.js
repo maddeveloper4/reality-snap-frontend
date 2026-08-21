@@ -442,4 +442,43 @@ export const contentAPI = {
   getCategories: () => api.get('/content/categories'),
 };
 
+export const projectAPI = {
+  getAll: (params) => api.get('/projects', { params }),
+  getStats: () => api.get('/projects/stats'),
+  getById: (id) => api.get(`/projects/${id}`),
+  getBySlug: (slug) => api.get(`/projects/slug/${slug}`),
+  getProperties: (id) => api.get(`/projects/${id}/properties`),
+  getComparable: (id) => api.get(`/projects/${id}/comparable`),
+  compare: (data) => api.post('/projects/compare', data),
+  searchPolygon: (data) => api.post('/projects/search-polygon', data),
+  scheduleVisit: (id, data) => api.post(`/projects/${id}/visit`, data),
+  getMyProjects: () => api.get('/projects/my-projects'),
+  getVisits: (id, params) => api.get(`/projects/${id}/visits`, { params }),
+  updateVisit: (id, visitId, data) => api.patch(`/projects/${id}/visits/${visitId}`, data),
+  getAnalytics: (id) => api.get(`/projects/${id}/analytics`),
+  create: (data) => api.post('/projects', data),
+  update: (id, data) => api.patch(`/projects/${id}`, data),
+  delete: (id) => api.delete(`/projects/${id}`),
+  addMilestone: (id, data) => api.post(`/projects/${id}/milestones`, data),
+  updateMilestone: (id, milestoneId, data) => api.patch(`/projects/${id}/milestones/${milestoneId}`, data),
+  deleteMilestone: (id, milestoneId) => api.delete(`/projects/${id}/milestones/${milestoneId}`),
+  addFloorPlan: (id, data) => api.post(`/projects/${id}/floor-plans`, data),
+  deleteFloorPlan: (id, floorPlanId) => api.delete(`/projects/${id}/floor-plans/${floorPlanId}`),
+  addBankPartner: (id, data) => api.post(`/projects/${id}/bank-partners`, data),
+  deleteBankPartner: (id, partnerId) => api.delete(`/projects/${id}/bank-partners/${partnerId}`),
+  addDocument: (id, data) => api.post(`/projects/${id}/documents`, data),
+  deleteDocument: (id, docId) => api.delete(`/projects/${id}/documents/${docId}`),
+};
+
+export const uploadAPI = {
+  uploadPropertyImages: (formData) => api.post('/uploads/property-images', formData, { headers: { 'Content-Type': 'multipart/form-data' } }),
+  uploadProfileImage: (formData) => api.post('/uploads/profile-image', formData, { headers: { 'Content-Type': 'multipart/form-data' } }),
+  uploadDocuments: (formData) => api.post('/uploads/documents', formData, { headers: { 'Content-Type': 'multipart/form-data' } }),
+  uploadBrochures: (formData) => api.post('/uploads/brochures', formData, { headers: { 'Content-Type': 'multipart/form-data' } }),
+  uploadPropertyVideos: (formData) => api.post('/uploads/property-videos', formData, { headers: { 'Content-Type': 'multipart/form-data' } }),
+  getPresignedUrl: (data) => api.post('/uploads/presigned-url', data),
+  uploadDocumentSecure: (formData) => api.post('/uploads/document-secure', formData, { headers: { 'Content-Type': 'multipart/form-data' } }),
+  deleteFile: (key) => api.delete(`/uploads/${key}`),
+};
+
 export default api;

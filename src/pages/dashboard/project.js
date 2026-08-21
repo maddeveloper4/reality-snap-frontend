@@ -3,7 +3,7 @@ import DashboardSidebar from '@/components/layout/DashboardSidebar';
 import { useRouter } from 'next/router';
 import Link from 'next/link';
 import { useAuth } from '@/context/AuthContext';
-import { projectAPI } from '@/services/api';
+import { projectAPI, uploadAPI } from '@/services/api';
 import { getDashboardLinks } from '@/utils/dashboardNav';
 import { CITY, STATE, HYDERABAD_LOCALITIES } from '@/utils/locations';
 import { FiBarChart2, FiUsers, FiSettings, FiList, FiDollarSign, FiPlus, FiEdit2, FiTrash2, FiEye, FiHome, FiHeart, FiPhone, FiMail, FiDownload, FiFilter, FiCheck, FiStar, FiZap, FiAward, FiLock, FiBell, FiMoreVertical, FiMapPin, FiCheckCircle, FiClock, FiSearch, FiChevronDown, FiUploadCloud } from 'react-icons/fi';
@@ -140,6 +140,36 @@ export default function DashboardProject() {
     }
   };
 
+  const handleDocumentUpload = async (e) => {
+    if (!editId) return; // Can only upload documents for saved projects
+    const file = e.target.files?.[0];
+    if (!file) return;
+
+    try {
+      setSaving(true);
+      const formData = new FormData();
+      formData.append('documents', file);
+      
+      // 1. Upload to storage
+      const uploadRes = await uploadAPI.uploadDocuments(formData);
+      
+      // 2. Attach to project if upload returns URLs
+      if (uploadRes.data?.urls?.[0]) {
+        await projectAPI.addDocument(editId, {
+          title: file.name,
+          type: 'brochure',
+          url: uploadRes.data.urls[0]
+        });
+        alert('Document uploaded successfully!');
+      }
+    } catch (err) {
+      console.error('Upload failed', err);
+      alert('Upload failed: ' + (err?.response?.data?.message || err.message));
+    } finally {
+      setSaving(false);
+    }
+  };
+
   if (authLoading) return;
     if (!user) return null;
 
@@ -242,6 +272,19 @@ export default function DashboardProject() {
                   <label className={labelClass}>Amenities <span className="text-ink-300">(comma separated)</span></label>
                   <input value={form.amenities} onChange={(e) => update('amenities', e.target.value)} placeholder="Clubhouse, Gym, Swimming Pool" className={inputClass} />
                 </div>
+                {editId && (
+                  <div className="pt-4 border-t border-ink-100 dark:border-white/10">
+                    <label className={labelClass}>Upload Project Document (Brochure / Plans)</label>
+                    <div className="mt-2">
+                      <label className="inline-flex items-center gap-2 px-4 py-2 bg-ink-50 dark:bg-slate-800 border border-ink-200 dark:border-slate-700 rounded-lg cursor-pointer hover:bg-ink-100">
+                        <FiUploadCloud />
+                        <span className="text-sm font-medium">Select File</span>
+                        <input type="file" className="hidden" accept=".pdf,.png,.jpg,.jpeg" onChange={handleDocumentUpload} disabled={saving} />
+                      </label>
+                      <p className="mt-1 text-xs text-ink-400">Can only upload after creating the project. Max 10MB.</p>
+                    </div>
+                  </div>
+                )}
               </div>
             )}
 
