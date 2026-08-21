@@ -22,8 +22,11 @@ export default function MagazineViewerPage() {
 
   const fetchArticle = async () => {
     try {
-      const { data } = await magazineAPI.getById(id);
-      setArticle(data.data);
+      // Workaround: Backend /content/:slug only accepts slugs, but getAll() doesn't return slugs.
+      // So we fetch the list and find the article by ID locally.
+      const { data } = await magazineAPI.getAll({ limit: 100 });
+      const found = data?.data?.find(a => a._id === id || a.slug === id);
+      setArticle(found || null);
     } catch (err) { 
       console.error(err); 
     } finally { 

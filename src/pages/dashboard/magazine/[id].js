@@ -47,23 +47,26 @@ export default function ArticleEditor() {
 
   const fetchArticle = async () => {
     try {
-      const { data } = await magazineAPI.getOne(id);
-      if (data.data) {
+      // Workaround: Backend /content/:slug only accepts slugs, but getAll() doesn't return slugs.
+      // So we fetch the list and find the article by ID locally.
+      const { data } = await magazineAPI.getAll({ limit: 100 });
+      const found = data?.data?.find(a => a._id === id || a.slug === id);
+      if (found) {
         setForm({
-          title: data.data.title || '',
-          slug: data.data.slug || '',
-          summary: data.data.summary || '',
-          content: data.data.content || '',
-          category: data.data.category || 'news',
-          status: data.data.status || 'draft',
-          featured: data.data.featured || false,
-          authorName: data.data.author?.name || data.data.authorName || 'Admin',
-          thumbnail: data.data.thumbnail || null
+          title: found.title || '',
+          slug: found.slug || '',
+          summary: found.summary || '',
+          content: found.content || '',
+          category: found.category || 'news',
+          status: found.status || 'draft',
+          featured: found.featured || false,
+          authorName: found.author?.name || found.authorName || 'Admin',
+          thumbnail: found.thumbnail || found.coverImage || null
         });
       }
-    } catch (err) {
-      toast.error('Failed to load article');
-      router.push('/dashboard/magazine');
+    } catch (error) {
+      console.error(error);
+      toast.error('Failed to fetch article details');
     } finally {
       setLoading(false);
     }
