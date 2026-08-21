@@ -214,16 +214,19 @@ export default function DashboardListings() {
                       </td>
                       <td className="p-4 text-right">
                         <div className="flex items-center justify-end gap-2">
+                          <Link href={`/properties/${property._id}`} className="p-2 text-slate-600 hover:bg-slate-50 dark:hover:bg-slate-800 rounded-lg tooltip-trigger" title="View Listing">
+                            <FiEye size={18} />
+                          </Link>
                           <button onClick={() => { setStagingProperty(property); setShowStagingModal(true); }} className="p-2 text-purple-600 hover:bg-purple-50 dark:hover:bg-purple-900/20 rounded-lg tooltip-trigger" title="AI Virtual Staging">
                             <FiImage size={18} />
                           </button>
                           <button onClick={() => { setBoostProperty(property); setShowBoostModal(true); }} className="p-2 text-amber-500 hover:bg-amber-50 dark:hover:bg-amber-900/20 rounded-lg tooltip-trigger" title="Boost Listing">
                             <FiZap size={18} />
                           </button>
-                          <Link href={`/dashboard/edit-listing/${property._id}`} className="p-2 text-brand-600 hover:bg-brand-50 dark:hover:bg-brand-900/20 rounded-lg">
+                          <Link href={`/dashboard/edit-listing/${property._id}`} className="p-2 text-brand-600 hover:bg-brand-50 dark:hover:bg-brand-900/20 rounded-lg" title="Edit Listing">
                             <FiEdit2 size={18} />
                           </Link>
-                          <button onClick={() => handleDelete(property._id)} className="p-2 text-red-500 hover:bg-red-50 dark:hover:bg-red-900/20 rounded-lg">
+                          <button onClick={() => handleDelete(property._id)} className="p-2 text-red-500 hover:bg-red-50 dark:hover:bg-red-900/20 rounded-lg" title="Delete Listing">
                             <FiTrash2 size={18} />
                           </button>
                         </div>
