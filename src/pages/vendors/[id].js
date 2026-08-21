@@ -465,46 +465,60 @@ export default function VendorDetailPage() {
               <div className="bg-white rounded-2xl shadow-sm border border-slate-100 p-6">
                 <h3 className="text-lg font-bold text-[#1D293D] mb-5">Vendor Information</h3>
                 <ul className="space-y-4">
-                  <li className="flex gap-3 text-sm">
-                    <FiMapPin className="text-[#0E9B00] shrink-0 mt-0.5" size={16} />
-                    <div>
-                      <p className="font-bold text-[#1D293D] mb-0.5">Location</p>
-                      <p className="text-[#626A78] text-xs">No. 123, 5th Floor, Trade Ridge, Plot, Madhapur, Hyderabad, Telangana 500081</p>
+                  <li className="flex gap-2 text-sm">
+                    <FiChevronRight className="text-[#1D293D] shrink-0 mt-1" size={14} />
+                    <div className="flex-1">
+                      <span className="font-bold text-[#1D293D] inline-block w-[110px]">Location:</span>
+                      <span className="text-[#626A78] text-xs leading-relaxed">No. 87, 100 Feet Road, Mega Hills, Madhapur, Hyderabad, Telangana 500081</span>
                     </div>
                   </li>
-                  <li className="flex gap-3 text-sm">
-                    <FiGrid className="text-[#0E9B00] shrink-0 mt-0.5" size={16} />
-                    <div className="flex-1 flex justify-between">
-                      <span className="font-bold text-[#1D293D]">Category</span>
-                      <span className="text-[#626A78] text-xs">{vendor.category || 'Interiors'}</span>
+                  <li className="flex gap-2 text-sm">
+                    <FiChevronRight className="text-[#1D293D] shrink-0 mt-1" size={14} />
+                    <div className="flex-1">
+                      <span className="font-bold text-[#1D293D] inline-block w-[110px]">Category:</span>
+                      <span className="text-[#626A78] text-xs">{vendor.category?.replace(/_/g, ' ') || 'Interiors'}</span>
                     </div>
                   </li>
-                  <li className="flex gap-3 text-sm">
-                    <FiBriefcase className="text-[#0E9B00] shrink-0 mt-0.5" size={16} />
-                    <div className="flex-1 flex justify-between">
-                      <span className="font-bold text-[#1D293D]">Subcategory</span>
-                      <span className="text-[#626A78] text-xs text-right">{vendor.subcategory || 'Home Interior Design'}</span>
+                  <li className="flex gap-2 text-sm">
+                    <FiChevronRight className="text-[#1D293D] shrink-0 mt-1" size={14} />
+                    <div className="flex-1">
+                      <span className="font-bold text-[#1D293D] inline-block w-[110px]">Subcategory:</span>
+                      <span className="text-[#626A78] text-xs">{vendor.subcategory || 'Home Interior Design'}</span>
                     </div>
                   </li>
-                  <li className="flex gap-3 text-sm">
-                    <FiStar className="text-[#0E9B00] shrink-0 mt-0.5" size={16} />
-                    <div className="flex-1 flex justify-between">
-                      <span className="font-bold text-[#1D293D]">Experience</span>
+                  <li className="flex gap-2 text-sm">
+                    <FiChevronRight className="text-[#1D293D] shrink-0 mt-1" size={14} />
+                    <div className="flex-1">
+                      <span className="font-bold text-[#1D293D] inline-block w-[110px]">Experience:</span>
                       <span className="text-[#626A78] text-xs">{vendor.yearsInOperation ? `${vendor.yearsInOperation} Years` : '7+ Years'}</span>
                     </div>
                   </li>
-                  <li className="flex gap-3 text-sm">
-                    <FiClock className="text-[#0E9B00] shrink-0 mt-0.5" size={16} />
-                    <div className="flex-1 flex justify-between">
-                      <span className="font-bold text-[#1D293D]">Working Hours</span>
-                      <span className="text-[#626A78] text-xs text-right">{typeof vendor.workingHours === 'object' && vendor.workingHours !== null ? `${vendor.workingHours.start || '9:00 AM'} - ${vendor.workingHours.end || '7:00 PM'}` : (vendor.workingHours || 'Mon - Sat: 9:00 AM - 7:00 PM')}</span>
+                  <li className="flex gap-2 text-sm">
+                    <FiChevronRight className="text-[#1D293D] shrink-0 mt-1" size={14} />
+                    <div className="flex-1">
+                      <span className="font-bold text-[#1D293D] inline-block w-[110px]">Working Hours:</span>
+                      <span className="text-[#626A78] text-xs">{typeof vendor.workingHours === 'object' && vendor.workingHours !== null ? `${vendor.workingHours.start || '9:00 AM'} - ${vendor.workingHours.end || '7:00 PM'}` : (vendor.workingHours || 'Mon - Sat: 9:00 AM - 7:00 PM')}</span>
                     </div>
                   </li>
-                  <li className="flex gap-3 text-sm">
-                    <FiPhone className="text-[#0E9B00] shrink-0 mt-0.5" size={16} />
-                    <div className="flex-1 flex justify-between">
-                      <span className="font-bold text-[#1D293D]">Phone</span>
-                      <a href={`tel:${vendor.phone}`} className="text-[#007BFF] font-medium text-xs hover:underline">{vendor.phone || '+91 98765 43210'}</a>
+                  <li className="flex gap-2 text-sm">
+                    <FiChevronRight className="text-[#1D293D] shrink-0 mt-1" size={14} />
+                    <div className="flex-1">
+                      <span className="font-bold text-[#1D293D] inline-block w-[110px] align-top">Specialization:</span>
+                      <span className="text-[#626A78] text-xs inline-block w-[calc(100%-115px)]">Residential Interiors, Commercial Spaces, Turnkey Projects</span>
+                    </div>
+                  </li>
+                  <li className="flex gap-2 text-sm">
+                    <FiChevronRight className="text-[#1D293D] shrink-0 mt-1" size={14} />
+                    <div className="flex-1 flex items-center">
+                      <span className="font-bold text-[#1D293D] inline-block w-[110px]">Email:</span>
+                      <a href={`mailto:${vendor.email || 'hello@modernlivinginteriors.com'}`} className="text-[#0E9B00] font-medium text-xs hover:underline truncate">{vendor.email || 'hello@modernlivinginteriors.com'}</a>
+                    </div>
+                  </li>
+                  <li className="flex gap-2 text-sm">
+                    <FiChevronRight className="text-[#1D293D] shrink-0 mt-1" size={14} />
+                    <div className="flex-1 flex items-center">
+                      <span className="font-bold text-[#1D293D] inline-block w-[110px]">Website:</span>
+                      <a href={vendor.website || '#'} className="text-[#0E9B00] font-medium text-xs hover:underline truncate">{vendor.website || 'www.modernlivinginteriors.com'}</a>
                     </div>
                   </li>
                 </ul>
@@ -512,7 +526,7 @@ export default function VendorDetailPage() {
                 <div className="mt-6 pt-5 border-t border-slate-100">
                   <h4 className="font-bold text-[#1D293D] text-sm mb-3">Our Services</h4>
                   <div className="flex flex-wrap gap-2">
-                    {(vendor.services || ['Interior Design', 'Modular Kitchens', 'False Ceiling', 'Space Planning']).map(service => (
+                    {(vendor.services || ['Interior Design', 'Turn-key Projects', 'Minimalistic', 'Modular Kitchens', 'Home Styling', 'Space Planning']).map(service => (
                       <span key={service} className="px-3 py-1.5 bg-[#ECFCE6] border border-[#0E9B00]/20 text-[#0E9B00] text-[10px] font-bold rounded-full">
                         {service}
                       </span>
