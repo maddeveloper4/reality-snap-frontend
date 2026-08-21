@@ -6,7 +6,7 @@ import { useAuth } from '@/context/AuthContext';
 import { projectAPI, uploadAPI } from '@/services/api';
 import { getDashboardLinks } from '@/utils/dashboardNav';
 import { CITY, STATE, HYDERABAD_LOCALITIES } from '@/utils/locations';
-import { FiBarChart2, FiUsers, FiSettings, FiList, FiDollarSign, FiPlus, FiEdit2, FiTrash2, FiEye, FiHome, FiHeart, FiPhone, FiMail, FiDownload, FiFilter, FiCheck, FiStar, FiZap, FiAward, FiLock, FiBell, FiMoreVertical, FiMapPin, FiCheckCircle, FiClock, FiSearch, FiChevronDown, FiUploadCloud } from 'react-icons/fi';
+import { FiArrowRight, FiArrowLeft, FiBarChart2, FiUsers, FiSettings, FiList, FiDollarSign, FiPlus, FiEdit2, FiTrash2, FiEye, FiHome, FiHeart, FiPhone, FiMail, FiDownload, FiFilter, FiCheck, FiStar, FiZap, FiAward, FiLock, FiBell, FiMoreVertical, FiMapPin, FiCheckCircle, FiClock, FiSearch, FiChevronDown, FiUploadCloud } from 'react-icons/fi';
 
 /**
  * Create / edit a development. Builders only — the API derives the owning
@@ -174,11 +174,12 @@ export default function DashboardProject() {
     if (!user) return null;
 
   return (
-    <div className="max-w-7xl mx-auto px-4 py-8">
-      <div className="grid lg:grid-cols-[16rem_1fr] gap-6">
+    <div className="min-h-screen bg-slate-50 dark:bg-slate-900 flex flex-col">
+      <div className="flex-1 max-w-7xl w-full mx-auto flex flex-col md:flex-row">
         <DashboardSidebar />
-
-        <main className="min-w-0">
+        
+        <main className="flex-1 p-6 md:p-10 border-l border-slate-200 dark:border-slate-800 min-w-0">
+          <div className="max-w-4xl mx-auto">
           <h1 className="text-2xl font-bold text-ink-900 dark:text-white mb-1">
             {editId ? 'Edit Project' : 'Create Project'}
           </h1>
@@ -317,6 +318,7 @@ export default function DashboardProject() {
                 </button>
               )}
             </div>
+          </div>
           </div>
         </main>
       </div>
