@@ -7,7 +7,7 @@ import { timeAgo } from '@/utils/cn';
 import Navbar from '@/components/layout/Navbar';
 import AdminSidebar from '@/components/layout/AdminSidebar';
 import toast from 'react-hot-toast';
-import { FiUsers, FiShield, FiDollarSign, FiTrendingUp, FiBarChart2, FiSettings, FiFileText, FiPackage, FiLogOut, FiPlus, FiEdit2, FiTrash2, FiEye } from 'react-icons/fi';
+import { FiPlus, FiEdit2, FiTrash2, FiEye } from 'react-icons/fi';
 
 export default function AdminMagazine() {
   const { user, loading: authLoading, logout } = useAuth();
@@ -58,7 +58,7 @@ export default function AdminMagazine() {
         <main className="flex-1 p-6 lg:p-8">
           <div className="flex flex-col sm:flex-row justify-between items-start sm:items-center gap-4 mb-8">
             <h1 className="text-2xl font-bold text-slate-900 dark:text-white">Magazine CMS</h1>
-            <Link 
+            <Link
               href="/dashboard/magazine/create"
               className="flex items-center gap-2 bg-brand-600 hover:bg-brand-700 text-white px-4 py-2.5 rounded-lg text-sm font-medium transition-colors"
             >
