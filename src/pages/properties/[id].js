@@ -298,14 +298,6 @@ export default function PropertyDetailPage() {
             )}
           </div>
 
-            {/* Location Pin */}
-            <div className="mt-6 flex items-center gap-2">
-              <div className="w-6 h-6 rounded-full bg-green-100 flex items-center justify-center text-[#0E9B00]">
-                <FiMapPin size={12} className="fill-current" />
-              </div>
-              <span className="font-bold text-[#1D293D]">{property.address?.locality || 'Hyderabad'}, {property.address?.city || 'Telangana'}</span>
-            </div>
-          </div>
 
           {/* Main 2-Column Layout */}
           <div className="grid lg:grid-cols-3 gap-8">
@@ -316,30 +308,46 @@ export default function PropertyDetailPage() {
               {/* Description & Quick Specs Card */}
               <div className="bg-white rounded-[20px] p-6 shadow-[0_2px_10px_rgba(0,0,0,0.03)] border border-slate-100/50">
                 <h2 className="text-xl font-bold text-[#1D293D] mb-4">Description</h2>
-                <p className="text-sm text-[#626A78] leading-relaxed mb-8">
-                  {property.description?.substring(0, 200) || 'Discover your own piece of paradise with this beautiful property. With an open floor plan, breathtaking views from every room, and direct access to premium amenities, this property is the epitome of luxurious living.'}...
-                </p>
+                {property.description && (
+                  <p className="text-sm text-[#626A78] leading-relaxed mb-8">
+                    {property.description.substring(0, 200)}{property.description.length > 200 ? '...' : ''}
+                  </p>
+                )}
 
                 <div className="flex items-center justify-between border-t border-slate-100 pt-6 px-2">
-                  <div className="flex items-center gap-2">
-                    <FaBed size={18} className="text-[#1D293D]" />
-                    <span className="font-bold text-[#1D293D] text-sm">{property.features?.bedrooms || 4}</span>
-                  </div>
-                  <div className="w-px h-6 bg-slate-200"></div>
-                  <div className="flex items-center gap-2">
-                    <FaBath size={18} className="text-[#1D293D]" />
-                    <span className="font-bold text-[#1D293D] text-sm">{property.features?.bathrooms || 3}</span>
-                  </div>
-                  <div className="w-px h-6 bg-slate-200"></div>
-                  <div className="flex items-center gap-2">
-                    <FiBox size={18} className="text-[#1D293D]" />
-                    <span className="font-bold text-[#1D293D] text-sm">{property.features?.areaSqFt ? formatArea(property.features?.areaSqFt, property.sizeUnit || 'sq. ft') : '2,500 Sq.ft'}</span>
-                  </div>
-                  <div className="w-px h-6 bg-slate-200"></div>
-                  <div className="flex items-center gap-2">
-                    <FiCompass size={18} className="text-[#1D293D]" />
-                    <span className="font-bold text-[#1D293D] text-sm capitalize">{property.features?.facing?.replace(/_/g, ' ') || 'East'}</span>
-                  </div>
+                  {property.features?.bedrooms && (
+                    <div className="flex items-center gap-2">
+                      <FaBed size={18} className="text-[#1D293D]" />
+                      <span className="font-bold text-[#1D293D] text-sm">{property.features.bedrooms}</span>
+                    </div>
+                  )}
+                  {property.features?.bathrooms && (
+                    <>
+                      <div className="w-px h-6 bg-slate-200"></div>
+                      <div className="flex items-center gap-2">
+                        <FaBath size={18} className="text-[#1D293D]" />
+                        <span className="font-bold text-[#1D293D] text-sm">{property.features.bathrooms}</span>
+                      </div>
+                    </>
+                  )}
+                  {property.features?.areaSqFt && (
+                    <>
+                      <div className="w-px h-6 bg-slate-200"></div>
+                      <div className="flex items-center gap-2">
+                        <FiBox size={18} className="text-[#1D293D]" />
+                        <span className="font-bold text-[#1D293D] text-sm">{formatArea(property.features.areaSqFt, property.sizeUnit || 'sq. ft')}</span>
+                      </div>
+                    </>
+                  )}
+                  {property.features?.facing && (
+                    <>
+                      <div className="w-px h-6 bg-slate-200"></div>
+                      <div className="flex items-center gap-2">
+                        <FiCompass size={18} className="text-[#1D293D]" />
+                        <span className="font-bold text-[#1D293D] text-sm capitalize">{property.features.facing.replace(/_/g, ' ')}</span>
+                      </div>
+                    </>
+                  )}
                 </div>
               </div>
 
@@ -356,122 +364,149 @@ export default function PropertyDetailPage() {
 
               {/* Highlights */}
               <div className="space-y-8 py-4">
-                <div className="flex gap-4">
-                  <div className="w-10 h-10 rounded-full bg-[#344186] flex items-center justify-center text-white shrink-0 mt-1 shadow-md">
-                    <FiMapPin size={18} />
+                {property.address && (
+                  <div className="flex gap-4">
+                    <div className="w-10 h-10 rounded-full bg-[#344186] flex items-center justify-center text-white shrink-0 mt-1 shadow-md">
+                      <FiMapPin size={18} />
+                    </div>
+                    <div>
+                      <h3 className="text-lg font-bold text-[#1D293D] mb-2">Prime Location</h3>
+                      <p className="text-[#626A78] text-sm leading-relaxed">
+                        {[property.address.locality, property.address.city, property.address.state].filter(Boolean).join(', ')}
+                      </p>
+                    </div>
                   </div>
-                  <div>
-                    <h3 className="text-lg font-bold text-[#1D293D] mb-2">Prime Location</h3>
-                    <p className="text-[#626A78] text-sm leading-relaxed">Located in a peaceful premium neighborhood with excellent connectivity to schools, restaurants, shopping and public transport.</p>
-                  </div>
-                </div>
+                )}
 
-                <div className="flex gap-4">
-                  <div className="w-10 h-10 rounded-full bg-[#344186] flex items-center justify-center text-white shrink-0 mt-1 shadow-md">
-                    <FaBed size={18} />
+                {(property.features?.bedrooms || property.features?.bathrooms) && (
+                  <div className="flex gap-4">
+                    <div className="w-10 h-10 rounded-full bg-[#344186] flex items-center justify-center text-white shrink-0 mt-1 shadow-md">
+                      <FaBed size={18} />
+                    </div>
+                    <div>
+                      <h3 className="text-lg font-bold text-[#1D293D] mb-2">
+                        {property.features?.bedrooms ? `${property.features.bedrooms}-Bedroom Layout` : 'Room Layout'}
+                      </h3>
+                      <p className="text-[#626A78] text-sm leading-relaxed">
+                        {[property.features?.bedrooms && `${property.features.bedrooms} bedrooms`, property.features?.bathrooms && `${property.features.bathrooms} bathrooms`].filter(Boolean).join(', ')}
+                      </p>
+                    </div>
                   </div>
-                  <div>
-                    <h3 className="text-lg font-bold text-[#1D293D] mb-2">Spacious {property.features?.bedrooms || 4}-Room Layout</h3>
-                    <p className="text-[#626A78] text-sm leading-relaxed">Thoughtfully designed living and dining spaces with {property.features?.bedrooms || 4} bedrooms, {property.features?.bathrooms || 3} bathrooms and a private terrace.</p>
-                  </div>
-                </div>
-
-                <div className="flex gap-4">
-                  <div className="w-10 h-10 rounded-full bg-[#344186] flex items-center justify-center text-white shrink-0 mt-1 shadow-md">
-                    <FiStar size={18} />
-                  </div>
-                  <div>
-                    <h3 className="text-lg font-bold text-[#1D293D] mb-2">Luxury Interior Finish</h3>
-                    <p className="text-[#626A78] text-sm leading-relaxed">Premium materials including wood, stone and designer furnishings from world-renowned brands.</p>
-                  </div>
-                </div>
+                )}
               </div>
 
               
-               <div className="h-px bg-slate-200 my-4"></div>
+               {(property.address || property.features?.bedrooms || property.features?.bathrooms) && <div className="h-px bg-slate-200 my-4"></div>}
 
 
               {/* Full Description */}
-              <div>
-                <p className="text-sm text-[#626A78] leading-relaxed whitespace-pre-line mb-4">
-                  {property.description || `Thanks to its unique location, the property has access to a large Japanese garden with an area of 35 m², which can be accessed directly from the bedroom. The front of the apartment is at the height of the third floor, so the terrace is located just above the treetops, which gives the apartment a unique atmosphere. Overall, the apartment has a direct view of the Danube River and the surrounding forests.
-
-The apartment offers extraordinary comfort, has a first-class interior from the leading architectural office Cakov Makara and equipment from renowned world furniture manufacturers. The overall atmosphere of the apartment is completed.`}
-                </p>
-              </div>
+              {property.description && (
+                <div>
+                  <p className="text-sm text-[#626A78] leading-relaxed whitespace-pre-line mb-4">
+                    {property.description}
+                  </p>
+                </div>
+              )}
 
               {/* Specifications Table */}
               <div className="bg-white rounded-[20px] p-6 md:p-8 shadow-[0_2px_10px_rgba(0,0,0,0.03)] border border-slate-100/50">
                 <h3 className="text-lg font-extrabold text-[#1D293D] mb-6">Specifications</h3>
                 <div className="divide-y divide-slate-100">
-                  <div className="flex py-3">
-                    <div className="w-1/2 text-[13px] font-bold text-[#626A78]">Bedrooms</div>
-                    <div className="w-1/2 text-[13px] font-bold text-[#1D293D]">{property.features?.bedrooms || 4} BHK</div>
-                  </div>
-                  <div className="flex py-3">
-                    <div className="w-1/2 text-[13px] font-bold text-[#626A78]">Bathrooms</div>
-                    <div className="w-1/2 text-[13px] font-bold text-[#1D293D]">{property.features?.bathrooms || 3}</div>
-                  </div>
-                  <div className="flex py-3">
-                    <div className="w-1/2 text-[13px] font-bold text-[#626A78]">Balconies</div>
-                    <div className="w-1/2 text-[13px] font-bold text-[#1D293D]">{property.features?.balconies || 3}</div>
-                  </div>
-                  <div className="flex py-3">
-                    <div className="w-1/2 text-[13px] font-bold text-[#626A78]">Built-up Area</div>
-                    <div className="w-1/2 text-[13px] font-bold text-[#1D293D]">{property.features?.areaSqFt ? formatArea(property.features?.areaSqFt, property.sizeUnit || 'sq. ft') : '2500 Sq.ft'}</div>
-                  </div>
-                  <div className="flex py-3">
-                    <div className="w-1/2 text-[13px] font-bold text-[#626A78]">Floor</div>
-                    <div className="w-1/2 text-[13px] font-bold text-[#1D293D]">{property.features?.floor || '0'}</div>
-                  </div>
-                  <div className="flex py-3">
-                    <div className="w-1/2 text-[13px] font-bold text-[#626A78]">Total Floors</div>
-                    <div className="w-1/2 text-[13px] font-bold text-[#1D293D]">{property.features?.totalFloors || '3'}</div>
-                  </div>
-                  <div className="flex py-3">
-                    <div className="w-1/2 text-[13px] font-bold text-[#626A78]">Facing</div>
-                    <div className="w-1/2 text-[13px] font-bold text-[#1D293D] capitalize">{property.features?.facing?.replace(/_/g, ' ') || 'East'}</div>
-                  </div>
-                  <div className="flex py-3">
-                    <div className="w-1/2 text-[13px] font-bold text-[#626A78]">Car Parking</div>
-                    <div className="w-1/2 text-[13px] font-bold text-[#1D293D]">{property.features?.parking || 2} Covered</div>
-                  </div>
-                  <div className="flex py-3">
-                    <div className="w-1/2 text-[13px] font-bold text-[#626A78]">Furnishing</div>
-                    <div className="w-1/2 text-[13px] font-bold text-[#1D293D] capitalize">{property.features?.furnishing?.replace(/_/g, ' ') || 'Furnished'}</div>
-                  </div>
-                  <div className="flex py-3">
-                    <div className="w-1/2 text-[13px] font-bold text-[#626A78]">Property Age</div>
-                    <div className="w-1/2 text-[13px] font-bold text-[#1D293D] capitalize">{property.features?.age?.replace(/_/g, ' ') || 'New'}</div>
-                  </div>
-                  <div className="flex py-3">
-                    <div className="w-1/2 text-[13px] font-bold text-[#626A78]">Possession Status</div>
-                    <div className="w-1/2 text-[13px] font-bold text-[#1D293D] capitalize">{property.features?.possessionStatus?.replace(/_/g, ' ') || 'Ready to Move'}</div>
-                  </div>
-                  <div className="flex py-3">
-                    <div className="w-1/2 text-[13px] font-bold text-[#626A78]">Property Type</div>
-                    <div className="w-1/2 text-[13px] font-bold text-[#1D293D] capitalize">{property.propertyType || 'Villa'}</div>
-                  </div>
-                  <div className="flex py-3">
-                    <div className="w-1/2 text-[13px] font-bold text-[#626A78]">Listed By</div>
-                    <div className="w-1/2 text-[13px] font-bold text-[#1D293D] capitalize">{property.owner?.role || 'Owner'}</div>
-                  </div>
-                  <div className="flex py-3 border-b-transparent">
-                    <div className="w-1/2 text-[13px] font-bold text-[#626A78]">RERA ID</div>
-                    <div className="w-1/2 text-[13px] font-bold text-[#1D293D]">{property.reraNumber || 'P02400001234'}</div>
-                  </div>
+                  {property.features?.bedrooms && (
+                    <div className="flex py-3">
+                      <div className="w-1/2 text-[13px] font-bold text-[#626A78]">Bedrooms</div>
+                      <div className="w-1/2 text-[13px] font-bold text-[#1D293D]">{property.features.bedrooms} BHK</div>
+                    </div>
+                  )}
+                  {property.features?.bathrooms && (
+                    <div className="flex py-3">
+                      <div className="w-1/2 text-[13px] font-bold text-[#626A78]">Bathrooms</div>
+                      <div className="w-1/2 text-[13px] font-bold text-[#1D293D]">{property.features.bathrooms}</div>
+                    </div>
+                  )}
+                  {property.features?.balconies != null && (
+                    <div className="flex py-3">
+                      <div className="w-1/2 text-[13px] font-bold text-[#626A78]">Balconies</div>
+                      <div className="w-1/2 text-[13px] font-bold text-[#1D293D]">{property.features.balconies}</div>
+                    </div>
+                  )}
+                  {property.features?.areaSqFt && (
+                    <div className="flex py-3">
+                      <div className="w-1/2 text-[13px] font-bold text-[#626A78]">Built-up Area</div>
+                      <div className="w-1/2 text-[13px] font-bold text-[#1D293D]">{formatArea(property.features.areaSqFt, property.sizeUnit || 'sq. ft')}</div>
+                    </div>
+                  )}
+                  {property.features?.floor != null && (
+                    <div className="flex py-3">
+                      <div className="w-1/2 text-[13px] font-bold text-[#626A78]">Floor</div>
+                      <div className="w-1/2 text-[13px] font-bold text-[#1D293D]">{property.features.floor}</div>
+                    </div>
+                  )}
+                  {property.features?.totalFloors && (
+                    <div className="flex py-3">
+                      <div className="w-1/2 text-[13px] font-bold text-[#626A78]">Total Floors</div>
+                      <div className="w-1/2 text-[13px] font-bold text-[#1D293D]">{property.features.totalFloors}</div>
+                    </div>
+                  )}
+                  {property.features?.facing && (
+                    <div className="flex py-3">
+                      <div className="w-1/2 text-[13px] font-bold text-[#626A78]">Facing</div>
+                      <div className="w-1/2 text-[13px] font-bold text-[#1D293D] capitalize">{property.features.facing.replace(/_/g, ' ')}</div>
+                    </div>
+                  )}
+                  {property.features?.parking != null && (
+                    <div className="flex py-3">
+                      <div className="w-1/2 text-[13px] font-bold text-[#626A78]">Car Parking</div>
+                      <div className="w-1/2 text-[13px] font-bold text-[#1D293D]">{property.features.parking} Covered</div>
+                    </div>
+                  )}
+                  {property.features?.furnishing && (
+                    <div className="flex py-3">
+                      <div className="w-1/2 text-[13px] font-bold text-[#626A78]">Furnishing</div>
+                      <div className="w-1/2 text-[13px] font-bold text-[#1D293D] capitalize">{property.features.furnishing.replace(/_/g, ' ')}</div>
+                    </div>
+                  )}
+                  {property.features?.age && (
+                    <div className="flex py-3">
+                      <div className="w-1/2 text-[13px] font-bold text-[#626A78]">Property Age</div>
+                      <div className="w-1/2 text-[13px] font-bold text-[#1D293D] capitalize">{property.features.age.replace(/_/g, ' ')}</div>
+                    </div>
+                  )}
+                  {property.features?.possessionStatus && (
+                    <div className="flex py-3">
+                      <div className="w-1/2 text-[13px] font-bold text-[#626A78]">Possession Status</div>
+                      <div className="w-1/2 text-[13px] font-bold text-[#1D293D] capitalize">{property.features.possessionStatus.replace(/_/g, ' ')}</div>
+                    </div>
+                  )}
+                  {property.propertyType && (
+                    <div className="flex py-3">
+                      <div className="w-1/2 text-[13px] font-bold text-[#626A78]">Property Type</div>
+                      <div className="w-1/2 text-[13px] font-bold text-[#1D293D] capitalize">{property.propertyType}</div>
+                    </div>
+                  )}
+                  {property.owner?.role && (
+                    <div className="flex py-3">
+                      <div className="w-1/2 text-[13px] font-bold text-[#626A78]">Listed By</div>
+                      <div className="w-1/2 text-[13px] font-bold text-[#1D293D] capitalize">{property.owner.role}</div>
+                    </div>
+                  )}
+                  {property.reraNumber && (
+                    <div className="flex py-3 border-b-transparent">
+                      <div className="w-1/2 text-[13px] font-bold text-[#626A78]">RERA ID</div>
+                      <div className="w-1/2 text-[13px] font-bold text-[#1D293D]">{property.reraNumber}</div>
+                    </div>
+                  )}
                 </div>
               </div>
 
               {/* Location Section */}
               <div className="pt-4">
                 <h3 className="text-[15px] font-extrabold text-[#1D293D] mb-4">Location:</h3>
-                <p className="text-sm text-[#626A78] leading-relaxed mb-4">
-                  The apartment has intelligent control via a mobile application. Premium natural materials - wood, stone tiles, cast concrete - are found in many places in the living space.
-                </p>
-                <p className="text-sm text-[#626A78] leading-relaxed mb-6">
-                  The property is located above Passeig de Gràcia, there is an excellent transport connection. The nearby housing estate provides complete civic amenities, including shops, cafes, restaurants, schools, kindergartens and many other benefits.
-                </p>
+                {property.address && (
+                  <p className="text-sm text-[#626A78] leading-relaxed mb-6">
+                    {[property.address.street, property.address.locality, property.address.city, property.address.state, property.address.pincode].filter(Boolean).join(', ')}
+                  </p>
+                )}
 
                 <div className="bg-white rounded-2xl overflow-hidden shadow-sm border border-slate-100 p-2 relative">
                   <div className="h-64 rounded-xl overflow-hidden bg-slate-100 relative z-0 pointer-events-none">
@@ -493,7 +528,7 @@ The apartment offers extraordinary comfort, has a first-class interior from the 
               </div>
 
               {/* Conditional Bank Details */}
-              {property.status === 'in-auction' && (
+              {property.status === 'in-auction' && property.auctionDetails?.bankName && (
                 <div className="bg-white rounded-[20px] shadow-[0_2px_10px_rgba(0,0,0,0.03)] border border-slate-100/50 p-6 md:p-8 mt-8">
                   <h2 className="text-lg font-extrabold text-[#1D293D] mb-6">Bank & Auction Details</h2>
                   <div className="flex flex-col md:flex-row gap-8 items-start justify-between">
@@ -502,9 +537,9 @@ The apartment offers extraordinary comfort, has a first-class interior from the 
                         <BsBank size={24} />
                       </div>
                       <div className="flex-1">
-                        <h3 className="font-extrabold text-[#1D293D] text-[15px]">State Bank of India</h3>
-                        <p className="text-[13px] text-[#626A78] mt-0.5">Secunderabad Circle</p>
-                        <p className="text-[13px] text-[#626A78]">Hyderabad, Telangana</p>
+                        <h3 className="font-extrabold text-[#1D293D] text-[15px]">{property.auctionDetails.bankName}</h3>
+                        {property.auctionDetails.bankBranch && <p className="text-[13px] text-[#626A78] mt-0.5">{property.auctionDetails.bankBranch}</p>}
+                        {property.auctionDetails.bankLocation && <p className="text-[13px] text-[#626A78]">{property.auctionDetails.bankLocation}</p>}
                         <button className="mt-3 px-6 py-2 rounded border border-[#0E9B00] text-[#0E9B00] text-xs font-bold hover:bg-[#ECFCE6] transition-colors inline-block">
                           Contact Bank
                         </button>
@@ -512,15 +547,19 @@ The apartment offers extraordinary comfort, has a first-class interior from the 
                     </div>
 
                     <div className="w-full md:w-1/2 space-y-4 md:border-l border-slate-200 md:pl-8">
-                      <div>
-                        <p className="text-[11px] font-bold text-[#1D293D] mb-1">Authorized Officer</p>
-                        <p className="text-[13px] text-[#626A78]">Mr. Rajesh Kumar</p>
-                      </div>
-                      <div>
-                        <p className="text-[11px] font-bold text-[#1D293D] mb-1">Contact</p>
-                        <p className="text-[13px] text-[#626A78]">+91 40 2789 1234</p>
-                        <p className="text-[13px] text-[#626A78] mt-0.5">recovery.hyd@statebankofindia.com</p>
-                      </div>
+                      {property.auctionDetails.authorizedOfficer && (
+                        <div>
+                          <p className="text-[11px] font-bold text-[#1D293D] mb-1">Authorized Officer</p>
+                          <p className="text-[13px] text-[#626A78]">{property.auctionDetails.authorizedOfficer}</p>
+                        </div>
+                      )}
+                      {(property.auctionDetails.bankPhone || property.auctionDetails.bankEmail) && (
+                        <div>
+                          <p className="text-[11px] font-bold text-[#1D293D] mb-1">Contact</p>
+                          {property.auctionDetails.bankPhone && <p className="text-[13px] text-[#626A78]">{property.auctionDetails.bankPhone}</p>}
+                          {property.auctionDetails.bankEmail && <p className="text-[13px] text-[#626A78] mt-0.5">{property.auctionDetails.bankEmail}</p>}
+                        </div>
+                      )}
                     </div>
                   </div>
                 </div>
@@ -546,36 +585,20 @@ The apartment offers extraordinary comfort, has a first-class interior from the 
                           <p className="text-[11px] font-bold text-[#626A78] uppercase mb-1">EMD Amount</p>
                           <p className="text-lg font-extrabold text-[#1D293D]">{formatPrice(property.price * 0.1)}</p>
                         </div>
-                        <div>
-                          <p className="text-[11px] font-bold text-[#626A78] uppercase mb-1">Auction Date</p>
-                          <p className="text-sm font-extrabold text-[#1D293D]">10 Aug 2026</p>
-                        </div>
-                        <div>
-                          <p className="text-[11px] font-bold text-[#626A78] uppercase mb-1">Auction Time</p>
-                          <p className="text-sm font-extrabold text-[#1D293D]">02:00 PM</p>
-                        </div>
-                      </div>
-
-                      <div>
-                        <p className="text-[11px] font-bold text-[#626A78] mb-3">Time Remaining</p>
-                        <div className="flex gap-2">
-                          <div className="flex-1 border border-red-100 rounded-xl py-3 flex flex-col items-center justify-center bg-white shadow-sm">
-                            <span className="text-xl font-extrabold text-red-500 mb-1">02</span>
-                            <span className="text-[10px] font-bold text-[#626A78]">Days</span>
+                        {property.auctionDetails?.auctionDate && (
+                          <div>
+                            <p className="text-[11px] font-bold text-[#626A78] uppercase mb-1">Auction Date</p>
+                            <p className="text-sm font-extrabold text-[#1D293D]">
+                              {new Date(property.auctionDetails.auctionDate).toLocaleDateString('en-IN', { day: '2-digit', month: 'short', year: 'numeric' })}
+                            </p>
                           </div>
-                          <div className="flex-1 border border-red-100 rounded-xl py-3 flex flex-col items-center justify-center bg-white shadow-sm">
-                            <span className="text-xl font-extrabold text-red-500 mb-1">14</span>
-                            <span className="text-[10px] font-bold text-[#626A78]">Hours</span>
+                        )}
+                        {property.auctionDetails?.auctionTime && (
+                          <div>
+                            <p className="text-[11px] font-bold text-[#626A78] uppercase mb-1">Auction Time</p>
+                            <p className="text-sm font-extrabold text-[#1D293D]">{property.auctionDetails.auctionTime}</p>
                           </div>
-                          <div className="flex-1 border border-red-100 rounded-xl py-3 flex flex-col items-center justify-center bg-white shadow-sm">
-                            <span className="text-xl font-extrabold text-red-500 mb-1">32</span>
-                            <span className="text-[10px] font-bold text-[#626A78]">Min</span>
-                          </div>
-                          <div className="flex-1 border border-red-100 rounded-xl py-3 flex flex-col items-center justify-center bg-white shadow-sm">
-                            <span className="text-xl font-extrabold text-red-500 mb-1">45</span>
-                            <span className="text-[10px] font-bold text-[#626A78]">Sec</span>
-                          </div>
-                        </div>
+                        )}
                       </div>
 
                       <div className="mt-8 space-y-3">
@@ -590,68 +613,86 @@ The apartment offers extraordinary comfort, has a first-class interior from the 
                   </div>
 
                   {/* Bidding Information */}
-                  <div className="bg-white rounded-[20px] shadow-sm border border-slate-100/50 p-6 md:p-8 mt-6">
-                    <h3 className="text-lg font-extrabold text-[#1D293D] mb-6">Bidding Information</h3>
-                    <div className="space-y-4">
-                      <div className="flex justify-between items-start">
-                        <span className="text-sm font-bold text-[#1D293D]">Bid Increment</span>
-                        <span className="text-sm text-[#4B566B]">₹5 Lakh</span>
-                      </div>
-                      <div className="flex justify-between items-start">
-                        <span className="text-sm font-bold text-[#1D293D]">Last Date for EMD</span>
-                        <span className="text-sm text-[#4B566B] text-right">22 May 2026<br />05:00 PM</span>
-                      </div>
-                      <div className="flex justify-between items-start">
-                        <span className="text-sm font-bold text-[#1D293D]">Inspection Date</span>
-                        <span className="text-sm text-[#4B566B] text-right">15 May 2026<br />11:00 AM - 04:00 PM</span>
-                      </div>
-                      <div className="flex justify-between items-start">
-                        <span className="text-sm font-bold text-[#1D293D]">EMD Payment Mode</span>
-                        <span className="text-sm text-[#4B566B]">NEFT / RTGS / DD</span>
-                      </div>
-                      <div className="flex justify-between items-start">
-                        <span className="text-sm font-bold text-[#1D293D]">Auction Type</span>
-                        <span className="text-sm text-[#4B566B]">Online Auction</span>
-                      </div>
-                      <div className="flex justify-between items-start">
-                        <span className="text-sm font-bold text-[#1D293D]">Authority</span>
-                        <span className="text-sm text-[#4B566B]">State Bank of India</span>
-                      </div>
-                      <div className="flex justify-between items-start">
-                        <span className="text-sm font-bold text-[#1D293D]">Auction Platform</span>
-                        <span className="text-sm text-[#4B566B]">Bank's Official Portal</span>
+                  {property.auctionDetails && (
+                    <div className="bg-white rounded-[20px] shadow-sm border border-slate-100/50 p-6 md:p-8 mt-6">
+                      <h3 className="text-lg font-extrabold text-[#1D293D] mb-6">Bidding Information</h3>
+                      <div className="space-y-4">
+                        {property.auctionDetails.bidIncrement && (
+                          <div className="flex justify-between items-start">
+                            <span className="text-sm font-bold text-[#1D293D]">Bid Increment</span>
+                            <span className="text-sm text-[#4B566B]">{formatPrice(property.auctionDetails.bidIncrement)}</span>
+                          </div>
+                        )}
+                        {property.auctionDetails.emdLastDate && (
+                          <div className="flex justify-between items-start">
+                            <span className="text-sm font-bold text-[#1D293D]">Last Date for EMD</span>
+                            <span className="text-sm text-[#4B566B] text-right">
+                              {new Date(property.auctionDetails.emdLastDate).toLocaleDateString('en-IN', { day: '2-digit', month: 'short', year: 'numeric' })}
+                              {property.auctionDetails.emdLastTime && <><br />{property.auctionDetails.emdLastTime}</>}
+                            </span>
+                          </div>
+                        )}
+                        {property.auctionDetails.inspectionDate && (
+                          <div className="flex justify-between items-start">
+                            <span className="text-sm font-bold text-[#1D293D]">Inspection Date</span>
+                            <span className="text-sm text-[#4B566B] text-right">
+                              {new Date(property.auctionDetails.inspectionDate).toLocaleDateString('en-IN', { day: '2-digit', month: 'short', year: 'numeric' })}
+                              {property.auctionDetails.inspectionTime && <><br />{property.auctionDetails.inspectionTime}</>}
+                            </span>
+                          </div>
+                        )}
+                        {property.auctionDetails.emdPaymentMode && (
+                          <div className="flex justify-between items-start">
+                            <span className="text-sm font-bold text-[#1D293D]">EMD Payment Mode</span>
+                            <span className="text-sm text-[#4B566B]">{property.auctionDetails.emdPaymentMode}</span>
+                          </div>
+                        )}
+                        {property.auctionDetails.auctionType && (
+                          <div className="flex justify-between items-start">
+                            <span className="text-sm font-bold text-[#1D293D]">Auction Type</span>
+                            <span className="text-sm text-[#4B566B]">{property.auctionDetails.auctionType}</span>
+                          </div>
+                        )}
+                        {property.auctionDetails.bankName && (
+                          <div className="flex justify-between items-start">
+                            <span className="text-sm font-bold text-[#1D293D]">Authority</span>
+                            <span className="text-sm text-[#4B566B]">{property.auctionDetails.bankName}</span>
+                          </div>
+                        )}
+                        {property.auctionDetails.platform && (
+                          <div className="flex justify-between items-start">
+                            <span className="text-sm font-bold text-[#1D293D]">Auction Platform</span>
+                            <span className="text-sm text-[#4B566B]">{property.auctionDetails.platform}</span>
+                          </div>
+                        )}
                       </div>
                     </div>
-                  </div>
+                  )}
 
                   {/* Legal Documents */}
-                  <div className="bg-white rounded-[20px] shadow-sm border border-slate-100/50 p-6 md:p-8 mt-6">
-                    <h3 className="text-lg font-extrabold text-[#1D293D] mb-6">Legal Documents</h3>
-                    <div className="space-y-3">
-                      {[
-                        { name: 'Auction Notice', size: '245 KB' },
-                        { name: 'Property Details', size: '512 KB' },
-                        { name: 'Sale Terms & Conditions', size: '189 KB' },
-                        { name: 'EMD Payment Details', size: '150 KB' },
-                        { name: 'Title Report', size: '3.2 MB' },
-                      ].map((doc, idx) => (
-                        <div key={idx} className="flex items-center justify-between p-3 rounded-xl border border-slate-100 hover:border-[#ECFCE6] hover:bg-slate-50 transition-colors cursor-pointer group">
-                          <div className="flex items-center gap-3">
-                            <div className="w-10 h-10 rounded-lg bg-[#ECFCE6] flex items-center justify-center text-[#0E9B00]">
-                              <FiFileText size={18} />
+                  {property.auctionDetails?.documents?.length > 0 && (
+                    <div className="bg-white rounded-[20px] shadow-sm border border-slate-100/50 p-6 md:p-8 mt-6">
+                      <h3 className="text-lg font-extrabold text-[#1D293D] mb-6">Legal Documents</h3>
+                      <div className="space-y-3">
+                        {property.auctionDetails.documents.map((doc, idx) => (
+                          <a key={idx} href={doc.url} target="_blank" rel="noopener noreferrer" className="flex items-center justify-between p-3 rounded-xl border border-slate-100 hover:border-[#ECFCE6] hover:bg-slate-50 transition-colors cursor-pointer group">
+                            <div className="flex items-center gap-3">
+                              <div className="w-10 h-10 rounded-lg bg-[#ECFCE6] flex items-center justify-center text-[#0E9B00]">
+                                <FiFileText size={18} />
+                              </div>
+                              <div>
+                                <p className="font-bold text-[13px] text-[#1D293D]">{doc.name}</p>
+                                {doc.size && <p className="text-[11px] text-[#626A78]">PDF - {doc.size}</p>}
+                              </div>
                             </div>
-                            <div>
-                              <p className="font-bold text-[13px] text-[#1D293D]">{doc.name}</p>
-                              <p className="text-[11px] text-[#626A78]">PDF - {doc.size}</p>
+                            <div className="text-[#0E9B00] opacity-70 group-hover:opacity-100 p-2">
+                              <FiDownload size={16} />
                             </div>
-                          </div>
-                          <div className="text-[#0E9B00] opacity-70 group-hover:opacity-100 p-2">
-                            <FiDownload size={16} />
-                          </div>
-                        </div>
-                      ))}
+                          </a>
+                        ))}
+                      </div>
                     </div>
-                  </div>
+                  )}
                 </>
               ) : (
                 <>
@@ -668,8 +709,8 @@ The apartment offers extraordinary comfort, has a first-class interior from the 
                         )}
                       </div>
                       <div>
-                        <p className="font-bold text-[#1D293D] text-[15px]">{property.owner?.name || 'Haylie Donin'}</p>
-                        <p className="text-[13px] text-[#344186] font-bold flex items-center gap-1.5 mt-0.5"><FiPhone size={14} className="text-[#344186]" /> {property.owner?.phone || '+34 555 781 731'}</p>
+                        {property.owner?.name && <p className="font-bold text-[#1D293D] text-[15px]">{property.owner.name}</p>}
+                        {property.owner?.phone && <p className="text-[13px] text-[#344186] font-bold flex items-center gap-1.5 mt-0.5"><FiPhone size={14} className="text-[#344186]" /> {property.owner.phone}</p>}
                       </div>
                     </div>
 
@@ -721,11 +762,11 @@ The apartment offers extraordinary comfort, has a first-class interior from the 
                   </div>
 
                   {/* Key Amenities Card */}
-                  {(!isLand && (property.amenities?.length > 0 || true)) && (
+                  {(!isLand && property.amenities?.length > 0) && (
                     <div className="bg-white rounded-[20px] shadow-[0_2px_10px_rgba(0,0,0,0.03)] border border-slate-100/50 p-6 md:p-8">
                       <h3 className="text-lg font-extrabold text-[#1D293D] mb-6">Key Amenities</h3>
                       <ul className="space-y-5">
-                        {(property.amenities?.length > 0 ? property.amenities.slice(0, 6) : ['2 Cars', 'Swimming Pool', 'Balcony', 'Terrace']).map((amenity, i) => {
+                        {property.amenities.slice(0, 6).map((amenity, i) => {
                           // Try to map icons based on name
                           let Icon = FiCheck;
                           const lower = amenity.toLowerCase();
@@ -750,7 +791,7 @@ The apartment offers extraordinary comfort, has a first-class interior from the 
             </div>
           </div>
         </div>
-      </div>
+        </div>
 
       {/* Full Screen Map Modal */}
       {showMapModal && (
