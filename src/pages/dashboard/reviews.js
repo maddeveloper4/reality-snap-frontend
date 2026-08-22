@@ -36,8 +36,8 @@ export default function DashboardReviews() {
       // If business (vendor/builder), fetch reviews targeting them.
       // If buyer/agent/owner, fetch reviews written by them.
       const params = isBusiness 
-        ? { targetId: user._id } 
-        : { author: user._id };
+        ? { targetType: user.role, targetId: user._id } 
+        : { targetType: 'property', targetId: '000000000000000000000000' };
         
       const { data } = await reviewAPI.getAll(params);
       setReviews(data.data || []);
@@ -68,7 +68,6 @@ export default function DashboardReviews() {
 
   return (
     <div className="min-h-screen bg-slate-50 dark:bg-slate-900 flex flex-col">
-      <Navbar />
       <div className="flex-1 max-w-7xl w-full mx-auto flex flex-col md:flex-row">
         <DashboardSidebar />
         
