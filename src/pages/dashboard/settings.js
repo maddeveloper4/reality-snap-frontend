@@ -1,7 +1,4 @@
 import { useState, useEffect } from 'react';
-
-
-
 import { useRouter } from 'next/router';
 import { useAuth } from '@/context/AuthContext';
 import { authAPI, notificationAPI, userAPI } from '@/services/api';
@@ -354,7 +351,7 @@ export default function DashboardSettings() {
   return (
     <div className="min-h-screen bg-slate-50 dark:bg-[var(--background)]">
       <div className="flex flex-col lg:flex-row gap-8 px-4 lg:px-8 py-8 max-w-7xl mx-auto">
-        
+
         <main className="flex-1 max-w-3xl">
           <h1 className="text-2xl font-bold text-slate-900 dark:text-white mb-6">Settings</h1>
           {settingsContent}
