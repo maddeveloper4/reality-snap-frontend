@@ -1,3 +1,4 @@
+import 'maplibre-gl/dist/maplibre-gl.css';
 import '@/styles/globals.css';
 import { Inter } from 'next/font/google';
 import { ThemeProvider } from 'next-themes';

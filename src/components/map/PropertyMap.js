@@ -1,7 +1,6 @@
 import React, { useState, useEffect, useRef } from 'react';
 import Map, { Marker, Popup, NavigationControl, Source, Layer } from 'react-map-gl/maplibre';
 import * as maplibregl from 'maplibre-gl';
-import 'maplibre-gl/dist/maplibre-gl.css';
 
 // Fix Next.js Web Worker issue by loading from CDN
 if (typeof window !== 'undefined') {
@@ -74,7 +73,7 @@ export default function PropertyMap({ properties = [], isDrawingMode, onPolygonC
         mapLib={maplibregl}
         {...viewState}
         onMove={evt => setViewState(evt.viewState)}
-        mapStyle="https://basemaps.cartocdn.com/gl/positron-gl-style/style.json"
+        mapStyle="https://tiles.openfreemap.org/styles/liberty"
         onClick={handleMapClick}
       >
         <NavigationControl position="bottom-right" />
