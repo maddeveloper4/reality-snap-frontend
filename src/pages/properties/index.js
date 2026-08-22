@@ -547,7 +547,7 @@ export default function PropertiesPage() {
           </div>
         ) : view === 'map' ? (
           /* FULL SCREEN MAP SEARCH */
-          <div className="fixed inset-0 top-[72px] z-10 bg-slate-100 flex">
+          <div className="fixed inset-0 md:left-[80px] top-[72px] z-10 bg-slate-100 flex">
             {/* The Map Background */}
             <div className="absolute inset-0">
               <PropertyMap 
