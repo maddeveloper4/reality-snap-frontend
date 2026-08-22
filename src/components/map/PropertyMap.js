@@ -1,11 +1,11 @@
 import React, { useState, useEffect, useRef } from 'react';
 import Map, { Marker, Popup, NavigationControl, Source, Layer } from 'react-map-gl/maplibre';
-import { setWorkerUrl } from 'maplibre-gl';
+import * as maplibregl from 'maplibre-gl';
 import 'maplibre-gl/dist/maplibre-gl.css';
 
 // Fix Next.js Web Worker issue by loading from CDN
 if (typeof window !== 'undefined') {
-  setWorkerUrl("/maplibre-worker.js");
+  maplibregl.setWorkerUrl("/maplibre-worker.js");
 }
 import Link from 'next/link';
 import { FiExternalLink, FiMapPin } from 'react-icons/fi';
@@ -71,6 +71,7 @@ export default function PropertyMap({ properties = [], isDrawingMode, onPolygonC
     <div className="w-full h-full relative z-0">
       <Map
         ref={mapRef}
+        mapLib={maplibregl}
         {...viewState}
         onMove={evt => setViewState(evt.viewState)}
         mapStyle="https://basemaps.cartocdn.com/gl/positron-gl-style/style.json"
