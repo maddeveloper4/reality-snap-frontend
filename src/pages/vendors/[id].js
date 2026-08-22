@@ -148,7 +148,7 @@ export default function VendorDetailPage() {
           </div>
 
           {/* Vendor Header Info */}
-          <div className="bg-white border-[6px] border-dashed border-[#0066FF] p-4 flex flex-col md:flex-row md:items-center justify-between gap-4 mb-8">
+          <div className="bg-white p-4 flex flex-col md:flex-row md:items-center justify-between gap-4 mb-8">
             <div>
               <div className="flex items-center gap-3 mb-1.5">
                 <h1 className="text-3xl font-bold text-[#1D293D]">{vendor.name}</h1>
