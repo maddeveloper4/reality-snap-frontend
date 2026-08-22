@@ -1,6 +1,6 @@
 import { useState, useEffect } from 'react';
 
-import AdminSidebar from '@/components/layout/AdminSidebar';
+
 
 import { useRouter } from 'next/router';
 import { useAuth } from '@/context/AuthContext';
@@ -141,8 +141,6 @@ export default function DashboardSettings() {
       setPhoneLoading(false);
     }
   };
-
-  const isAdmin = user?.role === 'admin' || user?.role === 'superadmin';
 
   const settingsContent = (
     <>
@@ -351,19 +349,7 @@ export default function DashboardSettings() {
     </>
   );
 
-  if (isAdmin) {
-    return (
-      <div className="min-h-screen bg-slate-50 dark:bg-[var(--background)]">
-        <div className="flex flex-col lg:flex-row">
-          <AdminSidebar />
-          <main className="flex-1 p-6 max-w-3xl">
-            <h1 className="text-2xl font-bold text-slate-900 dark:text-white mb-6">Settings</h1>
-            {settingsContent}
-          </main>
-        </div>
-      </div>
-    );
-  }
+
 
   return (
     <div className="min-h-screen bg-slate-50 dark:bg-[var(--background)]">

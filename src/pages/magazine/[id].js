@@ -12,7 +12,7 @@ const MagazineFlipBook = dynamic(() => import('@/components/common/MagazineFlipB
 const Page = React.forwardRef((props, ref) => {
   return (
     <div className="page bg-white h-full shadow-[inset_0_0_20px_rgba(0,0,0,0.05)] border-l border-r border-slate-100/50" ref={ref} data-density="soft">
-      <div className="page-content px-8 py-10 h-full flex flex-col">
+      <div className="page-content px-8 py-10 h-full flex flex-col overflow-y-auto custom-scrollbar relative z-10">
         {props.children}
       </div>
     </div>
@@ -93,7 +93,7 @@ export default function MagazineViewerPage() {
         {/* Digital Magazine Viewer Container */}
         <div className="relative w-full max-w-[1200px] mx-auto mb-10 print:shadow-none print:p-0 print:m-0">
           
-          <div className="flex justify-center w-full min-h-[600px] drop-shadow-2xl">
+          <div className="flex justify-center w-full h-[750px] drop-shadow-2xl">
             <MagazineFlipBook 
               width={550} 
               height={700} 
