@@ -257,6 +257,9 @@ export default function MagazineViewerPage() {
       </div>
 
       <style jsx global>{`
+        body {
+          overflow-y: scroll;
+        }
         .magazine-flipbook {
           /* Add some natural page curvature shadows */
         }
