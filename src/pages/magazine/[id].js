@@ -177,7 +177,7 @@ export default function MagazineViewerPage() {
                   </div>
                   
                   <div className="w-full h-[220px] shrink-0 bg-slate-100 mb-8 relative">
-                     <ImageWithFallback src={null} alt="" className="w-full h-full object-cover" />
+                     <ImageWithFallback src={article.page2Image || null} alt="" className="w-full h-full object-cover" />
                   </div>
                   
                   <div className="text-center shrink-0 mb-6">

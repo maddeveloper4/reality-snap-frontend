@@ -26,7 +26,8 @@ export default function ArticleEditor() {
     status: 'draft',
     featured: false,
     authorName: '',
-    thumbnail: null
+    thumbnail: null,
+    page2Image: null
   });
 
   useEffect(() => {
@@ -60,7 +61,8 @@ export default function ArticleEditor() {
           status: found.status || 'draft',
           featured: found.featured || false,
           authorName: found.author?.name || found.authorName || 'Admin',
-          thumbnail: found.thumbnail || found.coverImage || null
+          thumbnail: found.thumbnail || found.coverImage || null,
+          page2Image: found.page2Image || null
         });
       }
     } catch (error) {
@@ -81,7 +83,7 @@ export default function ArticleEditor() {
     }));
   };
 
-  const handleImageUpload = async (e) => {
+  const handleImageUpload = async (e, field) => {
     const file = e.target.files?.[0];
     if (!file) return;
 
@@ -95,7 +97,7 @@ export default function ArticleEditor() {
         headers: { 'Content-Type': 'multipart/form-data' }
       });
       if (res.data.data?.[0]) {
-        setForm(prev => ({ ...prev, thumbnail: res.data.data[0] }));
+        setForm(prev => ({ ...prev, [field]: res.data.data[0] }));
         toast.success('Image uploaded');
       }
     } catch (err) {
@@ -109,11 +111,21 @@ export default function ArticleEditor() {
     e.preventDefault();
     setSaving(true);
     try {
+      const payload = { ...form };
+      if (payload.thumbnail && typeof payload.thumbnail !== 'string') {
+        payload.coverImage = payload.thumbnail.url || payload.thumbnail;
+      } else if (payload.thumbnail) {
+        payload.coverImage = payload.thumbnail;
+      }
+      if (payload.page2Image && typeof payload.page2Image !== 'string') {
+        payload.page2Image = payload.page2Image.url || payload.page2Image;
+      }
+
       if (isEdit) {
-        await magazineAPI.update(id, form);
+        await magazineAPI.update(id, payload);
         toast.success('Article updated successfully');
       } else {
-        const res = await magazineAPI.create(form);
+        const res = await magazineAPI.create(payload);
         toast.success('Article created successfully');
         router.push(`/dashboard/magazine/${res.data.data._id}`);
       }
@@ -269,7 +281,31 @@ export default function ArticleEditor() {
                         <span className="text-xs text-slate-500 block mb-2">{uploadingImage ? 'Uploading...' : 'No cover image'}</span>
                         <label className="text-xs font-bold text-brand-600 hover:text-brand-700 cursor-pointer">
                           <span>Upload Image</span>
-                          <input type="file" className="hidden" accept="image/*" onChange={handleImageUpload} disabled={uploadingImage} />
+                          <input type="file" className="hidden" accept="image/*" onChange={(e) => handleImageUpload(e, 'thumbnail')} disabled={uploadingImage} />
+                        </label>
+                      </div>
+                    )}
+                  </div>
+
+                  <label className="block text-xs font-bold text-slate-700 dark:text-slate-300 mt-4 mb-2">Page 2 Image</label>
+                  <div className="border-2 border-dashed border-slate-200 dark:border-slate-700 rounded-xl p-4 text-center">
+                    {form.page2Image ? (
+                      <div className="relative rounded-lg overflow-hidden h-32 mb-2">
+                        <img src={form.page2Image.url || form.page2Image} alt="Page 2" className="w-full h-full object-cover" />
+                        <button 
+                          onClick={() => setForm({...form, page2Image: null})}
+                          className="absolute top-2 right-2 p-1 bg-red-500 text-white rounded hover:bg-red-600"
+                        >
+                          &times;
+                        </button>
+                      </div>
+                    ) : (
+                      <div className="py-4">
+                        <FiImage className="mx-auto h-8 w-8 text-slate-400 mb-2" />
+                        <span className="text-xs text-slate-500 block mb-2">{uploadingImage ? 'Uploading...' : 'No secondary image'}</span>
+                        <label className="text-xs font-bold text-brand-600 hover:text-brand-700 cursor-pointer">
+                          <span>Upload Image</span>
+                          <input type="file" className="hidden" accept="image/*" onChange={(e) => handleImageUpload(e, 'page2Image')} disabled={uploadingImage} />
                         </label>
                       </div>
                     )}
