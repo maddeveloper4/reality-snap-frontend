@@ -2,7 +2,7 @@
 import { useState } from 'react';
 import Link from 'next/link';
 import { useAuth } from '@/context/AuthContext';
-import { FiMapPin, FiHeart, FiEdit2, FiTrash2 } from 'react-icons/fi';
+import { FiMapPin, FiHeart, FiEdit2, FiTrash2, FiCheckCircle } from 'react-icons/fi';
 import { LuBedDouble, LuBath, LuRuler } from 'react-icons/lu';
 import { MdOutlineApartment } from 'react-icons/md';
 import { formatPrice } from '@/utils/cn';
@@ -130,8 +130,11 @@ export default function PropertyCard({
 
       <div className="flex flex-1 flex-col px-1 pt-3.5">
         <Link href={link}>
-          <h3 className="line-clamp-1 text-[15px] font-semibold text-ink-900 dark:text-white transition group-hover:text-brand-600">
+          <h3 className="line-clamp-1 flex items-center gap-1.5 text-[15px] font-semibold text-ink-900 dark:text-white transition group-hover:text-brand-600">
             {title}
+            {property.isVerified && (
+              <FiCheckCircle size={16} className="text-brand-500 shrink-0" title="Verified Property" />
+            )}
           </h3>
         </Link>
 
