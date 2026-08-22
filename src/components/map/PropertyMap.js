@@ -1,4 +1,4 @@
-import React, { useState, useEffect, useRef } from 'react';
+import { useState, useEffect, useRef } from 'react';
 import Map, { Marker, Popup, NavigationControl, Source, Layer } from 'react-map-gl/maplibre';
 import * as maplibregl from 'maplibre-gl';
 
@@ -19,7 +19,7 @@ export default function PropertyMap({ properties = [], isDrawingMode, onPolygonC
     pitch: 60, // 3D Isometric view
     bearing: -17.6
   });
-  
+
   const mapRef = useRef();
   const [popupInfo, setPopupInfo] = useState(null);
   const [points, setPoints] = useState(polygonPoints || []);
@@ -56,12 +56,12 @@ export default function PropertyMap({ properties = [], isDrawingMode, onPolygonC
   const onMouseMove = (e) => {
     const map = mapRef.current?.getMap();
     if (!map) return;
-    
+
     const features = map.queryRenderedFeatures(e.point, { layers: ['building-3d'] });
     if (features.length > 0) {
       map.getCanvas().style.cursor = 'pointer';
       const feature = features[0];
-      
+
       if (feature.id && hoveredBuildingId !== feature.id) {
         if (hoveredBuildingId) {
           map.setFeatureState({ source: 'openmaptiles', sourceLayer: 'building', id: hoveredBuildingId }, { hover: false });
@@ -123,7 +123,7 @@ export default function PropertyMap({ properties = [], isDrawingMode, onPolygonC
         interactiveLayerIds={['building-3d']}
       >
         <NavigationControl position="bottom-right" />
-        
+
         {/* Draw Polygon Layer */}
         {polygonData && (
           <Source type="geojson" data={polygonData}>
@@ -143,17 +143,17 @@ export default function PropertyMap({ properties = [], isDrawingMode, onPolygonC
             />
           </Source>
         )}
-        
+
         {/* Draw Markers */}
         {(Array.isArray(properties) ? properties : []).map(property => {
           if (!property.location?.coordinates || property.location.coordinates.length < 2) return null;
           const [lng, lat] = property.location.coordinates;
           const imageUrl = property.media?.[0]?.url || property.images?.[0]?.url;
-          
+
           return (
-            <Marker 
+            <Marker
               key={property._id}
-              longitude={lng} 
+              longitude={lng}
               latitude={lat}
               anchor="bottom"
               onClick={e => {
@@ -219,7 +219,7 @@ export default function PropertyMap({ properties = [], isDrawingMode, onPolygonC
           </Popup>
         )}
       </Map>
-      
+
       <style jsx global>{`
         .property-popup .maplibregl-popup-content {
           padding: 0;
