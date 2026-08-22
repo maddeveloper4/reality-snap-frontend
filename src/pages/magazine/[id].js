@@ -7,7 +7,7 @@ import { magazineAPI } from '@/services/api';
 import { FiArrowLeft, FiChevronLeft, FiChevronRight, FiZoomIn, FiZoomOut, FiDownload } from 'react-icons/fi';
 import ImageWithFallback from '@/components/common/ImageWithFallback';
 
-const HTMLFlipBook = dynamic(() => import('react-pageflip'), { ssr: false });
+const MagazineFlipBook = dynamic(() => import('@/components/common/MagazineFlipBook'), { ssr: false });
 
 const Page = React.forwardRef((props, ref) => {
   return (
@@ -94,7 +94,7 @@ export default function MagazineViewerPage() {
         <div className="relative w-full max-w-[1200px] mx-auto mb-10 print:shadow-none print:p-0 print:m-0">
           
           <div className="flex justify-center w-full min-h-[600px] drop-shadow-2xl">
-            <HTMLFlipBook 
+            <MagazineFlipBook 
               width={550} 
               height={700} 
               size="stretch"
@@ -106,7 +106,7 @@ export default function MagazineViewerPage() {
               showCover={false}
               mobileScrollSupport={true}
               className="magazine-flipbook"
-              ref={bookRef}
+              flipBookRef={bookRef}
               onFlip={onFlip}
               usePortrait={true}
             >
@@ -166,7 +166,7 @@ export default function MagazineViewerPage() {
                      </div>
                   </div>
                </Page>
-            </HTMLFlipBook>
+            </MagazineFlipBook>
           </div>
 
           {/* Navigation Arrows */}
