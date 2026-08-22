@@ -23,6 +23,8 @@ export default function DashboardLeads() {
   const [statusFilter, setStatusFilter] = useState('');
   const [typeFilter, setTypeFilter] = useState('');
   const [searchTerm, setSearchTerm] = useState('');
+  const [startDate, setStartDate] = useState('');
+  const [endDate, setEndDate] = useState('');
 
   useEffect(() => { if (authLoading) return;
     if (!user) router.push('/auth/login'); else fetchLeads(); }, [user]);
@@ -88,6 +90,20 @@ export default function DashboardLeads() {
 
             {/* Search & Type Filters */}
             <div className="flex flex-col sm:flex-row gap-3">
+              <div className="flex gap-2">
+                <input 
+                  type="date" 
+                  value={startDate}
+                  onChange={(e) => setStartDate(e.target.value)}
+                  className="px-3 py-2 w-full sm:w-auto bg-white dark:bg-slate-800 border border-slate-200 dark:border-slate-700 rounded-lg text-sm focus:outline-none focus:border-brand-500 text-slate-500"
+                />
+                <input 
+                  type="date" 
+                  value={endDate}
+                  onChange={(e) => setEndDate(e.target.value)}
+                  className="px-3 py-2 w-full sm:w-auto bg-white dark:bg-slate-800 border border-slate-200 dark:border-slate-700 rounded-lg text-sm focus:outline-none focus:border-brand-500 text-slate-500"
+                />
+              </div>
               <div className="relative">
                 <FiSearch className="absolute left-3 top-1/2 -translate-y-1/2 text-slate-400" size={14} />
                 <input 
@@ -121,7 +137,15 @@ export default function DashboardLeads() {
                 lead.email?.toLowerCase().includes(searchTerm.toLowerCase()) ||
                 lead.phone?.includes(searchTerm);
               const matchesType = !typeFilter || lead.type === typeFilter;
-              return matchesSearch && matchesType;
+              
+              let matchesDate = true;
+              if (startDate || endDate) {
+                const leadDate = new Date(lead.createdAt);
+                if (startDate && leadDate < new Date(startDate)) matchesDate = false;
+                if (endDate && leadDate > new Date(endDate + 'T23:59:59')) matchesDate = false;
+              }
+
+              return matchesSearch && matchesType && matchesDate;
             });
 
             if (loading) return <div className="space-y-3">{[...Array(5)].map((_, i) => <div key={i} className="h-20 bg-slate-200 dark:bg-slate-800 rounded-xl animate-pulse"></div>)}</div>;
