@@ -11,8 +11,8 @@ const MagazineFlipBook = dynamic(() => import('@/components/common/MagazineFlipB
 
 const Page = React.forwardRef((props, ref) => {
   return (
-    <div className="page bg-white h-full shadow-[inset_0_0_20px_rgba(0,0,0,0.05)] border-l border-r border-slate-100/50" ref={ref} data-density="soft">
-      <div className="page-content px-8 py-10 h-full flex flex-col relative z-10 overflow-hidden">
+    <div className="page bg-white h-full shadow-[inset_0_0_20px_rgba(0,0,0,0.05)] border-l border-r border-slate-100/50 overflow-hidden" ref={ref} data-density="soft">
+      <div className="page-content px-8 py-10 h-full flex flex-col relative z-10">
         {props.children}
       </div>
     </div>
@@ -33,26 +33,30 @@ export default function MagazineViewerPage() {
   // Chunk content to divide across pages
   const contentChunks = [];
   if (article) {
-    const rawContent = article.content || '';
-    // Split by sentences to ensure we don't exceed page limits and cause overflow
-    const sentences = rawContent.match(/[^.!?\n]+[.!?\n]+/g) || [rawContent];
+    let rawContent = article.content || '';
+    
+    // Remove numbering from headings (e.g. "### 1. Title" -> "### Title")
+    rawContent = rawContent.replace(/###\s*\d+\.\s*/g, '### ');
+    
+    // Split by paragraphs instead of sentences to keep formatting intact
+    const paragraphs = rawContent.split(/\n|<br\s*\/?>/).filter(p => p.trim().length > 0);
     
     let currentChunk = '';
     let pageIndex = 0;
     
-    sentences.forEach(sentence => {
-      let text = sentence.trim();
+    paragraphs.forEach(p => {
+      let text = p.trim();
       if (!text) return;
       
       // Format basic markdown if present
-      if (text.includes('###')) {
-         text = text.replace(/###\s*(.*)/, '<strong class="block text-brand-700 mt-4 mb-1 text-base">$1</strong>');
+      if (text.startsWith('### ')) {
+         text = text.replace(/^###\s*(.*)/, '<strong class="block text-brand-700 mt-4 mb-1 text-base">$1</strong>');
       } else {
-         text = text + ' ';
+         text = text + '<br/><br/>';
       }
       
       // Page 0 and 1 have images, so less text space
-      let limit = (pageIndex < 2) ? 400 : 1200; 
+      let limit = (pageIndex < 2) ? 350 : 1200; 
       
       if (currentChunk.length + text.length > limit && currentChunk.length > 0) {
         contentChunks.push(currentChunk);
@@ -107,12 +111,12 @@ export default function MagazineViewerPage() {
   };
 
   return (
-    <div className="bg-[#F4F6F9] min-h-[calc(100vh-80px)] pt-6 pb-20">
+    <div className="bg-[#F4F6F9] min-h-[calc(100vh-80px)] pt-6 pb-20 overflow-x-hidden">
       <Head>
         <title>{article.title} · Reality Snap Magazine Viewer</title>
       </Head>
 
-      <div className="max-w-[1400px] mx-auto px-4">
+      <div className="max-w-[1400px] mx-auto px-4 relative">
         
         {/* Top Header */}
         <div className="flex justify-between items-center mb-6 print:hidden">
