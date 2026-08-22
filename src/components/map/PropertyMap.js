@@ -11,7 +11,6 @@ import Link from 'next/link';
 import { FiExternalLink, FiMapPin } from 'react-icons/fi';
 
 export default function PropertyMap({ properties = [], isDrawingMode, onPolygonChange, polygonPoints = [] }) {
-  const [hoveredBuildingId, setHoveredBuildingId] = useState(null);
   const [viewState, setViewState] = useState({
     longitude: 78.4744, // Default to Hyderabad
     latitude: 17.3616,
@@ -53,47 +52,6 @@ export default function PropertyMap({ properties = [], isDrawingMode, onPolygonC
     }
   }, [properties]);
 
-  const onMouseMove = (e) => {
-    const map = mapRef.current?.getMap();
-    if (!map) return;
-
-    const features = map.queryRenderedFeatures(e.point, { layers: ['building-3d'] });
-    if (features.length > 0) {
-      map.getCanvas().style.cursor = 'pointer';
-      const feature = features[0];
-
-      if (feature.id && hoveredBuildingId !== feature.id) {
-        if (hoveredBuildingId) {
-          map.setFeatureState({ source: 'openmaptiles', sourceLayer: 'building', id: hoveredBuildingId }, { hover: false });
-        }
-        map.setFeatureState({ source: 'openmaptiles', sourceLayer: 'building', id: feature.id }, { hover: true });
-        setHoveredBuildingId(feature.id);
-      }
-    } else {
-      map.getCanvas().style.cursor = '';
-      if (hoveredBuildingId) {
-        map.setFeatureState({ source: 'openmaptiles', sourceLayer: 'building', id: hoveredBuildingId }, { hover: false });
-        setHoveredBuildingId(null);
-      }
-    }
-  };
-
-  const onMapLoad = (e) => {
-    const map = e.target;
-    try {
-      const originalColor = map.getPaintProperty('building-3d', 'fill-extrusion-color');
-      map.setPaintProperty('building-3d', 'fill-extrusion-color', [
-        'case',
-        ['boolean', ['feature-state', 'hover'], false],
-        '#22c55e',
-        originalColor || '#dfdfdf'
-      ]);
-      map.setPaintProperty('building-3d', 'fill-extrusion-color-transition', { duration: 300 });
-    } catch (err) {
-      console.warn("Could not setup building hover state", err);
-    }
-  };
-
   const handleMapClick = (e) => {
     if (!isDrawingMode) return;
     const newPoints = [...points, [e.lngLat.lng, e.lngLat.lat]];
@@ -118,9 +76,6 @@ export default function PropertyMap({ properties = [], isDrawingMode, onPolygonC
         onMove={evt => setViewState(evt.viewState)}
         mapStyle="https://tiles.openfreemap.org/styles/liberty"
         onClick={handleMapClick}
-        onMouseMove={onMouseMove}
-        onLoad={onMapLoad}
-        interactiveLayerIds={['building-3d']}
       >
         <NavigationControl position="bottom-right" />
 
