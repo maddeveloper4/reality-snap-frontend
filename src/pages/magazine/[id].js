@@ -12,7 +12,7 @@ const MagazineFlipBook = dynamic(() => import('@/components/common/MagazineFlipB
 const Page = React.forwardRef((props, ref) => {
   return (
     <div className="page bg-white h-full shadow-[inset_0_0_20px_rgba(0,0,0,0.05)] border-l border-r border-slate-100/50" ref={ref} data-density="soft">
-      <div className="page-content px-8 py-10 h-full flex flex-col relative z-10">
+      <div className="page-content px-8 py-10 h-full flex flex-col relative z-10 overflow-hidden">
         {props.children}
       </div>
     </div>
@@ -34,24 +34,38 @@ export default function MagazineViewerPage() {
   const contentChunks = [];
   if (article) {
     const rawContent = article.content || '';
-    // Simple chunking by approximate length to fit page limits (~1000 chars per page)
-    const paragraphs = rawContent.split(/\n\n|<br\s*\/?>|<p>|<\/p>/).filter(p => p.trim().length > 0);
+    // Split by sentences to ensure we don't exceed page limits and cause overflow
+    const sentences = rawContent.match(/[^.!?\n]+[.!?\n]+/g) || [rawContent];
     
     let currentChunk = '';
-    paragraphs.forEach(p => {
-      // Remove basic HTML tags for cleaner text flow if needed, but we'll use dangerouslySetInnerHTML
-      const text = p.trim();
-      if (currentChunk.length + text.length > 1000 && currentChunk.length > 0) {
+    let pageIndex = 0;
+    
+    sentences.forEach(sentence => {
+      let text = sentence.trim();
+      if (!text) return;
+      
+      // Format basic markdown if present
+      if (text.includes('###')) {
+         text = text.replace(/###\s*(.*)/, '<strong class="block text-brand-700 mt-4 mb-1 text-base">$1</strong>');
+      } else {
+         text = text + ' ';
+      }
+      
+      // Page 0 and 1 have images, so less text space
+      let limit = (pageIndex < 2) ? 400 : 1200; 
+      
+      if (currentChunk.length + text.length > limit && currentChunk.length > 0) {
         contentChunks.push(currentChunk);
         currentChunk = '';
+        pageIndex++;
       }
-      currentChunk += text + '<br/><br/>';
+      currentChunk += text;
     });
     if (currentChunk) contentChunks.push(currentChunk);
   }
   
-  if (contentChunks.length === 0) contentChunks.push('<p>No content available.</p>');
-  if (contentChunks.length === 1) contentChunks.push('<p></p>'); // Ensure at least 2 chunks
+  if (contentChunks.length === 0) contentChunks.push('No content available.');
+  if (contentChunks.length === 1) contentChunks.push(' '); // Ensure at least 2 chunks
 
   const totalPages = 2 + Math.max(0, contentChunks.length - 2) + 2;
 
@@ -136,33 +150,33 @@ export default function MagazineViewerPage() {
             >
                {/* PAGE 1: LEFT */}
                <Page>
-                  <div className="h-[100px] mb-6 flex flex-col justify-end pb-2">
+                  <div className="h-[100px] shrink-0 mb-6 flex flex-col justify-end pb-2">
                     <h1 className="text-4xl font-serif font-bold text-[#1D293D] leading-tight line-clamp-2">
                       {article.title || "How to Stage Your Home for a Quick Sale"}
                     </h1>
                   </div>
                   
-                  <div className="w-full h-[250px] bg-slate-100 mb-6 relative shrink-0">
+                  <div className="w-full h-[220px] shrink-0 bg-slate-100 mb-6 relative">
                      <ImageWithFallback src={article.coverImage?.url || null} alt="" className="w-full h-full object-cover" />
                   </div>
                   
-                  <h3 className="text-2xl font-serif text-[#1D293D] mb-4">The race to buy through super</h3>
+                  <h3 className="text-2xl shrink-0 font-serif text-[#1D293D] mb-2">The race to buy through super</h3>
                   <div className="text-sm text-[#4B566B] text-justify leading-relaxed gap-6" dangerouslySetInnerHTML={{ __html: contentChunks[0] }}></div>
                </Page>
 
                {/* PAGE 2: RIGHT */}
                <Page>
-                  <div className="h-[100px] mb-6 flex flex-col justify-end pb-2">
+                  <div className="h-[100px] shrink-0 mb-6 flex flex-col justify-end pb-2">
                     <div className="text-right text-xs font-bold text-[#626A78] uppercase tracking-wider">
                       Wednesday, August 12, 2026
                     </div>
                   </div>
                   
-                  <div className="w-full h-[250px] bg-slate-100 mb-8 relative shrink-0">
+                  <div className="w-full h-[220px] shrink-0 bg-slate-100 mb-8 relative">
                      <ImageWithFallback src={null} alt="" className="w-full h-full object-cover" />
                   </div>
                   
-                  <div className="text-center mb-6">
+                  <div className="text-center shrink-0 mb-6">
                      <p className="text-xs font-bold text-[#0E9B00] uppercase tracking-widest mb-1">Presented By</p>
                      <p className="font-serif text-lg text-[#1D293D]">Jarro & "Y" Kay & Burton</p>
                   </div>
