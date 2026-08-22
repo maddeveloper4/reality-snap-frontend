@@ -119,7 +119,7 @@
      References the next/font variable directly so it works regardless of @theme inline. */
   h1, h2, h3, h4 {
     font-family: var(--font-inter), ui-sans-serif, system-ui, -apple-system, "Segoe UI", sans-serif;
-    font-weight: 700;
+    font-weight: 600;
     letter-spacing: -0.02em;
     color: var(--secondary);
   }
