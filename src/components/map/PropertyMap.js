@@ -1,231 +1,185 @@
-import React, { useState, useEffect, useRef } from 'react';
-import Map, { Marker, Popup, NavigationControl, Source, Layer } from 'react-map-gl';
-import 'mapbox-gl/dist/mapbox-gl.css';
+import { useEffect, useState } from 'react';
+import { MapContainer, TileLayer, Marker, Popup, useMap, useMapEvents, Polygon } from 'react-leaflet';
+import 'leaflet/dist/leaflet.css';
+import L from 'leaflet';
 import Link from 'next/link';
 import { FiExternalLink, FiMapPin } from 'react-icons/fi';
 
-const MAPBOX_TOKEN = process.env.NEXT_PUBLIC_MAPBOX_TOKEN || 'pk.eyJ1IjoibWFwYm94IiwiYSI6ImNpejY4M29iazA2Z2gycXA4N2pmbDZmangifQ.-g_vE53SD2WrJ6tFX7QHmA';
+// Fix Leaflet's default icon path issues with Next.js/Webpack
+delete L.Icon.Default.prototype._getIconUrl;
+L.Icon.Default.mergeOptions({
+  iconRetinaUrl: 'https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.7.1/images/marker-icon-2x.png',
+  iconUrl: 'https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.7.1/images/marker-icon.png',
+  shadowUrl: 'https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.7.1/images/marker-shadow.png',
+});
 
-export default function PropertyMap({ properties = [], isDrawingMode, onPolygonChange, polygonPoints = [] }) {
-  const [viewState, setViewState] = useState({
-    longitude: 78.4744, // Default to Hyderabad
-    latitude: 17.3616,
-    zoom: 12,
-    pitch: 60, // 3D Isometric view
-    bearing: -17.6
-  });
+// Create a custom photo icon for each property
+const createPhotoIcon = (property) => {
+  const imageUrl = property.media?.[0]?.url || property.images?.[0]?.url || '';
   
-  const mapRef = useRef();
-  const [popupInfo, setPopupInfo] = useState(null);
-  const [points, setPoints] = useState(polygonPoints || []);
+  // A clean, simple house SVG icon to use as a fallback
+  const houseSvg = `
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="w-6 h-6 text-slate-400">
+      <path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"></path>
+      <polyline points="9 22 9 12 15 12 15 22"></polyline>
+    </svg>
+  `;
 
-  useEffect(() => {
-    setPoints(polygonPoints || []);
-  }, [polygonPoints]);
+  return new L.divIcon({
+    className: 'bg-transparent border-none',
+    html: `
+      <div class="relative w-12 h-12">
+        <div class="absolute inset-0 bg-white rounded-lg shadow-lg border-2 border-white overflow-hidden transition-transform duration-200 hover:scale-110 hover:border-brand-500 hover:z-50 cursor-pointer flex items-center justify-center bg-slate-50">
+          <!-- The fallback icon or the actual image -->
+          ${imageUrl 
+            ? `<img src="${imageUrl}" class="absolute inset-0 w-full h-full object-cover z-10 bg-white" alt="Property marker" onerror="this.style.display='none'" />` 
+            : `<div class="absolute inset-0 flex items-center justify-center">${houseSvg}</div>`
+          }
+        </div>
+        <div class="absolute -bottom-2 left-1/2 -translate-x-1/2 w-0 h-0 border-l-[6px] border-l-transparent border-r-[6px] border-r-transparent border-t-[8px] border-t-white drop-shadow-md"></div>
+      </div>
+    `,
+    iconSize: [48, 56],
+    iconAnchor: [24, 56],
+    popupAnchor: [0, -56],
+  });
+};
 
-  // Fit bounds when properties change
+// Component to dynamically fit bounds of all markers
+function MapBounds({ properties }) {
+  const map = useMap();
   useEffect(() => {
-    if (properties && properties.length > 0 && mapRef.current) {
-      let minLng = Infinity, minLat = Infinity, maxLng = -Infinity, maxLat = -Infinity;
+    if (properties && properties.length > 0) {
+      const bounds = L.latLngBounds();
       let hasValidCoords = false;
       properties.forEach(p => {
         if (p.location?.coordinates && p.location.coordinates.length === 2) {
-          const [lng, lat] = p.location.coordinates;
-          minLng = Math.min(minLng, lng);
-          minLat = Math.min(minLat, lat);
-          maxLng = Math.max(maxLng, lng);
-          maxLat = Math.max(maxLat, lat);
+          // MongoDB coordinates are [longitude, latitude], Leaflet needs [latitude, longitude]
+          bounds.extend([p.location.coordinates[1], p.location.coordinates[0]]);
           hasValidCoords = true;
         }
       });
-
-      if (hasValidCoords && minLng !== Infinity) {
-        mapRef.current.fitBounds(
-          [[minLng, minLat], [maxLng, maxLat]],
-          { padding: 50, duration: 1000, maxZoom: 15 }
-        );
+      if (hasValidCoords && bounds.isValid()) {
+        map.fitBounds(bounds, { padding: [50, 50], maxZoom: 15 });
       }
     }
-  }, [properties]);
+  }, [properties, map]);
+  return null;
+}
 
-  const onMapLoad = (event) => {
-    const map = event.target;
-    
-    // Add 3D buildings layer
-    const layers = map.getStyle().layers;
-    const labelLayerId = layers.find(
-      (layer) => layer.type === 'symbol' && layer.layout['text-field']
-    )?.id;
+// Component to handle map clicks for drawing polygons
+function MapClickHandler({ points, setPoints, isDrawing, onChange }) {
+  useMapEvents({
+    click(e) {
+      if (!isDrawing) return;
+      const newPoints = [...points, [e.latlng.lat, e.latlng.lng]];
+      setPoints(newPoints);
+      if (onChange) onChange(newPoints);
+    },
+  });
+  return null;
+}
 
-    if (!map.getSource('composite')) return; // Safety check
+export default function PropertyMap({ properties = [], isDrawingMode, onPolygonChange, polygonPoints = [] }) {
+  // Default to Hyderabad
+  const center = [17.3616, 78.4744];
+  
+  const [points, setPoints] = useState(polygonPoints);
 
-    map.addLayer(
-      {
-        id: '3d-buildings',
-        source: 'composite',
-        'source-layer': 'building',
-        filter: ['==', 'extrude', 'true'],
-        type: 'fill-extrusion',
-        minzoom: 14,
-        paint: {
-          'fill-extrusion-color': '#e2e8f0', // Light grayscale
-          'fill-extrusion-height': [
-            'interpolate',
-            ['linear'],
-            ['zoom'],
-            14,
-            0,
-            14.05,
-            ['get', 'height']
-          ],
-          'fill-extrusion-base': [
-            'interpolate',
-            ['linear'],
-            ['zoom'],
-            14,
-            0,
-            14.05,
-            ['get', 'min_height']
-          ],
-          'fill-extrusion-opacity': 0.9
-        }
-      },
-      labelLayerId
-    );
-  };
-
-  const handleMapClick = (e) => {
-    if (!isDrawingMode) return;
-    const newPoints = [...points, [e.lngLat.lng, e.lngLat.lat]];
-    setPoints(newPoints);
-    if (onPolygonChange) onPolygonChange(newPoints);
-  };
-
-  const polygonData = points.length >= 3 ? {
-    type: 'Feature',
-    geometry: {
-      type: 'Polygon',
-      coordinates: [[...points, points[0]]] // Close the polygon
-    }
-  } : null;
-
+  // Sync prop changes
+  useEffect(() => {
+    setPoints(polygonPoints || []);
+  }, [JSON.stringify(polygonPoints)]);
+  
   return (
     <div className="w-full h-full relative z-0">
-      <Map
-        ref={mapRef}
-        {...viewState}
-        onMove={evt => setViewState(evt.viewState)}
-        mapStyle="mapbox://styles/mapbox/light-v11"
-        mapboxAccessToken={MAPBOX_TOKEN}
-        onLoad={onMapLoad}
-        onClick={handleMapClick}
+      <MapContainer 
+        center={center} 
+        zoom={12} 
+        scrollWheelZoom={true} 
+        style={{ height: '100%', width: '100%' }}
+        zoomControl={false}
       >
-        <NavigationControl position="bottom-right" />
+        <TileLayer
+          attribution='&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> contributors &copy; <a href="https://carto.com/attributions">CARTO</a>'
+          url="https://{s}.basemaps.cartocdn.com/light_all/{z}/{x}/{y}{r}.png"
+        />
         
-        {/* Draw Polygon Layer */}
-        {polygonData && (
-          <Source type="geojson" data={polygonData}>
-            <Layer
-              type="fill"
-              paint={{
-                'fill-color': '#0E9B00',
-                'fill-opacity': 0.2,
-              }}
-            />
-            <Layer
-              type="line"
-              paint={{
-                'line-color': '#0E9B00',
-                'line-width': 2,
-              }}
-            />
-          </Source>
+        <MapClickHandler 
+          points={points} 
+          setPoints={setPoints} 
+          isDrawing={isDrawingMode} 
+          onChange={onPolygonChange} 
+        />
+
+        {points.length > 0 && (
+          <>
+            {points.map((p, i) => (
+              <Marker key={`pt-${i}`} position={p} opacity={isDrawingMode ? 1 : 0.5} />
+            ))}
+            {points.length >= 3 && (
+              <Polygon positions={points} color="#0E9B00" fillColor="#0E9B00" fillOpacity={0.2} />
+            )}
+          </>
         )}
         
-        {/* Draw Markers */}
         {(Array.isArray(properties) ? properties : []).map(property => {
           if (!property.location?.coordinates || property.location.coordinates.length < 2) return null;
-          const [lng, lat] = property.location.coordinates;
-          const imageUrl = property.media?.[0]?.url || property.images?.[0]?.url;
           
           return (
             <Marker 
-              key={property._id}
-              longitude={lng} 
-              latitude={lat}
-              anchor="bottom"
-              onClick={e => {
-                e.originalEvent.stopPropagation();
-                setPopupInfo(property);
-              }}
+              key={property._id} 
+              position={[property.location.coordinates[1], property.location.coordinates[0]]}
+              icon={createPhotoIcon(property)}
             >
-              <div className="relative w-12 h-12 cursor-pointer transition-transform duration-200 hover:scale-110 hover:z-50">
-                <div className="absolute inset-0 bg-white rounded-lg shadow-lg border-2 border-white overflow-hidden flex items-center justify-center bg-slate-50">
-                  {imageUrl ? (
-                    <img src={imageUrl} className="w-full h-full object-cover z-10 bg-white" alt="Property marker" />
-                  ) : (
-                    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" className="w-6 h-6 text-slate-400">
-                      <path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"></path>
-                      <polyline points="9 22 9 12 15 12 15 22"></polyline>
-                    </svg>
+              <Popup className="property-popup">
+                <div className="w-48 overflow-hidden rounded-xl bg-white shadow-lg">
+                  {(property.media?.[0] || property.images?.[0]) && (
+                    <div className="h-24 w-full bg-slate-200 relative">
+                      <img src={property.media?.[0]?.url || property.images?.[0]?.url} alt={property.title} className="w-full h-full object-cover" />
+                    </div>
                   )}
+                  <div className="p-3">
+                    <h4 className="font-bold text-sm text-slate-900 truncate mb-1">{property.title}</h4>
+                    <p className="text-xs text-slate-500 mb-2 truncate flex items-center gap-1">
+                      <FiMapPin size={10} /> {property.locality || property.city || 'Unknown Location'}
+                    </p>
+                    <div className="flex justify-between items-center mt-2 pt-2 border-t border-slate-100">
+                      <div className="font-bold text-[#0E9B00]">
+                        ${(property.price || 0).toLocaleString()}
+                      </div>
+                      <Link href={`/properties/${property._id}`} className="text-xs font-bold text-blue-600 hover:underline flex items-center gap-1">
+                        View <FiExternalLink size={10} />
+                      </Link>
+                    </div>
+                  </div>
                 </div>
-                <div className="absolute -bottom-2 left-1/2 -translate-x-1/2 w-0 h-0 border-l-[6px] border-l-transparent border-r-[6px] border-r-transparent border-t-[8px] border-t-white drop-shadow-md"></div>
-              </div>
+              </Popup>
             </Marker>
           );
         })}
-
-        {popupInfo && (
-          <Popup
-            anchor="bottom"
-            longitude={popupInfo.location.coordinates[0]}
-            latitude={popupInfo.location.coordinates[1]}
-            offset={[0, -56]}
-            onClose={() => setPopupInfo(null)}
-            closeButton={false}
-            className="property-popup"
-          >
-            <div className="w-48 overflow-hidden rounded-xl bg-white shadow-xl">
-              {(popupInfo.media?.[0] || popupInfo.images?.[0]) && (
-                <div className="h-24 w-full bg-slate-200 relative">
-                  <img src={popupInfo.media?.[0]?.url || popupInfo.images?.[0]?.url} alt={popupInfo.title} className="w-full h-full object-cover" />
-                </div>
-              )}
-              <div className="p-3">
-                <h4 className="font-bold text-sm text-slate-900 truncate mb-1">{popupInfo.title}</h4>
-                <p className="text-xs text-slate-500 mb-2 truncate flex items-center gap-1">
-                  <FiMapPin size={10} /> {popupInfo.locality || popupInfo.city || 'Unknown Location'}
-                </p>
-                <div className="flex justify-between items-center mt-2 pt-2 border-t border-slate-100">
-                  <div className="font-bold text-[#0E9B00]">
-                    ${(popupInfo.price || 0).toLocaleString()}
-                  </div>
-                  <Link href={`/properties/${popupInfo._id}`} className="text-xs font-bold text-blue-600 hover:underline flex items-center gap-1">
-                    View <FiExternalLink size={10} />
-                  </Link>
-                </div>
-              </div>
-            </div>
-          </Popup>
-        )}
-      </Map>
+        
+        <MapBounds properties={properties} />
+      </MapContainer>
       
+      {/* Add custom styles for the popup */}
       <style jsx global>{`
-        .property-popup .mapboxgl-popup-content {
+        .leaflet-popup-content-wrapper {
           padding: 0;
           overflow: hidden;
           border-radius: 12px;
           border: none;
           box-shadow: 0 10px 25px -5px rgba(0, 0, 0, 0.1), 0 8px 10px -6px rgba(0, 0, 0, 0.1);
         }
-        .property-popup .mapboxgl-popup-tip {
-          display: none;
+        .leaflet-popup-content {
+          margin: 0;
+          width: 100% !important;
         }
-        .mapboxgl-ctrl-bottom-right {
-          bottom: 20px;
-          right: 20px;
+        .leaflet-container {
+          font-family: inherit;
         }
+        /* Optional: enhance the grayscale effect even further if needed */
+        /* .leaflet-tile-pane { filter: contrast(1.05) brightness(1.05); } */
       `}</style>
     </div>
   );
