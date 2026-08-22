@@ -1,7 +1,6 @@
 import { useEffect, useState } from 'react';
 import { useRouter } from 'next/router';
 import { useAuth } from '@/context/AuthContext';
-import DashboardSidebar from '@/components/layout/DashboardSidebar';
 import Navbar from '@/components/layout/Navbar';
 import { builderAPI } from '@/services/api';
 import toast from 'react-hot-toast';
@@ -79,8 +78,7 @@ export default function BuilderProfilePage() {
     <div className="min-h-screen bg-slate-50 dark:bg-slate-900 flex flex-col">
       <Navbar />
       <div className="flex-1 max-w-7xl w-full mx-auto flex flex-col md:flex-row">
-        <DashboardSidebar />
-        
+                
         <main className="flex-1 p-6 md:p-10 border-l border-slate-200 dark:border-slate-800">
           <div className="max-w-4xl mx-auto">
             <h1 className="text-3xl font-extrabold text-slate-900 dark:text-white mb-2">Builder Profile</h1>

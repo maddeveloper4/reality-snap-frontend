@@ -7,6 +7,7 @@ import { GoogleOAuthProvider } from '@react-oauth/google';
 import { Toaster, ToastBar, toast } from 'react-hot-toast';
 import Navbar from '@/components/layout/Navbar';
 import SideRail from '@/components/layout/SideRail';
+import DashboardSidebar from '@/components/layout/DashboardSidebar';
 import MobileTabBar from '@/components/layout/MobileTabBar';
 import Footer from '@/components/layout/Footer';
 import CookieConsent from '@/components/layout/CookieConsent';
@@ -30,7 +31,7 @@ export default function App({ Component, pageProps }) {
   const router = useRouter();
   const isNoLayout = noLayoutRoutes.includes(router.pathname);
   const isCustomLayout = router.pathname.startsWith('/admin') || router.pathname.startsWith('/vendor/') || router.pathname === '/vendor';
-  const isDashboard = router.pathname.startsWith('/dashboard');
+  const isDashboard = router.pathname.startsWith('/dashboard') || router.pathname === '/saved' || router.pathname === '/saved-searches' || router.pathname === '/notifications';
   const [mounted, setMounted] = useState(false);
 
   useEffect(() => {
@@ -84,6 +85,7 @@ export default function App({ Component, pageProps }) {
                 <Navbar />
                 <div className="flex flex-1 min-h-0">
                   {mounted && !isCustomLayout && !isDashboard && <SideRail />}
+                  {mounted && isDashboard && <DashboardSidebar />}
                   {/* pb clears the fixed mobile tab bar; lg+ uses the side rail instead */}
                   <div className="flex-1 flex flex-col min-w-0">
                     <main className="flex-1 pb-16 lg:pb-0">

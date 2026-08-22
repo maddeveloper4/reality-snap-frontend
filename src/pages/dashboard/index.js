@@ -6,7 +6,6 @@ import { propertyAPI, leadAPI, vendorAPI } from '@/services/api';
 import { formatPrice, timeAgo } from '@/utils/cn';
 import { getDashboardLinks, VENDOR_CATEGORIES } from '@/utils/dashboardNav';
 import { FiPlus, FiList, FiUsers, FiBarChart2, FiSettings, FiCreditCard, FiEye, FiMessageSquare, FiTrendingUp, FiPackage, FiEdit, FiTrash2, FiPause, FiPlay, FiBriefcase } from 'react-icons/fi';
-import DashboardSidebar from '@/components/layout/DashboardSidebar';
 
 export default function DashboardPage() {
   const { user, loading: authLoading } = useAuth();
@@ -83,8 +82,7 @@ export default function DashboardPage() {
     <div className="min-h-screen bg-slate-50 dark:bg-[var(--background)]">
       <div className="flex flex-col lg:flex-row gap-8 px-4 lg:px-8 py-8 max-w-7xl mx-auto">
         {/* Sidebar */}
-        <DashboardSidebar />
-
+        
         {/* Main Content */}
         <main className="flex-1 space-y-6">
           <div className="flex items-center justify-between">

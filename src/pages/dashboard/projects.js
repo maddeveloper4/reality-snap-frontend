@@ -1,5 +1,4 @@
 import { useState, useEffect } from 'react';
-import DashboardSidebar from '@/components/layout/DashboardSidebar';
 import Link from 'next/link';
 import { useRouter } from 'next/router';
 import { useAuth } from '@/context/AuthContext';
@@ -49,8 +48,7 @@ export default function DashboardProjects() {
   return (
     <div className="max-w-7xl mx-auto px-4 py-8">
       <div className="grid lg:grid-cols-[16rem_1fr] gap-6">
-        <DashboardSidebar />
-
+        
         <main className="min-w-0">
           <h1 className="text-2xl font-bold text-ink-900 dark:text-white mb-6">My Projects</h1>
 

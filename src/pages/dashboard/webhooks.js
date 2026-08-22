@@ -1,5 +1,5 @@
 import { useState, useEffect } from 'react';
-import DashboardSidebar from '@/components/layout/DashboardSidebar';
+
 import AdminSidebar from '@/components/layout/AdminSidebar';
 import Navbar from '@/components/layout/Navbar';
 import { useAuth } from '@/context/AuthContext';
@@ -151,7 +151,7 @@ export default function DashboardWebhooks() {
     <div className="min-h-screen bg-slate-50 dark:bg-[var(--background)]">
       {isAdmin ? <Navbar /> : null}
       <div className={`flex flex-col lg:flex-row ${isAdmin ? '' : 'gap-8 px-4 lg:px-8 py-8 max-w-7xl mx-auto h-[calc(100vh-2rem)]'}`}>
-        {isAdmin ? <AdminSidebar /> : <DashboardSidebar />}
+        {isAdmin ? <AdminSidebar /> : }
         <main className={`flex-1 ${isAdmin ? 'p-6 max-w-5xl mx-auto w-full' : 'max-w-5xl overflow-y-auto pr-2 pb-20'}`}>
           <h1 className="text-2xl font-bold text-slate-900 dark:text-white mb-6">Integrations & Webhooks</h1>
           {webhooksContent}

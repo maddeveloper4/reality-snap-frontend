@@ -6,7 +6,7 @@ import { propertyAPI, uploadAPI } from '@/services/api';
 import { HYDERABAD_LOCALITIES, CITY, STATE } from '@/utils/locations';
 import toast from 'react-hot-toast';
 import { FiArrowLeft, FiArrowRight, FiUpload, FiLock } from 'react-icons/fi';
-import DashboardSidebar from '@/components/layout/DashboardSidebar';
+
 import { formatPrice } from '@/utils/cn';
 
 const steps = ['Property Type', 'Details', 'Location', 'Media', 'Pricing', 'Review'];
@@ -249,7 +249,7 @@ export default function EditListingPage() {
   return (
     <div className="min-h-screen bg-slate-50 dark:bg-[var(--background)]">
       <div className="flex flex-col lg:flex-row gap-8 px-4 lg:px-8 py-8 max-w-7xl mx-auto">
-        <DashboardSidebar />
+        
 
         {isFetching ? (
           <main className="flex-1 p-6 lg:p-8 flex items-center justify-center">

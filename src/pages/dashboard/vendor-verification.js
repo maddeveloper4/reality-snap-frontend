@@ -1,7 +1,6 @@
 import { useEffect, useMemo, useState } from 'react';
 import { useRouter } from 'next/router';
 import { useAuth } from '@/context/AuthContext';
-import DashboardSidebar from '@/components/layout/DashboardSidebar';
 import { uploadAPI, userAPI } from '@/services/api';
 import { FiCheckCircle, FiClock, FiFileText, FiShield, FiUploadCloud } from 'react-icons/fi';
 
@@ -103,8 +102,7 @@ export default function VendorVerificationPage() {
   return (
     <div className="min-h-screen bg-slate-50 dark:bg-[var(--background)]">
       <div className="flex flex-col lg:flex-row gap-8 px-4 lg:px-8 py-8 max-w-7xl mx-auto">
-        <DashboardSidebar />
-        <main className="flex-1 min-w-0">
+                <main className="flex-1 min-w-0">
           <div className="mx-auto w-full max-w-5xl">
             <div className="mb-8 rounded-3xl border border-ink-100 bg-[radial-gradient(circle_at_top_left,_rgba(34,197,94,0.12),_transparent_45%),linear-gradient(180deg,_#ffffff,_#f8fafc)] p-6 shadow-sm dark:border-white/10 dark:bg-[radial-gradient(circle_at_top_left,_rgba(34,197,94,0.16),_transparent_45%),linear-gradient(180deg,_rgba(15,23,42,0.95),_rgba(15,23,42,0.9))]">
               <div className="flex flex-col gap-6 lg:flex-row lg:items-end lg:justify-between">

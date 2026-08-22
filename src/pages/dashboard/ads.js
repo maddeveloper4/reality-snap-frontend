@@ -1,5 +1,4 @@
 import { useState, useEffect } from 'react';
-import DashboardSidebar from '@/components/layout/DashboardSidebar';
 import { useAuth } from '@/context/AuthContext';
 import { adAPI } from '@/services/api';
 import { FiTrendingUp, FiPlus, FiBarChart2 } from 'react-icons/fi';
@@ -25,8 +24,7 @@ export default function DashboardAds() {
     <div className="min-h-screen bg-slate-50 dark:bg-[var(--background)]">
       <div className="max-w-7xl mx-auto px-4 py-8">
         <div className="grid lg:grid-cols-[16rem_1fr] gap-6">
-          <DashboardSidebar />
-          <main className="min-w-0">
+                    <main className="min-w-0">
             <div className="flex items-center justify-between mb-6">
               <h1 className="text-2xl font-bold text-ink-900 dark:text-white flex items-center gap-2">
                 <FiTrendingUp className="text-brand-600" /> Ad Campaigns

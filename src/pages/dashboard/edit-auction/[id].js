@@ -3,7 +3,6 @@ import Head from 'next/head';
 import { useRouter } from 'next/router';
 import { useAuth } from '@/context/AuthContext';
 import { propertyAPI, auctionAPI } from '@/services/api';
-import DashboardSidebar from '@/components/layout/DashboardSidebar';
 import MediaUploader from '@/components/common/MediaUploader';
 import { FiDollarSign, FiCalendar, FiHome, FiAlertCircle } from 'react-icons/fi';
 import toast from 'react-hot-toast';
@@ -157,8 +156,7 @@ export default function EditAuctionPage() {
       </Head>
       
       <div className="min-h-screen bg-slate-50 flex flex-col md:flex-row">
-        <DashboardSidebar />
-        
+                
         <main className="flex-1 p-4 md:p-8">
           <div className="max-w-3xl mx-auto">
             

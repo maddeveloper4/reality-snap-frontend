@@ -8,7 +8,7 @@ import { VENDOR_CATEGORIES, VENDOR_PRICING_TYPES } from '@/utils/dashboardNav';
 import { HYDERABAD_LOCALITIES, CITY, STATE } from '@/utils/locations';
 import toast from 'react-hot-toast';
 import { FiArrowLeft, FiArrowRight, FiPlus, FiX, FiLock, FiShield } from 'react-icons/fi';
-import DashboardSidebar from '@/components/layout/DashboardSidebar';
+
 
 const steps = ['Business', 'Experience', 'Location & Contact', 'Pricing & Media', 'Review'];
 
@@ -214,7 +214,7 @@ export default function VendorListingPage() {
     return (
       <div className="min-h-screen bg-slate-50 dark:bg-[var(--background)]">
         <div className="flex flex-col lg:flex-row gap-8 px-4 lg:px-8 py-8 max-w-7xl mx-auto">
-          <DashboardSidebar />
+          
           <main className="flex-1 min-w-0">
             <div className="max-w-3xl mx-auto bg-white dark:bg-slate-800 rounded-xl border border-slate-200 dark:border-slate-700 p-8">
               <h1 className="text-2xl font-bold text-slate-900 dark:text-white mb-3">Vendor KYC Required</h1>
@@ -253,7 +253,7 @@ export default function VendorListingPage() {
   return (
     <div className="min-h-screen bg-slate-50 dark:bg-[var(--background)]">
       <div className="flex flex-col lg:flex-row gap-8 px-4 lg:px-8 py-8 max-w-7xl mx-auto">
-        <DashboardSidebar />
+        
 
         <main className="flex-1 min-w-0">
           <div className="max-w-4xl mx-auto px-0 py-0 lg:py-0">

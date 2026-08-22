@@ -2,7 +2,7 @@ import { useState, useEffect } from 'react';
 import { useRouter } from 'next/router';
 import { useAuth } from '@/context/AuthContext';
 import { supportAPI } from '@/services/api';
-import DashboardSidebar from '@/components/layout/DashboardSidebar';
+
 import { FiArrowLeft, FiMessageSquare, FiClock, FiSend, FiAlertTriangle, FiX } from 'react-icons/fi';
 import toast from 'react-hot-toast';
 
@@ -85,7 +85,7 @@ export default function TicketDetailPage() {
     return (
       <div className="min-h-screen bg-slate-50 dark:bg-[var(--background)]">
         <div className="flex flex-col lg:flex-row gap-8 px-4 lg:px-8 py-8 max-w-7xl mx-auto">
-          <DashboardSidebar />
+          
           <main className="flex-1 p-6 lg:p-8 bg-white dark:bg-slate-800 rounded-2xl border border-slate-200 dark:border-slate-700">
             <div className="h-8 w-48 bg-slate-100 dark:bg-slate-700 rounded animate-pulse mb-8"></div>
             <div className="space-y-4">
@@ -105,7 +105,7 @@ export default function TicketDetailPage() {
   return (
     <div className="min-h-screen bg-slate-50 dark:bg-[var(--background)]">
       <div className="flex flex-col lg:flex-row gap-8 px-4 lg:px-8 py-8 max-w-7xl mx-auto">
-        <DashboardSidebar />
+        
         
         <main className="flex-1 bg-white dark:bg-slate-800 rounded-2xl border border-slate-200 dark:border-slate-700 flex flex-col h-[calc(100vh-4rem)]">
           {/* Header */}

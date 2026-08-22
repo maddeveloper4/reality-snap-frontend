@@ -3,7 +3,7 @@ import Link from 'next/link';
 import { useRouter } from 'next/router';
 import { useAuth } from '@/context/AuthContext';
 import { supportAPI } from '@/services/api';
-import DashboardSidebar from '@/components/layout/DashboardSidebar';
+
 import { FiPlus, FiMessageSquare, FiClock, FiCheckCircle } from 'react-icons/fi';
 
 export default function SupportDashboard() {
@@ -46,7 +46,7 @@ export default function SupportDashboard() {
   return (
     <div className="min-h-screen bg-slate-50 dark:bg-[var(--background)]">
       <div className="flex flex-col lg:flex-row gap-8 px-4 lg:px-8 py-8 max-w-7xl mx-auto">
-        <DashboardSidebar />
+        
         
         <main className="flex-1 p-6 lg:p-8 bg-white dark:bg-slate-800 rounded-2xl border border-slate-200 dark:border-slate-700">
           <div className="flex justify-between items-center mb-8">
