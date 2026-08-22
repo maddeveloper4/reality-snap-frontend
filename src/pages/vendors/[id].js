@@ -20,6 +20,7 @@ export default function VendorDetailPage() {
   const [selectedMedia, setSelectedMedia] = useState(null);
   const [selectedProject, setSelectedProject] = useState(null);
   const [showAllProjects, setShowAllProjects] = useState(false);
+  const [showAllReviews, setShowAllReviews] = useState(false);
   const [isReviewModalOpen, setIsReviewModalOpen] = useState(false);
   const [contactForm, setContactForm] = useState({ name: '', email: '', message: '' });
   const [showQuoteModal, setShowQuoteModal] = useState(false);
@@ -360,7 +361,9 @@ export default function VendorDetailPage() {
                         Write a Review
                       </button>
                     )}
-                    <Link href="#" className="text-sm font-bold text-[#0E9B00] hover:underline">View All Reviews</Link>
+                    {reviews.length > 0 && (
+                      <button onClick={() => setShowAllReviews(true)} className="text-sm font-bold text-[#0E9B00] hover:underline">View All Reviews</button>
+                    )}
                   </div>
                 </div>
 
@@ -756,6 +759,71 @@ export default function VendorDetailPage() {
                   </div>
                 ))}
               </div>
+            </div>
+          </div>
+        </div>
+      )}
+
+      {/* All Reviews Modal */}
+      {showAllReviews && (
+        <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/50 backdrop-blur-sm" onClick={() => setShowAllReviews(false)}>
+          <div className="bg-white rounded-2xl w-full max-w-4xl max-h-[85vh] overflow-hidden flex flex-col shadow-2xl relative" onClick={e => e.stopPropagation()}>
+            <div className="p-6 border-b border-slate-100 flex items-center justify-between shrink-0 sticky top-0 bg-white z-10">
+              <div>
+                <h2 className="text-xl font-bold text-[#1D293D]">All Customer Reviews</h2>
+                <div className="flex items-center gap-2 mt-1 text-sm">
+                  <span className="font-bold text-[#1D293D]">{vendor.rating?.toFixed(1) || '4.8'}</span>
+                  <div className="flex gap-0.5 text-yellow-400">
+                    {[...Array(5)].map((_, idx) => (
+                      <FiStar key={idx} className={idx < Math.round(vendor.rating || 5) ? "fill-yellow-400" : "text-slate-300"} size={14} />
+                    ))}
+                  </div>
+                  <span className="text-[#626A78]">({reviews.length} Reviews)</span>
+                </div>
+              </div>
+              <button className="w-8 h-8 flex items-center justify-center rounded-full bg-slate-100 text-slate-600 hover:bg-slate-200 transition-colors" onClick={() => setShowAllReviews(false)}>
+                <FiX size={20} />
+              </button>
+            </div>
+
+            <div className="p-6 md:p-8 overflow-y-auto bg-slate-50 flex-1 space-y-4">
+              {reviews.map((review, i) => (
+                <div key={i} className="border border-slate-200 rounded-xl p-6 bg-white shadow-sm">
+                  <div className="flex justify-between items-start mb-4">
+                    <div className="flex items-center gap-3">
+                      <div className="w-12 h-12 rounded-full bg-slate-800 text-white flex items-center justify-center font-bold text-lg">
+                        {review.user?.name?.charAt(0) || review.author?.name?.charAt(0) || 'U'}
+                      </div>
+                      <div>
+                        <p className="font-bold text-[#1D293D]">{review.user?.name || review.author?.name || 'Anonymous User'}</p>
+                        <p className="text-xs text-[#626A78]">{new Date(review.createdAt).toLocaleDateString()}</p>
+                      </div>
+                    </div>
+                    <div className="flex gap-1 text-yellow-400">
+                      {[...Array(5)].map((_, idx) => (
+                        <FiStar key={idx} className={idx < review.rating ? "fill-yellow-400" : "text-slate-300"} size={14} />
+                      ))}
+                    </div>
+                  </div>
+                  
+                  {review.title && <h4 className="font-bold text-[#1D293D] mb-2">{review.title}</h4>}
+                  
+                  <p className="text-sm text-[#4B566B] leading-relaxed">
+                    "{review.comment}"
+                  </p>
+                  
+                  {(review.pros?.length > 0 || review.cons?.length > 0) && (
+                    <div className="mt-4 pt-4 border-t border-slate-100 flex flex-wrap gap-2">
+                      {review.pros?.map((pro, idx) => (
+                        <span key={`pro-${idx}`} className="px-2 py-1 bg-green-50 text-green-700 text-xs font-medium rounded-full border border-green-100">+ {pro}</span>
+                      ))}
+                      {review.cons?.map((con, idx) => (
+                        <span key={`con-${idx}`} className="px-2 py-1 bg-red-50 text-red-700 text-xs font-medium rounded-full border border-red-100">- {con}</span>
+                      ))}
+                    </div>
+                  )}
+                </div>
+              ))}
             </div>
           </div>
         </div>
