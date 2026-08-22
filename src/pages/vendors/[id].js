@@ -33,6 +33,7 @@ export default function VendorDetailPage() {
   
   const [showAddSlotModal, setShowAddSlotModal] = useState(false);
   const [newSlot, setNewSlot] = useState({ date: '', timeSlot: '' });
+  const [showAllSlots, setShowAllSlots] = useState(false);
 
   useEffect(() => { 
     if (id) {
@@ -312,16 +313,23 @@ export default function VendorDetailPage() {
               <div className="bg-white rounded-2xl shadow-sm border border-slate-100 p-8">
                 <div className="flex justify-between items-end mb-6">
                   <h2 className="text-xl font-bold text-[#1D293D]">Consultation Slots</h2>
-                  {user?.role === 'vendor' && (
-                    <button onClick={() => setShowAddSlotModal(true)} className="text-sm font-bold text-[#0E9B00] flex items-center gap-1 hover:underline">
-                      <FiPlus /> Add Slots
-                    </button>
-                  )}
+                  <div className="flex items-center gap-4">
+                    {slots.filter(s => s.status === 'available').length > 3 && (
+                      <button onClick={() => setShowAllSlots(!showAllSlots)} className="text-sm font-bold text-[#0E9B00] hover:underline">
+                        {showAllSlots ? 'Show Less' : 'View All'}
+                      </button>
+                    )}
+                    {user?.role === 'vendor' && (
+                      <button onClick={() => setShowAddSlotModal(true)} className="text-sm font-bold text-[#0E9B00] flex items-center gap-1 hover:underline">
+                        <FiPlus /> Add Slots
+                      </button>
+                    )}
+                  </div>
                 </div>
 
                 {slots.length > 0 ? (
                   <div className="grid sm:grid-cols-2 md:grid-cols-3 gap-4">
-                    {slots.filter(s => s.status === 'available').map((slot) => (
+                    {(showAllSlots ? slots.filter(s => s.status === 'available') : slots.filter(s => s.status === 'available').slice(0, 3)).map((slot) => (
                       <div key={slot._id} className="border border-slate-200 rounded-xl p-4 hover:shadow-md transition-shadow cursor-pointer hover:border-[#0E9B00] bg-slate-50" onClick={() => { setSelectedSlot(slot); setShowBookSlotModal(true); }}>
                         <div className="flex items-center gap-2 mb-2 text-[#1D293D] font-bold">
                           <FiCalendar className="text-[#0E9B00]" /> {new Date(slot.date).toLocaleDateString()}
