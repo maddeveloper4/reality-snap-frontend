@@ -2,6 +2,10 @@ import React, { useState, useEffect, useRef } from 'react';
 import Map, { Marker, Popup, NavigationControl, Source, Layer } from 'react-map-gl/maplibre';
 import * as maplibregl from 'maplibre-gl';
 
+// Fix Next.js Web Worker issue by loading from CDN
+if (typeof window !== 'undefined') {
+  maplibregl.setWorkerUrl("/maplibre-worker.js");
+}
 
 import Link from 'next/link';
 import { FiExternalLink, FiMapPin } from 'react-icons/fi';
