@@ -169,7 +169,7 @@ export default function PropertyDetailPage() {
   return (
     <>
       <Head>
-        <title>{property.title} · Reality Snap</title>
+        <title>{`${property.title} · Reality Snap`}</title>
       </Head>
 
       
