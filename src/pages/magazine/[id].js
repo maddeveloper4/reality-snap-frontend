@@ -133,7 +133,7 @@ export default function MagazineViewerPage() {
         </div>
 
         {/* Digital Magazine Viewer Container (Hidden on Print) */}
-        <div className="relative w-full max-w-[1200px] mx-auto mb-10 print:hidden">
+        <div className="relative w-full max-w-[1200px] mx-auto mb-10 print:hidden overflow-hidden py-10 -my-10">
           
           <div className="flex justify-center w-full h-[750px] drop-shadow-2xl">
             <MagazineFlipBook 
@@ -217,11 +217,11 @@ export default function MagazineViewerPage() {
           </div>
 
           {/* Navigation Arrows */}
-          <button onClick={prevPage} className="absolute -left-12 top-1/2 -translate-y-1/2 w-10 h-10 rounded-full bg-white border border-slate-200 shadow-md flex items-center justify-center text-[#1D293D] hover:text-[#0E9B00] hover:border-[#0E9B00] transition-colors z-10 print:hidden">
+          <button onClick={prevPage} className="absolute left-4 top-1/2 -translate-y-1/2 w-10 h-10 rounded-full bg-white border border-slate-200 shadow-md flex items-center justify-center text-[#1D293D] hover:text-[#0E9B00] hover:border-[#0E9B00] transition-colors z-[100] print:hidden">
              <FiChevronLeft size={20} />
           </button>
           
-          <button onClick={nextPage} className="absolute -right-12 top-1/2 -translate-y-1/2 w-10 h-10 rounded-full bg-[#1D293D] shadow-md flex items-center justify-center text-white hover:bg-[#0E9B00] transition-colors z-10 print:hidden">
+          <button onClick={nextPage} className="absolute right-4 top-1/2 -translate-y-1/2 w-10 h-10 rounded-full bg-[#1D293D] shadow-md flex items-center justify-center text-white hover:bg-[#0E9B00] transition-colors z-[100] print:hidden">
              <FiChevronRight size={20} />
           </button>
           
@@ -257,9 +257,6 @@ export default function MagazineViewerPage() {
       </div>
 
       <style jsx global>{`
-        body {
-          overflow-y: scroll;
-        }
         .magazine-flipbook {
           /* Add some natural page curvature shadows */
         }
