@@ -44,7 +44,7 @@ export default function VendorDetailPage() {
   const fetchSlots = async () => {
     try {
       const res = await vendorAPI.getSlots(id);
-      setSlots(res.data?.data || []);
+      setSlots(res.data?.data?.slots || []);
     } catch (err) {
       console.error('Failed to load slots', err);
     }
