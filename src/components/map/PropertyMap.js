@@ -11,6 +11,7 @@ import Link from 'next/link';
 import { FiExternalLink, FiMapPin } from 'react-icons/fi';
 
 export default function PropertyMap({ properties = [], isDrawingMode, onPolygonChange, polygonPoints = [] }) {
+  const [hoveredBuilding, setHoveredBuilding] = useState(null);
   const [viewState, setViewState] = useState({
     longitude: 78.4744, // Default to Hyderabad
     latitude: 17.3616,
@@ -52,6 +53,23 @@ export default function PropertyMap({ properties = [], isDrawingMode, onPolygonC
     }
   }, [properties]);
 
+  const onMouseMove = (e) => {
+    const map = mapRef.current?.getMap();
+    if (!map) return;
+    
+    const features = map.queryRenderedFeatures(e.point, { layers: ['building-3d', 'building'] });
+    if (features.length > 0) {
+      map.getCanvas().style.cursor = 'pointer';
+      // Only update state if it's a different building to reduce re-renders
+      if (!hoveredBuilding || hoveredBuilding.id !== features[0].id) {
+        setHoveredBuilding(features[0]);
+      }
+    } else {
+      map.getCanvas().style.cursor = '';
+      if (hoveredBuilding) setHoveredBuilding(null);
+    }
+  };
+
   const handleMapClick = (e) => {
     if (!isDrawingMode) return;
     const newPoints = [...points, [e.lngLat.lng, e.lngLat.lat]];
@@ -76,8 +94,28 @@ export default function PropertyMap({ properties = [], isDrawingMode, onPolygonC
         onMove={evt => setViewState(evt.viewState)}
         mapStyle="https://tiles.openfreemap.org/styles/liberty"
         onClick={handleMapClick}
+        onMouseMove={onMouseMove}
+        interactiveLayerIds={['building-3d', 'building']}
       >
         <NavigationControl position="bottom-right" />
+        
+        {/* Hovered Building Overlay */}
+        {hoveredBuilding && (
+          <Source id="hovered-building-source" type="geojson" data={hoveredBuilding}>
+            <Layer 
+              id="hovered-building-layer" 
+              type="fill-extrusion" 
+              paint={{
+                'fill-extrusion-color': '#22c55e',
+                'fill-extrusion-color-transition': { duration: 300 },
+                'fill-extrusion-opacity': 0.8,
+                'fill-extrusion-opacity-transition': { duration: 300 },
+                'fill-extrusion-height': ['get', 'render_height'],
+                'fill-extrusion-base': ['get', 'render_min_height']
+              }}
+            />
+          </Source>
+        )}
         
         {/* Draw Polygon Layer */}
         {polygonData && (
@@ -114,6 +152,13 @@ export default function PropertyMap({ properties = [], isDrawingMode, onPolygonC
               onClick={e => {
                 e.originalEvent.stopPropagation();
                 setPopupInfo(property);
+                mapRef.current?.flyTo({
+                  center: [lng, lat],
+                  zoom: 16,
+                  pitch: 65,
+                  duration: 1500,
+                  essential: true
+                });
               }}
             >
               <div className="relative w-12 h-12 cursor-pointer transition-transform duration-200 hover:scale-110 hover:z-50">
