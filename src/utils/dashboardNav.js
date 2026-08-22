@@ -40,7 +40,7 @@ export function getDashboardLinks(role) {
       { href: '/dashboard/reviews', label: 'Customer Reviews', icon: FiStar },
       { href: '/dashboard/vendor-verification', label: 'Verification', icon: FiShield },
       { href: '/dashboard/subscription', label: 'Subscription', icon: FiCreditCard },
-      { href: '/dashboard/webhooks', label: 'Webhooks', icon: FiGlobe },
+      // { href: '/dashboard/webhooks', label: 'Webhooks', icon: FiGlobe },
       { href: '/dashboard/support', label: 'Help & Support', icon: FiHelpCircle },
       { href: '/dashboard/settings', label: 'Settings', icon: FiSettings },
     ];
@@ -92,6 +92,7 @@ export const VENDOR_CATEGORIES = [
 
 export const VENDOR_PRICING_TYPES = [
   { id: 'per_project', name: 'Per Project' },
+  { id: 'per_sqft', name: 'Per Sq. Ft.' },
   { id: 'per_day', name: 'Per Day' },
   { id: 'hourly', name: 'Hourly' },
   { id: 'custom', name: 'Custom' },

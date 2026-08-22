@@ -199,7 +199,7 @@ export default function PropertiesPage() {
 
   const mapPoints = useMemo(
     () =>
-      properties
+      (Array.isArray(properties) ? properties : [])
         .map((p) => {
           const c = p.location?.coordinates;
           if (!Array.isArray(c) || c.length < 2) return null;
