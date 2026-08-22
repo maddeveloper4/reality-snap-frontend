@@ -73,7 +73,7 @@ export default function PropertyMap({ properties = [], isDrawingMode, onPolygonC
         ref={mapRef}
         {...viewState}
         onMove={evt => setViewState(evt.viewState)}
-        mapStyle="https://tiles.openfreemap.org/styles/liberty"
+        mapStyle="https://basemaps.cartocdn.com/gl/positron-gl-style/style.json"
         onClick={handleMapClick}
       >
         <NavigationControl position="bottom-right" />
