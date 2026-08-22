@@ -67,7 +67,7 @@ export default function PropertyMap({ properties = [], isDrawingMode, onPolygonC
         ref={mapRef}
         {...viewState}
         onMove={evt => setViewState(evt.viewState)}
-        mapStyle="https://tiles.openfreemap.org/styles/liberty"
+        mapStyle="https://tiles.openfreemap.org/styles/positron"
         onClick={handleMapClick}
       >
         <NavigationControl position="bottom-right" />

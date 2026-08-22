@@ -253,7 +253,7 @@ export default function PropertiesPage() {
   return (
     <>
       <Head>
-        <title>{isRent ? 'Properties for Rent' : 'Properties for Sale'} · Reality Snap</title>
+        <title>{`${isRent ? 'Properties for Rent' : 'Properties for Sale'} · Reality Snap`}</title>
       </Head>
 
       {/* Dynamic Hero Section (Full Page + Sticky Search) */}
