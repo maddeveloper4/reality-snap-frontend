@@ -12,7 +12,7 @@ const MagazineFlipBook = dynamic(() => import('@/components/common/MagazineFlipB
 const Page = React.forwardRef((props, ref) => {
   return (
     <div className="page bg-white h-full shadow-[inset_0_0_20px_rgba(0,0,0,0.05)] border-l border-r border-slate-100/50" ref={ref} data-density="soft">
-      <div className="page-content px-8 py-10 h-full flex flex-col overflow-y-auto custom-scrollbar relative z-10">
+      <div className="page-content px-8 py-10 h-full flex flex-col relative z-10">
         {props.children}
       </div>
     </div>
@@ -28,8 +28,32 @@ export default function MagazineViewerPage() {
 
   // Digital Viewer State
   const [currentPage, setCurrentPage] = useState(0);
-  const totalPages = 4;
   const bookRef = useRef();
+
+  // Chunk content to divide across pages
+  const contentChunks = [];
+  if (article) {
+    const rawContent = article.content || '';
+    // Simple chunking by approximate length to fit page limits (~1000 chars per page)
+    const paragraphs = rawContent.split(/\n\n|<br\s*\/?>|<p>|<\/p>/).filter(p => p.trim().length > 0);
+    
+    let currentChunk = '';
+    paragraphs.forEach(p => {
+      // Remove basic HTML tags for cleaner text flow if needed, but we'll use dangerouslySetInnerHTML
+      const text = p.trim();
+      if (currentChunk.length + text.length > 1000 && currentChunk.length > 0) {
+        contentChunks.push(currentChunk);
+        currentChunk = '';
+      }
+      currentChunk += text + '<br/><br/>';
+    });
+    if (currentChunk) contentChunks.push(currentChunk);
+  }
+  
+  if (contentChunks.length === 0) contentChunks.push('<p>No content available.</p>');
+  if (contentChunks.length === 1) contentChunks.push('<p></p>'); // Ensure at least 2 chunks
+
+  const totalPages = 2 + Math.max(0, contentChunks.length - 2) + 2;
 
   useEffect(() => { 
     if (id) fetchArticle(); 
@@ -90,8 +114,8 @@ export default function MagazineViewerPage() {
            </button>
         </div>
 
-        {/* Digital Magazine Viewer Container */}
-        <div className="relative w-full max-w-[1200px] mx-auto mb-10 print:shadow-none print:p-0 print:m-0">
+        {/* Digital Magazine Viewer Container (Hidden on Print) */}
+        <div className="relative w-full max-w-[1200px] mx-auto mb-10 print:hidden">
           
           <div className="flex justify-center w-full h-[750px] drop-shadow-2xl">
             <MagazineFlipBook 
@@ -123,7 +147,7 @@ export default function MagazineViewerPage() {
                   </div>
                   
                   <h3 className="text-2xl font-serif text-[#1D293D] mb-4">The race to buy through super</h3>
-                  <div className="text-sm text-[#4B566B] text-justify leading-relaxed gap-6" dangerouslySetInnerHTML={{ __html: article.content || '<p>Placeholder content for the left side of the digital magazine spread.</p>'}}></div>
+                  <div className="text-sm text-[#4B566B] text-justify leading-relaxed gap-6" dangerouslySetInnerHTML={{ __html: contentChunks[0] }}></div>
                </Page>
 
                {/* PAGE 2: RIGHT */}
@@ -143,12 +167,17 @@ export default function MagazineViewerPage() {
                      <p className="font-serif text-lg text-[#1D293D]">Jarro & "Y" Kay & Burton</p>
                   </div>
                   
-                  <div className="text-sm text-[#4B566B] text-justify leading-relaxed gap-6">
-                     <p>Staging your home effectively can drastically reduce the time it spends on the market while potentially increasing the final sale price. The goal is to make the home appealing to the highest number of potential buyers, thereby selling a property more swiftly and for more money.</p>
-                     <br/>
-                     <p>Start by decluttering and depersonalizing the space. Buyers need to be able to envision themselves living in the home. Next, focus on maximizing light and space. Open all curtains and blinds, and ensure all light fixtures have working, high-wattage bulbs. Finally, don't ignore the exterior—curb appeal is the first impression a buyer gets.</p>
-                  </div>
+                  <div className="text-sm text-[#4B566B] text-justify leading-relaxed gap-6" dangerouslySetInnerHTML={{ __html: contentChunks[1] }}></div>
                </Page>
+
+               {/* DYNAMIC ADDITIONAL PAGES */}
+               {contentChunks.slice(2).map((chunk, idx) => (
+                 <Page key={`extra-page-${idx}`}>
+                    <div className="h-full flex flex-col pt-12 pb-12">
+                       <div className="text-sm text-[#4B566B] text-justify leading-relaxed gap-6" dangerouslySetInnerHTML={{ __html: chunk }}></div>
+                    </div>
+                 </Page>
+               ))}
 
                {/* PAGE 3 */}
                <Page>
@@ -189,6 +218,24 @@ export default function MagazineViewerPage() {
            </div>
         </div>
 
+        {/* Print-Only Document Layout */}
+        <div className="hidden print:block w-full max-w-4xl mx-auto py-8">
+           <h1 className="text-4xl font-serif font-bold text-black mb-4">
+             {article.title || "How to Stage Your Home for a Quick Sale"}
+           </h1>
+           <div className="text-sm font-bold text-gray-500 uppercase tracking-wider mb-6">
+             Reality Snap Magazine · {new Date().toLocaleDateString('en-US', { weekday: 'long', year: 'numeric', month: 'long', day: 'numeric' })}
+           </div>
+           
+           {article.coverImage?.url && (
+             <div className="w-full h-auto mb-8">
+               <img src={article.coverImage.url} alt="Cover" className="w-full h-auto rounded-lg" />
+             </div>
+           )}
+           
+           <div className="text-base text-black leading-relaxed" dangerouslySetInnerHTML={{ __html: article.content || '' }}></div>
+        </div>
+
       </div>
 
       <style jsx global>{`
@@ -202,17 +249,8 @@ export default function MagazineViewerPage() {
           border-radius: 4px;
         }
         @media print {
-          body * {
-            visibility: hidden;
-          }
-          .magazine-spread, .magazine-spread * {
-            visibility: visible;
-          }
-          .magazine-spread {
-            position: absolute;
-            left: 0;
-            top: 0;
-            width: 100%;
+          body {
+            background-color: white !important;
           }
         }
       `}</style>

@@ -150,10 +150,12 @@ export default function VendorVerificationPage() {
                         <option value="passport">Passport</option>
                       </select>
                     </div>
+                    {/* 
                     <div>
                       <label className="mb-2 block text-sm font-medium text-ink-700 dark:text-slate-300">Masked Document Number</label>
                       <input value={docNumberMasked} onChange={(e) => setDocNumberMasked(e.target.value)} placeholder="e.g. XXXX-XXXX-1234" className="w-full rounded-xl border border-ink-200 bg-white px-4 py-3 text-ink-900 outline-none transition placeholder:text-slate-400 focus:border-brand-500 focus:ring-2 focus:ring-brand-100 dark:border-white/10 dark:bg-ink-900 dark:text-white dark:focus:ring-brand-500/20" />
                     </div>
+                    */}
                   </div>
                   <div className="grid gap-4 md:grid-cols-2">
                     <div className="rounded-2xl border border-dashed border-ink-200 bg-slate-50 p-4 dark:border-white/10 dark:bg-ink-900/40">
