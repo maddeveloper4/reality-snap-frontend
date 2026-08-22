@@ -11,7 +11,7 @@ import Link from 'next/link';
 import { FiExternalLink, FiMapPin } from 'react-icons/fi';
 
 export default function PropertyMap({ properties = [], isDrawingMode, onPolygonChange, polygonPoints = [] }) {
-  const [hoveredBuilding, setHoveredBuilding] = useState(null);
+  const [hoveredBuildingId, setHoveredBuildingId] = useState(null);
   const [viewState, setViewState] = useState({
     longitude: 78.4744, // Default to Hyderabad
     latitude: 17.3616,
@@ -57,16 +57,40 @@ export default function PropertyMap({ properties = [], isDrawingMode, onPolygonC
     const map = mapRef.current?.getMap();
     if (!map) return;
     
-    const features = map.queryRenderedFeatures(e.point, { layers: ['building-3d', 'building'] });
+    const features = map.queryRenderedFeatures(e.point, { layers: ['building-3d'] });
     if (features.length > 0) {
       map.getCanvas().style.cursor = 'pointer';
-      // Only update state if it's a different building to reduce re-renders
-      if (!hoveredBuilding || hoveredBuilding.id !== features[0].id) {
-        setHoveredBuilding(features[0]);
+      const feature = features[0];
+      
+      if (feature.id && hoveredBuildingId !== feature.id) {
+        if (hoveredBuildingId) {
+          map.setFeatureState({ source: 'openmaptiles', sourceLayer: 'building', id: hoveredBuildingId }, { hover: false });
+        }
+        map.setFeatureState({ source: 'openmaptiles', sourceLayer: 'building', id: feature.id }, { hover: true });
+        setHoveredBuildingId(feature.id);
       }
     } else {
       map.getCanvas().style.cursor = '';
-      if (hoveredBuilding) setHoveredBuilding(null);
+      if (hoveredBuildingId) {
+        map.setFeatureState({ source: 'openmaptiles', sourceLayer: 'building', id: hoveredBuildingId }, { hover: false });
+        setHoveredBuildingId(null);
+      }
+    }
+  };
+
+  const onMapLoad = (e) => {
+    const map = e.target;
+    try {
+      const originalColor = map.getPaintProperty('building-3d', 'fill-extrusion-color');
+      map.setPaintProperty('building-3d', 'fill-extrusion-color', [
+        'case',
+        ['boolean', ['feature-state', 'hover'], false],
+        '#22c55e',
+        originalColor || '#dfdfdf'
+      ]);
+      map.setPaintProperty('building-3d', 'fill-extrusion-color-transition', { duration: 300 });
+    } catch (err) {
+      console.warn("Could not setup building hover state", err);
     }
   };
 
@@ -95,27 +119,10 @@ export default function PropertyMap({ properties = [], isDrawingMode, onPolygonC
         mapStyle="https://tiles.openfreemap.org/styles/liberty"
         onClick={handleMapClick}
         onMouseMove={onMouseMove}
-        interactiveLayerIds={['building-3d', 'building']}
+        onLoad={onMapLoad}
+        interactiveLayerIds={['building-3d']}
       >
         <NavigationControl position="bottom-right" />
-        
-        {/* Hovered Building Overlay */}
-        {hoveredBuilding && (
-          <Source id="hovered-building-source" type="geojson" data={hoveredBuilding}>
-            <Layer 
-              id="hovered-building-layer" 
-              type="fill-extrusion" 
-              paint={{
-                'fill-extrusion-color': '#22c55e',
-                'fill-extrusion-color-transition': { duration: 300 },
-                'fill-extrusion-opacity': 0.8,
-                'fill-extrusion-opacity-transition': { duration: 300 },
-                'fill-extrusion-height': ['get', 'render_height'],
-                'fill-extrusion-base': ['get', 'render_min_height']
-              }}
-            />
-          </Source>
-        )}
         
         {/* Draw Polygon Layer */}
         {polygonData && (
