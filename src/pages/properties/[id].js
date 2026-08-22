@@ -39,8 +39,7 @@ export default function PropertyDetailPage() {
 
   // Existing state for tools (kept for functionality but pushed down)
   const [aiScore, setAiScore] = useState(null);
-  const [aiValuation, setAiValuation] = useState(null);
-  const [valLoading, setValLoading] = useState(false);
+
   const [emiData, setEmiData] = useState({ loanAmount: '', interestRate: '8.5', tenure: '240' });
   const [emiResult, setEmiResult] = useState(null);
   const [showMapModal, setShowMapModal] = useState(false);
@@ -63,7 +62,7 @@ export default function PropertyDetailPage() {
     if (id) {
       fetchProperty();
       fetchSimilarProperties();
-      fetchValuation();
+
     }
   }, [id]);
 
@@ -100,37 +99,7 @@ export default function PropertyDetailPage() {
     }
   };
 
-  const fetchValuation = async () => {
-    if (!property) return;
-    setValLoading(true);
-    try {
-      const payload = {
-        locality: property.address?.locality || property.address?.city || 'Unknown',
-        city: property.address?.city || 'Hyderabad',
-        areaSqFt: property.area?.superBuiltup || property.area?.carpet || property.area?.plot || 1000,
-        propertyType: property.propertyType || 'apartment',
-        bedrooms: property.bedrooms || 3,
-        bathrooms: property.bathrooms || 3,
-        ageYears: property.age || 5,
-        amenities: property.amenities || []
-      };
-      const { data } = await aiAPI.getValuation(payload);
-      setAiValuation(data.data);
-    } catch (err) {
-      // Mock data if API is not yet implemented
-      setTimeout(() => {
-        setAiValuation({
-          estimatedValue: property?.price ? property.price * 1.05 : 5500000,
-          rentalYield: 4.2,
-          confidenceScore: 85,
-          pros: ['High growth area', 'Close to upcoming metro'],
-          cons: ['Traffic congestion during peak hours']
-        });
-      }, 1000);
-    } finally {
-      setValLoading(false);
-    }
-  };
+
 
   const fetchForecast = async (locality) => {
     setForecastLoading(true);
