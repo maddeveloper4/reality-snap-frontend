@@ -66,16 +66,16 @@ export default function DashboardPage() {
   const listingsHref = isVendor ? '/dashboard/vendor-listings' : '/dashboard/listings';
   const statCards = isVendor
     ? [
-        { label: 'Total Listings', value: stats.totalListings, icon: FiList, color: 'bg-brand-50 text-brand-600' },
-        { label: 'Active Listings', value: stats.activeListings, icon: FiPlay, color: 'bg-ink-50 text-ink-600' },
-        { label: 'Total Views', value: stats.totalViews, icon: FiEye, color: 'bg-cream-100 text-gold-600' },
-        { label: 'Total Inquiries', value: stats.totalLeads, icon: FiMessageSquare, color: 'bg-orange-50 text-orange-600' },
+        { label: 'Total Listings', subtext: 'Your total portfolio', value: stats.totalListings, icon: FiList, color: 'bg-brand-50 text-brand-600' },
+        { label: 'Active Listings', subtext: 'Your live listings', value: stats.activeListings, icon: FiPlay, color: 'bg-ink-50 text-ink-600' },
+        { label: 'Total Views', subtext: 'Across your listings', value: stats.totalViews, icon: FiEye, color: 'bg-cream-100 text-gold-600' },
+        { label: 'Total Inquiries', subtext: 'From your listings', value: stats.totalLeads, icon: FiMessageSquare, color: 'bg-orange-50 text-orange-600' },
       ]
     : [
-        { label: 'Total Listings', value: stats.totalListings, icon: FiList, color: 'bg-brand-50 text-brand-600' },
-        { label: 'Active Listings', value: stats.activeListings, icon: FiPlay, color: 'bg-ink-50 text-ink-600' },
-        { label: 'Total Views', value: stats.totalViews, icon: FiEye, color: 'bg-cream-100 text-gold-600' },
-        { label: 'Total Leads', value: stats.totalLeads, icon: FiUsers, color: 'bg-orange-50 text-orange-600' },
+        { label: 'Total Listings', subtext: 'Properties you added', value: stats.totalListings, icon: FiList, color: 'bg-brand-50 text-brand-600' },
+        { label: 'Active Listings', subtext: 'Your live properties', value: stats.activeListings, icon: FiPlay, color: 'bg-ink-50 text-ink-600' },
+        { label: 'Total Views', subtext: 'Across your listings', value: stats.totalViews, icon: FiEye, color: 'bg-cream-100 text-gold-600' },
+        { label: 'Total Leads', subtext: 'Your inquiries received', value: stats.totalLeads, icon: FiUsers, color: 'bg-orange-50 text-orange-600' },
       ];
 
   return (
@@ -94,11 +94,12 @@ export default function DashboardPage() {
 
           {/* Stats */}
           <div className="grid grid-cols-2 md:grid-cols-4 gap-4">
-            {statCards.map(({ label, value, icon: Icon, color }) => (
-              <div key={label} className="bg-white dark:bg-slate-800 rounded-xl border border-slate-200 dark:border-slate-700 p-4">
+            {statCards.map(({ label, subtext, value, icon: Icon, color }) => (
+              <div key={label} className="bg-white dark:bg-slate-800 rounded-xl border border-slate-200 dark:border-slate-700 p-4 hover:border-brand-300 transition-colors">
                 <div className={`w-10 h-10 rounded-lg ${color} dark:bg-opacity-20 flex items-center justify-center mb-3`}><Icon size={20} /></div>
                 <div className="text-2xl font-bold text-slate-900 dark:text-white">{value}</div>
-                <div className="text-xs text-slate-500">{label}</div>
+                <div className="text-sm font-medium text-slate-800 dark:text-slate-200 mt-1">{label}</div>
+                {subtext && <div className="text-xs text-slate-400 mt-0.5">{subtext}</div>}
               </div>
             ))}
           </div>

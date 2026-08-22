@@ -394,6 +394,7 @@ export const uploadAPI = {
 export const adminAPI = {
   getDashboard: () => api.get('/admin/dashboard-stats'),
   getUsers: (params) => api.get('/users', { params }),
+  createUser: (data) => api.post('/users', data),
   updateUser: (id, data) => api.patch(`/users/${id}`, data),
   toggleUserStatus: (id, isActive) => api.patch(`/users/${id}`, { isActive }),
   deleteUser: (id) => api.delete(`/users/${id}`),
