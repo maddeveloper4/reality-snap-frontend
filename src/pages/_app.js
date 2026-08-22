@@ -30,6 +30,7 @@ export default function App({ Component, pageProps }) {
   const router = useRouter();
   const isNoLayout = noLayoutRoutes.includes(router.pathname);
   const isCustomLayout = router.pathname.startsWith('/admin') || router.pathname.startsWith('/vendor/') || router.pathname === '/vendor';
+  const isDashboard = router.pathname.startsWith('/dashboard');
   const [mounted, setMounted] = useState(false);
 
   useEffect(() => {
@@ -82,7 +83,7 @@ export default function App({ Component, pageProps }) {
               <div className="min-h-screen flex flex-col bg-[var(--background)]">
                 <Navbar />
                 <div className="flex flex-1 min-h-0">
-                  {mounted && !isCustomLayout && <SideRail />}
+                  {mounted && !isCustomLayout && !isDashboard && <SideRail />}
                   {/* pb clears the fixed mobile tab bar; lg+ uses the side rail instead */}
                   <div className="flex-1 flex flex-col min-w-0">
                     <main className="flex-1 pb-16 lg:pb-0">
