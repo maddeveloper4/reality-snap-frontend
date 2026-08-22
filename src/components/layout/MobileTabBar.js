@@ -1,6 +1,7 @@
 'use client';
 import Link from 'next/link';
 import { useRouter } from 'next/router';
+import { useState, useEffect } from 'react';
 import { FiSearch, FiHeart, FiMapPin, FiBookOpen } from 'react-icons/fi';
 import { FaGavel } from 'react-icons/fa';
 
@@ -19,6 +20,8 @@ const tabs = [
 
 export default function MobileTabBar() {
   const router = useRouter();
+  const [mounted, setMounted] = useState(false);
+  useEffect(() => setMounted(true), []);
 
   return (
     <nav
@@ -27,7 +30,7 @@ export default function MobileTabBar() {
     >
       <ul className="grid grid-cols-5">
         {tabs.map(({ href, label, icon: Icon }) => {
-          const active = router.asPath === href || router.pathname === href;
+          const active = mounted && (router.asPath === href || router.pathname === href);
           return (
             <li key={label}>
               <Link

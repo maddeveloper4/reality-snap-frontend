@@ -1,6 +1,12 @@
 import React, { useState, useEffect, useRef } from 'react';
 import Map, { Marker, Popup, NavigationControl, Source, Layer } from 'react-map-gl/maplibre';
+import { setWorkerUrl } from 'maplibre-gl';
 import 'maplibre-gl/dist/maplibre-gl.css';
+
+// Fix Next.js Web Worker issue by loading from CDN
+if (typeof window !== 'undefined') {
+  setWorkerUrl("/maplibre-worker.js");
+}
 import Link from 'next/link';
 import { FiExternalLink, FiMapPin } from 'react-icons/fi';
 
@@ -19,7 +25,7 @@ export default function PropertyMap({ properties = [], isDrawingMode, onPolygonC
 
   useEffect(() => {
     setPoints(polygonPoints || []);
-  }, [polygonPoints]);
+  }, [JSON.stringify(polygonPoints)]);
 
   // Fit bounds when properties change
   useEffect(() => {
@@ -67,7 +73,7 @@ export default function PropertyMap({ properties = [], isDrawingMode, onPolygonC
         ref={mapRef}
         {...viewState}
         onMove={evt => setViewState(evt.viewState)}
-        mapStyle="https://tiles.openfreemap.org/styles/positron"
+        mapStyle="https://tiles.openfreemap.org/styles/liberty"
         onClick={handleMapClick}
       >
         <NavigationControl position="bottom-right" />
