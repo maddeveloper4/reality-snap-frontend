@@ -1,10 +1,24 @@
-import { useState, useEffect } from 'react';
+import React, { useState, useEffect, useRef } from 'react';
 import { useRouter } from 'next/router';
 import Head from 'next/head';
 import Link from 'next/link';
+import dynamic from 'next/dynamic';
 import { magazineAPI } from '@/services/api';
 import { FiArrowLeft, FiChevronLeft, FiChevronRight, FiZoomIn, FiZoomOut, FiDownload } from 'react-icons/fi';
 import ImageWithFallback from '@/components/common/ImageWithFallback';
+
+const HTMLFlipBook = dynamic(() => import('react-pageflip'), { ssr: false });
+
+const Page = React.forwardRef((props, ref) => {
+  return (
+    <div className="page bg-white h-full shadow-[inset_0_0_20px_rgba(0,0,0,0.05)] border-l border-r border-slate-100/50" ref={ref} data-density="soft">
+      <div className="page-content px-8 py-10 h-full flex flex-col">
+        {props.children}
+      </div>
+    </div>
+  );
+});
+Page.displayName = 'Page';
 
 export default function MagazineViewerPage() {
   const router = useRouter();
@@ -12,10 +26,10 @@ export default function MagazineViewerPage() {
   const [article, setArticle] = useState(null);
   const [loading, setLoading] = useState(true);
 
-  // Digital Viewer State (Simulated)
-  const [currentPage, setCurrentPage] = useState(1);
-  const [turnDirection, setTurnDirection] = useState(null);
-  const totalPages = 15;
+  // Digital Viewer State
+  const [currentPage, setCurrentPage] = useState(0);
+  const totalPages = 4;
+  const bookRef = useRef();
 
   useEffect(() => { 
     if (id) fetchArticle(); 
@@ -43,19 +57,16 @@ export default function MagazineViewerPage() {
 
   if (!article) return <div className="text-center py-20 text-[#626A78]">Article not found.</div>;
 
-  const turnPage = (dir) => {
-    if (turnDirection) return; // Prevent spamming
-    setTurnDirection(dir);
-    setTimeout(() => {
-      setCurrentPage(p => dir === 'next' ? Math.min(totalPages - 1, p + 2) : Math.max(1, p - 2));
-    }, 300); // Swap content exactly when page is at 90 degrees
-    setTimeout(() => {
-      setTurnDirection(null);
-    }, 600); // Animation duration
+  const prevPage = () => {
+    bookRef.current?.pageFlip().flipPrev();
+  };
+  const nextPage = () => {
+    bookRef.current?.pageFlip().flipNext();
   };
 
-  const prevPage = () => turnPage('prev');
-  const nextPage = () => turnPage('next');
+  const onFlip = (e) => {
+    setCurrentPage(e.data);
+  };
 
   return (
     <div className="bg-[#F4F6F9] min-h-[calc(100vh-80px)] pt-6 pb-20">
@@ -80,58 +91,90 @@ export default function MagazineViewerPage() {
         </div>
 
         {/* Digital Magazine Viewer Container */}
-        <div className="relative w-full max-w-[1200px] mx-auto bg-white rounded-sm shadow-xl p-8 md:p-12 mb-6 magazine-spread print:shadow-none print:p-0 print:m-0">
+        <div className="relative w-full max-w-[1200px] mx-auto mb-10 print:shadow-none print:p-0 print:m-0">
           
-          {/* Magazine Content Layout (Simulating PDF Spread) */}
-          <div className={`grid md:grid-cols-2 gap-10 md:gap-16 min-h-[600px] ${turnDirection === 'next' ? 'page-flip-next' : turnDirection === 'prev' ? 'page-flip-prev' : ''}`}>
-             
-             {/* LEFT PAGE */}
-             <div className="border-r border-slate-100 pr-10 flex flex-col">
-                <div className="h-[100px] mb-6 flex flex-col justify-end pb-2">
-                  <h1 className="text-4xl font-serif font-bold text-[#1D293D] leading-tight line-clamp-2">
-                    {article.title || "How to Stage Your Home for a Quick Sale"}
-                  </h1>
-                </div>
-                
-                <div className="w-full h-[250px] bg-slate-100 mb-6 relative shrink-0">
-                   <ImageWithFallback src={article.coverImage?.url || null} alt="" className="w-full h-full object-cover" />
-                </div>
-                
-                <h3 className="text-2xl font-serif text-[#1D293D] mb-4">The race to buy through super</h3>
-                <div className="text-sm text-[#4B566B] text-justify leading-relaxed columns-2 gap-6" dangerouslySetInnerHTML={{ __html: article.content || '<p>Placeholder content for the left side of the digital magazine spread.</p>'}}></div>
-             </div>
-
-             {/* RIGHT PAGE */}
-             <div className="flex flex-col">
-                <div className="h-[100px] mb-6 flex flex-col justify-end pb-2">
-                  <div className="text-right text-xs font-bold text-[#626A78] uppercase tracking-wider">
-                    Wednesday, August 12, 2026
+          <div className="flex justify-center w-full min-h-[600px] drop-shadow-2xl">
+            <HTMLFlipBook 
+              width={550} 
+              height={700} 
+              size="stretch"
+              minWidth={315}
+              maxWidth={1000}
+              minHeight={400}
+              maxHeight={1533}
+              maxShadowOpacity={0.3}
+              showCover={false}
+              mobileScrollSupport={true}
+              className="magazine-flipbook"
+              ref={bookRef}
+              onFlip={onFlip}
+              usePortrait={true}
+            >
+               {/* PAGE 1: LEFT */}
+               <Page>
+                  <div className="h-[100px] mb-6 flex flex-col justify-end pb-2">
+                    <h1 className="text-4xl font-serif font-bold text-[#1D293D] leading-tight line-clamp-2">
+                      {article.title || "How to Stage Your Home for a Quick Sale"}
+                    </h1>
                   </div>
-                </div>
-                
-                <div className="w-full h-[250px] bg-slate-100 mb-8 relative shrink-0">
-                   <ImageWithFallback src={null} alt="" className="w-full h-full object-cover" />
-                </div>
-                
-                <div className="text-center mb-6">
-                   <p className="text-xs font-bold text-[#0E9B00] uppercase tracking-widest mb-1">Presented By</p>
-                   <p className="font-serif text-lg text-[#1D293D]">Jarro & "Y" Kay & Burton</p>
-                </div>
-                
-                <div className="text-sm text-[#4B566B] text-justify leading-relaxed columns-2 gap-6">
-                   <p>Staging your home effectively can drastically reduce the time it spends on the market while potentially increasing the final sale price. The goal is to make the home appealing to the highest number of potential buyers, thereby selling a property more swiftly and for more money.</p>
-                   <br/>
-                   <p>Start by decluttering and depersonalizing the space. Buyers need to be able to envision themselves living in the home. Next, focus on maximizing light and space. Open all curtains and blinds, and ensure all light fixtures have working, high-wattage bulbs. Finally, don't ignore the exterior—curb appeal is the first impression a buyer gets.</p>
-                </div>
-             </div>
+                  
+                  <div className="w-full h-[250px] bg-slate-100 mb-6 relative shrink-0">
+                     <ImageWithFallback src={article.coverImage?.url || null} alt="" className="w-full h-full object-cover" />
+                  </div>
+                  
+                  <h3 className="text-2xl font-serif text-[#1D293D] mb-4">The race to buy through super</h3>
+                  <div className="text-sm text-[#4B566B] text-justify leading-relaxed gap-6" dangerouslySetInnerHTML={{ __html: article.content || '<p>Placeholder content for the left side of the digital magazine spread.</p>'}}></div>
+               </Page>
+
+               {/* PAGE 2: RIGHT */}
+               <Page>
+                  <div className="h-[100px] mb-6 flex flex-col justify-end pb-2">
+                    <div className="text-right text-xs font-bold text-[#626A78] uppercase tracking-wider">
+                      Wednesday, August 12, 2026
+                    </div>
+                  </div>
+                  
+                  <div className="w-full h-[250px] bg-slate-100 mb-8 relative shrink-0">
+                     <ImageWithFallback src={null} alt="" className="w-full h-full object-cover" />
+                  </div>
+                  
+                  <div className="text-center mb-6">
+                     <p className="text-xs font-bold text-[#0E9B00] uppercase tracking-widest mb-1">Presented By</p>
+                     <p className="font-serif text-lg text-[#1D293D]">Jarro & "Y" Kay & Burton</p>
+                  </div>
+                  
+                  <div className="text-sm text-[#4B566B] text-justify leading-relaxed gap-6">
+                     <p>Staging your home effectively can drastically reduce the time it spends on the market while potentially increasing the final sale price. The goal is to make the home appealing to the highest number of potential buyers, thereby selling a property more swiftly and for more money.</p>
+                     <br/>
+                     <p>Start by decluttering and depersonalizing the space. Buyers need to be able to envision themselves living in the home. Next, focus on maximizing light and space. Open all curtains and blinds, and ensure all light fixtures have working, high-wattage bulbs. Finally, don't ignore the exterior—curb appeal is the first impression a buyer gets.</p>
+                  </div>
+               </Page>
+
+               {/* PAGE 3 */}
+               <Page>
+                  <div className="h-full flex flex-col items-center justify-center text-center">
+                    <h2 className="text-3xl font-serif text-[#1D293D] mb-4">Continuing the journey</h2>
+                    <p className="text-slate-500 max-w-sm">Flip back to see the incredible 3D effect again, or download the PDF to save this magazine for offline reading.</p>
+                  </div>
+               </Page>
+
+               {/* PAGE 4 */}
+               <Page>
+                  <div className="h-full flex items-center justify-center">
+                     <div className="w-[80%] h-[80%] bg-slate-100 rounded-xl border-2 border-dashed border-slate-300 flex items-center justify-center">
+                       <span className="text-slate-400 font-bold">Ad Space / Next Article</span>
+                     </div>
+                  </div>
+               </Page>
+            </HTMLFlipBook>
           </div>
 
           {/* Navigation Arrows */}
-          <button onClick={prevPage} className="absolute left-0 top-1/2 -translate-y-1/2 -ml-5 w-10 h-10 rounded-full bg-white border border-slate-200 shadow-md flex items-center justify-center text-[#1D293D] hover:text-[#0E9B00] hover:border-[#0E9B00] transition-colors z-10 disabled:opacity-50 print:hidden" disabled={currentPage === 1 || turnDirection}>
+          <button onClick={prevPage} className="absolute -left-12 top-1/2 -translate-y-1/2 w-10 h-10 rounded-full bg-white border border-slate-200 shadow-md flex items-center justify-center text-[#1D293D] hover:text-[#0E9B00] hover:border-[#0E9B00] transition-colors z-10 print:hidden">
              <FiChevronLeft size={20} />
           </button>
           
-          <button onClick={nextPage} className="absolute right-0 top-1/2 -translate-y-1/2 -mr-5 w-10 h-10 rounded-full bg-[#1D293D] shadow-md flex items-center justify-center text-white hover:bg-[#0E9B00] transition-colors z-10 disabled:opacity-50 print:hidden" disabled={currentPage >= totalPages - 1 || turnDirection}>
+          <button onClick={nextPage} className="absolute -right-12 top-1/2 -translate-y-1/2 w-10 h-10 rounded-full bg-[#1D293D] shadow-md flex items-center justify-center text-white hover:bg-[#0E9B00] transition-colors z-10 print:hidden">
              <FiChevronRight size={20} />
           </button>
           
@@ -139,7 +182,7 @@ export default function MagazineViewerPage() {
 
         {/* Viewer Controls (Bottom Bar) */}
         <div className="max-w-[1200px] mx-auto flex items-center justify-between text-[#626A78] text-sm print:hidden">
-           <span className="font-bold">Page {currentPage}-{Math.min(currentPage + 1, totalPages)} of {totalPages}</span>
+           <span className="font-bold">Page {currentPage + 1}-{Math.min(currentPage + 2, totalPages)} of {totalPages}</span>
            <div className="flex gap-2">
              <button className="w-8 h-8 rounded-full border border-slate-200 bg-white flex items-center justify-center hover:border-[#0E9B00] hover:text-[#0E9B00] transition-colors"><FiZoomOut size={16} /></button>
              <button className="w-8 h-8 rounded-full border border-slate-200 bg-[#ECFCE6] border-[#0E9B00]/30 text-[#0E9B00] flex items-center justify-center hover:bg-[#0E9B00] hover:text-white transition-colors"><FiZoomIn size={16} /></button>
@@ -148,29 +191,15 @@ export default function MagazineViewerPage() {
 
       </div>
 
-      <style jsx>{`
-        .magazine-spread {
-          perspective: 2000px;
+      <style jsx global>{`
+        .magazine-flipbook {
+          /* Add some natural page curvature shadows */
         }
-        .page-flip-next {
-          animation: flipNext 0.6s ease-in-out forwards;
+        .page {
+          background-image: linear-gradient(to right, rgba(0,0,0,0.02) 0%, rgba(0,0,0,0) 10%, rgba(0,0,0,0) 90%, rgba(0,0,0,0.02) 100%);
         }
-        .page-flip-prev {
-          animation: flipPrev 0.6s ease-in-out forwards;
-        }
-        @keyframes flipNext {
-          0% { transform: rotateY(0deg); opacity: 1; }
-          49% { transform: rotateY(-90deg) scale(0.95); opacity: 0.1; }
-          50% { transform: rotateY(90deg) scale(0.95); opacity: 0; }
-          51% { transform: rotateY(90deg) scale(0.95); opacity: 0.1; }
-          100% { transform: rotateY(0deg); opacity: 1; }
-        }
-        @keyframes flipPrev {
-          0% { transform: rotateY(0deg); opacity: 1; }
-          49% { transform: rotateY(90deg) scale(0.95); opacity: 0.1; }
-          50% { transform: rotateY(-90deg) scale(0.95); opacity: 0; }
-          51% { transform: rotateY(-90deg) scale(0.95); opacity: 0.1; }
-          100% { transform: rotateY(0deg); opacity: 1; }
+        .stf__wrapper {
+          border-radius: 4px;
         }
         @media print {
           body * {
