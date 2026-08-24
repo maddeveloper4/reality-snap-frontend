@@ -100,7 +100,7 @@ export default function App({ Component, pageProps }) {
             )}
             {!isCustomLayout && <MobileTabBar />}
             <CookieConsent />
-            {mounted && <FloatingChatWidget />}
+            {mounted && !isMagazineViewer && <FloatingChatWidget />}
           </div>
         </AuthProvider>
       </LanguageProvider>
