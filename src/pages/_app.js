@@ -33,6 +33,7 @@ export default function App({ Component, pageProps }) {
   const isNoLayout = noLayoutRoutes.includes(router.pathname);
   const isCustomLayout = router.pathname.startsWith('/admin') || router.pathname.startsWith('/vendor/') || router.pathname === '/vendor';
   const isDashboard = router.pathname.startsWith('/dashboard') || router.pathname === '/saved' || router.pathname === '/saved-searches' || router.pathname === '/notifications';
+  const isMagazineViewer = router.pathname === '/magazine/[id]';
   const [mounted, setMounted] = useState(false);
 
   useEffect(() => {
@@ -97,7 +98,7 @@ export default function App({ Component, pageProps }) {
                 {!isCustomLayout && <Footer />}
               </div>
             )}
-            {!isCustomLayout && <MobileTabBar />}
+            {!isCustomLayout && !isMagazineViewer && <MobileTabBar />}
             <CookieConsent />
             {mounted && <FloatingChatWidget />}
           </div>
