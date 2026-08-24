@@ -294,7 +294,7 @@ export default function ProjectDetailPage() {
               <div className="p-4">
                 <h3 className="font-bold text-slate-900 dark:text-white mb-1 line-clamp-1">{p.name}</h3>
                 <p className="text-sm text-slate-500 flex items-center gap-1 mb-2">
-                  <FiMapPin size={12} /> {p.location?.locality}, {p.location?.city}
+                  <FiMapPin size={12} /> {p.address?.locality}, {p.address?.city}
                 </p>
                 {p.configurations?.length > 0 && (
                   <p className="text-brand-600 font-bold text-sm">
@@ -306,7 +306,7 @@ export default function ProjectDetailPage() {
                     p.status === 'ongoing' ? 'bg-green-100 text-green-700' :
                     p.status === 'upcoming' ? 'bg-blue-100 text-blue-700' :
                     'bg-slate-100 text-slate-600'
-                  } capitalize`}>{p.status}</span>
+                  } capitalize`}>{p.status.replace(/_/g, ' ')}</span>
                   {p.builder?.name && <span className="text-xs text-slate-400">{p.builder.name}</span>}
                 </div>
               </div>
