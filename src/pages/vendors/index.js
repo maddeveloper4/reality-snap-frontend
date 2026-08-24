@@ -34,6 +34,13 @@ export default function VendorsPage() {
   const [rating, setRating] = useState('');
   const ratingRef = useRef(null);
 
+  // Sidebar Filter States
+  const [locationSearch, setLocationSearch] = useState('');
+  const [selectedLocations, setSelectedLocations] = useState([]);
+  const [selectedSpecializations, setSelectedSpecializations] = useState([]);
+  const [minPrice, setMinPrice] = useState(50000);
+  const [maxPrice, setMaxPrice] = useState(1000000);
+
   // Close dropdown when clicking outside
   useEffect(() => {
     function handleClickOutside(event) {
@@ -45,7 +52,7 @@ export default function VendorsPage() {
     return () => document.removeEventListener("mousedown", handleClickOutside);
   }, []);
 
-  useEffect(() => { fetchVendors(); }, [selectedCategory]);
+  useEffect(() => { fetchVendors(); }, [selectedCategory, rating, selectedLocations, selectedSpecializations, minPrice, maxPrice]);
 
   const fetchVendors = async () => {
     setLoading(true);
@@ -54,6 +61,14 @@ export default function VendorsPage() {
       if (selectedCategory) params.category = selectedCategory;
       if (search) params.search = search;
       if (rating) params.rating = rating;
+      if (selectedLocations.length > 0) {
+        // If multiple, just use the first for the global city filter or combine into search
+        params.city = selectedLocations.join(' ');
+      }
+      if (selectedSpecializations.length > 0) params.specializations = selectedSpecializations;
+      params.minPrice = minPrice;
+      params.maxPrice = maxPrice;
+
       const { data } = await vendorAPI.getAll(params);
       setVendors(data.data || []);
       setTotal(data.meta?.total ?? (data.data?.length || 0));
@@ -179,7 +194,19 @@ export default function VendorsPage() {
             <div className="w-full lg:w-64 shrink-0">
               <div className="flex items-center justify-between mb-6">
                 <h2 className="text-xl font-bold text-[#1D293D]">Filters</h2>
-                <button className="text-sm font-bold text-[#0E9B00] hover:underline">Clear All</button>
+                <button 
+                  onClick={() => {
+                    setSelectedLocations([]);
+                    setSelectedSpecializations([]);
+                    setRating('');
+                    setMinPrice(50000);
+                    setMaxPrice(1000000);
+                    setLocationSearch('');
+                  }}
+                  className="text-sm font-bold text-[#0E9B00] hover:underline"
+                >
+                  Clear All
+                </button>
               </div>
               
               <div className="space-y-8">
@@ -193,17 +220,31 @@ export default function VendorsPage() {
                       <p className="text-xs font-bold text-[#1D293D] mb-2">Location</p>
                       <div className="relative mb-3">
                         <FiSearch className="absolute left-3 top-1/2 -translate-y-1/2 text-slate-400 size-3.5" />
-                        <input type="text" placeholder="Search location" className="w-full pl-8 py-2 bg-white border border-slate-200 rounded-lg text-xs focus:outline-none focus:border-[#0E9B00]" />
+                        <input 
+                          type="text" 
+                          placeholder="Search location" 
+                          value={locationSearch}
+                          onChange={(e) => setLocationSearch(e.target.value)}
+                          className="w-full pl-8 py-2 bg-white border border-slate-200 rounded-lg text-xs focus:outline-none focus:border-[#0E9B00]" 
+                        />
                       </div>
-                      <div className="space-y-2">
-                        {['Kukatpally', 'Secunderabad', 'Madhapur', 'Gachibowli', 'Jubilee Hills', 'Banjara Hills'].map(loc => (
-                          <label key={loc} className="flex items-center gap-2 cursor-pointer group">
-                            <div className="w-4 h-4 rounded border border-slate-300 flex items-center justify-center group-hover:border-[#0E9B00]">
-                              <div className="w-2.5 h-2.5 rounded-sm bg-[#0E9B00] hidden"></div>
-                            </div>
-                            <span className="text-sm text-[#4B566B]">{loc}</span>
-                          </label>
-                        ))}
+                      <div className="space-y-2 max-h-48 overflow-y-auto scrollbar-hide">
+                        {['Kukatpally', 'Secunderabad', 'Madhapur', 'Gachibowli', 'Jubilee Hills', 'Banjara Hills']
+                          .filter(loc => loc.toLowerCase().includes(locationSearch.toLowerCase()))
+                          .map(loc => {
+                            const isSelected = selectedLocations.includes(loc);
+                            return (
+                              <label key={loc} className="flex items-center gap-2 cursor-pointer group" onClick={(e) => {
+                                e.preventDefault();
+                                setSelectedLocations(prev => isSelected ? prev.filter(l => l !== loc) : [...prev, loc]);
+                              }}>
+                                <div className={`w-4 h-4 rounded border flex items-center justify-center ${isSelected ? 'border-[#0E9B00] bg-[#0E9B00]' : 'border-slate-300 group-hover:border-[#0E9B00]'}`}>
+                                  {isSelected && <FiCheckCircle size={12} className="text-white" />}
+                                </div>
+                                <span className="text-sm text-[#4B566B]">{loc}</span>
+                              </label>
+                            );
+                        })}
                       </div>
                     </div>
                   </div>
@@ -213,9 +254,18 @@ export default function VendorsPage() {
                 <div>
                   <h3 className="text-sm font-bold text-[#1D293D] mb-3">Specialization</h3>
                   <div className="flex flex-wrap gap-2">
-                    <span className="px-3 py-1.5 border border-slate-200 rounded-lg text-[11px] font-bold text-[#4B566B] bg-white cursor-pointer hover:border-[#0E9B00]">Residential Interiors</span>
-                    <span className="px-3 py-1.5 border border-[#0E9B00] rounded-lg text-[11px] font-bold text-white bg-[#0E9B00] cursor-pointer">Commercial Spaces</span>
-                    <span className="px-3 py-1.5 border border-slate-200 rounded-lg text-[11px] font-bold text-[#4B566B] bg-white cursor-pointer hover:border-[#0E9B00]">Turnkey Projects</span>
+                    {['Residential Interiors', 'Commercial Spaces', 'Turnkey Projects'].map(spec => {
+                      const isSelected = selectedSpecializations.includes(spec);
+                      return (
+                        <span 
+                          key={spec}
+                          onClick={() => setSelectedSpecializations(prev => isSelected ? prev.filter(s => s !== spec) : [...prev, spec])}
+                          className={`px-3 py-1.5 border rounded-lg text-[11px] font-bold cursor-pointer transition-colors ${isSelected ? 'border-[#0E9B00] bg-[#0E9B00] text-white' : 'border-slate-200 text-[#4B566B] bg-white hover:border-[#0E9B00]'}`}
+                        >
+                          {spec}
+                        </span>
+                      );
+                    })}
                   </div>
                 </div>
 
@@ -224,8 +274,10 @@ export default function VendorsPage() {
                   <h3 className="text-sm font-bold text-[#1D293D] mb-3">Rating</h3>
                   <div className="space-y-2">
                     {[5, 4, 3, 2, 1].map(stars => (
-                      <label key={stars} className="flex items-center gap-2 cursor-pointer group">
-                        <div className="w-4 h-4 rounded border border-slate-300 flex items-center justify-center group-hover:border-[#0E9B00]"></div>
+                      <label key={stars} className="flex items-center gap-2 cursor-pointer group" onClick={() => setRating(stars === Number(rating) ? '' : stars.toString())}>
+                        <div className={`w-4 h-4 rounded border flex items-center justify-center ${Number(rating) === stars ? 'border-[#0E9B00] bg-[#0E9B00]' : 'border-slate-300 group-hover:border-[#0E9B00]'}`}>
+                          {Number(rating) === stars && <FiCheckCircle size={12} className="text-white" />}
+                        </div>
                         <div className="flex gap-0.5">
                           {[...Array(5)].map((_, i) => <FiStar key={i} className={i < stars ? "fill-[#0E9B00] text-[#0E9B00]" : "text-slate-200"} size={12} />)}
                         </div>
@@ -238,13 +290,40 @@ export default function VendorsPage() {
                 <div>
                   <h3 className="text-sm font-bold text-[#1D293D] mb-4">Price Range</h3>
                   <div className="flex justify-between items-center text-xs font-bold text-[#4B566B] mb-2">
-                    <span>₹50,000</span>
-                    <span>₹10,00,000+</span>
+                    <span>₹{(minPrice/1000).toFixed(0)}k</span>
+                    <span>₹{(maxPrice/100000).toFixed(1)}L+</span>
                   </div>
-                  <div className="w-full h-1.5 bg-slate-200 rounded-full relative mb-1">
-                    <div className="absolute left-[20%] right-[30%] h-full bg-[#0E9B00] rounded-full"></div>
-                    <div className="absolute left-[20%] top-1/2 -translate-y-1/2 w-4 h-4 bg-white border-2 border-[#0E9B00] rounded-full shadow-sm cursor-pointer -ml-2"></div>
-                    <div className="absolute right-[30%] top-1/2 -translate-y-1/2 w-4 h-4 bg-white border-2 border-[#0E9B00] rounded-full shadow-sm cursor-pointer -mr-2"></div>
+                  <div className="w-full relative py-4">
+                    <input 
+                      type="range" 
+                      min="50000" 
+                      max="1000000" 
+                      step="50000"
+                      value={minPrice} 
+                      onChange={(e) => setMinPrice(Math.min(Number(e.target.value), maxPrice - 50000))}
+                      className="absolute w-full h-1 bg-slate-200 rounded-full appearance-none pointer-events-auto z-20 top-1/2 -translate-y-1/2 opacity-0"
+                      style={{ cursor: 'pointer' }}
+                    />
+                    <input 
+                      type="range" 
+                      min="50000" 
+                      max="1000000" 
+                      step="50000"
+                      value={maxPrice} 
+                      onChange={(e) => setMaxPrice(Math.max(Number(e.target.value), minPrice + 50000))}
+                      className="absolute w-full h-1 bg-slate-200 rounded-full appearance-none pointer-events-auto z-20 top-1/2 -translate-y-1/2 opacity-0"
+                      style={{ cursor: 'pointer' }}
+                    />
+                    {/* Visual Track */}
+                    <div className="absolute top-1/2 -translate-y-1/2 left-0 right-0 h-1.5 bg-slate-200 rounded-full pointer-events-none z-10">
+                      <div 
+                        className="absolute h-full bg-[#0E9B00] rounded-full" 
+                        style={{ left: `${((minPrice - 50000) / 950000) * 100}%`, right: `${100 - ((maxPrice - 50000) / 950000) * 100}%` }}
+                      ></div>
+                    </div>
+                    {/* Thumbs */}
+                    <div className="absolute top-1/2 -translate-y-1/2 w-4 h-4 bg-white border-2 border-[#0E9B00] rounded-full shadow-sm pointer-events-none z-30" style={{ left: `calc(${((minPrice - 50000) / 950000) * 100}% - 8px)` }}></div>
+                    <div className="absolute top-1/2 -translate-y-1/2 w-4 h-4 bg-white border-2 border-[#0E9B00] rounded-full shadow-sm pointer-events-none z-30" style={{ left: `calc(${((maxPrice - 50000) / 950000) * 100}% - 8px)` }}></div>
                   </div>
                 </div>
                 

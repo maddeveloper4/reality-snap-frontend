@@ -49,15 +49,28 @@ export default function MagazineViewerPage() {
       const html2canvas = (await import('html2canvas-pro')).default;
       const { jsPDF } = await import('jspdf');
       
-      const canvas = await html2canvas(element, { scale: 2, useCORS: true });
+      const canvas = await html2canvas(element, { scale: 2, useCORS: true, allowTaint: true });
       const imgData = canvas.toDataURL('image/jpeg', 0.98);
       
       // Calculate aspect ratio
       const imgWidth = 8.5;
+      const pageHeight = 11;
       const imgHeight = (canvas.height * imgWidth) / canvas.width;
+      let heightLeft = imgHeight;
+      let position = 0;
       
       const pdf = new jsPDF({ unit: 'in', format: 'letter', orientation: 'portrait' });
-      pdf.addImage(imgData, 'JPEG', 0, 0, imgWidth, imgHeight);
+      
+      pdf.addImage(imgData, 'JPEG', 0, position, imgWidth, imgHeight);
+      heightLeft -= pageHeight;
+      
+      while (heightLeft > 0) {
+        position = heightLeft - imgHeight;
+        pdf.addPage();
+        pdf.addImage(imgData, 'JPEG', 0, position, imgWidth, imgHeight);
+        heightLeft -= pageHeight;
+      }
+      
       pdf.save(`${article?.slug || 'reality-snap-magazine'}.pdf`);
       
       // Hide it again
@@ -377,13 +390,23 @@ export default function MagazineViewerPage() {
              Reality Snap Magazine · {new Date().toLocaleDateString('en-US', { weekday: 'long', year: 'numeric', month: 'long', day: 'numeric' })}
            </div>
            
-           {article.coverImage?.url && (
+           {article.coverImage && (
              <div className="w-full h-auto mb-8">
-               <img src={article.coverImage.url} alt="Cover" className="w-full h-auto rounded-lg" />
+               <img src={article.coverImage?.url || article.coverImage} alt="Cover" className="w-full h-auto rounded-lg" crossOrigin="anonymous" />
              </div>
            )}
            
-           <div className="text-base text-black leading-relaxed flipbook-content" dangerouslySetInnerHTML={{ __html: contentChunks.join('<br/><br/>') }}></div>
+           <div className="text-base text-black leading-relaxed flipbook-content flex flex-col gap-4">
+             <ReactMarkdown 
+               remarkPlugins={[remarkGfm]} 
+               rehypePlugins={[rehypeRaw]}
+               components={{
+                 img: ({node, ...props}) => <img {...props} crossOrigin="anonymous" style={{maxWidth: '100%', height: 'auto', display: 'block', margin: '20px 0'}} />
+               }}
+             >
+               {cleanContent}
+             </ReactMarkdown>
+           </div>
         </div>
 
       </div>
