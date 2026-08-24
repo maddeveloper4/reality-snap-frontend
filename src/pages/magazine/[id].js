@@ -99,9 +99,9 @@ export default function MagazineViewerPage() {
     let rawContent = DOMPurify.sanitize(article.content || '');
     
     // Split by paragraphs, preserving HTML
-    // We split by <p>, <br>, or newline.
-    // A quick way is to split by newline or <br> since the editor might produce those.
-    const paragraphs = rawContent.split(/\n|<br\s*\/?>|<\/p>\s*<p>/).filter(p => p.trim().length > 0);
+    // We split by <p>, <br>, or double newline.
+    // A quick way is to split by double newline or <br> since the editor might produce those.
+    const paragraphs = rawContent.split(/\n\n|<br\s*\/?>|<\/p>\s*<p>/).filter(p => p.trim().length > 0);
     
     let currentChunk = '';
     let currentWeight = 0;
