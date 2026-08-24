@@ -75,7 +75,6 @@ export default function PropertyMap({ properties = [], isDrawingMode, onPolygonC
         );
       }
     }
-    }
   }, [properties]);
 
   // Fallback to geocoding the search query if no properties found

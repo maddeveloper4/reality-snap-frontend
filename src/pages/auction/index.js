@@ -52,9 +52,12 @@ export default function AuctionLandingPage() {
       
       {/* Hero Section */}
       <div className="relative pt-32 pb-20 lg:pt-48 lg:pb-32 overflow-hidden flex flex-col items-center justify-center text-center px-4">
-        <div className="absolute inset-0 z-0 bg-gradient-to-br from-brand-900 via-slate-900 to-ink-900">
-          <div className="absolute inset-0 bg-[url('/noise.png')] opacity-10 mix-blend-overlay"></div>
-          <div className="absolute inset-0 bg-gradient-to-b from-transparent to-slate-900/50"></div>
+        <div 
+          className="absolute inset-0 z-0 bg-cover bg-center" 
+          style={{ backgroundImage: 'url("/images/auction-hero-bg.png")' }}
+        >
+          <div className="absolute inset-0 bg-black/40 mix-blend-multiply"></div>
+          <div className="absolute inset-0 bg-gradient-to-b from-transparent to-black/60"></div>
         </div>
         
         <div className="relative z-10 w-full max-w-4xl mx-auto text-white">
