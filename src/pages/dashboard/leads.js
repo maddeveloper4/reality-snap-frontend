@@ -26,12 +26,31 @@ export default function DashboardLeads() {
   const [startDate, setStartDate] = useState('');
   const [endDate, setEndDate] = useState('');
 
-  useEffect(() => { if (authLoading) return;
-    if (!user) router.push('/auth/login'); else fetchLeads(); }, [user]);
+  const [debouncedSearch, setDebouncedSearch] = useState('');
+
+  useEffect(() => {
+    const handler = setTimeout(() => {
+      setDebouncedSearch(searchTerm);
+    }, 500);
+    return () => clearTimeout(handler);
+  }, [searchTerm]);
+
+  useEffect(() => { 
+    if (authLoading) return;
+    if (!user) router.push('/auth/login'); 
+    else fetchLeads(); 
+  }, [user, statusFilter, typeFilter, debouncedSearch, startDate, endDate]);
 
   const fetchLeads = async () => {
     try {
-      const params = statusFilter ? { status: statusFilter } : {};
+      setLoading(true);
+      const params = {};
+      if (statusFilter) params.status = statusFilter;
+      if (typeFilter) params.type = typeFilter;
+      if (debouncedSearch) params.search = debouncedSearch;
+      if (startDate) params.startDate = startDate;
+      if (endDate) params.endDate = endDate;
+
       let data;
       if (user?.role === 'vendor') {
         const res = await vendorInquiryAPI.getAll(params);
@@ -41,10 +60,12 @@ export default function DashboardLeads() {
         data = res.data;
       }
       setLeads(data.data);
-    } catch (err) { console.error(err); } finally { setLoading(false); }
+    } catch (err) { 
+      console.error(err); 
+    } finally { 
+      setLoading(false); 
+    }
   };
-
-  useEffect(() => { if (user) fetchLeads(); }, [statusFilter]);
 
   const handleStatusUpdate = async (id, status) => {
     try {
@@ -131,34 +152,17 @@ export default function DashboardLeads() {
           </div>
 
           {(() => {
-            const filteredLeads = leads.filter(lead => {
-              const matchesSearch = !searchTerm || 
-                lead.name?.toLowerCase().includes(searchTerm.toLowerCase()) ||
-                lead.email?.toLowerCase().includes(searchTerm.toLowerCase()) ||
-                lead.phone?.includes(searchTerm);
-              const matchesType = !typeFilter || lead.type === typeFilter;
-              
-              let matchesDate = true;
-              if (startDate || endDate) {
-                const leadDate = new Date(lead.createdAt);
-                if (startDate && leadDate < new Date(startDate)) matchesDate = false;
-                if (endDate && leadDate > new Date(endDate + 'T23:59:59')) matchesDate = false;
-              }
-
-              return matchesSearch && matchesType && matchesDate;
-            });
-
             if (loading) return <div className="space-y-3">{[...Array(5)].map((_, i) => <div key={i} className="h-20 bg-slate-200 dark:bg-slate-800 rounded-xl animate-pulse"></div>)}</div>;
-            if (filteredLeads.length === 0) return (
+            if (leads.length === 0) return (
               <div className="text-center py-20 bg-white dark:bg-slate-800 rounded-xl border border-slate-200 dark:border-slate-700">
                 <FiUsers className="mx-auto text-slate-300 mb-4" size={48} />
-                <p className="text-slate-500">{leads.length === 0 ? 'No leads yet' : 'No leads match your filters'}</p>
+                <p className="text-slate-500">{searchTerm || typeFilter || statusFilter || startDate || endDate ? 'No leads match your filters' : 'No leads yet'}</p>
               </div>
             );
             
             return (
               <div className="space-y-3">
-                {filteredLeads.map((lead) => (
+                {leads.map((lead) => (
                 <div key={lead._id} className="bg-white dark:bg-slate-800 rounded-xl border border-slate-200 dark:border-slate-700 p-4">
                   <div className="flex items-start justify-between">
                     <div className="flex-1">
