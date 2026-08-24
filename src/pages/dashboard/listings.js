@@ -221,6 +221,9 @@ export default function DashboardListings() {
                           <button onClick={() => { setBoostProperty(property); setShowBoostModal(true); }} className="p-2 text-amber-500 hover:bg-amber-50 dark:hover:bg-amber-900/20 rounded-lg tooltip-trigger" title="Boost Listing">
                             <FiZap size={18} />
                           </button>
+                          <Link href={`/dashboard/create-auction?propertyId=${property._id}`} className="p-2 text-emerald-600 hover:bg-emerald-50 dark:hover:bg-emerald-900/20 rounded-lg tooltip-trigger" title="Create Auction">
+                            <FiDollarSign size={18} />
+                          </Link>
                           <Link href={`/dashboard/edit-listing/${property._id}`} className="p-2 text-brand-600 hover:bg-brand-50 dark:hover:bg-brand-900/20 rounded-lg" title="Edit Listing">
                             <FiEdit2 size={18} />
                           </Link>

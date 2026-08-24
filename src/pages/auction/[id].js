@@ -38,6 +38,7 @@ export default function AuctionDetailPage() {
   
   // Document Viewer State
   const [viewDocument, setViewDocument] = useState(null);
+  const [selectedImageIndex, setSelectedImageIndex] = useState(0);
 
   useEffect(() => {
     if (!id) return;
@@ -173,7 +174,7 @@ export default function AuctionDetailPage() {
   const auctionDate = auction.startTime ? new Date(auction.startTime).toLocaleDateString('en-IN', { day: '2-digit', month: 'short', year: 'numeric' }) : 'TBD';
   const auctionTime = auction.startTime ? new Date(auction.startTime).toLocaleTimeString('en-IN', { hour: '2-digit', minute: '2-digit' }) : 'TBD';
   const images = auction.property?.media || auction.property?.images || [];
-  const mainImage = images[0]?.url;
+  const mainImage = images[selectedImageIndex]?.url || images[0]?.url;
 
   return (
     <div className="bg-slate-50 min-h-screen pb-20 pt-24 lg:pt-32">
@@ -221,8 +222,12 @@ export default function AuctionDetailPage() {
               </div>
               {images.length > 1 && (
                 <div className="flex gap-4 overflow-x-auto pb-2">
-                  {images.slice(1, 5).map((img, i) => (
-                    <div key={i} className="w-32 h-24 flex-shrink-0 rounded-lg overflow-hidden border border-slate-200 bg-slate-100">
+                  {images.map((img, i) => (
+                    <div 
+                      key={i} 
+                      onClick={() => setSelectedImageIndex(i)}
+                      className={`w-32 h-24 flex-shrink-0 rounded-lg overflow-hidden border-2 cursor-pointer transition-all ${selectedImageIndex === i ? 'border-brand-500 opacity-100' : 'border-slate-200 opacity-70 hover:opacity-100'} bg-slate-100`}
+                    >
                       <ImageWithFallback src={img.url} alt="thumbnail" className="w-full h-full object-cover" />
                     </div>
                   ))}
