@@ -440,8 +440,7 @@ export default function ArticleEditor() {
               };
 
               const contentChunks = [];
-              let rawContent = DOMPurify.sanitize(form.content || '');
-              const paragraphs = rawContent.split(/\n|<br\s*\/?>|<\/p>\s*<p>/).filter(p => p.trim().length > 0);
+              const paragraphs = rawContent.split(/\n\n|<br\s*\/?>|<\/p>\s*<p>/).filter(p => p.trim().length > 0);
 
               let currentChunk = '';
               let currentWeight = 0;
