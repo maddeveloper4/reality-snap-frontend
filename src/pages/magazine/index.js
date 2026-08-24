@@ -74,7 +74,7 @@ export default function MagazinePage() {
         </div>
 
         {/* Integrated Tabs & Search Widget (Sticky) */}
-        <div className="relative z-50 w-[95%] max-w-[800px] mx-auto bg-white rounded-2xl shadow-[0_8px_30px_rgba(0,0,0,0.12)] p-4 md:p-6 sticky top-[80px]">
+        <div className="relative z-50 w-[95%] max-w-[950px] mx-auto bg-white rounded-2xl shadow-[0_8px_30px_rgba(0,0,0,0.12)] p-4 md:p-6 sticky top-[80px]">
           <div className="flex items-center overflow-x-auto gap-3 mb-6 pb-2 [&::-webkit-scrollbar]:hidden [-ms-overflow-style:none] [scrollbar-width:none]">
             {categories.map((cat) => (
               <button
