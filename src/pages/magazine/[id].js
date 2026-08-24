@@ -39,8 +39,9 @@ export default function MagazineViewerPage() {
       const element = document.getElementById('pdf-content');
       
       // Temporarily show the element for html2pdf to capture it properly
+      // We position it far off-screen so the user doesn't see it flashing
       element.classList.remove('hidden');
-      element.classList.add('block');
+      element.classList.add('absolute', 'top-[-20000px]', 'left-[-20000px]', 'opacity-0');
       
       const html2pdf = (await import('html2pdf.js')).default;
       
@@ -56,7 +57,7 @@ export default function MagazineViewerPage() {
       
       // Hide it again
       element.classList.add('hidden');
-      element.classList.remove('block');
+      element.classList.remove('absolute', 'top-[-20000px]', 'left-[-20000px]', 'opacity-0');
       
       toast.success('PDF downloaded successfully!', { id: 'pdf-toast' });
     } catch (error) {
@@ -65,7 +66,7 @@ export default function MagazineViewerPage() {
       const element = document.getElementById('pdf-content');
       if (element) {
         element.classList.add('hidden');
-        element.classList.remove('block');
+        element.classList.remove('absolute', 'top-[-20000px]', 'left-[-20000px]', 'opacity-0');
       }
     }
   };
