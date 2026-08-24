@@ -1,11 +1,17 @@
-import { useEffect, useState } from 'react';
+import { useEffect, useState, useRef } from 'react';
 import { useRouter } from 'next/router';
 import Link from 'next/link';
 import { useAuth } from '@/context/AuthContext';
 import Navbar from '@/components/layout/Navbar';
 import api, { magazineAPI } from '@/services/api';
 import toast from 'react-hot-toast';
-import { FiSave, FiArrowLeft, FiImage } from 'react-icons/fi';
+import { FiSave, FiArrowLeft, FiImage, FiEye, FiX } from 'react-icons/fi';
+import dynamic from 'next/dynamic';
+import DOMPurify from 'isomorphic-dompurify';
+
+const MagazineFlipBook = dynamic(() => import('@/components/common/MagazineFlipBook'), { ssr: false });
+import { Page } from '@/pages/magazine/[id]'; // Or redefine Page locally if not exported
+
 
 export default function ArticleEditor() {
   const router = useRouter();
@@ -16,6 +22,8 @@ export default function ArticleEditor() {
   const [loading, setLoading] = useState(isEdit);
   const [saving, setSaving] = useState(false);
   const [uploadingImage, setUploadingImage] = useState(false);
+  const [showPreview, setShowPreview] = useState(false);
+  const contentRef = useRef(null);
 
   const [form, setForm] = useState({
     title: '',
@@ -120,10 +128,27 @@ export default function ArticleEditor() {
       });
       if (res.data.data?.[0]) {
         const url = res.data.data[0].url || res.data.data[0];
-        setForm(prev => ({ 
-          ...prev, 
-          content: prev.content + `\n<br/>\n<img src="${url}" alt="Embedded image" />\n<br/>\n` 
-        }));
+        const imageTag = `\n<br/>\n<img src="${url}" alt="Embedded image" />\n<br/>\n`;
+        
+        const textarea = contentRef.current;
+        if (textarea) {
+          const start = textarea.selectionStart;
+          const end = textarea.selectionEnd;
+          const textBefore = form.content.substring(0, start);
+          const textAfter = form.content.substring(end);
+          
+          setForm(prev => ({ ...prev, content: textBefore + imageTag + textAfter }));
+          
+          setTimeout(() => {
+            textarea.selectionStart = textarea.selectionEnd = start + imageTag.length;
+            textarea.focus();
+          }, 0);
+        } else {
+          setForm(prev => ({ 
+            ...prev, 
+            content: prev.content + imageTag 
+          }));
+        }
         toast.success('Image inserted into content');
       }
     } catch (err) {
@@ -181,13 +206,21 @@ export default function ArticleEditor() {
                   </h1>
                 </div>
               </div>
-              <button 
-                onClick={handleSave}
-                disabled={saving || !form.title || !form.content}
-                className="bg-brand-600 hover:bg-brand-700 text-white px-6 py-2.5 rounded-xl text-sm font-bold flex items-center gap-2 transition-colors disabled:opacity-50"
-              >
-                <FiSave /> {saving ? 'Saving...' : 'Save Article'}
-              </button>
+              <div className="flex items-center gap-3">
+                <button 
+                  onClick={() => setShowPreview(true)}
+                  className="bg-white border border-slate-200 hover:bg-slate-50 text-slate-700 px-6 py-2.5 rounded-xl text-sm font-bold flex items-center gap-2 transition-colors"
+                >
+                  <FiEye /> Preview
+                </button>
+                <button 
+                  onClick={handleSave}
+                  disabled={saving || !form.title || !form.content}
+                  className="bg-brand-600 hover:bg-brand-700 text-white px-6 py-2.5 rounded-xl text-sm font-bold flex items-center gap-2 transition-colors disabled:opacity-50"
+                >
+                  <FiSave /> {saving ? 'Saving...' : 'Save Article'}
+                </button>
+              </div>
             </div>
             
             <div className="flex flex-col md:flex-row gap-6">
@@ -226,6 +259,7 @@ export default function ArticleEditor() {
                     <strong>Tip:</strong> You can use standard HTML tags like &lt;h2&gt;, &lt;strong&gt;, &lt;p&gt;, and &lt;ul&gt; to format your content.
                   </div>
                   <textarea 
+                    ref={contentRef}
                     rows={15}
                     required
                     className="w-full px-4 py-4 bg-slate-50 dark:bg-slate-900 border border-slate-200 dark:border-slate-700 rounded-xl text-sm focus:outline-none focus:border-brand-500 dark:text-white font-mono"
@@ -325,6 +359,152 @@ export default function ArticleEditor() {
           </div>
         </main>
       </div>
+
+      {/* FULL SCREEN PREVIEW MODAL */}
+      {showPreview && (
+        <div className="fixed inset-0 z-[100] bg-slate-100 flex flex-col overflow-hidden">
+          <div className="bg-white border-b border-slate-200 px-6 py-4 flex items-center justify-between shadow-sm z-10">
+            <h2 className="text-xl font-bold text-slate-800">Magazine Preview</h2>
+            <button 
+              onClick={() => setShowPreview(false)}
+              className="p-2 hover:bg-slate-100 rounded-full text-slate-500 transition-colors"
+            >
+              <FiX size={24} />
+            </button>
+          </div>
+          
+          <div className="flex-1 overflow-auto flex items-center justify-center p-10 bg-[#f8fafc]">
+            {(() => {
+              const getVisualWeight = (htmlString) => {
+                 let weight = 0;
+                 const imgCount = (htmlString.match(/<img[^>]*>/gi) || []).length;
+                 weight += imgCount * 500;
+                 const rawText = htmlString.replace(/<[^>]*>?/gm, '');
+                 weight += rawText.length;
+                 return weight;
+              };
+
+              const contentChunks = [];
+              let rawContent = DOMPurify.sanitize(form.content || '');
+              const paragraphs = rawContent.split(/\n|<br\s*\/?>|<\/p>\s*<p>/).filter(p => p.trim().length > 0);
+              
+              let currentChunk = '';
+              let currentWeight = 0;
+              let pageIndex = 0;
+              
+              paragraphs.forEach(p => {
+                let text = p.trim();
+                if (!text) return;
+                
+                if (text.startsWith('# ')) {
+                   text = text.replace(/^#\s*(.*)/, '<h1 class="text-3xl font-serif text-[#1D293D] mt-6 mb-4 leading-tight">$1</h1>');
+                } else if (text.startsWith('## ')) {
+                   text = text.replace(/^##\s*(.*)/, '<h2 class="text-2xl font-serif text-[#1D293D] mt-5 mb-3 leading-tight">$1</h2>');
+                } else if (text.startsWith('### ')) {
+                   text = text.replace(/^###\s*(.*)/, '<strong class="block text-brand-700 mt-4 mb-1 text-lg">$1</strong>');
+                } else {
+                   text = text.replace(/\*\*(.*?)\*\*/g, '<strong>$1</strong>');
+                   if (!text.startsWith('<')) {
+                      text = '<p>' + text + '</p>';
+                   } else {
+                      text = text + '<br/>';
+                   }
+                }
+                
+                const pWeight = getVisualWeight(text);
+                let limit = (pageIndex === 0) ? 900 : 1200; 
+                
+                if (currentWeight + pWeight > limit && currentChunk.length > 0) {
+                  contentChunks.push(currentChunk);
+                  currentChunk = '';
+                  currentWeight = 0;
+                  pageIndex++;
+                }
+                currentChunk += text;
+                currentWeight += pWeight;
+              });
+              if (currentChunk) contentChunks.push(currentChunk);
+              if (contentChunks.length === 0) contentChunks.push('No content available.');
+              if (contentChunks.length === 1) contentChunks.push(' ');
+
+              return (
+                <div className="w-[1100px] h-[750px] drop-shadow-2xl relative">
+                  <MagazineFlipBook 
+                    width={550} 
+                    height={700} 
+                    size="stretch"
+                    minWidth={315}
+                    maxWidth={1000}
+                    minHeight={400}
+                    maxHeight={1533}
+                    maxShadowOpacity={0.3}
+                    showCover={true}
+                    mobileScrollSupport={true}
+                    className="magazine-flipbook"
+                    usePortrait={true}
+                  >
+                     {/* MAGAZINE COVER */}
+                     <Page>
+                        <div className="w-full h-full relative bg-slate-900 flex flex-col justify-between overflow-hidden p-8 rounded-r-xl shadow-[inset_-10px_0_20px_rgba(0,0,0,0.5)]">
+                           <div className="absolute inset-0 z-0">
+                             <img src={form.coverImage?.url || form.coverImage || form.thumbnail?.url || form.thumbnail || null} alt="Cover" className="w-full h-full object-cover opacity-70" />
+                           </div>
+                           <div className="absolute inset-0 bg-gradient-to-t from-black/80 via-transparent to-black/40 z-0"></div>
+                           
+                           <div className="relative z-10 text-center mt-6">
+                             <h1 className="text-4xl md:text-5xl font-serif font-bold text-white tracking-widest uppercase drop-shadow-md">REALITY SNAP</h1>
+                             <div className="text-brand-400 text-sm font-bold tracking-[0.3em] mt-3 drop-shadow">MAGAZINE</div>
+                           </div>
+
+                           <div className="relative z-10 mt-auto bg-black/30 backdrop-blur-md p-6 md:p-8 rounded-2xl border border-white/20 shadow-xl">
+                             <div className="text-brand-400 text-xs font-bold tracking-widest uppercase mb-3">
+                               {form.category || 'Featured Article'}
+                             </div>
+                             <h2 className="text-3xl md:text-4xl font-serif font-bold text-white leading-tight mb-4 drop-shadow-md">
+                               {form.title || "How to Stage Your Home for a Quick Sale"}
+                             </h2>
+                             <p className="text-white/90 text-sm md:text-base line-clamp-3 leading-relaxed">
+                               {form.summary || "Read this exclusive market insight."}
+                             </p>
+                           </div>
+                        </div>
+                     </Page>
+
+                     {/* PAGE 1: LEFT */}
+                     <Page>
+                        {!contentChunks[0]?.startsWith('<h1') && (
+                          <div className="h-[120px] shrink-0 mb-6 flex flex-col justify-end pb-4 border-b-2 border-brand-500">
+                            <h1 className="text-3xl md:text-4xl font-serif font-bold text-[#1D293D] leading-tight line-clamp-2">
+                              {form.title || "How to Stage Your Home for a Quick Sale"}
+                            </h1>
+                          </div>
+                        )}
+                        <div className="text-sm text-[#4B566B] text-justify leading-relaxed gap-6 flipbook-content" dangerouslySetInnerHTML={{ __html: contentChunks[0] }}></div>
+                     </Page>
+
+                     {/* DYNAMIC ADDITIONAL PAGES */}
+                     {contentChunks.slice(1).map((chunk, idx) => (
+                       <Page key={`extra-page-${idx}`}>
+                          <div className="h-full flex flex-col pt-12 pb-12">
+                             <div className="text-sm text-[#4B566B] text-justify leading-relaxed gap-6 flipbook-content" dangerouslySetInnerHTML={{ __html: chunk }}></div>
+                          </div>
+                       </Page>
+                     ))}
+
+                     {/* THE END */}
+                     <Page>
+                        <div className="h-full flex flex-col items-center justify-center text-center">
+                          <h2 className="text-3xl font-serif text-[#1D293D] mb-4">The End</h2>
+                          <p className="text-slate-500 max-w-sm">Flip back to see the incredible 3D effect again!</p>
+                        </div>
+                     </Page>
+                  </MagazineFlipBook>
+                </div>
+              );
+            })()}
+          </div>
+        </div>
+      )}
     </div>
   );
 }

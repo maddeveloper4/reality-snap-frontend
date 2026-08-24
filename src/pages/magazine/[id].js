@@ -37,9 +37,6 @@ export default function MagazineViewerPage() {
   if (article) {
     let rawContent = DOMPurify.sanitize(article.content || '');
     
-    // Remove numbering from headings (e.g. "### 1. Title" -> "### Title")
-    rawContent = rawContent.replace(/###\s*\d+\.\s*/g, '### ');
-    
     // Split by paragraphs, preserving HTML
     // We split by <p>, <br>, or newline.
     // A quick way is to split by newline or <br> since the editor might produce those.
@@ -64,9 +61,15 @@ export default function MagazineViewerPage() {
       if (!text) return;
       
       // Format basic markdown if present
-      if (text.startsWith('### ')) {
-         text = text.replace(/^###\s*(.*)/, '<strong class="block text-brand-700 mt-4 mb-1 text-base">$1</strong>');
+      if (text.startsWith('# ')) {
+         text = text.replace(/^#\s*(.*)/, '<h1 class="text-3xl font-serif text-[#1D293D] mt-6 mb-4 leading-tight">$1</h1>');
+      } else if (text.startsWith('## ')) {
+         text = text.replace(/^##\s*(.*)/, '<h2 class="text-2xl font-serif text-[#1D293D] mt-5 mb-3 leading-tight">$1</h2>');
+      } else if (text.startsWith('### ')) {
+         text = text.replace(/^###\s*(.*)/, '<strong class="block text-brand-700 mt-4 mb-1 text-lg">$1</strong>');
       } else {
+         // Bold text
+         text = text.replace(/\*\*(.*?)\*\*/g, '<strong>$1</strong>');
          // Ensure it wraps in a paragraph if it's not an html tag block
          if (!text.startsWith('<')) {
             text = '<p>' + text + '</p>';
@@ -76,7 +79,8 @@ export default function MagazineViewerPage() {
       }
       
       const pWeight = getVisualWeight(text);
-      let limit = (pageIndex === 0) ? 350 : 1200; 
+      // Page 0 has a 120px hardcoded header, so it needs a smaller limit
+      let limit = (pageIndex === 0) ? 900 : 1200; 
       
       if (currentWeight + pWeight > limit && currentChunk.length > 0) {
         contentChunks.push(currentChunk);
@@ -177,27 +181,60 @@ export default function MagazineViewerPage() {
               minHeight={400}
               maxHeight={1533}
               maxShadowOpacity={0.3}
-              showCover={false}
+              showCover={true}
               mobileScrollSupport={true}
               className="magazine-flipbook"
               flipBookRef={bookRef}
               onFlip={onFlip}
               usePortrait={true}
             >
+               {/* MAGAZINE COVER */}
+               <Page>
+                  <div className="w-full h-full relative bg-slate-900 flex flex-col justify-between overflow-hidden p-8 rounded-r-xl shadow-[inset_-10px_0_20px_rgba(0,0,0,0.5)]">
+                     <div className="absolute inset-0 z-0">
+                       <ImageWithFallback src={article.coverImage?.url || article.coverImage || null} alt="Cover" className="w-full h-full object-cover opacity-70" />
+                     </div>
+                     <div className="absolute inset-0 bg-gradient-to-t from-black/80 via-transparent to-black/40 z-0"></div>
+                     
+                     <div className="relative z-10 text-center mt-6">
+                       <h1 className="text-4xl md:text-5xl font-serif font-bold text-white tracking-widest uppercase drop-shadow-md">REALITY SNAP</h1>
+                       <div className="text-brand-400 text-sm font-bold tracking-[0.3em] mt-3 drop-shadow">MAGAZINE</div>
+                     </div>
+
+                     <div className="relative z-10 mt-auto bg-black/30 backdrop-blur-md p-6 md:p-8 rounded-2xl border border-white/20 shadow-xl">
+                       <div className="text-brand-400 text-xs font-bold tracking-widest uppercase mb-3">
+                         {article.category || 'Featured Article'}
+                       </div>
+                       <h2 className="text-3xl md:text-4xl font-serif font-bold text-white leading-tight mb-4 drop-shadow-md">
+                         {article.title || "How to Stage Your Home for a Quick Sale"}
+                       </h2>
+                       <p className="text-white/90 text-sm md:text-base line-clamp-3 leading-relaxed">
+                         {article.summary || "Read this exclusive market insight."}
+                       </p>
+                       <div className="mt-6 pt-6 border-t border-white/20 flex items-center justify-between">
+                         <span className="text-xs text-white/70 font-bold tracking-wider uppercase">
+                           {article.publishedAt ? new Date(article.publishedAt).toLocaleDateString('en-US', { month: 'short', year: 'numeric' }) : 'New Edition'}
+                         </span>
+                         <span className="text-xs text-white/70 font-bold tracking-wider uppercase">
+                           Vol. {Math.floor(Math.random() * 10) + 1}
+                         </span>
+                       </div>
+                     </div>
+                  </div>
+               </Page>
+
                {/* PAGE 1: LEFT */}
                <Page>
-                  <div className="h-[100px] shrink-0 mb-6 flex flex-col justify-end pb-2">
-                    <h1 className="text-4xl font-serif font-bold text-[#1D293D] leading-tight line-clamp-2">
-                      {article.title || "How to Stage Your Home for a Quick Sale"}
-                    </h1>
-                  </div>
+                  {/* We omit the hardcoded title if the user provides their own h1 at the very beginning of the content */}
+                  {!contentChunks[0]?.startsWith('<h1') && (
+                    <div className="h-[120px] shrink-0 mb-6 flex flex-col justify-end pb-4 border-b-2 border-brand-500">
+                      <h1 className="text-3xl md:text-4xl font-serif font-bold text-[#1D293D] leading-tight line-clamp-2">
+                        {article.title || "How to Stage Your Home for a Quick Sale"}
+                      </h1>
+                    </div>
+                  )}
                   
-                  <div className="w-full h-[220px] shrink-0 bg-slate-100 mb-6 relative">
-                     <ImageWithFallback src={article.coverImage?.url || null} alt="" className="w-full h-full object-cover" />
-                  </div>
-                  
-                  <h3 className="text-2xl shrink-0 font-serif text-[#1D293D] mb-2">The race to buy through super</h3>
-                  <div className="text-sm text-[#4B566B] text-justify leading-relaxed gap-6" dangerouslySetInnerHTML={{ __html: contentChunks[0] }}></div>
+                  <div className="text-sm text-[#4B566B] text-justify leading-relaxed gap-6 flipbook-content" dangerouslySetInnerHTML={{ __html: contentChunks[0] }}></div>
                </Page>
 
                {/* PAGE 2: RIGHT */}
@@ -213,14 +250,14 @@ export default function MagazineViewerPage() {
                      <p className="font-serif text-lg text-[#1D293D]">Jarro & "Y" Kay & Burton</p>
                   </div>
                   
-                  <div className="text-sm text-[#4B566B] text-justify leading-relaxed gap-6" dangerouslySetInnerHTML={{ __html: contentChunks[1] }}></div>
+                  <div className="text-sm text-[#4B566B] text-justify leading-relaxed gap-6 flipbook-content" dangerouslySetInnerHTML={{ __html: contentChunks[1] }}></div>
                </Page>
 
                {/* DYNAMIC ADDITIONAL PAGES */}
                {contentChunks.slice(2).map((chunk, idx) => (
                  <Page key={`extra-page-${idx}`}>
                     <div className="h-full flex flex-col pt-12 pb-12">
-                       <div className="text-sm text-[#4B566B] text-justify leading-relaxed gap-6" dangerouslySetInnerHTML={{ __html: chunk }}></div>
+                       <div className="text-sm text-[#4B566B] text-justify leading-relaxed gap-6 flipbook-content" dangerouslySetInnerHTML={{ __html: chunk }}></div>
                     </div>
                  </Page>
                ))}
