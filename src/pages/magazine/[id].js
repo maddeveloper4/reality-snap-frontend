@@ -39,11 +39,24 @@ export default function MagazineViewerPage() {
     // Remove numbering from headings (e.g. "### 1. Title" -> "### Title")
     rawContent = rawContent.replace(/###\s*\d+\.\s*/g, '### ');
     
-    // Split by paragraphs instead of sentences to keep formatting intact
-    const paragraphs = rawContent.split(/\n|<br\s*\/?>/).filter(p => p.trim().length > 0);
+    // Split by paragraphs, preserving HTML
+    // We split by <p>, <br>, or newline.
+    // A quick way is to split by newline or <br> since the editor might produce those.
+    const paragraphs = rawContent.split(/\n|<br\s*\/?>|<\/p>\s*<p>/).filter(p => p.trim().length > 0);
     
     let currentChunk = '';
+    let currentWeight = 0;
     let pageIndex = 0;
+    
+    // Helper to calculate visual space taken by a string
+    const getVisualWeight = (htmlString) => {
+       let weight = 0;
+       const imgCount = (htmlString.match(/<img[^>]*>/gi) || []).length;
+       weight += imgCount * 500; // An image takes roughly the space of 500 characters
+       const rawText = htmlString.replace(/<[^>]*>?/gm, '');
+       weight += rawText.length;
+       return weight;
+    };
     
     paragraphs.forEach(p => {
       let text = p.trim();
@@ -53,18 +66,25 @@ export default function MagazineViewerPage() {
       if (text.startsWith('### ')) {
          text = text.replace(/^###\s*(.*)/, '<strong class="block text-brand-700 mt-4 mb-1 text-base">$1</strong>');
       } else {
-         text = text + '<br/><br/>';
+         // Ensure it wraps in a paragraph if it's not an html tag block
+         if (!text.startsWith('<')) {
+            text = '<p>' + text + '</p>';
+         } else {
+            text = text + '<br/>';
+         }
       }
       
-      // Page 0 and 1 have images, so less text space
+      const pWeight = getVisualWeight(text);
       let limit = (pageIndex < 2) ? 350 : 1200; 
       
-      if (currentChunk.length + text.length > limit && currentChunk.length > 0) {
+      if (currentWeight + pWeight > limit && currentChunk.length > 0) {
         contentChunks.push(currentChunk);
         currentChunk = '';
+        currentWeight = 0;
         pageIndex++;
       }
       currentChunk += text;
+      currentWeight += pWeight;
     });
     if (currentChunk) contentChunks.push(currentChunk);
   }
