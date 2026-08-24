@@ -16,6 +16,19 @@ export default function AuctionCard({ auction }) {
   const status = auction?.status || 'upcoming';
   const image = auction?.property?.images?.[0]?.url;
 
+  // Helper to get bank logos
+  const getBankLogo = (bankName) => {
+    if (!bankName) return null;
+    const name = bankName.toLowerCase();
+    if (name.includes('state bank') || name === 'sbi') return 'https://logo.clearbit.com/sbi.co.in';
+    if (name.includes('baroda')) return 'https://logo.clearbit.com/bankofbaroda.in';
+    if (name.includes('canara')) return 'https://logo.clearbit.com/canarabank.com';
+    if (name.includes('axis')) return 'https://logo.clearbit.com/axisbank.com';
+    if (name.includes('icici')) return 'https://logo.clearbit.com/icicibank.com';
+    return null;
+  };
+  const bankLogo = getBankLogo(bank);
+
   return (
     <div className="bg-white border border-slate-200 rounded-2xl overflow-hidden hover:shadow-xl transition-shadow flex flex-col h-full">
       <div className="relative h-48 bg-slate-100">
@@ -37,7 +50,13 @@ export default function AuctionCard({ auction }) {
         <p className="text-sm text-slate-500 mb-3 flex items-center gap-1 truncate"><FiMapPin className="text-brand-500" /> {location}</p>
         
         <div className="flex items-center gap-2 mb-4">
-          <div className="w-6 h-6 bg-slate-100 rounded-full flex items-center justify-center text-xs font-bold text-brand-600">B</div>
+          <div className="w-6 h-6 bg-slate-100 rounded-full flex items-center justify-center overflow-hidden border border-slate-200">
+            {bankLogo ? (
+              <img src={bankLogo} alt={bank} className="w-full h-full object-cover" />
+            ) : (
+              <span className="text-xs font-bold text-brand-600">B</span>
+            )}
+          </div>
           <span className="text-sm font-semibold text-slate-700">{bank}</span>
         </div>
         

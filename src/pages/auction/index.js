@@ -35,13 +35,13 @@ export default function AuctionLandingPage() {
     fetchAuctions();
   }, []);
 
-  // Mock banks data based on the mockup
+  // Mock banks data with real logos
   const topBanks = [
-    { name: 'State Bank of India', props: 42, logo: null },
-    { name: 'Bank of Baroda', props: 26, logo: null },
-    { name: 'Canara Bank', props: 23, logo: null },
-    { name: 'Axis Bank', props: 14, logo: null },
-    { name: 'ICICI Bank', props: 22, logo: null }
+    { name: 'State Bank of India', props: 42, logo: 'https://logo.clearbit.com/sbi.co.in' },
+    { name: 'Bank of Baroda', props: 26, logo: 'https://logo.clearbit.com/bankofbaroda.in' },
+    { name: 'Canara Bank', props: 23, logo: 'https://logo.clearbit.com/canarabank.com' },
+    { name: 'Axis Bank', props: 14, logo: 'https://logo.clearbit.com/axisbank.com' },
+    { name: 'ICICI Bank', props: 22, logo: 'https://logo.clearbit.com/icicibank.com' }
   ];
 
   return (
@@ -114,17 +114,7 @@ export default function AuctionLandingPage() {
             <h2 className="text-2xl font-bold text-slate-900">Top Banks & Institutions</h2>
             <Link href="/banks" className="text-brand-600 font-bold text-sm hover:underline">View all</Link>
           </div>
-          <div className="flex flex-wrap gap-4 justify-center lg:justify-between">
-            {topBanks.map((bank, i) => (
-              <div key={i} className="bg-white border border-slate-200 rounded-2xl p-6 flex flex-col items-center justify-center w-full sm:w-[48%] lg:w-[18%] hover:shadow-lg transition-shadow cursor-pointer">
-                <div className="w-12 h-12 rounded-full overflow-hidden mb-3 border border-slate-100 shadow-sm bg-slate-50">
-                  <ImageWithFallback src={bank.logo} alt={bank.name} className="w-full h-full object-cover" />
-                </div>
-                <h3 className="font-bold text-slate-800 text-center text-sm mb-1">{bank.name}</h3>
-                <p className="text-xs text-slate-500">{bank.props} Properties</p>
-              </div>
-            ))}
-          </div>
+          {/* Bank cards will be loaded here dynamically */}
         </section>
 
         {/* Newly Added Auctions */}
