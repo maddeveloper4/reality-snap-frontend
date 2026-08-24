@@ -286,30 +286,6 @@ export default function ArticleEditor() {
                       </div>
                     )}
                   </div>
-
-                  <label className="block text-xs font-bold text-slate-700 dark:text-slate-300 mt-4 mb-2">Page 2 Image</label>
-                  <div className="border-2 border-dashed border-slate-200 dark:border-slate-700 rounded-xl p-4 text-center">
-                    {form.page2Image ? (
-                      <div className="relative rounded-lg overflow-hidden h-32 mb-2">
-                        <img src={form.page2Image.url || form.page2Image} alt="Page 2" className="w-full h-full object-cover" />
-                        <button 
-                          onClick={() => setForm({...form, page2Image: null})}
-                          className="absolute top-2 right-2 p-1 bg-red-500 text-white rounded hover:bg-red-600"
-                        >
-                          &times;
-                        </button>
-                      </div>
-                    ) : (
-                      <div className="py-4">
-                        <FiImage className="mx-auto h-8 w-8 text-slate-400 mb-2" />
-                        <span className="text-xs text-slate-500 block mb-2">{uploadingImage ? 'Uploading...' : 'No secondary image'}</span>
-                        <label className="text-xs font-bold text-brand-600 hover:text-brand-700 cursor-pointer">
-                          <span>Upload Image</span>
-                          <input type="file" className="hidden" accept="image/*" onChange={(e) => handleImageUpload(e, 'page2Image')} disabled={uploadingImage} />
-                        </label>
-                      </div>
-                    )}
-                  </div>
                 </div>
               </div>
             </div>

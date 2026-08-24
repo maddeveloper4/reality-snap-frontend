@@ -75,7 +75,7 @@ export default function MagazineViewerPage() {
       }
       
       const pWeight = getVisualWeight(text);
-      let limit = (pageIndex < 2) ? 350 : 1200; 
+      let limit = (pageIndex === 0) ? 350 : 1200; 
       
       if (currentWeight + pWeight > limit && currentChunk.length > 0) {
         contentChunks.push(currentChunk);
@@ -203,12 +203,8 @@ export default function MagazineViewerPage() {
                <Page>
                   <div className="h-[100px] shrink-0 mb-6 flex flex-col justify-end pb-2">
                     <div className="text-right text-xs font-bold text-[#626A78] uppercase tracking-wider">
-                      Wednesday, August 12, 2026
+                      {article.publishedAt ? new Date(article.publishedAt).toLocaleDateString('en-US', { weekday: 'long', year: 'numeric', month: 'long', day: 'numeric' }) : 'Recently Published'}
                     </div>
-                  </div>
-                  
-                  <div className="w-full h-[220px] shrink-0 bg-slate-100 mb-8 relative">
-                     <ImageWithFallback src={article.page2Image || null} alt="" className="w-full h-full object-cover" />
                   </div>
                   
                   <div className="text-center shrink-0 mb-6">
