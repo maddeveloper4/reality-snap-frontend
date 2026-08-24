@@ -404,7 +404,7 @@ export default function MagazineViewerPage() {
                  img: ({node, ...props}) => <img {...props} crossOrigin="anonymous" style={{maxWidth: '100%', height: 'auto', display: 'block', margin: '20px 0'}} />
                }}
              >
-               {cleanContent}
+               {article?.content || ''}
              </ReactMarkdown>
            </div>
         </div>
