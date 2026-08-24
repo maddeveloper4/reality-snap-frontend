@@ -47,32 +47,18 @@ export default function MagazineViewerPage() {
       element.style.left = '0';
       element.style.zIndex = '-50';
       
-      const html2canvas = (await import('html2canvas-pro')).default;
-      const { jsPDF } = await import('jspdf');
+      const html2pdf = (await import('html2pdf.js')).default;
       
-      const canvas = await html2canvas(element, { scale: 2, useCORS: true, allowTaint: true });
-      const imgData = canvas.toDataURL('image/jpeg', 0.98);
+      const opt = {
+        margin:       0.5,
+        filename:     `${article?.slug || 'reality-snap-magazine'}.pdf`,
+        image:        { type: 'jpeg', quality: 0.98 },
+        html2canvas:  { scale: 2, useCORS: true, allowTaint: true },
+        jsPDF:        { unit: 'in', format: 'letter', orientation: 'portrait' },
+        pagebreak:    { mode: ['avoid-all', 'css', 'legacy'] }
+      };
       
-      // Calculate aspect ratio
-      const imgWidth = 8.5;
-      const pageHeight = 11;
-      const imgHeight = (canvas.height * imgWidth) / canvas.width;
-      let heightLeft = imgHeight;
-      let position = 0;
-      
-      const pdf = new jsPDF({ unit: 'in', format: 'letter', orientation: 'portrait' });
-      
-      pdf.addImage(imgData, 'JPEG', 0, position, imgWidth, imgHeight);
-      heightLeft -= pageHeight;
-      
-      while (heightLeft > 0) {
-        position = heightLeft - imgHeight;
-        pdf.addPage();
-        pdf.addImage(imgData, 'JPEG', 0, position, imgWidth, imgHeight);
-        heightLeft -= pageHeight;
-      }
-      
-      pdf.save(`${article?.slug || 'reality-snap-magazine'}.pdf`);
+      await html2pdf().set(opt).from(element).save();
       
       // Hide it again
       element.classList.add('hidden');
