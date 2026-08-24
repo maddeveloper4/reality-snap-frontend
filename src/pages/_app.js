@@ -92,9 +92,9 @@ export default function App({ Component, pageProps }) {
                     <main className="flex-1 pb-16 md:pb-0">
                       <Component {...pageProps} />
                     </main>
-                    {!isCustomLayout && <Footer />}
                   </div>
                 </div>
+                {!isCustomLayout && <Footer />}
               </div>
             )}
             {!isCustomLayout && <MobileTabBar />}
