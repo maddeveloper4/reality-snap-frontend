@@ -14,7 +14,10 @@ export default function AuctionCard({ auction }) {
   const emdAmount = auction?.emdAmount || 0;
   const auctionDate = auction?.startTime ? new Date(auction.startTime).toLocaleDateString('en-IN', { day: '2-digit', month: 'short', year: 'numeric' }) : 'TBD';
   const status = auction?.status || 'upcoming';
-  const image = auction?.property?.images?.[0]?.url;
+  const image = auction?.property?.media?.[0]?.url || 
+                auction?.property?.images?.[0]?.url || 
+                auction?.images?.[0]?.url || 
+                (typeof auction?.images?.[0] === 'string' ? auction.images[0] : null);
 
   // Helper to get bank logos
   const getBankLogo = (bankName) => {

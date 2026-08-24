@@ -173,7 +173,9 @@ export default function AuctionDetailPage() {
   const bank = auction.bankDetails?.name || 'Bank/Institution';
   const auctionDate = auction.startTime ? new Date(auction.startTime).toLocaleDateString('en-IN', { day: '2-digit', month: 'short', year: 'numeric' }) : 'TBD';
   const auctionTime = auction.startTime ? new Date(auction.startTime).toLocaleTimeString('en-IN', { hour: '2-digit', minute: '2-digit' }) : 'TBD';
-  const images = auction.property?.media || auction.property?.images || [];
+  let images = auction.property?.media || auction.property?.images || auction.images || [];
+  // Ensure images are always objects with a 'url' property
+  images = images.map(img => typeof img === 'string' ? { url: img } : img);
   const mainImage = images[selectedImageIndex]?.url || images[0]?.url;
 
   return (
