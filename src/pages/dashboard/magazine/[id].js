@@ -2,7 +2,7 @@ import { useEffect, useState, useRef, forwardRef } from 'react';
 import { useRouter } from 'next/router';
 import Link from 'next/link';
 import { useAuth } from '@/context/AuthContext';
-import Navbar from '@/components/layout/Navbar';
+
 import api, { magazineAPI } from '@/services/api';
 import toast from 'react-hot-toast';
 import { FiSave, FiArrowLeft, FiImage, FiEye, FiX } from 'react-icons/fi';
@@ -24,7 +24,7 @@ export default function ArticleEditor() {
   const router = useRouter();
   const { id } = router.query;
   const isEdit = id && id !== 'create';
-  
+
   const { user, loading: authLoading } = useAuth();
   const [loading, setLoading] = useState(isEdit);
   const [saving, setSaving] = useState(false);
@@ -138,24 +138,24 @@ export default function ArticleEditor() {
       if (res.data.data?.[0]) {
         const url = res.data.data[0].url || res.data.data[0];
         const imageTag = `\n<br/>\n<img src="${url}" alt="Embedded image" />\n<br/>\n`;
-        
+
         const textarea = contentRef.current;
         if (textarea) {
           const start = textarea.selectionStart;
           const end = textarea.selectionEnd;
           const textBefore = form.content.substring(0, start);
           const textAfter = form.content.substring(end);
-          
+
           setForm(prev => ({ ...prev, content: textBefore + imageTag + textAfter }));
-          
+
           setTimeout(() => {
             textarea.selectionStart = textarea.selectionEnd = start + imageTag.length;
             textarea.focus();
           }, 0);
         } else {
-          setForm(prev => ({ 
-            ...prev, 
-            content: prev.content + imageTag 
+          setForm(prev => ({
+            ...prev,
+            content: prev.content + imageTag
           }));
         }
         toast.success('Image inserted into content');
@@ -201,7 +201,7 @@ export default function ArticleEditor() {
   return (
     <div className="min-h-screen bg-slate-50 dark:bg-slate-900 flex flex-col">
       <div className="flex-1 max-w-7xl w-full mx-auto flex flex-col md:flex-row">
-                
+
         <main className="flex-1 p-6 md:p-10 border-l border-slate-200 dark:border-slate-800">
           <div className="max-w-4xl mx-auto">
             <div className="flex justify-between items-center mb-8">
@@ -216,13 +216,13 @@ export default function ArticleEditor() {
                 </div>
               </div>
               <div className="flex items-center gap-3">
-                <button 
+                <button
                   onClick={() => setShowPreview(true)}
                   className="bg-white border border-slate-200 hover:bg-slate-50 text-slate-700 px-6 py-2.5 rounded-xl text-sm font-bold flex items-center gap-2 transition-colors"
                 >
                   <FiEye /> Preview
                 </button>
-                <button 
+                <button
                   onClick={handleSave}
                   disabled={saving || !form.title || !form.content}
                   className="bg-brand-600 hover:bg-brand-700 text-white px-6 py-2.5 rounded-xl text-sm font-bold flex items-center gap-2 transition-colors disabled:opacity-50"
@@ -231,14 +231,14 @@ export default function ArticleEditor() {
                 </button>
               </div>
             </div>
-            
+
             <div className="flex flex-col md:flex-row gap-6">
               {/* Main Editor Content */}
               <div className="flex-1 space-y-6">
                 <div className="bg-white dark:bg-slate-800 rounded-2xl border border-slate-200 dark:border-slate-700 p-6 shadow-sm">
                   <label className="block text-xs font-bold text-slate-700 dark:text-slate-300 mb-2">Article Title *</label>
-                  <input 
-                    type="text" 
+                  <input
+                    type="text"
                     required
                     className="w-full px-4 py-3 bg-slate-50 dark:bg-slate-900 border border-slate-200 dark:border-slate-700 rounded-xl font-bold text-lg focus:outline-none focus:border-brand-500 dark:text-white mb-4"
                     value={form.title}
@@ -247,11 +247,11 @@ export default function ArticleEditor() {
                   />
 
                   <label className="block text-xs font-bold text-slate-700 dark:text-slate-300 mb-2">Summary / Excerpt</label>
-                  <textarea 
+                  <textarea
                     rows={2}
                     className="w-full px-4 py-3 bg-slate-50 dark:bg-slate-900 border border-slate-200 dark:border-slate-700 rounded-xl text-sm focus:outline-none focus:border-brand-500 dark:text-white resize-none"
                     value={form.summary}
-                    onChange={e => setForm({...form, summary: e.target.value})}
+                    onChange={e => setForm({ ...form, summary: e.target.value })}
                     placeholder="A brief 1-2 sentence summary for the listings page..."
                   />
                 </div>
@@ -267,13 +267,13 @@ export default function ArticleEditor() {
                   <div className="bg-amber-50 text-amber-700 text-xs p-3 rounded-lg border border-amber-200 mb-4">
                     <strong>Tip:</strong> You can use standard HTML tags like &lt;h2&gt;, &lt;strong&gt;, &lt;p&gt;, and &lt;ul&gt; to format your content.
                   </div>
-                  <textarea 
+                  <textarea
                     ref={contentRef}
                     rows={15}
                     required
                     className="w-full px-4 py-4 bg-slate-50 dark:bg-slate-900 border border-slate-200 dark:border-slate-700 rounded-xl text-sm focus:outline-none focus:border-brand-500 dark:text-white font-mono"
                     value={form.content}
-                    onChange={e => setForm({...form, content: e.target.value})}
+                    onChange={e => setForm({ ...form, content: e.target.value })}
                     placeholder="<h1>Your Header</h1><p>Start writing your article here...</p>"
                   />
                 </div>
@@ -283,12 +283,12 @@ export default function ArticleEditor() {
               <div className="w-full md:w-80 space-y-6">
                 <div className="bg-white dark:bg-slate-800 rounded-2xl border border-slate-200 dark:border-slate-700 p-6 shadow-sm">
                   <h3 className="font-bold text-slate-900 dark:text-white mb-4">Publishing Options</h3>
-                  
+
                   <label className="block text-xs font-bold text-slate-700 dark:text-slate-300 mb-1.5">Status</label>
-                  <select 
+                  <select
                     className="w-full px-4 py-2.5 bg-slate-50 dark:bg-slate-900 border border-slate-200 dark:border-slate-700 rounded-xl text-sm focus:outline-none focus:border-brand-500 dark:text-white mb-4"
                     value={form.status}
-                    onChange={e => setForm({...form, status: e.target.value})}
+                    onChange={e => setForm({ ...form, status: e.target.value })}
                   >
                     <option value="draft">Draft</option>
                     <option value="published">Published</option>
@@ -296,10 +296,10 @@ export default function ArticleEditor() {
                   </select>
 
                   <label className="block text-xs font-bold text-slate-700 dark:text-slate-300 mb-1.5">Category</label>
-                  <select 
+                  <select
                     className="w-full px-4 py-2.5 bg-slate-50 dark:bg-slate-900 border border-slate-200 dark:border-slate-700 rounded-xl text-sm focus:outline-none focus:border-brand-500 dark:text-white mb-4"
                     value={form.category}
-                    onChange={e => setForm({...form, category: e.target.value})}
+                    onChange={e => setForm({ ...form, category: e.target.value })}
                   >
                     <option value="news">News</option>
                     <option value="market_reports">Market Reports</option>
@@ -309,11 +309,11 @@ export default function ArticleEditor() {
                   </select>
 
                   <label className="flex items-center gap-2 cursor-pointer mt-4">
-                    <input 
-                      type="checkbox" 
+                    <input
+                      type="checkbox"
                       className="w-4 h-4 text-brand-600 rounded focus:ring-brand-500"
                       checked={form.featured}
-                      onChange={e => setForm({...form, featured: e.target.checked})}
+                      onChange={e => setForm({ ...form, featured: e.target.checked })}
                     />
                     <span className="text-sm font-bold text-slate-700 dark:text-slate-300">Feature this article</span>
                   </label>
@@ -321,21 +321,21 @@ export default function ArticleEditor() {
 
                 <div className="bg-white dark:bg-slate-800 rounded-2xl border border-slate-200 dark:border-slate-700 p-6 shadow-sm">
                   <h3 className="font-bold text-slate-900 dark:text-white mb-4">Metadata</h3>
-                  
+
                   <label className="block text-xs font-bold text-slate-700 dark:text-slate-300 mb-1.5">URL Slug</label>
-                  <input 
-                    type="text" 
+                  <input
+                    type="text"
                     className="w-full px-4 py-2 bg-slate-50 dark:bg-slate-900 border border-slate-200 dark:border-slate-700 rounded-lg text-sm focus:outline-none focus:border-brand-500 dark:text-white mb-4"
                     value={form.slug}
-                    onChange={e => setForm({...form, slug: e.target.value})}
+                    onChange={e => setForm({ ...form, slug: e.target.value })}
                   />
 
                   <label className="block text-xs font-bold text-slate-700 dark:text-slate-300 mb-1.5">Author Name</label>
-                  <input 
-                    type="text" 
+                  <input
+                    type="text"
                     className="w-full px-4 py-2 bg-slate-50 dark:bg-slate-900 border border-slate-200 dark:border-slate-700 rounded-lg text-sm focus:outline-none focus:border-brand-500 dark:text-white mb-4"
                     value={form.authorName}
-                    onChange={e => setForm({...form, authorName: e.target.value})}
+                    onChange={e => setForm({ ...form, authorName: e.target.value })}
                   />
 
                   <label className="block text-xs font-bold text-slate-700 dark:text-slate-300 mb-2">Cover Image</label>
@@ -343,8 +343,8 @@ export default function ArticleEditor() {
                     {form.thumbnail ? (
                       <div className="relative rounded-lg overflow-hidden h-32 mb-2">
                         <img src={form.thumbnail.url || form.thumbnail} alt="Cover" className="w-full h-full object-cover" />
-                        <button 
-                          onClick={() => setForm({...form, thumbnail: null})}
+                        <button
+                          onClick={() => setForm({ ...form, thumbnail: null })}
                           className="absolute top-2 right-2 p-1 bg-red-500 text-white rounded hover:bg-red-600"
                         >
                           &times;
@@ -374,56 +374,56 @@ export default function ArticleEditor() {
         <div className="fixed inset-0 z-[100] bg-slate-100 flex flex-col overflow-hidden">
           <div className="bg-white border-b border-slate-200 px-6 py-4 flex items-center justify-between shadow-sm z-10">
             <div className="flex items-center gap-4">
-               <button 
-                 onClick={() => setShowPreview(false)}
-                 className="flex items-center gap-2 text-slate-500 hover:text-slate-800 transition-colors"
-               >
-                 <FiArrowLeft size={20} />
-                 <span className="font-medium">Back to Editor</span>
-               </button>
-               <div className="h-6 w-px bg-slate-200"></div>
-               <h2 className="text-xl font-bold text-slate-800">Magazine Preview</h2>
+              <button
+                onClick={() => setShowPreview(false)}
+                className="flex items-center gap-2 text-slate-500 hover:text-slate-800 transition-colors"
+              >
+                <FiArrowLeft size={20} />
+                <span className="font-medium">Back to Editor</span>
+              </button>
+              <div className="h-6 w-px bg-slate-200"></div>
+              <h2 className="text-xl font-bold text-slate-800">Magazine Preview</h2>
             </div>
-            
+
             <div className="flex items-center gap-4">
-               <div className="flex items-center gap-2">
-                 <button 
-                   onClick={() => setPreviewZoom(z => Math.max(0.5, z - 0.2))}
-                   className="w-8 h-8 rounded-full border border-slate-200 bg-white flex items-center justify-center hover:border-brand-500 hover:text-brand-500 transition-colors"
-                   title="Zoom Out"
-                 >
-                   -
-                 </button>
-                 <span className="text-sm font-medium text-slate-600 min-w-[3ch] text-center">{Math.round(previewZoom * 100)}%</span>
-                 <button 
-                   onClick={() => setPreviewZoom(z => Math.min(2.5, z + 0.2))}
-                   className="w-8 h-8 rounded-full border border-slate-200 bg-brand-50 text-brand-600 flex items-center justify-center hover:bg-brand-500 hover:text-white transition-colors"
-                   title="Zoom In"
-                 >
-                   +
-                 </button>
-               </div>
-               
-               <button 
-                 onClick={() => setShowPreview(false)}
-                 className="p-2 hover:bg-slate-100 rounded-full text-slate-500 transition-colors ml-2"
-                 title="Close Preview"
-               >
-                 <FiX size={24} />
-               </button>
+              <div className="flex items-center gap-2">
+                <button
+                  onClick={() => setPreviewZoom(z => Math.max(0.5, z - 0.2))}
+                  className="w-8 h-8 rounded-full border border-slate-200 bg-white flex items-center justify-center hover:border-brand-500 hover:text-brand-500 transition-colors"
+                  title="Zoom Out"
+                >
+                  -
+                </button>
+                <span className="text-sm font-medium text-slate-600 min-w-[3ch] text-center">{Math.round(previewZoom * 100)}%</span>
+                <button
+                  onClick={() => setPreviewZoom(z => Math.min(2.5, z + 0.2))}
+                  className="w-8 h-8 rounded-full border border-slate-200 bg-brand-50 text-brand-600 flex items-center justify-center hover:bg-brand-500 hover:text-white transition-colors"
+                  title="Zoom In"
+                >
+                  +
+                </button>
+              </div>
+
+              <button
+                onClick={() => setShowPreview(false)}
+                className="p-2 hover:bg-slate-100 rounded-full text-slate-500 transition-colors ml-2"
+                title="Close Preview"
+              >
+                <FiX size={24} />
+              </button>
             </div>
           </div>
-          
+
           <div className="flex-1 overflow-hidden flex items-center justify-center bg-[#f8fafc] relative">
-            
+
             {/* Navigation Arrows */}
-            <button 
+            <button
               onClick={() => bookRef.current?.pageFlip()?.flipPrev()}
               className="absolute left-8 top-1/2 -translate-y-1/2 z-50 w-12 h-12 bg-white/80 backdrop-blur-md rounded-full shadow-lg border border-slate-200 flex items-center justify-center text-slate-700 hover:bg-brand-500 hover:text-white hover:border-brand-500 transition-all hover:scale-110"
             >
               <svg stroke="currentColor" fill="none" strokeWidth="2" viewBox="0 0 24 24" strokeLinecap="round" strokeLinejoin="round" height="24" width="24" xmlns="http://www.w3.org/2000/svg"><polyline points="15 18 9 12 15 6"></polyline></svg>
             </button>
-            <button 
+            <button
               onClick={() => bookRef.current?.pageFlip()?.flipNext()}
               className="absolute right-8 top-1/2 -translate-y-1/2 z-50 w-12 h-12 bg-white/80 backdrop-blur-md rounded-full shadow-lg border border-slate-200 flex items-center justify-center text-slate-700 hover:bg-brand-500 hover:text-white hover:border-brand-500 transition-all hover:scale-110"
             >
@@ -431,44 +431,44 @@ export default function ArticleEditor() {
             </button>
             {(() => {
               const getVisualWeight = (htmlString) => {
-                 let weight = 0;
-                 const imgCount = (htmlString.match(/<img[^>]*>/gi) || []).length;
-                 weight += imgCount * 500;
-                 const rawText = htmlString.replace(/<[^>]*>?/gm, '');
-                 weight += rawText.length;
-                 return weight;
+                let weight = 0;
+                const imgCount = (htmlString.match(/<img[^>]*>/gi) || []).length;
+                weight += imgCount * 500;
+                const rawText = htmlString.replace(/<[^>]*>?/gm, '');
+                weight += rawText.length;
+                return weight;
               };
 
               const contentChunks = [];
               let rawContent = DOMPurify.sanitize(form.content || '');
               const paragraphs = rawContent.split(/\n|<br\s*\/?>|<\/p>\s*<p>/).filter(p => p.trim().length > 0);
-              
+
               let currentChunk = '';
               let currentWeight = 0;
               let pageIndex = 0;
-              
+
               paragraphs.forEach(p => {
                 let text = p.trim();
                 if (!text) return;
-                
+
                 if (text.startsWith('# ')) {
-                   text = text.replace(/^#\s*(.*)/, '<h1 class="text-3xl font-serif text-[#1D293D] mt-6 mb-4 leading-tight">$1</h1>');
+                  text = text.replace(/^#\s*(.*)/, '<h1 class="text-3xl font-serif text-[#1D293D] mt-6 mb-4 leading-tight">$1</h1>');
                 } else if (text.startsWith('## ')) {
-                   text = text.replace(/^##\s*(.*)/, '<h2 class="text-2xl font-serif text-[#1D293D] mt-5 mb-3 leading-tight">$1</h2>');
+                  text = text.replace(/^##\s*(.*)/, '<h2 class="text-2xl font-serif text-[#1D293D] mt-5 mb-3 leading-tight">$1</h2>');
                 } else if (text.startsWith('### ')) {
-                   text = text.replace(/^###\s*(.*)/, '<strong class="block text-brand-700 mt-4 mb-1 text-lg">$1</strong>');
+                  text = text.replace(/^###\s*(.*)/, '<strong class="block text-brand-700 mt-4 mb-1 text-lg">$1</strong>');
                 } else {
-                   text = text.replace(/\*\*(.*?)\*\*/g, '<strong>$1</strong>');
-                   if (!text.startsWith('<')) {
-                      text = '<p class="mb-4">' + text + '</p>';
-                   } else {
-                      text = text + '<br/>';
-                   }
+                  text = text.replace(/\*\*(.*?)\*\*/g, '<strong>$1</strong>');
+                  if (!text.startsWith('<')) {
+                    text = '<p class="mb-4">' + text + '</p>';
+                  } else {
+                    text = text + '<br/>';
+                  }
                 }
-                
+
                 const pWeight = getVisualWeight(text);
-                let limit = (pageIndex === 0) ? 900 : 1200; 
-                
+                let limit = (pageIndex === 0) ? 900 : 1200;
+
                 if (currentWeight + pWeight > limit && currentChunk.length > 0) {
                   contentChunks.push(currentChunk);
                   currentChunk = '';
@@ -484,9 +484,9 @@ export default function ArticleEditor() {
 
               return (
                 <div className="flex items-center justify-center w-full h-[750px] drop-shadow-2xl relative" style={{ transform: `scale(${previewZoom})`, transition: 'transform 0.3s ease' }}>
-                  <MagazineFlipBook 
-                    width={550} 
-                    height={700} 
+                  <MagazineFlipBook
+                    width={550}
+                    height={700}
                     size="stretch"
                     minWidth={315}
                     maxWidth={1000}
@@ -499,61 +499,61 @@ export default function ArticleEditor() {
                     usePortrait={true}
                     ref={bookRef}
                   >
-                     {/* MAGAZINE COVER */}
-                     <Page>
-                        <div className="w-full h-full relative bg-slate-900 flex flex-col justify-between overflow-hidden p-8 rounded-r-xl shadow-[inset_-10px_0_20px_rgba(0,0,0,0.5)]">
-                           <div className="absolute inset-0 z-0">
-                             <img src={form.coverImage?.url || form.coverImage || form.thumbnail?.url || form.thumbnail || null} alt="Cover" className="w-full h-full object-cover opacity-70" />
-                           </div>
-                           <div className="absolute inset-0 bg-gradient-to-t from-black/80 via-transparent to-black/40 z-0"></div>
-                           
-                           <div className="relative z-10 text-center mt-6">
-                             <h1 className="text-4xl md:text-5xl font-serif font-bold text-white tracking-widest uppercase drop-shadow-md">REALITY SNAP</h1>
-                             <div className="text-brand-400 text-sm font-bold tracking-[0.3em] mt-3 drop-shadow">MAGAZINE</div>
-                           </div>
-
-                           <div className="relative z-10 mt-auto bg-black/30 backdrop-blur-md p-6 md:p-8 rounded-2xl border border-white/20 shadow-xl">
-                             <div className="text-brand-400 text-xs font-bold tracking-widest uppercase mb-3">
-                               {form.category || 'Featured Article'}
-                             </div>
-                             <h2 className="text-3xl md:text-4xl font-serif font-bold text-white leading-tight mb-4 drop-shadow-md">
-                               {form.title || "How to Stage Your Home for a Quick Sale"}
-                             </h2>
-                             <p className="text-white/90 text-sm md:text-base line-clamp-3 leading-relaxed">
-                               {form.summary || "Read this exclusive market insight."}
-                             </p>
-                           </div>
+                    {/* MAGAZINE COVER */}
+                    <Page>
+                      <div className="w-full h-full relative bg-slate-900 flex flex-col justify-between overflow-hidden p-8 rounded-r-xl shadow-[inset_-10px_0_20px_rgba(0,0,0,0.5)]">
+                        <div className="absolute inset-0 z-0">
+                          <img src={form.coverImage?.url || form.coverImage || form.thumbnail?.url || form.thumbnail || null} alt="Cover" className="w-full h-full object-cover opacity-70" />
                         </div>
-                     </Page>
+                        <div className="absolute inset-0 bg-gradient-to-t from-black/80 via-transparent to-black/40 z-0"></div>
 
-                     {/* PAGE 1: LEFT */}
-                     <Page>
-                        {!contentChunks[0]?.startsWith('<h1') && (
-                          <div className="h-[120px] shrink-0 mb-6 flex flex-col justify-end pb-4 border-b-2 border-brand-500">
-                            <h1 className="text-3xl md:text-4xl font-serif font-bold text-[#1D293D] leading-tight line-clamp-2">
-                              {form.title || "How to Stage Your Home for a Quick Sale"}
-                            </h1>
-                          </div>
-                        )}
-                        <div className="text-sm text-[#4B566B] text-justify leading-relaxed gap-6 flipbook-content" dangerouslySetInnerHTML={{ __html: contentChunks[0] }}></div>
-                     </Page>
-
-                     {/* DYNAMIC ADDITIONAL PAGES */}
-                     {contentChunks.slice(1).map((chunk, idx) => (
-                       <Page key={`extra-page-${idx}`}>
-                          <div className="h-full flex flex-col pt-12 pb-12">
-                             <div className="text-sm text-[#4B566B] text-justify leading-relaxed gap-6 flipbook-content" dangerouslySetInnerHTML={{ __html: chunk }}></div>
-                          </div>
-                       </Page>
-                     ))}
-
-                     {/* THE END */}
-                     <Page>
-                        <div className="h-full flex flex-col items-center justify-center text-center">
-                          <h2 className="text-3xl font-serif text-[#1D293D] mb-4">The End</h2>
-                          <p className="text-slate-500 max-w-sm">Flip back to see the incredible 3D effect again!</p>
+                        <div className="relative z-10 text-center mt-6">
+                          <h1 className="text-4xl md:text-5xl font-serif font-bold text-white tracking-widest uppercase drop-shadow-md">REALITY SNAP</h1>
+                          <div className="text-brand-400 text-sm font-bold tracking-[0.3em] mt-3 drop-shadow">MAGAZINE</div>
                         </div>
-                     </Page>
+
+                        <div className="relative z-10 mt-auto bg-black/30 backdrop-blur-md p-6 md:p-8 rounded-2xl border border-white/20 shadow-xl">
+                          <div className="text-brand-400 text-xs font-bold tracking-widest uppercase mb-3">
+                            {form.category || 'Featured Article'}
+                          </div>
+                          <h2 className="text-3xl md:text-4xl font-serif font-bold text-white leading-tight mb-4 drop-shadow-md">
+                            {form.title || "How to Stage Your Home for a Quick Sale"}
+                          </h2>
+                          <p className="text-white/90 text-sm md:text-base line-clamp-3 leading-relaxed">
+                            {form.summary || "Read this exclusive market insight."}
+                          </p>
+                        </div>
+                      </div>
+                    </Page>
+
+                    {/* PAGE 1: LEFT */}
+                    <Page>
+                      {!contentChunks[0]?.startsWith('<h1') && (
+                        <div className="h-[120px] shrink-0 mb-6 flex flex-col justify-end pb-4 border-b-2 border-brand-500">
+                          <h1 className="text-3xl md:text-4xl font-serif font-bold text-[#1D293D] leading-tight line-clamp-2">
+                            {form.title || "How to Stage Your Home for a Quick Sale"}
+                          </h1>
+                        </div>
+                      )}
+                      <div className="text-sm text-[#4B566B] text-justify leading-relaxed gap-6 flipbook-content" dangerouslySetInnerHTML={{ __html: contentChunks[0] }}></div>
+                    </Page>
+
+                    {/* DYNAMIC ADDITIONAL PAGES */}
+                    {contentChunks.slice(1).map((chunk, idx) => (
+                      <Page key={`extra-page-${idx}`}>
+                        <div className="h-full flex flex-col pt-12 pb-12">
+                          <div className="text-sm text-[#4B566B] text-justify leading-relaxed gap-6 flipbook-content" dangerouslySetInnerHTML={{ __html: chunk }}></div>
+                        </div>
+                      </Page>
+                    ))}
+
+                    {/* THE END */}
+                    <Page>
+                      <div className="h-full flex flex-col items-center justify-center text-center">
+                        <h2 className="text-3xl font-serif text-[#1D293D] mb-4">The End</h2>
+                        <p className="text-slate-500 max-w-sm">Flip back to see the incredible 3D effect again!</p>
+                      </div>
+                    </Page>
                   </MagazineFlipBook>
                 </div>
               );
