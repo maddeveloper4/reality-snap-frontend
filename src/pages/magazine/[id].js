@@ -24,6 +24,7 @@ export default function MagazineViewerPage() {
   const router = useRouter();
   const { id } = router.query;
   const [article, setArticle] = useState(null);
+  const [nextArticle, setNextArticle] = useState(null);
   const [loading, setLoading] = useState(true);
 
   // Digital Viewer State
@@ -82,8 +83,18 @@ export default function MagazineViewerPage() {
       // Workaround: Backend /content/:slug only accepts slugs, but getAll() doesn't return slugs.
       // So we fetch the list and find the article by ID locally.
       const { data } = await magazineAPI.getAll({ limit: 100 });
-      const found = data?.data?.find(a => a._id === id || a.slug === id);
-      setArticle(found || null);
+      const articles = data?.data || [];
+      const foundIndex = articles.findIndex(a => a._id === id || a.slug === id);
+      if (foundIndex !== -1) {
+        setArticle(articles[foundIndex]);
+        if (foundIndex + 1 < articles.length) {
+          setNextArticle(articles[foundIndex + 1]);
+        } else {
+          setNextArticle(null);
+        }
+      } else {
+        setArticle(null);
+      }
     } catch (err) { 
       console.error(err); 
     } finally { 
@@ -200,17 +211,34 @@ export default function MagazineViewerPage() {
                {/* PAGE 3 */}
                <Page>
                   <div className="h-full flex flex-col items-center justify-center text-center">
-                    <h2 className="text-3xl font-serif text-[#1D293D] mb-4">Continuing the journey</h2>
+                    <h2 className="text-3xl font-serif text-[#1D293D] mb-4">The End</h2>
                     <p className="text-slate-500 max-w-sm">Flip back to see the incredible 3D effect again, or download the PDF to save this magazine for offline reading.</p>
                   </div>
                </Page>
 
                {/* PAGE 4 */}
                <Page>
-                  <div className="h-full flex items-center justify-center">
-                     <div className="w-[80%] h-[80%] bg-slate-100 rounded-xl border-2 border-dashed border-slate-300 flex items-center justify-center">
-                       <span className="text-slate-400 font-bold">Ad Space / Next Article</span>
-                     </div>
+                  <div className="h-full flex items-center justify-center p-8">
+                     {nextArticle ? (
+                       <div className="w-full h-full bg-slate-50 rounded-xl border border-slate-200 overflow-hidden flex flex-col hover:shadow-lg transition-shadow">
+                          <div className="h-48 bg-slate-200 shrink-0">
+                             <ImageWithFallback src={nextArticle.coverImage || nextArticle.page1Image || null} alt={nextArticle.title} className="w-full h-full object-cover" />
+                          </div>
+                          <div className="p-6 flex flex-col flex-1">
+                             <span className="text-xs font-bold text-[#0E9B00] mb-2 uppercase tracking-wider">Next Article</span>
+                             <h3 className="text-xl font-serif font-bold text-slate-900 mb-2">{nextArticle.title}</h3>
+                             <p className="text-sm text-slate-500 mb-6 line-clamp-3">{nextArticle.excerpt || 'Read our next featured property story.'}</p>
+                             <Link href={`/magazine/${nextArticle.slug || nextArticle._id}`} className="mt-auto block w-full py-3 bg-[#1D293D] text-white text-center rounded-lg font-bold hover:bg-black transition-colors">
+                               Read Now
+                             </Link>
+                          </div>
+                       </div>
+                     ) : (
+                       <div className="w-[80%] h-[80%] bg-slate-50 rounded-xl border-2 border-dashed border-slate-200 flex flex-col items-center justify-center text-center p-6">
+                         <span className="text-slate-400 font-serif text-2xl mb-2">Stay tuned...</span>
+                         <span className="text-slate-400 text-sm">More incredible property stories are coming soon.</span>
+                       </div>
+                     )}
                   </div>
                </Page>
             </MagazineFlipBook>
