@@ -163,7 +163,7 @@ export default function ProjectDetailPage() {
           {project.bankPartners?.length > 0 && (
             <div className="bg-white dark:bg-slate-800 rounded-xl border border-slate-200 dark:border-slate-700 p-6">
               <h2 className="text-lg font-semibold text-slate-900 dark:text-white mb-4">Bank Partners</h2>
-              <div className="flex flex-wrap gap-3">{project.bankPartners.map((bank) => <span key={bank} className="px-4 py-2 bg-brand-50 dark:bg-brand-900/20 text-brand-700 dark:text-brand-300 rounded-lg text-sm font-medium">{bank}</span>)}</div>
+              <div className="flex flex-wrap gap-3">{project.bankPartners.map((bank, index) => <span key={bank._id || bank.name || index} className="px-4 py-2 bg-brand-50 dark:bg-brand-900/20 text-brand-700 dark:text-brand-300 rounded-lg text-sm font-medium">{bank.name || bank}</span>)}</div>
             </div>
           )}
 
