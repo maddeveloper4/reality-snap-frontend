@@ -105,9 +105,14 @@ export default function PropertyMap({ properties = [], isDrawingMode, onPolygonC
         <NavigationControl position="bottom-right" />
 
         {/* Map Style Toggle */}
-        <div className="absolute top-4 left-4 z-50">
+        <div className="absolute bottom-8 left-4 z-50">
           <button 
-            onClick={() => setIsSatellite(!isSatellite)}
+            type="button"
+            onClick={(e) => {
+              e.preventDefault();
+              e.stopPropagation();
+              setIsSatellite(!isSatellite);
+            }}
             className="bg-white px-3 py-2 rounded-lg shadow-[0_4px_12px_rgba(0,0,0,0.1)] border border-slate-200 text-slate-700 hover:bg-slate-50 flex items-center gap-2 font-medium text-sm transition-colors"
           >
             <FiMap size={16} /> {isSatellite ? 'Default Map' : 'Satellite View'}

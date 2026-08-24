@@ -152,7 +152,12 @@ export default function PropertiesPage() {
       return;
     }
     try {
+      const searchTitle = filters.locality 
+        ? `${filters.locality} ${filters.listingType === 'rent' ? 'Rentals' : 'Properties'}` 
+        : `${filters.listingType === 'rent' ? 'Rentals' : 'Properties'} in ${CITY}`;
+        
       await savedSearchAPI.create({
+        title: searchTitle,
         filters: {
           listingType: filters.listingType,
           propertyType: filters.propertyType,
@@ -598,8 +603,8 @@ export default function PropertiesPage() {
               </div>
 
               {/* Top Controls Overlay (Search & Filters) */}
-              <div className="absolute top-4 left-4 right-4 pointer-events-auto flex justify-center z-50">
-                <div className="bg-white rounded-xl shadow-[0_4px_20px_-4px_rgba(0,0,0,0.1)] border border-slate-100 p-2 flex flex-col md:flex-row gap-2 max-w-[900px] w-full">
+              <div className="absolute top-4 left-4 right-4 pointer-events-none flex justify-center z-50">
+                <div className="bg-white rounded-xl shadow-[0_4px_20px_-4px_rgba(0,0,0,0.1)] border border-slate-100 p-2 flex flex-col md:flex-row gap-2 max-w-[1100px] w-full pointer-events-auto">
 
                   <div className="flex-[1.5] flex items-center px-4 border border-slate-200 rounded-lg bg-slate-50 relative">
                     <FiMapPin className="text-[#0E9B00] absolute left-4" />
@@ -822,9 +827,14 @@ export default function PropertiesPage() {
                     )}
                   </div>
 
-                  <button onClick={handleSaveSearch} className="px-4 py-2.5 bg-[#0E9B00] text-white rounded-lg text-xs font-bold hover:bg-[#0F7715] ml-auto shrink-0">
-                    Save search
-                  </button>
+                  <div className="ml-auto flex items-center gap-2 shrink-0">
+                    <button onClick={handleFilter} className="px-5 py-2.5 bg-[#0E9B00] text-white rounded-lg text-xs font-bold hover:bg-[#0F7715]">
+                      Search
+                    </button>
+                    <button onClick={handleSaveSearch} className="px-4 py-2.5 bg-[#1D293D] text-white rounded-lg text-xs font-bold hover:bg-black">
+                      Save search
+                    </button>
+                  </div>
 
                 </div>
               </div>
