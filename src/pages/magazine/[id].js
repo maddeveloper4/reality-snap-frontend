@@ -7,6 +7,7 @@ import { magazineAPI } from '@/services/api';
 import { FiArrowLeft, FiChevronLeft, FiChevronRight, FiZoomIn, FiZoomOut, FiDownload } from 'react-icons/fi';
 import ImageWithFallback from '@/components/common/ImageWithFallback';
 import DOMPurify from 'isomorphic-dompurify';
+import toast from 'react-hot-toast';
 
 const MagazineFlipBook = dynamic(() => import('@/components/common/MagazineFlipBook'), { ssr: false });
 
@@ -31,6 +32,43 @@ export default function MagazineViewerPage() {
   // Digital Viewer State
   const [currentPage, setCurrentPage] = useState(0);
   const bookRef = useRef();
+
+  const handleDownloadPDF = async () => {
+    try {
+      toast.loading('Generating PDF...', { id: 'pdf-toast' });
+      const element = document.getElementById('pdf-content');
+      
+      // Temporarily show the element for html2pdf to capture it properly
+      element.classList.remove('hidden');
+      element.classList.add('block');
+      
+      const html2pdf = (await import('html2pdf.js')).default;
+      
+      const opt = {
+        margin:       0.5,
+        filename:     `${article?.slug || 'reality-snap-magazine'}.pdf`,
+        image:        { type: 'jpeg', quality: 0.98 },
+        html2canvas:  { scale: 2, useCORS: true },
+        jsPDF:        { unit: 'in', format: 'letter', orientation: 'portrait' }
+      };
+      
+      await html2pdf().set(opt).from(element).save();
+      
+      // Hide it again
+      element.classList.add('hidden');
+      element.classList.remove('block');
+      
+      toast.success('PDF downloaded successfully!', { id: 'pdf-toast' });
+    } catch (error) {
+      console.error(error);
+      toast.error('Failed to generate PDF', { id: 'pdf-toast' });
+      const element = document.getElementById('pdf-content');
+      if (element) {
+        element.classList.add('hidden');
+        element.classList.remove('block');
+      }
+    }
+  };
 
   // Chunk content to divide across pages
   const contentChunks = [];
@@ -161,7 +199,7 @@ export default function MagazineViewerPage() {
            </button>
            
            <button 
-             onClick={() => window.print()} 
+             onClick={handleDownloadPDF} 
              className="flex items-center gap-2 px-4 py-2 bg-[#1D293D] text-white rounded-lg text-sm font-bold hover:bg-[#0E9B00] transition-colors"
            >
              <FiDownload size={16} /> Download PDF
@@ -318,12 +356,12 @@ export default function MagazineViewerPage() {
            </div>
         </div>
 
-        {/* Print-Only Document Layout */}
-        <div className="hidden print:block w-full max-w-4xl mx-auto py-8">
+        {/* Print-Only Document Layout (Used for PDF Generation) */}
+        <div id="pdf-content" className="hidden w-full max-w-4xl mx-auto py-8 bg-white text-black p-10">
            <h1 className="text-4xl font-serif font-bold text-black mb-4">
              {article.title || "How to Stage Your Home for a Quick Sale"}
            </h1>
-           <div className="text-sm font-bold text-gray-500 uppercase tracking-wider mb-6">
+           <div className="text-sm font-bold text-gray-500 uppercase tracking-wider mb-6 border-b border-gray-200 pb-4">
              Reality Snap Magazine · {new Date().toLocaleDateString('en-US', { weekday: 'long', year: 'numeric', month: 'long', day: 'numeric' })}
            </div>
            
@@ -333,7 +371,7 @@ export default function MagazineViewerPage() {
              </div>
            )}
            
-           <div className="text-base text-black leading-relaxed" dangerouslySetInnerHTML={{ __html: article.content || '' }}></div>
+           <div className="text-base text-black leading-relaxed flipbook-content" dangerouslySetInnerHTML={{ __html: contentChunks.join('<br/><br/>') }}></div>
         </div>
 
       </div>
