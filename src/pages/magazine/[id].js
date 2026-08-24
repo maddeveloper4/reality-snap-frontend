@@ -17,7 +17,7 @@ const MagazineFlipBook = dynamic(() => import('@/components/common/MagazineFlipB
 const Page = React.forwardRef((props, ref) => {
   return (
     <div className="page bg-white h-full shadow-[inset_0_0_20px_rgba(0,0,0,0.05)] border-l border-r border-slate-100/50 overflow-hidden" ref={ref} data-density="soft">
-      <div className="page-content px-8 py-10 h-full flex flex-col relative z-10">
+      <div className="page-content px-12 py-12 h-full flex flex-col relative z-10">
         {props.children}
       </div>
     </div>
@@ -42,13 +42,13 @@ export default function MagazineViewerPage() {
       toast.loading('Generating PDF...', { id: 'pdf-toast' });
       const element = document.getElementById('pdf-content');
       
-      // Temporarily show the element for html2pdf to capture it properly
-      // We position it just below the viewport and fixed so the user doesn't see it flashing
+      // Temporarily show the element for html2canvas to capture it properly
       element.classList.remove('hidden');
-      element.style.position = 'fixed';
-      element.style.top = '100vh';
+      element.style.position = 'absolute';
+      element.style.top = '0';
       element.style.left = '0';
-      element.style.zIndex = '-50';
+      element.style.zIndex = '-1000';
+      element.style.opacity = '0.01'; // Invisible but rendered in viewport
       
       const html2canvas = (await import('html2canvas-pro')).default;
       window.html2canvas = html2canvas; // Inject for jsPDF
@@ -66,6 +66,7 @@ export default function MagazineViewerPage() {
           element.style.top = '';
           element.style.left = '';
           element.style.zIndex = '';
+          element.style.opacity = '';
           
           toast.success('PDF downloaded successfully!', { id: 'pdf-toast' });
         },
@@ -87,6 +88,7 @@ export default function MagazineViewerPage() {
         element.style.top = '';
         element.style.left = '';
         element.style.zIndex = '';
+        element.style.opacity = '';
       }
     }
   };
