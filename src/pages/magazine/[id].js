@@ -50,27 +50,33 @@ export default function MagazineViewerPage() {
       element.style.left = '0';
       element.style.zIndex = '-50';
       
-      const html2pdf = (await import('html2pdf.js')).default;
+      const html2canvas = (await import('html2canvas-pro')).default;
+      window.html2canvas = html2canvas; // Inject for jsPDF
+      const { jsPDF } = await import('jspdf');
       
-      const opt = {
-        margin:       0.5,
-        filename:     `${article?.slug || 'reality-snap-magazine'}.pdf`,
-        image:        { type: 'jpeg', quality: 0.98 },
-        html2canvas:  { scale: 2, useCORS: true, allowTaint: true },
-        jsPDF:        { unit: 'in', format: 'letter', orientation: 'portrait' },
-        pagebreak:    { mode: ['avoid-all', 'css', 'legacy'] }
-      };
+      const pdf = new jsPDF({ unit: 'pt', format: 'letter', orientation: 'portrait' });
       
-      await html2pdf().set(opt).from(element).save();
+      await pdf.html(element, {
+        callback: function (doc) {
+          doc.save(`${article?.slug || 'reality-snap-magazine'}.pdf`);
+          
+          // Hide it again
+          element.classList.add('hidden');
+          element.style.position = '';
+          element.style.top = '';
+          element.style.left = '';
+          element.style.zIndex = '';
+          
+          toast.success('PDF downloaded successfully!', { id: 'pdf-toast' });
+        },
+        margin: [40, 40, 40, 40],
+        autoPaging: 'text',
+        width: 612 - 80, // letter width in pt (612) minus margins
+        windowWidth: element.scrollWidth
+      });
       
-      // Hide it again
-      element.classList.add('hidden');
-      element.style.position = '';
-      element.style.top = '';
-      element.style.left = '';
-      element.style.zIndex = '';
-      
-      toast.success('PDF downloaded successfully!', { id: 'pdf-toast' });
+      // The rest of the finally block is handled in the callback above, 
+      // but in case of error:
     } catch (error) {
       console.error(error);
       toast.error('Failed to generate PDF', { id: 'pdf-toast' });
@@ -401,7 +407,8 @@ export default function MagazineViewerPage() {
                remarkPlugins={[remarkGfm]} 
                rehypePlugins={[rehypeRaw]}
                components={{
-                 img: ({node, ...props}) => <img {...props} crossOrigin="anonymous" style={{maxWidth: '100%', height: 'auto', display: 'block', margin: '20px 0'}} />
+                 img: ({node, onError, onerror, ...props}) => <img {...props} crossOrigin="anonymous" style={{maxWidth: '100%', height: 'auto', display: 'block', margin: '20px 0'}} />,
+                 p: ({node, ...props}) => <p {...props} className="mb-4" />
                }}
              >
                {article?.content || ''}

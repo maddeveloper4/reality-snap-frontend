@@ -30,7 +30,9 @@ export default function ArticleEditor() {
   const [saving, setSaving] = useState(false);
   const [uploadingImage, setUploadingImage] = useState(false);
   const [showPreview, setShowPreview] = useState(false);
+  const [previewZoom, setPreviewZoom] = useState(1);
   const contentRef = useRef(null);
+  const bookRef = useRef(null);
 
   const [form, setForm] = useState({
     title: '',
@@ -371,16 +373,62 @@ export default function ArticleEditor() {
       {showPreview && (
         <div className="fixed inset-0 z-[100] bg-slate-100 flex flex-col overflow-hidden">
           <div className="bg-white border-b border-slate-200 px-6 py-4 flex items-center justify-between shadow-sm z-10">
-            <h2 className="text-xl font-bold text-slate-800">Magazine Preview</h2>
-            <button 
-              onClick={() => setShowPreview(false)}
-              className="p-2 hover:bg-slate-100 rounded-full text-slate-500 transition-colors"
-            >
-              <FiX size={24} />
-            </button>
+            <div className="flex items-center gap-4">
+               <button 
+                 onClick={() => setShowPreview(false)}
+                 className="flex items-center gap-2 text-slate-500 hover:text-slate-800 transition-colors"
+               >
+                 <FiArrowLeft size={20} />
+                 <span className="font-medium">Back to Editor</span>
+               </button>
+               <div className="h-6 w-px bg-slate-200"></div>
+               <h2 className="text-xl font-bold text-slate-800">Magazine Preview</h2>
+            </div>
+            
+            <div className="flex items-center gap-4">
+               <div className="flex items-center gap-2">
+                 <button 
+                   onClick={() => setPreviewZoom(z => Math.max(0.5, z - 0.2))}
+                   className="w-8 h-8 rounded-full border border-slate-200 bg-white flex items-center justify-center hover:border-brand-500 hover:text-brand-500 transition-colors"
+                   title="Zoom Out"
+                 >
+                   -
+                 </button>
+                 <span className="text-sm font-medium text-slate-600 min-w-[3ch] text-center">{Math.round(previewZoom * 100)}%</span>
+                 <button 
+                   onClick={() => setPreviewZoom(z => Math.min(2.5, z + 0.2))}
+                   className="w-8 h-8 rounded-full border border-slate-200 bg-brand-50 text-brand-600 flex items-center justify-center hover:bg-brand-500 hover:text-white transition-colors"
+                   title="Zoom In"
+                 >
+                   +
+                 </button>
+               </div>
+               
+               <button 
+                 onClick={() => setShowPreview(false)}
+                 className="p-2 hover:bg-slate-100 rounded-full text-slate-500 transition-colors ml-2"
+                 title="Close Preview"
+               >
+                 <FiX size={24} />
+               </button>
+            </div>
           </div>
           
-          <div className="flex-1 overflow-auto flex items-center justify-center p-10 bg-[#f8fafc]">
+          <div className="flex-1 overflow-hidden flex items-center justify-center bg-[#f8fafc] relative">
+            
+            {/* Navigation Arrows */}
+            <button 
+              onClick={() => bookRef.current?.pageFlip()?.flipPrev()}
+              className="absolute left-8 top-1/2 -translate-y-1/2 z-50 w-12 h-12 bg-white/80 backdrop-blur-md rounded-full shadow-lg border border-slate-200 flex items-center justify-center text-slate-700 hover:bg-brand-500 hover:text-white hover:border-brand-500 transition-all hover:scale-110"
+            >
+              <svg stroke="currentColor" fill="none" strokeWidth="2" viewBox="0 0 24 24" strokeLinecap="round" strokeLinejoin="round" height="24" width="24" xmlns="http://www.w3.org/2000/svg"><polyline points="15 18 9 12 15 6"></polyline></svg>
+            </button>
+            <button 
+              onClick={() => bookRef.current?.pageFlip()?.flipNext()}
+              className="absolute right-8 top-1/2 -translate-y-1/2 z-50 w-12 h-12 bg-white/80 backdrop-blur-md rounded-full shadow-lg border border-slate-200 flex items-center justify-center text-slate-700 hover:bg-brand-500 hover:text-white hover:border-brand-500 transition-all hover:scale-110"
+            >
+              <svg stroke="currentColor" fill="none" strokeWidth="2" viewBox="0 0 24 24" strokeLinecap="round" strokeLinejoin="round" height="24" width="24" xmlns="http://www.w3.org/2000/svg"><polyline points="9 18 15 12 9 6"></polyline></svg>
+            </button>
             {(() => {
               const getVisualWeight = (htmlString) => {
                  let weight = 0;
@@ -412,7 +460,7 @@ export default function ArticleEditor() {
                 } else {
                    text = text.replace(/\*\*(.*?)\*\*/g, '<strong>$1</strong>');
                    if (!text.startsWith('<')) {
-                      text = '<p>' + text + '</p>';
+                      text = '<p class="mb-4">' + text + '</p>';
                    } else {
                       text = text + '<br/>';
                    }
@@ -435,7 +483,7 @@ export default function ArticleEditor() {
               if (contentChunks.length === 1) contentChunks.push(' ');
 
               return (
-                <div className="w-[1100px] h-[750px] drop-shadow-2xl relative">
+                <div className="flex items-center justify-center w-full h-[750px] drop-shadow-2xl relative" style={{ transform: `scale(${previewZoom})`, transition: 'transform 0.3s ease' }}>
                   <MagazineFlipBook 
                     width={550} 
                     height={700} 
@@ -447,8 +495,9 @@ export default function ArticleEditor() {
                     maxShadowOpacity={0.3}
                     showCover={true}
                     mobileScrollSupport={true}
-                    className="magazine-flipbook"
+                    className="magazine-flipbook bg-white"
                     usePortrait={true}
+                    ref={bookRef}
                   >
                      {/* MAGAZINE COVER */}
                      <Page>
