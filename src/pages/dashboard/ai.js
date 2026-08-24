@@ -35,9 +35,8 @@ export default function DashboardAI() {
   return (
     <div className="min-h-screen bg-slate-50 dark:bg-[var(--background)]">
       <div className="max-w-7xl mx-auto px-4 py-8">
-        <div className="grid lg:grid-cols-[16rem_1fr] gap-6">
-                    <main className="min-w-0">
-            <div className="mb-6">
+        <main className="min-w-0">
+          <div className="mb-6">
               <h1 className="text-2xl font-bold text-ink-900 dark:text-white flex items-center gap-2">
                 <FiCpu className="text-brand-600" /> AI Property Analytics
               </h1>
@@ -92,7 +91,6 @@ export default function DashboardAI() {
               </div>
             )}
           </main>
-        </div>
       </div>
     </div>
   );
