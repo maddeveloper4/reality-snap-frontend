@@ -76,5 +76,8 @@
     "postcss": "^8.5.26",
     "ts-jest": "^29.4.12",
     "typescript": "^5.4.5"
+  },
+  "overrides": {
+    "html2canvas": "npm:html2canvas-pro@latest"
   }
 }

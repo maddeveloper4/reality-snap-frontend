@@ -28,6 +28,7 @@ export default function MagazineViewerPage() {
   const [article, setArticle] = useState(null);
   const [nextArticle, setNextArticle] = useState(null);
   const [loading, setLoading] = useState(true);
+  const [zoom, setZoom] = useState(1);
 
   // Digital Viewer State
   const [currentPage, setCurrentPage] = useState(0);
@@ -234,7 +235,7 @@ export default function MagazineViewerPage() {
         {/* Digital Magazine Viewer Container (Hidden on Print) */}
         <div className="relative w-full max-w-[1200px] mx-auto mb-10 print:hidden overflow-hidden py-10 -my-10">
           
-          <div className="flex justify-center w-full h-[750px] drop-shadow-2xl">
+          <div className="flex justify-center w-full h-[750px] drop-shadow-2xl items-center" style={{ transform: `scale(${zoom})`, transition: 'transform 0.3s ease' }}>
             <MagazineFlipBook 
               width={550} 
               height={700} 
@@ -376,8 +377,18 @@ export default function MagazineViewerPage() {
         <div className="max-w-[1200px] mx-auto flex items-center justify-between text-[#626A78] text-sm print:hidden">
            <span className="font-bold">Page {currentPage + 1}-{Math.min(currentPage + 2, totalPages)} of {totalPages}</span>
            <div className="flex gap-2">
-             <button className="w-8 h-8 rounded-full border border-slate-200 bg-white flex items-center justify-center hover:border-[#0E9B00] hover:text-[#0E9B00] transition-colors"><FiZoomOut size={16} /></button>
-             <button className="w-8 h-8 rounded-full border border-slate-200 bg-[#ECFCE6] border-[#0E9B00]/30 text-[#0E9B00] flex items-center justify-center hover:bg-[#0E9B00] hover:text-white transition-colors"><FiZoomIn size={16} /></button>
+             <button 
+               onClick={() => setZoom(z => Math.max(0.5, z - 0.2))}
+               className="w-8 h-8 rounded-full border border-slate-200 bg-white flex items-center justify-center hover:border-[#0E9B00] hover:text-[#0E9B00] transition-colors"
+             >
+               <FiZoomOut size={16} />
+             </button>
+             <button 
+               onClick={() => setZoom(z => Math.min(3, z + 0.2))}
+               className="w-8 h-8 rounded-full border border-slate-200 bg-[#ECFCE6] border-[#0E9B00]/30 text-[#0E9B00] flex items-center justify-center hover:bg-[#0E9B00] hover:text-white transition-colors"
+             >
+               <FiZoomIn size={16} />
+             </button>
            </div>
         </div>
 
