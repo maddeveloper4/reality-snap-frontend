@@ -8,7 +8,8 @@ if (typeof window !== 'undefined') {
 }
 
 import Link from 'next/link';
-import { FiExternalLink, FiMapPin } from 'react-icons/fi';
+import { FiExternalLink, FiMapPin, FiSettings, FiHome, FiMap } from 'react-icons/fi';
+import { formatPrice } from '@/utils/cn';
 
 export default function PropertyMap({ properties = [], isDrawingMode, onPolygonChange, polygonPoints = [] }) {
   const [viewState, setViewState] = useState({
@@ -22,6 +23,30 @@ export default function PropertyMap({ properties = [], isDrawingMode, onPolygonC
   const mapRef = useRef();
   const [popupInfo, setPopupInfo] = useState(null);
   const [points, setPoints] = useState(polygonPoints || []);
+
+  // Map Style State
+  const [isSatellite, setIsSatellite] = useState(false);
+
+  const defaultStyle = "https://tiles.openfreemap.org/styles/liberty";
+  const satelliteStyle = {
+    version: 8,
+    sources: {
+      'satellite': {
+        type: 'raster',
+        tiles: ['https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/tile/{z}/{y}/{x}'],
+        tileSize: 256
+      }
+    },
+    layers: [
+      {
+        id: 'satellite-layer',
+        type: 'raster',
+        source: 'satellite',
+        minzoom: 0,
+        maxzoom: 22
+      }
+    ]
+  };
 
   useEffect(() => {
     setPoints(polygonPoints || []);
@@ -74,10 +99,20 @@ export default function PropertyMap({ properties = [], isDrawingMode, onPolygonC
         mapLib={maplibregl}
         {...viewState}
         onMove={evt => setViewState(evt.viewState)}
-        mapStyle="https://tiles.openfreemap.org/styles/liberty"
+        mapStyle={isSatellite ? satelliteStyle : defaultStyle}
         onClick={handleMapClick}
       >
         <NavigationControl position="bottom-right" />
+
+        {/* Map Style Toggle */}
+        <div className="absolute top-4 left-4 z-50">
+          <button 
+            onClick={() => setIsSatellite(!isSatellite)}
+            className="bg-white px-3 py-2 rounded-lg shadow-[0_4px_12px_rgba(0,0,0,0.1)] border border-slate-200 text-slate-700 hover:bg-slate-50 flex items-center gap-2 font-medium text-sm transition-colors"
+          >
+            <FiMap size={16} /> {isSatellite ? 'Default Map' : 'Satellite View'}
+          </button>
+        </div>
 
         {/* Draw Polygon Layer */}
         {polygonData && (
@@ -128,10 +163,7 @@ export default function PropertyMap({ properties = [], isDrawingMode, onPolygonC
                   {imageUrl ? (
                     <img src={imageUrl} className="w-full h-full object-cover z-10 bg-white" alt="Property marker" />
                   ) : (
-                    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" className="w-6 h-6 text-slate-400">
-                      <path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"></path>
-                      <polyline points="9 22 9 12 15 12 15 22"></polyline>
-                    </svg>
+                    <FiHome className="w-6 h-6 text-slate-400" />
                   )}
                 </div>
                 <div className="absolute -bottom-2 left-1/2 -translate-x-1/2 w-0 h-0 border-l-[6px] border-l-transparent border-r-[6px] border-r-transparent border-t-[8px] border-t-white drop-shadow-md"></div>
@@ -148,11 +180,12 @@ export default function PropertyMap({ properties = [], isDrawingMode, onPolygonC
             offset={[0, -56]}
             onClose={() => setPopupInfo(null)}
             closeButton={false}
+            closeOnClick={false}
             className="property-popup"
           >
-            <div className="w-48 overflow-hidden rounded-xl bg-white shadow-xl">
+            <div className="w-56 overflow-hidden rounded-xl bg-white shadow-xl">
               {(popupInfo.media?.[0] || popupInfo.images?.[0]) && (
-                <div className="h-24 w-full bg-slate-200 relative">
+                <div className="h-32 w-full bg-slate-200 relative">
                   <img src={popupInfo.media?.[0]?.url || popupInfo.images?.[0]?.url} alt={popupInfo.title} className="w-full h-full object-cover" />
                 </div>
               )}
@@ -162,12 +195,17 @@ export default function PropertyMap({ properties = [], isDrawingMode, onPolygonC
                   <FiMapPin size={10} /> {popupInfo.locality || popupInfo.city || 'Unknown Location'}
                 </p>
                 <div className="flex justify-between items-center mt-2 pt-2 border-t border-slate-100">
-                  <div className="font-bold text-[#0E9B00]">
-                    ${(popupInfo.price || 0).toLocaleString()}
+                  <div className="font-bold text-[#0E9B00] text-sm">
+                    {formatPrice(popupInfo.price)}
                   </div>
-                  <Link href={`/properties/${popupInfo._id}`} className="text-xs font-bold text-blue-600 hover:underline flex items-center gap-1">
-                    View <FiExternalLink size={10} />
-                  </Link>
+                  <div className="flex gap-3">
+                    <a href={`https://www.google.com/maps/search/?api=1&query=${popupInfo.location.coordinates[1]},${popupInfo.location.coordinates[0]}`} target="_blank" rel="noopener noreferrer" className="text-xs font-bold text-slate-500 hover:text-slate-800 flex items-center gap-1 transition-colors">
+                      Maps <FiExternalLink size={10} />
+                    </a>
+                    <Link href={`/properties/${popupInfo._id}`} className="text-xs font-bold text-blue-600 hover:underline flex items-center gap-1">
+                      View <FiExternalLink size={10} />
+                    </Link>
+                  </div>
                 </div>
               </div>
             </div>
@@ -183,7 +221,25 @@ export default function PropertyMap({ properties = [], isDrawingMode, onPolygonC
           border: none;
           box-shadow: 0 10px 25px -5px rgba(0, 0, 0, 0.1), 0 8px 10px -6px rgba(0, 0, 0, 0.1);
         }
-        .property-popup .maplibregl-popup-tip {
+        .property-popup .maplibregl-popup-close-button {
+          right: 4px;
+          top: 4px;
+          width: 24px;
+          height: 24px;
+          background: rgba(255, 255, 255, 0.9);
+          border-radius: 50%;
+          font-size: 16px;
+          display: flex;
+          align-items: center;
+          justify-content: center;
+          color: #333;
+          box-shadow: 0 2px 5px rgba(0,0,0,0.2);
+          transition: background 0.2s;
+        }
+        .property-popup .maplibregl-popup-close-button:hover {
+          background: #fff;
+        }
+        .property-popup:not(.has-close) .maplibregl-popup-tip {
           display: none;
         }
         .maplibregl-ctrl-bottom-right {
