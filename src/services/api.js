@@ -325,6 +325,7 @@ export const notificationAPI = {
   markAllRead: () => api.put('/notifications/read-all'),
   markAllAsRead: () => api.post('/notifications/mark-all-read'),
   delete: (id) => api.delete(`/notifications/${id}`),
+  clearAll: () => api.delete('/notifications/clear-all'),
   registerFCM: (token) => api.post('/notifications/fcm-token', { token }),
   getPreferences: () => api.get('/notifications/preferences'),
   updatePreferences: (data) => api.put('/notifications/preferences', data),

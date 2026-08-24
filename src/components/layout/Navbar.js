@@ -126,6 +126,22 @@ export default function Navbar() {
     } catch (e) {}
   };
 
+  const handleMarkAllRead = async () => {
+    try {
+      await notificationAPI.markAllRead();
+      setNotifications(prev => prev.map(n => ({ ...n, read: true })));
+      setUnreadCount(0);
+    } catch (e) {}
+  };
+
+  const handleClearAll = async () => {
+    try {
+      await notificationAPI.clearAll();
+      setNotifications([]);
+      setUnreadCount(0);
+    } catch (e) {}
+  };
+
   return (
     <nav className="sticky top-0 z-50 bg-[var(--background)]/85 dark:bg-ink-900/85 backdrop-blur-md border-b border-[var(--border)]">
       <div className="w-full px-4 lg:px-6">
@@ -200,9 +216,14 @@ export default function Navbar() {
                     <div className="absolute right-0 mt-2 w-80 bg-white dark:bg-ink-900 rounded-xl shadow-lg border border-ink-100 dark:border-white/10 py-2 animate-slide-up z-50">
                       <div className="px-4 py-3 border-b border-ink-100 dark:border-white/10 flex justify-between items-center">
                         <h3 className="text-sm font-bold text-ink-900 dark:text-white">Notifications</h3>
-                        {unreadCount > 0 && (
-                          <span className="text-xs text-brand-600 cursor-pointer" onClick={() => {}}>Mark all as read</span>
-                        )}
+                        <div className="flex gap-3">
+                          {unreadCount > 0 && (
+                            <span className="text-xs text-brand-600 cursor-pointer hover:underline" onClick={handleMarkAllRead}>Mark all as read</span>
+                          )}
+                          {notifications.length > 0 && (
+                            <span className="text-xs text-red-500 cursor-pointer hover:underline" onClick={handleClearAll}>Clear all</span>
+                          )}
+                        </div>
                       </div>
                       <div className="max-h-80 overflow-y-auto">
                         {notifications.length === 0 ? (
