@@ -39,25 +39,33 @@ export default function MagazineViewerPage() {
       const element = document.getElementById('pdf-content');
       
       // Temporarily show the element for html2pdf to capture it properly
-      // We position it far off-screen so the user doesn't see it flashing
+      // We position it just below the viewport and fixed so the user doesn't see it flashing
       element.classList.remove('hidden');
-      element.classList.add('absolute', 'top-[-20000px]', 'left-[-20000px]', 'opacity-0');
+      element.style.position = 'fixed';
+      element.style.top = '100vh';
+      element.style.left = '0';
+      element.style.zIndex = '-50';
       
-      const html2pdf = (await import('html2pdf.js')).default;
+      const html2canvas = (await import('html2canvas-pro')).default;
+      const { jsPDF } = await import('jspdf');
       
-      const opt = {
-        margin:       0.5,
-        filename:     `${article?.slug || 'reality-snap-magazine'}.pdf`,
-        image:        { type: 'jpeg', quality: 0.98 },
-        html2canvas:  { scale: 2, useCORS: true },
-        jsPDF:        { unit: 'in', format: 'letter', orientation: 'portrait' }
-      };
+      const canvas = await html2canvas(element, { scale: 2, useCORS: true });
+      const imgData = canvas.toDataURL('image/jpeg', 0.98);
       
-      await html2pdf().set(opt).from(element).save();
+      // Calculate aspect ratio
+      const imgWidth = 8.5;
+      const imgHeight = (canvas.height * imgWidth) / canvas.width;
+      
+      const pdf = new jsPDF({ unit: 'in', format: 'letter', orientation: 'portrait' });
+      pdf.addImage(imgData, 'JPEG', 0, 0, imgWidth, imgHeight);
+      pdf.save(`${article?.slug || 'reality-snap-magazine'}.pdf`);
       
       // Hide it again
       element.classList.add('hidden');
-      element.classList.remove('absolute', 'top-[-20000px]', 'left-[-20000px]', 'opacity-0');
+      element.style.position = '';
+      element.style.top = '';
+      element.style.left = '';
+      element.style.zIndex = '';
       
       toast.success('PDF downloaded successfully!', { id: 'pdf-toast' });
     } catch (error) {
@@ -66,7 +74,10 @@ export default function MagazineViewerPage() {
       const element = document.getElementById('pdf-content');
       if (element) {
         element.classList.add('hidden');
-        element.classList.remove('absolute', 'top-[-20000px]', 'left-[-20000px]', 'opacity-0');
+        element.style.position = '';
+        element.style.top = '';
+        element.style.left = '';
+        element.style.zIndex = '';
       }
     }
   };

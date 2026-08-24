@@ -1,4 +1,4 @@
-import { useEffect, useState, useRef } from 'react';
+import { useEffect, useState, useRef, forwardRef } from 'react';
 import { useRouter } from 'next/router';
 import Link from 'next/link';
 import { useAuth } from '@/context/AuthContext';
@@ -10,9 +10,16 @@ import dynamic from 'next/dynamic';
 import DOMPurify from 'isomorphic-dompurify';
 
 const MagazineFlipBook = dynamic(() => import('@/components/common/MagazineFlipBook'), { ssr: false });
-import { Page } from '@/pages/magazine/[id]'; // Or redefine Page locally if not exported
 
-
+const Page = forwardRef((props, ref) => {
+  return (
+    <div className="page bg-white h-full shadow-[inset_0_0_20px_rgba(0,0,0,0.05)] border-l border-r border-slate-100/50 overflow-hidden" ref={ref} data-density="soft">
+      <div className="page-content px-8 py-10 h-full flex flex-col relative z-10">
+        {props.children}
+      </div>
+    </div>
+  );
+});
 export default function ArticleEditor() {
   const router = useRouter();
   const { id } = router.query;
