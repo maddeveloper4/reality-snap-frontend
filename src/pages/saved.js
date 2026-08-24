@@ -207,7 +207,7 @@ export default function SavedPage() {
           <>
             <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-6">
               {properties.map((property) => (
-                <div key={property._id} className="bg-white rounded-xl overflow-hidden border border-[#E6E9ED] hover:shadow-lg transition-all duration-300">
+                <Link href={`/properties/${property._id}`} key={property._id} className="block bg-white rounded-xl overflow-hidden border border-[#E6E9ED] hover:shadow-lg transition-all duration-300">
                   <div className="relative h-56">
                     {property.media?.[0] ? (
                       <img src={property.media[0].url} alt={property.title} className="w-full h-full object-cover" />
@@ -256,7 +256,7 @@ export default function SavedPage() {
                       <span className="text-xs text-slate-400 font-medium">{timeAgo(property.createdAt)}</span>
                     </div>
                   </div>
-                </div>
+                </Link>
               ))}
             </div>
             
