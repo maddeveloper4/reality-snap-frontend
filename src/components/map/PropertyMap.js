@@ -11,7 +11,7 @@ import Link from 'next/link';
 import { FiExternalLink, FiMapPin, FiSettings, FiHome, FiMap } from 'react-icons/fi';
 import { formatPrice } from '@/utils/cn';
 
-export default function PropertyMap({ properties = [], isDrawingMode, onPolygonChange, polygonPoints = [] }) {
+export default function PropertyMap({ properties = [], isDrawingMode, onPolygonChange, polygonPoints = [], searchQuery = '' }) {
   const [viewState, setViewState] = useState({
     longitude: 78.4744, // Default to Hyderabad
     latitude: 17.3616,
@@ -75,7 +75,33 @@ export default function PropertyMap({ properties = [], isDrawingMode, onPolygonC
         );
       }
     }
+    }
   }, [properties]);
+
+  // Fallback to geocoding the search query if no properties found
+  useEffect(() => {
+    if (searchQuery && properties.length === 0 && mapRef.current) {
+      const fetchGeocode = async () => {
+        try {
+          const res = await fetch(`https://nominatim.openstreetmap.org/search?format=json&q=${encodeURIComponent(searchQuery)}`);
+          const data = await res.json();
+          if (data && data.length > 0) {
+            const { lat, lon } = data[0];
+            mapRef.current.flyTo({
+              center: [parseFloat(lon), parseFloat(lat)],
+              zoom: 12,
+              duration: 1500
+            });
+          }
+        } catch (e) {
+          console.error('Geocoding failed', e);
+        }
+      };
+      // Debounce slightly to wait for fitBounds to not race
+      const timer = setTimeout(fetchGeocode, 500);
+      return () => clearTimeout(timer);
+    }
+  }, [searchQuery, properties.length]);
 
   const handleMapClick = (e) => {
     if (!isDrawingMode) return;

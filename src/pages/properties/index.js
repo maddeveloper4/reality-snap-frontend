@@ -547,11 +547,12 @@ export default function PropertiesPage() {
               <div className="fixed inset-0 md:left-[80px] top-[72px] z-10 bg-slate-100 flex">
                 {/* The Map Background */}
                 <div className="absolute inset-0">
-                  <PropertyMap
-                    properties={mapPoints}
+                  <PropertyMap 
+                    properties={mapPoints} 
                     isDrawingMode={isDrawingMode}
                     onPolygonChange={setPolygonPoints}
                     polygonPoints={polygonPoints}
+                    searchQuery={filters.search}
                   />
                   {mapPoints.length === 0 && (
                     <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 bg-white/95 px-6 py-4 rounded-xl shadow-lg text-center text-sm font-bold text-slate-500 z-[400]">
