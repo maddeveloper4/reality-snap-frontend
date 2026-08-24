@@ -146,7 +146,7 @@ export default function Navbar() {
     <nav className="sticky top-0 z-50 bg-[var(--background)]/85 dark:bg-ink-900/85 backdrop-blur-md border-b border-[var(--border)]">
       <div className="w-full px-4 lg:px-6">
         {/* 3-column grid keeps the logo centred (draft) while nav sits left and actions right */}
-        <div className="grid grid-cols-[1fr_auto_1fr] items-center h-16 gap-3">
+        <div className="flex items-center justify-between lg:grid lg:grid-cols-[1fr_auto_1fr] h-16 gap-3">
           {/* Left — desktop nav + mobile hamburger */}
           <div className="flex items-center gap-1 justify-self-start min-w-0">
             <button onClick={() => setMobileOpen(!mobileOpen)} className="lg:hidden p-2 rounded-lg text-ink-400 hover:bg-sand-100 dark:hover:bg-white/5" aria-label="Toggle menu">
