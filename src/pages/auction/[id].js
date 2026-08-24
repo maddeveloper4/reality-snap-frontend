@@ -177,7 +177,7 @@ export default function AuctionDetailPage() {
   const mainImage = images[selectedImageIndex]?.url || images[0]?.url;
 
   return (
-    <div className="bg-slate-50 min-h-screen pb-20 pt-24 lg:pt-32">
+    <div className="bg-slate-50 min-h-screen pb-20 pt-20 lg:pt-24">
       <Head>
         <title>{title} | Reality Snap Auctions</title>
       </Head>
@@ -185,7 +185,9 @@ export default function AuctionDetailPage() {
       <div className="max-w-7xl mx-auto px-4">
         {/* Breadcrumb & Header */}
         <div className="mb-6">
-          <p className="text-sm text-slate-500 mb-2">Home &gt; Auction &gt; Live & Upcoming Auctions &gt; {title}</p>
+          <button onClick={() => router.back()} className="text-sm text-slate-500 hover:text-slate-800 mb-4 flex items-center gap-2 font-medium transition-colors">
+            &larr; Back
+          </button>
           <div className="flex flex-col md:flex-row md:items-center justify-between gap-4 bg-white p-6 rounded-2xl shadow-sm border border-slate-200">
             <div>
               <div className="flex items-center gap-3 mb-2">
