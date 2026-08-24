@@ -106,6 +106,32 @@ export default function ArticleEditor() {
       setUploadingImage(false);
     }
   };
+  const handleContentImageUpload = async (e) => {
+    const file = e.target.files?.[0];
+    if (!file) return;
+
+    const formData = new FormData();
+    formData.append('images', file);
+
+    setUploadingImage(true);
+    try {
+      const res = await api.post('/uploads/property-images', formData, {
+        headers: { 'Content-Type': 'multipart/form-data' }
+      });
+      if (res.data.data?.[0]) {
+        const url = res.data.data[0].url || res.data.data[0];
+        setForm(prev => ({ 
+          ...prev, 
+          content: prev.content + `\n<br/>\n<img src="${url}" alt="Embedded image" />\n<br/>\n` 
+        }));
+        toast.success('Image inserted into content');
+      }
+    } catch (err) {
+      toast.error('Failed to upload image');
+    } finally {
+      setUploadingImage(false);
+    }
+  };
 
   const handleSave = async (e) => {
     e.preventDefault();
@@ -189,7 +215,13 @@ export default function ArticleEditor() {
                 </div>
 
                 <div className="bg-white dark:bg-slate-800 rounded-2xl border border-slate-200 dark:border-slate-700 p-6 shadow-sm">
-                  <label className="block text-xs font-bold text-slate-700 dark:text-slate-300 mb-2">Article Content *</label>
+                  <div className="flex justify-between items-center mb-2">
+                    <label className="block text-xs font-bold text-slate-700 dark:text-slate-300">Article Content *</label>
+                    <label className="text-xs font-bold text-brand-600 hover:text-brand-700 cursor-pointer flex items-center gap-1 bg-brand-50 px-3 py-1.5 rounded-lg border border-brand-100">
+                      <FiImage /> <span>{uploadingImage ? 'Uploading...' : 'Insert Image'}</span>
+                      <input type="file" className="hidden" accept="image/*" onChange={handleContentImageUpload} disabled={uploadingImage} />
+                    </label>
+                  </div>
                   <div className="bg-amber-50 text-amber-700 text-xs p-3 rounded-lg border border-amber-200 mb-4">
                     <strong>Tip:</strong> You can use standard HTML tags like &lt;h2&gt;, &lt;strong&gt;, &lt;p&gt;, and &lt;ul&gt; to format your content.
                   </div>

@@ -6,6 +6,7 @@ import dynamic from 'next/dynamic';
 import { magazineAPI } from '@/services/api';
 import { FiArrowLeft, FiChevronLeft, FiChevronRight, FiZoomIn, FiZoomOut, FiDownload } from 'react-icons/fi';
 import ImageWithFallback from '@/components/common/ImageWithFallback';
+import DOMPurify from 'isomorphic-dompurify';
 
 const MagazineFlipBook = dynamic(() => import('@/components/common/MagazineFlipBook'), { ssr: false });
 
@@ -34,7 +35,7 @@ export default function MagazineViewerPage() {
   // Chunk content to divide across pages
   const contentChunks = [];
   if (article) {
-    let rawContent = article.content || '';
+    let rawContent = DOMPurify.sanitize(article.content || '');
     
     // Remove numbering from headings (e.g. "### 1. Title" -> "### Title")
     rawContent = rawContent.replace(/###\s*\d+\.\s*/g, '### ');
