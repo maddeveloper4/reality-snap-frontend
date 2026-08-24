@@ -483,7 +483,7 @@ export default function ArticleEditor() {
               if (contentChunks.length === 1) contentChunks.push(' ');
 
               return (
-                <div className="flex items-center justify-center w-full h-[750px] drop-shadow-2xl relative" style={{ transform: `scale(${previewZoom})`, transition: 'transform 0.3s ease' }}>
+                <div className="w-[1100px] h-[750px] drop-shadow-2xl relative flex items-center justify-center mx-auto" style={{ transform: `scale(${previewZoom})`, transition: 'transform 0.3s ease', transformOrigin: 'center center' }}>
                   <MagazineFlipBook
                     width={550}
                     height={700}
@@ -497,7 +497,7 @@ export default function ArticleEditor() {
                     mobileScrollSupport={true}
                     className="magazine-flipbook bg-white"
                     usePortrait={true}
-                    ref={bookRef}
+                    flipBookRef={bookRef}
                   >
                     {/* MAGAZINE COVER */}
                     <Page>
