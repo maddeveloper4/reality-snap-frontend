@@ -126,11 +126,11 @@ export default function BrokersPage() {
                 <Link key={agent._id} href={`/brokers/${agent._id}`} className="bg-white rounded-2xl border border-slate-200 overflow-hidden hover:shadow-lg transition-shadow group flex flex-col">
                   {/* Photo Top Half */}
                   <div className="h-48 bg-slate-200 relative overflow-hidden shrink-0">
-                    {agent.avatar ? (
-                      <img src={agent.avatar} alt={agent.name} className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500" onError={(e) => e.target.src = 'https://via.placeholder.com/300'} />
+                    {agent.user?.avatar ? (
+                      <img src={agent.user.avatar} alt={agent.user?.name || 'Agent'} className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500" onError={(e) => e.target.src = 'https://via.placeholder.com/300'} />
                     ) : (
                       <div className="w-full h-full flex items-center justify-center bg-[#1D293D] text-white text-4xl font-bold">
-                        {agent.name?.[0]?.toUpperCase()}
+                        {agent.user?.name?.[0]?.toUpperCase() || 'A'}
                       </div>
                     )}
                   </div>
@@ -138,7 +138,7 @@ export default function BrokersPage() {
                   {/* Info Bottom Half */}
                   <div className="p-5 flex-1 flex flex-col justify-between">
                     <div>
-                      <h3 className="font-bold text-[#1D293D] text-base mb-1 truncate">{agent.name}</h3>
+                      <h3 className="font-bold text-[#1D293D] text-base mb-1 truncate">{agent.user?.name || 'Agent'}</h3>
                       <div className="flex items-center gap-1.5 text-xs text-[#626A78] mb-3">
                         <FiStar className="text-yellow-400 fill-yellow-400" size={14} />
                         <span className="font-bold text-[#1D293D]">{agent.rating?.toFixed(1) || '4.8'}</span>

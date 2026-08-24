@@ -75,12 +75,12 @@ export default function MagazinePage() {
 
         {/* Integrated Tabs & Search Widget (Sticky) */}
         <div className="relative z-50 w-[95%] max-w-[800px] mx-auto bg-white rounded-2xl shadow-[0_8px_30px_rgba(0,0,0,0.12)] p-4 md:p-6 sticky top-[80px]">
-          <div className="flex flex-wrap items-center justify-center gap-3 mb-6">
+          <div className="flex items-center overflow-x-auto hide-scrollbar gap-3 mb-6 pb-2">
             {categories.map((cat) => (
               <button
                 key={cat.id}
                 onClick={() => setActiveCategory(cat.id)}
-                className={`px-6 py-2 rounded-full text-sm font-bold transition-colors ${activeCategory === cat.id
+                className={`px-6 py-2 rounded-full text-sm font-bold whitespace-nowrap shrink-0 transition-colors ${activeCategory === cat.id
                     ? 'bg-[#0E9B00] text-white shadow-sm'
                     : 'bg-slate-100 border border-transparent text-[#4B566B] hover:bg-slate-200'
                   }`}
