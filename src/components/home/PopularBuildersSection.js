@@ -8,17 +8,23 @@ export default function PopularBuildersSection({ builders: apiBuilders = [] }) {
   const safeBuilders = Array.isArray(apiBuilders) ? apiBuilders : [];
   
   // Use real data from API, fallback to some defaults if missing fields
-  const builders = safeBuilders.map(b => ({
-    id: b._id || b.id,
-    name: b.name,
-    location: b.address?.city || 'Location unavailable',
-    projects: b.projectsCount || 0,
-    ongoing: b.ongoingProjects || 0,
-    price: b.startingPrice ? `₹${b.startingPrice}` : 'Price on request',
-    logo: b.logo,
-    bg: b.coverImage,
-    rating: b.rating || '4.8'
-  }));
+  const builders = safeBuilders.map(b => {
+    // If the backend returns a 'media' array instead of direct fields
+    const logoMedia = b.media?.find(m => m.type === 'logo' || m.role === 'logo') || b.media?.[0];
+    const bgMedia = b.media?.find(m => m.type === 'cover' || m.role === 'cover') || b.media?.[1];
+
+    return {
+      id: b._id || b.id,
+      name: b.name,
+      location: b.address?.city || b.city || 'Location unavailable',
+      projects: b.projectsCount || b.totalProjects || 0,
+      ongoing: b.ongoingProjects || 0,
+      price: b.startingPrice ? `₹${b.startingPrice}` : 'Price on request',
+      logo: b.logo || logoMedia?.url || logoMedia?.path || null,
+      bg: b.coverImage || b.banner || bgMedia?.url || bgMedia?.path || null,
+      rating: b.rating || '4.8'
+    };
+  });
 
   return (
     <div className="py-20 px-4 max-w-7xl mx-auto">
