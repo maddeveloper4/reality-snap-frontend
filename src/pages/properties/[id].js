@@ -370,16 +370,35 @@ export default function PropertyDetailPage() {
                   <p className="text-[13px] font-bold text-[#1D293D] mb-1">Price:</p>
                   <p className="text-2xl font-extrabold text-[#1D293D]">{formatPrice(property.price)}</p>
                 </div>
-                {property.owner?.phone ? (
-                  <a href={`tel:${property.owner.phone}`} className="px-8 py-3.5 bg-[#0E9B00] text-white font-bold text-sm rounded-xl shadow-[0_4px_14px_rgba(14,155,0,0.25)] hover:bg-[#0c8a00] transition-colors inline-block">
-                    Call Owner
-                  </a>
-                ) : (
-                  <button disabled className="px-8 py-3.5 bg-[#0E9B00] opacity-50 text-white font-bold text-sm rounded-xl shadow-[0_4px_14px_rgba(14,155,0,0.25)] cursor-not-allowed">
-                    Call Owner
-                  </button>
+                {user?.role !== 'vendor' && user?.role !== 'admin' && (
+                  property.owner?.phone ? (
+                    <a href={`tel:${property.owner.phone}`} className="px-8 py-3.5 bg-[#0E9B00] text-white font-bold text-sm rounded-xl shadow-[0_4px_14px_rgba(14,155,0,0.25)] hover:bg-[#0c8a00] transition-colors inline-block">
+                      Call Owner
+                    </a>
+                  ) : (
+                    <button disabled className="px-8 py-3.5 bg-[#0E9B00] opacity-50 text-white font-bold text-sm rounded-xl shadow-[0_4px_14px_rgba(14,155,0,0.25)] cursor-not-allowed">
+                      Call Owner
+                    </button>
+                  )
                 )}
               </div>
+
+              </div>
+
+              {/* Admin Actions */}
+              {user?.role === 'admin' && (
+                <div className="bg-white rounded-[20px] p-6 shadow-[0_2px_10px_rgba(0,0,0,0.03)] border border-slate-100/50 flex items-center justify-between">
+                  <h3 className="text-lg font-bold text-[#1D293D]">Admin Actions</h3>
+                  <div className="flex gap-4">
+                    <button className="px-6 py-2.5 bg-[#0E9B00] text-white text-sm font-bold rounded-xl hover:bg-[#0F7715]">
+                      Verify Listing
+                    </button>
+                    <button className="px-6 py-2.5 bg-red-600 text-white text-sm font-bold rounded-xl hover:bg-red-700">
+                      Suspend Listing
+                    </button>
+                  </div>
+                </div>
+              )}
 
               {/* Highlights */}
               <div className="space-y-8 py-4">
@@ -727,6 +746,7 @@ export default function PropertyDetailPage() {
               ) : (
                 <>
                   {/* Contact Card */}
+                  {user?.role !== 'vendor' && user?.role !== 'admin' && (
                   <div className="bg-white rounded-[20px] shadow-[0_2px_10px_rgba(0,0,0,0.03)] border border-slate-100/50 p-6 md:p-8">
                     <h3 className="text-lg font-extrabold text-[#1D293D] mb-6">Contact us</h3>
 
@@ -797,6 +817,7 @@ export default function PropertyDetailPage() {
                       </button>
                     </form>
                   </div>
+                  )}
 
                   {/* Key Amenities Card */}
                   {(!isLand && property.amenities?.length > 0) && (
