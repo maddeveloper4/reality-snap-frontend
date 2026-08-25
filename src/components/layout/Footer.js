@@ -9,7 +9,7 @@ export default function Footer() {
     <footer className="bg-[#F4F6F9] dark:bg-slate-900 border-t border-slate-200 dark:border-slate-800 text-[#4B566B] dark:text-slate-400">
       <div className="max-w-7xl mx-auto px-4 py-12">
         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-12 gap-8 lg:gap-12">
-          
+            
           {/* Column 1: Brand & Description */}
           <div className="lg:col-span-4">
             <Link href="/" className="inline-flex mb-6" aria-label="Reality Snap home">
