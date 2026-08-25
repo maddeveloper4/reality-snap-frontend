@@ -8,7 +8,7 @@ import { useLanguage } from '@/context/LanguageContext';
 import {
   FiMapPin, FiCheckCircle,
   FiCalendar, FiHome, FiStar, FiCheck, FiChevronLeft, FiChevronRight,
-  FiBriefcase, FiMessageSquare, FiShield
+  FiBriefcase, FiMessageSquare, FiShield, FiPhone, FiMail
 } from 'react-icons/fi';
 
 export default function BrokerDetailPage() {

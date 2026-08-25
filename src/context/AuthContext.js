@@ -48,7 +48,6 @@ export function AuthProvider({ children }) {
     try { await authAPI.logout(); } catch {}
     localStorage.removeItem('token');
     localStorage.removeItem('refreshToken');
-    setUser(null);
     window.location.href = '/';
   };
 
