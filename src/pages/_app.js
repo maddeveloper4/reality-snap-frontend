@@ -81,7 +81,12 @@ export default function App({ Component, pageProps }) {
             {isNoLayout ? (
               <Component {...pageProps} />
             ) : isCustomLayout ? (
-              <Component {...pageProps} />
+              <div className="flex flex-col min-h-screen">
+                <div className="flex-1">
+                  <Component {...pageProps} />
+                </div>
+                <Footer />
+              </div>
             ) : (
               <div className="min-h-screen flex flex-col bg-[var(--background)]">
                 <Navbar />

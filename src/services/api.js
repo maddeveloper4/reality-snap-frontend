@@ -462,7 +462,7 @@ export const chatAPI = {
   getConversation: (id) => api.get(`/chat/conversations/${id}`),
   getMessages: (conversationId, params) => api.get(`/chat/conversations/${conversationId}/messages`, { params }),
   sendMessage: (conversationId, data) => api.post(`/chat/conversations/${conversationId}/messages`, data),
-  sendAttachment: (conversationId, formData) => api.post(`/chat/conversations/${conversationId}/attachment`, formData, { headers: { 'Content-Type': 'multipart/form-data' } }),
+  sendAttachment: (conversationId, formData, config = {}) => api.post(`/chat/conversations/${conversationId}/attachment`, formData, { headers: { 'Content-Type': 'multipart/form-data' }, ...config }),
   markAsRead: (conversationId) => api.patch(`/chat/conversations/${conversationId}/read`),
 };
 
