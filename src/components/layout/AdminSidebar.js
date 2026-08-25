@@ -46,7 +46,7 @@ export function getAdminLinks(role) {
     { href: '/admin/revenue', label: 'Revenue', icon: FiTrendingUp },
     { href: '/admin/subscriptions', label: 'Subscriptions', icon: FiList },
     { href: '/admin/analytics', label: 'Analytics', icon: FiActivity },
-    { href: '/analytics/dashboard', label: 'Live Analytics', icon: FiActivity },
+
     { href: '/admin/magazine', label: 'Magazine CMS', icon: FiFileText },
     { href: '/admin/newsletter', label: 'Newsletter', icon: FiMail },
     { href: '/admin/support', label: 'Support Tickets', icon: FiHelpCircle },

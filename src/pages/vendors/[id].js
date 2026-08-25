@@ -520,15 +520,15 @@ export default function VendorDetailPage() {
                   </li>
                   <li className="flex gap-2 text-sm">
                     <FiChevronRight className="text-[#1D293D] shrink-0 mt-1" size={14} />
-                    <div className="flex-1 flex items-center">
-                      <span className="font-bold text-[#1D293D] inline-block w-[110px]">Email:</span>
+                    <div className="flex-1 flex items-center overflow-hidden">
+                      <span className="font-bold text-[#1D293D] inline-block w-[110px] shrink-0">Email:</span>
                       <a href={`mailto:${vendor.email || 'hello@modernlivinginteriors.com'}`} className="text-[#0E9B00] font-medium text-xs hover:underline truncate">{vendor.email || 'hello@modernlivinginteriors.com'}</a>
                     </div>
                   </li>
                   <li className="flex gap-2 text-sm">
                     <FiChevronRight className="text-[#1D293D] shrink-0 mt-1" size={14} />
-                    <div className="flex-1 flex items-center">
-                      <span className="font-bold text-[#1D293D] inline-block w-[110px]">Website:</span>
+                    <div className="flex-1 flex items-center overflow-hidden">
+                      <span className="font-bold text-[#1D293D] inline-block w-[110px] shrink-0">Website:</span>
                       <a href={vendor.website || '#'} className="text-[#0E9B00] font-medium text-xs hover:underline truncate">{vendor.website || 'www.modernlivinginteriors.com'}</a>
                     </div>
                   </li>
