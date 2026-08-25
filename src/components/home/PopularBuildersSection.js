@@ -1,4 +1,4 @@
-import React from 'react';
+
 import Link from 'next/link';
 import { FiCheckCircle } from 'react-icons/fi';
 import ImageWithFallback from '@/components/common/ImageWithFallback';
