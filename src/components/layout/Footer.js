@@ -47,7 +47,7 @@ export default function Footer() {
               <li><Link href="/ai/affordability" className="hover:text-[#0E9B00] transition-colors">Affordability Check</Link></li>
               <li><Link href="/compare" className="hover:text-[#0E9B00] transition-colors">Compare Properties</Link></li>
               <li><Link href="/hotspots" className="hover:text-[#0E9B00] transition-colors">Market Hotspots</Link></li>
-              <li><Link href="/map" className="hover:text-[#0E9B00] transition-colors">Property Map</Link></li>
+              <li><Link href="/properties?view=map" className="hover:text-[#0E9B00] transition-colors">Property Map</Link></li>
               <li><Link href="/saved-searches" className="hover:text-[#0E9B00] transition-colors">Saved Searches</Link></li>
               <li><Link href="/pricing" className="hover:text-[#0E9B00] transition-colors">Pricing Plans</Link></li>
             </ul>
