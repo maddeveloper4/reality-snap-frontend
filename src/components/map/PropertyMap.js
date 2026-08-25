@@ -311,6 +311,16 @@ export default function PropertyMap({ properties = [], isDrawingMode, onPolygonC
             </div>
           </Popup>
         )}
+
+        {/* User Location Marker */}
+        {userLocation && (
+          <Marker longitude={userLocation[0]} latitude={userLocation[1]} anchor="center">
+            <div className="relative flex items-center justify-center w-8 h-8 pointer-events-none z-50">
+              <div className="absolute w-full h-full bg-blue-500 rounded-full opacity-30 animate-ping"></div>
+              <div className="relative w-4 h-4 bg-blue-600 border-2 border-white rounded-full shadow-md z-10"></div>
+            </div>
+          </Marker>
+        )}
       </Map>
 
       <style jsx global>{`
