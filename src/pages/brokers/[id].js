@@ -58,15 +58,15 @@ export default function BrokerDetailPage() {
           avatar: '/images/properties/agent-placeholder.png',
           createdAt: '2020-01-15T00:00:00.000Z'
         });
-        setListings(Array(3).fill({
-          _id: 'dummy1',
+        setListings(Array.from({ length: 3 }).map((_, idx) => ({
+          _id: `dummy${idx}`,
           title: 'Aero Residency Project',
           price: 24000000,
           address: { locality: 'Kukatpally', city: 'Hyderabad' },
-          images: [{ url: 'https://via.placeholder.com/400x300' }],
+          media: [{ url: `https://via.placeholder.com/400x300?text=Property+${idx+1}` }],
           status: 'under-construction',
           propertyType: 'apartment'
-        }));
+        })));
       } finally {
         setLoading(false);
       }
