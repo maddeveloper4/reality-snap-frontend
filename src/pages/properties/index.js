@@ -57,16 +57,10 @@ export default function PropertiesPage() {
 
   // Map & Location State
   const [userLocation, setUserLocation] = useState(null);
-  const [nearbyPlaces, setNearbyPlaces] = useState([
-    { name: 'HITEC City', lat: 17.4435, lng: 78.3772, dist: '4.5 km' },
-    { name: 'Madhapur Metro Station', lat: 17.4398, lng: 78.3968, dist: '1.2 km' },
-    { name: 'Delhi Public School', lat: 17.4093, lng: 78.3411, dist: '2.1 km' },
-    { name: 'Care Hospitals', lat: 17.4267, lng: 78.4354, dist: '3.4 km' },
-    { name: 'Inorbit Mall', lat: 17.4338, lng: 78.3867, dist: '2.8 km' },
-    { name: 'Gachibowli', lat: 17.4401, lng: 78.3489, dist: '9.2 km' },
-  ]);
+  const [nearbyPlaces, setNearbyPlaces] = useState([]);
+  const [nearbyPlacesLoading, setNearbyPlacesLoading] = useState(false);
 
-  // Compute actual distance when userLocation changes
+  // Compute actual distance and fetch nearby places when userLocation changes
   useEffect(() => {
     if (!userLocation) return;
     const [userLng, userLat] = userLocation;
@@ -83,16 +77,29 @@ export default function PropertiesPage() {
       return R * c;
     };
 
-    setNearbyPlaces(places => {
-      return [...places].map(p => ({
-        ...p,
-        actualDist: getDistance(userLat, userLng, p.lat, p.lng)
-      })).sort((a, b) => a.actualDist - b.actualDist)
-      .map(p => ({
-        ...p,
-        dist: p.actualDist.toFixed(1) + ' km'
-      }));
-    });
+    const fetchPlaces = async () => {
+      setNearbyPlacesLoading(true);
+      try {
+        const res = await searchAPI.getNearbyPlaces({ lat: userLat, lng: userLng, radius: 5000 });
+        if (res.data && res.data.data) {
+          const placesWithDist = res.data.data.map(p => ({
+            ...p,
+            actualDist: getDistance(userLat, userLng, p.lat, p.lng)
+          })).sort((a, b) => a.actualDist - b.actualDist)
+          .map(p => ({
+            ...p,
+            dist: p.actualDist.toFixed(1) + ' km'
+          }));
+          setNearbyPlaces(placesWithDist);
+        }
+      } catch (err) {
+        console.error('Failed to fetch nearby places', err);
+      } finally {
+        setNearbyPlacesLoading(false);
+      }
+    };
+
+    fetchPlaces();
   }, [userLocation]);
 
   // Hydrate filters from the URL once the router is ready
@@ -906,14 +913,24 @@ export default function PropertiesPage() {
                       </div>
                     </div>
                     <div className="p-2 max-h-[300px] overflow-y-auto">
-                      <ul className="space-y-1 text-sm">
-                        {nearbyPlaces.map((place, i) => (
-                          <li key={i} className="flex justify-between items-center py-2 px-3 hover:bg-slate-50 rounded-lg cursor-pointer">
-                            <span className="flex items-center gap-2 font-bold text-[#1D293D] text-xs"><div className="w-1.5 h-1.5 bg-[#0E9B00] rounded-full"></div> {place.name}</span>
-                            <span className="text-[10px] text-[#626A78] font-bold">{place.dist}</span>
-                          </li>
-                        ))}
-                      </ul>
+                      {nearbyPlacesLoading ? (
+                        <div className="flex justify-center items-center py-8">
+                          <div className="animate-spin rounded-full h-6 w-6 border-b-2 border-[#0E9B00]"></div>
+                        </div>
+                      ) : nearbyPlaces.length > 0 ? (
+                        <ul className="space-y-1 text-sm">
+                          {nearbyPlaces.map((place, i) => (
+                            <li key={i} className="flex justify-between items-center py-2 px-3 hover:bg-slate-50 rounded-lg cursor-pointer">
+                              <span className="flex items-center gap-2 font-bold text-[#1D293D] text-xs"><div className="w-1.5 h-1.5 bg-[#0E9B00] rounded-full"></div> {place.name}</span>
+                              <span className="text-[10px] text-[#626A78] font-bold">{place.dist}</span>
+                            </li>
+                          ))}
+                        </ul>
+                      ) : (
+                        <div className="text-center py-6 text-xs font-bold text-slate-400">
+                          {userLocation ? 'No nearby places found.' : 'Click "Locate Me" to see nearby places.'}
+                        </div>
+                      )}
                     </div>
                   </div>
 
