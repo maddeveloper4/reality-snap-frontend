@@ -5,7 +5,7 @@ import { useAuth } from '@/context/AuthContext';
 import {
   FiUsers, FiShield, FiDollarSign, FiTrendingUp, FiBarChart2, FiFileText,
   FiPackage, FiSettings, FiLogOut, FiHome, FiGrid, FiBriefcase, FiLayers,
-  FiMail, FiActivity, FiHelpCircle, FiAward, FiList,
+  FiMail, FiActivity, FiHelpCircle, FiAward, FiList, FiMessageSquare,
 } from 'react-icons/fi';
 
 /**
