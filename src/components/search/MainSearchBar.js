@@ -53,7 +53,10 @@ export default function MainSearchBar() {
   const fetchInitialData = async () => {
     try {
       const freqRes = await searchAPI.getFrequent();
-      setFrequentSearches(freqRes.data?.data || []);
+      const freqData = freqRes.data?.data || {};
+      const trendingLocs = freqData.trendingLocalities || [];
+      const popularProjs = freqData.popularProjects || [];
+      setFrequentSearches([...trendingLocs, ...popularProjs]);
       
       if (user) {
         const savedRes = await savedSearchAPI.getAll();

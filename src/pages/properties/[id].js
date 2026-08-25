@@ -383,8 +383,6 @@ export default function PropertyDetailPage() {
                 )}
               </div>
 
-              </div>
-
               {/* Admin Actions */}
               {user?.role === 'admin' && (
                 <div className="bg-white rounded-[20px] p-6 shadow-[0_2px_10px_rgba(0,0,0,0.03)] border border-slate-100/50 flex items-center justify-between">
