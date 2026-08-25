@@ -133,28 +133,46 @@ export default function PropertyMap({ properties = [], isDrawingMode, onPolygonC
         <div className="absolute bottom-8 left-4 z-50 flex flex-col gap-2">
           <button 
             type="button"
-            onClick={(e) => {
+            onClick={async (e) => {
               e.preventDefault();
               e.stopPropagation();
               
-              if (navigator.geolocation) {
-                navigator.geolocation.getCurrentPosition(
-                  (position) => {
-                    const { longitude, latitude } = position.coords;
-                    mapRef.current?.flyTo({
-                      center: [longitude, latitude],
-                      zoom: 14,
-                      duration: 2000
-                    });
-                  },
-                  (error) => {
-                    console.error("Error getting location", error);
-                    alert("Could not get your location. Please check browser permissions.");
-                  }
-                );
-              } else {
+              if (!navigator.geolocation) {
                 alert("Geolocation is not supported by this browser.");
+                return;
               }
+
+              try {
+                const permission = await navigator.permissions.query({ name: 'geolocation' });
+                if (permission.state === 'denied') {
+                  alert("Location access is denied. Please enable it in your browser's site settings to use this feature.");
+                  return;
+                }
+              } catch (err) {
+                console.warn("Permissions API not supported or error", err);
+              }
+
+              navigator.geolocation.getCurrentPosition(
+                (position) => {
+                  const { longitude, latitude } = position.coords;
+                  mapRef.current?.flyTo({
+                    center: [longitude, latitude],
+                    zoom: 14,
+                    duration: 2000
+                  });
+                },
+                (error) => {
+                  console.error("Error getting location", error);
+                  if (error.code === error.PERMISSION_DENIED) {
+                    alert("Location access was denied. Please check your browser settings.");
+                  } else if (error.code === error.POSITION_UNAVAILABLE) {
+                    alert("Location information is unavailable right now.");
+                  } else {
+                    alert("Could not get your location due to a timeout or other error.");
+                  }
+                },
+                { timeout: 10000 }
+              );
             }}
             className="bg-white px-3 py-2 rounded-lg shadow-[0_4px_12px_rgba(0,0,0,0.1)] border border-slate-200 text-slate-700 hover:bg-slate-50 flex items-center gap-2 font-medium text-sm transition-colors w-fit"
             title="Find my location"
