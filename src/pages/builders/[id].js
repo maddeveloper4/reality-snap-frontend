@@ -3,7 +3,6 @@ import { useRouter } from 'next/router';
 import Link from 'next/link';
 import Head from 'next/head';
 import { builderAPI, reviewAPI } from '@/services/api';
-import { FaApple, FaGooglePlay } from 'react-icons/fa';
 
 import { 
   FiStar, FiMapPin, FiCheckCircle, FiPhone, FiMail, FiGlobe, 
