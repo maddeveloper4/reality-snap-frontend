@@ -1,7 +1,8 @@
 import { useState } from 'react';
 import { useAuth } from '@/context/AuthContext';
-import { aiAPI } from '@/services/api';
+import { aiAPI, propertyAPI } from '@/services/api';
 import { FiCpu, FiSearch, FiCheckCircle, FiTrendingUp } from 'react-icons/fi';
+import { useEffect } from 'react';
 
 export default function DashboardAI() {
   const { user, loading: authLoading } = useAuth();
@@ -9,6 +10,23 @@ export default function DashboardAI() {
   const [analysis, setAnalysis] = useState(null);
   const [loading, setLoading] = useState(false);
   const [error, setError] = useState('');
+  const [myProperties, setMyProperties] = useState([]);
+  const [fetchingProps, setFetchingProps] = useState(true);
+
+  useEffect(() => {
+    if (user && user._id) {
+      propertyAPI.getAll({ owner: user._id, limit: 100 })
+        .then(res => {
+          setMyProperties(res.data?.data || []);
+        })
+        .catch(err => {
+          console.error("Failed to fetch user properties", err);
+        })
+        .finally(() => setFetchingProps(false));
+    } else {
+      setFetchingProps(false);
+    }
+  }, [user]);
 
   const analyzeProperty = async () => {
     if (!propertyId) return;
@@ -45,13 +63,30 @@ export default function DashboardAI() {
             
             <div className="bg-white dark:bg-slate-800 rounded-xl border border-slate-200 dark:border-slate-700 p-6 mb-6">
               <div className="flex gap-4">
-                <input 
-                  type="text" 
-                  placeholder="Enter Property ID to analyze..." 
-                  className="flex-1 px-4 py-2 border rounded-lg dark:bg-slate-900 dark:border-slate-700"
-                  value={propertyId}
-                  onChange={e => setPropertyId(e.target.value)}
-                />
+                {fetchingProps ? (
+                  <div className="flex-1 px-4 py-2 border rounded-lg dark:bg-slate-900 dark:border-slate-700 text-slate-500">Loading properties...</div>
+                ) : myProperties.length > 0 ? (
+                  <select
+                    className="flex-1 px-4 py-2 border rounded-lg dark:bg-slate-900 dark:border-slate-700 bg-white"
+                    value={propertyId}
+                    onChange={e => setPropertyId(e.target.value)}
+                  >
+                    <option value="">Select a property to analyze...</option>
+                    {myProperties.map(p => (
+                      <option key={p._id || p.id} value={p._id || p.id}>
+                        {p.title} - {p.address?.city || p.city || 'Location unavailable'}
+                      </option>
+                    ))}
+                  </select>
+                ) : (
+                  <input 
+                    type="text" 
+                    placeholder="Enter Property ID to analyze..." 
+                    className="flex-1 px-4 py-2 border rounded-lg dark:bg-slate-900 dark:border-slate-700"
+                    value={propertyId}
+                    onChange={e => setPropertyId(e.target.value)}
+                  />
+                )}
                 <button 
                   onClick={analyzeProperty}
                   disabled={loading || !propertyId}
