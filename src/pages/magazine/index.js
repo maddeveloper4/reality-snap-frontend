@@ -7,9 +7,10 @@ import { FiSearch } from 'react-icons/fi';
 const categories = [
   { id: '', name: 'All' },
   { id: 'news', name: 'News' },
-  { id: 'buying_guide', name: 'Buying Guides' },
-  { id: 'market_trends', name: 'Market Trends' },
-  { id: 'magazine_edition', name: 'Magazine Editions' },
+  { id: 'market_reports', name: 'Market Reports' },
+  { id: 'buyer_guides', name: 'Buyer Guides' },
+  { id: 'investment_tips', name: 'Investment Tips' },
+  { id: 'area_insights', name: 'Area Insights' },
 ];
 
 export default function MagazinePage() {

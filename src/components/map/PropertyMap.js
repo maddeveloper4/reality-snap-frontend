@@ -192,7 +192,8 @@ export default function PropertyMap({ properties = [], isDrawingMode, onPolygonC
                   } else {
                     alert("Could not get your location due to an error. Please try again.");
                   }
-                }
+                },
+                { enableHighAccuracy: true, timeout: 10000, maximumAge: 0 }
               );
             }}
             className="bg-white px-3 py-2 rounded-lg shadow-[0_4px_12px_rgba(0,0,0,0.1)] border border-slate-200 text-slate-700 hover:bg-slate-50 flex items-center gap-2 font-medium text-sm transition-colors w-fit"
@@ -232,6 +233,17 @@ export default function PropertyMap({ properties = [], isDrawingMode, onPolygonC
               }}
             />
           </Source>
+        )}
+
+        {/* Draw User Location Marker */}
+        {userLocation && (
+          <Marker
+            longitude={userLocation[0]}
+            latitude={userLocation[1]}
+            anchor="center"
+          >
+            <div className="w-5 h-5 bg-blue-500 border-2 border-white rounded-full shadow-[0_0_10px_rgba(59,130,246,0.8)] animate-[pulse_2s_ease-in-out_infinite]"></div>
+          </Marker>
         )}
 
         {/* Draw Markers */}
