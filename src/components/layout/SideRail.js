@@ -74,11 +74,7 @@ export default function SideRail() {
   return (
     <aside
       aria-label="Quick navigation"
-<<<<<<< Updated upstream
-      className="hidden lg:flex flex-col items-center gap-1 sticky top-16 self-start h-[calc(100vh-4rem)] w-20 shrink-0 border-r border-[var(--border)] bg-[var(--background)] py-6 z-40"
-=======
       className="hidden lg:flex w-20 flex-col items-center gap-2 border-r border-[var(--border)] bg-[var(--background)]/90 backdrop-blur-md pt-0 pb-24 z-50 shrink-0 fixed left-0 top-[64px] h-[calc(100vh-64px)] overflow-y-auto [&::-webkit-scrollbar]:hidden [-ms-overflow-style:none] [scrollbar-width:none]"
->>>>>>> Stashed changes
     >
       {items.map(({ href, label, icon: Icon }) => {
         const active = router.asPath === href || router.pathname === href || (href === '/admin' && router.pathname.startsWith('/admin'));
