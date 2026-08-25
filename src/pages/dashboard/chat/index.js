@@ -111,7 +111,12 @@ export default function ChatInboxPage() {
   };
 
   const scrollToBottom = () => {
-    messagesEndRef.current?.scrollIntoView({ behavior: 'smooth' });
+    if (messagesEndRef.current) {
+      const container = messagesEndRef.current.parentElement;
+      if (container) {
+        container.scrollTo({ top: container.scrollHeight, behavior: 'smooth' });
+      }
+    }
   };
 
   const getOtherParticipant = (conversation) => {
@@ -219,8 +224,10 @@ export default function ChatInboxPage() {
                 {/* Messages List */}
                 <div className="flex-1 overflow-y-auto p-4 space-y-4">
                   {messages.map((msg, idx) => {
-                    const isMe = msg.sender?._id === user?._id;
-                    const showAvatar = idx === 0 || messages[idx - 1].sender?._id !== msg.sender?._id;
+                    const senderId = typeof msg.sender === 'object' ? msg.sender?._id : msg.sender;
+                    const prevSenderId = idx > 0 ? (typeof messages[idx - 1].sender === 'object' ? messages[idx - 1].sender?._id : messages[idx - 1].sender) : null;
+                    const isMe = senderId === user?._id;
+                    const showAvatar = idx === 0 || prevSenderId !== senderId;
                     
                     return (
                       <div key={msg._id || idx} className={`flex gap-3 max-w-[80%] ${isMe ? 'ml-auto flex-row-reverse' : ''}`}>
