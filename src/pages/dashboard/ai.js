@@ -116,7 +116,7 @@ export default function DashboardAI() {
                   <h3 className="font-bold text-lg mb-4 flex items-center gap-2"><FiTrendingUp className="text-blue-500" /> 5-Year Growth</h3>
                   {analysis.growth ? (
                     <div>
-                      <div className="text-4xl font-bold text-blue-600 mb-2">+{analysis.growth.fiveYear}%</div>
+                      <div className="text-4xl font-bold text-blue-600 mb-2">+{analysis.growth.fiveYear.percentage}%</div>
                       <p className="text-slate-600 dark:text-slate-300">Projected capital appreciation over 5 years.</p>
                     </div>
                   ) : (
