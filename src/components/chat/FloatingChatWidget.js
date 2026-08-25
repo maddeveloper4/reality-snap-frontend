@@ -172,7 +172,8 @@ export default function FloatingChatWidget() {
           ) : (
             <div className="flex flex-col space-y-4">
               {messages.map((msg, i) => {
-                const isMe = msg.sender === user._id;
+                const senderId = typeof msg.sender === 'object' ? msg.sender?._id : msg.sender;
+                const isMe = senderId === user._id;
                 return (
                   <div key={msg._id || i} className={`flex flex-col ${isMe ? 'items-end' : 'items-start'}`}>
                     <div className={`max-w-[85%] rounded-2xl p-3 text-sm ${isMe ? 'bg-brand-600 text-white rounded-br-sm' : 'bg-white dark:bg-slate-700 border border-slate-100 dark:border-slate-600 text-slate-900 dark:text-white rounded-bl-sm shadow-sm'}`}>

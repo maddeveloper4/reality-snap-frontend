@@ -82,10 +82,6 @@ export default function App({ Component, pageProps }) {
               <div className="min-h-screen flex flex-col bg-[var(--background)]">
                 <Navbar />
                 <div className="flex flex-1 min-h-0">
-<<<<<<< Updated upstream
-                  {mounted && !isCustomLayout && <SideRail />}
-                  {/* pb clears the fixed mobile tab bar; lg+ uses the side rail instead */}
-=======
                   {mounted && !isCustomLayout && !isDashboard && (
                     <>
                       <SideRail />
@@ -95,7 +91,6 @@ export default function App({ Component, pageProps }) {
                   )}
                   {mounted && isDashboard && <DashboardSidebar />}
                   {/* pb clears the fixed mobile tab bar; md+ uses the side rail instead */}
->>>>>>> Stashed changes
                   <div className="flex-1 flex flex-col min-w-0">
                     <main className="flex-1 pb-16 lg:pb-0">
                       <Component {...pageProps} />
