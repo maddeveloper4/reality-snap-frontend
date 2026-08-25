@@ -11,7 +11,7 @@ import Link from 'next/link';
 import { FiExternalLink, FiMapPin, FiSettings, FiHome, FiMap, FiNavigation } from 'react-icons/fi';
 import { formatPrice } from '@/utils/cn';
 
-export default function PropertyMap({ properties = [], isDrawingMode, onPolygonChange, polygonPoints = [], searchQuery = '' }) {
+export default function PropertyMap({ properties = [], isDrawingMode, onPolygonChange, polygonPoints = [], searchQuery = '', userLocation, setUserLocation }) {
   const [viewState, setViewState] = useState({
     longitude: 78.4744, // Default to Hyderabad
     latitude: 17.3616,
@@ -155,6 +155,7 @@ export default function PropertyMap({ properties = [], isDrawingMode, onPolygonC
               navigator.geolocation.getCurrentPosition(
                 (position) => {
                   const { longitude, latitude } = position.coords;
+                  if (setUserLocation) setUserLocation([longitude, latitude]);
                   mapRef.current?.flyTo({
                     center: [longitude, latitude],
                     zoom: 14,
@@ -170,8 +171,11 @@ export default function PropertyMap({ properties = [], isDrawingMode, onPolygonC
                     const data = await res.json();
                     
                     if (data && data.longitude && data.latitude) {
+                      const lng = parseFloat(data.longitude);
+                      const lat = parseFloat(data.latitude);
+                      if (setUserLocation) setUserLocation([lng, lat]);
                       mapRef.current?.flyTo({
-                        center: [parseFloat(data.longitude), parseFloat(data.latitude)],
+                        center: [lng, lat],
                         zoom: 12,
                         duration: 2000
                       });

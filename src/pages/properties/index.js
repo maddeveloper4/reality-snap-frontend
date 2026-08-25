@@ -55,6 +55,46 @@ export default function PropertiesPage() {
   const [polygonPoints, setPolygonPoints] = useState([]);
   const [isDrawingMode, setIsDrawingMode] = useState(false);
 
+  // Map & Location State
+  const [userLocation, setUserLocation] = useState(null);
+  const [nearbyPlaces, setNearbyPlaces] = useState([
+    { name: 'HITEC City', lat: 17.4435, lng: 78.3772, dist: '4.5 km' },
+    { name: 'Madhapur Metro Station', lat: 17.4398, lng: 78.3968, dist: '1.2 km' },
+    { name: 'Delhi Public School', lat: 17.4093, lng: 78.3411, dist: '2.1 km' },
+    { name: 'Care Hospitals', lat: 17.4267, lng: 78.4354, dist: '3.4 km' },
+    { name: 'Inorbit Mall', lat: 17.4338, lng: 78.3867, dist: '2.8 km' },
+    { name: 'Gachibowli', lat: 17.4401, lng: 78.3489, dist: '9.2 km' },
+  ]);
+
+  // Compute actual distance when userLocation changes
+  useEffect(() => {
+    if (!userLocation) return;
+    const [userLng, userLat] = userLocation;
+    
+    const deg2rad = (deg) => deg * (Math.PI / 180);
+    const getDistance = (lat1, lon1, lat2, lon2) => {
+      const R = 6371; // km
+      const dLat = deg2rad(lat2 - lat1);
+      const dLon = deg2rad(lon2 - lon1);
+      const a = Math.sin(dLat/2) * Math.sin(dLat/2) +
+                Math.cos(deg2rad(lat1)) * Math.cos(deg2rad(lat2)) * 
+                Math.sin(dLon/2) * Math.sin(dLon/2); 
+      const c = 2 * Math.atan2(Math.sqrt(a), Math.sqrt(1-a)); 
+      return R * c;
+    };
+
+    setNearbyPlaces(places => {
+      return [...places].map(p => ({
+        ...p,
+        actualDist: getDistance(userLat, userLng, p.lat, p.lng)
+      })).sort((a, b) => a.actualDist - b.actualDist)
+      .map(p => ({
+        ...p,
+        dist: p.actualDist.toFixed(1) + ' km'
+      }));
+    });
+  }, [userLocation]);
+
   // Hydrate filters from the URL once the router is ready
   useEffect(() => {
     if (!router.isReady) return;
@@ -554,6 +594,8 @@ export default function PropertiesPage() {
                     onPolygonChange={setPolygonPoints}
                     polygonPoints={polygonPoints}
                     searchQuery={filters.search}
+                    userLocation={userLocation}
+                    setUserLocation={setUserLocation}
                   />
                   {mapPoints.length === 0 && (
                     <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 bg-white/95 px-6 py-4 rounded-xl shadow-lg text-center text-sm font-bold text-slate-500 z-[400]">
@@ -865,14 +907,7 @@ export default function PropertiesPage() {
                     </div>
                     <div className="p-2 max-h-[300px] overflow-y-auto">
                       <ul className="space-y-1 text-sm">
-                        {[
-                          { name: 'HITEC City', dist: '4.5 km' },
-                          { name: 'Madhapur Metro Station', dist: '1.2 km' },
-                          { name: 'Delhi Public School', dist: '2.1 km' },
-                          { name: 'Care Hospitals', dist: '3.4 km' },
-                          { name: 'Inorbit Mall', dist: '2.8 km' },
-                          { name: 'Gachibowli', dist: '9.2 km' },
-                        ].map((place, i) => (
+                        {nearbyPlaces.map((place, i) => (
                           <li key={i} className="flex justify-between items-center py-2 px-3 hover:bg-slate-50 rounded-lg cursor-pointer">
                             <span className="flex items-center gap-2 font-bold text-[#1D293D] text-xs"><div className="w-1.5 h-1.5 bg-[#0E9B00] rounded-full"></div> {place.name}</span>
                             <span className="text-[10px] text-[#626A78] font-bold">{place.dist}</span>
