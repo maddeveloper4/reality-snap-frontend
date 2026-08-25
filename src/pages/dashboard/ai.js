@@ -1,17 +1,45 @@
-import { useState } from 'react';
+import { useState, useEffect, useRef } from 'react';
 import { useAuth } from '@/context/AuthContext';
 import { aiAPI, propertyAPI } from '@/services/api';
 import { FiCpu, FiSearch, FiCheckCircle, FiTrendingUp } from 'react-icons/fi';
-import { useEffect } from 'react';
 
 export default function DashboardAI() {
   const { user, loading: authLoading } = useAuth();
   const [propertyId, setPropertyId] = useState('');
+  const [searchQuery, setSearchQuery] = useState('');
+  const [showSuggestions, setShowSuggestions] = useState(false);
+  const searchRef = useRef(null);
   const [analysis, setAnalysis] = useState(null);
   const [loading, setLoading] = useState(false);
   const [error, setError] = useState('');
   const [myProperties, setMyProperties] = useState([]);
   const [fetchingProps, setFetchingProps] = useState(true);
+
+  // Handle click outside to close suggestions
+  useEffect(() => {
+    const handleClickOutside = (e) => {
+      if (searchRef.current && !searchRef.current.contains(e.target)) {
+        setShowSuggestions(false);
+      }
+    };
+    document.addEventListener('mousedown', handleClickOutside);
+    return () => document.removeEventListener('mousedown', handleClickOutside);
+  }, []);
+
+  const filteredProperties = myProperties.filter(p => {
+    if (!searchQuery) return true;
+    const q = searchQuery.toLowerCase();
+    const title = p.title?.toLowerCase() || '';
+    const city = p.address?.city?.toLowerCase() || p.city?.toLowerCase() || '';
+    const id = p._id?.toLowerCase() || p.id?.toLowerCase() || '';
+    return title.includes(q) || city.includes(q) || id.includes(q);
+  });
+
+  const handleSelectProperty = (prop) => {
+    setPropertyId(prop._id || prop.id);
+    setSearchQuery(`${prop.title} - ${prop.address?.city || prop.city || 'Location unavailable'}`);
+    setShowSuggestions(false);
+  };
 
   useEffect(() => {
     if (user && user._id) {
@@ -65,27 +93,44 @@ export default function DashboardAI() {
               <div className="flex gap-4">
                 {fetchingProps ? (
                   <div className="flex-1 px-4 py-2 border rounded-lg dark:bg-slate-900 dark:border-slate-700 text-slate-500">Loading properties...</div>
-                ) : myProperties.length > 0 ? (
-                  <select
-                    className="flex-1 px-4 py-2 border rounded-lg dark:bg-slate-900 dark:border-slate-700 bg-white"
-                    value={propertyId}
-                    onChange={e => setPropertyId(e.target.value)}
-                  >
-                    <option value="">Select a property to analyze...</option>
-                    {myProperties.map(p => (
-                      <option key={p._id || p.id} value={p._id || p.id}>
-                        {p.title} - {p.address?.city || p.city || 'Location unavailable'}
-                      </option>
-                    ))}
-                  </select>
                 ) : (
-                  <input 
-                    type="text" 
-                    placeholder="Enter Property ID to analyze..." 
-                    className="flex-1 px-4 py-2 border rounded-lg dark:bg-slate-900 dark:border-slate-700"
-                    value={propertyId}
-                    onChange={e => setPropertyId(e.target.value)}
-                  />
+                  <div className="relative flex-1" ref={searchRef}>
+                    <input
+                      type="text"
+                      className="w-full px-4 py-2 border rounded-lg dark:bg-slate-900 dark:border-slate-700 bg-white"
+                      placeholder="Search property by name, location or ID..."
+                      value={searchQuery}
+                      onChange={(e) => {
+                        setSearchQuery(e.target.value);
+                        setShowSuggestions(true);
+                        // If they clear the text, clear the selected ID
+                        if (!e.target.value) setPropertyId('');
+                        // If they are typing a custom ID that doesn't match a property, we still want to allow it just in case
+                        else setPropertyId(e.target.value);
+                      }}
+                      onFocus={() => setShowSuggestions(true)}
+                    />
+                    
+                    {showSuggestions && filteredProperties.length > 0 && myProperties.length > 0 && (
+                      <div className="absolute z-10 w-full mt-1 bg-white dark:bg-slate-800 border border-slate-200 dark:border-slate-700 rounded-lg shadow-lg max-h-60 overflow-y-auto">
+                        {filteredProperties.map(p => (
+                          <div 
+                            key={p._id || p.id}
+                            className="px-4 py-2.5 hover:bg-slate-50 dark:hover:bg-slate-700 cursor-pointer border-b border-slate-100 dark:border-slate-700/50 last:border-0"
+                            onClick={() => handleSelectProperty(p)}
+                          >
+                            <div className="font-medium text-slate-900 dark:text-white">{p.title}</div>
+                            <div className="text-xs text-slate-500">{p.address?.city || p.city || 'Location unavailable'} • ID: {p._id || p.id}</div>
+                          </div>
+                        ))}
+                      </div>
+                    )}
+                    {showSuggestions && searchQuery && filteredProperties.length === 0 && myProperties.length > 0 && (
+                      <div className="absolute z-10 w-full mt-1 bg-white dark:bg-slate-800 border border-slate-200 dark:border-slate-700 rounded-lg shadow-lg px-4 py-3 text-sm text-slate-500 text-center">
+                        No properties found matching "{searchQuery}"
+                      </div>
+                    )}
+                  </div>
                 )}
                 <button 
                   onClick={analyzeProperty}
