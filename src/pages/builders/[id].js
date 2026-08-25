@@ -3,7 +3,7 @@ import { useRouter } from 'next/router';
 import Link from 'next/link';
 import Head from 'next/head';
 import { builderAPI, reviewAPI } from '@/services/api';
-import { formatPrice } from '@/utils/cn';
+
 import { 
   FiStar, FiMapPin, FiCheckCircle, FiPhone, FiMail, FiGlobe, 
   FiChevronLeft, FiChevronRight, FiCheck, FiHome, FiAward, FiCalendar,
@@ -248,41 +248,46 @@ export default function BuilderDetailPage() {
                   <h2 className="text-xl font-bold text-[#1D293D]">Customer Reviews</h2>
                   <Link href="#" className="text-sm font-bold text-[#0E9B00] hover:underline">View All Reviews</Link>
                 </div>
-                
-                <div className="flex gap-4 overflow-hidden relative pb-2">
-                  <button className="absolute left-0 top-1/2 -translate-y-1/2 w-8 h-8 rounded-full bg-white border border-slate-200 shadow-sm flex items-center justify-center text-slate-400 hover:text-[#0E9B00] hover:border-[#0E9B00] z-10 -ml-4">
-                    <FiChevronLeft />
-                  </button>
-                  
-                  {reviews.map((review, i) => (
-                    <div key={i} className="flex-1 min-w-[280px] border border-slate-200 rounded-xl p-5 bg-slate-50/50">
-                      <div className="flex items-center gap-3 mb-3">
-                        <div className="w-10 h-10 rounded-full bg-slate-800 text-white flex items-center justify-center font-bold text-sm">
-                          {review.user?.name?.charAt(0)}
+                {reviews.length > 0 ? (
+                  <div className="flex gap-4 overflow-hidden relative pb-2">
+                    <button className="absolute left-0 top-1/2 -translate-y-1/2 w-8 h-8 rounded-full bg-white border border-slate-200 shadow-sm flex items-center justify-center text-slate-400 hover:text-[#0E9B00] hover:border-[#0E9B00] z-10 -ml-4">
+                      <FiChevronLeft />
+                    </button>
+                    
+                    {reviews.map((review, i) => (
+                      <div key={i} className="flex-1 min-w-[280px] border border-slate-200 rounded-xl p-5 bg-slate-50/50">
+                        <div className="flex items-center gap-3 mb-3">
+                          <div className="w-10 h-10 rounded-full bg-slate-800 text-white flex items-center justify-center font-bold text-sm">
+                            {review.user?.name?.charAt(0)}
+                          </div>
+                          <div>
+                            <p className="font-bold text-[#1D293D] text-sm">{review.user?.name}</p>
+                            <p className="text-[10px] text-[#626A78]">{review.date}</p>
+                          </div>
                         </div>
-                        <div>
-                          <p className="font-bold text-[#1D293D] text-sm">{review.user?.name}</p>
-                          <p className="text-[10px] text-[#626A78]">{review.date}</p>
+                        <div className="flex gap-1 text-yellow-400 mb-2">
+                          {[...Array(5)].map((_, idx) => (
+                            <FiStar key={idx} className={idx < review.rating ? "fill-yellow-400" : "text-slate-300"} size={12} />
+                          ))}
+                        </div>
+                        <p className="text-xs text-[#4B566B] leading-relaxed mb-4 line-clamp-3">
+                          "{review.comment}"
+                        </p>
+                        <div className="flex justify-between items-center text-[10px] text-[#626A78] pt-3 border-t border-slate-200">
+                          <span><span className="font-semibold">Project:</span> {review.project || 'General'}</span>
                         </div>
                       </div>
-                      <div className="flex gap-1 text-yellow-400 mb-2">
-                        {[...Array(5)].map((_, idx) => (
-                          <FiStar key={idx} className={idx < review.rating ? "fill-yellow-400" : "text-slate-300"} size={12} />
-                        ))}
-                      </div>
-                      <p className="text-xs text-[#4B566B] leading-relaxed mb-4 line-clamp-3">
-                        "{review.comment}"
-                      </p>
-                      <div className="flex justify-between items-center text-[10px] text-[#626A78] pt-3 border-t border-slate-200">
-                        <span><span className="font-semibold">Project:</span> {review.project || 'General'}</span>
-                      </div>
-                    </div>
-                  ))}
-                  
-                  <button className="absolute right-0 top-1/2 -translate-y-1/2 w-8 h-8 rounded-full bg-[#0E9B00] text-white shadow-sm flex items-center justify-center hover:bg-[#0F7715] z-10 -mr-4">
-                    <FiChevronRight />
-                  </button>
-                </div>
+                    ))}
+                    
+                    <button className="absolute right-0 top-1/2 -translate-y-1/2 w-8 h-8 rounded-full bg-[#0E9B00] text-white shadow-sm flex items-center justify-center hover:bg-[#0F7715] z-10 -mr-4">
+                      <FiChevronRight />
+                    </button>
+                  </div>
+                ) : (
+                  <div className="text-center py-10 bg-slate-50/50 rounded-xl border border-dashed border-slate-200">
+                    <p className="text-slate-500 text-sm">No reviews yet for this builder.</p>
+                  </div>
+                )}
               </div>
 
             </div>

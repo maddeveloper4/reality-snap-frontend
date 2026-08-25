@@ -1,6 +1,6 @@
 'use client';
 import { createContext, useContext, useState, useEffect } from 'react';
-import { authAPI, vendorAPI, vendorAuthAPI } from '@/services/api';
+import { authAPI, vendorAuthAPI } from '@/services/api';
 
 const AuthContext = createContext(null);
 
@@ -45,7 +45,7 @@ export function AuthProvider({ children }) {
   };
 
   const logout = async () => {
-    try { await authAPI.logout(); } catch {}
+    try { await authAPI.logout(); } catch { }
     localStorage.removeItem('token');
     localStorage.removeItem('refreshToken');
     window.location.href = '/';
