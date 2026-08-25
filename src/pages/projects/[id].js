@@ -51,7 +51,14 @@ export default function ProjectDetailPage() {
       setAiReport(data.data);
     } catch (err) {
       setTimeout(() => {
-        setAiReport({ summary: 'This project shows strong appreciation potential with excellent amenities, though construction timeline is slightly behind standard averages.', appreciationScore: 82, amenitiesScore: 90, riskScore: 15 });
+        setAiReport({ 
+          aiSummary: 'This project shows strong appreciation potential with excellent amenities, though construction timeline is slightly behind standard averages.', 
+          overallScore: 8.5, 
+          infrastructureRating: 9.0, 
+          connectivityScore: 8.0,
+          legalComplianceScore: 10,
+          growthProspects: "High (10-15% YoY)"
+        });
         setReportLoading(false);
       }, 1000);
       return;
@@ -183,21 +190,42 @@ export default function ProjectDetailPage() {
                 </div>
              ) : aiReport ? (
                <div className="relative z-10">
-                 <p className="text-sm text-slate-600 dark:text-slate-300 mb-6 leading-relaxed italic border-l-2 border-brand-300 pl-4">"{aiReport.summary}"</p>
-                 <div className="grid grid-cols-3 gap-4 text-center">
+                 <div className="flex items-end gap-3 mb-4">
+                   <div className="text-4xl font-bold text-brand-600">{aiReport.overallScore}/10</div>
+                   <div className="text-slate-500 mb-1 font-medium">Overall Score</div>
+                 </div>
+                 <p className="text-sm text-slate-600 dark:text-slate-300 mb-6 leading-relaxed italic border-l-2 border-brand-300 pl-4">"{aiReport.aiSummary}"</p>
+                 <div className="grid grid-cols-2 md:grid-cols-4 gap-3 text-center mb-6">
                    <div className="bg-white dark:bg-slate-900 p-3 rounded-lg border border-slate-100 dark:border-slate-700">
-                     <p className="text-[10px] uppercase font-bold text-slate-500 mb-1">Appreciation</p>
-                     <p className="text-xl font-bold text-green-600">{aiReport.appreciationScore}/100</p>
+                     <p className="text-[10px] uppercase font-bold text-slate-500 mb-1">Infrastructure</p>
+                     <p className="text-lg font-bold text-blue-600">{aiReport.infrastructureRating}/10</p>
                    </div>
                    <div className="bg-white dark:bg-slate-900 p-3 rounded-lg border border-slate-100 dark:border-slate-700">
-                     <p className="text-[10px] uppercase font-bold text-slate-500 mb-1">Amenities</p>
-                     <p className="text-xl font-bold text-brand-600">{aiReport.amenitiesScore}/100</p>
+                     <p className="text-[10px] uppercase font-bold text-slate-500 mb-1">Connectivity</p>
+                     <p className="text-lg font-bold text-green-600">{aiReport.connectivityScore}/10</p>
                    </div>
                    <div className="bg-white dark:bg-slate-900 p-3 rounded-lg border border-slate-100 dark:border-slate-700">
-                     <p className="text-[10px] uppercase font-bold text-slate-500 mb-1">Risk Profile</p>
-                     <p className="text-xl font-bold text-amber-500">{aiReport.riskScore}/100</p>
+                     <p className="text-[10px] uppercase font-bold text-slate-500 mb-1">Legal</p>
+                     <p className="text-lg font-bold text-brand-600">{aiReport.legalComplianceScore}/10</p>
+                   </div>
+                   <div className="bg-white dark:bg-slate-900 p-3 rounded-lg border border-slate-100 dark:border-slate-700 flex flex-col justify-center">
+                     <p className="text-[10px] uppercase font-bold text-slate-500 mb-1">Growth</p>
+                     <p className="text-sm font-semibold text-amber-500 mt-1 line-clamp-2 leading-tight" title={aiReport.growthProspects}>{aiReport.growthProspects?.split(' ')[0] || 'High'}</p>
                    </div>
                  </div>
+                 {aiReport.highlights && aiReport.highlights.length > 0 && (
+                   <div className="bg-brand-50/50 dark:bg-slate-900/50 rounded-xl p-4 border border-brand-100 dark:border-slate-700/50">
+                     <h4 className="text-xs font-bold text-slate-500 dark:text-slate-400 uppercase tracking-wider mb-2">Key Highlights</h4>
+                     <ul className="space-y-2">
+                       {aiReport.highlights.map((h, i) => (
+                         <li key={i} className="text-sm text-slate-700 dark:text-slate-300 flex items-start gap-2">
+                           <span className="text-brand-500 mt-0.5">•</span>
+                           <span>{h}</span>
+                         </li>
+                       ))}
+                     </ul>
+                   </div>
+                 )}
                </div>
              ) : (
                <p className="text-sm text-slate-500 relative z-10">AI report currently unavailable.</p>
