@@ -51,7 +51,7 @@ export function getAdminLinks(role) {
     { href: '/admin/newsletter', label: 'Newsletter', icon: FiMail },
     { href: '/admin/support', label: 'Support Tickets', icon: FiHelpCircle },
     { href: '/admin/audit-logs', label: 'Audit Logs', icon: FiActivity },
-    { href: '/admin/settings', label: 'Settings', icon: FiSettings },
+    { href: '/admin/settings', label: 'Platform Settings', icon: FiSettings },
   ];
 }
 
