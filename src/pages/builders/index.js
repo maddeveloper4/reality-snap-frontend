@@ -5,7 +5,7 @@ import { builderAPI } from '@/services/api';
 import { CITY } from '@/utils/locations';
 import FloatingSearchBar from '@/components/common/FloatingSearchBar';
 import { 
-  FiSearch, FiMapPin, FiStar, FiChevronDown, FiCheckCircle, FiActivity
+  FiSearch, FiMapPin, FiStar, FiChevronDown, FiCheckCircle, FiActivity, FiFilter, FiX
 } from 'react-icons/fi';
 import { MdOutlineBusiness } from 'react-icons/md';
 
@@ -44,7 +44,7 @@ export default function BuildersPage() {
           </div>
           <div className="absolute inset-0 pointer-events-none" style={{ backgroundColor: 'rgba(0, 44, 27, 0.43)' }}></div>
           
-          <div className="relative z-10 text-center px-4 w-full max-w-4xl flex flex-col items-center">
+          <div className="relative z-40 text-center px-4 w-full max-w-4xl flex flex-col items-center">
             <h1 className="text-4xl md:text-5xl font-bold text-white mb-4 drop-shadow-md">Builder Directory</h1>
             <p className="text-sm md:text-base text-white/90 drop-shadow-sm mb-12 max-w-2xl leading-relaxed">
               Research verified builder profiles with completed, ongoing, and upcoming projects. Check RERA credentials and buyer reviews before investing.
@@ -70,13 +70,23 @@ export default function BuildersPage() {
                     value={search} 
                     onChange={(e) => setSearch(e.target.value)} 
                     placeholder="Search by builder, or project..." 
-                    className="w-full pl-8 py-3 bg-transparent text-sm focus:outline-none text-[#1D293D]" 
+                    className="w-full pl-8 pr-10 py-3 bg-transparent text-sm focus:outline-none text-[#1D293D]" 
                   />
+                  {search && (
+                    <button type="button" onClick={() => setSearch('')} className="absolute right-4 text-slate-400 hover:text-slate-600 focus:outline-none flex items-center justify-center p-1">
+                      <FiX size={16} />
+                    </button>
+                  )}
                 </div>
 
-                <button type="submit" className="w-full md:w-auto px-8 py-3 bg-[#0E9B00] text-white font-bold rounded-lg hover:bg-[#0F7715] transition-colors">
-                  Search
-                </button>
+                <div className="flex gap-2 w-full md:w-auto shrink-0 mt-2 md:mt-0">
+                  <button type="button" className="flex-1 md:w-auto px-6 bg-slate-100 text-slate-700 font-bold rounded-lg hover:bg-slate-200 transition-colors py-3 border border-slate-200 flex items-center justify-center gap-2">
+                    <FiFilter size={16} /> Filters
+                  </button>
+                  <button type="submit" className="flex-1 md:w-auto px-8 bg-[#0E9B00] text-white font-bold rounded-lg hover:bg-[#0F7715] transition-colors py-3 flex items-center justify-center gap-2">
+                    <FiSearch size={16} /> Search
+                  </button>
+                </div>
               </form>
             </FloatingSearchBar>
           </div>

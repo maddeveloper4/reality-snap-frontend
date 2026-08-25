@@ -6,7 +6,7 @@ import { propertyAPI, uploadAPI } from '@/services/api';
 import { HYDERABAD_LOCALITIES, CITY, STATE } from '@/utils/locations';
 import toast from 'react-hot-toast';
 import { FiArrowLeft, FiArrowRight, FiUpload, FiX, FiLock } from 'react-icons/fi';
-import DashboardSidebar from '@/components/layout/DashboardSidebar';
+
 import { formatPrice } from '@/utils/cn';
 
 const steps = ['Property Type', 'Details', 'Location', 'Media', 'Pricing', 'Review'];
@@ -22,6 +22,8 @@ export default function CreateListingPage() {
   const { user } = useAuth();
   const [step, setStep] = useState(0);
   const [loading, setLoading] = useState(false);
+  const [uploadProgress, setUploadProgress] = useState(0);
+  const [isUploading, setIsUploading] = useState(false);
 
   // Vendors manage service listings via the vendor flow, not property listings.
   useEffect(() => {
@@ -53,17 +55,44 @@ export default function CreateListingPage() {
   const handleFileUpload = async (files) => {
     const validImages = [];
     const validVideos = [];
+    const allowedImageTypes = ['image/jpeg', 'image/png', 'image/webp'];
+    const allowedVideoTypes = ['video/mp4'];
+    
+    const MAX_IMAGE_SIZE = Number(process.env.NEXT_PUBLIC_MAX_FILE_SIZE_MB || 10) * 1024 * 1024;
+    const MAX_VIDEO_SIZE = Number(process.env.NEXT_PUBLIC_MAX_VIDEO_SIZE_MB || 100) * 1024 * 1024;
+    
     for (const file of files) {
-      if (file.type.startsWith('image/')) validImages.push(file);
-      else if (file.type.startsWith('video/')) validVideos.push(file);
+      if (allowedImageTypes.includes(file.type)) {
+        if (file.size > MAX_IMAGE_SIZE) {
+          toast.error(`Image ${file.name} exceeds the ${process.env.NEXT_PUBLIC_MAX_FILE_SIZE_MB || 10}MB limit.`);
+        } else {
+          validImages.push(file);
+        }
+      }
+      else if (allowedVideoTypes.includes(file.type)) {
+        if (file.size > MAX_VIDEO_SIZE) {
+          toast.error(`Video ${file.name} exceeds the ${process.env.NEXT_PUBLIC_MAX_VIDEO_SIZE_MB || 100}MB limit.`);
+        } else {
+          validVideos.push(file);
+        }
+      }
+      else toast.error(`File ${file.name} has an unsupported format and was skipped.`);
     }
     
+    setIsUploading(true);
+    setUploadProgress(0);
+
     if (validImages.length > 0) {
       const toastId = toast.loading('Uploading images...');
       try {
         const formData = new FormData();
         validImages.forEach(f => formData.append('images', f));
-        const res = await uploadAPI.propertyImages(formData);
+        const res = await uploadAPI.propertyImages(formData, {
+          onUploadProgress: (progressEvent) => {
+            const percentCompleted = Math.round((progressEvent.loaded * 100) / progressEvent.total);
+            setUploadProgress(percentCompleted);
+          }
+        });
         const uploadedUrls = res.data.data.map(d => ({ url: d.url, caption: '', isPrimary: false, type: 'image' }));
         setForm(f => ({ ...f, media: [...f.media, ...uploadedUrls] }));
         toast.success('Images uploaded successfully', { id: toastId });
@@ -73,11 +102,17 @@ export default function CreateListingPage() {
     }
 
     if (validVideos.length > 0) {
+      setUploadProgress(0); // Reset for videos
       const toastId = toast.loading('Uploading videos...');
       try {
         const formData = new FormData();
         validVideos.forEach(f => formData.append('videos', f));
-        const res = await uploadAPI.propertyVideos(formData);
+        const res = await uploadAPI.propertyVideos(formData, {
+          onUploadProgress: (progressEvent) => {
+            const percentCompleted = Math.round((progressEvent.loaded * 100) / progressEvent.total);
+            setUploadProgress(percentCompleted);
+          }
+        });
         const uploadedUrls = res.data.data.map(d => ({ url: d.url, caption: '', isPrimary: false, type: 'video' }));
         setForm(f => ({ ...f, media: [...f.media, ...uploadedUrls] }));
         toast.success('Videos uploaded successfully', { id: toastId });
@@ -85,6 +120,8 @@ export default function CreateListingPage() {
         toast.error(err.response?.data?.message || 'Failed to upload videos', { id: toastId });
       }
     }
+    
+    setIsUploading(false);
   };
 
   const handleSubmit = async () => {
@@ -117,6 +154,7 @@ export default function CreateListingPage() {
         price: Number(form.price),
         address: {
           line1: form.address.street,
+          street: form.address.street,
           landmark: form.address.landmark,
           locality: form.address.locality,
           city: form.address.city,
@@ -162,7 +200,7 @@ export default function CreateListingPage() {
   return (
     <div className="min-h-screen bg-slate-50 dark:bg-[var(--background)]">
       <div className="flex flex-col lg:flex-row gap-8 px-4 lg:px-8 py-8 max-w-7xl mx-auto">
-        <DashboardSidebar />
+        
         
         <main className="flex-1 p-6 lg:p-8">
           <div className="max-w-4xl mx-auto">
@@ -239,11 +277,29 @@ export default function CreateListingPage() {
             </div>
             <div>
               <label className={labelClass}>Amenities</label>
-              <div className="flex flex-wrap gap-2">
+              <div className="flex flex-wrap gap-2 mb-3">
                 {amenitiesList.map((a) => (
                   <button key={a} type="button" onClick={() => toggleAmenity(a)} className={`px-3 py-1.5 rounded-full text-xs font-medium border transition ${form.amenities.includes(a) ? 'border-brand-500 bg-brand-50 dark:bg-brand-900/20 text-brand-600' : 'border-slate-200 dark:border-slate-700 text-slate-500'}`}>{a}</button>
                 ))}
+                {form.amenities.filter(a => !amenitiesList.includes(a)).map(a => (
+                  <button key={a} type="button" onClick={() => toggleAmenity(a)} className={`px-3 py-1.5 rounded-full text-xs font-medium border transition border-brand-500 bg-brand-50 dark:bg-brand-900/20 text-brand-600`}>{a} <span className="ml-1 text-[10px]">✕</span></button>
+                ))}
               </div>
+              <input 
+                type="text" 
+                placeholder="Type a custom amenity and press Enter..." 
+                className={inputClass} 
+                onKeyDown={(e) => {
+                  if (e.key === 'Enter') {
+                    e.preventDefault();
+                    const val = e.target.value.trim();
+                    if (val && !form.amenities.includes(val)) {
+                      setForm({ ...form, amenities: [...form.amenities, val] });
+                    }
+                    e.target.value = '';
+                  }
+                }}
+              />
             </div>
           </div>
         )}
@@ -291,24 +347,55 @@ export default function CreateListingPage() {
           <div className="space-y-4">
             <div className="border-2 border-dashed border-slate-300 dark:border-slate-600 rounded-xl p-8 text-center">
               <FiUpload className="mx-auto text-slate-400 mb-3" size={32} />
-              <p className="text-sm text-slate-500 mb-2">Upload property images (JPEG, PNG, WebP) and videos (MP4)</p>
-              <p className="text-xs text-slate-400">Images below minimum resolution or with watermarks will be rejected</p>
-              <input type="file" multiple accept="image/*,video/mp4" className="mt-4" onChange={(e) => {
-                if (e.target.files?.length) {
-                  handleFileUpload(Array.from(e.target.files));
-                }
-              }} />
+              <p className="text-sm font-medium text-slate-700 dark:text-slate-300 mb-1">Upload Property Media</p>
+              <p className="text-xs text-slate-500 mb-6">JPEG, PNG, WebP (Max 10MB) • MP4 (Max 100MB)<br />Images with watermarks will be rejected</p>
+              
+              <div className="relative inline-block">
+                <button type="button" disabled={isUploading} className="px-6 py-2.5 bg-brand-50 hover:bg-brand-100 border border-brand-200 text-brand-700 font-semibold text-sm rounded-lg transition-colors cursor-pointer disabled:opacity-50 disabled:cursor-not-allowed">
+                  {isUploading ? 'Uploading...' : 'Choose Files'}
+                </button>
+                <input type="file" multiple accept="image/*,video/mp4" disabled={isUploading} className="absolute inset-0 w-full h-full opacity-0 cursor-pointer disabled:cursor-not-allowed" onChange={(e) => {
+                  if (e.target.files?.length) {
+                    handleFileUpload(Array.from(e.target.files));
+                    e.target.value = '';
+                  }
+                }} />
+              </div>
+              
+              {isUploading && (
+                <div className="mt-6 max-w-sm mx-auto">
+                  <div className="flex justify-between text-xs font-bold text-slate-600 mb-1.5">
+                    <span>{uploadProgress === 100 ? 'Processing media...' : 'Uploading files...'}</span>
+                    <span className="text-brand-600">{uploadProgress}%</span>
+                  </div>
+                  <div className="w-full bg-slate-100 rounded-full h-2.5 overflow-hidden border border-slate-200/50">
+                    <div className="bg-brand-600 h-full transition-all duration-300 ease-out relative" style={{ width: `${uploadProgress}%` }}>
+                      <div className="absolute inset-0 bg-white/20 animate-pulse"></div>
+                    </div>
+                  </div>
+                </div>
+              )}
             </div>
             {form.media.length > 0 && (
               <div className="grid grid-cols-4 gap-2">
                 {form.media.map((item, i) => (
-                  <div key={i} className="relative rounded-lg overflow-hidden h-24 bg-slate-100 dark:bg-slate-800">
+                  <div key={i} className="relative rounded-lg overflow-hidden h-24 bg-slate-100 dark:bg-slate-800 group">
                     {item.type === 'video' || item.url.match(/\.(mp4|webm)$/i) ? (
                       <video src={item.url} className="w-full h-full object-cover" muted />
                     ) : (
                       <img src={item.url} alt="" className="w-full h-full object-cover" />
                     )}
-                    <button onClick={() => setForm({ ...form, media: form.media.filter((_, j) => j !== i) })} className="absolute top-1 right-1 p-1 bg-red-500 text-white rounded-full"><FiX size={12} /></button>
+                    <button onClick={() => setForm({ ...form, media: form.media.filter((_, j) => j !== i) })} className="absolute top-1 right-1 p-1 bg-red-500 text-white rounded-full z-10 opacity-0 group-hover:opacity-100 transition-opacity"><FiX size={12} /></button>
+                    {i === 0 ? (
+                      <span className="absolute bottom-1 left-1 px-2 py-0.5 bg-brand-600 text-white text-[10px] font-bold rounded shadow-sm">Cover</span>
+                    ) : (
+                      <button type="button" onClick={() => {
+                        const newMedia = [...form.media];
+                        const [moved] = newMedia.splice(i, 1);
+                        newMedia.unshift(moved);
+                        setForm({...form, media: newMedia});
+                      }} className="absolute bottom-1 left-1 px-2 py-0.5 bg-slate-900/60 hover:bg-brand-600 text-white text-[10px] rounded opacity-0 group-hover:opacity-100 transition-all shadow-sm">Make Cover</button>
+                    )}
                   </div>
                 ))}
               </div>
@@ -340,7 +427,12 @@ export default function CreateListingPage() {
               <div><span className="text-slate-500">Size:</span> <span className="font-medium">{form.size} {form.sizeUnit}</span></div>
               <div><span className="text-slate-500">Location:</span> <span className="font-medium">{form.address.locality}, {form.address.city}</span></div>
               <div><span className="text-slate-500">Bedrooms:</span> <span className="font-medium">{form.bedrooms} BHK</span></div>
-              <div><span className="text-slate-500">Images:</span> <span className="font-medium">{form.media.length} uploaded</span></div>
+              <div>
+                <span className="text-slate-500">Media:</span>{' '}
+                <span className="font-medium">
+                  {form.media.filter(m => m.type !== 'video' && !m.url.match(/\.(mp4|webm)$/i)).length} images, {form.media.filter(m => m.type === 'video' || m.url.match(/\.(mp4|webm)$/i)).length} videos
+                </span>
+              </div>
               <div><span className="text-slate-500">Amenities:</span> <span className="font-medium">{form.amenities.length} selected</span></div>
             </div>
           </div>

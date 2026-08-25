@@ -1,5 +1,4 @@
 import { useState, useEffect } from 'react';
-import DashboardSidebar from '@/components/layout/DashboardSidebar';
 import Link from 'next/link';
 import { useRouter } from 'next/router';
 import { useAuth } from '@/context/AuthContext';
@@ -10,12 +9,13 @@ import { FiBarChart2, FiUsers, FiSettings, FiList, FiDollarSign, FiPlus, FiEdit2
 
 /** A builder's own developments. Mirrors the vendor listings dashboard. */
 export default function DashboardProjects() {
-  const { user } = useAuth();
+  const { user, loading: authLoading } = useAuth();
   const router = useRouter();
   const [projects, setProjects] = useState([]);
   const [loading, setLoading] = useState(true);
 
   useEffect(() => {
+    if (authLoading) return;
     if (!user) {
       router.push('/auth/login');
       return;
@@ -47,10 +47,7 @@ export default function DashboardProjects() {
 
   return (
     <div className="max-w-7xl mx-auto px-4 py-8">
-      <div className="grid lg:grid-cols-[16rem_1fr] gap-6">
-        <DashboardSidebar />
-
-        <main className="min-w-0">
+      <main className="min-w-0">
           <h1 className="text-2xl font-bold text-ink-900 dark:text-white mb-6">My Projects</h1>
 
           <div className="rounded-2xl border border-ink-100 dark:border-white/10 bg-white dark:bg-[var(--card)] overflow-hidden">
@@ -114,7 +111,6 @@ export default function DashboardProjects() {
             )}
           </div>
         </main>
-      </div>
     </div>
   );
 }

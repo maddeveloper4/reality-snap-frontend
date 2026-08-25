@@ -19,6 +19,12 @@ export default function AdminUsers() {
   const [page, setPage] = useState(1);
   const [total, setTotal] = useState(0);
 
+  // Modal State
+  const [showModal, setShowModal] = useState(false);
+  const [editingUser, setEditingUser] = useState(null);
+  const [userForm, setUserForm] = useState({ name: '', email: '', password: '', role: 'buyer' });
+  const [formLoading, setFormLoading] = useState(false);
+
   useEffect(() => {
     if (!authLoading && (!user || user.role !== 'admin')) router.push('/auth/login');
     if (user?.role === 'admin') {
@@ -73,6 +79,35 @@ export default function AdminUsers() {
     } catch (err) { console.error(err); }
   };
 
+  const handleSaveUser = async (e) => {
+    e.preventDefault();
+    setFormLoading(true);
+    try {
+      if (editingUser) {
+        await adminAPI.updateUser(editingUser._id, userForm);
+      } else {
+        await adminAPI.createUser(userForm);
+      }
+      setShowModal(false);
+      fetchUsers();
+    } catch (err) {
+      console.error(err);
+    } finally {
+      setFormLoading(false);
+    }
+  };
+
+  const openModal = (user = null) => {
+    if (user) {
+      setEditingUser(user);
+      setUserForm({ name: user.name, email: user.email, password: '', role: user.role });
+    } else {
+      setEditingUser(null);
+      setUserForm({ name: '', email: '', password: '', role: 'buyer' });
+    }
+    setShowModal(true);
+  };
+
   if (authLoading || !user || user.role !== 'admin') return null;
 
   return (
@@ -81,8 +116,13 @@ export default function AdminUsers() {
       <div className="flex flex-col lg:flex-row">
         <AdminSidebar />
 
-        <main className="flex-1 p-6">
-          <h1 className="text-2xl font-bold text-slate-900 dark:text-white mb-6">User Management</h1>
+        <main className="flex-1 p-6 relative">
+          <div className="flex items-center justify-between mb-6">
+            <h1 className="text-2xl font-bold text-slate-900 dark:text-white">User Management</h1>
+            <button onClick={() => openModal()} className="px-4 py-2 bg-brand-600 text-white rounded-lg text-sm font-medium hover:bg-brand-700 transition">
+              + Add New User
+            </button>
+          </div>
 
           <div className="flex flex-wrap gap-3 mb-6">
             <form onSubmit={handleSearch} className="relative flex-1 min-w-[200px]">
@@ -131,7 +171,10 @@ export default function AdminUsers() {
                       <span className={`px-2 py-0.5 text-xs rounded-full font-medium ${u.isActive !== false ? 'bg-green-100 text-green-700' : 'bg-red-100 text-red-700'}`}>{u.isActive !== false ? 'Active' : 'Suspended'}</span>
                     </td>
                     <td className="px-4 py-3 text-slate-500 text-xs">{timeAgo(u.createdAt)}</td>
-                    <td className="px-4 py-3 text-right">
+                    <td className="px-4 py-3 text-right space-x-2">
+                      <button onClick={() => openModal(u)} className="px-3 py-1 text-xs rounded-lg font-medium bg-slate-100 text-slate-600 hover:bg-slate-200">
+                        Edit
+                      </button>
                       <button onClick={() => toggleStatus(u._id, u.isActive !== false)} className={`px-3 py-1 text-xs rounded-lg font-medium ${u.isActive !== false ? 'bg-red-50 text-red-600 hover:bg-red-100' : 'bg-green-50 text-green-600 hover:bg-green-100'}`}>
                         {u.isActive !== false ? 'Suspend' : 'Activate'}
                       </button>
@@ -149,6 +192,46 @@ export default function AdminUsers() {
               <button onClick={() => setPage(p => p + 1)} disabled={users.length < 20} className="px-3 py-1.5 text-sm border border-slate-200 dark:border-slate-700 rounded-lg disabled:opacity-50">Next</button>
             </div>
           </div>
+
+          {showModal && (
+            <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/50">
+              <div className="bg-white dark:bg-slate-800 rounded-xl p-6 w-full max-w-md shadow-2xl">
+                <div className="flex justify-between items-center mb-4">
+                  <h2 className="text-xl font-bold text-slate-900 dark:text-white">
+                    {editingUser ? 'Edit User' : 'Add New User'}
+                  </h2>
+                  <button onClick={() => setShowModal(false)} className="text-slate-400 hover:text-slate-600 dark:hover:text-slate-200">
+                    <FiXCircle size={24} />
+                  </button>
+                </div>
+                <form onSubmit={handleSaveUser} className="space-y-4">
+                  <div>
+                    <label className="block text-sm font-medium text-slate-700 dark:text-slate-300 mb-1">Name</label>
+                    <input required value={userForm.name} onChange={e => setUserForm({...userForm, name: e.target.value})} className="w-full px-3 py-2 rounded-lg border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-900 text-sm focus:outline-none focus:border-brand-500" />
+                  </div>
+                  <div>
+                    <label className="block text-sm font-medium text-slate-700 dark:text-slate-300 mb-1">Email</label>
+                    <input required type="email" value={userForm.email} onChange={e => setUserForm({...userForm, email: e.target.value})} className="w-full px-3 py-2 rounded-lg border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-900 text-sm focus:outline-none focus:border-brand-500" />
+                  </div>
+                  {!editingUser && (
+                    <div>
+                      <label className="block text-sm font-medium text-slate-700 dark:text-slate-300 mb-1">Password</label>
+                      <input required type="password" value={userForm.password} onChange={e => setUserForm({...userForm, password: e.target.value})} className="w-full px-3 py-2 rounded-lg border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-900 text-sm focus:outline-none focus:border-brand-500" />
+                    </div>
+                  )}
+                  <div>
+                    <label className="block text-sm font-medium text-slate-700 dark:text-slate-300 mb-1">Role</label>
+                    <select value={userForm.role} onChange={e => setUserForm({...userForm, role: e.target.value})} className="w-full px-3 py-2 rounded-lg border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-900 text-sm focus:outline-none focus:border-brand-500 capitalize">
+                      {['buyer', 'agent', 'owner', 'vendor', 'builder', 'admin'].map(r => <option key={r} value={r}>{r}</option>)}
+                    </select>
+                  </div>
+                  <button type="submit" disabled={formLoading} className="w-full py-2.5 bg-brand-600 text-white rounded-lg font-medium hover:bg-brand-700 disabled:opacity-50">
+                    {formLoading ? 'Saving...' : 'Save User'}
+                  </button>
+                </form>
+              </div>
+            </div>
+          )}
         </main>
       </div>
     </div>

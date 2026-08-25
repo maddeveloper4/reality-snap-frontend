@@ -13,22 +13,73 @@ export default function SavedPage() {
   const router = useRouter();
   const [properties, setProperties] = useState([]);
   const [loading, setLoading] = useState(true);
+  const [stats, setStats] = useState({ total: 0, buy: 0, rent: 0, newProjects: 0, commercial: 0 });
+  const [meta, setMeta] = useState({ page: 1, limit: 12, total: 0, totalPages: 0 });
+  
   const [activeTab, setActiveTab] = useState('All');
   const [sortOption, setSortOption] = useState('Recently Added');
   const [isSortOpen, setIsSortOpen] = useState(false);
   const [searchQuery, setSearchQuery] = useState('');
+  const [debouncedSearch, setDebouncedSearch] = useState('');
+
+  useEffect(() => {
+    const timer = setTimeout(() => setDebouncedSearch(searchQuery), 500);
+    return () => clearTimeout(timer);
+  }, [searchQuery]);
 
   useEffect(() => {
     if (!authLoading && !user) router.push('/auth/login');
-    if (user) fetchSaved();
-  }, [user, authLoading]);
+    if (user) fetchSaved(1); // Reset to page 1 on filter changes
+  }, [user, authLoading, activeTab, sortOption, debouncedSearch]);
 
-  const fetchSaved = async () => {
+  const mapCategory = (tab) => {
+    if (tab === 'Buy') return 'buy';
+    if (tab === 'Rent') return 'rent';
+    if (tab === 'New Projects') return 'new_projects';
+    if (tab === 'Commercial') return 'commercial';
+    return 'all';
+  };
+
+  const mapSortBy = (sort) => {
+    if (sort === 'Price (Low to High)') return 'price_asc';
+    if (sort === 'Price (High to Low)') return 'price_desc';
+    if (sort === 'Most Viewed') return 'views';
+    return 'newest';
+  };
+
+  const fetchSaved = async (pageToFetch = meta.page) => {
     setLoading(true);
     try {
-      const { data } = await propertyAPI.getSaved();
-      setProperties(data.data || []);
-    } catch (err) { console.error(err); } finally { setLoading(false); }
+      const params = {
+        page: pageToFetch,
+        limit: 12,
+        category: mapCategory(activeTab),
+        sortBy: mapSortBy(sortOption),
+      };
+      if (debouncedSearch.trim()) params.search = debouncedSearch.trim();
+
+      const { data } = await propertyAPI.getSaved(params);
+      
+      // If loading page 1, replace. If loading more, append.
+      if (pageToFetch === 1) {
+        setProperties(data.data || []);
+      } else {
+        setProperties(prev => [...prev, ...(data.data || [])]);
+      }
+      
+      if (data.stats) setStats(data.stats);
+      if (data.meta) setMeta(data.meta);
+    } catch (err) { 
+      console.error(err); 
+    } finally { 
+      setLoading(false); 
+    }
+  };
+
+  const loadMore = () => {
+    if (meta.page < meta.totalPages) {
+      fetchSaved(meta.page + 1);
+    }
   };
 
   const handleUnsave = async (e, id) => {
@@ -38,43 +89,21 @@ export default function SavedPage() {
       await propertyAPI.save(id);
       setProperties((prev) => prev.filter((p) => p._id !== id));
       toast.success('Removed from saved');
+      // Ideally, we'd refetch stats, but for immediate UI response, it's fine.
     } catch (err) { toast.error('Failed to remove'); }
   };
 
   if (authLoading || !user) return null;
 
   const tabs = [
-    { name: 'All', count: properties.length },
-    { name: 'Buy', count: properties.filter(p => p.listingType === 'buy').length },
-    { name: 'Rent', count: properties.filter(p => p.listingType === 'rent').length },
-    { name: 'New Projects', count: 0 },
-    { name: 'Commercial', count: 0 },
+    { name: 'All', count: stats.total || 0 },
+    { name: 'Buy', count: stats.buy || 0 },
+    { name: 'Rent', count: stats.rent || 0 },
+    { name: 'New Projects', count: stats.newProjects || 0 },
+    { name: 'Commercial', count: stats.commercial || 0 },
   ];
 
-  let filteredProperties = properties.filter(p => {
-    let matchTab = false;
-    if (activeTab === 'All') matchTab = true;
-    else if (activeTab === 'Buy') matchTab = p.listingType === 'buy';
-    else if (activeTab === 'Rent') matchTab = p.listingType === 'rent';
-    
-    let matchSearch = true;
-    if (searchQuery.trim()) {
-      const q = searchQuery.toLowerCase();
-      const titleMatch = (p.title || '').toLowerCase().includes(q);
-      const localityMatch = (p.address?.locality || '').toLowerCase().includes(q);
-      const cityMatch = (p.address?.city || '').toLowerCase().includes(q);
-      matchSearch = titleMatch || localityMatch || cityMatch;
-    }
-    
-    return matchTab && matchSearch;
-  });
-
-  filteredProperties = filteredProperties.sort((a, b) => {
-    if (sortOption === 'Recently Added') return new Date(b.createdAt || 0) - new Date(a.createdAt || 0);
-    if (sortOption === 'Oldest Added') return new Date(a.createdAt || 0) - new Date(b.createdAt || 0);
-    if (sortOption === 'Alphabetical (A-Z)') return (a.title || '').localeCompare(b.title || '');
-    return 0;
-  });
+  const sortOptionsList = ['Recently Added', 'Price (Low to High)', 'Price (High to Low)', 'Most Viewed'];
 
   return (
     <div className="bg-[#F4F6F9] min-h-screen pb-12">
@@ -151,9 +180,9 @@ export default function SavedPage() {
           </div>
         </div>
 
-        <h2 className="text-xl font-semibold text-[#1D293D] mb-6">{properties.length} Saved Properties</h2>
+         <h2 className="text-xl font-semibold text-[#1D293D] mb-6">{stats.total || properties.length} Saved Properties</h2>
 
-        {loading ? (
+        {loading && properties.length === 0 ? (
           <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-6">
             {[...Array(6)].map((_, i) => (
               <div key={i} className="bg-white rounded-xl overflow-hidden animate-pulse border border-[#E6E9ED]">
@@ -175,60 +204,74 @@ export default function SavedPage() {
             <Link href="/properties?listingType=sale" className="inline-block px-6 py-3 bg-[#0E9B00] text-white rounded-lg font-medium hover:bg-[#0F7715] transition">Browse Properties</Link>
           </div>
         ) : (
-          <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-6">
-            {filteredProperties.map((property) => (
-              <div key={property._id} className="bg-white rounded-xl overflow-hidden border border-[#E6E9ED] hover:shadow-lg transition-all duration-300">
-                <div className="relative h-56">
-                  {property.media?.[0] ? (
-                    <img src={property.media[0].url} alt={property.title} className="w-full h-full object-cover" />
-                  ) : (
-                    <div className="flex items-center justify-center h-full bg-slate-100 text-slate-400"><FiHome size={32} /></div>
-                  )}
-                  <div className="absolute top-3 left-3">
-                    <span className="px-3 py-1 bg-white/90 text-[#1D293D] text-xs font-semibold rounded-full shadow-sm">RERA</span>
-                  </div>
-                  <button
-                    onClick={(e) => handleUnsave(e, property._id)}
-                    className="absolute top-3 right-3 w-8 h-8 rounded-full bg-white/90 flex items-center justify-center text-[#FF1F2A] hover:bg-white shadow-sm"
-                  >
-                    <FiHeart size={18} className="fill-[#FF1F2A]" />
-                  </button>
-                </div>
-                
-                <div className="p-4">
-                  <h3 className="text-lg font-semibold text-[#1D293D] truncate">{property.title}</h3>
-                  <div className="flex items-center gap-1.5 text-xs text-slate-500 mt-2 mb-4">
-                    <FiMapPin size={12} className="text-[#0E9B00]" />
-                    <span className="truncate">{property.address?.locality}, {property.address?.city}</span>
-                  </div>
-                  
-                  <div className="flex gap-2 mb-4">
-                    {property.bedrooms && (
-                      <span className="flex items-center gap-1 px-3 py-1 bg-[#ECFCE6] text-[#0E9B00] rounded-full text-xs font-medium">
-                        <FaBed size={12} /> {property.bedrooms}
-                      </span>
+          <>
+            <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-6">
+              {properties.map((property) => (
+                <Link href={`/properties/${property._id}`} key={property._id} className="block bg-white rounded-xl overflow-hidden border border-[#E6E9ED] hover:shadow-lg transition-all duration-300">
+                  <div className="relative h-56">
+                    {property.media?.[0] ? (
+                      <img src={property.media[0].url} alt={property.title} className="w-full h-full object-cover" />
+                    ) : (
+                      <div className="flex items-center justify-center h-full bg-slate-100 text-slate-400"><FiHome size={32} /></div>
                     )}
-                    {property.bathrooms && (
-                      <span className="flex items-center gap-1 px-3 py-1 bg-[#ECFCE6] text-[#0E9B00] rounded-full text-xs font-medium">
-                        <FaBath size={12} /> {property.bathrooms}
-                      </span>
-                    )}
-                    <span className="flex items-center gap-1 px-3 py-1 bg-[#ECFCE6] text-[#0E9B00] rounded-full text-xs font-medium">
-                      <FaHome size={12} /> Villa
-                    </span>
-                  </div>
-                  
-                  <div className="flex items-end justify-between mt-2 pt-4 border-t border-slate-100">
-                    <div>
-                      <p className="text-xs text-slate-500 mb-0.5">Price</p>
-                      <p className="text-lg font-bold text-[#1D293D]">{formatPrice(property.price)}</p>
+                    <div className="absolute top-3 left-3">
+                      <span className="px-3 py-1 bg-white/90 text-[#1D293D] text-xs font-semibold rounded-full shadow-sm">RERA</span>
                     </div>
-                    <span className="text-xs text-slate-400 font-medium">{timeAgo(property.createdAt)}</span>
+                    <button
+                      onClick={(e) => handleUnsave(e, property._id)}
+                      className="absolute top-3 right-3 w-8 h-8 rounded-full bg-white/90 flex items-center justify-center text-[#FF1F2A] hover:bg-white shadow-sm"
+                    >
+                      <FiHeart size={18} className="fill-[#FF1F2A]" />
+                    </button>
                   </div>
-                </div>
+                  
+                  <div className="p-4">
+                    <h3 className="text-lg font-semibold text-[#1D293D] truncate">{property.title}</h3>
+                    <div className="flex items-center gap-1.5 text-xs text-slate-500 mt-2 mb-4">
+                      <FiMapPin size={12} className="text-[#0E9B00]" />
+                      <span className="truncate">{property.address?.locality}, {property.address?.city}</span>
+                    </div>
+                    
+                    <div className="flex gap-2 mb-4">
+                      {property.bedrooms && (
+                        <span className="flex items-center gap-1 px-3 py-1 bg-[#ECFCE6] text-[#0E9B00] rounded-full text-xs font-medium">
+                          <FaBed size={12} /> {property.bedrooms}
+                        </span>
+                      )}
+                      {property.bathrooms && (
+                        <span className="flex items-center gap-1 px-3 py-1 bg-[#ECFCE6] text-[#0E9B00] rounded-full text-xs font-medium">
+                          <FaBath size={12} /> {property.bathrooms}
+                        </span>
+                      )}
+                      <span className="flex items-center gap-1 px-3 py-1 bg-[#ECFCE6] text-[#0E9B00] rounded-full text-xs font-medium">
+                        <FaHome size={12} /> {property.propertyType || 'Property'}
+                      </span>
+                    </div>
+                    
+                    <div className="flex items-end justify-between mt-2 pt-4 border-t border-slate-100">
+                      <div>
+                        <p className="text-xs text-slate-500 mb-0.5">Price</p>
+                        <p className="text-lg font-bold text-[#1D293D]">{formatPrice(property.price)}</p>
+                      </div>
+                      <span className="text-xs text-slate-400 font-medium">{timeAgo(property.createdAt)}</span>
+                    </div>
+                  </div>
+                </Link>
+              ))}
+            </div>
+            
+            {meta.page < meta.totalPages && (
+              <div className="mt-10 text-center">
+                <button 
+                  onClick={loadMore}
+                  disabled={loading}
+                  className="px-8 py-3 bg-white border border-slate-200 text-[#1D293D] rounded-full font-medium hover:bg-slate-50 transition-colors shadow-sm disabled:opacity-50"
+                >
+                  {loading ? 'Loading...' : 'Load More Saved Properties'}
+                </button>
               </div>
-            ))}
-          </div>
+            )}
+          </>
         )}
       </div>
     </div>

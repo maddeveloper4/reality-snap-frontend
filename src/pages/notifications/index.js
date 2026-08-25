@@ -30,13 +30,25 @@ export default function NotificationsPage() {
     setNotifications(notifications.map((n) => ({ ...n, isRead: true })));
   };
 
+  const clearAll = async () => {
+    try {
+      await notificationAPI.clearAll();
+      setNotifications([]);
+    } catch (e) {
+      console.error(e);
+    }
+  };
+
   if (!user) return null;
 
   return (
     <div className="max-w-3xl mx-auto px-4 py-8">
       <div className="flex items-center justify-between mb-6">
         <h1 className="text-2xl font-bold text-slate-900 dark:text-white">Notifications</h1>
-        <button onClick={markAllRead} className="flex items-center gap-2 text-sm text-brand-600 hover:underline"><FiCheckCircle size={16} /> Mark all as read</button>
+        <div className="flex gap-4">
+          <button onClick={markAllRead} className="flex items-center gap-2 text-sm text-brand-600 hover:underline"><FiCheckCircle size={16} /> Mark all as read</button>
+          <button onClick={clearAll} className="flex items-center gap-2 text-sm text-red-500 hover:underline"><FiTrash2 size={16} /> Clear all</button>
+        </div>
       </div>
 
       {loading ? (

@@ -1,24 +1,31 @@
 import { useState, useEffect } from 'react';
-import DashboardSidebar from '@/components/layout/DashboardSidebar';
-import AdminSidebar from '@/components/layout/AdminSidebar';
-import Navbar from '@/components/layout/Navbar';
-import Link from 'next/link';
 import { useRouter } from 'next/router';
 import { useAuth } from '@/context/AuthContext';
-import { authAPI, notificationAPI } from '@/services/api';
+import { authAPI, notificationAPI, userAPI } from '@/services/api';
 import toast from 'react-hot-toast';
-import { FiLock, FiBell, FiTrash2 } from 'react-icons/fi';
+import { FiLock, FiBell, FiTrash2, FiMapPin, FiPlus, FiPhone, FiCheckCircle } from 'react-icons/fi';
 
 
 export default function DashboardSettings() {
-  const { user } = useAuth();
+  const { user, loading: authLoading } = useAuth();
   const router = useRouter();
   const [passwordForm, setPasswordForm] = useState({ currentPassword: '', newPassword: '', confirmPassword: '' });
   const [loading, setLoading] = useState(false);
   const [preferences, setPreferences] = useState(null);
   const [prefLoading, setPrefLoading] = useState(true);
+  const [addresses, setAddresses] = useState([]);
+  const [addressForm, setAddressForm] = useState({ label: '', street: '', city: '', state: '', zip: '', isDefault: false });
+  const [showAddressForm, setShowAddressForm] = useState(false);
+  const [addrLoading, setAddrLoading] = useState(false);
+  // Phone OTP state
+  const [phone, setPhone] = useState('');
+  const [otp, setOtp] = useState('');
+  const [otpSent, setOtpSent] = useState(false);
+  const [phoneLoading, setPhoneLoading] = useState(false);
+  const [phoneVerified, setPhoneVerified] = useState(false);
 
   useEffect(() => {
+    if (authLoading) return;
     if (!user) {
       router.push('/auth/login');
       return;
@@ -33,7 +40,16 @@ export default function DashboardSettings() {
         setPrefLoading(false);
       }
     };
+    const fetchAddresses = async () => {
+      try {
+        const { data } = await userAPI.getAddresses();
+        setAddresses(data.data || []);
+      } catch (err) {
+        console.warn('Failed to load addresses', err);
+      }
+    };
     fetchPrefs();
+    fetchAddresses();
   }, [user, router]);
 
   if (!user) return null;
@@ -66,7 +82,62 @@ export default function DashboardSettings() {
     }
   };
 
-  const isAdmin = user?.role === 'admin' || user?.role === 'superadmin';
+  const handleAddAddress = async (e) => {
+    e.preventDefault();
+    setAddrLoading(true);
+    try {
+      const { data } = await userAPI.addAddress(addressForm);
+      setAddresses([...addresses, data.data]);
+      toast.success('Address added successfully');
+      setAddressForm({ label: '', street: '', city: '', state: '', zip: '', isDefault: false });
+      setShowAddressForm(false);
+    } catch (err) {
+      toast.error('Failed to add address');
+    } finally {
+      setAddrLoading(false);
+    }
+  };
+
+  const handleDeleteAddress = async (id) => {
+    if (!confirm('Delete this address?')) return;
+    try {
+      await userAPI.deleteAddress(id);
+      setAddresses(addresses.filter(a => a._id !== id));
+      toast.success('Address deleted');
+    } catch (err) {
+      toast.error('Failed to delete address');
+    }
+  };
+
+  const handleSendOTP = async (e) => {
+    e.preventDefault();
+    if (!phone.trim()) return toast.error('Enter a valid phone number');
+    setPhoneLoading(true);
+    try {
+      await authAPI.sendPhoneOTP({ phone });
+      setOtpSent(true);
+      toast.success('OTP sent to ' + phone);
+    } catch (err) {
+      toast.error(err.response?.data?.message || 'Failed to send OTP');
+    } finally {
+      setPhoneLoading(false);
+    }
+  };
+
+  const handleVerifyOTP = async (e) => {
+    e.preventDefault();
+    if (!otp.trim()) return toast.error('Enter the OTP');
+    setPhoneLoading(true);
+    try {
+      await authAPI.verifyPhone({ phone, otp });
+      setPhoneVerified(true);
+      toast.success('Phone number verified successfully!');
+    } catch (err) {
+      toast.error(err.response?.data?.message || 'Invalid OTP. Please try again.');
+    } finally {
+      setPhoneLoading(false);
+    }
+  };
 
   const settingsContent = (
     <>
@@ -92,47 +163,47 @@ export default function DashboardSettings() {
       <div className="bg-white dark:bg-slate-800 rounded-xl border border-slate-200 dark:border-slate-700 p-6 mb-6">
         <h2 className="text-lg font-semibold text-slate-900 dark:text-white mb-4 flex items-center gap-2"><FiBell className="text-brand-600" /> Notification Preferences</h2>
         {prefLoading ? (
-           <div className="animate-pulse flex flex-col gap-4">
-             <div className="h-6 bg-slate-200 dark:bg-slate-700 rounded w-1/4"></div>
-             <div className="h-20 bg-slate-200 dark:bg-slate-700 rounded w-full"></div>
-           </div>
+          <div className="animate-pulse flex flex-col gap-4">
+            <div className="h-6 bg-slate-200 dark:bg-slate-700 rounded w-1/4"></div>
+            <div className="h-20 bg-slate-200 dark:bg-slate-700 rounded w-full"></div>
+          </div>
         ) : preferences ? (
           <div className="space-y-6 max-w-2xl">
             {/* Delivery Channels */}
             <div>
-               <h3 className="text-sm font-bold text-slate-700 dark:text-slate-300 mb-3">Delivery Channels</h3>
-               <div className="flex flex-wrap gap-4">
-                 {Object.entries(preferences.channels).map(([key, value]) => (
-                    <label key={key} className="flex items-center gap-2 cursor-pointer">
-                      <input type="checkbox" checked={value} onChange={(e) => setPreferences({...preferences, channels: {...preferences.channels, [key]: e.target.checked}})} className="rounded text-brand-600 focus:ring-brand-500 w-4 h-4" />
-                      <span className="text-sm text-slate-600 dark:text-slate-400 capitalize">{key}</span>
-                    </label>
-                 ))}
-               </div>
+              <h3 className="text-sm font-bold text-slate-700 dark:text-slate-300 mb-3">Delivery Channels</h3>
+              <div className="flex flex-wrap gap-4">
+                {Object.entries(preferences.channels).map(([key, value]) => (
+                  <label key={key} className="flex items-center gap-2 cursor-pointer">
+                    <input type="checkbox" checked={value} onChange={(e) => setPreferences({ ...preferences, channels: { ...preferences.channels, [key]: e.target.checked } })} className="rounded text-brand-600 focus:ring-brand-500 w-4 h-4" />
+                    <span className="text-sm text-slate-600 dark:text-slate-400 capitalize">{key}</span>
+                  </label>
+                ))}
+              </div>
             </div>
 
             {/* Notification Categories */}
             <div>
-               <h3 className="text-sm font-bold text-slate-700 dark:text-slate-300 mb-3">Alert Categories</h3>
-               <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
-                 {Object.entries(preferences.categories).map(([key, value]) => (
-                    <label key={key} className="flex items-center gap-2 cursor-pointer">
-                      <input type="checkbox" checked={value} onChange={(e) => setPreferences({...preferences, categories: {...preferences.categories, [key]: e.target.checked}})} className="rounded text-brand-600 focus:ring-brand-500 w-4 h-4" />
-                      <span className="text-sm text-slate-600 dark:text-slate-400 capitalize">{key.replace(/([A-Z])/g, ' $1').trim()}</span>
-                    </label>
-                 ))}
-               </div>
+              <h3 className="text-sm font-bold text-slate-700 dark:text-slate-300 mb-3">Alert Categories</h3>
+              <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                {Object.entries(preferences.categories).map(([key, value]) => (
+                  <label key={key} className="flex items-center gap-2 cursor-pointer">
+                    <input type="checkbox" checked={value} onChange={(e) => setPreferences({ ...preferences, categories: { ...preferences.categories, [key]: e.target.checked } })} className="rounded text-brand-600 focus:ring-brand-500 w-4 h-4" />
+                    <span className="text-sm text-slate-600 dark:text-slate-400 capitalize">{key.replace(/([A-Z])/g, ' $1').trim()}</span>
+                  </label>
+                ))}
+              </div>
             </div>
 
             {/* Frequency */}
             <div>
-               <h3 className="text-sm font-bold text-slate-700 dark:text-slate-300 mb-3">Digest Frequency</h3>
-               <select value={preferences.frequency} onChange={(e) => setPreferences({...preferences, frequency: e.target.value})} className="w-full sm:w-64 px-3 py-2 rounded-lg border border-slate-300 dark:border-slate-600 bg-white dark:bg-slate-900 text-sm focus:outline-none focus:border-brand-500">
-                  <option value="instant">Instant Alerts</option>
-                  <option value="daily">Daily Digest</option>
-                  <option value="weekly">Weekly Digest</option>
-                  <option value="muted">Muted (Do Not Disturb)</option>
-               </select>
+              <h3 className="text-sm font-bold text-slate-700 dark:text-slate-300 mb-3">Digest Frequency</h3>
+              <select value={preferences.frequency} onChange={(e) => setPreferences({ ...preferences, frequency: e.target.value })} className="w-full sm:w-64 px-3 py-2 rounded-lg border border-slate-300 dark:border-slate-600 bg-white dark:bg-slate-900 text-sm focus:outline-none focus:border-brand-500">
+                <option value="instant">Instant Alerts</option>
+                <option value="daily">Daily Digest</option>
+                <option value="weekly">Weekly Digest</option>
+                <option value="muted">Muted (Do Not Disturb)</option>
+              </select>
             </div>
 
             <div className="pt-2">
@@ -144,6 +215,129 @@ export default function DashboardSettings() {
         )}
       </div>
 
+      <div className="bg-white dark:bg-slate-800 rounded-xl border border-slate-200 dark:border-slate-700 p-6 mb-6">
+        <div className="flex items-center justify-between mb-4">
+          <h2 className="text-lg font-semibold text-slate-900 dark:text-white flex items-center gap-2">
+            <FiMapPin className="text-brand-600" /> Address Book
+          </h2>
+          <button
+            onClick={() => setShowAddressForm(!showAddressForm)}
+            className="text-sm font-medium text-brand-600 hover:text-brand-700 flex items-center gap-1"
+          >
+            <FiPlus /> Add New
+          </button>
+        </div>
+
+        {showAddressForm && (
+          <form onSubmit={handleAddAddress} className="mb-6 bg-slate-50 dark:bg-slate-900 p-4 rounded-xl border border-slate-200 dark:border-slate-700 space-y-4">
+            <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
+              <div>
+                <label className="block text-sm text-slate-600 dark:text-slate-400 mb-1">Label (e.g. Home, Office)</label>
+                <input required type="text" value={addressForm.label} onChange={(e) => setAddressForm({ ...addressForm, label: e.target.value })} className="w-full px-3 py-2 rounded-lg border border-slate-300 dark:border-slate-600 bg-white dark:bg-slate-800 text-sm" />
+              </div>
+              <div>
+                <label className="block text-sm text-slate-600 dark:text-slate-400 mb-1">Street Address</label>
+                <input required type="text" value={addressForm.street} onChange={(e) => setAddressForm({ ...addressForm, street: e.target.value })} className="w-full px-3 py-2 rounded-lg border border-slate-300 dark:border-slate-600 bg-white dark:bg-slate-800 text-sm" />
+              </div>
+              <div>
+                <label className="block text-sm text-slate-600 dark:text-slate-400 mb-1">City</label>
+                <input required type="text" value={addressForm.city} onChange={(e) => setAddressForm({ ...addressForm, city: e.target.value })} className="w-full px-3 py-2 rounded-lg border border-slate-300 dark:border-slate-600 bg-white dark:bg-slate-800 text-sm" />
+              </div>
+              <div>
+                <label className="block text-sm text-slate-600 dark:text-slate-400 mb-1">State / Province</label>
+                <input required type="text" value={addressForm.state} onChange={(e) => setAddressForm({ ...addressForm, state: e.target.value })} className="w-full px-3 py-2 rounded-lg border border-slate-300 dark:border-slate-600 bg-white dark:bg-slate-800 text-sm" />
+              </div>
+              <div>
+                <label className="block text-sm text-slate-600 dark:text-slate-400 mb-1">Zip / Postal Code</label>
+                <input required type="text" value={addressForm.zip} onChange={(e) => setAddressForm({ ...addressForm, zip: e.target.value })} className="w-full px-3 py-2 rounded-lg border border-slate-300 dark:border-slate-600 bg-white dark:bg-slate-800 text-sm" />
+              </div>
+              <div className="flex items-center mt-6">
+                <label className="flex items-center gap-2 cursor-pointer">
+                  <input type="checkbox" checked={addressForm.isDefault} onChange={(e) => setAddressForm({ ...addressForm, isDefault: e.target.checked })} className="rounded text-brand-600" />
+                  <span className="text-sm text-slate-600 dark:text-slate-400">Set as default</span>
+                </label>
+              </div>
+            </div>
+            <div className="flex justify-end gap-2 pt-2">
+              <button type="button" onClick={() => setShowAddressForm(false)} className="px-4 py-2 text-sm text-slate-600 hover:bg-slate-200 dark:hover:bg-slate-800 rounded-lg">Cancel</button>
+              <button type="submit" disabled={addrLoading} className="px-4 py-2 bg-brand-600 text-white rounded-lg text-sm font-medium hover:bg-brand-700 disabled:opacity-50">Save Address</button>
+            </div>
+          </form>
+        )}
+
+        {addresses.length === 0 ? (
+          <p className="text-sm text-slate-500">No addresses saved yet.</p>
+        ) : (
+          <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
+            {addresses.map((addr) => (
+              <div key={addr._id} className="p-4 rounded-xl border border-slate-200 dark:border-slate-700 relative group">
+                <div className="flex justify-between items-start mb-2">
+                  <h3 className="font-bold text-slate-800 dark:text-slate-200 flex items-center gap-2">
+                    {addr.label}
+                    {addr.isDefault && <span className="text-[10px] bg-brand-100 text-brand-700 px-2 py-0.5 rounded-full">Default</span>}
+                  </h3>
+                  <button onClick={() => handleDeleteAddress(addr._id)} className="text-slate-400 hover:text-red-500 opacity-0 group-hover:opacity-100 transition-opacity">
+                    <FiTrash2 size={14} />
+                  </button>
+                </div>
+                <p className="text-sm text-slate-600 dark:text-slate-400">{addr.street}</p>
+                <p className="text-sm text-slate-600 dark:text-slate-400">{addr.city}, {addr.state} {addr.zip}</p>
+              </div>
+            ))}
+          </div>
+        )}
+      </div>
+
+      <div className="bg-white dark:bg-slate-800 rounded-xl border border-slate-200 dark:border-slate-700 p-6 mb-6">
+        <h2 className="text-lg font-semibold text-slate-900 dark:text-white mb-1 flex items-center gap-2"><FiPhone className="text-brand-600" /> Phone Verification</h2>
+        <p className="text-sm text-slate-500 mb-4">Verify your phone number to secure your account and receive important alerts.</p>
+        {phoneVerified ? (
+          <div className="flex items-center gap-2 text-green-600 font-medium">
+            <FiCheckCircle /> Phone number verified!
+          </div>
+        ) : (
+          <div className="space-y-3 max-w-sm">
+            <form onSubmit={otpSent ? handleVerifyOTP : handleSendOTP}>
+              <div className="flex gap-2 mb-3">
+                <input
+                  type="tel"
+                  placeholder="+91 9876543210"
+                  value={phone}
+                  onChange={e => setPhone(e.target.value)}
+                  disabled={otpSent}
+                  className="flex-1 px-3 py-2.5 rounded-lg border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-800 text-sm disabled:opacity-60"
+                />
+                {!otpSent && (
+                  <button type="submit" disabled={phoneLoading} className="px-4 py-2.5 bg-brand-600 text-white rounded-lg text-sm font-medium hover:bg-brand-700 disabled:opacity-50 whitespace-nowrap">
+                    {phoneLoading ? 'Sending...' : 'Send OTP'}
+                  </button>
+                )}
+              </div>
+              {otpSent && (
+                <div className="flex gap-2">
+                  <input
+                    type="text"
+                    placeholder="Enter 6-digit OTP"
+                    maxLength={6}
+                    value={otp}
+                    onChange={e => setOtp(e.target.value)}
+                    className="flex-1 px-3 py-2.5 rounded-lg border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-800 text-sm tracking-widest"
+                  />
+                  <button type="submit" disabled={phoneLoading} className="px-4 py-2.5 bg-green-600 text-white rounded-lg text-sm font-medium hover:bg-green-700 disabled:opacity-50">
+                    {phoneLoading ? 'Verifying...' : 'Verify'}
+                  </button>
+                </div>
+              )}
+              {otpSent && (
+                <button type="button" onClick={() => { setOtpSent(false); setOtp(''); }} className="text-xs text-brand-600 hover:underline mt-1">
+                  Change number / Resend OTP
+                </button>
+              )}
+            </form>
+          </div>
+        )}
+      </div>
+
       <div className="bg-white dark:bg-slate-800 rounded-xl border border-red-200 dark:border-red-800 p-6">
         <h2 className="text-lg font-semibold text-red-600 mb-2 flex items-center gap-2"><FiTrash2 /> Danger Zone</h2>
         <p className="text-sm text-slate-500 mb-4">Once you delete your account, there is no going back. Please be certain.</p>
@@ -152,25 +346,12 @@ export default function DashboardSettings() {
     </>
   );
 
-  if (isAdmin) {
-    return (
-      <div className="min-h-screen bg-slate-50 dark:bg-[var(--background)]">
-        <Navbar />
-        <div className="flex flex-col lg:flex-row">
-          <AdminSidebar />
-          <main className="flex-1 p-6 max-w-3xl">
-            <h1 className="text-2xl font-bold text-slate-900 dark:text-white mb-6">Settings</h1>
-            {settingsContent}
-          </main>
-        </div>
-      </div>
-    );
-  }
+
 
   return (
     <div className="min-h-screen bg-slate-50 dark:bg-[var(--background)]">
       <div className="flex flex-col lg:flex-row gap-8 px-4 lg:px-8 py-8 max-w-7xl mx-auto">
-        <DashboardSidebar />
+
         <main className="flex-1 max-w-3xl">
           <h1 className="text-2xl font-bold text-slate-900 dark:text-white mb-6">Settings</h1>
           {settingsContent}

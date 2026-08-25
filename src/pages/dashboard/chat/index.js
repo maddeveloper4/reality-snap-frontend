@@ -2,12 +2,12 @@ import { useState, useEffect, useRef } from 'react';
 import { useAuth } from '@/context/AuthContext';
 import { chatAPI } from '@/services/api';
 import { useSocket } from '@/hooks/useSocket';
-import DashboardSidebar from '@/components/layout/DashboardSidebar';
+
 import { FiSend, FiMessageSquare, FiUser, FiInfo, FiPaperclip, FiX, FiFile } from 'react-icons/fi';
 import toast from 'react-hot-toast';
 
 export default function ChatInboxPage() {
-  const { user } = useAuth();
+  const { user, loading: authLoading } = useAuth();
   const [conversations, setConversations] = useState([]);
   const [activeConversation, setActiveConversation] = useState(null);
   const [messages, setMessages] = useState([]);
@@ -122,7 +122,7 @@ export default function ChatInboxPage() {
   return (
     <div className="min-h-screen bg-slate-50 dark:bg-[var(--background)]">
       <div className="flex flex-col lg:flex-row gap-8 px-4 lg:px-8 py-8 max-w-7xl mx-auto h-[calc(100vh-2rem)]">
-        <DashboardSidebar />
+        
         
         <main className="flex-1 bg-white dark:bg-slate-800 rounded-2xl border border-slate-200 dark:border-slate-700 overflow-hidden flex h-full shadow-sm">
           {/* Sidebar - Conversation List */}

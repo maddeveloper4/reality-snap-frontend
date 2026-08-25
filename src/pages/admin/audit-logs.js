@@ -1,0 +1,159 @@
+import { useState, useEffect } from 'react';
+import { useRouter } from 'next/router';
+import { useAuth } from '@/context/AuthContext';
+import { adminAPI } from '@/services/api';
+import Navbar from '@/components/layout/Navbar';
+import AdminSidebar from '@/components/layout/AdminSidebar';
+import { FiDownload, FiSearch, FiFilter, FiActivity, FiServer } from 'react-icons/fi';
+import toast from 'react-hot-toast';
+import { timeAgo } from '@/utils/cn';
+
+export default function AdminAuditLogs() {
+  const { user, loading: authLoading } = useAuth();
+  const router = useRouter();
+  const [logs, setLogs] = useState([]);
+  const [loading, setLoading] = useState(true);
+  const [exporting, setExporting] = useState(false);
+  const [filter, setFilter] = useState({ action: '', target: '' });
+
+  useEffect(() => {
+    if (!authLoading && (!user || user.role !== 'admin')) {
+      router.push('/auth/login');
+    } else if (user?.role === 'admin') {
+      fetchLogs();
+    }
+  }, [user, authLoading]);
+
+  const fetchLogs = async () => {
+    try {
+      const { data } = await adminAPI.getAuditLogs({ ...filter });
+      setLogs(data.data || []);
+    } catch (err) {
+      toast.error('Failed to fetch audit logs');
+    } finally {
+      setLoading(false);
+    }
+  };
+
+  const handleExport = async () => {
+    setExporting(true);
+    try {
+      // Assuming exportData returns a download link or blob
+      const res = await adminAPI.exportData({ type: 'audit_logs' });
+      toast.success('Export started. Check your email for the link.');
+    } catch (err) {
+      toast.error('Failed to export data');
+    } finally {
+      setExporting(false);
+    }
+  };
+
+  if (authLoading || !user || user.role !== 'admin') return null;
+
+  return (
+    <div className="min-h-screen bg-slate-50 dark:bg-[var(--background)]">
+      <Navbar />
+      <div className="flex flex-col lg:flex-row">
+        <AdminSidebar />
+        
+        <main className="flex-1 p-6">
+          <div className="flex flex-col md:flex-row justify-between items-start md:items-center gap-4 mb-6">
+            <div>
+              <h1 className="text-2xl font-bold text-slate-900 dark:text-white flex items-center gap-2">
+                <FiServer className="text-brand-600" /> System Audit Logs
+              </h1>
+              <p className="text-sm text-slate-500">Track and monitor all administrative actions</p>
+            </div>
+            <button 
+              onClick={handleExport}
+              disabled={exporting}
+              className="px-4 py-2 bg-slate-900 text-white dark:bg-white dark:text-slate-900 rounded-lg text-sm font-bold flex items-center gap-2 hover:bg-slate-800 disabled:opacity-70 transition-colors"
+            >
+              <FiDownload /> {exporting ? 'Exporting...' : 'Export Logs'}
+            </button>
+          </div>
+
+          <div className="bg-white dark:bg-slate-800 rounded-xl border border-slate-200 dark:border-slate-700 overflow-hidden">
+            
+            {/* Filters */}
+            <div className="p-4 border-b border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-900 flex gap-4">
+              <div className="relative flex-1 max-w-xs">
+                <FiFilter className="absolute left-3 top-1/2 -translate-y-1/2 text-slate-400" />
+                <select 
+                  className="w-full pl-9 pr-3 py-2 bg-white dark:bg-slate-800 border border-slate-200 dark:border-slate-700 rounded-lg text-sm"
+                  value={filter.action}
+                  onChange={(e) => setFilter({...filter, action: e.target.value})}
+                >
+                  <option value="">All Actions</option>
+                  <option value="create">Create</option>
+                  <option value="update">Update</option>
+                  <option value="delete">Delete</option>
+                  <option value="moderate">Moderate</option>
+                </select>
+              </div>
+              <button onClick={fetchLogs} className="px-4 py-2 bg-slate-200 dark:bg-slate-700 text-slate-700 dark:text-slate-200 text-sm rounded-lg hover:bg-slate-300 transition-colors">Apply Filter</button>
+            </div>
+
+            {/* Table */}
+            <div className="overflow-x-auto">
+              <table className="w-full text-sm text-left">
+                <thead className="bg-slate-50 dark:bg-slate-800/50 text-slate-500 font-medium border-b border-slate-200 dark:border-slate-700">
+                  <tr>
+                    <th className="px-4 py-3">Timestamp</th>
+                    <th className="px-4 py-3">Admin User</th>
+                    <th className="px-4 py-3">Action</th>
+                    <th className="px-4 py-3">Target Entity</th>
+                    <th className="px-4 py-3">Details</th>
+                  </tr>
+                </thead>
+                <tbody className="divide-y divide-slate-100 dark:divide-slate-700/50">
+                  {loading ? (
+                    <tr>
+                      <td colSpan="5" className="px-4 py-8 text-center text-slate-500">
+                        <div className="flex justify-center mb-2"><FiActivity className="animate-pulse" size={24} /></div>
+                        Loading logs...
+                      </td>
+                    </tr>
+                  ) : logs.length === 0 ? (
+                    <tr>
+                      <td colSpan="5" className="px-4 py-8 text-center text-slate-500">
+                        No logs found matching your criteria.
+                      </td>
+                    </tr>
+                  ) : (
+                    logs.map((log) => (
+                      <tr key={log._id} className="hover:bg-slate-50 dark:hover:bg-slate-700/20">
+                        <td className="px-4 py-3 text-slate-500 whitespace-nowrap">
+                          {new Date(log.createdAt).toLocaleString()}
+                        </td>
+                        <td className="px-4 py-3 font-medium text-slate-900 dark:text-white">
+                          {log.admin?.name || 'System'}
+                        </td>
+                        <td className="px-4 py-3">
+                          <span className={`px-2 py-1 rounded-md text-[10px] font-bold uppercase tracking-wider ${
+                            log.action === 'delete' ? 'bg-red-100 text-red-700' : 
+                            log.action === 'create' ? 'bg-green-100 text-green-700' : 
+                            'bg-blue-100 text-blue-700'
+                          }`}>
+                            {log.action}
+                          </span>
+                        </td>
+                        <td className="px-4 py-3 text-slate-700 dark:text-slate-300">
+                          {log.targetModel} ({log.targetId})
+                        </td>
+                        <td className="px-4 py-3 text-slate-500 truncate max-w-[200px]" title={JSON.stringify(log.details)}>
+                          {JSON.stringify(log.details)}
+                        </td>
+                      </tr>
+                    ))
+                  )}
+                </tbody>
+              </table>
+            </div>
+
+          </div>
+        </main>
+      </div>
+    </div>
+  );
+}

@@ -6,7 +6,9 @@ import { useState, useEffect, useRef } from 'react';
  */
 export default function FloatingSearchBar({ children }) {
   const sentinelRef = useRef(null); // Invisible anchor placed above the searchbar
+  const contentRef = useRef(null);
   const [isFloating, setIsFloating] = useState(false);
+  const [placeholderHeight, setPlaceholderHeight] = useState(64);
 
   useEffect(() => {
     const observer = new IntersectionObserver(
@@ -24,30 +26,36 @@ export default function FloatingSearchBar({ children }) {
     return () => observer.disconnect();
   }, []);
 
+  useEffect(() => {
+    if (contentRef.current && !isFloating) {
+      setPlaceholderHeight(contentRef.current.offsetHeight);
+    }
+  }, [isFloating, children]);
+
   return (
-    <div className="relative">
+    <div className="relative w-full">
       {/* Invisible sentinel sits just above the searchbar */}
       <div ref={sentinelRef} aria-hidden="true" className="absolute top-0 h-1 w-full pointer-events-none" />
 
       {/* Floating wrapper */}
       <div
+        ref={contentRef}
         className={`
-          transition-all duration-300
+          transition-all duration-300 w-full flex justify-center pointer-events-none
           ${isFloating
-            ? 'fixed z-50 left-0 lg:left-20 right-0 top-[80px]'
-            : 'relative w-full'
+            ? 'fixed z-[100] left-0 lg:left-[80px] right-0 top-[60px] lg:top-[80px] px-4 py-3 drop-shadow-xl'
+            : 'relative'
           }
         `}
       >
-        <div className={isFloating ? 'w-full' : 'w-full'}>
+        <div className={`w-full ${isFloating ? 'max-w-5xl pointer-events-auto' : 'pointer-events-auto'} flex justify-center`}>
           {typeof children === 'function' ? children(isFloating) : children}
         </div>
       </div>
 
-
       {/* Placeholder to prevent layout jump when bar is fixed */}
       {isFloating && (
-        <div className="h-16 w-full" aria-hidden="true" />
+        <div style={{ height: `${placeholderHeight}px` }} className="w-full" aria-hidden="true" />
       )}
     </div>
   );

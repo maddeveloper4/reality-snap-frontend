@@ -1,0 +1,70 @@
+import React from 'react';
+import Link from 'next/link';
+import { FiCheckCircle } from 'react-icons/fi';
+import ImageWithFallback from '@/components/common/ImageWithFallback';
+
+export default function PopularBuildersSection({ builders: apiBuilders = [] }) {
+  // Ensure apiBuilders is an array
+  const safeBuilders = Array.isArray(apiBuilders) ? apiBuilders : [];
+  
+  // Use real data from API, fallback to some defaults if missing fields
+  const builders = safeBuilders.map(b => ({
+    id: b._id || b.id,
+    name: b.name,
+    location: b.address?.city || 'Location unavailable',
+    projects: b.projectsCount || 0,
+    ongoing: b.ongoingProjects || 0,
+    price: b.startingPrice ? `₹${b.startingPrice}` : 'Price on request',
+    logo: b.logo,
+    bg: b.coverImage,
+    rating: b.rating || '4.8'
+  }));
+
+  return (
+    <div className="py-20 px-4 max-w-7xl mx-auto">
+      <div className="text-center mb-12">
+        <h2 className="text-3xl font-bold text-slate-900">Popular Builders</h2>
+        <p className="text-slate-500 mt-2">Partnering with the finest real estate developers</p>
+      </div>
+      
+      <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
+        {builders.map((b, i) => (
+          <Link key={i} href={`/builders/${b.id}`} className="block border border-slate-200 rounded-2xl overflow-hidden bg-white hover:shadow-xl transition-all">
+            <div className="h-40 relative bg-slate-100">
+              <ImageWithFallback src={b.bg} className="w-full h-full object-cover" alt="Builder Project" />
+              <div className="absolute -bottom-8 left-6 w-16 h-16 bg-white rounded-xl shadow border border-slate-100 overflow-hidden p-1">
+                <ImageWithFallback src={b.logo} className="w-full h-full object-cover rounded-lg" alt="Logo" />
+              </div>
+            </div>
+            <div className="pt-10 p-6">
+              <h3 className="font-bold text-slate-900 text-lg flex items-center gap-2">
+                {b.name} <FiCheckCircle className="text-brand-500 w-4 h-4" />
+              </h3>
+              <p className="text-sm text-slate-500 mb-4">{b.location}</p>
+              
+              <div className="flex justify-between text-sm mb-4">
+                <div>
+                  <p className="text-slate-500">Projects</p>
+                  <p className="font-bold text-slate-900">{b.projects}</p>
+                </div>
+                <div>
+                  <p className="text-slate-500">Ongoing</p>
+                  <p className="font-bold text-slate-900">{b.ongoing}</p>
+                </div>
+                <div>
+                  <p className="text-slate-500">Starting</p>
+                  <p className="font-bold text-brand-600">{b.price}</p>
+                </div>
+              </div>
+              
+              <div className="flex justify-between items-center text-xs text-slate-500 border-t border-slate-100 pt-4">
+                <span className="bg-slate-100 px-2 py-1 rounded">RERA Registered</span>
+                <span>3 days ago</span>
+              </div>
+            </div>
+          </Link>
+        ))}
+      </div>
+    </div>
+  );
+}

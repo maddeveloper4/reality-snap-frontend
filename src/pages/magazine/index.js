@@ -7,10 +7,9 @@ import { FiSearch } from 'react-icons/fi';
 const categories = [
   { id: '', name: 'All' },
   { id: 'news', name: 'News' },
-  { id: 'market_reports', name: 'Market Reports' },
-  { id: 'buyer_guides', name: 'Buyer Guides' },
-  { id: 'investment_tips', name: 'Investment Tips' },
-  { id: 'area_insights', name: 'Area Insights' },
+  { id: 'buying_guide', name: 'Buying Guides' },
+  { id: 'market_trends', name: 'Market Trends' },
+  { id: 'magazine_edition', name: 'Magazine Editions' },
 ];
 
 export default function MagazinePage() {
@@ -74,13 +73,13 @@ export default function MagazinePage() {
         </div>
 
         {/* Integrated Tabs & Search Widget (Sticky) */}
-        <div className="relative z-50 w-[95%] max-w-[800px] mx-auto bg-white rounded-2xl shadow-[0_8px_30px_rgba(0,0,0,0.12)] p-4 md:p-6 sticky top-[80px]">
-          <div className="flex flex-wrap items-center justify-center gap-3 mb-6">
+        <div className="relative z-50 w-[95%] max-w-[950px] mx-auto bg-white rounded-2xl shadow-[0_8px_30px_rgba(0,0,0,0.12)] p-4 md:p-6 sticky top-[80px]">
+          <div className="flex items-center overflow-x-auto gap-3 mb-6 pb-2 [&::-webkit-scrollbar]:hidden [-ms-overflow-style:none] [scrollbar-width:none]">
             {categories.map((cat) => (
               <button
                 key={cat.id}
                 onClick={() => setActiveCategory(cat.id)}
-                className={`px-6 py-2 rounded-full text-sm font-bold transition-colors ${activeCategory === cat.id
+                className={`px-6 py-2 rounded-full text-sm font-bold whitespace-nowrap shrink-0 transition-colors ${activeCategory === cat.id
                     ? 'bg-[#0E9B00] text-white shadow-sm'
                     : 'bg-slate-100 border border-transparent text-[#4B566B] hover:bg-slate-200'
                   }`}
@@ -143,26 +142,7 @@ export default function MagazinePage() {
             </div>
           )}
 
-          {/* Buyer Guides Section */}
-          <div className="pt-10 border-t border-slate-200">
-            <h2 className="text-xl font-bold text-[#1D293D] mb-6">Buyer Guides</h2>
-            <div className="grid md:grid-cols-3 gap-6">
-              {[
-                { title: 'First-Time Buyer Guide', desc: 'Step-by-step walkthrough of the property purchase process in Hyderabad.', bg: 'bg-[#4B566B]' },
-                { title: 'NRI Buying Guide', desc: 'FEMA guidelines, taxation, and documentation for NRI property purchases.', bg: 'bg-[#1D293D]' },
-                { title: 'Home Loan Walkthrough', desc: 'Eligibility criteria, documents, comparing offers, and the application process.', bg: 'bg-[#334155]' },
-              ].map((guide, i) => (
-                <div key={i} className={`relative overflow-hidden rounded-2xl p-8 ${guide.bg} text-white shadow-md group`}>
-                  <div className="absolute top-0 right-0 w-32 h-32 bg-white/5 rounded-full blur-2xl -mr-10 -mt-10"></div>
-                  <h3 className="font-bold text-lg mb-3 relative z-10">{guide.title}</h3>
-                  <p className="text-xs text-white/80 mb-6 relative z-10 leading-relaxed">{guide.desc}</p>
-                  <button className="px-5 py-2 bg-white/10 hover:bg-white/20 border border-white/20 rounded-lg text-xs font-bold transition-colors relative z-10 backdrop-blur-sm">
-                    Read Guide
-                  </button>
-                </div>
-              ))}
-            </div>
-          </div>
+
 
         </div>
       </div>

@@ -74,14 +74,17 @@ export const propertyAPI = {
   searchPolygon: (data) => api.post('/properties/search-polygon', data),
   compare: (ids) => api.get('/properties/compare', { params: { ids } }),
   save: (id) => api.post(`/users/save-property/${id}`),
-  getSaved: () => api.get('/properties/saved'),
+  getSaved: (params) => api.get('/properties/saved', { params }),
   getMyListings: (params) => api.get('/properties/my-listings', { params }),
   getAnalytics: (id) => api.get(`/properties/${id}/analytics`),
-  updateStatus: (id, data) => api.put(`/properties/${id}/status`, data),
+  updateStatus: (id, status) => api.put(`/properties/${id}/status`, status),
   upgrade: (id, data) => api.put(`/properties/${id}/upgrade`, data),
   report: (id, data) => api.post(`/properties/${id}/report`, data),
   getLocalityStats: (params) => api.get('/properties/locality-stats', { params }),
   getExploreBundle: (params) => api.get('/properties/explore-bundle', { params }),
+  getSold: (params) => api.get('/properties/sold', { params }),
+  getRented: (params) => api.get('/properties/rented', { params }),
+  getInAuction: (params) => api.get('/properties/in-auction', { params }),
 };
 
 export const vendorAPI = {
@@ -132,13 +135,30 @@ export const projectAPI = {
   getAll: (params) => api.get('/projects', { params }),
   getOne: (id) => api.get(`/projects/${id}`),
   getById: (id) => api.get(`/projects/${id}`),
-  create: (data) => api.post('/projects', data),
-  update: (id, data) => api.put(`/projects/${id}`, data),
-  delete: (id) => api.delete(`/projects/${id}`),
+  getBySlug: (slug) => api.get(`/projects/slug/${slug}`),
+  getProperties: (id) => api.get(`/projects/${id}/properties`),
+  getComparable: (id) => api.get(`/projects/${id}/comparable`),
+  compare: (data) => api.post('/projects/compare', data),
+  searchPolygon: (data) => api.post('/projects/search-polygon', data),
+  scheduleVisit: (id, data) => api.post(`/projects/${id}/visit`, data),
+  requestSiteVisit: (id, data) => api.post(`/projects/${id}/site-visit`, data),
   getStats: () => api.get('/projects/stats'),
   getMyProjects: () => api.get('/projects/my-projects'),
-  requestSiteVisit: (id, data) => api.post(`/projects/${id}/site-visit`, data),
-  getComparable: (id) => api.get(`/projects/${id}/comparable`),
+  getVisits: (id, params) => api.get(`/projects/${id}/visits`, { params }),
+  updateVisit: (id, visitId, data) => api.patch(`/projects/${id}/visits/${visitId}`, data),
+  getAnalytics: (id) => api.get(`/projects/${id}/analytics`),
+  create: (data) => api.post('/projects', data),
+  update: (id, data) => api.patch(`/projects/${id}`, data),
+  delete: (id) => api.delete(`/projects/${id}`),
+  addMilestone: (id, data) => api.post(`/projects/${id}/milestones`, data),
+  updateMilestone: (id, milestoneId, data) => api.patch(`/projects/${id}/milestones/${milestoneId}`, data),
+  deleteMilestone: (id, milestoneId) => api.delete(`/projects/${id}/milestones/${milestoneId}`),
+  addFloorPlan: (id, data) => api.post(`/projects/${id}/floor-plans`, data),
+  deleteFloorPlan: (id, floorPlanId) => api.delete(`/projects/${id}/floor-plans/${floorPlanId}`),
+  addBankPartner: (id, data) => api.post(`/projects/${id}/bank-partners`, data),
+  deleteBankPartner: (id, partnerId) => api.delete(`/projects/${id}/bank-partners/${partnerId}`),
+  addDocument: (id, data) => api.post(`/projects/${id}/documents`, data),
+  deleteDocument: (id, docId) => api.delete(`/projects/${id}/documents/${docId}`),
 };
 
 export const builderAPI = {
@@ -227,20 +247,34 @@ export const auctionAPI = {
   placeBid: (id, data) => api.post(`/auctions/${id}/bid`, data),
   lockEmd: (id, data) => api.post(`/auctions/${id}/lock-emd`, data),
   getMyRegistration: (id) => api.get(`/auctions/${id}/my-registration`),
+  getMyAuctions: () => api.get('/auctions/my-auctions'),
   getRegistrations: (id) => api.get(`/auctions/${id}/registrations`),
   settleEscrow: (id, regId, data) => api.post(`/auctions/${id}/registrations/${regId}/settle`, data),
+  downloadBrochure: (id) => api.get(`/auctions/${id}/brochure`, { responseType: 'blob' }),
+  addDocument: (id, data) => api.post(`/auctions/${id}/documents`, data),
+  deleteDocument: (id, docId) => api.delete(`/auctions/${id}/documents/${docId}`),
 };
 
 export const aiAPI = {
-  getInvestmentScore: (id) => api.get(`/ai/investment-score/${id}`),
-  getGrowthPrediction: (id) => api.get(`/ai/growth-prediction/${id}`),
-  getLegalAnalysis: (id) => api.get(`/ai/legal-analysis/${id}`),
-  generateStaging: (id, data) => api.post(`/ai/staging/${id}`, data),
-  getRecommendations: () => api.get('/ai/recommendations'),
+  getInvestmentScore: (propertyId) => api.get(`/ai/investment-score/${propertyId}`),
+  getGrowthPrediction: (propertyId) => api.get(`/ai/growth-prediction/${propertyId}`),
+  getLegalAnalysis: (propertyId) => api.get(`/ai/legal-analysis/${propertyId}`),
+  getVastuAnalysis: (propertyId) => api.get(`/ai/vastu-analysis/${propertyId}`),
+  getRentalForecast: (propertyId) => api.get(`/ai/rental-forecast/${propertyId}`),
+  getNeighborhoodScoreByProperty: (propertyId) => api.get(`/ai/neighborhood-score/${propertyId}`),
+  getNeighborhoodScore: (params) => api.get(`/ai/neighborhood-score`, { params }),
+  getNegotiationInsights: (data) => api.post(`/ai/negotiation-insights`, data),
+  getValuation: (data) => api.post(`/ai/valuation`, data),
+  getMarketTrends: (params) => api.get(`/ai/market-trends`, { params }),
+  generateDescription: (data) => api.post(`/ai/generate-description`, data),
+  chat: (data) => api.post(`/ai/chat`, data),
+  getRecommendations: (data) => api.post(`/ai/recommendations`, data),
+  generateStaging: (propertyId, data, config) => propertyId 
+    ? api.post(`/ai/staging/${propertyId}`, data, config)
+    : api.post(`/ai/staging`, data, config),
   getProjectReport: (id) => api.get(`/ai/project-report/${id}`),
-  getEMI: (data) => api.post('/ai/emi-calculator', data),
-  getAffordability: (params) => api.get('/ai/affordability', { params }),
-  getValuation: (data) => api.post('/ai/valuation', data),
+  getEmiCalculator: (params) => api.get(`/ai/emi-calculator`, { params }),
+  getAffordability: (params) => api.get(`/ai/affordability`, { params }),
 };
 
 export const leadAPI = {
@@ -292,6 +326,7 @@ export const notificationAPI = {
   markAllRead: () => api.put('/notifications/read-all'),
   markAllAsRead: () => api.post('/notifications/mark-all-read'),
   delete: (id) => api.delete(`/notifications/${id}`),
+  clearAll: () => api.delete('/notifications/clear-all'),
   registerFCM: (token) => api.post('/notifications/fcm-token', { token }),
   getPreferences: () => api.get('/notifications/preferences'),
   updatePreferences: (data) => api.put('/notifications/preferences', data),
@@ -301,9 +336,15 @@ export const paymentAPI = {
   getPlans: () => api.get('/payments/plans'),
   createOrder: (data) => api.post('/payments/create-order', data),
   verify: (data) => api.post('/payments/verify', data),
+  verifyStripe: (data) => api.post('/payments/verify-stripe', data),
+  applyCoupon: (data) => api.post('/payments/apply-coupon', data),
+  getActiveCoupons: () => api.get('/payments/coupons/active'),
+  getInvoice: (transactionId) => api.get(`/payments/invoice/${transactionId}`, { responseType: 'blob' }),
   upgradeListing: (data) => api.post('/payments/upgrade-listing', data),
   getMySubscription: () => api.get('/payments/subscription/my'),
   getHistory: () => api.get('/payments/subscription/history'),
+  cancelSubscription: () => api.post('/payments/subscription/cancel'),
+  renewSubscription: () => api.post('/payments/subscription/renew'),
   requestRefund: (data) => api.post('/payments/refund', data),
 };
 
@@ -338,15 +379,24 @@ export const supportAPI = {
 };
 
 export const uploadAPI = {
-  propertyImages: (formData) => api.post('/uploads/property-images', formData, { headers: { 'Content-Type': 'multipart/form-data' } }),
-  propertyVideos: (formData) => api.post('/uploads/property-videos', formData, { headers: { 'Content-Type': 'multipart/form-data' } }),
-  documents: (formData) => api.post('/uploads/documents', formData, { headers: { 'Content-Type': 'multipart/form-data' } }),
+  propertyImages: (formData, config) => api.post('/uploads/property-images', formData, { headers: { 'Content-Type': 'multipart/form-data' }, ...config }),
+  propertyVideos: (formData, config) => api.post('/uploads/property-videos', formData, { headers: { 'Content-Type': 'multipart/form-data' }, ...config }),
+  documents: (formData, config) => api.post('/uploads/documents', formData, { headers: { 'Content-Type': 'multipart/form-data' }, ...config }),
   profileImage: (formData) => api.post('/uploads/profile-image', formData, { headers: { 'Content-Type': 'multipart/form-data' } }),
+  uploadPropertyImages: (formData) => api.post('/uploads/property-images', formData, { headers: { 'Content-Type': 'multipart/form-data' } }),
+  uploadProfileImage: (formData) => api.post('/uploads/profile-image', formData, { headers: { 'Content-Type': 'multipart/form-data' } }),
+  uploadDocuments: (formData) => api.post('/uploads/documents', formData, { headers: { 'Content-Type': 'multipart/form-data' } }),
+  uploadBrochures: (formData) => api.post('/uploads/brochures', formData, { headers: { 'Content-Type': 'multipart/form-data' } }),
+  uploadPropertyVideos: (formData) => api.post('/uploads/property-videos', formData, { headers: { 'Content-Type': 'multipart/form-data' } }),
+  getPresignedUrl: (data) => api.post('/uploads/presigned-url', data),
+  uploadDocumentSecure: (formData) => api.post('/uploads/document-secure', formData, { headers: { 'Content-Type': 'multipart/form-data' } }),
+  deleteFile: (key) => api.delete(`/uploads/${key}`),
 };
 
 export const adminAPI = {
   getDashboard: () => api.get('/admin/dashboard-stats'),
   getUsers: (params) => api.get('/users', { params }),
+  createUser: (data) => api.post('/users', data),
   updateUser: (id, data) => api.patch(`/users/${id}`, data),
   toggleUserStatus: (id, isActive) => api.patch(`/users/${id}`, { isActive }),
   deleteUser: (id) => api.delete(`/users/${id}`),
@@ -384,7 +434,7 @@ export const adminAPI = {
 export const userAPI = {
   getProfile: () => api.get('/users/profile'),
   getKYCStatus: () => api.get('/users/kyc/status'),
-  submitKYC: (data) => api.post('/users/kyc', data, { headers: { 'Content-Type': 'multipart/form-data' } }),
+  submitKYC: (data) => api.post('/users/kyc', data),
   updatePreferences: (data) => api.put('/users/preferences', data),
   getAddresses: () => api.get('/users/addresses'),
   addAddress: (data) => api.post('/users/addresses', data),
@@ -426,6 +476,36 @@ export const leadWebhookAPI = {
   create: (data) => api.post('/leads/webhooks', data),
   test: (id) => api.post(`/leads/webhooks/${id}/test`),
   delete: (id) => api.delete(`/leads/webhooks/${id}`),
+};
+
+export const contentAPI = {
+  getArticles: (params) => api.get('/content', { params }),
+  getArticle: (slug) => api.get(`/content/${slug}`),
+  getFeatured: () => api.get('/content/featured'),
+  getTrending: () => api.get('/content/trending'),
+  getCategories: () => api.get('/content/categories'),
+};
+
+export const adAPI = {
+  getActiveAds: (params) => api.get('/ads/active', { params }),
+  getSponsoredListings: (params) => api.get('/ads/sponsored-listings', { params }),
+  clickCampaign: (id) => api.post(`/ads/${id}/click`),
+  recordImpression: (id) => api.post(`/ads/${id}/impression`),
+  batchImpressions: (data) => api.post(`/ads/impressions/batch`, data),
+  clickVariant: (id, creativeId) => api.post(`/ads/${id}/creatives/${creativeId}/click`),
+  recordVariantImpression: (id, creativeId) => api.post(`/ads/${id}/creatives/${creativeId}/impression`),
+  getMyAds: (params) => api.get('/ads/my-ads', { params }),
+  getCampaign: (id) => api.get(`/ads/${id}`),
+  getAnalytics: (id) => api.get(`/ads/${id}/analytics`),
+  getAbTest: (id) => api.get(`/ads/${id}/ab-test`),
+  createCampaign: (data) => api.post('/ads', data),
+  updateCampaign: (id, data) => api.patch(`/ads/${id}`, data),
+  updateStatus: (id, status) => api.patch(`/ads/${id}/status`, { status }),
+  deleteCampaign: (id) => api.delete(`/ads/${id}`),
+  addCreative: (id, data) => api.post(`/ads/${id}/creatives`, data),
+  updateCreative: (id, creativeId, data) => api.patch(`/ads/${id}/creatives/${creativeId}`, data),
+  deleteCreative: (id, creativeId) => api.delete(`/ads/${id}/creatives/${creativeId}`),
+  getAdminOverview: (params) => api.get('/ads/admin/overview', { params }),
 };
 
 export default api;
