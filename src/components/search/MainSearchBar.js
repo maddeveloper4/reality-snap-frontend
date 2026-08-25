@@ -5,7 +5,7 @@ import { useSearch } from '@/hooks/useSearch';
 import { useAuth } from '@/context/AuthContext';
 import { searchAPI, savedSearchAPI, userAPI } from '@/services/api';
 import { FiSearch, FiChevronDown, FiClock, FiTrendingUp, FiMapPin, FiBookmark, FiFilter, FiX, FiTrash2 } from 'react-icons/fi';
-
+ 
 const RESIDENTIAL_TYPES = [
   'Flat/Apartment', 'House/Villa', 'Builder Floor', 'Farm House', 
   'Serviced Apartments', 'Studio', 'Other'
