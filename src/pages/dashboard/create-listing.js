@@ -154,6 +154,7 @@ export default function CreateListingPage() {
         price: Number(form.price),
         address: {
           line1: form.address.street,
+          street: form.address.street,
           landmark: form.address.landmark,
           locality: form.address.locality,
           city: form.address.city,

@@ -69,7 +69,7 @@ export default function EditListingPage() {
         parking: { covered: p.features?.parking || 0, open: 0 }, // Simplified mapping
         amenities: p.amenities || [],
         address: {
-          street: p.address?.line1 || '',
+          street: p.address?.street || p.address?.line1 || '',
           locality: p.address?.locality || '',
           city: p.address?.city || CITY,
           state: p.address?.state || STATE,
@@ -204,6 +204,7 @@ export default function EditListingPage() {
         price: Number(form.price),
         address: {
           line1: form.address.street,
+          street: form.address.street,
           landmark: form.address.landmark,
           locality: form.address.locality,
           city: form.address.city,
