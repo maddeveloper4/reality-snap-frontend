@@ -221,9 +221,21 @@ export default function AdminUsers() {
                   )}
                   <div>
                     <label className="block text-sm font-medium text-slate-700 dark:text-slate-300 mb-1">Role</label>
-                    <select value={userForm.role} onChange={e => setUserForm({...userForm, role: e.target.value})} className="w-full px-3 py-2 rounded-lg border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-900 text-sm focus:outline-none focus:border-brand-500 capitalize">
-                      {['buyer', 'agent', 'owner', 'vendor', 'builder', 'admin'].map(r => <option key={r} value={r}>{r}</option>)}
-                    </select>
+                    <div className="space-y-2">
+                      <select value={userForm.role} onChange={e => setUserForm({...userForm, role: e.target.value})} className="w-full px-3 py-2 rounded-lg border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-900 text-sm focus:outline-none focus:border-brand-500 capitalize">
+                        {['buyer', 'agent', 'owner', 'vendor', 'builder', 'admin'].map(r => <option key={r} value={r}>{r}</option>)}
+                      </select>
+                      {userForm.role === 'admin' && (
+                        <select 
+                          value={userForm.adminRole || ''} 
+                          onChange={e => setUserForm({...userForm, adminRole: e.target.value})} 
+                          className="w-full px-3 py-2 rounded-lg border border-brand-200 bg-brand-50 text-brand-700 dark:bg-brand-900/20 dark:text-brand-300 dark:border-brand-800 text-sm font-medium focus:outline-none"
+                        >
+                          <option value="">Select Custom Admin Role (Optional)</option>
+                          {adminRoles.map(r => <option key={r._id} value={r._id}>{r.name}</option>)}
+                        </select>
+                      )}
+                    </div>
                   </div>
                   <button type="submit" disabled={formLoading} className="w-full py-2.5 bg-brand-600 text-white rounded-lg font-medium hover:bg-brand-700 disabled:opacity-50">
                     {formLoading ? 'Saving...' : 'Save User'}
