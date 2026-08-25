@@ -290,13 +290,33 @@ export default function BuilderDetailPage() {
                 )}
               </div>
 
+              {/* Q&A Section */}
+              <div className="bg-transparent mt-8">
+                <h2 className="text-xl font-bold text-[#1D293D] mb-6 border-b border-slate-200 pb-2">Questions & Answers (03)</h2>
+                
+                <div className="space-y-6">
+                  <div className="pb-6 border-b border-slate-200 last:border-0 last:pb-0">
+                    <h4 className="font-bold text-[#1D293D] text-sm mb-2">Q1. What are the best areas to invest in Hyderabad right now?</h4>
+                    <p className="text-sm text-[#4B566B]">Kokapet, Gachibowli, and Financial District are currently best for investment with good ROI.</p>
+                  </div>
+                  <div className="pb-6 border-b border-slate-200 last:border-0 last:pb-0">
+                    <h4 className="font-bold text-[#1D293D] text-sm mb-2">Q2. What is the average property price in Gachibowli?</h4>
+                    <p className="text-sm text-[#4B566B]">The average price for 3 BHK apartments in Gachibowli is between ₹90 Lakh and ₹1.5 Cr.</p>
+                  </div>
+                  <div className="pb-6 border-b border-slate-200 last:border-0 last:pb-0">
+                    <h4 className="font-bold text-[#1D293D] text-sm mb-2">Q3. Do you help with home loan assistance?</h4>
+                    <p className="text-sm text-[#4B566B]">Yes, I assist my clients with loan documentation and connect them with trusted lenders.</p>
+                  </div>
+                </div>
+              </div>
+
             </div>
 
             {/* Right Column (Sidebar) */}
-            <div className="w-full lg:w-[350px] space-y-6">
+            <div className="w-full lg:w-[350px] space-y-6 sticky top-24 self-start">
               
               {/* Contact Widget */}
-              <div className="bg-white rounded-2xl shadow-lg border border-slate-100 p-6 sticky top-24">
+              <div className="bg-white rounded-2xl shadow-lg border border-slate-100 p-6">
                 <h3 className="text-lg font-bold text-[#1D293D] mb-4">Contact Us</h3>
                 
                 <div className="flex items-center gap-4 p-4 bg-[#F4F6F9] rounded-xl mb-6">

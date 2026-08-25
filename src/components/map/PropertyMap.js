@@ -279,8 +279,8 @@ export default function PropertyMap({ properties = [], isDrawingMode, onPolygonC
             latitude={popupInfo.location.coordinates[1]}
             offset={[0, -56]}
             onClose={() => setPopupInfo(null)}
-            closeButton={false}
-            closeOnClick={false}
+            closeButton={true}
+            closeOnClick={true}
             className="property-popup"
           >
             <div className="w-56 overflow-hidden rounded-xl bg-white shadow-xl">
