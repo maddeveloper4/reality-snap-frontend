@@ -301,18 +301,20 @@ export default function MagazineViewerPage() {
 
                {/* PAGE 2: RIGHT */}
                <Page>
-                  <div className="h-[100px] shrink-0 mb-6 flex flex-col justify-end pb-2">
-                    <div className="text-right text-xs font-bold text-[#626A78] uppercase tracking-wider">
-                      {article.publishedAt ? new Date(article.publishedAt).toLocaleDateString('en-US', { weekday: 'long', year: 'numeric', month: 'long', day: 'numeric' }) : 'Recently Published'}
+                  <div className="h-full flex flex-col">
+                    <div className="h-[100px] shrink-0 mb-6 flex flex-col justify-end pb-2">
+                      <div className="text-right text-xs font-bold text-[#626A78] uppercase tracking-wider">
+                        {article.publishedAt ? new Date(article.publishedAt).toLocaleDateString('en-US', { weekday: 'long', year: 'numeric', month: 'long', day: 'numeric' }) : 'Recently Published'}
+                      </div>
+                    </div>
+                    
+                    <div className="text-sm text-[#4B566B] text-justify leading-relaxed gap-6 flipbook-content" dangerouslySetInnerHTML={{ __html: contentChunks[1] }}></div>
+                    
+                    <div className="text-center shrink-0 mt-auto pt-6 pb-4">
+                       <p className="text-xs font-bold text-[#0E9B00] uppercase tracking-widest mb-1">Presented By</p>
+                       <p className="font-serif text-lg text-[#1D293D]">Jarro & "Y" Kay & Burton</p>
                     </div>
                   </div>
-                  
-                  <div className="text-center shrink-0 mb-6">
-                     <p className="text-xs font-bold text-[#0E9B00] uppercase tracking-widest mb-1">Presented By</p>
-                     <p className="font-serif text-lg text-[#1D293D]">Jarro & "Y" Kay & Burton</p>
-                  </div>
-                  
-                  <div className="text-sm text-[#4B566B] text-justify leading-relaxed gap-6 flipbook-content" dangerouslySetInnerHTML={{ __html: contentChunks[1] }}></div>
                </Page>
 
                {/* DYNAMIC ADDITIONAL PAGES */}
