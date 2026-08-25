@@ -182,7 +182,7 @@ export default function PropertyMap({ properties = [], isDrawingMode, onPolygonC
                       return;
                     }
                   } catch (fallbackError) {
-                    console.error("Fallback location also failed", fallbackError);
+                    console.warn("Fallback location also failed due to network or adblocker.");
                   }
 
                   if (error.code === error.PERMISSION_DENIED) {
