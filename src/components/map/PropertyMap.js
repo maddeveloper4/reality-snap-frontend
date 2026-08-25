@@ -162,16 +162,15 @@ export default function PropertyMap({ properties = [], isDrawingMode, onPolygonC
                   });
                 },
                 (error) => {
-                  console.error("Error getting location", error);
+                  console.warn("Error getting location", error);
                   if (error.code === error.PERMISSION_DENIED) {
                     alert("Location access was denied. Please check your browser settings.");
                   } else if (error.code === error.POSITION_UNAVAILABLE) {
                     alert("Location information is unavailable right now.");
                   } else {
-                    alert("Could not get your location due to a timeout or other error.");
+                    alert("Could not get your location due to a timeout or other error. Please try again.");
                   }
-                },
-                { timeout: 10000 }
+                }
               );
             }}
             className="bg-white px-3 py-2 rounded-lg shadow-[0_4px_12px_rgba(0,0,0,0.1)] border border-slate-200 text-slate-700 hover:bg-slate-50 flex items-center gap-2 font-medium text-sm transition-colors w-fit"
