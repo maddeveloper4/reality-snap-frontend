@@ -281,6 +281,7 @@ export const searchAPI = {
    */
   autocomplete: (params = {}, signal) => api.get('/search/autocomplete', { params, signal }),
   getFrequent: () => api.get('/search/frequent'),
+  getNearbyPlaces: (params = {}) => api.get('/search/nearby-places', { params }),
 };
 
 export const notificationAPI = {

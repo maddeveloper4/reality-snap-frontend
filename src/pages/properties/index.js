@@ -54,6 +54,56 @@ export default function PropertiesPage() {
   const [polygonPoints, setPolygonPoints] = useState([]);
   const [isDrawingMode, setIsDrawingMode] = useState(false);
 
+<<<<<<< Updated upstream
+=======
+  // Map & Location State
+  const [userLocation, setUserLocation] = useState(null);
+  const [nearbyPlaces, setNearbyPlaces] = useState([]);
+  const [nearbyPlacesLoading, setNearbyPlacesLoading] = useState(false);
+
+  // Compute actual distance and fetch nearby places when userLocation changes
+  useEffect(() => {
+    if (!userLocation) return;
+    const [userLng, userLat] = userLocation;
+    
+    const deg2rad = (deg) => deg * (Math.PI / 180);
+    const getDistance = (lat1, lon1, lat2, lon2) => {
+      const R = 6371; // km
+      const dLat = deg2rad(lat2 - lat1);
+      const dLon = deg2rad(lon2 - lon1);
+      const a = Math.sin(dLat/2) * Math.sin(dLat/2) +
+                Math.cos(deg2rad(lat1)) * Math.cos(deg2rad(lat2)) * 
+                Math.sin(dLon/2) * Math.sin(dLon/2); 
+      const c = 2 * Math.atan2(Math.sqrt(a), Math.sqrt(1-a)); 
+      return R * c;
+    };
+
+    const fetchPlaces = async () => {
+      setNearbyPlacesLoading(true);
+      try {
+        const res = await searchAPI.getNearbyPlaces({ lat: userLat, lng: userLng, radius: 5000 });
+        if (res.data && res.data.data) {
+          const placesWithDist = res.data.data.map(p => ({
+            ...p,
+            actualDist: getDistance(userLat, userLng, p.lat, p.lng)
+          })).sort((a, b) => a.actualDist - b.actualDist)
+          .map(p => ({
+            ...p,
+            dist: p.actualDist.toFixed(1) + ' km'
+          }));
+          setNearbyPlaces(placesWithDist);
+        }
+      } catch (err) {
+        console.error('Failed to fetch nearby places', err);
+      } finally {
+        setNearbyPlacesLoading(false);
+      }
+    };
+
+    fetchPlaces();
+  }, [userLocation]);
+
+>>>>>>> Stashed changes
   // Hydrate filters from the URL once the router is ready
   useEffect(() => {
     if (!router.isReady) return;
@@ -804,6 +854,7 @@ export default function PropertiesPage() {
                     )}
                   </div>
 
+<<<<<<< Updated upstream
                   <button onClick={handleSaveSearch} className="px-4 py-2.5 bg-[#0E9B00] text-white rounded-lg text-xs font-bold hover:bg-[#0F7715] ml-auto shrink-0">
                     Save search
                   </button>
@@ -818,6 +869,37 @@ export default function PropertiesPage() {
                   <div className="flex items-center px-3 border border-slate-200 rounded-lg bg-slate-50 relative">
                     <FiSearch className="text-slate-400" size={14} />
                     <input type="text" placeholder="Search locations..." className="w-full pl-2 py-2 bg-transparent text-xs focus:outline-none text-[#1D293D]" />
+=======
+                  {/* Nearby Places Floating Panel */}
+                  <div className="absolute top-24 right-4 pointer-events-auto bg-white rounded-xl shadow-lg border border-slate-200 w-[300px] overflow-hidden">
+                    <div className="p-4 border-b border-slate-100">
+                      <h3 className="font-bold text-[#1D293D] mb-3">Nearby Places</h3>
+                      <div className="flex items-center px-3 border border-slate-200 rounded-lg bg-slate-50 relative">
+                        <FiSearch className="text-slate-400" size={14} />
+                        <input type="text" placeholder="Search locations..." className="w-full pl-2 py-2 bg-transparent text-xs focus:outline-none text-[#1D293D]" />
+                      </div>
+                    </div>
+                    <div className="p-2 max-h-[300px] overflow-y-auto">
+                      {nearbyPlacesLoading ? (
+                        <div className="flex justify-center items-center py-8">
+                          <div className="animate-spin rounded-full h-6 w-6 border-b-2 border-[#0E9B00]"></div>
+                        </div>
+                      ) : nearbyPlaces.length > 0 ? (
+                        <ul className="space-y-1 text-sm">
+                          {nearbyPlaces.map((place, i) => (
+                            <li key={i} className="flex justify-between items-center py-2 px-3 hover:bg-slate-50 rounded-lg cursor-pointer">
+                              <span className="flex items-center gap-2 font-bold text-[#1D293D] text-xs"><div className="w-1.5 h-1.5 bg-[#0E9B00] rounded-full"></div> {place.name}</span>
+                              <span className="text-[10px] text-[#626A78] font-bold">{place.dist}</span>
+                            </li>
+                          ))}
+                        </ul>
+                      ) : (
+                        <div className="text-center py-6 text-xs font-bold text-slate-400">
+                          {userLocation ? 'No nearby places found.' : 'Click "Locate Me" to see nearby places.'}
+                        </div>
+                      )}
+                    </div>
+>>>>>>> Stashed changes
                   </div>
                 </div>
                 <div className="p-2 max-h-[300px] overflow-y-auto">
