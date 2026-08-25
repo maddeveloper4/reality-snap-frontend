@@ -8,7 +8,7 @@ if (typeof window !== 'undefined') {
 }
 
 import Link from 'next/link';
-import { FiExternalLink, FiMapPin, FiSettings, FiHome, FiMap } from 'react-icons/fi';
+import { FiExternalLink, FiMapPin, FiSettings, FiHome, FiMap, FiNavigation } from 'react-icons/fi';
 import { formatPrice } from '@/utils/cn';
 
 export default function PropertyMap({ properties = [], isDrawingMode, onPolygonChange, polygonPoints = [], searchQuery = '' }) {

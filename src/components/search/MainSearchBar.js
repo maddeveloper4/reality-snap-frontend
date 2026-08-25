@@ -132,6 +132,8 @@ export default function MainSearchBar() {
     
     router.push(`/properties?${query.toString()}`);
   };
+
+  const handleClearHistory = async (e) => {
     e.stopPropagation();
     try {
       await userAPI.clearSearchHistory();

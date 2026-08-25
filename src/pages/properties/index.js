@@ -356,15 +356,15 @@ export default function PropertiesPage() {
                         <FiMapPin className="text-slate-400 absolute left-4" />
                         <input
                           type="text"
-                          value={filters.locality}
-                          onChange={(e) => setFilters({ ...filters, locality: e.target.value })}
+                          value={filters.search || filters.locality || ''}
+                          onChange={(e) => setFilters({ ...filters, search: e.target.value, locality: '' })}
                           onFocus={() => setIsSearchFocused(true)}
                           onBlur={() => setTimeout(() => setIsSearchFocused(false), 200)}
                           placeholder="Search by location, landmark or project..."
                           className={`w-full pl-8 pr-10 bg-transparent text-sm focus:outline-none text-slate-900 dark:text-white py-3.5 placeholder:text-slate-400`}
                         />
-                        {filters.locality && (
-                          <button type="button" onClick={() => setFilters({ ...filters, locality: '' })} className="absolute right-4 text-slate-400 hover:text-slate-600 focus:outline-none flex items-center justify-center p-1">
+                        {(filters.search || filters.locality) && (
+                          <button type="button" onClick={() => setFilters({ ...filters, search: '', locality: '' })} className="absolute right-4 text-slate-400 hover:text-slate-600 focus:outline-none flex items-center justify-center p-1">
                             <FiX size={16} />
                           </button>
                         )}
@@ -604,15 +604,17 @@ export default function PropertiesPage() {
                         <FiMapPin className="text-[#0E9B00] absolute left-4" />
                         <input
                           type="text"
-                          value={filters.search || ''}
-                          onChange={(e) => setFilters({ ...filters, search: e.target.value })}
+                          value={filters.search || filters.locality || ''}
+                          onChange={(e) => setFilters({ ...filters, search: e.target.value, locality: '' })}
                           onKeyDown={(e) => {
                             if (e.key === 'Enter') handleFilter();
                           }}
                           placeholder="Search property, location, area..."
                           className="w-full pl-8 py-2.5 bg-transparent text-sm font-bold focus:outline-none text-[#1D293D]"
                         />
-                        <button onClick={() => setFilters({ ...filters, search: '' })} className="absolute right-4 text-slate-400 hover:text-slate-600"><FiX size={16} /></button>
+                        {(filters.search || filters.locality) && (
+                          <button onClick={() => setFilters({ ...filters, search: '', locality: '' })} className="absolute right-4 text-slate-400 hover:text-slate-600"><FiX size={16} /></button>
+                        )}
                       </div>
 
                       <div className="w-[100px] relative border border-slate-200 rounded-lg bg-slate-50">
