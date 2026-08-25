@@ -66,8 +66,10 @@ export default function VendorsPage() {
         params.city = selectedLocations.join(' ');
       }
       if (selectedSpecializations.length > 0) params.specializations = selectedSpecializations;
-      params.minPrice = minPrice;
-      params.maxPrice = maxPrice;
+      if (minPrice !== 50000 || maxPrice !== 1000000) {
+        params.minPrice = minPrice;
+        params.maxPrice = maxPrice;
+      }
 
       const { data } = await vendorAPI.getAll(params);
       setVendors(data.data || []);
