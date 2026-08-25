@@ -234,6 +234,7 @@ export default function MagazineViewerPage() {
           
           <div className="flex justify-center w-full h-[750px] drop-shadow-2xl items-center" style={{ transform: `scale(${zoom})`, transition: 'transform 0.3s ease' }}>
             <MagazineFlipBook 
+              key={article._id || id}
               width={550} 
               height={700} 
               size="stretch"
