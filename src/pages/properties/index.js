@@ -80,6 +80,7 @@ export default function PropertiesPage() {
       propertyType: qPropertyType || f.propertyType,
       locality: router.query.locality || router.query.city || f.locality,
       sort: qSort || f.sort,
+      search: router.query.search || f.search,
     }));
     setReady(true);
   }, [router.isReady, router.query]);

@@ -1,5 +1,6 @@
 'use client';
 import { useState, useEffect, useRef } from 'react';
+import { useRouter } from 'next/router';
 import { useSearch } from '@/hooks/useSearch';
 import { useAuth } from '@/context/AuthContext';
 import { searchAPI, savedSearchAPI, userAPI } from '@/services/api';
@@ -107,12 +108,30 @@ export default function MainSearchBar() {
     setSelectedTypes([]);
   };
 
+  const router = useRouter();
+
   const handleSearch = () => {
     setShowSuggestions(false);
-    performSearch(searchQuery, { activeTab, selectedTypes });
-  };
+    const query = new URLSearchParams();
+    if (searchQuery) query.append('search', searchQuery);
+    
+    // Map activeTab to listingType
+    if (activeTab === 'Buy') query.append('listingType', 'sale');
+    else if (activeTab === 'Rent') query.append('listingType', 'rent');
+    
+    // If New Homes
+    if (activeTab === 'New Homes') query.append('possessionStatus', 'ready_to_move');
+    
+    // If specific tabs
+    if (activeTab === 'Commercial') query.append('propertyType', 'commercial');
+    if (activeTab === 'Plot/Land') query.append('propertyType', 'land');
 
-  const handleClearHistory = async (e) => {
+    if (selectedTypes.length > 0) {
+      // Just map to propertyType for now or keep empty as a fallback if the API doesn't support array types
+    }
+    
+    router.push(`/properties?${query.toString()}`);
+  };
     e.stopPropagation();
     try {
       await userAPI.clearSearchHistory();

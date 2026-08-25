@@ -129,8 +129,39 @@ export default function PropertyMap({ properties = [], isDrawingMode, onPolygonC
       >
         <NavigationControl position="bottom-right" />
 
-        {/* Map Style Toggle */}
-        <div className="absolute bottom-8 left-4 z-50">
+        {/* Map Style & Locate Me Toggle */}
+        <div className="absolute bottom-8 left-4 z-50 flex flex-col gap-2">
+          <button 
+            type="button"
+            onClick={(e) => {
+              e.preventDefault();
+              e.stopPropagation();
+              
+              if (navigator.geolocation) {
+                navigator.geolocation.getCurrentPosition(
+                  (position) => {
+                    const { longitude, latitude } = position.coords;
+                    mapRef.current?.flyTo({
+                      center: [longitude, latitude],
+                      zoom: 14,
+                      duration: 2000
+                    });
+                  },
+                  (error) => {
+                    console.error("Error getting location", error);
+                    alert("Could not get your location. Please check browser permissions.");
+                  }
+                );
+              } else {
+                alert("Geolocation is not supported by this browser.");
+              }
+            }}
+            className="bg-white px-3 py-2 rounded-lg shadow-[0_4px_12px_rgba(0,0,0,0.1)] border border-slate-200 text-slate-700 hover:bg-slate-50 flex items-center gap-2 font-medium text-sm transition-colors w-fit"
+            title="Find my location"
+          >
+            <FiNavigation size={16} /> Locate Me
+          </button>
+          
           <button 
             type="button"
             onClick={(e) => {
@@ -138,7 +169,7 @@ export default function PropertyMap({ properties = [], isDrawingMode, onPolygonC
               e.stopPropagation();
               setIsSatellite(!isSatellite);
             }}
-            className="bg-white px-3 py-2 rounded-lg shadow-[0_4px_12px_rgba(0,0,0,0.1)] border border-slate-200 text-slate-700 hover:bg-slate-50 flex items-center gap-2 font-medium text-sm transition-colors"
+            className="bg-white px-3 py-2 rounded-lg shadow-[0_4px_12px_rgba(0,0,0,0.1)] border border-slate-200 text-slate-700 hover:bg-slate-50 flex items-center gap-2 font-medium text-sm transition-colors w-fit"
           >
             <FiMap size={16} /> {isSatellite ? 'Default Map' : 'Satellite View'}
           </button>
