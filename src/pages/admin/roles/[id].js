@@ -63,6 +63,45 @@ export default function AdminRoleEditor() {
     }));
   };
 
+  const handleSelectAllModule = (moduleName) => {
+    if (formData.isSystem) return;
+    setFormData(prev => {
+      const modulePerms = prev.permissions[moduleName];
+      const allSelected = Object.values(modulePerms).every(val => val === true);
+      const newModulePerms = {};
+      Object.keys(modulePerms).forEach(key => {
+        newModulePerms[key] = !allSelected;
+      });
+      return {
+        ...prev,
+        permissions: {
+          ...prev.permissions,
+          [moduleName]: newModulePerms
+        }
+      };
+    });
+  };
+
+  const handleGlobalSelectAll = () => {
+    if (formData.isSystem) return;
+    setFormData(prev => {
+      let allSelected = true;
+      Object.values(prev.permissions).forEach(mod => {
+        Object.values(mod).forEach(val => {
+          if (!val) allSelected = false;
+        });
+      });
+      const newPermissions = {};
+      Object.entries(prev.permissions).forEach(([modName, modPerms]) => {
+        newPermissions[modName] = {};
+        Object.keys(modPerms).forEach(act => {
+          newPermissions[modName][act] = !allSelected;
+        });
+      });
+      return { ...prev, permissions: newPermissions };
+    });
+  };
+
   const handleSubmit = async (e) => {
     e.preventDefault();
     if (formData.isSystem) return toast.error('System roles cannot be modified');
@@ -161,15 +200,33 @@ export default function AdminRoleEditor() {
 
             {/* Permissions Matrix */}
             <div className="bg-white dark:bg-slate-800 rounded-2xl border border-slate-200 dark:border-slate-700 overflow-hidden shadow-sm">
-              <div className="p-6 border-b border-slate-200 dark:border-slate-700">
-                <h3 className="text-lg font-bold text-slate-900 dark:text-white">Permissions Matrix</h3>
-                <p className="text-sm text-slate-500 mt-1">Toggle the capabilities this role should possess across different platform modules.</p>
+              <div className="p-6 border-b border-slate-200 dark:border-slate-700 flex justify-between items-center">
+                <div>
+                  <h3 className="text-lg font-bold text-slate-900 dark:text-white">Permissions Matrix</h3>
+                  <p className="text-sm text-slate-500 mt-1">Toggle the capabilities this role should possess across different platform modules.</p>
+                </div>
+                {!formData.isSystem && (
+                  <button type="button" onClick={handleGlobalSelectAll} className="px-4 py-2 bg-slate-100 dark:bg-slate-700 text-slate-700 dark:text-slate-200 rounded-lg text-sm font-medium hover:bg-slate-200 dark:hover:bg-slate-600 transition">
+                    Toggle All Permissions
+                  </button>
+                )}
               </div>
               <div className="p-6">
                 <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
                   {Object.entries(formData.permissions).map(([moduleName, actions]) => (
                     <div key={moduleName} className="border border-slate-200 dark:border-slate-700 rounded-xl p-4 bg-slate-50 dark:bg-slate-900/50">
-                      <h4 className="font-bold text-slate-800 dark:text-slate-200 capitalize mb-4 border-b border-slate-200 dark:border-slate-700 pb-2">{moduleName.replace(/([A-Z])/g, ' $1').trim()}</h4>
+                      <div className="flex justify-between items-center mb-4 border-b border-slate-200 dark:border-slate-700 pb-2">
+                        <h4 className="font-bold text-slate-800 dark:text-slate-200 capitalize">{moduleName.replace(/([A-Z])/g, ' $1').trim()}</h4>
+                        {!formData.isSystem && (
+                          <button 
+                            type="button" 
+                            onClick={() => handleSelectAllModule(moduleName)}
+                            className="text-xs text-brand-600 dark:text-brand-400 hover:text-brand-700 font-medium"
+                          >
+                            Select All
+                          </button>
+                        )}
+                      </div>
                       <div className="grid grid-cols-2 gap-y-3 gap-x-4">
                         {Object.entries(actions).map(([action, isEnabled]) => (
                           <label key={action} className={`flex items-center gap-2 text-sm cursor-pointer ${formData.isSystem ? 'opacity-60 cursor-not-allowed' : 'hover:text-brand-600'}`}>
