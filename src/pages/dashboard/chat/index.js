@@ -18,6 +18,13 @@ export default function ChatInboxPage() {
   const [attachment, setAttachment] = useState(null);
   const messagesEndRef = useRef(null);
   const fileInputRef = useRef(null);
+
+  const getFileUrl = (url) => {
+    if (!url) return '';
+    if (url.startsWith('http')) return url;
+    const baseUrl = process.env.NEXT_PUBLIC_API_URL ? process.env.NEXT_PUBLIC_API_URL.replace('/api/v1', '') : 'http://localhost:5001';
+    return `${baseUrl}${url}`;
+  };
   const socket = useSocket();
 
   useEffect(() => {
@@ -250,15 +257,15 @@ export default function ChatInboxPage() {
                           {msg.attachments && msg.attachments.length > 0 && (
                             <div className="flex flex-col gap-1 mb-1 max-w-[240px] sm:max-w-sm">
                               {msg.attachments.map((att, i) => (
-                                att.fileType?.includes('image') || att.fileName?.match(/\.(jpg|jpeg|png|webp|gif)$/i) ? (
-                                  <a key={i} href={att.url} target="_blank" rel="noreferrer" className="block rounded-xl overflow-hidden border border-slate-200 dark:border-slate-700 shadow-sm relative group">
-                                    <img src={att.url} alt="Attachment" className="max-w-full h-auto max-h-48 object-contain bg-white dark:bg-slate-900" />
+                                att.fileType?.includes('image') || att.fileName?.match(/\.(jpg|jpeg|png|webp|gif)$/i) || att.url?.match(/\.(jpg|jpeg|png|webp|gif)$/i) ? (
+                                  <a key={i} href={getFileUrl(att.url)} target="_blank" rel="noreferrer" className="block rounded-xl overflow-hidden border border-slate-200 dark:border-slate-700 shadow-sm relative group">
+                                    <img src={getFileUrl(att.url)} alt="Attachment" className="max-w-full h-auto max-h-48 object-contain bg-white dark:bg-slate-900" />
                                     <div className="absolute inset-0 bg-black/40 flex items-center justify-center opacity-0 group-hover:opacity-100 transition-opacity">
                                       <FiInfo className="text-white" size={24} />
                                     </div>
                                   </a>
                                 ) : (
-                                  <a key={i} href={att.url} target="_blank" rel="noreferrer" className="flex items-center gap-2 p-3 rounded-xl bg-slate-100 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 hover:bg-slate-200 dark:hover:bg-slate-700 transition-colors text-sm text-brand-600 font-medium">
+                                  <a key={i} href={getFileUrl(att.url)} target="_blank" rel="noreferrer" className="flex items-center gap-2 p-3 rounded-xl bg-slate-100 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 hover:bg-slate-200 dark:hover:bg-slate-700 transition-colors text-sm text-brand-600 font-medium">
                                     <FiFile className="text-slate-500 shrink-0" size={18} />
                                     <span className="truncate max-w-[200px]">{att.fileName || 'Download File'}</span>
                                   </a>
