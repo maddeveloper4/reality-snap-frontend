@@ -93,7 +93,7 @@ export default function LoginPage() {
           <Logo size={36} textClassName="text-white" accentClassName="text-brand-200" markClassName="text-white" />
         </Link>
         <div>
-          <h1 className="text-4xl font-bold mb-4">Welcome Back!</h1>
+          <h1 className="text-4xl font-bold mb-4 text-white">Welcome Back!</h1>
           <p className="text-brand-200 text-lg">Access your dashboard, manage listings, track leads, and explore AI-powered property insights.</p>
         </div>
         <p className="text-brand-300 text-sm">Hyderabad&apos;s smartest real estate marketplace</p>

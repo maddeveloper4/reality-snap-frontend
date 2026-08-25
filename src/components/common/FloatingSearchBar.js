@@ -6,7 +6,9 @@ import { useState, useEffect, useRef } from 'react';
  */
 export default function FloatingSearchBar({ children }) {
   const sentinelRef = useRef(null); // Invisible anchor placed above the searchbar
+  const contentRef = useRef(null);
   const [isFloating, setIsFloating] = useState(false);
+  const [placeholderHeight, setPlaceholderHeight] = useState(64);
 
   useEffect(() => {
     const observer = new IntersectionObserver(
@@ -24,13 +26,20 @@ export default function FloatingSearchBar({ children }) {
     return () => observer.disconnect();
   }, []);
 
+  useEffect(() => {
+    if (contentRef.current && !isFloating) {
+      setPlaceholderHeight(contentRef.current.offsetHeight);
+    }
+  }, [isFloating, children]);
+
   return (
-    <div className="relative">
+    <div className="relative w-full">
       {/* Invisible sentinel sits just above the searchbar */}
       <div ref={sentinelRef} aria-hidden="true" className="absolute top-0 h-1 w-full pointer-events-none" />
 
       {/* Floating wrapper */}
       <div
+        ref={contentRef}
         className={`
           transition-all duration-300 w-full flex justify-center pointer-events-none
           ${isFloating
@@ -44,10 +53,9 @@ export default function FloatingSearchBar({ children }) {
         </div>
       </div>
 
-
       {/* Placeholder to prevent layout jump when bar is fixed */}
       {isFloating && (
-        <div className="h-16 w-full" aria-hidden="true" />
+        <div style={{ height: `${placeholderHeight}px` }} className="w-full" aria-hidden="true" />
       )}
     </div>
   );
