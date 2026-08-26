@@ -174,6 +174,9 @@ export const builderAPI = {
   addAward: (id, data) => api.post(`/builders/${id}/awards`, data),
   verifyAward: (id, awardId, data) => api.patch(`/builders/${id}/awards/${awardId}/verify`, data),
   removeAward: (id, awardId) => api.delete(`/builders/${id}/awards/${awardId}`),
+  addAccreditation: (id, data) => api.post(`/builders/${id}/accreditations`, data),
+  verifyAccreditation: (id, accreditationId, data) => api.patch(`/builders/${id}/accreditations/${accreditationId}/verify`, data),
+  removeAccreditation: (id, accreditationId) => api.delete(`/builders/${id}/accreditations/${accreditationId}`),
 };
 
 export const agentAPI = {
