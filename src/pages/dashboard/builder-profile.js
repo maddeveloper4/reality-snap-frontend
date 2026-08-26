@@ -14,6 +14,9 @@ export default function BuilderProfilePage() {
   const [loading, setLoading] = useState(true);
   const [showAwardModal, setShowAwardModal] = useState(false);
   const [newAward, setNewAward] = useState({ title: '', issuedBy: '', year: new Date().getFullYear(), category: 'architecture', certificateUrl: '' });
+  
+  const [showAccreditationModal, setShowAccreditationModal] = useState(false);
+  const [newAccreditation, setNewAccreditation] = useState({ name: '', body: '', certificateUrl: '', validUntil: '' });
 
   useEffect(() => {
     if (authLoading) return;
@@ -68,6 +71,35 @@ export default function BuilderProfilePage() {
       fetchProfile();
     } catch (err) {
       toast.error('Failed to remove award');
+    }
+  };
+
+  const handleAddAccreditation = async (e) => {
+    e.preventDefault();
+    if (!builder?._id) return;
+    try {
+      const payload = { ...newAccreditation };
+      if (!payload.certificateUrl) delete payload.certificateUrl;
+      if (!payload.validUntil) delete payload.validUntil;
+
+      await builderAPI.addAccreditation(builder._id, payload);
+      toast.success('Accreditation added successfully');
+      setShowAccreditationModal(false);
+      setNewAccreditation({ name: '', body: '', certificateUrl: '', validUntil: '' });
+      fetchProfile();
+    } catch (err) {
+      toast.error(err.response?.data?.message || 'Failed to add accreditation');
+    }
+  };
+
+  const handleRemoveAccreditation = async (accreditationId) => {
+    if (!window.confirm('Are you sure you want to remove this accreditation?')) return;
+    try {
+      await builderAPI.removeAccreditation(builder._id, accreditationId);
+      toast.success('Accreditation removed');
+      fetchProfile();
+    } catch (err) {
+      toast.error('Failed to remove accreditation');
     }
   };
 
@@ -138,9 +170,52 @@ export default function BuilderProfilePage() {
                     </div>
                   ))}
                 </div>
+              )}
+            </div>
+
+            <div className="bg-white dark:bg-slate-800 rounded-2xl border border-slate-200 dark:border-slate-700 p-8 shadow-sm mt-8">
+              <div className="flex justify-between items-center mb-6">
+                <div>
+                  <h2 className="text-xl font-bold text-slate-900 dark:text-white flex items-center gap-2">
+                    <FiCheckCircle className="text-brand-600" /> Accreditations
+                  </h2>
+                  <p className="text-sm text-slate-500">Add licenses, ISO certs, RERA registrations, etc.</p>
+                </div>
+                <button 
+                  onClick={() => setShowAccreditationModal(true)}
+                  className="bg-brand-50 hover:bg-brand-100 text-brand-700 px-4 py-2 rounded-xl text-sm font-bold flex items-center gap-2 transition-colors"
+                >
+                  <FiPlus /> Add Accreditation
+                </button>
+              </div>
+
+              {builder.accreditations?.length > 0 ? (
+                <div className="grid sm:grid-cols-2 gap-4">
+                  {builder.accreditations.map((acc) => (
+                    <div key={acc._id} className="border border-slate-200 dark:border-slate-700 rounded-xl p-5 flex flex-col justify-between">
+                      <div>
+                        <div className="flex justify-between items-start mb-2">
+                          <h3 className="font-bold text-slate-900 dark:text-white text-sm pr-4 leading-tight">{acc.name}</h3>
+                          {acc.isVerified ? (
+                            <span className="flex items-center text-[10px] font-bold text-emerald-700 bg-emerald-50 px-2 py-0.5 rounded shrink-0"><FiCheckCircle className="mr-1 size-3" /> Verified</span>
+                          ) : (
+                            <span className="text-[10px] font-bold text-yellow-700 bg-yellow-50 px-2 py-0.5 rounded shrink-0">Pending Review</span>
+                          )}
+                        </div>
+                        <p className="text-xs text-slate-500 mb-1">Body: <span className="font-medium text-slate-700 dark:text-slate-300">{acc.body}</span></p>
+                        {acc.validUntil && <p className="text-xs text-slate-500">Valid Until: {new Date(acc.validUntil).toLocaleDateString()}</p>}
+                      </div>
+                      <div className="mt-4 pt-3 border-t border-slate-100 dark:border-slate-800 flex justify-end">
+                        <button onClick={() => handleRemoveAccreditation(acc._id)} className="text-red-500 hover:text-red-700 text-xs font-bold flex items-center gap-1 transition-colors">
+                          <FiTrash2 size={12} /> Remove
+                        </button>
+                      </div>
+                    </div>
+                  ))}
+                </div>
               ) : (
                 <div className="text-center py-8 border-2 border-dashed border-slate-200 dark:border-slate-700 rounded-xl">
-                  <p className="text-sm text-slate-500">No awards added yet.</p>
+                  <p className="text-sm text-slate-500">No accreditations added yet.</p>
                 </div>
               )}
             </div>
@@ -216,6 +291,62 @@ export default function BuilderProfilePage() {
                 </button>
                 <button type="submit" className="flex-1 py-3 bg-brand-600 text-white font-bold text-sm hover:bg-brand-700 rounded-xl transition-colors">
                   Add Award
+                </button>
+              </div>
+            </form>
+            </form>
+          </div>
+        </div>
+      )}
+
+      {showAccreditationModal && (
+        <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-slate-900/50 backdrop-blur-sm">
+          <div className="bg-white dark:bg-slate-800 rounded-2xl shadow-xl w-full max-w-md overflow-hidden">
+            <div className="px-6 py-4 border-b border-slate-100 dark:border-slate-700">
+              <h3 className="font-bold text-slate-900 dark:text-white text-lg">Add New Accreditation</h3>
+            </div>
+            
+            <form onSubmit={handleAddAccreditation} className="p-6 space-y-4">
+              <div>
+                <label className="block text-xs font-bold text-slate-700 dark:text-slate-300 mb-1.5">Accreditation Name</label>
+                <input 
+                  type="text" 
+                  required
+                  className="w-full px-4 py-2.5 bg-slate-50 dark:bg-slate-900 border border-slate-200 dark:border-slate-700 rounded-xl text-sm focus:outline-none focus:border-brand-500 dark:text-white"
+                  value={newAccreditation.name}
+                  onChange={e => setNewAccreditation({...newAccreditation, name: e.target.value})}
+                  placeholder="e.g. RERA Registered Builder"
+                />
+              </div>
+              
+              <div>
+                <label className="block text-xs font-bold text-slate-700 dark:text-slate-300 mb-1.5">Issuing Body</label>
+                <input 
+                  type="text" 
+                  required
+                  className="w-full px-4 py-2.5 bg-slate-50 dark:bg-slate-900 border border-slate-200 dark:border-slate-700 rounded-xl text-sm focus:outline-none focus:border-brand-500 dark:text-white"
+                  value={newAccreditation.body}
+                  onChange={e => setNewAccreditation({...newAccreditation, body: e.target.value})}
+                  placeholder="e.g. TS RERA Authority"
+                />
+              </div>
+
+              <div>
+                <label className="block text-xs font-bold text-slate-700 dark:text-slate-300 mb-1.5">Valid Until (Optional)</label>
+                <input 
+                  type="date" 
+                  className="w-full px-4 py-2.5 bg-slate-50 dark:bg-slate-900 border border-slate-200 dark:border-slate-700 rounded-xl text-sm focus:outline-none focus:border-brand-500 dark:text-white"
+                  value={newAccreditation.validUntil}
+                  onChange={e => setNewAccreditation({...newAccreditation, validUntil: e.target.value})}
+                />
+              </div>
+
+              <div className="pt-4 flex gap-3">
+                <button type="button" onClick={() => setShowAccreditationModal(false)} className="flex-1 py-3 text-slate-600 dark:text-slate-400 font-bold text-sm bg-slate-100 dark:bg-slate-700 hover:bg-slate-200 dark:hover:bg-slate-600 rounded-xl transition-colors">
+                  Cancel
+                </button>
+                <button type="submit" className="flex-1 py-3 bg-brand-600 text-white font-bold text-sm hover:bg-brand-700 rounded-xl transition-colors">
+                  Add Accreditation
                 </button>
               </div>
             </form>
