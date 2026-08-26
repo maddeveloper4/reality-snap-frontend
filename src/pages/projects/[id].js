@@ -28,7 +28,7 @@ export default function ProjectDetailPage() {
   const [loading, setLoading] = useState(true);
   const [showVisitModal, setShowVisitModal] = useState(false);
   const [isReviewModalOpen, setIsReviewModalOpen] = useState(false);
-  const [visitForm, setVisitForm] = useState({ preferredDate: '', preferredTime: '', notes: '' });
+  const [visitForm, setVisitForm] = useState({ name: '', email: '', phone: '', preferredDate: '', preferredTimeSlot: '', notes: '' });
   
   const [aiReport, setAiReport] = useState(null);
   const [reportLoading, setReportLoading] = useState(false);
@@ -87,7 +87,7 @@ export default function ProjectDetailPage() {
     try {
       await projectAPI.requestSiteVisit(id, visitForm);
       setShowVisitModal(false);
-      setVisitForm({ preferredDate: '', preferredTime: '', notes: '' });
+      setVisitForm({ name: '', email: '', phone: '', preferredDate: '', preferredTimeSlot: '', notes: '' });
       toast.success('Site visit requested successfully');
     } catch (err) { console.error(err); toast.error('Failed to request visit'); }
   };
@@ -425,15 +425,27 @@ export default function ProjectDetailPage() {
         <div className="fixed inset-0 z-[600] flex items-center justify-center bg-slate-900/60 p-4 backdrop-blur-sm" onClick={() => setShowVisitModal(false)}>
           <div className="bg-white rounded-2xl p-6 md:p-8 w-full max-w-md shadow-2xl" onClick={e => e.stopPropagation()}>
             <h3 className="text-xl font-bold text-[#1D293D] mb-6">Request Site Visit</h3>
-            <div className="space-y-4">
+            <div className="space-y-4 max-h-[60vh] overflow-y-auto px-1">
+              <div>
+                <label className="block text-[11px] font-bold text-[#626A78] uppercase mb-1.5">Name</label>
+                <input type="text" value={visitForm.name} onChange={(e) => setVisitForm({ ...visitForm, name: e.target.value })} className="w-full px-4 py-3 rounded-xl border border-slate-200 bg-slate-50 text-sm focus:bg-white focus:outline-none focus:border-[#0E9B00] font-medium" placeholder="Your Name" />
+              </div>
+              <div>
+                <label className="block text-[11px] font-bold text-[#626A78] uppercase mb-1.5">Email</label>
+                <input type="email" value={visitForm.email} onChange={(e) => setVisitForm({ ...visitForm, email: e.target.value })} className="w-full px-4 py-3 rounded-xl border border-slate-200 bg-slate-50 text-sm focus:bg-white focus:outline-none focus:border-[#0E9B00] font-medium" placeholder="your@email.com" />
+              </div>
+              <div>
+                <label className="block text-[11px] font-bold text-[#626A78] uppercase mb-1.5">Phone</label>
+                <input type="tel" value={visitForm.phone} onChange={(e) => setVisitForm({ ...visitForm, phone: e.target.value })} className="w-full px-4 py-3 rounded-xl border border-slate-200 bg-slate-50 text-sm focus:bg-white focus:outline-none focus:border-[#0E9B00] font-medium" placeholder="Phone Number" />
+              </div>
               <div>
                 <label className="block text-[11px] font-bold text-[#626A78] uppercase mb-1.5">Preferred Date</label>
                 <input type="date" value={visitForm.preferredDate} onChange={(e) => setVisitForm({ ...visitForm, preferredDate: e.target.value })} className="w-full px-4 py-3 rounded-xl border border-slate-200 bg-slate-50 text-sm focus:bg-white focus:outline-none focus:border-[#0E9B00] font-medium" />
               </div>
               <div>
                 <label className="block text-[11px] font-bold text-[#626A78] uppercase mb-1.5">Preferred Time</label>
-                <select value={visitForm.preferredTime} onChange={(e) => setVisitForm({ ...visitForm, preferredTime: e.target.value })} className="w-full px-4 py-3 rounded-xl border border-slate-200 bg-slate-50 text-sm focus:bg-white focus:outline-none focus:border-[#0E9B00] font-medium">
-                  <option value="">Select time</option><option>9:00 AM</option><option>10:00 AM</option><option>11:00 AM</option><option>12:00 PM</option><option>2:00 PM</option><option>3:00 PM</option><option>4:00 PM</option>
+                <select value={visitForm.preferredTimeSlot} onChange={(e) => setVisitForm({ ...visitForm, preferredTimeSlot: e.target.value })} className="w-full px-4 py-3 rounded-xl border border-slate-200 bg-slate-50 text-sm focus:bg-white focus:outline-none focus:border-[#0E9B00] font-medium">
+                  <option value="">Select time</option><option value="9:00 AM">9:00 AM</option><option value="10:00 AM">10:00 AM</option><option value="11:00 AM">11:00 AM</option><option value="12:00 PM">12:00 PM</option><option value="2:00 PM">2:00 PM</option><option value="3:00 PM">3:00 PM</option><option value="4:00 PM">4:00 PM</option>
                 </select>
               </div>
               <div>
