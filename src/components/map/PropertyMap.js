@@ -162,29 +162,8 @@ export default function PropertyMap({ properties = [], isDrawingMode, onPolygonC
                     duration: 2000
                   });
                 },
-                async (error) => {
-                  console.warn("Native geolocation failed, attempting IP fallback...", error);
-                  try {
-                    // Fallback to IP-based location estimation
-                    const res = await fetch('https://get.geojs.io/v1/ip/geo.json');
-                    if (!res.ok) throw new Error("IP Geolocation failed");
-                    const data = await res.json();
-                    
-                    if (data && data.longitude && data.latitude) {
-                      const lng = parseFloat(data.longitude);
-                      const lat = parseFloat(data.latitude);
-                      if (setUserLocation) setUserLocation([lng, lat]);
-                      mapRef.current?.flyTo({
-                        center: [lng, lat],
-                        zoom: 12,
-                        duration: 2000
-                      });
-                      return;
-                    }
-                  } catch (fallbackError) {
-                    console.warn("Fallback location also failed due to network or adblocker.");
-                  }
-
+                (error) => {
+                  console.warn("Native geolocation failed:", error);
                   if (error.code === error.PERMISSION_DENIED) {
                     alert("Location access was denied or blocked by the browser/OS. Please check your browser settings.");
                   } else if (error.code === error.POSITION_UNAVAILABLE) {
