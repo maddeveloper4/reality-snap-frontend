@@ -178,7 +178,6 @@ export default function AdminSupportPage() {
                     </div>
                   </td>
                 </tr>
-                </tr>
               ) : filteredTickets.length === 0 ? (
                 <tr>
                   <td colSpan="6" className="p-16 text-center text-slate-500">
