@@ -45,7 +45,7 @@ describe('PropertyCard', () => {
   });
 
   it('renders property details correctly', () => {
-    render(<PropertyCard property={mockProperty} />);
+    render(<PropertyCard property={mockProperty} href="" cta={null} postedAgo="" saved={false} onToggleSave={undefined} />);
     
     expect(screen.getByText('Modern Apartment')).toBeInTheDocument();
     expect(screen.getByText(/Banjara Hills, Hyderabad/)).toBeInTheDocument();
@@ -57,7 +57,7 @@ describe('PropertyCard', () => {
     (useAuth as jest.Mock).mockReturnValue({ user: { _id: 'user-1' } });
     (propertyAPI.save as jest.Mock).mockResolvedValue({ data: { message: 'Property saved' } });
 
-    render(<PropertyCard property={mockProperty} />);
+    render(<PropertyCard property={mockProperty} href="" cta={null} postedAgo="" saved={false} onToggleSave={undefined} />);
     
     const saveButton = screen.getByLabelText(/Save to favourites/i);
     await user.click(saveButton);
@@ -68,7 +68,7 @@ describe('PropertyCard', () => {
   it('displays admin controls for admin users', () => {
     (useAuth as jest.Mock).mockReturnValue({ user: { role: 'admin' } });
 
-    render(<PropertyCard property={mockProperty} />);
+    render(<PropertyCard property={mockProperty} href="" cta={null} postedAgo="" saved={false} onToggleSave={undefined} />);
     
     expect(screen.getByTitle('Edit Property')).toBeInTheDocument();
     expect(screen.getByTitle('Delete Property')).toBeInTheDocument();
