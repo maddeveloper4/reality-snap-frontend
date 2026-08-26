@@ -51,6 +51,27 @@ export default function BuilderDetailPage() {
     }
   };
 
+  const handleVerifyAccreditation = async (accreditationId) => {
+    try {
+      await builderAPI.verifyAccreditation(id, accreditationId, { isVerified: true });
+      toast.success('Accreditation verified successfully');
+      fetchBuilder();
+    } catch (err) {
+      toast.error('Failed to verify accreditation');
+    }
+  };
+
+  const handleRejectAccreditation = async (accreditationId) => {
+    if (!window.confirm('Are you sure you want to reject and delete this accreditation?')) return;
+    try {
+      await builderAPI.removeAccreditation(id, accreditationId);
+      toast.success('Accreditation rejected and removed');
+      fetchBuilder();
+    } catch (err) {
+      toast.error('Failed to reject accreditation');
+    }
+  };
+
   useEffect(() => { if (id) fetchBuilder(); }, [id]);
 
   const fetchBuilder = async () => {
@@ -213,10 +234,10 @@ export default function BuilderDetailPage() {
                 </div>
               </div>
 
-              {/* Awards & Accreditations */}
+              {/* Awards */}
               <div className="bg-white rounded-2xl shadow-sm border border-slate-100 p-8">
                 <div className="flex justify-between items-end mb-6">
-                  <h2 className="text-xl font-bold text-[#1D293D]">Awards & Accreditations</h2>
+                  <h2 className="text-xl font-bold text-[#1D293D]">Awards</h2>
                 </div>
                 
                 {builder.awards?.length > 0 ? (
@@ -252,6 +273,48 @@ export default function BuilderDetailPage() {
                   </div>
                 ) : (
                   <p className="text-sm text-[#626A78]">No awards listed yet.</p>
+                )}
+              </div>
+
+              {/* Accreditations */}
+              <div className="bg-white rounded-2xl shadow-sm border border-slate-100 p-8">
+                <div className="flex justify-between items-end mb-6">
+                  <h2 className="text-xl font-bold text-[#1D293D]">Accreditations</h2>
+                </div>
+                
+                {builder.accreditations?.length > 0 ? (
+                  <div className="grid sm:grid-cols-2 gap-4">
+                    {builder.accreditations.map((acc) => (
+                      <div key={acc._id} className="border border-slate-200 rounded-xl p-5 flex flex-col justify-between">
+                        <div>
+                          <div className="flex justify-between items-start mb-2">
+                            <h3 className="font-bold text-[#1D293D] text-sm pr-4 leading-tight">{acc.name}</h3>
+                            {acc.isVerified ? (
+                              <span className="flex items-center text-[10px] font-bold text-[#0E9B00] bg-[#ECFCE6] px-2 py-0.5 rounded shrink-0"><FiCheckCircle className="mr-1 size-3" /> Verified</span>
+                            ) : (
+                              <span className="flex items-center text-[10px] font-bold text-yellow-600 bg-yellow-50 px-2 py-0.5 rounded shrink-0">Pending</span>
+                            )}
+                          </div>
+                          <p className="text-xs text-[#626A78] mb-1">Body: <span className="font-medium text-[#1D293D]">{acc.body}</span></p>
+                          {acc.validUntil && <p className="text-xs text-[#626A78]">Valid Until: {new Date(acc.validUntil).toLocaleDateString()}</p>}
+                          
+                          {user?.role === 'admin' && !acc.isVerified && (
+                            <div className="mt-3 pt-3 border-t border-slate-100 flex gap-2">
+                              <button onClick={() => handleVerifyAccreditation(acc._id)} className="flex-1 py-1.5 bg-brand-50 text-brand-700 hover:bg-brand-100 rounded text-xs font-bold transition-colors">Approve</button>
+                              <button onClick={() => handleRejectAccreditation(acc._id)} className="flex-1 py-1.5 bg-red-50 text-red-700 hover:bg-red-100 rounded text-xs font-bold transition-colors">Reject</button>
+                            </div>
+                          )}
+                          {user?.role === 'admin' && acc.isVerified && (
+                            <div className="mt-3 pt-3 border-t border-slate-100">
+                              <button onClick={() => handleRejectAccreditation(acc._id)} className="w-full py-1.5 text-slate-500 hover:bg-red-50 hover:text-red-700 rounded text-xs font-bold transition-colors flex items-center justify-center gap-1"><FiTrash2 /> Revoke</button>
+                            </div>
+                          )}
+                        </div>
+                      </div>
+                    ))}
+                  </div>
+                ) : (
+                  <p className="text-sm text-[#626A78]">No accreditations listed yet.</p>
                 )}
               </div>
 
