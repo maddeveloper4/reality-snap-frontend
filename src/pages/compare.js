@@ -22,7 +22,7 @@ const rows = [
       return bed ? `${bed} BHK` : '—';
     } 
   },
-  { label: 'Bathrooms', render: (p) => (p.features?.bathrooms || p.bathrooms ?? '—') },
+  { label: 'Bathrooms', render: (p) => ((p.features?.bathrooms || p.bathrooms) ?? '—') },
   { label: 'Area', render: (p) => {
       const area = p.features?.areaSqFt || p.parcelAreaSqFt || p.area || p.size;
       return area ? `${area} sq.ft.` : '—';
