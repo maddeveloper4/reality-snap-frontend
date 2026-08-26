@@ -9,6 +9,7 @@ export default function AdminSupportPage() {
   const [tickets, setTickets] = useState([]);
   const [loading, setLoading] = useState(true);
   const [statusFilter, setStatusFilter] = useState('');
+  const [searchQuery, setSearchQuery] = useState('');
   const [activeTab, setActiveTab] = useState('all'); // 'all' or 'sla'
   
   // Modal state
@@ -18,18 +19,16 @@ export default function AdminSupportPage() {
 
   useEffect(() => {
     fetchTickets();
-  }, [statusFilter, activeTab]);
+  }, [activeTab]);
 
   const fetchTickets = async () => {
     try {
       setLoading(true);
-      const params = {};
-      if (statusFilter) params.status = statusFilter;
       let res;
       if (activeTab === 'sla') {
-        res = await supportAPI.getSlaBreached(params);
+        res = await supportAPI.getSlaBreached();
       } else {
-        res = await supportAPI.getAdminTickets(params);
+        res = await supportAPI.getAdminTickets();
       }
       setTickets(res.data?.data || []);
     } catch (err) {
@@ -38,6 +37,18 @@ export default function AdminSupportPage() {
       setLoading(false);
     }
   };
+
+  const filteredTickets = tickets.filter(ticket => {
+    const matchesStatus = statusFilter ? ticket.status === statusFilter : true;
+    const searchLower = searchQuery.toLowerCase();
+    const matchesSearch = searchQuery 
+      ? (ticket.name?.toLowerCase().includes(searchLower) || 
+         ticket.email?.toLowerCase().includes(searchLower) || 
+         ticket.subject?.toLowerCase().includes(searchLower) ||
+         ticket.ticketId?.toLowerCase().includes(searchLower))
+      : true;
+    return matchesStatus && matchesSearch;
+  });
 
   const getStatusColor = (status) => {
     switch (status) {
@@ -105,7 +116,13 @@ export default function AdminSupportPage() {
         <div className="flex items-center gap-3">
           <div className="relative">
             <FiSearch className="absolute left-3 top-1/2 -translate-y-1/2 text-slate-400" />
-            <input type="text" placeholder="Search tickets..." className="pl-9 pr-4 py-2 border border-slate-200 dark:border-slate-700 rounded-lg text-sm bg-white dark:bg-slate-800 focus:outline-none focus:ring-2 focus:ring-brand-500" />
+            <input 
+              type="text" 
+              placeholder="Search tickets..." 
+              value={searchQuery}
+              onChange={(e) => setSearchQuery(e.target.value)}
+              className="pl-9 pr-4 py-2 border border-slate-200 dark:border-slate-700 rounded-lg text-sm bg-white dark:bg-slate-800 focus:outline-none focus:ring-2 focus:ring-brand-500" 
+            />
           </div>
           <div className="relative flex items-center">
             <FiFilter className="absolute left-3 text-slate-400" />
@@ -161,15 +178,16 @@ export default function AdminSupportPage() {
                     </div>
                   </td>
                 </tr>
-              ) : tickets.length === 0 ? (
+                </tr>
+              ) : filteredTickets.length === 0 ? (
                 <tr>
                   <td colSpan="6" className="p-16 text-center text-slate-500">
                     <FiMessageSquare className="mx-auto mb-3 text-slate-300" size={32} />
-                    <p>No tickets found.</p>
+                    <p>No tickets found matching your criteria.</p>
                   </td>
                 </tr>
               ) : (
-                tickets.map((ticket) => (
+                filteredTickets.map((ticket) => (
                   <tr key={ticket._id} className="hover:bg-slate-50 dark:hover:bg-slate-700/30 transition-colors">
                     <td className="px-6 py-4">
                       <div className="font-medium text-slate-900 dark:text-white">{ticket.name}</div>
