@@ -294,7 +294,6 @@ export default function BuilderProfilePage() {
                 </button>
               </div>
             </form>
-            </form>
           </div>
         </div>
       )}
