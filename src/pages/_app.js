@@ -118,9 +118,9 @@ export default function App({ Component, pageProps }) {
             {mounted && !isMagazineViewer && <FloatingChatWidget />}
           </div>
         </AuthProvider>
-      </LanguageProvider>
-      </CompareProvider>
-    </ThemeProvider>
+        </LanguageProvider>
+        </CompareProvider>
+      </ThemeProvider>
     </GoogleOAuthProvider>
   );
 }
