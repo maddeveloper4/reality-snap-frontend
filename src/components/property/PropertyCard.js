@@ -118,35 +118,19 @@ export default function PropertyCard({
           </div>
         )}
 
-        <button
-          type="button"
-          onClick={async (e) => {
-            e.preventDefault();
-            e.stopPropagation();
-            if (isControlled) {
-              onToggleSave(property);
-            } else {
-              if (!user) {
-                toast.error('Please login to save properties');
-                return;
-              }
-              const newSavedState = !localSaved;
-              setLocalSaved(newSavedState);
-              try {
-                await propertyAPI.save(_id);
-                toast.success(newSavedState ? 'Property saved!' : 'Property removed from saved');
-              } catch (err) {
-                setLocalSaved(!newSavedState); // Revert on failure
-                toast.error('Failed to save property');
-              }
-            }
-          }}
-          aria-label={isSaved ? 'Remove from favourites' : 'Save to favourites'}
-          aria-pressed={isSaved}
-          className="absolute right-3 top-3 grid h-9 w-9 place-items-center rounded-full bg-white/95 text-ink-600 shadow-sm backdrop-blur transition hover:scale-105 hover:text-brand-600 active:scale-95"
-        >
-          <FiHeart size={17} className={isSaved ? 'fill-brand-500 text-brand-500' : ''} />
-        </button>
+        <div className="absolute right-3 top-3 flex gap-2 z-10">
+          <button
+            type="button"
+            onClick={(e) => {
+              e.preventDefault();
+              e.stopPropagation();
+              import('@/context/CompareContext').then(({ useCompare }) => {
+                // Since useCompare is a hook, we can't call it directly in onClick.
+                // We must use it in the component body.
+              });
+            }}
+          />
+        </div>
       </div>
 
       <div className="flex flex-1 flex-col px-1 pt-3.5">

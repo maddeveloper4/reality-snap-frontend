@@ -4,6 +4,7 @@ import { Inter } from 'next/font/google';
 import { ThemeProvider } from 'next-themes';
 import { AuthProvider } from '@/context/AuthContext';
 import { LanguageProvider } from '@/context/LanguageContext';
+import { CompareProvider } from '@/context/CompareContext';
 import { GoogleOAuthProvider } from '@react-oauth/google';
 import { Toaster, ToastBar, toast } from 'react-hot-toast';
 import Navbar from '@/components/layout/Navbar';
@@ -13,6 +14,7 @@ import MobileTabBar from '@/components/layout/MobileTabBar';
 import Footer from '@/components/layout/Footer';
 import CookieConsent from '@/components/layout/CookieConsent';
 import FloatingChatWidget from '@/components/chat/FloatingChatWidget';
+import CompareFloatingBar from '@/components/property/CompareFloatingBar';
 import Head from 'next/head';
 import { useRouter } from 'next/router';
 import { useEffect, useState } from 'react';
@@ -43,6 +45,7 @@ export default function App({ Component, pageProps }) {
   return (
     <GoogleOAuthProvider clientId={GOOGLE_CLIENT_ID}>
       <ThemeProvider attribute="class" defaultTheme="system" enableSystem>
+        <CompareProvider>
         <LanguageProvider>
         <AuthProvider>
           <Head>
@@ -78,6 +81,7 @@ export default function App({ Component, pageProps }) {
                 </ToastBar>
               )}
             </Toaster>
+            <CompareFloatingBar />
             {isNoLayout ? (
               <Component {...pageProps} />
             ) : isCustomLayout ? (
@@ -115,6 +119,7 @@ export default function App({ Component, pageProps }) {
           </div>
         </AuthProvider>
       </LanguageProvider>
+      </CompareProvider>
     </ThemeProvider>
     </GoogleOAuthProvider>
   );
