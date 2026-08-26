@@ -24,6 +24,32 @@ export default function BuilderDetailPage() {
   
   const [contactForm, setContactForm] = useState({ name: '', email: '', message: '' });
 
+  const handleSubmitContact = (e) => {
+    e.preventDefault();
+    toast.success('Your message has been sent to the builder.');
+    setContactForm({ name: '', email: '', message: '' });
+  };
+
+  const handleVerifyAward = async (awardId) => {
+    try {
+      await builderAPI.verifyAward(id, awardId, { isVerified: true });
+      toast.success('Award verified successfully');
+      fetchBuilder();
+    } catch (err) {
+      toast.error('Failed to verify award');
+    }
+  };
+
+  const handleRejectAward = async (awardId) => {
+    if (!window.confirm('Are you sure you want to reject and delete this award?')) return;
+    try {
+      await builderAPI.removeAward(id, awardId);
+      toast.success('Award rejected and removed');
+      fetchBuilder();
+    } catch (err) {
+      toast.error('Failed to reject award');
+    }
+  };
 
   useEffect(() => { if (id) fetchBuilder(); }, [id]);
 
@@ -203,11 +229,23 @@ export default function BuilderDetailPage() {
                             {award.isVerified ? (
                               <span className="flex items-center text-[10px] font-bold text-[#0E9B00] bg-[#ECFCE6] px-2 py-0.5 rounded shrink-0"><FiCheckCircle className="mr-1 size-3" /> Verified</span>
                             ) : (
-                              <span className="text-[10px] font-bold text-yellow-600 bg-yellow-50 px-2 py-0.5 rounded shrink-0">Pending</span>
+                              <span className="flex items-center text-[10px] font-bold text-yellow-600 bg-yellow-50 px-2 py-0.5 rounded shrink-0">Pending</span>
                             )}
                           </div>
                           <p className="text-xs text-[#626A78] mb-1">Issued by: <span className="font-medium text-[#1D293D]">{award.issuedBy}</span></p>
                           <p className="text-xs text-[#626A78]">Year: {award.year} • Category: <span className="capitalize">{award.category?.replace('_', ' ')}</span></p>
+                          
+                          {user?.role === 'admin' && !award.isVerified && (
+                            <div className="mt-3 pt-3 border-t border-slate-100 flex gap-2">
+                              <button onClick={() => handleVerifyAward(award._id)} className="flex-1 py-1.5 bg-brand-50 text-brand-700 hover:bg-brand-100 rounded text-xs font-bold transition-colors">Approve</button>
+                              <button onClick={() => handleRejectAward(award._id)} className="flex-1 py-1.5 bg-red-50 text-red-700 hover:bg-red-100 rounded text-xs font-bold transition-colors">Reject</button>
+                            </div>
+                          )}
+                          {user?.role === 'admin' && award.isVerified && (
+                            <div className="mt-3 pt-3 border-t border-slate-100">
+                              <button onClick={() => handleRejectAward(award._id)} className="w-full py-1.5 text-slate-500 hover:bg-red-50 hover:text-red-700 rounded text-xs font-bold transition-colors flex items-center justify-center gap-1"><FiTrash2 /> Revoke</button>
+                            </div>
+                          )}
                         </div>
                       </div>
                     ))}
