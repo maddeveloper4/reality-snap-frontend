@@ -31,25 +31,32 @@ export default function ComparePage() {
   const [selected, setSelected] = useState([]);
   const [loading, setLoading] = useState(true);
 
+  const { compareIds = [] } = require('@/context/CompareContext').useCompare ? require('@/context/CompareContext').useCompare() : {};
+
   useEffect(() => {
     if (!authLoading && !user) router.push('/auth/login');
-    if (user) init();
-  }, [user, authLoading]);
+    if (user && router.isReady) init();
+  }, [user, authLoading, router.isReady, router.query.ids, compareIds]);
 
   const init = async () => {
     setLoading(true);
     try {
       const queryIds = typeof router.query.ids === 'string' ? router.query.ids.split(',').filter(Boolean) : [];
+      // Combine queryIds and context compareIds
+      const allTargetIds = [...new Set([...queryIds, ...compareIds])];
+      
       const [savedRes, cmpRes] = await Promise.all([
         propertyAPI.getSaved().catch(() => ({ data: { data: [] } })),
-        queryIds.length ? comparisonAPI.compare({ propertyIds: queryIds }).catch(() => ({ data: { data: [] } })) : Promise.resolve({ data: { data: [] } }),
+        allTargetIds.length ? comparisonAPI.compare({ propertyIds: allTargetIds }).catch(() => ({ data: { data: [] } })) : Promise.resolve({ data: { data: [] } }),
       ]);
       const saved = savedRes.data.data || [];
       const cmp = cmpRes.data.data || [];
       const merged = [...cmp];
       saved.forEach((p) => { if (!merged.find((m) => m._id === p._id)) merged.push(p); });
       setPool(merged);
-      setSelected((queryIds.length ? queryIds : merged.slice(0, 3).map((p) => p._id)).slice(0, 3));
+      
+      // Auto-select up to 3 target IDs if present, otherwise fallback to first 3 saved
+      setSelected((allTargetIds.length ? allTargetIds : merged.slice(0, 3).map((p) => p._id)).slice(0, 3));
     } catch (err) { console.error(err); } finally { setLoading(false); }
   };
 
