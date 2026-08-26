@@ -60,7 +60,7 @@ describe('VendorDetailPage', () => {
     // Initially loading state (skeleton or null depending on implementation)
     // Wait for the vendor name to appear
     await waitFor(() => {
-      expect(screen.getByText('Test Vendor Co')).toBeInTheDocument();
+      expect(screen.getAllByText('Test Vendor Co')[0]).toBeInTheDocument();
     });
     
     expect(screen.getByText('We build great things.')).toBeInTheDocument();
@@ -73,7 +73,7 @@ describe('VendorDetailPage', () => {
     render(<VendorDetailPage />);
     
     await waitFor(() => {
-      expect(screen.getByText('Test Vendor Co')).toBeInTheDocument();
+      expect(screen.getAllByText('Test Vendor Co')[0]).toBeInTheDocument();
     });
     
     const writeReviewBtn = screen.getByRole('button', { name: /Write a Review/i });
