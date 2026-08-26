@@ -24,7 +24,7 @@ const PropertyMap = dynamic(() => import('@/components/map/PropertyMap'), {
 const filterOptions = {
   propertyType: [{ value: 'apartment', label: 'Apartment' }, { value: 'villa', label: 'Villa' }, { value: 'house', label: 'House' }, { value: 'commercial', label: 'Commercial' }, { value: 'land', label: 'Land' }],
   bedrooms: [{ value: '1', label: '1 BHK' }, { value: '2', label: '2 BHK' }, { value: '3', label: '3 BHK' }, { value: '4', label: '4 BHK' }, { value: '5', label: '5+ BHK' }],
-  furnishing: [{ value: 'furnished', label: 'Furnished' }, { value: 'semi_furnished', label: 'Semi Furnished' }, { value: 'unfurnished', label: 'Unfurnished' }],
+  furnishing: [{ value: 'furnished', label: 'Furnished' }, { value: 'fully-furnished', label: 'Fully Furnished' }, { value: 'semi-furnished', label: 'Semi Furnished' }, { value: 'unfurnished', label: 'Unfurnished' }],
   possessionStatus: [{ value: 'ready_to_move', label: 'Ready to Move' }, { value: 'under_construction', label: 'Under Construction' }],
   sort: [{ value: 'newest', label: 'Newest First' }, { value: 'price_asc', label: 'Price: Low to High' }, { value: 'price_desc', label: 'Price: High to Low' }, { value: 'views', label: 'Most Popular' }],
 };
@@ -794,10 +794,15 @@ export default function PropertiesPage() {
                               <div>
                                 <label className="block text-xs font-bold text-[#1D293D] mb-3">Possession</label>
                                 <div className="flex flex-wrap gap-2">
-                                  <button className="px-3 py-1.5 bg-slate-50 text-[#626A78] rounded-full text-[11px] font-bold border border-slate-100">Under Construction</button>
-                                  <button className="px-3 py-1.5 bg-[#1D293D] text-white rounded-full text-[11px] font-bold">Ready to move</button>
-                                  <button className="px-3 py-1.5 bg-slate-50 text-[#626A78] rounded-full text-[11px] font-bold border border-slate-100">In 1 year</button>
-                                  <button className="px-3 py-1.5 bg-slate-50 text-[#626A78] rounded-full text-[11px] font-bold border border-slate-100">In 2 years</button>
+                                  {filterOptions.possessionStatus.map((status) => (
+                                    <button 
+                                      key={status.value} 
+                                      onClick={() => setFilters({ ...filters, possessionStatus: filters.possessionStatus === status.value ? '' : status.value })}
+                                      className={`px-3 py-1.5 rounded-full text-[11px] font-bold border ${filters.possessionStatus === status.value ? 'bg-[#1D293D] text-white border-[#1D293D]' : 'bg-slate-50 text-[#626A78] border-slate-100'}`}
+                                    >
+                                      {status.label}
+                                    </button>
+                                  ))}
                                 </div>
                               </div>
 
@@ -860,10 +865,16 @@ export default function PropertiesPage() {
 
                               <div>
                                 <label className="block text-xs font-bold text-[#1D293D] mb-3">Furnishing Status</label>
-                                <div className="flex gap-2">
-                                  <button className="px-4 py-2 bg-[#1D293D] text-white rounded-full text-[11px] font-bold flex items-center gap-1"><FiCheck size={12} /> Furnished</button>
-                                  <button className="px-4 py-2 bg-white text-[#626A78] rounded-full text-[11px] font-bold border border-slate-200">Unfurnished</button>
-                                  <button className="px-4 py-2 bg-white text-[#626A78] rounded-full text-[11px] font-bold border border-slate-200">Semi-furnished</button>
+                                <div className="flex flex-wrap gap-2">
+                                  {filterOptions.furnishing.map((furnish) => (
+                                    <button 
+                                      key={furnish.value}
+                                      onClick={() => setFilters({ ...filters, furnishing: filters.furnishing === furnish.value ? '' : furnish.value })}
+                                      className={`px-4 py-2 rounded-full text-[11px] font-bold flex items-center gap-1 border ${filters.furnishing === furnish.value ? 'bg-[#1D293D] text-white border-[#1D293D]' : 'bg-white text-[#626A78] border-slate-200'}`}
+                                    >
+                                      {filters.furnishing === furnish.value && <FiCheck size={12} />} {furnish.label}
+                                    </button>
+                                  ))}
                                 </div>
                               </div>
 
@@ -877,11 +888,11 @@ export default function PropertiesPage() {
                                 </div>
                               </div>
 
-                              <label className="flex items-center gap-2 cursor-pointer group mt-2 border-t border-slate-100 pt-6">
-                                <div className="w-8 h-4 bg-[#0E9B00] rounded-full relative">
-                                  <div className="absolute right-1 top-0.5 w-3 h-3 bg-white rounded-full"></div>
+                              <label className="flex items-center gap-2 cursor-pointer group mt-2 border-t border-slate-100 pt-6" onClick={() => setFilters({ ...filters, isVerified: !filters.isVerified })}>
+                                <div className={`w-8 h-4 rounded-full relative transition-colors ${filters.isVerified ? 'bg-[#0E9B00]' : 'bg-slate-300'}`}>
+                                  <div className={`absolute top-0.5 w-3 h-3 bg-white rounded-full transition-all ${filters.isVerified ? 'right-1' : 'left-1'}`}></div>
                                 </div>
-                                <span className="text-sm font-bold text-[#1D293D]">RERA Approved only</span>
+                                <span className="text-sm font-bold text-[#1D293D]">Verified Properties Only</span>
                               </label>
 
                             </div>
