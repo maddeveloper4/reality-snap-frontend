@@ -15,10 +15,6 @@ export default function TicketDetailPage() {
   const [loading, setLoading] = useState(true);
   const [reply, setReply] = useState('');
   const [sending, setSending] = useState(false);
-  const [showEscalateModal, setShowEscalateModal] = useState(false);
-  const [escalateReason, setEscalateReason] = useState('');
-  const [escalateLevel, setEscalateLevel] = useState(1);
-  const [escalating, setEscalating] = useState(false);
 
   useEffect(() => {
     if (id) fetchTicket();
@@ -50,24 +46,6 @@ export default function TicketDetailPage() {
       toast.error('Failed to send reply');
     } finally {
       setSending(false);
-    }
-  };
-
-  const handleEscalate = async (e) => {
-    e.preventDefault();
-    if (!escalateReason.trim()) return;
-    
-    setEscalating(true);
-    try {
-      await supportAPI.escalate(id, { reason: escalateReason, level: Number(escalateLevel) });
-      setShowEscalateModal(false);
-      setEscalateReason('');
-      toast.success('Ticket escalated successfully');
-      fetchTicket();
-    } catch (err) {
-      toast.error('Failed to escalate ticket');
-    } finally {
-      setEscalating(false);
     }
   };
 
@@ -137,14 +115,6 @@ export default function TicketDetailPage() {
                     {ticket.status?.replace(/_/g, ' ')}
                   </span>
                 </div>
-                {!isClosed && !ticket.isEscalated && (
-                  <button
-                    onClick={() => setShowEscalateModal(true)}
-                    className="text-sm text-red-600 hover:text-red-700 font-medium hover:underline transition-colors"
-                  >
-                    Escalate Issue
-                  </button>
-                )}
               </div>
             </div>
           </div>
@@ -214,63 +184,6 @@ export default function TicketDetailPage() {
           </div>
         </main>
       </div>
-
-      {/* Escalate Modal */}
-      {showEscalateModal && (
-        <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/50 p-4">
-          <div className="bg-white dark:bg-slate-800 rounded-2xl w-full max-w-md shadow-xl overflow-hidden">
-            <div className="flex justify-between items-center p-6 border-b border-slate-200 dark:border-slate-700">
-              <h3 className="text-lg font-bold text-slate-900 dark:text-white flex items-center gap-2">
-                <FiAlertTriangle className="text-red-600" /> Escalate Ticket
-              </h3>
-              <button onClick={() => setShowEscalateModal(false)} className="text-slate-400 hover:text-slate-600 dark:hover:text-slate-300">
-                <FiX size={20} />
-              </button>
-            </div>
-            <form onSubmit={handleEscalate} className="p-6">
-              <div className="mb-4">
-                <label className="block text-sm font-medium text-slate-700 dark:text-slate-300 mb-1">Escalation Reason</label>
-                <textarea
-                  rows={3}
-                  required
-                  value={escalateReason}
-                  onChange={(e) => setEscalateReason(e.target.value)}
-                  placeholder="Why does this need to be escalated?"
-                  className="w-full px-3 py-2 rounded-lg border border-slate-300 dark:border-slate-600 bg-white dark:bg-slate-900 focus:outline-none focus:border-brand-500 resize-none text-sm"
-                />
-              </div>
-              <div className="mb-6">
-                <label className="block text-sm font-medium text-slate-700 dark:text-slate-300 mb-1">Escalation Level</label>
-                <select
-                  value={escalateLevel}
-                  onChange={(e) => setEscalateLevel(e.target.value)}
-                  className="w-full px-3 py-2 rounded-lg border border-slate-300 dark:border-slate-600 bg-white dark:bg-slate-900 focus:outline-none focus:border-brand-500 text-sm"
-                >
-                  <option value={1}>Level 1 - Urgent Attention</option>
-                  <option value={2}>Level 2 - Manager Review</option>
-                  <option value={3}>Level 3 - Critical Issue</option>
-                </select>
-              </div>
-              <div className="flex justify-end gap-3">
-                <button
-                  type="button"
-                  onClick={() => setShowEscalateModal(false)}
-                  className="px-4 py-2 rounded-lg text-sm font-medium text-slate-600 hover:bg-slate-100 dark:text-slate-300 dark:hover:bg-slate-700"
-                >
-                  Cancel
-                </button>
-                <button
-                  type="submit"
-                  disabled={escalating || !escalateReason.trim()}
-                  className="px-4 py-2 rounded-lg text-sm font-medium bg-red-600 text-white hover:bg-red-700 disabled:opacity-50"
-                >
-                  {escalating ? 'Escalating...' : 'Escalate Ticket'}
-                </button>
-              </div>
-            </form>
-          </div>
-        </div>
-      )}
     </div>
   );
 }
