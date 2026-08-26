@@ -10,14 +10,26 @@ const cap = (s) => (s ? String(s).replace(/_/g, ' ') : '—');
 
 const rows = [
   { label: 'Price', render: (p) => <span className="font-bold text-brand-600">{formatPrice(p.price)}{p.listingType === 'rent' ? '/mo' : ''}</span> },
-  { label: 'Price / sqft', render: (p) => (p.pricePerSqFt ? formatPrice(p.pricePerSqFt) : '—') },
+  { label: 'Price / sqft', render: (p) => {
+      const pricePerSqFt = p.pricePerSqFt || (p.price && (p.features?.areaSqFt || p.parcelAreaSqFt) ? Math.round(p.price / (p.features?.areaSqFt || p.parcelAreaSqFt)) : null);
+      return pricePerSqFt ? formatPrice(pricePerSqFt) : '—';
+    } 
+  },
   { label: 'Type', render: (p) => <span className="capitalize">{cap(p.propertyType)}</span> },
   { label: 'Listing', render: (p) => (p.listingType === 'rent' ? 'For Rent' : 'For Sale') },
-  { label: 'Bedrooms', render: (p) => (p.bedrooms ? `${p.bedrooms} BHK` : '—') },
-  { label: 'Bathrooms', render: (p) => (p.bathrooms ?? '—') },
-  { label: 'Area', render: (p) => (p.size ? formatArea(p.size) : '—') },
-  { label: 'Furnishing', render: (p) => <span className="capitalize">{cap(p.furnishing)}</span> },
-  { label: 'Possession', render: (p) => <span className="capitalize">{cap(p.possessionStatus)}</span> },
+  { label: 'Bedrooms', render: (p) => {
+      const bed = p.features?.bedrooms || p.bedrooms;
+      return bed ? `${bed} BHK` : '—';
+    } 
+  },
+  { label: 'Bathrooms', render: (p) => (p.features?.bathrooms || p.bathrooms ?? '—') },
+  { label: 'Area', render: (p) => {
+      const area = p.features?.areaSqFt || p.parcelAreaSqFt || p.area || p.size;
+      return area ? `${area} sq.ft.` : '—';
+    } 
+  },
+  { label: 'Furnishing', render: (p) => <span className="capitalize">{cap(p.features?.furnishing || p.furnishing)}</span> },
+  { label: 'Possession', render: (p) => <span className="capitalize">{cap(p.features?.possessionStatus || p.possessionStatus)}</span> },
   { label: 'Location', render: (p) => [p.address?.locality, p.address?.city].filter(Boolean).join(', ') || '—' },
   { label: 'AI Score', render: (p) => (p.aiScore?.overall ? <span className="inline-flex items-center justify-center w-8 h-8 rounded-full bg-brand-600 text-white text-xs font-bold">{p.aiScore.overall}</span> : '—') },
   { label: 'Verified', render: (p) => (p.isVerified ? <FiCheck className="text-brand-600" /> : '—') },
