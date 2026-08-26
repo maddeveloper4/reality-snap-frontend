@@ -48,7 +48,7 @@ export function AuthProvider({ children }) {
     try { await authAPI.logout(); } catch { }
     localStorage.removeItem('token');
     localStorage.removeItem('refreshToken');
-    window.location.href = '/';
+    window.location.assign('/');
   };
 
   const updateUser = (updates) => setUser((prev) => ({ ...prev, ...updates }));
