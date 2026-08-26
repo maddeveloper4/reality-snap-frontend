@@ -35,7 +35,7 @@ describe('VendorDetailPage', () => {
       data: {
         data: {
           _id: 'vendor-123',
-          companyName: 'Test Vendor Co',
+          name: 'Test Vendor Co',
           category: 'architect',
           about: 'We build great things.',
           rating: 4.5,
