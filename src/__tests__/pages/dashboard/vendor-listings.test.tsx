@@ -21,7 +21,7 @@ describe('VendorListingsPage', () => {
     (vendorAPI.getMyListings as jest.Mock).mockResolvedValue({
       data: {
         data: [
-          { _id: '1', title: 'Listing 1', status: 'active', type: 'service' },
+          { _id: '1', name: 'Listing 1', status: 'active', category: 'architect' },
         ]
       }
     });
