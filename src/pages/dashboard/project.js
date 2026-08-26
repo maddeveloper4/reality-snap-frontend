@@ -21,7 +21,6 @@ const STATUSES = [
   { value: 'upcoming', label: 'Upcoming' },
   { value: 'under_construction', label: 'Under Construction' },
   { value: 'ready_to_move', label: 'Ready to Move' },
-  { value: 'completed', label: 'Completed' },
 ];
 
 const STEPS = ['Basics', 'Location & Pricing', 'Details'];
