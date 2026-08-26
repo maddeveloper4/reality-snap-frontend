@@ -256,9 +256,9 @@ export default function AdminSupportPage() {
               </div>
 
               {selectedTicket.responses?.map((msg, i) => (
-                <div key={i} className={`flex flex-col ${msg.role === 'admin' ? 'items-end' : 'items-start'}`}>
-                  <div className={`max-w-[80%] rounded-2xl p-4 ${msg.role === 'admin' ? 'bg-brand-600 text-white rounded-br-sm' : 'bg-slate-100 dark:bg-slate-700 text-slate-900 dark:text-white rounded-bl-sm'}`}>
-                    <div className="text-xs opacity-70 mb-1 font-medium">{msg.role === 'admin' ? 'Support Team' : (msg.userName || selectedTicket.name || 'User')}</div>
+                <div key={i} className={`flex flex-col ${msg.senderType === 'admin' ? 'items-end' : 'items-start'}`}>
+                  <div className={`max-w-[80%] rounded-2xl p-4 ${msg.senderType === 'admin' ? 'bg-brand-600 text-white rounded-br-sm' : 'bg-slate-100 dark:bg-slate-700 text-slate-900 dark:text-white rounded-bl-sm'}`}>
+                    <div className="text-xs opacity-70 mb-1 font-medium">{msg.senderType === 'admin' ? 'Support Team' : (msg.senderName || selectedTicket.name || 'User')}</div>
                     <p className="text-sm whitespace-pre-wrap">{msg.message}</p>
                   </div>
                   <div className="text-[10px] text-slate-400 mt-1">{new Date(msg.createdAt).toLocaleString()}</div>
