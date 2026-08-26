@@ -164,7 +164,7 @@ export default function TicketDetailPage() {
             </div>
 
             {/* Replies */}
-            {ticket.replies?.map((r, i) => {
+            {ticket.responses?.map((r, i) => {
               const isSupport = r.user?._id !== user?._id;
               return (
                 <div key={i} className={`flex flex-col gap-1 max-w-[85%] ${isSupport ? 'ml-auto items-end' : ''}`}>
