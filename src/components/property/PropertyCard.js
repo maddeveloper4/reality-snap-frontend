@@ -46,7 +46,7 @@ export default function PropertyCard({
   // Conditionally use compare context (since this component might be used where CompareProvider isn't ready, though it's global now)
   const compareContext = require('@/context/CompareContext');
   const { compareIds = [], toggleCompare } = compareContext.useCompare ? compareContext.useCompare() : {};
-  const isCompared = compareIds.includes(_id);
+  const isCompared = compareIds.includes(property?._id);
 
   if (!property) return null;
 

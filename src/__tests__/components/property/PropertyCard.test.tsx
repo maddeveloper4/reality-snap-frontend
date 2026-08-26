@@ -12,7 +12,7 @@ jest.mock('@/context/AuthContext', () => ({
 
 jest.mock('@/services/api', () => ({
   propertyAPI: {
-    toggleLike: jest.fn(),
+    save: jest.fn(),
     delete: jest.fn(),
   },
 }));
@@ -20,6 +20,10 @@ jest.mock('@/services/api', () => ({
 jest.mock('react-hot-toast', () => ({
   success: jest.fn(),
   error: jest.fn(),
+}));
+
+jest.mock('@/context/CompareContext', () => ({
+  useCompare: jest.fn().mockReturnValue({ compareIds: [], toggleCompare: jest.fn() }),
 }));
 
 describe('PropertyCard', () => {
@@ -51,14 +55,14 @@ describe('PropertyCard', () => {
   it('allows user to toggle save property', async () => {
     const user = userEvent.setup();
     (useAuth as jest.Mock).mockReturnValue({ user: { _id: 'user-1' } });
-    (propertyAPI.toggleLike as jest.Mock).mockResolvedValue({ data: { message: 'Property saved' } });
+    (propertyAPI.save as jest.Mock).mockResolvedValue({ data: { message: 'Property saved' } });
 
     render(<PropertyCard property={mockProperty} />);
     
     const saveButton = screen.getByLabelText(/Save to favourites/i);
     await user.click(saveButton);
 
-    expect(propertyAPI.toggleLike).toHaveBeenCalledWith('prop-1');
+    expect(propertyAPI.save).toHaveBeenCalledWith('prop-1');
   });
 
   it('displays admin controls for admin users', () => {
