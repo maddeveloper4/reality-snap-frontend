@@ -170,6 +170,10 @@ export default function BuilderProfilePage() {
                     </div>
                   ))}
                 </div>
+              ) : (
+                <div className="text-center py-8 border-2 border-dashed border-slate-200 dark:border-slate-700 rounded-xl">
+                  <p className="text-sm text-slate-500">No awards added yet.</p>
+                </div>
               )}
             </div>
 
