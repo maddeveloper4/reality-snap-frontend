@@ -10,14 +10,14 @@ jest.mock('@/services/api');
 jest.mock('next/router', () => ({
   useRouter: jest.fn(),
 }));
-jest.mock('@/components/admin/EntityAdminPage', () => {
-  return function MockEntityAdminPage({ title, columns }: any) {
-    return (
-      <div data-testid="entity-admin-page">
-        <h1>{title}</h1>
-        <div data-testid="columns-count">{columns.length} columns</div>
-      </div>
-    );
+jest.mock('@/components/layout/Navbar', () => {
+  return function MockNavbar() {
+    return <div data-testid="navbar">Navbar</div>;
+  };
+});
+jest.mock('@/components/layout/AdminSidebar', () => {
+  return function MockAdminSidebar() {
+    return <div data-testid="admin-sidebar">Sidebar</div>;
   };
 });
 
@@ -38,14 +38,16 @@ describe('AdminUsersPage', () => {
     // EntityAdminPage internally checks AuthContext but since we mocked it, let's just ensure it renders our mock if no redirects in the wrapper
   });
 
-  it('renders EntityAdminPage with Users title', () => {
+  it('renders users page layout and fetches users', async () => {
     (useAuth as jest.Mock).mockReturnValue({ user: { role: 'admin' }, loading: false });
     
     render(<AdminUsers />);
     
-    expect(screen.getByTestId('entity-admin-page')).toBeInTheDocument();
-    expect(screen.getByText('Users')).toBeInTheDocument();
-    // Assuming columns length is at least 3 (Name, Role, Status, etc)
-    expect(screen.getByTestId('columns-count')).toHaveTextContent(/columns/);
+    expect(screen.getByTestId('navbar')).toBeInTheDocument();
+    expect(screen.getByTestId('admin-sidebar')).toBeInTheDocument();
+    
+    await waitFor(() => {
+      expect(adminAPI.getUsers).toHaveBeenCalled();
+    });
   });
 });
