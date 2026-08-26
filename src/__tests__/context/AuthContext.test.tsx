@@ -4,6 +4,12 @@ import userEvent from '@testing-library/user-event';
 import { AuthProvider, useAuth } from '@/context/AuthContext';
 import { authAPI } from '@/services/api';
 
+import { useRouter } from 'next/router';
+
+jest.mock('next/router', () => ({
+  useRouter: jest.fn(),
+}));
+
 jest.mock('@/services/api', () => ({
   authAPI: {
     getMe: jest.fn(),
@@ -11,12 +17,13 @@ jest.mock('@/services/api', () => ({
     logout: jest.fn(),
   },
 }));
-const originalAssign = window.location.assign;
-beforeAll(() => {
-  window.location.assign = jest.fn();
-});
-afterAll(() => {
-  window.location.assign = originalAssign;
+
+const mockPush = jest.fn();
+
+beforeEach(() => {
+  localStorage.clear();
+  jest.clearAllMocks();
+  (useRouter as jest.Mock).mockReturnValue({ push: mockPush });
 });
 
 const TestComponent = () => {
@@ -34,10 +41,7 @@ const TestComponent = () => {
 };
 
 describe('AuthContext', () => {
-  beforeEach(() => {
-    localStorage.clear();
-    jest.clearAllMocks();
-  });
+
 
   it('sets user when checkAuth succeeds', async () => {
     localStorage.setItem('token', 'fake-token');

@@ -1,5 +1,6 @@
 'use client';
 import { createContext, useContext, useState, useEffect } from 'react';
+import { useRouter } from 'next/router';
 import { authAPI, vendorAuthAPI } from '@/services/api';
 
 const AuthContext = createContext(null);
@@ -7,6 +8,7 @@ const AuthContext = createContext(null);
 export function AuthProvider({ children }) {
   const [user, setUser] = useState(null);
   const [loading, setLoading] = useState(true);
+  const router = useRouter();
 
   useEffect(() => {
     checkAuth();
@@ -48,7 +50,8 @@ export function AuthProvider({ children }) {
     try { await authAPI.logout(); } catch { }
     localStorage.removeItem('token');
     localStorage.removeItem('refreshToken');
-    window.location.assign('/');
+    setUser(null);
+    router.push('/');
   };
 
   const updateUser = (updates) => setUser((prev) => ({ ...prev, ...updates }));
