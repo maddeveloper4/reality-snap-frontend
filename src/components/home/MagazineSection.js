@@ -1,8 +1,46 @@
-import React from 'react';
+import React, { useState, useEffect } from 'react';
 import Link from 'next/link';
 import ImageWithFallback from '@/components/common/ImageWithFallback';
+import { magazineAPI } from '@/services/api';
 
-export default function MagazineSection({ articles = [] }) {
+const categories = [
+  { id: '', name: 'All' },
+  { id: 'news', name: 'News' },
+  { id: 'market_trends', name: 'Market Reports' },
+  { id: 'buying_guide', name: 'Buyer Guides' },
+  { id: 'magazine_edition', name: 'Magazine Editions' },
+];
+
+export default function MagazineSection({ articles: initialArticles = [] }) {
+  const [activeCategory, setActiveCategory] = useState('');
+  const [articles, setArticles] = useState(initialArticles);
+  const [loading, setLoading] = useState(false);
+
+  // Update articles if initialArticles changes (e.g. from SSR/parent fetch)
+  useEffect(() => {
+    if (activeCategory === '') {
+      setArticles(initialArticles);
+    }
+  }, [initialArticles]);
+
+  useEffect(() => {
+    if (activeCategory === '' && initialArticles.length > 0) return; // Use initial if 'All'
+
+    const fetchArts = async () => {
+      setLoading(true);
+      try {
+        const params = { limit: 3, status: 'published' };
+        if (activeCategory) params.category = activeCategory;
+        const res = await magazineAPI.getAll(params);
+        setArticles(res.data?.data || []);
+      } catch (err) {
+        console.error(err);
+      } finally {
+        setLoading(false);
+      }
+    };
+    fetchArts();
+  }, [activeCategory]);
 
   return (
     <div className="py-20 px-4 max-w-6xl mx-auto">
@@ -17,12 +55,19 @@ export default function MagazineSection({ articles = [] }) {
       
       {/* Filter Pills */}
       <div className="flex flex-wrap gap-3 mb-10 overflow-x-auto pb-2">
-        <button className="bg-[#0E9B00] text-white px-5 py-2 rounded-full text-xs font-bold whitespace-nowrap">All</button>
-        <button className="bg-slate-50 text-slate-500 hover:bg-slate-100 px-5 py-2 rounded-full text-xs font-bold whitespace-nowrap transition-colors">News</button>
-        <button className="bg-slate-50 text-slate-500 hover:bg-slate-100 px-5 py-2 rounded-full text-xs font-bold whitespace-nowrap transition-colors">Market Reports</button>
-        <button className="bg-slate-50 text-slate-500 hover:bg-slate-100 px-5 py-2 rounded-full text-xs font-bold whitespace-nowrap transition-colors">Buyer Guides</button>
-        <button className="bg-slate-50 text-slate-500 hover:bg-slate-100 px-5 py-2 rounded-full text-xs font-bold whitespace-nowrap transition-colors">Investment Tips</button>
-        <button className="bg-slate-50 text-slate-500 hover:bg-slate-100 px-5 py-2 rounded-full text-xs font-bold whitespace-nowrap transition-colors">Area Insights</button>
+        {categories.map((cat) => (
+          <button
+            key={cat.id}
+            onClick={() => setActiveCategory(cat.id)}
+            className={`px-5 py-2 rounded-full text-xs font-bold whitespace-nowrap transition-colors ${
+              activeCategory === cat.id 
+                ? 'bg-[#0E9B00] text-white' 
+                : 'bg-slate-50 text-slate-500 hover:bg-slate-100'
+            }`}
+          >
+            {cat.name}
+          </button>
+        ))}
       </div>
 
       {/* Articles Grid */}
