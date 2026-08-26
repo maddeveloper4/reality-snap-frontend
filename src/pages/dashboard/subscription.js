@@ -140,7 +140,7 @@ export default function DashboardSubscription() {
               <table className="w-full text-sm">
                 <thead><tr className="border-b border-slate-200 dark:border-slate-700">
                   <th className="text-left py-2 text-slate-500 font-medium">Date</th>
-                  <th className="text-left py-2 text-slate-500 font-medium">Plan</th>
+                  <th className="text-left py-2 text-slate-500 font-medium">Details</th>
                   <th className="text-left py-2 text-slate-500 font-medium">Amount</th>
                   <th className="text-left py-2 text-slate-500 font-medium">Status</th>
                   <th className="text-right py-2 text-slate-500 font-medium">Action</th>
@@ -149,7 +149,10 @@ export default function DashboardSubscription() {
                   {history.map((h) => (
                     <tr key={h._id} className="border-b border-slate-100 dark:border-slate-700/50">
                       <td className="py-3 text-slate-600 dark:text-slate-300">{new Date(h.createdAt).toLocaleDateString('en-IN')}</td>
-                      <td className="py-3 text-slate-900 dark:text-white capitalize">{h.plan}</td>
+                      <td className="py-3">
+                        <div className="text-slate-900 dark:text-white capitalize">{h.purpose?.replace(/_/g, ' ') || 'Subscription'}</div>
+                        {h.invoiceNumber && <div className="text-xs text-slate-500 font-mono mt-0.5">{h.invoiceNumber}</div>}
+                      </td>
                       <td className="py-3 font-medium text-slate-900 dark:text-white">{formatPrice(h.amount)}</td>
                       <td className="py-3">
                         <span className={`px-2 py-0.5 text-xs rounded-full ${h.status === 'captured' ? 'bg-green-100 text-green-700' : h.status === 'refund_requested' ? 'bg-amber-100 text-amber-700' : 'bg-slate-100 text-slate-700'}`}>
