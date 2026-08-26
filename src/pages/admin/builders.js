@@ -62,7 +62,6 @@ export default function AdminBuilders() {
             </div>
           ),
         },
-        { key: 'status', header: 'Status', render: (b) => <StatusBadge value={b.status} /> },
       ]}
     />
   );
