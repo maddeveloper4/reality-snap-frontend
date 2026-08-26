@@ -47,10 +47,10 @@ export default function BuilderProfilePage() {
     e.preventDefault();
     if (!builder?._id) return;
     try {
-      await builderAPI.addAward(builder._id, {
-        ...newAward,
-        year: Number(newAward.year)
-      });
+      const payload = { ...newAward, year: Number(newAward.year) };
+      if (!payload.certificateUrl) delete payload.certificateUrl;
+
+      await builderAPI.addAward(builder._id, payload);
       toast.success('Award added successfully');
       setShowAwardModal(false);
       setNewAward({ title: '', issuedBy: '', year: new Date().getFullYear(), category: 'architecture', certificateUrl: '' });
@@ -202,9 +202,9 @@ export default function BuilderProfilePage() {
                   >
                     <option value="architecture">Architecture</option>
                     <option value="sustainability">Sustainability</option>
-                    <option value="innovation">Innovation</option>
-                    <option value="safety">Safety</option>
+                    <option value="delivery_excellence">Delivery Excellence</option>
                     <option value="luxury">Luxury</option>
+                    <option value="affordable_housing">Affordable Housing</option>
                     <option value="other">Other</option>
                   </select>
                 </div>
