@@ -184,10 +184,13 @@ export default function VendorDetailPage() {
                   <p className="text-xs font-bold text-[#626A78] mb-1">Starting from</p>
                   <p className="text-2xl font-bold text-[#1D293D]">₹{vendor.pricing?.startingPrice || vendor.price || '3 Lakhs'}</p>
                 </div>
-                <div className="flex gap-3">
-                  <a href={`tel:${vendor.phone}`} className="inline-block px-10 py-3 bg-[#0E9B00] hover:bg-[#0F7715] text-white font-bold rounded-full transition-colors text-center text-sm shadow-sm shadow-[#0E9B00]/20">
-                    Call Now
-                  </a>
+                <div className="flex flex-wrap gap-3">
+                  <button onClick={() => setShowQuoteModal(true)} className="inline-block px-8 py-3 bg-white border-2 border-[#1D293D] hover:bg-slate-50 text-[#1D293D] font-bold rounded-full transition-colors text-center text-sm shadow-sm">
+                    Request Quote
+                  </button>
+                  <button onClick={() => setShowBookSlotModal(true)} className="inline-block px-8 py-3 bg-[#0E9B00] hover:bg-[#0F7715] text-white font-bold rounded-full transition-colors text-center text-sm shadow-sm shadow-[#0E9B00]/20">
+                    Book Consultation
+                  </button>
                 </div>
               </div>
 
@@ -875,6 +878,60 @@ export default function VendorDetailPage() {
               <button onClick={() => setShowQuoteModal(false)} className="flex-1 py-3 bg-slate-100 text-[#4B566B] rounded-xl text-sm font-bold hover:bg-slate-200 transition-colors">Cancel</button>
               <button onClick={handleRequestQuote} disabled={!quoteForm.name || !quoteForm.phone} className="flex-1 py-3 bg-[#0E9B00] text-white rounded-xl text-sm font-bold hover:bg-[#0F7715] shadow-md transition-colors disabled:opacity-50">Submit Request</button>
             </div>
+          </div>
+        </div>
+      )}
+      {/* Book Slot Modal */}
+      {showBookSlotModal && (
+        <div className="fixed inset-0 bg-black/60 backdrop-blur-sm flex items-center justify-center z-50 p-4" onClick={() => setShowBookSlotModal(false)}>
+          <div className="bg-white rounded-2xl p-8 w-full max-w-lg shadow-2xl transform transition-all max-h-[90vh] overflow-y-auto" onClick={(e) => e.stopPropagation()}>
+            <div className="flex items-center justify-between mb-6">
+              <h3 className="text-xl font-bold text-[#1D293D]">Book Consultation</h3>
+              <button onClick={() => setShowBookSlotModal(false)} className="text-slate-400 hover:text-slate-600"><FiX size={24} /></button>
+            </div>
+            
+            <div className="mb-6">
+              <label className="block text-sm font-bold text-[#1D293D] mb-3">Available Slots</label>
+              {slots.length === 0 ? (
+                <p className="text-sm text-slate-500 bg-slate-50 p-4 rounded-lg text-center">No available slots found for this vendor.</p>
+              ) : (
+                <div className="grid grid-cols-2 gap-3">
+                  {slots.map(slot => (
+                    <button 
+                      key={slot._id}
+                      onClick={() => setSelectedSlot(slot)}
+                      className={`p-3 rounded-xl border text-left transition ${selectedSlot?._id === slot._id ? 'border-[#0E9B00] bg-[#ECFCE6]' : 'border-slate-200 hover:border-brand-300'}`}
+                    >
+                      <div className="text-sm font-bold text-[#1D293D]">{new Date(slot.date).toLocaleDateString()}</div>
+                      <div className="text-xs text-slate-500 mt-1">{slot.timeSlot}</div>
+                    </button>
+                  ))}
+                </div>
+              )}
+            </div>
+
+            {selectedSlot && (
+              <form onSubmit={handleBookSlot} className="space-y-4 border-t border-slate-100 pt-6">
+                <div>
+                  <label className="block text-xs font-semibold text-[#1D293D] mb-1.5">Your Name</label>
+                  <input required type="text" value={bookSlotForm.clientName} onChange={e => setBookSlotForm({...bookSlotForm, clientName: e.target.value})} className="w-full px-4 py-2.5 rounded-xl border border-slate-200 text-sm focus:outline-none focus:border-[#0E9B00]" />
+                </div>
+                <div>
+                  <label className="block text-xs font-semibold text-[#1D293D] mb-1.5">Phone Number</label>
+                  <input required type="tel" value={bookSlotForm.clientPhone} onChange={e => setBookSlotForm({...bookSlotForm, clientPhone: e.target.value})} className="w-full px-4 py-2.5 rounded-xl border border-slate-200 text-sm focus:outline-none focus:border-[#0E9B00]" />
+                </div>
+                <div>
+                  <label className="block text-xs font-semibold text-[#1D293D] mb-1.5">Email</label>
+                  <input required type="email" value={bookSlotForm.clientEmail} onChange={e => setBookSlotForm({...bookSlotForm, clientEmail: e.target.value})} className="w-full px-4 py-2.5 rounded-xl border border-slate-200 text-sm focus:outline-none focus:border-[#0E9B00]" />
+                </div>
+                <div>
+                  <label className="block text-xs font-semibold text-[#1D293D] mb-1.5">Notes (Optional)</label>
+                  <textarea value={bookSlotForm.userNotes} onChange={e => setBookSlotForm({...bookSlotForm, userNotes: e.target.value})} className="w-full px-4 py-2.5 rounded-xl border border-slate-200 text-sm focus:outline-none focus:border-[#0E9B00] resize-none" rows="2"></textarea>
+                </div>
+                
+                <button type="submit" className="w-full py-3 mt-4 bg-[#0E9B00] text-white rounded-xl text-sm font-bold hover:bg-[#0F7715] shadow-md transition-colors">Confirm Booking</button>
+              </form>
+            )}
           </div>
         </div>
       )}
