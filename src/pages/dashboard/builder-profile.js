@@ -335,7 +335,7 @@ export default function BuilderProfilePage() {
                   <div>
                     <label className="block text-sm font-medium text-slate-700 dark:text-slate-300 mb-1">Company Logo</label>
                     <div className="flex items-center gap-3">
-                      {editForm.logo && editForm.logo.trim() !== '' && (
+                      {typeof editForm.logo === 'string' && editForm.logo.trim() !== '' && (
                         <img 
                           src={editForm.logo} 
                           alt="Logo" 
@@ -349,7 +349,7 @@ export default function BuilderProfilePage() {
                   <div>
                     <label className="block text-sm font-medium text-slate-700 dark:text-slate-300 mb-1">Cover Image</label>
                     <div className="flex items-center gap-3">
-                      {editForm.coverImage && editForm.coverImage.trim() !== '' && (
+                      {typeof editForm.coverImage === 'string' && editForm.coverImage.trim() !== '' && (
                         <img 
                           src={editForm.coverImage} 
                           alt="Cover" 
