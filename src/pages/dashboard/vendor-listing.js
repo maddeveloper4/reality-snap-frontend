@@ -8,6 +8,7 @@ import { VENDOR_CATEGORIES, VENDOR_PRICING_TYPES } from '@/utils/dashboardNav';
 import { HYDERABAD_LOCALITIES, CITY, STATE } from '@/utils/locations';
 import toast from 'react-hot-toast';
 import { FiArrowLeft, FiArrowRight, FiPlus, FiX, FiLock, FiShield } from 'react-icons/fi';
+import ImageCropperModal from '@/components/common/ImageCropperModal';
 
 
 const steps = ['Business', 'Experience', 'Location & Contact', 'Pricing & Media', 'Review'];
@@ -28,6 +29,12 @@ export default function VendorListingPage() {
   const [step, setStep] = useState(0);
   const [loading, setLoading] = useState(false);
   const [hydrating, setHydrating] = useState(false);
+  const [cropperState, setCropperState] = useState({
+    isOpen: false,
+    imageSrc: '',
+    type: 'logo',
+    aspectRatio: 1
+  });
   const [kycStatus, setKycStatus] = useState('loading');
   const [form, setForm] = useState(emptyForm);
 
@@ -85,6 +92,30 @@ export default function VendorListingPage() {
     } else {
       setForm((f) => ({ ...f, [field]: value }));
     }
+  };
+
+  const handleImageUpload = (e, type) => {
+    const file = e.target.files?.[0];
+    if (file) {
+      const reader = new FileReader();
+      reader.onload = () => {
+        setCropperState({
+          isOpen: true,
+          imageSrc: reader.result,
+          type,
+          aspectRatio: type === 'logo' ? 1 : 16 / 9
+        });
+      };
+      reader.readAsDataURL(file);
+    }
+    e.target.value = '';
+  };
+
+  const handleCropComplete = async (croppedBlob) => {
+    const { type } = cropperState;
+    setCropperState({ ...cropperState, isOpen: false });
+    const file = new File([croppedBlob], `${type}.jpg`, { type: 'image/jpeg' });
+    await handleFileUpload(file, type);
   };
 
   const handleFileUpload = async (file, field, index = null) => {
@@ -354,9 +385,7 @@ export default function VendorListingPage() {
                       <input 
                         type="file" 
                         accept="image/*"
-                        onChange={(e) => {
-                          if (e.target.files?.[0]) handleFileUpload(e.target.files[0], 'logo');
-                        }}
+                        onChange={(e) => handleImageUpload(e, 'logo')}
                         className="text-xs file:mr-4 file:py-2 file:px-4 file:rounded-full file:border-0 file:text-xs file:font-semibold file:bg-brand-50 file:text-brand-700 hover:file:bg-brand-100 dark:file:bg-brand-900/20 dark:file:text-brand-300 w-full"
                       />
                       {form.logo && <span className="text-xs text-green-600 font-medium">Uploaded</span>}
@@ -368,9 +397,7 @@ export default function VendorListingPage() {
                       <input 
                         type="file" 
                         accept="image/*"
-                        onChange={(e) => {
-                          if (e.target.files?.[0]) handleFileUpload(e.target.files[0], 'coverImage');
-                        }}
+                        onChange={(e) => handleImageUpload(e, 'coverImage')}
                         className="text-xs file:mr-4 file:py-2 file:px-4 file:rounded-full file:border-0 file:text-xs file:font-semibold file:bg-brand-50 file:text-brand-700 hover:file:bg-brand-100 dark:file:bg-brand-900/20 dark:file:text-brand-300 w-full"
                       />
                       {form.coverImage && <span className="text-xs text-green-600 font-medium">Uploaded</span>}
@@ -509,6 +536,14 @@ export default function VendorListingPage() {
           </div>
         </main>
       </div>
+      
+      <ImageCropperModal
+        isOpen={cropperState.isOpen}
+        onClose={() => setCropperState({ ...cropperState, isOpen: false })}
+        imageSrc={cropperState.imageSrc}
+        aspectRatio={cropperState.aspectRatio}
+        onCropComplete={handleCropComplete}
+      />
     </div>
   );
 }
