@@ -123,7 +123,8 @@ export default function BuilderProfilePage() {
     try {
       const res = await uploadAPI.uploadProfileImage(formData); // Using the same upload function
       if (res.data.data?.[0]) {
-        setEditForm(prev => ({ ...prev, [type]: res.data.data[0] }));
+        const imageUrl = res.data.data[0].url || res.data.data[0];
+        setEditForm(prev => ({ ...prev, [type]: imageUrl }));
         toast.success(`${type === 'logo' ? 'Logo' : 'Cover image'} uploaded`);
       }
     } catch (err) {
@@ -147,8 +148,8 @@ export default function BuilderProfilePage() {
         contactPhone: editForm.contactPhone,
         website: editForm.website,
         city: editForm.city,
-        logo: editForm.logo,
-        coverImage: editForm.coverImage,
+        logo: typeof editForm.logo === 'object' ? editForm.logo.url : editForm.logo,
+        coverImage: typeof editForm.coverImage === 'object' ? editForm.coverImage.url : editForm.coverImage,
       };
       await builderAPI.update(builder._id, payload);
       toast.success('Profile updated successfully');
