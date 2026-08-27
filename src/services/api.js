@@ -494,26 +494,52 @@ export const notificationsAPI = {
 };
 
 export const adminAPI = {
+  // Dashboard & Analytics
+  getDashboard: () => api.get('/admin/dashboard'),
+  getAnalytics: (params) => api.get('/admin/analytics', { params }),
+  getRevenue: (params) => api.get('/admin/revenue', { params }),
+
   // KYC & Verification
   getPendingKYC: (params) => api.get('/admin/kyc/pending', { params }),
   approveKYC: (id) => api.patch(`/admin/kyc/${id}/approve`),
   rejectKYC: (id, reason) => api.patch(`/admin/kyc/${id}/reject`, { reason }),
 
-  // Entities & Moderation
+  // Moderation
+  getModerationQueue: () => api.get('/admin/moderation/queue'),
+  moderateProperty: (id, data) => api.patch(`/admin/moderation/properties/${id}`, data),
+  bulkApprove: (data) => api.post('/admin/moderation/bulk-approve', data),
   moderateEntity: (type, id, data) => api.patch(`/admin/entities/${type}/${id}/moderate`, data),
   getReportedEntities: (params) => api.get('/admin/entities/reported', { params }),
   
-  // Analytics
-  getAnalytics: (params) => api.get('/admin/analytics', { params }),
+  // Entity Management (Generic)
+  listEntities: (type, params) => api.get(`/admin/entities/${type}`, { params }),
+  deleteEntity: (type, id) => api.delete(`/admin/entities/${type}/${id}`),
 
   // Audit Logs
   getAuditLogs: (params) => api.get('/admin/audit-logs', { params }),
 
-  // Users
+  // Users & Roles
   getUsers: (params) => api.get('/admin/users', { params }),
-  assignRole: (id, role) => api.post(`/admin/users/${id}/assign-role`, { role }),
+  createUser: (data) => api.post('/admin/users', data),
+  updateUser: (id, data) => api.patch(`/admin/users/${id}`, data),
+  toggleUserStatus: (id, isActive) => api.patch(`/admin/users/${id}/status`, { isActive }),
+  assignRole: (id, roleId) => api.post(`/admin/users/${id}/assign-role`, { roleId }),
   banUser: (id) => api.post(`/admin/users/${id}/ban`),
   unbanUser: (id) => api.post(`/admin/users/${id}/unban`),
+  
+  getRoles: () => api.get('/admin/roles'),
+  getRole: (id) => api.get(`/admin/roles/${id}`),
+  createRole: (data) => api.post('/admin/roles', data),
+  updateRole: (id, data) => api.patch(`/admin/roles/${id}`, data),
+  deleteRole: (id) => api.delete(`/admin/roles/${id}`),
+
+  // Subscriptions
+  getSubscriptions: (params) => api.get('/admin/subscriptions', { params }),
+
+  // Settings & Exports
+  manageSEO: (data) => api.put('/admin/settings/seo', data),
+  manageBanners: (data) => api.put('/admin/settings/banners', data),
+  exportData: (data) => api.post('/admin/exports', data, { responseType: 'blob' }),
 };
 
 export default api;
