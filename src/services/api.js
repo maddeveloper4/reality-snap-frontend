@@ -157,15 +157,15 @@ export const projectAPI = {
   create: (data) => api.post('/projects', data),
   update: (id, data) => api.patch(`/projects/${id}`, data),
   delete: (id) => api.delete(`/projects/${id}`),
+  addDocument: (id, data) => api.post(`/projects/${id}/documents`, data),
+  removeDocument: (id, docId) => api.delete(`/projects/${id}/documents/${docId}`),
   addMilestone: (id, data) => api.post(`/projects/${id}/milestones`, data),
   updateMilestone: (id, milestoneId, data) => api.patch(`/projects/${id}/milestones/${milestoneId}`, data),
-  deleteMilestone: (id, milestoneId) => api.delete(`/projects/${id}/milestones/${milestoneId}`),
+  removeMilestone: (id, milestoneId) => api.delete(`/projects/${id}/milestones/${milestoneId}`),
   addFloorPlan: (id, data) => api.post(`/projects/${id}/floor-plans`, data),
-  deleteFloorPlan: (id, floorPlanId) => api.delete(`/projects/${id}/floor-plans/${floorPlanId}`),
+  removeFloorPlan: (id, planId) => api.delete(`/projects/${id}/floor-plans/${planId}`),
   addBankPartner: (id, data) => api.post(`/projects/${id}/bank-partners`, data),
-  deleteBankPartner: (id, partnerId) => api.delete(`/projects/${id}/bank-partners/${partnerId}`),
-  addDocument: (id, data) => api.post(`/projects/${id}/documents`, data),
-  deleteDocument: (id, docId) => api.delete(`/projects/${id}/documents/${docId}`),
+  removeBankPartner: (id, partnerId) => api.delete(`/projects/${id}/bank-partners/${partnerId}`),
 };
 
 export const builderAPI = {
