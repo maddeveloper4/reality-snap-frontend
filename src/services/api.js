@@ -100,6 +100,7 @@ export const vendorAPI = {
   create: (data) => api.post('/vendors', data),
   update: (id, data) => api.patch(`/vendors/${id}`, data),
   delete: (id) => api.delete(`/vendors/${id}`),
+  verify: (id, data) => api.patch(`/vendors/${id}/verify`, data),
   getCategories: () => api.get('/vendors/categories'),
   getByCategory: (cat) => api.get(`/vendors/category/${cat}`),
   getMyProfile: () => api.get('/vendors/my-profile'),
@@ -191,6 +192,7 @@ export const agentAPI = {
   create: (data) => api.post('/agents', data),
   update: (id, data) => api.patch(`/agents/${id}`, data),
   delete: (id) => api.delete(`/agents/${id}`),
+  verify: (id, data) => api.patch(`/agents/${id}/verify`, data),
   getStats: (id) => api.get(`/agents/${id}/stats`),
 };
 
