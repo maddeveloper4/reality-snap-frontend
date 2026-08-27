@@ -2,6 +2,7 @@
 import Link from 'next/link';
 import { useRouter } from 'next/router';
 import { useAuth } from '@/context/AuthContext';
+import { useLanguage } from '@/context/LanguageContext';
 import {
   FiUsers, FiShield, FiDollarSign, FiTrendingUp, FiBarChart2, FiFileText,
   FiPackage, FiSettings, FiLogOut, FiHome, FiGrid, FiBriefcase, FiLayers,
@@ -58,6 +59,7 @@ export function getAdminLinks(role) {
 export default function AdminSidebar() {
   const router = useRouter();
   const { logout, user } = useAuth();
+  const { t } = useLanguage();
   const isActive = (href) => router.pathname === href;
 
   if (!user) return null;
@@ -68,7 +70,7 @@ export default function AdminSidebar() {
     <>
       {/* Desktop rail */}
       <aside className="w-64 shrink-0 min-h-[calc(100vh-64px)] bg-white dark:bg-ink-900 border-r border-ink-100 dark:border-white/10 p-4 hidden lg:block">
-        <h2 className="text-xs font-semibold text-ink-300 uppercase tracking-wider mb-3 px-3">Admin Panel</h2>
+        <h2 className="text-xs font-semibold text-ink-300 uppercase tracking-wider mb-3 px-3">{t('Admin Panel')}</h2>
         <nav className="space-y-1">
           {adminLinks.map(({ href, label, icon: Icon }) => (
             <Link
@@ -81,7 +83,7 @@ export default function AdminSidebar() {
                   : 'text-ink-600 dark:text-slate-300 hover:bg-ink-50 dark:hover:bg-white/5'
               }`}
             >
-              <Icon size={18} /> {label}
+              <Icon size={16} /> {t(label)}
             </Link>
           ))}
         </nav>
@@ -89,7 +91,7 @@ export default function AdminSidebar() {
           onClick={logout}
           className="flex items-center gap-3 px-3 py-2.5 mt-4 text-sm font-medium text-orange-600 hover:bg-orange-50 dark:hover:bg-orange-500/10 rounded-lg w-full"
         >
-          <FiLogOut size={18} /> Logout
+          <FiLogOut size={18} /> {t('nav.logout')}
         </button>
       </aside>
 
