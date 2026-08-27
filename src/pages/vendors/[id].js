@@ -191,6 +191,11 @@ export default function VendorDetailPage() {
                   <button onClick={() => setShowBookSlotModal(true)} className="inline-block px-8 py-3 bg-[#0E9B00] hover:bg-[#0F7715] text-white font-bold rounded-full transition-colors text-center text-sm shadow-sm shadow-[#0E9B00]/20">
                     Book Consultation
                   </button>
+                  {(user?._id === vendor?.userId?._id || user?._id === vendor?.userId || user?.role === 'admin') && (
+                    <button onClick={() => setShowAddSlotModal(true)} className="inline-block px-6 py-3 bg-[#1D293D] hover:bg-slate-800 text-white font-bold rounded-full transition-colors text-center text-sm shadow-sm flex items-center gap-2">
+                      <FiPlus size={16} /> Add Slot
+                    </button>
+                  )}
                 </div>
               </div>
 

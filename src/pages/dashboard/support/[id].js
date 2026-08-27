@@ -3,7 +3,7 @@ import { useRouter } from 'next/router';
 import { useAuth } from '@/context/AuthContext';
 import { supportAPI } from '@/services/api';
 
-import { FiArrowLeft, FiMessageSquare, FiClock, FiSend, FiAlertTriangle, FiX } from 'react-icons/fi';
+import { FiArrowLeft, FiMessageSquare, FiClock, FiSend, FiAlertTriangle, FiX, FiPaperclip } from 'react-icons/fi';
 import toast from 'react-hot-toast';
 
 export default function TicketDetailPage() {
@@ -14,6 +14,7 @@ export default function TicketDetailPage() {
   const [ticket, setTicket] = useState(null);
   const [loading, setLoading] = useState(true);
   const [reply, setReply] = useState('');
+  const [attachment, setAttachment] = useState(null);
   const [sending, setSending] = useState(false);
 
   useEffect(() => {
@@ -34,18 +35,42 @@ export default function TicketDetailPage() {
 
   const handleReply = async (e) => {
     e.preventDefault();
-    if (!reply.trim()) return;
+    if (!reply.trim() && !attachment) return;
     
     setSending(true);
     try {
-      await supportAPI.reply(id, { message: reply });
+      let attachmentUrl = null;
+      if (attachment) {
+        const formData = new FormData();
+        formData.append('documents', attachment);
+        const { uploadAPI } = await import('@/services/api');
+        const uploadRes = await uploadAPI.documents(formData);
+        attachmentUrl = uploadRes.data.data?.[0]?.url || uploadRes.data.url;
+      }
+
+      await supportAPI.reply(id, { 
+        message: reply || 'Sent an attachment',
+        attachment: attachmentUrl
+      });
       setReply('');
+      setAttachment(null);
       toast.success('Reply sent');
       fetchTicket();
     } catch (err) {
       toast.error('Failed to send reply');
     } finally {
       setSending(false);
+    }
+  };
+
+  const handleEscalate = async () => {
+    if (!window.confirm('Are you sure you want to escalate this ticket to a senior agent?')) return;
+    try {
+      await supportAPI.escalate(id, { reason: 'User requested escalation' });
+      toast.success('Ticket escalated successfully');
+      fetchTicket();
+    } catch (err) {
+      toast.error(err.response?.data?.message || 'Failed to escalate ticket');
     }
   };
 
@@ -104,8 +129,16 @@ export default function TicketDetailPage() {
                   )}
                 </div>
               </div>
-              <div className="flex flex-col items-end gap-2">
+                <div className="flex flex-col items-end gap-2">
                 <div className="flex items-center gap-2">
+                  {!isClosed && !ticket.isEscalated && (
+                    <button 
+                      onClick={handleEscalate}
+                      className="px-3 py-1 text-sm font-medium text-red-600 bg-red-50 hover:bg-red-100 rounded-full transition-colors flex items-center gap-1"
+                    >
+                      <FiAlertTriangle size={14} /> Escalate
+                    </button>
+                  )}
                   {ticket.isEscalated && (
                     <span className="px-3 py-1 rounded-full text-sm font-medium bg-red-100 text-red-700 flex items-center gap-1">
                       <FiAlertTriangle size={14} /> Escalated (L{ticket.escalationLevel || 1})
@@ -149,6 +182,11 @@ export default function TicketDetailPage() {
                       : 'bg-white dark:bg-slate-800 border border-slate-200 dark:border-slate-700 text-slate-700 dark:text-slate-300 rounded-tl-sm'
                   }`}>
                     {r.message}
+                    {r.attachment && (
+                      <a href={r.attachment} target="_blank" rel="noopener noreferrer" className="block mt-2 text-xs underline opacity-80 hover:opacity-100 flex items-center gap-1">
+                        <FiPaperclip /> View Attachment
+                      </a>
+                    )}
                   </div>
                 </div>
               );
@@ -170,10 +208,26 @@ export default function TicketDetailPage() {
                   placeholder="Type your reply here..."
                   className="w-full px-4 py-3 rounded-xl border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-900/50 text-slate-900 dark:text-white placeholder-slate-400 focus:outline-none focus:ring-2 focus:ring-brand-500/20 focus:border-brand-500 resize-none transition-colors"
                 />
-                <div className="flex justify-end">
+                <div className="flex items-center justify-between mt-2">
+                  <div className="flex items-center gap-2">
+                    <label className="cursor-pointer flex items-center gap-2 text-sm text-slate-500 hover:text-brand-600 transition-colors">
+                      <input 
+                        type="file" 
+                        className="hidden" 
+                        onChange={(e) => setAttachment(e.target.files[0])}
+                        accept="image/*,.pdf,.doc,.docx"
+                      />
+                      <FiPaperclip /> {attachment ? attachment.name : 'Attach File'}
+                    </label>
+                    {attachment && (
+                      <button type="button" onClick={() => setAttachment(null)} className="text-red-500 hover:text-red-700">
+                        <FiX size={14} />
+                      </button>
+                    )}
+                  </div>
                   <button
                     type="submit"
-                    disabled={sending || !reply.trim()}
+                    disabled={sending || (!reply.trim() && !attachment)}
                     className="flex items-center gap-2 px-6 py-2.5 bg-brand-600 text-white rounded-xl font-medium hover:bg-brand-700 transition-colors disabled:opacity-70 disabled:cursor-not-allowed"
                   >
                     {sending ? 'Sending...' : 'Send Reply'} <FiSend size={16} />
