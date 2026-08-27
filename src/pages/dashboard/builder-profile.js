@@ -18,6 +18,10 @@ export default function BuilderProfilePage() {
   const [showAccreditationModal, setShowAccreditationModal] = useState(false);
   const [newAccreditation, setNewAccreditation] = useState({ name: '', body: '', certificateUrl: '', validUntil: '' });
 
+  const [showEditModal, setShowEditModal] = useState(false);
+  const [editForm, setEditForm] = useState({});
+  const [saving, setSaving] = useState(false);
+
   useEffect(() => {
     if (authLoading) return;
     if (!user) {
@@ -34,6 +38,7 @@ export default function BuilderProfilePage() {
       const res = await builderAPI.getMyProfile();
       if (res.data.data) {
         setBuilder(res.data.data);
+        setEditForm(res.data.data);
       } else {
         router.replace('/dashboard/builder-verification');
       }
@@ -103,6 +108,31 @@ export default function BuilderProfilePage() {
     }
   };
 
+  const handleUpdateProfile = async (e) => {
+    e.preventDefault();
+    if (!builder?._id) return;
+    setSaving(true);
+    try {
+      const payload = {
+        name: editForm.name,
+        description: editForm.description,
+        establishedYear: Number(editForm.establishedYear),
+        contactEmail: editForm.contactEmail,
+        contactPhone: editForm.contactPhone,
+        website: editForm.website,
+        city: editForm.city,
+      };
+      await builderAPI.update(builder._id, payload);
+      toast.success('Profile updated successfully');
+      setShowEditModal(false);
+      fetchProfile();
+    } catch (err) {
+      toast.error(err.response?.data?.message || 'Failed to update profile');
+    } finally {
+      setSaving(false);
+    }
+  };
+
   if (authLoading || loading) return <div className="min-h-screen bg-slate-50 flex items-center justify-center">Loading...</div>;
   if (!builder) return null;
 
@@ -117,16 +147,48 @@ export default function BuilderProfilePage() {
             <p className="text-slate-600 dark:text-slate-400 mb-8">Manage your company's information and awards.</p>
             
             <div className="bg-white dark:bg-slate-800 rounded-2xl border border-slate-200 dark:border-slate-700 p-8 shadow-sm mb-8">
-              <h2 className="text-xl font-bold text-slate-900 dark:text-white mb-4">Basic Information</h2>
-              <div className="grid grid-cols-2 gap-4">
+              <div className="flex justify-between items-center mb-4">
+                <h2 className="text-xl font-bold text-slate-900 dark:text-white">Basic Information</h2>
+                <button 
+                  onClick={() => setShowEditModal(true)}
+                  className="text-sm font-bold text-brand-600 hover:text-brand-700"
+                >
+                  Edit Profile
+                </button>
+              </div>
+              <div className="grid grid-cols-2 md:grid-cols-3 gap-6">
                 <div>
                   <label className="block text-sm text-slate-500 mb-1">Company Name</label>
                   <p className="font-semibold text-slate-900 dark:text-white">{builder.name}</p>
                 </div>
                 <div>
                   <label className="block text-sm text-slate-500 mb-1">Established Year</label>
-                  <p className="font-semibold text-slate-900 dark:text-white">{builder.establishedYear}</p>
+                  <p className="font-semibold text-slate-900 dark:text-white">{builder.establishedYear || '-'}</p>
                 </div>
+                <div>
+                  <label className="block text-sm text-slate-500 mb-1">City</label>
+                  <p className="font-semibold text-slate-900 dark:text-white capitalize">{builder.city || '-'}</p>
+                </div>
+                <div>
+                  <label className="block text-sm text-slate-500 mb-1">Contact Email</label>
+                  <p className="font-semibold text-slate-900 dark:text-white">{builder.contactEmail || '-'}</p>
+                </div>
+                <div>
+                  <label className="block text-sm text-slate-500 mb-1">Contact Phone</label>
+                  <p className="font-semibold text-slate-900 dark:text-white">{builder.contactPhone || '-'}</p>
+                </div>
+                <div>
+                  <label className="block text-sm text-slate-500 mb-1">Website</label>
+                  <p className="font-semibold text-slate-900 dark:text-white truncate">
+                    {builder.website ? <a href={builder.website} target="_blank" rel="noreferrer" className="text-brand-600 hover:underline">{builder.website}</a> : '-'}
+                  </p>
+                </div>
+                {builder.description && (
+                  <div className="col-span-2 md:col-span-3">
+                    <label className="block text-sm text-slate-500 mb-1">Description</label>
+                    <p className="text-sm text-slate-700 dark:text-slate-300">{builder.description}</p>
+                  </div>
+                )}
               </div>
             </div>
 
