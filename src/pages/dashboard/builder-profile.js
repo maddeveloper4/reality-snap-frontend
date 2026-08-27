@@ -5,6 +5,7 @@ import { useAuth } from '@/context/AuthContext';
 import { builderAPI, uploadAPI } from '@/services/api';
 import toast from 'react-hot-toast';
 import { FiPlus, FiTrash2, FiAward, FiCheckCircle } from 'react-icons/fi';
+import ImageCropperModal from '@/components/common/ImageCropperModal';
 
 export default function BuilderProfilePage() {
   const router = useRouter();
@@ -23,6 +24,14 @@ export default function BuilderProfilePage() {
   const [saving, setSaving] = useState(false);
   const [uploadingLogo, setUploadingLogo] = useState(false);
   const [uploadingCover, setUploadingCover] = useState(false);
+
+  // Cropper State
+  const [cropperState, setCropperState] = useState({
+    isOpen: false,
+    imageSrc: null,
+    type: null,
+    aspectRatio: 1
+  });
 
   useEffect(() => {
     if (authLoading) return;
@@ -110,18 +119,35 @@ export default function BuilderProfilePage() {
     }
   };
 
-  const handleImageUpload = async (e, type) => {
+  const handleImageUpload = (e, type) => {
     const file = e.target.files?.[0];
     if (!file) return;
 
+    // Create a local object URL for the cropper
+    const imageSrc = URL.createObjectURL(file);
+    setCropperState({
+      isOpen: true,
+      imageSrc,
+      type,
+      aspectRatio: type === 'logo' ? 1 : 16 / 9
+    });
+    
+    // Reset file input
+    e.target.value = '';
+  };
+
+  const handleCropComplete = async (croppedFile) => {
+    const { type } = cropperState;
+    setCropperState({ isOpen: false, imageSrc: null, type: null, aspectRatio: 1 });
+
     const formData = new FormData();
-    formData.append('image', file);
+    formData.append('image', croppedFile);
 
     if (type === 'logo') setUploadingLogo(true);
     else setUploadingCover(true);
 
     try {
-      const res = await uploadAPI.uploadProfileImage(formData); // Using the same upload function
+      const res = await uploadAPI.uploadProfileImage(formData);
       if (res.data.data?.[0]) {
         const imageUrl = res.data.data[0].url || res.data.data[0];
         setEditForm(prev => ({ ...prev, [type]: imageUrl }));
@@ -546,6 +572,15 @@ export default function BuilderProfilePage() {
           </div>
         </div>
       )}
+
+      {/* Image Cropper Modal */}
+      <ImageCropperModal
+        isOpen={cropperState.isOpen}
+        onClose={() => setCropperState({ ...cropperState, isOpen: false })}
+        imageSrc={cropperState.imageSrc}
+        aspectRatio={cropperState.aspectRatio}
+        onCropComplete={handleCropComplete}
+      />
     </div>
   );
 }
