@@ -60,6 +60,12 @@ export const authAPI = {
   resetPassword: (data) => api.post('/auth/reset-password', data),
   updateProfile: (data) => api.put('/auth/update-profile', data),
   changePassword: (data) => api.put('/auth/change-password', data),
+  biometricLogin: (data) => api.post('/auth/biometric/login', data),
+  enableBiometric: (data) => api.post('/auth/biometric/enable', data),
+  disableBiometric: () => api.post('/auth/biometric/disable'),
+  getSessions: () => api.get('/auth/sessions'),
+  deleteSession: (id) => api.delete(`/auth/sessions/${id}`),
+  logoutAll: () => api.post('/auth/logout-all'),
 };
 
 export const propertyAPI = {
@@ -432,6 +438,9 @@ export const adminAPI = {
   updateRole: (id, data) => api.put(`/admin/roles/${id}`, data),
   deleteRole: (id) => api.delete(`/admin/roles/${id}`),
   assignRole: (userId, roleId) => api.post(`/admin/users/${userId}/assign-role`, { roleId }),
+  
+  verifyProperty: (id, data) => api.patch(`/admin/properties/${id}/verify`, data),
+  verifyUserBadge: (id, data) => api.put(`/admin/users/${id}/verify-badge`, data),
 };
 
 export const userAPI = {
