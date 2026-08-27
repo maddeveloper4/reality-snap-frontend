@@ -15,6 +15,17 @@ const planColors = {
   platinum: { icon: 'text-brand-500', border: 'border-brand-500' },
 };
 
+const loadRazorpay = () => {
+  return new Promise((resolve) => {
+    if (window.Razorpay) return resolve(true);
+    const script = document.createElement('script');
+    script.src = 'https://checkout.razorpay.com/v1/checkout.js';
+    script.onload = () => resolve(true);
+    script.onerror = () => resolve(false);
+    document.body.appendChild(script);
+  });
+};
+
 export default function DashboardSubscription() {
   const { user, loading: authLoading } = useAuth();
   const router = useRouter();
@@ -45,6 +56,11 @@ export default function DashboardSubscription() {
 
   const handleUpgrade = async (plan) => {
     try {
+      const res = await loadRazorpay();
+      if (!res) {
+        toast.error('Razorpay SDK failed to load.');
+        return;
+      }
       const { data } = await paymentAPI.createOrder({ plan, billingCycle: 'monthly' });
       const options = {
         key: process.env.NEXT_PUBLIC_RAZORPAY_KEY,
