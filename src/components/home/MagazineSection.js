@@ -48,7 +48,7 @@ export default function MagazineSection({ articles: initialArticles = [] }) {
         <h2 className="text-[32px] font-extrabold text-[#111827] mb-3">
           Magazine
         </h2>
-        <p className="text-[15px] text-slate-500 max-w-2xl leading-relaxed">
+        <p className="text-[15px] text-slate-500 dark:text-slate-400 max-w-2xl leading-relaxed">
           Market reports, buyer guides, investment tips, and area insights for the Hyderabad real estate market.
         </p>
       </div>
@@ -62,7 +62,7 @@ export default function MagazineSection({ articles: initialArticles = [] }) {
             className={`px-5 py-2 rounded-full text-xs font-bold whitespace-nowrap transition-colors ${
               activeCategory === cat.id 
                 ? 'bg-[#0E9B00] text-white' 
-                : 'bg-slate-50 text-slate-500 hover:bg-slate-100'
+                : 'bg-slate-50 dark:bg-ink-900/40 text-slate-500 dark:text-slate-400 hover:bg-slate-100 dark:bg-white/5'
             }`}
           >
             {cat.name}
@@ -75,25 +75,25 @@ export default function MagazineSection({ articles: initialArticles = [] }) {
         <div className="grid grid-cols-1 md:grid-cols-3 gap-8">
           {articles.slice(0, 3).map((art, i) => (
             <Link href={`/magazine/${art.slug || art._id || i}`} key={i} className="group block">
-              <div className="aspect-[3/2] relative overflow-hidden rounded-[24px] bg-slate-100 mb-5 shadow-[0_8px_30px_rgb(0,0,0,0.04)]">
+              <div className="aspect-[3/2] relative overflow-hidden rounded-[24px] bg-slate-100 dark:bg-white/5 mb-5 shadow-[0_8px_30px_rgb(0,0,0,0.04)]">
                  <ImageWithFallback 
                    src={art.image || art.coverImage || 'https://images.unsplash.com/photo-1560518883-ce09059eeffa?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80'} 
                    alt={art.title} 
                    className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-700" 
                  />
               </div>
-              <h3 className="text-[19px] font-bold text-slate-900 mb-3 group-hover:text-brand-600 transition-colors leading-snug line-clamp-2">
+              <h3 className="text-[19px] font-bold text-slate-900 dark:text-white mb-3 group-hover:text-brand-600 transition-colors leading-snug line-clamp-2">
                 {art.title}
               </h3>
-              <p className="text-slate-500 text-[14px] leading-relaxed line-clamp-2">
+              <p className="text-slate-500 dark:text-slate-400 text-[14px] leading-relaxed line-clamp-2">
                 {art.desc || art.excerpt || art.description || 'Discover the latest insights and trends in the real estate market.'}
               </p>
             </Link>
           ))}
         </div>
       ) : (
-        <div className="bg-slate-50 rounded-2xl p-10 text-center border border-slate-100">
-          <p className="text-slate-500 text-lg">No magazine editions available at the moment. Check back soon!</p>
+        <div className="bg-slate-50 dark:bg-ink-900/40 rounded-2xl p-10 text-center border border-slate-100 dark:border-white/5">
+          <p className="text-slate-500 dark:text-slate-400 text-lg">No magazine editions available at the moment. Check back soon!</p>
         </div>
       )}
     </div>

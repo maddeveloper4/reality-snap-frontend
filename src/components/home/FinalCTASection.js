@@ -20,7 +20,7 @@ export default function FinalCTASection() {
           <Link href="/auth/register" className="px-8 py-3.5 bg-brand-600 hover:bg-brand-500 text-white font-semibold rounded-full transition-colors">
             Get Started Free
           </Link>
-          <Link href="/properties" className="px-8 py-3.5 bg-white hover:bg-slate-50 text-brand-700 font-semibold rounded-full transition-colors flex items-center gap-2">
+          <Link href="/properties" className="px-8 py-3.5 bg-white dark:bg-ink-900 hover:bg-slate-50 dark:bg-ink-900/40 text-brand-700 font-semibold rounded-full transition-colors flex items-center gap-2">
             Browse Properties <FiArrowUpRight className="w-5 h-5 text-brand-500" />
           </Link>
         </div>

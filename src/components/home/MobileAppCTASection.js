@@ -10,7 +10,7 @@ export default function MobileAppCTASection() {
           <h2 className="text-[32px] md:text-[42px] font-extrabold text-[#111827] mb-6 leading-tight">
             Take Reality Snap<br />Wherever You Go
           </h2>
-          <p className="text-[15px] text-slate-600 mb-10 max-w-sm mx-auto md:mx-0 leading-relaxed">
+          <p className="text-[15px] text-slate-600 dark:text-slate-300 mb-10 max-w-sm mx-auto md:mx-0 leading-relaxed">
             Search properties, connect with owners and manage everything on the go.
           </p>
           
