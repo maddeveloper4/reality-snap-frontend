@@ -317,7 +317,9 @@ export default function AgentProfilePage() {
               </button>
             </div>
             
-            <form onSubmit={handleUpdateProfile} className="space-y-6">
+            <form onSubmit={handleUpdateProfile} className="flex flex-col flex-1 overflow-hidden">
+              <div className="overflow-y-auto p-6 flex-1">
+                <div className="space-y-6">
                   
                   {/* Image Uploads */}
                   <div className="grid grid-cols-2 gap-6">
@@ -354,9 +356,9 @@ export default function AgentProfilePage() {
                           <input type="file" accept="image/*" className="hidden" onChange={(e) => handleImageUpload(e, 'coverImage')} disabled={uploadingCover} />
                         </label>
                       </div>
-                    </div>
-                  </div> overflow-y-auto flex-1">
-              <div className="space-y-4">
+                  </div>
+                </div>
+
                 <div className="grid grid-cols-2 gap-4">
                   <div>
                     <label className="block text-sm font-medium text-slate-700 dark:text-slate-300 mb-1">Agency Name</label>
@@ -398,8 +400,9 @@ export default function AgentProfilePage() {
                   </div>
                 </div>
               </div>
-              <div className="mt-8 flex justify-end gap-3 pt-6 border-t border-slate-100 dark:border-slate-700">
-                <button type="button" onClick={() => setShowEditModal(false)} className="px-5 py-2.5 text-sm font-bold text-slate-600 dark:text-slate-300 bg-slate-100 dark:bg-slate-800 hover:bg-slate-200 dark:hover:bg-slate-700 rounded-xl transition-colors">Cancel</button>
+              </div>
+              <div className="p-6 border-t border-slate-100 dark:border-slate-700 bg-slate-50 dark:bg-slate-800/50 flex justify-end gap-3">
+                <button type="button" onClick={() => setShowEditModal(false)} className="px-5 py-2.5 text-sm font-bold text-slate-600 dark:text-slate-300 bg-white dark:bg-slate-800 hover:bg-slate-100 dark:hover:bg-slate-700 border border-slate-200 dark:border-slate-700 rounded-xl transition-colors">Cancel</button>
                 <button type="submit" disabled={saving} className="px-5 py-2.5 text-sm font-bold text-white bg-brand-600 hover:bg-brand-700 rounded-xl transition-colors disabled:opacity-50">{saving ? 'Saving...' : 'Save Agency Info'}</button>
               </div>
             </form>
