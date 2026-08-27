@@ -267,7 +267,7 @@ export default function AuctionDetailPage() {
   const mainImage = images[selectedImageIndex]?.url || images[0]?.url;
 
   return (
-    <div className="bg-slate-50 min-h-screen pb-20 pt-20 lg:pt-24">
+    <div className="bg-slate-50 min-h-screen pb-20 pt-6 lg:pt-8">
       <Head>
         <title>{title} | Reality Snap Auctions</title>
       </Head>
