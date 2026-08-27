@@ -2,6 +2,7 @@ import { initializeApp, getApps, getApp } from "firebase/app";
 import { getAnalytics, isSupported } from "firebase/analytics";
 import { getAuth } from "firebase/auth";
 import { getFirestore } from "firebase/firestore";
+import { getMessaging, type Messaging } from "firebase/messaging";
 
 const firebaseConfig = {
   apiKey: process.env.NEXT_PUBLIC_FIREBASE_API_KEY,
@@ -28,4 +29,10 @@ if (typeof window !== "undefined") {
   });
 }
 
-export { app, auth, db, analytics };
+// Messaging is browser-only
+let messaging: Messaging | null = null;
+if (typeof window !== "undefined") {
+  messaging = getMessaging(app);
+}
+
+export { app, auth, db, analytics, messaging };

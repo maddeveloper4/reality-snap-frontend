@@ -511,4 +511,15 @@ export const adAPI = {
   getAdminOverview: (params) => api.get('/ads/admin/overview', { params }),
 };
 
+export const notificationsAPI = {
+  // Register this device's FCM token with the backend
+  registerFCMToken: (fcmToken) => api.post('/notifications/fcm-token', { fcmToken }),
+  // Fetch user notifications
+  getAll: (params) => api.get('/notifications', { params }),
+  markAsRead: (id) => api.patch(`/notifications/${id}/read`),
+  markAllAsRead: () => api.patch('/notifications/read-all'),
+  delete: (id) => api.delete(`/notifications/${id}`),
+};
+
 export default api;
+

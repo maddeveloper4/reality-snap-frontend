@@ -17,7 +17,10 @@ import FloatingChatWidget from '@/components/chat/FloatingChatWidget';
 import CompareFloatingBar from '@/components/property/CompareFloatingBar';
 import Head from 'next/head';
 import { useRouter } from 'next/router';
-import { useEffect, useState } from 'react';
+import { useEffect, useState, useCallback } from 'react';
+import { useFCM } from '@/hooks/useFCM';
+import { useAuth } from '@/context/AuthContext';
+import { notificationsAPI } from '@/services/api';
 
 // UI typeface — Inter (per 05 Jun meeting). Was Poppins (Domain F37 Bolton stand-in).
 const inter = Inter({
@@ -29,6 +32,20 @@ const inter = Inter({
 
 const noLayoutRoutes = ['/auth/login', '/auth/register', '/auth/forgot-password', '/auth/reset-password', '/auth/verify-email'];
 const GOOGLE_CLIENT_ID = process.env.NEXT_PUBLIC_GOOGLE_CLIENT_ID || '';
+
+// Initializes FCM once a user is logged in and registers the device token with the backend
+function FCMInitializer() {
+  const { user } = useAuth();
+  const handleToken = useCallback(async (token) => {
+    try {
+      await notificationsAPI.registerFCMToken(token);
+    } catch (err) {
+      console.error('[FCM] Failed to register token with backend:', err);
+    }
+  }, []);
+  useFCM(handleToken, !!user);
+  return null;
+}
 
 export default function App({ Component, pageProps }) {
   const router = useRouter();
@@ -48,6 +65,7 @@ export default function App({ Component, pageProps }) {
         <CompareProvider>
         <LanguageProvider>
         <AuthProvider>
+          <FCMInitializer />
           <Head>
             <title>Reality Snap - Find Your Dream Property in Hyderabad</title>
             <meta name="description" content="Hyderabad's comprehensive real estate marketplace. Buy, sell, rent properties. Explore new projects, vendors, and AI-powered investment insights." />
