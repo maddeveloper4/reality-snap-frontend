@@ -2,9 +2,10 @@ import { useEffect, useState } from 'react';
 import { useRouter } from 'next/router';
 import { useAuth } from '@/context/AuthContext';
 import Navbar from '@/components/layout/Navbar';
-import { agentAPI } from '@/services/api';
+import { agentAPI, uploadAPI } from '@/services/api';
 import toast from 'react-hot-toast';
 import { FiPlus, FiTrash2, FiUsers, FiSave } from 'react-icons/fi';
+import ImageCropperModal from '@/components/common/ImageCropperModal';
 
 export default function AgentProfilePage() {
   const router = useRouter();
@@ -17,6 +18,16 @@ export default function AgentProfilePage() {
 
   const [showEditModal, setShowEditModal] = useState(false);
   const [editForm, setEditForm] = useState({});
+  const [uploadingLogo, setUploadingLogo] = useState(false);
+  const [uploadingCover, setUploadingCover] = useState(false);
+
+  // Cropper State
+  const [cropperState, setCropperState] = useState({
+    isOpen: false,
+    imageSrc: null,
+    type: null,
+    aspectRatio: 1
+  });
 
   useEffect(() => {
     if (authLoading) return;
@@ -79,6 +90,46 @@ export default function AgentProfilePage() {
     }
   };
 
+  const handleImageUpload = (e, type) => {
+    const file = e.target.files?.[0];
+    if (!file) return;
+
+    const imageSrc = URL.createObjectURL(file);
+    setCropperState({
+      isOpen: true,
+      imageSrc,
+      type,
+      aspectRatio: type === 'logo' ? 1 : 16 / 9
+    });
+    
+    e.target.value = '';
+  };
+
+  const handleCropComplete = async (croppedFile) => {
+    const { type } = cropperState;
+    setCropperState({ isOpen: false, imageSrc: null, type: null, aspectRatio: 1 });
+
+    const formData = new FormData();
+    formData.append('image', croppedFile);
+
+    if (type === 'logo') setUploadingLogo(true);
+    else setUploadingCover(true);
+
+    try {
+      const res = await uploadAPI.uploadProfileImage(formData);
+      if (res.data.data?.[0]) {
+        const imageUrl = res.data.data[0].url || res.data.data[0];
+        setEditForm(prev => ({ ...prev, [type]: imageUrl }));
+        toast.success(`${type === 'logo' ? 'Logo' : 'Cover image'} uploaded`);
+      }
+    } catch (err) {
+      toast.error(`Failed to upload ${type}`);
+    } finally {
+      if (type === 'logo') setUploadingLogo(false);
+      else setUploadingCover(false);
+    }
+  };
+
   const handleUpdateProfile = async (e) => {
     e.preventDefault();
     if (!agent?._id) return;
@@ -90,7 +141,9 @@ export default function AgentProfilePage() {
         description: editForm.description,
         serviceAreas: Array.isArray(editForm.serviceAreas) ? editForm.serviceAreas : editForm.serviceAreas?.split(',').map(s => s.trim()) || [],
         languages: Array.isArray(editForm.languages) ? editForm.languages : editForm.languages?.split(',').map(s => s.trim()) || [],
-        socialLinks: editForm.socialLinks || {}
+        socialLinks: editForm.socialLinks || {},
+        logo: typeof editForm.logo === 'object' ? editForm.logo.url : editForm.logo,
+        coverImage: typeof editForm.coverImage === 'object' ? editForm.coverImage.url : editForm.coverImage,
       };
       await agentAPI.update(agent._id, payload);
       toast.success('Agency updated successfully');
@@ -112,8 +165,22 @@ export default function AgentProfilePage() {
                 
         <main className="flex-1 p-6 md:p-10 border-l border-slate-200 dark:border-slate-800">
           <div className="max-w-4xl mx-auto">
-            <h1 className="text-3xl font-extrabold text-slate-900 dark:text-white mb-2">Agent Profile</h1>
-            <p className="text-slate-600 dark:text-slate-400 mb-8">Manage your agency details and team members.</p>
+            {agent.coverImage && (
+              <div className="w-full h-48 md:h-64 rounded-2xl bg-slate-200 dark:bg-slate-800 mb-6 overflow-hidden relative">
+                <img src={agent.coverImage} alt="Cover" className="w-full h-full object-cover" />
+              </div>
+            )}
+            <div className="flex items-center gap-6 mb-8">
+              {agent.logo && (
+                <div className="w-20 h-20 bg-white rounded-xl border border-slate-200 dark:border-slate-700 shadow-sm p-2 flex shrink-0 items-center justify-center overflow-hidden">
+                  <img src={agent.logo} alt="Logo" className="w-full h-full object-contain" />
+                </div>
+              )}
+              <div>
+                <h1 className="text-3xl font-extrabold text-slate-900 dark:text-white mb-2">Agent Profile</h1>
+                <p className="text-slate-600 dark:text-slate-400">Manage your agency details and team members.</p>
+              </div>
+            </div>
             
             <div className="bg-white dark:bg-slate-800 rounded-2xl border border-slate-200 dark:border-slate-700 p-8 shadow-sm mb-8">
               <div className="flex justify-between items-center mb-4">
@@ -250,7 +317,45 @@ export default function AgentProfilePage() {
               </button>
             </div>
             
-            <form onSubmit={handleUpdateProfile} className="p-6 overflow-y-auto flex-1">
+            <form onSubmit={handleUpdateProfile} className="space-y-6">
+                  
+                  {/* Image Uploads */}
+                  <div className="grid grid-cols-2 gap-6">
+                    <div>
+                      <label className="block text-sm font-medium text-slate-700 dark:text-slate-300 mb-1">Agency Logo</label>
+                      <div className="flex items-center gap-3">
+                        {typeof editForm.logo === 'string' && editForm.logo.trim() !== '' && (
+                          <img 
+                            src={editForm.logo} 
+                            alt="Logo" 
+                            className="w-16 h-16 object-contain rounded border border-slate-200 dark:border-slate-700 bg-white p-1"
+                            onError={(e) => { e.target.style.display='none'; e.target.nextSibling.style.display='flex' }}
+                          />
+                        )}
+                        <label className="cursor-pointer bg-brand-50 hover:bg-brand-100 text-brand-700 px-4 py-2 rounded-xl text-sm font-bold flex items-center transition-colors">
+                          {uploadingLogo ? 'Uploading...' : 'Choose File'}
+                          <input type="file" accept="image/*" className="hidden" onChange={(e) => handleImageUpload(e, 'logo')} disabled={uploadingLogo} />
+                        </label>
+                      </div>
+                    </div>
+                    <div>
+                      <label className="block text-sm font-medium text-slate-700 dark:text-slate-300 mb-1">Cover Image</label>
+                      <div className="flex items-center gap-3">
+                        {typeof editForm.coverImage === 'string' && editForm.coverImage.trim() !== '' && (
+                          <img 
+                            src={editForm.coverImage} 
+                            alt="Cover" 
+                            className="w-24 h-16 object-cover rounded border border-slate-200 dark:border-slate-700 bg-white"
+                            onError={(e) => { e.target.style.display='none'; e.target.nextSibling.style.display='flex' }}
+                          />
+                        )}
+                        <label className="cursor-pointer bg-brand-50 hover:bg-brand-100 text-brand-700 px-4 py-2 rounded-xl text-sm font-bold flex items-center transition-colors">
+                          {uploadingCover ? 'Uploading...' : 'Choose File'}
+                          <input type="file" accept="image/*" className="hidden" onChange={(e) => handleImageUpload(e, 'coverImage')} disabled={uploadingCover} />
+                        </label>
+                      </div>
+                    </div>
+                  </div> overflow-y-auto flex-1">
               <div className="space-y-4">
                 <div className="grid grid-cols-2 gap-4">
                   <div>
@@ -302,6 +407,14 @@ export default function AgentProfilePage() {
         </div>
       )}
 
+      {/* Image Cropper Modal */}
+      <ImageCropperModal
+        isOpen={cropperState.isOpen}
+        onClose={() => setCropperState({ ...cropperState, isOpen: false })}
+        imageSrc={cropperState.imageSrc}
+        aspectRatio={cropperState.aspectRatio}
+        onCropComplete={handleCropComplete}
+      />
     </div>
   );
 }
