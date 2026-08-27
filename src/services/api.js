@@ -513,7 +513,7 @@ export const adAPI = {
 
 export const notificationsAPI = {
   // Register this device's FCM token with the backend
-  registerFCMToken: (fcmToken) => api.post('/notifications/fcm-token', { fcmToken }),
+  registerFCMToken: (fcmToken) => api.post('/notifications/fcm-token', { token: fcmToken, platform: 'web' }),
   // Fetch user notifications
   getAll: (params) => api.get('/notifications', { params }),
   markAsRead: (id) => api.patch(`/notifications/${id}/read`),

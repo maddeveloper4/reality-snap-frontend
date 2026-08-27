@@ -4,7 +4,7 @@ importScripts('https://www.gstatic.com/firebasejs/10.8.1/firebase-messaging-comp
 
 // Initialize the Firebase app in the service worker by passing the generated config
 const firebaseConfig = {
-  apiKey: "AIzaSyDUDWG4l5Mn7udIHwFiQ5IomwfRsKODd6w",
+  apiKey: "AIzaSyDUDWG4l5Mn7udIhWFiQ5IomwfRsKODd6w",
   authDomain: "reality-snap-95b8a.firebaseapp.com",
   projectId: "reality-snap-95b8a",
   storageBucket: "reality-snap-95b8a.firebasestorage.app",
