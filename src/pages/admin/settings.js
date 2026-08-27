@@ -36,15 +36,40 @@ export default function AdminSettings() {
 
   const handleExport = async (type) => {
     try {
-      const { data } = await adminAPI.exportData({ type, format: 'csv' });
-      const blob = new Blob([data], { type: 'text/csv' });
+      const response = await adminAPI.exportData({ type, format: 'csv' });
+      const records = response.data?.data || [];
+      
+      if (!records || records.length === 0) {
+        toast.error('No data found to export');
+        return;
+      }
+      
+      // Convert JSON array to CSV
+      const headers = Object.keys(records[0]).filter(key => typeof records[0][key] !== 'object');
+      const csvRows = [];
+      csvRows.push(headers.join(',')); // Add headers
+      
+      for (const row of records) {
+        const values = headers.map(header => {
+          const val = row[header] !== null && row[header] !== undefined ? row[header] : '';
+          const escaped = String(val).replace(/"/g, '""');
+          return `"${escaped}"`;
+        });
+        csvRows.push(values.join(','));
+      }
+      
+      const csvString = csvRows.join('\n');
+      const blob = new Blob([csvString], { type: 'text/csv' });
       const url = window.URL.createObjectURL(blob);
       const a = document.createElement('a');
       a.href = url;
       a.download = `${type}_export.csv`;
       a.click();
       toast.success(`${type} data exported`);
-    } catch (err) { toast.error('Export failed'); }
+    } catch (err) { 
+      toast.error('Export failed'); 
+      console.error(err);
+    }
   };
 
   return (

@@ -539,7 +539,7 @@ export const adminAPI = {
   // Settings & Exports
   manageSEO: (data) => api.post('/admin/seo', data),
   manageBanners: (data) => api.post('/admin/banners', data),
-  exportData: (params) => api.get('/admin/export', { params, responseType: 'blob' }),
+  exportData: (params) => api.get('/admin/export', { params }),
 };
 
 export default api;
