@@ -2,7 +2,7 @@ import { useEffect, useState } from 'react';
 import { useRouter } from 'next/router';
 import { useAuth } from '@/context/AuthContext';
 
-import { builderAPI } from '@/services/api';
+import { builderAPI, uploadAPI } from '@/services/api';
 import toast from 'react-hot-toast';
 import { FiPlus, FiTrash2, FiAward, FiCheckCircle } from 'react-icons/fi';
 
@@ -21,6 +21,8 @@ export default function BuilderProfilePage() {
   const [showEditModal, setShowEditModal] = useState(false);
   const [editForm, setEditForm] = useState({});
   const [saving, setSaving] = useState(false);
+  const [uploadingLogo, setUploadingLogo] = useState(false);
+  const [uploadingCover, setUploadingCover] = useState(false);
 
   useEffect(() => {
     if (authLoading) return;
@@ -108,6 +110,30 @@ export default function BuilderProfilePage() {
     }
   };
 
+  const handleImageUpload = async (e, type) => {
+    const file = e.target.files?.[0];
+    if (!file) return;
+
+    const formData = new FormData();
+    formData.append('image', file);
+
+    if (type === 'logo') setUploadingLogo(true);
+    else setUploadingCover(true);
+
+    try {
+      const res = await uploadAPI.uploadProfileImage(formData); // Using the same upload function
+      if (res.data.data?.[0]) {
+        setEditForm(prev => ({ ...prev, [type]: res.data.data[0] }));
+        toast.success(`${type === 'logo' ? 'Logo' : 'Cover image'} uploaded`);
+      }
+    } catch (err) {
+      toast.error(`Failed to upload ${type}`);
+    } finally {
+      if (type === 'logo') setUploadingLogo(false);
+      else setUploadingCover(false);
+    }
+  };
+
   const handleUpdateProfile = async (e) => {
     e.preventDefault();
     if (!builder?._id) return;
@@ -121,6 +147,8 @@ export default function BuilderProfilePage() {
         contactPhone: editForm.contactPhone,
         website: editForm.website,
         city: editForm.city,
+        logo: editForm.logo,
+        coverImage: editForm.coverImage,
       };
       await builderAPI.update(builder._id, payload);
       toast.success('Profile updated successfully');
@@ -303,6 +331,23 @@ export default function BuilderProfilePage() {
 
             <form onSubmit={handleUpdateProfile} className="p-6 overflow-y-auto flex-1">
               <div className="space-y-4">
+                <div className="grid grid-cols-2 gap-4">
+                  <div>
+                    <label className="block text-sm font-medium text-slate-700 dark:text-slate-300 mb-1">Company Logo</label>
+                    <div className="flex items-center gap-3">
+                      {editForm.logo && <img src={editForm.logo} alt="Logo" className="w-12 h-12 object-contain rounded border border-slate-200 dark:border-slate-700" />}
+                      <input type="file" accept="image/*" onChange={(e) => handleImageUpload(e, 'logo')} disabled={uploadingLogo} className="w-full text-sm text-slate-500 file:mr-4 file:py-2 file:px-4 file:rounded-full file:border-0 file:text-sm file:font-semibold file:bg-brand-50 file:text-brand-700 hover:file:bg-brand-100" />
+                    </div>
+                  </div>
+                  <div>
+                    <label className="block text-sm font-medium text-slate-700 dark:text-slate-300 mb-1">Cover Image</label>
+                    <div className="flex items-center gap-3">
+                      {editForm.coverImage && <img src={editForm.coverImage} alt="Cover" className="w-16 h-12 object-cover rounded border border-slate-200 dark:border-slate-700" />}
+                      <input type="file" accept="image/*" onChange={(e) => handleImageUpload(e, 'coverImage')} disabled={uploadingCover} className="w-full text-sm text-slate-500 file:mr-4 file:py-2 file:px-4 file:rounded-full file:border-0 file:text-sm file:font-semibold file:bg-brand-50 file:text-brand-700 hover:file:bg-brand-100" />
+                    </div>
+                  </div>
+                </div>
+
                 <div className="grid grid-cols-2 gap-4">
                   <div>
                     <label className="block text-sm font-medium text-slate-700 dark:text-slate-300 mb-1">Company Name</label>
