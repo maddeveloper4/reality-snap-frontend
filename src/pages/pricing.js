@@ -66,7 +66,7 @@ export default function PricingPage() {
       }
 
       const options = {
-        key: process.env.NEXT_PUBLIC_RAZORPAY_KEY_ID || 'rzp_test_dummy',
+        key: process.env.NEXT_PUBLIC_RAZORPAY_KEY || 'rzp_test_dummy',
         amount: order.amount,
         currency: order.currency,
         name: 'Reality Snap',
