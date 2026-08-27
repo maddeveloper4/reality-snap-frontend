@@ -335,14 +335,28 @@ export default function BuilderProfilePage() {
                   <div>
                     <label className="block text-sm font-medium text-slate-700 dark:text-slate-300 mb-1">Company Logo</label>
                     <div className="flex items-center gap-3">
-                      {editForm.logo && <img src={editForm.logo} alt="Logo" className="w-12 h-12 object-contain rounded border border-slate-200 dark:border-slate-700" />}
+                      {editForm.logo && editForm.logo.trim() !== '' && (
+                        <img 
+                          src={editForm.logo} 
+                          alt="Logo" 
+                          onError={(e) => e.target.style.display = 'none'}
+                          className="w-12 h-12 object-contain rounded border border-slate-200 dark:border-slate-700 bg-white" 
+                        />
+                      )}
                       <input type="file" accept="image/*" onChange={(e) => handleImageUpload(e, 'logo')} disabled={uploadingLogo} className="w-full text-sm text-slate-500 file:mr-4 file:py-2 file:px-4 file:rounded-full file:border-0 file:text-sm file:font-semibold file:bg-brand-50 file:text-brand-700 hover:file:bg-brand-100" />
                     </div>
                   </div>
                   <div>
                     <label className="block text-sm font-medium text-slate-700 dark:text-slate-300 mb-1">Cover Image</label>
                     <div className="flex items-center gap-3">
-                      {editForm.coverImage && <img src={editForm.coverImage} alt="Cover" className="w-16 h-12 object-cover rounded border border-slate-200 dark:border-slate-700" />}
+                      {editForm.coverImage && editForm.coverImage.trim() !== '' && (
+                        <img 
+                          src={editForm.coverImage} 
+                          alt="Cover" 
+                          onError={(e) => e.target.style.display = 'none'}
+                          className="w-16 h-12 object-cover rounded border border-slate-200 dark:border-slate-700 bg-white" 
+                        />
+                      )}
                       <input type="file" accept="image/*" onChange={(e) => handleImageUpload(e, 'coverImage')} disabled={uploadingCover} className="w-full text-sm text-slate-500 file:mr-4 file:py-2 file:px-4 file:rounded-full file:border-0 file:text-sm file:font-semibold file:bg-brand-50 file:text-brand-700 hover:file:bg-brand-100" />
                     </div>
                   </div>
