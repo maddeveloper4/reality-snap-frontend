@@ -172,8 +172,22 @@ export default function BuilderProfilePage() {
 
         <main className="flex-1 p-6 md:p-10 border-l border-slate-200 dark:border-slate-800">
           <div className="max-w-4xl mx-auto">
-            <h1 className="text-3xl font-extrabold text-slate-900 dark:text-white mb-2">Builder Profile</h1>
-            <p className="text-slate-600 dark:text-slate-400 mb-8">Manage your company's information and awards.</p>
+            {builder.coverImage && (
+              <div className="w-full h-48 md:h-64 rounded-2xl bg-slate-200 dark:bg-slate-800 mb-6 overflow-hidden relative">
+                <img src={builder.coverImage} alt="Cover" className="w-full h-full object-cover" />
+              </div>
+            )}
+            <div className="flex items-center gap-6 mb-8">
+              {builder.logo && (
+                <div className="w-20 h-20 bg-white rounded-xl border border-slate-200 dark:border-slate-700 shadow-sm p-2 flex shrink-0 items-center justify-center overflow-hidden">
+                  <img src={builder.logo} alt="Logo" className="w-full h-full object-contain" />
+                </div>
+              )}
+              <div>
+                <h1 className="text-3xl font-extrabold text-slate-900 dark:text-white mb-2">Builder Profile</h1>
+                <p className="text-slate-600 dark:text-slate-400">Manage your company's information and awards.</p>
+              </div>
+            </div>
 
             <div className="bg-white dark:bg-slate-800 rounded-2xl border border-slate-200 dark:border-slate-700 p-8 shadow-sm mb-8">
               <div className="flex justify-between items-center mb-4">
