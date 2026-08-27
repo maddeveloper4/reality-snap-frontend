@@ -1,7 +1,7 @@
 import { useState, useEffect, useRef } from 'react';
 import { useAuth } from '@/context/AuthContext';
 import { chatAPI } from '@/services/api';
-import { FiMessageSquare, FiX, FiSend, FiMinimize2, FiUser } from 'react-icons/fi';
+import { FiMessageSquare, FiX, FiSend, FiArrowLeft, FiUser } from 'react-icons/fi';
 import toast from 'react-hot-toast';
 
 export default function FloatingChatWidget() {
@@ -119,8 +119,13 @@ export default function FloatingChatWidget() {
           </div>
           <div className="flex items-center gap-2">
             {activeConversation && (
-              <button onClick={() => setActiveConversation(null)} className="p-1 hover:bg-white/20 rounded">
-                <FiMinimize2 size={16} />
+              <button
+                onClick={() => setActiveConversation(null)}
+                className="flex items-center gap-1 px-2 py-1 hover:bg-white/20 rounded-lg text-sm font-medium transition-colors"
+                aria-label="Back to conversations"
+              >
+                <FiArrowLeft size={16} />
+                <span>Back</span>
               </button>
             )}
             <button onClick={() => setIsOpen(false)} className="p-1 hover:bg-white/20 rounded">
