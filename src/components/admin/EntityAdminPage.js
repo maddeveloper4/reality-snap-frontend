@@ -21,6 +21,7 @@ export default function EntityAdminPage({
   columns,          // [{ key, header, render(row), className }]
   viewHref,         // (row) => string  — public page for the row
   onDelete,         // optional: (row) => Promise — omit to hide the delete action
+  onVerify,         // optional: (row) => Promise
 }) {
   const { user, loading: authLoading } = useAuth();
   const router = useRouter();
@@ -144,7 +145,15 @@ export default function EntityAdminPage({
                           </td>
                         ))}
                         <td className="px-4 py-3">
-                          <div className="flex items-center justify-end gap-1">
+                          <div className="flex items-center justify-end gap-2">
+                            {onVerify && (
+                              <button
+                                onClick={() => onVerify(row)}
+                                className={`px-3 py-1.5 rounded-lg text-xs font-medium ${row.isVerified ? 'bg-amber-50 text-amber-600 hover:bg-amber-100' : 'bg-brand-50 text-brand-600 hover:bg-brand-100'}`}
+                              >
+                                {row.isVerified ? 'Unverify' : 'Verify'}
+                              </button>
+                            )}
                             {viewHref && (
                               <Link
                                 href={viewHref(row)}

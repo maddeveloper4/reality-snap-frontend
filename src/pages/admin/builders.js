@@ -9,6 +9,7 @@ export default function AdminBuilders() {
       fetcher={(params) => adminAPI.listEntities('builders', params)}
       viewHref={(b) => `/builders/${b._id}`}
       onDelete={(b) => adminAPI.deleteEntity('builders', b._id)}
+      onVerify={(b) => adminAPI.moderateEntity('builders', b._id, { isVerified: !b.isVerified }).then(() => window.location.reload())}
       columns={[
         {
           key: 'company',
