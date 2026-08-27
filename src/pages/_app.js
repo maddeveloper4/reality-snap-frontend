@@ -57,7 +57,18 @@ export default function App({ Component, pageProps }) {
 
   useEffect(() => {
     setMounted(true);
-  }, []);
+
+    // Bulletproof fix for scrollbar vanishing during client-side navigation
+    const handleRouteChange = () => {
+      document.body.style.overflow = '';
+      document.body.style.paddingRight = ''; // Clears Radix/Headless UI scrollbar compensation
+    };
+
+    router.events.on('routeChangeComplete', handleRouteChange);
+    return () => {
+      router.events.off('routeChangeComplete', handleRouteChange);
+    };
+  }, [router]);
 
   return (
     <GoogleOAuthProvider clientId={GOOGLE_CLIENT_ID}>
