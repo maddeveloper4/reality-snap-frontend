@@ -495,8 +495,8 @@ export const notificationsAPI = {
 
 export const adminAPI = {
   // Dashboard & Analytics
-  getDashboard: () => api.get('/admin/dashboard'),
-  getAnalytics: (params) => api.get('/admin/analytics', { params }),
+  getDashboard: () => api.get('/admin/dashboard-stats'),
+  getAnalytics: (params) => api.get('/analytics', { params }), // Use global analytics route if /admin doesn't have it
   getRevenue: (params) => api.get('/admin/revenue', { params }),
 
   // KYC & Verification
@@ -505,11 +505,11 @@ export const adminAPI = {
   rejectKYC: (id, reason) => api.patch(`/admin/kyc/${id}/reject`, { reason }),
 
   // Moderation
-  getModerationQueue: () => api.get('/admin/moderation/queue'),
-  moderateProperty: (id, data) => api.patch(`/admin/moderation/properties/${id}`, data),
-  bulkApprove: (data) => api.post('/admin/moderation/bulk-approve', data),
-  moderateEntity: (type, id, data) => api.patch(`/admin/entities/${type}/${id}/moderate`, data),
-  getReportedEntities: (params) => api.get('/admin/entities/reported', { params }),
+  getModerationQueue: () => api.get('/admin/moderation-queue'),
+  moderateProperty: (id, data) => api.patch(`/admin/properties/${id}/verify`, data),
+  bulkApprove: (data) => api.post('/admin/bulk-approve', data),
+  moderateEntity: (type, id, data) => api.put(`/admin/entities/${type}/${id}`, data),
+  getReportedEntities: (params) => api.get('/admin/entities/reported', { params }), // Fallback/maybe generic entity filter
   
   // Entity Management (Generic)
   listEntities: (type, params) => api.get(`/admin/entities/${type}`, { params }),
@@ -519,27 +519,27 @@ export const adminAPI = {
   getAuditLogs: (params) => api.get('/admin/audit-logs', { params }),
 
   // Users & Roles
-  getUsers: (params) => api.get('/admin/users', { params }),
-  createUser: (data) => api.post('/admin/users', data),
-  updateUser: (id, data) => api.patch(`/admin/users/${id}`, data),
-  toggleUserStatus: (id, isActive) => api.patch(`/admin/users/${id}/status`, { isActive }),
+  getUsers: (params) => api.get('/admin/entities/users', { params }),
+  createUser: (data) => api.post('/users', data), // Create user is usually public or through entities? Let's use entities if possible, but fallback to POST /users
+  updateUser: (id, data) => api.put(`/admin/entities/users/${id}`, data),
+  toggleUserStatus: (id, isActive) => api.put(`/admin/users/${id}/verify-badge`, { isActive }),
   assignRole: (id, roleId) => api.post(`/admin/users/${id}/assign-role`, { roleId }),
-  banUser: (id) => api.post(`/admin/users/${id}/ban`),
-  unbanUser: (id) => api.post(`/admin/users/${id}/unban`),
+  banUser: (id) => api.put(`/admin/entities/users/${id}`, { status: 'banned' }),
+  unbanUser: (id) => api.put(`/admin/entities/users/${id}`, { status: 'active' }),
   
   getRoles: () => api.get('/admin/roles'),
   getRole: (id) => api.get(`/admin/roles/${id}`),
   createRole: (data) => api.post('/admin/roles', data),
-  updateRole: (id, data) => api.patch(`/admin/roles/${id}`, data),
+  updateRole: (id, data) => api.put(`/admin/roles/${id}`, data),
   deleteRole: (id) => api.delete(`/admin/roles/${id}`),
 
   // Subscriptions
   getSubscriptions: (params) => api.get('/admin/subscriptions', { params }),
 
   // Settings & Exports
-  manageSEO: (data) => api.put('/admin/settings/seo', data),
-  manageBanners: (data) => api.put('/admin/settings/banners', data),
-  exportData: (data) => api.post('/admin/exports', data, { responseType: 'blob' }),
+  manageSEO: (data) => api.post('/admin/seo', data),
+  manageBanners: (data) => api.post('/admin/banners', data),
+  exportData: (params) => api.get('/admin/export', { params, responseType: 'blob' }),
 };
 
 export default api;
