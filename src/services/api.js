@@ -520,9 +520,9 @@ export const adminAPI = {
 
   // Users & Roles
   getUsers: (params) => api.get('/admin/entities/users', { params }),
-  createUser: (data) => api.post('/users', data), // Create user is usually public or through entities? Let's use entities if possible, but fallback to POST /users
+  createUser: (data) => api.post('/users', data),
   updateUser: (id, data) => api.put(`/admin/entities/users/${id}`, data),
-  toggleUserStatus: (id, isActive) => api.put(`/admin/users/${id}/verify-badge`, { isActive }),
+  verifyUserBadge: (id, isVerified) => api.put(`/admin/users/${id}/verify-badge`, { isVerified }),
   assignRole: (id, roleId) => api.post(`/admin/users/${id}/assign-role`, { roleId }),
   banUser: (id) => api.put(`/admin/entities/users/${id}`, { status: 'banned' }),
   unbanUser: (id) => api.put(`/admin/entities/users/${id}`, { status: 'active' }),
