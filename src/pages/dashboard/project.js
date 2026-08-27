@@ -23,7 +23,7 @@ const STATUSES = [
   { value: 'ready_to_move', label: 'Ready to Move' },
 ];
 
-const STEPS = ['Basics', 'Location & Pricing', 'Details'];
+const STEPS = ['Basics', 'Location & Pricing', 'Details', 'Advanced Assets'];
 
 const emptyForm = {
   name: '',
@@ -53,6 +53,14 @@ export default function DashboardProject() {
   const [step, setStep] = useState(0);
   const [saving, setSaving] = useState(false);
   const [error, setError] = useState('');
+  const [milestones, setMilestones] = useState([]);
+  const [floorPlans, setFloorPlans] = useState([]);
+  const [bankPartners, setBankPartners] = useState([]);
+  
+  // Forms for new advanced assets
+  const [newMilestone, setNewMilestone] = useState({ title: '', date: '' });
+  const [newFloorPlanName, setNewFloorPlanName] = useState('');
+  const [newBankPartner, setNewBankPartner] = useState({ name: '', logo: '' });
 
   useEffect(() => {
     if (authLoading) return;
@@ -84,6 +92,9 @@ export default function DashboardProject() {
           reraNumber: p.reraNumber || '',
           amenities: (p.amenities || []).join(', '),
         });
+        setMilestones(p.milestones || []);
+        setFloorPlans(p.floorPlans || []);
+        setBankPartners(p.bankPartners || []);
       } catch (err) {
         console.error(err);
       }
@@ -166,6 +177,42 @@ export default function DashboardProject() {
     } finally {
       setSaving(false);
     }
+  };
+
+  const handleAddMilestone = async () => {
+    if (!editId || !newMilestone.title || !newMilestone.date) return;
+    try {
+      const res = await projectAPI.addMilestone(editId, newMilestone);
+      setMilestones(res.data?.data?.milestones || [...milestones, res.data?.data]); // Fallback if API returns single or array
+      setNewMilestone({ title: '', date: '' });
+      // Re-fetch project to be safe, or just append. Let's just append for now if the API returns the added item
+      alert('Milestone added');
+    } catch (err) { alert('Failed to add milestone'); }
+  };
+
+  const handleAddFloorPlan = async (e) => {
+    if (!editId || !newFloorPlanName) return alert('Enter floor plan name first');
+    const file = e.target.files?.[0];
+    if (!file) return;
+    try {
+      const formData = new FormData();
+      formData.append('documents', file);
+      const uploadRes = await uploadAPI.uploadDocuments(formData);
+      if (uploadRes.data?.urls?.[0]) {
+        await projectAPI.addFloorPlan(editId, { name: newFloorPlanName, image: uploadRes.data.urls[0] });
+        setNewFloorPlanName('');
+        alert('Floor plan added');
+      }
+    } catch (err) { alert('Failed to upload floor plan'); }
+  };
+
+  const handleAddBankPartner = async () => {
+    if (!editId || !newBankPartner.name) return;
+    try {
+      await projectAPI.addBankPartner(editId, newBankPartner);
+      setNewBankPartner({ name: '', logo: '' });
+      alert('Bank Partner added');
+    } catch (err) { alert('Failed to add bank partner'); }
   };
 
   if (authLoading) return;
@@ -282,6 +329,72 @@ export default function DashboardProject() {
                       <p className="mt-1 text-xs text-ink-400">Can only upload after creating the project. Max 10MB.</p>
                     </div>
                   </div>
+                )}
+              </div>
+            )}
+
+            {step === 3 && (
+              <div className="space-y-6">
+                {!editId ? (
+                  <div className="p-8 text-center text-ink-500 bg-ink-50 dark:bg-white/5 rounded-xl border border-ink-100 dark:border-white/10">
+                    <FiLock className="mx-auto mb-3" size={32} />
+                    <p className="font-medium">Save Project First</p>
+                    <p className="text-sm mt-1">Advanced assets (Milestones, Floor Plans, Bank Partners) can only be added to an existing, saved project.</p>
+                  </div>
+                ) : (
+                  <>
+                    <div className="p-5 bg-ink-50 dark:bg-white/5 rounded-xl border border-ink-100 dark:border-white/10">
+                      <h3 className="font-semibold text-ink-900 dark:text-white mb-3">Project Milestones</h3>
+                      <div className="flex gap-2 mb-4">
+                        <input type="text" placeholder="Title (e.g. Foundation Complete)" className={inputClass} value={newMilestone.title} onChange={e => setNewMilestone({...newMilestone, title: e.target.value})} />
+                        <input type="date" className={inputClass} value={newMilestone.date} onChange={e => setNewMilestone({...newMilestone, date: e.target.value})} />
+                        <button onClick={handleAddMilestone} className="px-4 py-2 bg-brand-500 text-white rounded-lg whitespace-nowrap">Add</button>
+                      </div>
+                      <div className="space-y-2">
+                        {milestones.length === 0 && <p className="text-xs text-ink-400">No milestones yet.</p>}
+                        {milestones.map((m, idx) => (
+                          <div key={idx} className="flex justify-between p-2 bg-white dark:bg-slate-800 rounded border border-ink-100 dark:border-slate-700 text-sm">
+                            <span>{m.title}</span>
+                            <span className="text-ink-400">{new Date(m.date).toLocaleDateString()}</span>
+                          </div>
+                        ))}
+                      </div>
+                    </div>
+
+                    <div className="p-5 bg-ink-50 dark:bg-white/5 rounded-xl border border-ink-100 dark:border-white/10">
+                      <h3 className="font-semibold text-ink-900 dark:text-white mb-3">Floor Plans</h3>
+                      <div className="flex gap-2 mb-4">
+                        <input type="text" placeholder="Plan Name (e.g. 2BHK Layout)" className={inputClass} value={newFloorPlanName} onChange={e => setNewFloorPlanName(e.target.value)} />
+                        <label className="px-4 py-2 bg-brand-500 text-white rounded-lg whitespace-nowrap cursor-pointer hover:bg-brand-600">
+                          Upload & Add
+                          <input type="file" className="hidden" accept=".jpg,.png" onChange={handleAddFloorPlan} />
+                        </label>
+                      </div>
+                      <div className="grid grid-cols-2 gap-2">
+                        {floorPlans.map((fp, idx) => (
+                          <div key={idx} className="p-2 bg-white dark:bg-slate-800 rounded border border-ink-100 dark:border-slate-700 text-sm flex justify-between items-center">
+                            <span>{fp.name}</span>
+                            <a href={fp.image} target="_blank" className="text-brand-500 text-xs">View</a>
+                          </div>
+                        ))}
+                      </div>
+                    </div>
+
+                    <div className="p-5 bg-ink-50 dark:bg-white/5 rounded-xl border border-ink-100 dark:border-white/10">
+                      <h3 className="font-semibold text-ink-900 dark:text-white mb-3">Bank Partners</h3>
+                      <div className="flex gap-2 mb-4">
+                        <input type="text" placeholder="Bank Name (e.g. HDFC)" className={inputClass} value={newBankPartner.name} onChange={e => setNewBankPartner({...newBankPartner, name: e.target.value})} />
+                        <button onClick={handleAddBankPartner} className="px-4 py-2 bg-brand-500 text-white rounded-lg whitespace-nowrap">Add</button>
+                      </div>
+                      <div className="flex flex-wrap gap-2">
+                        {bankPartners.map((bp, idx) => (
+                          <span key={idx} className="px-3 py-1 bg-white dark:bg-slate-800 rounded-full border border-ink-100 dark:border-slate-700 text-xs font-medium">
+                            {bp.name}
+                          </span>
+                        ))}
+                      </div>
+                    </div>
+                  </>
                 )}
               </div>
             )}
