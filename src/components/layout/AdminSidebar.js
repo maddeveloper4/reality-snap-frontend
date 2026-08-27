@@ -111,7 +111,7 @@ export default function AdminSidebar() {
                 : 'bg-ink-50 dark:bg-white/5 text-ink-600 dark:text-slate-300'
             }`}
           >
-            <Icon size={13} /> {label}
+            <Icon size={13} /> {t(label)}
           </Link>
         ))}
       </nav>
