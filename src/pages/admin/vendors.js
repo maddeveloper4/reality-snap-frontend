@@ -61,6 +61,13 @@ export default function AdminVendors() {
     setRejectReason('');
   };
 
+  const toggleVerify = async (id, currentStatus) => {
+    try {
+      await adminAPI.moderateEntity('vendors', id, { isVerified: !currentStatus });
+      setVendors(vendors.map(v => v._id === id ? { ...v, isVerified: !currentStatus } : v));
+    } catch (err) { toast.error('Failed to update status'); }
+  };
+
   if (authLoading || !user || user.role !== 'admin') return null;
 
   return (
@@ -118,6 +125,9 @@ export default function AdminVendors() {
                           </span>
                         </td>
                         <td className="px-4 py-3 text-right">
+                          <button onClick={() => toggleVerify(v._id, v.isVerified)} className="inline-flex items-center gap-1 rounded-lg px-3 py-2 text-ink-500 hover:bg-ink-100 dark:hover:bg-white/10 mr-2">
+                            {v.isVerified ? 'Unverify' : 'Verify'}
+                          </button>
                           <Link href={`/vendors/${v._id}`} className="inline-flex items-center gap-1 rounded-lg px-3 py-2 text-ink-500 hover:bg-ink-100 dark:hover:bg-white/10">
                             <FiExternalLink size={14} /> View
                           </Link>
