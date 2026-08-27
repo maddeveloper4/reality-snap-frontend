@@ -404,46 +404,7 @@ export const uploadAPI = {
   deleteFile: (key) => api.delete(`/uploads/${key}`),
 };
 
-export const adminAPI = {
-  getDashboard: () => api.get('/admin/dashboard-stats'),
-  getUsers: (params) => api.get('/users', { params }),
-  createUser: (data) => api.post('/users', data),
-  updateUser: (id, data) => api.patch(`/users/${id}`, data),
-  toggleUserStatus: (id, isActive) => api.patch(`/users/${id}`, { isActive }),
-  deleteUser: (id) => api.delete(`/users/${id}`),
-  getModerationQueue: () => api.get('/admin/moderation-queue'),
-  moderateProperty: (id, data) => api.patch(`/admin/properties/${id}/verify`, data),
-  toggleVerified: (id) => api.put(`/admin/users/${id}/verify-badge`),
-  bulkApprove: (data) => api.post('/admin/bulk-approve', Array.isArray(data) ? { propertyIds: data } : data),
-  getRevenue: (params) => api.get('/admin/revenue', { params }),
-  getSubscriptions: (params) => api.get('/admin/subscriptions', { params }),
-  getAnalytics: () => api.get('/analytics'),
-  getPlatformAnalytics: () => api.get('/analytics'),
-  manageBanners: (data) => api.post('/admin/banners', data),
-  manageSEO: (data) => api.post('/admin/seo', data),
-  getAuditLogs: (params) => api.get('/admin/audit-logs', { params }),
-  exportData: (params) => api.get('/admin/export', { params }),
-  getPendingKYC: () => api.get('/admin/kyc/pending'),
-  approveKYC: (id) => api.patch(`/admin/kyc/${id}/approve`),
-  rejectKYC: (id, reason) => api.patch(`/admin/kyc/${id}/reject`, { reason }),
 
-  // Entity Management (added in feature/bugs)
-  listEntities: (type, params) => api.get(`/admin/entities/${type}`, { params }),
-  getEntity: (type, id) => api.get(`/admin/entities/${type}/${id}`),
-  updateEntity: (type, id, data) => api.put(`/admin/entities/${type}/${id}`, data),
-  deleteEntity: (type, id) => api.delete(`/admin/entities/${type}/${id}`),
-
-  // RBAC Roles
-  getRoles: () => api.get('/admin/roles'),
-  getRole: (id) => api.get(`/admin/roles/${id}`),
-  createRole: (data) => api.post('/admin/roles', data),
-  updateRole: (id, data) => api.put(`/admin/roles/${id}`, data),
-  deleteRole: (id) => api.delete(`/admin/roles/${id}`),
-  assignRole: (userId, roleId) => api.post(`/admin/users/${userId}/assign-role`, { roleId }),
-  
-  verifyProperty: (id, data) => api.patch(`/admin/properties/${id}/verify`, data),
-  verifyUserBadge: (id, data) => api.put(`/admin/users/${id}/verify-badge`, data),
-};
 
 export const userAPI = {
   getProfile: () => api.get('/users/profile'),
@@ -530,6 +491,29 @@ export const notificationsAPI = {
   markAsRead: (id) => api.patch(`/notifications/${id}/read`),
   markAllAsRead: () => api.patch('/notifications/read-all'),
   delete: (id) => api.delete(`/notifications/${id}`),
+};
+
+export const adminAPI = {
+  // KYC & Verification
+  getPendingKYC: (params) => api.get('/admin/kyc/pending', { params }),
+  approveKYC: (id) => api.patch(`/admin/kyc/${id}/approve`),
+  rejectKYC: (id, reason) => api.patch(`/admin/kyc/${id}/reject`, { reason }),
+
+  // Entities & Moderation
+  moderateEntity: (type, id, data) => api.patch(`/admin/entities/${type}/${id}/moderate`, data),
+  getReportedEntities: (params) => api.get('/admin/entities/reported', { params }),
+  
+  // Analytics
+  getAnalytics: (params) => api.get('/admin/analytics', { params }),
+
+  // Audit Logs
+  getAuditLogs: (params) => api.get('/admin/audit-logs', { params }),
+
+  // Users
+  getUsers: (params) => api.get('/admin/users', { params }),
+  assignRole: (id, role) => api.post(`/admin/users/${id}/assign-role`, { role }),
+  banUser: (id) => api.post(`/admin/users/${id}/ban`),
+  unbanUser: (id) => api.post(`/admin/users/${id}/unban`),
 };
 
 export default api;
