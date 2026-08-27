@@ -60,8 +60,19 @@ export default function AdminUsers() {
 
   const toggleStatus = async (userId, currentIsActive) => {
     try {
-      await adminAPI.toggleUserStatus(userId, !currentIsActive);
-      setUsers(users.map(u => u._id === userId ? { ...u, isActive: !currentIsActive } : u));
+      if (currentIsActive) {
+        await adminAPI.banUser(userId);
+      } else {
+        await adminAPI.unbanUser(userId);
+      }
+      setUsers(users.map(u => u._id === userId ? { ...u, isActive: !currentIsActive, isBanned: currentIsActive } : u));
+    } catch (err) { console.error(err); }
+  };
+
+  const toggleVerify = async (userId, currentIsVerified) => {
+    try {
+      await adminAPI.verifyUserBadge(userId, !currentIsVerified);
+      setUsers(users.map(u => u._id === userId ? { ...u, isVerified: !currentIsVerified } : u));
     } catch (err) { console.error(err); }
   };
 
@@ -166,7 +177,10 @@ export default function AdminUsers() {
                 {users.map((u) => (
                   <tr key={u._id} className="border-b border-slate-100 dark:border-slate-700/50">
                     <td className="px-4 py-3">
-                      <div className="font-medium text-slate-900 dark:text-white">{u.name}</div>
+                      <div className="flex items-center gap-2">
+                        <div className="font-medium text-slate-900 dark:text-white">{u.name}</div>
+                        {u.isVerified && <FiCheckCircle className="text-brand-500" size={14} title="Verified" />}
+                      </div>
                       <div className="text-xs text-slate-500">{u.email}</div>
                     </td>
                     <td className="px-4 py-3">
@@ -191,11 +205,14 @@ export default function AdminUsers() {
                     </td>
                     <td className="px-4 py-3 text-slate-500 text-xs">{timeAgo(u.createdAt)}</td>
                     <td className="px-4 py-3 text-right space-x-2">
+                      <button onClick={() => toggleVerify(u._id, u.isVerified)} className={`px-3 py-1 text-xs rounded-lg font-medium ${u.isVerified ? 'bg-amber-50 text-amber-600 hover:bg-amber-100' : 'bg-brand-50 text-brand-600 hover:bg-brand-100'}`}>
+                        {u.isVerified ? 'Unverify' : 'Verify'}
+                      </button>
                       <button onClick={() => openModal(u)} className="px-3 py-1 text-xs rounded-lg font-medium bg-slate-100 text-slate-600 hover:bg-slate-200">
                         Edit
                       </button>
-                      <button onClick={() => toggleStatus(u._id, u.isActive !== false)} className={`px-3 py-1 text-xs rounded-lg font-medium ${u.isActive !== false ? 'bg-red-50 text-red-600 hover:bg-red-100' : 'bg-green-50 text-green-600 hover:bg-green-100'}`}>
-                        {u.isActive !== false ? 'Suspend' : 'Activate'}
+                      <button onClick={() => toggleStatus(u._id, u.isActive !== false && !u.isBanned)} className={`px-3 py-1 text-xs rounded-lg font-medium ${u.isActive !== false && !u.isBanned ? 'bg-red-50 text-red-600 hover:bg-red-100' : 'bg-green-50 text-green-600 hover:bg-green-100'}`}>
+                        {u.isActive !== false && !u.isBanned ? 'Ban' : 'Unban'}
                       </button>
                     </td>
                   </tr>
