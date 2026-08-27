@@ -1,7 +1,7 @@
 import { useEffect, useState } from 'react';
 import { useRouter } from 'next/router';
 import { useAuth } from '@/context/AuthContext';
-import Navbar from '@/components/layout/Navbar';
+
 import { builderAPI } from '@/services/api';
 import toast from 'react-hot-toast';
 import { FiPlus, FiTrash2, FiAward, FiCheckCircle } from 'react-icons/fi';
@@ -9,12 +9,12 @@ import { FiPlus, FiTrash2, FiAward, FiCheckCircle } from 'react-icons/fi';
 export default function BuilderProfilePage() {
   const router = useRouter();
   const { user, loading: authLoading } = useAuth();
-  
+
   const [builder, setBuilder] = useState(null);
   const [loading, setLoading] = useState(true);
   const [showAwardModal, setShowAwardModal] = useState(false);
   const [newAward, setNewAward] = useState({ title: '', issuedBy: '', year: new Date().getFullYear(), category: 'architecture', certificateUrl: '' });
-  
+
   const [showAccreditationModal, setShowAccreditationModal] = useState(false);
   const [newAccreditation, setNewAccreditation] = useState({ name: '', body: '', certificateUrl: '', validUntil: '' });
 
@@ -140,16 +140,16 @@ export default function BuilderProfilePage() {
     <div className="min-h-screen bg-slate-50 dark:bg-slate-900 flex flex-col">
 
       <div className="flex-1 max-w-7xl w-full mx-auto flex flex-col md:flex-row">
-                
+
         <main className="flex-1 p-6 md:p-10 border-l border-slate-200 dark:border-slate-800">
           <div className="max-w-4xl mx-auto">
             <h1 className="text-3xl font-extrabold text-slate-900 dark:text-white mb-2">Builder Profile</h1>
             <p className="text-slate-600 dark:text-slate-400 mb-8">Manage your company's information and awards.</p>
-            
+
             <div className="bg-white dark:bg-slate-800 rounded-2xl border border-slate-200 dark:border-slate-700 p-8 shadow-sm mb-8">
               <div className="flex justify-between items-center mb-4">
                 <h2 className="text-xl font-bold text-slate-900 dark:text-white">Basic Information</h2>
-                <button 
+                <button
                   onClick={() => setShowEditModal(true)}
                   className="text-sm font-bold text-brand-600 hover:text-brand-700"
                 >
@@ -200,7 +200,7 @@ export default function BuilderProfilePage() {
                   </h2>
                   <p className="text-sm text-slate-500">Highlight your achievements on your public profile</p>
                 </div>
-                <button 
+                <button
                   onClick={() => setShowAwardModal(true)}
                   className="bg-brand-50 hover:bg-brand-100 text-brand-700 px-4 py-2 rounded-xl text-sm font-bold flex items-center gap-2 transition-colors"
                 >
@@ -247,7 +247,7 @@ export default function BuilderProfilePage() {
                   </h2>
                   <p className="text-sm text-slate-500">Add licenses, ISO certs, RERA registrations, etc.</p>
                 </div>
-                <button 
+                <button
                   onClick={() => setShowAccreditationModal(true)}
                   className="bg-brand-50 hover:bg-brand-100 text-brand-700 px-4 py-2 rounded-xl text-sm font-bold flex items-center gap-2 transition-colors"
                 >
@@ -300,38 +300,38 @@ export default function BuilderProfilePage() {
                 <svg className="w-6 h-6" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M6 18L18 6M6 6l12 12" /></svg>
               </button>
             </div>
-            
+
             <form onSubmit={handleUpdateProfile} className="p-6 overflow-y-auto flex-1">
               <div className="space-y-4">
                 <div className="grid grid-cols-2 gap-4">
                   <div>
                     <label className="block text-sm font-medium text-slate-700 dark:text-slate-300 mb-1">Company Name</label>
-                    <input required type="text" value={editForm.name || ''} onChange={(e) => setEditForm({...editForm, name: e.target.value})} className="w-full px-4 py-2 bg-slate-50 dark:bg-slate-900 border border-slate-200 dark:border-slate-700 rounded-lg focus:outline-none focus:ring-2 focus:ring-brand-500 text-slate-900 dark:text-white" />
+                    <input required type="text" value={editForm.name || ''} onChange={(e) => setEditForm({ ...editForm, name: e.target.value })} className="w-full px-4 py-2 bg-slate-50 dark:bg-slate-900 border border-slate-200 dark:border-slate-700 rounded-lg focus:outline-none focus:ring-2 focus:ring-brand-500 text-slate-900 dark:text-white" />
                   </div>
                   <div>
                     <label className="block text-sm font-medium text-slate-700 dark:text-slate-300 mb-1">Established Year</label>
-                    <input type="number" value={editForm.establishedYear || ''} onChange={(e) => setEditForm({...editForm, establishedYear: e.target.value})} className="w-full px-4 py-2 bg-slate-50 dark:bg-slate-900 border border-slate-200 dark:border-slate-700 rounded-lg focus:outline-none focus:ring-2 focus:ring-brand-500 text-slate-900 dark:text-white" />
+                    <input type="number" value={editForm.establishedYear || ''} onChange={(e) => setEditForm({ ...editForm, establishedYear: e.target.value })} className="w-full px-4 py-2 bg-slate-50 dark:bg-slate-900 border border-slate-200 dark:border-slate-700 rounded-lg focus:outline-none focus:ring-2 focus:ring-brand-500 text-slate-900 dark:text-white" />
                   </div>
                   <div>
                     <label className="block text-sm font-medium text-slate-700 dark:text-slate-300 mb-1">City</label>
-                    <input required type="text" value={editForm.city || ''} onChange={(e) => setEditForm({...editForm, city: e.target.value})} className="w-full px-4 py-2 bg-slate-50 dark:bg-slate-900 border border-slate-200 dark:border-slate-700 rounded-lg focus:outline-none focus:ring-2 focus:ring-brand-500 text-slate-900 dark:text-white" />
+                    <input required type="text" value={editForm.city || ''} onChange={(e) => setEditForm({ ...editForm, city: e.target.value })} className="w-full px-4 py-2 bg-slate-50 dark:bg-slate-900 border border-slate-200 dark:border-slate-700 rounded-lg focus:outline-none focus:ring-2 focus:ring-brand-500 text-slate-900 dark:text-white" />
                   </div>
                   <div>
                     <label className="block text-sm font-medium text-slate-700 dark:text-slate-300 mb-1">Website</label>
-                    <input type="url" value={editForm.website || ''} onChange={(e) => setEditForm({...editForm, website: e.target.value})} className="w-full px-4 py-2 bg-slate-50 dark:bg-slate-900 border border-slate-200 dark:border-slate-700 rounded-lg focus:outline-none focus:ring-2 focus:ring-brand-500 text-slate-900 dark:text-white" />
+                    <input type="url" value={editForm.website || ''} onChange={(e) => setEditForm({ ...editForm, website: e.target.value })} className="w-full px-4 py-2 bg-slate-50 dark:bg-slate-900 border border-slate-200 dark:border-slate-700 rounded-lg focus:outline-none focus:ring-2 focus:ring-brand-500 text-slate-900 dark:text-white" />
                   </div>
                   <div>
                     <label className="block text-sm font-medium text-slate-700 dark:text-slate-300 mb-1">Contact Email</label>
-                    <input type="email" value={editForm.contactEmail || ''} onChange={(e) => setEditForm({...editForm, contactEmail: e.target.value})} className="w-full px-4 py-2 bg-slate-50 dark:bg-slate-900 border border-slate-200 dark:border-slate-700 rounded-lg focus:outline-none focus:ring-2 focus:ring-brand-500 text-slate-900 dark:text-white" />
+                    <input type="email" value={editForm.contactEmail || ''} onChange={(e) => setEditForm({ ...editForm, contactEmail: e.target.value })} className="w-full px-4 py-2 bg-slate-50 dark:bg-slate-900 border border-slate-200 dark:border-slate-700 rounded-lg focus:outline-none focus:ring-2 focus:ring-brand-500 text-slate-900 dark:text-white" />
                   </div>
                   <div>
                     <label className="block text-sm font-medium text-slate-700 dark:text-slate-300 mb-1">Contact Phone</label>
-                    <input type="tel" value={editForm.contactPhone || ''} onChange={(e) => setEditForm({...editForm, contactPhone: e.target.value})} className="w-full px-4 py-2 bg-slate-50 dark:bg-slate-900 border border-slate-200 dark:border-slate-700 rounded-lg focus:outline-none focus:ring-2 focus:ring-brand-500 text-slate-900 dark:text-white" />
+                    <input type="tel" value={editForm.contactPhone || ''} onChange={(e) => setEditForm({ ...editForm, contactPhone: e.target.value })} className="w-full px-4 py-2 bg-slate-50 dark:bg-slate-900 border border-slate-200 dark:border-slate-700 rounded-lg focus:outline-none focus:ring-2 focus:ring-brand-500 text-slate-900 dark:text-white" />
                   </div>
                 </div>
                 <div>
                   <label className="block text-sm font-medium text-slate-700 dark:text-slate-300 mb-1">Description</label>
-                  <textarea rows="4" value={editForm.description || ''} onChange={(e) => setEditForm({...editForm, description: e.target.value})} className="w-full px-4 py-2 bg-slate-50 dark:bg-slate-900 border border-slate-200 dark:border-slate-700 rounded-lg focus:outline-none focus:ring-2 focus:ring-brand-500 text-slate-900 dark:text-white" />
+                  <textarea rows="4" value={editForm.description || ''} onChange={(e) => setEditForm({ ...editForm, description: e.target.value })} className="w-full px-4 py-2 bg-slate-50 dark:bg-slate-900 border border-slate-200 dark:border-slate-700 rounded-lg focus:outline-none focus:ring-2 focus:ring-brand-500 text-slate-900 dark:text-white" />
                 </div>
               </div>
               <div className="mt-8 flex justify-end gap-3 pt-6 border-t border-slate-100 dark:border-slate-700">
@@ -349,28 +349,28 @@ export default function BuilderProfilePage() {
             <div className="px-6 py-4 border-b border-slate-100 dark:border-slate-700">
               <h3 className="font-bold text-slate-900 dark:text-white text-lg">Add New Award</h3>
             </div>
-            
+
             <form onSubmit={handleAddAward} className="p-6 space-y-4">
               <div>
                 <label className="block text-xs font-bold text-slate-700 dark:text-slate-300 mb-1.5">Award Title</label>
-                <input 
-                  type="text" 
+                <input
+                  type="text"
                   required
                   className="w-full px-4 py-2.5 bg-slate-50 dark:bg-slate-900 border border-slate-200 dark:border-slate-700 rounded-xl text-sm focus:outline-none focus:border-brand-500 dark:text-white"
                   value={newAward.title}
-                  onChange={e => setNewAward({...newAward, title: e.target.value})}
+                  onChange={e => setNewAward({ ...newAward, title: e.target.value })}
                   placeholder="e.g. Excellence Award"
                 />
               </div>
-              
+
               <div>
                 <label className="block text-xs font-bold text-slate-700 dark:text-slate-300 mb-1.5">Issued By</label>
-                <input 
-                  type="text" 
+                <input
+                  type="text"
                   required
                   className="w-full px-4 py-2.5 bg-slate-50 dark:bg-slate-900 border border-slate-200 dark:border-slate-700 rounded-xl text-sm focus:outline-none focus:border-brand-500 dark:text-white"
                   value={newAward.issuedBy}
-                  onChange={e => setNewAward({...newAward, issuedBy: e.target.value})}
+                  onChange={e => setNewAward({ ...newAward, issuedBy: e.target.value })}
                   placeholder="e.g. Industry Association"
                 />
               </div>
@@ -378,22 +378,22 @@ export default function BuilderProfilePage() {
               <div className="flex gap-4">
                 <div className="flex-1">
                   <label className="block text-xs font-bold text-slate-700 dark:text-slate-300 mb-1.5">Year</label>
-                  <input 
-                    type="number" 
+                  <input
+                    type="number"
                     required
                     min="1900"
                     max={new Date().getFullYear()}
                     className="w-full px-4 py-2.5 bg-slate-50 dark:bg-slate-900 border border-slate-200 dark:border-slate-700 rounded-xl text-sm focus:outline-none focus:border-brand-500 dark:text-white"
                     value={newAward.year}
-                    onChange={e => setNewAward({...newAward, year: e.target.value})}
+                    onChange={e => setNewAward({ ...newAward, year: e.target.value })}
                   />
                 </div>
                 <div className="flex-1">
                   <label className="block text-xs font-bold text-slate-700 dark:text-slate-300 mb-1.5">Category</label>
-                  <select 
+                  <select
                     className="w-full px-4 py-2.5 bg-slate-50 dark:bg-slate-900 border border-slate-200 dark:border-slate-700 rounded-xl text-sm focus:outline-none focus:border-brand-500 dark:text-white"
                     value={newAward.category}
-                    onChange={e => setNewAward({...newAward, category: e.target.value})}
+                    onChange={e => setNewAward({ ...newAward, category: e.target.value })}
                   >
                     <option value="architecture">Architecture</option>
                     <option value="sustainability">Sustainability</option>
@@ -424,39 +424,39 @@ export default function BuilderProfilePage() {
             <div className="px-6 py-4 border-b border-slate-100 dark:border-slate-700">
               <h3 className="font-bold text-slate-900 dark:text-white text-lg">Add New Accreditation</h3>
             </div>
-            
+
             <form onSubmit={handleAddAccreditation} className="p-6 space-y-4">
               <div>
                 <label className="block text-xs font-bold text-slate-700 dark:text-slate-300 mb-1.5">Accreditation Name</label>
-                <input 
-                  type="text" 
+                <input
+                  type="text"
                   required
                   className="w-full px-4 py-2.5 bg-slate-50 dark:bg-slate-900 border border-slate-200 dark:border-slate-700 rounded-xl text-sm focus:outline-none focus:border-brand-500 dark:text-white"
                   value={newAccreditation.name}
-                  onChange={e => setNewAccreditation({...newAccreditation, name: e.target.value})}
+                  onChange={e => setNewAccreditation({ ...newAccreditation, name: e.target.value })}
                   placeholder="e.g. RERA Registered Builder"
                 />
               </div>
-              
+
               <div>
                 <label className="block text-xs font-bold text-slate-700 dark:text-slate-300 mb-1.5">Issuing Body</label>
-                <input 
-                  type="text" 
+                <input
+                  type="text"
                   required
                   className="w-full px-4 py-2.5 bg-slate-50 dark:bg-slate-900 border border-slate-200 dark:border-slate-700 rounded-xl text-sm focus:outline-none focus:border-brand-500 dark:text-white"
                   value={newAccreditation.body}
-                  onChange={e => setNewAccreditation({...newAccreditation, body: e.target.value})}
+                  onChange={e => setNewAccreditation({ ...newAccreditation, body: e.target.value })}
                   placeholder="e.g. TS RERA Authority"
                 />
               </div>
 
               <div>
                 <label className="block text-xs font-bold text-slate-700 dark:text-slate-300 mb-1.5">Valid Until (Optional)</label>
-                <input 
-                  type="date" 
+                <input
+                  type="date"
                   className="w-full px-4 py-2.5 bg-slate-50 dark:bg-slate-900 border border-slate-200 dark:border-slate-700 rounded-xl text-sm focus:outline-none focus:border-brand-500 dark:text-white"
                   value={newAccreditation.validUntil}
-                  onChange={e => setNewAccreditation({...newAccreditation, validUntil: e.target.value})}
+                  onChange={e => setNewAccreditation({ ...newAccreditation, validUntil: e.target.value })}
                 />
               </div>
 
