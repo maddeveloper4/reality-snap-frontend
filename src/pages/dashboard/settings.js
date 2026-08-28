@@ -191,7 +191,7 @@ export default function DashboardSettings() {
             <div>
               <h3 className="text-sm font-bold text-slate-700 dark:text-slate-300 mb-3">Delivery Channels</h3>
               <div className="flex flex-wrap gap-4">
-                {Object.entries(preferences.channels).map(([key, value]) => (
+                {Object.entries(preferences.channels).filter(([key]) => key.toLowerCase() !== 'whatsapp').map(([key, value]) => (
                   <label key={key} className="flex items-center gap-2 cursor-pointer">
                     <input type="checkbox" checked={value} onChange={(e) => setPreferences({ ...preferences, channels: { ...preferences.channels, [key]: e.target.checked } })} className="rounded text-brand-600 focus:ring-brand-500 w-4 h-4" />
                     <span className="text-sm text-slate-600 dark:text-slate-400 capitalize">{key}</span>
