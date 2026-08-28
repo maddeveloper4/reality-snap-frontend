@@ -56,9 +56,9 @@ export default function BuildersPage() {
                 <div className="w-full md:w-48 relative border border-slate-200 dark:border-slate-800 rounded-lg bg-slate-50 dark:bg-slate-800/50 shrink-0">
                   <FiMapPin className="text-[#0E9B00] absolute left-4 top-1/2 -translate-y-1/2" />
                   <select className="w-full appearance-none pl-10 pr-10 py-3 bg-transparent text-sm text-[#1D293D] dark:text-white font-bold focus:outline-none cursor-pointer">
-                    <option value="Hyderabad">Hyderabad</option>
-                    <option value="Bengaluru">Bengaluru</option>
-                    <option value="Mumbai">Mumbai</option>
+                    <option value="Hyderabad" className="bg-white dark:bg-slate-800 text-slate-900 dark:text-white">Hyderabad</option>
+                    <option value="Bengaluru" className="bg-white dark:bg-slate-800 text-slate-900 dark:text-white">Bengaluru</option>
+                    <option value="Mumbai" className="bg-white dark:bg-slate-800 text-slate-900 dark:text-white">Mumbai</option>
                   </select>
                   <FiChevronDown className="absolute right-4 top-1/2 -translate-y-1/2 text-slate-400 pointer-events-none" />
                 </div>

@@ -152,10 +152,10 @@ export default function VendorsPage() {
               </div>
 
               <div className="w-full md:w-56 relative border border-slate-200 dark:border-slate-800 rounded-xl bg-white dark:bg-slate-900">
-                <select className="w-full appearance-none pl-5 pr-10 py-3.5 bg-transparent text-sm text-[#4B566B] font-bold focus:outline-none cursor-pointer">
-                  <option value="">Specialization</option>
-                  <option value="residential">Residential</option>
-                  <option value="commercial">Commercial</option>
+                <select className="w-full appearance-none pl-5 pr-10 py-3.5 bg-transparent text-sm text-[#4B566B] dark:text-slate-300 font-bold focus:outline-none cursor-pointer">
+                  <option value="" className="bg-white dark:bg-slate-800 text-slate-900 dark:text-white">Specialization</option>
+                  <option value="residential" className="bg-white dark:bg-slate-800 text-slate-900 dark:text-white">Residential</option>
+                  <option value="commercial" className="bg-white dark:bg-slate-800 text-slate-900 dark:text-white">Commercial</option>
                 </select>
                 <FiChevronDown className="absolute right-4 top-1/2 -translate-y-1/2 text-slate-400 pointer-events-none" />
               </div>
@@ -338,9 +338,9 @@ export default function VendorsPage() {
                 <p className="text-sm font-bold text-[#1D293D]">{total} {total === 1 ? 'Result' : 'Results'}</p>
                 <div className="flex items-center gap-2 text-sm">
                   <span className="text-[#626A78]">Sort by:</span>
-                  <select className="bg-transparent font-bold text-[#1D293D] focus:outline-none">
-                    <option>Recommended</option>
-                    <option>Highest Rated</option>
+                  <select className="bg-transparent font-bold text-[#1D293D] dark:text-white focus:outline-none">
+                    <option className="bg-white dark:bg-slate-800 text-slate-900 dark:text-white">Recommended</option>
+                    <option className="bg-white dark:bg-slate-800 text-slate-900 dark:text-white">Highest Rated</option>
                   </select>
                 </div>
               </div>
