@@ -241,11 +241,11 @@ export default function BrokerDetailPage() {
             {/* Right Column (Sidebar) */}
             <div className="w-full lg:w-[350px]">
               <div className="sticky top-24">
-                
+
                 {/* Contact Widget */}
                 <div className="bg-white rounded-2xl shadow-sm border border-slate-100 p-8">
                   <h3 className="text-xl font-bold text-[#1D293D] mb-4">Contact us</h3>
-                  
+
                   <div className="mb-6">
                     <p className="font-bold text-[#1D293D] text-sm mb-1.5">{agent.name}</p>
                     <div className="space-y-1.5">
@@ -261,36 +261,36 @@ export default function BrokerDetailPage() {
                   <form onSubmit={(e) => e.preventDefault()} className="space-y-4">
                     <div>
                       <label className="block text-xs font-bold text-[#1D293D] mb-1.5">Name</label>
-                      <input 
-                        type="text" 
-                        placeholder="Your full name" 
+                      <input
+                        type="text"
+                        placeholder="Your full name"
                         className="w-full px-4 py-2.5 bg-white border border-slate-200 rounded-lg text-sm focus:outline-none focus:border-[#0E9B00]"
                         value={contactForm.name}
-                        onChange={e => setContactForm({...contactForm, name: e.target.value})}
+                        onChange={e => setContactForm({ ...contactForm, name: e.target.value })}
                       />
                     </div>
                     <div>
                       <label className="block text-xs font-bold text-[#1D293D] mb-1.5">Email</label>
-                      <input 
-                        type="email" 
-                        placeholder="Your email" 
+                      <input
+                        type="email"
+                        placeholder="Your email"
                         className="w-full px-4 py-2.5 bg-white border border-slate-200 rounded-lg text-sm focus:outline-none focus:border-[#0E9B00]"
                         value={contactForm.email}
-                        onChange={e => setContactForm({...contactForm, email: e.target.value})}
+                        onChange={e => setContactForm({ ...contactForm, email: e.target.value })}
                       />
                     </div>
                     <div>
                       <label className="block text-xs font-bold text-[#1D293D] mb-1.5">Message</label>
-                      <textarea 
-                        placeholder="Your message" 
+                      <textarea
+                        placeholder="Your message"
                         rows={4}
                         className="w-full px-4 py-3 bg-white border border-slate-200 rounded-lg text-sm focus:outline-none focus:border-[#0E9B00] resize-none"
                         value={contactForm.message}
-                        onChange={e => setContactForm({...contactForm, message: e.target.value})}
+                        onChange={e => setContactForm({ ...contactForm, message: e.target.value })}
                       ></textarea>
                     </div>
-                    <button 
-                      type="submit" 
+                    <button
+                      type="submit"
                       className="w-full py-2.5 mt-2 bg-white border border-[#0E9B00] text-[#0E9B00] font-bold text-sm rounded-full hover:bg-[#ECFCE6] transition-colors"
                     >
                       Send Message
@@ -305,15 +305,15 @@ export default function BrokerDetailPage() {
 
           {/* Full Width Sections Below */}
           <div className="mt-8 space-y-8">
-        {/* Properties Listed */ }
-        < div className = "bg-transparent" >
+            {/* Properties Listed */}
+            < div className="bg-transparent" >
               <div className="flex justify-between items-end mb-6 border-b border-slate-200 pb-2">
                 <h2 className="text-xl font-bold text-[#1D293D]">Properties Listed By {firstName} ({listings.length > 0 ? listings.length : ''})</h2>
                 {listings.length > 3 && (
                   <Link href={`/properties?agentId=${id}`} className="text-sm font-bold text-[#0E9B00] hover:underline mb-1">View All</Link>
                 )}
               </div>
-              
+
               {listings.length === 0 ? (
                 <p className="text-sm text-slate-400">No listings found for this agent.</p>
               ) : (
@@ -340,13 +340,13 @@ export default function BrokerDetailPage() {
               )}
             </div >
 
-    {/* Customer Reviews */ }
-    < div className = "bg-transparent pt-4" >
+            {/* Customer Reviews */}
+            < div className="bg-transparent pt-4" >
               <div className="flex justify-between items-end mb-6 border-b border-slate-200 pb-2">
                 <h2 className="text-xl font-bold text-[#1D293D]">Customer Reviews{reviews.length > 0 ? ` (${reviews.length})` : ''}</h2>
                 <Link href={`/brokers/${id}/reviews`} className="text-sm font-bold text-[#0E9B00] hover:underline mb-1">View All Reviews</Link>
               </div>
-              
+
               {reviews.length === 0 ? (
                 <p className="text-sm text-slate-400 py-4">No reviews yet.</p>
               ) : (
@@ -384,10 +384,10 @@ export default function BrokerDetailPage() {
               )}
             </div >
 
-    {/* Q&A */ }
-    < div className = "bg-transparent pt-4 pb-12" >
+            {/* Q&A */}
+            < div className="bg-transparent pt-4 pb-12" >
               <h2 className="text-xl font-bold text-[#1D293D] mb-6 border-b border-slate-200 pb-2">Questions & Answers (03)</h2>
-              
+
               <div className="space-y-6 max-w-4xl">
                 <div className="pb-6 border-b border-slate-200 last:border-0 last:pb-0">
                   <h4 className="font-bold text-[#1D293D] text-sm mb-2">Q1. What are the best areas to invest in Hyderabad right now?</h4>
