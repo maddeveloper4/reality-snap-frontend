@@ -1,4 +1,4 @@
-import { useState, useEffect } from 'react';
+import { useState, useEffect, useRef } from 'react';
 import { MapContainer, TileLayer, Polygon, useMapEvents, Marker, useMap } from 'react-leaflet';
 import 'leaflet/dist/leaflet.css';
 import L from 'leaflet';
@@ -54,10 +54,16 @@ export default function MapPolygonDrawer({
   const [map, setMap] = useState(null);
 
   // When points change, try to extract a centroid or first point
+  const lastReportedPoint = useRef(null);
   useEffect(() => {
     if (points.length > 0 && onPointChange) {
       // Just use the first point as the main coordinate for simplicity
-      onPointChange([points[0][0], points[0][1]]);
+      const p = points[0];
+      const str = `${p[0]},${p[1]}`;
+      if (lastReportedPoint.current !== str) {
+        lastReportedPoint.current = str;
+        onPointChange([p[0], p[1]]);
+      }
     }
   }, [points, onPointChange]);
 
@@ -151,7 +157,22 @@ export default function MapPolygonDrawer({
         {points.length > 0 && (
           <>
             {points.map((p, i) => (
-              <Marker key={i} position={p} opacity={isDrawing ? 1 : 0.5} />
+              <Marker 
+                key={i} 
+                position={p} 
+                draggable={isDrawing}
+                opacity={isDrawing ? 1 : 0.5} 
+                eventHandlers={{
+                  dragend: (e) => {
+                    const marker = e.target;
+                    const position = marker.getLatLng();
+                    const newPoints = [...points];
+                    newPoints[i] = [position.lat, position.lng];
+                    setPoints(newPoints);
+                    if (onChange) onChange(newPoints);
+                  }
+                }}
+              />
             ))}
             {points.length >= 3 && (
               <Polygon positions={points} color="#4f46e5" fillColor="#4f46e5" fillOpacity={0.2} />
