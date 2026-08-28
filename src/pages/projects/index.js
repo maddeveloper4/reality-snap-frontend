@@ -3,7 +3,16 @@ import { useRouter } from 'next/router';
 import Link from 'next/link';
 import { projectAPI } from '@/services/api';
 import { formatPrice } from '@/utils/cn';
+import Select from 'react-select';
 import { FiMapPin, FiCalendar, FiCheck, FiSearch, FiBarChart2, FiLock } from 'react-icons/fi';
+
+const CITY_OPTIONS = [
+  "Mumbai", "Delhi", "Bangalore", "Hyderabad", "Ahmedabad", "Chennai", 
+  "Kolkata", "Surat", "Pune", "Jaipur", "Lucknow", "Kanpur", "Nagpur", 
+  "Indore", "Thane", "Bhopal", "Visakhapatnam", "Patna", "Vadodara", 
+  "Ghaziabad", "Ludhiana", "Agra", "Nashik", "Ranchi", "Faridabad", 
+  "Meerut", "Rajkot", "Varanasi"
+].map(c => ({ value: c, label: c }));
 
 export default function ProjectsPage() {
   const router = useRouter();
@@ -65,44 +74,25 @@ export default function ProjectsPage() {
           onChange={(e) => setFilters({ ...filters, q: e.target.value })} 
           className="flex-[2] min-w-[200px] px-4 py-2.5 rounded-lg border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-800 text-sm placeholder-slate-400"
         />
-        <input 
-          type="text" 
-          list="indian-cities"
-          placeholder="Enter City" 
-          value={filters.city} 
-          onChange={(e) => setFilters({ ...filters, city: e.target.value })} 
-          className="flex-1 min-w-[140px] px-4 py-2.5 rounded-lg border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-800 text-sm placeholder-slate-400"
+        <Select 
+          options={CITY_OPTIONS}
+          value={CITY_OPTIONS.find(c => c.value === filters.city) || null}
+          onChange={(selected) => setFilters({ ...filters, city: selected ? selected.value : '' })}
+          placeholder="Enter City"
+          isClearable
+          className="flex-1 min-w-[160px] text-sm"
+          classNames={{
+            control: () => "rounded-lg border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-800",
+            input: () => "dark:text-white",
+            singleValue: () => "dark:text-slate-200",
+            menuList: () => "bg-white dark:bg-slate-800 rounded-lg shadow-lg border border-slate-100 dark:border-slate-700 p-1",
+            option: (state) => `cursor-pointer px-3 py-2 rounded-md ${state.isFocused ? 'bg-slate-100 dark:bg-slate-700 text-brand-600 dark:text-brand-400' : 'text-slate-700 dark:text-slate-300'}`
+          }}
+          styles={{
+            control: (base) => ({ ...base, minHeight: '42px', border: 'none', boxShadow: 'none', backgroundColor: 'transparent' }),
+            menu: (base) => ({ ...base, backgroundColor: 'transparent', boxShadow: 'none', border: 'none', zIndex: 50 })
+          }}
         />
-        <datalist id="indian-cities">
-          <option value="Mumbai" />
-          <option value="Delhi" />
-          <option value="Bangalore" />
-          <option value="Hyderabad" />
-          <option value="Ahmedabad" />
-          <option value="Chennai" />
-          <option value="Kolkata" />
-          <option value="Surat" />
-          <option value="Pune" />
-          <option value="Jaipur" />
-          <option value="Lucknow" />
-          <option value="Kanpur" />
-          <option value="Nagpur" />
-          <option value="Indore" />
-          <option value="Thane" />
-          <option value="Bhopal" />
-          <option value="Visakhapatnam" />
-          <option value="Patna" />
-          <option value="Vadodara" />
-          <option value="Ghaziabad" />
-          <option value="Ludhiana" />
-          <option value="Agra" />
-          <option value="Nashik" />
-          <option value="Ranchi" />
-          <option value="Faridabad" />
-          <option value="Meerut" />
-          <option value="Rajkot" />
-          <option value="Varanasi" />
-        </datalist>
         <input 
           type="text" 
           placeholder="Enter Locality" 
