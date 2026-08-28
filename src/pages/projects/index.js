@@ -12,7 +12,7 @@ export default function ProjectsPage() {
   const [stats, setStats] = useState({});
   const [loading, setLoading] = useState(true);
   const [ready, setReady] = useState(false);
-  const [filters, setFilters] = useState({ city: '', locality: '', propertyType: '', status: '' });
+  const [filters, setFilters] = useState({ city: '', locality: '', projectType: '', status: '' });
 
   useEffect(() => { fetchStats(); }, []);
 
@@ -22,7 +22,7 @@ export default function ProjectsPage() {
       ...f,
       city: router.query.city || f.city,
       locality: router.query.locality || f.locality,
-      propertyType: router.query.propertyType || f.propertyType,
+      projectType: router.query.projectType || f.projectType,
       status: router.query.status || f.status,
     }));
     setReady(true);
@@ -71,7 +71,7 @@ export default function ProjectsPage() {
           onChange={(e) => setFilters({ ...filters, locality: e.target.value })} 
           className="flex-1 min-w-[140px] px-4 py-2.5 rounded-lg border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-800 text-sm placeholder-slate-400"
         />
-        <select value={filters.propertyType} onChange={(e) => setFilters({ ...filters, propertyType: e.target.value })} className="px-4 py-2.5 rounded-lg border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-800 text-sm">
+        <select value={filters.projectType} onChange={(e) => setFilters({ ...filters, projectType: e.target.value })} className="px-4 py-2.5 rounded-lg border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-800 text-sm">
           <option value="">All Types</option><option value="residential">Residential</option><option value="commercial">Commercial</option><option value="mixed">Mixed</option>
         </select>
         <select value={filters.status} onChange={(e) => setFilters({ ...filters, status: e.target.value })} className="px-4 py-2.5 rounded-lg border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-800 text-sm">

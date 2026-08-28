@@ -2,10 +2,12 @@
 import { useState } from 'react';
 import Link from 'next/link';
 import { useAuth } from '@/context/AuthContext';
-import { FiMapPin, FiHeart, FiEdit2, FiTrash2 } from 'react-icons/fi';
+import { FiMapPin, FiHeart, FiEdit2, FiTrash2, FiCheckCircle } from 'react-icons/fi';
 import { LuBedDouble, LuBath, LuRuler } from 'react-icons/lu';
 import { MdOutlineApartment } from 'react-icons/md';
 import { formatPrice } from '@/utils/cn';
+import { propertyAPI } from '@/services/api';
+import toast from 'react-hot-toast';
 
 /**
  * Property card — matches the Realto reference exactly:
@@ -27,14 +29,17 @@ export default function PropertyCard({
   href,
   cta,
   postedAgo,
-  saved = false,
+  saved,
   onToggleSave,
 }) {
+  // Use property.isSaved from backend if saved is not explicitly passed
+  const initialSaved = saved !== undefined ? saved : (property?.isSaved || false);
+  
   // Uncontrolled by default so the heart still works without a save handler;
   // pass `saved` + `onToggleSave` to drive it from a parent instead.
-  const [localSaved, setLocalSaved] = useState(false);
+  const [localSaved, setLocalSaved] = useState(initialSaved);
   const isControlled = typeof onToggleSave === 'function';
-  const isSaved = isControlled ? saved : localSaved;
+  const isSaved = isControlled ? initialSaved : localSaved;
   const { user } = useAuth();
   const isAdmin = user && ['admin', 'moderator', 'content_manager'].includes(user.role);
 
@@ -115,10 +120,26 @@ export default function PropertyCard({
 
         <button
           type="button"
-          onClick={(e) => {
+          onClick={async (e) => {
             e.preventDefault();
             e.stopPropagation();
-            isControlled ? onToggleSave(property) : setLocalSaved((s) => !s);
+            if (isControlled) {
+              onToggleSave(property);
+            } else {
+              if (!user) {
+                toast.error('Please login to save properties');
+                return;
+              }
+              const newSavedState = !localSaved;
+              setLocalSaved(newSavedState);
+              try {
+                await propertyAPI.save(_id);
+                toast.success(newSavedState ? 'Property saved!' : 'Property removed from saved');
+              } catch (err) {
+                setLocalSaved(!newSavedState); // Revert on failure
+                toast.error('Failed to save property');
+              }
+            }
           }}
           aria-label={isSaved ? 'Remove from favourites' : 'Save to favourites'}
           aria-pressed={isSaved}
@@ -130,8 +151,11 @@ export default function PropertyCard({
 
       <div className="flex flex-1 flex-col px-1 pt-3.5">
         <Link href={link}>
-          <h3 className="line-clamp-1 text-[15px] font-semibold text-ink-900 dark:text-white transition group-hover:text-brand-600">
+          <h3 className="line-clamp-1 flex items-center gap-1.5 text-[15px] font-semibold text-ink-900 dark:text-white transition group-hover:text-brand-600">
             {title}
+            {property.isVerified && (
+              <FiCheckCircle size={16} className="text-brand-500 shrink-0" title="Verified Property" />
+            )}
           </h3>
         </Link>
 

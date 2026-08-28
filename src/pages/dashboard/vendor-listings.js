@@ -2,7 +2,6 @@ import { useEffect, useState } from 'react';
 import { useRouter } from 'next/router';
 import Link from 'next/link';
 import { useAuth } from '@/context/AuthContext';
-import DashboardSidebar from '@/components/layout/DashboardSidebar';
 import { vendorAPI } from '@/services/api';
 import { VENDOR_CATEGORIES } from '@/utils/dashboardNav';
 import { FiEye, FiEdit2, FiTrash2, FiPlus } from 'react-icons/fi';
@@ -46,8 +45,7 @@ export default function VendorListingsPage() {
   return (
     <div className="min-h-screen bg-slate-50 dark:bg-[var(--background)]">
       <div className="flex flex-col lg:flex-row gap-8 px-4 lg:px-8 py-8 max-w-7xl mx-auto">
-        <DashboardSidebar />
-
+        
         <main className="flex-1 min-w-0">
           <div className="flex items-center justify-between mb-8">
             <div>

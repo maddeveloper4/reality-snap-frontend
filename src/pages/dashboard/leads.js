@@ -1,5 +1,4 @@
 import { useState, useEffect } from 'react';
-import DashboardSidebar from '@/components/layout/DashboardSidebar';
 import Link from 'next/link';
 import { useRouter } from 'next/router';
 import { useAuth } from '@/context/AuthContext';
@@ -17,17 +16,41 @@ const statusColors = {
 };
 
 export default function DashboardLeads() {
-  const { user } = useAuth();
+  const { user, loading: authLoading } = useAuth();
   const router = useRouter();
   const [leads, setLeads] = useState([]);
   const [loading, setLoading] = useState(true);
   const [statusFilter, setStatusFilter] = useState('');
+  const [typeFilter, setTypeFilter] = useState('');
+  const [searchTerm, setSearchTerm] = useState('');
+  const [startDate, setStartDate] = useState('');
+  const [endDate, setEndDate] = useState('');
 
-  useEffect(() => { if (!user) router.push('/auth/login'); else fetchLeads(); }, [user]);
+  const [debouncedSearch, setDebouncedSearch] = useState('');
+
+  useEffect(() => {
+    const handler = setTimeout(() => {
+      setDebouncedSearch(searchTerm);
+    }, 500);
+    return () => clearTimeout(handler);
+  }, [searchTerm]);
+
+  useEffect(() => { 
+    if (authLoading) return;
+    if (!user) router.push('/auth/login'); 
+    else fetchLeads(); 
+  }, [user, statusFilter, typeFilter, debouncedSearch, startDate, endDate]);
 
   const fetchLeads = async () => {
     try {
-      const params = statusFilter ? { status: statusFilter } : {};
+      setLoading(true);
+      const params = {};
+      if (statusFilter) params.status = statusFilter;
+      if (typeFilter) params.type = typeFilter;
+      if (debouncedSearch) params.search = debouncedSearch;
+      if (startDate) params.startDate = startDate;
+      if (endDate) params.endDate = endDate;
+
       let data;
       if (user?.role === 'vendor') {
         const res = await vendorInquiryAPI.getAll(params);
@@ -37,10 +60,12 @@ export default function DashboardLeads() {
         data = res.data;
       }
       setLeads(data.data);
-    } catch (err) { console.error(err); } finally { setLoading(false); }
+    } catch (err) { 
+      console.error(err); 
+    } finally { 
+      setLoading(false); 
+    }
   };
-
-  useEffect(() => { if (user) fetchLeads(); }, [statusFilter]);
 
   const handleStatusUpdate = async (id, status) => {
     try {
@@ -61,37 +86,83 @@ export default function DashboardLeads() {
     } catch (err) { console.error(err); }
   };
 
-  if (!user) return null;
+  if (authLoading) return;
+    if (!user) return null;
 
   return (
     <div className="min-h-screen bg-slate-50 dark:bg-[var(--background)]">
       <div className="flex flex-col lg:flex-row gap-8 px-4 lg:px-8 py-8 max-w-7xl mx-auto">
-        <DashboardSidebar />
-
+        
         <main className="flex-1 p-6">
           <div className="flex items-center justify-between mb-6">
             <h1 className="text-2xl font-bold text-slate-900 dark:text-white">Leads</h1>
             <button onClick={handleExport} className="flex items-center gap-2 px-4 py-2.5 border border-slate-200 dark:border-slate-700 rounded-lg text-sm font-medium hover:bg-slate-50 dark:hover:bg-slate-800"><FiDownload size={16} /> Export</button>
           </div>
 
-          <div className="flex gap-2 mb-4">
-            {['', 'new', 'contacted', 'interested', 'closed'].map((s) => (
-              <button key={s} onClick={() => setStatusFilter(s)} className={`px-3 py-1.5 rounded-full text-xs font-medium transition ${statusFilter === s ? 'bg-brand-600 text-white' : 'bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-300'}`}>
-                {s || 'All'}
-              </button>
-            ))}
+          <div className="flex flex-col md:flex-row md:items-center justify-between gap-4 mb-6">
+            {/* Status Pills */}
+            <div className="flex flex-wrap gap-2">
+              {['', 'new', 'contacted', 'interested', 'closed'].map((s) => (
+                <button key={s} onClick={() => setStatusFilter(s)} className={`px-3 py-1.5 rounded-full text-xs font-medium transition ${statusFilter === s ? 'bg-brand-600 text-white shadow-sm' : 'bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-300 hover:bg-slate-200'}`}>
+                  {s || 'All'}
+                </button>
+              ))}
+            </div>
+
+            {/* Search & Type Filters */}
+            <div className="flex flex-col sm:flex-row gap-3">
+              <div className="flex gap-2">
+                <input 
+                  type="date" 
+                  value={startDate}
+                  onChange={(e) => setStartDate(e.target.value)}
+                  className="px-3 py-2 w-full sm:w-auto bg-white dark:bg-slate-800 border border-slate-200 dark:border-slate-700 rounded-lg text-sm focus:outline-none focus:border-brand-500 text-slate-500"
+                />
+                <input 
+                  type="date" 
+                  value={endDate}
+                  onChange={(e) => setEndDate(e.target.value)}
+                  className="px-3 py-2 w-full sm:w-auto bg-white dark:bg-slate-800 border border-slate-200 dark:border-slate-700 rounded-lg text-sm focus:outline-none focus:border-brand-500 text-slate-500"
+                />
+              </div>
+              <div className="relative">
+                <FiSearch className="absolute left-3 top-1/2 -translate-y-1/2 text-slate-400" size={14} />
+                <input 
+                  type="text" 
+                  placeholder="Search leads..." 
+                  value={searchTerm}
+                  onChange={(e) => setSearchTerm(e.target.value)}
+                  className="pl-9 pr-4 py-2 w-full sm:w-64 bg-white dark:bg-slate-800 border border-slate-200 dark:border-slate-700 rounded-lg text-sm focus:outline-none focus:border-brand-500 transition-colors"
+                />
+              </div>
+              <div className="relative">
+                <select 
+                  value={typeFilter} 
+                  onChange={(e) => setTypeFilter(e.target.value)}
+                  className="appearance-none pl-4 pr-9 py-2 w-full sm:w-auto bg-white dark:bg-slate-800 border border-slate-200 dark:border-slate-700 rounded-lg text-sm focus:outline-none focus:border-brand-500 cursor-pointer"
+                >
+                  <option value="">All Types</option>
+                  <option value="property_inquiry">Property Inquiry</option>
+                  <option value="vendor_inquiry">Vendor Inquiry</option>
+                  <option value="contact">General Contact</option>
+                </select>
+                <FiChevronDown className="absolute right-3 top-1/2 -translate-y-1/2 text-slate-400 pointer-events-none" size={14} />
+              </div>
+            </div>
           </div>
 
-          {loading ? (
-            <div className="space-y-3">{[...Array(5)].map((_, i) => <div key={i} className="h-20 bg-slate-200 dark:bg-slate-800 rounded-xl animate-pulse"></div>)}</div>
-          ) : leads.length === 0 ? (
-            <div className="text-center py-20 bg-white dark:bg-slate-800 rounded-xl border border-slate-200 dark:border-slate-700">
-              <FiUsers className="mx-auto text-slate-300 mb-4" size={48} />
-              <p className="text-slate-500">No leads yet</p>
-            </div>
-          ) : (
-            <div className="space-y-3">
-              {leads.map((lead) => (
+          {(() => {
+            if (loading) return <div className="space-y-3">{[...Array(5)].map((_, i) => <div key={i} className="h-20 bg-slate-200 dark:bg-slate-800 rounded-xl animate-pulse"></div>)}</div>;
+            if (leads.length === 0) return (
+              <div className="text-center py-20 bg-white dark:bg-slate-800 rounded-xl border border-slate-200 dark:border-slate-700">
+                <FiUsers className="mx-auto text-slate-300 mb-4" size={48} />
+                <p className="text-slate-500">{searchTerm || typeFilter || statusFilter || startDate || endDate ? 'No leads match your filters' : 'No leads yet'}</p>
+              </div>
+            );
+            
+            return (
+              <div className="space-y-3">
+                {leads.map((lead) => (
                 <div key={lead._id} className="bg-white dark:bg-slate-800 rounded-xl border border-slate-200 dark:border-slate-700 p-4">
                   <div className="flex items-start justify-between">
                     <div className="flex-1">
@@ -113,8 +184,9 @@ export default function DashboardLeads() {
                   </div>
                 </div>
               ))}
-            </div>
-          )}
+              </div>
+            );
+          })()}
         </main>
       </div>
     </div>

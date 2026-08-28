@@ -1,5 +1,5 @@
 import { useState, useEffect } from 'react';
-import { MapContainer, TileLayer, Polygon, useMapEvents, Marker } from 'react-leaflet';
+import { MapContainer, TileLayer, Polygon, useMapEvents, Marker, useMap } from 'react-leaflet';
 import 'leaflet/dist/leaflet.css';
 import L from 'leaflet';
 import { FiTrash2 } from 'react-icons/fi';
@@ -26,6 +26,19 @@ function MapClickHandler({ points, setPoints, isDrawing, onChange }) {
       }
     },
   });
+  return null;
+}
+
+// Component to fit map to points
+function MapFitter({ boundsPoints }) {
+  const map = useMap();
+  useEffect(() => {
+    if (boundsPoints && boundsPoints.length > 0) {
+      try {
+        map.fitBounds(L.latLngBounds(boundsPoints), { padding: [50, 50] });
+      } catch (e) {}
+    }
+  }, [map, boundsPoints]);
   return null;
 }
 
@@ -102,6 +115,8 @@ export default function MapPolygonDrawer({
           isDrawing={isDrawing} 
           onChange={onChange} 
         />
+        
+        <MapFitter boundsPoints={initialPoints} />
         
         {points.length > 0 && (
           <>

@@ -8,14 +8,16 @@ import toast from 'react-hot-toast';
 import { FiMail, FiLock, FiEye, FiEyeOff } from 'react-icons/fi';
 import Logo from '@/components/layout/Logo';
 
-const demoAccounts = [
-  { label: 'Buyer', email: process.env.NEXT_PUBLIC_DEMO_BUYER_EMAIL || 'buyer@demo.com', password: process.env.NEXT_PUBLIC_DEMO_BUYER_PASSWORD || 'Demo@123', color: 'bg-brand-500' },
-  { label: 'Agent', email: process.env.NEXT_PUBLIC_DEMO_AGENT_EMAIL || 'agent@demo.com', password: process.env.NEXT_PUBLIC_DEMO_AGENT_PASSWORD || 'Demo@123', color: 'bg-ink-900' },
-  { label: 'Admin', email: process.env.NEXT_PUBLIC_DEMO_ADMIN_EMAIL || 'admin@demo.com', password: process.env.NEXT_PUBLIC_DEMO_ADMIN_PASSWORD || 'Admin@123', color: 'bg-orange-500' },
-  { label: 'Vendor', email: process.env.NEXT_PUBLIC_DEMO_VENDOR_EMAIL || 'vendor@demo.com', password: process.env.NEXT_PUBLIC_DEMO_VENDOR_PASSWORD || 'Demo@123', color: 'bg-brand-700' },
-  { label: 'Builder', email: process.env.NEXT_PUBLIC_DEMO_BUILDER_EMAIL || 'builder@demo.com', password: process.env.NEXT_PUBLIC_DEMO_BUILDER_PASSWORD || 'Demo@123', color: 'bg-gold-600' },
-  { label: 'Owner', email: process.env.NEXT_PUBLIC_DEMO_OWNER_EMAIL || 'owner@demo.com', password: process.env.NEXT_PUBLIC_DEMO_OWNER_PASSWORD || 'Demo@123', color: 'bg-slate-700' }
+const seededAccounts = [
+  { label: 'Admin (Ready)', email: 'admin@mailinator.com', password: 'Admin@123', color: 'bg-red-500' },
+  { label: 'Agent (Ready)', email: 'agent@mailinator.com', password: 'Demo@123', color: 'bg-ink-900' },
+  { label: 'Builder (Ready)', email: 'builder@mailinator.com', password: 'Demo@123', color: 'bg-gold-600' },
+  { label: 'Vendor (Ready)', email: 'vendor@mailinator.com', password: 'Demo@123', color: 'bg-brand-700' },
+  { label: 'Owner (Ready)', email: 'owner@mailinator.com', password: 'Demo@123', color: 'bg-slate-700' },
+  { label: 'Buyer (Ready)', email: 'buyer@mailinator.com', password: 'Demo@123', color: 'bg-brand-500' }
 ];
+
+
 
 export default function LoginPage() {
   const router = useRouter();
@@ -91,7 +93,7 @@ export default function LoginPage() {
           <Logo size={36} textClassName="text-white" accentClassName="text-brand-200" markClassName="text-white" />
         </Link>
         <div>
-          <h1 className="text-4xl font-bold mb-4">Welcome Back!</h1>
+          <h1 className="text-4xl font-bold mb-4 text-white">Welcome Back!</h1>
           <p className="text-brand-200 text-lg">Access your dashboard, manage listings, track leads, and explore AI-powered property insights.</p>
         </div>
         <p className="text-brand-300 text-sm">Hyderabad&apos;s smartest real estate marketplace</p>
@@ -156,14 +158,22 @@ export default function LoginPage() {
             />
           </div>
 
-          <div className="mt-8">
-            <p className="text-center text-sm text-slate-500 dark:text-slate-400 mb-3">Quick Demo Login</p>
-            <div className="flex flex-wrap gap-2 justify-center">
-              {demoAccounts.map((demo) => (
-                <button key={demo.label} onClick={() => handleDemoLogin(demo.email, demo.password)} className={`${demo.color} text-white px-4 py-2 rounded-lg text-xs font-medium hover:opacity-90 transition`}>
-                  {demo.label}
-                </button>
-              ))}
+          <div className="mt-8 max-w-4xl mx-auto">
+            <p className="text-center text-sm text-slate-500 dark:text-slate-400 mb-6">Quick Demo Login</p>
+            <div className="bg-slate-50 dark:bg-slate-800/50 p-6 rounded-xl border border-slate-100 dark:border-slate-800">
+              <p className="text-sm font-semibold text-slate-700 dark:text-slate-300 mb-4 flex items-center justify-between">
+                <span>Ready to Use (Seeded)</span>
+                <span className="text-[10px] bg-green-100 text-green-700 px-2 py-0.5 rounded-full">Works Now</span>
+              </p>
+              <div className="grid grid-cols-2 md:grid-cols-3 gap-3">
+                {seededAccounts.map((demo) => (
+                  <button key={demo.label} onClick={() => handleDemoLogin(demo.email, demo.password)} className={`${demo.color} text-white p-3 rounded-lg text-xs hover:opacity-90 transition flex flex-col items-center justify-center text-center shadow-md border border-white/20 relative overflow-hidden group`}>
+                    <span className="font-bold truncate w-full mb-1">{demo.label}</span>
+                    <span className="text-[10px] font-medium opacity-90 truncate w-full">{demo.email}</span>
+                    <span className="text-[10px] font-normal opacity-75 truncate w-full mt-1">Pwd: {demo.password}</span>
+                  </button>
+                ))}
+              </div>
             </div>
           </div>
         </div>

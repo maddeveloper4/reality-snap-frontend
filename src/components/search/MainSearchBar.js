@@ -1,10 +1,11 @@
 'use client';
 import { useState, useEffect, useRef } from 'react';
+import { useRouter } from 'next/router';
 import { useSearch } from '@/hooks/useSearch';
 import { useAuth } from '@/context/AuthContext';
-import { searchAPI, savedSearchAPI } from '@/services/api';
-import { FiSearch, FiChevronDown, FiClock, FiTrendingUp, FiMapPin, FiBookmark } from 'react-icons/fi';
-
+import { searchAPI, savedSearchAPI, userAPI } from '@/services/api';
+import { FiSearch, FiChevronDown, FiClock, FiTrendingUp, FiMapPin, FiBookmark, FiFilter, FiX, FiTrash2 } from 'react-icons/fi';
+ 
 const RESIDENTIAL_TYPES = [
   'Flat/Apartment', 'House/Villa', 'Builder Floor', 'Farm House', 
   'Serviced Apartments', 'Studio', 'Other'
@@ -28,6 +29,7 @@ export default function MainSearchBar() {
   const [frequentSearches, setFrequentSearches] = useState([]);
   const [suggestions, setSuggestions] = useState([]);
   const [savedSearches, setSavedSearches] = useState([]);
+  const [searchHistory, setSearchHistory] = useState([]);
   const [loadingSuggestions, setLoadingSuggestions] = useState(false);
   
   const searchContainerRef = useRef(null);
@@ -52,11 +54,21 @@ export default function MainSearchBar() {
   const fetchInitialData = async () => {
     try {
       const freqRes = await searchAPI.getFrequent();
-      setFrequentSearches(freqRes.data?.data || []);
+      const freqData = freqRes.data?.data || {};
+      const trendingLocs = freqData.trendingLocalities || [];
+      const popularProjs = freqData.popularProjects || [];
+      setFrequentSearches([...trendingLocs, ...popularProjs]);
       
       if (user) {
         const savedRes = await savedSearchAPI.getAll();
         setSavedSearches(savedRes.data?.data || []);
+        
+        try {
+          const histRes = await userAPI.getSearchHistory();
+          setSearchHistory(histRes.data?.data || []);
+        } catch (err) {
+          console.warn('Failed to fetch search history:', err);
+        }
       }
     } catch (err) {
       console.warn('Failed to fetch initial search data:', err);
@@ -96,9 +108,39 @@ export default function MainSearchBar() {
     setSelectedTypes([]);
   };
 
+  const router = useRouter();
+
   const handleSearch = () => {
     setShowSuggestions(false);
-    performSearch(searchQuery, { activeTab, selectedTypes });
+    const query = new URLSearchParams();
+    if (searchQuery) query.append('search', searchQuery);
+    
+    // Map activeTab to listingType
+    if (activeTab === 'Buy') query.append('listingType', 'sale');
+    else if (activeTab === 'Rent') query.append('listingType', 'rent');
+    
+    // If New Homes
+    if (activeTab === 'New Homes') query.append('possessionStatus', 'ready_to_move');
+    
+    // If specific tabs
+    if (activeTab === 'Commercial') query.append('propertyType', 'commercial');
+    if (activeTab === 'Plot/Land') query.append('propertyType', 'land');
+
+    if (selectedTypes.length > 0) {
+      // Just map to propertyType for now or keep empty as a fallback if the API doesn't support array types
+    }
+    
+    router.push(`/properties?${query.toString()}`);
+  };
+
+  const handleClearHistory = async (e) => {
+    e.stopPropagation();
+    try {
+      await userAPI.clearSearchHistory();
+      setSearchHistory([]);
+    } catch (err) {
+      console.warn('Failed to clear history', err);
+    }
   };
 
   const handleSuggestionClick = (text) => {
@@ -113,185 +155,222 @@ export default function MainSearchBar() {
 
   return (
     <div className="w-full max-w-4xl mx-auto">
-      {/* Tabs */}
-      <div className="flex bg-white rounded-t-xl overflow-hidden w-max shadow-[0_-4px_10px_rgba(0,0,0,0.02)] relative z-10">
-        {['Buy', 'Rent', 'Commercial', 'New Homes'].map(tab => (
-          <button
-            key={tab}
-            onClick={() => { setActiveTab(tab); setSelectedTypes([]); setDropdownOpen(false); }}
-            className={`px-6 py-3 text-sm font-medium transition-colors ${
-              activeTab === tab 
-                ? 'bg-white text-[#0E9B00] border-t-2 border-[#0E9B00]' 
-                : 'bg-slate-50 text-slate-500 hover:bg-slate-100 hover:text-slate-700 border-t-2 border-transparent'
-            }`}
-          >
-            {tab}
-          </button>
-        ))}
-      </div>
-
-      {/* Search Bar Container */}
-      <div className="bg-white rounded-b-xl rounded-tr-xl shadow-lg border border-slate-100 p-2 relative z-20 flex flex-col md:flex-row items-center gap-2">
-        
-        {/* Dropdown Trigger */}
-        <div className="relative w-full md:w-auto">
-          <button 
-            onClick={() => setDropdownOpen(!dropdownOpen)}
-            className="w-full md:w-48 flex items-center justify-between px-4 py-3 bg-slate-50 rounded-lg text-sm text-[#1D293D] font-medium border border-transparent hover:border-slate-200 transition-colors"
-          >
-            <span className="truncate">{selectedTypes.length > 0 ? `${selectedTypes.length} Selected` : typeLabel}</span>
-            <FiChevronDown className={`transition-transform ${dropdownOpen ? 'rotate-180' : ''}`} />
-          </button>
-          
-          {/* Dropdown Panel */}
-          {dropdownOpen && (
-            <div className="absolute top-full left-0 mt-2 w-72 bg-white rounded-xl shadow-xl border border-slate-100 p-4 z-50">
-              <div className="flex justify-between items-center mb-3">
-                <span className="text-xs font-bold text-slate-400 uppercase tracking-wider">{typeLabel}</span>
-                {selectedTypes.length > 0 && (
-                  <button onClick={clearTypes} className="text-xs text-[#0E9B00] font-medium hover:underline">Clear</button>
-                )}
-              </div>
-              
-              <div className="grid grid-cols-2 gap-2 max-h-60 overflow-y-auto pr-1">
-                {options.map(option => (
-                  <label key={option} className="flex items-start gap-2 cursor-pointer group">
-                    <div className="relative flex items-center pt-0.5">
-                      <input 
-                        type="checkbox" 
-                        className="peer sr-only"
-                        checked={selectedTypes.includes(option)}
-                        onChange={() => toggleType(option)}
-                      />
-                      <div className="w-4 h-4 border-2 border-slate-300 rounded transition-colors peer-checked:bg-[#0E9B00] peer-checked:border-[#0E9B00] flex items-center justify-center">
-                        <FiSearch size={10} className="text-white opacity-0 peer-checked:opacity-100" />
-                      </div>
-                    </div>
-                    <span className="text-xs text-slate-600 group-hover:text-[#1D293D] leading-tight">{option}</span>
-                  </label>
-                ))}
-              </div>
-              
-              <button 
-                onClick={() => setDropdownOpen(false)}
-                className="w-full mt-4 bg-[#0E9B00] text-white py-2 rounded-lg text-sm font-medium hover:bg-[#0F7715] transition-colors"
-              >
-                Apply
-              </button>
-            </div>
-          )}
+      <div className="bg-white rounded-[32px] p-6 shadow-xl relative z-10 text-left">
+        {/* Tabs */}
+        <div className="flex flex-wrap gap-2 mb-6">
+          {['Buy', 'Rent', 'Commercial', 'New Homes', 'Plot/Land'].map(tab => (
+            <button
+              key={tab}
+              onClick={() => { setActiveTab(tab); setSelectedTypes([]); setDropdownOpen(false); }}
+              className={`px-6 py-2.5 rounded-full text-sm font-semibold transition-colors ${
+                activeTab === tab 
+                  ? 'bg-[#0E9B00] text-white' 
+                  : 'bg-[#F4F6F9] text-[#1D293D] hover:bg-[#E2E8F0]'
+              }`}
+            >
+              {tab}
+            </button>
+          ))}
         </div>
 
-        {/* Divider */}
-        <div className="hidden md:block w-px h-8 bg-slate-200"></div>
-
-        {/* Search Input */}
-        <div className="flex-1 w-full relative" ref={searchContainerRef}>
-          <input 
-            type="text" 
-            placeholder="Search by location, landmark or project..." 
-            value={searchQuery}
-            onChange={(e) => setSearchQuery(e.target.value)}
-            onFocus={() => setShowSuggestions(true)}
-            className="w-full px-4 py-3 bg-transparent text-sm text-[#1D293D] placeholder-slate-400 focus:outline-none"
-            onKeyDown={(e) => e.key === 'Enter' && handleSearch()}
-          />
+        {/* Search Row */}
+        <div className="flex flex-col md:flex-row items-center gap-4 relative z-20">
           
-          {/* Suggestions Dropdown */}
-          {showSuggestions && (
-            <div className="absolute top-full left-0 right-0 mt-2 bg-white rounded-xl shadow-xl border border-slate-100 py-3 z-50 max-h-80 overflow-y-auto">
-              {!searchQuery.trim() ? (
-                <>
-                  {user && savedSearches.length > 0 && (
-                    <div className="mb-4">
-                      <div className="px-4 mb-2 text-xs font-bold text-slate-400 uppercase tracking-wider flex items-center gap-2">
-                        <FiBookmark /> Saved Searches
-                      </div>
-                      {savedSearches.slice(0, 3).map((saved, idx) => (
-                        <div 
-                          key={idx} 
-                          onClick={() => handleSuggestionClick(saved.title || saved.filters?.city || 'Saved Search')}
-                          className="px-4 py-2 hover:bg-slate-50 cursor-pointer flex items-center gap-3 group"
-                        >
-                          <div className="w-8 h-8 rounded-full bg-blue-50 text-blue-600 flex items-center justify-center shrink-0">
-                            <FiBookmark size={14} />
-                          </div>
-                          <div className="truncate">
-                            <p className="text-sm font-medium text-slate-700 group-hover:text-blue-600 transition-colors truncate">{saved.title || 'Saved Search'}</p>
-                            <p className="text-xs text-slate-500 truncate">{saved.filters?.city} {saved.filters?.locality && `, ${saved.filters.locality}`}</p>
-                          </div>
-                        </div>
-                      ))}
-                    </div>
-                  )}
-
-                  {frequentSearches.length > 0 && (
-                    <div>
-                      <div className="px-4 mb-2 text-xs font-bold text-slate-400 uppercase tracking-wider flex items-center gap-2">
-                        <FiTrendingUp /> Trending Searches
-                      </div>
-                      {frequentSearches.slice(0, 5).map((freq, idx) => {
-                        const label = freq.query || freq.locality || freq.city || freq._id?.locality;
-                        return label ? (
-                          <div 
-                            key={idx} 
-                            onClick={() => handleSuggestionClick(label)}
-                            className="px-4 py-2 hover:bg-slate-50 cursor-pointer flex items-center gap-3 group"
-                          >
-                            <div className="w-8 h-8 rounded-full bg-brand-50 text-brand-600 flex items-center justify-center shrink-0">
-                              <FiTrendingUp size={14} />
-                            </div>
-                            <span className="text-sm font-medium text-slate-700 group-hover:text-brand-600 transition-colors">
-                              {label}
-                            </span>
-                          </div>
-                        ) : null;
-                      })}
-                    </div>
-                  )}
-                </>
-              ) : (
-                <div>
-                  {loadingSuggestions ? (
-                    <div className="px-4 py-3 text-sm text-slate-500 text-center">Loading suggestions...</div>
-                  ) : suggestions.length > 0 ? (
-                    suggestions.map((sugg, idx) => (
-                      <div 
-                        key={idx} 
-                        onClick={() => handleSuggestionClick(sugg.title || sugg.locality || sugg.city)}
-                        className="px-4 py-2 hover:bg-slate-50 cursor-pointer flex items-center gap-3 group"
-                      >
-                        <div className="w-8 h-8 rounded-full bg-slate-100 text-slate-500 flex items-center justify-center shrink-0">
-                          {sugg.type === 'project' ? <FiSearch size={14} /> : <FiMapPin size={14} />}
-                        </div>
-                        <div className="truncate">
-                          <p className="text-sm font-medium text-slate-700 group-hover:text-brand-600 transition-colors truncate">
-                            {sugg.title || sugg.locality || sugg.city}
-                          </p>
-                          {(sugg.city || sugg.locality) && (
-                            <p className="text-xs text-slate-500 truncate">
-                              {sugg.type === 'project' ? 'Project' : 'Location'} {sugg.locality && `· ${sugg.locality}`} {sugg.city && `· ${sugg.city}`}
-                            </p>
-                          )}
-                        </div>
-                      </div>
-                    ))
-                  ) : (
-                    <div className="px-4 py-3 text-sm text-slate-500 text-center">No suggestions found for "{searchQuery}"</div>
+          {/* Dropdown Trigger */}
+          <div className="relative w-full md:w-auto">
+            <button 
+              onClick={() => setDropdownOpen(!dropdownOpen)}
+              className="w-full md:w-56 flex items-center justify-between px-5 py-3.5 bg-white rounded-xl text-sm text-[#1D293D] font-medium border border-slate-200 hover:border-[#0E9B00] transition-colors"
+            >
+              <span className="truncate text-slate-600">{selectedTypes.length > 0 ? `${selectedTypes.length} Selected` : typeLabel}</span>
+              <FiChevronDown className={`transition-transform ${dropdownOpen ? 'rotate-180' : ''} text-slate-500`} />
+            </button>
+            
+            {/* Dropdown Panel */}
+            {dropdownOpen && (
+              <div className="absolute top-full left-0 mt-2 w-72 bg-white rounded-xl shadow-xl border border-slate-100 p-4 z-50">
+                <div className="flex justify-between items-center mb-3">
+                  <span className="text-xs font-bold text-slate-400 uppercase tracking-wider">{typeLabel}</span>
+                  {selectedTypes.length > 0 && (
+                    <button onClick={clearTypes} className="text-xs text-[#0E9B00] font-medium hover:underline">Clear</button>
                   )}
                 </div>
+                
+                <div className="grid grid-cols-2 gap-2 max-h-60 overflow-y-auto pr-1">
+                  {options.map(option => (
+                    <label key={option} className="flex items-start gap-2 cursor-pointer group">
+                      <div className="relative flex items-center pt-0.5">
+                        <input 
+                          type="checkbox" 
+                          className="peer sr-only"
+                          checked={selectedTypes.includes(option)}
+                          onChange={() => toggleType(option)}
+                        />
+                        <div className="w-4 h-4 border-2 border-slate-300 rounded transition-colors peer-checked:bg-[#0E9B00] peer-checked:border-[#0E9B00] flex items-center justify-center">
+                          <FiSearch size={10} className="text-white opacity-0 peer-checked:opacity-100" />
+                        </div>
+                      </div>
+                      <span className="text-xs text-slate-600 group-hover:text-[#1D293D] leading-tight">{option}</span>
+                    </label>
+                  ))}
+                </div>
+                
+                <button 
+                  onClick={() => setDropdownOpen(false)}
+                  className="w-full mt-4 bg-[#0E9B00] text-white py-2 rounded-lg text-sm font-medium hover:bg-[#0F7715] transition-colors"
+                >
+                  Apply
+                </button>
+              </div>
+            )}
+          </div>
+
+          {/* Search Input */}
+          <div className="flex-1 w-full relative" ref={searchContainerRef}>
+            <div className="relative flex items-center border border-slate-200 rounded-xl bg-white focus-within:border-[#0E9B00] transition-colors">
+              <FiMapPin className="absolute left-4 text-slate-400" size={18} />
+              <input 
+                type="text" 
+                placeholder="Search by location, landmark or project..." 
+                value={searchQuery}
+                onChange={(e) => setSearchQuery(e.target.value)}
+                onFocus={() => setShowSuggestions(true)}
+                className="w-full pl-11 pr-10 py-3.5 bg-transparent text-sm text-[#1D293D] placeholder-slate-400 focus:outline-none rounded-xl"
+                onKeyDown={(e) => e.key === 'Enter' && handleSearch()}
+              />
+              {searchQuery && (
+                <button type="button" onClick={() => { setSearchQuery(''); setShowSuggestions(false); }} className="absolute right-3 text-slate-400 hover:text-slate-600 focus:outline-none">
+                  <FiX size={16} />
+                </button>
               )}
             </div>
-          )}
-        </div>
+            
+            {/* Suggestions Dropdown */}
+            {showSuggestions && (
+              <div className="absolute top-full left-0 right-0 mt-2 bg-white rounded-xl shadow-xl border border-slate-100 py-3 z-50 max-h-80 overflow-y-auto">
+                {!searchQuery.trim() ? (
+                  <>
+                    {user && savedSearches.length > 0 && (
+                      <div className="mb-4">
+                        <div className="px-4 mb-2 text-xs font-bold text-slate-400 uppercase tracking-wider flex items-center gap-2">
+                          <FiBookmark /> Saved Searches
+                        </div>
+                        {savedSearches.slice(0, 3).map((saved, idx) => (
+                          <div 
+                            key={idx} 
+                            onClick={() => handleSuggestionClick(saved.title || saved.filters?.city || 'Saved Search')}
+                            className="px-4 py-2 hover:bg-slate-50 cursor-pointer flex items-center gap-3 group"
+                          >
+                            <div className="w-8 h-8 rounded-full bg-blue-50 text-blue-600 flex items-center justify-center shrink-0">
+                              <FiBookmark size={14} />
+                            </div>
+                            <div className="truncate">
+                              <p className="text-sm font-medium text-slate-700 group-hover:text-blue-600 transition-colors truncate">{saved.title || 'Saved Search'}</p>
+                              <p className="text-xs text-slate-500 truncate">{saved.filters?.city} {saved.filters?.locality && `, ${saved.filters.locality}`}</p>
+                            </div>
+                          </div>
+                        ))}
+                      </div>
+                    )}
 
-        {/* Search Button */}
-        <button 
-          onClick={handleSearch}
-          className="w-full md:w-auto bg-[#0E9B00] hover:bg-[#0F7715] text-white px-8 py-3 rounded-lg text-sm font-bold flex items-center justify-center gap-2 transition-colors shadow-sm"
-        >
-          <FiSearch size={16} /> Search
-        </button>
+                    {user && searchHistory.length > 0 && (
+                      <div className="mb-4">
+                        <div className="px-4 mb-2 text-xs font-bold text-slate-400 uppercase tracking-wider flex items-center justify-between">
+                          <div className="flex items-center gap-2">
+                            <FiClock /> Recent Searches
+                          </div>
+                          <button onClick={handleClearHistory} className="flex items-center gap-1 text-slate-400 hover:text-red-500 transition-colors">
+                            <FiTrash2 size={12} /> Clear
+                          </button>
+                        </div>
+                        {searchHistory.slice(0, 3).map((hist, idx) => (
+                          <div 
+                            key={`hist-${idx}`} 
+                            onClick={() => handleSuggestionClick(hist.query || hist.filters?.city || 'Search')}
+                            className="px-4 py-2 hover:bg-slate-50 cursor-pointer flex items-center gap-3 group"
+                          >
+                            <div className="w-8 h-8 rounded-full bg-slate-100 text-slate-500 flex items-center justify-center shrink-0">
+                              <FiClock size={14} />
+                            </div>
+                            <div className="truncate">
+                              <p className="text-sm font-medium text-slate-700 group-hover:text-brand-600 transition-colors truncate">{hist.query || hist.filters?.city || 'Search'}</p>
+                              <span className="text-xs text-slate-400">{new Date(hist.createdAt).toLocaleDateString()}</span>
+                            </div>
+                          </div>
+                        ))}
+                      </div>
+                    )}
+
+                    {frequentSearches.length > 0 && (
+                      <div>
+                        <div className="px-4 mb-2 text-xs font-bold text-slate-400 uppercase tracking-wider flex items-center gap-2">
+                          <FiTrendingUp /> Trending Searches
+                        </div>
+                        {frequentSearches.slice(0, 5).map((freq, idx) => {
+                          const label = freq.query || freq.locality || freq.city || freq._id?.locality;
+                          return label ? (
+                            <div 
+                              key={idx} 
+                              onClick={() => handleSuggestionClick(label)}
+                              className="px-4 py-2 hover:bg-slate-50 cursor-pointer flex items-center gap-3 group"
+                            >
+                              <div className="w-8 h-8 rounded-full bg-brand-50 text-brand-600 flex items-center justify-center shrink-0">
+                                <FiTrendingUp size={14} />
+                              </div>
+                              <span className="text-sm font-medium text-slate-700 group-hover:text-brand-600 transition-colors">
+                                {label}
+                              </span>
+                            </div>
+                          ) : null;
+                        })}
+                      </div>
+                    )}
+                  </>
+                ) : (
+                  <div>
+                    {loadingSuggestions ? (
+                      <div className="px-4 py-3 text-sm text-slate-500 text-center">Loading suggestions...</div>
+                    ) : suggestions.length > 0 ? (
+                      suggestions.map((sugg, idx) => (
+                        <div 
+                          key={idx} 
+                          onClick={() => handleSuggestionClick(sugg.title || sugg.locality || sugg.city)}
+                          className="px-4 py-2 hover:bg-slate-50 cursor-pointer flex items-center gap-3 group"
+                        >
+                          <div className="w-8 h-8 rounded-full bg-slate-100 text-slate-500 flex items-center justify-center shrink-0">
+                            {sugg.type === 'project' ? <FiSearch size={14} /> : <FiMapPin size={14} />}
+                          </div>
+                          <div className="truncate">
+                            <p className="text-sm font-medium text-slate-700 group-hover:text-brand-600 transition-colors truncate">
+                              {sugg.title || sugg.locality || sugg.city}
+                            </p>
+                            {(sugg.city || sugg.locality) && (
+                              <p className="text-xs text-slate-500 truncate">
+                                {sugg.type === 'project' ? 'Project' : 'Location'} {sugg.locality && `· ${sugg.locality}`} {sugg.city && `· ${sugg.city}`}
+                              </p>
+                            )}
+                          </div>
+                        </div>
+                      ))
+                    ) : (
+                      <div className="px-4 py-3 text-sm text-slate-500 text-center">No suggestions found for "{searchQuery}"</div>
+                    )}
+                  </div>
+                )}
+              </div>
+            )}
+          </div>
+
+          {/* Search Button */}
+          <div className="w-full md:w-auto">
+            <button 
+              onClick={handleSearch}
+              className="w-full bg-[#0E9B00] hover:bg-[#0F7715] text-white px-8 py-3.5 rounded-xl text-sm font-bold flex items-center justify-center gap-2 transition-colors shadow-sm whitespace-nowrap"
+            >
+              <FiSearch size={16} /> Search
+            </button>
+          </div>
+        </div>
       </div>
     </div>
   );

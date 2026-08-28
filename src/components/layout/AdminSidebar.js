@@ -5,6 +5,7 @@ import { useAuth } from '@/context/AuthContext';
 import {
   FiUsers, FiShield, FiDollarSign, FiTrendingUp, FiBarChart2, FiFileText,
   FiPackage, FiSettings, FiLogOut, FiHome, FiGrid, FiBriefcase, FiLayers,
+  FiMail, FiActivity, FiHelpCircle, FiAward, FiList, FiMessageSquare,
 } from 'react-icons/fi';
 
 /**
@@ -33,13 +34,23 @@ export function getAdminLinks(role) {
   return [
     { href: '/admin', label: 'Dashboard', icon: FiBarChart2 },
     { href: '/admin/users', label: 'Users', icon: FiUsers },
+    { href: '/admin/roles', label: 'Roles & Permissions', icon: FiShield },
     { href: '/admin/properties', label: 'Properties', icon: FiHome },
     { href: '/admin/projects', label: 'Projects', icon: FiPackage },
     { href: '/admin/builders', label: 'Builders', icon: FiBriefcase },
     { href: '/admin/vendors', label: 'Vendors', icon: FiLayers },
     { href: '/admin/moderation', label: 'Moderation Queue', icon: FiShield },
+    { href: '/admin/kyc', label: 'KYC Verification', icon: FiAward },
+    { href: '/admin/auctions', label: 'Auctions', icon: FiDollarSign },
+    { href: '/auction/create', label: 'Create Auction', icon: FiDollarSign },
     { href: '/admin/revenue', label: 'Revenue', icon: FiTrendingUp },
-    { href: '/admin/subscriptions', label: 'Subscriptions', icon: FiDollarSign },
+    { href: '/admin/subscriptions', label: 'Subscriptions', icon: FiList },
+    { href: '/admin/analytics', label: 'Analytics', icon: FiActivity },
+
+    { href: '/admin/magazine', label: 'Magazine CMS', icon: FiFileText },
+    { href: '/admin/newsletter', label: 'Newsletter', icon: FiMail },
+    { href: '/admin/support', label: 'Support Tickets', icon: FiHelpCircle },
+    { href: '/admin/audit-logs', label: 'Audit Logs', icon: FiActivity },
     { href: '/admin/settings', label: 'Settings', icon: FiSettings },
   ];
 }

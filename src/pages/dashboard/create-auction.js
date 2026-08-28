@@ -3,12 +3,12 @@ import Head from 'next/head';
 import { useRouter } from 'next/router';
 import { useAuth } from '@/context/AuthContext';
 import { propertyAPI, auctionAPI } from '@/services/api';
-import DashboardSidebar from '@/components/layout/DashboardSidebar';
+import MediaUploader from '@/components/common/MediaUploader';
 import { FiDollarSign, FiCalendar, FiHome, FiAlertCircle } from 'react-icons/fi';
 import toast from 'react-hot-toast';
 
 export default function CreateAuctionPage() {
-  const { user } = useAuth();
+  const { user, loading: authLoading } = useAuth();
   const router = useRouter();
   const [loading, setLoading] = useState(false);
   const [myProperties, setMyProperties] = useState([]);
@@ -18,8 +18,11 @@ export default function CreateAuctionPage() {
     reservePrice: '',
     startDate: '',
     endDate: '',
+    terms: '',
+    brochureUrl: '',
     termsAccepted: false
   });
+  const [documents, setDocuments] = useState([]);
 
   useEffect(() => {
     if (user) {
@@ -28,6 +31,12 @@ export default function CreateAuctionPage() {
         .catch(err => toast.error('Failed to load your properties.'));
     }
   }, [user]);
+
+  useEffect(() => {
+    if (router.query.propertyId) {
+      setForm(prev => ({ ...prev, propertyId: router.query.propertyId }));
+    }
+  }, [router.query.propertyId]);
 
   const handleSubmit = async (e) => {
     e.preventDefault();
@@ -43,16 +52,45 @@ export default function CreateAuctionPage() {
 
     setLoading(true);
     try {
-      await auctionAPI.create(form);
+      let uploadedDocs = [];
+      if (documents.length > 0) {
+        const formData = new FormData();
+        documents.forEach(file => formData.append('documents', file)); // Backend expects 'documents'
+        const res = await import('@/services/api').then(m => m.uploadAPI.documents(formData));
+        const urls = res.data?.urls || res.data?.data?.urls || [];
+        uploadedDocs = documents.map((file, i) => ({
+          name: file.name,
+          url: urls[i] || 'https://via.placeholder.com/150'
+        }));
+      }
+
+      const selectedProperty = myProperties.find(p => (p._id || p.id) === form.propertyId);
+      const title = selectedProperty?.title ? `Auction: ${selectedProperty.title}` : `Auction Property ${form.propertyId.substring(0, 6)}`;
+      
+      const payload = {
+        property: form.propertyId,
+        title: title,
+        startingBid: Number(form.reservePrice),
+        reservePrice: Number(form.reservePrice),
+        minBidIncrement: 50000,
+        startTime: new Date(form.startDate).toISOString(),
+        endTime: new Date(form.endDate).toISOString(),
+        terms: form.terms || undefined,
+        brochureUrl: form.brochureUrl || undefined,
+        documents: uploadedDocs.length > 0 ? uploadedDocs : undefined
+      };
+
+      await auctionAPI.create(payload);
       toast.success('Auction created successfully! Waiting for admin approval.');
       router.push('/dashboard');
     } catch (error) {
-      toast.error('Failed to create auction.');
+      toast.error(error.response?.data?.message || 'Failed to create auction.');
     } finally {
       setLoading(false);
     }
   };
 
+  if (authLoading) return <div className="p-8 text-center text-slate-500">Loading...</div>;
   if (!user) return null;
 
   return (
@@ -62,8 +100,7 @@ export default function CreateAuctionPage() {
       </Head>
       
       <div className="min-h-screen bg-slate-50 flex flex-col md:flex-row">
-        <DashboardSidebar />
-        
+                
         <main className="flex-1 p-4 md:p-8">
           <div className="max-w-3xl mx-auto">
             
@@ -144,6 +181,38 @@ export default function CreateAuctionPage() {
                       />
                     </div>
                   </div>
+                </div>
+
+                <div>
+                  <label className="block text-sm font-medium text-slate-700 mb-2">Auction Terms & Conditions</label>
+                  <textarea 
+                    rows={4}
+                    placeholder="Enter any specific terms for this auction..."
+                    value={form.terms}
+                    onChange={(e) => setForm({...form, terms: e.target.value})}
+                    className="w-full p-4 rounded-lg border border-slate-300 focus:ring-2 focus:ring-brand-500 focus:border-brand-500 text-sm"
+                  />
+                </div>
+
+                <div>
+                  <label className="block text-sm font-medium text-slate-700 mb-2">Brochure URL (Optional)</label>
+                  <input 
+                    type="url" 
+                    placeholder="https://..."
+                    value={form.brochureUrl}
+                    onChange={(e) => setForm({...form, brochureUrl: e.target.value})}
+                    className="w-full px-4 py-2.5 rounded-lg border border-slate-300 focus:ring-2 focus:ring-brand-500 focus:border-brand-500 text-sm"
+                  />
+                </div>
+
+                <div>
+                  <label className="block text-sm font-medium text-slate-700 mb-2">Legal & Property Documents</label>
+                  <MediaUploader
+                    maxFiles={5}
+                    accept="application/pdf,.doc,.docx"
+                    onChange={(files) => setDocuments(files)}
+                  />
+                  <p className="text-xs text-slate-500 mt-2">Upload title reports, legal clearances, or auction notices.</p>
                 </div>
 
                 <div className="pt-4 flex items-start gap-3">

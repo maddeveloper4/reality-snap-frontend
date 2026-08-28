@@ -1,7 +1,6 @@
 import { useEffect, useMemo, useState } from 'react';
 import { useRouter } from 'next/router';
 import { useAuth } from '@/context/AuthContext';
-import DashboardSidebar from '@/components/layout/DashboardSidebar';
 import { uploadAPI, userAPI } from '@/services/api';
 import { FiCheckCircle, FiClock, FiFileText, FiShield, FiUploadCloud } from 'react-icons/fi';
 
@@ -103,8 +102,7 @@ export default function VendorVerificationPage() {
   return (
     <div className="min-h-screen bg-slate-50 dark:bg-[var(--background)]">
       <div className="flex flex-col lg:flex-row gap-8 px-4 lg:px-8 py-8 max-w-7xl mx-auto">
-        <DashboardSidebar />
-        <main className="flex-1 min-w-0">
+                <main className="flex-1 min-w-0">
           <div className="mx-auto w-full max-w-5xl">
             <div className="mb-8 rounded-3xl border border-ink-100 bg-[radial-gradient(circle_at_top_left,_rgba(34,197,94,0.12),_transparent_45%),linear-gradient(180deg,_#ffffff,_#f8fafc)] p-6 shadow-sm dark:border-white/10 dark:bg-[radial-gradient(circle_at_top_left,_rgba(34,197,94,0.16),_transparent_45%),linear-gradient(180deg,_rgba(15,23,42,0.95),_rgba(15,23,42,0.9))]">
               <div className="flex flex-col gap-6 lg:flex-row lg:items-end lg:justify-between">
@@ -152,10 +150,12 @@ export default function VendorVerificationPage() {
                         <option value="passport">Passport</option>
                       </select>
                     </div>
+                    {/* 
                     <div>
                       <label className="mb-2 block text-sm font-medium text-ink-700 dark:text-slate-300">Masked Document Number</label>
                       <input value={docNumberMasked} onChange={(e) => setDocNumberMasked(e.target.value)} placeholder="e.g. XXXX-XXXX-1234" className="w-full rounded-xl border border-ink-200 bg-white px-4 py-3 text-ink-900 outline-none transition placeholder:text-slate-400 focus:border-brand-500 focus:ring-2 focus:ring-brand-100 dark:border-white/10 dark:bg-ink-900 dark:text-white dark:focus:ring-brand-500/20" />
                     </div>
+                    */}
                   </div>
                   <div className="grid gap-4 md:grid-cols-2">
                     <div className="rounded-2xl border border-dashed border-ink-200 bg-slate-50 p-4 dark:border-white/10 dark:bg-ink-900/40">

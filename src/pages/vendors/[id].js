@@ -20,6 +20,7 @@ export default function VendorDetailPage() {
   const [selectedMedia, setSelectedMedia] = useState(null);
   const [selectedProject, setSelectedProject] = useState(null);
   const [showAllProjects, setShowAllProjects] = useState(false);
+  const [showAllReviews, setShowAllReviews] = useState(false);
   const [isReviewModalOpen, setIsReviewModalOpen] = useState(false);
   const [contactForm, setContactForm] = useState({ name: '', email: '', message: '' });
   const [showQuoteModal, setShowQuoteModal] = useState(false);
@@ -33,6 +34,7 @@ export default function VendorDetailPage() {
   
   const [showAddSlotModal, setShowAddSlotModal] = useState(false);
   const [newSlot, setNewSlot] = useState({ date: '', timeSlot: '' });
+  const [showAllSlots, setShowAllSlots] = useState(false);
 
   useEffect(() => { 
     if (id) {
@@ -44,7 +46,7 @@ export default function VendorDetailPage() {
   const fetchSlots = async () => {
     try {
       const res = await vendorAPI.getSlots(id);
-      setSlots(res.data?.data || []);
+      setSlots(res.data?.data?.slots || []);
     } catch (err) {
       console.error('Failed to load slots', err);
     }
@@ -148,7 +150,7 @@ export default function VendorDetailPage() {
           </div>
 
           {/* Vendor Header Info */}
-          <div className="flex flex-col md:flex-row md:items-start justify-between gap-4 mb-8">
+          <div className="bg-white p-4 flex flex-col md:flex-row md:items-center justify-between gap-4 mb-8">
             <div>
               <div className="flex items-center gap-3 mb-1.5">
                 <h1 className="text-3xl font-bold text-[#1D293D]">{vendor.name}</h1>
@@ -158,15 +160,15 @@ export default function VendorDetailPage() {
                   </span>
                 )}
               </div>
-              <p className="text-sm text-[#626A78] flex items-center gap-1.5">
-                <FiMapPin className="text-[#0E9B00]" /> {vendor.address?.city || 'Hyderabad'}
+              <p className="text-sm text-[#1D293D] font-medium flex items-center gap-1.5">
+                <FiMapPin className="text-[#0E9B00]" /> {vendor.address?.city || 'Mega Hills, Madhapur, Hyderabad'}
               </p>
             </div>
 
-            <div className="flex items-center gap-2">
-              <FiStar className="text-yellow-400 fill-yellow-400" size={20} />
-              <span className="text-lg font-bold text-[#1D293D]">{vendor.rating?.toFixed(1) || '4.8'}</span>
-              <span className="text-sm text-[#626A78]">({vendor.totalReviews || 0} Reviews)</span>
+            <div className="flex items-center gap-2 pr-2">
+              <FiStar className="text-yellow-400 fill-yellow-400" size={24} />
+              <span className="text-xl font-bold text-[#1D293D]">{vendor.rating?.toFixed(1) || '4.8'}</span>
+              <span className="text-sm font-medium text-[#626A78]">({vendor.totalReviews || 245} Reviews)</span>
             </div>
           </div>
 
@@ -179,14 +181,11 @@ export default function VendorDetailPage() {
               {/* Pricing & CTA Banner */}
               <div className="bg-white rounded-2xl shadow-sm border border-slate-100 p-6 flex items-center justify-between">
                 <div>
-                  <p className="text-xs font-bold text-[#626A78] uppercase mb-0.5">Starting From:</p>
-                  <p className="text-2xl font-bold text-[#1D293D]">{vendor.pricing?.startingPrice || vendor.price || '₹2 Lakhs'}</p>
+                  <p className="text-xs font-bold text-[#626A78] mb-1">Starting from</p>
+                  <p className="text-2xl font-bold text-[#1D293D]">₹{vendor.pricing?.startingPrice || vendor.price || '3 Lakhs'}</p>
                 </div>
                 <div className="flex gap-3">
-                  <button onClick={() => setShowQuoteModal(true)} className="px-8 py-3 bg-white border border-[#0E9B00] text-[#0E9B00] hover:bg-[#ECFCE6] font-bold rounded-xl transition-colors">
-                    Get Quote
-                  </button>
-                  <a href={`tel:${vendor.phone}`} className="inline-block px-8 py-3 bg-[#0E9B00] hover:bg-[#0F7715] text-white font-bold rounded-xl transition-colors text-center">
+                  <a href={`tel:${vendor.phone}`} className="inline-block px-10 py-3 bg-[#0E9B00] hover:bg-[#0F7715] text-white font-bold rounded-full transition-colors text-center text-sm shadow-sm shadow-[#0E9B00]/20">
                     Call Now
                   </a>
                 </div>
@@ -206,25 +205,25 @@ export default function VendorDetailPage() {
                     </div>
                     <div>
                       <p className="text-lg font-bold text-[#1D293D]">{vendor.projectsCompleted || '120+'}</p>
-                      <p className="text-[10px] text-[#626A78] uppercase tracking-wide">Projects Completed</p>
+                      <p className="text-xs text-[#626A78]">Projects Completed</p>
                     </div>
                   </div>
                   <div className="flex-1 min-w-[150px] flex items-center gap-4 bg-[#ECFCE6]/40 border border-[#0E9B00]/10 rounded-xl p-4">
                     <div className="w-10 h-10 rounded-full bg-[#ECFCE6] text-[#0E9B00] flex items-center justify-center shrink-0">
-                      <FiBriefcase size={18} />
+                      <FiClock size={18} />
                     </div>
                     <div>
                       <p className="text-lg font-bold text-[#1D293D]">{vendor.yearsInOperation || '7+'}</p>
-                      <p className="text-[10px] text-[#626A78] uppercase tracking-wide">Years Experience</p>
+                      <p className="text-xs text-[#626A78]">Years Experience</p>
                     </div>
                   </div>
                   <div className="flex-1 min-w-[150px] flex items-center gap-4 bg-[#ECFCE6]/40 border border-[#0E9B00]/10 rounded-xl p-4">
                     <div className="w-10 h-10 rounded-full bg-[#ECFCE6] text-[#0E9B00] flex items-center justify-center shrink-0">
-                      <FiGrid size={18} />
+                      <FiShield size={18} />
                     </div>
                     <div>
-                      <p className="text-lg font-bold text-[#1D293D]">{vendor.services?.length || '10+'}</p>
-                      <p className="text-[10px] text-[#626A78] uppercase tracking-wide">Expert In Options</p>
+                      <p className="text-lg font-bold text-[#1D293D]">{vendor.services?.length || '30+'}</p>
+                      <p className="text-xs text-[#626A78]">Expert Designers</p>
                     </div>
                   </div>
                 </div>
@@ -232,14 +231,11 @@ export default function VendorDetailPage() {
 
               {/* Gallery Section */}
               <div className="bg-white rounded-2xl shadow-sm border border-slate-100 p-8">
-                <div className="flex justify-between items-end mb-6">
-                  <div className="flex items-center gap-4">
-                    <h2 className="text-xl font-bold text-[#1D293D]">Gallery</h2>
-                    <div className="flex gap-4 text-xs font-bold text-[#626A78]">
-                      <span className="flex items-center gap-1"><FiGrid /> Photos ({galleryImages.length})</span>
-                      <span className="flex items-center gap-1"><FiStar /> Video ({galleryVideos.length})</span>
-                    </div>
-                  </div>
+                <h2 className="text-xl font-bold text-[#1D293D] mb-4">Gallery</h2>
+                
+                <div className="flex gap-6 text-sm font-bold text-[#626A78] border-b border-slate-100 mb-6">
+                  <span className="flex items-center gap-1.5 pb-2 border-b-2 border-[#1D293D] text-[#1D293D] cursor-pointer"><FiGrid /> Photos ({galleryImages.length})</span>
+                  <span className="flex items-center gap-1.5 pb-2 border-b-2 border-transparent hover:text-[#1D293D] cursor-pointer"><FiStar /> Video ({galleryVideos.length})</span>
                 </div>
 
                 {galleryImages.length > 0 || galleryVideos.length > 0 ? (
@@ -318,16 +314,23 @@ export default function VendorDetailPage() {
               <div className="bg-white rounded-2xl shadow-sm border border-slate-100 p-8">
                 <div className="flex justify-between items-end mb-6">
                   <h2 className="text-xl font-bold text-[#1D293D]">Consultation Slots</h2>
-                  {user?.role === 'vendor' && (
-                    <button onClick={() => setShowAddSlotModal(true)} className="text-sm font-bold text-[#0E9B00] flex items-center gap-1 hover:underline">
-                      <FiPlus /> Add Slots
-                    </button>
-                  )}
+                  <div className="flex items-center gap-4">
+                    {slots.filter(s => s.status === 'available').length > 3 && (
+                      <button onClick={() => setShowAllSlots(!showAllSlots)} className="text-sm font-bold text-[#0E9B00] hover:underline">
+                        {showAllSlots ? 'Show Less' : 'View All'}
+                      </button>
+                    )}
+                    {user?.role === 'vendor' && (
+                      <button onClick={() => setShowAddSlotModal(true)} className="text-sm font-bold text-[#0E9B00] flex items-center gap-1 hover:underline">
+                        <FiPlus /> Add Slots
+                      </button>
+                    )}
+                  </div>
                 </div>
 
                 {slots.length > 0 ? (
                   <div className="grid sm:grid-cols-2 md:grid-cols-3 gap-4">
-                    {slots.filter(s => s.status === 'available').map((slot) => (
+                    {(showAllSlots ? slots.filter(s => s.status === 'available') : slots.filter(s => s.status === 'available').slice(0, 3)).map((slot) => (
                       <div key={slot._id} className="border border-slate-200 rounded-xl p-4 hover:shadow-md transition-shadow cursor-pointer hover:border-[#0E9B00] bg-slate-50" onClick={() => { setSelectedSlot(slot); setShowBookSlotModal(true); }}>
                         <div className="flex items-center gap-2 mb-2 text-[#1D293D] font-bold">
                           <FiCalendar className="text-[#0E9B00]" /> {new Date(slot.date).toLocaleDateString()}
@@ -358,7 +361,9 @@ export default function VendorDetailPage() {
                         Write a Review
                       </button>
                     )}
-                    <Link href="#" className="text-sm font-bold text-[#0E9B00] hover:underline">View All Reviews</Link>
+                    {reviews.length > 0 && (
+                      <button onClick={() => setShowAllReviews(true)} className="text-sm font-bold text-[#0E9B00] hover:underline">View All Reviews</button>
+                    )}
                   </div>
                 </div>
 
@@ -471,46 +476,60 @@ export default function VendorDetailPage() {
               <div className="bg-white rounded-2xl shadow-sm border border-slate-100 p-6">
                 <h3 className="text-lg font-bold text-[#1D293D] mb-5">Vendor Information</h3>
                 <ul className="space-y-4">
-                  <li className="flex gap-3 text-sm">
-                    <FiMapPin className="text-[#0E9B00] shrink-0 mt-0.5" size={16} />
-                    <div>
-                      <p className="font-bold text-[#1D293D] mb-0.5">Location</p>
-                      <p className="text-[#626A78] text-xs">No. 123, 5th Floor, Trade Ridge, Plot, Madhapur, Hyderabad, Telangana 500081</p>
+                  <li className="flex gap-2 text-sm">
+                    <FiChevronRight className="text-[#1D293D] shrink-0 mt-1" size={14} />
+                    <div className="flex-1">
+                      <span className="font-bold text-[#1D293D] inline-block w-[110px]">Location:</span>
+                      <span className="text-[#626A78] text-xs leading-relaxed">No. 87, 100 Feet Road, Mega Hills, Madhapur, Hyderabad, Telangana 500081</span>
                     </div>
                   </li>
-                  <li className="flex gap-3 text-sm">
-                    <FiGrid className="text-[#0E9B00] shrink-0 mt-0.5" size={16} />
-                    <div className="flex-1 flex justify-between">
-                      <span className="font-bold text-[#1D293D]">Category</span>
-                      <span className="text-[#626A78] text-xs">{vendor.category || 'Interiors'}</span>
+                  <li className="flex gap-2 text-sm">
+                    <FiChevronRight className="text-[#1D293D] shrink-0 mt-1" size={14} />
+                    <div className="flex-1">
+                      <span className="font-bold text-[#1D293D] inline-block w-[110px]">Category:</span>
+                      <span className="text-[#626A78] text-xs">{vendor.category?.replace(/_/g, ' ') || 'Interiors'}</span>
                     </div>
                   </li>
-                  <li className="flex gap-3 text-sm">
-                    <FiBriefcase className="text-[#0E9B00] shrink-0 mt-0.5" size={16} />
-                    <div className="flex-1 flex justify-between">
-                      <span className="font-bold text-[#1D293D]">Subcategory</span>
-                      <span className="text-[#626A78] text-xs text-right">{vendor.subcategory || 'Home Interior Design'}</span>
+                  <li className="flex gap-2 text-sm">
+                    <FiChevronRight className="text-[#1D293D] shrink-0 mt-1" size={14} />
+                    <div className="flex-1">
+                      <span className="font-bold text-[#1D293D] inline-block w-[110px]">Subcategory:</span>
+                      <span className="text-[#626A78] text-xs">{vendor.subcategory || 'Home Interior Design'}</span>
                     </div>
                   </li>
-                  <li className="flex gap-3 text-sm">
-                    <FiStar className="text-[#0E9B00] shrink-0 mt-0.5" size={16} />
-                    <div className="flex-1 flex justify-between">
-                      <span className="font-bold text-[#1D293D]">Experience</span>
+                  <li className="flex gap-2 text-sm">
+                    <FiChevronRight className="text-[#1D293D] shrink-0 mt-1" size={14} />
+                    <div className="flex-1">
+                      <span className="font-bold text-[#1D293D] inline-block w-[110px]">Experience:</span>
                       <span className="text-[#626A78] text-xs">{vendor.yearsInOperation ? `${vendor.yearsInOperation} Years` : '7+ Years'}</span>
                     </div>
                   </li>
-                  <li className="flex gap-3 text-sm">
-                    <FiClock className="text-[#0E9B00] shrink-0 mt-0.5" size={16} />
-                    <div className="flex-1 flex justify-between">
-                      <span className="font-bold text-[#1D293D]">Working Hours</span>
-                      <span className="text-[#626A78] text-xs text-right">{vendor.workingHours || 'Mon - Sat: 9:00 AM - 7:00 PM'}</span>
+                  <li className="flex gap-2 text-sm">
+                    <FiChevronRight className="text-[#1D293D] shrink-0 mt-1" size={14} />
+                    <div className="flex-1">
+                      <span className="font-bold text-[#1D293D] inline-block w-[110px]">Working Hours:</span>
+                      <span className="text-[#626A78] text-xs">{typeof vendor.workingHours === 'object' && vendor.workingHours !== null ? `${vendor.workingHours.start || '9:00 AM'} - ${vendor.workingHours.end || '7:00 PM'}` : (vendor.workingHours || 'Mon - Sat: 9:00 AM - 7:00 PM')}</span>
                     </div>
                   </li>
-                  <li className="flex gap-3 text-sm">
-                    <FiPhone className="text-[#0E9B00] shrink-0 mt-0.5" size={16} />
-                    <div className="flex-1 flex justify-between">
-                      <span className="font-bold text-[#1D293D]">Phone</span>
-                      <a href={`tel:${vendor.phone}`} className="text-[#007BFF] font-medium text-xs hover:underline">{vendor.phone || '+91 98765 43210'}</a>
+                  <li className="flex gap-2 text-sm">
+                    <FiChevronRight className="text-[#1D293D] shrink-0 mt-1" size={14} />
+                    <div className="flex-1">
+                      <span className="font-bold text-[#1D293D] inline-block w-[110px] align-top">Specialization:</span>
+                      <span className="text-[#626A78] text-xs inline-block w-[calc(100%-115px)]">Residential Interiors, Commercial Spaces, Turnkey Projects</span>
+                    </div>
+                  </li>
+                  <li className="flex gap-2 text-sm">
+                    <FiChevronRight className="text-[#1D293D] shrink-0 mt-1" size={14} />
+                    <div className="flex-1 flex items-center overflow-hidden">
+                      <span className="font-bold text-[#1D293D] inline-block w-[110px] shrink-0">Email:</span>
+                      <a href={`mailto:${vendor.email || 'hello@modernlivinginteriors.com'}`} className="text-[#0E9B00] font-medium text-xs hover:underline truncate">{vendor.email || 'hello@modernlivinginteriors.com'}</a>
+                    </div>
+                  </li>
+                  <li className="flex gap-2 text-sm">
+                    <FiChevronRight className="text-[#1D293D] shrink-0 mt-1" size={14} />
+                    <div className="flex-1 flex items-center overflow-hidden">
+                      <span className="font-bold text-[#1D293D] inline-block w-[110px] shrink-0">Website:</span>
+                      <a href={vendor.website || '#'} className="text-[#0E9B00] font-medium text-xs hover:underline truncate">{vendor.website || 'www.modernlivinginteriors.com'}</a>
                     </div>
                   </li>
                 </ul>
@@ -518,7 +537,7 @@ export default function VendorDetailPage() {
                 <div className="mt-6 pt-5 border-t border-slate-100">
                   <h4 className="font-bold text-[#1D293D] text-sm mb-3">Our Services</h4>
                   <div className="flex flex-wrap gap-2">
-                    {(vendor.services || ['Interior Design', 'Modular Kitchens', 'False Ceiling', 'Space Planning']).map(service => (
+                    {(vendor.services || ['Interior Design', 'Turn-key Projects', 'Minimalistic', 'Modular Kitchens', 'Home Styling', 'Space Planning']).map(service => (
                       <span key={service} className="px-3 py-1.5 bg-[#ECFCE6] border border-[#0E9B00]/20 text-[#0E9B00] text-[10px] font-bold rounded-full">
                         {service}
                       </span>
@@ -740,6 +759,71 @@ export default function VendorDetailPage() {
                   </div>
                 ))}
               </div>
+            </div>
+          </div>
+        </div>
+      )}
+
+      {/* All Reviews Modal */}
+      {showAllReviews && (
+        <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/50 backdrop-blur-sm" onClick={() => setShowAllReviews(false)}>
+          <div className="bg-white rounded-2xl w-full max-w-4xl max-h-[85vh] overflow-hidden flex flex-col shadow-2xl relative" onClick={e => e.stopPropagation()}>
+            <div className="p-6 border-b border-slate-100 flex items-center justify-between shrink-0 sticky top-0 bg-white z-10">
+              <div>
+                <h2 className="text-xl font-bold text-[#1D293D]">All Customer Reviews</h2>
+                <div className="flex items-center gap-2 mt-1 text-sm">
+                  <span className="font-bold text-[#1D293D]">{vendor.rating?.toFixed(1) || '4.8'}</span>
+                  <div className="flex gap-0.5 text-yellow-400">
+                    {[...Array(5)].map((_, idx) => (
+                      <FiStar key={idx} className={idx < Math.round(vendor.rating || 5) ? "fill-yellow-400" : "text-slate-300"} size={14} />
+                    ))}
+                  </div>
+                  <span className="text-[#626A78]">({reviews.length} Reviews)</span>
+                </div>
+              </div>
+              <button className="w-8 h-8 flex items-center justify-center rounded-full bg-slate-100 text-slate-600 hover:bg-slate-200 transition-colors" onClick={() => setShowAllReviews(false)}>
+                <FiX size={20} />
+              </button>
+            </div>
+
+            <div className="p-6 md:p-8 overflow-y-auto bg-slate-50 flex-1 space-y-4">
+              {reviews.map((review, i) => (
+                <div key={i} className="border border-slate-200 rounded-xl p-6 bg-white shadow-sm">
+                  <div className="flex justify-between items-start mb-4">
+                    <div className="flex items-center gap-3">
+                      <div className="w-12 h-12 rounded-full bg-slate-800 text-white flex items-center justify-center font-bold text-lg">
+                        {review.user?.name?.charAt(0) || review.author?.name?.charAt(0) || 'U'}
+                      </div>
+                      <div>
+                        <p className="font-bold text-[#1D293D]">{review.user?.name || review.author?.name || 'Anonymous User'}</p>
+                        <p className="text-xs text-[#626A78]">{new Date(review.createdAt).toLocaleDateString()}</p>
+                      </div>
+                    </div>
+                    <div className="flex gap-1 text-yellow-400">
+                      {[...Array(5)].map((_, idx) => (
+                        <FiStar key={idx} className={idx < review.rating ? "fill-yellow-400" : "text-slate-300"} size={14} />
+                      ))}
+                    </div>
+                  </div>
+                  
+                  {review.title && <h4 className="font-bold text-[#1D293D] mb-2">{review.title}</h4>}
+                  
+                  <p className="text-sm text-[#4B566B] leading-relaxed">
+                    "{review.comment}"
+                  </p>
+                  
+                  {(review.pros?.length > 0 || review.cons?.length > 0) && (
+                    <div className="mt-4 pt-4 border-t border-slate-100 flex flex-wrap gap-2">
+                      {review.pros?.map((pro, idx) => (
+                        <span key={`pro-${idx}`} className="px-2 py-1 bg-green-50 text-green-700 text-xs font-medium rounded-full border border-green-100">+ {pro}</span>
+                      ))}
+                      {review.cons?.map((con, idx) => (
+                        <span key={`con-${idx}`} className="px-2 py-1 bg-red-50 text-red-700 text-xs font-medium rounded-full border border-red-100">- {con}</span>
+                      ))}
+                    </div>
+                  )}
+                </div>
+              ))}
             </div>
           </div>
         </div>

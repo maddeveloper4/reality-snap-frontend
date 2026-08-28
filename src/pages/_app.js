@@ -1,3 +1,4 @@
+import 'maplibre-gl/dist/maplibre-gl.css';
 import '@/styles/globals.css';
 import { Inter } from 'next/font/google';
 import { ThemeProvider } from 'next-themes';
@@ -7,6 +8,7 @@ import { GoogleOAuthProvider } from '@react-oauth/google';
 import { Toaster, ToastBar, toast } from 'react-hot-toast';
 import Navbar from '@/components/layout/Navbar';
 import SideRail from '@/components/layout/SideRail';
+import DashboardSidebar from '@/components/layout/DashboardSidebar';
 import MobileTabBar from '@/components/layout/MobileTabBar';
 import Footer from '@/components/layout/Footer';
 import CookieConsent from '@/components/layout/CookieConsent';
@@ -23,13 +25,15 @@ const inter = Inter({
   display: 'swap',
 });
 
-const noLayoutRoutes = ['/auth/login', '/auth/register', '/auth/forgot-password'];
+const noLayoutRoutes = ['/auth/login', '/auth/register', '/auth/forgot-password', '/auth/reset-password', '/auth/verify-email'];
 const GOOGLE_CLIENT_ID = process.env.NEXT_PUBLIC_GOOGLE_CLIENT_ID || '';
 
 export default function App({ Component, pageProps }) {
   const router = useRouter();
   const isNoLayout = noLayoutRoutes.includes(router.pathname);
-  const isCustomLayout = router.pathname.startsWith('/admin') || router.pathname.startsWith('/vendor/') || router.pathname === '/vendor';
+  const isMagazineViewer = router.pathname === '/magazine/[id]';
+  const isCustomLayout = router.pathname.startsWith('/admin') || router.pathname.startsWith('/vendor/') || router.pathname === '/vendor' || isMagazineViewer;
+  const isDashboard = router.pathname.startsWith('/dashboard') || router.pathname === '/saved' || router.pathname === '/saved-searches' || router.pathname === '/notifications';
   const [mounted, setMounted] = useState(false);
 
   useEffect(() => {
@@ -82,26 +86,27 @@ export default function App({ Component, pageProps }) {
               <div className="min-h-screen flex flex-col bg-[var(--background)]">
                 <Navbar />
                 <div className="flex flex-1 min-h-0">
-                  {mounted && !isCustomLayout && (
+                  {mounted && !isCustomLayout && !isDashboard && (
                     <>
                       <SideRail />
                       {/* Placeholder to prevent layout shift since SideRail is fixed */}
                       <div className="hidden lg:block w-20 shrink-0"></div>
                     </>
                   )}
+                  {mounted && isDashboard && <DashboardSidebar />}
                   {/* pb clears the fixed mobile tab bar; lg+ uses the side rail instead */}
                   <div className="flex-1 flex flex-col min-w-0">
-                    <main className="flex-1 pb-16 lg:pb-0">
+                    <main className="flex-1 pb-16 md:pb-0">
                       <Component {...pageProps} />
                     </main>
-                    {!isCustomLayout && <Footer />}
                   </div>
                 </div>
+                {!isCustomLayout && <Footer />}
               </div>
             )}
             {!isCustomLayout && <MobileTabBar />}
             <CookieConsent />
-            {mounted && <FloatingChatWidget />}
+            {mounted && !isMagazineViewer && <FloatingChatWidget />}
           </div>
         </AuthProvider>
       </LanguageProvider>

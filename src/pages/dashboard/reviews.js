@@ -1,0 +1,194 @@
+import { useEffect, useState } from 'react';
+import { useRouter } from 'next/router';
+import { useAuth } from '@/context/AuthContext';
+import Navbar from '@/components/layout/Navbar';
+import { reviewAPI } from '@/services/api';
+import toast from 'react-hot-toast';
+import { FiStar, FiTrash2, FiEdit2, FiAlertCircle } from 'react-icons/fi';
+import WriteReviewModal from '@/components/reviews/WriteReviewModal';
+
+export default function DashboardReviews() {
+  const router = useRouter();
+  const { user, loading: authLoading } = useAuth();
+  
+  const [reviews, setReviews] = useState([]);
+  const [loading, setLoading] = useState(true);
+  
+  // For buyers editing a review
+  const [editReviewModal, setEditReviewModal] = useState({ isOpen: false, review: null });
+
+  const isBusiness = user?.role === 'vendor' || user?.role === 'builder';
+  const pageTitle = isBusiness ? 'Customer Reviews' : 'My Reviews';
+
+  useEffect(() => {
+    if (authLoading) return;
+    if (!user) {
+      router.replace('/auth/login');
+    } else {
+      fetchReviews();
+    }
+  }, [authLoading, user, router]);
+
+  const fetchReviews = async () => {
+    setLoading(true);
+    try {
+      // If business (vendor/builder), fetch reviews targeting them.
+      // If buyer/agent/owner, fetch reviews written by them.
+      const params = isBusiness 
+        ? { targetType: user.role, targetId: user._id } 
+        : { targetType: 'property', targetId: '000000000000000000000000' };
+        
+      const { data } = await reviewAPI.getAll(params);
+      setReviews(data.data || []);
+    } catch (err) {
+      toast.error('Failed to load reviews');
+    } finally {
+      setLoading(false);
+    }
+  };
+
+  const handleDelete = async (id) => {
+    if (!window.confirm('Are you sure you want to delete this review?')) return;
+    try {
+      await reviewAPI.delete(id);
+      toast.success('Review deleted');
+      fetchReviews();
+    } catch (err) {
+      toast.error('Failed to delete review');
+    }
+  };
+
+  // Calculate stats for businesses
+  const averageRating = reviews.length > 0 
+    ? (reviews.reduce((acc, curr) => acc + curr.rating, 0) / reviews.length).toFixed(1) 
+    : 0;
+
+  if (authLoading || loading) return <div className="min-h-screen bg-slate-50 flex items-center justify-center">Loading...</div>;
+
+  return (
+    <div className="min-h-screen bg-slate-50 dark:bg-slate-900 flex flex-col">
+      <div className="flex-1 max-w-7xl w-full mx-auto flex flex-col md:flex-row">
+                
+        <main className="flex-1 p-6 md:p-10 border-l border-slate-200 dark:border-slate-800">
+          <div className="max-w-5xl mx-auto">
+            <div className="mb-8">
+              <h1 className="text-3xl font-extrabold text-slate-900 dark:text-white mb-2">{pageTitle}</h1>
+              <p className="text-slate-600 dark:text-slate-400">
+                {isBusiness ? 'Manage and monitor the feedback left by your customers.' : 'Manage all the reviews you have written on Reality Snap.'}
+              </p>
+            </div>
+            
+            {isBusiness && (
+              <div className="grid grid-cols-1 sm:grid-cols-2 gap-6 mb-8">
+                <div className="bg-white dark:bg-slate-800 rounded-2xl p-6 border border-slate-200 dark:border-slate-700 shadow-sm flex items-center gap-4">
+                  <div className="w-14 h-14 rounded-full bg-brand-50 flex items-center justify-center text-brand-600">
+                    <FiStar size={24} className="fill-brand-600" />
+                  </div>
+                  <div>
+                    <p className="text-xs font-bold text-slate-500 uppercase tracking-wider">Average Rating</p>
+                    <p className="text-2xl font-black text-slate-900 dark:text-white">{averageRating} <span className="text-sm font-medium text-slate-500">/ 5.0</span></p>
+                  </div>
+                </div>
+                <div className="bg-white dark:bg-slate-800 rounded-2xl p-6 border border-slate-200 dark:border-slate-700 shadow-sm flex items-center gap-4">
+                  <div className="w-14 h-14 rounded-full bg-blue-50 flex items-center justify-center text-blue-600">
+                    <FiStar size={24} />
+                  </div>
+                  <div>
+                    <p className="text-xs font-bold text-slate-500 uppercase tracking-wider">Total Reviews</p>
+                    <p className="text-2xl font-black text-slate-900 dark:text-white">{reviews.length}</p>
+                  </div>
+                </div>
+              </div>
+            )}
+
+            <div className="space-y-4">
+              {reviews.length === 0 ? (
+                <div className="bg-white dark:bg-slate-800 rounded-2xl border border-slate-200 dark:border-slate-700 p-10 text-center shadow-sm">
+                  <FiAlertCircle size={40} className="mx-auto text-slate-300 mb-4" />
+                  <p className="text-slate-500 font-medium">No reviews found.</p>
+                </div>
+              ) : (
+                reviews.map(review => (
+                  <div key={review._id} className="bg-white dark:bg-slate-800 rounded-2xl border border-slate-200 dark:border-slate-700 p-6 shadow-sm flex flex-col md:flex-row gap-6">
+                    <div className="flex-1">
+                      <div className="flex items-center gap-2 mb-3">
+                        <div className="flex items-center">
+                          {[1, 2, 3, 4, 5].map((star) => (
+                            <FiStar 
+                              key={star} 
+                              className={`w-5 h-5 ${star <= review.rating ? 'fill-amber-400 text-amber-400' : 'fill-slate-100 text-slate-200 dark:fill-slate-700 dark:text-slate-700'}`} 
+                            />
+                          ))}
+                        </div>
+                        <span className="text-xs font-bold text-slate-500 bg-slate-100 dark:bg-slate-700 px-2 py-1 rounded-md ml-2">
+                          {new Date(review.createdAt).toLocaleDateString()}
+                        </span>
+                      </div>
+                      
+                      <h3 className="font-bold text-lg text-slate-900 dark:text-white mb-2">{review.title}</h3>
+                      <p className="text-slate-600 dark:text-slate-400 text-sm leading-relaxed mb-4">{review.comment}</p>
+                      
+                      <div className="flex flex-wrap gap-2 mb-4">
+                        {review.pros?.map((pro, i) => (
+                          <span key={`pro-${i}`} className="text-xs font-medium bg-emerald-50 text-emerald-700 border border-emerald-100 px-2.5 py-1 rounded-full">
+                            + {pro}
+                          </span>
+                        ))}
+                        {review.cons?.map((con, i) => (
+                          <span key={`con-${i}`} className="text-xs font-medium bg-rose-50 text-rose-700 border border-rose-100 px-2.5 py-1 rounded-full">
+                            - {con}
+                          </span>
+                        ))}
+                      </div>
+
+                      <div className="text-xs text-slate-500 font-medium">
+                        {isBusiness ? (
+                          <p>Reviewed by: <span className="font-bold text-slate-700 dark:text-slate-300">{review.author?.name || 'Anonymous'}</span></p>
+                        ) : (
+                          <p>Target Entity: <span className="font-bold text-slate-700 dark:text-slate-300 capitalize">{review.targetType}</span></p>
+                        )}
+                      </div>
+                    </div>
+                    
+                    {/* Action buttons (only buyers can edit/delete their own reviews here) */}
+                    {!isBusiness && (
+                      <div className="flex md:flex-col gap-2 shrink-0 md:border-l md:border-slate-100 dark:md:border-slate-700 md:pl-6">
+                        <button 
+                          onClick={() => setEditReviewModal({ isOpen: true, review })}
+                          className="flex items-center justify-center gap-2 px-4 py-2 bg-slate-50 hover:bg-slate-100 dark:bg-slate-700 dark:hover:bg-slate-600 text-slate-700 dark:text-slate-300 rounded-xl text-sm font-bold transition-colors w-full"
+                        >
+                          <FiEdit2 size={16} /> Edit
+                        </button>
+                        <button 
+                          onClick={() => handleDelete(review._id)}
+                          className="flex items-center justify-center gap-2 px-4 py-2 bg-rose-50 hover:bg-rose-100 text-rose-600 rounded-xl text-sm font-bold transition-colors w-full"
+                        >
+                          <FiTrash2 size={16} /> Delete
+                        </button>
+                      </div>
+                    )}
+                  </div>
+                ))
+              )}
+            </div>
+
+          </div>
+        </main>
+      </div>
+
+      {editReviewModal.isOpen && (
+        <WriteReviewModal
+          isOpen={editReviewModal.isOpen}
+          onClose={() => setEditReviewModal({ isOpen: false, review: null })}
+          targetType={editReviewModal.review.targetType}
+          targetId={editReviewModal.review.targetId}
+          existingReview={editReviewModal.review}
+          onSuccess={() => {
+            fetchReviews();
+            setEditReviewModal({ isOpen: false, review: null });
+          }}
+        />
+      )}
+    </div>
+  );
+}

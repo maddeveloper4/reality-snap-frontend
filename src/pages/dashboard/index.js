@@ -5,8 +5,7 @@ import { useAuth } from '@/context/AuthContext';
 import { propertyAPI, leadAPI, vendorAPI } from '@/services/api';
 import { formatPrice, timeAgo } from '@/utils/cn';
 import { getDashboardLinks, VENDOR_CATEGORIES } from '@/utils/dashboardNav';
-import { FiPlus, FiList, FiUsers, FiBarChart2, FiSettings, FiCreditCard, FiEye, FiMessageSquare, FiTrendingUp, FiPackage, FiEdit, FiTrash2, FiPause, FiPlay, FiBriefcase } from 'react-icons/fi';
-import DashboardSidebar from '@/components/layout/DashboardSidebar';
+import { FiPlus, FiList, FiUsers, FiEye, FiMessageSquare,  FiPlay, FiBriefcase } from 'react-icons/fi';
 
 export default function DashboardPage() {
   const { user, loading: authLoading } = useAuth();
@@ -41,8 +40,8 @@ export default function DashboardPage() {
         });
       } else {
         const [listingsRes, leadsRes] = await Promise.all([
-          propertyAPI.getMyListings({ limit: 5, sort: '-createdAt' }),
-          leadAPI.getMyLeads({ limit: 5, sort: '-createdAt' }),
+          propertyAPI.getMyListings({ limit: 5, sort: 'newest' }),
+          leadAPI.getMyLeads({ limit: 5, sort: 'newest' })
         ]);
         setListings(listingsRes.data.data);
         setLeads(leadsRes.data.data);
@@ -67,23 +66,22 @@ export default function DashboardPage() {
   const listingsHref = isVendor ? '/dashboard/vendor-listings' : '/dashboard/listings';
   const statCards = isVendor
     ? [
-        { label: 'Total Listings', value: stats.totalListings, icon: FiList, color: 'bg-brand-50 text-brand-600' },
-        { label: 'Active Listings', value: stats.activeListings, icon: FiPlay, color: 'bg-ink-50 text-ink-600' },
-        { label: 'Total Views', value: stats.totalViews, icon: FiEye, color: 'bg-cream-100 text-gold-600' },
-        { label: 'Total Inquiries', value: stats.totalLeads, icon: FiMessageSquare, color: 'bg-orange-50 text-orange-600' },
-      ]
+      { label: 'Total Listings', subtext: 'Your total portfolio', value: stats.totalListings, icon: FiList, color: 'bg-brand-50 text-brand-600' },
+      { label: 'Active Listings', subtext: 'Your live listings', value: stats.activeListings, icon: FiPlay, color: 'bg-ink-50 text-ink-600' },
+      { label: 'Total Views', subtext: 'Across your listings', value: stats.totalViews, icon: FiEye, color: 'bg-cream-100 text-gold-600' },
+      { label: 'Total Inquiries', subtext: 'From your listings', value: stats.totalLeads, icon: FiMessageSquare, color: 'bg-orange-50 text-orange-600' },
+    ]
     : [
-        { label: 'Total Listings', value: stats.totalListings, icon: FiList, color: 'bg-brand-50 text-brand-600' },
-        { label: 'Active Listings', value: stats.activeListings, icon: FiPlay, color: 'bg-ink-50 text-ink-600' },
-        { label: 'Total Views', value: stats.totalViews, icon: FiEye, color: 'bg-cream-100 text-gold-600' },
-        { label: 'Total Leads', value: stats.totalLeads, icon: FiUsers, color: 'bg-orange-50 text-orange-600' },
-      ];
+      { label: 'Total Listings', subtext: 'Properties you added', value: stats.totalListings, icon: FiList, color: 'bg-brand-50 text-brand-600' },
+      { label: 'Active Listings', subtext: 'Your live properties', value: stats.activeListings, icon: FiPlay, color: 'bg-ink-50 text-ink-600' },
+      { label: 'Total Views', subtext: 'Across your listings', value: stats.totalViews, icon: FiEye, color: 'bg-cream-100 text-gold-600' },
+      { label: 'Total Leads', subtext: 'Your inquiries received', value: stats.totalLeads, icon: FiUsers, color: 'bg-orange-50 text-orange-600' },
+    ];
 
   return (
     <div className="min-h-screen bg-slate-50 dark:bg-[var(--background)]">
       <div className="flex flex-col lg:flex-row gap-8 px-4 lg:px-8 py-8 max-w-7xl mx-auto">
         {/* Sidebar */}
-        <DashboardSidebar />
 
         {/* Main Content */}
         <main className="flex-1 space-y-6">
@@ -96,11 +94,12 @@ export default function DashboardPage() {
 
           {/* Stats */}
           <div className="grid grid-cols-2 md:grid-cols-4 gap-4">
-            {statCards.map(({ label, value, icon: Icon, color }) => (
-              <div key={label} className="bg-white dark:bg-slate-800 rounded-xl border border-slate-200 dark:border-slate-700 p-4">
+            {statCards.map(({ label, subtext, value, icon: Icon, color }) => (
+              <div key={label} className="bg-white dark:bg-slate-800 rounded-xl border border-slate-200 dark:border-slate-700 p-4 hover:border-brand-300 transition-colors">
                 <div className={`w-10 h-10 rounded-lg ${color} dark:bg-opacity-20 flex items-center justify-center mb-3`}><Icon size={20} /></div>
                 <div className="text-2xl font-bold text-slate-900 dark:text-white">{value}</div>
-                <div className="text-xs text-slate-500">{label}</div>
+                <div className="text-sm font-medium text-slate-800 dark:text-slate-200 mt-1">{label}</div>
+                {subtext && <div className="text-xs text-slate-400 mt-0.5">{subtext}</div>}
               </div>
             ))}
           </div>
@@ -155,27 +154,27 @@ export default function DashboardPage() {
 
           {/* Recent Leads */}
           {!isVendor && (
-          <div className="bg-white dark:bg-slate-800 rounded-xl border border-slate-200 dark:border-slate-700 p-6">
-            <div className="flex items-center justify-between mb-4">
-              <h2 className="text-lg font-semibold text-slate-900 dark:text-white">Recent Leads</h2>
-              <Link href="/dashboard/leads" className="text-sm text-brand-600 hover:underline">View All</Link>
-            </div>
-            {leads.length === 0 ? (
-              <p className="text-slate-500 text-sm py-8 text-center">No leads yet.</p>
-            ) : (
-              <div className="space-y-3">
-                {leads.map((lead) => (
-                  <div key={lead._id} className="flex items-center justify-between p-3 rounded-lg hover:bg-slate-50 dark:hover:bg-slate-700/50">
-                    <div>
-                      <div className="text-sm font-medium text-slate-900 dark:text-white">{lead.buyer?.name}</div>
-                      <div className="text-xs text-slate-500">{lead.type?.replace(/_/g, ' ')} | {timeAgo(lead.createdAt)}</div>
-                    </div>
-                    <span className={`px-2 py-1 text-xs rounded-full ${lead.status === 'new' ? 'bg-brand-100 text-brand-700' : lead.status === 'contacted' ? 'bg-yellow-100 text-yellow-700' : 'bg-green-100 text-green-700'}`}>{lead.status}</span>
-                  </div>
-                ))}
+            <div className="bg-white dark:bg-slate-800 rounded-xl border border-slate-200 dark:border-slate-700 p-6">
+              <div className="flex items-center justify-between mb-4">
+                <h2 className="text-lg font-semibold text-slate-900 dark:text-white">Recent Leads</h2>
+                <Link href="/dashboard/leads" className="text-sm text-brand-600 hover:underline">View All</Link>
               </div>
-            )}
-          </div>
+              {leads.length === 0 ? (
+                <p className="text-slate-500 text-sm py-8 text-center">No leads yet.</p>
+              ) : (
+                <div className="space-y-3">
+                  {leads.map((lead) => (
+                    <div key={lead._id} className="flex items-center justify-between p-3 rounded-lg hover:bg-slate-50 dark:hover:bg-slate-700/50">
+                      <div>
+                        <div className="text-sm font-medium text-slate-900 dark:text-white">{lead.buyer?.name}</div>
+                        <div className="text-xs text-slate-500">{lead.type?.replace(/_/g, ' ')} | {timeAgo(lead.createdAt)}</div>
+                      </div>
+                      <span className={`px-2 py-1 text-xs rounded-full ${lead.status === 'new' ? 'bg-brand-100 text-brand-700' : lead.status === 'contacted' ? 'bg-yellow-100 text-yellow-700' : 'bg-green-100 text-green-700'}`}>{lead.status}</span>
+                    </div>
+                  ))}
+                </div>
+              )}
+            </div>
           )}
         </main>
       </div>

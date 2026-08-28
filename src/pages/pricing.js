@@ -26,6 +26,7 @@ export default function PricingPage() {
   const [plans, setPlans] = useState([]);
   const [loading, setLoading] = useState(true);
   const [isProcessing, setIsProcessing] = useState(false);
+  const [couponCode, setCouponCode] = useState('');
 
   useEffect(() => {
     paymentAPI.getPlans()
@@ -55,7 +56,7 @@ export default function PricingPage() {
         return;
       }
       
-      const { data } = await paymentAPI.createOrder({ planId, billingCycle });
+      const { data } = await paymentAPI.createOrder({ planId, billingCycle, couponCode: couponCode || undefined });
       const order = data?.data || data;
       
       if (!order || !order.id) {
@@ -137,6 +138,16 @@ export default function PricingPage() {
               <span className={`text-sm font-medium ${billingCycle === 'annual' ? 'text-slate-900' : 'text-slate-500'}`}>
                 Annually <span className="ml-1.5 inline-flex items-center rounded-full bg-green-100 px-2 py-0.5 text-xs font-medium text-green-800">Save 20%</span>
               </span>
+            </div>
+            
+            <div className="mt-6 flex justify-center max-w-sm mx-auto">
+              <input 
+                type="text" 
+                placeholder="Got a promo code? (e.g. REALITY50)"
+                value={couponCode}
+                onChange={(e) => setCouponCode(e.target.value.toUpperCase())}
+                className="w-full px-4 py-2 text-sm border border-slate-300 rounded-lg focus:ring-brand-500 focus:border-brand-500 shadow-sm"
+              />
             </div>
           </div>
 

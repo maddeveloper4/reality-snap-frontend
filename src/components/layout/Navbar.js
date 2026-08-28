@@ -16,7 +16,7 @@ function getNavLinks(user) {
   if (['admin', 'moderator', 'content_manager'].includes(role)) {
     return [
       { href: '/builders', key: 'nav.builders' },
-      { href: '/brokers', key: 'nav.brokers' },
+      { href: '/brokers', key: 'nav.brokers', label: 'Agents' },
       { href: '/vendors', key: 'nav.vendors' },
     ];
   }
@@ -47,16 +47,21 @@ function getNavLinks(user) {
   
   // Default (buyer / guest)
   return [
-    { href: '/properties?listingType=sale', key: 'nav.buy' },
-    { href: '/properties?listingType=rent', key: 'nav.rent' },
-    { href: '/builders', key: 'nav.builders' },
-    { href: '/brokers', key: 'nav.brokers' },
-    { href: '/vendors', key: 'nav.vendors' },
+    { href: '/properties?listingType=sale', key: 'nav.buy', label: 'Buy' },
+    { href: '/properties?listingType=rent', key: 'nav.rent', label: 'Rent' },
+    { href: '/dashboard/create-listing', key: 'nav.sell', label: 'Sell' },
+    { href: '/projects', key: 'nav.projects', label: 'Projects' },
+    { href: '/vendors', key: 'nav.vendors', label: 'Vendors' },
+    { href: '/builders', key: 'nav.builders', label: 'Builders' },
+    { href: '/brokers', key: 'nav.brokers', label: 'Brokers' },
+    { href: '/auction', key: 'nav.auction', label: 'Auction' },
+    { href: '/magazine', key: 'nav.magazine', label: 'Magazine' },
   ];
 }
 
 function getNavCTA(user) {
-  if (!user || user.role === 'buyer' || ['admin', 'moderator', 'content_manager'].includes(user.role)) return null;
+  if (!user) return { href: '/auth/login', label: 'Post Property' };
+  if (user.role === 'buyer' || ['admin', 'moderator', 'content_manager'].includes(user.role)) return null;
   if (['owner', 'agent'].includes(user.role)) return { href: '/dashboard/create-listing', label: 'Post Property' };
   if (user.role === 'builder') return { href: '/dashboard/project', label: 'Post Project' };
   if (user.role === 'vendor') return { href: '/dashboard/vendor-listing', label: 'Post Service' };
@@ -105,9 +110,9 @@ export default function Navbar() {
   const fetchNotifications = async () => {
     try {
       const { data } = await notificationAPI.getAll({ limit: 5 });
-      setNotifications(data.data || []);
-      const countRes = await notificationAPI.getUnreadCount();
-      setUnreadCount(countRes.data?.data?.count || 0);
+      const fetchedNotifications = data?.data || [];
+      setNotifications(fetchedNotifications);
+      setUnreadCount(fetchedNotifications.filter(n => !n.read).length);
     } catch (e) {
       console.warn('Failed to fetch notifications');
     }
@@ -121,11 +126,27 @@ export default function Navbar() {
     } catch (e) {}
   };
 
+  const handleMarkAllRead = async () => {
+    try {
+      await notificationAPI.markAllRead();
+      setNotifications(prev => prev.map(n => ({ ...n, read: true })));
+      setUnreadCount(0);
+    } catch (e) {}
+  };
+
+  const handleClearAll = async () => {
+    try {
+      await notificationAPI.clearAll();
+      setNotifications([]);
+      setUnreadCount(0);
+    } catch (e) {}
+  };
+
   return (
     <nav className="sticky top-0 z-50 bg-[var(--background)]/85 dark:bg-ink-900/85 backdrop-blur-md border-b border-[var(--border)]">
       <div className="w-full px-4 lg:px-6">
         {/* 3-column grid keeps the logo centred (draft) while nav sits left and actions right */}
-        <div className="grid grid-cols-[1fr_auto_1fr] items-center h-16 gap-3">
+        <div className="flex items-center justify-between lg:grid lg:grid-cols-[1fr_auto_1fr] h-16 gap-3">
           {/* Left — desktop nav + mobile hamburger */}
           <div className="flex items-center gap-1 justify-self-start min-w-0">
             <button onClick={() => setMobileOpen(!mobileOpen)} className="lg:hidden p-2 rounded-lg text-ink-400 hover:bg-sand-100 dark:hover:bg-white/5" aria-label="Toggle menu">
@@ -138,32 +159,7 @@ export default function Navbar() {
                 </Link>
               ))}
               
-              {/* Explore Mega Menu */}
-              <div className="relative group">
-                <Link href="/properties" className="flex items-center gap-1 px-3 py-2 text-sm font-medium text-ink-500 dark:text-slate-300 hover:text-brand-600 dark:hover:text-brand-400 rounded-lg hover:bg-sand-50 dark:hover:bg-white/5 transition-colors">
-                  Explore <FiChevronDown size={14} className="group-hover:rotate-180 transition-transform" />
-                </Link>
-                <div className="absolute left-0 top-full pt-2 opacity-0 invisible group-hover:opacity-100 group-hover:visible transition-all duration-200 z-50">
-                  <div className="w-[400px] bg-white dark:bg-ink-900 rounded-xl shadow-xl border border-ink-100 dark:border-white/10 p-5 grid grid-cols-2 gap-6">
-                    <div>
-                      <h4 className="text-xs font-bold text-ink-400 uppercase tracking-wider mb-3">Discover</h4>
-                      <ul className="space-y-2 text-sm font-medium text-ink-700 dark:text-slate-300">
-                        <li><Link href="/projects?tab=new" className="hover:text-brand-600 transition-colors block py-1">New Projects</Link></li>
-                        <li><Link href="/properties?tier=featured" className="hover:text-brand-600 transition-colors block py-1">Featured Properties</Link></li>
-                        <li><Link href="/magazine" className="hover:text-brand-600 transition-colors block py-1">Real Estate News</Link></li>
-                      </ul>
-                    </div>
-                    <div>
-                      <h4 className="text-xs font-bold text-ink-400 uppercase tracking-wider mb-3">Trending</h4>
-                      <ul className="space-y-2 text-sm font-medium text-ink-700 dark:text-slate-300">
-                        <li><Link href="/builders" className="hover:text-brand-600 transition-colors block py-1">Top Builders</Link></li>
-                        <li><Link href="/properties?view=map" className="hover:text-brand-600 transition-colors block py-1">Hot Locations</Link></li>
-                        <li><Link href="/auction" className="hover:text-brand-600 transition-colors block py-1">Live Auctions</Link></li>
-                      </ul>
-                    </div>
-                  </div>
-                </div>
-              </div>
+
             </div>
           </div>
 
@@ -220,9 +216,14 @@ export default function Navbar() {
                     <div className="absolute right-0 mt-2 w-80 bg-white dark:bg-ink-900 rounded-xl shadow-lg border border-ink-100 dark:border-white/10 py-2 animate-slide-up z-50">
                       <div className="px-4 py-3 border-b border-ink-100 dark:border-white/10 flex justify-between items-center">
                         <h3 className="text-sm font-bold text-ink-900 dark:text-white">Notifications</h3>
-                        {unreadCount > 0 && (
-                          <span className="text-xs text-brand-600 cursor-pointer" onClick={() => {}}>Mark all as read</span>
-                        )}
+                        <div className="flex gap-3">
+                          {unreadCount > 0 && (
+                            <span className="text-xs text-brand-600 cursor-pointer hover:underline" onClick={handleMarkAllRead}>Mark all as read</span>
+                          )}
+                          {notifications.length > 0 && (
+                            <span className="text-xs text-red-500 cursor-pointer hover:underline" onClick={handleClearAll}>Clear all</span>
+                          )}
+                        </div>
                       </div>
                       <div className="max-h-80 overflow-y-auto">
                         {notifications.length === 0 ? (
