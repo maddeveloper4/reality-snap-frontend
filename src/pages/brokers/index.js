@@ -77,19 +77,19 @@ export default function BrokersPage() {
                 </div>
 
                 <div className="w-full md:w-56 relative px-2">
-                  <select className="w-full appearance-none pl-4 pr-10 py-3 bg-transparent text-sm text-[#1D293D] focus:outline-none cursor-pointer">
-                    <option value="">Property Type</option>
-                    <option value="residential">Residential</option>
-                    <option value="commercial">Commercial</option>
+                  <select className="w-full appearance-none pl-4 pr-10 py-3 bg-transparent text-sm text-[#1D293D] dark:text-white focus:outline-none cursor-pointer">
+                    <option value="" className="bg-white dark:bg-slate-800 text-slate-900 dark:text-white">Property Type</option>
+                    <option value="residential" className="bg-white dark:bg-slate-800 text-slate-900 dark:text-white">Residential</option>
+                    <option value="commercial" className="bg-white dark:bg-slate-800 text-slate-900 dark:text-white">Commercial</option>
                   </select>
                   <FiChevronDown className="absolute right-4 top-1/2 -translate-y-1/2 text-slate-400 pointer-events-none" />
                 </div>
 
                 <div className="w-full md:w-48 relative px-2">
-                  <select className="w-full appearance-none pl-4 pr-10 py-3 bg-transparent text-sm text-[#1D293D] focus:outline-none cursor-pointer">
-                    <option value="">Price</option>
-                    <option value="0-50L">Under 50L</option>
-                    <option value="50L-1Cr">50L - 1Cr</option>
+                  <select className="w-full appearance-none pl-4 pr-10 py-3 bg-transparent text-sm text-[#1D293D] dark:text-white focus:outline-none cursor-pointer">
+                    <option value="" className="bg-white dark:bg-slate-800 text-slate-900 dark:text-white">Price</option>
+                    <option value="0-50L" className="bg-white dark:bg-slate-800 text-slate-900 dark:text-white">Under 50L</option>
+                    <option value="50L-1Cr" className="bg-white dark:bg-slate-800 text-slate-900 dark:text-white">50L - 1Cr</option>
                   </select>
                   <FiChevronDown className="absolute right-4 top-1/2 -translate-y-1/2 text-slate-400 pointer-events-none" />
                 </div>
