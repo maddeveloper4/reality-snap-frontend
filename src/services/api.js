@@ -356,7 +356,7 @@ export const paymentAPI = {
   getHistory: () => api.get('/payments/subscription/history'),
   cancelSubscription: (id) => api.put(`/payments/subscription/${id}/cancel`),
   renewSubscription: () => api.post('/payments/subscription/renew'),
-  requestRefund: (data) => api.post('/payments/refund', data),
+  requestRefund: (transactionId, data) => api.post(`/payments/transactions/${transactionId}/refund`, data),
 };
 
 export const reviewAPI = {

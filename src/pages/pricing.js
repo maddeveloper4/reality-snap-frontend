@@ -58,7 +58,8 @@ export default function PricingPage() {
       const { data } = await paymentAPI.createOrder({ 
         plan: (plan.name || '').toLowerCase(), 
         billingCycle, 
-        couponCode: couponCode || undefined 
+        couponCode: couponCode || undefined,
+        state: user?.state || undefined
       });
       const order = data?.data || data;
       

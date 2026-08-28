@@ -76,7 +76,8 @@ export default function DashboardSubscription() {
 
       const { data } = await paymentAPI.createOrder({ 
         plan: (plan || '').toLowerCase(), 
-        billingCycle: 'monthly' 
+        billingCycle: 'monthly',
+        state: user?.state || undefined
       });
       const order = data?.data || data;
       
@@ -123,7 +124,7 @@ export default function DashboardSubscription() {
     e.preventDefault();
     if (!refundReason.trim()) return;
     try {
-      await paymentAPI.requestRefund({ subscriptionId: refundId, reason: refundReason });
+      await paymentAPI.requestRefund(refundId, { reason: refundReason });
       setHistory(history.map(h => h._id === refundId ? { ...h, status: 'refund_requested' } : h));
       setRefundId(null);
       setRefundReason('');
