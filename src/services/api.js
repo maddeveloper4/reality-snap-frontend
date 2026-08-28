@@ -497,7 +497,7 @@ export const adminAPI = {
   // Dashboard & Analytics
   getDashboard: () => api.get('/admin/dashboard-stats'),
   getAnalytics: (params) => api.get('/analytics', { params }), // Use global analytics route if /admin doesn't have it
-  getRevenue: (params) => api.get('/admin/revenue', { params }),
+  getRevenue: (params) => api.get('/payments/admin/analytics', { params }),
 
   // KYC & Verification
   getPendingKYC: (params) => api.get('/admin/kyc/pending', { params }),
