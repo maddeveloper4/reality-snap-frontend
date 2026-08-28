@@ -21,7 +21,7 @@ import PropertyCard from '@/components/property/PropertyCard';
 
 const PropertyMap = dynamic(() => import('@/components/map/PropertyMap'), {
   ssr: false,
-  loading: () => <div className="h-full w-full bg-slate-100 animate-pulse"></div>,
+  loading: () => <div className="h-full w-full bg-slate-100 dark:bg-slate-800 animate-pulse"></div>,
 });
 
 export default function PropertyDetailPage() {
@@ -151,17 +151,17 @@ export default function PropertyDetailPage() {
   if (loading) return (
     <div className="max-w-[1200px] mx-auto px-4 py-12">
       <div className="animate-pulse space-y-6">
-        <div className="h-8 bg-slate-200 rounded w-1/3"></div>
-        <div className="h-[450px] bg-slate-200 rounded-2xl"></div>
+        <div className="h-8 bg-slate-200 dark:bg-slate-700 rounded w-1/3"></div>
+        <div className="h-[450px] bg-slate-200 dark:bg-slate-700 rounded-2xl"></div>
         <div className="grid lg:grid-cols-3 gap-8">
-          <div className="lg:col-span-2 space-y-4"><div className="h-64 bg-slate-200 rounded-xl"></div></div>
-          <div className="h-96 bg-slate-200 rounded-xl"></div>
+          <div className="lg:col-span-2 space-y-4"><div className="h-64 bg-slate-200 dark:bg-slate-700 rounded-xl"></div></div>
+          <div className="h-96 bg-slate-200 dark:bg-slate-700 rounded-xl"></div>
         </div>
       </div>
     </div>
   );
 
-  if (!property) return <div className="text-center py-32"><h2 className="text-xl font-bold text-slate-500">Property not found</h2></div>;
+  if (!property) return <div className="text-center py-32"><h2 className="text-xl font-bold text-slate-500 dark:text-slate-400">Property not found</h2></div>;
 
   const isRent = property.listingType === 'rent';
   const isLand = property.propertyType === 'land' || property.propertyType === 'plot';
@@ -174,7 +174,7 @@ export default function PropertyDetailPage() {
 
       
       {/* Left Navigation Sidebar */}
-      <div className="hidden xl:flex flex-col items-center fixed left-0 top-16 bottom-0 w-20 bg-white border-r border-slate-200 py-8 z-40 gap-8 shadow-[2px_0_10px_rgba(0,0,0,0.02)]">
+      <div className="hidden xl:flex flex-col items-center fixed left-0 top-16 bottom-0 w-20 bg-white dark:bg-slate-900 border-r border-slate-200 dark:border-slate-800 py-8 z-40 gap-8 shadow-[2px_0_10px_rgba(0,0,0,0.02)]">
         <div className="flex flex-col items-center gap-1.5 text-slate-400 hover:text-[#0E9B00] cursor-pointer group transition-colors">
           <FiSearch size={22} className="group-hover:text-[#0E9B00]" />
           <span className="text-[9px] font-bold uppercase tracking-wider">Search</span>
@@ -230,14 +230,14 @@ export default function PropertyDetailPage() {
                   <img src={property.media[activeImageIndex]?.url} className="w-full h-full object-cover" />
                 )
               ) : (
-                <div className="w-full h-full bg-slate-100 flex items-center justify-center text-slate-300">
+                <div className="w-full h-full bg-slate-100 dark:bg-slate-800 flex items-center justify-center text-slate-300">
                   <FiHome size={64} />
                 </div>
               )}
             </div>
 
             {/* Tabs */}
-            <div className="flex items-center gap-6 mb-6 px-2 border-b border-slate-200">
+            <div className="flex items-center gap-6 mb-6 px-2 border-b border-slate-200 dark:border-slate-800">
               <div 
                 onClick={() => {
                   setActiveMediaTab('photos');
@@ -268,7 +268,7 @@ export default function PropertyDetailPage() {
                   {tabMedia.length > 1 && (
                     <button 
                       onClick={() => setActiveImageIndex(prev => (prev > 0 ? prev - 1 : property.media.length - 1))}
-                      className="w-10 h-10 shrink-0 rounded-full bg-[#E9ECEF] hover:bg-slate-300 flex items-center justify-center text-slate-500 transition-colors">
+                      className="w-10 h-10 shrink-0 rounded-full bg-[#E9ECEF] hover:bg-slate-300 flex items-center justify-center text-slate-500 dark:text-slate-400 transition-colors">
                       <FiArrowLeft size={18} />
                     </button>
                   )}
@@ -286,7 +286,7 @@ export default function PropertyDetailPage() {
                             <>
                               <video src={img.url} className={`w-full h-full object-cover transition-opacity ${isActive ? 'opacity-100' : 'opacity-80 group-hover:opacity-100'}`} />
                               <div className="absolute inset-0 flex items-center justify-center bg-black/20 group-hover:bg-black/10 transition-colors">
-                                <div className="w-8 h-8 rounded-full bg-white/90 flex items-center justify-center text-[#1D293D] shadow-sm">
+                                <div className="w-8 h-8 rounded-full bg-white dark:bg-slate-900/90 flex items-center justify-center text-[#1D293D] shadow-sm">
                                   <svg className="w-4 h-4 ml-0.5" fill="currentColor" viewBox="0 0 24 24"><path d="M8 5v14l11-7z" /></svg>
                                 </div>
                               </div>
@@ -319,7 +319,7 @@ export default function PropertyDetailPage() {
             <div className="lg:col-span-2 space-y-8">
 
               {/* Description & Quick Specs Card */}
-              <div className="bg-white rounded-[20px] p-6 shadow-[0_2px_10px_rgba(0,0,0,0.03)] border border-slate-100/50">
+              <div className="bg-white dark:bg-slate-900 rounded-[20px] p-6 shadow-[0_2px_10px_rgba(0,0,0,0.03)] border border-slate-100 dark:border-slate-800/50/50">
                 <h2 className="text-xl font-bold text-[#1D293D] mb-4">Description</h2>
                 {property.description && (
                   <p className="text-sm text-[#626A78] leading-relaxed mb-8">
@@ -327,7 +327,7 @@ export default function PropertyDetailPage() {
                   </p>
                 )}
 
-                <div className="flex items-center justify-between border-t border-slate-100 pt-6 px-2">
+                <div className="flex items-center justify-between border-t border-slate-100 dark:border-slate-800/50 pt-6 px-2">
                   {property.features?.bedrooms && (
                     <div className="flex items-center gap-2">
                       <FaBed size={18} className="text-[#1D293D]" />
@@ -336,7 +336,7 @@ export default function PropertyDetailPage() {
                   )}
                   {property.features?.bathrooms && (
                     <>
-                      <div className="w-px h-6 bg-slate-200"></div>
+                      <div className="w-px h-6 bg-slate-200 dark:bg-slate-700"></div>
                       <div className="flex items-center gap-2">
                         <FaBath size={18} className="text-[#1D293D]" />
                         <span className="font-bold text-[#1D293D] text-sm">{property.features.bathrooms}</span>
@@ -345,7 +345,7 @@ export default function PropertyDetailPage() {
                   )}
                   {property.features?.areaSqFt && (
                     <>
-                      <div className="w-px h-6 bg-slate-200"></div>
+                      <div className="w-px h-6 bg-slate-200 dark:bg-slate-700"></div>
                       <div className="flex items-center gap-2">
                         <FiBox size={18} className="text-[#1D293D]" />
                         <span className="font-bold text-[#1D293D] text-sm">{formatArea(property.features.areaSqFt, property.sizeUnit || 'sq. ft')}</span>
@@ -354,7 +354,7 @@ export default function PropertyDetailPage() {
                   )}
                   {property.features?.facing && (
                     <>
-                      <div className="w-px h-6 bg-slate-200"></div>
+                      <div className="w-px h-6 bg-slate-200 dark:bg-slate-700"></div>
                       <div className="flex items-center gap-2">
                         <FiCompass size={18} className="text-[#1D293D]" />
                         <span className="font-bold text-[#1D293D] text-sm capitalize">{property.features.facing.replace(/_/g, ' ')}</span>
@@ -365,7 +365,7 @@ export default function PropertyDetailPage() {
               </div>
 
               {/* Price & Call CTA */}
-              <div className="bg-white rounded-[20px] p-6 shadow-[0_2px_10px_rgba(0,0,0,0.03)] border border-slate-100/50 flex items-center justify-between">
+              <div className="bg-white dark:bg-slate-900 rounded-[20px] p-6 shadow-[0_2px_10px_rgba(0,0,0,0.03)] border border-slate-100 dark:border-slate-800/50/50 flex items-center justify-between">
                 <div>
                   <p className="text-[13px] font-bold text-[#1D293D] mb-1">Price:</p>
                   <p className="text-2xl font-extrabold text-[#1D293D]">{formatPrice(property.price)}</p>
@@ -385,7 +385,7 @@ export default function PropertyDetailPage() {
 
               {/* Admin Actions */}
               {user?.role === 'admin' && (
-                <div className="bg-white rounded-[20px] p-6 shadow-[0_2px_10px_rgba(0,0,0,0.03)] border border-slate-100/50 flex items-center justify-between">
+                <div className="bg-white dark:bg-slate-900 rounded-[20px] p-6 shadow-[0_2px_10px_rgba(0,0,0,0.03)] border border-slate-100 dark:border-slate-800/50/50 flex items-center justify-between">
                   <h3 className="text-lg font-bold text-[#1D293D]">Admin Actions</h3>
                   <div className="flex gap-4">
                     <button className="px-6 py-2.5 bg-[#0E9B00] text-white text-sm font-bold rounded-xl hover:bg-[#0F7715]">
@@ -444,7 +444,7 @@ export default function PropertyDetailPage() {
               </div>
 
               
-               {(property.address || property.features?.bedrooms || property.features?.bathrooms) && <div className="h-px bg-slate-200 my-4"></div>}
+               {(property.address || property.features?.bedrooms || property.features?.bathrooms) && <div className="h-px bg-slate-200 dark:bg-slate-700 my-4"></div>}
 
 
               {/* Full Description */}
@@ -457,7 +457,7 @@ export default function PropertyDetailPage() {
               )}
 
               {/* Specifications Table */}
-              <div className="bg-white rounded-[20px] p-6 md:p-8 shadow-[0_2px_10px_rgba(0,0,0,0.03)] border border-slate-100/50">
+              <div className="bg-white dark:bg-slate-900 rounded-[20px] p-6 md:p-8 shadow-[0_2px_10px_rgba(0,0,0,0.03)] border border-slate-100 dark:border-slate-800/50/50">
                 <h3 className="text-lg font-extrabold text-[#1D293D] mb-6">Specifications</h3>
                 <div className="divide-y divide-slate-100">
                   {property.features?.bedrooms && (
@@ -556,8 +556,8 @@ export default function PropertyDetailPage() {
                   </p>
                 )}
 
-                <div className="bg-white rounded-2xl overflow-hidden shadow-sm border border-slate-100 p-2 relative">
-                  <div className="h-64 rounded-xl overflow-hidden bg-slate-100 relative z-0 pointer-events-none">
+                <div className="bg-white dark:bg-slate-900 rounded-2xl overflow-hidden shadow-sm border border-slate-100 dark:border-slate-800/50 p-2 relative">
+                  <div className="h-64 rounded-xl overflow-hidden bg-slate-100 dark:bg-slate-800 relative z-0 pointer-events-none">
                     <PropertyMap
                       properties={[{ ...property, coords: property.location?.coordinates ? { lng: property.location.coordinates[0], lat: property.location.coordinates[1] } : { lat: 17.3850, lng: 78.4867 } }]}
                       center={property.location?.coordinates ? { lng: property.location.coordinates[0], lat: property.location.coordinates[1] } : { lat: 17.3850, lng: 78.4867 }}
@@ -576,7 +576,7 @@ export default function PropertyDetailPage() {
 
               {/* Conditional Bank Details */}
               {property.status === 'in-auction' && property.auctionDetails?.bankName && (
-                <div className="bg-white rounded-[20px] shadow-[0_2px_10px_rgba(0,0,0,0.03)] border border-slate-100/50 p-6 md:p-8 mt-8">
+                <div className="bg-white dark:bg-slate-900 rounded-[20px] shadow-[0_2px_10px_rgba(0,0,0,0.03)] border border-slate-100 dark:border-slate-800/50/50 p-6 md:p-8 mt-8">
                   <h2 className="text-lg font-extrabold text-[#1D293D] mb-6">Bank & Auction Details</h2>
                   <div className="flex flex-col md:flex-row gap-8 items-start justify-between">
                     <div className="flex items-center gap-4 w-full md:w-1/2">
@@ -593,7 +593,7 @@ export default function PropertyDetailPage() {
                       </div>
                     </div>
 
-                    <div className="w-full md:w-1/2 space-y-4 md:border-l border-slate-200 md:pl-8">
+                    <div className="w-full md:w-1/2 space-y-4 md:border-l border-slate-200 dark:border-slate-800 md:pl-8">
                       {property.auctionDetails.authorizedOfficer && (
                         <div>
                           <p className="text-[11px] font-bold text-[#1D293D] mb-1">Authorized Officer</p>
@@ -619,7 +619,7 @@ export default function PropertyDetailPage() {
               {property.status === 'in-auction' ? (
                 <>
                   {/* Auction Highlights Card */}
-                  <div className="bg-white rounded-[20px] shadow-lg border border-slate-100 overflow-hidden">
+                  <div className="bg-white dark:bg-slate-900 rounded-[20px] shadow-lg border border-slate-100 dark:border-slate-800/50 overflow-hidden">
                     <div className="p-6 md:p-8">
                       <h3 className="text-lg font-extrabold text-[#1D293D] mb-6">Auction Highlights</h3>
 
@@ -649,7 +649,7 @@ export default function PropertyDetailPage() {
                       </div>
 
                       <div className="mt-8 space-y-3">
-                        <button className="w-full bg-white border border-[#0E9B00] text-[#0E9B00] font-bold rounded-xl py-3.5 flex items-center justify-center gap-2 hover:bg-[#ECFCE6] transition-colors">
+                        <button className="w-full bg-white dark:bg-slate-900 border border-[#0E9B00] text-[#0E9B00] font-bold rounded-xl py-3.5 flex items-center justify-center gap-2 hover:bg-[#ECFCE6] transition-colors">
                           <FiDownload size={18} /> Download Brochure
                         </button>
                         <button className="w-full bg-[#0E9B00] text-white font-bold rounded-xl py-3.5 hover:bg-[#0F7715] transition-colors shadow-md">
@@ -661,7 +661,7 @@ export default function PropertyDetailPage() {
 
                   {/* Bidding Information */}
                   {property.auctionDetails && (
-                    <div className="bg-white rounded-[20px] shadow-sm border border-slate-100/50 p-6 md:p-8 mt-6">
+                    <div className="bg-white dark:bg-slate-900 rounded-[20px] shadow-sm border border-slate-100 dark:border-slate-800/50/50 p-6 md:p-8 mt-6">
                       <h3 className="text-lg font-extrabold text-[#1D293D] mb-6">Bidding Information</h3>
                       <div className="space-y-4">
                         {property.auctionDetails.bidIncrement && (
@@ -718,11 +718,11 @@ export default function PropertyDetailPage() {
 
                   {/* Legal Documents */}
                   {property.auctionDetails?.documents?.length > 0 && (
-                    <div className="bg-white rounded-[20px] shadow-sm border border-slate-100/50 p-6 md:p-8 mt-6">
+                    <div className="bg-white dark:bg-slate-900 rounded-[20px] shadow-sm border border-slate-100 dark:border-slate-800/50/50 p-6 md:p-8 mt-6">
                       <h3 className="text-lg font-extrabold text-[#1D293D] mb-6">Legal Documents</h3>
                       <div className="space-y-3">
                         {property.auctionDetails.documents.map((doc, idx) => (
-                          <a key={idx} href={doc.url} target="_blank" rel="noopener noreferrer" className="flex items-center justify-between p-3 rounded-xl border border-slate-100 hover:border-[#ECFCE6] hover:bg-slate-50 transition-colors cursor-pointer group">
+                          <a key={idx} href={doc.url} target="_blank" rel="noopener noreferrer" className="flex items-center justify-between p-3 rounded-xl border border-slate-100 dark:border-slate-800/50 hover:border-[#ECFCE6] hover:bg-slate-50 dark:bg-slate-800/50 transition-colors cursor-pointer group">
                             <div className="flex items-center gap-3">
                               <div className="w-10 h-10 rounded-lg bg-[#ECFCE6] flex items-center justify-center text-[#0E9B00]">
                                 <FiFileText size={18} />
@@ -745,7 +745,7 @@ export default function PropertyDetailPage() {
                 <>
                   {/* Contact Card */}
                   {user?.role !== 'vendor' && user?.role !== 'admin' && (
-                  <div className="bg-white rounded-[20px] shadow-[0_2px_10px_rgba(0,0,0,0.03)] border border-slate-100/50 p-6 md:p-8">
+                  <div className="bg-white dark:bg-slate-900 rounded-[20px] shadow-[0_2px_10px_rgba(0,0,0,0.03)] border border-slate-100 dark:border-slate-800/50/50 p-6 md:p-8">
                     <h3 className="text-lg font-extrabold text-[#1D293D] mb-6">Contact us</h3>
 
                     <div className="flex items-center gap-4 mb-8">
@@ -777,7 +777,7 @@ export default function PropertyDetailPage() {
                           required
                           disabled={property.status !== 'available'}
                           placeholder="Your full name"
-                          className="w-full px-4 py-3 bg-white border border-slate-200 rounded-xl text-xs focus:outline-none focus:border-[#344186] disabled:opacity-60 disabled:bg-slate-50 shadow-sm"
+                          className="w-full px-4 py-3 bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-xl text-xs focus:outline-none focus:border-[#344186] disabled:opacity-60 disabled:bg-slate-50 dark:bg-slate-800/50 shadow-sm"
                           value={contactForm.name}
                           onChange={e => setContactForm({ ...contactForm, name: e.target.value })}
                         />
@@ -789,7 +789,7 @@ export default function PropertyDetailPage() {
                           required
                           disabled={property.status !== 'available'}
                           placeholder="Your email"
-                          className="w-full px-4 py-3 bg-white border border-slate-200 rounded-xl text-xs focus:outline-none focus:border-[#344186] disabled:opacity-60 disabled:bg-slate-50 shadow-sm"
+                          className="w-full px-4 py-3 bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-xl text-xs focus:outline-none focus:border-[#344186] disabled:opacity-60 disabled:bg-slate-50 dark:bg-slate-800/50 shadow-sm"
                           value={contactForm.email}
                           onChange={e => setContactForm({ ...contactForm, email: e.target.value })}
                         />
@@ -801,7 +801,7 @@ export default function PropertyDetailPage() {
                           disabled={property.status !== 'available'}
                           rows={4}
                           placeholder="Your message"
-                          className="w-full px-4 py-3 bg-white border border-slate-200 rounded-xl text-xs focus:outline-none focus:border-[#344186] resize-none disabled:opacity-60 disabled:bg-slate-50 shadow-sm"
+                          className="w-full px-4 py-3 bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-xl text-xs focus:outline-none focus:border-[#344186] resize-none disabled:opacity-60 disabled:bg-slate-50 dark:bg-slate-800/50 shadow-sm"
                           value={contactForm.message}
                           onChange={e => setContactForm({ ...contactForm, message: e.target.value })}
                         ></textarea>
@@ -819,7 +819,7 @@ export default function PropertyDetailPage() {
 
                   {/* Key Amenities Card */}
                   {(!isLand && property.amenities?.length > 0) && (
-                    <div className="bg-white rounded-[20px] shadow-[0_2px_10px_rgba(0,0,0,0.03)] border border-slate-100/50 p-6 md:p-8 mt-6">
+                    <div className="bg-white dark:bg-slate-900 rounded-[20px] shadow-[0_2px_10px_rgba(0,0,0,0.03)] border border-slate-100 dark:border-slate-800/50/50 p-6 md:p-8 mt-6">
                       <h3 className="text-lg font-extrabold text-[#1D293D] mb-6">Key Amenities</h3>
                       <ul className="space-y-5">
                         {property.amenities.slice(0, 6).map((amenity, i) => {
@@ -852,10 +852,10 @@ export default function PropertyDetailPage() {
       {/* Full Screen Map Modal */}
       {showMapModal && (
         <div className="fixed inset-0 z-[500] flex items-center justify-center bg-slate-900/80 p-4 sm:p-8 backdrop-blur-sm">
-          <div className="bg-white w-full h-full max-w-6xl rounded-2xl overflow-hidden shadow-2xl relative flex flex-col">
-            <div className="flex justify-between items-center p-4 border-b border-slate-100">
+          <div className="bg-white dark:bg-slate-900 w-full h-full max-w-6xl rounded-2xl overflow-hidden shadow-2xl relative flex flex-col">
+            <div className="flex justify-between items-center p-4 border-b border-slate-100 dark:border-slate-800/50">
               <h3 className="font-bold text-lg">Location Map</h3>
-              <button onClick={() => setShowMapModal(false)} className="p-2 hover:bg-slate-100 rounded-full transition-colors"><FiX size={24} /></button>
+              <button onClick={() => setShowMapModal(false)} className="p-2 hover:bg-slate-100 dark:bg-slate-800 rounded-full transition-colors"><FiX size={24} /></button>
             </div>
             <div className="flex-1 relative z-0">
               <PropertyMap
@@ -871,7 +871,7 @@ export default function PropertyDetailPage() {
 
       {/* You might be interested in */}
       {similarProperties.length > 0 && (
-        <section className="bg-white py-20 border-t border-slate-100">
+        <section className="bg-white dark:bg-slate-900 py-20 border-t border-slate-100 dark:border-slate-800/50">
           <div className="max-w-[1200px] mx-auto px-4">
             <h2 className="text-3xl font-bold text-[#344186] text-center mb-12">You might be interested in</h2>
             <div className="grid md:grid-cols-3 gap-6">

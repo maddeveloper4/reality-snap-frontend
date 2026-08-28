@@ -57,13 +57,13 @@ export default function NewTicketPage() {
       <div className="flex flex-col lg:flex-row gap-8 px-4 lg:px-8 py-8 max-w-7xl mx-auto">
                 
         <main className="flex-1 p-6 lg:p-8 bg-white dark:bg-slate-800 rounded-2xl border border-slate-200 dark:border-slate-700">
-          <button onClick={() => router.back()} className="flex items-center gap-2 text-sm text-slate-500 hover:text-brand-600 mb-6 transition-colors">
+          <button onClick={() => router.back()} className="flex items-center gap-2 text-sm text-slate-500 dark:text-slate-400 hover:text-brand-600 mb-6 transition-colors">
             <FiArrowLeft /> Back to Support
           </button>
           
           <div className="mb-8">
             <h1 className="text-2xl font-bold text-slate-900 dark:text-white">Create New Ticket</h1>
-            <p className="text-sm text-slate-500">We're here to help. Please provide details about your issue.</p>
+            <p className="text-sm text-slate-500 dark:text-slate-400">We're here to help. Please provide details about your issue.</p>
           </div>
 
           <form onSubmit={handleSubmit} className="max-w-2xl space-y-6">

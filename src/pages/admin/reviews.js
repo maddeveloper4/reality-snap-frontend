@@ -62,9 +62,9 @@ export default function AdminReviews() {
 
         <div className="bg-white dark:bg-slate-800 rounded-xl border border-slate-200 dark:border-slate-700 overflow-hidden">
           {loading ? (
-            <div className="p-10 text-center text-slate-500">Loading reviews...</div>
+            <div className="p-10 text-center text-slate-500 dark:text-slate-400">Loading reviews...</div>
           ) : reviews.length === 0 ? (
-            <div className="p-10 text-center text-slate-500">
+            <div className="p-10 text-center text-slate-500 dark:text-slate-400">
               <FiMessageSquare className="mx-auto text-4xl mb-3 opacity-30" />
               <p>No reviews found.</p>
             </div>
@@ -73,19 +73,19 @@ export default function AdminReviews() {
               <table className="w-full text-sm text-left">
                 <thead className="bg-slate-50 dark:bg-slate-900/50 border-b border-slate-200 dark:border-slate-700">
                   <tr>
-                    <th className="px-6 py-4 font-medium text-slate-500">Author</th>
-                    <th className="px-6 py-4 font-medium text-slate-500">Rating</th>
-                    <th className="px-6 py-4 font-medium text-slate-500">Review</th>
-                    <th className="px-6 py-4 font-medium text-slate-500">Target</th>
-                    <th className="px-6 py-4 font-medium text-slate-500 text-right">Actions</th>
+                    <th className="px-6 py-4 font-medium text-slate-500 dark:text-slate-400">Author</th>
+                    <th className="px-6 py-4 font-medium text-slate-500 dark:text-slate-400">Rating</th>
+                    <th className="px-6 py-4 font-medium text-slate-500 dark:text-slate-400">Review</th>
+                    <th className="px-6 py-4 font-medium text-slate-500 dark:text-slate-400">Target</th>
+                    <th className="px-6 py-4 font-medium text-slate-500 dark:text-slate-400 text-right">Actions</th>
                   </tr>
                 </thead>
                 <tbody className="divide-y divide-slate-100 dark:divide-slate-700/50">
                   {reviews.map((r) => (
-                    <tr key={r._id} className="hover:bg-slate-50/50 dark:hover:bg-slate-800/50">
+                    <tr key={r._id} className="hover:bg-slate-50 dark:bg-slate-800/50/50 dark:hover:bg-slate-800/50">
                       <td className="px-6 py-4">
                         <div className="font-medium text-slate-900 dark:text-white">{r.user?.name || 'Anonymous'}</div>
-                        <div className="text-xs text-slate-500">{r.user?.email || ''}</div>
+                        <div className="text-xs text-slate-500 dark:text-slate-400">{r.user?.email || ''}</div>
                       </td>
                       <td className="px-6 py-4">
                         <div className="flex items-center text-brand-500">
@@ -95,7 +95,7 @@ export default function AdminReviews() {
                       </td>
                       <td className="px-6 py-4 max-w-xs">
                         <p className="text-slate-900 dark:text-white font-medium truncate">{r.title}</p>
-                        <p className="text-slate-500 text-xs line-clamp-2 mt-0.5">{r.content}</p>
+                        <p className="text-slate-500 dark:text-slate-400 text-xs line-clamp-2 mt-0.5">{r.content}</p>
                         <div className="text-xs text-slate-400 mt-1">{formatDistanceToNow(new Date(r.createdAt), { addSuffix: true })}</div>
                       </td>
                       <td className="px-6 py-4">

@@ -111,7 +111,7 @@ export default function DashboardPage() {
               <Link href={listingsHref} className="text-sm text-brand-600 hover:underline">View All</Link>
             </div>
             {listings.length === 0 ? (
-              <p className="text-slate-500 text-sm py-8 text-center">No listings yet. {isVendor ? 'Create your first vendor listing!' : 'Create your first listing!'}</p>
+              <p className="text-slate-500 dark:text-slate-400 text-sm py-8 text-center">No listings yet. {isVendor ? 'Create your first vendor listing!' : 'Create your first listing!'}</p>
             ) : isVendor ? (
               <div className="space-y-3">
                 {listings.map((listing) => (
@@ -122,11 +122,11 @@ export default function DashboardPage() {
                       </div>
                       <div>
                         <Link href={`/vendors/${listing._id}`} className="text-sm font-medium text-slate-900 dark:text-white hover:text-brand-600">{listing.name}</Link>
-                        <div className="text-xs text-slate-500 capitalize">{(VENDOR_CATEGORIES.find((c) => c.id === listing.category)?.name || listing.category)} | {listing.views || 0} views</div>
+                        <div className="text-xs text-slate-500 dark:text-slate-400 capitalize">{(VENDOR_CATEGORIES.find((c) => c.id === listing.category)?.name || listing.category)} | {listing.views || 0} views</div>
                       </div>
                     </div>
                     <div className="flex items-center gap-2">
-                      <span className={`px-2 py-1 text-xs rounded-full ${listing.status === 'active' ? 'bg-green-100 text-green-700' : listing.status === 'pending' ? 'bg-yellow-100 text-yellow-700' : 'bg-slate-100 text-slate-600'}`}>{listing.status}</span>
+                      <span className={`px-2 py-1 text-xs rounded-full ${listing.status === 'active' ? 'bg-green-100 text-green-700' : listing.status === 'pending' ? 'bg-yellow-100 text-yellow-700' : 'bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-400'}`}>{listing.status}</span>
                       <Link href={`/dashboard/vendor-listing?id=${listing._id}`} className="p-1.5 hover:bg-slate-100 dark:hover:bg-slate-700 rounded-lg text-slate-400 hover:text-brand-600" title="View / Edit"><FiEye size={14} /></Link>
                     </div>
                   </div>
@@ -142,10 +142,10 @@ export default function DashboardPage() {
                       </div>
                       <div>
                         <Link href={`/properties/${listing._id}`} className="text-sm font-medium text-slate-900 dark:text-white hover:text-brand-600">{listing.title}</Link>
-                        <div className="text-xs text-slate-500">{formatPrice(listing.price)} | {listing.views || 0} views</div>
+                        <div className="text-xs text-slate-500 dark:text-slate-400">{formatPrice(listing.price)} | {listing.views || 0} views</div>
                       </div>
                     </div>
-                    <span className={`px-2 py-1 text-xs rounded-full ${listing.status === 'active' ? 'bg-green-100 text-green-700' : listing.status === 'pending' ? 'bg-yellow-100 text-yellow-700' : 'bg-slate-100 text-slate-600'}`}>{listing.status}</span>
+                    <span className={`px-2 py-1 text-xs rounded-full ${listing.status === 'active' ? 'bg-green-100 text-green-700' : listing.status === 'pending' ? 'bg-yellow-100 text-yellow-700' : 'bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-400'}`}>{listing.status}</span>
                   </div>
                 ))}
               </div>
@@ -160,14 +160,14 @@ export default function DashboardPage() {
                 <Link href="/dashboard/leads" className="text-sm text-brand-600 hover:underline">View All</Link>
               </div>
               {leads.length === 0 ? (
-                <p className="text-slate-500 text-sm py-8 text-center">No leads yet.</p>
+                <p className="text-slate-500 dark:text-slate-400 text-sm py-8 text-center">No leads yet.</p>
               ) : (
                 <div className="space-y-3">
                   {leads.map((lead) => (
                     <div key={lead._id} className="flex items-center justify-between p-3 rounded-lg hover:bg-slate-50 dark:hover:bg-slate-700/50">
                       <div>
                         <div className="text-sm font-medium text-slate-900 dark:text-white">{lead.buyer?.name}</div>
-                        <div className="text-xs text-slate-500">{lead.type?.replace(/_/g, ' ')} | {timeAgo(lead.createdAt)}</div>
+                        <div className="text-xs text-slate-500 dark:text-slate-400">{lead.type?.replace(/_/g, ' ')} | {timeAgo(lead.createdAt)}</div>
                       </div>
                       <span className={`px-2 py-1 text-xs rounded-full ${lead.status === 'new' ? 'bg-brand-100 text-brand-700' : lead.status === 'contacted' ? 'bg-yellow-100 text-yellow-700' : 'bg-green-100 text-green-700'}`}>{lead.status}</span>
                     </div>

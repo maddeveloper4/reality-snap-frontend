@@ -91,7 +91,7 @@ export default function ComparePage() {
         <FiGitMerge className="text-brand-600" />
         <h1 className="text-2xl font-bold text-slate-900 dark:text-white">Compare Properties</h1>
       </div>
-      <p className="text-slate-500 text-sm mb-6">Select up to 3 properties to compare side by side.</p>
+      <p className="text-slate-500 dark:text-slate-400 text-sm mb-6">Select up to 3 properties to compare side by side.</p>
 
       {loading ? (
         <div className="h-96 bg-slate-100 dark:bg-slate-800 rounded-xl animate-pulse" />
@@ -101,7 +101,7 @@ export default function ComparePage() {
             <FiGitMerge size={28} />
           </div>
           <h3 className="text-lg font-medium text-slate-700 dark:text-slate-300">Nothing to compare yet</h3>
-          <p className="text-slate-500 mt-1 mb-6">Save a few properties, then come back to compare them here.</p>
+          <p className="text-slate-500 dark:text-slate-400 mt-1 mb-6">Save a few properties, then come back to compare them here.</p>
           <Link href="/properties?listingType=sale" className="inline-block px-6 py-3 bg-brand-600 text-white rounded-lg font-medium hover:bg-brand-700 transition">Browse Properties</Link>
         </div>
       ) : (
@@ -133,17 +133,17 @@ export default function ComparePage() {
 
           {/* Comparison table */}
           {columns.length === 0 ? (
-            <p className="text-center py-12 text-slate-500">Select at least one property above to start comparing.</p>
+            <p className="text-center py-12 text-slate-500 dark:text-slate-400">Select at least one property above to start comparing.</p>
           ) : (
             <div className="overflow-x-auto bg-white dark:bg-slate-800 rounded-xl border border-slate-200 dark:border-slate-700">
               <table className="w-full text-sm">
                 <thead>
                   <tr className="border-b border-slate-200 dark:border-slate-700">
-                    <th className="text-left px-4 py-4 text-slate-500 font-medium w-32 align-bottom">Property</th>
+                    <th className="text-left px-4 py-4 text-slate-500 dark:text-slate-400 font-medium w-32 align-bottom">Property</th>
                     {columns.map((p) => (
                       <th key={p._id} className="px-4 py-4 text-left min-w-[180px]">
                         <div className="relative">
-                          <button onClick={() => toggle(p._id)} aria-label="Remove" className="absolute -top-2 -right-2 w-6 h-6 rounded-full bg-slate-100 dark:bg-slate-700 text-slate-500 hover:text-red-500 flex items-center justify-center"><FiX size={12} /></button>
+                          <button onClick={() => toggle(p._id)} aria-label="Remove" className="absolute -top-2 -right-2 w-6 h-6 rounded-full bg-slate-100 dark:bg-slate-700 text-slate-500 dark:text-slate-400 hover:text-red-500 flex items-center justify-center"><FiX size={12} /></button>
                           <Link href={`/properties/${p.slug || p._id}`} className="block">
                             <div className="h-24 rounded-lg bg-slate-200 dark:bg-slate-700 overflow-hidden mb-2">
                               {p.media?.[0] ? <img src={p.media[0].url} alt="" className="w-full h-full object-cover" /> : <div className="flex items-center justify-center h-full text-slate-400"><FiHome size={20} /></div>}
@@ -157,8 +157,8 @@ export default function ComparePage() {
                 </thead>
                 <tbody>
                   {rows.map((row, i) => (
-                    <tr key={row.label} className={i % 2 ? 'bg-slate-50/60 dark:bg-slate-800/40' : ''}>
-                      <td className="px-4 py-3 text-slate-500 font-medium">{row.label}</td>
+                    <tr key={row.label} className={i % 2 ? 'bg-slate-50 dark:bg-slate-800/50/60 dark:bg-slate-800/40' : ''}>
+                      <td className="px-4 py-3 text-slate-500 dark:text-slate-400 font-medium">{row.label}</td>
                       {columns.map((p) => (
                         <td key={p._id} className="px-4 py-3 text-slate-700 dark:text-slate-200">{row.render(p)}</td>
                       ))}

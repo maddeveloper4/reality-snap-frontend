@@ -76,7 +76,7 @@ export default function MapPolygonDrawer({
         <button 
           type="button"
           onClick={handleClear}
-          className="flex items-center gap-1.5 px-3 py-1.5 bg-white text-red-600 rounded-lg shadow-md hover:bg-slate-50 text-sm font-medium"
+          className="flex items-center gap-1.5 px-3 py-1.5 bg-white dark:bg-slate-900 text-red-600 rounded-lg shadow-md hover:bg-slate-50 dark:bg-slate-800/50 text-sm font-medium"
         >
           <FiTrash2 size={14} /> Clear
         </button>
@@ -91,7 +91,7 @@ export default function MapPolygonDrawer({
         )}
       </div>
 
-      <div className="absolute top-4 left-4 z-[400] bg-white/90 backdrop-blur-sm px-3 py-1.5 rounded-lg shadow-sm text-sm font-medium text-slate-700 pointer-events-none">
+      <div className="absolute top-4 left-4 z-[400] bg-white dark:bg-slate-900/90 backdrop-blur-sm px-3 py-1.5 rounded-lg shadow-sm text-sm font-medium text-slate-700 dark:text-slate-300 pointer-events-none">
         {isDrawing 
           ? (points.length === 0 ? "Click on map to start drawing property boundary" : "Click to add corner points") 
           : "Boundary finalized"}

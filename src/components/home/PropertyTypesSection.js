@@ -20,7 +20,7 @@ export default function PropertyTypesSection() {
       
       <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-8">
         {types.map((type, i) => (
-          <Link href={`/properties?type=${type.title.replace('\n', ' ')}`} key={i} className="group relative aspect-[4/3] rounded-[24px] overflow-hidden bg-slate-100 dark:bg-white/5 shadow-sm hover:shadow-md transition-shadow">
+          <Link href={`/properties?type=${type.title.replace('\n', ' ')}`} key={i} className="group relative aspect-[4/3] rounded-[24px] overflow-hidden bg-slate-100 dark:bg-white dark:bg-slate-900/5 shadow-sm hover:shadow-md transition-shadow">
             <ImageWithFallback src={type.image} alt={type.title.replace('\n', ' ')} className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-700 ease-in-out" />
             
             {/* Gradient overlay just at the bottom for text readability */}

@@ -46,7 +46,7 @@ export default function MagazineCMS() {
     }
   };
 
-  if (authLoading || loading) return <div className="min-h-screen bg-slate-50 flex items-center justify-center">Loading...</div>;
+  if (authLoading || loading) return <div className="min-h-screen bg-slate-50 dark:bg-slate-800/50 flex items-center justify-center">Loading...</div>;
 
   return (
     <div className="min-h-screen bg-slate-50 dark:bg-slate-900 flex flex-col">
@@ -72,16 +72,16 @@ export default function MagazineCMS() {
                 <table className="w-full text-left border-collapse">
                   <thead>
                     <tr className="bg-slate-50 dark:bg-slate-800/50 border-b border-slate-200 dark:border-slate-700">
-                      <th className="p-4 text-xs font-bold text-slate-500 uppercase tracking-wider">Article</th>
-                      <th className="p-4 text-xs font-bold text-slate-500 uppercase tracking-wider">Category</th>
-                      <th className="p-4 text-xs font-bold text-slate-500 uppercase tracking-wider">Status</th>
-                      <th className="p-4 text-xs font-bold text-slate-500 uppercase tracking-wider text-right">Actions</th>
+                      <th className="p-4 text-xs font-bold text-slate-500 dark:text-slate-400 uppercase tracking-wider">Article</th>
+                      <th className="p-4 text-xs font-bold text-slate-500 dark:text-slate-400 uppercase tracking-wider">Category</th>
+                      <th className="p-4 text-xs font-bold text-slate-500 dark:text-slate-400 uppercase tracking-wider">Status</th>
+                      <th className="p-4 text-xs font-bold text-slate-500 dark:text-slate-400 uppercase tracking-wider text-right">Actions</th>
                     </tr>
                   </thead>
                   <tbody className="divide-y divide-slate-100 dark:divide-slate-700/50">
                     {articles.length === 0 ? (
                       <tr>
-                        <td colSpan="4" className="p-8 text-center text-slate-500">
+                        <td colSpan="4" className="p-8 text-center text-slate-500 dark:text-slate-400">
                           No articles found. Create one!
                         </td>
                       </tr>
@@ -90,7 +90,7 @@ export default function MagazineCMS() {
                         <tr key={article._id} className="hover:bg-slate-50 dark:hover:bg-slate-800/50 transition-colors">
                           <td className="p-4">
                             <p className="font-bold text-slate-900 dark:text-white text-sm line-clamp-1">{article.title}</p>
-                            <p className="text-xs text-slate-500 mt-1">{new Date(article.createdAt).toLocaleDateString()}</p>
+                            <p className="text-xs text-slate-500 dark:text-slate-400 mt-1">{new Date(article.createdAt).toLocaleDateString()}</p>
                           </td>
                           <td className="p-4">
                             <span className="px-2.5 py-1 bg-slate-100 dark:bg-slate-700 text-slate-600 dark:text-slate-300 rounded text-xs font-bold capitalize">
@@ -109,13 +109,13 @@ export default function MagazineCMS() {
                             )}
                           </td>
                           <td className="p-4 flex items-center justify-end gap-2">
-                            <a href={`/magazine/${article.slug}`} target="_blank" rel="noopener noreferrer" className="p-2 text-slate-400 hover:text-brand-600 bg-white border border-slate-200 rounded-lg shadow-sm transition-colors" title="View Public Page">
+                            <a href={`/magazine/${article.slug}`} target="_blank" rel="noopener noreferrer" className="p-2 text-slate-400 hover:text-brand-600 bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-lg shadow-sm transition-colors" title="View Public Page">
                               <FiEye size={14} />
                             </a>
-                            <Link href={`/dashboard/magazine/${article._id}`} className="p-2 text-slate-400 hover:text-brand-600 bg-white border border-slate-200 rounded-lg shadow-sm transition-colors" title="Edit">
+                            <Link href={`/dashboard/magazine/${article._id}`} className="p-2 text-slate-400 hover:text-brand-600 bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-lg shadow-sm transition-colors" title="Edit">
                               <FiEdit2 size={14} />
                             </Link>
-                            <button onClick={() => handleDelete(article._id)} className="p-2 text-slate-400 hover:text-red-600 bg-white border border-slate-200 rounded-lg shadow-sm transition-colors" title="Delete">
+                            <button onClick={() => handleDelete(article._id)} className="p-2 text-slate-400 hover:text-red-600 bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-lg shadow-sm transition-colors" title="Delete">
                               <FiTrash2 size={14} />
                             </button>
                           </td>

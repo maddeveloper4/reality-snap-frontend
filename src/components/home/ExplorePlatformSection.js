@@ -12,7 +12,7 @@ export default function ExplorePlatformSection() {
       
       <div className="flex flex-col lg:flex-row gap-6 mb-20">
         {/* Featured Left Card - Vendors */}
-        <Link href="/vendors" className="flex-[1.5] bg-[#f0f8f1] rounded-[24px] p-8 md:p-10 flex flex-col justify-between hover:shadow-xl transition-shadow border border-slate-100 min-h-[420px] relative overflow-hidden group">
+        <Link href="/vendors" className="flex-[1.5] bg-[#f0f8f1] rounded-[24px] p-8 md:p-10 flex flex-col justify-between hover:shadow-xl transition-shadow border border-slate-100 dark:border-slate-800/50 min-h-[420px] relative overflow-hidden group">
           <div className="absolute inset-0 bg-[url('https://real-estate-marketplace-uploads.s3.ap-south-1.amazonaws.com/static-assets/images/vendor-marketplace.jpg')] bg-cover bg-right z-0 transition-transform duration-700 group-hover:scale-105"></div>
           <div className="absolute inset-0 bg-gradient-to-r from-[#f0f8f1] via-[#f0f8f1]/95 to-transparent w-full md:w-3/4 z-0"></div>
           

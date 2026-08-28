@@ -7,10 +7,10 @@ export default function AISearchToggle() {
   return (
     <button 
       onClick={() => setIsActive(!isActive)}
-      className={`relative w-full max-w-[300px] rounded-2xl p-5 text-left transition-all duration-300 border-2 ${isActive ? 'border-[#0E9B00] bg-[#F3FCF2] shadow-sm' : 'border-slate-100 bg-white hover:border-slate-200 shadow-[0_4px_20px_-4px_rgba(0,0,0,0.05)]'}`}
+      className={`relative w-full max-w-[300px] rounded-2xl p-5 text-left transition-all duration-300 border-2 ${isActive ? 'border-[#0E9B00] bg-[#F3FCF2] shadow-sm' : 'border-slate-100 dark:border-slate-800/50 bg-white dark:bg-slate-900 hover:border-slate-200 dark:border-slate-800 shadow-[0_4px_20px_-4px_rgba(0,0,0,0.05)]'}`}
     >
       <div className="flex items-center gap-3 mb-2">
-        <div className={`w-8 h-8 rounded-full flex items-center justify-center ${isActive ? 'bg-[#0E9B00] text-white' : 'bg-slate-100 text-[#0E9B00]'}`}>
+        <div className={`w-8 h-8 rounded-full flex items-center justify-center ${isActive ? 'bg-[#0E9B00] text-white' : 'bg-slate-100 dark:bg-slate-800 text-[#0E9B00]'}`}>
           <FiSearch size={14} />
         </div>
         <h4 className={`font-bold ${isActive ? 'text-[#0E9B00]' : 'text-[#1D293D]'}`}>

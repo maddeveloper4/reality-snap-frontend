@@ -104,7 +104,7 @@ export default function TermsPage() {
       <Head><title>Terms of Service · Reality Snap</title></Head>
       <div className="max-w-3xl mx-auto px-4 py-12">
         <h1 className="text-3xl font-bold text-slate-900 dark:text-white mb-2">Terms of Service</h1>
-        <p className="text-sm text-slate-500 mb-10">Last updated: {LAST_UPDATED}</p>
+        <p className="text-sm text-slate-500 dark:text-slate-400 mb-10">Last updated: {LAST_UPDATED}</p>
 
         <div className="space-y-8">
           {sections.map((s) => (
@@ -117,7 +117,7 @@ export default function TermsPage() {
           ))}
         </div>
 
-        <div className="mt-12 pt-6 border-t border-slate-200 dark:border-slate-700 text-sm text-slate-500">
+        <div className="mt-12 pt-6 border-t border-slate-200 dark:border-slate-700 text-sm text-slate-500 dark:text-slate-400">
           See also our <Link href="/privacy" className="text-brand-600 hover:underline">Privacy Policy</Link> and <Link href="/cookies" className="text-brand-600 hover:underline">Cookie Policy</Link>.
         </div>
       </div>

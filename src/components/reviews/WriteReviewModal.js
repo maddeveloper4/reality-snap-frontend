@@ -47,7 +47,7 @@ export default function WriteReviewModal({ isOpen, onClose, targetType, targetId
       <div className="bg-white dark:bg-slate-800 rounded-2xl w-full max-w-md overflow-hidden shadow-2xl animate-in fade-in zoom-in-95 duration-200">
         <div className="flex items-center justify-between p-6 border-b border-slate-100 dark:border-slate-700">
           <h2 className="text-xl font-bold text-slate-900 dark:text-white">Write a Review</h2>
-          <button onClick={onClose} className="p-2 hover:bg-slate-100 dark:hover:bg-slate-700 rounded-full text-slate-500 transition-colors">
+          <button onClick={onClose} className="p-2 hover:bg-slate-100 dark:hover:bg-slate-700 rounded-full text-slate-500 dark:text-slate-400 transition-colors">
             <FiX size={20} />
           </button>
         </div>
@@ -69,7 +69,7 @@ export default function WriteReviewModal({ isOpen, onClose, targetType, targetId
                 >
                   <FiStar
                     size={36}
-                    className={`${(hoverRating || rating) >= star ? 'fill-yellow-400 text-yellow-400' : 'text-slate-200 dark:text-slate-700'}`}
+                    className={`${(hoverRating || rating) >= star ? 'fill-yellow-400 text-yellow-400' : 'text-slate-200 dark:text-slate-700 dark:text-slate-300'}`}
                   />
                 </button>
               ))}

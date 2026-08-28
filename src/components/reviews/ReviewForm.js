@@ -27,14 +27,14 @@ export default function ReviewForm({ onSubmit }) {
   };
 
   return (
-    <div className="bg-white rounded-xl shadow-lg border border-slate-100 p-6 max-w-2xl mx-auto">
+    <div className="bg-white dark:bg-slate-900 rounded-xl shadow-lg border border-slate-100 dark:border-slate-800/50 p-6 max-w-2xl mx-auto">
       <h3 className="text-xl font-bold text-[#1D293D] mb-6">Write a Review</h3>
       
       <form onSubmit={handleSubmit} className="space-y-5">
         
         {/* Rating */}
         <div>
-          <label className="block text-sm font-medium text-slate-700 mb-2">Your Rating</label>
+          <label className="block text-sm font-medium text-slate-700 dark:text-slate-300 mb-2">Your Rating</label>
           <div className="flex gap-1">
             {[1, 2, 3, 4, 5].map((star) => (
               <button
@@ -56,7 +56,7 @@ export default function ReviewForm({ onSubmit }) {
 
         {/* Review Title */}
         <div>
-          <label htmlFor="title" className="block text-sm font-medium text-slate-700 mb-1">Review Title</label>
+          <label htmlFor="title" className="block text-sm font-medium text-slate-700 dark:text-slate-300 mb-1">Review Title</label>
           <input
             type="text"
             id="title"
@@ -64,14 +64,14 @@ export default function ReviewForm({ onSubmit }) {
             placeholder="Excellent Experience"
             value={formData.title}
             onChange={handleChange}
-            className="w-full px-4 py-2 border border-slate-200 rounded-lg text-sm text-[#1D293D] focus:outline-none focus:border-[#0E9B00] focus:ring-1 focus:ring-[#0E9B00]"
+            className="w-full px-4 py-2 border border-slate-200 dark:border-slate-800 rounded-lg text-sm text-[#1D293D] focus:outline-none focus:border-[#0E9B00] focus:ring-1 focus:ring-[#0E9B00]"
             required
           />
         </div>
 
         {/* Review Body */}
         <div>
-          <label htmlFor="review" className="block text-sm font-medium text-slate-700 mb-1">Your Review</label>
+          <label htmlFor="review" className="block text-sm font-medium text-slate-700 dark:text-slate-300 mb-1">Your Review</label>
           <textarea
             id="review"
             name="review"
@@ -79,7 +79,7 @@ export default function ReviewForm({ onSubmit }) {
             placeholder="Share your experience with this vendor/agent/builder"
             value={formData.review}
             onChange={handleChange}
-            className="w-full px-4 py-3 border border-slate-200 rounded-lg text-sm text-[#1D293D] focus:outline-none focus:border-[#0E9B00] focus:ring-1 focus:ring-[#0E9B00] resize-none"
+            className="w-full px-4 py-3 border border-slate-200 dark:border-slate-800 rounded-lg text-sm text-[#1D293D] focus:outline-none focus:border-[#0E9B00] focus:ring-1 focus:ring-[#0E9B00] resize-none"
             required
           ></textarea>
         </div>
@@ -87,7 +87,7 @@ export default function ReviewForm({ onSubmit }) {
         {/* Name and Email */}
         <div className="grid grid-cols-1 md:grid-cols-2 gap-5">
           <div>
-            <label htmlFor="name" className="block text-sm font-medium text-slate-700 mb-1">Name</label>
+            <label htmlFor="name" className="block text-sm font-medium text-slate-700 dark:text-slate-300 mb-1">Name</label>
             <input
               type="text"
               id="name"
@@ -95,12 +95,12 @@ export default function ReviewForm({ onSubmit }) {
               placeholder="Enter Name"
               value={formData.name}
               onChange={handleChange}
-              className="w-full px-4 py-2 border border-slate-200 rounded-lg text-sm text-[#1D293D] focus:outline-none focus:border-[#0E9B00] focus:ring-1 focus:ring-[#0E9B00]"
+              className="w-full px-4 py-2 border border-slate-200 dark:border-slate-800 rounded-lg text-sm text-[#1D293D] focus:outline-none focus:border-[#0E9B00] focus:ring-1 focus:ring-[#0E9B00]"
               required
             />
           </div>
           <div>
-            <label htmlFor="email" className="block text-sm font-medium text-slate-700 mb-1">Email</label>
+            <label htmlFor="email" className="block text-sm font-medium text-slate-700 dark:text-slate-300 mb-1">Email</label>
             <input
               type="email"
               id="email"
@@ -108,7 +108,7 @@ export default function ReviewForm({ onSubmit }) {
               placeholder="Enter Email"
               value={formData.email}
               onChange={handleChange}
-              className="w-full px-4 py-2 border border-slate-200 rounded-lg text-sm text-[#1D293D] focus:outline-none focus:border-[#0E9B00] focus:ring-1 focus:ring-[#0E9B00]"
+              className="w-full px-4 py-2 border border-slate-200 dark:border-slate-800 rounded-lg text-sm text-[#1D293D] focus:outline-none focus:border-[#0E9B00] focus:ring-1 focus:ring-[#0E9B00]"
               required
             />
           </div>
@@ -116,10 +116,10 @@ export default function ReviewForm({ onSubmit }) {
 
         {/* Upload Photos */}
         <div>
-          <label className="block text-sm font-medium text-slate-700 mb-1">Upload Photos (Optional)</label>
-          <div className="border-2 border-dashed border-slate-200 rounded-xl p-6 flex flex-col items-center justify-center text-center cursor-pointer hover:bg-slate-50 transition-colors">
+          <label className="block text-sm font-medium text-slate-700 dark:text-slate-300 mb-1">Upload Photos (Optional)</label>
+          <div className="border-2 border-dashed border-slate-200 dark:border-slate-800 rounded-xl p-6 flex flex-col items-center justify-center text-center cursor-pointer hover:bg-slate-50 dark:bg-slate-800/50 transition-colors">
             <FiUploadCloud size={32} className="text-slate-400 mb-2" />
-            <p className="text-sm text-slate-500"><span className="text-[#0E9B00] font-medium">Click to upload</span> or drag and drop</p>
+            <p className="text-sm text-slate-500 dark:text-slate-400"><span className="text-[#0E9B00] font-medium">Click to upload</span> or drag and drop</p>
             <p className="text-xs text-slate-400 mt-1">SVG, PNG, JPG or GIF (max. 800x400px)</p>
             <input type="file" className="hidden" multiple accept="image/*" />
           </div>
@@ -129,7 +129,7 @@ export default function ReviewForm({ onSubmit }) {
         <div className="pt-2">
           <button 
             type="submit"
-            className="w-full bg-white border-2 border-[#0E9B00] text-[#0E9B00] hover:bg-[#0E9B00] hover:text-white py-3 rounded-lg text-sm font-bold uppercase tracking-wide transition-colors"
+            className="w-full bg-white dark:bg-slate-900 border-2 border-[#0E9B00] text-[#0E9B00] hover:bg-[#0E9B00] hover:text-white py-3 rounded-lg text-sm font-bold uppercase tracking-wide transition-colors"
           >
             Submit Review
           </button>

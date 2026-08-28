@@ -203,11 +203,11 @@ export default function AdminUsers() {
           <div className="bg-white dark:bg-slate-800 rounded-xl border border-slate-200 dark:border-slate-700 overflow-hidden">
             <table className="w-full text-sm">
               <thead><tr className="border-b border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-800">
-                <th className="text-left px-4 py-3 text-slate-500 font-medium">User</th>
-                <th className="text-left px-4 py-3 text-slate-500 font-medium">Role</th>
-                <th className="text-left px-4 py-3 text-slate-500 font-medium">Status</th>
-                <th className="text-left px-4 py-3 text-slate-500 font-medium">Joined</th>
-                <th className="text-right px-4 py-3 text-slate-500 font-medium">Actions</th>
+                <th className="text-left px-4 py-3 text-slate-500 dark:text-slate-400 font-medium">User</th>
+                <th className="text-left px-4 py-3 text-slate-500 dark:text-slate-400 font-medium">Role</th>
+                <th className="text-left px-4 py-3 text-slate-500 dark:text-slate-400 font-medium">Status</th>
+                <th className="text-left px-4 py-3 text-slate-500 dark:text-slate-400 font-medium">Joined</th>
+                <th className="text-right px-4 py-3 text-slate-500 dark:text-slate-400 font-medium">Actions</th>
               </tr></thead>
               <tbody>
                 {loading ? (
@@ -232,13 +232,13 @@ export default function AdminUsers() {
                   </tr>
                 ) : (
                   users.map((u) => (
-                    <tr key={u._id} className="border-b border-slate-100 dark:border-slate-700/50 hover:bg-slate-50/50 dark:hover:bg-slate-800/50 transition-colors">
+                    <tr key={u._id} className="border-b border-slate-100 dark:border-slate-700/50 hover:bg-slate-50 dark:bg-slate-800/50/50 dark:hover:bg-slate-800/50 transition-colors">
                       <td className="px-4 py-3">
                         <div className="flex items-center gap-2">
                           <div className="font-medium text-slate-900 dark:text-white">{u.name}</div>
                           {u.isVerified && <FiCheckCircle className="text-brand-500" size={14} title="Verified" />}
                         </div>
-                        <div className="text-xs text-slate-500">{u.email}</div>
+                        <div className="text-xs text-slate-500 dark:text-slate-400">{u.email}</div>
                       </td>
                       <td className="px-4 py-3">
                         <div className="flex flex-col gap-2">
@@ -260,12 +260,12 @@ export default function AdminUsers() {
                       <td className="px-4 py-3">
                         <span className={`px-2 py-0.5 text-xs rounded-full font-medium ${u.isActive !== false ? 'bg-green-100 text-green-700' : 'bg-red-100 text-red-700'}`}>{u.isActive !== false ? 'Active' : 'Suspended'}</span>
                       </td>
-                      <td className="px-4 py-3 text-slate-500 text-xs">{timeAgo(u.createdAt)}</td>
+                      <td className="px-4 py-3 text-slate-500 dark:text-slate-400 text-xs">{timeAgo(u.createdAt)}</td>
                       <td className="px-4 py-3 text-right space-x-2">
                         <button onClick={() => toggleVerify(u._id, u.isVerified)} className={`px-3 py-1 text-xs rounded-lg font-medium ${u.isVerified ? 'bg-amber-50 text-amber-600 hover:bg-amber-100' : 'bg-brand-50 text-brand-600 hover:bg-brand-100'}`}>
                           {u.isVerified ? 'Unverify' : 'Verify'}
                         </button>
-                        <button onClick={() => openModal(u)} className="px-3 py-1 text-xs rounded-lg font-medium bg-slate-100 text-slate-600 hover:bg-slate-200">
+                        <button onClick={() => openModal(u)} className="px-3 py-1 text-xs rounded-lg font-medium bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-400 hover:bg-slate-200 dark:bg-slate-700">
                           Edit
                         </button>
                         <button onClick={() => toggleStatus(u._id, u.isActive !== false && !u.isBanned)} className={`px-3 py-1 text-xs rounded-lg font-medium ${u.isActive !== false && !u.isBanned ? 'bg-red-50 text-red-600 hover:bg-red-100' : 'bg-green-50 text-green-600 hover:bg-green-100'}`}>
@@ -280,7 +280,7 @@ export default function AdminUsers() {
           </div>
 
           <div className="flex items-center justify-between mt-4">
-            <p className="text-sm text-slate-500">{total} total users</p>
+            <p className="text-sm text-slate-500 dark:text-slate-400">{total} total users</p>
             <div className="flex gap-2">
               <button onClick={() => setPage(p => Math.max(1, p - 1))} disabled={page === 1} className="px-3 py-1.5 text-sm border border-slate-200 dark:border-slate-700 rounded-lg disabled:opacity-50">Previous</button>
               <button onClick={() => setPage(p => p + 1)} disabled={users.length < 20} className="px-3 py-1.5 text-sm border border-slate-200 dark:border-slate-700 rounded-lg disabled:opacity-50">Next</button>

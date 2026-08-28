@@ -68,13 +68,13 @@ export default function BrokerDetailPage() {
   }, [id]);
 
   if (loading) {
-    return <div className="max-w-6xl mx-auto px-4 py-10"><div className="h-64 bg-slate-200 rounded-2xl animate-pulse mb-6" /></div>;
+    return <div className="max-w-6xl mx-auto px-4 py-10"><div className="h-64 bg-slate-200 dark:bg-slate-700 rounded-2xl animate-pulse mb-6" /></div>;
   }
 
   if (notFound || !agent) {
     return (
       <div className="max-w-6xl mx-auto px-4 py-20 text-center">
-        <p className="text-slate-500 mb-4">{t('brokers.empty')}</p>
+        <p className="text-slate-500 dark:text-slate-400 mb-4">{t('brokers.empty')}</p>
         <Link href="/brokers" className="text-brand-600 hover:underline">&larr; {t('brokers.title')}</Link>
       </div>
     );
@@ -98,12 +98,12 @@ export default function BrokerDetailPage() {
         <div className="max-w-[1200px] mx-auto px-4 pt-6">
 
           {/* Breadcrumb */}
-          <div className="flex items-center gap-2 text-xs font-medium text-slate-500 mb-6">
+          <div className="flex items-center gap-2 text-xs font-medium text-slate-500 dark:text-slate-400 mb-6">
             <Link href="/" className="hover:text-[#0E9B00]">Home</Link>
             <span>&gt;</span>
             <Link href="/brokers" className="hover:text-[#0E9B00]">Agents</Link>
             <span>&gt;</span>
-            <span className="text-slate-700 font-semibold">{agentName}</span>
+            <span className="text-slate-700 dark:text-slate-300 font-semibold">{agentName}</span>
           </div>
 
           {/* Hero Banner */}
@@ -114,7 +114,7 @@ export default function BrokerDetailPage() {
             <div className="p-8 md:p-10 relative z-10 flex flex-col md:flex-row items-center md:items-start gap-8">
 
               {/* Agent Photo */}
-              <div className="w-40 h-40 md:w-48 md:h-48 rounded-2xl overflow-hidden border-4 border-white/10 shrink-0 bg-slate-200">
+              <div className="w-40 h-40 md:w-48 md:h-48 rounded-2xl overflow-hidden border-4 border-white/10 shrink-0 bg-slate-200 dark:bg-slate-700">
                 {agentAvatar ? (
                   <img src={agentAvatar} alt={agentName} className="w-full h-full object-cover" onError={(e) => e.target.src = 'https://via.placeholder.com/200'} />
                 ) : (
@@ -128,7 +128,7 @@ export default function BrokerDetailPage() {
               <div className="flex-1 text-center md:text-left text-white mt-2">
                 <div className="flex flex-col md:flex-row items-center md:items-start justify-between gap-4">
                   <div>
-                    <div className="inline-flex items-center gap-1.5 px-3 py-1 bg-white/20 rounded-lg text-xs font-bold text-white mb-3 backdrop-blur-sm">
+                    <div className="inline-flex items-center gap-1.5 px-3 py-1 bg-white dark:bg-slate-900/20 rounded-lg text-xs font-bold text-white mb-3 backdrop-blur-sm">
                       <FiCheckCircle className="text-[#0E9B00]" size={14} /> Verified
                     </div>
                     <h1 className="text-3xl md:text-4xl font-bold text-white mb-1">{agentName}</h1>
@@ -140,7 +140,7 @@ export default function BrokerDetailPage() {
                     </div>
                   </div>
 
-                  <button className="px-6 py-2 bg-white text-[#183129] font-bold rounded-full hover:bg-slate-100 transition shadow-sm hidden md:block">
+                  <button className="px-6 py-2 bg-white dark:bg-slate-900 text-[#183129] font-bold rounded-full hover:bg-slate-100 dark:bg-slate-800 transition shadow-sm hidden md:block">
                     Call Now
                   </button>
                 </div>
@@ -180,7 +180,7 @@ export default function BrokerDetailPage() {
             <div className="flex-1 space-y-8">
 
               {/* About Section */}
-              <div className="bg-white rounded-2xl shadow-sm border border-slate-100 p-8">
+              <div className="bg-white dark:bg-slate-900 rounded-2xl shadow-sm border border-slate-100 dark:border-slate-800/50 p-8">
                 <h2 className="text-xl font-bold text-[#1D293D] mb-4">About {firstName}</h2>
                 <p className="text-sm text-[#4B566B] leading-relaxed mb-8">
                   {firstName} has over 11 years of extensive real estate experience, specializing in premium residential properties across Hyderabad. With a deep understanding of local market trends and property valuations, {firstName} is committed to providing transparent, end-to-end real estate solutions for buyers, sellers, and investors.
@@ -211,7 +211,7 @@ export default function BrokerDetailPage() {
               </div>
 
               {/* Areas of Expertise */}
-              <div className="bg-white rounded-2xl shadow-sm border border-slate-100 p-8">
+              <div className="bg-white dark:bg-slate-900 rounded-2xl shadow-sm border border-slate-100 dark:border-slate-800/50 p-8">
                 <h2 className="text-xl font-bold text-[#1D293D] mb-4">Areas of Expertise</h2>
                 <div className="flex flex-wrap gap-2 mb-8">
                   {['Residential', 'Buy/Sell', 'Rent/Lease', 'Property Valuations', 'Vastu Advice', 'Legal Services'].map(skill => (
@@ -247,7 +247,7 @@ export default function BrokerDetailPage() {
               <div className="sticky top-24">
 
                 {/* Contact Widget */}
-                <div className="bg-white rounded-2xl shadow-sm border border-slate-100 p-8">
+                <div className="bg-white dark:bg-slate-900 rounded-2xl shadow-sm border border-slate-100 dark:border-slate-800/50 p-8">
                   <h3 className="text-xl font-bold text-[#1D293D] mb-4">Contact us</h3>
 
                   <div className="mb-6">
@@ -268,7 +268,7 @@ export default function BrokerDetailPage() {
                       <input
                         type="text"
                         placeholder="Your full name"
-                        className="w-full px-4 py-2.5 bg-white border border-slate-200 rounded-lg text-sm focus:outline-none focus:border-[#0E9B00]"
+                        className="w-full px-4 py-2.5 bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-lg text-sm focus:outline-none focus:border-[#0E9B00]"
                         value={contactForm.name}
                         onChange={e => setContactForm({ ...contactForm, name: e.target.value })}
                       />
@@ -278,7 +278,7 @@ export default function BrokerDetailPage() {
                       <input
                         type="email"
                         placeholder="Your email"
-                        className="w-full px-4 py-2.5 bg-white border border-slate-200 rounded-lg text-sm focus:outline-none focus:border-[#0E9B00]"
+                        className="w-full px-4 py-2.5 bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-lg text-sm focus:outline-none focus:border-[#0E9B00]"
                         value={contactForm.email}
                         onChange={e => setContactForm({ ...contactForm, email: e.target.value })}
                       />
@@ -288,14 +288,14 @@ export default function BrokerDetailPage() {
                       <textarea
                         placeholder="Your message"
                         rows={4}
-                        className="w-full px-4 py-3 bg-white border border-slate-200 rounded-lg text-sm focus:outline-none focus:border-[#0E9B00] resize-none"
+                        className="w-full px-4 py-3 bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-lg text-sm focus:outline-none focus:border-[#0E9B00] resize-none"
                         value={contactForm.message}
                         onChange={e => setContactForm({ ...contactForm, message: e.target.value })}
                       ></textarea>
                     </div>
                     <button
                       type="submit"
-                      className="w-full py-2.5 mt-2 bg-white border border-[#0E9B00] text-[#0E9B00] font-bold text-sm rounded-full hover:bg-[#ECFCE6] transition-colors"
+                      className="w-full py-2.5 mt-2 bg-white dark:bg-slate-900 border border-[#0E9B00] text-[#0E9B00] font-bold text-sm rounded-full hover:bg-[#ECFCE6] transition-colors"
                     >
                       Send Message
                     </button>
@@ -311,7 +311,7 @@ export default function BrokerDetailPage() {
           <div className="mt-8 space-y-8">
             {/* Properties Listed */}
             < div className="bg-transparent" >
-              <div className="flex justify-between items-end mb-6 border-b border-slate-200 pb-2">
+              <div className="flex justify-between items-end mb-6 border-b border-slate-200 dark:border-slate-800 pb-2">
                 <h2 className="text-xl font-bold text-[#1D293D]">Properties Listed By {firstName} ({listings.length > 0 ? listings.length : ''})</h2>
                 {listings.length > 3 && (
                   <Link href={`/properties?agentId=${id}`} className="text-sm font-bold text-[#0E9B00] hover:underline mb-1">View All</Link>
@@ -323,14 +323,14 @@ export default function BrokerDetailPage() {
               ) : (
                 <div className="grid md:grid-cols-3 gap-6">
                   {listings.slice(0, 3).map((property, idx) => (
-                    <Link key={property._id || idx} href={`/properties/${property._id}`} className="block bg-white border border-slate-200 rounded-xl overflow-hidden hover:shadow-md transition-shadow group">
-                      <div className="h-48 bg-slate-200 relative overflow-hidden">
+                    <Link key={property._id || idx} href={`/properties/${property._id}`} className="block bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-xl overflow-hidden hover:shadow-md transition-shadow group">
+                      <div className="h-48 bg-slate-200 dark:bg-slate-700 relative overflow-hidden">
                         {property.media?.[0]?.url ? (
                           <img src={property.media[0].url} alt={property.title} className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500" />
                         ) : (
                           <div className="w-full h-full flex items-center justify-center text-slate-400 text-xs">No image</div>
                         )}
-                        <span className="absolute top-3 left-3 px-3 py-1 bg-white/90 backdrop-blur-sm text-[#1D293D] text-[10px] font-bold rounded-full shadow-sm capitalize">
+                        <span className="absolute top-3 left-3 px-3 py-1 bg-white dark:bg-slate-900/90 backdrop-blur-sm text-[#1D293D] text-[10px] font-bold rounded-full shadow-sm capitalize">
                           {property.status || 'Residential'}
                         </span>
                       </div>
@@ -346,7 +346,7 @@ export default function BrokerDetailPage() {
 
             {/* Customer Reviews */}
             < div className="bg-transparent pt-4" >
-              <div className="flex justify-between items-end mb-6 border-b border-slate-200 pb-2">
+              <div className="flex justify-between items-end mb-6 border-b border-slate-200 dark:border-slate-800 pb-2">
                 <h2 className="text-xl font-bold text-[#1D293D]">Customer Reviews{reviews.length > 0 ? ` (${reviews.length})` : ''}</h2>
                 <Link href={`/brokers/${id}/reviews`} className="text-sm font-bold text-[#0E9B00] hover:underline mb-1">View All Reviews</Link>
               </div>
@@ -355,11 +355,11 @@ export default function BrokerDetailPage() {
                 <p className="text-sm text-slate-400 py-4">No reviews yet.</p>
               ) : (
                 <div className="flex gap-6 overflow-hidden relative pb-4">
-                  <button className="absolute left-0 top-1/2 -translate-y-1/2 w-8 h-8 rounded-full bg-slate-200 shadow-sm flex items-center justify-center text-slate-500 hover:text-white hover:bg-[#0E9B00] z-10 transition-colors">
+                  <button className="absolute left-0 top-1/2 -translate-y-1/2 w-8 h-8 rounded-full bg-slate-200 dark:bg-slate-700 shadow-sm flex items-center justify-center text-slate-500 dark:text-slate-400 hover:text-white hover:bg-[#0E9B00] z-10 transition-colors">
                     <FiChevronLeft />
                   </button>
                   {reviews.map((review, i) => (
-                    <div key={review._id || i} className="flex-1 min-w-[320px] border border-slate-200 rounded-2xl p-6 bg-white shadow-sm">
+                    <div key={review._id || i} className="flex-1 min-w-[320px] border border-slate-200 dark:border-slate-800 rounded-2xl p-6 bg-white dark:bg-slate-900 shadow-sm">
                       <div className="flex items-center gap-3 mb-4">
                         <div className="w-10 h-10 rounded-full bg-[#1D293D] text-white flex items-center justify-center font-bold text-sm overflow-hidden">
                           {(review.userName || review.user?.name || 'U').charAt(0).toUpperCase()}
@@ -390,18 +390,18 @@ export default function BrokerDetailPage() {
 
             {/* Q&A */}
             < div className="bg-transparent pt-4 pb-12" >
-              <h2 className="text-xl font-bold text-[#1D293D] mb-6 border-b border-slate-200 pb-2">Questions & Answers (03)</h2>
+              <h2 className="text-xl font-bold text-[#1D293D] mb-6 border-b border-slate-200 dark:border-slate-800 pb-2">Questions & Answers (03)</h2>
 
               <div className="space-y-6 max-w-4xl">
-                <div className="pb-6 border-b border-slate-200 last:border-0 last:pb-0">
+                <div className="pb-6 border-b border-slate-200 dark:border-slate-800 last:border-0 last:pb-0">
                   <h4 className="font-bold text-[#1D293D] text-sm mb-2">Q1. What are the best areas to invest in Hyderabad right now?</h4>
                   <p className="text-sm text-[#4B566B]">Kokapet, Gachibowli, and Financial District are currently best for investment with good ROI.</p>
                 </div>
-                <div className="pb-6 border-b border-slate-200 last:border-0 last:pb-0">
+                <div className="pb-6 border-b border-slate-200 dark:border-slate-800 last:border-0 last:pb-0">
                   <h4 className="font-bold text-[#1D293D] text-sm mb-2">Q2. What is the average property price in Gachibowli?</h4>
                   <p className="text-sm text-[#4B566B]">The average price for 3 BHK apartment in Gachibowli is between ₹90 Lakh and ₹1.5 Cr.</p>
                 </div>
-                <div className="pb-6 border-b border-slate-200 last:border-0 last:pb-0">
+                <div className="pb-6 border-b border-slate-200 dark:border-slate-800 last:border-0 last:pb-0">
                   <h4 className="font-bold text-[#1D293D] text-sm mb-2">Q3. Do you help with home loan assistance?</h4>
                   <p className="text-sm text-[#4B566B]">Yes, I assist my clients with loan documentation and connect them with trusted lenders.</p>
                 </div>

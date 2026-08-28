@@ -155,7 +155,7 @@ export default function MainSearchBar() {
 
   return (
     <div className="w-full max-w-4xl mx-auto">
-      <div className="bg-white rounded-[32px] p-6 shadow-xl relative z-10 text-left">
+      <div className="bg-white dark:bg-slate-900 rounded-[32px] p-6 shadow-xl relative z-10 text-left">
         {/* Tabs */}
         <div className="flex flex-wrap gap-2 mb-6">
           {['Buy', 'Rent', 'Commercial', 'New Homes', 'Plot/Land'].map(tab => (
@@ -180,15 +180,15 @@ export default function MainSearchBar() {
           <div className="relative w-full md:w-auto">
             <button 
               onClick={() => setDropdownOpen(!dropdownOpen)}
-              className="w-full md:w-56 flex items-center justify-between px-5 py-3.5 bg-white rounded-xl text-sm text-[#1D293D] font-medium border border-slate-200 hover:border-[#0E9B00] transition-colors"
+              className="w-full md:w-56 flex items-center justify-between px-5 py-3.5 bg-white dark:bg-slate-900 rounded-xl text-sm text-[#1D293D] font-medium border border-slate-200 dark:border-slate-800 hover:border-[#0E9B00] transition-colors"
             >
-              <span className="truncate text-slate-600">{selectedTypes.length > 0 ? `${selectedTypes.length} Selected` : typeLabel}</span>
-              <FiChevronDown className={`transition-transform ${dropdownOpen ? 'rotate-180' : ''} text-slate-500`} />
+              <span className="truncate text-slate-600 dark:text-slate-400">{selectedTypes.length > 0 ? `${selectedTypes.length} Selected` : typeLabel}</span>
+              <FiChevronDown className={`transition-transform ${dropdownOpen ? 'rotate-180' : ''} text-slate-500 dark:text-slate-400`} />
             </button>
             
             {/* Dropdown Panel */}
             {dropdownOpen && (
-              <div className="absolute top-full left-0 mt-2 w-72 bg-white rounded-xl shadow-xl border border-slate-100 p-4 z-50">
+              <div className="absolute top-full left-0 mt-2 w-72 bg-white dark:bg-slate-900 rounded-xl shadow-xl border border-slate-100 dark:border-slate-800/50 p-4 z-50">
                 <div className="flex justify-between items-center mb-3">
                   <span className="text-xs font-bold text-slate-400 uppercase tracking-wider">{typeLabel}</span>
                   {selectedTypes.length > 0 && (
@@ -206,11 +206,11 @@ export default function MainSearchBar() {
                           checked={selectedTypes.includes(option)}
                           onChange={() => toggleType(option)}
                         />
-                        <div className="w-4 h-4 border-2 border-slate-300 rounded transition-colors peer-checked:bg-[#0E9B00] peer-checked:border-[#0E9B00] flex items-center justify-center">
+                        <div className="w-4 h-4 border-2 border-slate-300 dark:border-slate-700 rounded transition-colors peer-checked:bg-[#0E9B00] peer-checked:border-[#0E9B00] flex items-center justify-center">
                           <FiSearch size={10} className="text-white opacity-0 peer-checked:opacity-100" />
                         </div>
                       </div>
-                      <span className="text-xs text-slate-600 group-hover:text-[#1D293D] leading-tight">{option}</span>
+                      <span className="text-xs text-slate-600 dark:text-slate-400 group-hover:text-[#1D293D] leading-tight">{option}</span>
                     </label>
                   ))}
                 </div>
@@ -227,7 +227,7 @@ export default function MainSearchBar() {
 
           {/* Search Input */}
           <div className="flex-1 w-full relative" ref={searchContainerRef}>
-            <div className="relative flex items-center border border-slate-200 rounded-xl bg-white focus-within:border-[#0E9B00] transition-colors">
+            <div className="relative flex items-center border border-slate-200 dark:border-slate-800 rounded-xl bg-white dark:bg-slate-900 focus-within:border-[#0E9B00] transition-colors">
               <FiMapPin className="absolute left-4 text-slate-400" size={18} />
               <input 
                 type="text" 
@@ -239,7 +239,7 @@ export default function MainSearchBar() {
                 onKeyDown={(e) => e.key === 'Enter' && handleSearch()}
               />
               {searchQuery && (
-                <button type="button" onClick={() => { setSearchQuery(''); setShowSuggestions(false); }} className="absolute right-3 text-slate-400 hover:text-slate-600 focus:outline-none">
+                <button type="button" onClick={() => { setSearchQuery(''); setShowSuggestions(false); }} className="absolute right-3 text-slate-400 hover:text-slate-600 dark:text-slate-400 focus:outline-none">
                   <FiX size={16} />
                 </button>
               )}
@@ -247,7 +247,7 @@ export default function MainSearchBar() {
             
             {/* Suggestions Dropdown */}
             {showSuggestions && (
-              <div className="absolute top-full left-0 right-0 mt-2 bg-white rounded-xl shadow-xl border border-slate-100 py-3 z-50 max-h-80 overflow-y-auto">
+              <div className="absolute top-full left-0 right-0 mt-2 bg-white dark:bg-slate-900 rounded-xl shadow-xl border border-slate-100 dark:border-slate-800/50 py-3 z-50 max-h-80 overflow-y-auto">
                 {!searchQuery.trim() ? (
                   <>
                     {user && savedSearches.length > 0 && (
@@ -259,14 +259,14 @@ export default function MainSearchBar() {
                           <div 
                             key={idx} 
                             onClick={() => handleSuggestionClick(saved.title || saved.filters?.city || 'Saved Search')}
-                            className="px-4 py-2 hover:bg-slate-50 cursor-pointer flex items-center gap-3 group"
+                            className="px-4 py-2 hover:bg-slate-50 dark:bg-slate-800/50 cursor-pointer flex items-center gap-3 group"
                           >
                             <div className="w-8 h-8 rounded-full bg-blue-50 text-blue-600 flex items-center justify-center shrink-0">
                               <FiBookmark size={14} />
                             </div>
                             <div className="truncate">
-                              <p className="text-sm font-medium text-slate-700 group-hover:text-blue-600 transition-colors truncate">{saved.title || 'Saved Search'}</p>
-                              <p className="text-xs text-slate-500 truncate">{saved.filters?.city} {saved.filters?.locality && `, ${saved.filters.locality}`}</p>
+                              <p className="text-sm font-medium text-slate-700 dark:text-slate-300 group-hover:text-blue-600 transition-colors truncate">{saved.title || 'Saved Search'}</p>
+                              <p className="text-xs text-slate-500 dark:text-slate-400 truncate">{saved.filters?.city} {saved.filters?.locality && `, ${saved.filters.locality}`}</p>
                             </div>
                           </div>
                         ))}
@@ -287,13 +287,13 @@ export default function MainSearchBar() {
                           <div 
                             key={`hist-${idx}`} 
                             onClick={() => handleSuggestionClick(hist.query || hist.filters?.city || 'Search')}
-                            className="px-4 py-2 hover:bg-slate-50 cursor-pointer flex items-center gap-3 group"
+                            className="px-4 py-2 hover:bg-slate-50 dark:bg-slate-800/50 cursor-pointer flex items-center gap-3 group"
                           >
-                            <div className="w-8 h-8 rounded-full bg-slate-100 text-slate-500 flex items-center justify-center shrink-0">
+                            <div className="w-8 h-8 rounded-full bg-slate-100 dark:bg-slate-800 text-slate-500 dark:text-slate-400 flex items-center justify-center shrink-0">
                               <FiClock size={14} />
                             </div>
                             <div className="truncate">
-                              <p className="text-sm font-medium text-slate-700 group-hover:text-brand-600 transition-colors truncate">{hist.query || hist.filters?.city || 'Search'}</p>
+                              <p className="text-sm font-medium text-slate-700 dark:text-slate-300 group-hover:text-brand-600 transition-colors truncate">{hist.query || hist.filters?.city || 'Search'}</p>
                               <span className="text-xs text-slate-400">{new Date(hist.createdAt).toLocaleDateString()}</span>
                             </div>
                           </div>
@@ -312,12 +312,12 @@ export default function MainSearchBar() {
                             <div 
                               key={idx} 
                               onClick={() => handleSuggestionClick(label)}
-                              className="px-4 py-2 hover:bg-slate-50 cursor-pointer flex items-center gap-3 group"
+                              className="px-4 py-2 hover:bg-slate-50 dark:bg-slate-800/50 cursor-pointer flex items-center gap-3 group"
                             >
                               <div className="w-8 h-8 rounded-full bg-brand-50 text-brand-600 flex items-center justify-center shrink-0">
                                 <FiTrendingUp size={14} />
                               </div>
-                              <span className="text-sm font-medium text-slate-700 group-hover:text-brand-600 transition-colors">
+                              <span className="text-sm font-medium text-slate-700 dark:text-slate-300 group-hover:text-brand-600 transition-colors">
                                 {label}
                               </span>
                             </div>
@@ -329,23 +329,23 @@ export default function MainSearchBar() {
                 ) : (
                   <div>
                     {loadingSuggestions ? (
-                      <div className="px-4 py-3 text-sm text-slate-500 text-center">Loading suggestions...</div>
+                      <div className="px-4 py-3 text-sm text-slate-500 dark:text-slate-400 text-center">Loading suggestions...</div>
                     ) : suggestions.length > 0 ? (
                       suggestions.map((sugg, idx) => (
                         <div 
                           key={idx} 
                           onClick={() => handleSuggestionClick(sugg.title || sugg.locality || sugg.city)}
-                          className="px-4 py-2 hover:bg-slate-50 cursor-pointer flex items-center gap-3 group"
+                          className="px-4 py-2 hover:bg-slate-50 dark:bg-slate-800/50 cursor-pointer flex items-center gap-3 group"
                         >
-                          <div className="w-8 h-8 rounded-full bg-slate-100 text-slate-500 flex items-center justify-center shrink-0">
+                          <div className="w-8 h-8 rounded-full bg-slate-100 dark:bg-slate-800 text-slate-500 dark:text-slate-400 flex items-center justify-center shrink-0">
                             {sugg.type === 'project' ? <FiSearch size={14} /> : <FiMapPin size={14} />}
                           </div>
                           <div className="truncate">
-                            <p className="text-sm font-medium text-slate-700 group-hover:text-brand-600 transition-colors truncate">
+                            <p className="text-sm font-medium text-slate-700 dark:text-slate-300 group-hover:text-brand-600 transition-colors truncate">
                               {sugg.title || sugg.locality || sugg.city}
                             </p>
                             {(sugg.city || sugg.locality) && (
-                              <p className="text-xs text-slate-500 truncate">
+                              <p className="text-xs text-slate-500 dark:text-slate-400 truncate">
                                 {sugg.type === 'project' ? 'Project' : 'Location'} {sugg.locality && `· ${sugg.locality}`} {sugg.city && `· ${sugg.city}`}
                               </p>
                             )}
@@ -353,7 +353,7 @@ export default function MainSearchBar() {
                         </div>
                       ))
                     ) : (
-                      <div className="px-4 py-3 text-sm text-slate-500 text-center">No suggestions found for "{searchQuery}"</div>
+                      <div className="px-4 py-3 text-sm text-slate-500 dark:text-slate-400 text-center">No suggestions found for "{searchQuery}"</div>
                     )}
                   </div>
                 )}

@@ -13,7 +13,7 @@ const MagazineFlipBook = dynamic(() => import('@/components/common/MagazineFlipB
 
 const Page = forwardRef((props, ref) => {
   return (
-    <div className="page bg-white h-full shadow-[inset_0_0_20px_rgba(0,0,0,0.05)] border-l border-r border-slate-100/50 overflow-hidden" ref={ref} data-density="soft">
+    <div className="page bg-white dark:bg-slate-900 h-full shadow-[inset_0_0_20px_rgba(0,0,0,0.05)] border-l border-r border-slate-100 dark:border-slate-800/50/50 overflow-hidden" ref={ref} data-density="soft">
       <div className="page-content px-8 py-10 h-full flex flex-col relative z-10">
         {props.children}
       </div>
@@ -196,7 +196,7 @@ export default function ArticleEditor() {
     }
   };
 
-  if (authLoading || loading) return <div className="min-h-screen bg-slate-50 flex items-center justify-center">Loading...</div>;
+  if (authLoading || loading) return <div className="min-h-screen bg-slate-50 dark:bg-slate-800/50 flex items-center justify-center">Loading...</div>;
 
   return (
     <div className="min-h-screen bg-slate-50 dark:bg-slate-900 flex flex-col">
@@ -206,7 +206,7 @@ export default function ArticleEditor() {
           <div className="max-w-4xl mx-auto">
             <div className="flex justify-between items-center mb-8">
               <div className="flex items-center gap-4">
-                <Link href="/dashboard/magazine" className="p-2 bg-white border border-slate-200 rounded-lg text-slate-500 hover:text-brand-600 transition-colors">
+                <Link href="/dashboard/magazine" className="p-2 bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-lg text-slate-500 dark:text-slate-400 hover:text-brand-600 transition-colors">
                   <FiArrowLeft />
                 </Link>
                 <div>
@@ -218,7 +218,7 @@ export default function ArticleEditor() {
               <div className="flex items-center gap-3">
                 <button
                   onClick={() => setShowPreview(true)}
-                  className="bg-white border border-slate-200 hover:bg-slate-50 text-slate-700 px-6 py-2.5 rounded-xl text-sm font-bold flex items-center gap-2 transition-colors"
+                  className="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 hover:bg-slate-50 dark:bg-slate-800/50 text-slate-700 dark:text-slate-300 px-6 py-2.5 rounded-xl text-sm font-bold flex items-center gap-2 transition-colors"
                 >
                   <FiEye /> Preview
                 </button>
@@ -353,7 +353,7 @@ export default function ArticleEditor() {
                     ) : (
                       <div className="py-4">
                         <FiImage className="mx-auto h-8 w-8 text-slate-400 mb-2" />
-                        <span className="text-xs text-slate-500 block mb-2">{uploadingImage ? 'Uploading...' : 'No cover image'}</span>
+                        <span className="text-xs text-slate-500 dark:text-slate-400 block mb-2">{uploadingImage ? 'Uploading...' : 'No cover image'}</span>
                         <label className="text-xs font-bold text-brand-600 hover:text-brand-700 cursor-pointer">
                           <span>Upload Image</span>
                           <input type="file" className="hidden" accept="image/*" onChange={(e) => handleImageUpload(e, 'thumbnail')} disabled={uploadingImage} />
@@ -371,33 +371,33 @@ export default function ArticleEditor() {
 
       {/* FULL SCREEN PREVIEW MODAL */}
       {showPreview && (
-        <div className="fixed inset-0 z-[100] bg-slate-100 flex flex-col overflow-hidden">
-          <div className="bg-white border-b border-slate-200 px-6 py-4 flex items-center justify-between shadow-sm z-10">
+        <div className="fixed inset-0 z-[100] bg-slate-100 dark:bg-slate-800 flex flex-col overflow-hidden">
+          <div className="bg-white dark:bg-slate-900 border-b border-slate-200 dark:border-slate-800 px-6 py-4 flex items-center justify-between shadow-sm z-10">
             <div className="flex items-center gap-4">
               <button
                 onClick={() => setShowPreview(false)}
-                className="flex items-center gap-2 text-slate-500 hover:text-slate-800 transition-colors"
+                className="flex items-center gap-2 text-slate-500 dark:text-slate-400 hover:text-slate-800 dark:text-slate-200 transition-colors"
               >
                 <FiArrowLeft size={20} />
                 <span className="font-medium">Back to Editor</span>
               </button>
-              <div className="h-6 w-px bg-slate-200"></div>
-              <h2 className="text-xl font-bold text-slate-800">Magazine Preview</h2>
+              <div className="h-6 w-px bg-slate-200 dark:bg-slate-700"></div>
+              <h2 className="text-xl font-bold text-slate-800 dark:text-slate-200">Magazine Preview</h2>
             </div>
 
             <div className="flex items-center gap-4">
               <div className="flex items-center gap-2">
                 <button
                   onClick={() => setPreviewZoom(z => Math.max(0.5, z - 0.2))}
-                  className="w-8 h-8 rounded-full border border-slate-200 bg-white flex items-center justify-center hover:border-brand-500 hover:text-brand-500 transition-colors"
+                  className="w-8 h-8 rounded-full border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 flex items-center justify-center hover:border-brand-500 hover:text-brand-500 transition-colors"
                   title="Zoom Out"
                 >
                   -
                 </button>
-                <span className="text-sm font-medium text-slate-600 min-w-[3ch] text-center">{Math.round(previewZoom * 100)}%</span>
+                <span className="text-sm font-medium text-slate-600 dark:text-slate-400 min-w-[3ch] text-center">{Math.round(previewZoom * 100)}%</span>
                 <button
                   onClick={() => setPreviewZoom(z => Math.min(2.5, z + 0.2))}
-                  className="w-8 h-8 rounded-full border border-slate-200 bg-brand-50 text-brand-600 flex items-center justify-center hover:bg-brand-500 hover:text-white transition-colors"
+                  className="w-8 h-8 rounded-full border border-slate-200 dark:border-slate-800 bg-brand-50 text-brand-600 flex items-center justify-center hover:bg-brand-500 hover:text-white transition-colors"
                   title="Zoom In"
                 >
                   +
@@ -406,7 +406,7 @@ export default function ArticleEditor() {
 
               <button
                 onClick={() => setShowPreview(false)}
-                className="p-2 hover:bg-slate-100 rounded-full text-slate-500 transition-colors ml-2"
+                className="p-2 hover:bg-slate-100 dark:bg-slate-800 rounded-full text-slate-500 dark:text-slate-400 transition-colors ml-2"
                 title="Close Preview"
               >
                 <FiX size={24} />
@@ -419,13 +419,13 @@ export default function ArticleEditor() {
             {/* Navigation Arrows */}
             <button
               onClick={() => bookRef.current?.pageFlip()?.flipPrev()}
-              className="absolute left-8 top-1/2 -translate-y-1/2 z-50 w-12 h-12 bg-white/80 backdrop-blur-md rounded-full shadow-lg border border-slate-200 flex items-center justify-center text-slate-700 hover:bg-brand-500 hover:text-white hover:border-brand-500 transition-all hover:scale-110"
+              className="absolute left-8 top-1/2 -translate-y-1/2 z-50 w-12 h-12 bg-white dark:bg-slate-900/80 backdrop-blur-md rounded-full shadow-lg border border-slate-200 dark:border-slate-800 flex items-center justify-center text-slate-700 dark:text-slate-300 hover:bg-brand-500 hover:text-white hover:border-brand-500 transition-all hover:scale-110"
             >
               <svg stroke="currentColor" fill="none" strokeWidth="2" viewBox="0 0 24 24" strokeLinecap="round" strokeLinejoin="round" height="24" width="24" xmlns="http://www.w3.org/2000/svg"><polyline points="15 18 9 12 15 6"></polyline></svg>
             </button>
             <button
               onClick={() => bookRef.current?.pageFlip()?.flipNext()}
-              className="absolute right-8 top-1/2 -translate-y-1/2 z-50 w-12 h-12 bg-white/80 backdrop-blur-md rounded-full shadow-lg border border-slate-200 flex items-center justify-center text-slate-700 hover:bg-brand-500 hover:text-white hover:border-brand-500 transition-all hover:scale-110"
+              className="absolute right-8 top-1/2 -translate-y-1/2 z-50 w-12 h-12 bg-white dark:bg-slate-900/80 backdrop-blur-md rounded-full shadow-lg border border-slate-200 dark:border-slate-800 flex items-center justify-center text-slate-700 dark:text-slate-300 hover:bg-brand-500 hover:text-white hover:border-brand-500 transition-all hover:scale-110"
             >
               <svg stroke="currentColor" fill="none" strokeWidth="2" viewBox="0 0 24 24" strokeLinecap="round" strokeLinejoin="round" height="24" width="24" xmlns="http://www.w3.org/2000/svg"><polyline points="9 18 15 12 9 6"></polyline></svg>
             </button>
@@ -495,7 +495,7 @@ export default function ArticleEditor() {
                     maxShadowOpacity={0.3}
                     showCover={true}
                     mobileScrollSupport={true}
-                    className="magazine-flipbook bg-white"
+                    className="magazine-flipbook bg-white dark:bg-slate-900"
                     usePortrait={true}
                     flipBookRef={bookRef}
                   >
@@ -551,7 +551,7 @@ export default function ArticleEditor() {
                     <Page>
                       <div className="h-full flex flex-col items-center justify-center text-center">
                         <h2 className="text-3xl font-serif text-[#1D293D] mb-4">The End</h2>
-                        <p className="text-slate-500 max-w-sm">Flip back to see the incredible 3D effect again!</p>
+                        <p className="text-slate-500 dark:text-slate-400 max-w-sm">Flip back to see the incredible 3D effect again!</p>
                       </div>
                     </Page>
                   </MagazineFlipBook>

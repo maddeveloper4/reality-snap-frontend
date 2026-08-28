@@ -177,10 +177,10 @@ export default function DashboardListings() {
                 </thead>
                 <tbody className="divide-y divide-slate-100 dark:divide-slate-700/50">
                   {listings.map(property => (
-                    <tr key={property._id} className="hover:bg-slate-50/50 dark:hover:bg-slate-800/50 transition">
+                    <tr key={property._id} className="hover:bg-slate-50 dark:bg-slate-800/50/50 dark:hover:bg-slate-800/50 transition">
                       <td className="p-4">
                         <div className="flex items-center gap-4">
-                          <div className="w-16 h-16 rounded-xl bg-slate-100 overflow-hidden shrink-0">
+                          <div className="w-16 h-16 rounded-xl bg-slate-100 dark:bg-slate-800 overflow-hidden shrink-0">
                             {property.media?.images?.[0] ? (
                               <img src={property.media.images[0].url} alt="" className="w-full h-full object-cover" />
                             ) : <div className="w-full h-full flex items-center justify-center text-slate-400"><FiHome /></div>}
@@ -201,7 +201,7 @@ export default function DashboardListings() {
                           className={`text-xs font-bold px-3 py-1.5 rounded-full border-none focus:ring-2 focus:ring-brand-500 outline-none ${
                             property.status === 'available' ? 'bg-green-100 text-green-700 dark:bg-green-900/30 dark:text-green-400' :
                             property.status === 'in-auction' ? 'bg-purple-100 text-purple-700 dark:bg-purple-900/30 dark:text-purple-400' :
-                            (property.status === 'sold' || property.status === 'rented') ? 'bg-slate-100 text-slate-700 dark:bg-slate-700 dark:text-slate-300' :
+                            (property.status === 'sold' || property.status === 'rented') ? 'bg-slate-100 dark:bg-slate-800 text-slate-700 dark:bg-slate-700 dark:text-slate-300' :
                             'bg-amber-100 text-amber-700 dark:bg-amber-900/30 dark:text-amber-400'
                           }`}
                         >
@@ -223,12 +223,12 @@ export default function DashboardListings() {
                           <div className="w-10 h-10 rounded-full bg-gradient-to-br from-indigo-500 to-purple-600 text-white flex items-center justify-center font-bold text-sm shadow-sm">
                             {property.aiScores?.overall || 85}
                           </div>
-                          <span className="text-xs text-slate-500 font-medium">Excellent</span>
+                          <span className="text-xs text-slate-500 dark:text-slate-400 font-medium">Excellent</span>
                         </div>
                       </td>
                       <td className="p-4 text-right">
                         <div className="flex items-center justify-end gap-2">
-                          <Link href={`/properties/${property._id}`} className="p-2 text-slate-600 hover:bg-slate-50 dark:hover:bg-slate-800 rounded-lg tooltip-trigger" title="View Listing">
+                          <Link href={`/properties/${property._id}`} className="p-2 text-slate-600 dark:text-slate-400 hover:bg-slate-50 dark:hover:bg-slate-800 rounded-lg tooltip-trigger" title="View Listing">
                             <FiEye size={18} />
                           </Link>
                           <button onClick={() => { setStagingProperty(property); setShowStagingModal(true); }} className="p-2 text-purple-600 hover:bg-purple-50 dark:hover:bg-purple-900/20 rounded-lg tooltip-trigger" title="AI Virtual Staging">
@@ -252,7 +252,7 @@ export default function DashboardListings() {
                   ))}
                   {listings.length === 0 && (
                     <tr>
-                      <td colSpan="5" className="p-8 text-center text-slate-500">
+                      <td colSpan="5" className="p-8 text-center text-slate-500 dark:text-slate-400">
                         No properties found. Add your first listing!
                       </td>
                     </tr>
@@ -273,7 +273,7 @@ export default function DashboardListings() {
                 <h2 className="text-xl font-bold bg-clip-text text-transparent bg-gradient-to-r from-purple-600 to-indigo-600 flex items-center gap-2">
                   <FiImage /> AI Virtual Staging
                 </h2>
-                <p className="text-sm text-slate-500 mt-1">Transform empty rooms into fully furnished spaces instantly.</p>
+                <p className="text-sm text-slate-500 dark:text-slate-400 mt-1">Transform empty rooms into fully furnished spaces instantly.</p>
               </div>
               <button onClick={() => { setShowStagingModal(false); setStagingResult(null); }} className="p-2 hover:bg-white dark:hover:bg-slate-700 rounded-full transition-colors"><FiX size={24} /></button>
             </div>
@@ -291,7 +291,7 @@ export default function DashboardListings() {
                       ) : (
                         <>
                           <p className="text-sm font-bold text-slate-700 dark:text-slate-200">Click to upload room image</p>
-                          <p className="text-xs text-slate-500 mt-1">PNG, JPG up to 10MB</p>
+                          <p className="text-xs text-slate-500 dark:text-slate-400 mt-1">PNG, JPG up to 10MB</p>
                         </>
                       )}
                     </label>
@@ -312,7 +312,7 @@ export default function DashboardListings() {
                     <label className="block text-sm font-bold mb-2">Select Style</label>
                     <div className="grid grid-cols-3 gap-3">
                       {['modern', 'minimalist', 'luxury', 'scandinavian', 'industrial', 'classic'].map(style => (
-                        <label key={style} className={`border rounded-lg p-3 text-center cursor-pointer transition-colors ${stagingForm.style === style ? 'border-purple-500 bg-purple-50 text-purple-700' : 'border-slate-200 hover:border-purple-300'}`}>
+                        <label key={style} className={`border rounded-lg p-3 text-center cursor-pointer transition-colors ${stagingForm.style === style ? 'border-purple-500 bg-purple-50 text-purple-700' : 'border-slate-200 dark:border-slate-800 hover:border-purple-300'}`}>
                           <input type="radio" name="style" value={style} checked={stagingForm.style === style} onChange={(e) => setStagingForm({...stagingForm, style: e.target.value})} className="hidden" />
                           <span className="text-xs font-bold capitalize">{style}</span>
                         </label>
@@ -328,7 +328,7 @@ export default function DashboardListings() {
                 </form>
               ) : (
                 <div className="space-y-6">
-                  <div className="rounded-xl overflow-hidden bg-slate-100 border border-slate-200">
+                  <div className="rounded-xl overflow-hidden bg-slate-100 dark:bg-slate-800 border border-slate-200 dark:border-slate-800">
                     {stagingResult && stagingResult !== 'error' ? (
                       <img src={stagingResult} alt="AI Staged Room" className="w-full h-auto" />
                     ) : (
@@ -339,7 +339,7 @@ export default function DashboardListings() {
                     )}
                   </div>
                   <div className="flex justify-end gap-3">
-                    <button onClick={() => { setStagingResult(null); setStagingFile(null); setIsStaging(false); }} className="px-6 py-2.5 border border-slate-200 rounded-xl text-sm font-bold hover:bg-slate-50">Try Another</button>
+                    <button onClick={() => { setStagingResult(null); setStagingFile(null); setIsStaging(false); }} className="px-6 py-2.5 border border-slate-200 dark:border-slate-800 rounded-xl text-sm font-bold hover:bg-slate-50 dark:bg-slate-800/50">Try Another</button>
                     <button onClick={() => { toast.success('Saved to property gallery!'); setShowStagingModal(false); }} className="px-6 py-2.5 bg-brand-600 text-white rounded-xl text-sm font-bold hover:bg-brand-700">Save to Listing</button>
                   </div>
                 </div>
@@ -358,7 +358,7 @@ export default function DashboardListings() {
               <button onClick={() => setShowBoostModal(false)} className="p-2 hover:bg-slate-100 dark:hover:bg-slate-700 rounded-full"><FiX /></button>
             </div>
             <div className="p-6">
-              <p className="text-sm text-slate-500 mb-1">Boosting:</p>
+              <p className="text-sm text-slate-500 dark:text-slate-400 mb-1">Boosting:</p>
               <p className="font-bold text-slate-900 dark:text-white mb-6 line-clamp-1">{boostProperty.title}</p>
               <form onSubmit={handleBoostListing} className="space-y-4">
                 <div className="space-y-3">
@@ -374,7 +374,7 @@ export default function DashboardListings() {
                           <span className="font-bold text-slate-900 dark:text-white">{plan.label}</span>
                           <span className="font-bold text-amber-600">{plan.price}</span>
                         </div>
-                        <p className="text-xs text-slate-500 mt-0.5">{plan.desc}</p>
+                        <p className="text-xs text-slate-500 dark:text-slate-400 mt-0.5">{plan.desc}</p>
                       </div>
                     </label>
                   ))}

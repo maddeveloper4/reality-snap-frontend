@@ -14,7 +14,7 @@ const amenitiesList = ['Gym', 'Swimming Pool', 'Parking', 'Security', 'Power Bac
 
 const MapPolygonDrawer = dynamic(() => import('@/components/map/MapPolygonDrawer'), {
   ssr: false,
-  loading: () => <div className="w-full h-[400px] bg-slate-100 animate-pulse rounded-xl flex items-center justify-center">Loading map...</div>
+  loading: () => <div className="w-full h-[400px] bg-slate-100 dark:bg-slate-800 animate-pulse rounded-xl flex items-center justify-center">Loading map...</div>
 });
 
 export default function CreateListingPage() {
@@ -195,7 +195,7 @@ export default function CreateListingPage() {
 
   const inputClass = "w-full px-3 py-2.5 rounded-lg border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-800 text-slate-900 dark:text-white text-sm focus:ring-2 focus:ring-brand-500 outline-none";
   const labelClass = "block text-sm font-medium text-slate-700 dark:text-slate-300 mb-1";
-  const lockedClass = "w-full px-3 py-2.5 rounded-lg border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-900/40 text-slate-500 text-sm flex items-center gap-2 cursor-not-allowed";
+  const lockedClass = "w-full px-3 py-2.5 rounded-lg border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-900/40 text-slate-500 dark:text-slate-400 text-sm flex items-center gap-2 cursor-not-allowed";
 
   return (
     <div className="min-h-screen bg-slate-50 dark:bg-[var(--background)]">
@@ -204,14 +204,14 @@ export default function CreateListingPage() {
         
         <main className="flex-1 p-6 lg:p-8">
           <div className="max-w-4xl mx-auto">
-            <button onClick={() => router.back()} className="flex items-center gap-2 text-sm text-slate-500 hover:text-brand-600 mb-6"><FiArrowLeft /> Back</button>
+            <button onClick={() => router.back()} className="flex items-center gap-2 text-sm text-slate-500 dark:text-slate-400 hover:text-brand-600 mb-6"><FiArrowLeft /> Back</button>
             <h1 className="text-2xl font-bold text-slate-900 dark:text-white mb-2">Create New Listing</h1>
 
       {/* Progress */}
       <div className="flex items-center gap-2 mb-8 overflow-x-auto">
         {steps.map((s, i) => (
           <div key={s} className="flex items-center gap-2">
-            <button onClick={() => setStep(i)} className={`px-3 py-1.5 rounded-full text-xs font-medium whitespace-nowrap ${i === step ? 'bg-brand-600 text-white' : i < step ? 'bg-green-100 text-green-700' : 'bg-slate-100 dark:bg-slate-800 text-slate-500'}`}>
+            <button onClick={() => setStep(i)} className={`px-3 py-1.5 rounded-full text-xs font-medium whitespace-nowrap ${i === step ? 'bg-brand-600 text-white' : i < step ? 'bg-green-100 text-green-700' : 'bg-slate-100 dark:bg-slate-800 text-slate-500 dark:text-slate-400'}`}>
               {i + 1}. {s}
             </button>
             {i < steps.length - 1 && <div className="w-6 h-px bg-slate-300 dark:bg-slate-700"></div>}
@@ -279,7 +279,7 @@ export default function CreateListingPage() {
               <label className={labelClass}>Amenities</label>
               <div className="flex flex-wrap gap-2 mb-3">
                 {amenitiesList.map((a) => (
-                  <button key={a} type="button" onClick={() => toggleAmenity(a)} className={`px-3 py-1.5 rounded-full text-xs font-medium border transition ${form.amenities.includes(a) ? 'border-brand-500 bg-brand-50 dark:bg-brand-900/20 text-brand-600' : 'border-slate-200 dark:border-slate-700 text-slate-500'}`}>{a}</button>
+                  <button key={a} type="button" onClick={() => toggleAmenity(a)} className={`px-3 py-1.5 rounded-full text-xs font-medium border transition ${form.amenities.includes(a) ? 'border-brand-500 bg-brand-50 dark:bg-brand-900/20 text-brand-600' : 'border-slate-200 dark:border-slate-700 text-slate-500 dark:text-slate-400'}`}>{a}</button>
                 ))}
                 {form.amenities.filter(a => !amenitiesList.includes(a)).map(a => (
                   <button key={a} type="button" onClick={() => toggleAmenity(a)} className={`px-3 py-1.5 rounded-full text-xs font-medium border transition border-brand-500 bg-brand-50 dark:bg-brand-900/20 text-brand-600`}>{a} <span className="ml-1 text-[10px]">✕</span></button>
@@ -327,7 +327,7 @@ export default function CreateListingPage() {
             
             <div>
               <label className={labelClass}>Property Boundary (Optional)</label>
-              <p className="text-xs text-slate-500 mb-3">Draw the boundary of your property on the map. This will automatically set your location coordinates.</p>
+              <p className="text-xs text-slate-500 dark:text-slate-400 mb-3">Draw the boundary of your property on the map. This will automatically set your location coordinates.</p>
               <MapPolygonDrawer 
                 initialPoints={form.rawPolygonPoints}
                 onChange={(points) => updateForm('rawPolygonPoints', points)}
@@ -348,7 +348,7 @@ export default function CreateListingPage() {
             <div className="border-2 border-dashed border-slate-300 dark:border-slate-600 rounded-xl p-8 text-center">
               <FiUpload className="mx-auto text-slate-400 mb-3" size={32} />
               <p className="text-sm font-medium text-slate-700 dark:text-slate-300 mb-1">Upload Property Media</p>
-              <p className="text-xs text-slate-500 mb-6">JPEG, PNG, WebP (Max 10MB) • MP4 (Max 100MB)<br />Images with watermarks will be rejected</p>
+              <p className="text-xs text-slate-500 dark:text-slate-400 mb-6">JPEG, PNG, WebP (Max 10MB) • MP4 (Max 100MB)<br />Images with watermarks will be rejected</p>
               
               <div className="relative inline-block">
                 <button type="button" disabled={isUploading} className="px-6 py-2.5 bg-brand-50 hover:bg-brand-100 border border-brand-200 text-brand-700 font-semibold text-sm rounded-lg transition-colors cursor-pointer disabled:opacity-50 disabled:cursor-not-allowed">
@@ -364,13 +364,13 @@ export default function CreateListingPage() {
               
               {isUploading && (
                 <div className="mt-6 max-w-sm mx-auto">
-                  <div className="flex justify-between text-xs font-bold text-slate-600 mb-1.5">
+                  <div className="flex justify-between text-xs font-bold text-slate-600 dark:text-slate-400 mb-1.5">
                     <span>{uploadProgress === 100 ? 'Processing media...' : 'Uploading files...'}</span>
                     <span className="text-brand-600">{uploadProgress}%</span>
                   </div>
-                  <div className="w-full bg-slate-100 rounded-full h-2.5 overflow-hidden border border-slate-200/50">
+                  <div className="w-full bg-slate-100 dark:bg-slate-800 rounded-full h-2.5 overflow-hidden border border-slate-200 dark:border-slate-800/50">
                     <div className="bg-brand-600 h-full transition-all duration-300 ease-out relative" style={{ width: `${uploadProgress}%` }}>
-                      <div className="absolute inset-0 bg-white/20 animate-pulse"></div>
+                      <div className="absolute inset-0 bg-white dark:bg-slate-900/20 animate-pulse"></div>
                     </div>
                   </div>
                 </div>
@@ -421,19 +421,19 @@ export default function CreateListingPage() {
           <div className="space-y-4">
             <h3 className="font-semibold text-slate-900 dark:text-white">Review Your Listing</h3>
             <div className="grid grid-cols-2 gap-4 text-sm">
-              <div><span className="text-slate-500">Title:</span> <span className="font-medium text-slate-900 dark:text-white">{form.title}</span></div>
-              <div><span className="text-slate-500">Type:</span> <span className="font-medium capitalize">{form.propertyType} - {form.propertySubType}</span></div>
-              <div><span className="text-slate-500">Price:</span> <span className="font-medium">{formatPrice(Number(form.price))}</span></div>
-              <div><span className="text-slate-500">Size:</span> <span className="font-medium">{form.size} {form.sizeUnit}</span></div>
-              <div><span className="text-slate-500">Location:</span> <span className="font-medium">{form.address.locality}, {form.address.city}</span></div>
-              <div><span className="text-slate-500">Bedrooms:</span> <span className="font-medium">{form.bedrooms} BHK</span></div>
+              <div><span className="text-slate-500 dark:text-slate-400">Title:</span> <span className="font-medium text-slate-900 dark:text-white">{form.title}</span></div>
+              <div><span className="text-slate-500 dark:text-slate-400">Type:</span> <span className="font-medium capitalize">{form.propertyType} - {form.propertySubType}</span></div>
+              <div><span className="text-slate-500 dark:text-slate-400">Price:</span> <span className="font-medium">{formatPrice(Number(form.price))}</span></div>
+              <div><span className="text-slate-500 dark:text-slate-400">Size:</span> <span className="font-medium">{form.size} {form.sizeUnit}</span></div>
+              <div><span className="text-slate-500 dark:text-slate-400">Location:</span> <span className="font-medium">{form.address.locality}, {form.address.city}</span></div>
+              <div><span className="text-slate-500 dark:text-slate-400">Bedrooms:</span> <span className="font-medium">{form.bedrooms} BHK</span></div>
               <div>
-                <span className="text-slate-500">Media:</span>{' '}
+                <span className="text-slate-500 dark:text-slate-400">Media:</span>{' '}
                 <span className="font-medium">
                   {form.media.filter(m => m.type !== 'video' && !m.url.match(/\.(mp4|webm)$/i)).length} images, {form.media.filter(m => m.type === 'video' || m.url.match(/\.(mp4|webm)$/i)).length} videos
                 </span>
               </div>
-              <div><span className="text-slate-500">Amenities:</span> <span className="font-medium">{form.amenities.length} selected</span></div>
+              <div><span className="text-slate-500 dark:text-slate-400">Amenities:</span> <span className="font-medium">{form.amenities.length} selected</span></div>
             </div>
           </div>
         )}

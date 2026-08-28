@@ -54,7 +54,7 @@ export default function NotificationsPage() {
       {loading ? (
         <div className="space-y-3">{[...Array(5)].map((_, i) => <div key={i} className="h-20 bg-slate-200 dark:bg-slate-800 rounded-xl animate-pulse"></div>)}</div>
       ) : notifications.length === 0 ? (
-        <div className="text-center py-20"><FiBell className="mx-auto text-slate-300 mb-4" size={48} /><p className="text-slate-500">No notifications yet</p></div>
+        <div className="text-center py-20"><FiBell className="mx-auto text-slate-300 mb-4" size={48} /><p className="text-slate-500 dark:text-slate-400">No notifications yet</p></div>
       ) : (
         <div className="space-y-2">
           {notifications.map((notification) => (
@@ -62,7 +62,7 @@ export default function NotificationsPage() {
               <div className="flex items-start justify-between">
                 <div>
                   <h3 className="text-sm font-medium text-slate-900 dark:text-white">{notification.title}</h3>
-                  <p className="text-sm text-slate-500 mt-1">{notification.message}</p>
+                  <p className="text-sm text-slate-500 dark:text-slate-400 mt-1">{notification.message}</p>
                   <span className="text-xs text-slate-400 mt-2 block">{timeAgo(notification.createdAt)}</span>
                 </div>
                 {!notification.isRead && <div className="w-2 h-2 rounded-full bg-brand-500 mt-2"></div>}

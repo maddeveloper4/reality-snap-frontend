@@ -62,7 +62,7 @@ export default function MagazineSection({ articles: initialArticles = [] }) {
             className={`px-5 py-2 rounded-full text-xs font-bold whitespace-nowrap transition-colors ${
               activeCategory === cat.id 
                 ? 'bg-[#0E9B00] text-white' 
-                : 'bg-slate-50 dark:bg-ink-900/40 text-slate-500 dark:text-slate-400 hover:bg-slate-100 dark:bg-white/5'
+                : 'bg-slate-50 dark:bg-ink-900/40 text-slate-500 dark:text-slate-400 hover:bg-slate-100 dark:bg-white dark:bg-slate-900/5'
             }`}
           >
             {cat.name}
@@ -75,7 +75,7 @@ export default function MagazineSection({ articles: initialArticles = [] }) {
         <div className="grid grid-cols-1 md:grid-cols-3 gap-8">
           {articles.slice(0, 3).map((art, i) => (
             <Link href={`/magazine/${art.slug || art._id || i}`} key={i} className="group block">
-              <div className="aspect-[3/2] relative overflow-hidden rounded-[24px] bg-slate-100 dark:bg-white/5 mb-5 shadow-[0_8px_30px_rgb(0,0,0,0.04)]">
+              <div className="aspect-[3/2] relative overflow-hidden rounded-[24px] bg-slate-100 dark:bg-white dark:bg-slate-900/5 mb-5 shadow-[0_8px_30px_rgb(0,0,0,0.04)]">
                  <ImageWithFallback 
                    src={art.image || art.coverImage || 'https://images.unsplash.com/photo-1560518883-ce09059eeffa?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80'} 
                    alt={art.title} 

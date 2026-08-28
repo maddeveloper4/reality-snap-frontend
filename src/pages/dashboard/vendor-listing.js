@@ -237,7 +237,7 @@ export default function VendorListingPage() {
 
   const inputClass = "w-full px-3 py-2.5 rounded-lg border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-800 text-slate-900 dark:text-white text-sm focus:ring-2 focus:ring-brand-500 outline-none";
   const labelClass = "block text-sm font-medium text-slate-700 dark:text-slate-300 mb-1";
-  const lockedClass = "w-full px-3 py-2.5 rounded-lg border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-900/40 text-slate-500 text-sm flex items-center gap-2 cursor-not-allowed";
+  const lockedClass = "w-full px-3 py-2.5 rounded-lg border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-900/40 text-slate-500 dark:text-slate-400 text-sm flex items-center gap-2 cursor-not-allowed";
 
   if (authLoading || !user || user.role !== 'vendor') return null;
 
@@ -269,7 +269,7 @@ export default function VendorListingPage() {
                 <button
                   type="button"
                   onClick={() => router.push('/dashboard')}
-                  className="inline-flex items-center gap-2 rounded-full border border-ink-200 px-5 py-3 text-sm font-semibold text-ink-700 transition hover:bg-slate-50 dark:border-white/10 dark:text-slate-200 dark:hover:bg-white/5"
+                  className="inline-flex items-center gap-2 rounded-full border border-ink-200 px-5 py-3 text-sm font-semibold text-ink-700 transition hover:bg-slate-50 dark:border-white/10 dark:text-slate-200 dark:hover:bg-white dark:bg-slate-900/5"
                 >
                   <FiArrowLeft size={16} /> Back to Dashboard
                 </button>
@@ -289,13 +289,13 @@ export default function VendorListingPage() {
         <main className="flex-1 min-w-0">
           <div className="max-w-4xl mx-auto px-0 py-0 lg:py-0">
             <h1 className="text-2xl font-bold text-slate-900 dark:text-white mb-2">{id ? 'Edit Vendor Listing' : 'Create Vendor Listing'}</h1>
-            <p className="text-sm text-slate-500 mb-6">List your services so buyers and owners in Hyderabad can discover and contact you.</p>
+            <p className="text-sm text-slate-500 dark:text-slate-400 mb-6">List your services so buyers and owners in Hyderabad can discover and contact you.</p>
 
             {/* Progress */}
             <div className="flex items-center gap-2 mb-8 overflow-x-auto">
               {steps.map((s, i) => (
                 <div key={s} className="flex items-center gap-2">
-                  <button onClick={() => setStep(i)} className={`px-3 py-1.5 rounded-full text-xs font-medium whitespace-nowrap ${i === step ? 'bg-brand-600 text-white' : i < step ? 'bg-green-100 text-green-700' : 'bg-slate-100 dark:bg-slate-800 text-slate-500'}`}>
+                  <button onClick={() => setStep(i)} className={`px-3 py-1.5 rounded-full text-xs font-medium whitespace-nowrap ${i === step ? 'bg-brand-600 text-white' : i < step ? 'bg-green-100 text-green-700' : 'bg-slate-100 dark:bg-slate-800 text-slate-500 dark:text-slate-400'}`}>
                     {i + 1}. {s}
                   </button>
                   {i < steps.length - 1 && <div className="w-6 h-px bg-slate-300 dark:bg-slate-700"></div>}
@@ -339,7 +339,7 @@ export default function VendorListingPage() {
                 </div>
 
                 <label className="flex items-center gap-3 text-sm text-slate-700 dark:text-slate-300 cursor-pointer">
-                  <input type="checkbox" checked={form.availability} onChange={(e) => updateForm('availability', e.target.checked)} className="rounded border-slate-300" />
+                  <input type="checkbox" checked={form.availability} onChange={(e) => updateForm('availability', e.target.checked)} className="rounded border-slate-300 dark:border-slate-700" />
                   Currently available for new projects
                 </label>
               </div>
@@ -428,7 +428,7 @@ export default function VendorListingPage() {
                               {p.images && p.images.length > 0 && (
                                 <div className="grid grid-cols-4 gap-2 mb-3">
                                   {p.images.map((imgUrl, imgIdx) => (
-                                    <div key={imgIdx} className="relative group aspect-square rounded-md overflow-hidden bg-slate-100 border border-slate-200">
+                                    <div key={imgIdx} className="relative group aspect-square rounded-md overflow-hidden bg-slate-100 dark:bg-slate-800 border border-slate-200 dark:border-slate-800">
                                       <img src={getImageUrl(imgUrl)} className="w-full h-full object-cover" alt="Portfolio upload" />
                                       <button 
                                         type="button"
@@ -460,7 +460,7 @@ export default function VendorListingPage() {
                               {p.videoUrls && p.videoUrls.length > 0 && (
                                 <div className="grid grid-cols-2 gap-2 mb-3">
                                   {p.videoUrls.map((vidUrl, vidIdx) => (
-                                    <div key={vidIdx} className="relative group aspect-video rounded-md overflow-hidden bg-slate-800 border border-slate-200">
+                                    <div key={vidIdx} className="relative group aspect-video rounded-md overflow-hidden bg-slate-800 border border-slate-200 dark:border-slate-800">
                                       <video src={getImageUrl(vidUrl)} className="w-full h-full object-cover opacity-80" />
                                       <button 
                                         type="button"
@@ -502,14 +502,14 @@ export default function VendorListingPage() {
                     <div className="space-y-4">
                 <h3 className="font-semibold text-slate-900 dark:text-white">Review Your Listing</h3>
                 <div className="grid grid-cols-2 gap-4 text-sm">
-                  <div><span className="text-slate-500">Company:</span> <span className="font-medium text-slate-900 dark:text-white">{form.name || '—'}</span></div>
-                  <div><span className="text-slate-500">Category:</span> <span className="font-medium capitalize">{form.category?.replace(/_/g, ' ')}</span></div>
-                  <div><span className="text-slate-500">Experience:</span> <span className="font-medium">{form.yearsInOperation ? `${form.yearsInOperation} yrs` : '—'}</span></div>
-                  <div><span className="text-slate-500">Team Size:</span> <span className="font-medium">{form.teamSize || '—'}</span></div>
+                  <div><span className="text-slate-500 dark:text-slate-400">Company:</span> <span className="font-medium text-slate-900 dark:text-white">{form.name || '—'}</span></div>
+                  <div><span className="text-slate-500 dark:text-slate-400">Category:</span> <span className="font-medium capitalize">{form.category?.replace(/_/g, ' ')}</span></div>
+                  <div><span className="text-slate-500 dark:text-slate-400">Experience:</span> <span className="font-medium">{form.yearsInOperation ? `${form.yearsInOperation} yrs` : '—'}</span></div>
+                  <div><span className="text-slate-500 dark:text-slate-400">Team Size:</span> <span className="font-medium">{form.teamSize || '—'}</span></div>
 
-                  <div><span className="text-slate-500">Pricing:</span> <span className="font-medium">{form.pricing.startingPrice ? `₹${Number(form.pricing.startingPrice).toLocaleString('en-IN')} / ${form.pricing.type.replace(/_/g, ' ')}` : '—'}</span></div>
-                  <div><span className="text-slate-500">Contact:</span> <span className="font-medium">{form.contactPhone || form.contactEmail || '—'}</span></div>
-                  <div><span className="text-slate-500">Projects:</span> <span className="font-medium">{form.portfolio.filter((p) => p.title || p.image).length} project(s)</span></div>
+                  <div><span className="text-slate-500 dark:text-slate-400">Pricing:</span> <span className="font-medium">{form.pricing.startingPrice ? `₹${Number(form.pricing.startingPrice).toLocaleString('en-IN')} / ${form.pricing.type.replace(/_/g, ' ')}` : '—'}</span></div>
+                  <div><span className="text-slate-500 dark:text-slate-400">Contact:</span> <span className="font-medium">{form.contactPhone || form.contactEmail || '—'}</span></div>
+                  <div><span className="text-slate-500 dark:text-slate-400">Projects:</span> <span className="font-medium">{form.portfolio.filter((p) => p.title || p.image).length} project(s)</span></div>
                 </div>
                 <p className="text-xs text-slate-400 pt-2 border-t border-slate-100 dark:border-slate-700">New listings are submitted for review and go live once approved.</p>
               </div>

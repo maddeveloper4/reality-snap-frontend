@@ -52,19 +52,19 @@ export default function AdminRevenue() {
             <>
               <div className="grid sm:grid-cols-4 gap-4 mb-6">
                 <div className="bg-white dark:bg-slate-800 rounded-xl border border-slate-200 dark:border-slate-700 p-5">
-                  <p className="text-sm text-slate-500 mb-1">Total Revenue</p>
+                  <p className="text-sm text-slate-500 dark:text-slate-400 mb-1">Total Revenue</p>
                   <p className="text-2xl font-bold text-slate-900 dark:text-white">{formatPrice(revenue?.financials?.totalRevenue || 0)}</p>
                 </div>
                 <div className="bg-white dark:bg-slate-800 rounded-xl border border-slate-200 dark:border-slate-700 p-5">
-                  <p className="text-sm text-slate-500 mb-1">MRR</p>
+                  <p className="text-sm text-slate-500 dark:text-slate-400 mb-1">MRR</p>
                   <p className="text-2xl font-bold text-green-600">{formatPrice(revenue?.financials?.mrr || 0)}</p>
                 </div>
                 <div className="bg-white dark:bg-slate-800 rounded-xl border border-slate-200 dark:border-slate-700 p-5">
-                  <p className="text-sm text-slate-500 mb-1">ARR</p>
+                  <p className="text-sm text-slate-500 dark:text-slate-400 mb-1">ARR</p>
                   <p className="text-2xl font-bold text-slate-900 dark:text-white">{formatPrice(revenue?.financials?.arr || 0)}</p>
                 </div>
                 <div className="bg-white dark:bg-slate-800 rounded-xl border border-slate-200 dark:border-slate-700 p-5">
-                  <p className="text-sm text-slate-500 mb-1">Successful Transactions</p>
+                  <p className="text-sm text-slate-500 dark:text-slate-400 mb-1">Successful Transactions</p>
                   <p className="text-2xl font-bold text-slate-900 dark:text-white">{revenue?.financials?.totalSuccessfulTransactions || 0}</p>
                 </div>
               </div>
@@ -76,7 +76,7 @@ export default function AdminRevenue() {
                     {Object.entries(revenue.activeSubscribers).map(([plan, count]) => (
                       <div key={plan} className="text-center p-3 bg-slate-50 dark:bg-slate-700/50 rounded-lg">
                         <p className="text-2xl font-bold text-slate-900 dark:text-white">{count}</p>
-                        <p className="text-xs text-slate-500 capitalize mt-1">{plan}</p>
+                        <p className="text-xs text-slate-500 dark:text-slate-400 capitalize mt-1">{plan}</p>
                       </div>
                     ))}
                   </div>
@@ -106,10 +106,10 @@ export default function AdminRevenue() {
                   <h2 className="text-lg font-semibold text-slate-900 dark:text-white mb-4">Recent Payments</h2>
                   <table className="w-full text-sm">
                     <thead><tr className="border-b border-slate-200 dark:border-slate-700">
-                      <th className="text-left py-2 text-slate-500 font-medium">User</th>
-                      <th className="text-left py-2 text-slate-500 font-medium">Plan</th>
-                      <th className="text-left py-2 text-slate-500 font-medium">Amount</th>
-                      <th className="text-left py-2 text-slate-500 font-medium">Date</th>
+                      <th className="text-left py-2 text-slate-500 dark:text-slate-400 font-medium">User</th>
+                      <th className="text-left py-2 text-slate-500 dark:text-slate-400 font-medium">Plan</th>
+                      <th className="text-left py-2 text-slate-500 dark:text-slate-400 font-medium">Amount</th>
+                      <th className="text-left py-2 text-slate-500 dark:text-slate-400 font-medium">Date</th>
                     </tr></thead>
                     <tbody>
                       {revenue.recentPayments.map((p, i) => (
@@ -117,7 +117,7 @@ export default function AdminRevenue() {
                           <td className="py-2 text-slate-900 dark:text-white">{p.user?.name || 'N/A'}</td>
                           <td className="py-2 capitalize text-slate-600 dark:text-slate-300">{p.plan}</td>
                           <td className="py-2 font-medium">{formatPrice(p.amount)}</td>
-                          <td className="py-2 text-slate-500">{new Date(p.createdAt).toLocaleDateString('en-IN')}</td>
+                          <td className="py-2 text-slate-500 dark:text-slate-400">{new Date(p.createdAt).toLocaleDateString('en-IN')}</td>
                         </tr>
                       ))}
                     </tbody>

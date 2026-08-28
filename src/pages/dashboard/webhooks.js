@@ -73,7 +73,7 @@ export default function DashboardWebhooks() {
       <div className="p-6 border-b border-slate-200 dark:border-slate-700 flex flex-col sm:flex-row justify-between items-start sm:items-center gap-4">
         <div>
           <h2 className="text-lg font-semibold text-slate-900 dark:text-white flex items-center gap-2"><FiGlobe className="text-brand-600" /> Webhook Integrations</h2>
-          <p className="text-sm text-slate-500 mt-1">Stream lead data in real-time to your CRM (Zapier, HubSpot, Salesforce).</p>
+          <p className="text-sm text-slate-500 dark:text-slate-400 mt-1">Stream lead data in real-time to your CRM (Zapier, HubSpot, Salesforce).</p>
         </div>
         <button onClick={() => setFormOpen(!formOpen)} className="flex items-center gap-2 px-4 py-2 bg-brand-600 text-white rounded-lg text-sm font-medium hover:bg-brand-700 transition-colors">
           <FiPlus /> Add Webhook
@@ -109,7 +109,7 @@ export default function DashboardWebhooks() {
 
       <div className="p-0">
         {loading ? (
-          <div className="p-12 text-center text-slate-500 animate-pulse">Loading configured webhooks...</div>
+          <div className="p-12 text-center text-slate-500 dark:text-slate-400 animate-pulse">Loading configured webhooks...</div>
         ) : webhooks.length === 0 ? (
           <div className="p-12 text-center flex flex-col items-center justify-center">
              <div className="w-16 h-16 bg-slate-100 dark:bg-slate-800 rounded-full flex items-center justify-center text-slate-400 mb-4">

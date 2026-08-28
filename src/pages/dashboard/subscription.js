@@ -20,7 +20,7 @@ const loadRazorpay = () => {
 
 const planIcons = { free: FiStar, silver: FiZap, gold: FiAward, platinum: FiAward };
 const planColors = {
-  free: { icon: 'text-slate-500', border: 'border-slate-500' },
+  free: { icon: 'text-slate-500 dark:text-slate-400', border: 'border-slate-500' },
   silver: { icon: 'text-ink-500', border: 'border-ink-500' },
   gold: { icon: 'text-gold-500', border: 'border-gold-500' },
   platinum: { icon: 'text-brand-500', border: 'border-brand-500' },
@@ -219,12 +219,12 @@ export default function DashboardSubscription() {
             <div className="bg-white dark:bg-slate-800 rounded-xl border border-slate-200 dark:border-slate-700 p-6 mb-6">
               <div className="flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4">
                 <div>
-                  <p className="text-sm text-slate-500">Current Plan</p>
+                  <p className="text-sm text-slate-500 dark:text-slate-400">Current Plan</p>
                   <h2 className="text-xl font-bold text-slate-900 dark:text-white capitalize">{subscription.plan} Plan</h2>
-                  {subscription.endDate && <p className="text-sm text-slate-500 mt-1">Valid until {new Date(subscription.endDate).toLocaleDateString('en-IN')}</p>}
+                  {subscription.endDate && <p className="text-sm text-slate-500 dark:text-slate-400 mt-1">Valid until {new Date(subscription.endDate).toLocaleDateString('en-IN')}</p>}
                 </div>
                 <div className="flex flex-col items-end gap-2">
-                  <span className={`px-3 py-1 text-xs rounded-full font-medium ${subscription.status === 'active' ? 'bg-green-100 text-green-700' : 'bg-slate-100 text-slate-700'}`}>{subscription.status}</span>
+                  <span className={`px-3 py-1 text-xs rounded-full font-medium ${subscription.status === 'active' ? 'bg-green-100 text-green-700' : 'bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-300'}`}>{subscription.status}</span>
                   {subscription.status === 'active' && (
                     <button onClick={handleCancelSubscription} className="text-xs text-red-600 hover:text-red-700 font-medium px-3 py-1 hover:bg-red-50 rounded-full transition-colors">
                       Cancel Subscription
@@ -249,7 +249,7 @@ export default function DashboardSubscription() {
           <div className="grid sm:grid-cols-2 lg:grid-cols-4 gap-4 mb-8">
             {plans.map((plan) => {
               const Icon = planIcons[plan.name] || FiStar;
-              const color = planColors[plan.name] || { icon: 'text-slate-500', border: 'border-slate-500' };
+              const color = planColors[plan.name] || { icon: 'text-slate-500 dark:text-slate-400', border: 'border-slate-500' };
               return (
                 <div key={plan.name} className={`bg-white dark:bg-slate-800 rounded-xl border-2 ${subscription?.plan === plan.name ? color.border : 'border-slate-200 dark:border-slate-700'} p-6`}>
                   <Icon className={`${color.icon} mb-3`} size={24} />
@@ -281,11 +281,11 @@ export default function DashboardSubscription() {
               <h2 className="text-lg font-semibold text-slate-900 dark:text-white mb-4">Payment History</h2>
               <table className="w-full text-sm">
                 <thead><tr className="border-b border-slate-200 dark:border-slate-700">
-                  <th className="text-left py-2 text-slate-500 font-medium">Date</th>
-                  <th className="text-left py-2 text-slate-500 font-medium">Details</th>
-                  <th className="text-left py-2 text-slate-500 font-medium">Amount</th>
-                  <th className="text-left py-2 text-slate-500 font-medium">Status</th>
-                  <th className="text-right py-2 text-slate-500 font-medium">Action</th>
+                  <th className="text-left py-2 text-slate-500 dark:text-slate-400 font-medium">Date</th>
+                  <th className="text-left py-2 text-slate-500 dark:text-slate-400 font-medium">Details</th>
+                  <th className="text-left py-2 text-slate-500 dark:text-slate-400 font-medium">Amount</th>
+                  <th className="text-left py-2 text-slate-500 dark:text-slate-400 font-medium">Status</th>
+                  <th className="text-right py-2 text-slate-500 dark:text-slate-400 font-medium">Action</th>
                 </tr></thead>
                 <tbody>
                   {history.map((h) => (
@@ -293,11 +293,11 @@ export default function DashboardSubscription() {
                       <td className="py-3 text-slate-600 dark:text-slate-300">{new Date(h.createdAt).toLocaleDateString('en-IN')}</td>
                       <td className="py-3">
                         <div className="text-slate-900 dark:text-white capitalize">{h.purpose?.replace(/_/g, ' ') || 'Subscription'}</div>
-                        {h.invoiceNumber && <div className="text-xs text-slate-500 font-mono mt-0.5">{h.invoiceNumber}</div>}
+                        {h.invoiceNumber && <div className="text-xs text-slate-500 dark:text-slate-400 font-mono mt-0.5">{h.invoiceNumber}</div>}
                       </td>
                       <td className="py-3 font-medium text-slate-900 dark:text-white">{formatPrice(h.amount)}</td>
                       <td className="py-3">
-                        <span className={`px-2 py-0.5 text-xs rounded-full ${(h.status === 'captured' || h.status === 'success') ? 'bg-green-100 text-green-700' : h.status === 'refund_requested' ? 'bg-amber-100 text-amber-700' : 'bg-slate-100 text-slate-700'}`}>
+                        <span className={`px-2 py-0.5 text-xs rounded-full ${(h.status === 'captured' || h.status === 'success') ? 'bg-green-100 text-green-700' : h.status === 'refund_requested' ? 'bg-amber-100 text-amber-700' : 'bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-300'}`}>
                           {h.status}
                         </span>
                       </td>
@@ -309,7 +309,7 @@ export default function DashboardSubscription() {
                             </button>
                           )}
                           {(h.status === 'captured' || h.status === 'success' || h.status === 'refund_requested' || h.status === 'refunded') && (
-                            <button onClick={() => downloadInvoice(h._id)} className="text-slate-500 hover:text-brand-600 transition-colors" title="Download Invoice">
+                            <button onClick={() => downloadInvoice(h._id)} className="text-slate-500 dark:text-slate-400 hover:text-brand-600 transition-colors" title="Download Invoice">
                               <FiDownload size={16} />
                             </button>
                           )}
@@ -328,7 +328,7 @@ export default function DashboardSubscription() {
         <div className="fixed inset-0 bg-slate-900/50 z-50 flex items-center justify-center p-4 backdrop-blur-sm">
           <div className="bg-white dark:bg-slate-800 rounded-xl p-6 w-full max-w-md shadow-2xl">
             <h3 className="text-lg font-bold text-slate-900 dark:text-white mb-4">Request Refund</h3>
-            <p className="text-sm text-slate-500 mb-4">Are you sure you want to request a refund for this subscription payment?</p>
+            <p className="text-sm text-slate-500 dark:text-slate-400 mb-4">Are you sure you want to request a refund for this subscription payment?</p>
             <form onSubmit={handleRefund}>
               <div className="mb-4">
                 <label className="block text-sm font-medium mb-1">Reason for Refund</label>

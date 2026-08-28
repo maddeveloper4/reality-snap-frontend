@@ -35,7 +35,7 @@ export default function NewDevelopmentsSection({ properties = [] }) {
       <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
         {displayProperties.map(p => (
           <Link href={`/properties/${p.id}`} key={p.id} className="group border border-slate-100 dark:border-white/5 rounded-[32px] overflow-hidden hover:shadow-xl transition-all bg-white dark:bg-ink-900 flex flex-col p-4">
-            <div className="h-[220px] relative overflow-hidden rounded-2xl bg-slate-100 dark:bg-white/5">
+            <div className="h-[220px] relative overflow-hidden rounded-2xl bg-slate-100 dark:bg-white dark:bg-slate-900/5">
                <ImageWithFallback src={p.image} alt={p.title} className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500" />
                <div className="absolute top-3 left-3 bg-white dark:bg-ink-900 px-2.5 py-1 rounded-full flex items-center gap-1 shadow-sm">
                  <span className="w-2 h-2 rounded-full bg-green-500"></span>
@@ -57,13 +57,13 @@ export default function NewDevelopmentsSection({ properties = [] }) {
               <p className="text-[13px] text-slate-500 dark:text-slate-400 mb-4 line-clamp-2 leading-relaxed text-left">A stunning {p.beds}-bedroom, {p.baths}-bathroom {(p.type || 'property').toLowerCase()} in a peaceful suburban neighborhood...</p>
               
               <div className="flex gap-2 mb-5">
-                <span className="flex items-center gap-1.5 bg-[#f4f7f4] px-3 py-1.5 rounded-lg text-xs font-bold text-slate-700">
+                <span className="flex items-center gap-1.5 bg-[#f4f7f4] px-3 py-1.5 rounded-lg text-xs font-bold text-slate-700 dark:text-slate-300">
                   <span className="text-slate-400">🛏</span> {p.beds}
                 </span>
-                <span className="flex items-center gap-1.5 bg-[#f4f7f4] px-3 py-1.5 rounded-lg text-xs font-bold text-slate-700">
+                <span className="flex items-center gap-1.5 bg-[#f4f7f4] px-3 py-1.5 rounded-lg text-xs font-bold text-slate-700 dark:text-slate-300">
                   <span className="text-slate-400">🚿</span> {p.baths}
                 </span>
-                <span className="flex items-center gap-1.5 bg-[#f4f7f4] px-3 py-1.5 rounded-lg text-xs font-bold text-slate-700 capitalize">
+                <span className="flex items-center gap-1.5 bg-[#f4f7f4] px-3 py-1.5 rounded-lg text-xs font-bold text-slate-700 dark:text-slate-300 capitalize">
                   <span className="text-slate-400">🏛</span> {p.type.replace('_', ' ')}
                 </span>
               </div>

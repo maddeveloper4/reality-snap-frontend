@@ -33,8 +33,8 @@ export default function AuctionCard({ auction }) {
   const bankLogo = getBankLogo(bank);
 
   return (
-    <div className="bg-white border border-slate-200 rounded-2xl overflow-hidden hover:shadow-xl transition-shadow flex flex-col h-full">
-      <div className="relative h-48 bg-slate-100">
+    <div className="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-2xl overflow-hidden hover:shadow-xl transition-shadow flex flex-col h-full">
+      <div className="relative h-48 bg-slate-100 dark:bg-slate-800">
         <ImageWithFallback src={image} alt={title} className="w-full h-full object-cover" />
         
         {/* Status Badge */}
@@ -43,38 +43,38 @@ export default function AuctionCard({ auction }) {
         </div>
         
         {/* Date Badge */}
-        <div className="absolute top-3 right-3 bg-white/90 backdrop-blur text-slate-800 text-xs font-bold px-2 py-1 rounded shadow-sm">
+        <div className="absolute top-3 right-3 bg-white dark:bg-slate-900/90 backdrop-blur text-slate-800 dark:text-slate-200 text-xs font-bold px-2 py-1 rounded shadow-sm">
           {auctionDate}
         </div>
       </div>
       
       <div className="p-5 flex flex-col flex-1">
-        <h3 className="font-bold text-slate-900 text-lg mb-1 truncate">{title}</h3>
-        <p className="text-sm text-slate-500 mb-3 flex items-center gap-1 truncate"><FiMapPin className="text-brand-500" /> {location}</p>
+        <h3 className="font-bold text-slate-900 dark:text-white text-lg mb-1 truncate">{title}</h3>
+        <p className="text-sm text-slate-500 dark:text-slate-400 mb-3 flex items-center gap-1 truncate"><FiMapPin className="text-brand-500" /> {location}</p>
         
         <div className="flex items-center gap-2 mb-4">
-          <div className="w-6 h-6 bg-slate-100 rounded-full flex items-center justify-center overflow-hidden border border-slate-200">
+          <div className="w-6 h-6 bg-slate-100 dark:bg-slate-800 rounded-full flex items-center justify-center overflow-hidden border border-slate-200 dark:border-slate-800">
             {bankLogo ? (
               <img src={bankLogo} alt={bank} className="w-full h-full object-cover" />
             ) : (
               <span className="text-xs font-bold text-brand-600">B</span>
             )}
           </div>
-          <span className="text-sm font-semibold text-slate-700">{bank}</span>
+          <span className="text-sm font-semibold text-slate-700 dark:text-slate-300">{bank}</span>
         </div>
         
         <div className="grid grid-cols-2 gap-4 mb-4 mt-auto">
           <div>
-            <p className="text-xs text-slate-500 font-medium">Reserve Price</p>
-            <p className="font-bold text-slate-900">{formatPrice(reservePrice)}</p>
+            <p className="text-xs text-slate-500 dark:text-slate-400 font-medium">Reserve Price</p>
+            <p className="font-bold text-slate-900 dark:text-white">{formatPrice(reservePrice)}</p>
           </div>
           <div>
-            <p className="text-xs text-slate-500 font-medium">EMD Amount</p>
-            <p className="font-bold text-slate-900">{formatPrice(emdAmount)}</p>
+            <p className="text-xs text-slate-500 dark:text-slate-400 font-medium">EMD Amount</p>
+            <p className="font-bold text-slate-900 dark:text-white">{formatPrice(emdAmount)}</p>
           </div>
         </div>
         
-        <div className="flex items-center justify-between border-t border-slate-100 pt-4">
+        <div className="flex items-center justify-between border-t border-slate-100 dark:border-slate-800/50 pt-4">
           <div className="text-xs font-bold text-brand-600">
             {status === 'live' ? 'Bidding Open' : 'Register Now'}
           </div>

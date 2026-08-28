@@ -121,14 +121,14 @@ export default function FloatingChatWidget() {
             {activeConversation && (
               <button
                 onClick={() => setActiveConversation(null)}
-                className="flex items-center gap-1 px-2 py-1 hover:bg-white/20 rounded-lg text-sm font-medium transition-colors"
+                className="flex items-center gap-1 px-2 py-1 hover:bg-white dark:bg-slate-900/20 rounded-lg text-sm font-medium transition-colors"
                 aria-label="Back to conversations"
               >
                 <FiArrowLeft size={16} />
                 <span>Back</span>
               </button>
             )}
-            <button onClick={() => setIsOpen(false)} className="p-1 hover:bg-white/20 rounded">
+            <button onClick={() => setIsOpen(false)} className="p-1 hover:bg-white dark:bg-slate-900/20 rounded">
               <FiX size={18} />
             </button>
           </div>
@@ -139,7 +139,7 @@ export default function FloatingChatWidget() {
           {!activeConversation ? (
             <div className="flex flex-col h-full">
               {conversations.length === 0 ? (
-                <div className="flex-1 flex flex-col items-center justify-center text-slate-500 text-center">
+                <div className="flex-1 flex flex-col items-center justify-center text-slate-500 dark:text-slate-400 text-center">
                   <FiMessageSquare size={32} className="mb-2 opacity-50" />
                   <p className="text-sm">No recent messages</p>
                 </div>
@@ -158,7 +158,7 @@ export default function FloatingChatWidget() {
                         <div className="font-bold text-sm truncate dark:text-white">
                           {conv.type === 'support' ? 'Support Team' : 'Property Inquiry'}
                         </div>
-                        <div className="text-xs text-slate-500 truncate">
+                        <div className="text-xs text-slate-500 dark:text-slate-400 truncate">
                           {conv.lastMessage?.content || 'Started a conversation'}
                         </div>
                       </div>

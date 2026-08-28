@@ -76,22 +76,22 @@ export default function HotspotsMap({ hotspots = [] }) {
             >
               <Popup className="hotspot-popup">
                 <div className="p-2 min-w-[200px]">
-                  <h3 className="font-bold text-base text-slate-900 mb-1">{spot.locality}</h3>
+                  <h3 className="font-bold text-base text-slate-900 dark:text-white mb-1">{spot.locality}</h3>
                   <div className="flex items-center gap-2 mb-3">
                     <span className="px-2 py-0.5 text-[10px] font-bold uppercase rounded-full text-white" style={{ backgroundColor: color }}>
                       {spot.heatLevel} Heat
                     </span>
-                    <span className="text-xs font-semibold text-slate-500">Score: {spot.demandIntensityScore}</span>
+                    <span className="text-xs font-semibold text-slate-500 dark:text-slate-400">Score: {spot.demandIntensityScore}</span>
                   </div>
                   
-                  <div className="space-y-2 text-sm text-slate-600">
-                    <div className="flex justify-between border-b border-slate-100 pb-1">
+                  <div className="space-y-2 text-sm text-slate-600 dark:text-slate-400">
+                    <div className="flex justify-between border-b border-slate-100 dark:border-slate-800/50 pb-1">
                       <span className="flex items-center gap-1"><FiList size={12}/> Listings:</span>
-                      <span className="font-bold text-slate-900">{spot.totalListings}</span>
+                      <span className="font-bold text-slate-900 dark:text-white">{spot.totalListings}</span>
                     </div>
-                    <div className="flex justify-between border-b border-slate-100 pb-1">
+                    <div className="flex justify-between border-b border-slate-100 dark:border-slate-800/50 pb-1">
                       <span className="flex items-center gap-1"><FiTrendingUp size={12}/> Avg Price:</span>
-                      <span className="font-bold text-slate-900">{formatPrice(spot.avgPrice)}</span>
+                      <span className="font-bold text-slate-900 dark:text-white">{formatPrice(spot.avgPrice)}</span>
                     </div>
                     <div className="flex justify-between pb-1">
                       <span>Avg Price/SqFt:</span>

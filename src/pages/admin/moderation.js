@@ -67,7 +67,7 @@ export default function AdminModeration() {
           ) : properties.length === 0 ? (
             <div className="text-center py-20 bg-white dark:bg-slate-800 rounded-xl border border-slate-200 dark:border-slate-700">
               <FiCheckCircle className="mx-auto text-green-400 mb-4" size={48} />
-              <p className="text-slate-500">All clear! No pending properties to review.</p>
+              <p className="text-slate-500 dark:text-slate-400">All clear! No pending properties to review.</p>
             </div>
           ) : (
             <div className="space-y-4">
@@ -82,12 +82,12 @@ export default function AdminModeration() {
                         <h3 className="font-semibold text-slate-900 dark:text-white">{property.title}</h3>
                         <span className="px-2 py-0.5 text-xs rounded-full bg-amber-100 text-amber-700">Pending</span>
                       </div>
-                      <p className="text-sm text-slate-500">{property.address?.locality}, {property.address?.city} | {property.propertyType} | {formatPrice(property.price)}</p>
-                      <p className="text-sm text-slate-500 mt-1">Listed by: {property.owner?.name} ({property.owner?.email}) | {timeAgo(property.createdAt)}</p>
+                      <p className="text-sm text-slate-500 dark:text-slate-400">{property.address?.locality}, {property.address?.city} | {property.propertyType} | {formatPrice(property.price)}</p>
+                      <p className="text-sm text-slate-500 dark:text-slate-400 mt-1">Listed by: {property.owner?.name} ({property.owner?.email}) | {timeAgo(property.createdAt)}</p>
                       {property.reraNumber && <p className="text-xs text-green-600 mt-1 flex items-center gap-1"><FiShield size={10} /> RERA: {property.reraNumber}</p>}
                     </div>
                     <div className="flex gap-2 flex-shrink-0">
-                      <Link href={`/properties/${property._id}`} className="p-2 bg-slate-100 dark:bg-slate-700 rounded-lg hover:bg-slate-200"><FiEye size={16} /></Link>
+                      <Link href={`/properties/${property._id}`} className="p-2 bg-slate-100 dark:bg-slate-700 rounded-lg hover:bg-slate-200 dark:bg-slate-700"><FiEye size={16} /></Link>
                       <button onClick={() => handleModerate(property._id, 'approve')} className="p-2 bg-green-100 text-green-600 rounded-lg hover:bg-green-200"><FiCheckCircle size={16} /></button>
                       <button onClick={() => setRejectId(property._id)} className="p-2 bg-red-100 text-red-600 rounded-lg hover:bg-red-200"><FiXCircle size={16} /></button>
                     </div>

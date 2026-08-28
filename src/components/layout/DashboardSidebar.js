@@ -22,7 +22,7 @@ export default function DashboardSidebar() {
           </div>
           <div>
             <div className="font-bold text-slate-900 dark:text-white">{user.name}</div>
-            <div className="text-xs text-slate-500 capitalize">{user.role}</div>
+            <div className="text-xs text-slate-500 dark:text-slate-400 capitalize">{user.role}</div>
           </div>
         </div>
         <nav className="flex flex-col gap-1.5 px-3">

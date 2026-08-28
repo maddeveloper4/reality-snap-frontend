@@ -109,7 +109,7 @@ export default function EntityAdminPage({
             {loading ? (
               <div className="p-4 space-y-3">
                 {[...Array(6)].map((_, i) => (
-                  <div key={i} className="h-12 rounded-lg bg-ink-50 dark:bg-white/5 animate-pulse" />
+                  <div key={i} className="h-12 rounded-lg bg-ink-50 dark:bg-white dark:bg-slate-900/5 animate-pulse" />
                 ))}
               </div>
             ) : error ? (
@@ -127,7 +127,7 @@ export default function EntityAdminPage({
               <div className="overflow-x-auto">
                 <table className="w-full text-sm">
                   <thead>
-                    <tr className="border-b border-ink-100 dark:border-white/10 bg-ink-50/70 dark:bg-white/5">
+                    <tr className="border-b border-ink-100 dark:border-white/10 bg-ink-50/70 dark:bg-white dark:bg-slate-900/5">
                       {columns.map((c) => (
                         <th key={c.key} className={`text-left px-4 py-3 font-medium text-ink-400 whitespace-nowrap ${c.className || ''}`}>
                           {c.header}
@@ -138,7 +138,7 @@ export default function EntityAdminPage({
                   </thead>
                   <tbody>
                     {rows.map((row) => (
-                      <tr key={row._id} className="border-b border-ink-100/70 dark:border-white/5 hover:bg-ink-50/60 dark:hover:bg-white/5">
+                      <tr key={row._id} className="border-b border-ink-100/70 dark:border-white/5 hover:bg-ink-50/60 dark:hover:bg-white dark:bg-slate-900/5">
                         {columns.map((c) => (
                           <td key={c.key} className={`px-4 py-3 align-middle ${c.className || ''}`}>
                             {c.render(row)}
@@ -158,7 +158,7 @@ export default function EntityAdminPage({
                               <Link
                                 href={viewHref(row)}
                                 title="View public page"
-                                className="p-2 rounded-lg text-ink-500 hover:bg-ink-100 dark:hover:bg-white/10"
+                                className="p-2 rounded-lg text-ink-500 hover:bg-ink-100 dark:hover:bg-white dark:bg-slate-900/10"
                               >
                                 <FiExternalLink size={14} />
                               </Link>
@@ -192,14 +192,14 @@ export default function EntityAdminPage({
                   <button
                     onClick={() => setPage((p) => Math.max(p - 1, 1))}
                     disabled={page <= 1}
-                    className="px-3 py-1.5 rounded-lg border border-ink-200 dark:border-white/15 text-sm font-medium text-ink-600 dark:text-slate-300 disabled:opacity-40 hover:bg-ink-50 dark:hover:bg-white/5"
+                    className="px-3 py-1.5 rounded-lg border border-ink-200 dark:border-white/15 text-sm font-medium text-ink-600 dark:text-slate-300 disabled:opacity-40 hover:bg-ink-50 dark:hover:bg-white dark:bg-slate-900/5"
                   >
                     Previous
                   </button>
                   <button
                     onClick={() => setPage((p) => Math.min(p + 1, meta.pages))}
                     disabled={page >= meta.pages}
-                    className="px-3 py-1.5 rounded-lg border border-ink-200 dark:border-white/15 text-sm font-medium text-ink-600 dark:text-slate-300 disabled:opacity-40 hover:bg-ink-50 dark:hover:bg-white/5"
+                    className="px-3 py-1.5 rounded-lg border border-ink-200 dark:border-white/15 text-sm font-medium text-ink-600 dark:text-slate-300 disabled:opacity-40 hover:bg-ink-50 dark:hover:bg-white dark:bg-slate-900/5"
                   >
                     Next
                   </button>
@@ -223,7 +223,7 @@ export function StatusBadge({ value }) {
       ? 'bg-gold-300/30 text-gold-600'
       : v === 'rejected' || v === 'inactive'
       ? 'bg-orange-50 text-orange-600 dark:bg-orange-500/10'
-      : 'bg-ink-100 text-ink-500 dark:bg-white/10 dark:text-slate-300';
+      : 'bg-ink-100 text-ink-500 dark:bg-white dark:bg-slate-900/10 dark:text-slate-300';
   return (
     <span className={`inline-block rounded-full px-2.5 py-1 text-[11px] font-semibold capitalize ${tone}`}>
       {v.replace(/_/g, ' ')}

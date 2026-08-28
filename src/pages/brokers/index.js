@@ -52,14 +52,14 @@ export default function BrokersPage() {
             <p className="text-lg text-white/90 drop-shadow mb-8">Connect with verified agents who can help you buy, rent or sell perfect property.</p>
 
             {(!user || user.role === 'user') && (
-              <Link href="/auth/register" className="px-6 py-2.5 bg-transparent border-2 border-white text-white font-bold rounded-full hover:bg-white hover:text-slate-900 transition-colors mb-12">
+              <Link href="/auth/register" className="px-6 py-2.5 bg-transparent border-2 border-white text-white font-bold rounded-full hover:bg-white dark:bg-slate-900 hover:text-slate-900 dark:text-white transition-colors mb-12">
                 Become an Agent
               </Link>
             )}
 
             {/* Integrated Search Bar */}
             <FloatingSearchBar>
-              <form onSubmit={onSubmit} className="bg-white p-2 rounded-xl shadow-2xl w-full max-w-4xl flex flex-col md:flex-row items-center divide-y md:divide-y-0 md:divide-x divide-slate-200 mt-4">
+              <form onSubmit={onSubmit} className="bg-white dark:bg-slate-900 p-2 rounded-xl shadow-2xl w-full max-w-4xl flex flex-col md:flex-row items-center divide-y md:divide-y-0 md:divide-x divide-slate-200 mt-4">
                 <div className="flex-1 w-full flex items-center px-4 relative">
                   <FiMapPin className="text-slate-400 absolute left-4" />
                   <input
@@ -70,7 +70,7 @@ export default function BrokersPage() {
                     className="w-full bg-transparent text-sm focus:outline-none pl-8 pr-10 py-3 text-[#1D293D] placeholder-slate-400"
                   />
                   {search && (
-                    <button type="button" onClick={() => setSearch('')} className="absolute right-4 text-slate-400 hover:text-slate-600 focus:outline-none flex items-center justify-center p-1">
+                    <button type="button" onClick={() => setSearch('')} className="absolute right-4 text-slate-400 hover:text-slate-600 dark:text-slate-400 focus:outline-none flex items-center justify-center p-1">
                       <FiX size={16} />
                     </button>
                   )}
@@ -95,7 +95,7 @@ export default function BrokersPage() {
                 </div>
 
                 <div className="p-2 w-full md:w-auto shrink-0 flex gap-2">
-                  <button type="button" className="flex-1 md:w-auto px-6 py-2.5 bg-slate-100 border-2 border-slate-200 text-slate-700 font-bold rounded-lg hover:bg-slate-200 transition-colors flex items-center justify-center gap-2">
+                  <button type="button" className="flex-1 md:w-auto px-6 py-2.5 bg-slate-100 dark:bg-slate-800 border-2 border-slate-200 dark:border-slate-800 text-slate-700 dark:text-slate-300 font-bold rounded-lg hover:bg-slate-200 dark:bg-slate-700 transition-colors flex items-center justify-center gap-2">
                     <FiFilter /> Filters
                   </button>
                   <button type="submit" className="flex-1 md:w-auto px-8 py-2.5 bg-transparent border-2 border-[#0E9B00] text-[#0E9B00] font-bold rounded-lg hover:bg-[#ECFCE6] transition-colors flex items-center justify-center gap-2">
@@ -113,19 +113,19 @@ export default function BrokersPage() {
 
           {loading ? (
             <div className="grid sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-6">
-              {[...Array(8)].map((_, i) => <div key={i} className="h-80 bg-slate-200 rounded-2xl animate-pulse"></div>)}
+              {[...Array(8)].map((_, i) => <div key={i} className="h-80 bg-slate-200 dark:bg-slate-700 rounded-2xl animate-pulse"></div>)}
             </div>
           ) : brokers.length === 0 ? (
-            <div className="text-center py-20 bg-white rounded-2xl border border-slate-100 shadow-sm">
+            <div className="text-center py-20 bg-white dark:bg-slate-900 rounded-2xl border border-slate-100 dark:border-slate-800/50 shadow-sm">
               <p className="text-lg font-bold text-[#1D293D] mb-2">No agents found</p>
               <p className="text-sm text-[#626A78]">Try adjusting your search filters or try a different location.</p>
             </div>
           ) : (
             <div className="grid sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-6">
               {brokers.map((agent) => (
-                <Link key={agent._id} href={`/brokers/${agent._id}`} className="bg-white rounded-2xl border border-slate-200 overflow-hidden hover:shadow-lg transition-shadow group flex flex-col">
+                <Link key={agent._id} href={`/brokers/${agent._id}`} className="bg-white dark:bg-slate-900 rounded-2xl border border-slate-200 dark:border-slate-800 overflow-hidden hover:shadow-lg transition-shadow group flex flex-col">
                   {/* Photo Top Half */}
-                  <div className="h-48 bg-slate-200 relative overflow-hidden shrink-0">
+                  <div className="h-48 bg-slate-200 dark:bg-slate-700 relative overflow-hidden shrink-0">
                     {agent.user?.avatar ? (
                       <img src={agent.user.avatar} alt={agent.user?.name || 'Agent'} className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500" onError={(e) => e.target.src = 'https://via.placeholder.com/300'} />
                     ) : (
@@ -147,7 +147,7 @@ export default function BrokersPage() {
                       <p className="text-[11px] text-[#4B566B] mb-1 truncate">{agent.city || 'Hyderabad'}, {agent.state || 'Telangana'}</p>
                       <p className="text-[11px] text-[#4B566B] truncate">Specialization: {agent.specialization || 'Residential Sales'}</p>
                     </div>
-                    <div className="mt-4 pt-3 border-t border-slate-100">
+                    <div className="mt-4 pt-3 border-t border-slate-100 dark:border-slate-800/50">
                       <p className="text-xs font-bold text-[#1D293D]">Deals Closed: {agent.dealsClosed || '150+'}</p>
                     </div>
                   </div>

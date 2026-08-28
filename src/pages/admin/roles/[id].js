@@ -143,14 +143,14 @@ export default function AdminRoleEditor() {
         
         <main className="flex-1 p-6 lg:p-8 max-w-5xl mx-auto w-full">
           <div className="mb-6 flex items-center gap-4">
-            <Link href="/admin/roles" className="w-10 h-10 rounded-full bg-white dark:bg-slate-800 border border-slate-200 dark:border-slate-700 flex items-center justify-center text-slate-500 hover:text-brand-600 hover:border-brand-200 transition-colors">
+            <Link href="/admin/roles" className="w-10 h-10 rounded-full bg-white dark:bg-slate-800 border border-slate-200 dark:border-slate-700 flex items-center justify-center text-slate-500 dark:text-slate-400 hover:text-brand-600 hover:border-brand-200 transition-colors">
               <FiArrowLeft />
             </Link>
             <div>
               <h1 className="text-2xl font-bold text-slate-900 dark:text-white flex items-center gap-2">
                 <FiShield className="text-brand-600" /> {isNew ? 'Create New Role' : 'Edit Role'}
               </h1>
-              <p className="text-sm text-slate-500">{isNew ? 'Define a new RBAC role and its permissions.' : 'Modify role details and access capabilities.'}</p>
+              <p className="text-sm text-slate-500 dark:text-slate-400">{isNew ? 'Define a new RBAC role and its permissions.' : 'Modify role details and access capabilities.'}</p>
             </div>
           </div>
 
@@ -168,7 +168,7 @@ export default function AdminRoleEditor() {
                     disabled={formData.isSystem}
                     value={formData.name}
                     onChange={(e) => setFormData({...formData, name: e.target.value, slug: e.target.value.toLowerCase().replace(/[^a-z0-9]+/g, '-')})}
-                    className="w-full px-4 py-2.5 rounded-xl border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-900 focus:outline-none focus:border-brand-500 disabled:bg-slate-50 disabled:text-slate-500"
+                    className="w-full px-4 py-2.5 rounded-xl border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-900 focus:outline-none focus:border-brand-500 disabled:bg-slate-50 dark:bg-slate-800/50 disabled:text-slate-500 dark:text-slate-400"
                     placeholder="e.g. Content Moderator"
                   />
                 </div>
@@ -180,7 +180,7 @@ export default function AdminRoleEditor() {
                     disabled={formData.isSystem || !isNew}
                     value={formData.slug}
                     onChange={(e) => setFormData({...formData, slug: e.target.value.toLowerCase().replace(/[^a-z0-9-]+/g, '')})}
-                    className="w-full px-4 py-2.5 rounded-xl border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-900/50 text-slate-500 focus:outline-none disabled:cursor-not-allowed"
+                    className="w-full px-4 py-2.5 rounded-xl border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-900/50 text-slate-500 dark:text-slate-400 focus:outline-none disabled:cursor-not-allowed"
                     placeholder="e.g. content-moderator"
                   />
                 </div>
@@ -191,7 +191,7 @@ export default function AdminRoleEditor() {
                     disabled={formData.isSystem}
                     value={formData.description}
                     onChange={(e) => setFormData({...formData, description: e.target.value})}
-                    className="w-full px-4 py-2.5 rounded-xl border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-900 focus:outline-none focus:border-brand-500 disabled:bg-slate-50 disabled:text-slate-500"
+                    className="w-full px-4 py-2.5 rounded-xl border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-900 focus:outline-none focus:border-brand-500 disabled:bg-slate-50 dark:bg-slate-800/50 disabled:text-slate-500 dark:text-slate-400"
                     placeholder="Brief description of what users with this role can do..."
                   />
                 </div>
@@ -203,7 +203,7 @@ export default function AdminRoleEditor() {
               <div className="p-6 border-b border-slate-200 dark:border-slate-700 flex justify-between items-center">
                 <div>
                   <h3 className="text-lg font-bold text-slate-900 dark:text-white">Permissions Matrix</h3>
-                  <p className="text-sm text-slate-500 mt-1">Toggle the capabilities this role should possess across different platform modules.</p>
+                  <p className="text-sm text-slate-500 dark:text-slate-400 mt-1">Toggle the capabilities this role should possess across different platform modules.</p>
                 </div>
                 {!formData.isSystem && (
                   <button type="button" onClick={handleGlobalSelectAll} className="px-4 py-2 bg-slate-100 dark:bg-slate-700 text-slate-700 dark:text-slate-200 rounded-lg text-sm font-medium hover:bg-slate-200 dark:hover:bg-slate-600 transition">
@@ -235,7 +235,7 @@ export default function AdminRoleEditor() {
                               disabled={formData.isSystem}
                               checked={isEnabled}
                               onChange={() => handleTogglePermission(moduleName, action)}
-                              className="w-4 h-4 rounded border-slate-300 text-brand-600 focus:ring-brand-500 disabled:cursor-not-allowed"
+                              className="w-4 h-4 rounded border-slate-300 dark:border-slate-700 text-brand-600 focus:ring-brand-500 disabled:cursor-not-allowed"
                             />
                             <span className="capitalize text-slate-600 dark:text-slate-400">{action.replace(/([A-Z])/g, ' $1').trim()}</span>
                           </label>
@@ -251,7 +251,7 @@ export default function AdminRoleEditor() {
             <div className="flex justify-end gap-4">
               <Link
                 href="/admin/roles"
-                className="px-6 py-2.5 rounded-xl font-medium text-slate-600 hover:bg-slate-100 transition-colors"
+                className="px-6 py-2.5 rounded-xl font-medium text-slate-600 dark:text-slate-400 hover:bg-slate-100 dark:bg-slate-800 transition-colors"
               >
                 Cancel
               </Link>

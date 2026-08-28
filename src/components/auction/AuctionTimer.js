@@ -34,12 +34,12 @@ export default function AuctionTimer({ startTime, endTime, status }) {
   }, [startTime, endTime, status]);
 
   if (status === 'sold' || status === 'completed') {
-    return <div className="text-center font-bold text-slate-500 py-4">Auction Ended</div>;
+    return <div className="text-center font-bold text-slate-500 dark:text-slate-400 py-4">Auction Ended</div>;
   }
 
   return (
     <div>
-      <p className="text-xs text-slate-500 font-bold mb-2 uppercase tracking-wider">{status === 'upcoming' ? 'Time until auction' : 'Time remaining'}</p>
+      <p className="text-xs text-slate-500 dark:text-slate-400 font-bold mb-2 uppercase tracking-wider">{status === 'upcoming' ? 'Time until auction' : 'Time remaining'}</p>
       <div className="flex justify-between items-center bg-brand-50 rounded-xl p-3 border border-brand-100">
         <div className="text-center flex-1">
           <p className="text-xl font-bold text-brand-600">{String(timeLeft.days).padStart(2, '0')}</p>

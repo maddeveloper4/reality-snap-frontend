@@ -54,7 +54,7 @@ export default function VendorLogin() {
       <Head>
         <title>Vendor Portal | Reality Snap</title>
       </Head>
-      <div className="min-h-screen flex bg-white font-sans overflow-hidden">
+      <div className="min-h-screen flex bg-white dark:bg-slate-900 font-sans overflow-hidden">
         
         {/* Left Side - Image/Brand Area */}
         <div className="hidden lg:flex lg:w-1/2 relative bg-slate-900">
@@ -97,7 +97,7 @@ export default function VendorLogin() {
         </div>
 
         {/* Right Side - Form Area */}
-        <div className="w-full lg:w-1/2 flex items-center justify-center p-8 sm:p-16 lg:p-24 bg-white relative">
+        <div className="w-full lg:w-1/2 flex items-center justify-center p-8 sm:p-16 lg:p-24 bg-white dark:bg-slate-900 relative">
           
           <Link href="/" className="lg:hidden absolute top-8 left-8 text-2xl font-black tracking-tighter text-[#1D293D] inline-flex items-center gap-2">
             <div className="w-8 h-8 bg-[#0E9B00] rounded-lg flex items-center justify-center">
@@ -137,7 +137,7 @@ export default function VendorLogin() {
                       value={form.email}
                       onChange={handleChange}
                       placeholder="Enter your email"
-                      className="w-full pl-12 pr-4 py-3.5 bg-[#F4F6F9] border-2 border-transparent focus:border-[#0E9B00]/30 focus:bg-white rounded-xl text-sm font-medium text-[#1D293D] outline-none transition-all placeholder:text-[#94A3B8]"
+                      className="w-full pl-12 pr-4 py-3.5 bg-[#F4F6F9] border-2 border-transparent focus:border-[#0E9B00]/30 focus:bg-white dark:bg-slate-900 rounded-xl text-sm font-medium text-[#1D293D] outline-none transition-all placeholder:text-[#94A3B8]"
                     />
                   </div>
                 </div>
@@ -158,7 +158,7 @@ export default function VendorLogin() {
                       value={form.password}
                       onChange={handleChange}
                       placeholder="••••••••"
-                      className="w-full pl-12 pr-4 py-3.5 bg-[#F4F6F9] border-2 border-transparent focus:border-[#0E9B00]/30 focus:bg-white rounded-xl text-sm font-medium text-[#1D293D] outline-none transition-all placeholder:text-[#94A3B8]"
+                      className="w-full pl-12 pr-4 py-3.5 bg-[#F4F6F9] border-2 border-transparent focus:border-[#0E9B00]/30 focus:bg-white dark:bg-slate-900 rounded-xl text-sm font-medium text-[#1D293D] outline-none transition-all placeholder:text-[#94A3B8]"
                     />
                   </div>
                 </div>
@@ -180,12 +180,12 @@ export default function VendorLogin() {
               </button>
             </form>
 
-            <div className="mt-8 pt-8 border-t border-slate-100">
+            <div className="mt-8 pt-8 border-t border-slate-100 dark:border-slate-800/50">
               <p className="text-center text-sm text-[#626A78] mb-4">Want to try it out first?</p>
               <button 
                 onClick={handleDemoLogin}
                 type="button"
-                className="w-full py-3 bg-slate-100 hover:bg-slate-200 text-[#1D293D] rounded-xl font-bold transition-colors text-sm"
+                className="w-full py-3 bg-slate-100 dark:bg-slate-800 hover:bg-slate-200 dark:bg-slate-700 text-[#1D293D] rounded-xl font-bold transition-colors text-sm"
               >
                 Login as Demo Vendor
               </button>

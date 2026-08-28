@@ -211,7 +211,7 @@ export default function DashboardSettings() {
             </div>
           </div>
         ) : (
-          <p className="text-sm text-slate-500">Unable to load preferences.</p>
+          <p className="text-sm text-slate-500 dark:text-slate-400">Unable to load preferences.</p>
         )}
       </div>
 
@@ -259,14 +259,14 @@ export default function DashboardSettings() {
               </div>
             </div>
             <div className="flex justify-end gap-2 pt-2">
-              <button type="button" onClick={() => setShowAddressForm(false)} className="px-4 py-2 text-sm text-slate-600 hover:bg-slate-200 dark:hover:bg-slate-800 rounded-lg">Cancel</button>
+              <button type="button" onClick={() => setShowAddressForm(false)} className="px-4 py-2 text-sm text-slate-600 dark:text-slate-400 hover:bg-slate-200 dark:hover:bg-slate-800 rounded-lg">Cancel</button>
               <button type="submit" disabled={addrLoading} className="px-4 py-2 bg-brand-600 text-white rounded-lg text-sm font-medium hover:bg-brand-700 disabled:opacity-50">Save Address</button>
             </div>
           </form>
         )}
 
         {addresses.length === 0 ? (
-          <p className="text-sm text-slate-500">No addresses saved yet.</p>
+          <p className="text-sm text-slate-500 dark:text-slate-400">No addresses saved yet.</p>
         ) : (
           <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
             {addresses.map((addr) => (
@@ -290,7 +290,7 @@ export default function DashboardSettings() {
 
       <div className="bg-white dark:bg-slate-800 rounded-xl border border-slate-200 dark:border-slate-700 p-6 mb-6">
         <h2 className="text-lg font-semibold text-slate-900 dark:text-white mb-1 flex items-center gap-2"><FiPhone className="text-brand-600" /> Phone Verification</h2>
-        <p className="text-sm text-slate-500 mb-4">Verify your phone number to secure your account and receive important alerts.</p>
+        <p className="text-sm text-slate-500 dark:text-slate-400 mb-4">Verify your phone number to secure your account and receive important alerts.</p>
         {phoneVerified ? (
           <div className="flex items-center gap-2 text-green-600 font-medium">
             <FiCheckCircle /> Phone number verified!
@@ -340,7 +340,7 @@ export default function DashboardSettings() {
 
       <div className="bg-white dark:bg-slate-800 rounded-xl border border-red-200 dark:border-red-800 p-6">
         <h2 className="text-lg font-semibold text-red-600 mb-2 flex items-center gap-2"><FiTrash2 /> Danger Zone</h2>
-        <p className="text-sm text-slate-500 mb-4">Once you delete your account, there is no going back. Please be certain.</p>
+        <p className="text-sm text-slate-500 dark:text-slate-400 mb-4">Once you delete your account, there is no going back. Please be certain.</p>
         <button className="px-6 py-2.5 border border-red-300 text-red-600 rounded-lg text-sm font-medium hover:bg-red-50 dark:hover:bg-red-900/10">Delete Account</button>
       </div>
     </>

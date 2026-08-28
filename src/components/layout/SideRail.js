@@ -94,7 +94,7 @@ export default function SideRail() {
               className={`grid place-items-center w-11 h-11 rounded-xl transition-all duration-300 ease-[cubic-bezier(0.34,1.56,0.64,1)] ${
                 active
                   ? 'bg-brand-50 dark:bg-brand-500/15'
-                  : 'group-hover:bg-sand-100 dark:group-hover:bg-white/5'
+                  : 'group-hover:bg-sand-100 dark:group-hover:bg-white dark:bg-slate-900/5'
               } group-hover:-translate-y-1`}
             >
               <Icon size={20} />

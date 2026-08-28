@@ -176,7 +176,7 @@ export default function PropertyMap({ properties = [], isDrawingMode, onPolygonC
                 { enableHighAccuracy: true, timeout: 10000, maximumAge: 0 }
               );
             }}
-            className="bg-white px-3 py-2 rounded-lg shadow-[0_4px_12px_rgba(0,0,0,0.1)] border border-slate-200 text-slate-700 hover:bg-slate-50 flex items-center gap-2 font-medium text-sm transition-colors w-fit"
+            className="bg-white dark:bg-slate-900 px-3 py-2 rounded-lg shadow-[0_4px_12px_rgba(0,0,0,0.1)] border border-slate-200 dark:border-slate-800 text-slate-700 dark:text-slate-300 hover:bg-slate-50 dark:bg-slate-800/50 flex items-center gap-2 font-medium text-sm transition-colors w-fit"
             title="Find my location"
           >
             <FiNavigation size={16} /> Locate Me
@@ -189,7 +189,7 @@ export default function PropertyMap({ properties = [], isDrawingMode, onPolygonC
               e.stopPropagation();
               setIsSatellite(!isSatellite);
             }}
-            className="bg-white px-3 py-2 rounded-lg shadow-[0_4px_12px_rgba(0,0,0,0.1)] border border-slate-200 text-slate-700 hover:bg-slate-50 flex items-center gap-2 font-medium text-sm transition-colors w-fit"
+            className="bg-white dark:bg-slate-900 px-3 py-2 rounded-lg shadow-[0_4px_12px_rgba(0,0,0,0.1)] border border-slate-200 dark:border-slate-800 text-slate-700 dark:text-slate-300 hover:bg-slate-50 dark:bg-slate-800/50 flex items-center gap-2 font-medium text-sm transition-colors w-fit"
           >
             <FiMap size={16} /> {isSatellite ? 'Default Map' : 'Satellite View'}
           </button>
@@ -251,9 +251,9 @@ export default function PropertyMap({ properties = [], isDrawingMode, onPolygonC
               }}
             >
               <div className="relative w-12 h-12 cursor-pointer transition-transform duration-200 hover:scale-110 hover:z-50">
-                <div className="absolute inset-0 bg-white rounded-lg shadow-lg border-2 border-white overflow-hidden flex items-center justify-center bg-slate-50">
+                <div className="absolute inset-0 bg-white dark:bg-slate-900 rounded-lg shadow-lg border-2 border-white overflow-hidden flex items-center justify-center bg-slate-50 dark:bg-slate-800/50">
                   {imageUrl ? (
-                    <img src={imageUrl} className="w-full h-full object-cover z-10 bg-white" alt="Property marker" />
+                    <img src={imageUrl} className="w-full h-full object-cover z-10 bg-white dark:bg-slate-900" alt="Property marker" />
                   ) : (
                     <FiHome className="w-6 h-6 text-slate-400" />
                   )}
@@ -275,23 +275,23 @@ export default function PropertyMap({ properties = [], isDrawingMode, onPolygonC
             closeOnClick={true}
             className="property-popup"
           >
-            <div className="w-56 overflow-hidden rounded-xl bg-white shadow-xl">
+            <div className="w-56 overflow-hidden rounded-xl bg-white dark:bg-slate-900 shadow-xl">
               {(popupInfo.media?.[0] || popupInfo.images?.[0]) && (
-                <div className="h-32 w-full bg-slate-200 relative">
+                <div className="h-32 w-full bg-slate-200 dark:bg-slate-700 relative">
                   <img src={popupInfo.media?.[0]?.url || popupInfo.images?.[0]?.url} alt={popupInfo.title} className="w-full h-full object-cover" />
                 </div>
               )}
               <div className="p-3">
-                <h4 className="font-bold text-sm text-slate-900 truncate mb-1">{popupInfo.title}</h4>
-                <p className="text-xs text-slate-500 mb-2 truncate flex items-center gap-1">
+                <h4 className="font-bold text-sm text-slate-900 dark:text-white truncate mb-1">{popupInfo.title}</h4>
+                <p className="text-xs text-slate-500 dark:text-slate-400 mb-2 truncate flex items-center gap-1">
                   <FiMapPin size={10} /> {popupInfo.locality || popupInfo.city || 'Unknown Location'}
                 </p>
-                <div className="flex justify-between items-center mt-2 pt-2 border-t border-slate-100">
+                <div className="flex justify-between items-center mt-2 pt-2 border-t border-slate-100 dark:border-slate-800/50">
                   <div className="font-bold text-[#0E9B00] text-sm">
                     {formatPrice(popupInfo.price)}
                   </div>
                   <div className="flex gap-3">
-                    <a href={`https://www.google.com/maps/search/?api=1&query=${popupInfo.location.coordinates[1]},${popupInfo.location.coordinates[0]}`} target="_blank" rel="noopener noreferrer" className="text-xs font-bold text-slate-500 hover:text-slate-800 flex items-center gap-1 transition-colors">
+                    <a href={`https://www.google.com/maps/search/?api=1&query=${popupInfo.location.coordinates[1]},${popupInfo.location.coordinates[0]}`} target="_blank" rel="noopener noreferrer" className="text-xs font-bold text-slate-500 dark:text-slate-400 hover:text-slate-800 dark:text-slate-200 flex items-center gap-1 transition-colors">
                       Maps <FiExternalLink size={10} />
                     </a>
                     <Link href={`/properties/${popupInfo._id}`} className="text-xs font-bold text-blue-600 hover:underline flex items-center gap-1">

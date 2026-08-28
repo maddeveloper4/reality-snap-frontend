@@ -106,7 +106,7 @@ export default function AdminSettings() {
 
           <div className="bg-white dark:bg-slate-800 rounded-xl border border-slate-200 dark:border-slate-700 p-6">
             <h2 className="text-lg font-semibold text-slate-900 dark:text-white mb-4 flex items-center gap-2"><FiDownload /> Data Export</h2>
-            <p className="text-sm text-slate-500 mb-4">Export platform data as CSV files.</p>
+            <p className="text-sm text-slate-500 dark:text-slate-400 mb-4">Export platform data as CSV files.</p>
             <div className="flex flex-wrap gap-3">
               {['users', 'properties', 'leads', 'subscriptions', 'payments'].map((type) => (
                 <button key={type} onClick={() => handleExport(type)} className="px-4 py-2.5 border border-slate-200 dark:border-slate-700 rounded-lg text-sm font-medium hover:bg-slate-50 dark:hover:bg-slate-700 flex items-center gap-2 capitalize"><FiDownload size={14} /> {type}</button>

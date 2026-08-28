@@ -71,7 +71,7 @@ export default function SitemapPage() {
       <div className="max-w-6xl mx-auto px-4 py-12">
         <div className="mb-10">
           <h1 className="text-3xl font-bold text-slate-900 dark:text-white mb-3">Sitemap</h1>
-          <p className="text-slate-500 max-w-xl">A complete directory of every section of Reality Snap. Find exactly what you&apos;re looking for.</p>
+          <p className="text-slate-500 dark:text-slate-400 max-w-xl">A complete directory of every section of Reality Snap. Find exactly what you&apos;re looking for.</p>
         </div>
 
         <div className="grid sm:grid-cols-2 lg:grid-cols-3 gap-6">

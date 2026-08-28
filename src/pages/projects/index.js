@@ -84,7 +84,7 @@ export default function ProjectsPage() {
       {loading ? (
         <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-6">{[...Array(6)].map((_, i) => <div key={i} className="h-72 bg-slate-200 dark:bg-slate-800 rounded-xl animate-pulse"></div>)}</div>
       ) : projects.length === 0 ? (
-        <div className="text-center py-20"><p className="text-slate-500">No projects found.</p></div>
+        <div className="text-center py-20"><p className="text-slate-500 dark:text-slate-400">No projects found.</p></div>
       ) : (
         <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-6">
           {projects.map((project) => (
@@ -100,11 +100,11 @@ export default function ProjectsPage() {
                   {project.reraNumber && <span className="flex items-center gap-1 text-xs text-green-600"><FiCheck size={10} /> RERA</span>}
                 </div>
                 <h3 className="font-semibold text-slate-900 dark:text-white">{project.name}</h3>
-                <p className="text-sm text-slate-500 flex items-center gap-1 mt-1"><FiMapPin size={12} /> {project.address?.locality}, {project.address?.city}</p>
+                <p className="text-sm text-slate-500 dark:text-slate-400 flex items-center gap-1 mt-1"><FiMapPin size={12} /> {project.address?.locality}, {project.address?.city}</p>
                 <div className="flex items-center justify-between mt-3">
                   <span className="text-brand-600 font-semibold">{formatPrice(project.priceRange?.min)} - {formatPrice(project.priceRange?.max)}</span>
                 </div>
-                <div className="flex items-center gap-3 mt-2 text-xs text-slate-500">
+                <div className="flex items-center gap-3 mt-2 text-xs text-slate-500 dark:text-slate-400">
                   {project.possessionDate && <span className="flex items-center gap-1"><FiCalendar size={10} /> {new Date(project.possessionDate).toLocaleDateString('en-IN', { month: 'short', year: 'numeric' })}</span>}
                   {project.builder?.name && <span>by {project.builder.name}</span>}
                 </div>

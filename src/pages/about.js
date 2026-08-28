@@ -50,7 +50,7 @@ export default function AboutPage() {
               {[['11+', 'Property Categories'], ['EN · తెలుగు', 'Bilingual Platform'], ['AI', 'Powered Insights'], ['100%', 'Verified Focus']].map(([stat, label]) => (
                 <div key={label}>
                   <div className="text-2xl font-bold text-brand-600">{stat}</div>
-                  <div className="text-sm text-slate-500 mt-1">{label}</div>
+                  <div className="text-sm text-slate-500 dark:text-slate-400 mt-1">{label}</div>
                 </div>
               ))}
             </div>
@@ -66,7 +66,7 @@ export default function AboutPage() {
                 <o.icon size={22} />
               </div>
               <h3 className="font-semibold text-slate-900 dark:text-white mb-2">{o.title}</h3>
-              <p className="text-sm text-slate-500 leading-relaxed">{o.desc}</p>
+              <p className="text-sm text-slate-500 dark:text-slate-400 leading-relaxed">{o.desc}</p>
             </div>
           ))}
         </div>
@@ -80,7 +80,7 @@ export default function AboutPage() {
                 <v.icon size={24} />
               </div>
               <h3 className="font-semibold text-slate-900 dark:text-white mb-2">{v.title}</h3>
-              <p className="text-sm text-slate-500">{v.desc}</p>
+              <p className="text-sm text-slate-500 dark:text-slate-400">{v.desc}</p>
             </div>
           ))}
         </div>
@@ -88,7 +88,7 @@ export default function AboutPage() {
         {/* CTA */}
         <div className="bg-slate-50 dark:bg-slate-800/50 rounded-2xl p-8 md:p-12 text-center border border-slate-200 dark:border-slate-700">
           <h2 className="text-2xl font-bold text-slate-900 dark:text-white mb-3">Ready to find your place?</h2>
-          <p className="text-slate-500 mb-6 max-w-xl mx-auto">Start exploring verified listings, new projects, and AI-powered insights today.</p>
+          <p className="text-slate-500 dark:text-slate-400 mb-6 max-w-xl mx-auto">Start exploring verified listings, new projects, and AI-powered insights today.</p>
           <div className="flex flex-wrap gap-3 justify-center">
             <Link href="/properties" className="px-6 py-3 bg-brand-600 text-white rounded-lg font-medium hover:bg-brand-700 transition">Browse Properties</Link>
             <Link href="/contact" className="px-6 py-3 border border-slate-200 dark:border-slate-700 text-slate-700 dark:text-slate-200 rounded-lg font-medium hover:bg-white dark:hover:bg-slate-800 transition">Contact Us</Link>

@@ -62,12 +62,12 @@ export default function AdminAuditLogs() {
               <h1 className="text-2xl font-bold text-slate-900 dark:text-white flex items-center gap-2">
                 <FiServer className="text-brand-600" /> System Audit Logs
               </h1>
-              <p className="text-sm text-slate-500">Track and monitor all administrative actions</p>
+              <p className="text-sm text-slate-500 dark:text-slate-400">Track and monitor all administrative actions</p>
             </div>
             <button 
               onClick={handleExport}
               disabled={exporting}
-              className="px-4 py-2 bg-slate-900 text-white dark:bg-white dark:text-slate-900 rounded-lg text-sm font-bold flex items-center gap-2 hover:bg-slate-800 disabled:opacity-70 transition-colors"
+              className="px-4 py-2 bg-slate-900 text-white dark:bg-white dark:text-slate-900 dark:text-white rounded-lg text-sm font-bold flex items-center gap-2 hover:bg-slate-800 disabled:opacity-70 transition-colors"
             >
               <FiDownload /> {exporting ? 'Exporting...' : 'Export Logs'}
             </button>
@@ -97,7 +97,7 @@ export default function AdminAuditLogs() {
             {/* Table */}
             <div className="overflow-x-auto">
               <table className="w-full text-sm text-left">
-                <thead className="bg-slate-50 dark:bg-slate-800/50 text-slate-500 font-medium border-b border-slate-200 dark:border-slate-700">
+                <thead className="bg-slate-50 dark:bg-slate-800/50 text-slate-500 dark:text-slate-400 font-medium border-b border-slate-200 dark:border-slate-700">
                   <tr>
                     <th className="px-4 py-3">Timestamp</th>
                     <th className="px-4 py-3">Admin User</th>
@@ -109,21 +109,21 @@ export default function AdminAuditLogs() {
                 <tbody className="divide-y divide-slate-100 dark:divide-slate-700/50">
                   {loading ? (
                     <tr>
-                      <td colSpan="5" className="px-4 py-8 text-center text-slate-500">
+                      <td colSpan="5" className="px-4 py-8 text-center text-slate-500 dark:text-slate-400">
                         <div className="flex justify-center mb-2"><FiActivity className="animate-pulse" size={24} /></div>
                         Loading logs...
                       </td>
                     </tr>
                   ) : logs.length === 0 ? (
                     <tr>
-                      <td colSpan="5" className="px-4 py-8 text-center text-slate-500">
+                      <td colSpan="5" className="px-4 py-8 text-center text-slate-500 dark:text-slate-400">
                         No logs found matching your criteria.
                       </td>
                     </tr>
                   ) : (
                     logs.map((log) => (
                       <tr key={log._id} className="hover:bg-slate-50 dark:hover:bg-slate-700/20">
-                        <td className="px-4 py-3 text-slate-500 whitespace-nowrap">
+                        <td className="px-4 py-3 text-slate-500 dark:text-slate-400 whitespace-nowrap">
                           {new Date(log.createdAt).toLocaleString()}
                         </td>
                         <td className="px-4 py-3 font-medium text-slate-900 dark:text-white">
@@ -141,7 +141,7 @@ export default function AdminAuditLogs() {
                         <td className="px-4 py-3 text-slate-700 dark:text-slate-300">
                           {log.targetModel} ({log.targetId})
                         </td>
-                        <td className="px-4 py-3 text-slate-500 truncate max-w-[200px]" title={JSON.stringify(log.details)}>
+                        <td className="px-4 py-3 text-slate-500 dark:text-slate-400 truncate max-w-[200px]" title={JSON.stringify(log.details)}>
                           {JSON.stringify(log.details)}
                         </td>
                       </tr>

@@ -38,8 +38,8 @@ export default function SupportDashboard() {
       case 'open': return 'bg-amber-100 text-amber-700';
       case 'in_progress': return 'bg-blue-100 text-blue-700';
       case 'resolved': return 'bg-green-100 text-green-700';
-      case 'closed': return 'bg-slate-100 text-slate-700';
-      default: return 'bg-slate-100 text-slate-700';
+      case 'closed': return 'bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-300';
+      default: return 'bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-300';
     }
   };
 
@@ -52,7 +52,7 @@ export default function SupportDashboard() {
           <div className="flex justify-between items-center mb-8">
             <div>
               <h1 className="text-2xl font-bold text-slate-900 dark:text-white">Help & Support</h1>
-              <p className="text-sm text-slate-500">Manage your support tickets and inquiries.</p>
+              <p className="text-sm text-slate-500 dark:text-slate-400">Manage your support tickets and inquiries.</p>
             </div>
             <Link href="/dashboard/support/new" className="flex items-center gap-2 px-4 py-2 bg-brand-600 text-white rounded-lg text-sm font-medium hover:bg-brand-700 transition-colors">
               <FiPlus /> New Ticket
@@ -74,7 +74,7 @@ export default function SupportDashboard() {
                       </div>
                       <div>
                         <h3 className="font-bold text-slate-900 dark:text-white mb-1">{ticket.subject}</h3>
-                        <div className="flex items-center gap-3 text-xs text-slate-500">
+                        <div className="flex items-center gap-3 text-xs text-slate-500 dark:text-slate-400">
                           <span className="capitalize bg-slate-100 dark:bg-slate-700 px-2 py-0.5 rounded text-slate-600 dark:text-slate-300">
                             {ticket.category?.replace(/_/g, ' ')}
                           </span>
@@ -95,7 +95,7 @@ export default function SupportDashboard() {
                 <FiMessageSquare className="text-slate-400" size={24} />
               </div>
               <h3 className="text-lg font-bold text-slate-900 dark:text-white mb-2">No support tickets</h3>
-              <p className="text-slate-500 text-sm mb-6 max-w-md mx-auto">You haven't opened any support tickets yet. Need help with a listing or your account?</p>
+              <p className="text-slate-500 dark:text-slate-400 text-sm mb-6 max-w-md mx-auto">You haven't opened any support tickets yet. Need help with a listing or your account?</p>
               <Link href="/dashboard/support/new" className="px-6 py-2.5 bg-brand-600 text-white rounded-lg text-sm font-medium hover:bg-brand-700 transition-colors">
                 Create a Ticket
               </Link>
