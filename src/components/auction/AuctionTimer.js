@@ -7,7 +7,7 @@ export default function AuctionTimer({ startTime, endTime, status }) {
     let targetDate;
     if (status === 'upcoming') {
       targetDate = new Date(startTime).getTime();
-    } else if (status === 'live') {
+    } else if (status === 'active' || status === 'live') {
       targetDate = new Date(endTime).getTime();
     } else {
       return; // Sold or completed, no timer needed
