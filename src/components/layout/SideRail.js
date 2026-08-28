@@ -30,7 +30,6 @@ export function getRailItems(user) {
       { href: '/properties?view=map', label: 'Maps', icon: FiMapPin },
       { href: '/magazine', label: 'Magazine', icon: FiBookOpen },
       { href: '/admin', label: 'Admin', icon: FiShield },
-      { href: '/auction', label: 'Auction', icon: FaGavel },
     ];
   }
 
