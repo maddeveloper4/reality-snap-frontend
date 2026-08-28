@@ -39,7 +39,7 @@ export default function ContactPage() {
       <div className="max-w-6xl mx-auto px-4 py-8">
         <div className="text-center mb-10">
           <h1 className="text-3xl font-bold text-slate-900 dark:text-white mb-3">Get in Touch</h1>
-          <p className="text-slate-500 max-w-xl mx-auto">Have a question about a listing, your account, or partnering with us? We&apos;d love to hear from you.</p>
+          <p className="text-slate-500 dark:text-slate-400 max-w-xl mx-auto">Have a question about a listing, your account, or partnering with us? We&apos;d love to hear from you.</p>
         </div>
 
         <div className="grid lg:grid-cols-3 gap-6 mb-10">
@@ -50,7 +50,7 @@ export default function ContactPage() {
                   <c.icon size={20} />
                 </div>
                 <h3 className="font-semibold text-slate-900 dark:text-white mb-1">{c.title}</h3>
-                {c.lines.map((l) => <p key={l} className="text-sm text-slate-500">{l}</p>)}
+                {c.lines.map((l) => <p key={l} className="text-sm text-slate-500 dark:text-slate-400">{l}</p>)}
               </>
             );
             return c.href ? (

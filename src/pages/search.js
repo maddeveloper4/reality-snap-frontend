@@ -61,7 +61,7 @@ export default function GlobalSearch() {
                 value={query}
                 onChange={(e) => setQuery(e.target.value)}
                 placeholder="Search properties, projects, builders..."
-                className="w-full pl-12 pr-4 py-4 rounded-xl outline-none focus:ring-2 focus:ring-brand-400 text-slate-900"
+                className="w-full pl-12 pr-4 py-4 rounded-xl outline-none focus:ring-2 focus:ring-brand-400 text-slate-900 dark:text-white"
               />
             </div>
             <button 
@@ -76,9 +76,9 @@ export default function GlobalSearch() {
 
       <div className="max-w-6xl mx-auto px-4 py-10">
         {loading ? (
-          <div className="text-center py-20 text-slate-500">Searching...</div>
+          <div className="text-center py-20 text-slate-500 dark:text-slate-400">Searching...</div>
         ) : (!results.properties?.length && !results.projects?.length && !results.builders?.length) && query ? (
-          <div className="text-center py-20 text-slate-500">
+          <div className="text-center py-20 text-slate-500 dark:text-slate-400">
             <FiSearch className="mx-auto text-5xl mb-4 opacity-20" />
             <h3 className="text-xl font-medium text-slate-700 dark:text-slate-200">No results found for "{query}"</h3>
             <p className="mt-2">Try adjusting your search keywords.</p>
@@ -101,7 +101,7 @@ export default function GlobalSearch() {
                       <div className="p-4">
                         <div className="text-brand-600 font-bold mb-1">{formatPrice(p.price)}</div>
                         <h3 className="font-semibold text-slate-900 dark:text-white line-clamp-1">{p.title}</h3>
-                        <p className="text-sm text-slate-500 line-clamp-1">{p.address?.locality || p.address?.city}</p>
+                        <p className="text-sm text-slate-500 dark:text-slate-400 line-clamp-1">{p.address?.locality || p.address?.city}</p>
                       </div>
                     </Link>
                   ))}
@@ -121,7 +121,7 @@ export default function GlobalSearch() {
                     <Link key={p._id} href={`/projects/${p.slug || p._id}`} className="bg-white dark:bg-slate-800 rounded-xl overflow-hidden border border-slate-200 dark:border-slate-700 hover:shadow-lg transition">
                       <div className="p-4">
                         <h3 className="font-bold text-lg text-slate-900 dark:text-white line-clamp-1">{p.name}</h3>
-                        <p className="text-sm text-slate-500 mt-1 line-clamp-1">{p.address?.locality || p.address?.city}</p>
+                        <p className="text-sm text-slate-500 dark:text-slate-400 mt-1 line-clamp-1">{p.address?.locality || p.address?.city}</p>
                         <span className="inline-block mt-3 text-xs bg-slate-100 dark:bg-slate-700 px-2 py-1 rounded capitalize">
                           {p.status?.replace(/_/g, ' ')}
                         </span>
@@ -147,7 +147,7 @@ export default function GlobalSearch() {
                       </div>
                       <div>
                         <div className="font-semibold text-slate-900 dark:text-white line-clamp-1">{b.name}</div>
-                        <div className="text-xs text-slate-500 capitalize">{b.role}</div>
+                        <div className="text-xs text-slate-500 dark:text-slate-400 capitalize">{b.role}</div>
                       </div>
                     </Link>
                   ))}

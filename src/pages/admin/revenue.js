@@ -52,34 +52,49 @@ export default function AdminRevenue() {
             <>
               <div className="grid sm:grid-cols-4 gap-4 mb-6">
                 <div className="bg-white dark:bg-slate-800 rounded-xl border border-slate-200 dark:border-slate-700 p-5">
-                  <p className="text-sm text-slate-500 mb-1">Total Revenue</p>
-                  <p className="text-2xl font-bold text-slate-900 dark:text-white">{formatPrice(revenue?.totalRevenue || 0)}</p>
+                  <p className="text-sm text-slate-500 dark:text-slate-400 mb-1">Total Revenue</p>
+                  <p className="text-2xl font-bold text-slate-900 dark:text-white">{formatPrice(revenue?.financials?.totalRevenue || 0)}</p>
                 </div>
                 <div className="bg-white dark:bg-slate-800 rounded-xl border border-slate-200 dark:border-slate-700 p-5">
-                  <p className="text-sm text-slate-500 mb-1">MRR</p>
-                  <p className="text-2xl font-bold text-green-600">{formatPrice(revenue?.mrr || 0)}</p>
+                  <p className="text-sm text-slate-500 dark:text-slate-400 mb-1">MRR</p>
+                  <p className="text-2xl font-bold text-green-600">{formatPrice(revenue?.financials?.mrr || 0)}</p>
                 </div>
                 <div className="bg-white dark:bg-slate-800 rounded-xl border border-slate-200 dark:border-slate-700 p-5">
-                  <p className="text-sm text-slate-500 mb-1">Transactions</p>
-                  <p className="text-2xl font-bold text-slate-900 dark:text-white">{revenue?.transactions || 0}</p>
+                  <p className="text-sm text-slate-500 dark:text-slate-400 mb-1">ARR</p>
+                  <p className="text-2xl font-bold text-slate-900 dark:text-white">{formatPrice(revenue?.financials?.arr || 0)}</p>
                 </div>
                 <div className="bg-white dark:bg-slate-800 rounded-xl border border-slate-200 dark:border-slate-700 p-5">
-                  <p className="text-sm text-slate-500 mb-1">ARPU</p>
-                  <p className="text-2xl font-bold text-slate-900 dark:text-white">{formatPrice(revenue?.arpu || 0)}</p>
+                  <p className="text-sm text-slate-500 dark:text-slate-400 mb-1">Successful Transactions</p>
+                  <p className="text-2xl font-bold text-slate-900 dark:text-white">{revenue?.financials?.totalSuccessfulTransactions || 0}</p>
                 </div>
               </div>
 
-              {revenue?.breakdown?.length > 0 && (
+              {revenue?.activeSubscribers && (
                 <div className="bg-white dark:bg-slate-800 rounded-xl border border-slate-200 dark:border-slate-700 p-6 mb-6">
-                  <h2 className="text-lg font-semibold text-slate-900 dark:text-white mb-4">Revenue Breakdown</h2>
+                  <h2 className="text-lg font-semibold text-slate-900 dark:text-white mb-4">Active Subscribers by Plan</h2>
+                  <div className="grid grid-cols-2 sm:grid-cols-4 gap-4">
+                    {Object.entries(revenue.activeSubscribers).map(([plan, count]) => (
+                      <div key={plan} className="text-center p-3 bg-slate-50 dark:bg-slate-700/50 rounded-lg">
+                        <p className="text-2xl font-bold text-slate-900 dark:text-white">{count}</p>
+                        <p className="text-xs text-slate-500 dark:text-slate-400 capitalize mt-1">{plan}</p>
+                      </div>
+                    ))}
+                  </div>
+                </div>
+              )}
+
+              {revenue?.financials && (
+                <div className="bg-white dark:bg-slate-800 rounded-xl border border-slate-200 dark:border-slate-700 p-6 mb-6">
+                  <h2 className="text-lg font-semibold text-slate-900 dark:text-white mb-4">Financial Summary</h2>
                   <div className="space-y-3">
-                    {revenue.breakdown.map((item, i) => (
+                    {[
+                      { label: 'Total Discount Given', value: formatPrice(revenue.financials.totalDiscountGiven || 0) },
+                      { label: 'Estimated GST', value: formatPrice(revenue.financials.estimatedGst || 0) },
+                      { label: 'Total Transactions', value: revenue.financials.totalTransactions || 0 },
+                    ].map((item, i) => (
                       <div key={i} className="flex items-center justify-between p-3 bg-slate-50 dark:bg-slate-700/50 rounded-lg">
-                        <div>
-                          <p className="text-sm font-medium text-slate-900 dark:text-white">{item.label || item._id}</p>
-                          <p className="text-xs text-slate-500">{item.count} transactions</p>
-                        </div>
-                        <p className="font-semibold text-slate-900 dark:text-white">{formatPrice(item.total || item.amount)}</p>
+                        <p className="text-sm font-medium text-slate-900 dark:text-white">{item.label}</p>
+                        <p className="font-semibold text-slate-900 dark:text-white">{item.value}</p>
                       </div>
                     ))}
                   </div>
@@ -91,10 +106,10 @@ export default function AdminRevenue() {
                   <h2 className="text-lg font-semibold text-slate-900 dark:text-white mb-4">Recent Payments</h2>
                   <table className="w-full text-sm">
                     <thead><tr className="border-b border-slate-200 dark:border-slate-700">
-                      <th className="text-left py-2 text-slate-500 font-medium">User</th>
-                      <th className="text-left py-2 text-slate-500 font-medium">Plan</th>
-                      <th className="text-left py-2 text-slate-500 font-medium">Amount</th>
-                      <th className="text-left py-2 text-slate-500 font-medium">Date</th>
+                      <th className="text-left py-2 text-slate-500 dark:text-slate-400 font-medium">User</th>
+                      <th className="text-left py-2 text-slate-500 dark:text-slate-400 font-medium">Plan</th>
+                      <th className="text-left py-2 text-slate-500 dark:text-slate-400 font-medium">Amount</th>
+                      <th className="text-left py-2 text-slate-500 dark:text-slate-400 font-medium">Date</th>
                     </tr></thead>
                     <tbody>
                       {revenue.recentPayments.map((p, i) => (
@@ -102,7 +117,7 @@ export default function AdminRevenue() {
                           <td className="py-2 text-slate-900 dark:text-white">{p.user?.name || 'N/A'}</td>
                           <td className="py-2 capitalize text-slate-600 dark:text-slate-300">{p.plan}</td>
                           <td className="py-2 font-medium">{formatPrice(p.amount)}</td>
-                          <td className="py-2 text-slate-500">{new Date(p.createdAt).toLocaleDateString('en-IN')}</td>
+                          <td className="py-2 text-slate-500 dark:text-slate-400">{new Date(p.createdAt).toLocaleDateString('en-IN')}</td>
                         </tr>
                       ))}
                     </tbody>

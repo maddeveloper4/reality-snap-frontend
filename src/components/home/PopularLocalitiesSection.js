@@ -33,7 +33,7 @@ export default function PopularLocalitiesSection({ hotspots = [] }) {
         
         <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
           {localities.map((loc, i) => (
-            <Link href={`/properties?locality=${loc.title}`} key={i} className="group relative h-64 rounded-2xl overflow-hidden shadow-sm bg-slate-100 dark:bg-white/5">
+            <Link href={`/properties?locality=${loc.title}`} key={i} className="group relative h-64 rounded-2xl overflow-hidden shadow-sm bg-slate-100 dark:bg-white dark:bg-slate-900/5">
               <ImageWithFallback src={loc.image} alt={loc.title} className="w-full h-full object-cover group-hover:scale-110 transition-transform duration-500" />
               <div className="absolute inset-0 bg-gradient-to-t from-black/80 via-black/20 to-transparent"></div>
               <div className="absolute inset-0 p-6 flex flex-col justify-end">

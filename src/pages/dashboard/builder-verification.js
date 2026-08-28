@@ -147,7 +147,7 @@ export default function BuilderVerificationPage() {
     }
   };
 
-  if (authLoading || loading) return <div className="min-h-screen bg-slate-50 flex items-center justify-center">Loading...</div>;
+  if (authLoading || loading) return <div className="min-h-screen bg-slate-50 dark:bg-slate-800/50 flex items-center justify-center">Loading...</div>;
 
   return (
     <div className="min-h-screen bg-slate-50 dark:bg-slate-900 flex flex-col">
@@ -169,7 +169,7 @@ export default function BuilderVerificationPage() {
                 </div>
                 <button 
                   onClick={() => setIsEditing(true)}
-                  className="px-4 py-2 bg-white text-emerald-700 font-bold text-sm rounded-lg border border-emerald-200 hover:bg-emerald-100 transition-colors whitespace-nowrap"
+                  className="px-4 py-2 bg-white dark:bg-slate-900 text-emerald-700 font-bold text-sm rounded-lg border border-emerald-200 hover:bg-emerald-100 transition-colors whitespace-nowrap"
                 >
                   Edit Profile
                 </button>
@@ -182,7 +182,7 @@ export default function BuilderVerificationPage() {
                   </div>
                   <div>
                     <h2 className="text-lg font-bold text-slate-900 dark:text-white">Developer Details</h2>
-                    <p className="text-sm text-slate-500">Provide your company's credentials and history.</p>
+                    <p className="text-sm text-slate-500 dark:text-slate-400">Provide your company's credentials and history.</p>
                   </div>
                 </div>
 
@@ -194,7 +194,7 @@ export default function BuilderVerificationPage() {
                       required
                       value={form.name} 
                       onChange={e => setForm({...form, name: e.target.value})} 
-                      className="w-full px-4 py-3 rounded-xl border border-slate-200 focus:border-brand-500 focus:ring-1 focus:ring-brand-500 dark:bg-slate-900 dark:border-slate-700 dark:text-white"
+                      className="w-full px-4 py-3 rounded-xl border border-slate-200 dark:border-slate-800 focus:border-brand-500 focus:ring-1 focus:ring-brand-500 dark:bg-slate-900 dark:border-slate-700 dark:text-white"
                       placeholder="e.g. Prestige Group"
                     />
                   </div>
@@ -209,7 +209,7 @@ export default function BuilderVerificationPage() {
                         max={new Date().getFullYear()}
                         value={form.establishedYear} 
                         onChange={e => setForm({...form, establishedYear: e.target.value})} 
-                        className="w-full px-4 py-3 rounded-xl border border-slate-200 focus:border-brand-500 focus:ring-1 focus:ring-brand-500 dark:bg-slate-900 dark:border-slate-700 dark:text-white"
+                        className="w-full px-4 py-3 rounded-xl border border-slate-200 dark:border-slate-800 focus:border-brand-500 focus:ring-1 focus:ring-brand-500 dark:bg-slate-900 dark:border-slate-700 dark:text-white"
                         placeholder="e.g. 1986"
                       />
                     </div>
@@ -220,7 +220,7 @@ export default function BuilderVerificationPage() {
                         required
                         value={form.city} 
                         onChange={e => setForm({...form, city: e.target.value})} 
-                        className="w-full px-4 py-3 rounded-xl border border-slate-200 focus:border-brand-500 focus:ring-1 focus:ring-brand-500 dark:bg-slate-900 dark:border-slate-700 dark:text-white"
+                        className="w-full px-4 py-3 rounded-xl border border-slate-200 dark:border-slate-800 focus:border-brand-500 focus:ring-1 focus:ring-brand-500 dark:bg-slate-900 dark:border-slate-700 dark:text-white"
                         placeholder="e.g. Bengaluru"
                       />
                     </div>
@@ -234,7 +234,7 @@ export default function BuilderVerificationPage() {
                         required
                         value={form.contactEmail} 
                         onChange={e => setForm({...form, contactEmail: e.target.value})} 
-                        className="w-full px-4 py-3 rounded-xl border border-slate-200 focus:border-brand-500 focus:ring-1 focus:ring-brand-500 dark:bg-slate-900 dark:border-slate-700 dark:text-white"
+                        className="w-full px-4 py-3 rounded-xl border border-slate-200 dark:border-slate-800 focus:border-brand-500 focus:ring-1 focus:ring-brand-500 dark:bg-slate-900 dark:border-slate-700 dark:text-white"
                         placeholder="e.g. sales@prestige.com"
                       />
                     </div>
@@ -245,7 +245,7 @@ export default function BuilderVerificationPage() {
                         required
                         value={form.contactPhone} 
                         onChange={e => setForm({...form, contactPhone: e.target.value})} 
-                        className="w-full px-4 py-3 rounded-xl border border-slate-200 focus:border-brand-500 focus:ring-1 focus:ring-brand-500 dark:bg-slate-900 dark:border-slate-700 dark:text-white"
+                        className="w-full px-4 py-3 rounded-xl border border-slate-200 dark:border-slate-800 focus:border-brand-500 focus:ring-1 focus:ring-brand-500 dark:bg-slate-900 dark:border-slate-700 dark:text-white"
                         placeholder="e.g. +91 9999900000"
                       />
                     </div>
@@ -257,7 +257,7 @@ export default function BuilderVerificationPage() {
                       type="url" 
                       value={form.website} 
                       onChange={e => setForm({...form, website: e.target.value})} 
-                      className="w-full px-4 py-3 rounded-xl border border-slate-200 focus:border-brand-500 focus:ring-1 focus:ring-brand-500 dark:bg-slate-900 dark:border-slate-700 dark:text-white"
+                      className="w-full px-4 py-3 rounded-xl border border-slate-200 dark:border-slate-800 focus:border-brand-500 focus:ring-1 focus:ring-brand-500 dark:bg-slate-900 dark:border-slate-700 dark:text-white"
                       placeholder="e.g. https://www.prestigegroup.com"
                     />
                   </div>
@@ -270,7 +270,7 @@ export default function BuilderVerificationPage() {
                         min="0"
                         value={form.totalProjects} 
                         onChange={e => setForm({...form, totalProjects: Number(e.target.value)})} 
-                        className="w-full px-4 py-3 rounded-xl border border-slate-200 focus:border-brand-500 focus:ring-1 focus:ring-brand-500 dark:bg-slate-900 dark:border-slate-700 dark:text-white"
+                        className="w-full px-4 py-3 rounded-xl border border-slate-200 dark:border-slate-800 focus:border-brand-500 focus:ring-1 focus:ring-brand-500 dark:bg-slate-900 dark:border-slate-700 dark:text-white"
                       />
                     </div>
                     <div>
@@ -280,7 +280,7 @@ export default function BuilderVerificationPage() {
                         min="0"
                         value={form.completedProjects} 
                         onChange={e => setForm({...form, completedProjects: Number(e.target.value)})} 
-                        className="w-full px-4 py-3 rounded-xl border border-slate-200 focus:border-brand-500 focus:ring-1 focus:ring-brand-500 dark:bg-slate-900 dark:border-slate-700 dark:text-white"
+                        className="w-full px-4 py-3 rounded-xl border border-slate-200 dark:border-slate-800 focus:border-brand-500 focus:ring-1 focus:ring-brand-500 dark:bg-slate-900 dark:border-slate-700 dark:text-white"
                       />
                     </div>
                     <div>
@@ -290,7 +290,7 @@ export default function BuilderVerificationPage() {
                         min="0"
                         value={form.ongoingProjects} 
                         onChange={e => setForm({...form, ongoingProjects: Number(e.target.value)})} 
-                        className="w-full px-4 py-3 rounded-xl border border-slate-200 focus:border-brand-500 focus:ring-1 focus:ring-brand-500 dark:bg-slate-900 dark:border-slate-700 dark:text-white"
+                        className="w-full px-4 py-3 rounded-xl border border-slate-200 dark:border-slate-800 focus:border-brand-500 focus:ring-1 focus:ring-brand-500 dark:bg-slate-900 dark:border-slate-700 dark:text-white"
                       />
                     </div>
                   </div>
@@ -300,7 +300,7 @@ export default function BuilderVerificationPage() {
                       <label className="block text-sm font-semibold text-slate-700 dark:text-slate-300 mb-1.5">Company Logo</label>
                       <div className="flex items-center gap-4">
                         {form.logo && (
-                          <div className="w-16 h-16 rounded-lg overflow-hidden border border-slate-200 relative shrink-0">
+                          <div className="w-16 h-16 rounded-lg overflow-hidden border border-slate-200 dark:border-slate-800 relative shrink-0">
                             <img src={form.logo.url || form.logo} alt="Logo" className="w-full h-full object-cover" />
                             <button 
                               type="button"
@@ -322,7 +322,7 @@ export default function BuilderVerificationPage() {
                       <label className="block text-sm font-semibold text-slate-700 dark:text-slate-300 mb-1.5">Company Banner</label>
                       <div className="flex items-center gap-4">
                         {form.coverImage && (
-                          <div className="w-32 h-16 rounded-lg overflow-hidden border border-slate-200 relative shrink-0">
+                          <div className="w-32 h-16 rounded-lg overflow-hidden border border-slate-200 dark:border-slate-800 relative shrink-0">
                             <img src={form.coverImage.url || form.coverImage} alt="Banner" className="w-full h-full object-cover" />
                             <button 
                               type="button"
@@ -347,7 +347,7 @@ export default function BuilderVerificationPage() {
                       required
                       value={form.description} 
                       onChange={e => setForm({...form, description: e.target.value})} 
-                      className="w-full px-4 py-3 rounded-xl border border-slate-200 focus:border-brand-500 focus:ring-1 focus:ring-brand-500 dark:bg-slate-900 dark:border-slate-700 dark:text-white min-h-[120px]"
+                      className="w-full px-4 py-3 rounded-xl border border-slate-200 dark:border-slate-800 focus:border-brand-500 focus:ring-1 focus:ring-brand-500 dark:bg-slate-900 dark:border-slate-700 dark:text-white min-h-[120px]"
                       placeholder="Briefly describe your company's history, values, and types of projects..."
                     />
                   </div>
@@ -364,7 +364,7 @@ export default function BuilderVerificationPage() {
                       <button 
                         type="button" 
                         onClick={() => setIsEditing(false)}
-                        className="w-full bg-transparent text-slate-500 font-bold py-3.5 rounded-xl hover:bg-slate-50 border border-slate-200 transition-colors"
+                        className="w-full bg-transparent text-slate-500 dark:text-slate-400 font-bold py-3.5 rounded-xl hover:bg-slate-50 dark:bg-slate-800/50 border border-slate-200 dark:border-slate-800 transition-colors"
                       >
                         Cancel
                       </button>

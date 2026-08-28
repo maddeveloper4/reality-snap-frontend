@@ -45,7 +45,7 @@ export default function AuctionLandingPage() {
   ];
 
   return (
-    <div className="bg-white min-h-screen">
+    <div className="bg-white dark:bg-slate-900 min-h-screen">
       <Head>
         <title>Reality Snap - Bank & DRT Auctions</title>
       </Head>
@@ -65,16 +65,16 @@ export default function AuctionLandingPage() {
           <p className="text-lg text-white mb-10 drop-shadow max-w-2xl mx-auto">
             Explore bank, DRT and private auction properties. Verified listings. Transparent process.
           </p>
-          <div className="w-full max-w-3xl mx-auto bg-white rounded-2xl p-2 shadow-2xl">
+          <div className="w-full max-w-3xl mx-auto bg-white dark:bg-slate-900 rounded-2xl p-2 shadow-2xl">
             {/* Simple Mock Search Bar for Auction specific UI */}
             <div className="flex flex-col md:flex-row items-center gap-2 p-2">
-              <input type="text" placeholder="Search by location, bank name..." className="flex-1 bg-slate-50 border border-slate-200 rounded-xl px-4 py-3 text-slate-800 w-full focus:outline-none focus:ring-2 focus:ring-brand-500" />
-              <select className="bg-slate-50 border border-slate-200 rounded-xl px-4 py-3 text-slate-800 w-full md:w-auto focus:outline-none focus:ring-2 focus:ring-brand-500">
+              <input type="text" placeholder="Search by location, bank name..." className="flex-1 bg-slate-50 dark:bg-slate-800/50 border border-slate-200 dark:border-slate-800 rounded-xl px-4 py-3 text-slate-800 dark:text-slate-200 w-full focus:outline-none focus:ring-2 focus:ring-brand-500" />
+              <select className="bg-slate-50 dark:bg-slate-800/50 border border-slate-200 dark:border-slate-800 rounded-xl px-4 py-3 text-slate-800 dark:text-slate-200 w-full md:w-auto focus:outline-none focus:ring-2 focus:ring-brand-500">
                  <option value="">Auction Type</option>
                  <option value="bank">Bank e-Auction</option>
                  <option value="drt">DRT</option>
               </select>
-              <select className="bg-slate-50 border border-slate-200 rounded-xl px-4 py-3 text-slate-800 w-full md:w-auto focus:outline-none focus:ring-2 focus:ring-brand-500">
+              <select className="bg-slate-50 dark:bg-slate-800/50 border border-slate-200 dark:border-slate-800 rounded-xl px-4 py-3 text-slate-800 dark:text-slate-200 w-full md:w-auto focus:outline-none focus:ring-2 focus:ring-brand-500">
                  <option value="">Price</option>
                  <option value="under50">Under 50 Lakhs</option>
                  <option value="over50">Over 50 Lakhs</option>
@@ -92,13 +92,13 @@ export default function AuctionLandingPage() {
         {/* Live & Upcoming Auctions */}
         <section className="mb-20">
           <div className="flex justify-between items-end mb-8">
-            <h2 className="text-2xl font-bold text-slate-900">Live & Upcoming Auctions</h2>
+            <h2 className="text-2xl font-bold text-slate-900 dark:text-white">Live & Upcoming Auctions</h2>
             <Link href="/auction/search?status=upcoming" className="text-brand-600 font-bold text-sm hover:underline">View all</Link>
           </div>
           {loading ? (
-             <div className="h-64 flex items-center justify-center text-slate-500">Loading auctions...</div>
+             <div className="h-64 flex items-center justify-center text-slate-500 dark:text-slate-400">Loading auctions...</div>
           ) : upcomingAuctions.length === 0 ? (
-             <div className="bg-slate-50 rounded-2xl p-8 text-center border border-slate-100 text-slate-500">No upcoming auctions found at the moment.</div>
+             <div className="bg-slate-50 dark:bg-slate-800/50 rounded-2xl p-8 text-center border border-slate-100 dark:border-slate-800/50 text-slate-500 dark:text-slate-400">No upcoming auctions found at the moment.</div>
           ) : (
             <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
               {upcomingAuctions.slice(0, 3).map(auction => (
@@ -111,7 +111,7 @@ export default function AuctionLandingPage() {
         {/* Top Banks & Institutions */}
         <section className="mb-20">
           <div className="flex justify-between items-end mb-8">
-            <h2 className="text-2xl font-bold text-slate-900">Top Banks & Institutions</h2>
+            <h2 className="text-2xl font-bold text-slate-900 dark:text-white">Top Banks & Institutions</h2>
             <Link href="/banks" className="text-brand-600 font-bold text-sm hover:underline">View all</Link>
           </div>
           {/* Bank cards will be loaded here dynamically */}
@@ -120,13 +120,13 @@ export default function AuctionLandingPage() {
         {/* Newly Added Auctions */}
         <section className="mb-20">
           <div className="flex justify-between items-end mb-8">
-            <h2 className="text-2xl font-bold text-slate-900">Newly Added Auctions</h2>
+            <h2 className="text-2xl font-bold text-slate-900 dark:text-white">Newly Added Auctions</h2>
             <Link href="/auction/search?sort=recent" className="text-brand-600 font-bold text-sm hover:underline">View all</Link>
           </div>
           {loading ? (
-             <div className="h-64 flex items-center justify-center text-slate-500">Loading auctions...</div>
+             <div className="h-64 flex items-center justify-center text-slate-500 dark:text-slate-400">Loading auctions...</div>
           ) : newlyAdded.length === 0 ? (
-             <div className="bg-slate-50 rounded-2xl p-8 text-center border border-slate-100 text-slate-500">No recent auctions found.</div>
+             <div className="bg-slate-50 dark:bg-slate-800/50 rounded-2xl p-8 text-center border border-slate-100 dark:border-slate-800/50 text-slate-500 dark:text-slate-400">No recent auctions found.</div>
           ) : (
             <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
               {newlyAdded.map(auction => (
@@ -139,13 +139,13 @@ export default function AuctionLandingPage() {
         {/* Sold Auctions */}
         <section className="mb-20">
           <div className="flex justify-between items-end mb-8">
-            <h2 className="text-2xl font-bold text-slate-900">Sold Auctions</h2>
+            <h2 className="text-2xl font-bold text-slate-900 dark:text-white">Sold Auctions</h2>
             <Link href="/auction/search?status=sold" className="text-brand-600 font-bold text-sm hover:underline">View all</Link>
           </div>
           {loading ? (
-             <div className="h-64 flex items-center justify-center text-slate-500">Loading auctions...</div>
+             <div className="h-64 flex items-center justify-center text-slate-500 dark:text-slate-400">Loading auctions...</div>
           ) : soldAuctions.length === 0 ? (
-             <div className="bg-slate-50 rounded-2xl p-8 text-center border border-slate-100 text-slate-500">No sold auctions found.</div>
+             <div className="bg-slate-50 dark:bg-slate-800/50 rounded-2xl p-8 text-center border border-slate-100 dark:border-slate-800/50 text-slate-500 dark:text-slate-400">No sold auctions found.</div>
           ) : (
             <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
               {soldAuctions.map(auction => (

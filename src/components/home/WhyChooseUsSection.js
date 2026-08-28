@@ -3,7 +3,7 @@ import ImageWithFallback from '@/components/common/ImageWithFallback';
 
 export default function WhyChooseUsSection() {
   return (
-    <div className="py-24 px-4 bg-slate-50/50 dark:bg-transparent">
+    <div className="py-24 px-4 bg-slate-50 dark:bg-slate-800/50/50 dark:bg-transparent">
       <div className="max-w-6xl mx-auto flex flex-col lg:flex-row gap-16 items-center">
         {/* Left Side: Text and Image */}
         <div className="flex-1 w-full text-center lg:text-left">

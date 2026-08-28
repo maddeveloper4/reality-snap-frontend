@@ -156,7 +156,7 @@ export default function AgentProfilePage() {
     }
   };
 
-  if (authLoading || loading) return <div className="min-h-screen bg-slate-50 flex items-center justify-center">Loading...</div>;
+  if (authLoading || loading) return <div className="min-h-screen bg-slate-50 dark:bg-slate-800/50 flex items-center justify-center">Loading...</div>;
   if (!agent) return null;
 
   return (
@@ -173,7 +173,7 @@ export default function AgentProfilePage() {
             )}
             <div className="flex items-center gap-6 mb-8">
               {agent.logo && (
-                <div className="w-20 h-20 bg-white rounded-xl border border-slate-200 dark:border-slate-700 shadow-sm p-2 flex shrink-0 items-center justify-center overflow-hidden">
+                <div className="w-20 h-20 bg-white dark:bg-slate-900 rounded-xl border border-slate-200 dark:border-slate-700 shadow-sm p-2 flex shrink-0 items-center justify-center overflow-hidden">
                   <img src={agent.logo} alt="Logo" className="w-full h-full object-contain" />
                 </div>
               )}
@@ -195,19 +195,19 @@ export default function AgentProfilePage() {
               </div>
               <div className="grid grid-cols-2 md:grid-cols-4 gap-4">
                 <div>
-                  <label className="block text-xs text-slate-500 mb-1">Agency Name</label>
+                  <label className="block text-xs text-slate-500 dark:text-slate-400 mb-1">Agency Name</label>
                   <p className="font-semibold text-slate-900 dark:text-white">{agent.agencyName}</p>
                 </div>
                 <div>
-                  <label className="block text-xs text-slate-500 mb-1">License No.</label>
+                  <label className="block text-xs text-slate-500 dark:text-slate-400 mb-1">License No.</label>
                   <p className="font-semibold text-slate-900 dark:text-white">{agent.licenseNumber}</p>
                 </div>
                 <div>
-                  <label className="block text-xs text-slate-500 mb-1">City</label>
+                  <label className="block text-xs text-slate-500 dark:text-slate-400 mb-1">City</label>
                   <p className="font-semibold text-slate-900 dark:text-white">{agent.city || 'N/A'}</p>
                 </div>
                 <div>
-                  <label className="block text-xs text-slate-500 mb-1">Experience</label>
+                  <label className="block text-xs text-slate-500 dark:text-slate-400 mb-1">Experience</label>
                   <p className="font-semibold text-slate-900 dark:text-white">{agent.experienceYears} Years</p>
                 </div>
               </div>
@@ -219,7 +219,7 @@ export default function AgentProfilePage() {
                   <h2 className="text-xl font-bold text-slate-900 dark:text-white flex items-center gap-2">
                     <FiUsers className="text-brand-600" /> Team Members
                   </h2>
-                  <p className="text-sm text-slate-500">Add agents that work under your agency</p>
+                  <p className="text-sm text-slate-500 dark:text-slate-400">Add agents that work under your agency</p>
                 </div>
                 <button 
                   onClick={handleAddMember}
@@ -286,7 +286,7 @@ export default function AgentProfilePage() {
                 
                 {teamMembers.length === 0 && (
                   <div className="text-center py-8 border-2 border-dashed border-slate-200 dark:border-slate-700 rounded-xl">
-                    <p className="text-sm text-slate-500">No team members added yet.</p>
+                    <p className="text-sm text-slate-500 dark:text-slate-400">No team members added yet.</p>
                   </div>
                 )}
               </div>
@@ -331,7 +331,7 @@ export default function AgentProfilePage() {
                           <img 
                             src={editForm.logo} 
                             alt="Logo" 
-                            className="w-16 h-16 object-contain rounded border border-slate-200 dark:border-slate-700 bg-white p-1"
+                            className="w-16 h-16 object-contain rounded border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-900 p-1"
                             onError={(e) => { e.target.style.display='none'; e.target.nextSibling.style.display='flex' }}
                           />
                         )}
@@ -348,7 +348,7 @@ export default function AgentProfilePage() {
                           <img 
                             src={editForm.coverImage} 
                             alt="Cover" 
-                            className="w-24 h-16 object-cover rounded border border-slate-200 dark:border-slate-700 bg-white"
+                            className="w-24 h-16 object-cover rounded border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-900"
                             onError={(e) => { e.target.style.display='none'; e.target.nextSibling.style.display='flex' }}
                           />
                         )}

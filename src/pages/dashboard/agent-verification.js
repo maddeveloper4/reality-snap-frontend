@@ -61,7 +61,7 @@ export default function AgentVerificationPage() {
     }
   };
 
-  if (authLoading || loading) return <div className="min-h-screen bg-slate-50 flex items-center justify-center">Loading...</div>;
+  if (authLoading || loading) return <div className="min-h-screen bg-slate-50 dark:bg-slate-800/50 flex items-center justify-center">Loading...</div>;
 
   return (
     <div className="min-h-screen bg-slate-50 dark:bg-slate-900 flex flex-col">
@@ -89,7 +89,7 @@ export default function AgentVerificationPage() {
                   </div>
                   <div>
                     <h2 className="text-lg font-bold text-slate-900 dark:text-white">Broker Profile Setup</h2>
-                    <p className="text-sm text-slate-500">Provide your agency and license details.</p>
+                    <p className="text-sm text-slate-500 dark:text-slate-400">Provide your agency and license details.</p>
                   </div>
                 </div>
 
@@ -101,7 +101,7 @@ export default function AgentVerificationPage() {
                       required
                       value={form.agencyName} 
                       onChange={e => setForm({...form, agencyName: e.target.value})} 
-                      className="w-full px-4 py-3 rounded-xl border border-slate-200 focus:border-brand-500 focus:ring-1 focus:ring-brand-500 dark:bg-slate-900 dark:border-slate-700 dark:text-white"
+                      className="w-full px-4 py-3 rounded-xl border border-slate-200 dark:border-slate-800 focus:border-brand-500 focus:ring-1 focus:ring-brand-500 dark:bg-slate-900 dark:border-slate-700 dark:text-white"
                       placeholder="e.g. Prestige Estates"
                     />
                   </div>
@@ -113,7 +113,7 @@ export default function AgentVerificationPage() {
                       required
                       value={form.licenseNumber} 
                       onChange={e => setForm({...form, licenseNumber: e.target.value})} 
-                      className="w-full px-4 py-3 rounded-xl border border-slate-200 focus:border-brand-500 focus:ring-1 focus:ring-brand-500 dark:bg-slate-900 dark:border-slate-700 dark:text-white"
+                      className="w-full px-4 py-3 rounded-xl border border-slate-200 dark:border-slate-800 focus:border-brand-500 focus:ring-1 focus:ring-brand-500 dark:bg-slate-900 dark:border-slate-700 dark:text-white"
                       placeholder="e.g. MAHARERA-A51900014298"
                     />
                   </div>
@@ -127,7 +127,7 @@ export default function AgentVerificationPage() {
                         min="0"
                         value={form.experienceYears} 
                         onChange={e => setForm({...form, experienceYears: e.target.value})} 
-                        className="w-full px-4 py-3 rounded-xl border border-slate-200 focus:border-brand-500 focus:ring-1 focus:ring-brand-500 dark:bg-slate-900 dark:border-slate-700 dark:text-white"
+                        className="w-full px-4 py-3 rounded-xl border border-slate-200 dark:border-slate-800 focus:border-brand-500 focus:ring-1 focus:ring-brand-500 dark:bg-slate-900 dark:border-slate-700 dark:text-white"
                         placeholder="e.g. 5"
                       />
                     </div>
@@ -138,7 +138,7 @@ export default function AgentVerificationPage() {
                         required
                         value={form.city} 
                         onChange={e => setForm({...form, city: e.target.value})} 
-                        className="w-full px-4 py-3 rounded-xl border border-slate-200 focus:border-brand-500 focus:ring-1 focus:ring-brand-500 dark:bg-slate-900 dark:border-slate-700 dark:text-white"
+                        className="w-full px-4 py-3 rounded-xl border border-slate-200 dark:border-slate-800 focus:border-brand-500 focus:ring-1 focus:ring-brand-500 dark:bg-slate-900 dark:border-slate-700 dark:text-white"
                         placeholder="e.g. Hyderabad"
                       />
                     </div>
@@ -150,7 +150,7 @@ export default function AgentVerificationPage() {
                       required
                       value={form.operatingLocalities} 
                       onChange={e => setForm({...form, operatingLocalities: e.target.value})} 
-                      className="w-full px-4 py-3 rounded-xl border border-slate-200 focus:border-brand-500 focus:ring-1 focus:ring-brand-500 dark:bg-slate-900 dark:border-slate-700 dark:text-white min-h-[100px]"
+                      className="w-full px-4 py-3 rounded-xl border border-slate-200 dark:border-slate-800 focus:border-brand-500 focus:ring-1 focus:ring-brand-500 dark:bg-slate-900 dark:border-slate-700 dark:text-white min-h-[100px]"
                       placeholder="Comma separated (e.g. Jubilee Hills, Banjara Hills, Madhapur)"
                     />
                   </div>

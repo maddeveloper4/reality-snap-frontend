@@ -49,7 +49,7 @@ export default function ForgotPasswordPage() {
 
         <div className="bg-white dark:bg-[var(--card)] rounded-2xl shadow-sm border border-slate-200 dark:border-white/10 p-8">
           <h2 className="text-xl font-bold text-slate-900 dark:text-white mb-2">Reset Password</h2>
-          <p className="text-sm text-slate-500 mb-6">{step === 1 ? 'Enter your email to receive a verification code' : 'Enter the OTP and your new password'}</p>
+          <p className="text-sm text-slate-500 dark:text-slate-400 mb-6">{step === 1 ? 'Enter your email to receive a verification code' : 'Enter the OTP and your new password'}</p>
 
           {step === 1 ? (
             <form onSubmit={handleSendOTP} className="space-y-4">

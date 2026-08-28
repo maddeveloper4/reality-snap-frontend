@@ -110,6 +110,7 @@ export const vendorAPI = {
   addSlots: (id, data) => api.post(`/vendors/${id}/slots`, data),
   bookSlot: (id, data) => api.post(`/vendors/${id}/book-slot`, data),
   updateSlotStatus: (id, slotId, data) => api.patch(`/vendors/${id}/slots/${slotId}`, data),
+  deleteSlot: (id, slotId) => api.delete(`/vendors/${id}/slots/${slotId}`),
 };
 
 // Vendor inquiry helper (fetch inquiries for the logged‑in vendor)
@@ -338,7 +339,7 @@ export const notificationAPI = {
   markAllAsRead: () => api.post('/notifications/mark-all-read'),
   delete: (id) => api.delete(`/notifications/${id}`),
   clearAll: () => api.delete('/notifications/clear-all'),
-  registerFCM: (token) => api.post('/notifications/fcm-token', { token }),
+  registerFCM: (token) => api.post('/notifications/push-token', { token, platform: 'web' }),
   getPreferences: () => api.get('/notifications/preferences'),
   updatePreferences: (data) => api.put('/notifications/preferences', data),
 };
@@ -356,7 +357,7 @@ export const paymentAPI = {
   getHistory: () => api.get('/payments/subscription/history'),
   cancelSubscription: (id) => api.put(`/payments/subscription/${id}/cancel`),
   renewSubscription: () => api.post('/payments/subscription/renew'),
-  requestRefund: (data) => api.post('/payments/refund', data),
+  requestRefund: (transactionId, data) => api.post(`/payments/transactions/${transactionId}/refund`, data),
 };
 
 export const reviewAPI = {
@@ -485,7 +486,7 @@ export const adAPI = {
 
 export const notificationsAPI = {
   // Register this device's FCM token with the backend
-  registerFCMToken: (fcmToken) => api.post('/notifications/fcm-token', { token: fcmToken, platform: 'web' }),
+  registerFCMToken: (fcmToken) => api.post('/notifications/push-token', { token: fcmToken, platform: 'web' }),
   // Fetch user notifications
   getAll: (params) => api.get('/notifications', { params }),
   markAsRead: (id) => api.patch(`/notifications/${id}/read`),
@@ -497,7 +498,7 @@ export const adminAPI = {
   // Dashboard & Analytics
   getDashboard: () => api.get('/admin/dashboard-stats'),
   getAnalytics: (params) => api.get('/analytics', { params }), // Use global analytics route if /admin doesn't have it
-  getRevenue: (params) => api.get('/admin/revenue', { params }),
+  getRevenue: (params) => api.get('/payments/admin/analytics', { params }),
 
   // KYC & Verification
   getPendingKYC: (params) => api.get('/admin/kyc/pending', { params }),

@@ -55,7 +55,7 @@ export default function AffordabilityPage() {
       <div className="max-w-5xl mx-auto px-4 py-10">
         <div className="mb-8">
           <h1 className="text-3xl font-bold text-slate-900 dark:text-white mb-2">Home Affordability Calculator</h1>
-          <p className="text-slate-500">See how much property you can comfortably afford based on your income, savings, and existing obligations.</p>
+          <p className="text-slate-500 dark:text-slate-400">See how much property you can comfortably afford based on your income, savings, and existing obligations.</p>
         </div>
 
         <div className="grid lg:grid-cols-5 gap-6">
@@ -87,23 +87,6 @@ export default function AffordabilityPage() {
           </div>
         </div>
 
-        {/* Cross-links */}
-        <div className="grid sm:grid-cols-2 gap-4 mt-6">
-          <Link href="/ai/emi-calculator" className="flex items-center justify-between gap-4 bg-white dark:bg-slate-800 rounded-xl border border-slate-200 dark:border-slate-700 p-5 hover:shadow-md hover:border-brand-300 transition group">
-            <div>
-              <h3 className="font-semibold text-slate-900 dark:text-white">Calculate your EMI</h3>
-              <p className="text-sm text-slate-500 mt-0.5">Break down monthly payments and interest.</p>
-            </div>
-            <FiArrowRight className="text-brand-600 group-hover:translate-x-0.5 transition shrink-0" />
-          </Link>
-          <Link href="/properties?listingType=sale" className="flex items-center justify-between gap-4 bg-white dark:bg-slate-800 rounded-xl border border-slate-200 dark:border-slate-700 p-5 hover:shadow-md hover:border-brand-300 transition group">
-            <div>
-              <h3 className="font-semibold text-slate-900 dark:text-white">Browse homes in your budget</h3>
-              <p className="text-sm text-slate-500 mt-0.5">Explore verified listings you can afford.</p>
-            </div>
-            <FiArrowRight className="text-brand-600 group-hover:translate-x-0.5 transition shrink-0" />
-          </Link>
-        </div>
       </div>
     </>
   );

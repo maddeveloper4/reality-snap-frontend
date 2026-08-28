@@ -63,7 +63,7 @@ export default function DashboardReviews() {
     ? (reviews.reduce((acc, curr) => acc + curr.rating, 0) / reviews.length).toFixed(1) 
     : 0;
 
-  if (authLoading || loading) return <div className="min-h-screen bg-slate-50 flex items-center justify-center">Loading...</div>;
+  if (authLoading || loading) return <div className="min-h-screen bg-slate-50 dark:bg-slate-800/50 flex items-center justify-center">Loading...</div>;
 
   return (
     <div className="min-h-screen bg-slate-50 dark:bg-slate-900 flex flex-col">
@@ -85,8 +85,8 @@ export default function DashboardReviews() {
                     <FiStar size={24} className="fill-brand-600" />
                   </div>
                   <div>
-                    <p className="text-xs font-bold text-slate-500 uppercase tracking-wider">Average Rating</p>
-                    <p className="text-2xl font-black text-slate-900 dark:text-white">{averageRating} <span className="text-sm font-medium text-slate-500">/ 5.0</span></p>
+                    <p className="text-xs font-bold text-slate-500 dark:text-slate-400 uppercase tracking-wider">Average Rating</p>
+                    <p className="text-2xl font-black text-slate-900 dark:text-white">{averageRating} <span className="text-sm font-medium text-slate-500 dark:text-slate-400">/ 5.0</span></p>
                   </div>
                 </div>
                 <div className="bg-white dark:bg-slate-800 rounded-2xl p-6 border border-slate-200 dark:border-slate-700 shadow-sm flex items-center gap-4">
@@ -94,7 +94,7 @@ export default function DashboardReviews() {
                     <FiStar size={24} />
                   </div>
                   <div>
-                    <p className="text-xs font-bold text-slate-500 uppercase tracking-wider">Total Reviews</p>
+                    <p className="text-xs font-bold text-slate-500 dark:text-slate-400 uppercase tracking-wider">Total Reviews</p>
                     <p className="text-2xl font-black text-slate-900 dark:text-white">{reviews.length}</p>
                   </div>
                 </div>
@@ -105,7 +105,7 @@ export default function DashboardReviews() {
               {reviews.length === 0 ? (
                 <div className="bg-white dark:bg-slate-800 rounded-2xl border border-slate-200 dark:border-slate-700 p-10 text-center shadow-sm">
                   <FiAlertCircle size={40} className="mx-auto text-slate-300 mb-4" />
-                  <p className="text-slate-500 font-medium">No reviews found.</p>
+                  <p className="text-slate-500 dark:text-slate-400 font-medium">No reviews found.</p>
                 </div>
               ) : (
                 reviews.map(review => (
@@ -116,11 +116,11 @@ export default function DashboardReviews() {
                           {[1, 2, 3, 4, 5].map((star) => (
                             <FiStar 
                               key={star} 
-                              className={`w-5 h-5 ${star <= review.rating ? 'fill-amber-400 text-amber-400' : 'fill-slate-100 text-slate-200 dark:fill-slate-700 dark:text-slate-700'}`} 
+                              className={`w-5 h-5 ${star <= review.rating ? 'fill-amber-400 text-amber-400' : 'fill-slate-100 text-slate-200 dark:fill-slate-700 dark:text-slate-700 dark:text-slate-300'}`} 
                             />
                           ))}
                         </div>
-                        <span className="text-xs font-bold text-slate-500 bg-slate-100 dark:bg-slate-700 px-2 py-1 rounded-md ml-2">
+                        <span className="text-xs font-bold text-slate-500 dark:text-slate-400 bg-slate-100 dark:bg-slate-700 px-2 py-1 rounded-md ml-2">
                           {new Date(review.createdAt).toLocaleDateString()}
                         </span>
                       </div>
@@ -141,7 +141,7 @@ export default function DashboardReviews() {
                         ))}
                       </div>
 
-                      <div className="text-xs text-slate-500 font-medium">
+                      <div className="text-xs text-slate-500 dark:text-slate-400 font-medium">
                         {isBusiness ? (
                           <p>Reviewed by: <span className="font-bold text-slate-700 dark:text-slate-300">{review.author?.name || 'Anonymous'}</span></p>
                         ) : (
@@ -155,7 +155,7 @@ export default function DashboardReviews() {
                       <div className="flex md:flex-col gap-2 shrink-0 md:border-l md:border-slate-100 dark:md:border-slate-700 md:pl-6">
                         <button 
                           onClick={() => setEditReviewModal({ isOpen: true, review })}
-                          className="flex items-center justify-center gap-2 px-4 py-2 bg-slate-50 hover:bg-slate-100 dark:bg-slate-700 dark:hover:bg-slate-600 text-slate-700 dark:text-slate-300 rounded-xl text-sm font-bold transition-colors w-full"
+                          className="flex items-center justify-center gap-2 px-4 py-2 bg-slate-50 dark:bg-slate-800/50 hover:bg-slate-100 dark:bg-slate-700 dark:hover:bg-slate-600 text-slate-700 dark:text-slate-300 rounded-xl text-sm font-bold transition-colors w-full"
                         >
                           <FiEdit2 size={16} /> Edit
                         </button>

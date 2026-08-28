@@ -55,8 +55,8 @@ export default function AdminSupportPage() {
       case 'open': return 'bg-amber-100 text-amber-700';
       case 'in_progress': return 'bg-blue-100 text-blue-700';
       case 'resolved': return 'bg-green-100 text-green-700';
-      case 'closed': return 'bg-slate-100 text-slate-700';
-      default: return 'bg-slate-100 text-slate-700';
+      case 'closed': return 'bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-300';
+      default: return 'bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-300';
     }
   };
 
@@ -110,7 +110,7 @@ export default function AdminSupportPage() {
           <div className="mb-8 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
         <div>
           <h1 className="text-2xl font-bold text-slate-900 dark:text-white mb-1">Support Tickets</h1>
-          <p className="text-sm text-slate-500">Manage and respond to user inquiries.</p>
+          <p className="text-sm text-slate-500 dark:text-slate-400">Manage and respond to user inquiries.</p>
         </div>
         
         <div className="flex items-center gap-3">
@@ -144,13 +144,13 @@ export default function AdminSupportPage() {
       <div className="flex gap-6 mb-4 border-b border-slate-200 dark:border-slate-700">
         <button 
           onClick={() => setActiveTab('all')} 
-          className={`pb-3 font-medium text-sm border-b-2 transition-colors ${activeTab === 'all' ? 'border-brand-600 text-brand-600' : 'border-transparent text-slate-500 hover:text-slate-700 dark:hover:text-slate-300'}`}
+          className={`pb-3 font-medium text-sm border-b-2 transition-colors ${activeTab === 'all' ? 'border-brand-600 text-brand-600' : 'border-transparent text-slate-500 dark:text-slate-400 hover:text-slate-700 dark:hover:text-slate-300'}`}
         >
           All Tickets
         </button>
         <button 
           onClick={() => setActiveTab('sla')} 
-          className={`pb-3 font-medium text-sm border-b-2 transition-colors flex items-center gap-2 ${activeTab === 'sla' ? 'border-red-600 text-red-600' : 'border-transparent text-slate-500 hover:text-slate-700 dark:hover:text-slate-300'}`}
+          className={`pb-3 font-medium text-sm border-b-2 transition-colors flex items-center gap-2 ${activeTab === 'sla' ? 'border-red-600 text-red-600' : 'border-transparent text-slate-500 dark:text-slate-400 hover:text-slate-700 dark:hover:text-slate-300'}`}
         >
           <FiAlertTriangle /> SLA Breached
         </button>
@@ -180,7 +180,7 @@ export default function AdminSupportPage() {
                 </tr>
               ) : filteredTickets.length === 0 ? (
                 <tr>
-                  <td colSpan="6" className="p-16 text-center text-slate-500">
+                  <td colSpan="6" className="p-16 text-center text-slate-500 dark:text-slate-400">
                     <FiMessageSquare className="mx-auto mb-3 text-slate-300" size={32} />
                     <p>No tickets found matching your criteria.</p>
                   </td>
@@ -190,7 +190,7 @@ export default function AdminSupportPage() {
                   <tr key={ticket._id} className="hover:bg-slate-50 dark:hover:bg-slate-700/30 transition-colors">
                     <td className="px-6 py-4">
                       <div className="font-medium text-slate-900 dark:text-white">{ticket.name}</div>
-                      <div className="text-xs text-slate-500">{ticket.email}</div>
+                      <div className="text-xs text-slate-500 dark:text-slate-400">{ticket.email}</div>
                     </td>
                     <td className="px-6 py-4">
                       <div className="font-medium text-slate-900 dark:text-white truncate max-w-xs">{ticket.subject}</div>
@@ -210,7 +210,7 @@ export default function AdminSupportPage() {
                         <option value="closed">Closed</option>
                       </select>
                     </td>
-                    <td className="px-6 py-4 text-slate-500 text-xs whitespace-nowrap">
+                    <td className="px-6 py-4 text-slate-500 dark:text-slate-400 text-xs whitespace-nowrap">
                       <div>{new Date(ticket.updatedAt).toLocaleDateString()}</div>
                       {ticket.isEscalated && (
                          <div className="text-red-600 font-bold mt-1 flex items-center gap-1">
@@ -247,14 +247,14 @@ export default function AdminSupportPage() {
             <div className="flex items-center justify-between p-6 border-b border-slate-200 dark:border-slate-700">
               <div>
                 <h2 className="text-xl font-bold text-slate-900 dark:text-white mb-1">{selectedTicket.subject}</h2>
-                <div className="flex items-center gap-3 text-sm text-slate-500">
+                <div className="flex items-center gap-3 text-sm text-slate-500 dark:text-slate-400">
                   <span>#{selectedTicket._id.slice(-6).toUpperCase()}</span>
                   <span className={`px-2 py-0.5 rounded-full text-xs font-medium capitalize ${getStatusColor(selectedTicket.status)}`}>
                     {selectedTicket.status.replace('_', ' ')}
                   </span>
                 </div>
               </div>
-              <button onClick={() => setSelectedTicket(null)} className="p-2 text-slate-400 hover:bg-slate-100 rounded-lg transition-colors">
+              <button onClick={() => setSelectedTicket(null)} className="p-2 text-slate-400 hover:bg-slate-100 dark:bg-slate-800 rounded-lg transition-colors">
                 <FiX size={24} />
               </button>
             </div>
@@ -263,10 +263,10 @@ export default function AdminSupportPage() {
             <div className="flex-1 overflow-y-auto p-6 space-y-6">
               <div className="bg-slate-50 dark:bg-slate-700/30 rounded-xl p-4">
                 <div className="flex items-center gap-2 mb-2">
-                  <div className="w-8 h-8 rounded-full bg-slate-200 flex items-center justify-center"><FiUser /></div>
+                  <div className="w-8 h-8 rounded-full bg-slate-200 dark:bg-slate-700 flex items-center justify-center"><FiUser /></div>
                   <div>
                     <div className="text-sm font-bold">{selectedTicket.name || 'User'}</div>
-                    <div className="text-xs text-slate-500">{new Date(selectedTicket.createdAt).toLocaleString()}</div>
+                    <div className="text-xs text-slate-500 dark:text-slate-400">{new Date(selectedTicket.createdAt).toLocaleString()}</div>
                   </div>
                 </div>
                 <p className="text-slate-700 dark:text-slate-300 text-sm whitespace-pre-wrap">{selectedTicket.message}</p>
@@ -305,7 +305,7 @@ export default function AdminSupportPage() {
                 </div>
               </form>
             ) : (
-              <div className="p-6 border-t border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-900 rounded-b-2xl text-center text-slate-500 text-sm">
+              <div className="p-6 border-t border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-900 rounded-b-2xl text-center text-slate-500 dark:text-slate-400 text-sm">
                 This ticket is {selectedTicket.status} and cannot receive new replies.
               </div>
             )}

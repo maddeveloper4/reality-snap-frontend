@@ -27,7 +27,7 @@ const SidebarNav: React.FC<SidebarNavProps> = ({ onLogout }) => {
         Create Listing
       </Link>
       <div className="pt-3">
-        <p className="px-4 mb-2 text-[11px] font-semibold uppercase tracking-[0.18em] text-ink-400 dark:text-slate-500">
+        <p className="px-4 mb-2 text-[11px] font-semibold uppercase tracking-[0.18em] text-ink-400 dark:text-slate-500 dark:text-slate-400">
           Additional
         </p>
         <Link

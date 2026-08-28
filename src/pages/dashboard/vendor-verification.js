@@ -60,7 +60,7 @@ export default function VendorVerificationPage() {
         ? 'border-amber-200 bg-amber-50 text-amber-900 dark:border-amber-900/40 dark:bg-amber-900/20 dark:text-amber-100'
         : status === 'rejected'
           ? 'border-rose-200 bg-rose-50 text-rose-900 dark:border-rose-900/40 dark:bg-rose-900/20 dark:text-rose-100'
-          : 'border-slate-200 bg-slate-50 text-slate-700 dark:border-slate-700 dark:bg-slate-900/40 dark:text-slate-200';
+          : 'border-slate-200 dark:border-slate-800 bg-slate-50 dark:bg-slate-800/50 text-slate-700 dark:border-slate-700 dark:bg-slate-900/40 dark:text-slate-200';
 
   const statusIcon =
     status === 'approved'
@@ -131,7 +131,7 @@ export default function VendorVerificationPage() {
               </div>
             </div>
             <div className="grid gap-6 lg:grid-cols-[1.1fr_0.9fr]">
-              <div className="rounded-3xl border border-ink-100 bg-white p-6 shadow-sm dark:border-white/10 dark:bg-ink-800 md:p-8">
+              <div className="rounded-3xl border border-ink-100 bg-white dark:bg-slate-900 p-6 shadow-sm dark:border-white/10 dark:bg-ink-800 md:p-8">
                 <div className="mb-6 flex items-start gap-3 rounded-2xl border border-brand-100 bg-brand-50/60 p-4 dark:border-brand-500/20 dark:bg-brand-500/10">
                   <div className="mt-0.5 rounded-full bg-brand-600 p-2 text-white"><FiUploadCloud size={18} /></div>
                   <div>
@@ -143,7 +143,7 @@ export default function VendorVerificationPage() {
                   <div className="grid gap-4 md:grid-cols-2">
                     <div>
                       <label className="mb-2 block text-sm font-medium text-ink-700 dark:text-slate-300">Document Type</label>
-                      <select value={docType} onChange={(e) => setDocType(e.target.value)} className="w-full rounded-xl border border-ink-200 bg-white px-4 py-3 text-ink-900 outline-none transition focus:border-brand-500 focus:ring-2 focus:ring-brand-100 dark:border-white/10 dark:bg-ink-900 dark:text-white dark:focus:ring-brand-500/20">
+                      <select value={docType} onChange={(e) => setDocType(e.target.value)} className="w-full rounded-xl border border-ink-200 bg-white dark:bg-slate-900 px-4 py-3 text-ink-900 outline-none transition focus:border-brand-500 focus:ring-2 focus:ring-brand-100 dark:border-white/10 dark:bg-ink-900 dark:text-white dark:focus:ring-brand-500/20">
                         <option value="business_registration">Business Registration</option>
                         <option value="aadhaar">Aadhaar</option>
                         <option value="pan">PAN</option>
@@ -153,23 +153,23 @@ export default function VendorVerificationPage() {
                     {/* 
                     <div>
                       <label className="mb-2 block text-sm font-medium text-ink-700 dark:text-slate-300">Masked Document Number</label>
-                      <input value={docNumberMasked} onChange={(e) => setDocNumberMasked(e.target.value)} placeholder="e.g. XXXX-XXXX-1234" className="w-full rounded-xl border border-ink-200 bg-white px-4 py-3 text-ink-900 outline-none transition placeholder:text-slate-400 focus:border-brand-500 focus:ring-2 focus:ring-brand-100 dark:border-white/10 dark:bg-ink-900 dark:text-white dark:focus:ring-brand-500/20" />
+                      <input value={docNumberMasked} onChange={(e) => setDocNumberMasked(e.target.value)} placeholder="e.g. XXXX-XXXX-1234" className="w-full rounded-xl border border-ink-200 bg-white dark:bg-slate-900 px-4 py-3 text-ink-900 outline-none transition placeholder:text-slate-400 focus:border-brand-500 focus:ring-2 focus:ring-brand-100 dark:border-white/10 dark:bg-ink-900 dark:text-white dark:focus:ring-brand-500/20" />
                     </div>
                     */}
                   </div>
                   <div className="grid gap-4 md:grid-cols-2">
-                    <div className="rounded-2xl border border-dashed border-ink-200 bg-slate-50 p-4 dark:border-white/10 dark:bg-ink-900/40">
+                    <div className="rounded-2xl border border-dashed border-ink-200 bg-slate-50 dark:bg-slate-800/50 p-4 dark:border-white/10 dark:bg-ink-900/40">
                       <div className="mb-3 flex items-center gap-2 text-sm font-medium text-ink-700 dark:text-slate-300"><FiFileText size={16} /> Front Document</div>
                       <input type="file" accept="image/*,.pdf" onChange={(e) => setFrontFile(e.target.files?.[0] || null)} className="block w-full cursor-pointer text-sm text-ink-600 file:mr-4 file:rounded-full file:border-0 file:bg-brand-600 file:px-4 file:py-2 file:text-sm file:font-semibold file:text-white hover:file:bg-brand-700 dark:text-slate-300" />
-                      <p className="mt-2 text-xs leading-5 text-slate-500">PNG, JPG or PDF. This is required.</p>
+                      <p className="mt-2 text-xs leading-5 text-slate-500 dark:text-slate-400">PNG, JPG or PDF. This is required.</p>
                     </div>
-                    <div className="rounded-2xl border border-dashed border-ink-200 bg-slate-50 p-4 dark:border-white/10 dark:bg-ink-900/40">
+                    <div className="rounded-2xl border border-dashed border-ink-200 bg-slate-50 dark:bg-slate-800/50 p-4 dark:border-white/10 dark:bg-ink-900/40">
                       <div className="mb-3 flex items-center gap-2 text-sm font-medium text-ink-700 dark:text-slate-300"><FiFileText size={16} /> Back Document</div>
                       <input type="file" accept="image/*,.pdf" onChange={(e) => setBackFile(e.target.files?.[0] || null)} className="block w-full cursor-pointer text-sm text-ink-600 file:mr-4 file:rounded-full file:border-0 file:bg-slate-700 file:px-4 file:py-2 file:text-sm file:font-semibold file:text-white hover:file:bg-slate-800 dark:text-slate-300" />
-                      <p className="mt-2 text-xs leading-5 text-slate-500">Optional for single-sided documents.</p>
+                      <p className="mt-2 text-xs leading-5 text-slate-500 dark:text-slate-400">Optional for single-sided documents.</p>
                     </div>
                   </div>
-                  {message && <div className="rounded-2xl border border-slate-200 bg-slate-50 px-4 py-3 text-sm text-ink-700 dark:border-white/10 dark:bg-ink-900/40 dark:text-slate-200">{message}</div>}
+                  {message && <div className="rounded-2xl border border-slate-200 dark:border-slate-800 bg-slate-50 dark:bg-slate-800/50 px-4 py-3 text-sm text-ink-700 dark:border-white/10 dark:bg-ink-900/40 dark:text-slate-200">{message}</div>}
                   <div className="flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
                     <p className="text-xs leading-5 text-slate-500 dark:text-slate-400">By submitting, you confirm these documents belong to your business and can be reviewed by the admin team.</p>
                     <button type="submit" disabled={submitting || status === 'pending' || status === 'approved'} className="inline-flex items-center justify-center rounded-full bg-brand-600 px-6 py-3 text-sm font-semibold text-white shadow-sm transition hover:bg-brand-700 disabled:cursor-not-allowed disabled:opacity-50">
@@ -179,7 +179,7 @@ export default function VendorVerificationPage() {
                 </form>
               </div>
               <div className="space-y-6">
-                <div className="rounded-3xl border border-ink-100 bg-white p-6 shadow-sm dark:border-white/10 dark:bg-ink-800">
+                <div className="rounded-3xl border border-ink-100 bg-white dark:bg-slate-900 p-6 shadow-sm dark:border-white/10 dark:bg-ink-800">
                   <h3 className="text-lg font-semibold text-ink-900 dark:text-white">What happens next</h3>
                   <ol className="mt-4 space-y-4">
                     {[

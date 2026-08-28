@@ -105,19 +105,19 @@ export default function PropertyHero({
                     className={`w-full pl-8 pr-10 bg-transparent text-sm focus:outline-none text-slate-900 dark:text-white py-3.5 placeholder:text-slate-400`}
                   />
                   {(filters.search || filters.locality) && (
-                    <button type="button" onClick={() => setFilters({ ...filters, search: '', locality: '' })} className="absolute right-4 text-slate-400 hover:text-slate-600 focus:outline-none flex items-center justify-center p-1">
+                    <button type="button" onClick={() => setFilters({ ...filters, search: '', locality: '' })} className="absolute right-4 text-slate-400 hover:text-slate-600 dark:text-slate-400 focus:outline-none flex items-center justify-center p-1">
                       <FiX size={16} />
                     </button>
                   )}
 
                   {isSearchFocused && frequentSearches && (
-                    <div className="absolute top-[110%] left-0 w-full md:w-[450px] bg-white rounded-xl shadow-[0_10px_40px_rgba(0,0,0,0.1)] border border-slate-100 p-4 z-[60] flex flex-col gap-4 text-left max-h-[350px] overflow-y-auto">
+                    <div className="absolute top-[110%] left-0 w-full md:w-[450px] bg-white dark:bg-slate-900 rounded-xl shadow-[0_10px_40px_rgba(0,0,0,0.1)] border border-slate-100 dark:border-slate-800/50 p-4 z-[60] flex flex-col gap-4 text-left max-h-[350px] overflow-y-auto">
                       {frequentSearches.trendingLocalities?.length > 0 && (
                         <div>
                           <h4 className="text-xs font-bold text-slate-400 uppercase tracking-wider mb-2">Trending Localities</h4>
                           <div className="flex flex-wrap gap-2">
                             {frequentSearches.trendingLocalities.map((loc, i) => (
-                              <button key={i} type="button" onClick={() => { setFilters({ ...filters, locality: loc.locality }); setIsSearchFocused(false); }} className="px-3 py-1.5 bg-slate-50 hover:bg-slate-100 border border-slate-100 rounded-lg text-sm text-slate-700 transition-colors">
+                              <button key={i} type="button" onClick={() => { setFilters({ ...filters, locality: loc.locality }); setIsSearchFocused(false); }} className="px-3 py-1.5 bg-slate-50 dark:bg-slate-800/50 hover:bg-slate-100 dark:bg-slate-800 border border-slate-100 dark:border-slate-800/50 rounded-lg text-sm text-slate-700 dark:text-slate-300 transition-colors">
                                 <FiMapPin className="inline mr-1 text-slate-400" size={12} /> {loc.locality}
                               </button>
                             ))}
@@ -130,7 +130,7 @@ export default function PropertyHero({
                           <h4 className="text-xs font-bold text-slate-400 uppercase tracking-wider mb-2">Popular Searches</h4>
                           <div className="flex flex-col gap-1">
                             {frequentSearches.popularCategories.map((cat, i) => (
-                              <button key={i} type="button" onClick={() => { setFilters({ ...filters, [cat.type]: cat.query }); setIsSearchFocused(false); }} className="px-3 py-2 text-left hover:bg-slate-50 rounded-lg text-sm text-slate-700 transition-colors flex items-center justify-between">
+                              <button key={i} type="button" onClick={() => { setFilters({ ...filters, [cat.type]: cat.query }); setIsSearchFocused(false); }} className="px-3 py-2 text-left hover:bg-slate-50 dark:bg-slate-800/50 rounded-lg text-sm text-slate-700 dark:text-slate-300 transition-colors flex items-center justify-between">
                                 <span><FiSearch className="inline mr-2 text-slate-400" size={14} /> {cat.label}</span>
                               </button>
                             ))}
@@ -142,7 +142,7 @@ export default function PropertyHero({
                 </div>
 
                 <div className="flex gap-2 w-full md:w-auto shrink-0 mt-4 md:mt-0">
-                  <button type="button" onClick={() => { setShowFilters(true); window.scrollTo({ top: 500, behavior: 'smooth' }); }} className="flex-1 md:w-auto px-6 bg-slate-100 text-slate-700 font-bold rounded-xl hover:bg-slate-200 transition-colors py-3.5 border border-slate-200 flex items-center justify-center gap-2">
+                  <button type="button" onClick={() => { setShowFilters(true); window.scrollTo({ top: 500, behavior: 'smooth' }); }} className="flex-1 md:w-auto px-6 bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-300 font-bold rounded-xl hover:bg-slate-200 dark:bg-slate-700 transition-colors py-3.5 border border-slate-200 dark:border-slate-800 flex items-center justify-center gap-2">
                     <FiFilter size={16} /> Filters
                   </button>
                   <button type="submit" className={`flex-1 md:w-auto px-8 bg-[#0E9B00] text-white font-bold rounded-xl hover:bg-[#0F7715] transition-colors py-3.5 flex items-center justify-center gap-2`}>

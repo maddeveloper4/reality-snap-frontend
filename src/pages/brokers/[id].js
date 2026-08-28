@@ -2,7 +2,7 @@ import { useState, useEffect } from 'react';
 import { useRouter } from 'next/router';
 import Link from 'next/link';
 import Head from 'next/head';
-import { agentAPI } from '@/services/api';
+import { agentAPI, reviewAPI } from '@/services/api';
 import { useLanguage } from '@/context/LanguageContext';
 
 import {
@@ -18,6 +18,7 @@ export default function BrokerDetailPage() {
   const [agent, setAgent] = useState(null);
   const [listings, setListings] = useState([]);
   const [stats, setStats] = useState(null);
+  const [reviews, setReviews] = useState([]);
   const [loading, setLoading] = useState(true);
   const [notFound, setNotFound] = useState(false);
 
@@ -29,44 +30,37 @@ export default function BrokerDetailPage() {
     (async () => {
       setLoading(true);
       try {
-        const [agentRes, statsRes] = await Promise.all([
-          agentAPI.getOne(id).catch(() => ({ data: { data: {} } })),
-          agentAPI.getStats(id).catch(() => ({ data: { data: null } }))
+        const [agentRes, statsRes, reviewsRes] = await Promise.all([
+          agentAPI.getOne(id).catch(() => ({ data: { data: null } })),
+          agentAPI.getStats(id).catch(() => ({ data: { data: null } })),
+          reviewAPI.getAll({ targetId: id, targetType: 'agent', limit: 6 }).catch(() => ({ data: { data: [] } }))
         ]);
 
-        if (agentRes.data?.data?.agent) {
-          setAgent(agentRes.data.data.agent);
-          setListings(agentRes.data.data.listings || []);
-        } else {
-          throw new Error("Agent not found in API, falling back to dummy");
+        // agentAPI.getOne returns { data: { data: agentObject } }
+        // some backends wrap in { data: { data: { agent, listings } } }
+        const agentData = agentRes.data?.data;
+        if (!agentData) {
+          setNotFound(true);
+          return;
         }
 
-        if (statsRes.data?.data) {
-          setStats(statsRes.data.data);
+        // Handle both response shapes: { agent, listings } or flat agent object
+        if (agentData.agent) {
+          setAgent(agentData.agent);
+          setListings(agentData.listings || []);
+        } else {
+          setAgent(agentData);
+          setListings([]);
         }
+
+        if (statsRes.data?.data) setStats(statsRes.data.data);
+
+        const reviewList = reviewsRes.data?.data;
+        setReviews(Array.isArray(reviewList) ? reviewList : (reviewList?.reviews || []));
+
       } catch (err) {
         console.error(err);
-        // Load dummy data if API fails to show the new design
-        setAgent({
-          _id: id,
-          name: 'Neha Sharma',
-          role: 'Real Estate Consultant',
-          city: 'Hyderabad',
-          state: 'Telangana',
-          phone: '+91 98765 43210',
-          email: 'neha.sharma@realitysnap.com',
-          avatar: 'https://real-estate-marketplace-uploads.s3.ap-south-1.amazonaws.com/static-assets/images/properties/agent-placeholder.png',
-          createdAt: '2020-01-15T00:00:00.000Z'
-        });
-        setListings(Array.from({ length: 3 }).map((_, idx) => ({
-          _id: `dummy${idx}`,
-          title: 'Aero Residency Project',
-          price: 24000000,
-          address: { locality: 'Kukatpally', city: 'Hyderabad' },
-          media: [{ url: `https://via.placeholder.com/400x300?text=Property+${idx+1}` }],
-          status: 'under-construction',
-          propertyType: 'apartment'
-        })));
+        setNotFound(true);
       } finally {
         setLoading(false);
       }
@@ -74,45 +68,42 @@ export default function BrokerDetailPage() {
   }, [id]);
 
   if (loading) {
-    return <div className="max-w-6xl mx-auto px-4 py-10"><div className="h-64 bg-slate-200 rounded-2xl animate-pulse mb-6" /></div>;
+    return <div className="max-w-6xl mx-auto px-4 py-10"><div className="h-64 bg-slate-200 dark:bg-slate-700 rounded-2xl animate-pulse mb-6" /></div>;
   }
 
   if (notFound || !agent) {
     return (
       <div className="max-w-6xl mx-auto px-4 py-20 text-center">
-        <p className="text-slate-500 mb-4">{t('brokers.empty')}</p>
+        <p className="text-slate-500 dark:text-slate-400 mb-4">{t('brokers.empty')}</p>
         <Link href="/brokers" className="text-brand-600 hover:underline">&larr; {t('brokers.title')}</Link>
       </div>
     );
   }
 
-  const joined = agent.createdAt ? new Date(agent.createdAt).getFullYear() : '2020';
-  const firstName = agent.name?.split(' ')[0] || 'Agent';
-
-  // Dummy data for design completion
-  const dummyReviews = [
-    { name: 'Rohit Sharma', location: 'Jubilee Hills, Hyderabad', rating: 5, text: "Excellent work by Neha in finding our dream home quickly and efficiently. Highly professional and understands the luxury market deeply.", date: 'March 2024', project: 'Aero House' },
-    { name: 'Priya Verma', location: 'Kondapur, Hyderabad', rating: 5, text: "Neha made the home buying process so smooth. She answered all our questions patiently and helped us negotiate a great deal.", date: 'Jan 2024', project: 'Sunshine Villa' },
-    { name: 'Arun Kumar', location: 'Gachibowli, Hyderabad', rating: 4, text: "Very knowledgeable about the IT corridor real estate. Guided us perfectly for our investment property.", date: 'Dec 2023', project: 'Cyber Heights' },
-  ];
+  const joined = agent.createdAt ? new Date(agent.createdAt).getFullYear() : '';
+  const agentName = agent.user?.name || agent.name || 'Agent';
+  const firstName = agentName.split(' ')[0];
+  const agentAvatar = agent.user?.avatar || agent.avatar;
+  const agentPhone = agent.user?.phone || agent.phone;
+  const agentEmail = agent.user?.email || agent.email;
 
   return (
     <>
       <Head>
-        <title>{agent.name} · Reality Snap</title>
-        <meta name="description" content={`${agent.name} — verified real estate ${agent.role} on Reality Snap.`} />
+        <title>{agentName} · Reality Snap</title>
+        <meta name="description" content={`${agentName} — verified real estate ${agent.role || 'Agent'} on Reality Snap.`} />
       </Head>
 
       <div className="bg-[#F4F6F9] min-h-screen pb-16">
         <div className="max-w-[1200px] mx-auto px-4 pt-6">
 
           {/* Breadcrumb */}
-          <div className="flex items-center gap-2 text-xs font-medium text-slate-500 mb-6">
+          <div className="flex items-center gap-2 text-xs font-medium text-slate-500 dark:text-slate-400 mb-6">
             <Link href="/" className="hover:text-[#0E9B00]">Home</Link>
             <span>&gt;</span>
             <Link href="/brokers" className="hover:text-[#0E9B00]">Agents</Link>
             <span>&gt;</span>
-            <span className="text-slate-700 font-semibold">{agent.name}</span>
+            <span className="text-slate-700 dark:text-slate-300 font-semibold">{agentName}</span>
           </div>
 
           {/* Hero Banner */}
@@ -123,12 +114,12 @@ export default function BrokerDetailPage() {
             <div className="p-8 md:p-10 relative z-10 flex flex-col md:flex-row items-center md:items-start gap-8">
 
               {/* Agent Photo */}
-              <div className="w-40 h-40 md:w-48 md:h-48 rounded-2xl overflow-hidden border-4 border-white/10 shrink-0 bg-slate-200">
-                {agent.avatar ? (
-                  <img src={agent.avatar} alt={agent.name} className="w-full h-full object-cover" onError={(e) => e.target.src = 'https://via.placeholder.com/200'} />
+              <div className="w-40 h-40 md:w-48 md:h-48 rounded-2xl overflow-hidden border-4 border-white/10 shrink-0 bg-slate-200 dark:bg-slate-700">
+                {agentAvatar ? (
+                  <img src={agentAvatar} alt={agentName} className="w-full h-full object-cover" onError={(e) => e.target.src = 'https://via.placeholder.com/200'} />
                 ) : (
                   <div className="w-full h-full flex items-center justify-center bg-[#0E9B00] text-white text-5xl font-bold">
-                    {agent.name?.[0]?.toUpperCase()}
+                    {agentName[0]?.toUpperCase()}
                   </div>
                 )}
               </div>
@@ -137,10 +128,10 @@ export default function BrokerDetailPage() {
               <div className="flex-1 text-center md:text-left text-white mt-2">
                 <div className="flex flex-col md:flex-row items-center md:items-start justify-between gap-4">
                   <div>
-                    <div className="inline-flex items-center gap-1.5 px-3 py-1 bg-white/20 rounded-lg text-xs font-bold text-white mb-3 backdrop-blur-sm">
+                    <div className="inline-flex items-center gap-1.5 px-3 py-1 bg-white dark:bg-slate-900/20 rounded-lg text-xs font-bold text-white mb-3 backdrop-blur-sm">
                       <FiCheckCircle className="text-[#0E9B00]" size={14} /> Verified
                     </div>
-                    <h1 className="text-3xl md:text-4xl font-bold mb-1">{agent.name}</h1>
+                    <h1 className="text-3xl md:text-4xl font-bold text-white mb-1">{agentName}</h1>
                     <p className="text-white/80 font-medium mb-3">{agent.role || 'Residential Sales Consultant'}</p>
 
                     <div className="flex flex-wrap items-center justify-center md:justify-start gap-4 text-sm text-white/90">
@@ -149,7 +140,7 @@ export default function BrokerDetailPage() {
                     </div>
                   </div>
 
-                  <button className="px-6 py-2 bg-white text-[#183129] font-bold rounded-full hover:bg-slate-100 transition shadow-sm hidden md:block">
+                  <button className="px-6 py-2 bg-white dark:bg-slate-900 text-[#183129] font-bold rounded-full hover:bg-slate-100 dark:bg-slate-800 transition shadow-sm hidden md:block">
                     Call Now
                   </button>
                 </div>
@@ -157,21 +148,25 @@ export default function BrokerDetailPage() {
                 {/* Stats Row */}
                 <div className="flex flex-wrap justify-center md:justify-start gap-6 md:gap-12 mt-10 pt-6 border-t border-white/10">
                   <div>
-                    <p className="text-2xl font-bold">{stats?.dealsClosed || agent.dealsClosed || '500+'}</p>
+                    <p className="text-2xl font-bold">{stats?.dealsClosed ?? agent.dealsClosed ?? '—'}</p>
                     <p className="text-xs text-white/60 font-medium capitalize mt-1">Deals Closed</p>
                   </div>
                   <div>
-                    <p className="text-2xl font-bold">{stats?.experienceYears || agent.yearsInOperation || '5+'}</p>
+                    <p className="text-2xl font-bold">{stats?.experienceYears ?? agent.yearsInOperation ?? '—'}</p>
                     <p className="text-xs text-white/60 font-medium capitalize mt-1">Years Experience</p>
                   </div>
-                  <div>
-                    <p className="text-2xl font-bold">20+</p>
-                    <p className="text-xs text-white/60 font-medium capitalize mt-1">Expert Designers</p>
-                  </div>
-                  <div>
-                    <p className="text-2xl font-bold flex items-center gap-1.5">₹100 Cr+</p>
-                    <p className="text-xs text-white/60 font-medium capitalize mt-1">Total Sales</p>
-                  </div>
+                  {stats?.activeListings != null && (
+                    <div>
+                      <p className="text-2xl font-bold">{stats.activeListings}</p>
+                      <p className="text-xs text-white/60 font-medium capitalize mt-1">Active Listings</p>
+                    </div>
+                  )}
+                  {stats?.totalSalesValue != null && (
+                    <div>
+                      <p className="text-2xl font-bold flex items-center gap-1.5">₹{(stats.totalSalesValue / 1e7).toFixed(0)} Cr+</p>
+                      <p className="text-xs text-white/60 font-medium capitalize mt-1">Total Sales</p>
+                    </div>
+                  )}
                 </div>
 
               </div>
@@ -185,7 +180,7 @@ export default function BrokerDetailPage() {
             <div className="flex-1 space-y-8">
 
               {/* About Section */}
-              <div className="bg-white rounded-2xl shadow-sm border border-slate-100 p-8">
+              <div className="bg-white dark:bg-slate-900 rounded-2xl shadow-sm border border-slate-100 dark:border-slate-800/50 p-8">
                 <h2 className="text-xl font-bold text-[#1D293D] mb-4">About {firstName}</h2>
                 <p className="text-sm text-[#4B566B] leading-relaxed mb-8">
                   {firstName} has over 11 years of extensive real estate experience, specializing in premium residential properties across Hyderabad. With a deep understanding of local market trends and property valuations, {firstName} is committed to providing transparent, end-to-end real estate solutions for buyers, sellers, and investors.
@@ -216,7 +211,7 @@ export default function BrokerDetailPage() {
               </div>
 
               {/* Areas of Expertise */}
-              <div className="bg-white rounded-2xl shadow-sm border border-slate-100 p-8">
+              <div className="bg-white dark:bg-slate-900 rounded-2xl shadow-sm border border-slate-100 dark:border-slate-800/50 p-8">
                 <h2 className="text-xl font-bold text-[#1D293D] mb-4">Areas of Expertise</h2>
                 <div className="flex flex-wrap gap-2 mb-8">
                   {['Residential', 'Buy/Sell', 'Rent/Lease', 'Property Valuations', 'Vastu Advice', 'Legal Services'].map(skill => (
@@ -226,7 +221,7 @@ export default function BrokerDetailPage() {
                   ))}
                 </div>
 
-                <h3 className="text-sm font-bold text-[#1D293D] mb-4">Why choose {agent.name}?</h3>
+                <h3 className="text-sm font-bold text-[#1D293D] mb-4">Why choose {agentName}?</h3>
                 <ul className="space-y-3">
                   {[
                     'In-depth local market knowledge',
@@ -250,19 +245,19 @@ export default function BrokerDetailPage() {
             {/* Right Column (Sidebar) */}
             <div className="w-full lg:w-[350px]">
               <div className="sticky top-24">
-                
+
                 {/* Contact Widget */}
-                <div className="bg-white rounded-2xl shadow-sm border border-slate-100 p-8">
+                <div className="bg-white dark:bg-slate-900 rounded-2xl shadow-sm border border-slate-100 dark:border-slate-800/50 p-8">
                   <h3 className="text-xl font-bold text-[#1D293D] mb-4">Contact us</h3>
-                  
+
                   <div className="mb-6">
-                    <p className="font-bold text-[#1D293D] text-sm mb-1.5">{agent.name}</p>
+                    <p className="font-bold text-[#1D293D] text-sm mb-1.5">{agentName}</p>
                     <div className="space-y-1.5">
-                      <a href={`tel:${agent.phone}`} className="flex items-center gap-2 text-sm text-[#4B566B] hover:text-[#0E9B00] transition-colors">
-                        <FiPhone size={14} className="text-[#626A78]" /> {agent.phone}
+                      <a href={`tel:${agentPhone}`} className="flex items-center gap-2 text-sm text-[#4B566B] hover:text-[#0E9B00] transition-colors">
+                        <FiPhone size={14} className="text-[#626A78]" /> {agentPhone}
                       </a>
-                      <a href={`mailto:${agent.email}`} className="flex items-center gap-2 text-sm text-[#4B566B] hover:text-[#0E9B00] transition-colors">
-                        <FiMail size={14} className="text-[#626A78]" /> <span className="line-clamp-1">{agent.email}</span>
+                      <a href={`mailto:${agentEmail}`} className="flex items-center gap-2 text-sm text-[#4B566B] hover:text-[#0E9B00] transition-colors">
+                        <FiMail size={14} className="text-[#626A78]" /> <span className="line-clamp-1">{agentEmail}</span>
                       </a>
                     </div>
                   </div>
@@ -270,37 +265,37 @@ export default function BrokerDetailPage() {
                   <form onSubmit={(e) => e.preventDefault()} className="space-y-4">
                     <div>
                       <label className="block text-xs font-bold text-[#1D293D] mb-1.5">Name</label>
-                      <input 
-                        type="text" 
-                        placeholder="Your full name" 
-                        className="w-full px-4 py-2.5 bg-white border border-slate-200 rounded-lg text-sm focus:outline-none focus:border-[#0E9B00]"
+                      <input
+                        type="text"
+                        placeholder="Your full name"
+                        className="w-full px-4 py-2.5 bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-lg text-sm focus:outline-none focus:border-[#0E9B00]"
                         value={contactForm.name}
-                        onChange={e => setContactForm({...contactForm, name: e.target.value})}
+                        onChange={e => setContactForm({ ...contactForm, name: e.target.value })}
                       />
                     </div>
                     <div>
                       <label className="block text-xs font-bold text-[#1D293D] mb-1.5">Email</label>
-                      <input 
-                        type="email" 
-                        placeholder="Your email" 
-                        className="w-full px-4 py-2.5 bg-white border border-slate-200 rounded-lg text-sm focus:outline-none focus:border-[#0E9B00]"
+                      <input
+                        type="email"
+                        placeholder="Your email"
+                        className="w-full px-4 py-2.5 bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-lg text-sm focus:outline-none focus:border-[#0E9B00]"
                         value={contactForm.email}
-                        onChange={e => setContactForm({...contactForm, email: e.target.value})}
+                        onChange={e => setContactForm({ ...contactForm, email: e.target.value })}
                       />
                     </div>
                     <div>
                       <label className="block text-xs font-bold text-[#1D293D] mb-1.5">Message</label>
-                      <textarea 
-                        placeholder="Your message" 
+                      <textarea
+                        placeholder="Your message"
                         rows={4}
-                        className="w-full px-4 py-3 bg-white border border-slate-200 rounded-lg text-sm focus:outline-none focus:border-[#0E9B00] resize-none"
+                        className="w-full px-4 py-3 bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-lg text-sm focus:outline-none focus:border-[#0E9B00] resize-none"
                         value={contactForm.message}
-                        onChange={e => setContactForm({...contactForm, message: e.target.value})}
+                        onChange={e => setContactForm({ ...contactForm, message: e.target.value })}
                       ></textarea>
                     </div>
-                    <button 
-                      type="submit" 
-                      className="w-full py-2.5 mt-2 bg-white border border-[#0E9B00] text-[#0E9B00] font-bold text-sm rounded-full hover:bg-[#ECFCE6] transition-colors"
+                    <button
+                      type="submit"
+                      className="w-full py-2.5 mt-2 bg-white dark:bg-slate-900 border border-[#0E9B00] text-[#0E9B00] font-bold text-sm rounded-full hover:bg-[#ECFCE6] transition-colors"
                     >
                       Send Message
                     </button>
@@ -314,90 +309,99 @@ export default function BrokerDetailPage() {
 
           {/* Full Width Sections Below */}
           <div className="mt-8 space-y-8">
-        {/* Properties Listed */ }
-        < div className = "bg-transparent" >
-              <div className="flex justify-between items-end mb-6 border-b border-slate-200 pb-2">
-                <h2 className="text-xl font-bold text-[#1D293D]">Properties Listed By {firstName} ({listings.length || 56})</h2>
-                <Link href="#" className="text-sm font-bold text-[#0E9B00] hover:underline mb-1">View All</Link>
+            {/* Properties Listed */}
+            < div className="bg-transparent" >
+              <div className="flex justify-between items-end mb-6 border-b border-slate-200 dark:border-slate-800 pb-2">
+                <h2 className="text-xl font-bold text-[#1D293D]">Properties Listed By {firstName} ({listings.length > 0 ? listings.length : ''})</h2>
+                {listings.length > 3 && (
+                  <Link href={`/properties?agentId=${id}`} className="text-sm font-bold text-[#0E9B00] hover:underline mb-1">View All</Link>
+                )}
               </div>
-              
-              <div className="grid md:grid-cols-3 gap-6">
-                {listings.slice(0,3).map((property, idx) => (
-                  <Link key={idx} href={`/properties/${property._id}`} className="block bg-white border border-slate-200 rounded-xl overflow-hidden hover:shadow-md transition-shadow group">
-                    <div className="h-48 bg-slate-200 relative overflow-hidden">
-                      <img src={property.media?.[0]?.url || `https://via.placeholder.com/400x300?text=Property+${idx+1}`} alt="" className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500" />
-                      <span className="absolute top-3 left-3 px-3 py-1 bg-white/90 backdrop-blur-sm text-[#1D293D] text-[10px] font-bold rounded-full shadow-sm capitalize">
-                        {property.status || 'Residential'}
-                      </span>
-                    </div>
-                    <div className="p-5">
-                      <h3 className="font-bold text-[#1D293D] text-sm mb-2 truncate">{property.title}</h3>
-                      <p className="text-xs text-[#626A78] flex items-center gap-1.5 truncate"><FiMapPin className="text-[#0E9B00]" size={14} /> {property.address?.locality}, {property.address?.city}</p>
-                    </div>
-                  </Link>
-                ))}
-              </div>
+
+              {listings.length === 0 ? (
+                <p className="text-sm text-slate-400">No listings found for this agent.</p>
+              ) : (
+                <div className="grid md:grid-cols-3 gap-6">
+                  {listings.slice(0, 3).map((property, idx) => (
+                    <Link key={property._id || idx} href={`/properties/${property._id}`} className="block bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-xl overflow-hidden hover:shadow-md transition-shadow group">
+                      <div className="h-48 bg-slate-200 dark:bg-slate-700 relative overflow-hidden">
+                        {property.media?.[0]?.url ? (
+                          <img src={property.media[0].url} alt={property.title} className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500" />
+                        ) : (
+                          <div className="w-full h-full flex items-center justify-center text-slate-400 text-xs">No image</div>
+                        )}
+                        <span className="absolute top-3 left-3 px-3 py-1 bg-white dark:bg-slate-900/90 backdrop-blur-sm text-[#1D293D] text-[10px] font-bold rounded-full shadow-sm capitalize">
+                          {property.status || 'Residential'}
+                        </span>
+                      </div>
+                      <div className="p-5">
+                        <h3 className="font-bold text-[#1D293D] text-sm mb-2 truncate">{property.title}</h3>
+                        <p className="text-xs text-[#626A78] flex items-center gap-1.5 truncate"><FiMapPin className="text-[#0E9B00]" size={14} /> {property.address?.locality}, {property.address?.city}</p>
+                      </div>
+                    </Link>
+                  ))}
+                </div>
+              )}
             </div >
 
-    {/* Customer Reviews */ }
-    < div className = "bg-transparent pt-4" >
-              <div className="flex justify-between items-end mb-6 border-b border-slate-200 pb-2">
-                <h2 className="text-xl font-bold text-[#1D293D]">Customer Reviews</h2>
-                <Link href="#" className="text-sm font-bold text-[#0E9B00] hover:underline mb-1">View All Reviews</Link>
+            {/* Customer Reviews */}
+            < div className="bg-transparent pt-4" >
+              <div className="flex justify-between items-end mb-6 border-b border-slate-200 dark:border-slate-800 pb-2">
+                <h2 className="text-xl font-bold text-[#1D293D]">Customer Reviews{reviews.length > 0 ? ` (${reviews.length})` : ''}</h2>
+                <Link href={`/brokers/${id}/reviews`} className="text-sm font-bold text-[#0E9B00] hover:underline mb-1">View All Reviews</Link>
               </div>
-              
-              <div className="flex gap-6 overflow-hidden relative pb-4">
-                <button className="absolute left-0 top-1/2 -translate-y-1/2 w-8 h-8 rounded-full bg-slate-200 shadow-sm flex items-center justify-center text-slate-500 hover:text-white hover:bg-[#0E9B00] z-10 transition-colors">
-                  <FiChevronLeft />
-                </button>
-                
-                {dummyReviews.map((review, i) => (
-                  <div key={i} className="flex-1 min-w-[320px] border border-slate-200 rounded-2xl p-6 bg-white shadow-sm">
-                    <div className="flex items-center gap-3 mb-4">
-                      <div className="w-10 h-10 rounded-full bg-[#1D293D] text-white flex items-center justify-center font-bold text-sm overflow-hidden">
-                        {review.name.charAt(0)}
+
+              {reviews.length === 0 ? (
+                <p className="text-sm text-slate-400 py-4">No reviews yet.</p>
+              ) : (
+                <div className="flex gap-6 overflow-hidden relative pb-4">
+                  <button className="absolute left-0 top-1/2 -translate-y-1/2 w-8 h-8 rounded-full bg-slate-200 dark:bg-slate-700 shadow-sm flex items-center justify-center text-slate-500 dark:text-slate-400 hover:text-white hover:bg-[#0E9B00] z-10 transition-colors">
+                    <FiChevronLeft />
+                  </button>
+                  {reviews.map((review, i) => (
+                    <div key={review._id || i} className="flex-1 min-w-[320px] border border-slate-200 dark:border-slate-800 rounded-2xl p-6 bg-white dark:bg-slate-900 shadow-sm">
+                      <div className="flex items-center gap-3 mb-4">
+                        <div className="w-10 h-10 rounded-full bg-[#1D293D] text-white flex items-center justify-center font-bold text-sm overflow-hidden">
+                          {(review.userName || review.user?.name || 'U').charAt(0).toUpperCase()}
+                        </div>
+                        <div>
+                          <p className="font-bold text-[#1D293D] text-sm">{review.userName || review.user?.name}</p>
+                          <p className="text-[10px] text-[#626A78]">{review.user?.city || ''}</p>
+                        </div>
                       </div>
-                      <div>
-                        <p className="font-bold text-[#1D293D] text-sm">{review.name}</p>
-                        <p className="text-[10px] text-[#626A78]">{review.location}</p>
+                      <div className="flex gap-1 text-yellow-400 mb-3">
+                        <span className="text-xs font-bold text-[#1D293D] mr-1">{review.rating?.toFixed(1)}</span>
+                        {[...Array(5)].map((_, idx) => (
+                          <FiStar key={idx} className={idx < review.rating ? 'fill-yellow-400' : 'text-slate-300'} size={12} />
+                        ))}
                       </div>
+                      <p className="text-xs text-[#4B566B] leading-relaxed mb-5">{review.comment}</p>
+                      {review.createdAt && (
+                        <span className="text-[10px] text-[#626A78]">{new Date(review.createdAt).toLocaleDateString('en-IN', { month: 'short', year: 'numeric' })}</span>
+                      )}
                     </div>
-                    <div className="flex gap-1 text-yellow-400 mb-3">
-                      <span className="text-xs font-bold text-[#1D293D] mr-1">5.0</span>
-                      {[...Array(5)].map((_, idx) => (
-                        <FiStar key={idx} className={idx < review.rating ? "fill-yellow-400" : "text-slate-300"} size={12} />
-                      ))}
-                    </div>
-                    <p className="text-xs text-[#4B566B] leading-relaxed mb-5">
-                      {review.text}
-                    </p>
-                    <div className="flex flex-col gap-1 text-[10px] text-[#1D293D]">
-                      <span><span className="font-bold text-[#1D293D]">Project:</span> {review.project}</span>
-                      <span><span className="font-bold text-[#1D293D]">Completed:</span> {review.date}</span>
-                    </div>
-                  </div>
-                ))}
-                
-                <button className="absolute right-0 top-1/2 -translate-y-1/2 w-8 h-8 rounded-full bg-[#0E9B00] text-white shadow-sm flex items-center justify-center hover:bg-[#0F7715] z-10 transition-colors">
-                  <FiChevronRight />
-                </button>
-              </div>
+                  ))}
+                  <button className="absolute right-0 top-1/2 -translate-y-1/2 w-8 h-8 rounded-full bg-[#0E9B00] text-white shadow-sm flex items-center justify-center hover:bg-[#0F7715] z-10 transition-colors">
+                    <FiChevronRight />
+                  </button>
+                </div>
+              )}
             </div >
 
-    {/* Q&A */ }
-    < div className = "bg-transparent pt-4 pb-12" >
-              <h2 className="text-xl font-bold text-[#1D293D] mb-6 border-b border-slate-200 pb-2">Questions & Answers (03)</h2>
-              
+            {/* Q&A */}
+            < div className="bg-transparent pt-4 pb-12" >
+              <h2 className="text-xl font-bold text-[#1D293D] mb-6 border-b border-slate-200 dark:border-slate-800 pb-2">Questions & Answers (03)</h2>
+
               <div className="space-y-6 max-w-4xl">
-                <div className="pb-6 border-b border-slate-200 last:border-0 last:pb-0">
+                <div className="pb-6 border-b border-slate-200 dark:border-slate-800 last:border-0 last:pb-0">
                   <h4 className="font-bold text-[#1D293D] text-sm mb-2">Q1. What are the best areas to invest in Hyderabad right now?</h4>
                   <p className="text-sm text-[#4B566B]">Kokapet, Gachibowli, and Financial District are currently best for investment with good ROI.</p>
                 </div>
-                <div className="pb-6 border-b border-slate-200 last:border-0 last:pb-0">
+                <div className="pb-6 border-b border-slate-200 dark:border-slate-800 last:border-0 last:pb-0">
                   <h4 className="font-bold text-[#1D293D] text-sm mb-2">Q2. What is the average property price in Gachibowli?</h4>
                   <p className="text-sm text-[#4B566B]">The average price for 3 BHK apartment in Gachibowli is between ₹90 Lakh and ₹1.5 Cr.</p>
                 </div>
-                <div className="pb-6 border-b border-slate-200 last:border-0 last:pb-0">
+                <div className="pb-6 border-b border-slate-200 dark:border-slate-800 last:border-0 last:pb-0">
                   <h4 className="font-bold text-[#1D293D] text-sm mb-2">Q3. Do you help with home loan assistance?</h4>
                   <p className="text-sm text-[#4B566B]">Yes, I assist my clients with loan documentation and connect them with trusted lenders.</p>
                 </div>

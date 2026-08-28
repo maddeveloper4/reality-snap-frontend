@@ -35,7 +35,7 @@ export default function BuildersPage() {
         <meta name="description" content="Research verified builder profiles with completed, ongoing, and upcoming projects." />
       </Head>
       
-      <div className="bg-[#F4F6F9] min-h-screen pb-20">
+      <div className="bg-slate-50 dark:bg-slate-900 min-h-screen pb-20">
         
         {/* Hero Section */}
         <div className="relative w-full h-[calc(100vh-60px)] lg:h-[calc(100vh-80px)] overflow-hidden flex flex-col items-center justify-center pt-8">
@@ -52,35 +52,35 @@ export default function BuildersPage() {
             
             {/* Integrated Search Bar */}
             <FloatingSearchBar>
-              <form onSubmit={(e) => { e.preventDefault(); fetchBuilders(); }} className="bg-white p-2 rounded-xl shadow-2xl w-full max-w-3xl flex flex-col md:flex-row gap-2 mt-4">
-                <div className="w-full md:w-48 relative border border-slate-200 rounded-lg bg-slate-50 shrink-0">
+              <form onSubmit={(e) => { e.preventDefault(); fetchBuilders(); }} className="bg-white dark:bg-slate-900 p-2 rounded-xl shadow-2xl w-full max-w-3xl flex flex-col md:flex-row gap-2 mt-4">
+                <div className="w-full md:w-48 relative border border-slate-200 dark:border-slate-800 rounded-lg bg-slate-50 dark:bg-slate-800/50 shrink-0">
                   <FiMapPin className="text-[#0E9B00] absolute left-4 top-1/2 -translate-y-1/2" />
-                  <select className="w-full appearance-none pl-10 pr-10 py-3 bg-transparent text-sm text-[#1D293D] font-bold focus:outline-none cursor-pointer">
-                    <option value="Hyderabad">Hyderabad</option>
-                    <option value="Bengaluru">Bengaluru</option>
-                    <option value="Mumbai">Mumbai</option>
+                  <select className="w-full appearance-none pl-10 pr-10 py-3 bg-transparent text-sm text-[#1D293D] dark:text-white font-bold focus:outline-none cursor-pointer">
+                    <option value="Hyderabad" className="bg-white dark:bg-slate-800 text-slate-900 dark:text-white">Hyderabad</option>
+                    <option value="Bengaluru" className="bg-white dark:bg-slate-800 text-slate-900 dark:text-white">Bengaluru</option>
+                    <option value="Mumbai" className="bg-white dark:bg-slate-800 text-slate-900 dark:text-white">Mumbai</option>
                   </select>
                   <FiChevronDown className="absolute right-4 top-1/2 -translate-y-1/2 text-slate-400 pointer-events-none" />
                 </div>
 
-                <div className="flex-1 flex items-center px-4 border border-slate-200 rounded-lg bg-slate-50 relative">
+                <div className="flex-1 flex items-center px-4 border border-slate-200 dark:border-slate-800 rounded-lg bg-slate-50 dark:bg-slate-800/50 relative">
                   <FiSearch className="text-slate-400 absolute left-4" />
                   <input 
                     type="text" 
                     value={search} 
                     onChange={(e) => setSearch(e.target.value)} 
                     placeholder="Search by builder, or project..." 
-                    className="w-full pl-8 pr-10 py-3 bg-transparent text-sm focus:outline-none text-[#1D293D]" 
+                    className="w-full pl-8 pr-10 py-3 bg-transparent text-sm focus:outline-none text-[#1D293D] dark:text-white" 
                   />
                   {search && (
-                    <button type="button" onClick={() => setSearch('')} className="absolute right-4 text-slate-400 hover:text-slate-600 focus:outline-none flex items-center justify-center p-1">
+                    <button type="button" onClick={() => setSearch('')} className="absolute right-4 text-slate-400 hover:text-slate-600 dark:text-slate-400 focus:outline-none flex items-center justify-center p-1">
                       <FiX size={16} />
                     </button>
                   )}
                 </div>
 
                 <div className="flex gap-2 w-full md:w-auto shrink-0 mt-2 md:mt-0">
-                  <button type="button" className="flex-1 md:w-auto px-6 bg-slate-100 text-slate-700 font-bold rounded-lg hover:bg-slate-200 transition-colors py-3 border border-slate-200 flex items-center justify-center gap-2">
+                  <button type="button" className="flex-1 md:w-auto px-6 bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-300 font-bold rounded-lg hover:bg-slate-200 dark:bg-slate-700 transition-colors py-3 border border-slate-200 dark:border-slate-800 flex items-center justify-center gap-2">
                     <FiFilter size={16} /> Filters
                   </button>
                   <button type="submit" className="flex-1 md:w-auto px-8 bg-[#0E9B00] text-white font-bold rounded-lg hover:bg-[#0F7715] transition-colors py-3 flex items-center justify-center gap-2">
@@ -94,19 +94,19 @@ export default function BuildersPage() {
 
         {/* Top Builders Grid */}
         <div className="max-w-[1200px] mx-auto px-4 mt-20">
-          <h2 className="text-2xl font-bold text-[#1D293D] mb-8">Top Builders</h2>
+          <h2 className="text-2xl font-bold text-slate-900 dark:text-white mb-8">Top Builders</h2>
           
           {loading ? (
             <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-8">
-              {[...Array(6)].map((_, i) => <div key={i} className="h-[400px] bg-slate-200 rounded-2xl animate-pulse"></div>)}
+              {[...Array(6)].map((_, i) => <div key={i} className="h-[400px] bg-slate-200 dark:bg-slate-700 rounded-2xl animate-pulse"></div>)}
             </div>
           ) : (
             <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-8">
               {displayBuilders.map((builder) => (
-                <Link key={builder._id} href={`/builders/${builder._id}`} className="bg-white rounded-2xl border border-slate-200 shadow-sm hover:shadow-xl transition-shadow flex flex-col group overflow-hidden">
+                <Link key={builder._id} href={`/builders/${builder._id}`} className="bg-white dark:bg-slate-900 rounded-2xl border border-slate-200 dark:border-slate-800 shadow-sm hover:shadow-xl transition-shadow flex flex-col group overflow-hidden">
                   
                   {/* Top Half: Project Image & Logo */}
-                  <div className="h-48 bg-slate-200 relative overflow-hidden shrink-0">
+                  <div className="h-48 bg-slate-200 dark:bg-slate-700 relative overflow-hidden shrink-0">
                     <img 
                       src={builder.coverImage || builder.projectImage || builder.images?.[0]?.url || `https://via.placeholder.com/600x400?text=${builder.name}`} 
                       alt={builder.name} 
@@ -118,7 +118,7 @@ export default function BuildersPage() {
                     />
                     
                     {/* Floating Builder Logo */}
-                    <div className="absolute -bottom-6 left-6 w-16 h-16 bg-white rounded-xl shadow-sm border border-slate-200 overflow-hidden flex items-center justify-center text-[#1D293D] font-bold text-2xl">
+                    <div className="absolute -bottom-6 left-6 w-16 h-16 bg-white dark:bg-slate-900 rounded-xl shadow-sm border border-slate-200 dark:border-slate-800 overflow-hidden flex items-center justify-center text-[#1D293D] dark:text-white font-bold text-2xl">
                       <img src={builder.logo} alt={builder.name} className="w-full h-full object-contain p-1" onError={(e) => { e.target.style.display='none'; e.target.nextSibling.style.display='flex' }} />
                       <span className="hidden w-full h-full items-center justify-center bg-[#F4F6F9]">
                         {builder.name?.[0]?.toUpperCase()}
@@ -127,28 +127,28 @@ export default function BuildersPage() {
                   </div>
 
                   {/* Bottom Half: Builder Info */}
-                  <div className="p-6 pt-10 flex-1 flex flex-col justify-between bg-white relative z-10">
+                  <div className="p-6 pt-10 flex-1 flex flex-col justify-between bg-white dark:bg-slate-900 relative z-10">
                     <div className="flex-1 min-w-0">
-                      <h3 className="text-lg font-bold text-[#1D293D] mb-1.5 truncate">{builder.name}</h3>
+                      <h3 className="text-lg font-bold text-[#1D293D] dark:text-white mb-1.5 truncate">{builder.name}</h3>
                       
-                      <div className="flex items-center gap-1.5 text-xs text-[#626A78] mb-3">
+                      <div className="flex items-center gap-1.5 text-xs text-[#626A78] dark:text-slate-400 mb-3">
                         <FiStar className="text-yellow-400 fill-yellow-400" size={14} />
-                        <span className="font-bold text-[#1D293D]">{builder.rating?.toFixed(1) || '4.8'}</span>
+                        <span className="font-bold text-[#1D293D] dark:text-white">{builder.rating?.toFixed(1) || '4.8'}</span>
                         <span>({builder.totalReviews || builder.reviews || 0} Reviews)</span>
                       </div>
                       
-                      <div className="flex items-center gap-1.5 text-[11px] text-[#4B566B] mb-4 truncate">
+                      <div className="flex items-center gap-1.5 text-[11px] text-[#4B566B] dark:text-slate-400 mb-4 truncate">
                         <FiMapPin className="text-[#0E9B00] shrink-0" size={14} />
                         {builder.location || builder.operatingCities?.[0] || 'Bengaluru, Karnataka'}
                       </div>
                       
-                      <div className="flex gap-6 text-[11px] text-[#4B566B] font-medium">
+                      <div className="flex gap-6 text-[11px] text-[#4B566B] dark:text-slate-400 font-medium">
                         <div className="flex items-center gap-1.5"><MdOutlineBusiness className="text-slate-400" size={14} /> Projects: {builder.projectsCompleted || builder.totalProjectsCompleted || 134}</div>
                         <div className="flex items-center gap-1.5"><FiActivity className="text-slate-400" size={14} /> Ongoing: {builder.ongoingProjects?.length || builder.ongoingProjects || 27}</div>
                       </div>
                     </div>
                     
-                    <div className="mt-6 pt-4 border-t border-slate-100 flex items-center">
+                    <div className="mt-6 pt-4 border-t border-slate-100 dark:border-slate-800/50 flex items-center">
                       <div className="px-3 py-1 bg-[#ECFCE6] text-[#0E9B00] border border-[#0E9B00]/20 rounded-full text-[10px] font-bold flex items-center gap-1">
                         <FiCheckCircle size={12} /> RERA Registered
                       </div>

@@ -71,7 +71,7 @@ export default function AdminKYC() {
         <main className="flex-1 p-6">
           <div className="mb-6">
             <h1 className="text-2xl font-bold text-slate-900 dark:text-white">KYC Verification</h1>
-            <p className="text-sm text-slate-500">Review and verify vendor and agent documents</p>
+            <p className="text-sm text-slate-500 dark:text-slate-400">Review and verify vendor and agent documents</p>
           </div>
 
           {loading ? (
@@ -83,7 +83,7 @@ export default function AdminKYC() {
           ) : kycList.length === 0 ? (
             <div className="text-center py-20 bg-white dark:bg-slate-800 rounded-xl border border-slate-200 dark:border-slate-700">
               <FiCheckCircle className="mx-auto text-green-400 mb-4" size={48} />
-              <p className="text-slate-500 font-medium">All caught up!</p>
+              <p className="text-slate-500 dark:text-slate-400 font-medium">All caught up!</p>
               <p className="text-sm text-slate-400 mt-1">No pending KYC submissions to review.</p>
             </div>
           ) : (
@@ -95,10 +95,10 @@ export default function AdminKYC() {
                       <h3 className="font-bold text-slate-900 dark:text-white">{item.user?.name || 'Unknown User'}</h3>
                       <span className="px-2 py-0.5 text-[10px] rounded-full bg-slate-100 dark:bg-slate-700 font-bold uppercase tracking-wider">{item.user?.role || 'User'}</span>
                     </div>
-                    <p className="text-sm text-slate-500 mb-4">{item.user?.email} | {item.user?.phone}</p>
+                    <p className="text-sm text-slate-500 dark:text-slate-400 mb-4">{item.user?.email} | {item.user?.phone}</p>
                     
                     <div className="space-y-2">
-                      <h4 className="text-xs font-bold uppercase text-slate-500">Documents Submitted</h4>
+                      <h4 className="text-xs font-bold uppercase text-slate-500 dark:text-slate-400">Documents Submitted</h4>
                       <div className="flex flex-wrap gap-2">
                         {item.documents?.map((doc, idx) => (
                           <a key={idx} href={doc.url} target="_blank" rel="noreferrer" className="flex items-center gap-1.5 px-3 py-1.5 bg-brand-50 dark:bg-brand-900/20 text-brand-700 dark:text-brand-300 rounded-lg text-xs font-medium hover:bg-brand-100 transition-colors">

@@ -84,9 +84,9 @@ export default function RegisterPage() {
             <label className="block text-sm font-medium text-slate-700 dark:text-slate-300 mb-2">I am a</label>
             <div className="grid grid-cols-2 sm:grid-cols-3 gap-2">
               {roles.map((role) => (
-                <button key={role.id} type="button" onClick={() => setFormData({ ...formData, role: role.id })} className={`p-3 rounded-xl text-left border transition ${formData.role === role.id ? 'border-brand-500 bg-brand-50 dark:bg-brand-900/20' : 'border-slate-200 dark:border-slate-700 hover:border-slate-300'}`}>
+                <button key={role.id} type="button" onClick={() => setFormData({ ...formData, role: role.id })} className={`p-3 rounded-xl text-left border transition ${formData.role === role.id ? 'border-brand-500 bg-brand-50 dark:bg-brand-900/20' : 'border-slate-200 dark:border-slate-700 hover:border-slate-300 dark:border-slate-700'}`}>
                   <div className={`text-sm font-medium ${formData.role === role.id ? 'text-brand-600' : 'text-slate-700 dark:text-slate-300'}`}>{role.label}</div>
-                  <div className="text-xs text-slate-500 mt-0.5">{role.desc}</div>
+                  <div className="text-xs text-slate-500 dark:text-slate-400 mt-0.5">{role.desc}</div>
                 </button>
               ))}
             </div>

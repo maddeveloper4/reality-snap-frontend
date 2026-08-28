@@ -8,7 +8,7 @@ import { FiMap, FiActivity, FiFilter } from 'react-icons/fi';
 const HotspotsMap = dynamic(() => import('@/components/map/HotspotsMap'), {
   ssr: false,
   loading: () => (
-    <div className="w-full h-full bg-slate-900 animate-pulse flex items-center justify-center text-slate-500">
+    <div className="w-full h-full bg-slate-900 animate-pulse flex items-center justify-center text-slate-500 dark:text-slate-400">
       Loading map...
     </div>
   )
@@ -37,20 +37,18 @@ export default function HotspotsPage() {
   }, [city]);
 
   return (
-    <div className="min-h-screen flex flex-col bg-slate-50 dark:bg-[var(--background)]">
+    <>
       <Head>
-        <title>Market Heatmap - RealitySnap</title>
+        <title>Market Heatmap - Reality Snap</title>
       </Head>
 
-      <Navbar />
-
-      <main className="flex-1 flex flex-col pt-20">
+      <div className="flex flex-col h-[calc(100vh)] pt-16">
         <div className="bg-white dark:bg-slate-900 border-b border-slate-200 dark:border-slate-800 px-6 py-4 flex flex-col sm:flex-row justify-between items-start sm:items-center gap-4">
           <div>
             <h1 className="text-2xl font-bold text-slate-900 dark:text-white flex items-center gap-2">
               <FiMap className="text-brand-500" /> Market Heatmap
             </h1>
-            <p className="text-sm text-slate-500 mt-1">Discover high-demand localities based on buyer activity and listings.</p>
+            <p className="text-sm text-slate-500 dark:text-slate-400 mt-1">Discover high-demand localities based on buyer activity and listings.</p>
           </div>
           
           <div className="flex items-center gap-3 z-10">
@@ -73,31 +71,31 @@ export default function HotspotsPage() {
           <HotspotsMap hotspots={hotspots} />
           
           {loading && (
-            <div className="absolute top-4 left-1/2 -translate-x-1/2 z-[400] bg-white/90 backdrop-blur-sm px-4 py-2 rounded-full shadow-lg flex items-center gap-2 text-sm font-semibold text-brand-600">
+            <div className="absolute top-4 left-1/2 -translate-x-1/2 z-[400] bg-white dark:bg-slate-900/90 backdrop-blur-sm px-4 py-2 rounded-full shadow-lg flex items-center gap-2 text-sm font-semibold text-brand-600">
               <FiActivity className="animate-pulse" /> Analyzing Market Data...
             </div>
           )}
           
           {/* Legend */}
-          <div className="absolute bottom-6 right-6 z-[400] bg-white/95 backdrop-blur-sm p-4 rounded-xl shadow-xl border border-slate-200 w-48">
+          <div className="absolute bottom-6 right-6 z-[400] bg-white dark:bg-slate-900/95 backdrop-blur-sm p-4 rounded-xl shadow-xl border border-slate-200 dark:border-slate-800 w-48">
             <h4 className="text-xs font-bold text-slate-400 uppercase tracking-wider mb-3">Demand Heat Level</h4>
             <div className="space-y-3">
               <div className="flex items-center gap-3">
                 <div className="w-4 h-4 rounded-full bg-red-500 opacity-60 border border-red-500"></div>
-                <span className="text-sm font-medium text-slate-700">High (Hot)</span>
+                <span className="text-sm font-medium text-slate-700 dark:text-slate-300">High (Hot)</span>
               </div>
               <div className="flex items-center gap-3">
                 <div className="w-4 h-4 rounded-full bg-orange-500 opacity-60 border border-orange-500"></div>
-                <span className="text-sm font-medium text-slate-700">Medium</span>
+                <span className="text-sm font-medium text-slate-700 dark:text-slate-300">Medium</span>
               </div>
               <div className="flex items-center gap-3">
                 <div className="w-4 h-4 rounded-full bg-yellow-500 opacity-60 border border-yellow-500"></div>
-                <span className="text-sm font-medium text-slate-700">Low (Cool)</span>
+                <span className="text-sm font-medium text-slate-700 dark:text-slate-300">Low (Cool)</span>
               </div>
             </div>
           </div>
         </div>
-      </main>
-    </div>
+      </div>
+    </>
   );
 }

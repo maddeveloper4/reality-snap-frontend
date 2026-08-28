@@ -172,7 +172,7 @@ export default function ChatInboxPage() {
                           activeConversation?._id === conv._id ? 'bg-brand-50 dark:bg-brand-900/10 border-l-2 border-brand-500' : 'border-l-2 border-transparent'
                         }`}
                       >
-                        <div className="w-10 h-10 rounded-full bg-slate-200 dark:bg-slate-700 flex items-center justify-center flex-shrink-0 text-slate-500 font-bold overflow-hidden">
+                        <div className="w-10 h-10 rounded-full bg-slate-200 dark:bg-slate-700 flex items-center justify-center flex-shrink-0 text-slate-500 dark:text-slate-400 font-bold overflow-hidden">
                           {otherUser?.avatar ? <img src={otherUser.avatar} className="w-full h-full object-cover" /> : <FiUser />}
                         </div>
                         <div className="flex-1 min-w-0">
@@ -198,7 +198,7 @@ export default function ChatInboxPage() {
                   })}
                 </div>
               ) : (
-                <div className="p-8 text-center text-slate-500">
+                <div className="p-8 text-center text-slate-500 dark:text-slate-400">
                   <FiMessageSquare className="mx-auto mb-3 opacity-50" size={24} />
                   <p className="text-sm">No messages yet.</p>
                 </div>
@@ -207,13 +207,13 @@ export default function ChatInboxPage() {
           </div>
 
           {/* Main Chat Area */}
-          <div className="flex-1 flex flex-col h-full bg-slate-50/50 dark:bg-slate-900/20 relative">
+          <div className="flex-1 flex flex-col h-full bg-slate-50 dark:bg-slate-800/50/50 dark:bg-slate-900/20 relative">
             {activeConversation ? (
               <>
                 {/* Chat Header */}
                 <div className="p-4 bg-white dark:bg-slate-800 border-b border-slate-200 dark:border-slate-700 flex items-center justify-between">
                   <div className="flex items-center gap-3">
-                    <div className="w-10 h-10 rounded-full bg-slate-200 dark:bg-slate-700 flex items-center justify-center text-slate-500 font-bold overflow-hidden">
+                    <div className="w-10 h-10 rounded-full bg-slate-200 dark:bg-slate-700 flex items-center justify-center text-slate-500 dark:text-slate-400 font-bold overflow-hidden">
                       {getOtherParticipant(activeConversation)?.avatar ? (
                         <img src={getOtherParticipant(activeConversation).avatar} className="w-full h-full object-cover" />
                       ) : (
@@ -231,7 +231,7 @@ export default function ChatInboxPage() {
                       )}
                     </div>
                   </div>
-                  <button className="p-2 text-slate-400 hover:text-slate-600 transition-colors">
+                  <button className="p-2 text-slate-400 hover:text-slate-600 dark:text-slate-400 transition-colors">
                     <FiInfo size={20} />
                   </button>
                 </div>
@@ -247,7 +247,7 @@ export default function ChatInboxPage() {
                     return (
                       <div key={msg._id || idx} className={`flex gap-3 max-w-[80%] ${isMe ? 'ml-auto flex-row-reverse' : ''}`}>
                         {showAvatar ? (
-                          <div className="w-8 h-8 rounded-full bg-slate-200 dark:bg-slate-700 flex items-center justify-center flex-shrink-0 text-slate-500 text-xs overflow-hidden mt-auto">
+                          <div className="w-8 h-8 rounded-full bg-slate-200 dark:bg-slate-700 flex items-center justify-center flex-shrink-0 text-slate-500 dark:text-slate-400 text-xs overflow-hidden mt-auto">
                             {msg.sender?.avatar ? <img src={msg.sender.avatar} className="w-full h-full object-cover" /> : <FiUser />}
                           </div>
                         ) : (
@@ -266,7 +266,7 @@ export default function ChatInboxPage() {
                                   </a>
                                 ) : (
                                   <a key={i} href={getFileUrl(att.url)} target="_blank" rel="noreferrer" className="flex items-center gap-2 p-3 rounded-xl bg-slate-100 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 hover:bg-slate-200 dark:hover:bg-slate-700 transition-colors text-sm text-brand-600 font-medium">
-                                    <FiFile className="text-slate-500 shrink-0" size={18} />
+                                    <FiFile className="text-slate-500 dark:text-slate-400 shrink-0" size={18} />
                                     <span className="truncate max-w-[200px]">{att.fileName || 'Download File'}</span>
                                   </a>
                                 )

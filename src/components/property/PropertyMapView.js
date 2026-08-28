@@ -36,7 +36,7 @@ export default function PropertyMapView({
   changeView
 }) {
   return (
-    <div className="fixed inset-0 md:left-[80px] top-[72px] z-10 bg-slate-100 flex">
+    <div className="fixed inset-0 md:left-[80px] top-[72px] z-10 bg-slate-100 dark:bg-slate-800 flex">
       {/* The Map Background */}
       <div className="absolute inset-0">
         <PropertyMap 
@@ -49,7 +49,7 @@ export default function PropertyMapView({
           setUserLocation={setUserLocation}
         />
         {mapPoints.length === 0 && (
-          <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 bg-white/95 px-6 py-4 rounded-xl shadow-lg text-center text-sm font-bold text-slate-500 z-[400]">
+          <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 bg-white dark:bg-slate-900/95 px-6 py-4 rounded-xl shadow-lg text-center text-sm font-bold text-slate-500 dark:text-slate-400 z-[400]">
             None of these listings have map coordinates yet.
           </div>
         )}
@@ -69,7 +69,7 @@ export default function PropertyMapView({
                 setPolygonPoints([]);
               }
             }}
-            className={`px-4 py-2.5 rounded-xl shadow-lg border text-sm font-bold transition-colors ${isDrawingMode ? 'bg-[#0E9B00] text-white border-[#0E9B00]' : 'bg-white text-[#1D293D] border-slate-200 hover:bg-slate-50'}`}
+            className={`px-4 py-2.5 rounded-xl shadow-lg border text-sm font-bold transition-colors ${isDrawingMode ? 'bg-[#0E9B00] text-white border-[#0E9B00]' : 'bg-white dark:bg-slate-900 text-[#1D293D] border-slate-200 dark:border-slate-800 hover:bg-slate-50 dark:bg-slate-800/50'}`}
           >
             {isDrawingMode ? 'Finish Drawing' : 'Draw Area'}
           </button>
@@ -81,7 +81,7 @@ export default function PropertyMapView({
                 setIsDrawingMode(false);
                 setTimeout(() => fetchProperties(filters, []), 0);
               }}
-              className="px-4 py-2.5 bg-white text-red-600 border border-slate-200 rounded-xl shadow-lg hover:bg-slate-50 text-sm font-bold"
+              className="px-4 py-2.5 bg-white dark:bg-slate-900 text-red-600 border border-slate-200 dark:border-slate-800 rounded-xl shadow-lg hover:bg-slate-50 dark:bg-slate-800/50 text-sm font-bold"
             >
               Clear Area
             </button>
@@ -90,9 +90,9 @@ export default function PropertyMapView({
 
         {/* Top Controls Overlay (Search & Filters) */}
         <div className="absolute top-4 left-4 right-4 pointer-events-none flex justify-center z-50">
-          <div className="bg-white rounded-xl shadow-[0_4px_20px_-4px_rgba(0,0,0,0.1)] border border-slate-100 p-2 flex flex-col md:flex-row gap-2 max-w-[1100px] w-full pointer-events-auto">
+          <div className="bg-white dark:bg-slate-900 rounded-xl shadow-[0_4px_20px_-4px_rgba(0,0,0,0.1)] border border-slate-100 dark:border-slate-800/50 p-2 flex flex-col md:flex-row gap-2 max-w-[1100px] w-full pointer-events-auto">
 
-            <div className="flex-[1.5] flex items-center px-4 border border-slate-200 rounded-lg bg-slate-50 relative">
+            <div className="flex-[1.5] flex items-center px-4 border border-slate-200 dark:border-slate-800 rounded-lg bg-slate-50 dark:bg-slate-800/50 relative">
               <FiMapPin className="text-[#0E9B00] absolute left-4" />
               <input
                 type="text"
@@ -105,11 +105,11 @@ export default function PropertyMapView({
                 className="w-full pl-8 py-2.5 bg-transparent text-sm font-bold focus:outline-none text-[#1D293D]"
               />
               {(filters.search || filters.locality) && (
-                <button onClick={() => setFilters({ ...filters, search: '', locality: '' })} className="absolute right-4 text-slate-400 hover:text-slate-600"><FiX size={16} /></button>
+                <button onClick={() => setFilters({ ...filters, search: '', locality: '' })} className="absolute right-4 text-slate-400 hover:text-slate-600 dark:text-slate-400"><FiX size={16} /></button>
               )}
             </div>
 
-            <div className="w-[100px] relative border border-slate-200 rounded-lg bg-slate-50">
+            <div className="w-[100px] relative border border-slate-200 dark:border-slate-800 rounded-lg bg-slate-50 dark:bg-slate-800/50">
               <select
                 value={filters.listingType}
                 onChange={(e) => setFilters({ ...filters, listingType: e.target.value })}
@@ -121,7 +121,7 @@ export default function PropertyMapView({
               <FiChevronDown className="absolute right-3 top-1/2 -translate-y-1/2 text-slate-400 pointer-events-none size-3" />
             </div>
 
-            <div className="w-[100px] relative border border-slate-200 rounded-lg bg-slate-50">
+            <div className="w-[100px] relative border border-slate-200 dark:border-slate-800 rounded-lg bg-slate-50 dark:bg-slate-800/50">
               <select
                 onChange={(e) => {
                   const val = e.target.value;
@@ -144,35 +144,35 @@ export default function PropertyMapView({
             <div className="relative">
               <button
                 onClick={() => setActiveMapDropdown(activeMapDropdown === 'beds' ? null : 'beds')}
-                className={`w-[130px] h-full px-3 py-2.5 border rounded-lg text-xs font-bold flex justify-between items-center transition-colors ${activeMapDropdown === 'beds' ? 'bg-[#ECFCE6] border-[#0E9B00]/30 text-[#0E9B00]' : 'border-slate-200 bg-slate-50 text-[#1D293D] hover:bg-slate-100'}`}
+                className={`w-[130px] h-full px-3 py-2.5 border rounded-lg text-xs font-bold flex justify-between items-center transition-colors ${activeMapDropdown === 'beds' ? 'bg-[#ECFCE6] border-[#0E9B00]/30 text-[#0E9B00]' : 'border-slate-200 dark:border-slate-800 bg-slate-50 dark:bg-slate-800/50 text-[#1D293D] hover:bg-slate-100 dark:bg-slate-800'}`}
               >
                 Beds & baths <FiChevronDown className="size-3 text-slate-400" />
               </button>
 
               {activeMapDropdown === 'beds' && (
-                <div className="absolute top-full left-0 mt-2 w-[280px] bg-white rounded-xl shadow-2xl border border-slate-100 p-5 z-[500]">
+                <div className="absolute top-full left-0 mt-2 w-[280px] bg-white dark:bg-slate-900 rounded-xl shadow-2xl border border-slate-100 dark:border-slate-800/50 p-5 z-[500]">
                   <div className="mb-5">
                     <label className="block text-sm font-bold text-[#1D293D] mb-3">Bedrooms</label>
                     <div className="flex items-center gap-2">
-                      <button className="w-8 h-8 rounded-full border border-slate-200 flex items-center justify-center text-slate-400 hover:bg-slate-50">-</button>
+                      <button className="w-8 h-8 rounded-full border border-slate-200 dark:border-slate-800 flex items-center justify-center text-slate-400 hover:bg-slate-50 dark:bg-slate-800/50">-</button>
                       <div className="flex-1 flex gap-1">
                         {['Any', '1', '2', '3', '4', '5+'].map(b => (
-                          <button key={b} className={`flex-1 py-1.5 rounded-full text-xs font-bold ${b === '3' ? 'bg-[#1D293D] text-white' : 'bg-slate-50 text-[#626A78] hover:bg-slate-100'}`}>{b}</button>
+                          <button key={b} className={`flex-1 py-1.5 rounded-full text-xs font-bold ${b === '3' ? 'bg-[#1D293D] text-white' : 'bg-slate-50 dark:bg-slate-800/50 text-[#626A78] hover:bg-slate-100 dark:bg-slate-800'}`}>{b}</button>
                         ))}
                       </div>
-                      <button className="w-8 h-8 rounded-full border border-slate-200 flex items-center justify-center text-slate-400 hover:bg-slate-50">+</button>
+                      <button className="w-8 h-8 rounded-full border border-slate-200 dark:border-slate-800 flex items-center justify-center text-slate-400 hover:bg-slate-50 dark:bg-slate-800/50">+</button>
                     </div>
                   </div>
                   <div className="mb-6">
                     <label className="block text-sm font-bold text-[#1D293D] mb-3">Bathrooms</label>
                     <div className="flex items-center gap-2">
-                      <button className="w-8 h-8 rounded-full border border-slate-200 flex items-center justify-center text-slate-400 hover:bg-slate-50">-</button>
+                      <button className="w-8 h-8 rounded-full border border-slate-200 dark:border-slate-800 flex items-center justify-center text-slate-400 hover:bg-slate-50 dark:bg-slate-800/50">-</button>
                       <div className="flex-1 flex gap-1">
                         {['Any', '1', '2', '3', '4', '5+'].map(b => (
-                          <button key={b} className={`flex-1 py-1.5 rounded-full text-xs font-bold ${b === '2' ? 'bg-[#1D293D] text-white' : 'bg-slate-50 text-[#626A78] hover:bg-slate-100'}`}>{b}</button>
+                          <button key={b} className={`flex-1 py-1.5 rounded-full text-xs font-bold ${b === '2' ? 'bg-[#1D293D] text-white' : 'bg-slate-50 dark:bg-slate-800/50 text-[#626A78] hover:bg-slate-100 dark:bg-slate-800'}`}>{b}</button>
                         ))}
                       </div>
-                      <button className="w-8 h-8 rounded-full border border-slate-200 flex items-center justify-center text-slate-400 hover:bg-slate-50">+</button>
+                      <button className="w-8 h-8 rounded-full border border-slate-200 dark:border-slate-800 flex items-center justify-center text-slate-400 hover:bg-slate-50 dark:bg-slate-800/50">+</button>
                     </div>
                   </div>
                   <button onClick={() => setActiveMapDropdown(null)} className="w-full py-2.5 bg-[#0E9B00] text-white rounded-lg text-sm font-bold hover:bg-[#0F7715]">Apply</button>
@@ -184,13 +184,13 @@ export default function PropertyMapView({
             <div className="relative">
               <button
                 onClick={() => setActiveMapDropdown(activeMapDropdown === 'type' ? null : 'type')}
-                className={`w-[130px] h-full px-3 py-2.5 border rounded-lg text-xs font-bold flex justify-between items-center transition-colors ${activeMapDropdown === 'type' ? 'bg-[#ECFCE6] border-[#0E9B00]/30 text-[#0E9B00]' : 'border-slate-200 bg-slate-50 text-[#1D293D] hover:bg-slate-100'}`}
+                className={`w-[130px] h-full px-3 py-2.5 border rounded-lg text-xs font-bold flex justify-between items-center transition-colors ${activeMapDropdown === 'type' ? 'bg-[#ECFCE6] border-[#0E9B00]/30 text-[#0E9B00]' : 'border-slate-200 dark:border-slate-800 bg-slate-50 dark:bg-slate-800/50 text-[#1D293D] hover:bg-slate-100 dark:bg-slate-800'}`}
               >
                 Property type <FiChevronDown className="size-3 text-slate-400" />
               </button>
 
               {activeMapDropdown === 'type' && (
-                <div className="absolute top-full left-0 mt-2 w-[220px] bg-white rounded-xl shadow-2xl border border-slate-100 p-5 z-[500]">
+                <div className="absolute top-full left-0 mt-2 w-[220px] bg-white dark:bg-slate-900 rounded-xl shadow-2xl border border-slate-100 dark:border-slate-800/50 p-5 z-[500]">
                   <div className="space-y-3 mb-5">
                     {[
                       { label: 'House/Villa', checked: true },
@@ -201,7 +201,7 @@ export default function PropertyMapView({
                       { label: 'Plot/Land', checked: false }
                     ].map((pt, i) => (
                       <label key={i} className="flex items-center gap-3 cursor-pointer group">
-                        <div className={`w-4 h-4 rounded-sm border flex items-center justify-center ${pt.checked ? 'bg-[#0E9B00] border-[#0E9B00]' : 'border-slate-300 group-hover:border-[#0E9B00]'}`}>
+                        <div className={`w-4 h-4 rounded-sm border flex items-center justify-center ${pt.checked ? 'bg-[#0E9B00] border-[#0E9B00]' : 'border-slate-300 dark:border-slate-700 group-hover:border-[#0E9B00]'}`}>
                           {pt.checked && <FiCheck className="text-white size-3" />}
                         </div>
                         <span className="text-sm text-[#1D293D]">{pt.label}</span>
@@ -217,19 +217,19 @@ export default function PropertyMapView({
             <div className="relative">
               <button
                 onClick={() => setActiveMapDropdown(activeMapDropdown === 'more' ? null : 'more')}
-                className={`px-4 py-2.5 border rounded-lg text-xs font-bold flex items-center justify-center gap-1.5 transition-colors ${activeMapDropdown === 'more' ? 'bg-[#ECFCE6] border-[#0E9B00]/30 text-[#0E9B00]' : 'border-slate-200 bg-white text-[#1D293D] hover:bg-slate-50'}`}
+                className={`px-4 py-2.5 border rounded-lg text-xs font-bold flex items-center justify-center gap-1.5 transition-colors ${activeMapDropdown === 'more' ? 'bg-[#ECFCE6] border-[#0E9B00]/30 text-[#0E9B00]' : 'border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 text-[#1D293D] hover:bg-slate-50 dark:bg-slate-800/50'}`}
               >
                 <FiFilter size={14} /> 3 Filters
               </button>
 
               {activeMapDropdown === 'more' && (
-                <div className="absolute top-full right-0 mt-2 w-[380px] bg-white rounded-xl shadow-2xl border border-slate-100 p-6 z-[500] max-h-[70vh] overflow-y-auto custom-scrollbar">
+                <div className="absolute top-full right-0 mt-2 w-[380px] bg-white dark:bg-slate-900 rounded-xl shadow-2xl border border-slate-100 dark:border-slate-800/50 p-6 z-[500] max-h-[70vh] overflow-y-auto custom-scrollbar">
                   <div className="space-y-6 mb-8">
                     <div>
                       <label className="block text-xs font-bold text-[#1D293D] mb-3">Sale Type</label>
                       <div className="flex gap-2">
                         <button className="px-4 py-2 bg-[#1D293D] text-white rounded-full text-[11px] font-bold">New Properties</button>
-                        <button className="px-4 py-2 bg-slate-50 text-[#626A78] rounded-full text-[11px] font-bold border border-slate-100">Resale Properties</button>
+                        <button className="px-4 py-2 bg-slate-50 dark:bg-slate-800/50 text-[#626A78] rounded-full text-[11px] font-bold border border-slate-100 dark:border-slate-800/50">Resale Properties</button>
                       </div>
                     </div>
 
@@ -240,7 +240,7 @@ export default function PropertyMapView({
                           <button 
                             key={status.value} 
                             onClick={() => setFilters({ ...filters, possessionStatus: filters.possessionStatus === status.value ? '' : status.value })}
-                            className={`px-3 py-1.5 rounded-full text-[11px] font-bold border ${filters.possessionStatus === status.value ? 'bg-[#1D293D] text-white border-[#1D293D]' : 'bg-slate-50 text-[#626A78] border-slate-100'}`}
+                            className={`px-3 py-1.5 rounded-full text-[11px] font-bold border ${filters.possessionStatus === status.value ? 'bg-[#1D293D] text-white border-[#1D293D]' : 'bg-slate-50 dark:bg-slate-800/50 text-[#626A78] border-slate-100 dark:border-slate-800/50'}`}
                           >
                             {status.label}
                           </button>
@@ -252,7 +252,7 @@ export default function PropertyMapView({
                       <label className="block text-xs font-bold text-[#1D293D] mb-3">BHK Type</label>
                       <div className="flex gap-1.5">
                         {['1 RK', '1 BHK', '2 BHK', '3 BHK', '3+ BHK'].map((b, i) => (
-                          <button key={b} className={`flex-1 py-1.5 rounded-md text-[10px] font-bold border flex items-center justify-center gap-1 ${i === 0 ? 'bg-[#1D293D] text-white border-[#1D293D]' : 'bg-white text-[#626A78] border-slate-200'}`}>
+                          <button key={b} className={`flex-1 py-1.5 rounded-md text-[10px] font-bold border flex items-center justify-center gap-1 ${i === 0 ? 'bg-[#1D293D] text-white border-[#1D293D]' : 'bg-white dark:bg-slate-900 text-[#626A78] border-slate-200 dark:border-slate-800'}`}>
                             {i === 0 && <FiCheck size={10} />} {b}
                           </button>
                         ))}
@@ -263,10 +263,10 @@ export default function PropertyMapView({
                       <label className="block text-xs font-bold text-[#1D293D] mb-3">Property Age</label>
                       <div className="grid grid-cols-3 gap-2">
                         <button className="py-2 bg-[#1D293D] text-white rounded-lg text-[10px] font-bold">Less than 1 year</button>
-                        <button className="py-2 bg-slate-50 text-[#626A78] rounded-lg text-[10px] font-bold border border-slate-100">Less than 3 years</button>
-                        <button className="py-2 bg-slate-50 text-[#626A78] rounded-lg text-[10px] font-bold border border-slate-100">Less than 5 years</button>
-                        <button className="py-2 bg-slate-50 text-[#626A78] rounded-lg text-[10px] font-bold border border-slate-100">Less than 10 years</button>
-                        <button className="py-2 bg-slate-50 text-[#626A78] rounded-lg text-[10px] font-bold border border-slate-100">More than 10 years</button>
+                        <button className="py-2 bg-slate-50 dark:bg-slate-800/50 text-[#626A78] rounded-lg text-[10px] font-bold border border-slate-100 dark:border-slate-800/50">Less than 3 years</button>
+                        <button className="py-2 bg-slate-50 dark:bg-slate-800/50 text-[#626A78] rounded-lg text-[10px] font-bold border border-slate-100 dark:border-slate-800/50">Less than 5 years</button>
+                        <button className="py-2 bg-slate-50 dark:bg-slate-800/50 text-[#626A78] rounded-lg text-[10px] font-bold border border-slate-100 dark:border-slate-800/50">Less than 10 years</button>
+                        <button className="py-2 bg-slate-50 dark:bg-slate-800/50 text-[#626A78] rounded-lg text-[10px] font-bold border border-slate-100 dark:border-slate-800/50">More than 10 years</button>
                       </div>
                     </div>
 
@@ -275,10 +275,10 @@ export default function PropertyMapView({
                         <label className="block text-xs font-bold text-[#1D293D]">Square feet</label>
                         <span className="text-xs font-bold text-[#1D293D]">0 - 4500 sqft <FiChevronDown className="inline size-3" /></span>
                       </div>
-                      <div className="w-full h-1 bg-slate-200 rounded-full relative mt-4">
+                      <div className="w-full h-1 bg-slate-200 dark:bg-slate-700 rounded-full relative mt-4">
                         <div className="absolute left-0 right-[20%] top-0 bottom-0 bg-[#334155] rounded-full"></div>
-                        <div className="absolute left-0 top-1/2 -translate-y-1/2 w-4 h-4 bg-white border-2 border-[#334155] rounded-full shadow cursor-grab"></div>
-                        <div className="absolute right-[20%] top-1/2 -translate-y-1/2 w-4 h-4 bg-white border-2 border-[#334155] rounded-full shadow cursor-grab translate-x-1/2"></div>
+                        <div className="absolute left-0 top-1/2 -translate-y-1/2 w-4 h-4 bg-white dark:bg-slate-900 border-2 border-[#334155] rounded-full shadow cursor-grab"></div>
+                        <div className="absolute right-[20%] top-1/2 -translate-y-1/2 w-4 h-4 bg-white dark:bg-slate-900 border-2 border-[#334155] rounded-full shadow cursor-grab translate-x-1/2"></div>
                       </div>
                     </div>
 
@@ -287,10 +287,10 @@ export default function PropertyMapView({
                         <label className="block text-xs font-bold text-[#1D293D]">Built-up Area</label>
                         <span className="text-xs font-bold text-[#1D293D]">600 - 3000 sqft <FiChevronDown className="inline size-3" /></span>
                       </div>
-                      <div className="w-full h-1 bg-slate-200 rounded-full relative mt-4">
+                      <div className="w-full h-1 bg-slate-200 dark:bg-slate-700 rounded-full relative mt-4">
                         <div className="absolute left-[10%] right-[30%] top-0 bottom-0 bg-[#334155] rounded-full"></div>
-                        <div className="absolute left-[10%] top-1/2 -translate-y-1/2 w-4 h-4 bg-white border-2 border-[#334155] rounded-full shadow cursor-grab -translate-x-1/2"></div>
-                        <div className="absolute right-[30%] top-1/2 -translate-y-1/2 w-4 h-4 bg-white border-2 border-[#334155] rounded-full shadow cursor-grab translate-x-1/2"></div>
+                        <div className="absolute left-[10%] top-1/2 -translate-y-1/2 w-4 h-4 bg-white dark:bg-slate-900 border-2 border-[#334155] rounded-full shadow cursor-grab -translate-x-1/2"></div>
+                        <div className="absolute right-[30%] top-1/2 -translate-y-1/2 w-4 h-4 bg-white dark:bg-slate-900 border-2 border-[#334155] rounded-full shadow cursor-grab translate-x-1/2"></div>
                       </div>
                     </div>
 
@@ -298,7 +298,7 @@ export default function PropertyMapView({
                       <label className="block text-xs font-bold text-[#1D293D] mb-3">Amenities</label>
                       <div className="flex flex-wrap gap-2">
                         {['Parking', 'Lift', 'Gas Pipeline', 'Gym', 'Gated Community', 'Swimming Pool', 'Security'].map((am, i) => (
-                          <button key={am} className={`px-3 py-1.5 rounded-full text-[11px] font-bold border flex items-center gap-1 ${i === 0 ? 'bg-[#1D293D] text-white border-[#1D293D]' : 'bg-white text-[#626A78] border-slate-200'}`}>
+                          <button key={am} className={`px-3 py-1.5 rounded-full text-[11px] font-bold border flex items-center gap-1 ${i === 0 ? 'bg-[#1D293D] text-white border-[#1D293D]' : 'bg-white dark:bg-slate-900 text-[#626A78] border-slate-200 dark:border-slate-800'}`}>
                             {i === 0 && <FiCheck size={10} />} {am}
                           </button>
                         ))}
@@ -312,7 +312,7 @@ export default function PropertyMapView({
                           <button 
                             key={furnish.value}
                             onClick={() => setFilters({ ...filters, furnishing: filters.furnishing === furnish.value ? '' : furnish.value })}
-                            className={`px-4 py-2 rounded-full text-[11px] font-bold flex items-center gap-1 border ${filters.furnishing === furnish.value ? 'bg-[#1D293D] text-white border-[#1D293D]' : 'bg-white text-[#626A78] border-slate-200'}`}
+                            className={`px-4 py-2 rounded-full text-[11px] font-bold flex items-center gap-1 border ${filters.furnishing === furnish.value ? 'bg-[#1D293D] text-white border-[#1D293D]' : 'bg-white dark:bg-slate-900 text-[#626A78] border-slate-200 dark:border-slate-800'}`}
                           >
                             {filters.furnishing === furnish.value && <FiCheck size={12} />} {furnish.label}
                           </button>
@@ -324,15 +324,15 @@ export default function PropertyMapView({
                       <label className="block text-xs font-bold text-[#1D293D] mb-3">Listed By</label>
                       <div className="flex gap-2">
                         <button className="px-4 py-2 bg-[#1D293D] text-white rounded-full text-[11px] font-bold flex items-center gap-1"><FiCheck size={12} /> Dealer</button>
-                        <button className="px-4 py-2 bg-white text-[#626A78] rounded-full text-[11px] font-bold border border-slate-200">Owner</button>
-                        <button className="px-4 py-2 bg-white text-[#626A78] rounded-full text-[11px] font-bold border border-slate-200">Builder</button>
-                        <button className="px-4 py-2 bg-white text-[#626A78] rounded-full text-[11px] font-bold border border-slate-200">Agent</button>
+                        <button className="px-4 py-2 bg-white dark:bg-slate-900 text-[#626A78] rounded-full text-[11px] font-bold border border-slate-200 dark:border-slate-800">Owner</button>
+                        <button className="px-4 py-2 bg-white dark:bg-slate-900 text-[#626A78] rounded-full text-[11px] font-bold border border-slate-200 dark:border-slate-800">Builder</button>
+                        <button className="px-4 py-2 bg-white dark:bg-slate-900 text-[#626A78] rounded-full text-[11px] font-bold border border-slate-200 dark:border-slate-800">Agent</button>
                       </div>
                     </div>
 
-                    <label className="flex items-center gap-2 cursor-pointer group mt-2 border-t border-slate-100 pt-6" onClick={() => setFilters({ ...filters, isVerified: !filters.isVerified })}>
+                    <label className="flex items-center gap-2 cursor-pointer group mt-2 border-t border-slate-100 dark:border-slate-800/50 pt-6" onClick={() => setFilters({ ...filters, isVerified: !filters.isVerified })}>
                       <div className={`w-8 h-4 rounded-full relative transition-colors ${filters.isVerified ? 'bg-[#0E9B00]' : 'bg-slate-300'}`}>
-                        <div className={`absolute top-0.5 w-3 h-3 bg-white rounded-full transition-all ${filters.isVerified ? 'right-1' : 'left-1'}`}></div>
+                        <div className={`absolute top-0.5 w-3 h-3 bg-white dark:bg-slate-900 rounded-full transition-all ${filters.isVerified ? 'right-1' : 'left-1'}`}></div>
                       </div>
                       <span className="text-sm font-bold text-[#1D293D]">Verified Properties Only</span>
                     </label>
@@ -357,10 +357,10 @@ export default function PropertyMapView({
         </div>
 
         {/* Nearby Places Floating Panel */}
-        <div className="absolute top-24 right-4 pointer-events-auto bg-white rounded-xl shadow-lg border border-slate-200 w-[300px] overflow-hidden">
-          <div className="p-4 border-b border-slate-100">
+        <div className="absolute top-24 right-4 pointer-events-auto bg-white dark:bg-slate-900 rounded-xl shadow-lg border border-slate-200 dark:border-slate-800 w-[300px] overflow-hidden">
+          <div className="p-4 border-b border-slate-100 dark:border-slate-800/50">
             <h3 className="font-bold text-[#1D293D] mb-3">Nearby Places</h3>
-            <div className="flex items-center px-3 border border-slate-200 rounded-lg bg-slate-50 relative">
+            <div className="flex items-center px-3 border border-slate-200 dark:border-slate-800 rounded-lg bg-slate-50 dark:bg-slate-800/50 relative">
               <FiSearch className="text-slate-400" size={14} />
               <input type="text" placeholder="Search locations..." className="w-full pl-2 py-2 bg-transparent text-xs focus:outline-none text-[#1D293D]" />
             </div>
@@ -373,7 +373,7 @@ export default function PropertyMapView({
             ) : nearbyPlaces.length > 0 ? (
               <ul className="space-y-1 text-sm">
                 {nearbyPlaces.map((place, i) => (
-                  <li key={i} className="flex justify-between items-center py-2 px-3 hover:bg-slate-50 rounded-lg cursor-pointer">
+                  <li key={i} className="flex justify-between items-center py-2 px-3 hover:bg-slate-50 dark:bg-slate-800/50 rounded-lg cursor-pointer">
                     <span className="flex items-center gap-2 font-bold text-[#1D293D] text-xs"><div className="w-1.5 h-1.5 bg-[#0E9B00] rounded-full"></div> {place.name}</span>
                     <span className="text-[10px] text-[#626A78] font-bold">{place.dist}</span>
                   </li>

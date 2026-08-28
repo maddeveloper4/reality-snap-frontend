@@ -43,7 +43,7 @@ export default function CareersPage() {
                 <p.icon size={22} />
               </div>
               <h3 className="font-semibold text-slate-900 dark:text-white mb-2">{p.title}</h3>
-              <p className="text-sm text-slate-500 leading-relaxed">{p.desc}</p>
+              <p className="text-sm text-slate-500 dark:text-slate-400 leading-relaxed">{p.desc}</p>
             </div>
           ))}
         </div>
@@ -62,7 +62,7 @@ export default function CareersPage() {
               >
                 <div>
                   <h3 className="font-semibold text-slate-900 dark:text-white">{o.role}</h3>
-                  <div className="flex flex-wrap items-center gap-x-4 gap-y-1 mt-1.5 text-xs text-slate-500">
+                  <div className="flex flex-wrap items-center gap-x-4 gap-y-1 mt-1.5 text-xs text-slate-500 dark:text-slate-400">
                     <span>{o.team}</span>
                     <span className="flex items-center gap-1"><FiClock size={12} /> {o.type}</span>
                     <span className="flex items-center gap-1"><FiMapPin size={12} /> {o.location}</span>
@@ -79,7 +79,7 @@ export default function CareersPage() {
         {/* CTA */}
         <div className="bg-slate-50 dark:bg-slate-800/50 rounded-2xl p-8 md:p-12 text-center border border-slate-200 dark:border-slate-700">
           <h2 className="text-2xl font-bold text-slate-900 dark:text-white mb-3">Don&apos;t see your role?</h2>
-          <p className="text-slate-500 mb-6 max-w-xl mx-auto">We&apos;re always looking for talented people. Send us your resume and tell us how you&apos;d like to contribute.</p>
+          <p className="text-slate-500 dark:text-slate-400 mb-6 max-w-xl mx-auto">We&apos;re always looking for talented people. Send us your resume and tell us how you&apos;d like to contribute.</p>
           <a href={`mailto:${CAREERS_EMAIL}?subject=${encodeURIComponent('General Application')}`} className="inline-block px-6 py-3 bg-brand-600 text-white rounded-lg font-medium hover:bg-brand-700 transition">
             Get in Touch
           </a>

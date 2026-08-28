@@ -60,12 +60,12 @@ export default function AdminNewsletter() {
               <h1 className="text-2xl font-bold text-slate-900 dark:text-white flex items-center gap-2">
                 <FiMail className="text-brand-600" /> Newsletter Subscribers
               </h1>
-              <p className="text-sm text-slate-500">Manage your mailing list</p>
+              <p className="text-sm text-slate-500 dark:text-slate-400">Manage your mailing list</p>
             </div>
             <button 
               onClick={handleExport}
               disabled={exporting}
-              className="px-4 py-2 bg-slate-900 text-white dark:bg-white dark:text-slate-900 rounded-lg text-sm font-bold flex items-center gap-2 hover:bg-slate-800 disabled:opacity-70 transition-colors"
+              className="px-4 py-2 bg-slate-900 text-white dark:bg-white dark:text-slate-900 dark:text-white rounded-lg text-sm font-bold flex items-center gap-2 hover:bg-slate-800 disabled:opacity-70 transition-colors"
             >
               <FiDownload /> {exporting ? 'Exporting...' : 'Export CSV'}
             </button>
@@ -81,7 +81,7 @@ export default function AdminNewsletter() {
 
             <div className="overflow-x-auto">
               <table className="w-full text-sm text-left">
-                <thead className="bg-slate-50 dark:bg-slate-800/50 text-slate-500 font-medium border-b border-slate-200 dark:border-slate-700">
+                <thead className="bg-slate-50 dark:bg-slate-800/50 text-slate-500 dark:text-slate-400 font-medium border-b border-slate-200 dark:border-slate-700">
                   <tr>
                     <th className="px-4 py-3">Email Address</th>
                     <th className="px-4 py-3">Status</th>
@@ -93,14 +93,14 @@ export default function AdminNewsletter() {
                 <tbody className="divide-y divide-slate-100 dark:divide-slate-700/50">
                   {loading ? (
                     <tr>
-                      <td colSpan="3" className="px-4 py-8 text-center text-slate-500">
+                      <td colSpan="3" className="px-4 py-8 text-center text-slate-500 dark:text-slate-400">
                         <div className="flex justify-center mb-2"><FiActivity className="animate-pulse" size={24} /></div>
                         Loading subscribers...
                       </td>
                     </tr>
                   ) : subscribers.length === 0 ? (
                     <tr>
-                      <td colSpan="3" className="px-4 py-8 text-center text-slate-500">
+                      <td colSpan="3" className="px-4 py-8 text-center text-slate-500 dark:text-slate-400">
                         No subscribers found on the mailing list.
                       </td>
                     </tr>
@@ -132,10 +132,10 @@ export default function AdminNewsletter() {
                             )}
                           </div>
                         </td>
-                        <td className="px-4 py-3 text-slate-500 whitespace-nowrap">
+                        <td className="px-4 py-3 text-slate-500 dark:text-slate-400 whitespace-nowrap">
                           {sub.subscribedAt ? new Date(sub.subscribedAt).toLocaleString() : (sub.createdAt ? new Date(sub.createdAt).toLocaleString() : 'Unknown')}
                         </td>
-                        <td className="px-4 py-3 text-slate-500 whitespace-nowrap">
+                        <td className="px-4 py-3 text-slate-500 dark:text-slate-400 whitespace-nowrap">
                           {sub.unsubscribedAt ? new Date(sub.unsubscribedAt).toLocaleString() : '—'}
                         </td>
                       </tr>

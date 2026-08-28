@@ -29,7 +29,7 @@ export default function MapPreviewSection({ properties = [] }) {
           <div className="flex-[1] flex flex-col gap-4 overflow-y-auto max-h-[500px]">
             {properties.slice(0, 3).map((prop, i) => (
               <Link href={`/properties/${prop._id}`} key={i} className="flex gap-4 bg-white dark:bg-ink-900 p-4 rounded-2xl border border-slate-200 dark:border-white/10 hover:shadow-lg transition-all group">
-                <div className="w-28 h-28 rounded-xl overflow-hidden bg-slate-100 dark:bg-white/5 flex-shrink-0">
+                <div className="w-28 h-28 rounded-xl overflow-hidden bg-slate-100 dark:bg-white dark:bg-slate-900/5 flex-shrink-0">
                   <img src={prop.media?.[0]?.url || prop.images?.[0]?.url || 'https://via.placeholder.com/150'} alt={prop.title} className="w-full h-full object-cover group-hover:scale-110 transition-transform duration-500" />
                 </div>
                 <div className="flex flex-col justify-center flex-1">
@@ -37,9 +37,9 @@ export default function MapPreviewSection({ properties = [] }) {
                   <p className="text-xs text-slate-500 dark:text-slate-400 line-clamp-2 mb-2">{prop.description || prop.location?.address}</p>
                   <p className="font-bold text-brand-600 text-sm mb-2">{prop.price ? `₹${(prop.price/10000000).toFixed(2)} Cr` : 'Price on Request'}</p>
                   <div className="flex gap-2 text-xs font-bold text-slate-600 dark:text-slate-300">
-                    <span className="flex items-center gap-1 bg-slate-100 dark:bg-white/5 px-2 py-0.5 rounded-md">🛏 {prop.bedrooms || prop.features?.bedrooms || 0}</span>
-                    <span className="flex items-center gap-1 bg-slate-100 dark:bg-white/5 px-2 py-0.5 rounded-md">🚿 {prop.bathrooms || prop.features?.bathrooms || 0}</span>
-                    <span className="bg-slate-100 dark:bg-white/5 px-2 py-0.5 rounded-md truncate max-w-[80px] capitalize">{prop.propertyType?.replace('_', ' ')}</span>
+                    <span className="flex items-center gap-1 bg-slate-100 dark:bg-white dark:bg-slate-900/5 px-2 py-0.5 rounded-md">🛏 {prop.bedrooms || prop.features?.bedrooms || 0}</span>
+                    <span className="flex items-center gap-1 bg-slate-100 dark:bg-white dark:bg-slate-900/5 px-2 py-0.5 rounded-md">🚿 {prop.bathrooms || prop.features?.bathrooms || 0}</span>
+                    <span className="bg-slate-100 dark:bg-white dark:bg-slate-900/5 px-2 py-0.5 rounded-md truncate max-w-[80px] capitalize">{prop.propertyType?.replace('_', ' ')}</span>
                   </div>
                 </div>
               </Link>

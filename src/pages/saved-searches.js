@@ -103,7 +103,7 @@ export default function SavedSearchesPage() {
     <div className="max-w-4xl mx-auto px-4 py-8">
       <div className="mb-6">
         <h1 className="text-2xl font-bold text-slate-900 dark:text-white">Saved Searches</h1>
-        <p className="text-slate-500 text-sm mt-1">Get alerted when new properties match your criteria.</p>
+        <p className="text-slate-500 dark:text-slate-400 text-sm mt-1">Get alerted when new properties match your criteria.</p>
       </div>
 
       {loading ? (
@@ -116,7 +116,7 @@ export default function SavedSearchesPage() {
             <FiSearch size={28} />
           </div>
           <h3 className="text-lg font-medium text-slate-700 dark:text-slate-300">No saved searches</h3>
-          <p className="text-slate-500 mt-1 mb-6">Save a search to get notified when matching properties are listed.</p>
+          <p className="text-slate-500 dark:text-slate-400 mt-1 mb-6">Save a search to get notified when matching properties are listed.</p>
           <Link href="/properties?listingType=sale" className="inline-block px-6 py-3 bg-brand-600 text-white rounded-lg font-medium hover:bg-brand-700 transition">Start Searching</Link>
         </div>
       ) : (
@@ -126,7 +126,7 @@ export default function SavedSearchesPage() {
               <div className="flex items-start justify-between gap-4">
                 <div className="min-w-0">
                   <h3 className="font-semibold text-slate-900 dark:text-white truncate">{s.name}</h3>
-                  <p className="text-sm text-slate-500 mt-0.5 capitalize">{summarize(s.filters)}</p>
+                  <p className="text-sm text-slate-500 dark:text-slate-400 mt-0.5 capitalize">{summarize(s.filters)}</p>
                   <div className="flex flex-wrap items-center gap-x-4 gap-y-1 mt-2 text-xs text-slate-400">
                     {typeof s.matchCount === 'number' && <span className="text-brand-600 font-medium">{s.matchCount} matches</span>}
                     {s.createdAt && <span>Saved {timeAgo(s.createdAt)}</span>}
@@ -141,7 +141,7 @@ export default function SavedSearchesPage() {
                 <div className="flex items-center gap-3">
                   <button
                     onClick={() => toggleAlert(s)}
-                    className={`flex items-center gap-2 px-3 py-1.5 rounded-lg text-sm font-medium transition ${s.alertEnabled ? 'bg-brand-50 dark:bg-brand-900/20 text-brand-600' : 'bg-slate-100 dark:bg-slate-700 text-slate-500'}`}
+                    className={`flex items-center gap-2 px-3 py-1.5 rounded-lg text-sm font-medium transition ${s.alertEnabled ? 'bg-brand-50 dark:bg-brand-900/20 text-brand-600' : 'bg-slate-100 dark:bg-slate-700 text-slate-500 dark:text-slate-400'}`}
                   >
                     {s.alertEnabled ? <FiBell size={14} /> : <FiBellOff size={14} />}
                     {s.alertEnabled ? 'Alerts on' : 'Alerts off'}

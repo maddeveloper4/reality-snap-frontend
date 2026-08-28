@@ -129,7 +129,7 @@ export default function SavedPage() {
                 className={`px-4 py-2 rounded-full text-sm font-medium transition-colors ${
                   activeTab === tab.name 
                     ? 'bg-[#0E9B00] text-white' 
-                    : 'bg-white text-[#4B566B] hover:bg-slate-50 border border-slate-200'
+                    : 'bg-white dark:bg-slate-900 text-[#4B566B] hover:bg-slate-50 dark:bg-slate-800/50 border border-slate-200 dark:border-slate-800'
                 }`}
               >
                 {tab.name} ({tab.count})
@@ -138,7 +138,7 @@ export default function SavedPage() {
           </div>
           
           <div className="relative flex items-center gap-3 z-20">
-             <span className="text-sm text-slate-500">Sort by:</span>
+             <span className="text-sm text-slate-500 dark:text-slate-400">Sort by:</span>
              <button 
                onClick={() => setIsSortOpen(!isSortOpen)}
                className="flex items-center justify-between gap-2 bg-[#F8FAFC] px-4 py-2 rounded-lg text-sm text-[#1D293D] font-medium min-w-[160px]"
@@ -147,12 +147,12 @@ export default function SavedPage() {
              </button>
              
              {isSortOpen && (
-               <div className="absolute right-0 top-full mt-2 w-[200px] bg-white rounded-xl shadow-[0_4px_20px_rgba(0,0,0,0.08)] border border-slate-100 overflow-hidden py-2 z-30">
+               <div className="absolute right-0 top-full mt-2 w-[200px] bg-white dark:bg-slate-900 rounded-xl shadow-[0_4px_20px_rgba(0,0,0,0.08)] border border-slate-100 dark:border-slate-800/50 overflow-hidden py-2 z-30">
                  {['Recently Added', 'Oldest Added', 'Alphabetical (A-Z)'].map(option => (
                    <button
                      key={option}
                      onClick={() => { setSortOption(option); setIsSortOpen(false); }}
-                     className={`w-full text-left px-5 py-2 text-sm hover:bg-slate-50 transition-colors ${sortOption === option ? 'font-bold text-[#1D293D]' : 'font-medium text-[#1D293D]'}`}
+                     className={`w-full text-left px-5 py-2 text-sm hover:bg-slate-50 dark:bg-slate-800/50 transition-colors ${sortOption === option ? 'font-bold text-[#1D293D]' : 'font-medium text-[#1D293D]'}`}
                    >
                      {option}
                    </button>
@@ -175,7 +175,7 @@ export default function SavedPage() {
               placeholder="Search saved properties by name or locality..."
               value={searchQuery}
               onChange={(e) => setSearchQuery(e.target.value)}
-              className="block w-full pl-10 pr-3 py-2 border border-slate-200 rounded-lg leading-5 bg-white placeholder-slate-400 focus:outline-none focus:ring-1 focus:ring-[#0E9B00] focus:border-[#0E9B00] sm:text-sm transition-colors"
+              className="block w-full pl-10 pr-3 py-2 border border-slate-200 dark:border-slate-800 rounded-lg leading-5 bg-white dark:bg-slate-900 placeholder-slate-400 focus:outline-none focus:ring-1 focus:ring-[#0E9B00] focus:border-[#0E9B00] sm:text-sm transition-colors"
             />
           </div>
         </div>
@@ -185,41 +185,41 @@ export default function SavedPage() {
         {loading && properties.length === 0 ? (
           <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-6">
             {[...Array(6)].map((_, i) => (
-              <div key={i} className="bg-white rounded-xl overflow-hidden animate-pulse border border-[#E6E9ED]">
-                <div className="h-56 bg-slate-200"></div>
+              <div key={i} className="bg-white dark:bg-slate-900 rounded-xl overflow-hidden animate-pulse border border-[#E6E9ED]">
+                <div className="h-56 bg-slate-200 dark:bg-slate-700"></div>
                 <div className="p-4 space-y-3">
-                  <div className="h-4 bg-slate-200 rounded w-3/4"></div>
-                  <div className="h-6 bg-slate-200 rounded w-1/2"></div>
+                  <div className="h-4 bg-slate-200 dark:bg-slate-700 rounded w-3/4"></div>
+                  <div className="h-6 bg-slate-200 dark:bg-slate-700 rounded w-1/2"></div>
                 </div>
               </div>
             ))}
           </div>
         ) : properties.length === 0 ? (
-          <div className="text-center py-20 bg-white rounded-xl shadow-sm border border-[#E6E9ED]">
+          <div className="text-center py-20 bg-white dark:bg-slate-900 rounded-xl shadow-sm border border-[#E6E9ED]">
             <div className="w-16 h-16 rounded-full bg-brand-50 text-brand-600 flex items-center justify-center mx-auto mb-4">
               <FiHeart size={28} />
             </div>
             <h3 className="text-lg font-medium text-[#1D293D]">No saved properties yet</h3>
-            <p className="text-slate-500 mt-1 mb-6">Tap the heart on any listing to save it here for later.</p>
+            <p className="text-slate-500 dark:text-slate-400 mt-1 mb-6">Tap the heart on any listing to save it here for later.</p>
             <Link href="/properties?listingType=sale" className="inline-block px-6 py-3 bg-[#0E9B00] text-white rounded-lg font-medium hover:bg-[#0F7715] transition">Browse Properties</Link>
           </div>
         ) : (
           <>
             <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-6">
               {properties.map((property) => (
-                <Link href={`/properties/${property._id}`} key={property._id} className="block bg-white rounded-xl overflow-hidden border border-[#E6E9ED] hover:shadow-lg transition-all duration-300">
+                <Link href={`/properties/${property._id}`} key={property._id} className="block bg-white dark:bg-slate-900 rounded-xl overflow-hidden border border-[#E6E9ED] hover:shadow-lg transition-all duration-300">
                   <div className="relative h-56">
                     {property.media?.[0] ? (
                       <img src={property.media[0].url} alt={property.title} className="w-full h-full object-cover" />
                     ) : (
-                      <div className="flex items-center justify-center h-full bg-slate-100 text-slate-400"><FiHome size={32} /></div>
+                      <div className="flex items-center justify-center h-full bg-slate-100 dark:bg-slate-800 text-slate-400"><FiHome size={32} /></div>
                     )}
                     <div className="absolute top-3 left-3">
-                      <span className="px-3 py-1 bg-white/90 text-[#1D293D] text-xs font-semibold rounded-full shadow-sm">RERA</span>
+                      <span className="px-3 py-1 bg-white dark:bg-slate-900/90 text-[#1D293D] text-xs font-semibold rounded-full shadow-sm">RERA</span>
                     </div>
                     <button
                       onClick={(e) => handleUnsave(e, property._id)}
-                      className="absolute top-3 right-3 w-8 h-8 rounded-full bg-white/90 flex items-center justify-center text-[#FF1F2A] hover:bg-white shadow-sm"
+                      className="absolute top-3 right-3 w-8 h-8 rounded-full bg-white dark:bg-slate-900/90 flex items-center justify-center text-[#FF1F2A] hover:bg-white dark:bg-slate-900 shadow-sm"
                     >
                       <FiHeart size={18} className="fill-[#FF1F2A]" />
                     </button>
@@ -227,7 +227,7 @@ export default function SavedPage() {
                   
                   <div className="p-4">
                     <h3 className="text-lg font-semibold text-[#1D293D] truncate">{property.title}</h3>
-                    <div className="flex items-center gap-1.5 text-xs text-slate-500 mt-2 mb-4">
+                    <div className="flex items-center gap-1.5 text-xs text-slate-500 dark:text-slate-400 mt-2 mb-4">
                       <FiMapPin size={12} className="text-[#0E9B00]" />
                       <span className="truncate">{property.address?.locality}, {property.address?.city}</span>
                     </div>
@@ -248,9 +248,9 @@ export default function SavedPage() {
                       </span>
                     </div>
                     
-                    <div className="flex items-end justify-between mt-2 pt-4 border-t border-slate-100">
+                    <div className="flex items-end justify-between mt-2 pt-4 border-t border-slate-100 dark:border-slate-800/50">
                       <div>
-                        <p className="text-xs text-slate-500 mb-0.5">Price</p>
+                        <p className="text-xs text-slate-500 dark:text-slate-400 mb-0.5">Price</p>
                         <p className="text-lg font-bold text-[#1D293D]">{formatPrice(property.price)}</p>
                       </div>
                       <span className="text-xs text-slate-400 font-medium">{timeAgo(property.createdAt)}</span>
@@ -265,7 +265,7 @@ export default function SavedPage() {
                 <button 
                   onClick={loadMore}
                   disabled={loading}
-                  className="px-8 py-3 bg-white border border-slate-200 text-[#1D293D] rounded-full font-medium hover:bg-slate-50 transition-colors shadow-sm disabled:opacity-50"
+                  className="px-8 py-3 bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 text-[#1D293D] rounded-full font-medium hover:bg-slate-50 dark:bg-slate-800/50 transition-colors shadow-sm disabled:opacity-50"
                 >
                   {loading ? 'Loading...' : 'Load More Saved Properties'}
                 </button>

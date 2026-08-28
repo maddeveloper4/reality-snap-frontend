@@ -18,6 +18,7 @@ function getNavLinks(user) {
       { href: '/builders', key: 'nav.builders' },
       { href: '/brokers', key: 'nav.brokers', label: 'Agents' },
       { href: '/vendors', key: 'nav.vendors' },
+      { href: '/auction', key: 'nav.auction', label: 'Auction' },
     ];
   }
   
@@ -25,6 +26,7 @@ function getNavLinks(user) {
     return [
       { href: '/dashboard/listings', key: 'nav.myProperties', label: 'My Properties' },
       { href: '/dashboard/leads', key: 'nav.leads', label: 'Leads' },
+      { href: '/auction', key: 'nav.auction', label: 'Auction' },
     ];
   }
   
@@ -32,6 +34,7 @@ function getNavLinks(user) {
     return [
       { href: '/dashboard/projects', key: 'nav.myProjects', label: 'My Projects' },
       { href: '/dashboard/leads', key: 'nav.leads', label: 'Leads' },
+      { href: '/auction', key: 'nav.auction', label: 'Auction' },
     ];
   }
 
@@ -42,6 +45,7 @@ function getNavLinks(user) {
       { href: '/dashboard/vendor-listing', key: 'nav.createListing', label: 'Create Listing' },
       { href: '/dashboard/vendor-verification', key: 'nav.verification', label: 'Verification' },
       { href: '/dashboard/leads', key: 'nav.leads', label: 'Inquiries' },
+      { href: '/auction', key: 'nav.auction', label: 'Auction' },
     ];
   }
   
@@ -149,12 +153,12 @@ export default function Navbar() {
         <div className="flex items-center justify-between lg:grid lg:grid-cols-[1fr_auto_1fr] h-16 gap-3">
           {/* Left — desktop nav + mobile hamburger */}
           <div className="flex items-center gap-1 justify-self-start min-w-0">
-            <button onClick={() => setMobileOpen(!mobileOpen)} className="lg:hidden p-2 rounded-lg text-ink-400 hover:bg-sand-100 dark:hover:bg-white/5" aria-label="Toggle menu">
+            <button onClick={() => setMobileOpen(!mobileOpen)} className="lg:hidden p-2 rounded-lg text-ink-400 hover:bg-sand-100 dark:hover:bg-white dark:bg-slate-900/5" aria-label="Toggle menu">
               {mobileOpen ? <FiX size={20} /> : <FiMenu size={20} />}
             </button>
             <div className="hidden lg:flex items-center gap-1">
               {getNavLinks(user).map((link) => (
-                <Link key={link.href} href={link.href} className="px-3 py-2 text-sm font-medium text-ink-500 dark:text-slate-300 hover:text-brand-600 dark:hover:text-brand-400 rounded-lg hover:bg-sand-50 dark:hover:bg-white/5 transition-colors">
+                <Link key={link.href} href={link.href} className="px-3 py-2 text-sm font-medium text-ink-500 dark:text-slate-300 hover:text-brand-600 dark:hover:text-brand-400 rounded-lg hover:bg-sand-50 dark:hover:bg-white dark:bg-slate-900/5 transition-colors">
                   {t(link.key)}
                 </Link>
               ))}
@@ -172,14 +176,14 @@ export default function Navbar() {
           <div className="flex items-center gap-2 justify-self-end min-w-0">
             {/* Language selector (English / Telugu) */}
             <div className="relative hidden lg:block">
-              <button onClick={() => setLangOpen(!langOpen)} aria-label="Select language" className="flex items-center gap-1.5 px-2.5 py-2 rounded-lg text-ink-400 hover:bg-sand-100 dark:hover:bg-white/5">
+              <button onClick={() => setLangOpen(!langOpen)} aria-label="Select language" className="flex items-center gap-1.5 px-2.5 py-2 rounded-lg text-ink-400 hover:bg-sand-100 dark:hover:bg-white dark:bg-slate-900/5">
                 <FiGlobe size={18} />
                 <span className="text-xs font-semibold">{langLabels[lang]}</span>
               </button>
               {langOpen && (
                 <div className="absolute right-0 mt-2 w-40 bg-white dark:bg-ink-900 rounded-xl shadow-lg border border-ink-100 dark:border-white/10 py-1.5 z-50">
                   {[{ code: 'en', label: 'English' }, { code: 'te', label: 'తెలుగు (Telugu)' }].map((l) => (
-                    <button key={l.code} onClick={() => { setLang(l.code); setLangOpen(false); }} className={`flex items-center justify-between w-full px-4 py-2 text-sm hover:bg-sand-50 dark:hover:bg-white/5 ${lang === l.code ? 'text-brand-600 font-semibold' : 'text-ink-600 dark:text-slate-200'}`}>
+                    <button key={l.code} onClick={() => { setLang(l.code); setLangOpen(false); }} className={`flex items-center justify-between w-full px-4 py-2 text-sm hover:bg-sand-50 dark:hover:bg-white dark:bg-slate-900/5 ${lang === l.code ? 'text-brand-600 font-semibold' : 'text-ink-600 dark:text-slate-200'}`}>
                       {l.label} {lang === l.code && <span className="text-brand-600">✓</span>}
                     </button>
                   ))}
@@ -187,7 +191,7 @@ export default function Navbar() {
               )}
             </div>
 
-            <button onClick={() => setTheme(theme === 'dark' ? 'light' : 'dark')} aria-label="Toggle theme" className="p-2 rounded-lg text-ink-400 hover:bg-sand-100 dark:hover:bg-white/5">
+            <button onClick={() => setTheme(theme === 'dark' ? 'light' : 'dark')} aria-label="Toggle theme" className="p-2 rounded-lg text-ink-400 hover:bg-sand-100 dark:hover:bg-white dark:bg-slate-900/5">
               {mounted && theme === 'dark' ? <FiSun size={18} /> : <FiMoon size={18} />}
             </button>
 
@@ -205,7 +209,7 @@ export default function Navbar() {
                       setNotificationsOpen(!notificationsOpen);
                       if (profileOpen) setProfileOpen(false);
                     }} 
-                    className="p-2 rounded-lg text-ink-400 hover:bg-sand-100 dark:hover:bg-white/5 relative"
+                    className="p-2 rounded-lg text-ink-400 hover:bg-sand-100 dark:hover:bg-white dark:bg-slate-900/5 relative"
                   >
                     <FiBell size={18} />
                     {unreadCount > 0 && (
@@ -233,7 +237,7 @@ export default function Navbar() {
                             <div 
                               key={notif._id} 
                               onClick={() => { if(!notif.read) markAsRead(notif._id); }}
-                              className={`p-4 border-b border-ink-50 dark:border-white/5 cursor-pointer hover:bg-sand-50 dark:hover:bg-white/5 ${!notif.read ? 'bg-brand-50/30 dark:bg-brand-900/10' : ''}`}
+                              className={`p-4 border-b border-ink-50 dark:border-white/5 cursor-pointer hover:bg-sand-50 dark:hover:bg-white dark:bg-slate-900/5 ${!notif.read ? 'bg-brand-50/30 dark:bg-brand-900/10' : ''}`}
                             >
                               <div className="flex gap-3">
                                 <div className={`w-8 h-8 rounded-full flex items-center justify-center shrink-0 ${!notif.read ? 'bg-brand-100 text-brand-600' : 'bg-sand-100 text-ink-400'}`}>
@@ -261,7 +265,7 @@ export default function Navbar() {
                   <button onClick={() => {
                     setProfileOpen(!profileOpen);
                     if (notificationsOpen) setNotificationsOpen(false);
-                  }} className="flex items-center gap-2 px-2 py-1.5 rounded-lg hover:bg-sand-100 dark:hover:bg-white/5">
+                  }} className="flex items-center gap-2 px-2 py-1.5 rounded-lg hover:bg-sand-100 dark:hover:bg-white dark:bg-slate-900/5">
                     <div className="w-8 h-8 rounded-full bg-brand-500 flex items-center justify-center text-white text-sm font-medium">
                       {(user.name || user.email || '?')[0].toUpperCase()}
                     </div>
@@ -277,24 +281,24 @@ export default function Navbar() {
                         <p className="text-xs text-ink-400">{user.email}</p>
                       </div>
 
-                      <Link href="/profile" className="flex items-center gap-2 px-4 py-2 text-sm text-ink-600 dark:text-slate-200 hover:bg-sand-50 dark:hover:bg-white/5" onClick={() => setProfileOpen(false)}>
+                      <Link href="/profile" className="flex items-center gap-2 px-4 py-2 text-sm text-ink-600 dark:text-slate-200 hover:bg-sand-50 dark:hover:bg-white dark:bg-slate-900/5" onClick={() => setProfileOpen(false)}>
                         <FiUser size={16} /> {t('nav.profile')}
                       </Link>
-                      <Link href="/saved" className="flex items-center gap-2 px-4 py-2 text-sm text-ink-600 dark:text-slate-200 hover:bg-sand-50 dark:hover:bg-white/5" onClick={() => setProfileOpen(false)}>
+                      <Link href="/saved" className="flex items-center gap-2 px-4 py-2 text-sm text-ink-600 dark:text-slate-200 hover:bg-sand-50 dark:hover:bg-white dark:bg-slate-900/5" onClick={() => setProfileOpen(false)}>
                         <FiHeart size={16} /> {t('nav.saved')}
                       </Link>
-                      <Link href="/saved-searches" className="flex items-center gap-2 px-4 py-2 text-sm text-ink-600 dark:text-slate-200 hover:bg-sand-50 dark:hover:bg-white/5" onClick={() => setProfileOpen(false)}>
+                      <Link href="/saved-searches" className="flex items-center gap-2 px-4 py-2 text-sm text-ink-600 dark:text-slate-200 hover:bg-sand-50 dark:hover:bg-white dark:bg-slate-900/5" onClick={() => setProfileOpen(false)}>
                         <FiBookmark size={16} /> {t('nav.savedSearches')}
                       </Link>
-                      <Link href="/dashboard/settings" className="flex items-center gap-2 px-4 py-2 text-sm text-ink-600 dark:text-slate-200 hover:bg-sand-50 dark:hover:bg-white/5" onClick={() => setProfileOpen(false)}>
+                      <Link href="/dashboard/settings" className="flex items-center gap-2 px-4 py-2 text-sm text-ink-600 dark:text-slate-200 hover:bg-sand-50 dark:hover:bg-white dark:bg-slate-900/5" onClick={() => setProfileOpen(false)}>
                         <FiSettings size={16} /> {t('nav.settings')}
                       </Link>
                       {['admin', 'moderator', 'content_manager'].includes(user.role) && (
-                        <Link href="/admin" className="flex items-center gap-2 px-4 py-2 text-sm text-brand-600 hover:bg-sand-50 dark:hover:bg-white/5" onClick={() => setProfileOpen(false)}>
+                        <Link href="/admin" className="flex items-center gap-2 px-4 py-2 text-sm text-brand-600 hover:bg-sand-50 dark:hover:bg-white dark:bg-slate-900/5" onClick={() => setProfileOpen(false)}>
                           <FiShield size={16} /> {user.role === 'admin' ? t('nav.adminPanel') : t('nav.staffPanel')}
                         </Link>
                       )}
-                      <button onClick={() => { logout(); setProfileOpen(false); }} className="flex items-center gap-2 w-full px-4 py-2 text-sm text-orange-600 hover:bg-orange-50 dark:hover:bg-white/5">
+                      <button onClick={() => { logout(); setProfileOpen(false); }} className="flex items-center gap-2 w-full px-4 py-2 text-sm text-orange-600 hover:bg-orange-50 dark:hover:bg-white dark:bg-slate-900/5">
                         <FiLogOut size={16} /> {t('nav.logout')}
                       </button>
                     </div>
@@ -314,12 +318,12 @@ export default function Navbar() {
       {mobileOpen && (
         <div className="lg:hidden border-t border-[var(--border)] bg-white dark:bg-ink-900 px-4 py-3 space-y-1">
           {getNavLinks(user).map((link) => (
-            <Link key={link.href} href={link.href} className="block px-3 py-2 text-sm font-medium text-ink-500 dark:text-slate-300 hover:bg-sand-50 dark:hover:bg-white/5 rounded-lg" onClick={() => setMobileOpen(false)}>
+            <Link key={link.href} href={link.href} className="block px-3 py-2 text-sm font-medium text-ink-500 dark:text-slate-300 hover:bg-sand-50 dark:hover:bg-white dark:bg-slate-900/5 rounded-lg" onClick={() => setMobileOpen(false)}>
               {link.label || t(link.key)}
             </Link>
           ))}
           {getNavCTA(user) && (
-            <Link href={getNavCTA(user).href} className="block px-3 py-2 text-sm font-medium text-brand-600 dark:text-brand-400 hover:bg-sand-50 dark:hover:bg-white/5 rounded-lg" onClick={() => setMobileOpen(false)}>
+            <Link href={getNavCTA(user).href} className="block px-3 py-2 text-sm font-medium text-brand-600 dark:text-brand-400 hover:bg-sand-50 dark:hover:bg-white dark:bg-slate-900/5 rounded-lg" onClick={() => setMobileOpen(false)}>
               {getNavCTA(user).label}
             </Link>
           )}

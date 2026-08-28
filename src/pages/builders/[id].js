@@ -99,11 +99,11 @@ export default function BuilderDetailPage() {
   };
   if (loading) return (
     <div className="max-w-6xl mx-auto px-4 py-8">
-      <div className="h-64 bg-slate-200 rounded-xl animate-pulse mb-6"></div>
+      <div className="h-64 bg-slate-200 dark:bg-slate-700 rounded-xl animate-pulse mb-6"></div>
     </div>
   );
 
-  if (!builder) return <div className="text-center py-20"><p className="text-slate-500">Builder not found.</p></div>;
+  if (!builder) return <div className="text-center py-20"><p className="text-slate-500 dark:text-slate-400">Builder not found.</p></div>;
 
   const services = [
     { title: 'Residential Projects', desc: 'Premium homes crafted to elevate your lifestyle.' },
@@ -125,12 +125,12 @@ export default function BuilderDetailPage() {
         <div className="max-w-[1200px] mx-auto px-4 pt-6">
           
           {/* Breadcrumb */}
-          <div className="flex items-center gap-2 text-xs font-medium text-slate-500 mb-6">
+          <div className="flex items-center gap-2 text-xs font-medium text-slate-500 dark:text-slate-400 mb-6">
             <Link href="/" className="hover:text-[#0E9B00]">Home</Link>
             <span>&gt;</span>
             <Link href="/builders" className="hover:text-[#0E9B00]">Builders</Link>
             <span>&gt;</span>
-            <span className="text-slate-700 font-semibold">{builder.name}</span>
+            <span className="text-slate-700 dark:text-slate-300 font-semibold">{builder.name}</span>
           </div>
 
           {/* Hero Banner with Inset Logo */}
@@ -141,7 +141,7 @@ export default function BuilderDetailPage() {
             </div>
             
             {/* Inset Logo */}
-            <div className="absolute -bottom-10 left-8 md:left-12 w-32 h-32 bg-white rounded-2xl shadow-lg border-4 border-white overflow-hidden flex items-center justify-center">
+            <div className="absolute -bottom-10 left-8 md:left-12 w-32 h-32 bg-white dark:bg-slate-900 rounded-2xl shadow-lg border-4 border-white overflow-hidden flex items-center justify-center">
               {builder.logo ? (
                 <img src={builder.logo} alt={builder.name} className="w-full h-full object-contain p-2" onError={(e) => { e.target.style.display='none'; e.target.nextSibling.style.display='flex' }} />
               ) : null}
@@ -181,7 +181,7 @@ export default function BuilderDetailPage() {
             <div className="flex-1 space-y-8">
               
               {/* About Section */}
-              <div className="bg-white rounded-2xl shadow-sm border border-slate-100 p-8">
+              <div className="bg-white dark:bg-slate-900 rounded-2xl shadow-sm border border-slate-100 dark:border-slate-800/50 p-8">
                 <h2 className="text-xl font-bold text-[#1D293D] mb-4">About</h2>
                 <p className="text-sm text-[#4B566B] leading-relaxed mb-8">
                   {builder.description}
@@ -219,11 +219,11 @@ export default function BuilderDetailPage() {
               </div>
 
               {/* Our Services */}
-              <div className="bg-white rounded-2xl shadow-sm border border-slate-100 p-8">
+              <div className="bg-white dark:bg-slate-900 rounded-2xl shadow-sm border border-slate-100 dark:border-slate-800/50 p-8">
                 <h2 className="text-xl font-bold text-[#1D293D] mb-6">Our Services</h2>
                 <div className="grid sm:grid-cols-2 lg:grid-cols-3 gap-5">
                   {services.map((service, idx) => (
-                    <div key={idx} className="border border-slate-200 rounded-xl p-6 text-center hover:shadow-md transition-shadow">
+                    <div key={idx} className="border border-slate-200 dark:border-slate-800 rounded-xl p-6 text-center hover:shadow-md transition-shadow">
                       <div className="w-12 h-12 mx-auto rounded-full bg-[#ECFCE6] text-[#0E9B00] flex items-center justify-center mb-4">
                         <FiCheck size={24} />
                       </div>
@@ -235,7 +235,7 @@ export default function BuilderDetailPage() {
               </div>
 
               {/* Awards */}
-              <div className="bg-white rounded-2xl shadow-sm border border-slate-100 p-8">
+              <div className="bg-white dark:bg-slate-900 rounded-2xl shadow-sm border border-slate-100 dark:border-slate-800/50 p-8">
                 <div className="flex justify-between items-end mb-6">
                   <h2 className="text-xl font-bold text-[#1D293D]">Awards</h2>
                 </div>
@@ -243,7 +243,7 @@ export default function BuilderDetailPage() {
                 {builder.awards?.length > 0 ? (
                   <div className="grid sm:grid-cols-2 gap-4">
                     {builder.awards.map((award) => (
-                      <div key={award._id} className="border border-slate-200 rounded-xl p-5 flex flex-col justify-between">
+                      <div key={award._id} className="border border-slate-200 dark:border-slate-800 rounded-xl p-5 flex flex-col justify-between">
                         <div>
                           <div className="flex justify-between items-start mb-2">
                             <h3 className="font-bold text-[#1D293D] text-sm pr-4 leading-tight">{award.title}</h3>
@@ -257,14 +257,14 @@ export default function BuilderDetailPage() {
                           <p className="text-xs text-[#626A78]">Year: {award.year} • Category: <span className="capitalize">{award.category?.replace('_', ' ')}</span></p>
                           
                           {user?.role === 'admin' && !award.isVerified && (
-                            <div className="mt-3 pt-3 border-t border-slate-100 flex gap-2">
+                            <div className="mt-3 pt-3 border-t border-slate-100 dark:border-slate-800/50 flex gap-2">
                               <button onClick={() => handleVerifyAward(award._id)} className="flex-1 py-1.5 bg-brand-50 text-brand-700 hover:bg-brand-100 rounded text-xs font-bold transition-colors">Approve</button>
                               <button onClick={() => handleRejectAward(award._id)} className="flex-1 py-1.5 bg-red-50 text-red-700 hover:bg-red-100 rounded text-xs font-bold transition-colors">Reject</button>
                             </div>
                           )}
                           {user?.role === 'admin' && award.isVerified && (
-                            <div className="mt-3 pt-3 border-t border-slate-100">
-                              <button onClick={() => handleRejectAward(award._id)} className="w-full py-1.5 text-slate-500 hover:bg-red-50 hover:text-red-700 rounded text-xs font-bold transition-colors flex items-center justify-center gap-1"><FiTrash2 /> Revoke</button>
+                            <div className="mt-3 pt-3 border-t border-slate-100 dark:border-slate-800/50">
+                              <button onClick={() => handleRejectAward(award._id)} className="w-full py-1.5 text-slate-500 dark:text-slate-400 hover:bg-red-50 hover:text-red-700 rounded text-xs font-bold transition-colors flex items-center justify-center gap-1"><FiTrash2 /> Revoke</button>
                             </div>
                           )}
                         </div>
@@ -277,7 +277,7 @@ export default function BuilderDetailPage() {
               </div>
 
               {/* Accreditations */}
-              <div className="bg-white rounded-2xl shadow-sm border border-slate-100 p-8">
+              <div className="bg-white dark:bg-slate-900 rounded-2xl shadow-sm border border-slate-100 dark:border-slate-800/50 p-8">
                 <div className="flex justify-between items-end mb-6">
                   <h2 className="text-xl font-bold text-[#1D293D]">Accreditations</h2>
                 </div>
@@ -285,7 +285,7 @@ export default function BuilderDetailPage() {
                 {builder.accreditations?.length > 0 ? (
                   <div className="grid sm:grid-cols-2 gap-4">
                     {builder.accreditations.map((acc) => (
-                      <div key={acc._id} className="border border-slate-200 rounded-xl p-5 flex flex-col justify-between">
+                      <div key={acc._id} className="border border-slate-200 dark:border-slate-800 rounded-xl p-5 flex flex-col justify-between">
                         <div>
                           <div className="flex justify-between items-start mb-2">
                             <h3 className="font-bold text-[#1D293D] text-sm pr-4 leading-tight">{acc.name}</h3>
@@ -299,14 +299,14 @@ export default function BuilderDetailPage() {
                           {acc.validUntil && <p className="text-xs text-[#626A78]">Valid Until: {new Date(acc.validUntil).toLocaleDateString()}</p>}
                           
                           {user?.role === 'admin' && !acc.isVerified && (
-                            <div className="mt-3 pt-3 border-t border-slate-100 flex gap-2">
+                            <div className="mt-3 pt-3 border-t border-slate-100 dark:border-slate-800/50 flex gap-2">
                               <button onClick={() => handleVerifyAccreditation(acc._id)} className="flex-1 py-1.5 bg-brand-50 text-brand-700 hover:bg-brand-100 rounded text-xs font-bold transition-colors">Approve</button>
                               <button onClick={() => handleRejectAccreditation(acc._id)} className="flex-1 py-1.5 bg-red-50 text-red-700 hover:bg-red-100 rounded text-xs font-bold transition-colors">Reject</button>
                             </div>
                           )}
                           {user?.role === 'admin' && acc.isVerified && (
-                            <div className="mt-3 pt-3 border-t border-slate-100">
-                              <button onClick={() => handleRejectAccreditation(acc._id)} className="w-full py-1.5 text-slate-500 hover:bg-red-50 hover:text-red-700 rounded text-xs font-bold transition-colors flex items-center justify-center gap-1"><FiTrash2 /> Revoke</button>
+                            <div className="mt-3 pt-3 border-t border-slate-100 dark:border-slate-800/50">
+                              <button onClick={() => handleRejectAccreditation(acc._id)} className="w-full py-1.5 text-slate-500 dark:text-slate-400 hover:bg-red-50 hover:text-red-700 rounded text-xs font-bold transition-colors flex items-center justify-center gap-1"><FiTrash2 /> Revoke</button>
                             </div>
                           )}
                         </div>
@@ -319,7 +319,7 @@ export default function BuilderDetailPage() {
               </div>
 
               {/* Featured Projects */}
-              <div className="bg-white rounded-2xl shadow-sm border border-slate-100 p-8">
+              <div className="bg-white dark:bg-slate-900 rounded-2xl shadow-sm border border-slate-100 dark:border-slate-800/50 p-8">
                 <div className="flex justify-between items-end mb-6">
                   <h2 className="text-xl font-bold text-[#1D293D]">Featured Projects</h2>
                   <Link href="#" className="text-sm font-bold text-[#0E9B00] hover:underline">View All Projects</Link>
@@ -327,10 +327,10 @@ export default function BuilderDetailPage() {
                 
                 <div className="grid md:grid-cols-3 gap-5">
                   {projects.map((project, idx) => (
-                    <Link key={idx} href={`/projects/${project._id}`} className="block border border-slate-200 rounded-xl overflow-hidden hover:shadow-md transition-shadow group">
-                      <div className="h-36 bg-slate-200 relative overflow-hidden">
+                    <Link key={idx} href={`/projects/${project._id}`} className="block border border-slate-200 dark:border-slate-800 rounded-xl overflow-hidden hover:shadow-md transition-shadow group">
+                      <div className="h-36 bg-slate-200 dark:bg-slate-700 relative overflow-hidden">
                         <img src={project.media?.[0]?.url || `https://via.placeholder.com/400x300?text=Project+${idx+1}`} alt="" className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500" />
-                        <span className="absolute top-2 left-2 px-2.5 py-1 bg-white text-[#1D293D] text-[10px] font-bold rounded-full shadow-sm capitalize">
+                        <span className="absolute top-2 left-2 px-2.5 py-1 bg-white dark:bg-slate-900 text-[#1D293D] text-[10px] font-bold rounded-full shadow-sm capitalize">
                           {project.status || 'Ongoing'}
                         </span>
                       </div>
@@ -344,19 +344,19 @@ export default function BuilderDetailPage() {
               </div>
 
               {/* Customer Reviews */}
-              <div className="bg-white rounded-2xl shadow-sm border border-slate-100 p-8 relative">
+              <div className="bg-white dark:bg-slate-900 rounded-2xl shadow-sm border border-slate-100 dark:border-slate-800/50 p-8 relative">
                 <div className="flex justify-between items-end mb-6">
                   <h2 className="text-xl font-bold text-[#1D293D]">Customer Reviews</h2>
                   <Link href="#" className="text-sm font-bold text-[#0E9B00] hover:underline">View All Reviews</Link>
                 </div>
                 {reviews.length > 0 ? (
                   <div className="flex gap-4 overflow-hidden relative pb-2">
-                    <button className="absolute left-0 top-1/2 -translate-y-1/2 w-8 h-8 rounded-full bg-white border border-slate-200 shadow-sm flex items-center justify-center text-slate-400 hover:text-[#0E9B00] hover:border-[#0E9B00] z-10 -ml-4">
+                    <button className="absolute left-0 top-1/2 -translate-y-1/2 w-8 h-8 rounded-full bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 shadow-sm flex items-center justify-center text-slate-400 hover:text-[#0E9B00] hover:border-[#0E9B00] z-10 -ml-4">
                       <FiChevronLeft />
                     </button>
                     
                     {reviews.map((review, i) => (
-                      <div key={i} className="flex-1 min-w-[280px] border border-slate-200 rounded-xl p-5 bg-slate-50/50">
+                      <div key={i} className="flex-1 min-w-[280px] border border-slate-200 dark:border-slate-800 rounded-xl p-5 bg-slate-50 dark:bg-slate-800/50/50">
                         <div className="flex items-center gap-3 mb-3">
                           <div className="w-10 h-10 rounded-full bg-slate-800 text-white flex items-center justify-center font-bold text-sm">
                             {review.user?.name?.charAt(0)}
@@ -374,7 +374,7 @@ export default function BuilderDetailPage() {
                         <p className="text-xs text-[#4B566B] leading-relaxed mb-4 line-clamp-3">
                           "{review.comment}"
                         </p>
-                        <div className="flex justify-between items-center text-[10px] text-[#626A78] pt-3 border-t border-slate-200">
+                        <div className="flex justify-between items-center text-[10px] text-[#626A78] pt-3 border-t border-slate-200 dark:border-slate-800">
                           <span><span className="font-semibold">Project:</span> {review.project || 'General'}</span>
                         </div>
                       </div>
@@ -385,8 +385,8 @@ export default function BuilderDetailPage() {
                     </button>
                   </div>
                 ) : (
-                  <div className="text-center py-10 bg-slate-50/50 rounded-xl border border-dashed border-slate-200">
-                    <p className="text-slate-500 text-sm">No reviews yet for this builder.</p>
+                  <div className="text-center py-10 bg-slate-50 dark:bg-slate-800/50/50 rounded-xl border border-dashed border-slate-200 dark:border-slate-800">
+                    <p className="text-slate-500 dark:text-slate-400 text-sm">No reviews yet for this builder.</p>
                   </div>
                 )}
               </div>
@@ -394,11 +394,11 @@ export default function BuilderDetailPage() {
               {/* Q&A Section */}
               {builder.faqs && builder.faqs.length > 0 && (
                 <div className="bg-transparent mt-8">
-                  <h2 className="text-xl font-bold text-[#1D293D] mb-6 border-b border-slate-200 pb-2">Questions & Answers ({builder.faqs.length.toString().padStart(2, '0')})</h2>
+                  <h2 className="text-xl font-bold text-[#1D293D] mb-6 border-b border-slate-200 dark:border-slate-800 pb-2">Questions & Answers ({builder.faqs.length.toString().padStart(2, '0')})</h2>
                   
                   <div className="space-y-6">
                     {builder.faqs.map((faq, idx) => (
-                      <div key={idx} className="pb-6 border-b border-slate-200 last:border-0 last:pb-0">
+                      <div key={idx} className="pb-6 border-b border-slate-200 dark:border-slate-800 last:border-0 last:pb-0">
                         <h4 className="font-bold text-[#1D293D] text-sm mb-2">Q{idx + 1}. {faq.question}</h4>
                         <p className="text-sm text-[#4B566B]">{faq.answer}</p>
                       </div>
@@ -413,11 +413,11 @@ export default function BuilderDetailPage() {
             <div className="w-full lg:w-[350px] space-y-6">
               
               {/* Contact Widget */}
-              <div className="bg-white rounded-2xl shadow-lg border border-slate-100 p-6">
+              <div className="bg-white dark:bg-slate-900 rounded-2xl shadow-lg border border-slate-100 dark:border-slate-800/50 p-6">
                 <h3 className="text-lg font-bold text-[#1D293D] mb-4">Contact Us</h3>
                 
                 <div className="flex items-center gap-4 p-4 bg-[#F4F6F9] rounded-xl mb-6">
-                  <div className="w-12 h-12 bg-white rounded-lg shadow-sm border border-slate-100 flex items-center justify-center text-[#1D293D] font-bold text-xl overflow-hidden">
+                  <div className="w-12 h-12 bg-white dark:bg-slate-900 rounded-lg shadow-sm border border-slate-100 dark:border-slate-800/50 flex items-center justify-center text-[#1D293D] font-bold text-xl overflow-hidden">
                      {builder.logo ? <img src={builder.logo} className="w-full h-full object-contain p-1" alt="" /> : builder.name[0]}
                   </div>
                   <div>
@@ -432,7 +432,7 @@ export default function BuilderDetailPage() {
                     <input 
                       type="text" 
                       placeholder="Your full name" 
-                      className="w-full px-4 py-2.5 bg-[#F4F6F9] border border-slate-200 rounded-xl text-sm focus:outline-none focus:border-[#0E9B00] focus:ring-1 focus:ring-[#0E9B00]"
+                      className="w-full px-4 py-2.5 bg-[#F4F6F9] border border-slate-200 dark:border-slate-800 rounded-xl text-sm focus:outline-none focus:border-[#0E9B00] focus:ring-1 focus:ring-[#0E9B00]"
                       value={contactForm.name}
                       onChange={e => setContactForm({...contactForm, name: e.target.value})}
                     />
@@ -442,7 +442,7 @@ export default function BuilderDetailPage() {
                     <input 
                       type="email" 
                       placeholder="Your email address" 
-                      className="w-full px-4 py-2.5 bg-[#F4F6F9] border border-slate-200 rounded-xl text-sm focus:outline-none focus:border-[#0E9B00] focus:ring-1 focus:ring-[#0E9B00]"
+                      className="w-full px-4 py-2.5 bg-[#F4F6F9] border border-slate-200 dark:border-slate-800 rounded-xl text-sm focus:outline-none focus:border-[#0E9B00] focus:ring-1 focus:ring-[#0E9B00]"
                       value={contactForm.email}
                       onChange={e => setContactForm({...contactForm, email: e.target.value})}
                     />
@@ -452,14 +452,14 @@ export default function BuilderDetailPage() {
                     <textarea 
                       placeholder="I'm interested in..." 
                       rows={4}
-                      className="w-full px-4 py-3 bg-[#F4F6F9] border border-slate-200 rounded-xl text-sm focus:outline-none focus:border-[#0E9B00] focus:ring-1 focus:ring-[#0E9B00] resize-none"
+                      className="w-full px-4 py-3 bg-[#F4F6F9] border border-slate-200 dark:border-slate-800 rounded-xl text-sm focus:outline-none focus:border-[#0E9B00] focus:ring-1 focus:ring-[#0E9B00] resize-none"
                       value={contactForm.message}
                       onChange={e => setContactForm({...contactForm, message: e.target.value})}
                     ></textarea>
                   </div>
                   <button 
                     type="submit" 
-                    className="w-full py-3.5 bg-white border border-[#0E9B00] hover:bg-[#ECFCE6] text-[#0E9B00] font-bold text-sm rounded-xl transition-colors"
+                    className="w-full py-3.5 bg-white dark:bg-slate-900 border border-[#0E9B00] hover:bg-[#ECFCE6] text-[#0E9B00] font-bold text-sm rounded-xl transition-colors"
                   >
                     Send Message
                   </button>
@@ -468,7 +468,7 @@ export default function BuilderDetailPage() {
               </div>
 
               {/* Builder Information Info Table */}
-              <div className="bg-white rounded-2xl shadow-sm border border-slate-100 p-6">
+              <div className="bg-white dark:bg-slate-900 rounded-2xl shadow-sm border border-slate-100 dark:border-slate-800/50 p-6">
                 <h3 className="text-lg font-bold text-[#1D293D] mb-4">Builder Information</h3>
                 <ul className="space-y-4">
                   <li className="flex justify-between items-start text-sm">

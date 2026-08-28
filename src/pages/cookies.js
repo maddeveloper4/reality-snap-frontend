@@ -67,15 +67,15 @@ export default function CookiesPage() {
       <Head><title>Cookie Policy · Reality Snap</title></Head>
       <div className="max-w-3xl mx-auto px-4 py-12">
         <h1 className="text-3xl font-bold text-slate-900 dark:text-white mb-2">Cookie Policy</h1>
-        <p className="text-sm text-slate-500 mb-10">Last updated: {LAST_UPDATED}</p>
+        <p className="text-sm text-slate-500 dark:text-slate-400 mb-10">Last updated: {LAST_UPDATED}</p>
 
         {/* Cookie categories */}
         <div className="grid sm:grid-cols-2 gap-4 mb-12">
           {cookieTypes.map((c) => (
             <div key={c.name} className="bg-white dark:bg-slate-800 rounded-xl border border-slate-200 dark:border-slate-700 p-5">
               <h3 className="font-semibold text-slate-900 dark:text-white mb-2">{c.name}</h3>
-              <p className="text-sm text-slate-500 leading-relaxed mb-3">{c.desc}</p>
-              <p className="text-xs text-slate-400"><span className="font-medium text-slate-500">Examples:</span> {c.examples}</p>
+              <p className="text-sm text-slate-500 dark:text-slate-400 leading-relaxed mb-3">{c.desc}</p>
+              <p className="text-xs text-slate-400"><span className="font-medium text-slate-500 dark:text-slate-400">Examples:</span> {c.examples}</p>
             </div>
           ))}
         </div>
@@ -91,7 +91,7 @@ export default function CookiesPage() {
           ))}
         </div>
 
-        <div className="mt-12 pt-6 border-t border-slate-200 dark:border-slate-700 text-sm text-slate-500">
+        <div className="mt-12 pt-6 border-t border-slate-200 dark:border-slate-700 text-sm text-slate-500 dark:text-slate-400">
           See also our <Link href="/privacy" className="text-brand-600 hover:underline">Privacy Policy</Link> and <Link href="/terms" className="text-brand-600 hover:underline">Terms of Service</Link>.
         </div>
       </div>

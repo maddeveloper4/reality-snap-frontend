@@ -5,7 +5,7 @@ import Navbar from '@/components/layout/Navbar';
 import Footer from '@/components/layout/Footer';
 import { paymentAPI } from '@/services/api';
 import { useAuth } from '@/context/AuthContext';
-import { FiCheck, FiStar } from 'react-icons/fi';
+import { FiCheck, FiStar, FiTag, FiX } from 'react-icons/fi';
 import toast from 'react-hot-toast';
 
 const loadRazorpay = () => {
@@ -27,6 +27,8 @@ export default function PricingPage() {
   const [loading, setLoading] = useState(true);
   const [isProcessing, setIsProcessing] = useState(false);
   const [couponCode, setCouponCode] = useState('');
+  const [couponResult, setCouponResult] = useState(null); // { valid, discountAmount, finalAmount, description }
+  const [isApplyingCoupon, setIsApplyingCoupon] = useState(false);
 
   useEffect(() => {
     paymentAPI.getPlans()
@@ -34,6 +36,39 @@ export default function PricingPage() {
       .catch(err => console.warn('Failed to fetch plans', err))
       .finally(() => setLoading(false));
   }, []);
+
+  // Reset coupon result when billing cycle changes
+  useEffect(() => { setCouponResult(null); }, [billingCycle]);
+
+  const handleApplyCoupon = async () => {
+    if (!couponCode.trim()) return;
+    setIsApplyingCoupon(true);
+    try {
+      const { data } = await paymentAPI.applyCoupon({
+        couponCode,
+        plan: plans[1]?.name?.toLowerCase() || 'gold', // validate against a mid-tier plan
+        billingCycle,
+      });
+      const result = data?.data;
+      if (result?.valid) {
+        setCouponResult(result);
+        toast.success(`Coupon applied! You save ₹${result.discountAmount}`);
+      } else {
+        setCouponResult(null);
+        toast.error('Invalid or expired coupon code.');
+      }
+    } catch (err) {
+      setCouponResult(null);
+      toast.error(err?.response?.data?.message || 'Invalid coupon code.');
+    } finally {
+      setIsApplyingCoupon(false);
+    }
+  };
+
+  const clearCoupon = () => {
+    setCouponCode('');
+    setCouponResult(null);
+  };
 
   const handleSubscribe = async (plan) => {
     const planId = plan.id || plan._id;
@@ -44,7 +79,7 @@ export default function PricingPage() {
 
     if (!user) {
       toast.error('Please log in to subscribe.');
-      return router.push('/login');
+      return router.push('/auth/login');
     }
     
     setIsProcessing(true);
@@ -58,7 +93,8 @@ export default function PricingPage() {
       const { data } = await paymentAPI.createOrder({ 
         plan: (plan.name || '').toLowerCase(), 
         billingCycle, 
-        couponCode: couponCode || undefined 
+        couponCode: couponCode || undefined,
+        state: user?.state || undefined
       });
       const order = data?.data || data;
       
@@ -119,39 +155,59 @@ export default function PricingPage() {
       </Head>
       <Navbar />
       
-      <main className="min-h-screen bg-slate-50 pt-24 pb-20">
+      <main className="min-h-screen bg-slate-50 dark:bg-slate-800/50 pt-24 pb-20">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           
           <div className="text-center max-w-3xl mx-auto mb-16">
-            <h1 className="text-4xl md:text-5xl font-bold text-slate-900 mb-6">
+            <h1 className="text-4xl md:text-5xl font-bold text-slate-900 dark:text-white mb-6">
               Simple, transparent pricing
             </h1>
-            <p className="text-xl text-slate-600 mb-8">
+            <p className="text-xl text-slate-600 dark:text-slate-400 mb-8">
               Choose the perfect plan to accelerate your property search journey.
             </p>
             
             <div className="flex items-center justify-center gap-4">
-              <span className={`text-sm font-medium ${billingCycle === 'monthly' ? 'text-slate-900' : 'text-slate-500'}`}>Monthly</span>
+              <span className={`text-sm font-medium ${billingCycle === 'monthly' ? 'text-slate-900 dark:text-white' : 'text-slate-500 dark:text-slate-400'}`}>Monthly</span>
               <button 
-                onClick={() => setBillingCycle(billingCycle === 'monthly' ? 'annual' : 'monthly')}
+                onClick={() => setBillingCycle(billingCycle === 'monthly' ? 'yearly' : 'monthly')}
                 className="relative inline-flex h-6 w-11 items-center rounded-full bg-brand-600 transition-colors focus:outline-none"
               >
-                <span className={`inline-block h-4 w-4 transform rounded-full bg-white transition-transform ${billingCycle === 'annual' ? 'translate-x-6' : 'translate-x-1'}`} />
+                <span className={`inline-block h-4 w-4 transform rounded-full bg-white dark:bg-slate-900 transition-transform ${billingCycle === 'yearly' ? 'translate-x-6' : 'translate-x-1'}`} />
               </button>
-              <span className={`text-sm font-medium ${billingCycle === 'annual' ? 'text-slate-900' : 'text-slate-500'}`}>
+              <span className={`text-sm font-medium ${billingCycle === 'yearly' ? 'text-slate-900 dark:text-white' : 'text-slate-500 dark:text-slate-400'}`}>
                 Annually <span className="ml-1.5 inline-flex items-center rounded-full bg-green-100 px-2 py-0.5 text-xs font-medium text-green-800">Save 20%</span>
               </span>
             </div>
             
-            <div className="mt-6 flex justify-center max-w-sm mx-auto">
+            <div className="mt-6 flex justify-center max-w-sm mx-auto gap-2">
               <input 
                 type="text" 
                 placeholder="Got a promo code? (e.g. REALITY50)"
                 value={couponCode}
-                onChange={(e) => setCouponCode(e.target.value.toUpperCase())}
-                className="w-full px-4 py-2 text-sm border border-slate-300 rounded-lg focus:ring-brand-500 focus:border-brand-500 shadow-sm"
+                onChange={(e) => { setCouponCode(e.target.value.toUpperCase()); setCouponResult(null); }}
+                disabled={isApplyingCoupon}
+                className="flex-1 px-4 py-2 text-sm border border-slate-300 dark:border-slate-700 rounded-lg focus:ring-brand-500 focus:border-brand-500 shadow-sm disabled:opacity-60"
               />
+              {couponResult ? (
+                <button onClick={clearCoupon} className="px-3 py-2 rounded-lg bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-400 hover:bg-slate-200 dark:bg-slate-700 transition text-sm">
+                  <FiX size={16} />
+                </button>
+              ) : (
+                <button
+                  onClick={handleApplyCoupon}
+                  disabled={!couponCode.trim() || isApplyingCoupon}
+                  className="px-4 py-2 text-sm font-semibold rounded-lg bg-brand-600 text-white hover:bg-brand-700 disabled:opacity-50 transition"
+                >
+                  {isApplyingCoupon ? '...' : 'Apply'}
+                </button>
+              )}
             </div>
+            {couponResult?.valid && (
+              <div className="mt-3 flex items-center justify-center gap-2 text-sm text-green-700 bg-green-50 border border-green-200 rounded-lg px-4 py-2 max-w-sm mx-auto">
+                <FiTag size={14} className="shrink-0" />
+                <span><strong>{couponCode}</strong> — {couponResult.description} &nbsp;·&nbsp; You save <strong>₹{couponResult.discountAmount}</strong></span>
+              </div>
+            )}
           </div>
 
           {loading ? (
@@ -163,7 +219,7 @@ export default function PricingPage() {
               {plans.map((plan) => (
                 <div 
                   key={plan.id || plan._id}
-                  className={`relative flex flex-col rounded-2xl bg-white p-8 shadow-sm border ${plan.popular ? 'border-brand-500 shadow-md ring-1 ring-brand-500' : 'border-slate-200'}`}
+                  className={`relative flex flex-col rounded-2xl bg-white dark:bg-slate-900 p-8 shadow-sm border ${plan.popular ? 'border-brand-500 shadow-md ring-1 ring-brand-500' : 'border-slate-200 dark:border-slate-800'}`}
                 >
                   {plan.popular && (
                     <div className="absolute -top-4 left-0 right-0 mx-auto w-32 rounded-full bg-brand-500 px-3 py-1 text-center text-sm font-medium text-white flex items-center justify-center gap-1">
@@ -172,22 +228,22 @@ export default function PricingPage() {
                   )}
                   
                   <div className="mb-8">
-                    <h3 className="text-xl font-bold text-slate-900 mb-2">{plan.name}</h3>
-                    <p className="text-slate-500 text-sm h-10">{plan.description}</p>
+                    <h3 className="text-xl font-bold text-slate-900 dark:text-white mb-2">{plan.name}</h3>
+                    <p className="text-slate-500 dark:text-slate-400 text-sm h-10">{plan.description}</p>
                   </div>
                   
-                  <div className="mb-8 flex items-baseline text-slate-900">
+                  <div className="mb-8 flex items-baseline text-slate-900 dark:text-white">
                     <span className="text-5xl font-extrabold tracking-tight">
                       ₹{billingCycle === 'monthly' ? plan.monthlyPrice : plan.annualPrice}
                     </span>
-                    <span className="text-slate-500 ml-1 font-medium">/{billingCycle === 'monthly' ? 'mo' : 'yr'}</span>
+                    <span className="text-slate-500 dark:text-slate-400 ml-1 font-medium">/{billingCycle === 'monthly' ? 'mo' : 'yr'}</span>
                   </div>
                   
                   <ul className="mb-8 space-y-4 flex-1">
-                    {(plan.features || []).map((feature, i) => (
+                    {(Array.isArray(plan.features) ? plan.features : []).map((feature, i) => (
                       <li key={i} className="flex items-start">
                         <FiCheck className="h-5 w-5 text-brand-500 shrink-0 mr-3" />
-                        <span className="text-sm text-slate-700">{feature}</span>
+                        <span className="text-sm text-slate-700 dark:text-slate-300">{feature}</span>
                       </li>
                     ))}
                   </ul>
@@ -198,7 +254,7 @@ export default function PricingPage() {
                     className={`mt-auto w-full rounded-lg px-4 py-3 text-center text-sm font-bold transition-colors disabled:opacity-50 ${
                       plan.popular 
                         ? 'bg-brand-600 text-white hover:bg-brand-700' 
-                        : 'bg-slate-100 text-slate-900 hover:bg-slate-200'
+                        : 'bg-slate-100 dark:bg-slate-800 text-slate-900 dark:text-white hover:bg-slate-200 dark:bg-slate-700'
                     }`}
                   >
                     {isProcessing ? 'Processing...' : (plan.monthlyPrice === 0 ? 'Get Started' : 'Subscribe Now')}

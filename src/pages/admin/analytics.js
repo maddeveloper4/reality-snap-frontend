@@ -20,7 +20,7 @@ export default function AdminAnalytics() {
 
   const fetchAnalytics = async () => {
     try {
-      const { data } = await adminAPI.getPlatformAnalytics();
+      const { data } = await adminAPI.getAnalytics();
       setAnalytics(data.data);
     } catch (err) { console.error(err); } finally { setLoading(false); }
   };
@@ -44,22 +44,22 @@ export default function AdminAnalytics() {
                 <div className="bg-white dark:bg-slate-800 rounded-xl border border-slate-200 dark:border-slate-700 p-5">
                   <FiUsers className="text-brand-500 mb-2" size={20} />
                   <p className="text-2xl font-bold text-slate-900 dark:text-white">{analytics?.dau || 0}</p>
-                  <p className="text-xs text-slate-500">Daily Active Users</p>
+                  <p className="text-xs text-slate-500 dark:text-slate-400">Daily Active Users</p>
                 </div>
                 <div className="bg-white dark:bg-slate-800 rounded-xl border border-slate-200 dark:border-slate-700 p-5">
                   <FiActivity className="text-ink-500 mb-2" size={20} />
                   <p className="text-2xl font-bold text-slate-900 dark:text-white">{analytics?.mau || 0}</p>
-                  <p className="text-xs text-slate-500">Monthly Active Users</p>
+                  <p className="text-xs text-slate-500 dark:text-slate-400">Monthly Active Users</p>
                 </div>
                 <div className="bg-white dark:bg-slate-800 rounded-xl border border-slate-200 dark:border-slate-700 p-5">
                   <FiSearch className="text-orange-500 mb-2" size={20} />
                   <p className="text-2xl font-bold text-slate-900 dark:text-white">{analytics?.totalSearches || 0}</p>
-                  <p className="text-xs text-slate-500">Total Searches</p>
+                  <p className="text-xs text-slate-500 dark:text-slate-400">Total Searches</p>
                 </div>
                 <div className="bg-white dark:bg-slate-800 rounded-xl border border-slate-200 dark:border-slate-700 p-5">
                   <FiTrendingUp className="text-gold-500 mb-2" size={20} />
                   <p className="text-2xl font-bold text-slate-900 dark:text-white">{analytics?.conversionRate || '0%'}</p>
-                  <p className="text-xs text-slate-500">Lead Conversion Rate</p>
+                  <p className="text-xs text-slate-500 dark:text-slate-400">Lead Conversion Rate</p>
                 </div>
               </div>
 
@@ -73,7 +73,7 @@ export default function AdminAnalytics() {
                         <div className="flex-1">
                           <div className="flex items-center justify-between mb-1">
                             <span className="text-sm font-medium text-slate-900 dark:text-white">{loc.name || loc._id}</span>
-                            <span className="text-sm text-slate-500">{loc.count} properties</span>
+                            <span className="text-sm text-slate-500 dark:text-slate-400">{loc.count} properties</span>
                           </div>
                           <div className="w-full bg-slate-100 dark:bg-slate-700 rounded-full h-2">
                             <div className="bg-brand-500 h-2 rounded-full" style={{ width: `${Math.min(100, (loc.count / (analytics.topLocalities[0]?.count || 1)) * 100)}%` }}></div>
@@ -123,7 +123,7 @@ export default function AdminAnalytics() {
                           <div className="bg-brand-100 dark:bg-brand-900/30 rounded-lg p-3 mb-1">
                             <div className="text-sm font-bold text-brand-600">{point.count}</div>
                           </div>
-                          <div className="text-xs text-slate-500">{point.label || point._id}</div>
+                          <div className="text-xs text-slate-500 dark:text-slate-400">{point.label || point._id}</div>
                         </div>
                       ))}
                     </div>

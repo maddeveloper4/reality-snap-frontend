@@ -14,7 +14,7 @@ export default function EmptyState({ title, description, icon, action, className
   return (
     <div className={`flex flex-col items-center justify-center p-10 text-center animate-fade-in ${className}`}>
       {icon && (
-        <div className="mb-4 text-slate-400 dark:text-slate-500">
+        <div className="mb-4 text-slate-400 dark:text-slate-500 dark:text-slate-400">
           {icon}
         </div>
       )}

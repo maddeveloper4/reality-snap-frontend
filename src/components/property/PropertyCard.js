@@ -72,7 +72,7 @@ export default function PropertyCard({
   return (
     <article className="group flex flex-col rounded-2xl border border-ink-100 dark:border-white/10 bg-white dark:bg-[var(--card)] p-3 shadow-soft transition-all duration-300 hover:-translate-y-1.5 hover:shadow-lift">
       <div className="relative overflow-hidden rounded-xl">
-        <Link href={link} className="block aspect-[4/3] bg-ink-50 dark:bg-white/5">
+        <Link href={link} className="block aspect-[4/3] bg-ink-50 dark:bg-white dark:bg-slate-900/5">
           {cover ? (
             <img
               src={cover}
@@ -88,7 +88,7 @@ export default function PropertyCard({
         </Link>
 
         {approvalLabel && (
-          <span className="absolute left-3 top-3 rounded-full bg-white/95 px-3 py-1 text-[11px] font-semibold text-ink-900 shadow-sm backdrop-blur">
+          <span className="absolute left-3 top-3 rounded-full bg-white dark:bg-slate-900/95 px-3 py-1 text-[11px] font-semibold text-ink-900 shadow-sm backdrop-blur">
             {approvalLabel}
           </span>
         )}
@@ -149,7 +149,7 @@ export default function PropertyCard({
             }}
             aria-label={isSaved ? 'Remove from favourites' : 'Save to favourites'}
             aria-pressed={isSaved}
-            className="grid h-9 w-9 place-items-center rounded-full bg-white/95 text-ink-600 shadow-sm backdrop-blur transition hover:scale-105 hover:text-brand-600 active:scale-95"
+            className="grid h-9 w-9 place-items-center rounded-full bg-white dark:bg-slate-900/95 text-ink-600 shadow-sm backdrop-blur transition hover:scale-105 hover:text-brand-600 active:scale-95"
           >
             <FiHeart size={17} className={isSaved ? 'fill-brand-500 text-brand-500' : ''} />
           </button>
@@ -165,7 +165,7 @@ export default function PropertyCard({
               aria-label={isCompared ? 'Remove from comparison' : 'Add to compare'}
               aria-pressed={isCompared}
               title="Compare Property"
-              className="grid h-9 w-9 place-items-center rounded-full bg-white/95 text-ink-600 shadow-sm backdrop-blur transition hover:scale-105 hover:text-brand-600 active:scale-95"
+              className="grid h-9 w-9 place-items-center rounded-full bg-white dark:bg-slate-900/95 text-ink-600 shadow-sm backdrop-blur transition hover:scale-105 hover:text-brand-600 active:scale-95"
             >
               <FiGitMerge size={17} className={isCompared ? 'text-brand-500' : ''} />
             </button>
@@ -213,7 +213,7 @@ export default function PropertyCard({
           <div>
             <p className="text-[11px] text-ink-400 dark:text-slate-400">Price</p>
             <p className="text-lg font-bold text-ink-900 dark:text-white">
-              {formatPrice(price)}{property.listingType === 'rent' ? <span className="text-[11px] font-normal text-slate-500">/mo</span> : ''}
+              {formatPrice(price)}{property.listingType === 'rent' ? <span className="text-[11px] font-normal text-slate-500 dark:text-slate-400">/mo</span> : ''}
             </p>
           </div>
 
@@ -225,7 +225,7 @@ export default function PropertyCard({
               {cta}
             </Link>
           ) : postedAgo ? (
-            <span className="pb-1 text-xs text-ink-300 dark:text-slate-500">{postedAgo}</span>
+            <span className="pb-1 text-xs text-ink-300 dark:text-slate-500 dark:text-slate-400">{postedAgo}</span>
           ) : null}
         </div>
       </div>

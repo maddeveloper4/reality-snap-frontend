@@ -21,7 +21,7 @@ export default function AdminAds() {
         <p className="text-sm text-ink-400 mb-8">Platform-wide overview of active ad campaigns and revenue.</p>
 
         {loading ? (
-          <div className="text-center py-20 text-slate-500">Loading ad statistics...</div>
+          <div className="text-center py-20 text-slate-500 dark:text-slate-400">Loading ad statistics...</div>
         ) : overview ? (
           <>
             <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6 mb-8">
@@ -77,10 +77,10 @@ export default function AdminAds() {
                         {placement._id?.replace(/_/g, ' ') || 'Unknown'}
                       </div>
                       <div className="flex items-center gap-8 text-sm">
-                        <div className="text-slate-500">
+                        <div className="text-slate-500 dark:text-slate-400">
                           <span className="font-semibold text-slate-900 dark:text-white">{placement.activeCount}</span> Active
                         </div>
-                        <div className="text-slate-500 w-24 text-right">
+                        <div className="text-slate-500 dark:text-slate-400 w-24 text-right">
                           <span className="font-semibold text-slate-900 dark:text-white">{placement.count}</span> Total
                         </div>
                       </div>
@@ -88,7 +88,7 @@ export default function AdminAds() {
                   ))}
                 </div>
               ) : (
-                <p className="text-slate-500 text-sm">No placement data available.</p>
+                <p className="text-slate-500 dark:text-slate-400 text-sm">No placement data available.</p>
               )}
             </div>
 
@@ -100,7 +100,7 @@ export default function AdminAds() {
             </div>
           </>
         ) : (
-          <div className="text-center py-20 text-slate-500">Failed to load overview data.</div>
+          <div className="text-center py-20 text-slate-500 dark:text-slate-400">Failed to load overview data.</div>
         )}
       </div>
     </div>

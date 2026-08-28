@@ -3,8 +3,10 @@ import Link from 'next/link';
 import { FiMail, FiPhone, FiMapPin } from 'react-icons/fi';
 import { FaFacebook, FaTwitter, FaInstagram, FaLinkedin, FaYoutube } from 'react-icons/fa';
 import Logo from '@/components/layout/Logo';
+import { useLanguage } from '@/context/LanguageContext';
 
 export default function Footer() {
+  const { t } = useLanguage();
   return (
     <footer className="bg-[#F4F6F9] dark:bg-slate-900 border-t border-slate-200 dark:border-slate-800 text-[#4B566B] dark:text-slate-400">
       <div className="max-w-7xl mx-auto px-4 py-12">
@@ -16,40 +18,39 @@ export default function Footer() {
               <Logo size={32} textClassName="text-[#1D293D] dark:text-white" accentClassName="text-[#0E9B00]" />
             </Link>
             <p className="text-sm text-[#626A78] dark:text-slate-400 mb-4 max-w-sm leading-relaxed">
-              Hyderabad&apos;s comprehensive real estate marketplace.
+              {t('footer.desc')}
             </p>
             <p className="text-sm text-[#626A78] dark:text-slate-400 max-w-sm leading-relaxed">
-              Find your dream property, connect with agents, explore new projects, and make informed investment decisions with AI-powered insights.
+              {t('footer.desc2')}
             </p>
           </div>
 
           {/* Column 2: Explore */}
           <div className="lg:col-span-2">
-            <h3 className="font-semibold text-[#1D293D] dark:text-white mb-6">Explore</h3>
+            <h3 className="font-semibold text-[#1D293D] dark:text-white mb-6">{t('footer.explore')}</h3>
             <ul className="space-y-3 text-sm">
-              <li><Link href="/properties?listingType=sale" className="hover:text-[#0E9B00] transition-colors">Buy Property</Link></li>
-              <li><Link href="/properties?listingType=rent" className="hover:text-[#0E9B00] transition-colors">Rent Property</Link></li>
-              <li><Link href="/properties?propertyType=commercial" className="hover:text-[#0E9B00] transition-colors">Commercial</Link></li>
-              <li><Link href="/projects" className="hover:text-[#0E9B00] transition-colors">New Projects</Link></li>
-              <li><Link href="/auction" className="hover:text-[#0E9B00] transition-colors">Auctions</Link></li>
-              <li><Link href="/builders" className="hover:text-[#0E9B00] transition-colors">Builders</Link></li>
-              <li><Link href="/brokers" className="hover:text-[#0E9B00] transition-colors">Brokers</Link></li>
-              <li><Link href="/vendors" className="hover:text-[#0E9B00] transition-colors">Vendors</Link></li>
-              <li><Link href="/magazine" className="hover:text-[#0E9B00] transition-colors">Magazine</Link></li>
+              <li><Link href="/properties?listingType=sale" className="hover:text-[#0E9B00] transition-colors">{t('footer.buyProperty')}</Link></li>
+              <li><Link href="/properties?listingType=rent" className="hover:text-[#0E9B00] transition-colors">{t('footer.rentProperty')}</Link></li>
+              <li><Link href="/properties?propertyType=commercial" className="hover:text-[#0E9B00] transition-colors">{t('footer.commercial')}</Link></li>
+              <li><Link href="/projects" className="hover:text-[#0E9B00] transition-colors">{t('footer.newProjects')}</Link></li>
+              <li><Link href="/auction" className="hover:text-[#0E9B00] transition-colors">{t('footer.auctions')}</Link></li>
+              <li><Link href="/builders" className="hover:text-[#0E9B00] transition-colors">{t('footer.builders')}</Link></li>
+              <li><Link href="/brokers" className="hover:text-[#0E9B00] transition-colors">{t('footer.brokers')}</Link></li>
+              <li><Link href="/vendors" className="hover:text-[#0E9B00] transition-colors">{t('footer.vendors')}</Link></li>
+              <li><Link href="/magazine" className="hover:text-[#0E9B00] transition-colors">{t('footer.magazine')}</Link></li>
             </ul>
           </div>
 
           {/* Column 3: Tools */}
           <div className="lg:col-span-2">
-            <h3 className="font-semibold text-[#1D293D] dark:text-white mb-6">Tools</h3>
+            <h3 className="font-semibold text-[#1D293D] dark:text-white mb-6">{t('footer.tools')}</h3>
             <ul className="space-y-3 text-sm">
-              <li><Link href="/ai/emi-calculator" className="hover:text-[#0E9B00] transition-colors">EMI Calculator</Link></li>
-              <li><Link href="/ai/affordability" className="hover:text-[#0E9B00] transition-colors">Affordability Check</Link></li>
-              <li><Link href="/compare" className="hover:text-[#0E9B00] transition-colors">Compare Properties</Link></li>
-              <li><Link href="/hotspots" className="hover:text-[#0E9B00] transition-colors">Market Hotspots</Link></li>
-              <li><Link href="/properties?view=map" className="hover:text-[#0E9B00] transition-colors">Property Map</Link></li>
-              <li><Link href="/saved-searches" className="hover:text-[#0E9B00] transition-colors">Saved Searches</Link></li>
-              <li><Link href="/pricing" className="hover:text-[#0E9B00] transition-colors">Pricing Plans</Link></li>
+              <li><Link href="/ai/emi-calculator" className="hover:text-[#0E9B00] transition-colors">{t('footer.emiCalculator')}</Link></li>
+              <li><Link href="/compare" className="hover:text-[#0E9B00] transition-colors">{t('footer.compare')}</Link></li>
+              <li><Link href="/hotspots" className="hover:text-[#0E9B00] transition-colors">{t('footer.hotspots')}</Link></li>
+              <li><Link href="/properties?view=map" className="hover:text-[#0E9B00] transition-colors">{t('footer.propertyMap')}</Link></li>
+              <li><Link href="/saved-searches" className="hover:text-[#0E9B00] transition-colors">{t('footer.savedSearches')}</Link></li>
+              <li><Link href="/pricing" className="hover:text-[#0E9B00] transition-colors">{t('footer.pricing')}</Link></li>
             </ul>
           </div>
 
@@ -57,21 +58,21 @@ export default function Footer() {
           <div className="lg:col-span-4">
             <div className="grid grid-cols-2 gap-6 mb-6">
               <div>
-                <h3 className="font-semibold text-[#1D293D] dark:text-white mb-4">Company</h3>
+                <h3 className="font-semibold text-[#1D293D] dark:text-white mb-4">{t('footer.company')}</h3>
                 <ul className="space-y-3 text-sm">
-                  <li><Link href="/about" className="hover:text-[#0E9B00] transition-colors">About Us</Link></li>
-                  <li><Link href="/careers" className="hover:text-[#0E9B00] transition-colors">Careers</Link></li>
-                  <li><Link href="/contact" className="hover:text-[#0E9B00] transition-colors">Contact Us</Link></li>
-                  <li><Link href="/newsletter/subscribe" className="hover:text-[#0E9B00] transition-colors">Newsletter</Link></li>
+                  <li><Link href="/about" className="hover:text-[#0E9B00] transition-colors">{t('footer.about')}</Link></li>
+                  <li><Link href="/careers" className="hover:text-[#0E9B00] transition-colors">{t('footer.careers')}</Link></li>
+                  <li><Link href="/contact" className="hover:text-[#0E9B00] transition-colors">{t('footer.contact')}</Link></li>
+                  <li><Link href="/newsletter/subscribe" className="hover:text-[#0E9B00] transition-colors">{t('footer.newsletter')}</Link></li>
                 </ul>
               </div>
               <div>
-                <h3 className="font-semibold text-[#1D293D] dark:text-white mb-4">Legal</h3>
+                <h3 className="font-semibold text-[#1D293D] dark:text-white mb-4">{t('footer.legal')}</h3>
                 <ul className="space-y-3 text-sm">
-                  <li><Link href="/privacy" className="hover:text-[#0E9B00] transition-colors">Privacy Policy</Link></li>
-                  <li><Link href="/terms" className="hover:text-[#0E9B00] transition-colors">Terms of Use</Link></li>
-                  <li><Link href="/cookies" className="hover:text-[#0E9B00] transition-colors">Cookie Policy</Link></li>
-                  <li><Link href="/sitemap" className="hover:text-[#0E9B00] transition-colors">Sitemap</Link></li>
+                  <li><Link href="/privacy" className="hover:text-[#0E9B00] transition-colors">{t('footer.privacy')}</Link></li>
+                  <li><Link href="/terms" className="hover:text-[#0E9B00] transition-colors">{t('footer.terms')}</Link></li>
+                  <li><Link href="/cookies" className="hover:text-[#0E9B00] transition-colors">{t('footer.cookies')}</Link></li>
+                  <li><Link href="/sitemap" className="hover:text-[#0E9B00] transition-colors">{t('footer.sitemap')}</Link></li>
                 </ul>
               </div>
             </div>
@@ -79,7 +80,7 @@ export default function Footer() {
             <div className="space-y-3 text-sm text-[#626A78] dark:text-slate-400">
               <div className="flex items-start gap-3">
                 <FiMapPin size={16} className="mt-0.5 shrink-0" /> 
-                <span>Hyderabad, Telangana, India</span>
+                <span>{t('footer.location')}</span>
               </div>
               <a href="mailto:info@realitysnap.com" className="flex items-center gap-3 hover:text-[#0E9B00]">
                 <FiMail size={16} /> 
@@ -103,8 +104,8 @@ export default function Footer() {
 
         {/* Bottom Row */}
         <div className="border-t border-slate-200 dark:border-slate-800 mt-12 pt-6 flex flex-col sm:flex-row items-center justify-between gap-4">
-          <p className="text-sm text-[#626A78] dark:text-slate-400">&copy; 2026 Reality Snap. All rights reserved.</p>
-          <p className="text-xs text-[#626A78] dark:text-slate-400">Made with ❤️ in Hyderabad</p>
+          <p className="text-sm text-[#626A78] dark:text-slate-400">&copy; {new Date().getFullYear()} Reality Snap. {t('footer.rights')}</p>
+          <p className="text-xs text-[#626A78] dark:text-slate-400">{t('footer.madeWith')}</p>
         </div>
       </div>
     </footer>

@@ -21,7 +21,7 @@ export default function NotFoundPage() {
         </div>
         <p className="text-6xl md:text-7xl font-bold text-brand-600 tracking-tight">404</p>
         <h1 className="text-2xl font-bold text-slate-900 dark:text-white mt-4 mb-3">This page has moved out</h1>
-        <p className="text-slate-500 max-w-md mx-auto mb-8">
+        <p className="text-slate-500 dark:text-slate-400 max-w-md mx-auto mb-8">
           The page you&apos;re looking for doesn&apos;t exist or may have been relocated. Let&apos;s help you find your way home.
         </p>
 

@@ -12,7 +12,7 @@ const statusColors = {
   contacted: 'bg-yellow-100 text-yellow-700',
   interested: 'bg-green-100 text-green-700',
   not_interested: 'bg-red-100 text-red-700',
-  closed: 'bg-slate-100 text-slate-700',
+  closed: 'bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-300',
 };
 
 export default function DashboardLeads() {
@@ -103,7 +103,7 @@ export default function DashboardLeads() {
             {/* Status Pills */}
             <div className="flex flex-wrap gap-2">
               {['', 'new', 'contacted', 'interested', 'closed'].map((s) => (
-                <button key={s} onClick={() => setStatusFilter(s)} className={`px-3 py-1.5 rounded-full text-xs font-medium transition ${statusFilter === s ? 'bg-brand-600 text-white shadow-sm' : 'bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-300 hover:bg-slate-200'}`}>
+                <button key={s} onClick={() => setStatusFilter(s)} className={`px-3 py-1.5 rounded-full text-xs font-medium transition ${statusFilter === s ? 'bg-brand-600 text-white shadow-sm' : 'bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-300 hover:bg-slate-200 dark:bg-slate-700'}`}>
                   {s || 'All'}
                 </button>
               ))}
@@ -116,13 +116,13 @@ export default function DashboardLeads() {
                   type="date" 
                   value={startDate}
                   onChange={(e) => setStartDate(e.target.value)}
-                  className="px-3 py-2 w-full sm:w-auto bg-white dark:bg-slate-800 border border-slate-200 dark:border-slate-700 rounded-lg text-sm focus:outline-none focus:border-brand-500 text-slate-500"
+                  className="px-3 py-2 w-full sm:w-auto bg-white dark:bg-slate-800 border border-slate-200 dark:border-slate-700 rounded-lg text-sm focus:outline-none focus:border-brand-500 text-slate-500 dark:text-slate-400"
                 />
                 <input 
                   type="date" 
                   value={endDate}
                   onChange={(e) => setEndDate(e.target.value)}
-                  className="px-3 py-2 w-full sm:w-auto bg-white dark:bg-slate-800 border border-slate-200 dark:border-slate-700 rounded-lg text-sm focus:outline-none focus:border-brand-500 text-slate-500"
+                  className="px-3 py-2 w-full sm:w-auto bg-white dark:bg-slate-800 border border-slate-200 dark:border-slate-700 rounded-lg text-sm focus:outline-none focus:border-brand-500 text-slate-500 dark:text-slate-400"
                 />
               </div>
               <div className="relative">
@@ -156,7 +156,7 @@ export default function DashboardLeads() {
             if (leads.length === 0) return (
               <div className="text-center py-20 bg-white dark:bg-slate-800 rounded-xl border border-slate-200 dark:border-slate-700">
                 <FiUsers className="mx-auto text-slate-300 mb-4" size={48} />
-                <p className="text-slate-500">{searchTerm || typeFilter || statusFilter || startDate || endDate ? 'No leads match your filters' : 'No leads yet'}</p>
+                <p className="text-slate-500 dark:text-slate-400">{searchTerm || typeFilter || statusFilter || startDate || endDate ? 'No leads match your filters' : 'No leads yet'}</p>
               </div>
             );
             
@@ -171,7 +171,7 @@ export default function DashboardLeads() {
                         <span className={`px-2 py-0.5 text-xs rounded-full font-medium ${statusColors[lead.status] || statusColors.new}`}>{lead.status?.replace(/_/g, ' ')}</span>
                         <span className="text-xs text-slate-400 capitalize">{lead.type?.replace(/_/g, ' ')}</span>
                       </div>
-                      <p className="text-sm text-slate-500 line-clamp-1">{lead.message}</p>
+                      <p className="text-sm text-slate-500 dark:text-slate-400 line-clamp-1">{lead.message}</p>
                       <div className="flex items-center gap-4 mt-2 text-xs text-slate-400">
                         {lead.email && <a href={`mailto:${lead.email}`} className="flex items-center gap-1 hover:text-brand-500"><FiMail size={10} /> {lead.email}</a>}
                         {lead.phone && <a href={`tel:${lead.phone}`} className="flex items-center gap-1 hover:text-brand-500"><FiPhone size={10} /> {lead.phone}</a>}

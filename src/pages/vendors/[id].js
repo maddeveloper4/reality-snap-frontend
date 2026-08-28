@@ -108,11 +108,11 @@ export default function VendorDetailPage() {
 
   if (loading) return (
     <div className="max-w-6xl mx-auto px-4 py-8">
-      <div className="h-64 bg-slate-200 rounded-xl animate-pulse mb-6"></div>
+      <div className="h-64 bg-slate-200 dark:bg-slate-700 rounded-xl animate-pulse mb-6"></div>
     </div>
   );
 
-  if (!vendor) return <div className="text-center py-20"><p className="text-slate-500">Vendor not found.</p></div>;
+  if (!vendor) return <div className="text-center py-20"><p className="text-slate-500 dark:text-slate-400">Vendor not found.</p></div>;
 
   const galleryImages = [];
   const galleryVideos = [];
@@ -136,12 +136,12 @@ export default function VendorDetailPage() {
         <div className="max-w-[1200px] mx-auto px-4 pt-6">
 
           {/* Breadcrumb */}
-          <div className="flex items-center gap-2 text-xs font-medium text-slate-500 mb-6">
+          <div className="flex items-center gap-2 text-xs font-medium text-slate-500 dark:text-slate-400 mb-6">
             <Link href="/" className="hover:text-[#0E9B00]">Home</Link>
             <span>&gt;</span>
             <Link href="/vendors" className="hover:text-[#0E9B00]">Vendors</Link>
             <span>&gt;</span>
-            <span className="text-slate-700 font-semibold">{vendor.name}</span>
+            <span className="text-slate-700 dark:text-slate-300 font-semibold">{vendor.name}</span>
           </div>
 
           {/* Hero Banner Image */}
@@ -150,7 +150,7 @@ export default function VendorDetailPage() {
           </div>
 
           {/* Vendor Header Info */}
-          <div className="bg-white p-4 flex flex-col md:flex-row md:items-center justify-between gap-4 mb-8">
+          <div className="bg-white dark:bg-slate-900 p-4 flex flex-col md:flex-row md:items-center justify-between gap-4 mb-8">
             <div>
               <div className="flex items-center gap-3 mb-1.5">
                 <h1 className="text-3xl font-bold text-[#1D293D]">{vendor.name}</h1>
@@ -179,13 +179,13 @@ export default function VendorDetailPage() {
             <div className="flex-1 space-y-8">
 
               {/* Pricing & CTA Banner */}
-              <div className="bg-white rounded-2xl shadow-sm border border-slate-100 p-6 flex items-center justify-between">
+              <div className="bg-white dark:bg-slate-900 rounded-2xl shadow-sm border border-slate-100 dark:border-slate-800/50 p-6 flex items-center justify-between">
                 <div>
                   <p className="text-xs font-bold text-[#626A78] mb-1">Starting from</p>
                   <p className="text-2xl font-bold text-[#1D293D]">₹{vendor.pricing?.startingPrice || vendor.price || '3 Lakhs'}</p>
                 </div>
                 <div className="flex flex-wrap gap-3">
-                  <button onClick={() => setShowQuoteModal(true)} className="inline-block px-8 py-3 bg-white border-2 border-[#1D293D] hover:bg-slate-50 text-[#1D293D] font-bold rounded-full transition-colors text-center text-sm shadow-sm">
+                  <button onClick={() => setShowQuoteModal(true)} className="inline-block px-8 py-3 bg-white dark:bg-slate-900 border-2 border-[#1D293D] hover:bg-slate-50 dark:bg-slate-800/50 text-[#1D293D] font-bold rounded-full transition-colors text-center text-sm shadow-sm">
                     Request Quote
                   </button>
                   <button onClick={() => setShowBookSlotModal(true)} className="inline-block px-8 py-3 bg-[#0E9B00] hover:bg-[#0F7715] text-white font-bold rounded-full transition-colors text-center text-sm shadow-sm shadow-[#0E9B00]/20">
@@ -200,7 +200,7 @@ export default function VendorDetailPage() {
               </div>
 
               {/* About Section */}
-              <div className="bg-white rounded-2xl shadow-sm border border-slate-100 p-8">
+              <div className="bg-white dark:bg-slate-900 rounded-2xl shadow-sm border border-slate-100 dark:border-slate-800/50 p-8">
                 <h2 className="text-xl font-bold text-[#1D293D] mb-4">About</h2>
                 <p className="text-sm text-[#4B566B] leading-relaxed mb-8">
                   {vendor.description}
@@ -238,10 +238,10 @@ export default function VendorDetailPage() {
               </div>
 
               {/* Gallery Section */}
-              <div className="bg-white rounded-2xl shadow-sm border border-slate-100 p-8">
+              <div className="bg-white dark:bg-slate-900 rounded-2xl shadow-sm border border-slate-100 dark:border-slate-800/50 p-8">
                 <h2 className="text-xl font-bold text-[#1D293D] mb-4">Gallery</h2>
                 
-                <div className="flex gap-6 text-sm font-bold text-[#626A78] border-b border-slate-100 mb-6">
+                <div className="flex gap-6 text-sm font-bold text-[#626A78] border-b border-slate-100 dark:border-slate-800/50 mb-6">
                   <span className="flex items-center gap-1.5 pb-2 border-b-2 border-[#1D293D] text-[#1D293D] cursor-pointer"><FiGrid /> Photos ({galleryImages.length})</span>
                   <span className="flex items-center gap-1.5 pb-2 border-b-2 border-transparent hover:text-[#1D293D] cursor-pointer"><FiStar /> Video ({galleryVideos.length})</span>
                 </div>
@@ -249,7 +249,7 @@ export default function VendorDetailPage() {
                 {galleryImages.length > 0 || galleryVideos.length > 0 ? (
                   <div className="grid grid-cols-2 md:grid-cols-3 gap-4 mb-6">
                     {galleryImages.slice(0, 6).map((img, idx) => (
-                      <div key={idx} className="h-32 bg-slate-200 rounded-xl overflow-hidden cursor-pointer" onClick={() => setSelectedMedia({ type: 'image', url: getImageUrl(img) })}>
+                      <div key={idx} className="h-32 bg-slate-200 dark:bg-slate-700 rounded-xl overflow-hidden cursor-pointer" onClick={() => setSelectedMedia({ type: 'image', url: getImageUrl(img) })}>
                         <img src={getImageUrl(img)} alt={`Gallery ${idx + 1}`} className="w-full h-full object-cover hover:scale-105 transition-transform" />
                       </div>
                     ))}
@@ -265,20 +265,20 @@ export default function VendorDetailPage() {
                     ))}
                   </div>
                 ) : (
-                  <div className="text-center py-8 bg-slate-50 rounded-xl mb-6">
-                    <p className="text-sm text-slate-500">No media in portfolio yet.</p>
+                  <div className="text-center py-8 bg-slate-50 dark:bg-slate-800/50 rounded-xl mb-6">
+                    <p className="text-sm text-slate-500 dark:text-slate-400">No media in portfolio yet.</p>
                   </div>
                 )}
 
                 {(galleryImages.length > 6 || galleryVideos.length > 2) && (
-                  <button className="px-6 py-2 bg-white border border-[#0E9B00] text-[#0E9B00] text-sm font-bold rounded-lg hover:bg-[#ECFCE6] transition-colors">
+                  <button className="px-6 py-2 bg-white dark:bg-slate-900 border border-[#0E9B00] text-[#0E9B00] text-sm font-bold rounded-lg hover:bg-[#ECFCE6] transition-colors">
                     View More
                   </button>
                 )}
               </div>
 
               {/* Featured Projects */}
-              <div className="bg-white rounded-2xl shadow-sm border border-slate-100 p-8">
+              <div className="bg-white dark:bg-slate-900 rounded-2xl shadow-sm border border-slate-100 dark:border-slate-800/50 p-8">
                 <div className="flex justify-between items-end mb-6">
                   <h2 className="text-xl font-bold text-[#1D293D]">Featured Projects</h2>
                   {vendor.portfolio && vendor.portfolio.length > 3 && (
@@ -289,16 +289,16 @@ export default function VendorDetailPage() {
                 {featuredProjects.length > 0 ? (
                   <div className="grid md:grid-cols-3 gap-5">
                     {featuredProjects.map((project, idx) => (
-                      <div key={idx} onClick={() => setSelectedProject(project)} className="block border border-slate-200 rounded-xl overflow-hidden hover:shadow-md transition-shadow group cursor-pointer">
-                        <div className="h-32 bg-slate-200 relative overflow-hidden">
+                      <div key={idx} onClick={() => setSelectedProject(project)} className="block border border-slate-200 dark:border-slate-800 rounded-xl overflow-hidden hover:shadow-md transition-shadow group cursor-pointer">
+                        <div className="h-32 bg-slate-200 dark:bg-slate-700 relative overflow-hidden">
                           {project.images?.[0] ? (
                             <img src={getImageUrl(project.images[0])} alt={project.title} className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500" />
                           ) : project.videoUrls?.[0] ? (
                             <video src={getImageUrl(project.videoUrls[0])} className="w-full h-full object-cover opacity-80" muted />
                           ) : (
-                            <div className="w-full h-full bg-slate-100 flex items-center justify-center text-slate-400"><FiGrid size={24} /></div>
+                            <div className="w-full h-full bg-slate-100 dark:bg-slate-800 flex items-center justify-center text-slate-400"><FiGrid size={24} /></div>
                           )}
-                          <span className="absolute top-2 left-2 px-2.5 py-1 bg-white text-[#1D293D] text-[10px] font-bold rounded-full shadow-sm capitalize">
+                          <span className="absolute top-2 left-2 px-2.5 py-1 bg-white dark:bg-slate-900 text-[#1D293D] text-[10px] font-bold rounded-full shadow-sm capitalize">
                             {vendor.category?.replace(/_/g, ' ') || 'Project'}
                           </span>
                         </div>
@@ -312,14 +312,14 @@ export default function VendorDetailPage() {
                     ))}
                   </div>
                 ) : (
-                  <div className="text-center py-8 bg-slate-50 rounded-xl border border-dashed border-slate-200">
-                    <p className="text-sm text-slate-500">No featured projects available.</p>
+                  <div className="text-center py-8 bg-slate-50 dark:bg-slate-800/50 rounded-xl border border-dashed border-slate-200 dark:border-slate-800">
+                    <p className="text-sm text-slate-500 dark:text-slate-400">No featured projects available.</p>
                   </div>
                 )}
               </div>
 
               {/* Consultation Slots Section */}
-              <div className="bg-white rounded-2xl shadow-sm border border-slate-100 p-8">
+              <div className="bg-white dark:bg-slate-900 rounded-2xl shadow-sm border border-slate-100 dark:border-slate-800/50 p-8">
                 <div className="flex justify-between items-end mb-6">
                   <h2 className="text-xl font-bold text-[#1D293D]">Consultation Slots</h2>
                   <div className="flex items-center gap-4">
@@ -339,7 +339,7 @@ export default function VendorDetailPage() {
                 {slots.length > 0 ? (
                   <div className="grid sm:grid-cols-2 md:grid-cols-3 gap-4">
                     {(showAllSlots ? slots.filter(s => s.status === 'available') : slots.filter(s => s.status === 'available').slice(0, 3)).map((slot) => (
-                      <div key={slot._id} className="border border-slate-200 rounded-xl p-4 hover:shadow-md transition-shadow cursor-pointer hover:border-[#0E9B00] bg-slate-50" onClick={() => { setSelectedSlot(slot); setShowBookSlotModal(true); }}>
+                      <div key={slot._id} className="border border-slate-200 dark:border-slate-800 rounded-xl p-4 hover:shadow-md transition-shadow cursor-pointer hover:border-[#0E9B00] bg-slate-50 dark:bg-slate-800/50" onClick={() => { setSelectedSlot(slot); setShowBookSlotModal(true); }}>
                         <div className="flex items-center gap-2 mb-2 text-[#1D293D] font-bold">
                           <FiCalendar className="text-[#0E9B00]" /> {new Date(slot.date).toLocaleDateString()}
                         </div>
@@ -353,14 +353,14 @@ export default function VendorDetailPage() {
                     )}
                   </div>
                 ) : (
-                  <div className="text-center py-8 bg-slate-50 rounded-xl border border-dashed border-slate-200">
-                    <p className="text-sm text-slate-500">No consultation slots published yet.</p>
+                  <div className="text-center py-8 bg-slate-50 dark:bg-slate-800/50 rounded-xl border border-dashed border-slate-200 dark:border-slate-800">
+                    <p className="text-sm text-slate-500 dark:text-slate-400">No consultation slots published yet.</p>
                   </div>
                 )}
               </div>
 
               {/* Customer Reviews */}
-              <div className="bg-white rounded-2xl shadow-sm border border-slate-100 p-8 relative">
+              <div className="bg-white dark:bg-slate-900 rounded-2xl shadow-sm border border-slate-100 dark:border-slate-800/50 p-8 relative">
                 <div className="flex justify-between items-end mb-6">
                   <h2 className="text-xl font-bold text-[#1D293D]">Customer Reviews</h2>
                   <div className="flex items-center gap-4">
@@ -377,12 +377,12 @@ export default function VendorDetailPage() {
 
                 {reviews.length > 0 ? (
                   <div className="flex gap-4 overflow-hidden relative pb-2 mb-6">
-                    <button className="absolute left-0 top-1/2 -translate-y-1/2 w-8 h-8 rounded-full bg-white border border-slate-200 shadow-sm flex items-center justify-center text-slate-400 hover:text-[#0E9B00] hover:border-[#0E9B00] z-10 -ml-4">
+                    <button className="absolute left-0 top-1/2 -translate-y-1/2 w-8 h-8 rounded-full bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 shadow-sm flex items-center justify-center text-slate-400 hover:text-[#0E9B00] hover:border-[#0E9B00] z-10 -ml-4">
                       <FiChevronLeft />
                     </button>
 
                     {reviews.map((review, i) => (
-                      <div key={i} className="flex-1 min-w-[280px] border border-slate-200 rounded-xl p-5 bg-slate-50/50">
+                      <div key={i} className="flex-1 min-w-[280px] border border-slate-200 dark:border-slate-800 rounded-xl p-5 bg-slate-50 dark:bg-slate-800/50/50">
                         <div className="flex items-center gap-3 mb-3">
                           <div className="w-10 h-10 rounded-full bg-slate-800 text-white flex items-center justify-center font-bold text-sm">
                             {review.user?.name?.charAt(0) || 'U'}
@@ -408,8 +408,8 @@ export default function VendorDetailPage() {
                     </button>
                   </div>
                 ) : (
-                  <div className="text-center py-8 bg-slate-50 rounded-xl border border-dashed border-slate-200 mb-6">
-                    <p className="text-sm text-slate-500">No reviews yet for this vendor.</p>
+                  <div className="text-center py-8 bg-slate-50 dark:bg-slate-800/50 rounded-xl border border-dashed border-slate-200 dark:border-slate-800 mb-6">
+                    <p className="text-sm text-slate-500 dark:text-slate-400">No reviews yet for this vendor.</p>
                   </div>
                 )}
 
@@ -426,11 +426,11 @@ export default function VendorDetailPage() {
             <div className="w-full lg:w-[350px] space-y-6 sticky top-24 h-fit">
 
               {/* Contact Widget */}
-              <div className="bg-white rounded-2xl shadow-lg border border-slate-100 p-6">
+              <div className="bg-white dark:bg-slate-900 rounded-2xl shadow-lg border border-slate-100 dark:border-slate-800/50 p-6">
                 <h3 className="text-lg font-bold text-[#1D293D] mb-4">Contact Us</h3>
 
                 <div className="flex items-center gap-4 p-4 bg-[#F4F6F9] rounded-xl mb-6">
-                  <div className="w-12 h-12 bg-white rounded-full shadow-sm border border-slate-100 flex items-center justify-center text-[#1D293D] font-bold text-xl overflow-hidden">
+                  <div className="w-12 h-12 bg-white dark:bg-slate-900 rounded-full shadow-sm border border-slate-100 dark:border-slate-800/50 flex items-center justify-center text-[#1D293D] font-bold text-xl overflow-hidden">
                     {vendor.logo ? <img src={getImageUrl(vendor.logo)} className="w-full h-full object-cover" alt="" /> : vendor.name[0]}
                   </div>
                   <div>
@@ -445,7 +445,7 @@ export default function VendorDetailPage() {
                     <input
                       type="text"
                       placeholder="Your full name"
-                      className="w-full px-4 py-2.5 bg-[#F4F6F9] border border-slate-200 rounded-xl text-sm focus:outline-none focus:border-[#0E9B00] focus:ring-1 focus:ring-[#0E9B00]"
+                      className="w-full px-4 py-2.5 bg-[#F4F6F9] border border-slate-200 dark:border-slate-800 rounded-xl text-sm focus:outline-none focus:border-[#0E9B00] focus:ring-1 focus:ring-[#0E9B00]"
                       value={contactForm.name}
                       onChange={e => setContactForm({ ...contactForm, name: e.target.value })}
                     />
@@ -455,7 +455,7 @@ export default function VendorDetailPage() {
                     <input
                       type="email"
                       placeholder="Your email address"
-                      className="w-full px-4 py-2.5 bg-[#F4F6F9] border border-slate-200 rounded-xl text-sm focus:outline-none focus:border-[#0E9B00] focus:ring-1 focus:ring-[#0E9B00]"
+                      className="w-full px-4 py-2.5 bg-[#F4F6F9] border border-slate-200 dark:border-slate-800 rounded-xl text-sm focus:outline-none focus:border-[#0E9B00] focus:ring-1 focus:ring-[#0E9B00]"
                       value={contactForm.email}
                       onChange={e => setContactForm({ ...contactForm, email: e.target.value })}
                     />
@@ -465,14 +465,14 @@ export default function VendorDetailPage() {
                     <textarea
                       placeholder="I'm interested in..."
                       rows={4}
-                      className="w-full px-4 py-3 bg-[#F4F6F9] border border-slate-200 rounded-xl text-sm focus:outline-none focus:border-[#0E9B00] focus:ring-1 focus:ring-[#0E9B00] resize-none"
+                      className="w-full px-4 py-3 bg-[#F4F6F9] border border-slate-200 dark:border-slate-800 rounded-xl text-sm focus:outline-none focus:border-[#0E9B00] focus:ring-1 focus:ring-[#0E9B00] resize-none"
                       value={contactForm.message}
                       onChange={e => setContactForm({ ...contactForm, message: e.target.value })}
                     ></textarea>
                   </div>
                   <button
                     type="submit"
-                    className="w-full py-3.5 bg-white border border-[#0E9B00] hover:bg-[#ECFCE6] text-[#0E9B00] font-bold text-sm rounded-xl transition-colors"
+                    className="w-full py-3.5 bg-white dark:bg-slate-900 border border-[#0E9B00] hover:bg-[#ECFCE6] text-[#0E9B00] font-bold text-sm rounded-xl transition-colors"
                   >
                     Send Message
                   </button>
@@ -481,7 +481,7 @@ export default function VendorDetailPage() {
               </div>
 
               {/* Vendor Information Info Table */}
-              <div className="bg-white rounded-2xl shadow-sm border border-slate-100 p-6">
+              <div className="bg-white dark:bg-slate-900 rounded-2xl shadow-sm border border-slate-100 dark:border-slate-800/50 p-6">
                 <h3 className="text-lg font-bold text-[#1D293D] mb-5">Vendor Information</h3>
                 <ul className="space-y-4">
                   <li className="flex gap-2 text-sm">
@@ -542,7 +542,7 @@ export default function VendorDetailPage() {
                   </li>
                 </ul>
 
-                <div className="mt-6 pt-5 border-t border-slate-100">
+                <div className="mt-6 pt-5 border-t border-slate-100 dark:border-slate-800/50">
                   <h4 className="font-bold text-[#1D293D] text-sm mb-3">Our Services</h4>
                   <div className="flex flex-wrap gap-2">
                     {(vendor.services || ['Interior Design', 'Turn-key Projects', 'Minimalistic', 'Modular Kitchens', 'Home Styling', 'Space Planning']).map(service => (
@@ -564,10 +564,10 @@ export default function VendorDetailPage() {
       {/* Book Slot Modal */}
       {showBookSlotModal && selectedSlot && (
         <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/50 backdrop-blur-sm">
-          <div className="bg-white rounded-2xl shadow-xl w-full max-w-md overflow-hidden">
-            <div className="px-6 py-4 border-b border-slate-100 flex justify-between items-center">
+          <div className="bg-white dark:bg-slate-900 rounded-2xl shadow-xl w-full max-w-md overflow-hidden">
+            <div className="px-6 py-4 border-b border-slate-100 dark:border-slate-800/50 flex justify-between items-center">
               <h3 className="font-bold text-[#1D293D] text-lg">Book Consultation</h3>
-              <button onClick={() => setShowBookSlotModal(false)} className="text-slate-400 hover:text-slate-600">
+              <button onClick={() => setShowBookSlotModal(false)} className="text-slate-400 hover:text-slate-600 dark:text-slate-400">
                 <FiX size={20} />
               </button>
             </div>
@@ -582,7 +582,7 @@ export default function VendorDetailPage() {
                 <label className="block text-xs font-bold text-[#1D293D] mb-1.5">Your Name</label>
                 <input 
                   type="text" required
-                  className="w-full px-4 py-2.5 bg-[#F4F6F9] border border-slate-200 rounded-xl text-sm focus:outline-none focus:border-[#0E9B00]"
+                  className="w-full px-4 py-2.5 bg-[#F4F6F9] border border-slate-200 dark:border-slate-800 rounded-xl text-sm focus:outline-none focus:border-[#0E9B00]"
                   value={bookSlotForm.clientName} onChange={e => setBookSlotForm({...bookSlotForm, clientName: e.target.value})}
                 />
               </div>
@@ -590,7 +590,7 @@ export default function VendorDetailPage() {
                 <label className="block text-xs font-bold text-[#1D293D] mb-1.5">Phone Number</label>
                 <input 
                   type="tel" required
-                  className="w-full px-4 py-2.5 bg-[#F4F6F9] border border-slate-200 rounded-xl text-sm focus:outline-none focus:border-[#0E9B00]"
+                  className="w-full px-4 py-2.5 bg-[#F4F6F9] border border-slate-200 dark:border-slate-800 rounded-xl text-sm focus:outline-none focus:border-[#0E9B00]"
                   value={bookSlotForm.clientPhone} onChange={e => setBookSlotForm({...bookSlotForm, clientPhone: e.target.value})}
                 />
               </div>
@@ -598,7 +598,7 @@ export default function VendorDetailPage() {
                 <label className="block text-xs font-bold text-[#1D293D] mb-1.5">Email Address</label>
                 <input 
                   type="email" required
-                  className="w-full px-4 py-2.5 bg-[#F4F6F9] border border-slate-200 rounded-xl text-sm focus:outline-none focus:border-[#0E9B00]"
+                  className="w-full px-4 py-2.5 bg-[#F4F6F9] border border-slate-200 dark:border-slate-800 rounded-xl text-sm focus:outline-none focus:border-[#0E9B00]"
                   value={bookSlotForm.clientEmail} onChange={e => setBookSlotForm({...bookSlotForm, clientEmail: e.target.value})}
                 />
               </div>
@@ -606,13 +606,13 @@ export default function VendorDetailPage() {
                 <label className="block text-xs font-bold text-[#1D293D] mb-1.5">Notes (Optional)</label>
                 <textarea 
                   rows="3"
-                  className="w-full px-4 py-2 bg-[#F4F6F9] border border-slate-200 rounded-xl text-sm focus:outline-none focus:border-[#0E9B00] resize-none"
+                  className="w-full px-4 py-2 bg-[#F4F6F9] border border-slate-200 dark:border-slate-800 rounded-xl text-sm focus:outline-none focus:border-[#0E9B00] resize-none"
                   value={bookSlotForm.userNotes} onChange={e => setBookSlotForm({...bookSlotForm, userNotes: e.target.value})}
                 ></textarea>
               </div>
 
               <div className="pt-4 flex gap-3">
-                <button type="button" onClick={() => setShowBookSlotModal(false)} className="flex-1 py-3 text-[#626A78] font-bold text-sm bg-slate-100 hover:bg-slate-200 rounded-xl transition-colors">
+                <button type="button" onClick={() => setShowBookSlotModal(false)} className="flex-1 py-3 text-[#626A78] font-bold text-sm bg-slate-100 dark:bg-slate-800 hover:bg-slate-200 dark:bg-slate-700 rounded-xl transition-colors">
                   Cancel
                 </button>
                 <button type="submit" className="flex-1 py-3 bg-[#0E9B00] text-white font-bold text-sm hover:bg-[#0F7715] rounded-xl transition-colors">
@@ -627,10 +627,10 @@ export default function VendorDetailPage() {
       {/* Add Slot Modal */}
       {showAddSlotModal && (
         <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/50 backdrop-blur-sm">
-          <div className="bg-white rounded-2xl shadow-xl w-full max-w-md overflow-hidden">
-            <div className="px-6 py-4 border-b border-slate-100 flex justify-between items-center">
+          <div className="bg-white dark:bg-slate-900 rounded-2xl shadow-xl w-full max-w-md overflow-hidden">
+            <div className="px-6 py-4 border-b border-slate-100 dark:border-slate-800/50 flex justify-between items-center">
               <h3 className="font-bold text-[#1D293D] text-lg">Add Available Slot</h3>
-              <button onClick={() => setShowAddSlotModal(false)} className="text-slate-400 hover:text-slate-600">
+              <button onClick={() => setShowAddSlotModal(false)} className="text-slate-400 hover:text-slate-600 dark:text-slate-400">
                 <FiX size={20} />
               </button>
             </div>
@@ -640,7 +640,7 @@ export default function VendorDetailPage() {
                 <label className="block text-xs font-bold text-[#1D293D] mb-1.5">Date</label>
                 <input 
                   type="date" required
-                  className="w-full px-4 py-2.5 bg-[#F4F6F9] border border-slate-200 rounded-xl text-sm focus:outline-none focus:border-[#0E9B00]"
+                  className="w-full px-4 py-2.5 bg-[#F4F6F9] border border-slate-200 dark:border-slate-800 rounded-xl text-sm focus:outline-none focus:border-[#0E9B00]"
                   value={newSlot.date} onChange={e => setNewSlot({...newSlot, date: e.target.value})}
                 />
               </div>
@@ -648,13 +648,13 @@ export default function VendorDetailPage() {
                 <label className="block text-xs font-bold text-[#1D293D] mb-1.5">Time Slot (e.g. 10:00 AM - 11:00 AM)</label>
                 <input 
                   type="text" required placeholder="10:00 AM - 11:00 AM"
-                  className="w-full px-4 py-2.5 bg-[#F4F6F9] border border-slate-200 rounded-xl text-sm focus:outline-none focus:border-[#0E9B00]"
+                  className="w-full px-4 py-2.5 bg-[#F4F6F9] border border-slate-200 dark:border-slate-800 rounded-xl text-sm focus:outline-none focus:border-[#0E9B00]"
                   value={newSlot.timeSlot} onChange={e => setNewSlot({...newSlot, timeSlot: e.target.value})}
                 />
               </div>
 
               <div className="pt-4 flex gap-3">
-                <button type="button" onClick={() => setShowAddSlotModal(false)} className="flex-1 py-3 text-[#626A78] font-bold text-sm bg-slate-100 hover:bg-slate-200 rounded-xl transition-colors">
+                <button type="button" onClick={() => setShowAddSlotModal(false)} className="flex-1 py-3 text-[#626A78] font-bold text-sm bg-slate-100 dark:bg-slate-800 hover:bg-slate-200 dark:bg-slate-700 rounded-xl transition-colors">
                   Cancel
                 </button>
                 <button type="submit" className="flex-1 py-3 bg-[#0E9B00] text-white font-bold text-sm hover:bg-[#0F7715] rounded-xl transition-colors">
@@ -685,12 +685,12 @@ export default function VendorDetailPage() {
       {/* Project Details Modal */}
       {selectedProject && (
         <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/50 backdrop-blur-sm" onClick={() => setSelectedProject(null)}>
-          <div className="bg-white rounded-2xl w-full max-w-4xl max-h-[90vh] overflow-hidden flex flex-col shadow-2xl relative" onClick={e => e.stopPropagation()}>
-            <button className="absolute top-4 right-4 w-8 h-8 flex items-center justify-center rounded-full bg-slate-100 text-slate-600 hover:bg-slate-200 z-10 transition-colors" onClick={() => setSelectedProject(null)}>
+          <div className="bg-white dark:bg-slate-900 rounded-2xl w-full max-w-4xl max-h-[90vh] overflow-hidden flex flex-col shadow-2xl relative" onClick={e => e.stopPropagation()}>
+            <button className="absolute top-4 right-4 w-8 h-8 flex items-center justify-center rounded-full bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-400 hover:bg-slate-200 dark:bg-slate-700 z-10 transition-colors" onClick={() => setSelectedProject(null)}>
               <FiX size={20} />
             </button>
 
-            <div className="p-6 md:p-8 border-b border-slate-100 shrink-0">
+            <div className="p-6 md:p-8 border-b border-slate-100 dark:border-slate-800/50 shrink-0">
               <span className="px-3 py-1 bg-[#ECFCE6] text-[#0E9B00] text-xs font-bold rounded-full mb-3 inline-block capitalize">
                 {vendor.category?.replace(/_/g, ' ') || 'Project'}
               </span>
@@ -700,15 +700,15 @@ export default function VendorDetailPage() {
               )}
             </div>
 
-            <div className="p-6 md:p-8 overflow-y-auto bg-slate-50 flex-1">
+            <div className="p-6 md:p-8 overflow-y-auto bg-slate-50 dark:bg-slate-800/50 flex-1">
               <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
                 {selectedProject.images?.map((img, idx) => (
-                  <div key={`img-${idx}`} className="rounded-xl overflow-hidden bg-white shadow-sm border border-slate-200 cursor-pointer" onClick={() => setSelectedMedia({ type: 'image', url: getImageUrl(img) })}>
+                  <div key={`img-${idx}`} className="rounded-xl overflow-hidden bg-white dark:bg-slate-900 shadow-sm border border-slate-200 dark:border-slate-800 cursor-pointer" onClick={() => setSelectedMedia({ type: 'image', url: getImageUrl(img) })}>
                     <img src={getImageUrl(img)} alt={`Project image ${idx + 1}`} className="w-full h-64 object-cover hover:scale-105 transition-transform" />
                   </div>
                 ))}
                 {selectedProject.videoUrls?.map((vid, idx) => (
-                  <div key={`vid-${idx}`} className="rounded-xl overflow-hidden bg-black shadow-sm border border-slate-200 cursor-pointer relative group" onClick={() => setSelectedMedia({ type: 'video', url: getImageUrl(vid) })}>
+                  <div key={`vid-${idx}`} className="rounded-xl overflow-hidden bg-black shadow-sm border border-slate-200 dark:border-slate-800 cursor-pointer relative group" onClick={() => setSelectedMedia({ type: 'video', url: getImageUrl(vid) })}>
                     <video src={getImageUrl(vid)} className="w-full h-64 object-cover opacity-80" muted />
                     <div className="absolute inset-0 flex items-center justify-center pointer-events-none">
                       <div className="w-12 h-12 bg-black/50 group-hover:bg-black/70 rounded-full flex items-center justify-center transition-colors">
@@ -718,7 +718,7 @@ export default function VendorDetailPage() {
                   </div>
                 ))}
                 {!selectedProject.images?.length && !selectedProject.videoUrls?.length && (
-                  <div className="col-span-full py-12 text-center text-slate-500 text-sm">
+                  <div className="col-span-full py-12 text-center text-slate-500 dark:text-slate-400 text-sm">
                     No media available for this project.
                   </div>
                 )}
@@ -731,30 +731,30 @@ export default function VendorDetailPage() {
       {/* All Projects Modal */}
       {showAllProjects && (
         <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/50 backdrop-blur-sm" onClick={() => setShowAllProjects(false)}>
-          <div className="bg-white rounded-2xl w-full max-w-5xl h-[85vh] overflow-hidden flex flex-col shadow-2xl relative" onClick={e => e.stopPropagation()}>
-            <div className="p-6 border-b border-slate-100 flex items-center justify-between shrink-0 sticky top-0 bg-white z-10">
+          <div className="bg-white dark:bg-slate-900 rounded-2xl w-full max-w-5xl h-[85vh] overflow-hidden flex flex-col shadow-2xl relative" onClick={e => e.stopPropagation()}>
+            <div className="p-6 border-b border-slate-100 dark:border-slate-800/50 flex items-center justify-between shrink-0 sticky top-0 bg-white dark:bg-slate-900 z-10">
               <div>
                 <h2 className="text-xl font-bold text-[#1D293D]">{vendor.name}'s Portfolio</h2>
-                <p className="text-xs text-slate-500 mt-1">{vendor.portfolio?.length || 0} projects</p>
+                <p className="text-xs text-slate-500 dark:text-slate-400 mt-1">{vendor.portfolio?.length || 0} projects</p>
               </div>
-              <button className="w-8 h-8 flex items-center justify-center rounded-full bg-slate-100 text-slate-600 hover:bg-slate-200 transition-colors" onClick={() => setShowAllProjects(false)}>
+              <button className="w-8 h-8 flex items-center justify-center rounded-full bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-400 hover:bg-slate-200 dark:bg-slate-700 transition-colors" onClick={() => setShowAllProjects(false)}>
                 <FiX size={20} />
               </button>
             </div>
 
-            <div className="p-6 md:p-8 overflow-y-auto bg-slate-50 flex-1">
+            <div className="p-6 md:p-8 overflow-y-auto bg-slate-50 dark:bg-slate-800/50 flex-1">
               <div className="grid md:grid-cols-3 gap-6">
                 {vendor.portfolio?.map((project, idx) => (
-                  <div key={idx} onClick={() => { setShowAllProjects(false); setSelectedProject(project); }} className="block bg-white border border-slate-200 rounded-xl overflow-hidden hover:shadow-lg hover:border-[#0E9B00]/30 transition-all cursor-pointer group">
-                    <div className="h-40 bg-slate-200 relative overflow-hidden">
+                  <div key={idx} onClick={() => { setShowAllProjects(false); setSelectedProject(project); }} className="block bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-xl overflow-hidden hover:shadow-lg hover:border-[#0E9B00]/30 transition-all cursor-pointer group">
+                    <div className="h-40 bg-slate-200 dark:bg-slate-700 relative overflow-hidden">
                       {project.images?.[0] ? (
                         <img src={getImageUrl(project.images[0])} alt={project.title} className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500" />
                       ) : project.videoUrls?.[0] ? (
                         <video src={getImageUrl(project.videoUrls[0])} className="w-full h-full object-cover opacity-80" muted />
                       ) : (
-                        <div className="w-full h-full bg-slate-100 flex items-center justify-center text-slate-400"><FiGrid size={24} /></div>
+                        <div className="w-full h-full bg-slate-100 dark:bg-slate-800 flex items-center justify-center text-slate-400"><FiGrid size={24} /></div>
                       )}
-                      <span className="absolute top-3 left-3 px-2.5 py-1 bg-white/90 backdrop-blur-sm text-[#1D293D] text-[10px] font-bold rounded-full shadow-sm capitalize">
+                      <span className="absolute top-3 left-3 px-2.5 py-1 bg-white dark:bg-slate-900/90 backdrop-blur-sm text-[#1D293D] text-[10px] font-bold rounded-full shadow-sm capitalize">
                         {vendor.category?.replace(/_/g, ' ') || 'Project'}
                       </span>
                     </div>
@@ -775,8 +775,8 @@ export default function VendorDetailPage() {
       {/* All Reviews Modal */}
       {showAllReviews && (
         <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/50 backdrop-blur-sm" onClick={() => setShowAllReviews(false)}>
-          <div className="bg-white rounded-2xl w-full max-w-4xl max-h-[85vh] overflow-hidden flex flex-col shadow-2xl relative" onClick={e => e.stopPropagation()}>
-            <div className="p-6 border-b border-slate-100 flex items-center justify-between shrink-0 sticky top-0 bg-white z-10">
+          <div className="bg-white dark:bg-slate-900 rounded-2xl w-full max-w-4xl max-h-[85vh] overflow-hidden flex flex-col shadow-2xl relative" onClick={e => e.stopPropagation()}>
+            <div className="p-6 border-b border-slate-100 dark:border-slate-800/50 flex items-center justify-between shrink-0 sticky top-0 bg-white dark:bg-slate-900 z-10">
               <div>
                 <h2 className="text-xl font-bold text-[#1D293D]">All Customer Reviews</h2>
                 <div className="flex items-center gap-2 mt-1 text-sm">
@@ -789,14 +789,14 @@ export default function VendorDetailPage() {
                   <span className="text-[#626A78]">({reviews.length} Reviews)</span>
                 </div>
               </div>
-              <button className="w-8 h-8 flex items-center justify-center rounded-full bg-slate-100 text-slate-600 hover:bg-slate-200 transition-colors" onClick={() => setShowAllReviews(false)}>
+              <button className="w-8 h-8 flex items-center justify-center rounded-full bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-400 hover:bg-slate-200 dark:bg-slate-700 transition-colors" onClick={() => setShowAllReviews(false)}>
                 <FiX size={20} />
               </button>
             </div>
 
-            <div className="p-6 md:p-8 overflow-y-auto bg-slate-50 flex-1 space-y-4">
+            <div className="p-6 md:p-8 overflow-y-auto bg-slate-50 dark:bg-slate-800/50 flex-1 space-y-4">
               {reviews.map((review, i) => (
-                <div key={i} className="border border-slate-200 rounded-xl p-6 bg-white shadow-sm">
+                <div key={i} className="border border-slate-200 dark:border-slate-800 rounded-xl p-6 bg-white dark:bg-slate-900 shadow-sm">
                   <div className="flex justify-between items-start mb-4">
                     <div className="flex items-center gap-3">
                       <div className="w-12 h-12 rounded-full bg-slate-800 text-white flex items-center justify-center font-bold text-lg">
@@ -821,7 +821,7 @@ export default function VendorDetailPage() {
                   </p>
                   
                   {(review.pros?.length > 0 || review.cons?.length > 0) && (
-                    <div className="mt-4 pt-4 border-t border-slate-100 flex flex-wrap gap-2">
+                    <div className="mt-4 pt-4 border-t border-slate-100 dark:border-slate-800/50 flex flex-wrap gap-2">
                       {review.pros?.map((pro, idx) => (
                         <span key={`pro-${idx}`} className="px-2 py-1 bg-green-50 text-green-700 text-xs font-medium rounded-full border border-green-100">+ {pro}</span>
                       ))}
@@ -853,34 +853,34 @@ export default function VendorDetailPage() {
       {/* Quote Modal */}
       {showQuoteModal && (
         <div className="fixed inset-0 bg-black/60 backdrop-blur-sm flex items-center justify-center z-50 p-4" onClick={() => setShowQuoteModal(false)}>
-          <div className="bg-white rounded-2xl p-8 w-full max-w-md shadow-2xl transform transition-all" onClick={(e) => e.stopPropagation()}>
+          <div className="bg-white dark:bg-slate-900 rounded-2xl p-8 w-full max-w-md shadow-2xl transform transition-all" onClick={(e) => e.stopPropagation()}>
             <div className="flex items-center justify-between mb-6">
               <h3 className="text-xl font-bold text-[#1D293D]">Request a Quote</h3>
-              <button onClick={() => setShowQuoteModal(false)} className="text-slate-400 hover:text-slate-600"><FiX size={24} /></button>
+              <button onClick={() => setShowQuoteModal(false)} className="text-slate-400 hover:text-slate-600 dark:text-slate-400"><FiX size={24} /></button>
             </div>
             <p className="text-sm text-[#4B566B] mb-6">Provide your details to get a customized quote from {vendor.name}.</p>
             
             <div className="space-y-4">
               <div>
                 <label className="block text-xs font-semibold text-[#1D293D] mb-1.5">Your Name</label>
-                <input type="text" value={quoteForm.name} onChange={e => setQuoteForm({...quoteForm, name: e.target.value})} className="w-full px-4 py-2.5 rounded-xl border border-slate-200 text-sm focus:outline-none focus:border-[#0E9B00]" placeholder="John Doe" />
+                <input type="text" value={quoteForm.name} onChange={e => setQuoteForm({...quoteForm, name: e.target.value})} className="w-full px-4 py-2.5 rounded-xl border border-slate-200 dark:border-slate-800 text-sm focus:outline-none focus:border-[#0E9B00]" placeholder="John Doe" />
               </div>
               <div>
                 <label className="block text-xs font-semibold text-[#1D293D] mb-1.5">Email Address</label>
-                <input type="email" value={quoteForm.email} onChange={e => setQuoteForm({...quoteForm, email: e.target.value})} className="w-full px-4 py-2.5 rounded-xl border border-slate-200 text-sm focus:outline-none focus:border-[#0E9B00]" placeholder="john@example.com" />
+                <input type="email" value={quoteForm.email} onChange={e => setQuoteForm({...quoteForm, email: e.target.value})} className="w-full px-4 py-2.5 rounded-xl border border-slate-200 dark:border-slate-800 text-sm focus:outline-none focus:border-[#0E9B00]" placeholder="john@example.com" />
               </div>
               <div>
                 <label className="block text-xs font-semibold text-[#1D293D] mb-1.5">Phone Number</label>
-                <input type="tel" value={quoteForm.phone} onChange={e => setQuoteForm({...quoteForm, phone: e.target.value})} className="w-full px-4 py-2.5 rounded-xl border border-slate-200 text-sm focus:outline-none focus:border-[#0E9B00]" placeholder="+91 98765 43210" />
+                <input type="tel" value={quoteForm.phone} onChange={e => setQuoteForm({...quoteForm, phone: e.target.value})} className="w-full px-4 py-2.5 rounded-xl border border-slate-200 dark:border-slate-800 text-sm focus:outline-none focus:border-[#0E9B00]" placeholder="+91 98765 43210" />
               </div>
               <div>
                 <label className="block text-xs font-semibold text-[#1D293D] mb-1.5">Message / Requirements</label>
-                <textarea value={quoteForm.message} onChange={e => setQuoteForm({...quoteForm, message: e.target.value})} rows={3} className="w-full px-4 py-2.5 rounded-xl border border-slate-200 text-sm focus:outline-none focus:border-[#0E9B00] resize-none" placeholder="Describe your requirements..."></textarea>
+                <textarea value={quoteForm.message} onChange={e => setQuoteForm({...quoteForm, message: e.target.value})} rows={3} className="w-full px-4 py-2.5 rounded-xl border border-slate-200 dark:border-slate-800 text-sm focus:outline-none focus:border-[#0E9B00] resize-none" placeholder="Describe your requirements..."></textarea>
               </div>
             </div>
 
             <div className="flex gap-4 mt-8">
-              <button onClick={() => setShowQuoteModal(false)} className="flex-1 py-3 bg-slate-100 text-[#4B566B] rounded-xl text-sm font-bold hover:bg-slate-200 transition-colors">Cancel</button>
+              <button onClick={() => setShowQuoteModal(false)} className="flex-1 py-3 bg-slate-100 dark:bg-slate-800 text-[#4B566B] rounded-xl text-sm font-bold hover:bg-slate-200 dark:bg-slate-700 transition-colors">Cancel</button>
               <button onClick={handleRequestQuote} disabled={!quoteForm.name || !quoteForm.phone} className="flex-1 py-3 bg-[#0E9B00] text-white rounded-xl text-sm font-bold hover:bg-[#0F7715] shadow-md transition-colors disabled:opacity-50">Submit Request</button>
             </div>
           </div>
@@ -889,26 +889,26 @@ export default function VendorDetailPage() {
       {/* Book Slot Modal */}
       {showBookSlotModal && (
         <div className="fixed inset-0 bg-black/60 backdrop-blur-sm flex items-center justify-center z-50 p-4" onClick={() => setShowBookSlotModal(false)}>
-          <div className="bg-white rounded-2xl p-8 w-full max-w-lg shadow-2xl transform transition-all max-h-[90vh] overflow-y-auto" onClick={(e) => e.stopPropagation()}>
+          <div className="bg-white dark:bg-slate-900 rounded-2xl p-8 w-full max-w-lg shadow-2xl transform transition-all max-h-[90vh] overflow-y-auto" onClick={(e) => e.stopPropagation()}>
             <div className="flex items-center justify-between mb-6">
               <h3 className="text-xl font-bold text-[#1D293D]">Book Consultation</h3>
-              <button onClick={() => setShowBookSlotModal(false)} className="text-slate-400 hover:text-slate-600"><FiX size={24} /></button>
+              <button onClick={() => setShowBookSlotModal(false)} className="text-slate-400 hover:text-slate-600 dark:text-slate-400"><FiX size={24} /></button>
             </div>
             
             <div className="mb-6">
               <label className="block text-sm font-bold text-[#1D293D] mb-3">Available Slots</label>
               {slots.length === 0 ? (
-                <p className="text-sm text-slate-500 bg-slate-50 p-4 rounded-lg text-center">No available slots found for this vendor.</p>
+                <p className="text-sm text-slate-500 dark:text-slate-400 bg-slate-50 dark:bg-slate-800/50 p-4 rounded-lg text-center">No available slots found for this vendor.</p>
               ) : (
                 <div className="grid grid-cols-2 gap-3">
                   {slots.map(slot => (
                     <button 
                       key={slot._id}
                       onClick={() => setSelectedSlot(slot)}
-                      className={`p-3 rounded-xl border text-left transition ${selectedSlot?._id === slot._id ? 'border-[#0E9B00] bg-[#ECFCE6]' : 'border-slate-200 hover:border-brand-300'}`}
+                      className={`p-3 rounded-xl border text-left transition ${selectedSlot?._id === slot._id ? 'border-[#0E9B00] bg-[#ECFCE6]' : 'border-slate-200 dark:border-slate-800 hover:border-brand-300'}`}
                     >
                       <div className="text-sm font-bold text-[#1D293D]">{new Date(slot.date).toLocaleDateString()}</div>
-                      <div className="text-xs text-slate-500 mt-1">{slot.timeSlot}</div>
+                      <div className="text-xs text-slate-500 dark:text-slate-400 mt-1">{slot.timeSlot}</div>
                     </button>
                   ))}
                 </div>
@@ -916,22 +916,22 @@ export default function VendorDetailPage() {
             </div>
 
             {selectedSlot && (
-              <form onSubmit={handleBookSlot} className="space-y-4 border-t border-slate-100 pt-6">
+              <form onSubmit={handleBookSlot} className="space-y-4 border-t border-slate-100 dark:border-slate-800/50 pt-6">
                 <div>
                   <label className="block text-xs font-semibold text-[#1D293D] mb-1.5">Your Name</label>
-                  <input required type="text" value={bookSlotForm.clientName} onChange={e => setBookSlotForm({...bookSlotForm, clientName: e.target.value})} className="w-full px-4 py-2.5 rounded-xl border border-slate-200 text-sm focus:outline-none focus:border-[#0E9B00]" />
+                  <input required type="text" value={bookSlotForm.clientName} onChange={e => setBookSlotForm({...bookSlotForm, clientName: e.target.value})} className="w-full px-4 py-2.5 rounded-xl border border-slate-200 dark:border-slate-800 text-sm focus:outline-none focus:border-[#0E9B00]" />
                 </div>
                 <div>
                   <label className="block text-xs font-semibold text-[#1D293D] mb-1.5">Phone Number</label>
-                  <input required type="tel" value={bookSlotForm.clientPhone} onChange={e => setBookSlotForm({...bookSlotForm, clientPhone: e.target.value})} className="w-full px-4 py-2.5 rounded-xl border border-slate-200 text-sm focus:outline-none focus:border-[#0E9B00]" />
+                  <input required type="tel" value={bookSlotForm.clientPhone} onChange={e => setBookSlotForm({...bookSlotForm, clientPhone: e.target.value})} className="w-full px-4 py-2.5 rounded-xl border border-slate-200 dark:border-slate-800 text-sm focus:outline-none focus:border-[#0E9B00]" />
                 </div>
                 <div>
                   <label className="block text-xs font-semibold text-[#1D293D] mb-1.5">Email</label>
-                  <input required type="email" value={bookSlotForm.clientEmail} onChange={e => setBookSlotForm({...bookSlotForm, clientEmail: e.target.value})} className="w-full px-4 py-2.5 rounded-xl border border-slate-200 text-sm focus:outline-none focus:border-[#0E9B00]" />
+                  <input required type="email" value={bookSlotForm.clientEmail} onChange={e => setBookSlotForm({...bookSlotForm, clientEmail: e.target.value})} className="w-full px-4 py-2.5 rounded-xl border border-slate-200 dark:border-slate-800 text-sm focus:outline-none focus:border-[#0E9B00]" />
                 </div>
                 <div>
                   <label className="block text-xs font-semibold text-[#1D293D] mb-1.5">Notes (Optional)</label>
-                  <textarea value={bookSlotForm.userNotes} onChange={e => setBookSlotForm({...bookSlotForm, userNotes: e.target.value})} className="w-full px-4 py-2.5 rounded-xl border border-slate-200 text-sm focus:outline-none focus:border-[#0E9B00] resize-none" rows="2"></textarea>
+                  <textarea value={bookSlotForm.userNotes} onChange={e => setBookSlotForm({...bookSlotForm, userNotes: e.target.value})} className="w-full px-4 py-2.5 rounded-xl border border-slate-200 dark:border-slate-800 text-sm focus:outline-none focus:border-[#0E9B00] resize-none" rows="2"></textarea>
                 </div>
                 
                 <button type="submit" className="w-full py-3 mt-4 bg-[#0E9B00] text-white rounded-xl text-sm font-bold hover:bg-[#0F7715] shadow-md transition-colors">Confirm Booking</button>
