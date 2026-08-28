@@ -236,18 +236,7 @@ export default function PropertiesPage() {
         <title>{`${isRent ? 'Properties for Rent' : 'Properties for Sale'} · Reality Snap`}</title>
       </Head>
 
-      {view !== 'map' && (
-        <div className="absolute top-0 left-0 right-0 h-[calc(100vh-64px)] z-0">
-          <img
-            src={isRent ? "https://real-estate-marketplace-uploads.s3.ap-south-1.amazonaws.com/static-assets/images/rent-hero.jpg" : "https://real-estate-marketplace-uploads.s3.ap-south-1.amazonaws.com/static-assets/images/banners/hero-bg.png"}
-            alt="Hero"
-            className="w-full h-full object-cover"
-            onError={(e) => e.target.src = 'https://via.placeholder.com/1440x500'}
-          />
-          {/* Slight dark overlay for text readability */}
-          <div className="absolute inset-0" style={{ backgroundColor: 'rgba(0, 44, 27, 0.43)' }}></div>
-        </div>
-      )}
+
 
       <div className="relative z-10 bg-slate-50 dark:bg-[var(--background)] w-full pt-12 pb-20">
         <div className="max-w-[1200px] mx-auto px-4">
