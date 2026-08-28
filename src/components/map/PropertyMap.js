@@ -24,6 +24,7 @@ export default function PropertyMap({ properties = [], isDrawingMode, onPolygonC
   const mapRef = useRef();
   const [popupInfo, setPopupInfo] = useState(null);
   const [points, setPoints] = useState(polygonPoints || []);
+  const [internalUserLocation, setInternalUserLocation] = useState(null);
 
   // Map Style State
   const [isSatellite, setIsSatellite] = useState(false);
@@ -157,6 +158,7 @@ export default function PropertyMap({ properties = [], isDrawingMode, onPolygonC
                 (position) => {
                   const { longitude, latitude } = position.coords;
                   if (setUserLocation) setUserLocation([longitude, latitude]);
+                  setInternalUserLocation([longitude, latitude]);
                   mapRef.current?.flyTo({
                     center: [longitude, latitude],
                     zoom: 14,
@@ -216,10 +218,10 @@ export default function PropertyMap({ properties = [], isDrawingMode, onPolygonC
         )}
 
         {/* Draw User Location Marker */}
-        {userLocation && (
+        {(userLocation || internalUserLocation) && (
           <Marker
-            longitude={userLocation[0]}
-            latitude={userLocation[1]}
+            longitude={(userLocation || internalUserLocation)[0]}
+            latitude={(userLocation || internalUserLocation)[1]}
             anchor="center"
           >
             <div className="w-5 h-5 bg-blue-500 border-2 border-white rounded-full shadow-[0_0_10px_rgba(59,130,246,0.8)] animate-[pulse_2s_ease-in-out_infinite]"></div>
