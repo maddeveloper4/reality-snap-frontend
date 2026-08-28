@@ -115,11 +115,11 @@ export default function BrokerDetailPage() {
 
               {/* Agent Photo */}
               <div className="w-40 h-40 md:w-48 md:h-48 rounded-2xl overflow-hidden border-4 border-white/10 shrink-0 bg-slate-200">
-                {agent.avatar ? (
-                  <img src={agent.avatar} alt={agent.name} className="w-full h-full object-cover" onError={(e) => e.target.src = 'https://via.placeholder.com/200'} />
+                {agentAvatar ? (
+                  <img src={agentAvatar} alt={agentName} className="w-full h-full object-cover" onError={(e) => e.target.src = 'https://via.placeholder.com/200'} />
                 ) : (
                   <div className="w-full h-full flex items-center justify-center bg-[#0E9B00] text-white text-5xl font-bold">
-                    {agent.name?.[0]?.toUpperCase()}
+                    {agentName[0]?.toUpperCase()}
                   </div>
                 )}
               </div>
@@ -251,13 +251,13 @@ export default function BrokerDetailPage() {
                   <h3 className="text-xl font-bold text-[#1D293D] mb-4">Contact us</h3>
 
                   <div className="mb-6">
-                    <p className="font-bold text-[#1D293D] text-sm mb-1.5">{agent.name}</p>
+                    <p className="font-bold text-[#1D293D] text-sm mb-1.5">{agentName}</p>
                     <div className="space-y-1.5">
-                      <a href={`tel:${agent.phone}`} className="flex items-center gap-2 text-sm text-[#4B566B] hover:text-[#0E9B00] transition-colors">
-                        <FiPhone size={14} className="text-[#626A78]" /> {agent.phone}
+                      <a href={`tel:${agentPhone}`} className="flex items-center gap-2 text-sm text-[#4B566B] hover:text-[#0E9B00] transition-colors">
+                        <FiPhone size={14} className="text-[#626A78]" /> {agentPhone}
                       </a>
-                      <a href={`mailto:${agent.email}`} className="flex items-center gap-2 text-sm text-[#4B566B] hover:text-[#0E9B00] transition-colors">
-                        <FiMail size={14} className="text-[#626A78]" /> <span className="line-clamp-1">{agent.email}</span>
+                      <a href={`mailto:${agentEmail}`} className="flex items-center gap-2 text-sm text-[#4B566B] hover:text-[#0E9B00] transition-colors">
+                        <FiMail size={14} className="text-[#626A78]" /> <span className="line-clamp-1">{agentEmail}</span>
                       </a>
                     </div>
                   </div>
