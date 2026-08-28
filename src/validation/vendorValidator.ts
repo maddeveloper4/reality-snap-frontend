@@ -12,7 +12,7 @@ const VendorCategoryEnum = z.enum([
 ] as const);
 
 export const vendorSignupSchema = z.object({
-  name: z.string().min(2).max(150, { message: 'Name must be 2‑150 characters' }),
+  name: z.string().min(2).max(150, { message: 'Name must be 2-150 characters' }),
   category: VendorCategoryEnum,
   email: z.string().email({ message: 'Enter a valid email address' }),
   password: z.string().min(6, { message: 'Password must be at least 6 characters' }),
