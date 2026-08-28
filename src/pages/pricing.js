@@ -79,7 +79,7 @@ export default function PricingPage() {
 
     if (!user) {
       toast.error('Please log in to subscribe.');
-      return router.push('/login');
+      return router.push('/auth/login');
     }
     
     setIsProcessing(true);
