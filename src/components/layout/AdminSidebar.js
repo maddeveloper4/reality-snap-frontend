@@ -77,21 +77,27 @@ export default function AdminSidebar() {
               key={href}
               href={href}
               aria-current={isActive(href) ? 'page' : undefined}
-              className={`flex items-center gap-3 px-3 py-2.5 rounded-lg text-sm font-medium transition ${
+              className={`group flex items-center gap-3 px-3 py-2.5 rounded-lg text-sm font-medium transition ${
                 isActive(href)
                   ? 'bg-brand-50 dark:bg-brand-500/15 text-brand-600 dark:text-brand-400'
                   : 'text-ink-600 dark:text-slate-300 hover:bg-ink-50 dark:hover:bg-white/5'
               }`}
             >
-              <Icon size={16} /> {t(label)}
+              <span className="transition-transform duration-300 ease-[cubic-bezier(0.34,1.56,0.64,1)] group-hover:-translate-y-1">
+                <Icon size={16} />
+              </span> 
+              {t(label)}
             </Link>
           ))}
         </nav>
         <button
           onClick={logout}
-          className="flex items-center gap-3 px-3 py-2.5 mt-4 text-sm font-medium text-orange-600 hover:bg-orange-50 dark:hover:bg-orange-500/10 rounded-lg w-full"
+          className="group flex items-center gap-3 px-3 py-2.5 mt-4 text-sm font-medium text-orange-600 hover:bg-orange-50 dark:hover:bg-orange-500/10 rounded-lg w-full"
         >
-          <FiLogOut size={18} /> {t('nav.logout')}
+          <span className="transition-transform duration-300 ease-[cubic-bezier(0.34,1.56,0.64,1)] group-hover:-translate-y-1">
+            <FiLogOut size={18} />
+          </span> 
+          {t('nav.logout')}
         </button>
       </aside>
 
