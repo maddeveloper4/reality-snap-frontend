@@ -5,7 +5,7 @@ import Navbar from '@/components/layout/Navbar';
 import Footer from '@/components/layout/Footer';
 import { paymentAPI } from '@/services/api';
 import { useAuth } from '@/context/AuthContext';
-import { FiCheck, FiStar } from 'react-icons/fi';
+import { FiCheck, FiStar, FiTag, FiX } from 'react-icons/fi';
 import toast from 'react-hot-toast';
 
 const loadRazorpay = () => {
@@ -27,6 +27,8 @@ export default function PricingPage() {
   const [loading, setLoading] = useState(true);
   const [isProcessing, setIsProcessing] = useState(false);
   const [couponCode, setCouponCode] = useState('');
+  const [couponResult, setCouponResult] = useState(null); // { valid, discountAmount, finalAmount, description }
+  const [isApplyingCoupon, setIsApplyingCoupon] = useState(false);
 
   useEffect(() => {
     paymentAPI.getPlans()
@@ -34,6 +36,39 @@ export default function PricingPage() {
       .catch(err => console.warn('Failed to fetch plans', err))
       .finally(() => setLoading(false));
   }, []);
+
+  // Reset coupon result when billing cycle changes
+  useEffect(() => { setCouponResult(null); }, [billingCycle]);
+
+  const handleApplyCoupon = async () => {
+    if (!couponCode.trim()) return;
+    setIsApplyingCoupon(true);
+    try {
+      const { data } = await paymentAPI.applyCoupon({
+        couponCode,
+        plan: plans[1]?.name?.toLowerCase() || 'gold', // validate against a mid-tier plan
+        billingCycle,
+      });
+      const result = data?.data;
+      if (result?.valid) {
+        setCouponResult(result);
+        toast.success(`Coupon applied! You save ₹${result.discountAmount}`);
+      } else {
+        setCouponResult(null);
+        toast.error('Invalid or expired coupon code.');
+      }
+    } catch (err) {
+      setCouponResult(null);
+      toast.error(err?.response?.data?.message || 'Invalid coupon code.');
+    } finally {
+      setIsApplyingCoupon(false);
+    }
+  };
+
+  const clearCoupon = () => {
+    setCouponCode('');
+    setCouponResult(null);
+  };
 
   const handleSubscribe = async (plan) => {
     const planId = plan.id || plan._id;
@@ -144,15 +179,35 @@ export default function PricingPage() {
               </span>
             </div>
             
-            <div className="mt-6 flex justify-center max-w-sm mx-auto">
+            <div className="mt-6 flex justify-center max-w-sm mx-auto gap-2">
               <input 
                 type="text" 
                 placeholder="Got a promo code? (e.g. REALITY50)"
                 value={couponCode}
-                onChange={(e) => setCouponCode(e.target.value.toUpperCase())}
-                className="w-full px-4 py-2 text-sm border border-slate-300 rounded-lg focus:ring-brand-500 focus:border-brand-500 shadow-sm"
+                onChange={(e) => { setCouponCode(e.target.value.toUpperCase()); setCouponResult(null); }}
+                disabled={isApplyingCoupon}
+                className="flex-1 px-4 py-2 text-sm border border-slate-300 rounded-lg focus:ring-brand-500 focus:border-brand-500 shadow-sm disabled:opacity-60"
               />
+              {couponResult ? (
+                <button onClick={clearCoupon} className="px-3 py-2 rounded-lg bg-slate-100 text-slate-600 hover:bg-slate-200 transition text-sm">
+                  <FiX size={16} />
+                </button>
+              ) : (
+                <button
+                  onClick={handleApplyCoupon}
+                  disabled={!couponCode.trim() || isApplyingCoupon}
+                  className="px-4 py-2 text-sm font-semibold rounded-lg bg-brand-600 text-white hover:bg-brand-700 disabled:opacity-50 transition"
+                >
+                  {isApplyingCoupon ? '...' : 'Apply'}
+                </button>
+              )}
             </div>
+            {couponResult?.valid && (
+              <div className="mt-3 flex items-center justify-center gap-2 text-sm text-green-700 bg-green-50 border border-green-200 rounded-lg px-4 py-2 max-w-sm mx-auto">
+                <FiTag size={14} className="shrink-0" />
+                <span><strong>{couponCode}</strong> — {couponResult.description} &nbsp;·&nbsp; You save <strong>₹{couponResult.discountAmount}</strong></span>
+              </div>
+            )}
           </div>
 
           {loading ? (
