@@ -24,11 +24,11 @@ export default function MobileTabBar() {
       aria-label="Quick navigation"
       className="lg:hidden fixed bottom-0 inset-x-0 z-40 border-t border-[var(--border)] bg-[var(--background)]/95 backdrop-blur-md pb-[env(safe-area-inset-bottom)]"
     >
-      <ul className="grid grid-cols-5">
+      <ul className="flex flex-row justify-around w-full">
         {tabs.map(({ href, label, icon: Icon }) => {
           const active = mounted && (router.asPath === href || router.pathname === href);
           return (
-            <li key={label}>
+            <li key={label} className="flex-1 min-w-0">
               <Link
                 href={href}
                 className={`flex flex-col items-center justify-center gap-1 py-2.5 text-[10px] font-medium transition-colors ${
