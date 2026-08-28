@@ -131,7 +131,7 @@ export default function TicketDetailPage() {
               </div>
                 <div className="flex flex-col items-end gap-2">
                 <div className="flex items-center gap-2">
-                  {!isClosed && !ticket.isEscalated && (
+                  {!isClosed && !ticket.isEscalated && user?.role === 'admin' && (
                     <button 
                       onClick={handleEscalate}
                       className="px-3 py-1 text-sm font-medium text-red-600 bg-red-50 hover:bg-red-100 rounded-full transition-colors flex items-center gap-1"
