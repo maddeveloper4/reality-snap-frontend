@@ -55,8 +55,11 @@ export default function PricingPage() {
         setIsProcessing(false);
         return;
       }
-      
-      const { data } = await paymentAPI.createOrder({ plan: plan.name, billingCycle, couponCode: couponCode || undefined });
+      const { data } = await paymentAPI.createOrder({ 
+        plan: (plan.name || '').toLowerCase(), 
+        billingCycle, 
+        couponCode: couponCode || undefined 
+      });
       const order = data?.data || data;
       
       if (!order || !order.orderId) {
@@ -66,12 +69,12 @@ export default function PricingPage() {
       }
 
       const options = {
-        key: process.env.NEXT_PUBLIC_RAZORPAY_KEY_ID,
-        amount: order.amount,
-        currency: order.currency,
+        key: order.keyId || process.env.NEXT_PUBLIC_RAZORPAY_KEY_ID,
+        amount: (order.amount || plan.monthlyPrice) * 100, // Amount in paise
+        currency: order.currency || 'INR',
         name: 'Reality Snap',
         description: `Subscription to ${plan.name} Plan`,
-        order_id: order.orderId,
+        order_id: order.orderId || order.id,
         handler: async function (response) {
           try {
             toast.loading('Verifying payment...', { id: 'payment-verify' });
