@@ -2,31 +2,27 @@
 import Link from 'next/link';
 import { useRouter } from 'next/router';
 import { useState, useEffect } from 'react';
-import { FiSearch, FiHeart, FiMapPin, FiBookOpen } from 'react-icons/fi';
-import { FaGavel } from 'react-icons/fa';
+import { useAuth } from '@/context/AuthContext';
+import { getRailItems } from './SideRail';
 
 /**
  * Mobile counterpart of <SideRail/>. The Realto reference is desktop-only, so the
  * vertical rail is re-cut as a fixed bottom tab bar below `lg` — the same
  * destinations, thumb-reachable, with a safe-area inset for notched devices.
  */
-const tabs = [
-  { href: '/properties', label: 'Search', icon: FiSearch },
-  { href: '/auction', label: 'Auction', icon: FaGavel },
-  { href: '/saved', label: 'Saved', icon: FiHeart },
-  { href: '/properties?view=map', label: 'Maps', icon: FiMapPin },
-  { href: '/magazine', label: 'Magazine', icon: FiBookOpen },
-];
+
 
 export default function MobileTabBar() {
   const router = useRouter();
+  const { user } = useAuth();
   const [mounted, setMounted] = useState(false);
+  const tabs = getRailItems(user);
   useEffect(() => setMounted(true), []);
 
   return (
     <nav
       aria-label="Quick navigation"
-      className="md:hidden fixed bottom-0 inset-x-0 z-40 border-t border-[var(--border)] bg-[var(--background)]/95 backdrop-blur-md pb-[env(safe-area-inset-bottom)]"
+      className="lg:hidden fixed bottom-0 inset-x-0 z-40 border-t border-[var(--border)] bg-[var(--background)]/95 backdrop-blur-md pb-[env(safe-area-inset-bottom)]"
     >
       <ul className="grid grid-cols-5">
         {tabs.map(({ href, label, icon: Icon }) => {
