@@ -12,7 +12,7 @@ export default function ProjectsPage() {
   const [stats, setStats] = useState({});
   const [loading, setLoading] = useState(true);
   const [ready, setReady] = useState(false);
-  const [filters, setFilters] = useState({ city: '', locality: '', projectType: '', status: '' });
+  const [filters, setFilters] = useState({ q: '', city: '', locality: '', projectType: '', status: '' });
 
   useEffect(() => { fetchStats(); }, []);
 
@@ -20,6 +20,7 @@ export default function ProjectsPage() {
     if (!router.isReady) return;
     setFilters((f) => ({
       ...f,
+      q: router.query.q || f.q,
       city: router.query.city || f.city,
       locality: router.query.locality || f.locality,
       projectType: router.query.projectType || f.projectType,
@@ -59,11 +60,49 @@ export default function ProjectsPage() {
       <div className="flex flex-wrap gap-3 mb-8">
         <input 
           type="text" 
+          placeholder="Search projects by name..." 
+          value={filters.q} 
+          onChange={(e) => setFilters({ ...filters, q: e.target.value })} 
+          className="flex-[2] min-w-[200px] px-4 py-2.5 rounded-lg border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-800 text-sm placeholder-slate-400"
+        />
+        <input 
+          type="text" 
+          list="indian-cities"
           placeholder="Enter City" 
           value={filters.city} 
           onChange={(e) => setFilters({ ...filters, city: e.target.value })} 
           className="flex-1 min-w-[140px] px-4 py-2.5 rounded-lg border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-800 text-sm placeholder-slate-400"
         />
+        <datalist id="indian-cities">
+          <option value="Mumbai" />
+          <option value="Delhi" />
+          <option value="Bangalore" />
+          <option value="Hyderabad" />
+          <option value="Ahmedabad" />
+          <option value="Chennai" />
+          <option value="Kolkata" />
+          <option value="Surat" />
+          <option value="Pune" />
+          <option value="Jaipur" />
+          <option value="Lucknow" />
+          <option value="Kanpur" />
+          <option value="Nagpur" />
+          <option value="Indore" />
+          <option value="Thane" />
+          <option value="Bhopal" />
+          <option value="Visakhapatnam" />
+          <option value="Patna" />
+          <option value="Vadodara" />
+          <option value="Ghaziabad" />
+          <option value="Ludhiana" />
+          <option value="Agra" />
+          <option value="Nashik" />
+          <option value="Ranchi" />
+          <option value="Faridabad" />
+          <option value="Meerut" />
+          <option value="Rajkot" />
+          <option value="Varanasi" />
+        </datalist>
         <input 
           type="text" 
           placeholder="Enter Locality" 
