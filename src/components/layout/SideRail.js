@@ -30,6 +30,7 @@ function getRailItems(user) {
       { href: '/properties?view=map', label: 'Maps', icon: FiMapPin },
       { href: '/magazine', label: 'Magazine', icon: FiBookOpen },
       { href: '/admin', label: 'Admin', icon: FiShield },
+      { href: '/auction', label: 'Auction', icon: FaGavel },
     ];
   }
 
@@ -40,6 +41,7 @@ function getRailItems(user) {
       { href: '/dashboard/leads', label: 'Leads', icon: FiHeart },
       { href: '/properties?view=map', label: 'Maps', icon: FiMapPin },
       { href: '/magazine', label: 'Magazine', icon: FiBookOpen },
+      { href: '/auction', label: 'Auction', icon: FaGavel },
     ];
   }
 
@@ -50,6 +52,7 @@ function getRailItems(user) {
       { href: '/dashboard/leads', label: 'Leads', icon: FiHeart },
       { href: '/properties?view=map', label: 'Maps', icon: FiMapPin },
       { href: '/magazine', label: 'Magazine', icon: FiBookOpen },
+      { href: '/auction', label: 'Auction', icon: FaGavel },
     ];
   }
 
@@ -59,6 +62,7 @@ function getRailItems(user) {
       { href: '/dashboard/vendor-listings', label: 'Services', icon: FiCompass },
       { href: '/dashboard/leads', label: 'Inquiries', icon: FiHeart },
       { href: '/magazine', label: 'Magazine', icon: FiBookOpen },
+      { href: '/auction', label: 'Auction', icon: FaGavel },
     ];
   }
 

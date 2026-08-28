@@ -18,6 +18,7 @@ function getNavLinks(user) {
       { href: '/builders', key: 'nav.builders' },
       { href: '/brokers', key: 'nav.brokers', label: 'Agents' },
       { href: '/vendors', key: 'nav.vendors' },
+      { href: '/auction', key: 'nav.auction', label: 'Auction' },
     ];
   }
   
@@ -25,6 +26,7 @@ function getNavLinks(user) {
     return [
       { href: '/dashboard/listings', key: 'nav.myProperties', label: 'My Properties' },
       { href: '/dashboard/leads', key: 'nav.leads', label: 'Leads' },
+      { href: '/auction', key: 'nav.auction', label: 'Auction' },
     ];
   }
   
@@ -32,6 +34,7 @@ function getNavLinks(user) {
     return [
       { href: '/dashboard/projects', key: 'nav.myProjects', label: 'My Projects' },
       { href: '/dashboard/leads', key: 'nav.leads', label: 'Leads' },
+      { href: '/auction', key: 'nav.auction', label: 'Auction' },
     ];
   }
 
@@ -42,6 +45,7 @@ function getNavLinks(user) {
       { href: '/dashboard/vendor-listing', key: 'nav.createListing', label: 'Create Listing' },
       { href: '/dashboard/vendor-verification', key: 'nav.verification', label: 'Verification' },
       { href: '/dashboard/leads', key: 'nav.leads', label: 'Inquiries' },
+      { href: '/auction', key: 'nav.auction', label: 'Auction' },
     ];
   }
   
