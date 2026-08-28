@@ -338,7 +338,7 @@ export const notificationAPI = {
   markAllAsRead: () => api.post('/notifications/mark-all-read'),
   delete: (id) => api.delete(`/notifications/${id}`),
   clearAll: () => api.delete('/notifications/clear-all'),
-  registerFCM: (token) => api.post('/notifications/fcm-token', { token }),
+  registerFCM: (token) => api.post('/notifications/push-token', { token, platform: 'web' }),
   getPreferences: () => api.get('/notifications/preferences'),
   updatePreferences: (data) => api.put('/notifications/preferences', data),
 };
@@ -485,7 +485,7 @@ export const adAPI = {
 
 export const notificationsAPI = {
   // Register this device's FCM token with the backend
-  registerFCMToken: (fcmToken) => api.post('/notifications/fcm-token', { token: fcmToken, platform: 'web' }),
+  registerFCMToken: (fcmToken) => api.post('/notifications/push-token', { token: fcmToken, platform: 'web' }),
   // Fetch user notifications
   getAll: (params) => api.get('/notifications', { params }),
   markAsRead: (id) => api.patch(`/notifications/${id}/read`),
