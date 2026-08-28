@@ -139,14 +139,14 @@ export default function PropertyMap({ properties = [], isDrawingMode, onPolygonC
               e.stopPropagation();
               
               if (!navigator.geolocation) {
-                alert("Geolocation is not supported by this browser.");
+                toast.error("Geolocation is not supported by this browser.");
                 return;
               }
 
               try {
                 const permission = await navigator.permissions.query({ name: 'geolocation' });
                 if (permission.state === 'denied') {
-                  alert("Location access is denied. Please enable it in your browser's site settings to use this feature.");
+                  toast.error("Location access is denied. Please enable it in your browser's site settings to use this feature.");
                   return;
                 }
               } catch (err) {
