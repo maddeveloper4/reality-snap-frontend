@@ -237,7 +237,7 @@ export default function EditAuctionPage() {
                       <input 
                         type="datetime-local" 
                         value={form.startDate}
-                        onChange={(e) => setForm({...form, startDate: e.target.value})} required min={todayString}
+                        onChange={(e) => setForm({...form, startDate: e.target.value})} required
                         className="w-full pl-10 pr-4 py-2.5 rounded-lg border border-slate-300 dark:border-slate-700 focus:ring-2 focus:ring-brand-500 focus:border-brand-500 text-sm"
                       />
                     </div>
