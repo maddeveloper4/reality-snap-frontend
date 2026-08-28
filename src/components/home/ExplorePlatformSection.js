@@ -7,7 +7,7 @@ export default function ExplorePlatformSection() {
   return (
     <div className="py-20 px-4 max-w-7xl mx-auto">
       <div className="text-center mb-12">
-        <h2 className="text-[28px] md:text-[32px] font-extrabold text-[#111827] mb-2">Explore Our Platform</h2>
+        <h2 className="text-[28px] md:text-[32px] font-extrabold text-[#111827] dark:text-white mb-2">Explore Our Platform</h2>
       </div>
       
       <div className="flex flex-col lg:flex-row gap-6 mb-20">
@@ -30,7 +30,7 @@ export default function ExplorePlatformSection() {
         
         {/* Right Stacked Cards */}
         <div className="flex-1 flex flex-col gap-4">
-          <Link href="/brokers" className="bg-white dark:bg-ink-900 rounded-[24px] p-3 shadow-[0_8px_30px_rgb(0,0,0,0.04)] flex items-center justify-between hover:-translate-y-1 transition-transform border border-slate-50 group flex-1">
+          <Link href="/brokers" className="bg-white dark:bg-ink-900 rounded-[24px] p-3 shadow-[0_8px_30px_rgb(0,0,0,0.04)] flex items-center justify-between hover:-translate-y-1 transition-transform border border-slate-50 dark:border-white/5 group flex-1">
              <div className="flex items-center gap-5">
                 <img src="/images/explore-brokers.png" alt="Brokers & Agents" className="w-[132px] h-[120px] rounded-[16px] object-cover flex-shrink-0" />
                 <div>
@@ -41,7 +41,7 @@ export default function ExplorePlatformSection() {
              <span className="text-slate-300 group-hover:text-brand-500 transition-colors hidden md:block text-2xl font-light pr-4">›</span>
           </Link>
           
-          <Link href="/auction" className="bg-white dark:bg-ink-900 rounded-[24px] p-3 shadow-[0_8px_30px_rgb(0,0,0,0.04)] flex items-center justify-between hover:-translate-y-1 transition-transform border border-slate-50 group flex-1">
+          <Link href="/auction" className="bg-white dark:bg-ink-900 rounded-[24px] p-3 shadow-[0_8px_30px_rgb(0,0,0,0.04)] flex items-center justify-between hover:-translate-y-1 transition-transform border border-slate-50 dark:border-white/5 group flex-1">
              <div className="flex items-center gap-5">
                 <img src="/images/explore-auction.png" alt="Auction Properties" className="w-[132px] h-[120px] rounded-[16px] object-cover flex-shrink-0" />
                 <div>
@@ -52,7 +52,7 @@ export default function ExplorePlatformSection() {
              <span className="text-slate-300 group-hover:text-brand-500 transition-colors hidden md:block text-2xl font-light pr-4">›</span>
           </Link>
           
-          <Link href="/ai-insights" className="bg-white dark:bg-ink-900 rounded-[24px] p-3 shadow-[0_8px_30px_rgb(0,0,0,0.04)] flex items-center justify-between hover:-translate-y-1 transition-transform border border-slate-50 group flex-1">
+          <Link href="/ai-insights" className="bg-white dark:bg-ink-900 rounded-[24px] p-3 shadow-[0_8px_30px_rgb(0,0,0,0.04)] flex items-center justify-between hover:-translate-y-1 transition-transform border border-slate-50 dark:border-white/5 group flex-1">
              <div className="flex items-center gap-5">
                 <img src="/images/explore-ai.png" alt="AI Scoring" className="w-[132px] h-[120px] rounded-[16px] object-cover flex-shrink-0" />
                 <div>
