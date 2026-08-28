@@ -39,7 +39,7 @@ export default function HotspotsPage() {
   return (
     <div className="min-h-screen flex flex-col bg-slate-50 dark:bg-[var(--background)]">
       <Head>
-        <title>Market Heatmap - RealitySnap</title>
+        <title>Market Heatmap - Reality Snap</title>
       </Head>
 
       <Navbar />
