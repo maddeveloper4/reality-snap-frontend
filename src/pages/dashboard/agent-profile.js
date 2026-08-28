@@ -161,6 +161,7 @@ export default function AgentProfilePage() {
 
   return (
     <div className="min-h-screen bg-slate-50 dark:bg-slate-900 flex flex-col">
+      
       <div className="flex-1 max-w-7xl w-full mx-auto flex flex-col md:flex-row">
                 
         <main className="flex-1 p-6 md:p-10 border-l border-slate-200 dark:border-slate-800">

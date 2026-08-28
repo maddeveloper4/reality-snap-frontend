@@ -54,7 +54,7 @@ export default function AuctionLandingPage() {
       <div className="relative pt-32 pb-20 lg:pt-48 lg:pb-32 overflow-hidden flex flex-col items-center justify-center text-center px-4">
         <div 
           className="absolute inset-0 z-0 bg-cover bg-center" 
-          style={{ backgroundImage: 'url("/images/auction-hero-bg.png")' }}
+          style={{ backgroundImage: 'url("https://real-estate-marketplace-uploads.s3.ap-south-1.amazonaws.com/static-assets/images/auction-hero-bg.png")' }}
         >
           <div className="absolute inset-0 bg-black/40 mix-blend-multiply"></div>
           <div className="absolute inset-0 bg-gradient-to-b from-transparent to-black/60"></div>

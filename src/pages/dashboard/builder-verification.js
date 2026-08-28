@@ -20,10 +20,12 @@ export default function BuilderVerificationPage() {
     totalProjects: 0,
     completedProjects: 0,
     ongoingProjects: 0,
-    logo: null
+    logo: null,
+    coverImage: null
   });
   const [submitting, setSubmitting] = useState(false);
   const [uploadingLogo, setUploadingLogo] = useState(false);
+  const [uploadingCover, setUploadingCover] = useState(false);
   const [hasProfile, setHasProfile] = useState(false);
   const [isEditing, setIsEditing] = useState(false);
   const [profileId, setProfileId] = useState(null);
@@ -54,7 +56,8 @@ export default function BuilderVerificationPage() {
             totalProjects: data.data.totalProjects || 0,
             completedProjects: data.data.completedProjects || 0,
             ongoingProjects: data.data.ongoingProjects || 0,
-            logo: data.data.logo || null
+            logo: data.data.logo || null,
+            coverImage: data.data.coverImage || null
           });
         }
       })
@@ -83,6 +86,27 @@ export default function BuilderVerificationPage() {
     }
   };
 
+  const handleCoverUpload = async (e) => {
+    const file = e.target.files?.[0];
+    if (!file) return;
+
+    const formData = new FormData();
+    formData.append('image', file);
+
+    setUploadingCover(true);
+    try {
+      const res = await uploadAPI.uploadProfileImage(formData);
+      if (res.data.data?.[0]) {
+        setForm(prev => ({ ...prev, coverImage: res.data.data[0] }));
+        toast.success('Cover image uploaded');
+      }
+    } catch (err) {
+      toast.error('Failed to upload cover image');
+    } finally {
+      setUploadingCover(false);
+    }
+  };
+
   const handleSubmit = async (e) => {
     e.preventDefault();
     setSubmitting(true);
@@ -101,6 +125,10 @@ export default function BuilderVerificationPage() {
       
       if (payload.logo && typeof payload.logo === 'object') {
         payload.logo = payload.logo.url;
+      }
+      
+      if (payload.coverImage && typeof payload.coverImage === 'object') {
+        payload.coverImage = payload.coverImage.url;
       }
       
       if (hasProfile && profileId) {
@@ -267,25 +295,49 @@ export default function BuilderVerificationPage() {
                     </div>
                   </div>
 
-                  <div>
-                    <label className="block text-sm font-semibold text-slate-700 dark:text-slate-300 mb-1.5">Company Logo</label>
-                    <div className="flex items-center gap-4">
-                      {form.logo && (
-                        <div className="w-16 h-16 rounded-lg overflow-hidden border border-slate-200 relative">
-                          <img src={form.logo.url || form.logo} alt="Logo" className="w-full h-full object-cover" />
-                          <button 
-                            type="button"
-                            onClick={() => setForm({...form, logo: null})}
-                            className="absolute top-0 right-0 bg-red-500 text-white p-0.5 rounded-bl-lg text-[10px]"
-                          >
-                            ×
-                          </button>
-                        </div>
-                      )}
-                      <label className="px-4 py-2 border border-slate-200 dark:border-slate-700 rounded-lg text-sm font-semibold cursor-pointer hover:bg-slate-50 dark:hover:bg-slate-800 transition-colors">
-                        {uploadingLogo ? 'Uploading...' : form.logo ? 'Change Logo' : 'Upload Logo'}
-                        <input type="file" className="hidden" accept="image/*" onChange={handleLogoUpload} disabled={uploadingLogo} />
-                      </label>
+                  <div className="grid grid-cols-2 gap-4">
+                    <div>
+                      <label className="block text-sm font-semibold text-slate-700 dark:text-slate-300 mb-1.5">Company Logo</label>
+                      <div className="flex items-center gap-4">
+                        {form.logo && (
+                          <div className="w-16 h-16 rounded-lg overflow-hidden border border-slate-200 relative shrink-0">
+                            <img src={form.logo.url || form.logo} alt="Logo" className="w-full h-full object-cover" />
+                            <button 
+                              type="button"
+                              onClick={() => setForm({...form, logo: null})}
+                              className="absolute top-0 right-0 bg-red-500 text-white p-0.5 rounded-bl-lg text-[10px]"
+                            >
+                              ×
+                            </button>
+                          </div>
+                        )}
+                        <label className="px-4 py-2 border border-slate-200 dark:border-slate-700 rounded-lg text-sm font-semibold cursor-pointer hover:bg-slate-50 dark:hover:bg-slate-800 transition-colors shrink-0">
+                          {uploadingLogo ? 'Uploading...' : form.logo ? 'Change Logo' : 'Upload Logo'}
+                          <input type="file" className="hidden" accept="image/*" onChange={handleLogoUpload} disabled={uploadingLogo} />
+                        </label>
+                      </div>
+                    </div>
+
+                    <div>
+                      <label className="block text-sm font-semibold text-slate-700 dark:text-slate-300 mb-1.5">Company Banner</label>
+                      <div className="flex items-center gap-4">
+                        {form.coverImage && (
+                          <div className="w-32 h-16 rounded-lg overflow-hidden border border-slate-200 relative shrink-0">
+                            <img src={form.coverImage.url || form.coverImage} alt="Banner" className="w-full h-full object-cover" />
+                            <button 
+                              type="button"
+                              onClick={() => setForm({...form, coverImage: null})}
+                              className="absolute top-0 right-0 bg-red-500 text-white p-0.5 rounded-bl-lg text-[10px]"
+                            >
+                              ×
+                            </button>
+                          </div>
+                        )}
+                        <label className="px-4 py-2 border border-slate-200 dark:border-slate-700 rounded-lg text-sm font-semibold cursor-pointer hover:bg-slate-50 dark:hover:bg-slate-800 transition-colors shrink-0">
+                          {uploadingCover ? 'Uploading...' : form.coverImage ? 'Change Banner' : 'Upload Banner'}
+                          <input type="file" className="hidden" accept="image/*" onChange={handleCoverUpload} disabled={uploadingCover} />
+                        </label>
+                      </div>
                     </div>
                   </div>
 

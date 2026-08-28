@@ -12,8 +12,8 @@ export default function ExplorePlatformSection() {
       
       <div className="flex flex-col lg:flex-row gap-6 mb-20">
         {/* Featured Left Card - Vendors */}
-        <Link href="/vendors" className="flex-[1.5] bg-[#f0f8f1] rounded-[24px] p-8 md:p-10 flex flex-col justify-between hover:shadow-xl transition-shadow border border-slate-100 dark:border-white/5 min-h-[420px] relative overflow-hidden group">
-          <div className="absolute inset-0 bg-[url('/images/vendor-marketplace.jpg')] bg-cover bg-right z-0 transition-transform duration-700 group-hover:scale-105"></div>
+        <Link href="/vendors" className="flex-[1.5] bg-[#f0f8f1] rounded-[24px] p-8 md:p-10 flex flex-col justify-between hover:shadow-xl transition-shadow border border-slate-100 min-h-[420px] relative overflow-hidden group">
+          <div className="absolute inset-0 bg-[url('https://real-estate-marketplace-uploads.s3.ap-south-1.amazonaws.com/static-assets/images/vendor-marketplace.jpg')] bg-cover bg-right z-0 transition-transform duration-700 group-hover:scale-105"></div>
           <div className="absolute inset-0 bg-gradient-to-r from-[#f0f8f1] via-[#f0f8f1]/95 to-transparent w-full md:w-3/4 z-0"></div>
           
           <div className="relative z-10 w-full max-w-sm">
@@ -32,7 +32,7 @@ export default function ExplorePlatformSection() {
         <div className="flex-1 flex flex-col gap-4">
           <Link href="/brokers" className="bg-white dark:bg-ink-900 rounded-[24px] p-3 shadow-[0_8px_30px_rgb(0,0,0,0.04)] flex items-center justify-between hover:-translate-y-1 transition-transform border border-slate-50 dark:border-white/5 group flex-1">
              <div className="flex items-center gap-5">
-                <img src="/images/explore-brokers.png" alt="Brokers & Agents" className="w-[132px] h-[120px] rounded-[16px] object-cover flex-shrink-0" />
+                <img src="https://real-estate-marketplace-uploads.s3.ap-south-1.amazonaws.com/static-assets/images/explore-brokers.png" alt="Brokers & Agents" className="w-[132px] h-[120px] rounded-[16px] object-cover flex-shrink-0" />
                 <div>
                   <h3 className="text-[17px] font-bold text-slate-900 dark:text-white mb-1">Brokers & Agents</h3>
                   <p className="text-slate-500 dark:text-slate-400 text-[13px] leading-snug max-w-[280px] line-clamp-2">Connect with verified brokers and agents, browse active listings, and get expert guidance.</p>
@@ -43,7 +43,7 @@ export default function ExplorePlatformSection() {
           
           <Link href="/auction" className="bg-white dark:bg-ink-900 rounded-[24px] p-3 shadow-[0_8px_30px_rgb(0,0,0,0.04)] flex items-center justify-between hover:-translate-y-1 transition-transform border border-slate-50 dark:border-white/5 group flex-1">
              <div className="flex items-center gap-5">
-                <img src="/images/explore-auction.png" alt="Auction Properties" className="w-[132px] h-[120px] rounded-[16px] object-cover flex-shrink-0" />
+                <img src="https://real-estate-marketplace-uploads.s3.ap-south-1.amazonaws.com/static-assets/images/explore-auction.png" alt="Auction Properties" className="w-[132px] h-[120px] rounded-[16px] object-cover flex-shrink-0" />
                 <div>
                   <h3 className="text-[17px] font-bold text-slate-900 dark:text-white mb-1">Auction Properties</h3>
                   <p className="text-slate-500 dark:text-slate-400 text-[13px] leading-snug max-w-[280px] line-clamp-2">Discover verified bank and DRT auction properties. Find high-value investment opportunities...</p>
@@ -54,7 +54,7 @@ export default function ExplorePlatformSection() {
           
           <Link href="/ai-insights" className="bg-white dark:bg-ink-900 rounded-[24px] p-3 shadow-[0_8px_30px_rgb(0,0,0,0.04)] flex items-center justify-between hover:-translate-y-1 transition-transform border border-slate-50 dark:border-white/5 group flex-1">
              <div className="flex items-center gap-5">
-                <img src="/images/explore-ai.png" alt="AI Scoring" className="w-[132px] h-[120px] rounded-[16px] object-cover flex-shrink-0" />
+                <img src="https://real-estate-marketplace-uploads.s3.ap-south-1.amazonaws.com/static-assets/images/explore-ai.png" alt="AI Scoring" className="w-[132px] h-[120px] rounded-[16px] object-cover flex-shrink-0" />
                 <div>
                   <h3 className="text-[17px] font-bold text-slate-900 dark:text-white mb-1">AI Scoring</h3>
                   <p className="text-slate-500 dark:text-slate-400 text-[13px] leading-snug max-w-[280px] line-clamp-2">Make smarter property decisions with AI insights. Analyze every property with data-driven confidence.</p>

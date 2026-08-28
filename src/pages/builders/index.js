@@ -40,7 +40,7 @@ export default function BuildersPage() {
         {/* Hero Section */}
         <div className="relative w-full h-[calc(100vh-60px)] lg:h-[calc(100vh-80px)] overflow-hidden flex flex-col items-center justify-center pt-8">
           <div className="absolute inset-0">
-            <img src="/images/banners/builders-hero.jpg" alt="Builders Hero" className="w-full h-full object-cover" onError={(e) => e.target.src='https://via.placeholder.com/1200x500'} />
+            <img src="https://real-estate-marketplace-uploads.s3.ap-south-1.amazonaws.com/static-assets/images/banners/builders-hero.jpg" alt="Builders Hero" className="w-full h-full object-cover" onError={(e) => e.target.src='https://via.placeholder.com/1200x500'} />
           </div>
           <div className="absolute inset-0 pointer-events-none" style={{ backgroundColor: 'rgba(0, 44, 27, 0.43)' }}></div>
           
@@ -108,7 +108,7 @@ export default function BuildersPage() {
                   {/* Top Half: Project Image & Logo */}
                   <div className="h-48 bg-slate-200 relative overflow-hidden shrink-0">
                     <img 
-                      src={builder.projectImage || builder.images?.[0]?.url || `https://via.placeholder.com/600x400?text=${encodeURIComponent(builder.name || 'Builder')}`} 
+                      src={builder.coverImage || builder.projectImage || builder.images?.[0]?.url || `https://via.placeholder.com/600x400?text=${builder.name}`} 
                       alt={builder.name} 
                       className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500" 
                       onError={(e) => {

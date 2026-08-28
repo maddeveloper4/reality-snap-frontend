@@ -5,7 +5,18 @@ import { useAuth } from '@/context/AuthContext';
 import { paymentAPI } from '@/services/api';
 import { formatPrice } from '@/utils/cn';
 import { FiBarChart2, FiUsers, FiSettings, FiList, FiDollarSign, FiPlus, FiEdit2, FiTrash2, FiEye, FiHome, FiHeart, FiPhone, FiMail, FiDownload, FiFilter, FiCheck, FiStar, FiZap, FiAward, FiLock, FiBell, FiMoreVertical, FiMapPin, FiCheckCircle, FiClock, FiSearch, FiChevronDown, FiUploadCloud } from 'react-icons/fi';
+import toast from 'react-hot-toast';
 
+const loadRazorpay = () => {
+  return new Promise((resolve) => {
+    if (window.Razorpay) return resolve(true);
+    const script = document.createElement('script');
+    script.src = 'https://checkout.razorpay.com/v1/checkout.js';
+    script.onload = () => resolve(true);
+    script.onerror = () => resolve(false);
+    document.body.appendChild(script);
+  });
+};
 
 const planIcons = { free: FiStar, silver: FiZap, gold: FiAward, platinum: FiAward };
 const planColors = {
@@ -55,27 +66,57 @@ export default function DashboardSubscription() {
   };
 
   const handleUpgrade = async (plan) => {
+    const toastId = toast.loading('Initializing payment...');
     try {
       const res = await loadRazorpay();
       if (!res) {
-        toast.error('Razorpay SDK failed to load.');
+        toast.error('Razorpay SDK failed to load. Are you offline?', { id: toastId });
         return;
       }
-      const { data } = await paymentAPI.createOrder({ plan, billingCycle: 'monthly' });
+
+      const { data } = await paymentAPI.createOrder({ 
+        plan: (plan || '').toLowerCase(), 
+        billingCycle: 'monthly' 
+      });
+      const order = data?.data || data;
+      
       const options = {
-        key: process.env.NEXT_PUBLIC_RAZORPAY_KEY,
-        amount: data.data.amount,
-        currency: 'INR',
-        name: 'Real Estate Marketplace',
-        order_id: data.data.orderId,
+        key: order.keyId || process.env.NEXT_PUBLIC_RAZORPAY_KEY_ID,
+        amount: (order.amount || 0) * 100, // Amount in paise
+        currency: order.currency || 'INR',
+        name: 'Reality Snap',
+        description: `Subscription to ${plan} Plan`,
+        order_id: order.orderId || order.id,
         handler: async (response) => {
-          await paymentAPI.verify({ ...response, plan });
-          fetchData();
+          try {
+            toast.loading('Verifying payment...', { id: toastId });
+            await paymentAPI.verify({ ...response, plan });
+            toast.success(`Successfully upgraded to ${plan} plan!`, { id: toastId });
+            fetchData();
+          } catch (err) {
+            toast.error('Payment verification failed.', { id: toastId });
+            console.error(err);
+          }
+        },
+        prefill: {
+          name: user?.name || '',
+          email: user?.email || '',
+          contact: user?.phone || ''
+        },
+        theme: {
+          color: '#0E9B00'
         }
       };
       const rzp = new window.Razorpay(options);
+      rzp.on('payment.failed', function (response) {
+        toast.error(`Payment failed: ${response.error.description}`, { id: toastId });
+      });
+      toast.dismiss(toastId);
       rzp.open();
-    } catch (err) { console.error(err); }
+    } catch (err) { 
+      toast.error('Failed to initialize payment.', { id: toastId });
+      console.error(err); 
+    }
   };
 
   const handleRefund = async (e) => {

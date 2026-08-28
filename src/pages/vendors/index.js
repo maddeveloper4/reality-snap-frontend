@@ -90,7 +90,7 @@ export default function VendorsPage() {
         
         {/* Hero Background (Absolutely positioned behind everything) */}
         <div className="absolute top-0 left-0 right-0 h-[calc(100vh-64px)] bg-[#183129] z-0">
-          <img src="/images/banners/vendors-bg.png" alt="Vendors Hero" className="w-full h-full object-cover opacity-80" onError={(e) => e.target.src='https://via.placeholder.com/1200x400'} />
+          <img src="https://real-estate-marketplace-uploads.s3.ap-south-1.amazonaws.com/static-assets/images/banners/vendors-bg.png" alt="Vendors Hero" className="w-full h-full object-cover opacity-80" onError={(e) => e.target.src='https://via.placeholder.com/1200x400'} />
           <div className="absolute inset-0 bg-gradient-to-t from-[#183129]/80 to-transparent mix-blend-multiply"></div>
         </div>
 
@@ -357,7 +357,7 @@ export default function VendorsPage() {
                         
                         {/* Top Image */}
                         <div className="h-40 bg-slate-200 relative">
-                          <img src={vendor.image || vendor.logo || `https://via.placeholder.com/600x400?text=${vendor.name}`} alt={vendor.name} className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500" />
+                          <img src={vendor.coverImage || vendor.banner || vendor.image || vendor.logo || `https://via.placeholder.com/600x400?text=${vendor.name}`} alt={vendor.name} className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500" />
                           <div className="absolute top-3 left-3 bg-white px-2.5 py-1 rounded-full shadow-sm flex items-center gap-1.5">
                             <span className="w-2 h-2 rounded-full bg-[#FFB800]"></span>
                             <span className="text-[10px] font-bold text-[#1D293D] uppercase tracking-wider">{vendor.category?.replace(/_/g, ' ') || 'Interior Design'}</span>

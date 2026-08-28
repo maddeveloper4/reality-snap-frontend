@@ -55,7 +55,7 @@ export default function BrokerDetailPage() {
           state: 'Telangana',
           phone: '+91 98765 43210',
           email: 'neha.sharma@realitysnap.com',
-          avatar: '/images/properties/agent-placeholder.png',
+          avatar: 'https://real-estate-marketplace-uploads.s3.ap-south-1.amazonaws.com/static-assets/images/properties/agent-placeholder.png',
           createdAt: '2020-01-15T00:00:00.000Z'
         });
         setListings(Array.from({ length: 3 }).map((_, idx) => ({
@@ -118,7 +118,7 @@ export default function BrokerDetailPage() {
           {/* Hero Banner */}
           <div className="bg-[#183129] rounded-2xl overflow-hidden relative mb-8 shadow-md">
             {/* Background Map Overlay (Subtle) */}
-            <div className="absolute top-0 right-0 bottom-0 w-2/3 opacity-30 pointer-events-none" style={{ backgroundImage: 'url("/images/banners/agent-detail-bg.png")', backgroundSize: 'cover', backgroundPosition: 'center', WebkitMaskImage: 'linear-gradient(to left, rgba(0,0,0,1), rgba(0,0,0,0))' }}></div>
+            <div className="absolute top-0 right-0 bottom-0 w-2/3 opacity-30 pointer-events-none" style={{ backgroundImage: 'url("https://real-estate-marketplace-uploads.s3.ap-south-1.amazonaws.com/static-assets/images/banners/agent-detail-bg.png")', backgroundSize: 'cover', backgroundPosition: 'center', WebkitMaskImage: 'linear-gradient(to left, rgba(0,0,0,1), rgba(0,0,0,0))' }}></div>
 
             <div className="p-8 md:p-10 relative z-10 flex flex-col md:flex-row items-center md:items-start gap-8">
 

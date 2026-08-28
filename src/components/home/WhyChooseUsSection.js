@@ -16,7 +16,7 @@ export default function WhyChooseUsSection() {
           
           <div className="relative w-full max-w-xl mx-auto lg:mx-0">
             <ImageWithFallback 
-              src="/images/why-choose-us.png" 
+              src="https://real-estate-marketplace-uploads.s3.ap-south-1.amazonaws.com/static-assets/images/why-choose-us.png" 
               alt="Modern House" 
               className="w-full h-auto object-contain" 
             />

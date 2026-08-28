@@ -52,7 +52,7 @@ export default function MagazinePage() {
       {/* Dynamic Hero Section */}
       <div className="absolute top-0 left-0 right-0 h-[700px] z-0">
         <img
-          src="/images/magazine-hero.png"
+          src="https://real-estate-marketplace-uploads.s3.ap-south-1.amazonaws.com/static-assets/images/magazine-hero.png"
           alt="Magazine Hero"
           className="w-full h-full object-cover"
           onError={(e) => e.target.src = 'https://via.placeholder.com/1440x700'}
