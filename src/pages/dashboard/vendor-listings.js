@@ -49,6 +49,17 @@ export default function VendorListingsPage() {
     }
   };
 
+  const handleDeleteSlot = async (slotId) => {
+    if (!confirm('Are you sure you want to delete this slot?')) return;
+    try {
+      await vendorAPI.deleteSlot(activeVendorId, slotId);
+      toast.success('Slot deleted successfully');
+      setSlots(slots.filter(s => s._id !== slotId));
+    } catch (err) {
+      toast.error('Failed to delete slot');
+    }
+  };
+
   useEffect(() => {
     if (authLoading) return;
     if (!user) {
@@ -177,9 +188,16 @@ export default function VendorListingsPage() {
                         <div className="text-sm font-bold">{new Date(s.date).toLocaleDateString()}</div>
                         <div className="text-xs text-slate-500 dark:text-slate-400">{s.timeSlot}</div>
                       </div>
-                      <span className={`text-xs px-2 py-1 rounded-full ${s.isBooked ? 'bg-red-50 text-red-600' : 'bg-green-50 text-green-600'}`}>
-                        {s.isBooked ? 'Booked' : 'Available'}
-                      </span>
+                      <div className="flex items-center gap-3">
+                        <span className={`text-xs px-2 py-1 rounded-full ${s.isBooked ? 'bg-red-50 text-red-600' : 'bg-green-50 text-green-600'}`}>
+                          {s.isBooked ? 'Booked' : 'Available'}
+                        </span>
+                        {!s.isBooked && (
+                          <button onClick={() => handleDeleteSlot(s._id)} className="text-slate-400 hover:text-red-500" title="Delete Slot">
+                            <FiTrash2 size={16} />
+                          </button>
+                        )}
+                      </div>
                     </div>
                   ))}
                 </div>
