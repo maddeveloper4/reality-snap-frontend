@@ -45,7 +45,7 @@ export default function MagazineSection({ articles: initialArticles = [] }) {
   return (
     <div className="py-20 px-4 max-w-6xl mx-auto">
       <div className="mb-10">
-        <h2 className="text-[32px] font-extrabold text-[#111827] mb-3">
+        <h2 className="text-[32px] font-extrabold text-[#111827] dark:text-white mb-3">
           Magazine
         </h2>
         <p className="text-[15px] text-slate-500 dark:text-slate-400 max-w-2xl leading-relaxed">
@@ -93,7 +93,11 @@ export default function MagazineSection({ articles: initialArticles = [] }) {
         </div>
       ) : (
         <div className="bg-slate-50 dark:bg-ink-900/40 rounded-2xl p-10 text-center border border-slate-100 dark:border-white/5">
-          <p className="text-slate-500 dark:text-slate-400 text-lg">No magazine editions available at the moment. Check back soon!</p>
+          <p className="text-slate-500 dark:text-slate-400 text-lg">
+            {activeCategory 
+              ? `No ${categories.find(c => c.id === activeCategory)?.name.toLowerCase()} available at the moment. Check back soon!`
+              : 'No articles available at the moment. Check back soon!'}
+          </p>
         </div>
       )}
     </div>
