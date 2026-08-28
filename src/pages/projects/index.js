@@ -117,6 +117,15 @@ export default function ProjectsPage() {
           <option value="">All Status</option><option value="upcoming">Upcoming</option><option value="under_construction">Under Construction</option><option value="ready_to_move">Ready to Move</option>
         </select>
         <button onClick={fetchProjects} className="px-6 py-2.5 bg-brand-500 text-white rounded-lg text-sm font-medium hover:bg-brand-600">Search</button>
+        <button 
+          onClick={() => {
+            setFilters({ q: '', city: '', locality: '', projectType: '', status: '' });
+            router.push('/projects', undefined, { shallow: true });
+          }} 
+          className="px-6 py-2.5 bg-slate-200 dark:bg-slate-700 text-slate-700 dark:text-slate-300 rounded-lg text-sm font-medium hover:bg-slate-300 dark:hover:bg-slate-600"
+        >
+          Clear
+        </button>
       </div>
 
       {/* Project Grid */}
