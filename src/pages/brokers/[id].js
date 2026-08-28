@@ -131,7 +131,7 @@ export default function BrokerDetailPage() {
                     <div className="inline-flex items-center gap-1.5 px-3 py-1 bg-white/20 rounded-lg text-xs font-bold text-white mb-3 backdrop-blur-sm">
                       <FiCheckCircle className="text-[#0E9B00]" size={14} /> Verified
                     </div>
-                    <h1 className="text-3xl md:text-4xl font-bold mb-1">{agentName}</h1>
+                    <h1 className="text-3xl md:text-4xl font-bold text-white mb-1">{agentName}</h1>
                     <p className="text-white/80 font-medium mb-3">{agent.role || 'Residential Sales Consultant'}</p>
 
                     <div className="flex flex-wrap items-center justify-center md:justify-start gap-4 text-sm text-white/90">
