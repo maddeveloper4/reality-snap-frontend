@@ -6,7 +6,7 @@ import { adminAPI } from '@/services/api';
 import { formatPrice } from '@/utils/cn';
 import Navbar from '@/components/layout/Navbar';
 import AdminSidebar from '@/components/layout/AdminSidebar';
-import { FiHome, FiUsers, FiList, FiDollarSign, FiBarChart2, FiSettings, FiShield, FiFileText, FiPackage, FiLogOut, FiCheckCircle, FiXCircle, FiClock, FiTrendingUp, FiAlertTriangle, FiDownload } from 'react-icons/fi';
+import { FiHome, FiUsers, FiList, FiDollarSign, FiBarChart2, FiSettings, FiShield, FiFileText, FiPackage, FiLogOut, FiCheckCircle, FiXCircle, FiClock, FiTrendingUp, FiAlertTriangle, FiDownload, FiEye } from 'react-icons/fi';
 
 export default function AdminDashboard() {
   const { user, loading: authLoading, logout } = useAuth();
@@ -87,6 +87,7 @@ export default function AdminDashboard() {
                       <div className="text-xs text-slate-500 dark:text-slate-400">by {property.owner?.name} | {property.address?.city}</div>
                     </div>
                     <div className="flex gap-2">
+                      <Link href={`/properties/${property._id}`} target="_blank" className="p-2 bg-blue-100 text-blue-600 rounded-lg hover:bg-blue-200"><FiEye size={16} /></Link>
                       <button onClick={() => handleModerate(property._id, 'approve')} className="p-2 bg-green-100 text-green-600 rounded-lg hover:bg-green-200"><FiCheckCircle size={16} /></button>
                       <button onClick={() => handleModerate(property._id, 'reject')} className="p-2 bg-red-100 text-red-600 rounded-lg hover:bg-red-200"><FiXCircle size={16} /></button>
                     </div>
