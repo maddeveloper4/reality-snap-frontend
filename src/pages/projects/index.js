@@ -31,10 +31,11 @@ export default function ProjectsPage() {
 
   useEffect(() => { if (ready) fetchProjects(); }, [ready]);
 
-  const fetchProjects = async () => {
+  const fetchProjects = async (overrideFilters = null) => {
     setLoading(true);
     try {
-      const params = Object.fromEntries(Object.entries({ ...filters }).filter(([_, v]) => v));
+      const activeFilters = overrideFilters || filters;
+      const params = Object.fromEntries(Object.entries({ ...activeFilters }).filter(([_, v]) => v));
       const { data } = await projectAPI.getAll(params);
       setProjects(data.data);
     } catch (err) { console.error(err); } finally { setLoading(false); }
@@ -116,10 +117,12 @@ export default function ProjectsPage() {
         <select value={filters.status} onChange={(e) => setFilters({ ...filters, status: e.target.value })} className="px-4 py-2.5 rounded-lg border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-800 text-sm">
           <option value="">All Status</option><option value="upcoming">Upcoming</option><option value="under_construction">Under Construction</option><option value="ready_to_move">Ready to Move</option>
         </select>
-        <button onClick={fetchProjects} className="px-6 py-2.5 bg-brand-500 text-white rounded-lg text-sm font-medium hover:bg-brand-600">Search</button>
+        <button onClick={() => fetchProjects()} className="px-6 py-2.5 bg-brand-500 text-white rounded-lg text-sm font-medium hover:bg-brand-600">Search</button>
         <button 
           onClick={() => {
-            setFilters({ q: '', city: '', locality: '', projectType: '', status: '' });
+            const emptyFilters = { q: '', city: '', locality: '', projectType: '', status: '' };
+            setFilters(emptyFilters);
+            fetchProjects(emptyFilters);
             router.push('/projects', undefined, { shallow: true });
           }} 
           className="px-6 py-2.5 bg-slate-200 dark:bg-slate-700 text-slate-700 dark:text-slate-300 rounded-lg text-sm font-medium hover:bg-slate-300 dark:hover:bg-slate-600"
