@@ -80,18 +80,56 @@ export default function BuilderProfilePage() {
 
         <main className="flex-1 p-6 md:p-10 border-l border-slate-200 dark:border-slate-800">
           <div className="max-w-4xl mx-auto">
-            <h1 className="text-3xl font-extrabold text-slate-900 dark:text-white mb-2">Builder Profile</h1>
-            <p className="text-slate-600 dark:text-slate-400 mb-8">Manage your company's information and awards.</p>
+            {/* Hero Section */}
+            <div className="bg-white dark:bg-slate-800 rounded-2xl border border-slate-200 dark:border-slate-700 overflow-hidden shadow-sm mb-8">
+              <div className="h-48 bg-slate-200 dark:bg-slate-700 relative">
+                {builder.coverImage ? (
+                  <img src={builder.coverImage} alt="Cover" className="w-full h-full object-cover" />
+                ) : (
+                  <div className="w-full h-full bg-gradient-to-r from-brand-500 to-brand-700 opacity-20"></div>
+                )}
+              </div>
+              <div className="px-8 pb-8">
+                <div className="flex justify-between items-start">
+                  <div className="flex gap-6 -mt-12 items-end">
+                    <div className="w-24 h-24 rounded-xl bg-white dark:bg-slate-800 p-1 border-4 border-white dark:border-slate-800 shadow-lg shrink-0">
+                      {builder.logo ? (
+                        <img src={builder.logo} alt="Logo" className="w-full h-full object-cover rounded-lg" />
+                      ) : (
+                        <div className="w-full h-full bg-brand-50 dark:bg-brand-900/30 text-brand-600 flex items-center justify-center rounded-lg text-2xl font-bold">
+                          {builder.name?.charAt(0)}
+                        </div>
+                      )}
+                    </div>
+                    <div className="pb-2">
+                      <h1 className="text-2xl font-extrabold text-slate-900 dark:text-white flex items-center gap-2">
+                        {builder.name} 
+                        {builder.isVerified && <FiCheckCircle className="text-brand-500 size-5" />}
+                      </h1>
+                      <p className="text-sm text-slate-500">{builder.city} • Est. {builder.establishedYear}</p>
+                    </div>
+                  </div>
+                  <div className="mt-4">
+                    <button
+                      onClick={() => router.push('/dashboard/builder-verification')}
+                      className="px-4 py-2 bg-slate-100 hover:bg-slate-200 dark:bg-slate-700 dark:hover:bg-slate-600 text-slate-700 dark:text-slate-200 text-sm font-bold rounded-lg transition-colors"
+                    >
+                      Edit Profile
+                    </button>
+                  </div>
+                </div>
+                {builder.description && (
+                  <div className="mt-6 pt-6 border-t border-slate-100 dark:border-slate-700">
+                    <h3 className="text-sm font-bold text-slate-900 dark:text-white mb-2">About Company</h3>
+                    <p className="text-slate-600 dark:text-slate-300 text-sm leading-relaxed whitespace-pre-wrap">{builder.description}</p>
+                  </div>
+                )}
+              </div>
+            </div>
 
             <div className="bg-white dark:bg-slate-800 rounded-2xl border border-slate-200 dark:border-slate-700 p-8 shadow-sm mb-8">
               <div className="flex justify-between items-center mb-4">
                 <h2 className="text-xl font-bold text-slate-900 dark:text-white">Basic Information</h2>
-                <button
-                  onClick={() => router.push('/dashboard/builder-verification')}
-                  className="text-sm font-bold text-brand-600 hover:text-brand-700 hover:underline"
-                >
-                  Edit Profile
-                </button>
               </div>
               <div className="grid grid-cols-2 gap-4">
                 <div>
