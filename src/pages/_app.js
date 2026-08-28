@@ -121,7 +121,7 @@ export default function App({ Component, pageProps }) {
                 <Footer />
               </div>
             ) : (
-              <div className="min-h-screen flex flex-col bg-[var(--background)]">
+              <div className={`${isDashboard ? 'h-screen overflow-hidden' : 'min-h-screen'} flex flex-col bg-[var(--background)]`}>
                 <Navbar />
                 <div className="flex flex-1 min-h-0">
                   {mounted && !isCustomLayout && !isDashboard && (
@@ -133,13 +133,13 @@ export default function App({ Component, pageProps }) {
                   )}
                   {mounted && isDashboard && <DashboardSidebar />}
                   {/* pb clears the fixed mobile tab bar; lg+ uses the side rail instead */}
-                  <div className="flex-1 flex flex-col min-w-0">
-                    <main className="flex-1 pb-16 md:pb-0">
+                  <div className={`flex-1 flex flex-col min-w-0 ${isDashboard ? 'overflow-hidden' : ''}`}>
+                    <main className={`flex-1 ${isDashboard ? 'overflow-y-auto' : ''} pb-16 md:pb-0`}>
                       <Component {...pageProps} />
                     </main>
                   </div>
                 </div>
-                {!isCustomLayout && <Footer />}
+                {!isCustomLayout && !isDashboard && <Footer />}
               </div>
             )}
             {!isCustomLayout && <MobileTabBar />}
