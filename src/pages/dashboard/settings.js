@@ -3,8 +3,7 @@ import { useRouter } from 'next/router';
 import { useAuth } from '@/context/AuthContext';
 import { authAPI, notificationAPI, userAPI } from '@/services/api';
 import toast from 'react-hot-toast';
-import { FiLock, FiBell, FiTrash2, FiMapPin, FiPlus, FiPhone, FiCheckCircle } from 'react-icons/fi';
-
+import { FiLock, FiBell, FiTrash2, FiMapPin, FiPlus, FiPhone, FiCheckCircle, FiEdit2 } from 'react-icons/fi';
 
 export default function DashboardSettings() {
   const { user, loading: authLoading } = useAuth();
@@ -17,6 +16,7 @@ export default function DashboardSettings() {
   const [addressForm, setAddressForm] = useState({ label: '', street: '', city: '', state: '', zip: '', isDefault: false });
   const [showAddressForm, setShowAddressForm] = useState(false);
   const [addrLoading, setAddrLoading] = useState(false);
+  const [editingAddressId, setEditingAddressId] = useState(null);
   // Phone OTP state
   const [phone, setPhone] = useState('');
   const [otp, setOtp] = useState('');
@@ -86,16 +86,34 @@ export default function DashboardSettings() {
     e.preventDefault();
     setAddrLoading(true);
     try {
+      if (editingAddressId) {
+        await userAPI.deleteAddress(editingAddressId);
+        setAddresses(prev => prev.filter(a => a._id !== editingAddressId));
+      }
       const { data } = await userAPI.addAddress(addressForm);
-      setAddresses([...addresses, data.data]);
-      toast.success('Address added successfully');
+      setAddresses(prev => [...prev, data.data]);
+      toast.success(editingAddressId ? 'Address updated successfully' : 'Address added successfully');
       setAddressForm({ label: '', street: '', city: '', state: '', zip: '', isDefault: false });
       setShowAddressForm(false);
+      setEditingAddressId(null);
     } catch (err) {
-      toast.error('Failed to add address');
+      toast.error('Failed to save address');
     } finally {
       setAddrLoading(false);
     }
+  };
+
+  const handleEditAddress = (addr) => {
+    setAddressForm({
+      label: addr.label || '',
+      street: addr.street || '',
+      city: addr.city || '',
+      state: addr.state || '',
+      zip: addr.zip || '',
+      isDefault: addr.isDefault || false
+    });
+    setEditingAddressId(addr._id);
+    setShowAddressForm(true);
   };
 
   const handleDeleteAddress = async (id) => {
@@ -221,7 +239,11 @@ export default function DashboardSettings() {
             <FiMapPin className="text-brand-600" /> Address Book
           </h2>
           <button
-            onClick={() => setShowAddressForm(!showAddressForm)}
+            onClick={() => {
+              setAddressForm({ label: '', street: '', city: '', state: '', zip: '', isDefault: false });
+              setEditingAddressId(null);
+              setShowAddressForm(!showAddressForm);
+            }}
             className="text-sm font-medium text-brand-600 hover:text-brand-700 flex items-center gap-1"
           >
             <FiPlus /> Add New
@@ -259,8 +281,10 @@ export default function DashboardSettings() {
               </div>
             </div>
             <div className="flex justify-end gap-2 pt-2">
-              <button type="button" onClick={() => setShowAddressForm(false)} className="px-4 py-2 text-sm text-slate-600 dark:text-slate-400 hover:bg-slate-200 dark:hover:bg-slate-800 rounded-lg">Cancel</button>
-              <button type="submit" disabled={addrLoading} className="px-4 py-2 bg-brand-600 text-white rounded-lg text-sm font-medium hover:bg-brand-700 disabled:opacity-50">Save Address</button>
+              <button type="button" onClick={() => { setShowAddressForm(false); setEditingAddressId(null); }} className="px-4 py-2 text-sm text-slate-600 dark:text-slate-400 hover:bg-slate-200 dark:hover:bg-slate-800 rounded-lg">Cancel</button>
+              <button type="submit" disabled={addrLoading} className="px-4 py-2 bg-brand-600 text-white rounded-lg text-sm font-medium hover:bg-brand-700 disabled:opacity-50">
+                {editingAddressId ? 'Update Address' : 'Save Address'}
+              </button>
             </div>
           </form>
         )}
@@ -276,9 +300,14 @@ export default function DashboardSettings() {
                     {addr.label}
                     {addr.isDefault && <span className="text-[10px] bg-brand-100 text-brand-700 px-2 py-0.5 rounded-full">Default</span>}
                   </h3>
-                  <button onClick={() => handleDeleteAddress(addr._id)} className="text-slate-400 hover:text-red-500 opacity-0 group-hover:opacity-100 transition-opacity">
-                    <FiTrash2 size={14} />
-                  </button>
+                  <div className="flex items-center gap-2 opacity-0 group-hover:opacity-100 transition-opacity">
+                    <button onClick={() => handleEditAddress(addr)} className="text-slate-400 hover:text-brand-500" title="Edit">
+                      <FiEdit2 size={14} />
+                    </button>
+                    <button onClick={() => handleDeleteAddress(addr._id)} className="text-slate-400 hover:text-red-500" title="Delete">
+                      <FiTrash2 size={14} />
+                    </button>
+                  </div>
                 </div>
                 <p className="text-sm text-slate-600 dark:text-slate-400">{addr.street}</p>
                 <p className="text-sm text-slate-600 dark:text-slate-400">{addr.city}, {addr.state} {addr.zip}</p>
