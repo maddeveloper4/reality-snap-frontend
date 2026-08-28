@@ -63,14 +63,19 @@ export default function DashboardSubscription() {
         return;
       }
 
-      const { data } = await paymentAPI.createOrder({ plan, billingCycle: 'monthly' });
+      const { data } = await paymentAPI.createOrder({ 
+        plan: (plan || '').toLowerCase(), 
+        billingCycle: 'monthly' 
+      });
+      const order = data?.data || data;
+      
       const options = {
-        key: process.env.NEXT_PUBLIC_RAZORPAY_KEY_ID || 'rzp_test_dummy',
-        amount: data.data.amount,
-        currency: 'INR',
+        key: order.keyId || process.env.NEXT_PUBLIC_RAZORPAY_KEY_ID,
+        amount: (order.amount || 0) * 100, // Amount in paise
+        currency: order.currency || 'INR',
         name: 'Reality Snap',
         description: `Subscription to ${plan} Plan`,
-        order_id: data.data.orderId,
+        order_id: order.orderId || order.id,
         handler: async (response) => {
           try {
             toast.loading('Verifying payment...', { id: toastId });
