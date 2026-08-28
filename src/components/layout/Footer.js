@@ -46,7 +46,6 @@ export default function Footer() {
             <h3 className="font-semibold text-[#1D293D] dark:text-white mb-6">{t('footer.tools')}</h3>
             <ul className="space-y-3 text-sm">
               <li><Link href="/ai/emi-calculator" className="hover:text-[#0E9B00] transition-colors">{t('footer.emiCalculator')}</Link></li>
-              <li><Link href="/ai/affordability" className="hover:text-[#0E9B00] transition-colors">{t('footer.affordability')}</Link></li>
               <li><Link href="/compare" className="hover:text-[#0E9B00] transition-colors">{t('footer.compare')}</Link></li>
               <li><Link href="/hotspots" className="hover:text-[#0E9B00] transition-colors">{t('footer.hotspots')}</Link></li>
               <li><Link href="/properties?view=map" className="hover:text-[#0E9B00] transition-colors">{t('footer.propertyMap')}</Link></li>

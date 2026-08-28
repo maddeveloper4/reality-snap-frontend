@@ -22,7 +22,6 @@ const groups = [
     title: 'Tools & Insights',
     links: [
       { href: '/ai/emi-calculator', label: 'EMI Calculator' },
-      { href: '/ai/affordability', label: 'Affordability Calculator' },
       { href: '/compare', label: 'Compare Properties' },
       { href: '/saved', label: 'Saved Properties' },
       { href: '/saved-searches', label: 'Saved Searches' },
