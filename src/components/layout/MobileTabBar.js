@@ -3,6 +3,7 @@ import Link from 'next/link';
 import { useRouter } from 'next/router';
 import { useState, useEffect } from 'react';
 import { useAuth } from '@/context/AuthContext';
+import { useLanguage } from '@/context/LanguageContext';
 import { getRailItems } from './SideRail';
 
 /**
@@ -15,6 +16,7 @@ import { getRailItems } from './SideRail';
 export default function MobileTabBar() {
   const router = useRouter();
   const { user } = useAuth();
+  const { t } = useLanguage();
   const [mounted, setMounted] = useState(false);
   const tabs = getRailItems(user);
   useEffect(() => setMounted(true), []);
@@ -25,7 +27,7 @@ export default function MobileTabBar() {
       className="lg:hidden fixed bottom-0 inset-x-0 z-40 border-t border-[var(--border)] bg-[var(--background)]/95 backdrop-blur-md pb-[env(safe-area-inset-bottom)]"
     >
       <ul className="flex flex-row justify-around w-full">
-        {tabs.map(({ href, label, icon: Icon }) => {
+        {tabs.map(({ href, label, icon: Icon, key: itemKey }) => {
           const active = mounted && (router.asPath === href || router.pathname === href);
           return (
             <li key={label} className="flex-1 min-w-0">
@@ -36,7 +38,7 @@ export default function MobileTabBar() {
                 }`}
               >
                 <Icon size={19} />
-                {label}
+                {t(itemKey) || label}
               </Link>
             </li>
           );
