@@ -1,6 +1,7 @@
 import { useState, useEffect, useRef } from 'react';
 import Map, { Marker, Popup, NavigationControl, Source, Layer } from 'react-map-gl/maplibre';
 import * as maplibregl from 'maplibre-gl';
+import { toast } from 'react-hot-toast';
 
 // Fix Next.js Web Worker issue by loading from CDN
 if (typeof window !== 'undefined') {
@@ -165,11 +166,11 @@ export default function PropertyMap({ properties = [], isDrawingMode, onPolygonC
                 (error) => {
                   console.warn("Native geolocation failed:", error);
                   if (error.code === error.PERMISSION_DENIED) {
-                    alert("Location access was denied or blocked by the browser/OS. Please check your browser settings.");
+                    toast.error("Location access was denied or blocked by the browser/OS. Please check your browser settings.");
                   } else if (error.code === error.POSITION_UNAVAILABLE) {
-                    alert("Location information is unavailable right now.");
+                    toast.error("Location information is unavailable right now.");
                   } else {
-                    alert("Could not get your location due to an error. Please try again.");
+                    toast.error("Could not get your location due to an error. Please try again.");
                   }
                 },
                 { enableHighAccuracy: true, timeout: 10000, maximumAge: 0 }
