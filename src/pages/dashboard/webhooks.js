@@ -149,7 +149,7 @@ export default function DashboardWebhooks() {
 
   return (
     <div className="min-h-screen bg-slate-50 dark:bg-[var(--background)]">
-      {isAdmin ? <Navbar /> : null}
+      {isAdmin ?  : null}
       <div className={`flex flex-col lg:flex-row ${isAdmin ? '' : 'gap-8 px-4 lg:px-8 py-8 max-w-7xl mx-auto h-[calc(100vh-2rem)]'}`}>
         {isAdmin ? <AdminSidebar /> : null}
         <main className={`flex-1 ${isAdmin ? 'p-6 max-w-5xl mx-auto w-full' : 'max-w-5xl overflow-y-auto pr-2 pb-20'}`}>
