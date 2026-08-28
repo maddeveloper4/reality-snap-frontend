@@ -54,19 +54,26 @@ export default function App({ Component, pageProps }) {
   const isCustomLayout = router.pathname.startsWith('/admin') || router.pathname.startsWith('/vendor/') || router.pathname === '/vendor' || isMagazineViewer;
   const isDashboard = router.pathname.startsWith('/dashboard') || router.pathname === '/saved' || router.pathname === '/saved-searches' || router.pathname === '/notifications';
   const [mounted, setMounted] = useState(false);
+  const [isNavigating, setIsNavigating] = useState(false);
 
   useEffect(() => {
     setMounted(true);
 
-    // Bulletproof fix for scrollbar vanishing during client-side navigation
-    const handleRouteChange = () => {
+    const handleStart = () => setIsNavigating(true);
+    const handleComplete = () => {
+      setIsNavigating(false);
       document.body.style.overflow = '';
-      document.body.style.paddingRight = ''; // Clears Radix/Headless UI scrollbar compensation
+      document.body.style.paddingRight = ''; 
     };
 
-    router.events.on('routeChangeComplete', handleRouteChange);
+    router.events.on('routeChangeStart', handleStart);
+    router.events.on('routeChangeComplete', handleComplete);
+    router.events.on('routeChangeError', handleComplete);
+
     return () => {
-      router.events.off('routeChangeComplete', handleRouteChange);
+      router.events.off('routeChangeStart', handleStart);
+      router.events.off('routeChangeComplete', handleComplete);
+      router.events.off('routeChangeError', handleComplete);
     };
   }, [router]);
 
@@ -134,7 +141,7 @@ export default function App({ Component, pageProps }) {
                   {mounted && isDashboard && <DashboardSidebar />}
                   {/* pb clears the fixed mobile tab bar; lg+ uses the side rail instead */}
                   <div className={`flex-1 flex flex-col min-w-0 ${isDashboard ? 'overflow-hidden' : ''}`}>
-                    <main className={`flex-1 ${isDashboard ? 'overflow-y-auto' : ''} pb-16 md:pb-0`}>
+                    <main className={`flex-1 ${isDashboard ? 'overflow-y-auto' : ''} pb-16 md:pb-0 transition-opacity duration-300 ease-out ${isNavigating ? 'opacity-60' : 'opacity-100'}`}>
                       <Component {...pageProps} />
                     </main>
                   </div>
