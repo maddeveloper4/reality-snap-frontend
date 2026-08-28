@@ -162,29 +162,8 @@ export default function PropertyMap({ properties = [], isDrawingMode, onPolygonC
                     duration: 2000
                   });
                 },
-                async (error) => {
-                  console.warn("Native geolocation failed, attempting IP fallback...", error);
-                  try {
-                    // Fallback to IP-based location estimation
-                    const res = await fetch('https://get.geojs.io/v1/ip/geo.json');
-                    if (!res.ok) throw new Error("IP Geolocation failed");
-                    const data = await res.json();
-                    
-                    if (data && data.longitude && data.latitude) {
-                      const lng = parseFloat(data.longitude);
-                      const lat = parseFloat(data.latitude);
-                      if (setUserLocation) setUserLocation([lng, lat]);
-                      mapRef.current?.flyTo({
-                        center: [lng, lat],
-                        zoom: 12,
-                        duration: 2000
-                      });
-                      return;
-                    }
-                  } catch (fallbackError) {
-                    console.error("Fallback location also failed", fallbackError);
-                  }
-
+                (error) => {
+                  console.warn("Native geolocation failed:", error);
                   if (error.code === error.PERMISSION_DENIED) {
                     alert("Location access was denied or blocked by the browser/OS. Please check your browser settings.");
                   } else if (error.code === error.POSITION_UNAVAILABLE) {
@@ -192,7 +171,8 @@ export default function PropertyMap({ properties = [], isDrawingMode, onPolygonC
                   } else {
                     alert("Could not get your location due to an error. Please try again.");
                   }
-                }
+                },
+                { enableHighAccuracy: true, timeout: 10000, maximumAge: 0 }
               );
             }}
             className="bg-white px-3 py-2 rounded-lg shadow-[0_4px_12px_rgba(0,0,0,0.1)] border border-slate-200 text-slate-700 hover:bg-slate-50 flex items-center gap-2 font-medium text-sm transition-colors w-fit"
@@ -232,6 +212,17 @@ export default function PropertyMap({ properties = [], isDrawingMode, onPolygonC
               }}
             />
           </Source>
+        )}
+
+        {/* Draw User Location Marker */}
+        {userLocation && (
+          <Marker
+            longitude={userLocation[0]}
+            latitude={userLocation[1]}
+            anchor="center"
+          >
+            <div className="w-5 h-5 bg-blue-500 border-2 border-white rounded-full shadow-[0_0_10px_rgba(59,130,246,0.8)] animate-[pulse_2s_ease-in-out_infinite]"></div>
+          </Marker>
         )}
 
         {/* Draw Markers */}
@@ -279,8 +270,8 @@ export default function PropertyMap({ properties = [], isDrawingMode, onPolygonC
             latitude={popupInfo.location.coordinates[1]}
             offset={[0, -56]}
             onClose={() => setPopupInfo(null)}
-            closeButton={false}
-            closeOnClick={false}
+            closeButton={true}
+            closeOnClick={true}
             className="property-popup"
           >
             <div className="w-56 overflow-hidden rounded-xl bg-white shadow-xl">

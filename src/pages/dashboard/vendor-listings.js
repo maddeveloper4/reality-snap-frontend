@@ -4,7 +4,8 @@ import Link from 'next/link';
 import { useAuth } from '@/context/AuthContext';
 import { vendorAPI } from '@/services/api';
 import { VENDOR_CATEGORIES } from '@/utils/dashboardNav';
-import { FiEye, FiEdit2, FiTrash2, FiPlus } from 'react-icons/fi';
+import { FiEye, FiEdit2, FiTrash2, FiPlus, FiCalendar, FiX } from 'react-icons/fi';
+import toast from 'react-hot-toast';
 
 export default function VendorListingsPage() {
   const router = useRouter();
@@ -12,6 +13,41 @@ export default function VendorListingsPage() {
   const [listings, setListings] = useState([]);
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState('');
+
+  // Slot Management State
+  const [showSlotModal, setShowSlotModal] = useState(false);
+  const [activeVendorId, setActiveVendorId] = useState(null);
+  const [slots, setSlots] = useState([]);
+  const [slotsLoading, setSlotsLoading] = useState(false);
+  const [newSlot, setNewSlot] = useState({ date: '', timeSlot: '' });
+
+  const handleOpenSlots = async (vendorId) => {
+    setActiveVendorId(vendorId);
+    setShowSlotModal(true);
+    setSlotsLoading(true);
+    try {
+      const res = await vendorAPI.getSlots(vendorId);
+      setSlots(res.data?.data?.slots || []);
+    } catch (err) {
+      toast.error('Failed to load slots');
+    } finally {
+      setSlotsLoading(false);
+    }
+  };
+
+  const handleAddSlot = async (e) => {
+    e.preventDefault();
+    if (!newSlot.date || !newSlot.timeSlot) return toast.error('Fill all fields');
+    try {
+      await vendorAPI.addSlots(activeVendorId, { slots: [newSlot] });
+      toast.success('Slot added successfully');
+      setNewSlot({ date: '', timeSlot: '' });
+      const res = await vendorAPI.getSlots(activeVendorId);
+      setSlots(res.data?.data?.slots || []);
+    } catch (err) {
+      toast.error('Failed to add slot');
+    }
+  };
 
   useEffect(() => {
     if (authLoading) return;
@@ -89,6 +125,9 @@ export default function VendorListingsPage() {
                         <td className="px-4 py-3 text-slate-600 dark:text-slate-300">{listing.inquiries || 0}</td>
                         <td className="px-4 py-3">
                           <div className="flex items-center justify-end gap-2">
+                            <button onClick={() => handleOpenSlots(listing._id)} className="p-2 rounded-lg text-brand-600 hover:bg-brand-50 dark:hover:bg-brand-900/20" title="Manage Slots">
+                              <FiCalendar size={14} />
+                            </button>
                             <Link href={`/vendors/${listing._id}`} target="_blank" rel="noopener noreferrer" className="p-2 rounded-lg text-slate-500 hover:bg-slate-100 dark:hover:bg-white/10" title="View public listing">
                               <FiEye size={14} />
                             </Link>
@@ -109,6 +148,46 @@ export default function VendorListingsPage() {
           </div>
         </main>
       </div>
+
+      {showSlotModal && (
+        <div className="fixed inset-0 bg-black/60 backdrop-blur-sm flex items-center justify-center z-50 p-4" onClick={() => setShowSlotModal(false)}>
+          <div className="bg-white rounded-2xl p-8 w-full max-w-lg shadow-2xl transform transition-all" onClick={(e) => e.stopPropagation()}>
+            <div className="flex items-center justify-between mb-6">
+              <h3 className="text-xl font-bold text-[#1D293D]">Manage Consultation Slots</h3>
+              <button onClick={() => setShowSlotModal(false)} className="text-slate-400 hover:text-slate-600"><FiX size={24} /></button>
+            </div>
+            
+            <form onSubmit={handleAddSlot} className="flex gap-2 mb-6">
+              <input type="date" value={newSlot.date} onChange={e => setNewSlot({...newSlot, date: e.target.value})} className="px-3 py-2 border rounded-lg text-sm w-full" required />
+              <input type="text" placeholder="e.g. 10:00 AM - 11:00 AM" value={newSlot.timeSlot} onChange={e => setNewSlot({...newSlot, timeSlot: e.target.value})} className="px-3 py-2 border rounded-lg text-sm w-full" required />
+              <button type="submit" className="px-4 py-2 bg-[#0E9B00] text-white rounded-lg text-sm font-bold flex items-center shrink-0 hover:bg-[#0F7715]"><FiPlus /></button>
+            </form>
+
+            <div>
+              <h4 className="text-sm font-bold mb-3 text-slate-700">Existing Slots</h4>
+              {slotsLoading ? (
+                <p className="text-sm text-slate-500">Loading...</p>
+              ) : slots.length === 0 ? (
+                <p className="text-sm text-slate-500 bg-slate-50 p-4 rounded-lg text-center">No slots available</p>
+              ) : (
+                <div className="space-y-2 max-h-[300px] overflow-y-auto">
+                  {slots.map(s => (
+                    <div key={s._id} className="flex justify-between items-center p-3 border rounded-xl">
+                      <div>
+                        <div className="text-sm font-bold">{new Date(s.date).toLocaleDateString()}</div>
+                        <div className="text-xs text-slate-500">{s.timeSlot}</div>
+                      </div>
+                      <span className={`text-xs px-2 py-1 rounded-full ${s.isBooked ? 'bg-red-50 text-red-600' : 'bg-green-50 text-green-600'}`}>
+                        {s.isBooked ? 'Booked' : 'Available'}
+                      </span>
+                    </div>
+                  ))}
+                </div>
+              )}
+            </div>
+          </div>
+        </div>
+      )}
     </div>
   );
 }

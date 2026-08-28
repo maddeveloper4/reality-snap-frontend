@@ -3,7 +3,7 @@ import { useRouter } from 'next/router';
 import { useAuth } from '@/context/AuthContext';
 import { supportAPI } from '@/services/api';
 
-import { FiArrowLeft, FiMessageSquare, FiClock, FiSend, FiAlertTriangle, FiX } from 'react-icons/fi';
+import { FiArrowLeft, FiMessageSquare, FiClock, FiSend, FiAlertTriangle, FiX, FiPaperclip } from 'react-icons/fi';
 import toast from 'react-hot-toast';
 
 export default function TicketDetailPage() {
@@ -14,11 +14,8 @@ export default function TicketDetailPage() {
   const [ticket, setTicket] = useState(null);
   const [loading, setLoading] = useState(true);
   const [reply, setReply] = useState('');
+  const [attachment, setAttachment] = useState(null);
   const [sending, setSending] = useState(false);
-  const [showEscalateModal, setShowEscalateModal] = useState(false);
-  const [escalateReason, setEscalateReason] = useState('');
-  const [escalateLevel, setEscalateLevel] = useState(1);
-  const [escalating, setEscalating] = useState(false);
 
   useEffect(() => {
     if (id) fetchTicket();
@@ -38,12 +35,25 @@ export default function TicketDetailPage() {
 
   const handleReply = async (e) => {
     e.preventDefault();
-    if (!reply.trim()) return;
+    if (!reply.trim() && !attachment) return;
     
     setSending(true);
     try {
-      await supportAPI.reply(id, { message: reply });
+      let attachmentUrl = null;
+      if (attachment) {
+        const formData = new FormData();
+        formData.append('documents', attachment);
+        const { uploadAPI } = await import('@/services/api');
+        const uploadRes = await uploadAPI.documents(formData);
+        attachmentUrl = uploadRes.data.data?.[0]?.url || uploadRes.data.url;
+      }
+
+      await supportAPI.reply(id, { 
+        message: reply || 'Sent an attachment',
+        attachment: attachmentUrl
+      });
       setReply('');
+      setAttachment(null);
       toast.success('Reply sent');
       fetchTicket();
     } catch (err) {
@@ -53,21 +63,14 @@ export default function TicketDetailPage() {
     }
   };
 
-  const handleEscalate = async (e) => {
-    e.preventDefault();
-    if (!escalateReason.trim()) return;
-    
-    setEscalating(true);
+  const handleEscalate = async () => {
+    if (!window.confirm('Are you sure you want to escalate this ticket to a senior agent?')) return;
     try {
-      await supportAPI.escalate(id, { reason: escalateReason, level: Number(escalateLevel) });
-      setShowEscalateModal(false);
-      setEscalateReason('');
+      await supportAPI.escalate(id, { reason: 'User requested escalation' });
       toast.success('Ticket escalated successfully');
       fetchTicket();
     } catch (err) {
-      toast.error('Failed to escalate ticket');
-    } finally {
-      setEscalating(false);
+      toast.error(err.response?.data?.message || 'Failed to escalate ticket');
     }
   };
 
@@ -126,8 +129,16 @@ export default function TicketDetailPage() {
                   )}
                 </div>
               </div>
-              <div className="flex flex-col items-end gap-2">
+                <div className="flex flex-col items-end gap-2">
                 <div className="flex items-center gap-2">
+                  {!isClosed && !ticket.isEscalated && (
+                    <button 
+                      onClick={handleEscalate}
+                      className="px-3 py-1 text-sm font-medium text-red-600 bg-red-50 hover:bg-red-100 rounded-full transition-colors flex items-center gap-1"
+                    >
+                      <FiAlertTriangle size={14} /> Escalate
+                    </button>
+                  )}
                   {ticket.isEscalated && (
                     <span className="px-3 py-1 rounded-full text-sm font-medium bg-red-100 text-red-700 flex items-center gap-1">
                       <FiAlertTriangle size={14} /> Escalated (L{ticket.escalationLevel || 1})
@@ -137,14 +148,6 @@ export default function TicketDetailPage() {
                     {ticket.status?.replace(/_/g, ' ')}
                   </span>
                 </div>
-                {!isClosed && !ticket.isEscalated && (
-                  <button
-                    onClick={() => setShowEscalateModal(true)}
-                    className="text-sm text-red-600 hover:text-red-700 font-medium hover:underline transition-colors"
-                  >
-                    Escalate Issue
-                  </button>
-                )}
               </div>
             </div>
           </div>
@@ -164,8 +167,8 @@ export default function TicketDetailPage() {
             </div>
 
             {/* Replies */}
-            {ticket.replies?.map((r, i) => {
-              const isSupport = r.user?._id !== user?._id;
+            {ticket.responses?.map((r, i) => {
+              const isSupport = r.senderType === 'admin';
               return (
                 <div key={i} className={`flex flex-col gap-1 max-w-[85%] ${isSupport ? 'ml-auto items-end' : ''}`}>
                   <div className="flex items-center gap-2 text-sm text-slate-500 mb-1">
@@ -179,6 +182,11 @@ export default function TicketDetailPage() {
                       : 'bg-white dark:bg-slate-800 border border-slate-200 dark:border-slate-700 text-slate-700 dark:text-slate-300 rounded-tl-sm'
                   }`}>
                     {r.message}
+                    {r.attachment && (
+                      <a href={r.attachment} target="_blank" rel="noopener noreferrer" className="block mt-2 text-xs underline opacity-80 hover:opacity-100 flex items-center gap-1">
+                        <FiPaperclip /> View Attachment
+                      </a>
+                    )}
                   </div>
                 </div>
               );
@@ -200,10 +208,26 @@ export default function TicketDetailPage() {
                   placeholder="Type your reply here..."
                   className="w-full px-4 py-3 rounded-xl border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-900/50 text-slate-900 dark:text-white placeholder-slate-400 focus:outline-none focus:ring-2 focus:ring-brand-500/20 focus:border-brand-500 resize-none transition-colors"
                 />
-                <div className="flex justify-end">
+                <div className="flex items-center justify-between mt-2">
+                  <div className="flex items-center gap-2">
+                    <label className="cursor-pointer flex items-center gap-2 text-sm text-slate-500 hover:text-brand-600 transition-colors">
+                      <input 
+                        type="file" 
+                        className="hidden" 
+                        onChange={(e) => setAttachment(e.target.files[0])}
+                        accept="image/*,.pdf,.doc,.docx"
+                      />
+                      <FiPaperclip /> {attachment ? attachment.name : 'Attach File'}
+                    </label>
+                    {attachment && (
+                      <button type="button" onClick={() => setAttachment(null)} className="text-red-500 hover:text-red-700">
+                        <FiX size={14} />
+                      </button>
+                    )}
+                  </div>
                   <button
                     type="submit"
-                    disabled={sending || !reply.trim()}
+                    disabled={sending || (!reply.trim() && !attachment)}
                     className="flex items-center gap-2 px-6 py-2.5 bg-brand-600 text-white rounded-xl font-medium hover:bg-brand-700 transition-colors disabled:opacity-70 disabled:cursor-not-allowed"
                   >
                     {sending ? 'Sending...' : 'Send Reply'} <FiSend size={16} />
@@ -214,63 +238,6 @@ export default function TicketDetailPage() {
           </div>
         </main>
       </div>
-
-      {/* Escalate Modal */}
-      {showEscalateModal && (
-        <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/50 p-4">
-          <div className="bg-white dark:bg-slate-800 rounded-2xl w-full max-w-md shadow-xl overflow-hidden">
-            <div className="flex justify-between items-center p-6 border-b border-slate-200 dark:border-slate-700">
-              <h3 className="text-lg font-bold text-slate-900 dark:text-white flex items-center gap-2">
-                <FiAlertTriangle className="text-red-600" /> Escalate Ticket
-              </h3>
-              <button onClick={() => setShowEscalateModal(false)} className="text-slate-400 hover:text-slate-600 dark:hover:text-slate-300">
-                <FiX size={20} />
-              </button>
-            </div>
-            <form onSubmit={handleEscalate} className="p-6">
-              <div className="mb-4">
-                <label className="block text-sm font-medium text-slate-700 dark:text-slate-300 mb-1">Escalation Reason</label>
-                <textarea
-                  rows={3}
-                  required
-                  value={escalateReason}
-                  onChange={(e) => setEscalateReason(e.target.value)}
-                  placeholder="Why does this need to be escalated?"
-                  className="w-full px-3 py-2 rounded-lg border border-slate-300 dark:border-slate-600 bg-white dark:bg-slate-900 focus:outline-none focus:border-brand-500 resize-none text-sm"
-                />
-              </div>
-              <div className="mb-6">
-                <label className="block text-sm font-medium text-slate-700 dark:text-slate-300 mb-1">Escalation Level</label>
-                <select
-                  value={escalateLevel}
-                  onChange={(e) => setEscalateLevel(e.target.value)}
-                  className="w-full px-3 py-2 rounded-lg border border-slate-300 dark:border-slate-600 bg-white dark:bg-slate-900 focus:outline-none focus:border-brand-500 text-sm"
-                >
-                  <option value={1}>Level 1 - Urgent Attention</option>
-                  <option value={2}>Level 2 - Manager Review</option>
-                  <option value={3}>Level 3 - Critical Issue</option>
-                </select>
-              </div>
-              <div className="flex justify-end gap-3">
-                <button
-                  type="button"
-                  onClick={() => setShowEscalateModal(false)}
-                  className="px-4 py-2 rounded-lg text-sm font-medium text-slate-600 hover:bg-slate-100 dark:text-slate-300 dark:hover:bg-slate-700"
-                >
-                  Cancel
-                </button>
-                <button
-                  type="submit"
-                  disabled={escalating || !escalateReason.trim()}
-                  className="px-4 py-2 rounded-lg text-sm font-medium bg-red-600 text-white hover:bg-red-700 disabled:opacity-50"
-                >
-                  {escalating ? 'Escalating...' : 'Escalate Ticket'}
-                </button>
-              </div>
-            </form>
-          </div>
-        </div>
-      )}
     </div>
   );
 }

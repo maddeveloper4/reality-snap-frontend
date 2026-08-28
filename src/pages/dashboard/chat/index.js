@@ -14,9 +14,17 @@ export default function ChatInboxPage() {
   const [newMessage, setNewMessage] = useState('');
   const [loading, setLoading] = useState(true);
   const [sending, setSending] = useState(false);
+  const [uploadProgress, setUploadProgress] = useState(0);
   const [attachment, setAttachment] = useState(null);
   const messagesEndRef = useRef(null);
   const fileInputRef = useRef(null);
+
+  const getFileUrl = (url) => {
+    if (!url) return '';
+    if (url.startsWith('http')) return url;
+    const baseUrl = process.env.NEXT_PUBLIC_API_URL ? process.env.NEXT_PUBLIC_API_URL.replace('/api/v1', '') : 'http://localhost:5001';
+    return `${baseUrl}${url}`;
+  };
   const socket = useSocket();
 
   useEffect(() => {
@@ -90,12 +98,18 @@ export default function ChatInboxPage() {
     if ((!newMessage.trim() && !attachment) || !activeConversation) return;
 
     setSending(true);
+    setUploadProgress(0);
     try {
       if (attachment) {
         const formData = new FormData();
         formData.append('file', attachment);
         if (newMessage.trim()) formData.append('caption', newMessage.trim());
-        await chatAPI.sendAttachment(activeConversation._id, formData);
+        await chatAPI.sendAttachment(activeConversation._id, formData, {
+          onUploadProgress: (progressEvent) => {
+            const percentCompleted = Math.round((progressEvent.loaded * 100) / progressEvent.total);
+            setUploadProgress(percentCompleted);
+          }
+        });
       } else {
         await chatAPI.sendMessage(activeConversation._id, { content: newMessage });
       }
@@ -107,11 +121,17 @@ export default function ChatInboxPage() {
       toast.error('Failed to send message');
     } finally {
       setSending(false);
+      setUploadProgress(0);
     }
   };
 
   const scrollToBottom = () => {
-    messagesEndRef.current?.scrollIntoView({ behavior: 'smooth' });
+    if (messagesEndRef.current) {
+      const container = messagesEndRef.current.parentElement;
+      if (container) {
+        container.scrollTo({ top: container.scrollHeight, behavior: 'smooth' });
+      }
+    }
   };
 
   const getOtherParticipant = (conversation) => {
@@ -219,8 +239,10 @@ export default function ChatInboxPage() {
                 {/* Messages List */}
                 <div className="flex-1 overflow-y-auto p-4 space-y-4">
                   {messages.map((msg, idx) => {
-                    const isMe = msg.sender?._id === user?._id;
-                    const showAvatar = idx === 0 || messages[idx - 1].sender?._id !== msg.sender?._id;
+                    const senderId = typeof msg.sender === 'object' ? msg.sender?._id : msg.sender;
+                    const prevSenderId = idx > 0 ? (typeof messages[idx - 1].sender === 'object' ? messages[idx - 1].sender?._id : messages[idx - 1].sender) : null;
+                    const isMe = senderId === user?._id;
+                    const showAvatar = idx === 0 || prevSenderId !== senderId;
                     
                     return (
                       <div key={msg._id || idx} className={`flex gap-3 max-w-[80%] ${isMe ? 'ml-auto flex-row-reverse' : ''}`}>
@@ -235,15 +257,15 @@ export default function ChatInboxPage() {
                           {msg.attachments && msg.attachments.length > 0 && (
                             <div className="flex flex-col gap-1 mb-1 max-w-[240px] sm:max-w-sm">
                               {msg.attachments.map((att, i) => (
-                                att.fileType?.includes('image') || att.fileName?.match(/\.(jpg|jpeg|png|webp|gif)$/i) ? (
-                                  <a key={i} href={att.url} target="_blank" rel="noreferrer" className="block rounded-xl overflow-hidden border border-slate-200 dark:border-slate-700 shadow-sm relative group">
-                                    <img src={att.url} alt="Attachment" className="max-w-full h-auto max-h-48 object-contain bg-white dark:bg-slate-900" />
+                                att.fileType?.includes('image') || att.fileName?.match(/\.(jpg|jpeg|png|webp|gif)$/i) || att.url?.match(/\.(jpg|jpeg|png|webp|gif)$/i) ? (
+                                  <a key={i} href={getFileUrl(att.url)} target="_blank" rel="noreferrer" className="block rounded-xl overflow-hidden border border-slate-200 dark:border-slate-700 shadow-sm relative group">
+                                    <img src={getFileUrl(att.url)} alt="Attachment" className="max-w-full h-auto max-h-48 object-contain bg-white dark:bg-slate-900" />
                                     <div className="absolute inset-0 bg-black/40 flex items-center justify-center opacity-0 group-hover:opacity-100 transition-opacity">
                                       <FiInfo className="text-white" size={24} />
                                     </div>
                                   </a>
                                 ) : (
-                                  <a key={i} href={att.url} target="_blank" rel="noreferrer" className="flex items-center gap-2 p-3 rounded-xl bg-slate-100 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 hover:bg-slate-200 dark:hover:bg-slate-700 transition-colors text-sm text-brand-600 font-medium">
+                                  <a key={i} href={getFileUrl(att.url)} target="_blank" rel="noreferrer" className="flex items-center gap-2 p-3 rounded-xl bg-slate-100 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 hover:bg-slate-200 dark:hover:bg-slate-700 transition-colors text-sm text-brand-600 font-medium">
                                     <FiFile className="text-slate-500 shrink-0" size={18} />
                                     <span className="truncate max-w-[200px]">{att.fileName || 'Download File'}</span>
                                   </a>
@@ -272,17 +294,29 @@ export default function ChatInboxPage() {
 
                 {/* Attachment Preview Area */}
                 {attachment && (
-                  <div className="px-4 py-3 bg-slate-50 dark:bg-slate-800/50 border-t border-slate-200 dark:border-slate-700 flex items-center gap-3">
-                    <div className="flex items-center gap-2 px-3 py-1.5 bg-white dark:bg-slate-700 rounded-lg border border-slate-200 dark:border-slate-600 text-sm font-medium text-slate-700 dark:text-slate-200 shadow-sm">
+                  <div className="px-4 py-3 bg-slate-50 dark:bg-slate-800/50 border-t border-slate-200 dark:border-slate-700 flex items-center justify-between gap-3">
+                    <div className="flex items-center gap-2 px-3 py-1.5 bg-white dark:bg-slate-700 rounded-lg border border-slate-200 dark:border-slate-600 text-sm font-medium text-slate-700 dark:text-slate-200 shadow-sm relative overflow-hidden">
+                      {sending && uploadProgress > 0 && (
+                        <div className="absolute left-0 top-0 bottom-0 bg-brand-100 dark:bg-brand-900/30 transition-all duration-300 -z-10" style={{ width: `${uploadProgress}%` }}></div>
+                      )}
                       <FiFile className="text-brand-600" />
                       <span className="truncate max-w-[200px]">{attachment.name}</span>
-                      <button type="button" onClick={() => setAttachment(null)} className="ml-2 p-0.5 text-slate-400 hover:text-red-500 transition-colors rounded-full hover:bg-slate-100 dark:hover:bg-slate-600"><FiX size={14} /></button>
+                      {sending ? (
+                        <span className="text-xs text-brand-600 ml-2">{uploadProgress}%</span>
+                      ) : (
+                        <button type="button" onClick={() => setAttachment(null)} className="ml-2 p-0.5 text-slate-400 hover:text-red-500 transition-colors rounded-full hover:bg-slate-100 dark:hover:bg-slate-600">
+                          <FiX size={14} />
+                        </button>
+                      )}
                     </div>
                   </div>
                 )}
 
                 {/* Input Area */}
-                <div className="p-4 bg-white dark:bg-slate-800 border-t border-slate-200 dark:border-slate-700">
+                <div className="p-4 bg-white dark:bg-slate-800 border-t border-slate-200 dark:border-slate-700 relative">
+                  {sending && uploadProgress > 0 && (
+                    <div className="absolute top-0 left-0 h-1 bg-brand-500 transition-all duration-300 z-10" style={{ width: `${uploadProgress}%` }}></div>
+                  )}
                   <form onSubmit={handleSendMessage} className="flex gap-2 items-center">
                     <input 
                       type="file" 
@@ -311,10 +345,14 @@ export default function ChatInboxPage() {
                     />
                     <button
                       type="submit"
-                      disabled={sending || !newMessage.trim()}
+                      disabled={sending || (!newMessage.trim() && !attachment)}
                       className="w-11 h-11 rounded-full bg-brand-600 flex items-center justify-center text-white hover:bg-brand-700 transition-colors disabled:opacity-70 disabled:cursor-not-allowed shadow-sm shadow-brand-600/20 flex-shrink-0"
                     >
-                      <FiSend size={18} className="ml-1" />
+                      {sending ? (
+                        <div className="w-5 h-5 border-2 border-white border-t-transparent rounded-full animate-spin"></div>
+                      ) : (
+                        <FiSend size={18} className="ml-1" />
+                      )}
                     </button>
                   </form>
                 </div>

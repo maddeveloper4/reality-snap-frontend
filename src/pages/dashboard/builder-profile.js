@@ -5,6 +5,7 @@ import { useAuth } from '@/context/AuthContext';
 import { builderAPI } from '@/services/api';
 import toast from 'react-hot-toast';
 import { FiPlus, FiTrash2, FiAward, FiCheckCircle } from 'react-icons/fi';
+import ImageCropperModal from '@/components/common/ImageCropperModal';
 
 export default function BuilderProfilePage() {
   const router = useRouter();
@@ -14,6 +15,23 @@ export default function BuilderProfilePage() {
   const [loading, setLoading] = useState(true);
   const [showAwardModal, setShowAwardModal] = useState(false);
   const [newAward, setNewAward] = useState({ title: '', issuedBy: '', year: new Date().getFullYear(), category: 'architecture', certificateUrl: '' });
+
+  const [showAccreditationModal, setShowAccreditationModal] = useState(false);
+  const [newAccreditation, setNewAccreditation] = useState({ name: '', body: '', certificateUrl: '', validUntil: '' });
+
+  const [showEditModal, setShowEditModal] = useState(false);
+  const [editForm, setEditForm] = useState({});
+  const [saving, setSaving] = useState(false);
+  const [uploadingLogo, setUploadingLogo] = useState(false);
+  const [uploadingCover, setUploadingCover] = useState(false);
+
+  // Cropper State
+  const [cropperState, setCropperState] = useState({
+    isOpen: false,
+    imageSrc: null,
+    type: null,
+    aspectRatio: 1
+  });
 
   useEffect(() => {
     if (authLoading) return;
@@ -31,6 +49,7 @@ export default function BuilderProfilePage() {
       const res = await builderAPI.getMyProfile();
       if (res.data.data) {
         setBuilder(res.data.data);
+        setEditForm(res.data.data);
       } else {
         router.replace('/dashboard/builder-verification');
       }
@@ -47,10 +66,10 @@ export default function BuilderProfilePage() {
     e.preventDefault();
     if (!builder?._id) return;
     try {
-      await builderAPI.addAward(builder._id, {
-        ...newAward,
-        year: Number(newAward.year)
-      });
+      const payload = { ...newAward, year: Number(newAward.year) };
+      if (!payload.certificateUrl) delete payload.certificateUrl;
+
+      await builderAPI.addAward(builder._id, payload);
       toast.success('Award added successfully');
       setShowAwardModal(false);
       setNewAward({ title: '', issuedBy: '', year: new Date().getFullYear(), category: 'architecture', certificateUrl: '' });
@@ -68,6 +87,104 @@ export default function BuilderProfilePage() {
       fetchProfile();
     } catch (err) {
       toast.error('Failed to remove award');
+    }
+  };
+
+  const handleAddAccreditation = async (e) => {
+    e.preventDefault();
+    if (!builder?._id) return;
+    try {
+      const payload = { ...newAccreditation };
+      if (!payload.certificateUrl) delete payload.certificateUrl;
+      if (!payload.validUntil) delete payload.validUntil;
+
+      await builderAPI.addAccreditation(builder._id, payload);
+      toast.success('Accreditation added successfully');
+      setShowAccreditationModal(false);
+      setNewAccreditation({ name: '', body: '', certificateUrl: '', validUntil: '' });
+      fetchProfile();
+    } catch (err) {
+      toast.error(err.response?.data?.message || 'Failed to add accreditation');
+    }
+  };
+
+  const handleRemoveAccreditation = async (accreditationId) => {
+    if (!window.confirm('Are you sure you want to remove this accreditation?')) return;
+    try {
+      await builderAPI.removeAccreditation(builder._id, accreditationId);
+      toast.success('Accreditation removed');
+      fetchProfile();
+    } catch (err) {
+      toast.error('Failed to remove accreditation');
+    }
+  };
+
+  const handleImageUpload = (e, type) => {
+    const file = e.target.files?.[0];
+    if (!file) return;
+
+    // Create a local object URL for the cropper
+    const imageSrc = URL.createObjectURL(file);
+    setCropperState({
+      isOpen: true,
+      imageSrc,
+      type,
+      aspectRatio: type === 'logo' ? 1 : 16 / 9
+    });
+    
+    // Reset file input
+    e.target.value = '';
+  };
+
+  const handleCropComplete = async (croppedFile) => {
+    const { type } = cropperState;
+    setCropperState({ isOpen: false, imageSrc: null, type: null, aspectRatio: 1 });
+
+    const formData = new FormData();
+    formData.append('image', croppedFile);
+
+    if (type === 'logo') setUploadingLogo(true);
+    else setUploadingCover(true);
+
+    try {
+      const res = await uploadAPI.uploadProfileImage(formData);
+      if (res.data.data?.[0]) {
+        const imageUrl = res.data.data[0].url || res.data.data[0];
+        setEditForm(prev => ({ ...prev, [type]: imageUrl }));
+        toast.success(`${type === 'logo' ? 'Logo' : 'Cover image'} uploaded`);
+      }
+    } catch (err) {
+      toast.error(`Failed to upload ${type}`);
+    } finally {
+      if (type === 'logo') setUploadingLogo(false);
+      else setUploadingCover(false);
+    }
+  };
+
+  const handleUpdateProfile = async (e) => {
+    e.preventDefault();
+    if (!builder?._id) return;
+    setSaving(true);
+    try {
+      const payload = {
+        name: editForm.name,
+        description: editForm.description,
+        establishedYear: Number(editForm.establishedYear),
+        contactEmail: editForm.contactEmail,
+        contactPhone: editForm.contactPhone,
+        website: editForm.website,
+        city: editForm.city,
+        logo: typeof editForm.logo === 'object' ? editForm.logo.url : editForm.logo,
+        coverImage: typeof editForm.coverImage === 'object' ? editForm.coverImage.url : editForm.coverImage,
+      };
+      await builderAPI.update(builder._id, payload);
+      toast.success('Profile updated successfully');
+      setShowEditModal(false);
+      fetchProfile();
+    } catch (err) {
+      toast.error(err.response?.data?.message || 'Failed to update profile');
+    } finally {
+      setSaving(false);
     }
   };
 
@@ -138,8 +255,32 @@ export default function BuilderProfilePage() {
                 </div>
                 <div>
                   <label className="block text-sm text-slate-500 mb-1">Established Year</label>
-                  <p className="font-semibold text-slate-900 dark:text-white">{builder.establishedYear}</p>
+                  <p className="font-semibold text-slate-900 dark:text-white">{builder.establishedYear || '-'}</p>
                 </div>
+                <div>
+                  <label className="block text-sm text-slate-500 mb-1">City</label>
+                  <p className="font-semibold text-slate-900 dark:text-white capitalize">{builder.city || '-'}</p>
+                </div>
+                <div>
+                  <label className="block text-sm text-slate-500 mb-1">Contact Email</label>
+                  <p className="font-semibold text-slate-900 dark:text-white">{builder.contactEmail || '-'}</p>
+                </div>
+                <div>
+                  <label className="block text-sm text-slate-500 mb-1">Contact Phone</label>
+                  <p className="font-semibold text-slate-900 dark:text-white">{builder.contactPhone || '-'}</p>
+                </div>
+                <div>
+                  <label className="block text-sm text-slate-500 mb-1">Website</label>
+                  <p className="font-semibold text-slate-900 dark:text-white truncate">
+                    {builder.website ? <a href={builder.website} target="_blank" rel="noreferrer" className="text-brand-600 hover:underline">{builder.website}</a> : '-'}
+                  </p>
+                </div>
+                {builder.description && (
+                  <div className="col-span-2 md:col-span-3">
+                    <label className="block text-sm text-slate-500 mb-1">Description</label>
+                    <p className="text-sm text-slate-700 dark:text-slate-300">{builder.description}</p>
+                  </div>
+                )}
               </div>
             </div>
 
@@ -189,9 +330,141 @@ export default function BuilderProfilePage() {
                 </div>
               )}
             </div>
+
+            <div className="bg-white dark:bg-slate-800 rounded-2xl border border-slate-200 dark:border-slate-700 p-8 shadow-sm mt-8">
+              <div className="flex justify-between items-center mb-6">
+                <div>
+                  <h2 className="text-xl font-bold text-slate-900 dark:text-white flex items-center gap-2">
+                    <FiCheckCircle className="text-brand-600" /> Accreditations
+                  </h2>
+                  <p className="text-sm text-slate-500">Add licenses, ISO certs, RERA registrations, etc.</p>
+                </div>
+                <button
+                  onClick={() => setShowAccreditationModal(true)}
+                  className="bg-brand-50 hover:bg-brand-100 text-brand-700 px-4 py-2 rounded-xl text-sm font-bold flex items-center gap-2 transition-colors"
+                >
+                  <FiPlus /> Add Accreditation
+                </button>
+              </div>
+
+              {builder.accreditations?.length > 0 ? (
+                <div className="grid sm:grid-cols-2 gap-4">
+                  {builder.accreditations.map((acc) => (
+                    <div key={acc._id} className="border border-slate-200 dark:border-slate-700 rounded-xl p-5 flex flex-col justify-between">
+                      <div>
+                        <div className="flex justify-between items-start mb-2">
+                          <h3 className="font-bold text-slate-900 dark:text-white text-sm pr-4 leading-tight">{acc.name}</h3>
+                          {acc.isVerified ? (
+                            <span className="flex items-center text-[10px] font-bold text-emerald-700 bg-emerald-50 px-2 py-0.5 rounded shrink-0"><FiCheckCircle className="mr-1 size-3" /> Verified</span>
+                          ) : (
+                            <span className="text-[10px] font-bold text-yellow-700 bg-yellow-50 px-2 py-0.5 rounded shrink-0">Pending Review</span>
+                          )}
+                        </div>
+                        <p className="text-xs text-slate-500 mb-1">Body: <span className="font-medium text-slate-700 dark:text-slate-300">{acc.body}</span></p>
+                        {acc.validUntil && <p className="text-xs text-slate-500">Valid Until: {new Date(acc.validUntil).toLocaleDateString()}</p>}
+                      </div>
+                      <div className="mt-4 pt-3 border-t border-slate-100 dark:border-slate-800 flex justify-end">
+                        <button onClick={() => handleRemoveAccreditation(acc._id)} className="text-red-500 hover:text-red-700 text-xs font-bold flex items-center gap-1 transition-colors">
+                          <FiTrash2 size={12} /> Remove
+                        </button>
+                      </div>
+                    </div>
+                  ))}
+                </div>
+              ) : (
+                <div className="text-center py-8 border-2 border-dashed border-slate-200 dark:border-slate-700 rounded-xl">
+                  <p className="text-sm text-slate-500">No accreditations added yet.</p>
+                </div>
+              )}
+            </div>
           </div>
         </main>
       </div>
+
+      {/* Edit Profile Modal */}
+      {showEditModal && (
+        <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/60 backdrop-blur-sm">
+          <div className="bg-white dark:bg-slate-800 rounded-2xl w-full max-w-2xl overflow-hidden shadow-2xl flex flex-col max-h-[90vh]">
+            <div className="flex justify-between items-center p-6 border-b border-slate-100 dark:border-slate-700">
+              <h3 className="font-bold text-xl text-slate-900 dark:text-white">Edit Profile</h3>
+              <button onClick={() => setShowEditModal(false)} className="text-slate-400 hover:text-slate-600 dark:hover:text-slate-200 transition-colors">
+                <FiTrash2 className="hidden" /> {/* just to import icon correctly if needed */}
+                <svg className="w-6 h-6" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M6 18L18 6M6 6l12 12" /></svg>
+              </button>
+            </div>
+
+            <form onSubmit={handleUpdateProfile} className="p-6 overflow-y-auto flex-1">
+              <div className="space-y-4">
+                <div className="grid grid-cols-2 gap-4">
+                  <div>
+                    <label className="block text-sm font-medium text-slate-700 dark:text-slate-300 mb-1">Company Logo</label>
+                    <div className="flex items-center gap-3">
+                      {typeof editForm.logo === 'string' && editForm.logo.trim() !== '' && (
+                        <img 
+                          src={editForm.logo} 
+                          alt="Logo" 
+                          onError={(e) => e.target.style.display = 'none'}
+                          className="w-12 h-12 object-contain rounded border border-slate-200 dark:border-slate-700 bg-white" 
+                        />
+                      )}
+                      <input type="file" accept="image/*" onChange={(e) => handleImageUpload(e, 'logo')} disabled={uploadingLogo} className="w-full text-sm text-slate-500 file:mr-4 file:py-2 file:px-4 file:rounded-full file:border-0 file:text-sm file:font-semibold file:bg-brand-50 file:text-brand-700 hover:file:bg-brand-100" />
+                    </div>
+                  </div>
+                  <div>
+                    <label className="block text-sm font-medium text-slate-700 dark:text-slate-300 mb-1">Cover Image</label>
+                    <div className="flex items-center gap-3">
+                      {typeof editForm.coverImage === 'string' && editForm.coverImage.trim() !== '' && (
+                        <img 
+                          src={editForm.coverImage} 
+                          alt="Cover" 
+                          onError={(e) => e.target.style.display = 'none'}
+                          className="w-16 h-12 object-cover rounded border border-slate-200 dark:border-slate-700 bg-white" 
+                        />
+                      )}
+                      <input type="file" accept="image/*" onChange={(e) => handleImageUpload(e, 'coverImage')} disabled={uploadingCover} className="w-full text-sm text-slate-500 file:mr-4 file:py-2 file:px-4 file:rounded-full file:border-0 file:text-sm file:font-semibold file:bg-brand-50 file:text-brand-700 hover:file:bg-brand-100" />
+                    </div>
+                  </div>
+                </div>
+
+                <div className="grid grid-cols-2 gap-4">
+                  <div>
+                    <label className="block text-sm font-medium text-slate-700 dark:text-slate-300 mb-1">Company Name</label>
+                    <input required type="text" value={editForm.name || ''} onChange={(e) => setEditForm({ ...editForm, name: e.target.value })} className="w-full px-4 py-2 bg-slate-50 dark:bg-slate-900 border border-slate-200 dark:border-slate-700 rounded-lg focus:outline-none focus:ring-2 focus:ring-brand-500 text-slate-900 dark:text-white" />
+                  </div>
+                  <div>
+                    <label className="block text-sm font-medium text-slate-700 dark:text-slate-300 mb-1">Established Year</label>
+                    <input type="number" value={editForm.establishedYear || ''} onChange={(e) => setEditForm({ ...editForm, establishedYear: e.target.value })} className="w-full px-4 py-2 bg-slate-50 dark:bg-slate-900 border border-slate-200 dark:border-slate-700 rounded-lg focus:outline-none focus:ring-2 focus:ring-brand-500 text-slate-900 dark:text-white" />
+                  </div>
+                  <div>
+                    <label className="block text-sm font-medium text-slate-700 dark:text-slate-300 mb-1">City</label>
+                    <input required type="text" value={editForm.city || ''} onChange={(e) => setEditForm({ ...editForm, city: e.target.value })} className="w-full px-4 py-2 bg-slate-50 dark:bg-slate-900 border border-slate-200 dark:border-slate-700 rounded-lg focus:outline-none focus:ring-2 focus:ring-brand-500 text-slate-900 dark:text-white" />
+                  </div>
+                  <div>
+                    <label className="block text-sm font-medium text-slate-700 dark:text-slate-300 mb-1">Website</label>
+                    <input type="url" value={editForm.website || ''} onChange={(e) => setEditForm({ ...editForm, website: e.target.value })} className="w-full px-4 py-2 bg-slate-50 dark:bg-slate-900 border border-slate-200 dark:border-slate-700 rounded-lg focus:outline-none focus:ring-2 focus:ring-brand-500 text-slate-900 dark:text-white" />
+                  </div>
+                  <div>
+                    <label className="block text-sm font-medium text-slate-700 dark:text-slate-300 mb-1">Contact Email</label>
+                    <input type="email" value={editForm.contactEmail || ''} onChange={(e) => setEditForm({ ...editForm, contactEmail: e.target.value })} className="w-full px-4 py-2 bg-slate-50 dark:bg-slate-900 border border-slate-200 dark:border-slate-700 rounded-lg focus:outline-none focus:ring-2 focus:ring-brand-500 text-slate-900 dark:text-white" />
+                  </div>
+                  <div>
+                    <label className="block text-sm font-medium text-slate-700 dark:text-slate-300 mb-1">Contact Phone</label>
+                    <input type="tel" value={editForm.contactPhone || ''} onChange={(e) => setEditForm({ ...editForm, contactPhone: e.target.value })} className="w-full px-4 py-2 bg-slate-50 dark:bg-slate-900 border border-slate-200 dark:border-slate-700 rounded-lg focus:outline-none focus:ring-2 focus:ring-brand-500 text-slate-900 dark:text-white" />
+                  </div>
+                </div>
+                <div>
+                  <label className="block text-sm font-medium text-slate-700 dark:text-slate-300 mb-1">Description</label>
+                  <textarea rows="4" value={editForm.description || ''} onChange={(e) => setEditForm({ ...editForm, description: e.target.value })} className="w-full px-4 py-2 bg-slate-50 dark:bg-slate-900 border border-slate-200 dark:border-slate-700 rounded-lg focus:outline-none focus:ring-2 focus:ring-brand-500 text-slate-900 dark:text-white" />
+                </div>
+              </div>
+              <div className="mt-8 flex justify-end gap-3 pt-6 border-t border-slate-100 dark:border-slate-700">
+                <button type="button" onClick={() => setShowEditModal(false)} className="px-5 py-2.5 text-sm font-bold text-slate-600 dark:text-slate-300 bg-slate-100 dark:bg-slate-800 hover:bg-slate-200 dark:hover:bg-slate-700 rounded-xl transition-colors">Cancel</button>
+                <button type="submit" disabled={saving} className="px-5 py-2.5 text-sm font-bold text-white bg-brand-600 hover:bg-brand-700 rounded-xl transition-colors disabled:opacity-50">{saving ? 'Saving...' : 'Save Profile'}</button>
+              </div>
+            </form>
+          </div>
+        </div>
+      )}
 
       {showAwardModal && (
         <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-slate-900/50 backdrop-blur-sm">
@@ -247,9 +520,9 @@ export default function BuilderProfilePage() {
                   >
                     <option value="architecture">Architecture</option>
                     <option value="sustainability">Sustainability</option>
-                    <option value="innovation">Innovation</option>
-                    <option value="safety">Safety</option>
+                    <option value="delivery_excellence">Delivery Excellence</option>
                     <option value="luxury">Luxury</option>
+                    <option value="affordable_housing">Affordable Housing</option>
                     <option value="other">Other</option>
                   </select>
                 </div>
@@ -267,6 +540,70 @@ export default function BuilderProfilePage() {
           </div>
         </div>
       )}
+
+      {showAccreditationModal && (
+        <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-slate-900/50 backdrop-blur-sm">
+          <div className="bg-white dark:bg-slate-800 rounded-2xl shadow-xl w-full max-w-md overflow-hidden">
+            <div className="px-6 py-4 border-b border-slate-100 dark:border-slate-700">
+              <h3 className="font-bold text-slate-900 dark:text-white text-lg">Add New Accreditation</h3>
+            </div>
+
+            <form onSubmit={handleAddAccreditation} className="p-6 space-y-4">
+              <div>
+                <label className="block text-xs font-bold text-slate-700 dark:text-slate-300 mb-1.5">Accreditation Name</label>
+                <input
+                  type="text"
+                  required
+                  className="w-full px-4 py-2.5 bg-slate-50 dark:bg-slate-900 border border-slate-200 dark:border-slate-700 rounded-xl text-sm focus:outline-none focus:border-brand-500 dark:text-white"
+                  value={newAccreditation.name}
+                  onChange={e => setNewAccreditation({ ...newAccreditation, name: e.target.value })}
+                  placeholder="e.g. RERA Registered Builder"
+                />
+              </div>
+
+              <div>
+                <label className="block text-xs font-bold text-slate-700 dark:text-slate-300 mb-1.5">Issuing Body</label>
+                <input
+                  type="text"
+                  required
+                  className="w-full px-4 py-2.5 bg-slate-50 dark:bg-slate-900 border border-slate-200 dark:border-slate-700 rounded-xl text-sm focus:outline-none focus:border-brand-500 dark:text-white"
+                  value={newAccreditation.body}
+                  onChange={e => setNewAccreditation({ ...newAccreditation, body: e.target.value })}
+                  placeholder="e.g. TS RERA Authority"
+                />
+              </div>
+
+              <div>
+                <label className="block text-xs font-bold text-slate-700 dark:text-slate-300 mb-1.5">Valid Until (Optional)</label>
+                <input
+                  type="date"
+                  className="w-full px-4 py-2.5 bg-slate-50 dark:bg-slate-900 border border-slate-200 dark:border-slate-700 rounded-xl text-sm focus:outline-none focus:border-brand-500 dark:text-white"
+                  value={newAccreditation.validUntil}
+                  onChange={e => setNewAccreditation({ ...newAccreditation, validUntil: e.target.value })}
+                />
+              </div>
+
+              <div className="pt-4 flex gap-3">
+                <button type="button" onClick={() => setShowAccreditationModal(false)} className="flex-1 py-3 text-slate-600 dark:text-slate-400 font-bold text-sm bg-slate-100 dark:bg-slate-700 hover:bg-slate-200 dark:hover:bg-slate-600 rounded-xl transition-colors">
+                  Cancel
+                </button>
+                <button type="submit" className="flex-1 py-3 bg-brand-600 text-white font-bold text-sm hover:bg-brand-700 rounded-xl transition-colors">
+                  Add Accreditation
+                </button>
+              </div>
+            </form>
+          </div>
+        </div>
+      )}
+
+      {/* Image Cropper Modal */}
+      <ImageCropperModal
+        isOpen={cropperState.isOpen}
+        onClose={() => setCropperState({ ...cropperState, isOpen: false })}
+        imageSrc={cropperState.imageSrc}
+        aspectRatio={cropperState.aspectRatio}
+        onCropComplete={handleCropComplete}
+      />
     </div>
   );
 }

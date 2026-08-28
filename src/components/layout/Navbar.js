@@ -60,12 +60,12 @@ function getNavLinks(user) {
 }
 
 function getNavCTA(user) {
-  if (!user) return { href: '/auth/login', label: 'Post Property' };
+  if (!user) return { href: '/auth/login', key: 'nav.cta.postProperty' };
   if (user.role === 'buyer' || ['admin', 'moderator', 'content_manager'].includes(user.role)) return null;
-  if (['owner', 'agent'].includes(user.role)) return { href: '/dashboard/create-listing', label: 'Post Property' };
-  if (user.role === 'builder') return { href: '/dashboard/project', label: 'Post Project' };
-  if (user.role === 'vendor') return { href: '/dashboard/vendor-listing', label: 'Post Service' };
-  return { href: '/dashboard/create-listing', label: 'Post Property' }; // fallback
+  if (['owner', 'agent'].includes(user.role)) return { href: '/dashboard/create-listing', key: 'nav.cta.postProperty' };
+  if (user.role === 'builder') return { href: '/dashboard/project', key: 'nav.cta.postProject' };
+  if (user.role === 'vendor') return { href: '/dashboard/vendor-listing', key: 'nav.cta.postService' };
+  return { href: '/dashboard/create-listing', key: 'nav.cta.postProperty' }; // fallback
 }
 
 const langLabels = { en: 'EN', te: 'తె' };
@@ -155,7 +155,7 @@ export default function Navbar() {
             <div className="hidden lg:flex items-center gap-1">
               {getNavLinks(user).map((link) => (
                 <Link key={link.href} href={link.href} className="px-3 py-2 text-sm font-medium text-ink-500 dark:text-slate-300 hover:text-brand-600 dark:hover:text-brand-400 rounded-lg hover:bg-sand-50 dark:hover:bg-white/5 transition-colors">
-                  {link.label || t(link.key)}
+                  {t(link.key)}
                 </Link>
               ))}
               
@@ -193,7 +193,7 @@ export default function Navbar() {
 
             {getNavCTA(user) && (
               <Link href={getNavCTA(user).href} className="hidden lg:inline-flex items-center px-4 py-2 text-sm font-medium text-ink-600 dark:text-slate-200 border border-ink-200 dark:border-white/15 rounded-full hover:border-brand-400 hover:text-brand-600 dark:hover:text-brand-400 transition-colors">
-                {getNavCTA(user).label}
+                {t(getNavCTA(user).key)}
               </Link>
             )}
 
@@ -291,7 +291,7 @@ export default function Navbar() {
                       </Link>
                       {['admin', 'moderator', 'content_manager'].includes(user.role) && (
                         <Link href="/admin" className="flex items-center gap-2 px-4 py-2 text-sm text-brand-600 hover:bg-sand-50 dark:hover:bg-white/5" onClick={() => setProfileOpen(false)}>
-                          <FiShield size={16} /> {user.role === 'admin' ? t('nav.adminPanel') || 'Admin Panel' : 'Staff Panel'}
+                          <FiShield size={16} /> {user.role === 'admin' ? t('nav.adminPanel') : t('nav.staffPanel')}
                         </Link>
                       )}
                       <button onClick={() => { logout(); setProfileOpen(false); }} className="flex items-center gap-2 w-full px-4 py-2 text-sm text-orange-600 hover:bg-orange-50 dark:hover:bg-white/5">

@@ -84,8 +84,10 @@ export default function AdminNewsletter() {
                 <thead className="bg-slate-50 dark:bg-slate-800/50 text-slate-500 font-medium border-b border-slate-200 dark:border-slate-700">
                   <tr>
                     <th className="px-4 py-3">Email Address</th>
-                    <th className="px-4 py-3">Subscribed On</th>
                     <th className="px-4 py-3">Status</th>
+                    <th className="px-4 py-3">Preferences</th>
+                    <th className="px-4 py-3">Subscribed On</th>
+                    <th className="px-4 py-3">Unsubscribed On</th>
                   </tr>
                 </thead>
                 <tbody className="divide-y divide-slate-100 dark:divide-slate-700/50">
@@ -108,13 +110,33 @@ export default function AdminNewsletter() {
                         <td className="px-4 py-3 font-medium text-slate-900 dark:text-white">
                           {sub.email}
                         </td>
-                        <td className="px-4 py-3 text-slate-500 whitespace-nowrap">
-                          {sub.createdAt ? new Date(sub.createdAt).toLocaleDateString() : 'Unknown'}
+                        <td className="px-4 py-3">
+                          <span className={`px-2 py-1 rounded-md text-[10px] font-bold uppercase tracking-wider ${
+                            sub.status === 'subscribed' 
+                              ? 'bg-green-100 text-green-700' 
+                              : 'bg-red-100 text-red-700'
+                          }`}>
+                            {sub.status || 'Unknown'}
+                          </span>
                         </td>
                         <td className="px-4 py-3">
-                          <span className="px-2 py-1 bg-green-100 text-green-700 rounded-md text-[10px] font-bold uppercase tracking-wider">
-                            {sub.isActive !== false ? 'Active' : 'Unsubscribed'}
-                          </span>
+                          <div className="flex flex-wrap gap-1">
+                            {sub.preferences && sub.preferences.length > 0 ? (
+                              sub.preferences.map((pref, i) => (
+                                <span key={i} className="px-2 py-0.5 bg-slate-100 dark:bg-slate-700 text-slate-600 dark:text-slate-300 rounded text-xs capitalize">
+                                  {pref.replace(/_/g, ' ')}
+                                </span>
+                              ))
+                            ) : (
+                              <span className="text-slate-400 text-xs">None</span>
+                            )}
+                          </div>
+                        </td>
+                        <td className="px-4 py-3 text-slate-500 whitespace-nowrap">
+                          {sub.subscribedAt ? new Date(sub.subscribedAt).toLocaleString() : (sub.createdAt ? new Date(sub.createdAt).toLocaleString() : 'Unknown')}
+                        </td>
+                        <td className="px-4 py-3 text-slate-500 whitespace-nowrap">
+                          {sub.unsubscribedAt ? new Date(sub.unsubscribedAt).toLocaleString() : '—'}
                         </td>
                       </tr>
                     ))

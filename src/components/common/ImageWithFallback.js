@@ -12,6 +12,7 @@ export default function ImageWithFallback({
 }) {
   const [imgSrc, setImgSrc] = useState(src);
   const [hasError, setHasError] = useState(false);
+  const [isLoaded, setIsLoaded] = useState(false);
 
   // If the src changes from outside, reset the error state
   React.useEffect(() => {
@@ -33,12 +34,18 @@ export default function ImageWithFallback({
   }
 
   return (
-    <img
-      src={imgSrc}
-      alt={alt || "Image"}
-      className={className}
-      onError={handleError}
-      {...props}
-    />
+    <div className={`relative overflow-hidden ${className}`}>
+      {!isLoaded && (
+        <div className="absolute inset-0 bg-slate-200 dark:bg-slate-700/50 animate-pulse-subtle" aria-hidden="true" />
+      )}
+      <img
+        src={imgSrc}
+        alt={alt || "Image"}
+        onLoad={() => setIsLoaded(true)}
+        onError={handleError}
+        className={`w-full h-full object-cover transition-opacity duration-500 ease-out ${isLoaded ? 'opacity-100' : 'opacity-0'}`}
+        {...props}
+      />
+    </div>
   );
 }

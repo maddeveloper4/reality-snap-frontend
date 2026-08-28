@@ -12,6 +12,17 @@ import toast from 'react-hot-toast';
 import DocumentViewerModal from '@/components/common/DocumentViewerModal';
 import ImageWithFallback from '@/components/common/ImageWithFallback';
 
+const loadRazorpay = () => {
+  return new Promise((resolve) => {
+    if (window.Razorpay) return resolve(true);
+    const script = document.createElement('script');
+    script.src = 'https://checkout.razorpay.com/v1/checkout.js';
+    script.onload = () => resolve(true);
+    script.onerror = () => resolve(false);
+    document.body.appendChild(script);
+  });
+};
+
 const PropertyMap = dynamic(() => import('@/components/map/PropertyMap'), {
   ssr: false,
   loading: () => <div className="h-full w-full bg-slate-100 animate-pulse"></div>,
@@ -97,12 +108,51 @@ export default function AuctionDetailPage() {
     if (!user) return;
     setEmdLoading(true);
     try {
-      await auctionAPI.lockEmd(auction._id, { paymentMethod: 'online' });
-      toast.success('EMD Paid successfully! You are now eligible to bid.');
-      setEmdStatus('locked');
-      setShowEmdModal(false);
+      const res = await loadRazorpay();
+      if (!res) {
+        toast.error('Razorpay SDK failed to load.');
+        setEmdLoading(false);
+        return;
+      }
+      
+      const emdAmount = auction.emdAmount || (auction.reservePrice * 0.1) || (auction.startingBid * 0.1) || 500000;
+      
+      const options = {
+        key: process.env.NEXT_PUBLIC_RAZORPAY_KEY,
+        amount: Math.round(emdAmount * 100),
+        currency: 'INR',
+        name: 'Reality Snap',
+        description: `EMD for Auction ${auction.auctionId || auction._id}`,
+        handler: async function (response) {
+          try {
+            toast.loading('Verifying payment...', { id: 'emd-payment' });
+            await auctionAPI.lockEmd(auction._id, { 
+              depositAmount: emdAmount,
+              depositTransactionId: response.razorpay_payment_id 
+            });
+            toast.success('EMD Paid successfully! You are now eligible to bid.', { id: 'emd-payment' });
+            setEmdStatus('locked');
+            setShowEmdModal(false);
+          } catch (err) {
+            toast.error(err.response?.data?.message || 'Failed to process EMD payment', { id: 'emd-payment' });
+          }
+        },
+        prefill: {
+          name: user.name || '',
+          email: user.email || '',
+          contact: user.phone || ''
+        },
+        theme: { color: '#f59e0b' }
+      };
+      
+      const paymentObject = new window.Razorpay(options);
+      paymentObject.on('payment.failed', function (response) {
+        toast.error(`Payment failed: ${response.error.description}`);
+      });
+      paymentObject.open();
     } catch (err) {
-      toast.error(err.response?.data?.message || 'Failed to process EMD payment');
+      console.error(err);
+      toast.error('Failed to initiate EMD payment.');
     } finally {
       setEmdLoading(false);
     }
@@ -112,13 +162,51 @@ export default function AuctionDetailPage() {
     if (!user || !registration) return;
     setEscrowLoading(true);
     try {
-      await auctionAPI.settleEscrow(auction._id, registration._id, { paymentMethod: 'online' });
-      toast.success('Escrow settled successfully!');
-      setShowEscrowModal(false);
-      const regRes = await auctionAPI.getMyRegistration(id);
-      setRegistration(regRes.data?.data?.registration || null);
+      const res = await loadRazorpay();
+      if (!res) {
+        toast.error('Razorpay SDK failed to load.');
+        setEscrowLoading(false);
+        return;
+      }
+      
+      const emdAmount = auction.emdAmount || (auction.reservePrice * 0.1) || (auction.startingBid * 0.1) || 500000;
+      const winningBid = auction.winningBid?.amount || auction.currentHighestBid;
+      const remainingBalance = winningBid - emdAmount;
+      
+      const options = {
+        key: process.env.NEXT_PUBLIC_RAZORPAY_KEY,
+        amount: Math.round(remainingBalance * 100),
+        currency: 'INR',
+        name: 'Reality Snap',
+        description: `Escrow Settlement for Auction ${auction.auctionId || auction._id}`,
+        handler: async function (response) {
+          try {
+            toast.loading('Processing escrow settlement...', { id: 'escrow-payment' });
+            await auctionAPI.settleEscrow(auction._id, registration._id, { decision: 'release', refundTransactionId: response.razorpay_payment_id });
+            toast.success('Escrow settled successfully!', { id: 'escrow-payment' });
+            setShowEscrowModal(false);
+            const regRes = await auctionAPI.getMyRegistration(id);
+            setRegistration(regRes.data?.data?.registration || null);
+          } catch (err) {
+            toast.error(err.response?.data?.message || 'Failed to settle escrow', { id: 'escrow-payment' });
+          }
+        },
+        prefill: {
+          name: user.name || '',
+          email: user.email || '',
+          contact: user.phone || ''
+        },
+        theme: { color: '#9333ea' }
+      };
+      
+      const paymentObject = new window.Razorpay(options);
+      paymentObject.on('payment.failed', function (response) {
+        toast.error(`Payment failed: ${response.error.description}`);
+      });
+      paymentObject.open();
     } catch (err) {
-      toast.error(err.response?.data?.message || 'Failed to settle escrow');
+      console.error(err);
+      toast.error('Failed to initiate escrow settlement.');
     } finally {
       setEscrowLoading(false);
     }
@@ -179,7 +267,7 @@ export default function AuctionDetailPage() {
   const mainImage = images[selectedImageIndex]?.url || images[0]?.url;
 
   return (
-    <div className="bg-slate-50 min-h-screen pb-20 pt-20 lg:pt-24">
+    <div className="bg-slate-50 min-h-screen pb-20 pt-6 lg:pt-8">
       <Head>
         <title>{title} | Reality Snap Auctions</title>
       </Head>

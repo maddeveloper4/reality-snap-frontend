@@ -60,6 +60,12 @@ export const authAPI = {
   resetPassword: (data) => api.post('/auth/reset-password', data),
   updateProfile: (data) => api.put('/auth/update-profile', data),
   changePassword: (data) => api.put('/auth/change-password', data),
+  biometricLogin: (data) => api.post('/auth/biometric/login', data),
+  enableBiometric: (data) => api.post('/auth/biometric/enable', data),
+  disableBiometric: () => api.post('/auth/biometric/disable'),
+  getSessions: () => api.get('/auth/sessions'),
+  deleteSession: (id) => api.delete(`/auth/sessions/${id}`),
+  logoutAll: () => api.post('/auth/logout-all'),
 };
 
 export const propertyAPI = {
@@ -94,6 +100,7 @@ export const vendorAPI = {
   create: (data) => api.post('/vendors', data),
   update: (id, data) => api.patch(`/vendors/${id}`, data),
   delete: (id) => api.delete(`/vendors/${id}`),
+  verify: (id, data) => api.patch(`/vendors/${id}/verify`, data),
   getCategories: () => api.get('/vendors/categories'),
   getByCategory: (cat) => api.get(`/vendors/category/${cat}`),
   getMyProfile: () => api.get('/vendors/my-profile'),
@@ -150,15 +157,15 @@ export const projectAPI = {
   create: (data) => api.post('/projects', data),
   update: (id, data) => api.patch(`/projects/${id}`, data),
   delete: (id) => api.delete(`/projects/${id}`),
+  addDocument: (id, data) => api.post(`/projects/${id}/documents`, data),
+  removeDocument: (id, docId) => api.delete(`/projects/${id}/documents/${docId}`),
   addMilestone: (id, data) => api.post(`/projects/${id}/milestones`, data),
   updateMilestone: (id, milestoneId, data) => api.patch(`/projects/${id}/milestones/${milestoneId}`, data),
-  deleteMilestone: (id, milestoneId) => api.delete(`/projects/${id}/milestones/${milestoneId}`),
+  removeMilestone: (id, milestoneId) => api.delete(`/projects/${id}/milestones/${milestoneId}`),
   addFloorPlan: (id, data) => api.post(`/projects/${id}/floor-plans`, data),
-  deleteFloorPlan: (id, floorPlanId) => api.delete(`/projects/${id}/floor-plans/${floorPlanId}`),
+  removeFloorPlan: (id, planId) => api.delete(`/projects/${id}/floor-plans/${planId}`),
   addBankPartner: (id, data) => api.post(`/projects/${id}/bank-partners`, data),
-  deleteBankPartner: (id, partnerId) => api.delete(`/projects/${id}/bank-partners/${partnerId}`),
-  addDocument: (id, data) => api.post(`/projects/${id}/documents`, data),
-  deleteDocument: (id, docId) => api.delete(`/projects/${id}/documents/${docId}`),
+  removeBankPartner: (id, partnerId) => api.delete(`/projects/${id}/bank-partners/${partnerId}`),
 };
 
 export const builderAPI = {
@@ -174,6 +181,9 @@ export const builderAPI = {
   addAward: (id, data) => api.post(`/builders/${id}/awards`, data),
   verifyAward: (id, awardId, data) => api.patch(`/builders/${id}/awards/${awardId}/verify`, data),
   removeAward: (id, awardId) => api.delete(`/builders/${id}/awards/${awardId}`),
+  addAccreditation: (id, data) => api.post(`/builders/${id}/accreditations`, data),
+  verifyAccreditation: (id, accreditationId, data) => api.patch(`/builders/${id}/accreditations/${accreditationId}/verify`, data),
+  removeAccreditation: (id, accreditationId) => api.delete(`/builders/${id}/accreditations/${accreditationId}`),
 };
 
 export const agentAPI = {
@@ -182,6 +192,7 @@ export const agentAPI = {
   create: (data) => api.post('/agents', data),
   update: (id, data) => api.patch(`/agents/${id}`, data),
   delete: (id) => api.delete(`/agents/${id}`),
+  verify: (id, data) => api.patch(`/agents/${id}/verify`, data),
   getStats: (id) => api.get(`/agents/${id}/stats`),
 };
 
@@ -339,11 +350,11 @@ export const paymentAPI = {
   verifyStripe: (data) => api.post('/payments/verify-stripe', data),
   applyCoupon: (data) => api.post('/payments/apply-coupon', data),
   getActiveCoupons: () => api.get('/payments/coupons/active'),
-  getInvoice: (transactionId) => api.get(`/payments/invoice/${transactionId}`, { responseType: 'blob' }),
+  getInvoice: (transactionId) => api.get(`/payments/invoice/${transactionId}`),
   upgradeListing: (data) => api.post('/payments/upgrade-listing', data),
   getMySubscription: () => api.get('/payments/subscription/my'),
   getHistory: () => api.get('/payments/subscription/history'),
-  cancelSubscription: () => api.post('/payments/subscription/cancel'),
+  cancelSubscription: (id) => api.put(`/payments/subscription/${id}/cancel`),
   renewSubscription: () => api.post('/payments/subscription/renew'),
   requestRefund: (data) => api.post('/payments/refund', data),
 };
@@ -393,43 +404,7 @@ export const uploadAPI = {
   deleteFile: (key) => api.delete(`/uploads/${key}`),
 };
 
-export const adminAPI = {
-  getDashboard: () => api.get('/admin/dashboard-stats'),
-  getUsers: (params) => api.get('/users', { params }),
-  createUser: (data) => api.post('/users', data),
-  updateUser: (id, data) => api.patch(`/users/${id}`, data),
-  toggleUserStatus: (id, isActive) => api.patch(`/users/${id}`, { isActive }),
-  deleteUser: (id) => api.delete(`/users/${id}`),
-  getModerationQueue: () => api.get('/admin/moderation-queue'),
-  moderateProperty: (id, data) => api.patch(`/admin/properties/${id}/verify`, data),
-  toggleVerified: (id) => api.put(`/admin/users/${id}/verify-badge`),
-  bulkApprove: (data) => api.post('/admin/bulk-approve', Array.isArray(data) ? { propertyIds: data } : data),
-  getRevenue: (params) => api.get('/admin/revenue', { params }),
-  getSubscriptions: (params) => api.get('/admin/subscriptions', { params }),
-  getAnalytics: () => api.get('/analytics'),
-  getPlatformAnalytics: () => api.get('/analytics'),
-  manageBanners: (data) => api.post('/admin/banners', data),
-  manageSEO: (data) => api.post('/admin/seo', data),
-  getAuditLogs: (params) => api.get('/admin/audit-logs', { params }),
-  exportData: (params) => api.get('/admin/export', { params }),
-  getPendingKYC: () => api.get('/admin/kyc/pending'),
-  approveKYC: (id) => api.patch(`/admin/kyc/${id}/approve`),
-  rejectKYC: (id, reason) => api.patch(`/admin/kyc/${id}/reject`, { reason }),
 
-  // Entity Management (added in feature/bugs)
-  listEntities: (type, params) => api.get(`/admin/entities/${type}`, { params }),
-  getEntity: (type, id) => api.get(`/admin/entities/${type}/${id}`),
-  updateEntity: (type, id, data) => api.put(`/admin/entities/${type}/${id}`, data),
-  deleteEntity: (type, id) => api.delete(`/admin/entities/${type}/${id}`),
-
-  // RBAC Roles
-  getRoles: () => api.get('/admin/roles'),
-  getRole: (id) => api.get(`/admin/roles/${id}`),
-  createRole: (data) => api.post('/admin/roles', data),
-  updateRole: (id, data) => api.put(`/admin/roles/${id}`, data),
-  deleteRole: (id) => api.delete(`/admin/roles/${id}`),
-  assignRole: (userId, roleId) => api.post(`/admin/users/${userId}/assign-role`, { roleId }),
-};
 
 export const userAPI = {
   getProfile: () => api.get('/users/profile'),
@@ -462,7 +437,7 @@ export const chatAPI = {
   getConversation: (id) => api.get(`/chat/conversations/${id}`),
   getMessages: (conversationId, params) => api.get(`/chat/conversations/${conversationId}/messages`, { params }),
   sendMessage: (conversationId, data) => api.post(`/chat/conversations/${conversationId}/messages`, data),
-  sendAttachment: (conversationId, formData) => api.post(`/chat/conversations/${conversationId}/attachment`, formData, { headers: { 'Content-Type': 'multipart/form-data' } }),
+  sendAttachment: (conversationId, formData, config = {}) => api.post(`/chat/conversations/${conversationId}/attachment`, formData, { headers: { 'Content-Type': 'multipart/form-data' }, ...config }),
   markAsRead: (conversationId) => api.patch(`/chat/conversations/${conversationId}/read`),
 };
 
@@ -508,4 +483,64 @@ export const adAPI = {
   getAdminOverview: (params) => api.get('/ads/admin/overview', { params }),
 };
 
+export const notificationsAPI = {
+  // Register this device's FCM token with the backend
+  registerFCMToken: (fcmToken) => api.post('/notifications/fcm-token', { token: fcmToken, platform: 'web' }),
+  // Fetch user notifications
+  getAll: (params) => api.get('/notifications', { params }),
+  markAsRead: (id) => api.patch(`/notifications/${id}/read`),
+  markAllAsRead: () => api.patch('/notifications/read-all'),
+  delete: (id) => api.delete(`/notifications/${id}`),
+};
+
+export const adminAPI = {
+  // Dashboard & Analytics
+  getDashboard: () => api.get('/admin/dashboard-stats'),
+  getAnalytics: (params) => api.get('/analytics', { params }), // Use global analytics route if /admin doesn't have it
+  getRevenue: (params) => api.get('/admin/revenue', { params }),
+
+  // KYC & Verification
+  getPendingKYC: (params) => api.get('/admin/kyc/pending', { params }),
+  approveKYC: (id) => api.patch(`/admin/kyc/${id}/approve`),
+  rejectKYC: (id, reason) => api.patch(`/admin/kyc/${id}/reject`, { reason }),
+
+  // Moderation
+  getModerationQueue: () => api.get('/admin/moderation-queue'),
+  moderateProperty: (id, data) => api.patch(`/admin/properties/${id}/verify`, data),
+  bulkApprove: (data) => api.post('/admin/bulk-approve', data),
+  moderateEntity: (type, id, data) => api.put(`/admin/entities/${type}/${id}`, data),
+  getReportedEntities: (params) => api.get('/admin/entities/reported', { params }), // Fallback/maybe generic entity filter
+  
+  // Entity Management (Generic)
+  listEntities: (type, params) => api.get(`/admin/entities/${type}`, { params }),
+  deleteEntity: (type, id) => api.delete(`/admin/entities/${type}/${id}`),
+
+  // Audit Logs
+  getAuditLogs: (params) => api.get('/admin/audit-logs', { params }),
+
+  // Users & Roles
+  getUsers: (params) => api.get('/admin/entities/users', { params }),
+  createUser: (data) => api.post('/users', data),
+  updateUser: (id, data) => api.put(`/admin/entities/users/${id}`, data),
+  verifyUserBadge: (id, isVerified) => api.put(`/admin/users/${id}/verify-badge`, { isVerified }),
+  assignRole: (id, roleId) => api.post(`/admin/users/${id}/assign-role`, { roleId }),
+  banUser: (id) => api.put(`/admin/entities/users/${id}`, { status: 'banned' }),
+  unbanUser: (id) => api.put(`/admin/entities/users/${id}`, { status: 'active' }),
+  
+  getRoles: () => api.get('/admin/roles'),
+  getRole: (id) => api.get(`/admin/roles/${id}`),
+  createRole: (data) => api.post('/admin/roles', data),
+  updateRole: (id, data) => api.put(`/admin/roles/${id}`, data),
+  deleteRole: (id) => api.delete(`/admin/roles/${id}`),
+
+  // Subscriptions
+  getSubscriptions: (params) => api.get('/admin/subscriptions', { params }),
+
+  // Settings & Exports
+  manageSEO: (data) => api.post('/admin/seo', data),
+  manageBanners: (data) => api.post('/admin/banners', data),
+  exportData: (params) => api.get('/admin/export', { params }),
+};
+
 export default api;
+

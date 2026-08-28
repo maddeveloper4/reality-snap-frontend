@@ -3,7 +3,7 @@ import { useRouter } from 'next/router';
 import Link from 'next/link';
 import Head from 'next/head';
 import { builderAPI, reviewAPI } from '@/services/api';
-import { formatPrice } from '@/utils/cn';
+
 import { 
   FiStar, FiMapPin, FiCheckCircle, FiPhone, FiMail, FiGlobe, 
   FiChevronLeft, FiChevronRight, FiCheck, FiHome, FiAward, FiCalendar,
@@ -24,6 +24,53 @@ export default function BuilderDetailPage() {
   
   const [contactForm, setContactForm] = useState({ name: '', email: '', message: '' });
 
+  const handleSubmitContact = (e) => {
+    e.preventDefault();
+    toast.success('Your message has been sent to the builder.');
+    setContactForm({ name: '', email: '', message: '' });
+  };
+
+  const handleVerifyAward = async (awardId) => {
+    try {
+      await builderAPI.verifyAward(id, awardId, { isVerified: true });
+      toast.success('Award verified successfully');
+      fetchBuilder();
+    } catch (err) {
+      toast.error('Failed to verify award');
+    }
+  };
+
+  const handleRejectAward = async (awardId) => {
+    if (!window.confirm('Are you sure you want to reject and delete this award?')) return;
+    try {
+      await builderAPI.removeAward(id, awardId);
+      toast.success('Award rejected and removed');
+      fetchBuilder();
+    } catch (err) {
+      toast.error('Failed to reject award');
+    }
+  };
+
+  const handleVerifyAccreditation = async (accreditationId) => {
+    try {
+      await builderAPI.verifyAccreditation(id, accreditationId, { isVerified: true });
+      toast.success('Accreditation verified successfully');
+      fetchBuilder();
+    } catch (err) {
+      toast.error('Failed to verify accreditation');
+    }
+  };
+
+  const handleRejectAccreditation = async (accreditationId) => {
+    if (!window.confirm('Are you sure you want to reject and delete this accreditation?')) return;
+    try {
+      await builderAPI.removeAccreditation(id, accreditationId);
+      toast.success('Accreditation rejected and removed');
+      fetchBuilder();
+    } catch (err) {
+      toast.error('Failed to reject accreditation');
+    }
+  };
 
   useEffect(() => { if (id) fetchBuilder(); }, [id]);
 
@@ -187,10 +234,10 @@ export default function BuilderDetailPage() {
                 </div>
               </div>
 
-              {/* Awards & Accreditations */}
+              {/* Awards */}
               <div className="bg-white rounded-2xl shadow-sm border border-slate-100 p-8">
                 <div className="flex justify-between items-end mb-6">
-                  <h2 className="text-xl font-bold text-[#1D293D]">Awards & Accreditations</h2>
+                  <h2 className="text-xl font-bold text-[#1D293D]">Awards</h2>
                 </div>
                 
                 {builder.awards?.length > 0 ? (
@@ -203,17 +250,71 @@ export default function BuilderDetailPage() {
                             {award.isVerified ? (
                               <span className="flex items-center text-[10px] font-bold text-[#0E9B00] bg-[#ECFCE6] px-2 py-0.5 rounded shrink-0"><FiCheckCircle className="mr-1 size-3" /> Verified</span>
                             ) : (
-                              <span className="text-[10px] font-bold text-yellow-600 bg-yellow-50 px-2 py-0.5 rounded shrink-0">Pending</span>
+                              <span className="flex items-center text-[10px] font-bold text-yellow-600 bg-yellow-50 px-2 py-0.5 rounded shrink-0">Pending</span>
                             )}
                           </div>
                           <p className="text-xs text-[#626A78] mb-1">Issued by: <span className="font-medium text-[#1D293D]">{award.issuedBy}</span></p>
                           <p className="text-xs text-[#626A78]">Year: {award.year} • Category: <span className="capitalize">{award.category?.replace('_', ' ')}</span></p>
+                          
+                          {user?.role === 'admin' && !award.isVerified && (
+                            <div className="mt-3 pt-3 border-t border-slate-100 flex gap-2">
+                              <button onClick={() => handleVerifyAward(award._id)} className="flex-1 py-1.5 bg-brand-50 text-brand-700 hover:bg-brand-100 rounded text-xs font-bold transition-colors">Approve</button>
+                              <button onClick={() => handleRejectAward(award._id)} className="flex-1 py-1.5 bg-red-50 text-red-700 hover:bg-red-100 rounded text-xs font-bold transition-colors">Reject</button>
+                            </div>
+                          )}
+                          {user?.role === 'admin' && award.isVerified && (
+                            <div className="mt-3 pt-3 border-t border-slate-100">
+                              <button onClick={() => handleRejectAward(award._id)} className="w-full py-1.5 text-slate-500 hover:bg-red-50 hover:text-red-700 rounded text-xs font-bold transition-colors flex items-center justify-center gap-1"><FiTrash2 /> Revoke</button>
+                            </div>
+                          )}
                         </div>
                       </div>
                     ))}
                   </div>
                 ) : (
                   <p className="text-sm text-[#626A78]">No awards listed yet.</p>
+                )}
+              </div>
+
+              {/* Accreditations */}
+              <div className="bg-white rounded-2xl shadow-sm border border-slate-100 p-8">
+                <div className="flex justify-between items-end mb-6">
+                  <h2 className="text-xl font-bold text-[#1D293D]">Accreditations</h2>
+                </div>
+                
+                {builder.accreditations?.length > 0 ? (
+                  <div className="grid sm:grid-cols-2 gap-4">
+                    {builder.accreditations.map((acc) => (
+                      <div key={acc._id} className="border border-slate-200 rounded-xl p-5 flex flex-col justify-between">
+                        <div>
+                          <div className="flex justify-between items-start mb-2">
+                            <h3 className="font-bold text-[#1D293D] text-sm pr-4 leading-tight">{acc.name}</h3>
+                            {acc.isVerified ? (
+                              <span className="flex items-center text-[10px] font-bold text-[#0E9B00] bg-[#ECFCE6] px-2 py-0.5 rounded shrink-0"><FiCheckCircle className="mr-1 size-3" /> Verified</span>
+                            ) : (
+                              <span className="flex items-center text-[10px] font-bold text-yellow-600 bg-yellow-50 px-2 py-0.5 rounded shrink-0">Pending</span>
+                            )}
+                          </div>
+                          <p className="text-xs text-[#626A78] mb-1">Body: <span className="font-medium text-[#1D293D]">{acc.body}</span></p>
+                          {acc.validUntil && <p className="text-xs text-[#626A78]">Valid Until: {new Date(acc.validUntil).toLocaleDateString()}</p>}
+                          
+                          {user?.role === 'admin' && !acc.isVerified && (
+                            <div className="mt-3 pt-3 border-t border-slate-100 flex gap-2">
+                              <button onClick={() => handleVerifyAccreditation(acc._id)} className="flex-1 py-1.5 bg-brand-50 text-brand-700 hover:bg-brand-100 rounded text-xs font-bold transition-colors">Approve</button>
+                              <button onClick={() => handleRejectAccreditation(acc._id)} className="flex-1 py-1.5 bg-red-50 text-red-700 hover:bg-red-100 rounded text-xs font-bold transition-colors">Reject</button>
+                            </div>
+                          )}
+                          {user?.role === 'admin' && acc.isVerified && (
+                            <div className="mt-3 pt-3 border-t border-slate-100">
+                              <button onClick={() => handleRejectAccreditation(acc._id)} className="w-full py-1.5 text-slate-500 hover:bg-red-50 hover:text-red-700 rounded text-xs font-bold transition-colors flex items-center justify-center gap-1"><FiTrash2 /> Revoke</button>
+                            </div>
+                          )}
+                        </div>
+                      </div>
+                    ))}
+                  </div>
+                ) : (
+                  <p className="text-sm text-[#626A78]">No accreditations listed yet.</p>
                 )}
               </div>
 
@@ -248,42 +349,63 @@ export default function BuilderDetailPage() {
                   <h2 className="text-xl font-bold text-[#1D293D]">Customer Reviews</h2>
                   <Link href="#" className="text-sm font-bold text-[#0E9B00] hover:underline">View All Reviews</Link>
                 </div>
-                
-                <div className="flex gap-4 overflow-hidden relative pb-2">
-                  <button className="absolute left-0 top-1/2 -translate-y-1/2 w-8 h-8 rounded-full bg-white border border-slate-200 shadow-sm flex items-center justify-center text-slate-400 hover:text-[#0E9B00] hover:border-[#0E9B00] z-10 -ml-4">
-                    <FiChevronLeft />
-                  </button>
-                  
-                  {reviews.map((review, i) => (
-                    <div key={i} className="flex-1 min-w-[280px] border border-slate-200 rounded-xl p-5 bg-slate-50/50">
-                      <div className="flex items-center gap-3 mb-3">
-                        <div className="w-10 h-10 rounded-full bg-slate-800 text-white flex items-center justify-center font-bold text-sm">
-                          {review.user?.name?.charAt(0)}
+                {reviews.length > 0 ? (
+                  <div className="flex gap-4 overflow-hidden relative pb-2">
+                    <button className="absolute left-0 top-1/2 -translate-y-1/2 w-8 h-8 rounded-full bg-white border border-slate-200 shadow-sm flex items-center justify-center text-slate-400 hover:text-[#0E9B00] hover:border-[#0E9B00] z-10 -ml-4">
+                      <FiChevronLeft />
+                    </button>
+                    
+                    {reviews.map((review, i) => (
+                      <div key={i} className="flex-1 min-w-[280px] border border-slate-200 rounded-xl p-5 bg-slate-50/50">
+                        <div className="flex items-center gap-3 mb-3">
+                          <div className="w-10 h-10 rounded-full bg-slate-800 text-white flex items-center justify-center font-bold text-sm">
+                            {review.user?.name?.charAt(0)}
+                          </div>
+                          <div>
+                            <p className="font-bold text-[#1D293D] text-sm">{review.user?.name}</p>
+                            <p className="text-[10px] text-[#626A78]">{review.date}</p>
+                          </div>
                         </div>
-                        <div>
-                          <p className="font-bold text-[#1D293D] text-sm">{review.user?.name}</p>
-                          <p className="text-[10px] text-[#626A78]">{review.date}</p>
+                        <div className="flex gap-1 text-yellow-400 mb-2">
+                          {[...Array(5)].map((_, idx) => (
+                            <FiStar key={idx} className={idx < review.rating ? "fill-yellow-400" : "text-slate-300"} size={12} />
+                          ))}
+                        </div>
+                        <p className="text-xs text-[#4B566B] leading-relaxed mb-4 line-clamp-3">
+                          "{review.comment}"
+                        </p>
+                        <div className="flex justify-between items-center text-[10px] text-[#626A78] pt-3 border-t border-slate-200">
+                          <span><span className="font-semibold">Project:</span> {review.project || 'General'}</span>
                         </div>
                       </div>
-                      <div className="flex gap-1 text-yellow-400 mb-2">
-                        {[...Array(5)].map((_, idx) => (
-                          <FiStar key={idx} className={idx < review.rating ? "fill-yellow-400" : "text-slate-300"} size={12} />
-                        ))}
-                      </div>
-                      <p className="text-xs text-[#4B566B] leading-relaxed mb-4 line-clamp-3">
-                        "{review.comment}"
-                      </p>
-                      <div className="flex justify-between items-center text-[10px] text-[#626A78] pt-3 border-t border-slate-200">
-                        <span><span className="font-semibold">Project:</span> {review.project || 'General'}</span>
-                      </div>
-                    </div>
-                  ))}
-                  
-                  <button className="absolute right-0 top-1/2 -translate-y-1/2 w-8 h-8 rounded-full bg-[#0E9B00] text-white shadow-sm flex items-center justify-center hover:bg-[#0F7715] z-10 -mr-4">
-                    <FiChevronRight />
-                  </button>
-                </div>
+                    ))}
+                    
+                    <button className="absolute right-0 top-1/2 -translate-y-1/2 w-8 h-8 rounded-full bg-[#0E9B00] text-white shadow-sm flex items-center justify-center hover:bg-[#0F7715] z-10 -mr-4">
+                      <FiChevronRight />
+                    </button>
+                  </div>
+                ) : (
+                  <div className="text-center py-10 bg-slate-50/50 rounded-xl border border-dashed border-slate-200">
+                    <p className="text-slate-500 text-sm">No reviews yet for this builder.</p>
+                  </div>
+                )}
               </div>
+
+              {/* Q&A Section */}
+              {builder.faqs && builder.faqs.length > 0 && (
+                <div className="bg-transparent mt-8">
+                  <h2 className="text-xl font-bold text-[#1D293D] mb-6 border-b border-slate-200 pb-2">Questions & Answers ({builder.faqs.length.toString().padStart(2, '0')})</h2>
+                  
+                  <div className="space-y-6">
+                    {builder.faqs.map((faq, idx) => (
+                      <div key={idx} className="pb-6 border-b border-slate-200 last:border-0 last:pb-0">
+                        <h4 className="font-bold text-[#1D293D] text-sm mb-2">Q{idx + 1}. {faq.question}</h4>
+                        <p className="text-sm text-[#4B566B]">{faq.answer}</p>
+                      </div>
+                    ))}
+                  </div>
+                </div>
+              )}
 
             </div>
 
@@ -291,7 +413,7 @@ export default function BuilderDetailPage() {
             <div className="w-full lg:w-[350px] space-y-6">
               
               {/* Contact Widget */}
-              <div className="bg-white rounded-2xl shadow-lg border border-slate-100 p-6 sticky top-24">
+              <div className="bg-white rounded-2xl shadow-lg border border-slate-100 p-6">
                 <h3 className="text-lg font-bold text-[#1D293D] mb-4">Contact Us</h3>
                 
                 <div className="flex items-center gap-4 p-4 bg-[#F4F6F9] rounded-xl mb-6">

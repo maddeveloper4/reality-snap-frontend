@@ -71,7 +71,7 @@ export default function LandingPage() {
   }, [user]);
 
   return (
-    <div className="bg-white min-h-screen">
+    <div className="bg-[var(--background)] min-h-screen">
       <Head>
         <title>Reality Snap - Find Your Dream Property</title>
       </Head>

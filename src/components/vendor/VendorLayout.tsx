@@ -1,5 +1,5 @@
 import React, { useEffect } from 'react';
-import { useRouter } from 'next/navigation';
+import { useRouter } from 'next/router';
 import SidebarNav from '@/components/vendor/SidebarNav';
 
 import { useAuth } from '@/context/AuthContext';

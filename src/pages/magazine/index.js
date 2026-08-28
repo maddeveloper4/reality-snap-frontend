@@ -7,8 +7,8 @@ import { FiSearch } from 'react-icons/fi';
 const categories = [
   { id: '', name: 'All' },
   { id: 'news', name: 'News' },
-  { id: 'buying_guide', name: 'Buying Guides' },
-  { id: 'market_trends', name: 'Market Trends' },
+  { id: 'market_trends', name: 'Market Reports' },
+  { id: 'buying_guide', name: 'Buyer Guides' },
   { id: 'magazine_edition', name: 'Magazine Editions' },
 ];
 

@@ -7,10 +7,21 @@ jest.mock('next/router', () => ({
   useRouter: jest.fn(),
 }));
 
+jest.mock('@/context/AuthContext', () => ({
+  useAuth: jest.fn(),
+}));
+
 describe('VendorLayout', () => {
   beforeEach(() => {
     (useRouter as jest.Mock).mockReturnValue({
       push: jest.fn(),
+    });
+    const { useAuth } = require('@/context/AuthContext');
+    (useAuth as jest.Mock).mockReturnValue({
+      user: { name: 'Vendor User', role: 'vendor' },
+      loading: false,
+      checkAuth: jest.fn(),
+      logout: jest.fn()
     });
   });
 

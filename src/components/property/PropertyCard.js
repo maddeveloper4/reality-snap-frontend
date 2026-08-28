@@ -2,7 +2,7 @@
 import { useState } from 'react';
 import Link from 'next/link';
 import { useAuth } from '@/context/AuthContext';
-import { FiMapPin, FiHeart, FiEdit2, FiTrash2, FiCheckCircle } from 'react-icons/fi';
+import { FiMapPin, FiHeart, FiEdit2, FiTrash2, FiCheckCircle, FiGitMerge } from 'react-icons/fi';
 import { LuBedDouble, LuBath, LuRuler } from 'react-icons/lu';
 import { MdOutlineApartment } from 'react-icons/md';
 import { formatPrice } from '@/utils/cn';
@@ -42,11 +42,16 @@ export default function PropertyCard({
   const isSaved = isControlled ? initialSaved : localSaved;
   const { user } = useAuth();
   const isAdmin = user && ['admin', 'moderator', 'content_manager'].includes(user.role);
+  
+  // Conditionally use compare context (since this component might be used where CompareProvider isn't ready, though it's global now)
+  const compareContext = require('@/context/CompareContext');
+  const { compareIds = [], toggleCompare } = compareContext.useCompare ? compareContext.useCompare() : {};
+  const isCompared = compareIds.includes(property?._id);
 
   if (!property) return null;
 
   const {
-    _id,
+    _id: propId,
     title,
     price,
     media,
@@ -59,13 +64,13 @@ export default function PropertyCard({
   const bathrooms = property.features?.bathrooms || property.bathrooms;
   const area = property.features?.areaSqFt || property.area;
 
-  const link = href || `/properties/${_id}`;
+  const link = href || `/properties/${propId}`;
   const cover = media?.[0]?.url || media?.[0];
   const locality = [address?.locality, address?.city].filter(Boolean).join(', ');
   const isLand = propertyType === 'land' || propertyType === 'plot';
 
   return (
-    <article className="group flex flex-col rounded-2xl border border-ink-100 dark:border-white/10 bg-white dark:bg-[var(--card)] p-3 shadow-soft transition hover:shadow-lift">
+    <article className="group flex flex-col rounded-2xl border border-ink-100 dark:border-white/10 bg-white dark:bg-[var(--card)] p-3 shadow-soft transition-all duration-300 hover:-translate-y-1.5 hover:shadow-lift">
       <div className="relative overflow-hidden rounded-xl">
         <Link href={link} className="block aspect-[4/3] bg-ink-50 dark:bg-white/5">
           {cover ? (
@@ -73,7 +78,7 @@ export default function PropertyCard({
               src={cover}
               alt={title || 'Property'}
               loading="lazy"
-              className="h-full w-full object-cover transition duration-300 group-hover:scale-[1.03]"
+              className="h-full w-full object-cover transition-transform duration-700 ease-out group-hover:scale-110"
             />
           ) : (
             <span className="grid h-full w-full place-items-center text-ink-300">
@@ -94,7 +99,7 @@ export default function PropertyCard({
               onClick={(e) => {
                 e.preventDefault();
                 e.stopPropagation();
-                window.location.href = `/admin/properties/${_id}/edit`;
+                window.location.href = `/admin/properties/${propId}/edit`;
               }}
               className="grid h-8 w-8 place-items-center rounded-full bg-blue-500/90 text-white shadow-sm backdrop-blur transition hover:scale-105 active:scale-95"
               title="Edit Property"
@@ -106,7 +111,7 @@ export default function PropertyCard({
                 e.preventDefault();
                 e.stopPropagation();
                 if (window.confirm('Delete this property?')) {
-                  console.log('Delete property', _id);
+                  console.log('Delete property', propId);
                   // Implement actual delete logic here in the future
                 }
               }}
@@ -118,35 +123,54 @@ export default function PropertyCard({
           </div>
         )}
 
-        <button
-          type="button"
-          onClick={async (e) => {
-            e.preventDefault();
-            e.stopPropagation();
-            if (isControlled) {
-              onToggleSave(property);
-            } else {
-              if (!user) {
-                toast.error('Please login to save properties');
-                return;
+        <div className="absolute right-3 top-3 flex flex-col gap-2 z-10">
+          <button
+            type="button"
+            onClick={async (e) => {
+              e.preventDefault();
+              e.stopPropagation();
+              if (isControlled) {
+                onToggleSave(property);
+              } else {
+                if (!user) {
+                  toast.error('Please login to save properties');
+                  return;
+                }
+                const newSavedState = !localSaved;
+                setLocalSaved(newSavedState);
+                try {
+                  await propertyAPI.save(propId);
+                  toast.success(newSavedState ? 'Property saved!' : 'Property removed from saved');
+                } catch (err) {
+                  setLocalSaved(!newSavedState); // Revert on failure
+                  toast.error('Failed to save property');
+                }
               }
-              const newSavedState = !localSaved;
-              setLocalSaved(newSavedState);
-              try {
-                await propertyAPI.save(_id);
-                toast.success(newSavedState ? 'Property saved!' : 'Property removed from saved');
-              } catch (err) {
-                setLocalSaved(!newSavedState); // Revert on failure
-                toast.error('Failed to save property');
-              }
-            }
-          }}
-          aria-label={isSaved ? 'Remove from favourites' : 'Save to favourites'}
-          aria-pressed={isSaved}
-          className="absolute right-3 top-3 grid h-9 w-9 place-items-center rounded-full bg-white/95 text-ink-600 shadow-sm backdrop-blur transition hover:scale-105 hover:text-brand-600 active:scale-95"
-        >
-          <FiHeart size={17} className={isSaved ? 'fill-brand-500 text-brand-500' : ''} />
-        </button>
+            }}
+            aria-label={isSaved ? 'Remove from favourites' : 'Save to favourites'}
+            aria-pressed={isSaved}
+            className="grid h-9 w-9 place-items-center rounded-full bg-white/95 text-ink-600 shadow-sm backdrop-blur transition hover:scale-105 hover:text-brand-600 active:scale-95"
+          >
+            <FiHeart size={17} className={isSaved ? 'fill-brand-500 text-brand-500' : ''} />
+          </button>
+          
+          {toggleCompare && (
+            <button
+              type="button"
+              onClick={(e) => {
+                e.preventDefault();
+                e.stopPropagation();
+                toggleCompare(propId);
+              }}
+              aria-label={isCompared ? 'Remove from comparison' : 'Add to compare'}
+              aria-pressed={isCompared}
+              title="Compare Property"
+              className="grid h-9 w-9 place-items-center rounded-full bg-white/95 text-ink-600 shadow-sm backdrop-blur transition hover:scale-105 hover:text-brand-600 active:scale-95"
+            >
+              <FiGitMerge size={17} className={isCompared ? 'text-brand-500' : ''} />
+            </button>
+          )}
+        </div>
       </div>
 
       <div className="flex flex-1 flex-col px-1 pt-3.5">

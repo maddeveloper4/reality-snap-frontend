@@ -111,6 +111,10 @@ export default function BuildersPage() {
                       src={builder.coverImage || builder.projectImage || builder.images?.[0]?.url || `https://via.placeholder.com/600x400?text=${builder.name}`} 
                       alt={builder.name} 
                       className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500" 
+                      onError={(e) => {
+                        e.target.onerror = null;
+                        e.target.src = `https://via.placeholder.com/600x400?text=${encodeURIComponent(builder.name || 'Builder')}`;
+                      }}
                     />
                     
                     {/* Floating Builder Logo */}

@@ -24,16 +24,16 @@ export default function PopularLocalitiesSection({ hotspots = [] }) {
   }));
 
   return (
-    <div className="py-20 px-4 bg-slate-50 border-y border-slate-200">
+    <div className="py-20 px-4 bg-slate-50 dark:bg-ink-900/40 border-y border-slate-200 dark:border-white/10">
       <div className="max-w-7xl mx-auto">
         <div className="text-center mb-12">
-          <h2 className="text-3xl font-bold text-slate-900">Properties by Area</h2>
-          <p className="text-slate-500 mt-2">Find properties in your preferred areas of Hyderabad</p>
+          <h2 className="text-3xl font-bold text-slate-900 dark:text-white">Properties by Area</h2>
+          <p className="text-slate-500 dark:text-slate-400 mt-2">Find properties in your preferred areas of Hyderabad</p>
         </div>
         
         <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
           {localities.map((loc, i) => (
-            <Link href={`/properties?locality=${loc.title}`} key={i} className="group relative h-64 rounded-2xl overflow-hidden shadow-sm bg-slate-100">
+            <Link href={`/properties?locality=${loc.title}`} key={i} className="group relative h-64 rounded-2xl overflow-hidden shadow-sm bg-slate-100 dark:bg-white/5">
               <ImageWithFallback src={loc.image} alt={loc.title} className="w-full h-full object-cover group-hover:scale-110 transition-transform duration-500" />
               <div className="absolute inset-0 bg-gradient-to-t from-black/80 via-black/20 to-transparent"></div>
               <div className="absolute inset-0 p-6 flex flex-col justify-end">

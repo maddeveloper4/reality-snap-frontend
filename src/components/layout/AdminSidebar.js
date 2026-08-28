@@ -2,6 +2,7 @@
 import Link from 'next/link';
 import { useRouter } from 'next/router';
 import { useAuth } from '@/context/AuthContext';
+import { useLanguage } from '@/context/LanguageContext';
 import {
   FiUsers, FiShield, FiDollarSign, FiTrendingUp, FiBarChart2, FiFileText,
   FiPackage, FiSettings, FiLogOut, FiHome, FiGrid, FiBriefcase, FiLayers,
@@ -51,13 +52,14 @@ export function getAdminLinks(role) {
     { href: '/admin/newsletter', label: 'Newsletter', icon: FiMail },
     { href: '/admin/support', label: 'Support Tickets', icon: FiHelpCircle },
     { href: '/admin/audit-logs', label: 'Audit Logs', icon: FiActivity },
-    { href: '/admin/settings', label: 'Settings', icon: FiSettings },
+    { href: '/admin/settings', label: 'Platform Settings', icon: FiSettings },
   ];
 }
 
 export default function AdminSidebar() {
   const router = useRouter();
   const { logout, user } = useAuth();
+  const { t } = useLanguage();
   const isActive = (href) => router.pathname === href;
 
   if (!user) return null;
@@ -67,29 +69,35 @@ export default function AdminSidebar() {
   return (
     <>
       {/* Desktop rail */}
-      <aside className="w-64 shrink-0 min-h-[calc(100vh-64px)] bg-white dark:bg-ink-900 border-r border-ink-100 dark:border-white/10 p-4 hidden lg:block">
-        <h2 className="text-xs font-semibold text-ink-300 uppercase tracking-wider mb-3 px-3">Admin Panel</h2>
+      <aside className="w-64 shrink-0 h-[calc(100vh-64px)] sticky top-16 overflow-y-auto bg-white dark:bg-ink-900 border-r border-ink-100 dark:border-white/10 p-4 hidden lg:block">
+        <h2 className="text-xs font-semibold text-ink-300 uppercase tracking-wider mb-3 px-3">{t('Admin Panel')}</h2>
         <nav className="space-y-1">
           {adminLinks.map(({ href, label, icon: Icon }) => (
             <Link
               key={href}
               href={href}
               aria-current={isActive(href) ? 'page' : undefined}
-              className={`flex items-center gap-3 px-3 py-2.5 rounded-lg text-sm font-medium transition ${
+              className={`group flex items-center gap-3 px-3 py-2.5 rounded-lg text-sm font-medium transition ${
                 isActive(href)
                   ? 'bg-brand-50 dark:bg-brand-500/15 text-brand-600 dark:text-brand-400'
                   : 'text-ink-600 dark:text-slate-300 hover:bg-ink-50 dark:hover:bg-white/5'
               }`}
             >
-              <Icon size={18} /> {label}
+              <span className="transition-transform duration-300 ease-[cubic-bezier(0.34,1.56,0.64,1)] group-hover:-translate-y-1">
+                <Icon size={16} />
+              </span> 
+              {t(label)}
             </Link>
           ))}
         </nav>
         <button
           onClick={logout}
-          className="flex items-center gap-3 px-3 py-2.5 mt-4 text-sm font-medium text-orange-600 hover:bg-orange-50 dark:hover:bg-orange-500/10 rounded-lg w-full"
+          className="group flex items-center gap-3 px-3 py-2.5 mt-4 text-sm font-medium text-orange-600 hover:bg-orange-50 dark:hover:bg-orange-500/10 rounded-lg w-full"
         >
-          <FiLogOut size={18} /> Logout
+          <span className="transition-transform duration-300 ease-[cubic-bezier(0.34,1.56,0.64,1)] group-hover:-translate-y-1">
+            <FiLogOut size={18} />
+          </span> 
+          {t('nav.logout')}
         </button>
       </aside>
 
@@ -109,7 +117,7 @@ export default function AdminSidebar() {
                 : 'bg-ink-50 dark:bg-white/5 text-ink-600 dark:text-slate-300'
             }`}
           >
-            <Icon size={13} /> {label}
+            <Icon size={13} /> {t(label)}
           </Link>
         ))}
       </nav>

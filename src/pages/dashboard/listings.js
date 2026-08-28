@@ -7,6 +7,16 @@ import { formatPrice } from '@/utils/cn';
 import { FiDollarSign, FiPlus, FiEdit2, FiTrash2, FiEye, FiHome,  FiStar, FiZap, FiUploadCloud, FiImage, FiX } from 'react-icons/fi';
 import toast from 'react-hot-toast';
 
+const loadRazorpay = () => {
+  return new Promise((resolve) => {
+    if (window.Razorpay) return resolve(true);
+    const script = document.createElement('script');
+    script.src = 'https://checkout.razorpay.com/v1/checkout.js';
+    script.onload = () => resolve(true);
+    script.onerror = () => resolve(false);
+    document.body.appendChild(script);
+  });
+};
 
 export default function DashboardListings() {
   const { user, loading: authLoading } = useAuth();
@@ -93,6 +103,12 @@ export default function DashboardListings() {
     e.preventDefault();
     setBoosting(true);
     try {
+      const res = await loadRazorpay();
+      if (!res) {
+        toast.error('Razorpay SDK failed to load.');
+        setBoosting(false);
+        return;
+      }
       const { data } = await paymentAPI.upgradeListing({ propertyId: boostProperty._id, plan: boostPlan });
       // If Razorpay order is returned, open payment
       if (data.data?.orderId) {

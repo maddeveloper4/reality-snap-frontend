@@ -6,26 +6,26 @@ import Logo from '@/components/layout/Logo';
 
 export default function Footer() {
   return (
-    <footer className="bg-[#F4F6F9] border-t border-slate-200 text-[#4B566B]">
+    <footer className="bg-[#F4F6F9] dark:bg-slate-900 border-t border-slate-200 dark:border-slate-800 text-[#4B566B] dark:text-slate-400">
       <div className="max-w-7xl mx-auto px-4 py-12">
         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-12 gap-8 lg:gap-12">
-          
+            
           {/* Column 1: Brand & Description */}
           <div className="lg:col-span-4">
             <Link href="/" className="inline-flex mb-6" aria-label="Reality Snap home">
-              <Logo size={32} textClassName="text-[#1D293D]" accentClassName="text-[#0E9B00]" />
+              <Logo size={32} textClassName="text-[#1D293D] dark:text-white" accentClassName="text-[#0E9B00]" />
             </Link>
-            <p className="text-sm text-[#626A78] mb-4 max-w-sm leading-relaxed">
+            <p className="text-sm text-[#626A78] dark:text-slate-400 mb-4 max-w-sm leading-relaxed">
               Hyderabad&apos;s comprehensive real estate marketplace.
             </p>
-            <p className="text-sm text-[#626A78] max-w-sm leading-relaxed">
+            <p className="text-sm text-[#626A78] dark:text-slate-400 max-w-sm leading-relaxed">
               Find your dream property, connect with agents, explore new projects, and make informed investment decisions with AI-powered insights.
             </p>
           </div>
 
           {/* Column 2: Explore */}
           <div className="lg:col-span-2">
-            <h3 className="font-semibold text-[#1D293D] mb-6">Explore</h3>
+            <h3 className="font-semibold text-[#1D293D] dark:text-white mb-6">Explore</h3>
             <ul className="space-y-3 text-sm">
               <li><Link href="/properties?listingType=sale" className="hover:text-[#0E9B00] transition-colors">Buy Property</Link></li>
               <li><Link href="/properties?listingType=rent" className="hover:text-[#0E9B00] transition-colors">Rent Property</Link></li>
@@ -41,13 +41,13 @@ export default function Footer() {
 
           {/* Column 3: Tools */}
           <div className="lg:col-span-2">
-            <h3 className="font-semibold text-[#1D293D] mb-6">Tools</h3>
+            <h3 className="font-semibold text-[#1D293D] dark:text-white mb-6">Tools</h3>
             <ul className="space-y-3 text-sm">
               <li><Link href="/ai/emi-calculator" className="hover:text-[#0E9B00] transition-colors">EMI Calculator</Link></li>
               <li><Link href="/ai/affordability" className="hover:text-[#0E9B00] transition-colors">Affordability Check</Link></li>
               <li><Link href="/compare" className="hover:text-[#0E9B00] transition-colors">Compare Properties</Link></li>
               <li><Link href="/hotspots" className="hover:text-[#0E9B00] transition-colors">Market Hotspots</Link></li>
-              <li><Link href="/map" className="hover:text-[#0E9B00] transition-colors">Property Map</Link></li>
+              <li><Link href="/properties?view=map" className="hover:text-[#0E9B00] transition-colors">Property Map</Link></li>
               <li><Link href="/saved-searches" className="hover:text-[#0E9B00] transition-colors">Saved Searches</Link></li>
               <li><Link href="/pricing" className="hover:text-[#0E9B00] transition-colors">Pricing Plans</Link></li>
             </ul>
@@ -57,7 +57,7 @@ export default function Footer() {
           <div className="lg:col-span-4">
             <div className="grid grid-cols-2 gap-6 mb-6">
               <div>
-                <h3 className="font-semibold text-[#1D293D] mb-4">Company</h3>
+                <h3 className="font-semibold text-[#1D293D] dark:text-white mb-4">Company</h3>
                 <ul className="space-y-3 text-sm">
                   <li><Link href="/about" className="hover:text-[#0E9B00] transition-colors">About Us</Link></li>
                   <li><Link href="/careers" className="hover:text-[#0E9B00] transition-colors">Careers</Link></li>
@@ -66,7 +66,7 @@ export default function Footer() {
                 </ul>
               </div>
               <div>
-                <h3 className="font-semibold text-[#1D293D] mb-4">Legal</h3>
+                <h3 className="font-semibold text-[#1D293D] dark:text-white mb-4">Legal</h3>
                 <ul className="space-y-3 text-sm">
                   <li><Link href="/privacy" className="hover:text-[#0E9B00] transition-colors">Privacy Policy</Link></li>
                   <li><Link href="/terms" className="hover:text-[#0E9B00] transition-colors">Terms of Use</Link></li>
@@ -76,7 +76,7 @@ export default function Footer() {
               </div>
             </div>
 
-            <div className="space-y-3 text-sm text-[#626A78]">
+            <div className="space-y-3 text-sm text-[#626A78] dark:text-slate-400">
               <div className="flex items-start gap-3">
                 <FiMapPin size={16} className="mt-0.5 shrink-0" /> 
                 <span>Hyderabad, Telangana, India</span>
@@ -90,7 +90,7 @@ export default function Footer() {
                 <span>+91 9550100002</span>
               </a>
             </div>
-            <div className="flex gap-4 mt-6 text-[#626A78]">
+            <div className="flex gap-4 mt-6 text-[#626A78] dark:text-slate-400">
               <a href="#" aria-label="Facebook" className="hover:text-[#0E9B00] transition-colors"><FaFacebook size={18} /></a>
               <a href="#" aria-label="Twitter" className="hover:text-[#0E9B00] transition-colors"><FaTwitter size={18} /></a>
               <a href="#" aria-label="Instagram" className="hover:text-[#0E9B00] transition-colors"><FaInstagram size={18} /></a>
@@ -102,9 +102,9 @@ export default function Footer() {
         </div>
 
         {/* Bottom Row */}
-        <div className="border-t border-slate-200 mt-12 pt-6 flex flex-col sm:flex-row items-center justify-between gap-4">
-          <p className="text-sm text-[#626A78]">&copy; 2026 Reality Snap. All rights reserved.</p>
-          <p className="text-xs text-[#626A78]">Made with ❤️ in Hyderabad</p>
+        <div className="border-t border-slate-200 dark:border-slate-800 mt-12 pt-6 flex flex-col sm:flex-row items-center justify-between gap-4">
+          <p className="text-sm text-[#626A78] dark:text-slate-400">&copy; 2026 Reality Snap. All rights reserved.</p>
+          <p className="text-xs text-[#626A78] dark:text-slate-400">Made with ❤️ in Hyderabad</p>
         </div>
       </div>
     </footer>

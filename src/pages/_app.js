@@ -4,6 +4,7 @@ import { Inter } from 'next/font/google';
 import { ThemeProvider } from 'next-themes';
 import { AuthProvider } from '@/context/AuthContext';
 import { LanguageProvider } from '@/context/LanguageContext';
+import { CompareProvider } from '@/context/CompareContext';
 import { GoogleOAuthProvider } from '@react-oauth/google';
 import { Toaster, ToastBar, toast } from 'react-hot-toast';
 import Navbar from '@/components/layout/Navbar';
@@ -13,9 +14,13 @@ import MobileTabBar from '@/components/layout/MobileTabBar';
 import Footer from '@/components/layout/Footer';
 import CookieConsent from '@/components/layout/CookieConsent';
 import FloatingChatWidget from '@/components/chat/FloatingChatWidget';
+import CompareFloatingBar from '@/components/property/CompareFloatingBar';
 import Head from 'next/head';
 import { useRouter } from 'next/router';
-import { useEffect, useState } from 'react';
+import { useEffect, useState, useCallback } from 'react';
+import { useFCM } from '@/hooks/useFCM';
+import { useAuth } from '@/context/AuthContext';
+import { notificationsAPI } from '@/services/api';
 
 // UI typeface — Inter (per 05 Jun meeting). Was Poppins (Domain F37 Bolton stand-in).
 const inter = Inter({
@@ -28,6 +33,20 @@ const inter = Inter({
 const noLayoutRoutes = ['/auth/login', '/auth/register', '/auth/forgot-password', '/auth/reset-password', '/auth/verify-email'];
 const GOOGLE_CLIENT_ID = process.env.NEXT_PUBLIC_GOOGLE_CLIENT_ID || '';
 
+// Initializes FCM once a user is logged in and registers the device token with the backend
+function FCMInitializer() {
+  const { user } = useAuth();
+  const handleToken = useCallback(async (token) => {
+    try {
+      await notificationsAPI.registerFCMToken(token);
+    } catch (err) {
+      console.error('[FCM] Failed to register token with backend:', err);
+    }
+  }, []);
+  useFCM(handleToken, !!user);
+  return null;
+}
+
 export default function App({ Component, pageProps }) {
   const router = useRouter();
   const isNoLayout = noLayoutRoutes.includes(router.pathname);
@@ -35,16 +54,36 @@ export default function App({ Component, pageProps }) {
   const isCustomLayout = router.pathname.startsWith('/admin') || router.pathname.startsWith('/vendor/') || router.pathname === '/vendor' || isMagazineViewer;
   const isDashboard = router.pathname.startsWith('/dashboard') || router.pathname === '/saved' || router.pathname === '/saved-searches' || router.pathname === '/notifications';
   const [mounted, setMounted] = useState(false);
+  const [isNavigating, setIsNavigating] = useState(false);
 
   useEffect(() => {
     setMounted(true);
-  }, []);
+
+    const handleStart = () => setIsNavigating(true);
+    const handleComplete = () => {
+      setIsNavigating(false);
+      document.body.style.overflow = '';
+      document.body.style.paddingRight = ''; 
+    };
+
+    router.events.on('routeChangeStart', handleStart);
+    router.events.on('routeChangeComplete', handleComplete);
+    router.events.on('routeChangeError', handleComplete);
+
+    return () => {
+      router.events.off('routeChangeStart', handleStart);
+      router.events.off('routeChangeComplete', handleComplete);
+      router.events.off('routeChangeError', handleComplete);
+    };
+  }, [router]);
 
   return (
     <GoogleOAuthProvider clientId={GOOGLE_CLIENT_ID}>
       <ThemeProvider attribute="class" defaultTheme="system" enableSystem>
+        <CompareProvider>
         <LanguageProvider>
         <AuthProvider>
+          <FCMInitializer />
           <Head>
             <title>Reality Snap - Find Your Dream Property in Hyderabad</title>
             <meta name="description" content="Hyderabad's comprehensive real estate marketplace. Buy, sell, rent properties. Explore new projects, vendors, and AI-powered investment insights." />
@@ -78,12 +117,18 @@ export default function App({ Component, pageProps }) {
                 </ToastBar>
               )}
             </Toaster>
+            <CompareFloatingBar />
             {isNoLayout ? (
               <Component {...pageProps} />
             ) : isCustomLayout ? (
-              <Component {...pageProps} />
+              <div className="flex flex-col min-h-screen">
+                <div className="flex-1">
+                  <Component {...pageProps} />
+                </div>
+                <Footer />
+              </div>
             ) : (
-              <div className="min-h-screen flex flex-col bg-[var(--background)]">
+              <div className={`${isDashboard ? 'h-screen overflow-hidden' : 'min-h-screen'} flex flex-col bg-[var(--background)]`}>
                 <Navbar />
                 <div className="flex flex-1 min-h-0">
                   {mounted && !isCustomLayout && !isDashboard && (
@@ -95,13 +140,13 @@ export default function App({ Component, pageProps }) {
                   )}
                   {mounted && isDashboard && <DashboardSidebar />}
                   {/* pb clears the fixed mobile tab bar; lg+ uses the side rail instead */}
-                  <div className="flex-1 flex flex-col min-w-0">
-                    <main className="flex-1 pb-16 md:pb-0">
+                  <div className={`flex-1 flex flex-col min-w-0 ${isDashboard ? 'overflow-hidden' : ''}`}>
+                    <main className={`flex-1 ${isDashboard ? 'overflow-y-auto' : ''} pb-16 md:pb-0 transition-opacity duration-300 ease-out ${isNavigating ? 'opacity-60' : 'opacity-100'}`}>
                       <Component {...pageProps} />
                     </main>
                   </div>
                 </div>
-                {!isCustomLayout && <Footer />}
+                {!isCustomLayout && !isDashboard && <Footer />}
               </div>
             )}
             {!isCustomLayout && <MobileTabBar />}
@@ -109,8 +154,9 @@ export default function App({ Component, pageProps }) {
             {mounted && !isMagazineViewer && <FloatingChatWidget />}
           </div>
         </AuthProvider>
-      </LanguageProvider>
-    </ThemeProvider>
+        </LanguageProvider>
+        </CompareProvider>
+      </ThemeProvider>
     </GoogleOAuthProvider>
   );
 }

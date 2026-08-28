@@ -1,11 +1,13 @@
 import Link from 'next/link';
 import { useRouter } from 'next/router';
 import { useAuth } from '@/context/AuthContext';
+import { useLanguage } from '@/context/LanguageContext';
 import { getDashboardLinks } from '@/utils/dashboardNav';
 
 export default function DashboardSidebar() {
   const { user } = useAuth();
   const router = useRouter();
+  const { t } = useLanguage();
 
   if (!user) return null;
 
@@ -34,7 +36,7 @@ export default function DashboardSidebar() {
                   : 'text-slate-600 dark:text-slate-400 hover:bg-slate-50 dark:hover:bg-slate-800/50 hover:text-slate-900 dark:hover:text-white'
               }`}
             >
-              <Icon size={18} className={router.pathname === href ? 'text-brand-600 dark:text-brand-400' : 'text-slate-400'} /> {label}
+              <Icon size={18} className={router.pathname === href ? 'text-brand-600 dark:text-brand-400' : 'text-slate-400'} /> {t(label)}
             </Link>
           ))}
         </nav>
