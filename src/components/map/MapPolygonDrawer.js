@@ -2,7 +2,8 @@ import { useState, useEffect } from 'react';
 import { MapContainer, TileLayer, Polygon, useMapEvents, Marker, useMap } from 'react-leaflet';
 import 'leaflet/dist/leaflet.css';
 import L from 'leaflet';
-import { FiTrash2 } from 'react-icons/fi';
+import { FiTrash2, FiNavigation } from 'react-icons/fi';
+import toast from 'react-hot-toast';
 
 // Fix Leaflet's default icon path issues with Next.js/Webpack
 delete L.Icon.Default.prototype._getIconUrl;
@@ -50,6 +51,7 @@ export default function MapPolygonDrawer({
 }) {
   const [points, setPoints] = useState(initialPoints);
   const [isDrawing, setIsDrawing] = useState(true);
+  const [map, setMap] = useState(null);
 
   // When points change, try to extract a centroid or first point
   useEffect(() => {
@@ -69,14 +71,41 @@ export default function MapPolygonDrawer({
     setIsDrawing(false);
   };
 
+  const handleLocate = () => {
+    if (!navigator.geolocation) {
+      toast.error("Geolocation is not supported by this browser.");
+      return;
+    }
+    navigator.geolocation.getCurrentPosition(
+      (position) => {
+        const { latitude, longitude } = position.coords;
+        if (map) {
+          map.flyTo([latitude, longitude], 16);
+        }
+      },
+      (error) => {
+        toast.error("Could not get your location. Please check browser permissions.");
+      },
+      { enableHighAccuracy: true, timeout: 10000, maximumAge: 0 }
+    );
+  };
+
   return (
     <div className="w-full relative border border-slate-200 dark:border-slate-700 rounded-xl overflow-hidden shadow-sm" style={{ height: '400px' }}>
       {/* Control overlay */}
       <div className="absolute top-4 right-4 z-[400] flex gap-2">
         <button 
           type="button"
+          onClick={handleLocate}
+          className="flex items-center gap-1.5 px-3 py-1.5 bg-white dark:bg-slate-900 text-slate-700 dark:text-slate-200 rounded-lg shadow-md hover:bg-slate-50 dark:hover:bg-slate-800 text-sm font-medium border border-slate-200 dark:border-slate-700"
+          title="Find my location"
+        >
+          <FiNavigation size={14} /> Locate Me
+        </button>
+        <button 
+          type="button"
           onClick={handleClear}
-          className="flex items-center gap-1.5 px-3 py-1.5 bg-white dark:bg-slate-900 text-red-600 rounded-lg shadow-md hover:bg-slate-50 dark:bg-slate-800/50 text-sm font-medium"
+          className="flex items-center gap-1.5 px-3 py-1.5 bg-white dark:bg-slate-900 text-red-600 rounded-lg shadow-md hover:bg-slate-50 dark:hover:bg-slate-800/50 text-sm font-medium border border-slate-200 dark:border-slate-700"
         >
           <FiTrash2 size={14} /> Clear
         </button>
@@ -103,10 +132,11 @@ export default function MapPolygonDrawer({
         scrollWheelZoom={true} 
         style={{ height: '100%', width: '100%' }}
         className="z-0"
+        ref={setMap}
       >
         <TileLayer
           attribution='&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> contributors'
-          url="https://{s}.basemaps.cartocdn.com/rastertiles/voyager/{z}/{x}/{y}{r}.png"
+          url="https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png"
         />
         
         <MapClickHandler 
