@@ -75,9 +75,9 @@ export default function AuctionCard({ auction }) {
         </div>
         
         <div className="flex items-center justify-between border-t border-slate-100 dark:border-slate-800/50 pt-4">
-          <div className="text-xs font-bold text-brand-600">
+          <Link href={`/auction/${id}`} className="text-xs font-bold text-brand-600 hover:text-brand-700 transition-colors">
             {status === 'live' ? 'Bidding Open' : 'Register Now'}
-          </div>
+          </Link>
           <Link href={`/auction/${id}`} className="text-xs font-bold bg-brand-50 text-brand-700 px-3 py-1.5 rounded-full hover:bg-brand-100 transition-colors">
             View Details
           </Link>
