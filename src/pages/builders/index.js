@@ -108,9 +108,13 @@ export default function BuildersPage() {
                   {/* Top Half: Project Image & Logo */}
                   <div className="h-48 bg-slate-200 relative overflow-hidden shrink-0">
                     <img 
-                      src={builder.projectImage || builder.images?.[0]?.url || `https://via.placeholder.com/600x400?text=${builder.name}`} 
+                      src={builder.projectImage || builder.images?.[0]?.url || `https://via.placeholder.com/600x400?text=${encodeURIComponent(builder.name || 'Builder')}`} 
                       alt={builder.name} 
                       className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500" 
+                      onError={(e) => {
+                        e.target.onerror = null;
+                        e.target.src = `https://via.placeholder.com/600x400?text=${encodeURIComponent(builder.name || 'Builder')}`;
+                      }}
                     />
                     
                     {/* Floating Builder Logo */}
