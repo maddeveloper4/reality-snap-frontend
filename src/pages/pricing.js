@@ -56,22 +56,22 @@ export default function PricingPage() {
         return;
       }
       
-      const { data } = await paymentAPI.createOrder({ planId, billingCycle, couponCode: couponCode || undefined });
+      const { data } = await paymentAPI.createOrder({ plan: plan.name, billingCycle, couponCode: couponCode || undefined });
       const order = data?.data || data;
       
-      if (!order || !order.id) {
+      if (!order || !order.orderId) {
          toast.error('Failed to initialize order');
          setIsProcessing(false);
          return;
       }
 
       const options = {
-        key: process.env.NEXT_PUBLIC_RAZORPAY_KEY_ID || 'rzp_test_dummy',
+        key: process.env.NEXT_PUBLIC_RAZORPAY_KEY_ID,
         amount: order.amount,
         currency: order.currency,
         name: 'Reality Snap',
         description: `Subscription to ${plan.name} Plan`,
-        order_id: order.id,
+        order_id: order.orderId,
         handler: async function (response) {
           try {
             toast.loading('Verifying payment...', { id: 'payment-verify' });
