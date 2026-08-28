@@ -70,7 +70,7 @@ export default function PropertyCard({
   const isLand = propertyType === 'land' || propertyType === 'plot';
 
   return (
-    <article className="group flex flex-col rounded-2xl border border-ink-100 dark:border-white/10 bg-white dark:bg-[var(--card)] p-3 shadow-soft transition hover:shadow-lift">
+    <article className="group flex flex-col rounded-2xl border border-ink-100 dark:border-white/10 bg-white dark:bg-[var(--card)] p-3 shadow-soft transition-all duration-300 hover:-translate-y-1.5 hover:shadow-lift">
       <div className="relative overflow-hidden rounded-xl">
         <Link href={link} className="block aspect-[4/3] bg-ink-50 dark:bg-white/5">
           {cover ? (
@@ -78,7 +78,7 @@ export default function PropertyCard({
               src={cover}
               alt={title || 'Property'}
               loading="lazy"
-              className="h-full w-full object-cover transition duration-300 group-hover:scale-[1.03]"
+              className="h-full w-full object-cover transition-transform duration-700 ease-out group-hover:scale-110"
             />
           ) : (
             <span className="grid h-full w-full place-items-center text-ink-300">
