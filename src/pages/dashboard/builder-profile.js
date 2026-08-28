@@ -84,7 +84,15 @@ export default function BuilderProfilePage() {
             <p className="text-slate-600 dark:text-slate-400 mb-8">Manage your company's information and awards.</p>
             
             <div className="bg-white dark:bg-slate-800 rounded-2xl border border-slate-200 dark:border-slate-700 p-8 shadow-sm mb-8">
-              <h2 className="text-xl font-bold text-slate-900 dark:text-white mb-4">Basic Information</h2>
+              <div className="flex justify-between items-center mb-4">
+                <h2 className="text-xl font-bold text-slate-900 dark:text-white">Basic Information</h2>
+                <button 
+                  onClick={() => router.push('/dashboard/builder-verification')}
+                  className="text-sm font-bold text-brand-600 hover:text-brand-700 hover:underline"
+                >
+                  Edit Profile
+                </button>
+              </div>
               <div className="grid grid-cols-2 gap-4">
                 <div>
                   <label className="block text-sm text-slate-500 mb-1">Company Name</label>
