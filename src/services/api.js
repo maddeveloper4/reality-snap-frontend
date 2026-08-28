@@ -110,6 +110,7 @@ export const vendorAPI = {
   addSlots: (id, data) => api.post(`/vendors/${id}/slots`, data),
   bookSlot: (id, data) => api.post(`/vendors/${id}/book-slot`, data),
   updateSlotStatus: (id, slotId, data) => api.patch(`/vendors/${id}/slots/${slotId}`, data),
+  deleteSlot: (id, slotId) => api.delete(`/vendors/${id}/slots/${slotId}`),
 };
 
 // Vendor inquiry helper (fetch inquiries for the logged‑in vendor)
