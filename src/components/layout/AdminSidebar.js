@@ -69,7 +69,7 @@ export default function AdminSidebar() {
   return (
     <>
       {/* Desktop rail */}
-      <aside className="w-64 shrink-0 min-h-[calc(100vh-64px)] bg-white dark:bg-ink-900 border-r border-ink-100 dark:border-white/10 p-4 hidden lg:block">
+      <aside className="w-64 shrink-0 h-[calc(100vh-64px)] sticky top-16 overflow-y-auto bg-white dark:bg-ink-900 border-r border-ink-100 dark:border-white/10 p-4 hidden lg:block">
         <h2 className="text-xs font-semibold text-ink-300 uppercase tracking-wider mb-3 px-3">{t('Admin Panel')}</h2>
         <nav className="space-y-1">
           {adminLinks.map(({ href, label, icon: Icon }) => (
