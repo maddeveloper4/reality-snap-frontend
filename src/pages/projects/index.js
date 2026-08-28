@@ -3,7 +3,6 @@ import { useRouter } from 'next/router';
 import Link from 'next/link';
 import { projectAPI } from '@/services/api';
 import { formatPrice } from '@/utils/cn';
-import { HYDERABAD_LOCALITIES, CITY } from '@/utils/locations';
 import { FiMapPin, FiCalendar, FiCheck, FiSearch, FiBarChart2, FiLock } from 'react-icons/fi';
 
 export default function ProjectsPage() {
