@@ -438,7 +438,7 @@ export default function AuctionDetailPage() {
                       <FiDownload /> Download Brochure
                     </button>
                     {isRegistered ? (
-                      auction.status === 'live' && emdStatus === 'locked' ? (
+                      (auction.status === 'active' || auction.status === 'live') && emdStatus === 'locked' ? (
                         <button 
                           className="w-full bg-brand-600 text-white font-bold rounded-xl py-4 hover:bg-brand-700 transition-colors shadow-md shadow-brand-600/20 flex items-center justify-center gap-2 text-lg"
                           onClick={() => setShowBidModal(true)}
