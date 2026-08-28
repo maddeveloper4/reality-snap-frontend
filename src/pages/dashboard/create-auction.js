@@ -58,10 +58,10 @@ export default function CreateAuctionPage() {
         const formData = new FormData();
         documents.forEach(file => formData.append('documents', file)); // Backend expects 'documents'
         const res = await import('@/services/api').then(m => m.uploadAPI.documents(formData));
-        const urls = res.data?.urls || res.data?.data?.urls || [];
+        const uploadedResults = res.data?.data || [];
         uploadedDocs = documents.map((file, i) => ({
           name: file.name,
-          url: urls[i] || 'https://via.placeholder.com/150'
+          url: uploadedResults[i]?.url || 'https://via.placeholder.com/150'
         }));
       }
 

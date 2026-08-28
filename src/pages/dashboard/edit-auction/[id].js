@@ -88,8 +88,8 @@ export default function EditAuctionPage() {
       const formData = new FormData();
       formData.append('documents', newDocFile);
       const uploadRes = await import('@/services/api').then(m => m.uploadAPI.documents(formData));
-      const urls = uploadRes.data?.urls || uploadRes.data?.data?.urls || [];
-      const url = urls[0];
+      const uploadedResults = uploadRes.data?.data || [];
+      const url = uploadedResults[0]?.url;
 
       if (url) {
         // Wait, backend might return the document inside docRes.data.data or docRes.data.data.documents.
