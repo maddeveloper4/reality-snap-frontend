@@ -37,7 +37,7 @@ export default function PopularLocalitiesSection({ hotspots = [] }) {
               <ImageWithFallback src={loc.image} alt={loc.title} className="w-full h-full object-cover group-hover:scale-110 transition-transform duration-500" />
               <div className="absolute inset-0 bg-gradient-to-t from-black/80 via-black/20 to-transparent"></div>
               <div className="absolute inset-0 p-6 flex flex-col justify-end">
-                <div className="bg-white dark:bg-slate-900/20 backdrop-blur w-fit px-3 py-1 rounded-full text-white text-xs font-bold mb-2">
+                <div className="bg-white/20 backdrop-blur w-fit px-3 py-1 rounded-full text-white text-xs font-bold mb-2">
                   {loc.props} Properties
                 </div>
                 <h3 className="text-white font-bold text-2xl">{loc.title}</h3>
