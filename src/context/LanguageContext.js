@@ -41,6 +41,41 @@ export const translations = {
     'nav.cta.postProject': 'Post Project',
     'nav.cta.postService': 'Post Service',
     'nav.staffPanel': 'Staff Panel',
+    // Footer
+    'footer.desc': 'Hyderabad\\'s comprehensive real estate marketplace.',
+    'footer.desc2': 'Find your dream property, connect with agents, explore new projects, and make informed investment decisions with AI-powered insights.',
+    'footer.explore': 'Explore',
+    'footer.buyProperty': 'Buy Property',
+    'footer.rentProperty': 'Rent Property',
+    'footer.commercial': 'Commercial',
+    'footer.newProjects': 'New Projects',
+    'footer.auctions': 'Auctions',
+    'footer.builders': 'Builders',
+    'footer.brokers': 'Brokers',
+    'footer.vendors': 'Vendors',
+    'footer.magazine': 'Magazine',
+    'footer.tools': 'Tools',
+    'footer.emiCalculator': 'EMI Calculator',
+    'footer.affordability': 'Affordability Check',
+    'footer.compare': 'Compare Properties',
+    'footer.hotspots': 'Market Hotspots',
+    'footer.propertyMap': 'Property Map',
+    'footer.savedSearches': 'Saved Searches',
+    'footer.pricing': 'Pricing Plans',
+    'footer.company': 'Company',
+    'footer.about': 'About Us',
+    'footer.careers': 'Careers',
+    'footer.contact': 'Contact Us',
+    'footer.newsletter': 'Newsletter',
+    'footer.legal': 'Legal',
+    'footer.privacy': 'Privacy Policy',
+    'footer.terms': 'Terms of Use',
+    'footer.cookies': 'Cookie Policy',
+    'footer.sitemap': 'Sitemap',
+    'footer.location': 'Hyderabad, Telangana, India',
+    'footer.rights': 'All rights reserved.',
+    'footer.madeWith': 'Made with Love in Hyderabad',
+
     // Common actions
     'common.search': 'Search',
     'common.viewAll': 'View All',
@@ -161,6 +196,41 @@ export const translations = {
     'Audit Logs': 'ఆడిట్ లాగ్స్',
     'Platform Settings': 'ప్లాట్‌ఫారమ్ సెట్టింగ్‌లు',
 
+    // Footer
+    'footer.desc': 'హైదరాబాద్ యొక్క సమగ్ర రియల్ ఎస్టేట్ మార్కెట్.',
+    'footer.desc2': 'మీ కలల ఆస్తిని కనుగొనండి, ఏజెంట్లతో కనెక్ట్ అవ్వండి, కొత్త ప్రాజెక్టులను అన్వేషించండి మరియు AI- ఆధారిత అంతర్దృష్టులతో సరైన పెట్టుబడి నిర్ణయాలు తీసుకోండి.',
+    'footer.explore': 'అన్వేషించండి',
+    'footer.buyProperty': 'ఆస్తి కొనండి',
+    'footer.rentProperty': 'ఆస్తి అద్దెకు',
+    'footer.commercial': 'వాణిజ్య',
+    'footer.newProjects': 'కొత్త ప్రాజెక్టులు',
+    'footer.auctions': 'వేలం',
+    'footer.builders': 'బిల్డర్లు',
+    'footer.brokers': 'బ్రోకర్లు',
+    'footer.vendors': 'విక్రేతలు',
+    'footer.magazine': 'మ్యాగజైన్',
+    'footer.tools': 'టూల్స్',
+    'footer.emiCalculator': 'EMI కాలిక్యులేటర్',
+    'footer.affordability': 'స్థోమత తనిఖీ',
+    'footer.compare': 'ఆస్తులను సరిపోల్చండి',
+    'footer.hotspots': 'మార్కెట్ హాట్‌స్పాట్‌లు',
+    'footer.propertyMap': 'ప్రాపర్టీ మ్యాప్',
+    'footer.savedSearches': 'సేవ్ చేసిన శోధనలు',
+    'footer.pricing': 'ధర ప్రణాళికలు',
+    'footer.company': 'కంపెనీ',
+    'footer.about': 'మా గురించి',
+    'footer.careers': 'కెరీర్స్',
+    'footer.contact': 'మమ్మల్ని సంప్రదించండి',
+    'footer.newsletter': 'న్యూస్ లెటర్',
+    'footer.legal': 'లీగల్',
+    'footer.privacy': 'గోప్యతా విధానం',
+    'footer.terms': 'వాడుక నిబంధనలు',
+    'footer.cookies': 'కుక్కీ విధానం',
+    'footer.sitemap': 'సైట్‌మ్యాప్',
+    'footer.location': 'హైదరాబాద్, తెలంగాణ, ఇండియా',
+    'footer.rights': 'సర్వ హక్కులు ప్రత్యేకించబడినవి.',
+    'footer.madeWith': 'హైదరాబాద్‌లో ❤️ తో తయారు చేయబడింది',
+
     // Common actions
     'common.search': 'వెతకండి',
     'common.viewAll': 'అన్నీ చూడండి',
@@ -223,7 +293,7 @@ export function LanguageProvider({ children }) {
     try {
       const stored = localStorage.getItem(STORAGE_KEY);
       if (stored && SUPPORTED.includes(stored)) setLangState(stored);
-    } catch {}
+    } catch { }
   }, []);
 
   // Keep <html lang> in sync for accessibility/SEO.
@@ -234,7 +304,7 @@ export function LanguageProvider({ children }) {
   const setLang = useCallback((next) => {
     if (!SUPPORTED.includes(next)) return;
     setLangState(next);
-    try { localStorage.setItem(STORAGE_KEY, next); } catch {}
+    try { localStorage.setItem(STORAGE_KEY, next); } catch { }
   }, []);
 
   const t = useCallback(
