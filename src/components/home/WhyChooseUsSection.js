@@ -1,4 +1,3 @@
-import React from 'react';
 import { FiCheckCircle, FiSearch, FiMap, FiTrendingUp } from 'react-icons/fi';
 import ImageWithFallback from '@/components/common/ImageWithFallback';
 
