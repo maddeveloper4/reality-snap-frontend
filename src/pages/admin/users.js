@@ -45,7 +45,7 @@ export default function AdminUsers() {
     try {
       const params = { page, limit: 20 };
       if (roleFilter) params.role = roleFilter;
-      if (search) params.search = search;
+      if (search) params.q = search;
       const { data } = await adminAPI.getUsers(params);
       setUsers(Array.isArray(data.data) ? data.data : data.data.users || []);
       setTotal(data.pagination?.total || data.data.pagination?.total || 0);
