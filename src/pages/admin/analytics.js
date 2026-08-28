@@ -20,7 +20,7 @@ export default function AdminAnalytics() {
 
   const fetchAnalytics = async () => {
     try {
-      const { data } = await adminAPI.getPlatformAnalytics();
+      const { data } = await adminAPI.getAnalytics();
       setAnalytics(data.data);
     } catch (err) { console.error(err); } finally { setLoading(false); }
   };

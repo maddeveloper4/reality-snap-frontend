@@ -42,8 +42,6 @@ export default function HotspotsPage() {
         <title>Market Heatmap - Reality Snap</title>
       </Head>
 
-      <Navbar />
-
       <main className="flex-1 flex flex-col pt-20">
         <div className="bg-white dark:bg-slate-900 border-b border-slate-200 dark:border-slate-800 px-6 py-4 flex flex-col sm:flex-row justify-between items-start sm:items-center gap-4">
           <div>

@@ -240,7 +240,7 @@ export default function PricingPage() {
                   </div>
                   
                   <ul className="mb-8 space-y-4 flex-1">
-                    {(plan.features || []).map((feature, i) => (
+                    {(Array.isArray(plan.features) ? plan.features : []).map((feature, i) => (
                       <li key={i} className="flex items-start">
                         <FiCheck className="h-5 w-5 text-brand-500 shrink-0 mr-3" />
                         <span className="text-sm text-slate-700 dark:text-slate-300">{feature}</span>
