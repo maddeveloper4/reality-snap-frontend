@@ -47,8 +47,8 @@ export default function AdminUsers() {
       if (roleFilter) params.role = roleFilter;
       if (search) params.search = search;
       const { data } = await adminAPI.getUsers(params);
-      setUsers(data.data.users || []);
-      setTotal(data.data.pagination?.total || 0);
+      setUsers(Array.isArray(data.data) ? data.data : data.data.users || []);
+      setTotal(data.pagination?.total || data.data.pagination?.total || 0);
     } catch (err) { console.error(err); } finally { setLoading(false); }
   };
 
@@ -148,8 +148,8 @@ export default function AdminUsers() {
                     const params = { page: 1, limit: 20 };
                     if (roleFilter) params.role = roleFilter;
                     adminAPI.getUsers(params).then(res => {
-                      setUsers(res.data.data.users || []);
-                      setTotal(res.data.data.pagination?.total || 0);
+                      setUsers(Array.isArray(res.data.data) ? res.data.data : res.data.data.users || []);
+                      setTotal(res.data.pagination?.total || res.data.data.pagination?.total || 0);
                     });
                     setPage(1);
                   }}
