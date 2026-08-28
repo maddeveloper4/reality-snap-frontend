@@ -118,7 +118,7 @@ export default function BuildersPage() {
                     />
                     
                     {/* Floating Builder Logo */}
-                    <div className="absolute -bottom-6 left-6 w-16 h-16 bg-white dark:bg-slate-900 rounded-xl shadow-sm border border-slate-200 dark:border-slate-800 overflow-hidden flex items-center justify-center text-[#1D293D] font-bold text-2xl">
+                    <div className="absolute -bottom-6 left-6 w-16 h-16 bg-white dark:bg-slate-900 rounded-xl shadow-sm border border-slate-200 dark:border-slate-800 overflow-hidden flex items-center justify-center text-[#1D293D] dark:text-white font-bold text-2xl">
                       <img src={builder.logo} alt={builder.name} className="w-full h-full object-contain p-1" onError={(e) => { e.target.style.display='none'; e.target.nextSibling.style.display='flex' }} />
                       <span className="hidden w-full h-full items-center justify-center bg-[#F4F6F9]">
                         {builder.name?.[0]?.toUpperCase()}
@@ -129,20 +129,20 @@ export default function BuildersPage() {
                   {/* Bottom Half: Builder Info */}
                   <div className="p-6 pt-10 flex-1 flex flex-col justify-between bg-white dark:bg-slate-900 relative z-10">
                     <div className="flex-1 min-w-0">
-                      <h3 className="text-lg font-bold text-[#1D293D] mb-1.5 truncate">{builder.name}</h3>
+                      <h3 className="text-lg font-bold text-[#1D293D] dark:text-white mb-1.5 truncate">{builder.name}</h3>
                       
-                      <div className="flex items-center gap-1.5 text-xs text-[#626A78] mb-3">
+                      <div className="flex items-center gap-1.5 text-xs text-[#626A78] dark:text-slate-400 mb-3">
                         <FiStar className="text-yellow-400 fill-yellow-400" size={14} />
-                        <span className="font-bold text-[#1D293D]">{builder.rating?.toFixed(1) || '4.8'}</span>
+                        <span className="font-bold text-[#1D293D] dark:text-white">{builder.rating?.toFixed(1) || '4.8'}</span>
                         <span>({builder.totalReviews || builder.reviews || 0} Reviews)</span>
                       </div>
                       
-                      <div className="flex items-center gap-1.5 text-[11px] text-[#4B566B] mb-4 truncate">
+                      <div className="flex items-center gap-1.5 text-[11px] text-[#4B566B] dark:text-slate-400 mb-4 truncate">
                         <FiMapPin className="text-[#0E9B00] shrink-0" size={14} />
                         {builder.location || builder.operatingCities?.[0] || 'Bengaluru, Karnataka'}
                       </div>
                       
-                      <div className="flex gap-6 text-[11px] text-[#4B566B] font-medium">
+                      <div className="flex gap-6 text-[11px] text-[#4B566B] dark:text-slate-400 font-medium">
                         <div className="flex items-center gap-1.5"><MdOutlineBusiness className="text-slate-400" size={14} /> Projects: {builder.projectsCompleted || builder.totalProjectsCompleted || 134}</div>
                         <div className="flex items-center gap-1.5"><FiActivity className="text-slate-400" size={14} /> Ongoing: {builder.ongoingProjects?.length || builder.ongoingProjects || 27}</div>
                       </div>
