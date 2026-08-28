@@ -37,12 +37,12 @@ export default function HotspotsPage() {
   }, [city]);
 
   return (
-    <div className="min-h-screen flex flex-col bg-slate-50 dark:bg-[var(--background)]">
+    <>
       <Head>
         <title>Market Heatmap - Reality Snap</title>
       </Head>
 
-      <main className="flex-1 flex flex-col pt-20">
+      <div className="flex flex-col h-[calc(100vh)] pt-16">
         <div className="bg-white dark:bg-slate-900 border-b border-slate-200 dark:border-slate-800 px-6 py-4 flex flex-col sm:flex-row justify-between items-start sm:items-center gap-4">
           <div>
             <h1 className="text-2xl font-bold text-slate-900 dark:text-white flex items-center gap-2">
@@ -95,7 +95,7 @@ export default function HotspotsPage() {
             </div>
           </div>
         </div>
-      </main>
-    </div>
+      </div>
+    </>
   );
 }
