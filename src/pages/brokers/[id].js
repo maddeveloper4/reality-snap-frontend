@@ -2,7 +2,7 @@ import { useState, useEffect } from 'react';
 import { useRouter } from 'next/router';
 import Link from 'next/link';
 import Head from 'next/head';
-import { agentAPI } from '@/services/api';
+import { agentAPI, reviewAPI } from '@/services/api';
 import { useLanguage } from '@/context/LanguageContext';
 
 import {
@@ -18,6 +18,7 @@ export default function BrokerDetailPage() {
   const [agent, setAgent] = useState(null);
   const [listings, setListings] = useState([]);
   const [stats, setStats] = useState(null);
+  const [reviews, setReviews] = useState([]);
   const [loading, setLoading] = useState(true);
   const [notFound, setNotFound] = useState(false);
 
@@ -29,44 +30,37 @@ export default function BrokerDetailPage() {
     (async () => {
       setLoading(true);
       try {
-        const [agentRes, statsRes] = await Promise.all([
-          agentAPI.getOne(id).catch(() => ({ data: { data: {} } })),
-          agentAPI.getStats(id).catch(() => ({ data: { data: null } }))
+        const [agentRes, statsRes, reviewsRes] = await Promise.all([
+          agentAPI.getOne(id).catch(() => ({ data: { data: null } })),
+          agentAPI.getStats(id).catch(() => ({ data: { data: null } })),
+          reviewAPI.getAll({ targetId: id, targetType: 'agent', limit: 6 }).catch(() => ({ data: { data: [] } }))
         ]);
 
-        if (agentRes.data?.data?.agent) {
-          setAgent(agentRes.data.data.agent);
-          setListings(agentRes.data.data.listings || []);
-        } else {
-          throw new Error("Agent not found in API, falling back to dummy");
+        // agentAPI.getOne returns { data: { data: agentObject } }
+        // some backends wrap in { data: { data: { agent, listings } } }
+        const agentData = agentRes.data?.data;
+        if (!agentData) {
+          setNotFound(true);
+          return;
         }
 
-        if (statsRes.data?.data) {
-          setStats(statsRes.data.data);
+        // Handle both response shapes: { agent, listings } or flat agent object
+        if (agentData.agent) {
+          setAgent(agentData.agent);
+          setListings(agentData.listings || []);
+        } else {
+          setAgent(agentData);
+          setListings([]);
         }
+
+        if (statsRes.data?.data) setStats(statsRes.data.data);
+
+        const reviewList = reviewsRes.data?.data;
+        setReviews(Array.isArray(reviewList) ? reviewList : (reviewList?.reviews || []));
+
       } catch (err) {
         console.error(err);
-        // Load dummy data if API fails to show the new design
-        setAgent({
-          _id: id,
-          name: 'Neha Sharma',
-          role: 'Real Estate Consultant',
-          city: 'Hyderabad',
-          state: 'Telangana',
-          phone: '+91 98765 43210',
-          email: 'neha.sharma@realitysnap.com',
-          avatar: 'https://real-estate-marketplace-uploads.s3.ap-south-1.amazonaws.com/static-assets/images/properties/agent-placeholder.png',
-          createdAt: '2020-01-15T00:00:00.000Z'
-        });
-        setListings(Array.from({ length: 3 }).map((_, idx) => ({
-          _id: `dummy${idx}`,
-          title: 'Aero Residency Project',
-          price: 24000000,
-          address: { locality: 'Kukatpally', city: 'Hyderabad' },
-          media: [{ url: `https://via.placeholder.com/400x300?text=Property+${idx+1}` }],
-          status: 'under-construction',
-          propertyType: 'apartment'
-        })));
+        setNotFound(true);
       } finally {
         setLoading(false);
       }
@@ -86,15 +80,8 @@ export default function BrokerDetailPage() {
     );
   }
 
-  const joined = agent.createdAt ? new Date(agent.createdAt).getFullYear() : '2020';
+  const joined = agent.createdAt ? new Date(agent.createdAt).getFullYear() : '';
   const firstName = agent.name?.split(' ')[0] || 'Agent';
-
-  // Dummy data for design completion
-  const dummyReviews = [
-    { name: 'Rohit Sharma', location: 'Jubilee Hills, Hyderabad', rating: 5, text: "Excellent work by Neha in finding our dream home quickly and efficiently. Highly professional and understands the luxury market deeply.", date: 'March 2024', project: 'Aero House' },
-    { name: 'Priya Verma', location: 'Kondapur, Hyderabad', rating: 5, text: "Neha made the home buying process so smooth. She answered all our questions patiently and helped us negotiate a great deal.", date: 'Jan 2024', project: 'Sunshine Villa' },
-    { name: 'Arun Kumar', location: 'Gachibowli, Hyderabad', rating: 4, text: "Very knowledgeable about the IT corridor real estate. Guided us perfectly for our investment property.", date: 'Dec 2023', project: 'Cyber Heights' },
-  ];
 
   return (
     <>
@@ -157,21 +144,25 @@ export default function BrokerDetailPage() {
                 {/* Stats Row */}
                 <div className="flex flex-wrap justify-center md:justify-start gap-6 md:gap-12 mt-10 pt-6 border-t border-white/10">
                   <div>
-                    <p className="text-2xl font-bold">{stats?.dealsClosed || agent.dealsClosed || '500+'}</p>
+                    <p className="text-2xl font-bold">{stats?.dealsClosed ?? agent.dealsClosed ?? '—'}</p>
                     <p className="text-xs text-white/60 font-medium capitalize mt-1">Deals Closed</p>
                   </div>
                   <div>
-                    <p className="text-2xl font-bold">{stats?.experienceYears || agent.yearsInOperation || '5+'}</p>
+                    <p className="text-2xl font-bold">{stats?.experienceYears ?? agent.yearsInOperation ?? '—'}</p>
                     <p className="text-xs text-white/60 font-medium capitalize mt-1">Years Experience</p>
                   </div>
-                  <div>
-                    <p className="text-2xl font-bold">20+</p>
-                    <p className="text-xs text-white/60 font-medium capitalize mt-1">Expert Designers</p>
-                  </div>
-                  <div>
-                    <p className="text-2xl font-bold flex items-center gap-1.5">₹100 Cr+</p>
-                    <p className="text-xs text-white/60 font-medium capitalize mt-1">Total Sales</p>
-                  </div>
+                  {stats?.activeListings != null && (
+                    <div>
+                      <p className="text-2xl font-bold">{stats.activeListings}</p>
+                      <p className="text-xs text-white/60 font-medium capitalize mt-1">Active Listings</p>
+                    </div>
+                  )}
+                  {stats?.totalSalesValue != null && (
+                    <div>
+                      <p className="text-2xl font-bold flex items-center gap-1.5">₹{(stats.totalSalesValue / 1e7).toFixed(0)} Cr+</p>
+                      <p className="text-xs text-white/60 font-medium capitalize mt-1">Total Sales</p>
+                    </div>
+                  )}
                 </div>
 
               </div>
@@ -317,71 +308,80 @@ export default function BrokerDetailPage() {
         {/* Properties Listed */ }
         < div className = "bg-transparent" >
               <div className="flex justify-between items-end mb-6 border-b border-slate-200 pb-2">
-                <h2 className="text-xl font-bold text-[#1D293D]">Properties Listed By {firstName} ({listings.length || 56})</h2>
-                <Link href="#" className="text-sm font-bold text-[#0E9B00] hover:underline mb-1">View All</Link>
+                <h2 className="text-xl font-bold text-[#1D293D]">Properties Listed By {firstName} ({listings.length > 0 ? listings.length : ''})</h2>
+                {listings.length > 3 && (
+                  <Link href={`/properties?agentId=${id}`} className="text-sm font-bold text-[#0E9B00] hover:underline mb-1">View All</Link>
+                )}
               </div>
               
-              <div className="grid md:grid-cols-3 gap-6">
-                {listings.slice(0,3).map((property, idx) => (
-                  <Link key={idx} href={`/properties/${property._id}`} className="block bg-white border border-slate-200 rounded-xl overflow-hidden hover:shadow-md transition-shadow group">
-                    <div className="h-48 bg-slate-200 relative overflow-hidden">
-                      <img src={property.media?.[0]?.url || `https://via.placeholder.com/400x300?text=Property+${idx+1}`} alt="" className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500" />
-                      <span className="absolute top-3 left-3 px-3 py-1 bg-white/90 backdrop-blur-sm text-[#1D293D] text-[10px] font-bold rounded-full shadow-sm capitalize">
-                        {property.status || 'Residential'}
-                      </span>
-                    </div>
-                    <div className="p-5">
-                      <h3 className="font-bold text-[#1D293D] text-sm mb-2 truncate">{property.title}</h3>
-                      <p className="text-xs text-[#626A78] flex items-center gap-1.5 truncate"><FiMapPin className="text-[#0E9B00]" size={14} /> {property.address?.locality}, {property.address?.city}</p>
-                    </div>
-                  </Link>
-                ))}
-              </div>
+              {listings.length === 0 ? (
+                <p className="text-sm text-slate-400">No listings found for this agent.</p>
+              ) : (
+                <div className="grid md:grid-cols-3 gap-6">
+                  {listings.slice(0, 3).map((property, idx) => (
+                    <Link key={property._id || idx} href={`/properties/${property._id}`} className="block bg-white border border-slate-200 rounded-xl overflow-hidden hover:shadow-md transition-shadow group">
+                      <div className="h-48 bg-slate-200 relative overflow-hidden">
+                        {property.media?.[0]?.url ? (
+                          <img src={property.media[0].url} alt={property.title} className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500" />
+                        ) : (
+                          <div className="w-full h-full flex items-center justify-center text-slate-400 text-xs">No image</div>
+                        )}
+                        <span className="absolute top-3 left-3 px-3 py-1 bg-white/90 backdrop-blur-sm text-[#1D293D] text-[10px] font-bold rounded-full shadow-sm capitalize">
+                          {property.status || 'Residential'}
+                        </span>
+                      </div>
+                      <div className="p-5">
+                        <h3 className="font-bold text-[#1D293D] text-sm mb-2 truncate">{property.title}</h3>
+                        <p className="text-xs text-[#626A78] flex items-center gap-1.5 truncate"><FiMapPin className="text-[#0E9B00]" size={14} /> {property.address?.locality}, {property.address?.city}</p>
+                      </div>
+                    </Link>
+                  ))}
+                </div>
+              )}
             </div >
 
     {/* Customer Reviews */ }
     < div className = "bg-transparent pt-4" >
               <div className="flex justify-between items-end mb-6 border-b border-slate-200 pb-2">
-                <h2 className="text-xl font-bold text-[#1D293D]">Customer Reviews</h2>
-                <Link href="#" className="text-sm font-bold text-[#0E9B00] hover:underline mb-1">View All Reviews</Link>
+                <h2 className="text-xl font-bold text-[#1D293D]">Customer Reviews{reviews.length > 0 ? ` (${reviews.length})` : ''}</h2>
+                <Link href={`/brokers/${id}/reviews`} className="text-sm font-bold text-[#0E9B00] hover:underline mb-1">View All Reviews</Link>
               </div>
               
-              <div className="flex gap-6 overflow-hidden relative pb-4">
-                <button className="absolute left-0 top-1/2 -translate-y-1/2 w-8 h-8 rounded-full bg-slate-200 shadow-sm flex items-center justify-center text-slate-500 hover:text-white hover:bg-[#0E9B00] z-10 transition-colors">
-                  <FiChevronLeft />
-                </button>
-                
-                {dummyReviews.map((review, i) => (
-                  <div key={i} className="flex-1 min-w-[320px] border border-slate-200 rounded-2xl p-6 bg-white shadow-sm">
-                    <div className="flex items-center gap-3 mb-4">
-                      <div className="w-10 h-10 rounded-full bg-[#1D293D] text-white flex items-center justify-center font-bold text-sm overflow-hidden">
-                        {review.name.charAt(0)}
+              {reviews.length === 0 ? (
+                <p className="text-sm text-slate-400 py-4">No reviews yet.</p>
+              ) : (
+                <div className="flex gap-6 overflow-hidden relative pb-4">
+                  <button className="absolute left-0 top-1/2 -translate-y-1/2 w-8 h-8 rounded-full bg-slate-200 shadow-sm flex items-center justify-center text-slate-500 hover:text-white hover:bg-[#0E9B00] z-10 transition-colors">
+                    <FiChevronLeft />
+                  </button>
+                  {reviews.map((review, i) => (
+                    <div key={review._id || i} className="flex-1 min-w-[320px] border border-slate-200 rounded-2xl p-6 bg-white shadow-sm">
+                      <div className="flex items-center gap-3 mb-4">
+                        <div className="w-10 h-10 rounded-full bg-[#1D293D] text-white flex items-center justify-center font-bold text-sm overflow-hidden">
+                          {(review.userName || review.user?.name || 'U').charAt(0).toUpperCase()}
+                        </div>
+                        <div>
+                          <p className="font-bold text-[#1D293D] text-sm">{review.userName || review.user?.name}</p>
+                          <p className="text-[10px] text-[#626A78]">{review.user?.city || ''}</p>
+                        </div>
                       </div>
-                      <div>
-                        <p className="font-bold text-[#1D293D] text-sm">{review.name}</p>
-                        <p className="text-[10px] text-[#626A78]">{review.location}</p>
+                      <div className="flex gap-1 text-yellow-400 mb-3">
+                        <span className="text-xs font-bold text-[#1D293D] mr-1">{review.rating?.toFixed(1)}</span>
+                        {[...Array(5)].map((_, idx) => (
+                          <FiStar key={idx} className={idx < review.rating ? 'fill-yellow-400' : 'text-slate-300'} size={12} />
+                        ))}
                       </div>
+                      <p className="text-xs text-[#4B566B] leading-relaxed mb-5">{review.comment}</p>
+                      {review.createdAt && (
+                        <span className="text-[10px] text-[#626A78]">{new Date(review.createdAt).toLocaleDateString('en-IN', { month: 'short', year: 'numeric' })}</span>
+                      )}
                     </div>
-                    <div className="flex gap-1 text-yellow-400 mb-3">
-                      <span className="text-xs font-bold text-[#1D293D] mr-1">5.0</span>
-                      {[...Array(5)].map((_, idx) => (
-                        <FiStar key={idx} className={idx < review.rating ? "fill-yellow-400" : "text-slate-300"} size={12} />
-                      ))}
-                    </div>
-                    <p className="text-xs text-[#4B566B] leading-relaxed mb-5">
-                      {review.text}
-                    </p>
-                    <div className="flex flex-col gap-1 text-[10px] text-[#1D293D]">
-                      <span><span className="font-bold text-[#1D293D]">Project:</span> {review.project}</span>
-                      <span><span className="font-bold text-[#1D293D]">Completed:</span> {review.date}</span>
-                    </div>
-                  </div>
-                ))}
-                
-                <button className="absolute right-0 top-1/2 -translate-y-1/2 w-8 h-8 rounded-full bg-[#0E9B00] text-white shadow-sm flex items-center justify-center hover:bg-[#0F7715] z-10 transition-colors">
-                  <FiChevronRight />
-                </button>
-              </div>
+                  ))}
+                  <button className="absolute right-0 top-1/2 -translate-y-1/2 w-8 h-8 rounded-full bg-[#0E9B00] text-white shadow-sm flex items-center justify-center hover:bg-[#0F7715] z-10 transition-colors">
+                    <FiChevronRight />
+                  </button>
+                </div>
+              )}
             </div >
 
     {/* Q&A */ }
