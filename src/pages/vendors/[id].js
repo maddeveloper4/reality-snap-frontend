@@ -146,7 +146,7 @@ export default function VendorDetailPage() {
 
           {/* Hero Banner Image */}
           <div className="w-full h-64 md:h-[400px] rounded-2xl overflow-hidden bg-slate-900 shadow-sm mb-8">
-            <img src={getImageUrl(vendor.coverImage) || "/images/banners/vendor-detail-hero.png"} alt="Vendor Project Hero" className="w-full h-full object-cover" onError={(e) => { e.target.onerror = null; e.target.src = '/images/banners/vendor-detail-hero.png'; }} />
+            <img src={getImageUrl(vendor.coverImage) || "https://real-estate-marketplace-uploads.s3.ap-south-1.amazonaws.com/static-assets/images/banners/vendor-detail-hero.png"} alt="Vendor Project Hero" className="w-full h-full object-cover" onError={(e) => { e.target.onerror = null; e.target.src = 'https://real-estate-marketplace-uploads.s3.ap-south-1.amazonaws.com/static-assets/images/banners/vendor-detail-hero.png'; }} />
           </div>
 
           {/* Vendor Header Info */}

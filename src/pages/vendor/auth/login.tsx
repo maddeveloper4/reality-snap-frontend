@@ -60,7 +60,7 @@ export default function VendorLogin() {
         <div className="hidden lg:flex lg:w-1/2 relative bg-slate-900">
           <div className="absolute inset-0 bg-gradient-to-t from-slate-900 via-transparent to-transparent z-10" />
           <img 
-            src="/images/bg/vendor_login_bg.jpg" 
+            src="https://real-estate-marketplace-uploads.s3.ap-south-1.amazonaws.com/static-assets/images/bg/vendor_login_bg.jpg" 
             alt="Luxury Architecture" 
             className="absolute inset-0 w-full h-full object-cover opacity-90"
           />

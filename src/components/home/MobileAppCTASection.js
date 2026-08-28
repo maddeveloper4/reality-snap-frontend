@@ -3,7 +3,7 @@ import Link from 'next/link';
 
 export default function MobileAppCTASection() {
   return (
-    <div className="relative py-24 px-4 overflow-hidden bg-cover bg-center" style={{ backgroundImage: "url('/images/app-cta-bg.png')" }}>
+    <div className="relative py-24 px-4 overflow-hidden bg-cover bg-center" style={{ backgroundImage: "url('https://real-estate-marketplace-uploads.s3.ap-south-1.amazonaws.com/static-assets/images/app-cta-bg.png')" }}>
       <div className="max-w-6xl mx-auto flex flex-col md:flex-row items-center gap-12 relative z-10">
         <div className="flex-1 w-full text-center md:text-left pt-10">
           <h2 className="text-[32px] md:text-[42px] font-extrabold text-[#111827] mb-6 leading-tight">
@@ -33,7 +33,7 @@ export default function MobileAppCTASection() {
         </div>
         
         <div className="flex-1 w-full max-w-sm relative hidden md:block">
-           <img src="/images/iphone-mockup.png" alt="Reality Snap Mobile App" className="w-[300px] mx-auto drop-shadow-2xl" />
+           <img src="https://real-estate-marketplace-uploads.s3.ap-south-1.amazonaws.com/static-assets/images/iphone-mockup.png" alt="Reality Snap Mobile App" className="w-[300px] mx-auto drop-shadow-2xl" />
         </div>
       </div>
     </div>
