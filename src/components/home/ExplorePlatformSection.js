@@ -71,7 +71,7 @@ export default function ExplorePlatformSection() {
           <div className="w-12 h-12 bg-green-50 text-[#0E9B00] rounded-full flex items-center justify-center mb-4">
             <FaHome size={20} />
           </div>
-          <p className="text-2xl md:text-[28px] font-extrabold text-[#194082] mb-1">50,000+</p>
+          <p className="text-2xl md:text-[28px] font-extrabold text-[#194082] dark:text-white mb-1">50,000+</p>
           <p className="text-[10px] font-bold text-slate-400 uppercase tracking-wider">Properties Listed</p>
         </div>
         
@@ -79,7 +79,7 @@ export default function ExplorePlatformSection() {
           <div className="w-12 h-12 bg-green-50 text-[#0E9B00] rounded-full flex items-center justify-center mb-4">
             <FaMapMarkerAlt size={20} />
           </div>
-          <p className="text-2xl md:text-[28px] font-extrabold text-[#194082] mb-1">30+</p>
+          <p className="text-2xl md:text-[28px] font-extrabold text-[#194082] dark:text-white mb-1">30+</p>
           <p className="text-[10px] font-bold text-slate-400 uppercase tracking-wider">Prime Locations</p>
         </div>
         
@@ -87,7 +87,7 @@ export default function ExplorePlatformSection() {
           <div className="w-12 h-12 bg-green-50 text-[#0E9B00] rounded-full flex items-center justify-center mb-4">
             <FaSmile size={20} />
           </div>
-          <p className="text-2xl md:text-[28px] font-extrabold text-[#194082] mb-1">10,000+</p>
+          <p className="text-2xl md:text-[28px] font-extrabold text-[#194082] dark:text-white mb-1">10,000+</p>
           <p className="text-[10px] font-bold text-slate-400 uppercase tracking-wider">Happy Buyers</p>
         </div>
         
@@ -95,7 +95,7 @@ export default function ExplorePlatformSection() {
           <div className="w-12 h-12 bg-green-50 text-[#0E9B00] rounded-full flex items-center justify-center mb-4">
             <FaStar size={20} />
           </div>
-          <p className="text-2xl md:text-[28px] font-extrabold text-[#194082] mb-1">5,000+</p>
+          <p className="text-2xl md:text-[28px] font-extrabold text-[#194082] dark:text-white mb-1">5,000+</p>
           <p className="text-[10px] font-bold text-slate-400 uppercase tracking-wider">Verified Brokers</p>
         </div>
       </div>
