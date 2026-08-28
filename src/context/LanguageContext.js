@@ -42,7 +42,7 @@ export const translations = {
     'nav.cta.postService': 'Post Service',
     'nav.staffPanel': 'Staff Panel',
     // Footer
-    'footer.desc': 'Hyderabad\\'s comprehensive real estate marketplace.',
+    'footer.desc': "Hyderabad's comprehensive real estate marketplace.",
     'footer.desc2': 'Find your dream property, connect with agents, explore new projects, and make informed investment decisions with AI-powered insights.',
     'footer.explore': 'Explore',
     'footer.buyProperty': 'Buy Property',
