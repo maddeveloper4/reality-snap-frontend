@@ -357,7 +357,7 @@ export default function VendorsPage() {
                         
                         {/* Top Image */}
                         <div className="h-40 bg-slate-200 relative">
-                          <img src={vendor.image || vendor.logo || `https://via.placeholder.com/600x400?text=${vendor.name}`} alt={vendor.name} className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500" />
+                          <img src={vendor.coverImage || vendor.banner || vendor.image || vendor.logo || `https://via.placeholder.com/600x400?text=${vendor.name}`} alt={vendor.name} className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500" />
                           <div className="absolute top-3 left-3 bg-white px-2.5 py-1 rounded-full shadow-sm flex items-center gap-1.5">
                             <span className="w-2 h-2 rounded-full bg-[#FFB800]"></span>
                             <span className="text-[10px] font-bold text-[#1D293D] uppercase tracking-wider">{vendor.category?.replace(/_/g, ' ') || 'Interior Design'}</span>
