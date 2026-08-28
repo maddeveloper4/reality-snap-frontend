@@ -58,6 +58,17 @@ export default function AdminUsers() {
     fetchUsers();
   };
 
+  const handleClearSearch = () => {
+    setSearch('');
+    const params = { page: 1, limit: 20 };
+    if (roleFilter) params.role = roleFilter;
+    adminAPI.getUsers(params).then(res => {
+      setUsers(Array.isArray(res.data.data) ? res.data.data : res.data.data.users || []);
+      setTotal(res.data.pagination?.total || res.data.data.pagination?.total || 0);
+    });
+    setPage(1);
+  };
+
   const toggleStatus = async (userId, currentIsActive) => {
     try {
       if (currentIsActive) {
@@ -138,21 +149,22 @@ export default function AdminUsers() {
           <div className="flex flex-wrap gap-3 mb-6">
             <form onSubmit={handleSearch} className="relative flex-1 min-w-[200px]">
               <FiSearch className="absolute left-3 top-1/2 -translate-y-1/2 text-slate-400" />
-              <input value={search} onChange={(e) => setSearch(e.target.value)} placeholder="Search by name or email..." className="w-full pl-10 pr-10 py-2.5 rounded-lg border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-800 text-sm focus:outline-none focus:border-brand-500" />
+              <input 
+                value={search} 
+                onChange={(e) => {
+                  if (e.target.value === '') {
+                    handleClearSearch();
+                  } else {
+                    setSearch(e.target.value);
+                  }
+                }} 
+                placeholder="Search by name or email..." 
+                className="w-full pl-10 pr-10 py-2.5 rounded-lg border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-800 text-sm focus:outline-none focus:border-brand-500" 
+              />
               {search && (
                 <button 
                   type="button" 
-                  onClick={() => {
-                    setSearch('');
-                    // Small hack to fetch immediately with empty search string
-                    const params = { page: 1, limit: 20 };
-                    if (roleFilter) params.role = roleFilter;
-                    adminAPI.getUsers(params).then(res => {
-                      setUsers(Array.isArray(res.data.data) ? res.data.data : res.data.data.users || []);
-                      setTotal(res.data.pagination?.total || res.data.data.pagination?.total || 0);
-                    });
-                    setPage(1);
-                  }}
+                  onClick={handleClearSearch}
                   className="absolute right-3 top-1/2 -translate-y-1/2 text-slate-400 hover:text-slate-600 dark:hover:text-slate-200"
                 >
                   <FiXCircle size={16} />
