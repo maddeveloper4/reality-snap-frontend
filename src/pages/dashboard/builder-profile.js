@@ -1,7 +1,7 @@
 import { useEffect, useState } from 'react';
 import { useRouter } from 'next/router';
 import { useAuth } from '@/context/AuthContext';
-import Navbar from '@/components/layout/Navbar';
+
 import { builderAPI } from '@/services/api';
 import toast from 'react-hot-toast';
 import { FiPlus, FiTrash2, FiAward, FiCheckCircle } from 'react-icons/fi';
@@ -9,7 +9,7 @@ import { FiPlus, FiTrash2, FiAward, FiCheckCircle } from 'react-icons/fi';
 export default function BuilderProfilePage() {
   const router = useRouter();
   const { user, loading: authLoading } = useAuth();
-  
+
   const [builder, setBuilder] = useState(null);
   const [loading, setLoading] = useState(true);
   const [showAwardModal, setShowAwardModal] = useState(false);
@@ -77,16 +77,16 @@ export default function BuilderProfilePage() {
   return (
     <div className="min-h-screen bg-slate-50 dark:bg-slate-900 flex flex-col">
       <div className="flex-1 max-w-7xl w-full mx-auto flex flex-col md:flex-row">
-                
+
         <main className="flex-1 p-6 md:p-10 border-l border-slate-200 dark:border-slate-800">
           <div className="max-w-4xl mx-auto">
             <h1 className="text-3xl font-extrabold text-slate-900 dark:text-white mb-2">Builder Profile</h1>
             <p className="text-slate-600 dark:text-slate-400 mb-8">Manage your company's information and awards.</p>
-            
+
             <div className="bg-white dark:bg-slate-800 rounded-2xl border border-slate-200 dark:border-slate-700 p-8 shadow-sm mb-8">
               <div className="flex justify-between items-center mb-4">
                 <h2 className="text-xl font-bold text-slate-900 dark:text-white">Basic Information</h2>
-                <button 
+                <button
                   onClick={() => router.push('/dashboard/builder-verification')}
                   className="text-sm font-bold text-brand-600 hover:text-brand-700 hover:underline"
                 >
@@ -113,7 +113,7 @@ export default function BuilderProfilePage() {
                   </h2>
                   <p className="text-sm text-slate-500">Highlight your achievements on your public profile</p>
                 </div>
-                <button 
+                <button
                   onClick={() => setShowAwardModal(true)}
                   className="bg-brand-50 hover:bg-brand-100 text-brand-700 px-4 py-2 rounded-xl text-sm font-bold flex items-center gap-2 transition-colors"
                 >
@@ -161,28 +161,28 @@ export default function BuilderProfilePage() {
             <div className="px-6 py-4 border-b border-slate-100 dark:border-slate-700">
               <h3 className="font-bold text-slate-900 dark:text-white text-lg">Add New Award</h3>
             </div>
-            
+
             <form onSubmit={handleAddAward} className="p-6 space-y-4">
               <div>
                 <label className="block text-xs font-bold text-slate-700 dark:text-slate-300 mb-1.5">Award Title</label>
-                <input 
-                  type="text" 
+                <input
+                  type="text"
                   required
                   className="w-full px-4 py-2.5 bg-slate-50 dark:bg-slate-900 border border-slate-200 dark:border-slate-700 rounded-xl text-sm focus:outline-none focus:border-brand-500 dark:text-white"
                   value={newAward.title}
-                  onChange={e => setNewAward({...newAward, title: e.target.value})}
+                  onChange={e => setNewAward({ ...newAward, title: e.target.value })}
                   placeholder="e.g. Excellence Award"
                 />
               </div>
-              
+
               <div>
                 <label className="block text-xs font-bold text-slate-700 dark:text-slate-300 mb-1.5">Issued By</label>
-                <input 
-                  type="text" 
+                <input
+                  type="text"
                   required
                   className="w-full px-4 py-2.5 bg-slate-50 dark:bg-slate-900 border border-slate-200 dark:border-slate-700 rounded-xl text-sm focus:outline-none focus:border-brand-500 dark:text-white"
                   value={newAward.issuedBy}
-                  onChange={e => setNewAward({...newAward, issuedBy: e.target.value})}
+                  onChange={e => setNewAward({ ...newAward, issuedBy: e.target.value })}
                   placeholder="e.g. Industry Association"
                 />
               </div>
@@ -190,22 +190,22 @@ export default function BuilderProfilePage() {
               <div className="flex gap-4">
                 <div className="flex-1">
                   <label className="block text-xs font-bold text-slate-700 dark:text-slate-300 mb-1.5">Year</label>
-                  <input 
-                    type="number" 
+                  <input
+                    type="number"
                     required
                     min="1900"
                     max={new Date().getFullYear()}
                     className="w-full px-4 py-2.5 bg-slate-50 dark:bg-slate-900 border border-slate-200 dark:border-slate-700 rounded-xl text-sm focus:outline-none focus:border-brand-500 dark:text-white"
                     value={newAward.year}
-                    onChange={e => setNewAward({...newAward, year: e.target.value})}
+                    onChange={e => setNewAward({ ...newAward, year: e.target.value })}
                   />
                 </div>
                 <div className="flex-1">
                   <label className="block text-xs font-bold text-slate-700 dark:text-slate-300 mb-1.5">Category</label>
-                  <select 
+                  <select
                     className="w-full px-4 py-2.5 bg-slate-50 dark:bg-slate-900 border border-slate-200 dark:border-slate-700 rounded-xl text-sm focus:outline-none focus:border-brand-500 dark:text-white"
                     value={newAward.category}
-                    onChange={e => setNewAward({...newAward, category: e.target.value})}
+                    onChange={e => setNewAward({ ...newAward, category: e.target.value })}
                   >
                     <option value="architecture">Architecture</option>
                     <option value="sustainability">Sustainability</option>
