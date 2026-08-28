@@ -15,7 +15,7 @@ export default function DashboardSidebar() {
 
   return (
     <aside className="w-64 flex-shrink-0 hidden lg:block ml-0 lg:ml-6 mt-6 lg:mt-0">
-      <div className="bg-white dark:bg-slate-800 rounded-xl border border-slate-200 dark:border-slate-700 py-6 sticky top-0 min-h-[calc(100vh-6rem)]">
+      <div className="bg-white dark:bg-slate-800 rounded-xl border border-slate-200 dark:border-slate-700 py-6 sticky top-24 max-h-[calc(100vh-8rem)] overflow-y-auto custom-scrollbar">
         <div className="flex items-center gap-3 px-6 mb-6 pb-6 border-b border-slate-100 dark:border-slate-700">
           <div className="w-12 h-12 rounded-full bg-brand-600 text-white flex items-center justify-center font-bold text-lg">
             {user.name?.[0]?.toUpperCase()}
