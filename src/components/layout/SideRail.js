@@ -10,7 +10,7 @@ import { FaGavel } from 'react-icons/fa';
  * Sits beside the scrolling content on lg+ screens; on mobile the top Navbar's
  * hamburger menu covers the same destinations, so the rail is hidden there.
  */
-function getRailItems(user) {
+export function getRailItems(user) {
   const role = user?.role || 'buyer';
 
   const defaultItems = [
