@@ -99,7 +99,7 @@ export default function BrokerDetailPage() {
             <span>&gt;</span>
             <Link href="/brokers" className="hover:text-[#0E9B00]">Agents</Link>
             <span>&gt;</span>
-            <span className="text-slate-700 font-semibold">{agent.name}</span>
+            <span className="text-slate-700 font-semibold">{agentName}</span>
           </div>
 
           {/* Hero Banner */}
@@ -127,7 +127,7 @@ export default function BrokerDetailPage() {
                     <div className="inline-flex items-center gap-1.5 px-3 py-1 bg-white/20 rounded-lg text-xs font-bold text-white mb-3 backdrop-blur-sm">
                       <FiCheckCircle className="text-[#0E9B00]" size={14} /> Verified
                     </div>
-                    <h1 className="text-3xl md:text-4xl font-bold mb-1">{agent.name}</h1>
+                    <h1 className="text-3xl md:text-4xl font-bold mb-1">{agentName}</h1>
                     <p className="text-white/80 font-medium mb-3">{agent.role || 'Residential Sales Consultant'}</p>
 
                     <div className="flex flex-wrap items-center justify-center md:justify-start gap-4 text-sm text-white/90">
@@ -217,7 +217,7 @@ export default function BrokerDetailPage() {
                   ))}
                 </div>
 
-                <h3 className="text-sm font-bold text-[#1D293D] mb-4">Why choose {agent.name}?</h3>
+                <h3 className="text-sm font-bold text-[#1D293D] mb-4">Why choose {agentName}?</h3>
                 <ul className="space-y-3">
                   {[
                     'In-depth local market knowledge',
