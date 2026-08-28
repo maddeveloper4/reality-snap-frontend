@@ -4,11 +4,11 @@ import ImageWithFallback from '@/components/common/ImageWithFallback';
 
 export default function WhyChooseUsSection() {
   return (
-    <div className="py-24 px-4 bg-slate-50/50">
+    <div className="py-24 px-4 bg-slate-50/50 dark:bg-transparent">
       <div className="max-w-6xl mx-auto flex flex-col lg:flex-row gap-16 items-center">
         {/* Left Side: Text and Image */}
         <div className="flex-1 w-full text-center lg:text-left">
-          <h2 className="text-[28px] md:text-[32px] font-extrabold text-[#111827] mb-6">
+          <h2 className="text-[28px] md:text-[32px] font-extrabold text-[#111827] dark:text-white mb-6">
             Why Choose Reality Snap?
           </h2>
           <p className="text-slate-500 dark:text-slate-400 mb-10 max-w-lg mx-auto lg:mx-0 text-[15px] leading-relaxed">
