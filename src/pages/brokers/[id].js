@@ -81,13 +81,17 @@ export default function BrokerDetailPage() {
   }
 
   const joined = agent.createdAt ? new Date(agent.createdAt).getFullYear() : '';
-  const firstName = agent.name?.split(' ')[0] || 'Agent';
+  const agentName = agent.user?.name || agent.name || 'Agent';
+  const firstName = agentName.split(' ')[0];
+  const agentAvatar = agent.user?.avatar || agent.avatar;
+  const agentPhone = agent.user?.phone || agent.phone;
+  const agentEmail = agent.user?.email || agent.email;
 
   return (
     <>
       <Head>
-        <title>{agent.name} · Reality Snap</title>
-        <meta name="description" content={`${agent.name} — verified real estate ${agent.role} on Reality Snap.`} />
+        <title>{agentName} · Reality Snap</title>
+        <meta name="description" content={`${agentName} — verified real estate ${agent.role || 'Agent'} on Reality Snap.`} />
       </Head>
 
       <div className="bg-[#F4F6F9] min-h-screen pb-16">
