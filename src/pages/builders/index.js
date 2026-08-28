@@ -35,7 +35,7 @@ export default function BuildersPage() {
         <meta name="description" content="Research verified builder profiles with completed, ongoing, and upcoming projects." />
       </Head>
       
-      <div className="bg-[#F4F6F9] min-h-screen pb-20">
+      <div className="bg-slate-50 dark:bg-slate-900 min-h-screen pb-20">
         
         {/* Hero Section */}
         <div className="relative w-full h-[calc(100vh-60px)] lg:h-[calc(100vh-80px)] overflow-hidden flex flex-col items-center justify-center pt-8">
@@ -55,7 +55,7 @@ export default function BuildersPage() {
               <form onSubmit={(e) => { e.preventDefault(); fetchBuilders(); }} className="bg-white dark:bg-slate-900 p-2 rounded-xl shadow-2xl w-full max-w-3xl flex flex-col md:flex-row gap-2 mt-4">
                 <div className="w-full md:w-48 relative border border-slate-200 dark:border-slate-800 rounded-lg bg-slate-50 dark:bg-slate-800/50 shrink-0">
                   <FiMapPin className="text-[#0E9B00] absolute left-4 top-1/2 -translate-y-1/2" />
-                  <select className="w-full appearance-none pl-10 pr-10 py-3 bg-transparent text-sm text-[#1D293D] font-bold focus:outline-none cursor-pointer">
+                  <select className="w-full appearance-none pl-10 pr-10 py-3 bg-transparent text-sm text-[#1D293D] dark:text-white font-bold focus:outline-none cursor-pointer">
                     <option value="Hyderabad">Hyderabad</option>
                     <option value="Bengaluru">Bengaluru</option>
                     <option value="Mumbai">Mumbai</option>
@@ -70,7 +70,7 @@ export default function BuildersPage() {
                     value={search} 
                     onChange={(e) => setSearch(e.target.value)} 
                     placeholder="Search by builder, or project..." 
-                    className="w-full pl-8 pr-10 py-3 bg-transparent text-sm focus:outline-none text-[#1D293D]" 
+                    className="w-full pl-8 pr-10 py-3 bg-transparent text-sm focus:outline-none text-[#1D293D] dark:text-white" 
                   />
                   {search && (
                     <button type="button" onClick={() => setSearch('')} className="absolute right-4 text-slate-400 hover:text-slate-600 dark:text-slate-400 focus:outline-none flex items-center justify-center p-1">
@@ -94,7 +94,7 @@ export default function BuildersPage() {
 
         {/* Top Builders Grid */}
         <div className="max-w-[1200px] mx-auto px-4 mt-20">
-          <h2 className="text-2xl font-bold text-[#1D293D] mb-8">Top Builders</h2>
+          <h2 className="text-2xl font-bold text-slate-900 dark:text-white mb-8">Top Builders</h2>
           
           {loading ? (
             <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-8">
