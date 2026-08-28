@@ -1,28 +1,12 @@
-import { useEffect } from 'react';
-import { MapContainer, TileLayer, CircleMarker, Popup, useMap } from 'react-leaflet';
-import 'leaflet/dist/leaflet.css';
-import L from 'leaflet';
+import { useState, useEffect, useRef } from 'react';
+import Map, { Marker, Popup } from 'react-map-gl/maplibre';
+import * as maplibregl from 'maplibre-gl';
+import 'maplibre-gl/dist/maplibre-gl.css';
 import { FiTrendingUp, FiList } from 'react-icons/fi';
 
-// Component to dynamically fit bounds
-function MapBounds({ hotspots }) {
-  const map = useMap();
-  useEffect(() => {
-    if (hotspots && hotspots.length > 0) {
-      const bounds = L.latLngBounds();
-      let hasValidCoords = false;
-      hotspots.forEach(h => {
-        if (h.centroid && h.centroid.length === 2) {
-          bounds.extend([h.centroid[1], h.centroid[0]]); // Leaflet uses [lat, lng]
-          hasValidCoords = true;
-        }
-      });
-      if (hasValidCoords) {
-        map.fitBounds(bounds, { padding: [50, 50], maxZoom: 14 });
-      }
-    }
-  }, [hotspots, map]);
-  return null;
+// Fix Next.js Web Worker issue by loading from CDN
+if (typeof window !== 'undefined') {
+  maplibregl.setWorkerUrl("/maplibre-worker.js");
 }
 
 const getHeatColor = (heatLevel) => {
@@ -32,7 +16,17 @@ const getHeatColor = (heatLevel) => {
 };
 
 export default function HotspotsMap({ hotspots = [] }) {
-  const center = [17.4065, 78.4772]; // Default Hyderabad center
+  const mapRef = useRef();
+  
+  const [viewState, setViewState] = useState({
+    longitude: 78.4772,
+    latitude: 17.4065,
+    zoom: 11,
+    pitch: 0,
+    bearing: 0
+  });
+
+  const [popupInfo, setPopupInfo] = useState(null);
 
   // Format price helper
   const formatPrice = (value) => {
@@ -42,81 +36,111 @@ export default function HotspotsMap({ hotspots = [] }) {
     return `₹${value.toLocaleString()}`;
   };
 
+  // Fit bounds to hotspots
+  useEffect(() => {
+    if (hotspots && hotspots.length > 0 && mapRef.current) {
+      let minLng = Infinity, minLat = Infinity, maxLng = -Infinity, maxLat = -Infinity;
+      let hasValidCoords = false;
+
+      hotspots.forEach(spot => {
+        if (spot.centroid && spot.centroid.length === 2) {
+          const lng = spot.centroid[0];
+          const lat = spot.centroid[1];
+          minLng = Math.min(minLng, lng);
+          minLat = Math.min(minLat, lat);
+          maxLng = Math.max(maxLng, lng);
+          maxLat = Math.max(maxLat, lat);
+          hasValidCoords = true;
+        }
+      });
+
+      if (hasValidCoords && mapRef.current) {
+        mapRef.current.fitBounds(
+          [
+            [minLng, minLat],
+            [maxLng, maxLat]
+          ],
+          { padding: 50, duration: 1000 }
+        );
+      }
+    }
+  }, [hotspots]);
+
   return (
-    <div className="w-full h-full relative z-0 overflow-hidden">
-      <MapContainer 
-        center={center} 
-        zoom={11} 
-        scrollWheelZoom={true} 
-        style={{ height: '100%', width: '100%' }}
+    <div className="w-full h-full relative z-0 overflow-hidden bg-slate-900">
+      <Map
+        ref={mapRef}
+        {...viewState}
+        onMove={evt => setViewState(evt.viewState)}
+        mapStyle="https://tiles.openfreemap.org/styles/liberty"
+        interactiveLayerIds={[]}
       >
-        {/* Dark theme tile layer for better heatmap contrast */}
-        <TileLayer
-          attribution='&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a>'
-          url="https://{s}.basemaps.cartocdn.com/dark_all/{z}/{x}/{y}{r}.png"
-        />
-        
         {hotspots.map((spot, i) => {
           if (!spot.centroid || spot.centroid.length < 2) return null;
           const color = getHeatColor(spot.heatLevel);
-          // Scale radius by intensity score (0-100)
           const radius = Math.max(15, (spot.demandIntensityScore / 100) * 40);
           
           return (
-            <CircleMarker
+            <Marker
               key={i}
-              center={[spot.centroid[1], spot.centroid[0]]}
-              radius={radius}
-              pathOptions={{
-                color: color,
-                fillColor: color,
-                fillOpacity: 0.5,
-                weight: 2
+              longitude={spot.centroid[0]}
+              latitude={spot.centroid[1]}
+              anchor="center"
+              onClick={e => {
+                e.originalEvent.stopPropagation();
+                setPopupInfo(spot);
               }}
             >
-              <Popup className="hotspot-popup">
-                <div className="p-2 min-w-[200px]">
-                  <h3 className="font-bold text-base text-slate-900 dark:text-white mb-1">{spot.locality}</h3>
-                  <div className="flex items-center gap-2 mb-3">
-                    <span className="px-2 py-0.5 text-[10px] font-bold uppercase rounded-full text-white" style={{ backgroundColor: color }}>
-                      {spot.heatLevel} Heat
-                    </span>
-                    <span className="text-xs font-semibold text-slate-500 dark:text-slate-400">Score: {spot.demandIntensityScore}</span>
-                  </div>
-                  
-                  <div className="space-y-2 text-sm text-slate-600 dark:text-slate-400">
-                    <div className="flex justify-between border-b border-slate-100 dark:border-slate-800/50 pb-1">
-                      <span className="flex items-center gap-1"><FiList size={12}/> Listings:</span>
-                      <span className="font-bold text-slate-900 dark:text-white">{spot.totalListings}</span>
-                    </div>
-                    <div className="flex justify-between border-b border-slate-100 dark:border-slate-800/50 pb-1">
-                      <span className="flex items-center gap-1"><FiTrendingUp size={12}/> Avg Price:</span>
-                      <span className="font-bold text-slate-900 dark:text-white">{formatPrice(spot.avgPrice)}</span>
-                    </div>
-                    <div className="flex justify-between pb-1">
-                      <span>Avg Price/SqFt:</span>
-                      <span className="font-bold text-brand-600">₹{spot.avgPriceSqFt.toLocaleString()}</span>
-                    </div>
-                  </div>
-                </div>
-              </Popup>
-            </CircleMarker>
+              <div 
+                className="rounded-full cursor-pointer transition-transform hover:scale-110"
+                style={{
+                  width: `${radius * 2}px`,
+                  height: `${radius * 2}px`,
+                  backgroundColor: color,
+                  opacity: 0.5,
+                  border: `2px solid ${color}`
+                }}
+              />
+            </Marker>
           );
         })}
-        
-        <MapBounds hotspots={hotspots} />
-      </MapContainer>
-      
-      <style jsx global>{`
-        .hotspot-popup .leaflet-popup-content-wrapper {
-          border-radius: 12px;
-          overflow: hidden;
-          padding: 0;
-        }
-        .hotspot-popup .leaflet-popup-content {
-          margin: 0;
-        }
-      `}</style>
+
+        {popupInfo && (
+          <Popup
+            longitude={popupInfo.centroid[0]}
+            latitude={popupInfo.centroid[1]}
+            anchor="bottom"
+            onClose={() => setPopupInfo(null)}
+            closeButton={false}
+            className="hotspot-popup rounded-2xl overflow-hidden"
+          >
+            <div className="p-1 min-w-[200px]">
+              <h3 className="font-bold text-base text-slate-900 mb-1">{popupInfo.locality}</h3>
+              <div className="flex items-center gap-2 mb-3">
+                <span className="px-2 py-0.5 text-[10px] font-bold uppercase rounded-full text-white" style={{ backgroundColor: getHeatColor(popupInfo.heatLevel) }}>
+                  {popupInfo.heatLevel} Heat
+                </span>
+                <span className="text-xs font-semibold text-slate-500">Score: {popupInfo.demandIntensityScore}</span>
+              </div>
+              
+              <div className="space-y-2 text-sm text-slate-600">
+                <div className="flex justify-between border-b border-slate-100 pb-1">
+                  <span className="flex items-center gap-1"><FiList size={12}/> Listings:</span>
+                  <span className="font-bold text-slate-900">{popupInfo.totalListings}</span>
+                </div>
+                <div className="flex justify-between border-b border-slate-100 pb-1">
+                  <span className="flex items-center gap-1"><FiTrendingUp size={12}/> Avg Price:</span>
+                  <span className="font-bold text-slate-900">{formatPrice(popupInfo.avgPrice)}</span>
+                </div>
+                <div className="flex justify-between pb-1">
+                  <span>Avg Price/SqFt:</span>
+                  <span className="font-bold text-brand-600">₹{popupInfo.avgPriceSqFt.toLocaleString()}</span>
+                </div>
+              </div>
+            </div>
+          </Popup>
+        )}
+      </Map>
     </div>
   );
 }
