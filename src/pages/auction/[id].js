@@ -544,9 +544,11 @@ export default function AuctionDetailPage() {
                   <h3 className="font-bold text-slate-900 mb-4 pb-2 border-b border-slate-100">Legal Documents</h3>
                   <div className="space-y-3">
                     {auction.documents.map((doc, idx) => (
-                      <div 
+                      <a 
                         key={idx} 
-                        onClick={() => setViewDocument(doc)}
+                        href={doc.url}
+                        target="_blank"
+                        rel="noopener noreferrer"
                         className="flex items-center justify-between p-3 rounded-xl border border-slate-100 hover:border-brand-200 hover:bg-brand-50/50 cursor-pointer transition-colors group"
                       >
                         <div className="flex items-center gap-3">
@@ -558,16 +560,10 @@ export default function AuctionDetailPage() {
                             <p className="text-xs text-slate-500">Document</p>
                           </div>
                         </div>
-                        <a 
-                          href={doc.url} 
-                          target="_blank" 
-                          rel="noopener noreferrer" 
-                          onClick={(e) => e.stopPropagation()}
-                          className="p-2 text-slate-400 group-hover:text-brand-600"
-                        >
+                        <div className="text-slate-400 group-hover:text-brand-500 transition-colors px-2">
                           <FiDownload />
-                        </a>
-                      </div>
+                        </div>
+                      </a>
                     ))}
                   </div>
                 </div>
@@ -579,12 +575,7 @@ export default function AuctionDetailPage() {
         </div>
       </div>
 
-      <DocumentViewerModal 
-        isOpen={!!viewDocument}
-        documentUrl={viewDocument?.url}
-        documentName={viewDocument?.name}
-        onClose={() => setViewDocument(null)}
-      />
+      
 
 
       {/* Registration Modal */}

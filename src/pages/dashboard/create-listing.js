@@ -223,7 +223,7 @@ export default function CreateListingPage() {
         {step === 0 && (
           <div className="space-y-4">
             <div>
-              <label className={labelClass}>Listing Type</label>
+              <label className={labelClass}>Listing Type <span className="text-red-500">*</span></label>
               <div className="flex gap-2">
                 {['buy', 'rent'].map((t) => (
                   <button key={t} onClick={() => updateForm('listingType', t)} className={`px-6 py-2 rounded-lg text-sm font-medium border ${form.listingType === t ? 'border-brand-500 bg-brand-50 dark:bg-brand-900/20 text-brand-600' : 'border-slate-200 dark:border-slate-700 text-slate-600 dark:text-slate-300'}`}>
@@ -233,7 +233,7 @@ export default function CreateListingPage() {
               </div>
             </div>
             <div>
-              <label className={labelClass}>Property Type</label>
+              <label className={labelClass}>Property Type <span className="text-red-500">*</span></label>
               <div className="grid grid-cols-3 gap-2">
                 {['residential', 'commercial', 'land'].map((t) => (
                   <button key={t} onClick={() => updateForm('propertyType', t)} className={`px-4 py-3 rounded-lg text-sm font-medium border capitalize ${form.propertyType === t ? 'border-brand-500 bg-brand-50 dark:bg-brand-900/20 text-brand-600' : 'border-slate-200 dark:border-slate-700 text-slate-600 dark:text-slate-300'}`}>
@@ -257,11 +257,11 @@ export default function CreateListingPage() {
         {step === 1 && (
           <div className="space-y-4">
             <div>
-              <label className={labelClass}>Title</label>
+              <label className={labelClass}>Title <span className="text-red-500">*</span></label>
               <input value={form.title} onChange={(e) => updateForm('title', e.target.value)} placeholder="e.g. Spacious 3 BHK Apartment in Jubilee Hills" className={inputClass} />
             </div>
             <div>
-              <label className={labelClass}>Description</label>
+              <label className={labelClass}>Description <span className="text-red-500">*</span></label>
               <textarea value={form.description} onChange={(e) => updateForm('description', e.target.value)} rows={4} placeholder="Describe the property in detail..." className={inputClass} />
             </div>
             <div className="grid grid-cols-2 md:grid-cols-4 gap-4">
