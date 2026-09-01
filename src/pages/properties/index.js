@@ -119,7 +119,7 @@ export default function PropertiesPage() {
   useEffect(() => {
     if (!ready) return;
     fetchProperties();
-  }, [ready, filters.page, filters.sort, filters.listingType]);
+  }, [ready, filters.page, filters.sort, filters.listingType, filters.propertyType, filters.locality, filters.search]);
 
   const fetchProperties = async (currentFilters = filters, currentPolygon = polygonPoints) => {
     setLoading(true);
