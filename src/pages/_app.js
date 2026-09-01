@@ -125,7 +125,7 @@ export default function App({ Component, pageProps }) {
                 <div className="flex-1">
                   <Component {...pageProps} />
                 </div>
-                <Footer />
+                {/* <Footer /> */}
               </div>
             ) : (
               <div className={`${isDashboard ? 'h-screen overflow-hidden' : 'min-h-screen'} flex flex-col bg-[var(--background)]`}>

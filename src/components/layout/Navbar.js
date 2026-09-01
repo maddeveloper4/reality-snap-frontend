@@ -157,11 +157,45 @@ export default function Navbar() {
               {mobileOpen ? <FiX size={20} /> : <FiMenu size={20} />}
             </button>
             <div className="hidden lg:flex items-center gap-1">
-              {getNavLinks(user).map((link) => (
-                <Link key={link.href} href={link.href} className="px-3 py-2 text-sm font-medium text-ink-500 dark:text-slate-300 hover:text-brand-600 dark:hover:text-brand-400 rounded-lg hover:bg-sand-50 dark:hover:bg-white dark:bg-slate-900/5 transition-colors">
-                  {t(link.key)}
-                </Link>
-              ))}
+              {getNavLinks(user).map((link) => {
+                if (link.key === 'nav.vendors') {
+                  return (
+                    <div key={link.href} className="group relative">
+                      <Link href={link.href} className="px-3 py-2 text-sm font-medium text-ink-500 dark:text-slate-300 hover:text-brand-600 dark:hover:text-brand-400 rounded-lg hover:bg-sand-50 dark:hover:bg-white dark:bg-slate-900/5 transition-colors inline-flex items-center gap-1">
+                        {link.label || t(link.key)}
+                        <FiChevronDown size={14} className="group-hover:rotate-180 transition-transform duration-200" />
+                      </Link>
+                      
+                      <div className="absolute top-full left-1/2 -translate-x-1/2 pt-4 opacity-0 invisible group-hover:opacity-100 group-hover:visible transition-all duration-200 z-50 w-[450px]">
+                        <div className="bg-white dark:bg-ink-900 rounded-2xl shadow-xl border border-ink-100 dark:border-white/10 p-6">
+                          <h3 className="text-xs font-bold text-ink-900 dark:text-white mb-4 px-2 uppercase tracking-wider">Services</h3>
+                          <div className="grid grid-cols-2 gap-x-4 gap-y-2">
+                            {[
+                              { label: 'Property Management', href: '/vendors?category=property-management' },
+                              { label: 'Interiors', href: '/vendors?category=interiors' },
+                              { label: 'Home Vastu', href: '/vendors?category=home-vastu' },
+                              { label: 'Furniture', href: '/vendors?category=furniture' },
+                              { label: 'Electrical', href: '/vendors?category=electrical' },
+                              { label: 'Decor', href: '/vendors?category=decor' },
+                              { label: 'Flooring & Tiles', href: '/vendors?category=flooring-tiles' }
+                            ].map(category => (
+                              <Link key={category.label} href={category.href} className="px-3 py-2 text-sm font-medium text-ink-600 dark:text-slate-300 hover:text-brand-600 dark:hover:text-brand-400 hover:bg-brand-50 dark:hover:bg-brand-900/20 rounded-lg transition-colors">
+                                {category.label}
+                              </Link>
+                            ))}
+                          </div>
+                        </div>
+                      </div>
+                    </div>
+                  );
+                }
+
+                return (
+                  <Link key={link.href} href={link.href} className="px-3 py-2 text-sm font-medium text-ink-500 dark:text-slate-300 hover:text-brand-600 dark:hover:text-brand-400 rounded-lg hover:bg-sand-50 dark:hover:bg-white dark:bg-slate-900/5 transition-colors">
+                    {link.label || t(link.key)}
+                  </Link>
+                );
+              })}
               
 
             </div>
@@ -317,11 +351,38 @@ export default function Navbar() {
 
       {mobileOpen && (
         <div className="lg:hidden border-t border-[var(--border)] bg-white dark:bg-ink-900 px-4 py-3 space-y-1">
-          {getNavLinks(user).map((link) => (
-            <Link key={link.href} href={link.href} className="block px-3 py-2 text-sm font-medium text-ink-500 dark:text-slate-300 hover:bg-sand-50 dark:hover:bg-white dark:bg-slate-900/5 rounded-lg" onClick={() => setMobileOpen(false)}>
-              {link.label || t(link.key)}
-            </Link>
-          ))}
+          {getNavLinks(user).map((link) => {
+            if (link.key === 'nav.vendors') {
+              return (
+                <div key={link.href} className="block">
+                  <Link href={link.href} className="block px-3 py-2 text-sm font-medium text-ink-500 dark:text-slate-300 hover:bg-sand-50 dark:hover:bg-white dark:bg-slate-900/5 rounded-lg" onClick={() => setMobileOpen(false)}>
+                    {link.label || t(link.key)}
+                  </Link>
+                  <div className="pl-6 py-1 space-y-1">
+                    {[
+                      { label: 'Property Management', href: '/vendors?category=property-management' },
+                      { label: 'Interiors', href: '/vendors?category=interiors' },
+                      { label: 'Home Vastu', href: '/vendors?category=home-vastu' },
+                      { label: 'Furniture', href: '/vendors?category=furniture' },
+                      { label: 'Electrical', href: '/vendors?category=electrical' },
+                      { label: 'Decor', href: '/vendors?category=decor' },
+                      { label: 'Flooring & Tiles', href: '/vendors?category=flooring-tiles' }
+                    ].map(category => (
+                      <Link key={category.label} href={category.href} onClick={() => setMobileOpen(false)} className="block px-3 py-1.5 text-xs font-medium text-ink-500 dark:text-slate-400 hover:text-brand-600 dark:hover:text-brand-400 hover:bg-sand-50 dark:hover:bg-white dark:bg-slate-900/5 rounded-lg transition-colors">
+                        {category.label}
+                      </Link>
+                    ))}
+                  </div>
+                </div>
+              );
+            }
+            
+            return (
+              <Link key={link.href} href={link.href} className="block px-3 py-2 text-sm font-medium text-ink-500 dark:text-slate-300 hover:bg-sand-50 dark:hover:bg-white dark:bg-slate-900/5 rounded-lg" onClick={() => setMobileOpen(false)}>
+                {link.label || t(link.key)}
+              </Link>
+            );
+          })}
           {getNavCTA(user) && (
             <Link href={getNavCTA(user).href} className="block px-3 py-2 text-sm font-medium text-brand-600 dark:text-brand-400 hover:bg-sand-50 dark:hover:bg-white dark:bg-slate-900/5 rounded-lg" onClick={() => setMobileOpen(false)}>
               {getNavCTA(user).label}
