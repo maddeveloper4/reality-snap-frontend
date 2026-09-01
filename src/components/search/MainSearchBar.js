@@ -20,7 +20,8 @@ const COMMERCIAL_TYPES = [
 export default function MainSearchBar() {
   const { performSearch, results, loading, error } = useSearch();
   const { user } = useAuth();
-  const [activeTab, setActiveTab] = useState('Buy');
+  const [propertyCategory, setPropertyCategory] = useState('Residential');
+  const [listingType, setListingType] = useState('sale');
   const [dropdownOpen, setDropdownOpen] = useState(false);
   const [searchQuery, setSearchQuery] = useState('');
   
@@ -115,19 +116,16 @@ export default function MainSearchBar() {
     const query = new URLSearchParams();
     if (searchQuery) query.append('search', searchQuery);
     
-    // Map activeTab to listingType
-    if (activeTab === 'Buy') query.append('listingType', 'sale');
-    else if (activeTab === 'Rent') query.append('listingType', 'rent');
+    // Always append listingType
+    query.append('listingType', listingType);
     
-    // If New Homes
-    if (activeTab === 'New Homes') query.append('possessionStatus', 'ready_to_move');
-    
-    // If specific tabs
-    if (activeTab === 'Commercial') query.append('propertyType', 'commercial');
-    if (activeTab === 'Plot/Land') query.append('propertyType', 'land');
+    // Map primary property category
+    if (propertyCategory === 'Commercial') query.append('propertyType', 'commercial');
+    else if (propertyCategory === 'Land Plots') query.append('propertyType', 'land');
+    else if (propertyCategory === 'Residential') query.append('propertyType', 'residential');
 
     if (selectedTypes.length > 0) {
-      // Just map to propertyType for now or keep empty as a fallback if the API doesn't support array types
+      // Future: map detailed subtypes
     }
     
     router.push(`/properties?${query.toString()}`);
@@ -146,31 +144,55 @@ export default function MainSearchBar() {
   const handleSuggestionClick = (text) => {
     setSearchQuery(text);
     setShowSuggestions(false);
-    performSearch(text, { activeTab, selectedTypes });
+    performSearch(text, { propertyCategory, listingType, selectedTypes });
   };
 
-  const isCommercial = activeTab === 'Commercial';
-  const typeLabel = isCommercial ? 'Commercial Types' : 'Property Types';
+  const isCommercial = propertyCategory === 'Commercial';
+  const isLand = propertyCategory === 'Land Plots';
+  const typeLabel = isCommercial ? 'Commercial Types' : isLand ? 'Land Types' : 'Property Types';
   const options = isCommercial ? COMMERCIAL_TYPES : RESIDENTIAL_TYPES;
 
   return (
     <div className="w-full max-w-4xl mx-auto">
       <div className="bg-white dark:bg-slate-900 rounded-[32px] p-6 shadow-xl relative z-10 text-left">
-        {/* Tabs */}
-        <div className="flex flex-wrap gap-2 mb-6">
-          {['Buy', 'Rent', 'Commercial', 'New Homes', 'Plot/Land'].map(tab => (
-            <button
-              key={tab}
-              onClick={() => { setActiveTab(tab); setSelectedTypes([]); setDropdownOpen(false); }}
-              className={`px-6 py-2.5 rounded-full text-sm font-semibold transition-colors ${
-                activeTab === tab 
-                  ? 'bg-[#0E9B00] text-white' 
-                  : 'bg-[#F4F6F9] text-[#1D293D] hover:bg-[#E2E8F0]'
-              }`}
-            >
-              {tab}
-            </button>
-          ))}
+        {/* Search Controls Header */}
+        <div className="flex flex-col sm:flex-row justify-between items-start sm:items-center gap-4 mb-6">
+          {/* Primary Property Category Toggle (3-Option) */}
+          <div className="flex flex-wrap gap-2">
+            {['Residential', 'Commercial', 'Land Plots'].map(cat => (
+              <button
+                key={cat}
+                onClick={() => { setPropertyCategory(cat); setSelectedTypes([]); setDropdownOpen(false); }}
+                className={`px-5 py-2 rounded-full text-sm font-semibold transition-colors border ${
+                  propertyCategory === cat 
+                    ? 'bg-[#0E9B00] border-[#0E9B00] text-white' 
+                    : 'bg-[#F4F6F9] border-transparent text-[#1D293D] hover:bg-[#E2E8F0]'
+                }`}
+              >
+                {cat}
+              </button>
+            ))}
+          </div>
+
+          {/* Listing Type Toggle */}
+          <div className="flex bg-[#F4F6F9] dark:bg-slate-800 p-1 rounded-full border border-slate-200 dark:border-slate-700">
+             <button
+                onClick={() => setListingType('sale')}
+                className={`px-4 py-1.5 rounded-full text-sm font-semibold transition-colors ${
+                  listingType === 'sale' ? 'bg-white dark:bg-slate-700 shadow-sm text-[#0E9B00]' : 'text-slate-600 dark:text-slate-400 hover:text-slate-900 dark:hover:text-white'
+                }`}
+             >
+               Buy
+             </button>
+             <button
+                onClick={() => setListingType('rent')}
+                className={`px-4 py-1.5 rounded-full text-sm font-semibold transition-colors ${
+                  listingType === 'rent' ? 'bg-white dark:bg-slate-700 shadow-sm text-[#0E9B00]' : 'text-slate-600 dark:text-slate-400 hover:text-slate-900 dark:hover:text-white'
+                }`}
+             >
+               Rent
+             </button>
+          </div>
         </div>
 
         {/* Search Row */}
