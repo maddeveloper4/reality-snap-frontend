@@ -43,6 +43,11 @@ export default function ImageWithFallback({
         alt={alt || "Image"}
         onLoad={() => setIsLoaded(true)}
         onError={handleError}
+        ref={(img) => {
+          if (img && img.complete) {
+            setIsLoaded(true);
+          }
+        }}
         className={`w-full h-full object-cover transition-opacity duration-500 ease-out ${isLoaded ? 'opacity-100' : 'opacity-0'}`}
         {...props}
       />
