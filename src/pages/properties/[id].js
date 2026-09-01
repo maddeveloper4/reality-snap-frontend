@@ -18,6 +18,7 @@ import { MdPool, MdOutlineBalcony, MdOutlineStorefront } from 'react-icons/md';
 import { BsBank } from 'react-icons/bs';
 import { RiAuctionLine } from 'react-icons/ri';
 import PropertyCard from '@/components/property/PropertyCard';
+import EmiCalculator from '@/components/property/EmiCalculator';
 
 const PropertyMap = dynamic(() => import('@/components/map/PropertyMap'), {
   ssr: false,
