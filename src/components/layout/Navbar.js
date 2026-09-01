@@ -166,7 +166,7 @@ export default function Navbar() {
                         <FiChevronDown size={14} className="group-hover:rotate-180 transition-transform duration-200" />
                       </Link>
                       
-                      <div className="absolute top-full left-1/2 -translate-x-1/2 pt-4 opacity-0 invisible group-hover:opacity-100 group-hover:visible transition-all duration-200 z-50 w-[450px]">
+                      <div className="absolute top-full left-0 pt-4 opacity-0 invisible group-hover:opacity-100 group-hover:visible transition-all duration-200 z-50 w-[450px]">
                         <div className="bg-white dark:bg-ink-900 rounded-2xl shadow-xl border border-ink-100 dark:border-white/10 p-6">
                           <h3 className="text-xs font-bold text-ink-900 dark:text-white mb-4 px-2 uppercase tracking-wider">Services</h3>
                           <div className="grid grid-cols-2 gap-x-4 gap-y-2">
