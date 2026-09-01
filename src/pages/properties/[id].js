@@ -575,6 +575,13 @@ export default function PropertyDetailPage() {
                 </div>
               </div>
 
+              {/* EMI Calculator */}
+              {property.listingType !== 'rent' && property.status !== 'in-auction' && (
+                <div className="pt-8">
+                  <EmiCalculator defaultPropertyPrice={property.price} />
+                </div>
+              )}
+
               {/* Conditional Bank Details */}
               {property.status === 'in-auction' && property.auctionDetails?.bankName && (
                 <div className="bg-white dark:bg-slate-900 rounded-[20px] shadow-[0_2px_10px_rgba(0,0,0,0.03)] border border-slate-100 dark:border-slate-800/50/50 p-6 md:p-8 mt-8">
