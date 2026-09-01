@@ -12,7 +12,7 @@ import {
   FiCheck, FiHome, FiStar, FiCheckCircle, FiMap, FiX, FiShield, FiTrendingUp, FiBriefcase,
   FiBox, FiLayers, FiCompass, FiGrid, FiArrowRight, FiArrowLeft, FiFileText, FiDownload, FiSearch, FiCopy
 } from 'react-icons/fi';
-import { FaBed, FaBath, FaCar } from 'react-icons/fa';
+import { FaBed, FaBath, FaCar, FaWhatsapp } from 'react-icons/fa';
 import { IoDiamondOutline, IoBedOutline, IoLocationOutline, IoCarOutline } from 'react-icons/io5';
 import { MdPool, MdOutlineBalcony, MdOutlineStorefront } from 'react-icons/md';
 import { BsBank } from 'react-icons/bs';
@@ -801,6 +801,20 @@ export default function PropertyDetailPage() {
                           </div>
                         )}
                       </div>
+                    </div>
+
+                    {/* Quick Contact Links */}
+                    <div className="flex flex-col sm:flex-row gap-3 mb-8">
+                      {property.owner?.phone && (
+                        <>
+                          <a href={`tel:${property.owner.phone}`} className="flex-1 bg-white dark:bg-slate-900 border border-[#344186] text-[#344186] dark:border-[#344186] dark:text-[#8ea2ff] font-bold py-2.5 rounded-xl flex items-center justify-center gap-2 hover:bg-slate-50 dark:hover:bg-slate-800 transition-colors text-sm shadow-sm">
+                            <FiPhone size={16} /> Call Now
+                          </a>
+                          <a href={`https://wa.me/${property.owner.phone.replace(/[^0-9]/g, '')}?text=Hi,%20I'm%20interested%20in%20your%20property%20${encodeURIComponent(property.title)}%20on%20Reality%20Snap.`} target="_blank" rel="noopener noreferrer" className="flex-1 bg-[#25D366] text-white font-bold py-2.5 rounded-xl flex items-center justify-center gap-2 hover:bg-[#20bd5a] transition-colors text-sm shadow-sm shadow-[#25D366]/20">
+                            <FaWhatsapp size={16} /> WhatsApp
+                          </a>
+                        </>
+                      )}
                     </div>
 
                     <form onSubmit={handleContactSubmit} className="space-y-4">
