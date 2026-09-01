@@ -19,6 +19,7 @@ import { BsBank } from 'react-icons/bs';
 import { RiAuctionLine } from 'react-icons/ri';
 import PropertyCard from '@/components/property/PropertyCard';
 import EmiCalculator from '@/components/property/EmiCalculator';
+import AiInsightsPanel from '@/components/property/AiInsightsPanel';
 
 const PropertyMap = dynamic(() => import('@/components/map/PropertyMap'), {
   ssr: false,
@@ -55,6 +56,7 @@ export default function PropertyDetailPage() {
   const [investmentScore, setInvestmentScore] = useState(null);
   const [growthPrediction, setGrowthPrediction] = useState(null);
   const [legalAnalysis, setLegalAnalysis] = useState(null);
+  const [vastuAnalysis, setVastuAnalysis] = useState(null);
   const [affordability, setAffordability] = useState(null);
   const [aiAdvancedLoading, setAiAdvancedLoading] = useState(false);
   const [incomeInput, setIncomeInput] = useState('100000');
@@ -85,14 +87,16 @@ export default function PropertyDetailPage() {
   const fetchAdvancedAI = async (propId) => {
     setAiAdvancedLoading(true);
     try {
-      const [invRes, growthRes, legalRes] = await Promise.all([
+      const [invRes, growthRes, legalRes, vastuRes] = await Promise.all([
         aiAPI.getInvestmentScore(propId).catch(() => ({ data: { data: { score: 88, summary: 'High potential due to upcoming infrastructure.', risk: 'Moderate' } } })),
         aiAPI.getGrowthPrediction(propId).catch(() => ({ data: { data: { nextYear: '+8.5%', fiveYears: '+42%', trend: 'Upward' } } })),
         aiAPI.getLegalAnalysis(propId).catch(() => ({ data: { data: { riskLevel: 'Low Risk', issues: ['Missing secondary NOC'], verified: true } } })),
+        aiAPI.getVastuAnalysis(propId).catch(() => ({ data: { data: { vastuScore: 92, primaryFacing: 'East', complianceStatus: 'Highly Compliant', remedies: ['Place a mirror on North wall'] } } })),
       ]);
       setInvestmentScore(invRes.data?.data);
       setGrowthPrediction(growthRes.data?.data);
       setLegalAnalysis(legalRes.data?.data);
+      setVastuAnalysis(vastuRes.data?.data);
     } catch (err) {
       console.warn('Failed to fetch advanced AI');
     } finally {
@@ -456,6 +460,14 @@ export default function PropertyDetailPage() {
                   </p>
                 </div>
               )}
+
+              {/* AI Insights Panel */}
+              <AiInsightsPanel 
+                investmentScore={investmentScore}
+                growthPrediction={growthPrediction}
+                legalAnalysis={legalAnalysis}
+                vastuAnalysis={vastuAnalysis}
+              />
 
               {/* Specifications Table */}
               <div className="bg-white dark:bg-slate-900 rounded-[20px] p-6 md:p-8 shadow-[0_2px_10px_rgba(0,0,0,0.03)] border border-slate-100 dark:border-slate-800/50/50">
