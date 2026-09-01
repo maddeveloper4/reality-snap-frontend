@@ -228,7 +228,14 @@ export default function PropertyDetailPage() {
           <div className="mb-8">
             {/* Huge Main Image */}
             <div className="w-full h-[400px] md:h-[500px] rounded-[24px] overflow-hidden relative cursor-pointer shadow-sm mb-4">
-              {property.media?.length > 0 ? (
+              {activeMediaTab === '3d' && property.virtualTourUrl ? (
+                <iframe 
+                  src={property.virtualTourUrl} 
+                  className="w-full h-full border-0" 
+                  allowFullScreen 
+                  allow="vr" 
+                />
+              ) : property.media?.length > 0 ? (
                 property.media[activeImageIndex]?.type === 'video' || property.media[activeImageIndex]?.url?.match(/\.(mp4|webm|mov|m4v|ogg|mkv)$/i) ? (
                   <video src={property.media[activeImageIndex]?.url} controls className="w-full h-full object-cover bg-black" />
                 ) : (
@@ -261,6 +268,13 @@ export default function PropertyDetailPage() {
                 className={`flex items-center gap-2 text-[13px] font-extrabold pb-3 cursor-pointer transition-colors ${activeMediaTab === 'videos' ? 'text-[#1D293D] border-b-[3px] border-[#1D293D]' : 'text-[#626A78] hover:text-[#1D293D]'}`}>
                 <FiBox size={16} /> Video ({property.media?.filter(m => m.type === 'video' || m.url?.match(/\.(mp4|webm|mov|m4v|ogg|mkv)$/i)).length || 0})
               </div>
+              {property.virtualTourUrl && (
+                <div 
+                  onClick={() => setActiveMediaTab('3d')}
+                  className={`flex items-center gap-2 text-[13px] font-extrabold pb-3 cursor-pointer transition-colors ${activeMediaTab === '3d' ? 'text-[#1D293D] border-b-[3px] border-[#1D293D]' : 'text-[#626A78] hover:text-[#1D293D]'}`}>
+                  <FiCompass size={16} /> 3D Tour
+                </div>
+              )}
             </div>
 
             {/* Horizontal Thumbnail Carousel */}

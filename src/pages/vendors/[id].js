@@ -186,16 +186,16 @@ export default function VendorDetailPage() {
                     <span className="text-sm font-bold text-[#0E9B00] px-2.5 py-1 bg-[#ECFCE6] rounded-full uppercase tracking-wider">{vendor.pricing?.type?.replace(/_/g, ' ') || 'Per Project'}</span>
                   </div>
                 </div>
-                <div className="flex flex-wrap gap-3">
-                  <button onClick={() => setShowQuoteModal(true)} className="inline-block px-8 py-3 bg-white dark:bg-slate-900 border-2 border-[#1D293D] hover:bg-slate-50 dark:bg-slate-800/50 text-[#1D293D] font-bold rounded-full transition-colors text-center text-sm shadow-sm">
+                <div className="flex flex-wrap items-center gap-3">
+                  <button onClick={() => setShowQuoteModal(true)} className="inline-block px-5 py-2 bg-white dark:bg-slate-900 border border-[#1D293D] hover:bg-slate-50 dark:bg-slate-800/50 text-[#1D293D] font-bold rounded-full transition-colors text-center text-sm shadow-sm">
                     Request Quote
                   </button>
-                  <button onClick={() => setShowBookSlotModal(true)} className="inline-block px-8 py-3 bg-[#0E9B00] hover:bg-[#0F7715] text-white font-bold rounded-full transition-colors text-center text-sm shadow-sm shadow-[#0E9B00]/20">
+                  <button onClick={() => setShowBookSlotModal(true)} className="inline-block px-5 py-2 bg-[#0E9B00] hover:bg-[#0F7715] text-white font-bold rounded-full transition-colors text-center text-sm shadow-sm shadow-[#0E9B00]/20">
                     Book Consultation
                   </button>
                   {(user?._id === vendor?.userId?._id || user?._id === vendor?.userId || user?.role === 'admin') && (
-                    <button onClick={() => setShowAddSlotModal(true)} className="inline-block px-6 py-3 bg-[#1D293D] hover:bg-slate-800 text-white font-bold rounded-full transition-colors text-center text-sm shadow-sm flex items-center gap-2">
-                      <FiPlus size={16} /> Add Slot
+                    <button onClick={() => setShowAddSlotModal(true)} className="inline-block px-4 py-2 bg-[#1D293D] hover:bg-slate-800 text-white font-bold rounded-full transition-colors text-center text-sm shadow-sm flex items-center gap-1.5">
+                      <FiPlus size={14} /> Add Slot
                     </button>
                   )}
                 </div>
@@ -309,6 +309,13 @@ export default function VendorDetailPage() {
                           <h3 className="font-bold text-[#1D293D] text-sm mb-1 truncate">{project.title}</h3>
                           {project.description && (
                             <p className="text-[11px] text-[#626A78] line-clamp-2 mt-1">{project.description}</p>
+                          )}
+                          {project.virtualTourUrl && (
+                            <div className="mt-3">
+                              <span className="inline-flex items-center gap-1 text-[10px] font-bold text-brand-600 bg-brand-50 px-2 py-1 rounded-md">
+                                <FiGlobe size={10} /> 3D Tour Available
+                              </span>
+                            </div>
                           )}
                         </div>
                       </div>
@@ -543,6 +550,17 @@ export default function VendorDetailPage() {
                       <a href={vendor.website || '#'} className="text-[#0E9B00] font-medium text-xs hover:underline truncate">{vendor.website || 'www.modernlivinginteriors.com'}</a>
                     </div>
                   </li>
+                  {vendor.portfolio?.find(p => p.virtualTourUrl) && (
+                    <li className="flex gap-2 text-sm">
+                      <FiChevronRight className="text-[#1D293D] shrink-0 mt-1" size={14} />
+                      <div className="flex-1 flex items-center overflow-hidden">
+                        <span className="font-bold text-[#1D293D] inline-block w-[110px] shrink-0">3D Tour:</span>
+                        <a href={vendor.portfolio.find(p => p.virtualTourUrl).virtualTourUrl} target="_blank" rel="noopener noreferrer" className="text-[#0E9B00] font-medium text-xs flex items-center gap-1 hover:underline truncate">
+                          <FiGlobe size={12} /> View Virtual Tour
+                        </a>
+                      </div>
+                    </li>
+                  )}
                 </ul>
 
                 <div className="mt-6 pt-5 border-t border-slate-100 dark:border-slate-800/50">
@@ -701,6 +719,11 @@ export default function VendorDetailPage() {
               {selectedProject.description && (
                 <p className="text-sm text-[#4B566B] leading-relaxed max-w-2xl">{selectedProject.description}</p>
               )}
+              {selectedProject.virtualTourUrl && (
+                <a href={selectedProject.virtualTourUrl} target="_blank" rel="noopener noreferrer" className="mt-4 inline-flex items-center gap-2 px-4 py-2 bg-brand-600 text-white text-sm font-bold rounded-lg hover:bg-brand-700 transition-colors">
+                  <FiGlobe /> View Virtual 3D Tour
+                </a>
+              )}
             </div>
 
             <div className="p-6 md:p-8 overflow-y-auto bg-slate-50 dark:bg-slate-800/50 flex-1">
@@ -765,6 +788,13 @@ export default function VendorDetailPage() {
                       <h3 className="font-bold text-[#1D293D] text-base mb-1.5 truncate group-hover:text-[#0E9B00] transition-colors">{project.title}</h3>
                       {project.description && (
                         <p className="text-[12px] text-[#626A78] line-clamp-2 leading-relaxed">{project.description}</p>
+                      )}
+                      {project.virtualTourUrl && (
+                        <div className="mt-3">
+                          <span className="inline-flex items-center gap-1 text-[10px] font-bold text-brand-600 bg-brand-50 px-2 py-1 rounded-md">
+                            <FiGlobe size={10} /> 3D Tour Available
+                          </span>
+                        </div>
                       )}
                     </div>
                   </div>

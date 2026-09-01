@@ -35,7 +35,7 @@ export default function CreateListingPage() {
     balconies: '', floor: '', totalFloors: '', facing: '', age: '', possessionStatus: 'ready_to_move',
     furnishing: 'semi_furnished', parking: { covered: 0, open: 0 }, amenities: [],
     address: { street: '', locality: '', city: CITY, state: STATE, pincode: '', landmark: '' },
-    location: { coordinates: [0, 0] }, rawPolygonPoints: [], media: [], reraNumber: '',
+    location: { coordinates: [0, 0] }, rawPolygonPoints: [], media: [], reraNumber: '', virtualTourUrl: '',
   });
 
   const updateForm = (field, value) => {
@@ -164,6 +164,7 @@ export default function CreateListingPage() {
         location: form.location,
         parcelPolygon,
         media: form.media,
+        virtualTourUrl: form.virtualTourUrl || undefined,
         amenities: form.amenities,
         reraNumber: form.reraNumber,
         features: {
@@ -376,6 +377,19 @@ export default function CreateListingPage() {
                 </div>
               )}
             </div>
+            
+            <div className="mt-6">
+              <label className={labelClass}>Virtual 3D Tour URL (Optional)</label>
+              <input 
+                type="url" 
+                placeholder="Paste Matterport, Kuula, or YouTube 360 link here" 
+                value={form.virtualTourUrl} 
+                onChange={(e) => updateForm('virtualTourUrl', e.target.value)} 
+                className={inputClass} 
+              />
+              <p className="text-xs text-slate-500 mt-1">Provide an external link to a 3D tour to increase buyer engagement.</p>
+            </div>
+
             {form.media.length > 0 && (
               <div className="grid grid-cols-4 gap-2">
                 {form.media.map((item, i) => (
