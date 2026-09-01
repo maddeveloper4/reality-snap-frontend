@@ -4,6 +4,7 @@ import Link from 'next/link';
 import { auctionAPI } from '@/services/api';
 import AuctionCard from '@/components/auction/AuctionCard';
 import ImageWithFallback from '@/components/common/ImageWithFallback';
+import BuyAbilityCalculator from '@/components/auction/BuyAbilityCalculator';
 
 export default function AuctionLandingPage() {
   const [upcomingAuctions, setUpcomingAuctions] = useState([]);
@@ -89,6 +90,11 @@ export default function AuctionLandingPage() {
 
       <div className="max-w-7xl mx-auto px-4 py-16">
         
+        {/* Buy Ability Calculator */}
+        <section className="mb-20">
+          <BuyAbilityCalculator />
+        </section>
+
         {/* Live & Upcoming Auctions */}
         <section className="mb-20">
           <div className="flex justify-between items-end mb-8">
