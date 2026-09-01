@@ -15,7 +15,7 @@ export default function DashboardAuctions() {
   useEffect(() => {
     if (authLoading) return;
     if (!user) router.push('/auth/login');
-    else if (user.role === 'vendor' || user.role === 'buyer') router.replace('/dashboard');
+    else if (user.role === 'vendor') router.replace('/dashboard');
     else fetchAuctions();
   }, [user]);
 
@@ -61,10 +61,14 @@ export default function DashboardAuctions() {
           ) : auctions.length === 0 ? (
             <div className="text-center py-20 bg-white dark:bg-slate-800 rounded-xl border border-slate-200 dark:border-slate-700">
               <FiDollarSign className="mx-auto text-slate-300 mb-4" size={48} />
-              <p className="text-slate-500 dark:text-slate-400 mb-4">No auctions created yet</p>
-              <Link href="/dashboard/listings" className="px-6 py-2.5 bg-brand-600 text-white rounded-lg text-sm font-medium hover:bg-brand-700 transition-colors">
-                Go to My Listings to create an Auction
-              </Link>
+              <p className="text-slate-500 dark:text-slate-400 mb-4">
+                {user.role === 'buyer' ? 'You have not registered for any auctions yet' : 'No auctions created yet'}
+              </p>
+              {user.role !== 'buyer' && (
+                <Link href="/dashboard/listings" className="px-6 py-2.5 bg-brand-600 text-white rounded-lg text-sm font-medium hover:bg-brand-700 transition-colors">
+                  Go to My Listings to create an Auction
+                </Link>
+              )}
             </div>
           ) : (
             <div className="bg-white dark:bg-slate-800 rounded-xl border border-slate-200 dark:border-slate-700 overflow-hidden">
@@ -107,12 +111,16 @@ export default function DashboardAuctions() {
                             <Link href={`/auction/${auction._id}`} className="p-2 hover:bg-slate-100 dark:hover:bg-slate-700 rounded-lg text-slate-600 dark:text-slate-400" title="View Auction Page">
                               <FiEye size={16} />
                             </Link>
-                            <Link href={`/dashboard/edit-auction/${auction._id}`} className="p-2 hover:bg-slate-100 dark:hover:bg-slate-700 rounded-lg text-brand-600" title="Edit Auction">
-                              <FiEdit2 size={16} />
-                            </Link>
-                            <button onClick={() => handleDelete(auction._id)} className="p-2 hover:bg-red-50 text-red-500 rounded-lg" title="Delete">
-                              <FiTrash2 size={16} />
-                            </button>
+                            {user?.role !== 'buyer' && (
+                              <>
+                                <Link href={`/dashboard/edit-auction/${auction._id}`} className="p-2 hover:bg-slate-100 dark:hover:bg-slate-700 rounded-lg text-brand-600" title="Edit Auction">
+                                  <FiEdit2 size={16} />
+                                </Link>
+                                <button onClick={() => handleDelete(auction._id)} className="p-2 hover:bg-red-50 text-red-500 rounded-lg" title="Delete">
+                                  <FiTrash2 size={16} />
+                                </button>
+                              </>
+                            )}
                           </div>
                         </td>
                       </tr>
