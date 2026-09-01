@@ -410,6 +410,10 @@ export const uploadAPI = {
 
 
 export const userAPI = {
+  getSavedSearches: () => api.get('/users/saved-searches'),
+  saveSearch: (data) => api.post('/users/saved-searches', data),
+  deleteSavedSearch: (id) => api.delete(`/users/saved-searches/${id}`),
+
   getProfile: () => api.get('/users/profile'),
   getKYCStatus: () => api.get('/users/kyc/status'),
   submitKYC: (data) => api.post('/users/kyc', data),
