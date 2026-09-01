@@ -140,13 +140,10 @@ export default function ChatInboxPage() {
   };
 
   return (
-    <div className="min-h-screen bg-slate-50 dark:bg-[var(--background)]">
-      <div className="flex flex-col lg:flex-row gap-8 px-4 lg:px-8 py-8 max-w-7xl mx-auto h-[calc(100vh-2rem)]">
-        
-        
-        <main className="flex-1 bg-white dark:bg-slate-800 rounded-2xl border border-slate-200 dark:border-slate-700 overflow-hidden flex h-full shadow-sm">
-          {/* Sidebar - Conversation List */}
-          <div className="w-full md:w-80 border-r border-slate-200 dark:border-slate-700 flex flex-col h-full bg-white dark:bg-slate-800">
+    <div className="h-full flex flex-col lg:flex-row bg-white dark:bg-slate-900 overflow-hidden border-t border-slate-200 dark:border-slate-800">
+      
+        {/* Sidebar - Conversation List */}
+        <div className="w-full md:w-80 border-r border-slate-200 dark:border-slate-700 flex flex-col h-full bg-slate-50 dark:bg-slate-800/50">
             <div className="p-4 border-b border-slate-200 dark:border-slate-700">
               <h2 className="text-xl font-bold text-slate-900 dark:text-white flex items-center gap-2">
                 <FiMessageSquare /> Messages
@@ -367,8 +364,6 @@ export default function ChatInboxPage() {
               </div>
             )}
           </div>
-        </main>
-      </div>
     </div>
   );
 }

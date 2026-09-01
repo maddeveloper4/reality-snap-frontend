@@ -13,6 +13,7 @@ import Logo from '@/components/layout/Logo';
 function getNavLinks(user) {
   const role = user?.role || 'buyer';
   
+  // Admins get management links
   if (['admin', 'moderator', 'content_manager'].includes(role)) {
     return [
       { href: '/builders', key: 'nav.builders' },
@@ -22,34 +23,9 @@ function getNavLinks(user) {
     ];
   }
   
-  if (['owner', 'agent'].includes(role)) {
-    return [
-      { href: '/dashboard/listings', key: 'nav.myProperties', label: 'My Properties' },
-      { href: '/dashboard/leads', key: 'nav.leads', label: 'Leads' },
-      { href: '/auction', key: 'nav.auction', label: 'Auction' },
-    ];
-  }
-  
-  if (role === 'builder') {
-    return [
-      { href: '/dashboard/projects', key: 'nav.myProjects', label: 'My Projects' },
-      { href: '/dashboard/leads', key: 'nav.leads', label: 'Leads' },
-      { href: '/auction', key: 'nav.auction', label: 'Auction' },
-    ];
-  }
-
-  if (role === 'vendor') {
-    return [
-      { href: '/dashboard', key: 'nav.dashboard', label: 'Dashboard' },
-      { href: '/dashboard/vendor-listings', key: 'nav.myServices', label: 'My Listings' },
-      { href: '/dashboard/vendor-listing', key: 'nav.createListing', label: 'Create Listing' },
-      { href: '/dashboard/vendor-verification', key: 'nav.verification', label: 'Verification' },
-      { href: '/dashboard/leads', key: 'nav.leads', label: 'Inquiries' },
-      { href: '/auction', key: 'nav.auction', label: 'Auction' },
-    ];
-  }
-  
-  // Default (buyer / guest)
+  // All other roles (buyer, seller, vendor, builder) use the DashboardSidebar 
+  // for their specific management tools. The top navbar should remain consistent 
+  // and strictly serve as global marketplace navigation.
   return [
     { href: '/properties?listingType=sale', key: 'nav.buy', label: 'Buy' },
     { href: '/properties?listingType=rent', key: 'nav.rent', label: 'Rent' },
