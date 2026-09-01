@@ -51,6 +51,11 @@ export default function AuctionDetailPage() {
   const [viewDocument, setViewDocument] = useState(null);
   const [selectedImageIndex, setSelectedImageIndex] = useState(0);
 
+  // Buy Ability Calculator State
+  const [downPaymentPct, setDownPaymentPct] = useState(20);
+  const [interestRate, setInterestRate] = useState(8.5);
+  const [loanTenureYears, setLoanTenureYears] = useState(20);
+
   useEffect(() => {
     if (!id) return;
     
@@ -514,6 +519,57 @@ export default function AuctionDetailPage() {
                   </div>
                 </div>
               </div>
+
+              {/* Buy Ability Calculator Card */}
+              {(() => {
+                const propertyValue = auction.currentHighestBid || auction.reservePrice || 5000000;
+                const downPaymentAmt = (propertyValue * downPaymentPct) / 100;
+                const loanPrincipal = propertyValue - downPaymentAmt;
+                const monthlyInterestRate = interestRate / 12 / 100;
+                const totalMonths = loanTenureYears * 12;
+                const emi = loanPrincipal > 0 && monthlyInterestRate > 0 
+                  ? (loanPrincipal * monthlyInterestRate * Math.pow(1 + monthlyInterestRate, totalMonths)) / (Math.pow(1 + monthlyInterestRate, totalMonths) - 1)
+                  : 0;
+
+                return (
+                  <div className="bg-white dark:bg-slate-900 rounded-2xl p-6 shadow-sm border border-slate-200 dark:border-slate-800">
+                    <h3 className="font-bold text-slate-900 dark:text-white mb-4 pb-2 border-b border-slate-100 dark:border-slate-800 flex items-center justify-between">
+                      <span>Buy Ability Calculator</span>
+                      <span className="text-xs font-bold bg-brand-50 text-brand-600 px-2 py-1 rounded">Beta</span>
+                    </h3>
+                    
+                    <div className="space-y-5">
+                      <div>
+                        <div className="flex justify-between items-center mb-2">
+                          <label className="text-xs font-bold text-slate-700 dark:text-slate-300">Down Payment ({downPaymentPct}%)</label>
+                          <span className="text-sm font-bold text-brand-600">{formatPrice(downPaymentAmt)}</span>
+                        </div>
+                        <input type="range" min="10" max="90" step="5" value={downPaymentPct} onChange={e => setDownPaymentPct(Number(e.target.value))} className="w-full accent-brand-500" />
+                      </div>
+
+                      <div>
+                        <div className="flex justify-between items-center mb-2">
+                          <label className="text-xs font-bold text-slate-700 dark:text-slate-300">Interest Rate ({interestRate}%)</label>
+                        </div>
+                        <input type="range" min="6" max="15" step="0.1" value={interestRate} onChange={e => setInterestRate(Number(e.target.value))} className="w-full accent-brand-500" />
+                      </div>
+
+                      <div>
+                        <div className="flex justify-between items-center mb-2">
+                          <label className="text-xs font-bold text-slate-700 dark:text-slate-300">Loan Tenure ({loanTenureYears} Years)</label>
+                        </div>
+                        <input type="range" min="5" max="30" step="1" value={loanTenureYears} onChange={e => setLoanTenureYears(Number(e.target.value))} className="w-full accent-brand-500" />
+                      </div>
+
+                      <div className="p-4 bg-slate-50 dark:bg-slate-800/50 rounded-xl border border-slate-100 dark:border-slate-800 flex flex-col items-center justify-center text-center mt-2">
+                        <span className="text-xs text-slate-500 dark:text-slate-400 font-bold uppercase tracking-wider mb-1">Estimated EMI</span>
+                        <span className="text-2xl font-black text-slate-900 dark:text-white">{formatPrice(Math.round(emi))} <span className="text-sm text-slate-500 font-medium">/mo</span></span>
+                        <span className="text-[10px] text-slate-400 mt-2">For a loan of {formatPrice(loanPrincipal)}</span>
+                      </div>
+                    </div>
+                  </div>
+                );
+              })()}
 
               {/* Bid History Feed */}
               {auction.bids && auction.bids.length > 0 && (

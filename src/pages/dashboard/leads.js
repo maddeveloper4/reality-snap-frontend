@@ -91,99 +91,194 @@ export default function DashboardLeads() {
 
   return (
     <div className="min-h-screen bg-slate-50 dark:bg-[var(--background)]">
-      <div className="flex flex-col lg:flex-row gap-8 px-4 lg:px-8 py-8 max-w-7xl mx-auto">
+      <div className="flex flex-col gap-8 px-4 lg:px-8 py-8 max-w-[1400px] mx-auto">
         
-        <main className="flex-1 p-6">
+        <main className="flex-1 p-0">
           <div className="flex items-center justify-between mb-6">
-            <h1 className="text-2xl font-bold text-slate-900 dark:text-white">Leads</h1>
-            <button onClick={handleExport} className="flex items-center gap-2 px-4 py-2.5 border border-slate-200 dark:border-slate-700 rounded-lg text-sm font-medium hover:bg-slate-50 dark:hover:bg-slate-800"><FiDownload size={16} /> Export</button>
+            <h1 className="text-2xl font-bold text-slate-900 dark:text-white">Lead Pipeline</h1>
+            <button onClick={handleExport} className="flex items-center gap-2 px-4 py-2.5 border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-900 rounded-lg text-sm font-medium hover:bg-slate-50 dark:hover:bg-slate-800 transition-colors shadow-sm">
+              <FiDownload size={16} /> Export CSV
+            </button>
           </div>
 
-          <div className="flex flex-col md:flex-row md:items-center justify-between gap-4 mb-6">
-            {/* Status Pills */}
-            <div className="flex flex-wrap gap-2">
-              {['', 'new', 'contacted', 'interested', 'closed'].map((s) => (
-                <button key={s} onClick={() => setStatusFilter(s)} className={`px-3 py-1.5 rounded-full text-xs font-medium transition ${statusFilter === s ? 'bg-brand-600 text-white shadow-sm' : 'bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-300 hover:bg-slate-200 dark:bg-slate-700'}`}>
-                  {s || 'All'}
-                </button>
-              ))}
-            </div>
-
-            {/* Search & Type Filters */}
-            <div className="flex flex-col sm:flex-row gap-3">
-              <div className="flex gap-2">
-                <input 
-                  type="date" 
-                  value={startDate}
-                  onChange={(e) => setStartDate(e.target.value)}
-                  className="px-3 py-2 w-full sm:w-auto bg-white dark:bg-slate-800 border border-slate-200 dark:border-slate-700 rounded-lg text-sm focus:outline-none focus:border-brand-500 text-slate-500 dark:text-slate-400"
-                />
-                <input 
-                  type="date" 
-                  value={endDate}
-                  onChange={(e) => setEndDate(e.target.value)}
-                  className="px-3 py-2 w-full sm:w-auto bg-white dark:bg-slate-800 border border-slate-200 dark:border-slate-700 rounded-lg text-sm focus:outline-none focus:border-brand-500 text-slate-500 dark:text-slate-400"
-                />
+          {/* Analytics Header */}
+          <div className="grid grid-cols-2 md:grid-cols-4 gap-4 mb-8">
+            <div className="bg-white dark:bg-slate-900 p-5 rounded-xl border border-slate-200 dark:border-slate-700 shadow-sm">
+              <div className="flex items-center gap-3 text-slate-500 dark:text-slate-400 mb-2">
+                <FiUsers size={18} />
+                <span className="text-xs font-bold uppercase tracking-wider">Total Leads</span>
               </div>
-              <div className="relative">
-                <FiSearch className="absolute left-3 top-1/2 -translate-y-1/2 text-slate-400" size={14} />
+              <p className="text-3xl font-extrabold text-slate-900 dark:text-white">{leads.length}</p>
+            </div>
+            <div className="bg-brand-50 dark:bg-brand-900/20 p-5 rounded-xl border border-brand-100 dark:border-brand-800/30 shadow-sm">
+              <div className="flex items-center gap-3 text-brand-600 dark:text-brand-400 mb-2">
+                <FiZap size={18} />
+                <span className="text-xs font-bold uppercase tracking-wider">New</span>
+              </div>
+              <p className="text-3xl font-extrabold text-brand-700 dark:text-brand-300">{leads.filter(l => !l.status || l.status === 'new').length}</p>
+            </div>
+            <div className="bg-green-50 dark:bg-green-900/20 p-5 rounded-xl border border-green-100 dark:border-green-800/30 shadow-sm">
+              <div className="flex items-center gap-3 text-green-600 dark:text-green-400 mb-2">
+                <FiStar size={18} />
+                <span className="text-xs font-bold uppercase tracking-wider">Interested</span>
+              </div>
+              <p className="text-3xl font-extrabold text-green-700 dark:text-green-300">{leads.filter(l => l.status === 'interested').length}</p>
+            </div>
+            <div className="bg-blue-50 dark:bg-blue-900/20 p-5 rounded-xl border border-blue-100 dark:border-blue-800/30 shadow-sm">
+              <div className="flex items-center gap-3 text-blue-600 dark:text-blue-400 mb-2">
+                <FiAward size={18} />
+                <span className="text-xs font-bold uppercase tracking-wider">Closed</span>
+              </div>
+              <p className="text-3xl font-extrabold text-blue-700 dark:text-blue-300">{leads.filter(l => l.status === 'closed').length}</p>
+            </div>
+          </div>
+
+          <div className="flex flex-col md:flex-row md:items-center justify-between gap-4 mb-6 bg-white dark:bg-slate-900 p-4 rounded-xl border border-slate-200 dark:border-slate-700 shadow-sm">
+            {/* Search & Type Filters */}
+            <div className="flex flex-col sm:flex-row gap-3 w-full">
+              <div className="relative flex-1 max-w-sm">
+                <FiSearch className="absolute left-3 top-1/2 -translate-y-1/2 text-slate-400" size={16} />
                 <input 
                   type="text" 
-                  placeholder="Search leads..." 
+                  placeholder="Search by name, email, or phone..." 
                   value={searchTerm}
                   onChange={(e) => setSearchTerm(e.target.value)}
-                  className="pl-9 pr-4 py-2 w-full sm:w-64 bg-white dark:bg-slate-800 border border-slate-200 dark:border-slate-700 rounded-lg text-sm focus:outline-none focus:border-brand-500 transition-colors"
+                  className="pl-9 pr-4 py-2.5 w-full bg-[#F4F6F9] dark:bg-slate-800 border-none rounded-lg text-sm focus:outline-none focus:ring-2 focus:ring-brand-500 transition-shadow"
                 />
               </div>
-              <div className="relative">
-                <select 
-                  value={typeFilter} 
-                  onChange={(e) => setTypeFilter(e.target.value)}
-                  className="appearance-none pl-4 pr-9 py-2 w-full sm:w-auto bg-white dark:bg-slate-800 border border-slate-200 dark:border-slate-700 rounded-lg text-sm focus:outline-none focus:border-brand-500 cursor-pointer"
-                >
-                  <option value="">All Types</option>
-                  <option value="property_inquiry">Property Inquiry</option>
-                  <option value="vendor_inquiry">Vendor Inquiry</option>
-                  <option value="contact">General Contact</option>
-                </select>
-                <FiChevronDown className="absolute right-3 top-1/2 -translate-y-1/2 text-slate-400 pointer-events-none" size={14} />
+              
+              <div className="flex gap-2">
+                <div className="relative">
+                  <select 
+                    value={typeFilter} 
+                    onChange={(e) => setTypeFilter(e.target.value)}
+                    className="appearance-none pl-4 pr-9 py-2.5 bg-[#F4F6F9] dark:bg-slate-800 border-none rounded-lg text-sm focus:outline-none focus:ring-2 focus:ring-brand-500 cursor-pointer font-medium text-slate-700 dark:text-slate-300"
+                  >
+                    <option value="">All Inquiry Types</option>
+                    <option value="property_inquiry">Property Inquiry</option>
+                    <option value="vendor_inquiry">Vendor Inquiry</option>
+                    <option value="contact">General Contact</option>
+                  </select>
+                  <FiChevronDown className="absolute right-3 top-1/2 -translate-y-1/2 text-slate-400 pointer-events-none" size={14} />
+                </div>
+                <div className="hidden md:flex gap-2">
+                  <input 
+                    type="date" 
+                    value={startDate}
+                    onChange={(e) => setStartDate(e.target.value)}
+                    className="px-3 py-2.5 bg-[#F4F6F9] dark:bg-slate-800 border-none rounded-lg text-sm focus:outline-none focus:ring-2 focus:ring-brand-500 text-slate-500 font-medium"
+                  />
+                  <input 
+                    type="date" 
+                    value={endDate}
+                    onChange={(e) => setEndDate(e.target.value)}
+                    className="px-3 py-2.5 bg-[#F4F6F9] dark:bg-slate-800 border-none rounded-lg text-sm focus:outline-none focus:ring-2 focus:ring-brand-500 text-slate-500 font-medium"
+                  />
+                </div>
               </div>
             </div>
           </div>
 
           {(() => {
-            if (loading) return <div className="space-y-3">{[...Array(5)].map((_, i) => <div key={i} className="h-20 bg-slate-200 dark:bg-slate-800 rounded-xl animate-pulse"></div>)}</div>;
-            if (leads.length === 0) return (
-              <div className="text-center py-20 bg-white dark:bg-slate-800 rounded-xl border border-slate-200 dark:border-slate-700">
-                <FiUsers className="mx-auto text-slate-300 mb-4" size={48} />
-                <p className="text-slate-500 dark:text-slate-400">{searchTerm || typeFilter || statusFilter || startDate || endDate ? 'No leads match your filters' : 'No leads yet'}</p>
+            if (loading) return (
+              <div className="grid grid-cols-1 md:grid-cols-4 gap-6">
+                {[...Array(4)].map((_, i) => (
+                  <div key={i} className="space-y-3">
+                    <div className="h-10 bg-slate-200 dark:bg-slate-800 rounded-lg animate-pulse mb-4"></div>
+                    {[...Array(3)].map((_, j) => <div key={j} className="h-32 bg-slate-200 dark:bg-slate-800 rounded-xl animate-pulse"></div>)}
+                  </div>
+                ))}
               </div>
             );
             
+            if (leads.length === 0) return (
+              <div className="text-center py-20 bg-white dark:bg-slate-900 rounded-xl border border-dashed border-slate-300 dark:border-slate-700">
+                <FiUsers className="mx-auto text-slate-300 mb-4" size={48} />
+                <p className="text-slate-500 dark:text-slate-400 text-lg font-medium">{searchTerm || typeFilter || startDate || endDate ? 'No leads match your search' : 'Your pipeline is empty'}</p>
+                <p className="text-sm text-slate-400 mt-2">When users contact you, their inquiries will appear here.</p>
+              </div>
+            );
+            
+            const columns = [
+              { id: 'new', label: 'New Lead', color: 'border-brand-500 bg-brand-50 dark:bg-brand-900/20 text-brand-700 dark:text-brand-400' },
+              { id: 'contacted', label: 'Contacted', color: 'border-yellow-500 bg-yellow-50 dark:bg-yellow-900/20 text-yellow-700 dark:text-yellow-400' },
+              { id: 'interested', label: 'Interested / Quote Sent', color: 'border-green-500 bg-green-50 dark:bg-green-900/20 text-green-700 dark:text-green-400' },
+              { id: 'closed', label: 'Closed / Won', color: 'border-blue-500 bg-blue-50 dark:bg-blue-900/20 text-blue-700 dark:text-blue-400' }
+            ];
+
             return (
-              <div className="space-y-3">
-                {leads.map((lead) => (
-                <div key={lead._id} className="bg-white dark:bg-slate-800 rounded-xl border border-slate-200 dark:border-slate-700 p-4">
-                  <div className="flex items-start justify-between">
-                    <div className="flex-1">
-                      <div className="flex items-center gap-2 mb-1">
-                        <h3 className="text-sm font-medium text-slate-900 dark:text-white">{lead.name}</h3>
-                        <span className={`px-2 py-0.5 text-xs rounded-full font-medium ${statusColors[lead.status] || statusColors.new}`}>{lead.status?.replace(/_/g, ' ')}</span>
-                        <span className="text-xs text-slate-400 capitalize">{lead.type?.replace(/_/g, ' ')}</span>
+              <div className="grid grid-cols-1 md:grid-cols-4 gap-6 overflow-x-auto pb-4">
+                {columns.map(col => {
+                  // Fallback undefined status to 'new'
+                  const colLeads = leads.filter(l => (l.status || 'new') === col.id || (col.id === 'closed' && l.status === 'not_interested'));
+                  
+                  return (
+                    <div key={col.id} className="flex flex-col min-w-[280px]">
+                      {/* Column Header */}
+                      <div className={`px-4 py-3 rounded-lg border-t-2 shadow-sm mb-4 flex items-center justify-between ${col.color}`}>
+                        <h3 className="font-bold text-sm uppercase tracking-wider">{col.label}</h3>
+                        <span className="bg-white/50 dark:bg-black/20 px-2 py-0.5 rounded-full text-xs font-bold">{colLeads.length}</span>
                       </div>
-                      <p className="text-sm text-slate-500 dark:text-slate-400 line-clamp-1">{lead.message}</p>
-                      <div className="flex items-center gap-4 mt-2 text-xs text-slate-400">
-                        {lead.email && <a href={`mailto:${lead.email}`} className="flex items-center gap-1 hover:text-brand-500"><FiMail size={10} /> {lead.email}</a>}
-                        {lead.phone && <a href={`tel:${lead.phone}`} className="flex items-center gap-1 hover:text-brand-500"><FiPhone size={10} /> {lead.phone}</a>}
-                        <span>{timeAgo(lead.createdAt)}</span>
+                      
+                      {/* Column Cards */}
+                      <div className="flex-1 space-y-3">
+                        {colLeads.map(lead => (
+                          <div key={lead._id} className="bg-white dark:bg-slate-900 rounded-xl border border-slate-200 dark:border-slate-800 p-4 shadow-sm hover:shadow-md transition-shadow group">
+                            <div className="flex justify-between items-start mb-2">
+                              <h4 className="font-bold text-slate-900 dark:text-white text-sm">{lead.name}</h4>
+                              <span className="text-[10px] font-bold text-slate-400 bg-slate-100 dark:bg-slate-800 px-2 py-1 rounded-full uppercase tracking-wide">
+                                {timeAgo(lead.createdAt)}
+                              </span>
+                            </div>
+                            
+                            <p className="text-xs text-slate-600 dark:text-slate-400 mb-4 line-clamp-2 leading-relaxed">
+                              {lead.message || 'No message provided.'}
+                            </p>
+                            
+                            <div className="space-y-2 mb-4">
+                              {lead.email && (
+                                <a href={`mailto:${lead.email}`} className="flex items-center gap-2 text-xs text-slate-500 hover:text-brand-600 truncate">
+                                  <FiMail className="shrink-0" /> <span className="truncate">{lead.email}</span>
+                                </a>
+                              )}
+                              {lead.phone && (
+                                <a href={`tel:${lead.phone}`} className="flex items-center gap-2 text-xs text-slate-500 hover:text-brand-600 truncate">
+                                  <FiPhone className="shrink-0" /> <span>{lead.phone}</span>
+                                </a>
+                              )}
+                            </div>
+                            
+                            <div className="pt-3 border-t border-slate-100 dark:border-slate-800 flex items-center justify-between">
+                              <select 
+                                value={lead.status || 'new'} 
+                                onChange={(e) => handleStatusUpdate(lead._id, e.target.value)} 
+                                className="text-xs font-semibold bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 text-slate-700 dark:text-slate-300 rounded-lg px-2 py-1.5 focus:outline-none focus:border-brand-500 cursor-pointer"
+                              >
+                                <option value="new">New</option>
+                                <option value="contacted">Contacted</option>
+                                <option value="interested">Interested</option>
+                                <option value="not_interested">Lost</option>
+                                <option value="closed">Won/Closed</option>
+                              </select>
+                              
+                              {lead.userId && (
+                                <button onClick={() => router.push(`/dashboard/chat?user=${lead.userId}`)} className="p-1.5 text-brand-600 hover:bg-brand-50 rounded-lg transition-colors tooltip-trigger" title="Quick Reply via Chat">
+                                  <FiMessageSquare size={16} />
+                                </button>
+                              )}
+                            </div>
+                          </div>
+                        ))}
+                        
+                        {colLeads.length === 0 && (
+                          <div className="border-2 border-dashed border-slate-200 dark:border-slate-800 rounded-xl p-4 flex items-center justify-center text-slate-400 text-xs font-medium">
+                            Drop leads here
+                          </div>
+                        )}
                       </div>
                     </div>
-                    <select value={lead.status} onChange={(e) => handleStatusUpdate(lead._id, e.target.value)} className="px-2 py-1 text-xs rounded-lg border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-800">
-                      <option value="new">New</option><option value="contacted">Contacted</option><option value="interested">Interested</option><option value="not_interested">Not Interested</option><option value="closed">Closed</option>
-                    </select>
-                  </div>
-                </div>
-              ))}
+                  );
+                })}
               </div>
             );
           })()}
