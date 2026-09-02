@@ -141,6 +141,16 @@ export const vendorVerificationAPI = {
   uploadKYC: (formData) => api.post('/vendors/kyc', formData)
 };
 
+// Backup management helpers (Admin only)
+export const backupAPI = {
+  getAll: () => api.get('/admin/backups'),
+  run: () => api.post('/admin/backups/run'),
+  getById: (id) => api.get(`/admin/backups/${id}`),
+  downloadUrl: (id) => `${api.defaults.baseURL}/admin/backups/${id}/download-file`,
+  restore: (id) => api.post(`/admin/backups/${id}/restore`),
+  delete: (id) => api.delete(`/admin/backups/${id}`)
+};
+
 // Vendor authentication helpers (moved up)
 
 export const projectAPI = {

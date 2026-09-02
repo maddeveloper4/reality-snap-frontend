@@ -6,7 +6,7 @@ import { useLanguage } from '@/context/LanguageContext';
 import {
   FiUsers, FiShield, FiDollarSign, FiTrendingUp, FiBarChart2, FiFileText,
   FiPackage, FiSettings, FiLogOut, FiHome, FiGrid, FiBriefcase, FiLayers,
-  FiMail, FiActivity, FiHelpCircle, FiAward, FiList, FiMessageSquare,
+  FiMail, FiActivity, FiHelpCircle, FiAward, FiList, FiMessageSquare, FiHardDrive
 } from 'react-icons/fi';
 
 /**
@@ -52,6 +52,7 @@ export function getAdminLinks(role) {
     { href: '/admin/newsletter', label: 'Newsletter', icon: FiMail },
     { href: '/admin/support', label: 'Support Tickets', icon: FiHelpCircle },
     { href: '/admin/audit-logs', label: 'Audit Logs', icon: FiActivity },
+    { href: '/admin/backups', label: 'Backups', icon: FiHardDrive },
     { href: '/admin/settings', label: 'Platform Settings', icon: FiSettings },
   ];
 }
