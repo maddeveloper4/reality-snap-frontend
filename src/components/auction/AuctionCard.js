@@ -32,55 +32,86 @@ export default function AuctionCard({ auction }) {
   };
   const bankLogo = getBankLogo(bank);
 
+  // Time left calculation mock
+  const isLive = status === 'live';
+  const badgeColors = isLive 
+    ? 'bg-[#FFE2E3] text-[#FF1F2A]' 
+    : 'bg-[#ECFCE6] text-[#222222]';
+  const badgeLabel = isLive ? 'Live Auction' : 'Upcoming';
+
   return (
-    <div className="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-2xl overflow-hidden hover:shadow-xl transition-shadow flex flex-col h-full">
-      <div className="relative h-48 bg-slate-100 dark:bg-slate-800">
-        <ImageWithFallback src={image} alt={title} className="w-full h-full object-cover" />
+    <div className="bg-white dark:bg-slate-900 border border-[#E6E9ED] dark:border-slate-800 rounded-[16px] p-4 flex flex-col shadow-[0px_1px_2px_rgba(11,32,71,0.04),_0px_5px_16px_rgba(11,32,71,0.06)] hover:shadow-xl transition-shadow w-full h-full relative cursor-pointer group">
+      <Link href={`/auction/${id}`} className="absolute inset-0 z-10" aria-label="View auction details"></Link>
+      
+      {/* Image Container */}
+      <div className="relative w-full h-[170px] bg-slate-100 dark:bg-slate-800 rounded-[10px] overflow-hidden shrink-0 mb-3">
+        <ImageWithFallback src={image} alt={title} className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500" />
         
         {/* Status Badge */}
-        <div className={`absolute top-3 left-3 px-2 py-1 text-xs font-bold rounded text-white ${status === 'live' ? 'bg-red-500' : status === 'upcoming' ? 'bg-blue-500' : 'bg-slate-500'}`}>
-          {status === 'live' ? 'Live Auction' : status === 'upcoming' ? 'Upcoming' : status.charAt(0).toUpperCase() + status.slice(1)}
-        </div>
-        
-        {/* Date Badge */}
-        <div className="absolute top-3 right-3 bg-white dark:bg-slate-900/90 backdrop-blur text-slate-800 dark:text-slate-200 text-xs font-bold px-2 py-1 rounded shadow-sm">
-          {auctionDate}
+        <div className={`absolute top-3 left-3 px-3 py-1 rounded-full flex items-center justify-center ${badgeColors}`}>
+          <span className="font-semibold text-[11px] leading-[1.5]">{badgeLabel}</span>
         </div>
       </div>
       
-      <div className="p-5 flex flex-col flex-1">
-        <h3 className="font-bold text-slate-900 dark:text-white text-lg mb-1 truncate">{title}</h3>
-        <p className="text-sm text-slate-500 dark:text-slate-400 mb-3 flex items-center gap-1 truncate"><FiMapPin className="text-brand-500" /> {location}</p>
+      {/* Content */}
+      <div className="flex flex-col gap-2 flex-1">
+        {/* Title */}
+        <h3 className="font-semibold text-[16px] leading-[1.5] text-[#000000] dark:text-white truncate">
+          {title}
+        </h3>
         
-        <div className="flex items-center gap-2 mb-4">
-          <div className="w-6 h-6 bg-slate-100 dark:bg-slate-800 rounded-full flex items-center justify-center overflow-hidden border border-slate-200 dark:border-slate-800">
-            {bankLogo ? (
-              <img src={bankLogo} alt={bank} className="w-full h-full object-cover" />
-            ) : (
-              <span className="text-xs font-bold text-brand-600">B</span>
-            )}
-          </div>
-          <span className="text-sm font-semibold text-slate-700 dark:text-slate-300">{bank}</span>
+        {/* Location */}
+        <div className="flex items-center gap-1.5">
+          <svg width="13" height="16" viewBox="0 0 13 16" fill="none" xmlns="http://www.w3.org/2000/svg" className="shrink-0 text-[#0E9B00]">
+            <path d="M6.5 0C2.91015 0 0 2.8228 0 6.30606C0 10.9856 5.86595 15.6811 6.1368 15.8972C6.34027 16.0594 6.65991 16.0592 6.8632 15.8972C7.13405 15.6811 13 10.9856 13 6.30606C13 2.8228 10.0898 0 6.5 0ZM6.5 8.51318C5.24584 8.51318 4.225 7.5232 4.225 6.30606C4.225 5.08892 5.24584 4.09894 6.5 4.09894C7.75416 4.09894 8.775 5.08892 8.775 6.30606C8.775 7.5232 7.75416 8.51318 6.5 8.51318Z" fill="currentColor"/>
+          </svg>
+          <span className="font-semibold text-[13px] leading-[1.5] text-[#222222] dark:text-slate-300 truncate">
+            {location}
+          </span>
         </div>
         
-        <div className="grid grid-cols-2 gap-4 mb-4 mt-auto">
-          <div>
-            <p className="text-xs text-slate-500 dark:text-slate-400 font-medium">Reserve Price</p>
-            <p className="font-bold text-slate-900 dark:text-white">{formatPrice(reservePrice)}</p>
+        {/* Bank */}
+        <div className="flex items-center gap-1.5">
+          <div className="w-[19px] h-[19px] rounded-full border border-slate-200 overflow-hidden shrink-0 flex items-center justify-center bg-white">
+             {bankLogo ? (
+               <img src={bankLogo} alt={bank} className="w-full h-full object-cover" />
+             ) : (
+               <span className="text-[10px] font-bold text-[#0E9B00]">B</span>
+             )}
           </div>
-          <div>
-            <p className="text-xs text-slate-500 dark:text-slate-400 font-medium">EMD Amount</p>
-            <p className="font-bold text-slate-900 dark:text-white">{formatPrice(emdAmount)}</p>
-          </div>
+          <span className="font-semibold text-[13px] leading-[1.5] text-[#222222] dark:text-slate-300 truncate">
+            {bank}
+          </span>
         </div>
         
-        <div className="flex items-center justify-between border-t border-slate-100 dark:border-slate-800/50 pt-4">
-          <Link href={`/auction/${id}`} className="text-xs font-bold text-brand-600 hover:text-brand-700 transition-colors">
-            {status === 'live' ? 'Bidding Open' : 'Register Now'}
-          </Link>
-          <Link href={`/auction/${id}`} className="text-xs font-bold bg-brand-50 text-brand-700 px-3 py-1.5 rounded-full hover:bg-brand-100 transition-colors">
-            View Details
-          </Link>
+        {/* Price and Date */}
+        <div className="grid grid-cols-2 gap-2 mt-1">
+          {/* Reserve Price */}
+          <div className="flex flex-col">
+            <span className="font-medium text-[11px] leading-[1.5] text-[#626A78] dark:text-slate-400">
+              Reserve Price
+            </span>
+            <span className="font-bold text-[13px] leading-[1.5] text-[#0E9B00]">
+              {formatPrice(reservePrice)}
+            </span>
+          </div>
+          
+          {/* Auction Date */}
+          <div className="flex flex-col items-start lg:items-end">
+            <span className="font-medium text-[11px] leading-[1.5] text-[#626A78] dark:text-slate-400">
+              Auction Date
+            </span>
+            <span className="font-bold text-[13px] leading-[1.5] text-[#070303] dark:text-white">
+              {auctionDate}
+            </span>
+          </div>
+        </div>
+
+        {/* Countdown */}
+        <div className="mt-1">
+          <span className="font-bold text-[13px] leading-[1.5] text-[#FF1F2A]">
+            02 Days : 14 Hrs : 32 Mins
+          </span>
         </div>
       </div>
     </div>

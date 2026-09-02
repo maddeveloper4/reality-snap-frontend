@@ -506,7 +506,7 @@ export default function AuctionDetailPage() {
                 </p>
               </div>
 
-              <div className="py-6 border-b border-[#E5E5E5]">
+              <div className="pt-6">
                 <h3 className="text-[18px] font-semibold text-[#000000] mb-3">Property Address</h3>
                 <p className="text-[15px] font-normal text-[#666666] leading-[1.6]">
                   {auction.property?.address?.fullAddress || `${auction.property?.address?.street || ''} ${auction.property?.address?.city || ''} ${auction.property?.address?.state || ''} ${auction.property?.address?.zipCode || ''}`.trim() || 'Plot No. 45, Avenue 12, Kokapet, Hyderabad, Telangana - 500075'}

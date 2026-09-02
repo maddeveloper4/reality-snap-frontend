@@ -165,8 +165,6 @@ export default function Navbar() {
                   </Link>
                 );
               })}
-
-
             </div>
           </div>
 
@@ -178,11 +176,6 @@ export default function Navbar() {
           {/* Right — actions */}
           <div className="flex items-center gap-2 justify-self-end min-w-0">
 
-            {getNavCTA(user) && (
-              <Link href={getNavCTA(user).href} className="hidden lg:inline-flex items-center px-4 py-2 text-sm font-medium text-ink-600 dark:text-slate-200 border border-ink-200 dark:border-white/15 rounded-full hover:border-brand-400 hover:text-brand-600 dark:hover:text-brand-400 transition-colors">
-                {t(getNavCTA(user).key)}
-              </Link>
-            )}
             {/* Language selector (English / Telugu) */}
             {/* <div className="relative hidden lg:block">
               <button onClick={() => setLangOpen(!langOpen)} aria-label="Select language" className="flex items-center gap-1.5 px-2.5 py-2 rounded-lg text-ink-400 hover:bg-sand-100 dark:hover:bg-white dark:bg-slate-900/5">
@@ -203,6 +196,12 @@ export default function Navbar() {
             <button onClick={() => setTheme(theme === 'dark' ? 'light' : 'dark')} aria-label="Toggle theme" className="p-2 rounded-lg text-ink-400 hover:bg-sand-100 dark:hover:bg-white dark:bg-slate-900/5">
               {mounted && theme === 'dark' ? <FiSun size={18} /> : <FiMoon size={18} />}
             </button> */}
+
+            {getNavCTA(user) && (
+              <Link href={getNavCTA(user).href} className="hidden lg:inline-flex items-center px-4 py-2 text-sm font-medium text-ink-600 dark:text-slate-200 border border-ink-200 dark:border-white/15 rounded-full hover:border-brand-400 hover:text-brand-600 dark:hover:text-brand-400 transition-colors">
+                {t(getNavCTA(user).key)}
+              </Link>
+            )}
 
             {user ? (
               <>
