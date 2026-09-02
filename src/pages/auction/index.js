@@ -128,21 +128,21 @@ export default function AuctionLandingPage() {
             <div>
               <h2 className="text-[32px] font-bold text-[#0B2047] dark:text-white leading-[1.2]">Live & Upcoming Auctions</h2>
               {/* Toggles */}
-              <div className="flex items-center gap-4 mt-4">
-                <button className="text-[16px] font-semibold text-[#0E9B00] border-b-2 border-[#0E9B00] pb-1">All</button>
-                <button className="text-[16px] font-medium text-[#626A78] hover:text-[#0E9B00] pb-1">Buy</button>
-                <button className="text-[16px] font-medium text-[#626A78] hover:text-[#0E9B00] pb-1">Rent</button>
+              <div className="flex items-center gap-[24px] mt-4">
+                <button className="text-[14px] font-semibold text-[#0E9B00] border-b-[2px] border-[#0E9B00] pb-1">All</button>
+                <button className="text-[14px] font-medium text-[#626A78] hover:text-[#0E9B00] pb-1">Buy</button>
+                <button className="text-[14px] font-medium text-[#626A78] hover:text-[#0E9B00] pb-1">Rent</button>
               </div>
             </div>
-            <Link href="/auction/search?status=upcoming" className="text-[20px] font-semibold text-[#0E9B00] hover:underline">View all</Link>
+            <Link href="/auction/search?status=upcoming" className="text-[14px] font-semibold text-[#0E9B00] hover:underline">View all</Link>
           </div>
           {loading ? (
             <div className="h-64 flex items-center justify-center text-slate-500 dark:text-slate-400">Loading auctions...</div>
           ) : upcomingAuctions.length === 0 ? (
-            <div className="bg-slate-50 dark:bg-slate-800/50 rounded-2xl p-8 text-center border border-slate-100 dark:border-slate-800/50 text-slate-500 dark:text-slate-400">No upcoming auctions found at the moment.</div>
+            <div className="bg-[#F8F9FA] dark:bg-slate-800/50 rounded-[12px] py-[40px] text-center text-[14px] font-medium text-[#626A78] dark:text-slate-400">No upcoming auctions found at the moment.</div>
           ) : (
-            <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-[24px]">
-              {upcomingAuctions.slice(0, 4).map(auction => (
+            <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-5 gap-[24px]">
+              {upcomingAuctions.slice(0, 5).map(auction => (
                 <AuctionCard key={auction._id || auction.id} auction={auction} />
               ))}
             </div>
@@ -153,48 +153,48 @@ export default function AuctionLandingPage() {
         <section className="mb-20">
           <div className="flex justify-between items-end mb-8">
             <h2 className="text-[32px] font-bold text-[#0B2047] dark:text-white leading-[1.2]">Top Banks & Institutions</h2>
-            <Link href="/banks" className="text-[20px] font-semibold text-[#0E9B00] hover:underline">View all</Link>
+            <Link href="/banks" className="text-[14px] font-semibold text-[#0E9B00] hover:underline">View all</Link>
           </div>
           
           <div className="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-5 gap-[24px]">
             {/* Bank Card 1 */}
-            <div className="bg-white dark:bg-slate-900 rounded-[24px] p-[24px] flex flex-col items-center justify-center shadow-[0px_4px_16px_rgba(11,32,71,0.08)] border border-[#E6E9ED] hover:shadow-xl transition-shadow gap-4 cursor-pointer">
-              <img src="https://icon.horse/icon/onlinesbi.sbi" alt="State Bank of India" className="w-[80px] h-[80px] object-contain rounded-full border border-slate-100 p-2 bg-white" />
+            <div className="bg-white dark:bg-slate-900 rounded-[16px] p-[20px] flex flex-col items-center justify-center shadow-[0px_4px_16px_rgba(11,32,71,0.06)] border border-[#E6E9ED] hover:shadow-xl transition-shadow gap-3 cursor-pointer">
+              <img src="https://icon.horse/icon/onlinesbi.sbi" alt="State Bank of India" className="w-[60px] h-[60px] object-contain rounded-full border border-[#E6E9ED] p-1 bg-white" />
               <div className="text-center">
-                <h3 className="text-[18px] font-semibold text-[#000000] dark:text-white leading-[1.5]">State Bank of India</h3>
-                <p className="text-[14px] font-medium text-[#45556C] dark:text-slate-400 mt-1">48 Properties</p>
+                <h3 className="text-[14px] font-bold text-[#0B2047] dark:text-white leading-[1.2]">State Bank of India</h3>
+                <p className="text-[12px] font-medium text-[#626A78] dark:text-slate-400 mt-1">48 Properties</p>
               </div>
             </div>
             {/* Bank Card 2 */}
-            <div className="bg-white dark:bg-slate-900 rounded-[24px] p-[24px] flex flex-col items-center justify-center shadow-[0px_4px_16px_rgba(11,32,71,0.08)] border border-[#E6E9ED] hover:shadow-xl transition-shadow gap-4 cursor-pointer">
-              <img src="https://icon.horse/icon/bankofbaroda.in" alt="Bank of Baroda" className="w-[80px] h-[80px] object-contain rounded-full border border-slate-100 p-2 bg-white" />
+            <div className="bg-white dark:bg-slate-900 rounded-[16px] p-[20px] flex flex-col items-center justify-center shadow-[0px_4px_16px_rgba(11,32,71,0.06)] border border-[#E6E9ED] hover:shadow-xl transition-shadow gap-3 cursor-pointer">
+              <img src="https://icon.horse/icon/bankofbaroda.in" alt="Bank of Baroda" className="w-[60px] h-[60px] object-contain rounded-full border border-[#E6E9ED] p-1 bg-white" />
               <div className="text-center">
-                <h3 className="text-[18px] font-semibold text-[#000000] dark:text-white leading-[1.5]">Bank of Baroda</h3>
-                <p className="text-[14px] font-medium text-[#45556C] dark:text-slate-400 mt-1">36 Properties</p>
+                <h3 className="text-[14px] font-bold text-[#0B2047] dark:text-white leading-[1.2]">Bank of Baroda</h3>
+                <p className="text-[12px] font-medium text-[#626A78] dark:text-slate-400 mt-1">36 Properties</p>
               </div>
             </div>
             {/* Bank Card 3 */}
-            <div className="bg-white dark:bg-slate-900 rounded-[24px] p-[24px] flex flex-col items-center justify-center shadow-[0px_4px_16px_rgba(11,32,71,0.08)] border border-[#E6E9ED] hover:shadow-xl transition-shadow gap-4 cursor-pointer">
-              <img src="https://icon.horse/icon/canarabank.com" alt="Canara Bank" className="w-[80px] h-[80px] object-contain rounded-full border border-slate-100 p-2 bg-white" />
+            <div className="bg-white dark:bg-slate-900 rounded-[16px] p-[20px] flex flex-col items-center justify-center shadow-[0px_4px_16px_rgba(11,32,71,0.06)] border border-[#E6E9ED] hover:shadow-xl transition-shadow gap-3 cursor-pointer">
+              <img src="https://icon.horse/icon/canarabank.com" alt="Canara Bank" className="w-[60px] h-[60px] object-contain rounded-full border border-[#E6E9ED] p-1 bg-white" />
               <div className="text-center">
-                <h3 className="text-[18px] font-semibold text-[#000000] dark:text-white leading-[1.5]">Canara Bank</h3>
-                <p className="text-[14px] font-medium text-[#45556C] dark:text-slate-400 mt-1">28 Properties</p>
+                <h3 className="text-[14px] font-bold text-[#0B2047] dark:text-white leading-[1.2]">Canara Bank</h3>
+                <p className="text-[12px] font-medium text-[#626A78] dark:text-slate-400 mt-1">28 Properties</p>
               </div>
             </div>
             {/* Bank Card 4 */}
-            <div className="bg-white dark:bg-slate-900 rounded-[24px] p-[24px] flex flex-col items-center justify-center shadow-[0px_4px_16px_rgba(11,32,71,0.08)] border border-[#E6E9ED] hover:shadow-xl transition-shadow gap-4 cursor-pointer">
-              <img src="https://icon.horse/icon/axisbank.com" alt="Axis Bank" className="w-[80px] h-[80px] object-contain rounded-full border border-slate-100 p-2 bg-white" />
+            <div className="bg-white dark:bg-slate-900 rounded-[16px] p-[20px] flex flex-col items-center justify-center shadow-[0px_4px_16px_rgba(11,32,71,0.06)] border border-[#E6E9ED] hover:shadow-xl transition-shadow gap-3 cursor-pointer">
+              <img src="https://icon.horse/icon/axisbank.com" alt="Axis Bank" className="w-[60px] h-[60px] object-contain rounded-full border border-[#E6E9ED] p-1 bg-white" />
               <div className="text-center">
-                <h3 className="text-[18px] font-semibold text-[#000000] dark:text-white leading-[1.5]">Axis Bank</h3>
-                <p className="text-[14px] font-medium text-[#45556C] dark:text-slate-400 mt-1">24 Properties</p>
+                <h3 className="text-[14px] font-bold text-[#0B2047] dark:text-white leading-[1.2]">Axis Bank</h3>
+                <p className="text-[12px] font-medium text-[#626A78] dark:text-slate-400 mt-1">24 Properties</p>
               </div>
             </div>
             {/* Bank Card 5 */}
-            <div className="bg-white dark:bg-slate-900 rounded-[24px] p-[24px] flex flex-col items-center justify-center shadow-[0px_4px_16px_rgba(11,32,71,0.08)] border border-[#E6E9ED] hover:shadow-xl transition-shadow gap-4 cursor-pointer">
-              <img src="https://icon.horse/icon/icicibank.com" alt="ICICI Bank" className="w-[80px] h-[80px] object-contain rounded-full border border-slate-100 p-2 bg-white" />
+            <div className="bg-white dark:bg-slate-900 rounded-[16px] p-[20px] flex flex-col items-center justify-center shadow-[0px_4px_16px_rgba(11,32,71,0.06)] border border-[#E6E9ED] hover:shadow-xl transition-shadow gap-3 cursor-pointer">
+              <img src="https://icon.horse/icon/icicibank.com" alt="ICICI Bank" className="w-[60px] h-[60px] object-contain rounded-full border border-[#E6E9ED] p-1 bg-white" />
               <div className="text-center">
-                <h3 className="text-[18px] font-semibold text-[#000000] dark:text-white leading-[1.5]">ICICI Bank</h3>
-                <p className="text-[14px] font-medium text-[#45556C] dark:text-slate-400 mt-1">22 Properties</p>
+                <h3 className="text-[14px] font-bold text-[#0B2047] dark:text-white leading-[1.2]">ICICI Bank</h3>
+                <p className="text-[12px] font-medium text-[#626A78] dark:text-slate-400 mt-1">22 Properties</p>
               </div>
             </div>
           </div>
@@ -204,15 +204,15 @@ export default function AuctionLandingPage() {
         <section className="mb-20">
           <div className="flex justify-between items-end mb-8">
             <h2 className="text-[32px] font-bold text-[#0B2047] dark:text-white leading-[1.2]">Newly Added Auctions</h2>
-            <Link href="/auction/search?sort=recent" className="text-[20px] font-semibold text-[#0E9B00] hover:underline">View all</Link>
+            <Link href="/auction/search?sort=recent" className="text-[14px] font-semibold text-[#0E9B00] hover:underline">View all</Link>
           </div>
           {loading ? (
             <div className="h-64 flex items-center justify-center text-slate-500 dark:text-slate-400">Loading auctions...</div>
           ) : newlyAdded.length === 0 ? (
-            <div className="bg-slate-50 dark:bg-slate-800/50 rounded-2xl p-8 text-center border border-slate-100 dark:border-slate-800/50 text-slate-500 dark:text-slate-400">No recent auctions found.</div>
+            <div className="bg-[#F8F9FA] dark:bg-slate-800/50 rounded-[12px] py-[40px] text-center text-[14px] font-medium text-[#626A78] dark:text-slate-400">No recent auctions found.</div>
           ) : (
-            <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-[24px]">
-              {newlyAdded.map(auction => (
+            <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-5 gap-[24px]">
+              {newlyAdded.slice(0, 5).map(auction => (
                 <AuctionCard key={auction._id || auction.id} auction={auction} />
               ))}
             </div>
@@ -223,15 +223,15 @@ export default function AuctionLandingPage() {
         <section className="mb-20">
           <div className="flex justify-between items-end mb-8">
             <h2 className="text-[32px] font-bold text-[#0B2047] dark:text-white leading-[1.2]">Sold Auctions</h2>
-            <Link href="/auction/search?status=sold" className="text-[20px] font-semibold text-[#0E9B00] hover:underline">View all</Link>
+            <Link href="/auction/search?status=sold" className="text-[14px] font-semibold text-[#0E9B00] hover:underline">View all</Link>
           </div>
           {loading ? (
             <div className="h-64 flex items-center justify-center text-slate-500 dark:text-slate-400">Loading auctions...</div>
           ) : soldAuctions.length === 0 ? (
-            <div className="bg-slate-50 dark:bg-slate-800/50 rounded-2xl p-8 text-center border border-slate-100 dark:border-slate-800/50 text-slate-500 dark:text-slate-400">No sold auctions found.</div>
+            <div className="bg-[#F8F9FA] dark:bg-slate-800/50 rounded-[12px] py-[40px] text-center text-[14px] font-medium text-[#626A78] dark:text-slate-400">No sold auctions found.</div>
           ) : (
-            <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-[24px]">
-              {soldAuctions.map(auction => (
+            <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-5 gap-[24px]">
+              {soldAuctions.slice(0, 5).map(auction => (
                 <AuctionCard key={auction._id || auction.id} auction={auction} />
               ))}
             </div>
