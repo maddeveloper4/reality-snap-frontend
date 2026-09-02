@@ -86,10 +86,10 @@ export default function VendorsPage() {
         <meta name="description" content="Connect with trusted property-related service providers in Hyderabad." />
       </Head>
       
-      <div className="bg-[#F4F6F9] min-h-screen pb-20">
+      <div className="bg-[#F4F6F9] min-h-screen pb-20 relative">
         
         {/* Hero Background (Absolutely positioned behind everything) */}
-        <div className="absolute top-0 left-0 lg:-left-20 right-0 h-[calc(100vh-64px)] bg-[#183129] z-0">
+        <div className="absolute top-0 left-0 right-0 h-[calc(100vh-64px)] bg-[#183129] z-0 overflow-hidden">
           <img src="https://real-estate-marketplace-uploads.s3.ap-south-1.amazonaws.com/static-assets/images/banners/vendors-bg.png" alt="Vendors Hero" className="w-full h-full object-cover opacity-80" onError={(e) => e.target.src='https://via.placeholder.com/1200x400'} />
           <div className="absolute inset-0 bg-gradient-to-t from-[#183129]/80 to-transparent mix-blend-multiply"></div>
         </div>

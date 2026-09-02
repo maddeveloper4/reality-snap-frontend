@@ -79,35 +79,37 @@ export default function SideRail() {
   return (
     <aside
       aria-label="Quick navigation"
-      className="hidden lg:flex w-20 flex-col items-center gap-2 border-r border-[var(--border)] bg-[var(--background)]/90 backdrop-blur-md pt-0 pb-24 z-40 shrink-0 fixed left-0 top-[64px] h-[calc(100vh-64px)] overflow-y-auto [&::-webkit-scrollbar]:hidden [-ms-overflow-style:none] [scrollbar-width:none]"
+      className="hidden lg:flex w-20 flex-col items-center border-r border-[var(--border)] bg-[var(--background)]/90 backdrop-blur-md pt-2 pb-6 z-40 shrink-0 fixed left-0 top-[64px] h-[calc(100vh-64px)] overflow-hidden"
     >
-      {items.map(({ href, label, icon: Icon, key: itemKey }) => {
-        const active = router.asPath === href || router.pathname === href || (href === '/admin' && router.pathname.startsWith('/admin'));
-        return (
-          <Link
-            key={label}
-            href={href}
-            title={label}
-            aria-current={active ? 'page' : undefined}
-            className={`group flex flex-col items-center gap-1.5 w-full px-0.5 py-2.5 text-[11px] font-medium leading-tight text-center transition-colors capitalize ${
-              active
-                ? 'text-brand-600 dark:text-brand-400'
-                : 'text-slate-500 dark:text-slate-400 hover:text-brand-600 dark:hover:text-brand-400'
-            }`}
-          >
-            <span
-              className={`grid place-items-center w-11 h-11 rounded-xl transition-all duration-300 ease-[cubic-bezier(0.34,1.56,0.64,1)] ${
+      <div className="flex flex-col items-center gap-2 w-full h-full pt-2">
+        {items.map(({ href, label, icon: Icon, key: itemKey }) => {
+          const active = router.asPath === href || router.pathname === href || (href === '/admin' && router.pathname.startsWith('/admin'));
+          return (
+            <Link
+              key={label}
+              href={href}
+              title={label}
+              aria-current={active ? 'page' : undefined}
+              className={`group flex flex-col items-center justify-center gap-1.5 w-full py-2 text-[11px] font-medium leading-tight text-center transition-colors capitalize ${
                 active
-                  ? 'bg-brand-50 dark:bg-brand-500/15'
-                  : 'group-hover:bg-sand-100 dark:group-hover:bg-white dark:bg-slate-900/5'
-              } group-hover:-translate-y-1`}
+                  ? 'text-brand-600 dark:text-brand-400'
+                  : 'text-slate-500 dark:text-slate-400 hover:text-brand-600 dark:hover:text-brand-400'
+              }`}
             >
-              <Icon size={20} />
-            </span>
-            {t(itemKey) || label}
-          </Link>
-        );
-      })}
+              <span
+                className={`grid place-items-center w-11 h-11 rounded-xl transition-all duration-300 ease-[cubic-bezier(0.34,1.56,0.64,1)] ${
+                  active
+                    ? 'bg-brand-50 dark:bg-brand-500/15'
+                    : 'group-hover:bg-sand-100 dark:group-hover:bg-white dark:bg-slate-900/5'
+                } group-hover:-translate-y-1`}
+              >
+                <Icon size={20} />
+              </span>
+              {t(itemKey) || label}
+            </Link>
+          );
+        })}
+      </div>
     </aside>
   );
 }
