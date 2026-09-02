@@ -391,23 +391,25 @@ export default function AuctionDetailPage() {
           <div className="lg:w-[776px] flex flex-col gap-6 shrink-0">
 
             {/* Thumbnails row with arrows */}
-            <div className="flex items-center gap-3 w-full justify-between">
-              <div onClick={() => setSelectedImageIndex(prev => prev > 0 ? prev - 1 : Math.max(0, images.length - 1))} className="w-[56px] h-[56px] shrink-0 bg-[#E1E1EC] rounded-full flex items-center justify-center cursor-pointer shadow-sm hover:bg-[#d5d5e5] transition-colors">
-                <FiChevronLeft size={24} className="text-[#4B566B]" />
-              </div>
+            {images.length > 1 && (
+              <div className="flex items-center gap-3 w-full justify-between">
+                <div onClick={() => setSelectedImageIndex(prev => prev > 0 ? prev - 1 : Math.max(0, images.length - 1))} className="w-[56px] h-[56px] shrink-0 bg-[#E1E1EC] rounded-full flex items-center justify-center cursor-pointer shadow-sm hover:bg-[#d5d5e5] transition-colors">
+                  <FiChevronLeft size={24} className="text-[#4B566B]" />
+                </div>
 
-              <div className="flex gap-3 overflow-x-auto w-full justify-center">
-                {images.slice(0, 3).map((img, i) => (
-                  <div key={i} className={`w-[120px] md:w-[205px] shrink-0 h-[60px] md:h-[84px] rounded-[12px] overflow-hidden border-2 cursor-pointer shadow-sm transition-all ${selectedImageIndex === i ? 'border-[#0E9B00]' : 'border-transparent opacity-80 hover:opacity-100'}`} onClick={() => setSelectedImageIndex(i)}>
-                    <ImageWithFallback src={img.url} alt="thumbnail" className="w-full h-full object-cover" />
-                  </div>
-                ))}
-              </div>
+                <div className="flex gap-3 overflow-x-auto w-full justify-center scrollbar-hide snap-x">
+                  {images.map((img, i) => (
+                    <div key={i} className={`w-[120px] md:w-[205px] shrink-0 h-[60px] md:h-[84px] rounded-[12px] overflow-hidden border-2 cursor-pointer shadow-sm transition-all snap-center ${selectedImageIndex === i ? 'border-[#0E9B00]' : 'border-transparent opacity-80 hover:opacity-100'}`} onClick={() => setSelectedImageIndex(i)}>
+                      <ImageWithFallback src={img.url} alt={`thumbnail-${i}`} className="w-full h-full object-cover" />
+                    </div>
+                  ))}
+                </div>
 
-              <div onClick={() => setSelectedImageIndex(prev => prev < images.length - 1 ? prev + 1 : 0)} className="w-[56px] h-[56px] shrink-0 bg-[#0E9B00] rounded-full flex items-center justify-center cursor-pointer shadow-sm hover:bg-green-700 transition-colors">
-                <FiChevronRight size={24} className="text-white" />
+                <div onClick={() => setSelectedImageIndex(prev => prev < images.length - 1 ? prev + 1 : 0)} className="w-[56px] h-[56px] shrink-0 bg-[#0E9B00] rounded-full flex items-center justify-center cursor-pointer shadow-sm hover:bg-green-700 transition-colors">
+                  <FiChevronRight size={24} className="text-white" />
+                </div>
               </div>
-            </div>
+            )}
 
             {/* Property Overview */}
             <div className="bg-white rounded-[16px] p-6 pb-5 shadow-[0px_8px_24px_rgba(149,157,165,0.2)]">
