@@ -6,8 +6,7 @@ export default function AiInsightsPanel({ investmentScore, growthPrediction, leg
   if (!investmentScore && !growthPrediction && !legalAnalysis && !vastuAnalysis) return null;
 
   return (
-    <div className="bg-gradient-to-br from-indigo-900 via-indigo-800 to-indigo-900 rounded-[20px] p-1 shadow-lg mt-8">
-      <div className="bg-white dark:bg-slate-900 rounded-[18px] p-6 md:p-8">
+    <div className="bg-white dark:bg-slate-900 rounded-[20px] p-6 md:p-8 shadow-[0_2px_10px_rgba(0,0,0,0.03)] border border-slate-100 dark:border-slate-800/50 mt-8">
         <div className="flex items-center gap-3 mb-6">
           <div className="w-10 h-10 rounded-full bg-indigo-100 dark:bg-indigo-900/30 flex items-center justify-center text-indigo-600 dark:text-indigo-400">
             <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><path d="M12 2v20M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6"/></svg>
@@ -122,6 +121,5 @@ export default function AiInsightsPanel({ investmentScore, growthPrediction, leg
           )}
         </div>
       </div>
-    </div>
   );
 }

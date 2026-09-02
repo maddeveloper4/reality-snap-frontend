@@ -10,9 +10,9 @@ import toast from 'react-hot-toast';
 import {
   FiMapPin, FiHeart, FiShare, FiPhone,
   FiCheck, FiHome, FiStar, FiCheckCircle, FiMap, FiX, FiShield, FiTrendingUp, FiBriefcase,
-  FiBox, FiLayers, FiCompass, FiGrid, FiArrowRight, FiArrowLeft, FiFileText, FiDownload, FiSearch, FiCopy
+  FiBox, FiLayers, FiCompass, FiGrid, FiArrowRight, FiArrowLeft, FiFileText, FiDownload, FiSearch, FiCopy, FiBookOpen
 } from 'react-icons/fi';
-import { FaBed, FaBath, FaCar, FaWhatsapp } from 'react-icons/fa';
+import { FaBed, FaBath, FaCar, FaWhatsapp, FaGavel } from 'react-icons/fa';
 import { IoDiamondOutline, IoBedOutline, IoLocationOutline, IoCarOutline } from 'react-icons/io5';
 import { MdPool, MdOutlineBalcony, MdOutlineStorefront } from 'react-icons/md';
 import { BsBank } from 'react-icons/bs';
@@ -185,7 +185,7 @@ export default function PropertyDetailPage() {
           <span className="text-[9px] font-bold uppercase tracking-wider">Search</span>
         </div>
         <div className="flex flex-col items-center gap-1.5 text-slate-400 hover:text-[#0E9B00] cursor-pointer group transition-colors">
-          <RiAuctionLine size={22} className="group-hover:text-[#0E9B00]" />
+          <FaGavel size={22} className="group-hover:text-[#0E9B00]" />
           <span className="text-[9px] font-bold uppercase tracking-wider">Auction</span>
         </div>
         <div className="flex flex-col items-center gap-1.5 text-slate-400 hover:text-[#0E9B00] cursor-pointer group transition-colors">
@@ -197,7 +197,7 @@ export default function PropertyDetailPage() {
           <span className="text-[9px] font-bold uppercase tracking-wider">Maps</span>
         </div>
         <div className="flex flex-col items-center gap-1.5 text-slate-400 hover:text-[#0E9B00] cursor-pointer group transition-colors">
-          <FiFileText size={22} className="group-hover:text-[#0E9B00]" />
+          <FiBookOpen size={22} className="group-hover:text-[#0E9B00]" />
           <span className="text-[9px] font-bold uppercase tracking-wider">Magazine</span>
         </div>
       </div>
@@ -804,18 +804,7 @@ export default function PropertyDetailPage() {
                     </div>
 
                     {/* Quick Contact Links */}
-                    <div className="flex flex-col sm:flex-row gap-3 mb-8">
-                      {property.owner?.phone && (
-                        <>
-                          <a href={`tel:${property.owner.phone}`} className="flex-1 bg-white dark:bg-slate-900 border border-[#344186] text-[#344186] dark:border-[#344186] dark:text-[#8ea2ff] font-bold py-2.5 rounded-xl flex items-center justify-center gap-2 hover:bg-slate-50 dark:hover:bg-slate-800 transition-colors text-sm shadow-sm">
-                            <FiPhone size={16} /> Call Now
-                          </a>
-                          <a href={`https://wa.me/${property.owner.phone.replace(/[^0-9]/g, '')}?text=Hi,%20I'm%20interested%20in%20your%20property%20${encodeURIComponent(property.title)}%20on%20Reality%20Snap.`} target="_blank" rel="noopener noreferrer" className="flex-1 bg-[#25D366] text-white font-bold py-2.5 rounded-xl flex items-center justify-center gap-2 hover:bg-[#20bd5a] transition-colors text-sm shadow-sm shadow-[#25D366]/20">
-                            <FaWhatsapp size={16} /> WhatsApp
-                          </a>
-                        </>
-                      )}
-                    </div>
+                    <div className="mb-4"></div>
 
                     <form onSubmit={handleContactSubmit} className="space-y-4">
                       <div>
@@ -857,7 +846,7 @@ export default function PropertyDetailPage() {
                       <button
                         type="submit"
                         disabled={sending || property.status !== 'available'}
-                        className="w-full py-4 bg-[#344186] hover:bg-[#28326b] text-white font-bold text-sm rounded-xl transition-colors shadow-md disabled:opacity-50 disabled:cursor-not-allowed mt-2"
+                        className="w-full py-4 bg-white border border-[#0E9B00] text-[#0E9B00] hover:bg-[#ECFCE6] font-bold text-sm rounded-xl transition-colors disabled:opacity-50 disabled:cursor-not-allowed mt-2"
                       >
                         {property.status === 'sold' || property.status === 'rented' ? 'Not Available' : sending ? 'Sending...' : 'Send Message'}
                       </button>
@@ -924,7 +913,7 @@ export default function PropertyDetailPage() {
             <h2 className="text-3xl font-bold text-[#344186] text-center mb-12">You might be interested in</h2>
             <div className="grid md:grid-cols-3 gap-6">
               {similarProperties.map((prop) => (
-                <PropertyCard key={prop._id} property={{ ...prop, area: prop.area ?? prop.size, approvalLabel: prop.isVerified ? 'RERA' : undefined }} />
+                <PropertyCard key={prop._id} property={{ ...prop, area: prop.area ?? prop.size, approvalLabel: prop.isVerified ? 'RERA' : undefined }} cta="View Property Details" />
               ))}
             </div>
           </div>
