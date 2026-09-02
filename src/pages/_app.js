@@ -13,6 +13,7 @@ import DashboardSidebar from '@/components/layout/DashboardSidebar';
 import MobileTabBar from '@/components/layout/MobileTabBar';
 import Footer from '@/components/layout/Footer';
 import CookieConsent from '@/components/layout/CookieConsent';
+import ErrorBoundary from '@/components/layout/ErrorBoundary';
 import FloatingChatWidget from '@/components/chat/FloatingChatWidget';
 import CompareFloatingBar from '@/components/property/CompareFloatingBar';
 import Head from 'next/head';
@@ -119,11 +120,11 @@ export default function App({ Component, pageProps }) {
             </Toaster>
             <CompareFloatingBar />
             {isNoLayout ? (
-              <Component {...pageProps} />
+              <ErrorBoundary><Component {...pageProps} /></ErrorBoundary>
             ) : isCustomLayout ? (
               <div className="flex flex-col min-h-screen">
                 <div className="flex-1">
-                  <Component {...pageProps} />
+                  <ErrorBoundary><Component {...pageProps} /></ErrorBoundary>
                 </div>
                 {/* <Footer /> */}
               </div>
@@ -142,7 +143,7 @@ export default function App({ Component, pageProps }) {
                   {/* pb clears the fixed mobile tab bar; lg+ uses the side rail instead */}
                   <div className={`flex-1 flex flex-col min-w-0 ${isDashboard ? 'overflow-hidden' : ''}`}>
                     <main className={`flex-1 ${isDashboard ? 'overflow-y-auto' : ''} pb-16 md:pb-0 transition-opacity duration-300 ease-out ${isNavigating ? 'opacity-60' : 'opacity-100'}`}>
-                      <Component {...pageProps} />
+                      <ErrorBoundary><Component {...pageProps} /></ErrorBoundary>
                     </main>
                   </div>
                 </div>

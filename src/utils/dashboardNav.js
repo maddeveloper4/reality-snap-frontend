@@ -52,6 +52,7 @@ export function getDashboardLinks(role) {
       { href: '/saved', label: 'Saved Properties', icon: FiList },
       { href: '/dashboard/saved-searches', label: 'Saved Searches', icon: FiList },
       { href: '/dashboard/auctions', label: 'My Registered Auctions', icon: FiDollarSign },
+      { href: '/dashboard/won-auctions', label: 'Won Auctions', icon: FiTrendingUp },
       { href: '/auction', label: 'Browse Auctions', icon: FiDollarSign },
       { href: '/notifications', label: 'Notifications', icon: FiFileText },
       { href: '/dashboard/buyer-verification', label: 'KYC Verification', icon: FiShield },

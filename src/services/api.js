@@ -256,6 +256,7 @@ export const auctionAPI = {
   update: (id, data) => api.put(`/auctions/${id}`, data),
   delete: (id) => api.delete(`/auctions/${id}`),
   getUpcoming: () => api.get('/auctions/upcoming'),
+  getWon: () => api.get('/auctions/won'),
   inquire: (id, data) => api.post(`/auctions/${id}/inquire`, data),
   register: (id, data) => api.post(`/auctions/${id}/register`, data),
   placeBid: (id, data) => api.post(`/auctions/${id}/bid`, data),
