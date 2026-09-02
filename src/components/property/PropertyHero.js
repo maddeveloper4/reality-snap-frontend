@@ -69,29 +69,6 @@ export default function PropertyHero({
               </div>
 
               <form onSubmit={handleFilter} className="flex flex-col md:flex-row gap-4 relative z-20 mt-6">
-                <div className="flex bg-slate-100 dark:bg-slate-800 p-1 rounded-xl w-full md:w-auto shrink-0 border border-slate-200 dark:border-slate-700">
-                  <button
-                    type="button"
-                    onClick={() => setFilters({ ...filters, propertyType: '' })}
-                    className={`flex-1 md:flex-none px-4 py-2 text-sm font-semibold rounded-lg transition-colors ${(!filters.propertyType || ['apartment', 'villa', 'house', 'residential'].includes(filters.propertyType)) ? 'bg-white dark:bg-slate-700 text-slate-900 dark:text-white shadow-sm' : 'text-slate-600 dark:text-slate-400 hover:text-slate-900 dark:hover:text-white'}`}
-                  >
-                    Residential
-                  </button>
-                  <button
-                    type="button"
-                    onClick={() => setFilters({ ...filters, propertyType: 'commercial' })}
-                    className={`flex-1 md:flex-none px-4 py-2 text-sm font-semibold rounded-lg transition-colors ${filters.propertyType === 'commercial' ? 'bg-white dark:bg-slate-700 text-slate-900 dark:text-white shadow-sm' : 'text-slate-600 dark:text-slate-400 hover:text-slate-900 dark:hover:text-white'}`}
-                  >
-                    Commercial
-                  </button>
-                  <button
-                    type="button"
-                    onClick={() => setFilters({ ...filters, propertyType: 'land' })}
-                    className={`flex-1 md:flex-none px-4 py-2 text-sm font-semibold rounded-lg transition-colors ${filters.propertyType === 'land' ? 'bg-white dark:bg-slate-700 text-slate-900 dark:text-white shadow-sm' : 'text-slate-600 dark:text-slate-400 hover:text-slate-900 dark:hover:text-white'}`}
-                  >
-                    Land Plots
-                  </button>
-                </div>
 
                 <div className="flex-1 flex items-center px-4 border border-slate-200 dark:border-slate-700 rounded-xl bg-white dark:bg-slate-800 relative">
                   <FiMapPin className="text-slate-400 absolute left-4" />
