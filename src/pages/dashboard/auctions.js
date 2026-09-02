@@ -94,7 +94,7 @@ export default function DashboardAuctions() {
                           {auction.reservePrice ? formatPrice(auction.reservePrice) : 'N/A'}
                         </td>
                         <td className="px-4 py-4 font-bold text-brand-600">
-                          {formatPrice(auction.currentHighestBid || auction.startingBid)}
+                          {auction.currentHighestBid ? formatPrice(auction.currentHighestBid) : 'No bids'}
                         </td>
                         <td className="px-4 py-4">
                           <span className={`px-2 py-1 text-xs font-bold rounded-full ${
