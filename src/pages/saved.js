@@ -3,9 +3,9 @@ import { useRouter } from 'next/router';
 import Link from 'next/link';
 import { useAuth } from '@/context/AuthContext';
 import { propertyAPI } from '@/services/api';
-import { formatPrice, formatArea, timeAgo } from '@/utils/cn';
+import { formatPrice, timeAgo } from '@/utils/cn';
 import toast from 'react-hot-toast';
-import { FiMapPin, FiHeart, FiCheck, FiHome, FiGitMerge, FiChevronDown } from 'react-icons/fi';
+import { FiMapPin, FiHeart, FiHome, FiChevronDown } from 'react-icons/fi';
 import { FaBed, FaBath, FaHome } from 'react-icons/fa';
 
 export default function SavedPage() {
@@ -15,7 +15,7 @@ export default function SavedPage() {
   const [loading, setLoading] = useState(true);
   const [stats, setStats] = useState({ total: 0, buy: 0, rent: 0, newProjects: 0, commercial: 0 });
   const [meta, setMeta] = useState({ page: 1, limit: 12, total: 0, totalPages: 0 });
-  
+
   const [activeTab, setActiveTab] = useState('All');
   const [sortOption, setSortOption] = useState('Recently Added');
   const [isSortOpen, setIsSortOpen] = useState(false);
@@ -58,20 +58,20 @@ export default function SavedPage() {
       if (debouncedSearch.trim()) params.search = debouncedSearch.trim();
 
       const { data } = await propertyAPI.getSaved(params);
-      
+
       // If loading page 1, replace. If loading more, append.
       if (pageToFetch === 1) {
         setProperties(data.data || []);
       } else {
         setProperties(prev => [...prev, ...(data.data || [])]);
       }
-      
+
       if (data.stats) setStats(data.stats);
       if (data.meta) setMeta(data.meta);
-    } catch (err) { 
-      console.error(err); 
-    } finally { 
-      setLoading(false); 
+    } catch (err) {
+      console.error(err);
+    } finally {
+      setLoading(false);
     }
   };
 
@@ -108,9 +108,9 @@ export default function SavedPage() {
     <div className="bg-white dark:bg-slate-900 min-h-screen pb-12">
       {/* Hero Section */}
       <div className="w-full overflow-hidden">
-        <img 
-          src="https://real-estate-marketplace-uploads.s3.ap-south-1.amazonaws.com/static-assets/images/banners/hero-banner.png" 
-          alt="Skyline Residences - Live Elevated. Life Redefined." 
+        <img
+          src="https://real-estate-marketplace-uploads.s3.ap-south-1.amazonaws.com/static-assets/images/banners/hero-banner.png"
+          alt="Skyline Residences - Live Elevated. Life Redefined."
           className="w-full h-[700px] object-cover"
         />
       </div>
@@ -123,39 +123,38 @@ export default function SavedPage() {
               <button
                 key={tab.name}
                 onClick={() => setActiveTab(tab.name)}
-                className={`px-6 py-2.5 rounded-full text-base font-semibold transition-colors ${
-                  activeTab === tab.name 
-                    ? 'bg-[#0E9B00] text-white shadow-sm' 
+                className={`px-6 py-2.5 rounded-full text-base font-semibold transition-colors ${activeTab === tab.name
+                    ? 'bg-[#0E9B00] text-white shadow-sm'
                     : 'bg-[#F4F6F9] dark:bg-slate-800 text-[#4B566B] hover:bg-slate-200 dark:hover:bg-slate-700'
-                }`}
+                  }`}
               >
                 {tab.name} {tab.count !== undefined ? `(${tab.count})` : ''}
               </button>
             ))}
           </div>
-          
+
           <div className="relative flex items-center gap-3 z-20">
-             <span className="text-base font-medium text-[#4B566B]">Sort by:</span>
-             <button 
-               onClick={() => setIsSortOpen(!isSortOpen)}
-               className="flex items-center justify-between gap-2 bg-[#F4F6F9] dark:bg-slate-800 px-4 py-2.5 rounded-xl text-base text-[#626A78] font-semibold min-w-[180px]"
-             >
-               {sortOption} <FiChevronDown />
-             </button>
-             
-             {isSortOpen && (
-               <div className="absolute right-0 top-full mt-2 w-[200px] bg-white dark:bg-slate-900 rounded-xl shadow-[0_4px_20px_rgba(0,0,0,0.08)] border border-slate-100 dark:border-slate-800/50 overflow-hidden py-2 z-30">
-                 {['Recently Added', 'Oldest Added', 'Alphabetical (A-Z)'].map(option => (
-                   <button
-                     key={option}
-                     onClick={() => { setSortOption(option); setIsSortOpen(false); }}
-                     className={`w-full text-left px-5 py-2 text-sm hover:bg-slate-50 dark:bg-slate-800/50 transition-colors ${sortOption === option ? 'font-bold text-[#1D293D]' : 'font-medium text-[#1D293D]'}`}
-                   >
-                     {option}
-                   </button>
-                 ))}
-               </div>
-             )}
+            <span className="text-base font-medium text-[#4B566B]">Sort by:</span>
+            <button
+              onClick={() => setIsSortOpen(!isSortOpen)}
+              className="flex items-center justify-between gap-2 bg-[#F4F6F9] dark:bg-slate-800 px-4 py-2.5 rounded-xl text-base text-[#626A78] font-semibold min-w-[180px]"
+            >
+              {sortOption} <FiChevronDown />
+            </button>
+
+            {isSortOpen && (
+              <div className="absolute right-0 top-full mt-2 w-[200px] bg-white dark:bg-slate-900 rounded-xl shadow-[0_4px_20px_rgba(0,0,0,0.08)] border border-slate-100 dark:border-slate-800/50 overflow-hidden py-2 z-30">
+                {['Recently Added', 'Oldest Added', 'Alphabetical (A-Z)'].map(option => (
+                  <button
+                    key={option}
+                    onClick={() => { setSortOption(option); setIsSortOpen(false); }}
+                    className={`w-full text-left px-5 py-2 text-sm hover:bg-slate-50 dark:bg-slate-800/50 transition-colors ${sortOption === option ? 'font-bold text-[#1D293D]' : 'font-medium text-[#1D293D]'}`}
+                  >
+                    {option}
+                  </button>
+                ))}
+              </div>
+            )}
           </div>
         </div>
 
@@ -184,7 +183,7 @@ export default function SavedPage() {
           </button>
         </div> */}
 
-         <h2 className="text-xl font-semibold text-[#1D293D] mb-4">{stats.total || properties.length} Saved Properties</h2>
+        <h2 className="text-xl font-semibold text-[#1D293D] mb-4">{stats.total || properties.length} Saved Properties</h2>
 
         {loading && properties.length === 0 ? (
           <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-6">
@@ -228,14 +227,14 @@ export default function SavedPage() {
                       <FiHeart size={18} className="fill-[#FF1F2A]" />
                     </button>
                   </div>
-                  
+
                   <div className="p-4">
                     <h3 className="text-lg font-semibold text-[#1D293D] truncate">{property.title}</h3>
                     <div className="flex items-center gap-1.5 text-xs text-slate-500 dark:text-slate-400 mt-2 mb-4">
                       <FiMapPin size={12} className="text-[#0E9B00]" />
                       <span className="truncate">{property.address?.locality}, {property.address?.city}</span>
                     </div>
-                    
+
                     <div className="flex gap-2 mb-4">
                       {property.bedrooms && (
                         <span className="flex items-center gap-1 px-3 py-1 bg-[#ECFCE6] text-[#0E9B00] rounded-full text-xs font-medium">
@@ -251,7 +250,7 @@ export default function SavedPage() {
                         <FaHome size={12} /> {property.propertyType || 'Property'}
                       </span>
                     </div>
-                    
+
                     <div className="flex items-end justify-between mt-2 pt-4 border-t border-slate-100 dark:border-slate-800/50">
                       <div>
                         <p className="text-xs text-slate-500 dark:text-slate-400 mb-0.5">Price</p>
@@ -263,10 +262,10 @@ export default function SavedPage() {
                 </Link>
               ))}
             </div>
-            
+
             {meta.page < meta.totalPages && (
               <div className="mt-10 text-center">
-                <button 
+                <button
                   onClick={loadMore}
                   disabled={loading}
                   className="px-8 py-3 bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 text-[#1D293D] rounded-full font-medium hover:bg-slate-50 dark:bg-slate-800/50 transition-colors shadow-sm disabled:opacity-50"
