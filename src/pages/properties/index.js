@@ -238,12 +238,21 @@ export default function PropertiesPage() {
       </Head>
 
 
+      <PropertyHero 
+        isRent={isRent}
+        heroData={heroData}
+        filters={filters}
+        setFilters={setFilters}
+        handleTabClick={handleTabClick}
+        handleFilter={handleFilter}
+        isSearchFocused={isSearchFocused}
+        setIsSearchFocused={setIsSearchFocused}
+        frequentSearches={frequentSearches}
+        setShowFilters={setShowFilters}
+      />
 
       <div className="relative z-10 bg-slate-50 dark:bg-[var(--background)] w-full pt-12 pb-20">
         <div className="max-w-[1200px] mx-auto px-4">
-          <div className="sticky top-16 md:top-20 z-40 bg-slate-50 dark:bg-[var(--background)] py-3 -mx-4 px-4 md:mx-0 md:px-0 mb-6 border-b border-slate-200 dark:border-slate-800/50 md:border-none shadow-sm md:shadow-none">
-            <MainSearchBar />
-          </div>
           <div className="flex flex-wrap items-center justify-between gap-3 mb-6">
             <div>
               <p className="text-sm font-semibold text-slate-900 dark:text-white">
