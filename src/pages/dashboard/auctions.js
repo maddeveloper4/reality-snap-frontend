@@ -4,7 +4,7 @@ import { useRouter } from 'next/router';
 import { useAuth } from '@/context/AuthContext';
 import { auctionAPI } from '@/services/api';
 import { formatPrice } from '@/utils/cn';
-import { FiDollarSign, FiEye, FiTrash2, FiPlus, FiEdit2 } from 'react-icons/fi';
+import { FiActivity, FiEye, FiTrash2, FiPlus, FiEdit2 } from 'react-icons/fi';
 
 export default function DashboardAuctions() {
   const { user, loading: authLoading } = useAuth();
@@ -60,7 +60,7 @@ export default function DashboardAuctions() {
             </div>
           ) : auctions.length === 0 ? (
             <div className="text-center py-20 bg-white dark:bg-slate-800 rounded-xl border border-slate-200 dark:border-slate-700">
-              <FiDollarSign className="mx-auto text-slate-300 mb-4" size={48} />
+              <FiActivity className="mx-auto text-slate-300 mb-4" size={48} />
               <p className="text-slate-500 dark:text-slate-400 mb-4">
                 {user.role === 'buyer' ? 'You have not registered for any auctions yet' : 'No auctions created yet'}
               </p>
