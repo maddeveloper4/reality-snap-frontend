@@ -89,7 +89,7 @@ export default function SideRail() {
             href={href}
             title={label}
             aria-current={active ? 'page' : undefined}
-            className={`group flex flex-col items-center gap-1.5 w-full px-1 py-2.5 text-xs font-medium leading-tight text-center transition-colors capitalize ${
+            className={`group flex flex-col items-center gap-1.5 w-full px-0.5 py-2.5 text-[11px] font-medium leading-tight text-center transition-colors capitalize ${
               active
                 ? 'text-brand-600 dark:text-brand-400'
                 : 'text-slate-500 dark:text-slate-400 hover:text-brand-600 dark:hover:text-brand-400'

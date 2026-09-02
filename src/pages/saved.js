@@ -116,7 +116,7 @@ export default function SavedPage() {
       </div>
 
       {/* Filter Tabs and Main Content */}
-      <div className="max-w-[1280px] w-full mx-auto px-4 lg:px-0 mt-10">
+      <div className="w-full px-[78px] mt-10">
         <div className="flex flex-wrap items-center justify-between mb-6 gap-4">
           <div className="flex flex-wrap items-center gap-2">
             {tabs.map(tab => (
