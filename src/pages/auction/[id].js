@@ -5,7 +5,7 @@ import dynamic from 'next/dynamic';
 import { auctionAPI } from '@/services/api';
 import AuctionTimer from '@/components/auction/AuctionTimer';
 import { formatPrice } from '@/utils/cn';
-import { FiMapPin, FiDownload, FiCheckCircle, FiFileText, FiX, FiHome, FiBox, FiLayers, FiCompass } from 'react-icons/fi';
+import { FiMapPin, FiDownload, FiCheckCircle, FiFileText, FiX, FiHome, FiBox, FiLayers, FiCompass, FiChevronLeft, FiChevronRight, FiTrendingUp, FiHeart, FiBookOpen, FiSearch } from 'react-icons/fi';
 import { FaBed, FaBath, FaBuilding, FaCar, FaUniversity } from 'react-icons/fa';
 import { useAuth } from '@/context/AuthContext';
 import toast from 'react-hot-toast';
@@ -581,7 +581,7 @@ export default function AuctionDetailPage() {
               </div>
 
               {/* Buy Ability Calculator Card */}
-              {(() => {
+              {/* {(() => {
                 const propertyValue = auction.currentHighestBid || auction.reservePrice || 5000000;
                 const downPaymentAmt = (propertyValue * downPaymentPct) / 100;
                 const loanPrincipal = propertyValue - downPaymentAmt;
@@ -629,7 +629,7 @@ export default function AuctionDetailPage() {
                     </div>
                   </div>
                 );
-              })()}
+              })()} */}
 
               {/* Bid History Feed */}
               {auction.bids && auction.bids.length > 0 && (

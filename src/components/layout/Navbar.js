@@ -184,7 +184,7 @@ export default function Navbar() {
               </Link>
             )}
             {/* Language selector (English / Telugu) */}
-            <div className="relative hidden lg:block">
+            {/* <div className="relative hidden lg:block">
               <button onClick={() => setLangOpen(!langOpen)} aria-label="Select language" className="flex items-center gap-1.5 px-2.5 py-2 rounded-lg text-ink-400 hover:bg-sand-100 dark:hover:bg-white dark:bg-slate-900/5">
                 <FiGlobe size={18} />
                 <span className="text-xs font-semibold">{langLabels[lang]}</span>
@@ -202,7 +202,7 @@ export default function Navbar() {
 
             <button onClick={() => setTheme(theme === 'dark' ? 'light' : 'dark')} aria-label="Toggle theme" className="p-2 rounded-lg text-ink-400 hover:bg-sand-100 dark:hover:bg-white dark:bg-slate-900/5">
               {mounted && theme === 'dark' ? <FiSun size={18} /> : <FiMoon size={18} />}
-            </button>
+            </button> */}
 
             {user ? (
               <>
