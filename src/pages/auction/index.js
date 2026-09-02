@@ -125,15 +125,7 @@ export default function AuctionLandingPage() {
         {/* Live & Upcoming Auctions */}
         <section className="mb-20">
           <div className="flex flex-col md:flex-row justify-between items-start md:items-end mb-8 gap-4">
-            <div>
-              <h2 className="text-[32px] font-bold text-[#0B2047] dark:text-white leading-[1.2]">Live & Upcoming Auctions</h2>
-              {/* Toggles */}
-              <div className="flex items-center gap-[24px] mt-4">
-                <button className="text-[14px] font-semibold text-[#0E9B00] border-b-[2px] border-[#0E9B00] pb-1">All</button>
-                <button className="text-[14px] font-medium text-[#626A78] hover:text-[#0E9B00] pb-1">Buy</button>
-                <button className="text-[14px] font-medium text-[#626A78] hover:text-[#0E9B00] pb-1">Rent</button>
-              </div>
-            </div>
+            <h2 className="text-[32px] font-bold text-[#0B2047] dark:text-white leading-[1.2]">Live & Upcoming Auctions</h2>
             <Link href="/auction/search?status=upcoming" className="text-[14px] font-semibold text-[#0E9B00] hover:underline">View all</Link>
           </div>
           {loading ? (
@@ -141,8 +133,8 @@ export default function AuctionLandingPage() {
           ) : upcomingAuctions.length === 0 ? (
             <div className="bg-[#F8F9FA] dark:bg-slate-800/50 rounded-[12px] py-[40px] text-center text-[14px] font-medium text-[#626A78] dark:text-slate-400">No upcoming auctions found at the moment.</div>
           ) : (
-            <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-5 gap-[24px]">
-              {upcomingAuctions.slice(0, 5).map(auction => (
+            <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-[24px]">
+              {upcomingAuctions.slice(0, 3).map(auction => (
                 <AuctionCard key={auction._id || auction.id} auction={auction} />
               ))}
             </div>

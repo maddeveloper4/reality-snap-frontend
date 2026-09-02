@@ -51,6 +51,11 @@ export default function AuctionCard({ auction }) {
         <div className={`absolute top-3 left-3 px-3 py-1 rounded-full flex items-center justify-center ${badgeColors}`}>
           <span className="font-semibold text-[11px] leading-[1.5]">{badgeLabel}</span>
         </div>
+
+        {/* Date Badge */}
+        <div className="absolute top-3 right-3 px-3 py-1 rounded-full flex items-center justify-center bg-white/90 backdrop-blur-sm shadow-sm">
+          <span className="font-semibold text-[11px] leading-[1.5] text-[#222222]">{auctionDate}</span>
+        </div>
       </div>
       
       {/* Content */}
@@ -72,11 +77,11 @@ export default function AuctionCard({ auction }) {
         
         {/* Bank */}
         <div className="flex items-center gap-1.5">
-          <div className="w-[19px] h-[19px] rounded-full border border-slate-200 overflow-hidden shrink-0 flex items-center justify-center bg-white">
+          <div className="w-[16px] h-[16px] rounded-full overflow-hidden shrink-0 flex items-center justify-center bg-white">
              {bankLogo ? (
                <img src={bankLogo} alt={bank} className="w-full h-full object-cover" />
              ) : (
-               <span className="text-[10px] font-bold text-[#0E9B00]">B</span>
+               <span className="text-[9px] font-bold text-[#0E9B00]">B</span>
              )}
           </div>
           <span className="font-semibold text-[13px] leading-[1.5] text-[#222222] dark:text-slate-300 truncate">
@@ -84,34 +89,40 @@ export default function AuctionCard({ auction }) {
           </span>
         </div>
         
-        {/* Price and Date */}
+        {/* Price and EMD Amount */}
         <div className="grid grid-cols-2 gap-2 mt-1">
           {/* Reserve Price */}
           <div className="flex flex-col">
             <span className="font-medium text-[11px] leading-[1.5] text-[#626A78] dark:text-slate-400">
               Reserve Price
             </span>
-            <span className="font-bold text-[13px] leading-[1.5] text-[#0E9B00]">
+            <span className="font-bold text-[13px] leading-[1.5] text-[#070303] dark:text-white">
               {formatPrice(reservePrice)}
             </span>
           </div>
           
-          {/* Auction Date */}
-          <div className="flex flex-col items-start lg:items-end">
+          {/* EMD Amount */}
+          <div className="flex flex-col items-end">
             <span className="font-medium text-[11px] leading-[1.5] text-[#626A78] dark:text-slate-400">
-              Auction Date
+              EMD Amount
             </span>
             <span className="font-bold text-[13px] leading-[1.5] text-[#070303] dark:text-white">
-              {auctionDate}
+              {formatPrice(emdAmount)}
             </span>
           </div>
         </div>
 
-        {/* Countdown */}
-        <div className="mt-1">
-          <span className="font-bold text-[13px] leading-[1.5] text-[#FF1F2A]">
-            02 Days : 14 Hrs : 32 Mins
+        {/* Divider */}
+        <div className="w-full h-[1px] bg-[#E6E9ED] dark:bg-slate-800 my-2"></div>
+
+        {/* Countdown & Button */}
+        <div className="flex justify-between items-center mt-auto pb-1">
+          <span className="font-bold text-[11px] leading-[1.5] text-[#FF1F2A]">
+            {isLive ? '02 Days : 14 Hrs : 32 Mins' : '13 Days : 11 Hrs : 20 Mins'}
           </span>
+          <button className="px-3 py-1 rounded-[6px] border border-[#0E9B00] text-[#0E9B00] hover:bg-[#0E9B00] hover:text-white text-[11px] font-semibold transition-colors relative z-20">
+            View Details
+          </button>
         </div>
       </div>
     </div>
