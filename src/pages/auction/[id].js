@@ -5,7 +5,8 @@ import dynamic from 'next/dynamic';
 import { auctionAPI } from '@/services/api';
 import AuctionTimer from '@/components/auction/AuctionTimer';
 import { formatPrice } from '@/utils/cn';
-import { FiMapPin, FiDownload, FiCheckCircle, FiFileText,  FiX } from 'react-icons/fi';
+import { FiMapPin, FiDownload, FiCheckCircle, FiFileText, FiX, FiHome, FiBox, FiLayers, FiCompass } from 'react-icons/fi';
+import { FaBed, FaBath, FaBuilding, FaCar, FaUniversity } from 'react-icons/fa';
 import { useAuth } from '@/context/AuthContext';
 import toast from 'react-hot-toast';
 
@@ -48,7 +49,6 @@ export default function AuctionDetailPage() {
   const [bidLoading, setBidLoading] = useState(false);
 
   // Document Viewer State
-  const [viewDocument, setViewDocument] = useState(null);
   const [selectedImageIndex, setSelectedImageIndex] = useState(0);
 
   // Buy Ability Calculator State
@@ -299,7 +299,9 @@ export default function AuctionDetailPage() {
 
             <div className="flex flex-col md:items-end gap-2 text-sm text-slate-600 dark:text-slate-300">
               <div className="flex items-center gap-2">
-                <div className="w-6 h-6 bg-slate-100 dark:bg-slate-800 rounded-full flex items-center justify-center font-bold text-brand-600">B</div>
+                <div className="w-6 h-6 bg-brand-50 dark:bg-brand-500/10 rounded-full flex items-center justify-center font-bold text-brand-600 border border-brand-100">
+                  <FaUniversity size={12} />
+                </div>
                 <span className="font-bold">{bank}</span>
               </div>
               <p>Auction ID: {auction.auctionId || auction._id}</p>
@@ -336,21 +338,77 @@ export default function AuctionDetailPage() {
             <div className="bg-white dark:bg-slate-900 rounded-2xl p-6 shadow-sm border border-slate-200 dark:border-slate-800">
               <h2 className="text-xl font-bold text-slate-900 dark:text-white mb-6 border-b border-slate-100 dark:border-slate-800 pb-4">Property Overview</h2>
               <div className="grid grid-cols-2 md:grid-cols-4 gap-6 mb-8">
-                <div>
-                  <p className="text-xs text-slate-500 dark:text-slate-400 font-bold mb-1 uppercase tracking-wider">Property Type</p>
-                  <p className="font-bold text-slate-900 dark:text-white">{auction.property?.propertyType || 'Villa'}</p>
+                <div className="flex items-center gap-3">
+                  <div className="w-10 h-10 rounded-full bg-brand-50 dark:bg-brand-500/10 text-brand-600 flex items-center justify-center shrink-0 border border-brand-100">
+                    <FiHome size={18} />
+                  </div>
+                  <div>
+                    <p className="text-[10px] text-slate-500 dark:text-slate-400 font-bold mb-0.5 uppercase tracking-wider">Property Type</p>
+                    <p className="font-bold text-sm text-slate-900 dark:text-white">{auction.property?.propertyType || 'Villa'}</p>
+                  </div>
                 </div>
-                <div>
-                  <p className="text-xs text-slate-500 dark:text-slate-400 font-bold mb-1 uppercase tracking-wider">Bedrooms</p>
-                  <p className="font-bold text-slate-900 dark:text-white">{auction.property?.bedrooms || 4}</p>
+                <div className="flex items-center gap-3">
+                  <div className="w-10 h-10 rounded-full bg-brand-50 dark:bg-brand-500/10 text-brand-600 flex items-center justify-center shrink-0 border border-brand-100">
+                    <FaBed size={18} />
+                  </div>
+                  <div>
+                    <p className="text-[10px] text-slate-500 dark:text-slate-400 font-bold mb-0.5 uppercase tracking-wider">Bedrooms</p>
+                    <p className="font-bold text-sm text-slate-900 dark:text-white">{auction.property?.bedrooms || 4}</p>
+                  </div>
                 </div>
-                <div>
-                  <p className="text-xs text-slate-500 dark:text-slate-400 font-bold mb-1 uppercase tracking-wider">Bathrooms</p>
-                  <p className="font-bold text-slate-900 dark:text-white">{auction.property?.bathrooms || 4}</p>
+                <div className="flex items-center gap-3">
+                  <div className="w-10 h-10 rounded-full bg-brand-50 dark:bg-brand-500/10 text-brand-600 flex items-center justify-center shrink-0 border border-brand-100">
+                    <FaBath size={18} />
+                  </div>
+                  <div>
+                    <p className="text-[10px] text-slate-500 dark:text-slate-400 font-bold mb-0.5 uppercase tracking-wider">Bathrooms</p>
+                    <p className="font-bold text-sm text-slate-900 dark:text-white">{auction.property?.bathrooms || 4}</p>
+                  </div>
                 </div>
-                <div>
-                  <p className="text-xs text-slate-500 dark:text-slate-400 font-bold mb-1 uppercase tracking-wider">Built-up Area</p>
-                  <p className="font-bold text-slate-900 dark:text-white">{auction.property?.area?.superBuiltup || 4500} Sq. Ft.</p>
+                <div className="flex items-center gap-3">
+                  <div className="w-10 h-10 rounded-full bg-brand-50 dark:bg-brand-500/10 text-brand-600 flex items-center justify-center shrink-0 border border-brand-100">
+                    <FiBox size={18} />
+                  </div>
+                  <div>
+                    <p className="text-[10px] text-slate-500 dark:text-slate-400 font-bold mb-0.5 uppercase tracking-wider">Built-up Area</p>
+                    <p className="font-bold text-sm text-slate-900 dark:text-white">{auction.property?.area?.superBuiltup || 4200} Sq. Ft.</p>
+                  </div>
+                </div>
+                <div className="flex items-center gap-3">
+                  <div className="w-10 h-10 rounded-full bg-brand-50 dark:bg-brand-500/10 text-brand-600 flex items-center justify-center shrink-0 border border-brand-100">
+                    <FiLayers size={18} />
+                  </div>
+                  <div>
+                    <p className="text-[10px] text-slate-500 dark:text-slate-400 font-bold mb-0.5 uppercase tracking-wider">Plot Area</p>
+                    <p className="font-bold text-sm text-slate-900 dark:text-white">{auction.property?.area?.plot || 500} Sq. Yd.</p>
+                  </div>
+                </div>
+                <div className="flex items-center gap-3">
+                  <div className="w-10 h-10 rounded-full bg-brand-50 dark:bg-brand-500/10 text-brand-600 flex items-center justify-center shrink-0 border border-brand-100">
+                    <FiCompass size={18} />
+                  </div>
+                  <div>
+                    <p className="text-[10px] text-slate-500 dark:text-slate-400 font-bold mb-0.5 uppercase tracking-wider">Facing</p>
+                    <p className="font-bold text-sm text-slate-900 dark:text-white">{auction.property?.facing || 'East'}</p>
+                  </div>
+                </div>
+                <div className="flex items-center gap-3">
+                  <div className="w-10 h-10 rounded-full bg-brand-50 dark:bg-brand-500/10 text-brand-600 flex items-center justify-center shrink-0 border border-brand-100">
+                    <FaBuilding size={18} />
+                  </div>
+                  <div>
+                    <p className="text-[10px] text-slate-500 dark:text-slate-400 font-bold mb-0.5 uppercase tracking-wider">Floor</p>
+                    <p className="font-bold text-sm text-slate-900 dark:text-white">{auction.property?.floor || 'Ground'}</p>
+                  </div>
+                </div>
+                <div className="flex items-center gap-3">
+                  <div className="w-10 h-10 rounded-full bg-brand-50 dark:bg-brand-500/10 text-brand-600 flex items-center justify-center shrink-0 border border-brand-100">
+                    <FaCar size={18} />
+                  </div>
+                  <div>
+                    <p className="text-[10px] text-slate-500 dark:text-slate-400 font-bold mb-0.5 uppercase tracking-wider">Parking</p>
+                    <p className="font-bold text-sm text-slate-900 dark:text-white">{auction.property?.parking || 2}</p>
+                  </div>
                 </div>
               </div>
 
@@ -371,7 +429,9 @@ export default function AuctionDetailPage() {
               <div className="flex flex-col md:flex-row gap-8">
                 <div className="flex-1">
                   <div className="flex items-center gap-4 mb-4">
-                    <div className="w-12 h-12 bg-slate-100 dark:bg-slate-800 rounded-full flex items-center justify-center font-bold text-brand-600 text-xl border border-slate-200 dark:border-slate-800">B</div>
+                    <div className="w-12 h-12 bg-brand-50 dark:bg-brand-500/10 rounded-full flex items-center justify-center font-bold text-brand-600 text-xl border border-brand-100">
+                      <FaUniversity />
+                    </div>
                     <div>
                       <h3 className="font-bold text-slate-900 dark:text-white">{bank}</h3>
                       <p className="text-sm text-slate-500 dark:text-slate-400">{auction.bankDetails?.branch || 'Secunderabad Circle'}</p>
@@ -608,7 +668,7 @@ export default function AuctionDetailPage() {
                         className="flex items-center justify-between p-3 rounded-xl border border-slate-100 dark:border-slate-800 hover:border-brand-200 hover:bg-brand-50/50 cursor-pointer transition-colors group"
                       >
                         <div className="flex items-center gap-3">
-                          <div className="w-10 h-10 rounded-lg bg-slate-100 dark:bg-slate-800 flex items-center justify-center text-slate-500 dark:text-slate-400 group-hover:text-brand-500 group-hover:bg-brand-100 transition-colors">
+                          <div className="w-10 h-10 rounded-full bg-brand-50 dark:bg-brand-500/10 flex items-center justify-center text-brand-600 border border-brand-100 transition-colors">
                             <FiFileText />
                           </div>
                           <div>
