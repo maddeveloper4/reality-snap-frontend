@@ -644,7 +644,7 @@ export default function AuctionDetailPage() {
             </div>
             <div className="p-6">
               <p className="text-sm text-slate-600 dark:text-slate-300 mb-6">
-                By registering for this auction, you are expressing your intent to bid. You will need to pay the EMD amount of <strong className="text-slate-900 dark:text-white">{formatPrice(auction.emdAmount || 0)}</strong> to be fully approved for bidding.
+                By registering for this auction, you are expressing your intent to bid. You will need to pay the EMD amount of <strong className="text-slate-900 dark:text-white">{formatPrice(auction.emdAmount || (auction.reservePrice * 0.1) || (auction.startingBid * 0.1) || 500000)}</strong> to be fully approved for bidding.
               </p>
               <div className="bg-amber-50 text-amber-700 text-xs p-4 rounded-xl border border-amber-200 mb-6">
                 <strong>Note:</strong> Instructions for EMD payment and document verification will be sent to your registered email after this step.
