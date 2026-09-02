@@ -3,7 +3,7 @@ import Head from 'next/head';
 import Link from 'next/link';
 import { auctionAPI } from '@/services/api';
 import AuctionCard from '@/components/auction/AuctionCard';
-import ImageWithFallback from '@/components/common/ImageWithFallback';
+
 import BuyAbilityCalculator from '@/components/auction/BuyAbilityCalculator';
 
 export default function AuctionLandingPage() {
