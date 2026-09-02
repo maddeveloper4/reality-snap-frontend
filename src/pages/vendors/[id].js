@@ -32,8 +32,6 @@ export default function VendorDetailPage() {
   const [selectedSlot, setSelectedSlot] = useState(null);
   const [bookSlotForm, setBookSlotForm] = useState({ clientName: '', clientPhone: '', clientEmail: '', userNotes: '' });
   
-  const [showAddSlotModal, setShowAddSlotModal] = useState(false);
-  const [newSlot, setNewSlot] = useState({ date: '', timeSlot: '' });
   const [showAllSlots, setShowAllSlots] = useState(false);
 
   useEffect(() => { 
@@ -90,19 +88,6 @@ export default function VendorDetailPage() {
       fetchSlots();
     } catch (err) {
       toast.error('Failed to book slot');
-    }
-  };
-
-  const handleAddSlot = async (e) => {
-    e.preventDefault();
-    try {
-      await vendorAPI.addSlots(id, { slots: [newSlot] });
-      toast.success('Slot added successfully');
-      setShowAddSlotModal(false);
-      setNewSlot({ date: '', timeSlot: '' });
-      fetchSlots();
-    } catch (err) {
-      toast.error('Failed to add slot');
     }
   };
 
@@ -193,11 +178,6 @@ export default function VendorDetailPage() {
                   <button onClick={() => setShowBookSlotModal(true)} className="inline-block px-5 py-2 bg-[#0E9B00] hover:bg-[#0F7715] text-white font-bold rounded-full transition-colors text-center text-sm shadow-sm shadow-[#0E9B00]/20">
                     Book Consultation
                   </button>
-                  {(user?._id === vendor?.userId?._id || user?._id === vendor?.userId || user?.role === 'admin') && (
-                    <button onClick={() => setShowAddSlotModal(true)} className="inline-block px-4 py-2 bg-[#1D293D] hover:bg-slate-800 text-white font-bold rounded-full transition-colors text-center text-sm shadow-sm flex items-center gap-1.5">
-                      <FiPlus size={14} /> Add Slot
-                    </button>
-                  )}
                 </div>
               </div>
 
@@ -336,11 +316,6 @@ export default function VendorDetailPage() {
                     {slots.filter(s => s.status === 'available').length > 3 && (
                       <button onClick={() => setShowAllSlots(!showAllSlots)} className="text-sm font-bold text-[#0E9B00] hover:underline">
                         {showAllSlots ? 'Show Less' : 'View All'}
-                      </button>
-                    )}
-                    {user?.role === 'vendor' && (
-                      <button onClick={() => setShowAddSlotModal(true)} className="text-sm font-bold text-[#0E9B00] flex items-center gap-1 hover:underline">
-                        <FiPlus /> Add Slots
                       </button>
                     )}
                   </div>
@@ -638,48 +613,6 @@ export default function VendorDetailPage() {
                 </button>
                 <button type="submit" className="flex-1 py-3 bg-[#0E9B00] text-white font-bold text-sm hover:bg-[#0F7715] rounded-xl transition-colors">
                   Confirm Booking
-                </button>
-              </div>
-            </form>
-          </div>
-        </div>
-      )}
-
-      {/* Add Slot Modal */}
-      {showAddSlotModal && (
-        <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/50 backdrop-blur-sm">
-          <div className="bg-white dark:bg-slate-900 rounded-2xl shadow-xl w-full max-w-md overflow-hidden">
-            <div className="px-6 py-4 border-b border-slate-100 dark:border-slate-800/50 flex justify-between items-center">
-              <h3 className="font-bold text-[#1D293D] dark:text-white text-lg">Add Available Slot</h3>
-              <button onClick={() => setShowAddSlotModal(false)} className="text-slate-400 hover:text-slate-600 dark:text-slate-400">
-                <FiX size={20} />
-              </button>
-            </div>
-            
-            <form onSubmit={handleAddSlot} className="p-6 space-y-4">
-              <div>
-                <label className="block text-xs font-bold text-[#1D293D] dark:text-white mb-1.5">Date</label>
-                <input 
-                  type="date" required
-                  className="w-full px-4 py-2.5 bg-[#F4F6F9] dark:bg-slate-950 border border-slate-200 dark:border-slate-800 rounded-xl text-sm focus:outline-none focus:border-[#0E9B00]"
-                  value={newSlot.date} onChange={e => setNewSlot({...newSlot, date: e.target.value})}
-                />
-              </div>
-              <div>
-                <label className="block text-xs font-bold text-[#1D293D] dark:text-white mb-1.5">Time Slot (e.g. 10:00 AM - 11:00 AM)</label>
-                <input 
-                  type="text" required placeholder="10:00 AM - 11:00 AM"
-                  className="w-full px-4 py-2.5 bg-[#F4F6F9] dark:bg-slate-950 border border-slate-200 dark:border-slate-800 rounded-xl text-sm focus:outline-none focus:border-[#0E9B00]"
-                  value={newSlot.timeSlot} onChange={e => setNewSlot({...newSlot, timeSlot: e.target.value})}
-                />
-              </div>
-
-              <div className="pt-4 flex gap-3">
-                <button type="button" onClick={() => setShowAddSlotModal(false)} className="flex-1 py-3 text-[#626A78] dark:text-slate-400 font-bold text-sm bg-slate-100 dark:bg-slate-800 hover:bg-slate-200 dark:bg-slate-700 rounded-xl transition-colors">
-                  Cancel
-                </button>
-                <button type="submit" className="flex-1 py-3 bg-[#0E9B00] text-white font-bold text-sm hover:bg-[#0F7715] rounded-xl transition-colors">
-                  Publish Slot
                 </button>
               </div>
             </form>

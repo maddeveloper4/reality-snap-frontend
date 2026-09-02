@@ -95,6 +95,12 @@ export const propertyAPI = {
   getInAuction: (params) => api.get('/properties/in-auction', { params }),
 };
 
+export const vendorAuthAPI = {
+  register: (data) => api.post('/vendors/register', data),
+  login: (data) => api.post('/vendors/login', data),
+  logout: () => api.post('/vendors/logout'),
+};
+
 export const vendorAPI = {
   getAll: (params) => api.get('/vendors', { params }),
   getOne: (id) => api.get(`/vendors/${id}`),
@@ -107,6 +113,7 @@ export const vendorAPI = {
   getByCategory: (cat) => api.get(`/vendors/category/${cat}`),
   getMyProfile: () => api.get('/vendors/my-profile'),
   getMyListings: () => api.get('/vendors/my-listings'),
+  uploadKyc: (data) => api.post('/vendors/kyc', data),
   requestQuote: (id, data) => api.post(`/vendors/${id}/quote`, data),
   getSlots: (id, params) => api.get(`/vendors/${id}/slots`, { params }),
   addSlots: (id, data) => api.post(`/vendors/${id}/slots`, data),
@@ -134,12 +141,7 @@ export const vendorVerificationAPI = {
   uploadKYC: (formData) => api.post('/vendors/kyc', formData)
 };
 
-// Vendor authentication helpers
-export const vendorAuthAPI = {
-  register: (data) => api.post('/vendors/register', data),
-  login: (data) => api.post('/vendors/login', data),
-  logout: () => api.post('/vendors/logout')
-};
+// Vendor authentication helpers (moved up)
 
 export const projectAPI = {
   getAll: (params) => api.get('/projects', { params }),
