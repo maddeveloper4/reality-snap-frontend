@@ -132,7 +132,7 @@ export default function VendorDetailPage() {
         <title>{vendor.name} · Reality Snap</title>
       </Head>
 
-      <div className="bg-[#F4F6F9] min-h-screen pb-16">
+      <div className="bg-[#F4F6F9] dark:bg-slate-950 min-h-screen pb-16">
         <div className="max-w-[1200px] mx-auto px-4 pt-6">
 
           {/* Breadcrumb */}
@@ -153,22 +153,22 @@ export default function VendorDetailPage() {
           <div className="bg-white dark:bg-slate-900 p-4 flex flex-col md:flex-row md:items-center justify-between gap-4 mb-8">
             <div>
               <div className="flex items-center gap-3 mb-1.5">
-                <h1 className="text-3xl font-bold text-[#1D293D]">{vendor.name}</h1>
+                <h1 className="text-3xl font-bold text-[#1D293D] dark:text-white">{vendor.name}</h1>
                 {vendor.isVerified && (
                   <span className="flex items-center gap-1.5 px-3 py-1 bg-[#ECFCE6] text-[#0E9B00] rounded-full text-xs font-bold">
                     <FiCheckCircle size={14} /> Verified
                   </span>
                 )}
               </div>
-              <p className="text-sm text-[#1D293D] font-medium flex items-center gap-1.5">
+              <p className="text-sm text-[#1D293D] dark:text-white font-medium flex items-center gap-1.5">
                 <FiMapPin className="text-[#0E9B00]" /> {vendor.address?.city || 'Mega Hills, Madhapur, Hyderabad'}
               </p>
             </div>
 
             <div className="flex items-center gap-2 pr-2">
               <FiStar className="text-yellow-400 fill-yellow-400" size={24} />
-              <span className="text-xl font-bold text-[#1D293D]">{vendor.rating?.toFixed(1) || '4.8'}</span>
-              <span className="text-sm font-medium text-[#626A78]">({vendor.totalReviews || 245} Reviews)</span>
+              <span className="text-xl font-bold text-[#1D293D] dark:text-white">{vendor.rating?.toFixed(1) || '4.8'}</span>
+              <span className="text-sm font-medium text-[#626A78] dark:text-slate-400">({vendor.totalReviews || 245} Reviews)</span>
             </div>
           </div>
 
@@ -178,22 +178,24 @@ export default function VendorDetailPage() {
             {/* Left Column */}
             <div className="flex-1 space-y-8">
 
-              {/* Pricing & CTA Banner */}
-              <div className="bg-white dark:bg-slate-900 rounded-2xl shadow-sm border border-slate-100 dark:border-slate-800/50 p-6 flex items-center justify-between">
+              <div className="bg-white dark:bg-slate-900 rounded-2xl shadow-sm border border-slate-100 dark:border-slate-800/50 p-6 flex flex-col md:flex-row items-start md:items-center justify-between gap-4">
                 <div>
-                  <p className="text-xs font-bold text-[#626A78] mb-1">Starting from</p>
-                  <p className="text-2xl font-bold text-[#1D293D]">₹{vendor.pricing?.startingPrice || vendor.price || '3 Lakhs'}</p>
+                  <p className="text-xs font-bold text-[#626A78] dark:text-slate-400 mb-1">Starting from</p>
+                  <div className="flex items-baseline gap-2">
+                    <p className="text-3xl font-extrabold text-[#1D293D] dark:text-white">₹{vendor.pricing?.startingPrice?.toLocaleString('en-IN') || vendor.price || '3,00,000'}</p>
+                    <span className="text-sm font-bold text-[#0E9B00] px-2.5 py-1 bg-[#ECFCE6] rounded-full uppercase tracking-wider">{vendor.pricing?.type?.replace(/_/g, ' ') || 'Per Project'}</span>
+                  </div>
                 </div>
-                <div className="flex flex-wrap gap-3">
-                  <button onClick={() => setShowQuoteModal(true)} className="inline-block px-8 py-3 bg-white dark:bg-slate-900 border-2 border-[#1D293D] hover:bg-slate-50 dark:bg-slate-800/50 text-[#1D293D] font-bold rounded-full transition-colors text-center text-sm shadow-sm">
+                <div className="flex flex-wrap items-center gap-3">
+                  <button onClick={() => setShowQuoteModal(true)} className="inline-block px-5 py-2 bg-white dark:bg-slate-900 border border-[#1D293D] dark:border-white hover:bg-slate-50 dark:bg-slate-800/50 text-[#1D293D] dark:text-white font-bold rounded-full transition-colors text-center text-sm shadow-sm">
                     Request Quote
                   </button>
-                  <button onClick={() => setShowBookSlotModal(true)} className="inline-block px-8 py-3 bg-[#0E9B00] hover:bg-[#0F7715] text-white font-bold rounded-full transition-colors text-center text-sm shadow-sm shadow-[#0E9B00]/20">
+                  <button onClick={() => setShowBookSlotModal(true)} className="inline-block px-5 py-2 bg-[#0E9B00] hover:bg-[#0F7715] text-white font-bold rounded-full transition-colors text-center text-sm shadow-sm shadow-[#0E9B00]/20">
                     Book Consultation
                   </button>
                   {(user?._id === vendor?.userId?._id || user?._id === vendor?.userId || user?.role === 'admin') && (
-                    <button onClick={() => setShowAddSlotModal(true)} className="inline-block px-6 py-3 bg-[#1D293D] hover:bg-slate-800 text-white font-bold rounded-full transition-colors text-center text-sm shadow-sm flex items-center gap-2">
-                      <FiPlus size={16} /> Add Slot
+                    <button onClick={() => setShowAddSlotModal(true)} className="inline-block px-4 py-2 bg-[#1D293D] hover:bg-slate-800 text-white font-bold rounded-full transition-colors text-center text-sm shadow-sm flex items-center gap-1.5">
+                      <FiPlus size={14} /> Add Slot
                     </button>
                   )}
                 </div>
@@ -201,8 +203,8 @@ export default function VendorDetailPage() {
 
               {/* About Section */}
               <div className="bg-white dark:bg-slate-900 rounded-2xl shadow-sm border border-slate-100 dark:border-slate-800/50 p-8">
-                <h2 className="text-xl font-bold text-[#1D293D] mb-4">About</h2>
-                <p className="text-sm text-[#4B566B] leading-relaxed mb-8">
+                <h2 className="text-xl font-bold text-[#1D293D] dark:text-white mb-4">About</h2>
+                <p className="text-sm text-[#4B566B] dark:text-slate-400 leading-relaxed mb-8">
                   {vendor.description}
                 </p>
 
@@ -212,8 +214,8 @@ export default function VendorDetailPage() {
                       <FiCheckCircle size={18} />
                     </div>
                     <div>
-                      <p className="text-lg font-bold text-[#1D293D]">{vendor.projectsCompleted || '120+'}</p>
-                      <p className="text-xs text-[#626A78]">Projects Completed</p>
+                      <p className="text-lg font-bold text-[#1D293D] dark:text-white">{vendor.projectsCompleted || '120+'}</p>
+                      <p className="text-xs text-[#626A78] dark:text-slate-400">Projects Completed</p>
                     </div>
                   </div>
                   <div className="flex-1 min-w-[150px] flex items-center gap-4 bg-[#ECFCE6]/40 border border-[#0E9B00]/10 rounded-xl p-4">
@@ -221,8 +223,8 @@ export default function VendorDetailPage() {
                       <FiClock size={18} />
                     </div>
                     <div>
-                      <p className="text-lg font-bold text-[#1D293D]">{vendor.yearsInOperation || '7+'}</p>
-                      <p className="text-xs text-[#626A78]">Years Experience</p>
+                      <p className="text-lg font-bold text-[#1D293D] dark:text-white">{vendor.yearsInOperation || '7+'}</p>
+                      <p className="text-xs text-[#626A78] dark:text-slate-400">Years Experience</p>
                     </div>
                   </div>
                   <div className="flex-1 min-w-[150px] flex items-center gap-4 bg-[#ECFCE6]/40 border border-[#0E9B00]/10 rounded-xl p-4">
@@ -230,8 +232,8 @@ export default function VendorDetailPage() {
                       <FiShield size={18} />
                     </div>
                     <div>
-                      <p className="text-lg font-bold text-[#1D293D]">{vendor.services?.length || '30+'}</p>
-                      <p className="text-xs text-[#626A78]">Expert Designers</p>
+                      <p className="text-lg font-bold text-[#1D293D] dark:text-white">{vendor.services?.length || '30+'}</p>
+                      <p className="text-xs text-[#626A78] dark:text-slate-400">Expert Designers</p>
                     </div>
                   </div>
                 </div>
@@ -239,26 +241,27 @@ export default function VendorDetailPage() {
 
               {/* Gallery Section */}
               <div className="bg-white dark:bg-slate-900 rounded-2xl shadow-sm border border-slate-100 dark:border-slate-800/50 p-8">
-                <h2 className="text-xl font-bold text-[#1D293D] mb-4">Gallery</h2>
+                <h2 className="text-xl font-bold text-[#1D293D] dark:text-white mb-4">Gallery</h2>
                 
-                <div className="flex gap-6 text-sm font-bold text-[#626A78] border-b border-slate-100 dark:border-slate-800/50 mb-6">
-                  <span className="flex items-center gap-1.5 pb-2 border-b-2 border-[#1D293D] text-[#1D293D] cursor-pointer"><FiGrid /> Photos ({galleryImages.length})</span>
-                  <span className="flex items-center gap-1.5 pb-2 border-b-2 border-transparent hover:text-[#1D293D] cursor-pointer"><FiStar /> Video ({galleryVideos.length})</span>
+                <div className="flex gap-6 text-sm font-bold text-[#626A78] dark:text-slate-400 border-b border-slate-100 dark:border-slate-800/50 mb-6">
+                  <span className="flex items-center gap-1.5 pb-2 border-b-2 border-[#1D293D] dark:border-white text-[#1D293D] dark:text-white cursor-pointer"><FiGrid /> Photos ({galleryImages.length})</span>
+                  <span className="flex items-center gap-1.5 pb-2 border-b-2 border-transparent hover:text-[#1D293D] dark:text-white cursor-pointer"><FiStar /> Video ({galleryVideos.length})</span>
                 </div>
 
                 {galleryImages.length > 0 || galleryVideos.length > 0 ? (
-                  <div className="grid grid-cols-2 md:grid-cols-3 gap-4 mb-6">
-                    {galleryImages.slice(0, 6).map((img, idx) => (
-                      <div key={idx} className="h-32 bg-slate-200 dark:bg-slate-700 rounded-xl overflow-hidden cursor-pointer" onClick={() => setSelectedMedia({ type: 'image', url: getImageUrl(img) })}>
-                        <img src={getImageUrl(img)} alt={`Gallery ${idx + 1}`} className="w-full h-full object-cover hover:scale-105 transition-transform" />
+                  <div className="columns-2 md:columns-3 gap-4 space-y-4 mb-6">
+                    {galleryImages.slice(0, 8).map((img, idx) => (
+                      <div key={idx} className="break-inside-avoid relative rounded-xl overflow-hidden cursor-pointer group shadow-sm border border-slate-100 dark:border-slate-800" onClick={() => setSelectedMedia({ type: 'image', url: getImageUrl(img) })}>
+                        <img src={getImageUrl(img)} alt={`Gallery ${idx + 1}`} className="w-full h-auto object-cover group-hover:scale-105 transition-transform duration-500" />
+                        <div className="absolute inset-0 bg-black/0 group-hover:bg-black/20 transition-colors duration-300"></div>
                       </div>
                     ))}
-                    {galleryVideos.slice(0, 2).map((vid, idx) => (
-                      <div key={`vid-${idx}`} className="h-32 bg-slate-800 rounded-xl overflow-hidden relative group cursor-pointer" onClick={() => setSelectedMedia({ type: 'video', url: getImageUrl(vid) })}>
-                        <video src={getImageUrl(vid)} className="w-full h-full object-cover opacity-80" muted />
-                        <div className="absolute inset-0 flex items-center justify-center pointer-events-none">
-                          <div className="w-8 h-8 bg-black/50 group-hover:bg-black/70 rounded-full flex items-center justify-center transition-colors">
-                            <div className="w-0 h-0 border-t-[5px] border-t-transparent border-l-[8px] border-l-white border-b-[5px] border-b-transparent ml-1"></div>
+                    {galleryVideos.slice(0, 4).map((vid, idx) => (
+                      <div key={`vid-${idx}`} className="break-inside-avoid relative rounded-xl overflow-hidden cursor-pointer group shadow-sm border border-slate-100 dark:border-slate-800 bg-slate-900" onClick={() => setSelectedMedia({ type: 'video', url: getImageUrl(vid) })}>
+                        <video src={getImageUrl(vid)} className="w-full h-auto object-cover opacity-80" muted />
+                        <div className="absolute inset-0 flex items-center justify-center pointer-events-none bg-black/20 group-hover:bg-black/40 transition-colors duration-300">
+                          <div className="w-10 h-10 bg-white/90 group-hover:bg-white rounded-full flex items-center justify-center transition-colors shadow-lg">
+                            <div className="w-0 h-0 border-t-[6px] border-t-transparent border-l-[10px] border-l-[#1D293D] border-b-[6px] border-b-transparent ml-1"></div>
                           </div>
                         </div>
                       </div>
@@ -280,7 +283,7 @@ export default function VendorDetailPage() {
               {/* Featured Projects */}
               <div className="bg-white dark:bg-slate-900 rounded-2xl shadow-sm border border-slate-100 dark:border-slate-800/50 p-8">
                 <div className="flex justify-between items-end mb-6">
-                  <h2 className="text-xl font-bold text-[#1D293D]">Featured Projects</h2>
+                  <h2 className="text-xl font-bold text-[#1D293D] dark:text-white">Featured Projects</h2>
                   {vendor.portfolio && vendor.portfolio.length > 3 && (
                     <button onClick={() => setShowAllProjects(true)} className="text-sm font-bold text-[#0E9B00] hover:underline">View All Projects</button>
                   )}
@@ -298,14 +301,21 @@ export default function VendorDetailPage() {
                           ) : (
                             <div className="w-full h-full bg-slate-100 dark:bg-slate-800 flex items-center justify-center text-slate-400"><FiGrid size={24} /></div>
                           )}
-                          <span className="absolute top-2 left-2 px-2.5 py-1 bg-white dark:bg-slate-900 text-[#1D293D] text-[10px] font-bold rounded-full shadow-sm capitalize">
+                          <span className="absolute top-2 left-2 px-2.5 py-1 bg-white dark:bg-slate-900 text-[#1D293D] dark:text-white text-[10px] font-bold rounded-full shadow-sm capitalize">
                             {vendor.category?.replace(/_/g, ' ') || 'Project'}
                           </span>
                         </div>
                         <div className="p-4">
-                          <h3 className="font-bold text-[#1D293D] text-sm mb-1 truncate">{project.title}</h3>
+                          <h3 className="font-bold text-[#1D293D] dark:text-white text-sm mb-1 truncate">{project.title}</h3>
                           {project.description && (
-                            <p className="text-[11px] text-[#626A78] line-clamp-2 mt-1">{project.description}</p>
+                            <p className="text-[11px] text-[#626A78] dark:text-slate-400 line-clamp-2 mt-1">{project.description}</p>
+                          )}
+                          {project.virtualTourUrl && (
+                            <div className="mt-3">
+                              <span className="inline-flex items-center gap-1 text-[10px] font-bold text-brand-600 bg-brand-50 px-2 py-1 rounded-md">
+                                <FiGlobe size={10} /> 3D Tour Available
+                              </span>
+                            </div>
                           )}
                         </div>
                       </div>
@@ -321,7 +331,7 @@ export default function VendorDetailPage() {
               {/* Consultation Slots Section */}
               <div className="bg-white dark:bg-slate-900 rounded-2xl shadow-sm border border-slate-100 dark:border-slate-800/50 p-8">
                 <div className="flex justify-between items-end mb-6">
-                  <h2 className="text-xl font-bold text-[#1D293D]">Consultation Slots</h2>
+                  <h2 className="text-xl font-bold text-[#1D293D] dark:text-white">Consultation Slots</h2>
                   <div className="flex items-center gap-4">
                     {slots.filter(s => s.status === 'available').length > 3 && (
                       <button onClick={() => setShowAllSlots(!showAllSlots)} className="text-sm font-bold text-[#0E9B00] hover:underline">
@@ -340,16 +350,16 @@ export default function VendorDetailPage() {
                   <div className="grid sm:grid-cols-2 md:grid-cols-3 gap-4">
                     {(showAllSlots ? slots.filter(s => s.status === 'available') : slots.filter(s => s.status === 'available').slice(0, 3)).map((slot) => (
                       <div key={slot._id} className="border border-slate-200 dark:border-slate-800 rounded-xl p-4 hover:shadow-md transition-shadow cursor-pointer hover:border-[#0E9B00] bg-slate-50 dark:bg-slate-800/50" onClick={() => { setSelectedSlot(slot); setShowBookSlotModal(true); }}>
-                        <div className="flex items-center gap-2 mb-2 text-[#1D293D] font-bold">
+                        <div className="flex items-center gap-2 mb-2 text-[#1D293D] dark:text-white font-bold">
                           <FiCalendar className="text-[#0E9B00]" /> {new Date(slot.date).toLocaleDateString()}
                         </div>
-                        <div className="flex items-center gap-2 text-sm text-[#626A78]">
+                        <div className="flex items-center gap-2 text-sm text-[#626A78] dark:text-slate-400">
                           <FiClock className="text-[#0E9B00]" /> {slot.timeSlot}
                         </div>
                       </div>
                     ))}
                     {slots.filter(s => s.status === 'available').length === 0 && (
-                       <p className="text-sm text-[#626A78] col-span-full">No slots currently available.</p>
+                       <p className="text-sm text-[#626A78] dark:text-slate-400 col-span-full">No slots currently available.</p>
                     )}
                   </div>
                 ) : (
@@ -362,7 +372,7 @@ export default function VendorDetailPage() {
               {/* Customer Reviews */}
               <div className="bg-white dark:bg-slate-900 rounded-2xl shadow-sm border border-slate-100 dark:border-slate-800/50 p-8 relative">
                 <div className="flex justify-between items-end mb-6">
-                  <h2 className="text-xl font-bold text-[#1D293D]">Customer Reviews</h2>
+                  <h2 className="text-xl font-bold text-[#1D293D] dark:text-white">Customer Reviews</h2>
                   <div className="flex items-center gap-4">
                     {user?.role !== 'admin' && (
                       <button onClick={() => setIsReviewModalOpen(true)} className="px-4 py-2 bg-[#0E9B00] text-white text-sm font-bold rounded-lg hover:bg-[#0b8000] transition-colors">
@@ -382,14 +392,14 @@ export default function VendorDetailPage() {
                     </button>
 
                     {reviews.map((review, i) => (
-                      <div key={i} className="flex-1 min-w-[280px] border border-slate-200 dark:border-slate-800 rounded-xl p-5 bg-slate-50 dark:bg-slate-800/50/50">
+                      <div key={i} className="flex-1 min-w-[280px] border border-slate-200 dark:border-slate-800 rounded-xl p-5 bg-slate-50 dark:bg-slate-800/50">
                         <div className="flex items-center gap-3 mb-3">
                           <div className="w-10 h-10 rounded-full bg-slate-800 text-white flex items-center justify-center font-bold text-sm">
                             {review.user?.name?.charAt(0) || 'U'}
                           </div>
                           <div>
-                            <p className="font-bold text-[#1D293D] text-sm">{review.user?.name || 'User'}</p>
-                            <p className="text-[10px] text-[#626A78]">{new Date(review.createdAt).toLocaleDateString()}</p>
+                            <p className="font-bold text-[#1D293D] dark:text-white text-sm">{review.user?.name || 'User'}</p>
+                            <p className="text-[10px] text-[#626A78] dark:text-slate-400">{new Date(review.createdAt).toLocaleDateString()}</p>
                           </div>
                         </div>
                         <div className="flex gap-1 text-yellow-400 mb-2">
@@ -397,7 +407,7 @@ export default function VendorDetailPage() {
                             <FiStar key={idx} className={idx < review.rating ? "fill-yellow-400" : "text-slate-300"} size={12} />
                           ))}
                         </div>
-                        <p className="text-[11px] text-[#4B566B] leading-relaxed mb-4 line-clamp-3">
+                        <p className="text-[11px] text-[#4B566B] dark:text-slate-400 leading-relaxed mb-4 line-clamp-3">
                           "{review.comment}"
                         </p>
                       </div>
@@ -427,45 +437,45 @@ export default function VendorDetailPage() {
 
               {/* Contact Widget */}
               <div className="bg-white dark:bg-slate-900 rounded-2xl shadow-lg border border-slate-100 dark:border-slate-800/50 p-6">
-                <h3 className="text-lg font-bold text-[#1D293D] mb-4">Contact Us</h3>
+                <h3 className="text-lg font-bold text-[#1D293D] dark:text-white mb-4">Contact Us</h3>
 
-                <div className="flex items-center gap-4 p-4 bg-[#F4F6F9] rounded-xl mb-6">
-                  <div className="w-12 h-12 bg-white dark:bg-slate-900 rounded-full shadow-sm border border-slate-100 dark:border-slate-800/50 flex items-center justify-center text-[#1D293D] font-bold text-xl overflow-hidden">
+                <div className="flex items-center gap-4 p-4 bg-[#F4F6F9] dark:bg-slate-950 rounded-xl mb-6">
+                  <div className="w-12 h-12 bg-white dark:bg-slate-900 rounded-full shadow-sm border border-slate-100 dark:border-slate-800/50 flex items-center justify-center text-[#1D293D] dark:text-white font-bold text-xl overflow-hidden">
                     {vendor.logo ? <img src={getImageUrl(vendor.logo)} className="w-full h-full object-cover" alt="" /> : vendor.name[0]}
                   </div>
                   <div>
-                    <p className="font-bold text-[#1D293D] text-sm">{vendor.name}</p>
-                    <p className="text-xs text-[#626A78] flex items-center gap-1 mt-0.5"><FiPhone size={10} className="text-[#0E9B00]" /> {vendor.phone || 'Not provided'}</p>
+                    <p className="font-bold text-[#1D293D] dark:text-white text-sm">{vendor.name}</p>
+                    <p className="text-xs text-[#626A78] dark:text-slate-400 flex items-center gap-1 mt-0.5"><FiPhone size={10} className="text-[#0E9B00]" /> {vendor.phone || 'Not provided'}</p>
                   </div>
                 </div>
 
                 <form onSubmit={(e) => e.preventDefault()} className="space-y-4">
                   <div>
-                    <label className="block text-xs font-bold text-[#1D293D] mb-1.5">Name</label>
+                    <label className="block text-xs font-bold text-[#1D293D] dark:text-white mb-1.5">Name</label>
                     <input
                       type="text"
                       placeholder="Your full name"
-                      className="w-full px-4 py-2.5 bg-[#F4F6F9] border border-slate-200 dark:border-slate-800 rounded-xl text-sm focus:outline-none focus:border-[#0E9B00] focus:ring-1 focus:ring-[#0E9B00]"
+                      className="w-full px-4 py-2.5 bg-[#F4F6F9] dark:bg-slate-950 border border-slate-200 dark:border-slate-800 rounded-xl text-sm focus:outline-none focus:border-[#0E9B00] focus:ring-1 focus:ring-[#0E9B00]"
                       value={contactForm.name}
                       onChange={e => setContactForm({ ...contactForm, name: e.target.value })}
                     />
                   </div>
                   <div>
-                    <label className="block text-xs font-bold text-[#1D293D] mb-1.5">Email</label>
+                    <label className="block text-xs font-bold text-[#1D293D] dark:text-white mb-1.5">Email</label>
                     <input
                       type="email"
                       placeholder="Your email address"
-                      className="w-full px-4 py-2.5 bg-[#F4F6F9] border border-slate-200 dark:border-slate-800 rounded-xl text-sm focus:outline-none focus:border-[#0E9B00] focus:ring-1 focus:ring-[#0E9B00]"
+                      className="w-full px-4 py-2.5 bg-[#F4F6F9] dark:bg-slate-950 border border-slate-200 dark:border-slate-800 rounded-xl text-sm focus:outline-none focus:border-[#0E9B00] focus:ring-1 focus:ring-[#0E9B00]"
                       value={contactForm.email}
                       onChange={e => setContactForm({ ...contactForm, email: e.target.value })}
                     />
                   </div>
                   <div>
-                    <label className="block text-xs font-bold text-[#1D293D] mb-1.5">Message</label>
+                    <label className="block text-xs font-bold text-[#1D293D] dark:text-white mb-1.5">Message</label>
                     <textarea
                       placeholder="I'm interested in..."
                       rows={4}
-                      className="w-full px-4 py-3 bg-[#F4F6F9] border border-slate-200 dark:border-slate-800 rounded-xl text-sm focus:outline-none focus:border-[#0E9B00] focus:ring-1 focus:ring-[#0E9B00] resize-none"
+                      className="w-full px-4 py-3 bg-[#F4F6F9] dark:bg-slate-950 border border-slate-200 dark:border-slate-800 rounded-xl text-sm focus:outline-none focus:border-[#0E9B00] focus:ring-1 focus:ring-[#0E9B00] resize-none"
                       value={contactForm.message}
                       onChange={e => setContactForm({ ...contactForm, message: e.target.value })}
                     ></textarea>
@@ -482,71 +492,82 @@ export default function VendorDetailPage() {
 
               {/* Vendor Information Info Table */}
               <div className="bg-white dark:bg-slate-900 rounded-2xl shadow-sm border border-slate-100 dark:border-slate-800/50 p-6">
-                <h3 className="text-lg font-bold text-[#1D293D] mb-5">Vendor Information</h3>
+                <h3 className="text-lg font-bold text-[#1D293D] dark:text-white mb-5">Vendor Information</h3>
                 <ul className="space-y-4">
                   <li className="flex gap-2 text-sm">
-                    <FiChevronRight className="text-[#1D293D] shrink-0 mt-1" size={14} />
+                    <FiChevronRight className="text-[#1D293D] dark:text-white shrink-0 mt-1" size={14} />
                     <div className="flex-1">
-                      <span className="font-bold text-[#1D293D] inline-block w-[110px]">Location:</span>
-                      <span className="text-[#626A78] text-xs leading-relaxed">No. 87, 100 Feet Road, Mega Hills, Madhapur, Hyderabad, Telangana 500081</span>
+                      <span className="font-bold text-[#1D293D] dark:text-white inline-block w-[110px]">Location:</span>
+                      <span className="text-[#626A78] dark:text-slate-400 text-xs leading-relaxed">No. 87, 100 Feet Road, Mega Hills, Madhapur, Hyderabad, Telangana 500081</span>
                     </div>
                   </li>
                   <li className="flex gap-2 text-sm">
-                    <FiChevronRight className="text-[#1D293D] shrink-0 mt-1" size={14} />
+                    <FiChevronRight className="text-[#1D293D] dark:text-white shrink-0 mt-1" size={14} />
                     <div className="flex-1">
-                      <span className="font-bold text-[#1D293D] inline-block w-[110px]">Category:</span>
-                      <span className="text-[#626A78] text-xs">{vendor.category?.replace(/_/g, ' ') || 'Interiors'}</span>
+                      <span className="font-bold text-[#1D293D] dark:text-white inline-block w-[110px]">Category:</span>
+                      <span className="text-[#626A78] dark:text-slate-400 text-xs">{vendor.category?.replace(/_/g, ' ') || 'Interiors'}</span>
                     </div>
                   </li>
                   <li className="flex gap-2 text-sm">
-                    <FiChevronRight className="text-[#1D293D] shrink-0 mt-1" size={14} />
+                    <FiChevronRight className="text-[#1D293D] dark:text-white shrink-0 mt-1" size={14} />
                     <div className="flex-1">
-                      <span className="font-bold text-[#1D293D] inline-block w-[110px]">Subcategory:</span>
-                      <span className="text-[#626A78] text-xs">{vendor.subcategory || 'Home Interior Design'}</span>
+                      <span className="font-bold text-[#1D293D] dark:text-white inline-block w-[110px]">Subcategory:</span>
+                      <span className="text-[#626A78] dark:text-slate-400 text-xs">{vendor.subcategory || 'Home Interior Design'}</span>
                     </div>
                   </li>
                   <li className="flex gap-2 text-sm">
-                    <FiChevronRight className="text-[#1D293D] shrink-0 mt-1" size={14} />
+                    <FiChevronRight className="text-[#1D293D] dark:text-white shrink-0 mt-1" size={14} />
                     <div className="flex-1">
-                      <span className="font-bold text-[#1D293D] inline-block w-[110px]">Experience:</span>
-                      <span className="text-[#626A78] text-xs">{vendor.yearsInOperation ? `${vendor.yearsInOperation} Years` : '7+ Years'}</span>
+                      <span className="font-bold text-[#1D293D] dark:text-white inline-block w-[110px]">Experience:</span>
+                      <span className="text-[#626A78] dark:text-slate-400 text-xs">{vendor.yearsInOperation ? `${vendor.yearsInOperation} Years` : '7+ Years'}</span>
                     </div>
                   </li>
                   <li className="flex gap-2 text-sm">
-                    <FiChevronRight className="text-[#1D293D] shrink-0 mt-1" size={14} />
+                    <FiChevronRight className="text-[#1D293D] dark:text-white shrink-0 mt-1" size={14} />
                     <div className="flex-1">
-                      <span className="font-bold text-[#1D293D] inline-block w-[110px]">Working Hours:</span>
-                      <span className="text-[#626A78] text-xs">{typeof vendor.workingHours === 'object' && vendor.workingHours !== null ? `${vendor.workingHours.start || '9:00 AM'} - ${vendor.workingHours.end || '7:00 PM'}` : (vendor.workingHours || 'Mon - Sat: 9:00 AM - 7:00 PM')}</span>
+                      <span className="font-bold text-[#1D293D] dark:text-white inline-block w-[110px]">Working Hours:</span>
+                      <span className="text-[#626A78] dark:text-slate-400 text-xs">{typeof vendor.workingHours === 'object' && vendor.workingHours !== null ? `${vendor.workingHours.start || '9:00 AM'} - ${vendor.workingHours.end || '7:00 PM'}` : (vendor.workingHours || 'Mon - Sat: 9:00 AM - 7:00 PM')}</span>
                     </div>
                   </li>
                   <li className="flex gap-2 text-sm">
-                    <FiChevronRight className="text-[#1D293D] shrink-0 mt-1" size={14} />
+                    <FiChevronRight className="text-[#1D293D] dark:text-white shrink-0 mt-1" size={14} />
                     <div className="flex-1">
-                      <span className="font-bold text-[#1D293D] inline-block w-[110px] align-top">Specialization:</span>
-                      <span className="text-[#626A78] text-xs inline-block w-[calc(100%-115px)]">Residential Interiors, Commercial Spaces, Turnkey Projects</span>
+                      <span className="font-bold text-[#1D293D] dark:text-white inline-block w-[110px] align-top">Specialization:</span>
+                      <span className="text-[#626A78] dark:text-slate-400 text-xs inline-block w-[calc(100%-115px)]">Residential Interiors, Commercial Spaces, Turnkey Projects</span>
                     </div>
                   </li>
                   <li className="flex gap-2 text-sm">
-                    <FiChevronRight className="text-[#1D293D] shrink-0 mt-1" size={14} />
+                    <FiChevronRight className="text-[#1D293D] dark:text-white shrink-0 mt-1" size={14} />
                     <div className="flex-1 flex items-center overflow-hidden">
-                      <span className="font-bold text-[#1D293D] inline-block w-[110px] shrink-0">Email:</span>
+                      <span className="font-bold text-[#1D293D] dark:text-white inline-block w-[110px] shrink-0">Email:</span>
                       <a href={`mailto:${vendor.email || 'hello@modernlivinginteriors.com'}`} className="text-[#0E9B00] font-medium text-xs hover:underline truncate">{vendor.email || 'hello@modernlivinginteriors.com'}</a>
                     </div>
                   </li>
                   <li className="flex gap-2 text-sm">
-                    <FiChevronRight className="text-[#1D293D] shrink-0 mt-1" size={14} />
+                    <FiChevronRight className="text-[#1D293D] dark:text-white shrink-0 mt-1" size={14} />
                     <div className="flex-1 flex items-center overflow-hidden">
-                      <span className="font-bold text-[#1D293D] inline-block w-[110px] shrink-0">Website:</span>
+                      <span className="font-bold text-[#1D293D] dark:text-white inline-block w-[110px] shrink-0">Website:</span>
                       <a href={vendor.website || '#'} className="text-[#0E9B00] font-medium text-xs hover:underline truncate">{vendor.website || 'www.modernlivinginteriors.com'}</a>
                     </div>
                   </li>
+                  {vendor.portfolio?.find(p => p.virtualTourUrl) && (
+                    <li className="flex gap-2 text-sm">
+                      <FiChevronRight className="text-[#1D293D] dark:text-white shrink-0 mt-1" size={14} />
+                      <div className="flex-1 flex items-center overflow-hidden">
+                        <span className="font-bold text-[#1D293D] dark:text-white inline-block w-[110px] shrink-0">3D Tour:</span>
+                        <a href={vendor.portfolio.find(p => p.virtualTourUrl).virtualTourUrl} target="_blank" rel="noopener noreferrer" className="text-[#0E9B00] font-medium text-xs flex items-center gap-1 hover:underline truncate">
+                          <FiGlobe size={12} /> View Virtual Tour
+                        </a>
+                      </div>
+                    </li>
+                  )}
                 </ul>
 
                 <div className="mt-6 pt-5 border-t border-slate-100 dark:border-slate-800/50">
-                  <h4 className="font-bold text-[#1D293D] text-sm mb-3">Our Services</h4>
+                  <h4 className="font-bold text-[#1D293D] dark:text-white text-sm mb-3">Our Services</h4>
                   <div className="flex flex-wrap gap-2">
                     {(vendor.services || ['Interior Design', 'Turn-key Projects', 'Minimalistic', 'Modular Kitchens', 'Home Styling', 'Space Planning']).map(service => (
-                      <span key={service} className="px-3 py-1.5 bg-[#ECFCE6] border border-[#0E9B00]/20 text-[#0E9B00] text-[10px] font-bold rounded-full">
+                      <span key={service} className="px-3 py-1.5 bg-[#ECFCE6] dark:bg-[#0E9B00]/10 border border-[#0E9B00]/20 text-[#0E9B00] text-[10px] font-bold rounded-full">
                         {service}
                       </span>
                     ))}
@@ -566,7 +587,7 @@ export default function VendorDetailPage() {
         <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/50 backdrop-blur-sm">
           <div className="bg-white dark:bg-slate-900 rounded-2xl shadow-xl w-full max-w-md overflow-hidden">
             <div className="px-6 py-4 border-b border-slate-100 dark:border-slate-800/50 flex justify-between items-center">
-              <h3 className="font-bold text-[#1D293D] text-lg">Book Consultation</h3>
+              <h3 className="font-bold text-[#1D293D] dark:text-white text-lg">Book Consultation</h3>
               <button onClick={() => setShowBookSlotModal(false)} className="text-slate-400 hover:text-slate-600 dark:text-slate-400">
                 <FiX size={20} />
               </button>
@@ -579,40 +600,40 @@ export default function VendorDetailPage() {
               </div>
 
               <div>
-                <label className="block text-xs font-bold text-[#1D293D] mb-1.5">Your Name</label>
+                <label className="block text-xs font-bold text-[#1D293D] dark:text-white mb-1.5">Your Name</label>
                 <input 
                   type="text" required
-                  className="w-full px-4 py-2.5 bg-[#F4F6F9] border border-slate-200 dark:border-slate-800 rounded-xl text-sm focus:outline-none focus:border-[#0E9B00]"
+                  className="w-full px-4 py-2.5 bg-[#F4F6F9] dark:bg-slate-950 border border-slate-200 dark:border-slate-800 rounded-xl text-sm focus:outline-none focus:border-[#0E9B00]"
                   value={bookSlotForm.clientName} onChange={e => setBookSlotForm({...bookSlotForm, clientName: e.target.value})}
                 />
               </div>
               <div>
-                <label className="block text-xs font-bold text-[#1D293D] mb-1.5">Phone Number</label>
+                <label className="block text-xs font-bold text-[#1D293D] dark:text-white mb-1.5">Phone Number</label>
                 <input 
                   type="tel" required
-                  className="w-full px-4 py-2.5 bg-[#F4F6F9] border border-slate-200 dark:border-slate-800 rounded-xl text-sm focus:outline-none focus:border-[#0E9B00]"
+                  className="w-full px-4 py-2.5 bg-[#F4F6F9] dark:bg-slate-950 border border-slate-200 dark:border-slate-800 rounded-xl text-sm focus:outline-none focus:border-[#0E9B00]"
                   value={bookSlotForm.clientPhone} onChange={e => setBookSlotForm({...bookSlotForm, clientPhone: e.target.value})}
                 />
               </div>
               <div>
-                <label className="block text-xs font-bold text-[#1D293D] mb-1.5">Email Address</label>
+                <label className="block text-xs font-bold text-[#1D293D] dark:text-white mb-1.5">Email Address</label>
                 <input 
                   type="email" required
-                  className="w-full px-4 py-2.5 bg-[#F4F6F9] border border-slate-200 dark:border-slate-800 rounded-xl text-sm focus:outline-none focus:border-[#0E9B00]"
+                  className="w-full px-4 py-2.5 bg-[#F4F6F9] dark:bg-slate-950 border border-slate-200 dark:border-slate-800 rounded-xl text-sm focus:outline-none focus:border-[#0E9B00]"
                   value={bookSlotForm.clientEmail} onChange={e => setBookSlotForm({...bookSlotForm, clientEmail: e.target.value})}
                 />
               </div>
               <div>
-                <label className="block text-xs font-bold text-[#1D293D] mb-1.5">Notes (Optional)</label>
+                <label className="block text-xs font-bold text-[#1D293D] dark:text-white mb-1.5">Notes (Optional)</label>
                 <textarea 
                   rows="3"
-                  className="w-full px-4 py-2 bg-[#F4F6F9] border border-slate-200 dark:border-slate-800 rounded-xl text-sm focus:outline-none focus:border-[#0E9B00] resize-none"
+                  className="w-full px-4 py-2 bg-[#F4F6F9] dark:bg-slate-950 border border-slate-200 dark:border-slate-800 rounded-xl text-sm focus:outline-none focus:border-[#0E9B00] resize-none"
                   value={bookSlotForm.userNotes} onChange={e => setBookSlotForm({...bookSlotForm, userNotes: e.target.value})}
                 ></textarea>
               </div>
 
               <div className="pt-4 flex gap-3">
-                <button type="button" onClick={() => setShowBookSlotModal(false)} className="flex-1 py-3 text-[#626A78] font-bold text-sm bg-slate-100 dark:bg-slate-800 hover:bg-slate-200 dark:bg-slate-700 rounded-xl transition-colors">
+                <button type="button" onClick={() => setShowBookSlotModal(false)} className="flex-1 py-3 text-[#626A78] dark:text-slate-400 font-bold text-sm bg-slate-100 dark:bg-slate-800 hover:bg-slate-200 dark:bg-slate-700 rounded-xl transition-colors">
                   Cancel
                 </button>
                 <button type="submit" className="flex-1 py-3 bg-[#0E9B00] text-white font-bold text-sm hover:bg-[#0F7715] rounded-xl transition-colors">
@@ -629,7 +650,7 @@ export default function VendorDetailPage() {
         <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/50 backdrop-blur-sm">
           <div className="bg-white dark:bg-slate-900 rounded-2xl shadow-xl w-full max-w-md overflow-hidden">
             <div className="px-6 py-4 border-b border-slate-100 dark:border-slate-800/50 flex justify-between items-center">
-              <h3 className="font-bold text-[#1D293D] text-lg">Add Available Slot</h3>
+              <h3 className="font-bold text-[#1D293D] dark:text-white text-lg">Add Available Slot</h3>
               <button onClick={() => setShowAddSlotModal(false)} className="text-slate-400 hover:text-slate-600 dark:text-slate-400">
                 <FiX size={20} />
               </button>
@@ -637,24 +658,24 @@ export default function VendorDetailPage() {
             
             <form onSubmit={handleAddSlot} className="p-6 space-y-4">
               <div>
-                <label className="block text-xs font-bold text-[#1D293D] mb-1.5">Date</label>
+                <label className="block text-xs font-bold text-[#1D293D] dark:text-white mb-1.5">Date</label>
                 <input 
                   type="date" required
-                  className="w-full px-4 py-2.5 bg-[#F4F6F9] border border-slate-200 dark:border-slate-800 rounded-xl text-sm focus:outline-none focus:border-[#0E9B00]"
+                  className="w-full px-4 py-2.5 bg-[#F4F6F9] dark:bg-slate-950 border border-slate-200 dark:border-slate-800 rounded-xl text-sm focus:outline-none focus:border-[#0E9B00]"
                   value={newSlot.date} onChange={e => setNewSlot({...newSlot, date: e.target.value})}
                 />
               </div>
               <div>
-                <label className="block text-xs font-bold text-[#1D293D] mb-1.5">Time Slot (e.g. 10:00 AM - 11:00 AM)</label>
+                <label className="block text-xs font-bold text-[#1D293D] dark:text-white mb-1.5">Time Slot (e.g. 10:00 AM - 11:00 AM)</label>
                 <input 
                   type="text" required placeholder="10:00 AM - 11:00 AM"
-                  className="w-full px-4 py-2.5 bg-[#F4F6F9] border border-slate-200 dark:border-slate-800 rounded-xl text-sm focus:outline-none focus:border-[#0E9B00]"
+                  className="w-full px-4 py-2.5 bg-[#F4F6F9] dark:bg-slate-950 border border-slate-200 dark:border-slate-800 rounded-xl text-sm focus:outline-none focus:border-[#0E9B00]"
                   value={newSlot.timeSlot} onChange={e => setNewSlot({...newSlot, timeSlot: e.target.value})}
                 />
               </div>
 
               <div className="pt-4 flex gap-3">
-                <button type="button" onClick={() => setShowAddSlotModal(false)} className="flex-1 py-3 text-[#626A78] font-bold text-sm bg-slate-100 dark:bg-slate-800 hover:bg-slate-200 dark:bg-slate-700 rounded-xl transition-colors">
+                <button type="button" onClick={() => setShowAddSlotModal(false)} className="flex-1 py-3 text-[#626A78] dark:text-slate-400 font-bold text-sm bg-slate-100 dark:bg-slate-800 hover:bg-slate-200 dark:bg-slate-700 rounded-xl transition-colors">
                   Cancel
                 </button>
                 <button type="submit" className="flex-1 py-3 bg-[#0E9B00] text-white font-bold text-sm hover:bg-[#0F7715] rounded-xl transition-colors">
@@ -694,9 +715,14 @@ export default function VendorDetailPage() {
               <span className="px-3 py-1 bg-[#ECFCE6] text-[#0E9B00] text-xs font-bold rounded-full mb-3 inline-block capitalize">
                 {vendor.category?.replace(/_/g, ' ') || 'Project'}
               </span>
-              <h2 className="text-2xl font-bold text-[#1D293D] mb-2">{selectedProject.title}</h2>
+              <h2 className="text-2xl font-bold text-[#1D293D] dark:text-white mb-2">{selectedProject.title}</h2>
               {selectedProject.description && (
-                <p className="text-sm text-[#4B566B] leading-relaxed max-w-2xl">{selectedProject.description}</p>
+                <p className="text-sm text-[#4B566B] dark:text-slate-400 leading-relaxed max-w-2xl">{selectedProject.description}</p>
+              )}
+              {selectedProject.virtualTourUrl && (
+                <a href={selectedProject.virtualTourUrl} target="_blank" rel="noopener noreferrer" className="mt-4 inline-flex items-center gap-2 px-4 py-2 bg-brand-600 text-white text-sm font-bold rounded-lg hover:bg-brand-700 transition-colors">
+                  <FiGlobe /> View Virtual 3D Tour
+                </a>
               )}
             </div>
 
@@ -734,7 +760,7 @@ export default function VendorDetailPage() {
           <div className="bg-white dark:bg-slate-900 rounded-2xl w-full max-w-5xl h-[85vh] overflow-hidden flex flex-col shadow-2xl relative" onClick={e => e.stopPropagation()}>
             <div className="p-6 border-b border-slate-100 dark:border-slate-800/50 flex items-center justify-between shrink-0 sticky top-0 bg-white dark:bg-slate-900 z-10">
               <div>
-                <h2 className="text-xl font-bold text-[#1D293D]">{vendor.name}'s Portfolio</h2>
+                <h2 className="text-xl font-bold text-[#1D293D] dark:text-white">{vendor.name}'s Portfolio</h2>
                 <p className="text-xs text-slate-500 dark:text-slate-400 mt-1">{vendor.portfolio?.length || 0} projects</p>
               </div>
               <button className="w-8 h-8 flex items-center justify-center rounded-full bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-400 hover:bg-slate-200 dark:bg-slate-700 transition-colors" onClick={() => setShowAllProjects(false)}>
@@ -754,14 +780,21 @@ export default function VendorDetailPage() {
                       ) : (
                         <div className="w-full h-full bg-slate-100 dark:bg-slate-800 flex items-center justify-center text-slate-400"><FiGrid size={24} /></div>
                       )}
-                      <span className="absolute top-3 left-3 px-2.5 py-1 bg-white dark:bg-slate-900/90 backdrop-blur-sm text-[#1D293D] text-[10px] font-bold rounded-full shadow-sm capitalize">
+                      <span className="absolute top-3 left-3 px-2.5 py-1 bg-white dark:bg-slate-900/90 backdrop-blur-sm text-[#1D293D] dark:text-white text-[10px] font-bold rounded-full shadow-sm capitalize">
                         {vendor.category?.replace(/_/g, ' ') || 'Project'}
                       </span>
                     </div>
                     <div className="p-5">
-                      <h3 className="font-bold text-[#1D293D] text-base mb-1.5 truncate group-hover:text-[#0E9B00] transition-colors">{project.title}</h3>
+                      <h3 className="font-bold text-[#1D293D] dark:text-white text-base mb-1.5 truncate group-hover:text-[#0E9B00] transition-colors">{project.title}</h3>
                       {project.description && (
-                        <p className="text-[12px] text-[#626A78] line-clamp-2 leading-relaxed">{project.description}</p>
+                        <p className="text-[12px] text-[#626A78] dark:text-slate-400 line-clamp-2 leading-relaxed">{project.description}</p>
+                      )}
+                      {project.virtualTourUrl && (
+                        <div className="mt-3">
+                          <span className="inline-flex items-center gap-1 text-[10px] font-bold text-brand-600 bg-brand-50 px-2 py-1 rounded-md">
+                            <FiGlobe size={10} /> 3D Tour Available
+                          </span>
+                        </div>
                       )}
                     </div>
                   </div>
@@ -778,15 +811,15 @@ export default function VendorDetailPage() {
           <div className="bg-white dark:bg-slate-900 rounded-2xl w-full max-w-4xl max-h-[85vh] overflow-hidden flex flex-col shadow-2xl relative" onClick={e => e.stopPropagation()}>
             <div className="p-6 border-b border-slate-100 dark:border-slate-800/50 flex items-center justify-between shrink-0 sticky top-0 bg-white dark:bg-slate-900 z-10">
               <div>
-                <h2 className="text-xl font-bold text-[#1D293D]">All Customer Reviews</h2>
+                <h2 className="text-xl font-bold text-[#1D293D] dark:text-white">All Customer Reviews</h2>
                 <div className="flex items-center gap-2 mt-1 text-sm">
-                  <span className="font-bold text-[#1D293D]">{vendor.rating?.toFixed(1) || '4.8'}</span>
+                  <span className="font-bold text-[#1D293D] dark:text-white">{vendor.rating?.toFixed(1) || '4.8'}</span>
                   <div className="flex gap-0.5 text-yellow-400">
                     {[...Array(5)].map((_, idx) => (
                       <FiStar key={idx} className={idx < Math.round(vendor.rating || 5) ? "fill-yellow-400" : "text-slate-300"} size={14} />
                     ))}
                   </div>
-                  <span className="text-[#626A78]">({reviews.length} Reviews)</span>
+                  <span className="text-[#626A78] dark:text-slate-400">({reviews.length} Reviews)</span>
                 </div>
               </div>
               <button className="w-8 h-8 flex items-center justify-center rounded-full bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-400 hover:bg-slate-200 dark:bg-slate-700 transition-colors" onClick={() => setShowAllReviews(false)}>
@@ -803,8 +836,8 @@ export default function VendorDetailPage() {
                         {review.user?.name?.charAt(0) || review.author?.name?.charAt(0) || 'U'}
                       </div>
                       <div>
-                        <p className="font-bold text-[#1D293D]">{review.user?.name || review.author?.name || 'Anonymous User'}</p>
-                        <p className="text-xs text-[#626A78]">{new Date(review.createdAt).toLocaleDateString()}</p>
+                        <p className="font-bold text-[#1D293D] dark:text-white">{review.user?.name || review.author?.name || 'Anonymous User'}</p>
+                        <p className="text-xs text-[#626A78] dark:text-slate-400">{new Date(review.createdAt).toLocaleDateString()}</p>
                       </div>
                     </div>
                     <div className="flex gap-1 text-yellow-400">
@@ -814,9 +847,9 @@ export default function VendorDetailPage() {
                     </div>
                   </div>
                   
-                  {review.title && <h4 className="font-bold text-[#1D293D] mb-2">{review.title}</h4>}
+                  {review.title && <h4 className="font-bold text-[#1D293D] dark:text-white mb-2">{review.title}</h4>}
                   
-                  <p className="text-sm text-[#4B566B] leading-relaxed">
+                  <p className="text-sm text-[#4B566B] dark:text-slate-400 leading-relaxed">
                     "{review.comment}"
                   </p>
                   
@@ -855,32 +888,32 @@ export default function VendorDetailPage() {
         <div className="fixed inset-0 bg-black/60 backdrop-blur-sm flex items-center justify-center z-50 p-4" onClick={() => setShowQuoteModal(false)}>
           <div className="bg-white dark:bg-slate-900 rounded-2xl p-8 w-full max-w-md shadow-2xl transform transition-all" onClick={(e) => e.stopPropagation()}>
             <div className="flex items-center justify-between mb-6">
-              <h3 className="text-xl font-bold text-[#1D293D]">Request a Quote</h3>
+              <h3 className="text-xl font-bold text-[#1D293D] dark:text-white">Request a Quote</h3>
               <button onClick={() => setShowQuoteModal(false)} className="text-slate-400 hover:text-slate-600 dark:text-slate-400"><FiX size={24} /></button>
             </div>
-            <p className="text-sm text-[#4B566B] mb-6">Provide your details to get a customized quote from {vendor.name}.</p>
+            <p className="text-sm text-[#4B566B] dark:text-slate-400 mb-6">Provide your details to get a customized quote from {vendor.name}.</p>
             
             <div className="space-y-4">
               <div>
-                <label className="block text-xs font-semibold text-[#1D293D] mb-1.5">Your Name</label>
+                <label className="block text-xs font-semibold text-[#1D293D] dark:text-white mb-1.5">Your Name</label>
                 <input type="text" value={quoteForm.name} onChange={e => setQuoteForm({...quoteForm, name: e.target.value})} className="w-full px-4 py-2.5 rounded-xl border border-slate-200 dark:border-slate-800 text-sm focus:outline-none focus:border-[#0E9B00]" placeholder="John Doe" />
               </div>
               <div>
-                <label className="block text-xs font-semibold text-[#1D293D] mb-1.5">Email Address</label>
+                <label className="block text-xs font-semibold text-[#1D293D] dark:text-white mb-1.5">Email Address</label>
                 <input type="email" value={quoteForm.email} onChange={e => setQuoteForm({...quoteForm, email: e.target.value})} className="w-full px-4 py-2.5 rounded-xl border border-slate-200 dark:border-slate-800 text-sm focus:outline-none focus:border-[#0E9B00]" placeholder="john@example.com" />
               </div>
               <div>
-                <label className="block text-xs font-semibold text-[#1D293D] mb-1.5">Phone Number</label>
+                <label className="block text-xs font-semibold text-[#1D293D] dark:text-white mb-1.5">Phone Number</label>
                 <input type="tel" value={quoteForm.phone} onChange={e => setQuoteForm({...quoteForm, phone: e.target.value})} className="w-full px-4 py-2.5 rounded-xl border border-slate-200 dark:border-slate-800 text-sm focus:outline-none focus:border-[#0E9B00]" placeholder="+91 98765 43210" />
               </div>
               <div>
-                <label className="block text-xs font-semibold text-[#1D293D] mb-1.5">Message / Requirements</label>
+                <label className="block text-xs font-semibold text-[#1D293D] dark:text-white mb-1.5">Message / Requirements</label>
                 <textarea value={quoteForm.message} onChange={e => setQuoteForm({...quoteForm, message: e.target.value})} rows={3} className="w-full px-4 py-2.5 rounded-xl border border-slate-200 dark:border-slate-800 text-sm focus:outline-none focus:border-[#0E9B00] resize-none" placeholder="Describe your requirements..."></textarea>
               </div>
             </div>
 
             <div className="flex gap-4 mt-8">
-              <button onClick={() => setShowQuoteModal(false)} className="flex-1 py-3 bg-slate-100 dark:bg-slate-800 text-[#4B566B] rounded-xl text-sm font-bold hover:bg-slate-200 dark:bg-slate-700 transition-colors">Cancel</button>
+              <button onClick={() => setShowQuoteModal(false)} className="flex-1 py-3 bg-slate-100 dark:bg-slate-800 text-[#4B566B] dark:text-slate-400 rounded-xl text-sm font-bold hover:bg-slate-200 dark:bg-slate-700 transition-colors">Cancel</button>
               <button onClick={handleRequestQuote} disabled={!quoteForm.name || !quoteForm.phone} className="flex-1 py-3 bg-[#0E9B00] text-white rounded-xl text-sm font-bold hover:bg-[#0F7715] shadow-md transition-colors disabled:opacity-50">Submit Request</button>
             </div>
           </div>
@@ -891,12 +924,12 @@ export default function VendorDetailPage() {
         <div className="fixed inset-0 bg-black/60 backdrop-blur-sm flex items-center justify-center z-50 p-4" onClick={() => setShowBookSlotModal(false)}>
           <div className="bg-white dark:bg-slate-900 rounded-2xl p-8 w-full max-w-lg shadow-2xl transform transition-all max-h-[90vh] overflow-y-auto" onClick={(e) => e.stopPropagation()}>
             <div className="flex items-center justify-between mb-6">
-              <h3 className="text-xl font-bold text-[#1D293D]">Book Consultation</h3>
+              <h3 className="text-xl font-bold text-[#1D293D] dark:text-white">Book Consultation</h3>
               <button onClick={() => setShowBookSlotModal(false)} className="text-slate-400 hover:text-slate-600 dark:text-slate-400"><FiX size={24} /></button>
             </div>
             
             <div className="mb-6">
-              <label className="block text-sm font-bold text-[#1D293D] mb-3">Available Slots</label>
+              <label className="block text-sm font-bold text-[#1D293D] dark:text-white mb-3">Available Slots</label>
               {slots.length === 0 ? (
                 <p className="text-sm text-slate-500 dark:text-slate-400 bg-slate-50 dark:bg-slate-800/50 p-4 rounded-lg text-center">No available slots found for this vendor.</p>
               ) : (
@@ -907,7 +940,7 @@ export default function VendorDetailPage() {
                       onClick={() => setSelectedSlot(slot)}
                       className={`p-3 rounded-xl border text-left transition ${selectedSlot?._id === slot._id ? 'border-[#0E9B00] bg-[#ECFCE6]' : 'border-slate-200 dark:border-slate-800 hover:border-brand-300'}`}
                     >
-                      <div className="text-sm font-bold text-[#1D293D]">{new Date(slot.date).toLocaleDateString()}</div>
+                      <div className="text-sm font-bold text-[#1D293D] dark:text-white">{new Date(slot.date).toLocaleDateString()}</div>
                       <div className="text-xs text-slate-500 dark:text-slate-400 mt-1">{slot.timeSlot}</div>
                     </button>
                   ))}
@@ -918,19 +951,19 @@ export default function VendorDetailPage() {
             {selectedSlot && (
               <form onSubmit={handleBookSlot} className="space-y-4 border-t border-slate-100 dark:border-slate-800/50 pt-6">
                 <div>
-                  <label className="block text-xs font-semibold text-[#1D293D] mb-1.5">Your Name</label>
+                  <label className="block text-xs font-semibold text-[#1D293D] dark:text-white mb-1.5">Your Name</label>
                   <input required type="text" value={bookSlotForm.clientName} onChange={e => setBookSlotForm({...bookSlotForm, clientName: e.target.value})} className="w-full px-4 py-2.5 rounded-xl border border-slate-200 dark:border-slate-800 text-sm focus:outline-none focus:border-[#0E9B00]" />
                 </div>
                 <div>
-                  <label className="block text-xs font-semibold text-[#1D293D] mb-1.5">Phone Number</label>
+                  <label className="block text-xs font-semibold text-[#1D293D] dark:text-white mb-1.5">Phone Number</label>
                   <input required type="tel" value={bookSlotForm.clientPhone} onChange={e => setBookSlotForm({...bookSlotForm, clientPhone: e.target.value})} className="w-full px-4 py-2.5 rounded-xl border border-slate-200 dark:border-slate-800 text-sm focus:outline-none focus:border-[#0E9B00]" />
                 </div>
                 <div>
-                  <label className="block text-xs font-semibold text-[#1D293D] mb-1.5">Email</label>
+                  <label className="block text-xs font-semibold text-[#1D293D] dark:text-white mb-1.5">Email</label>
                   <input required type="email" value={bookSlotForm.clientEmail} onChange={e => setBookSlotForm({...bookSlotForm, clientEmail: e.target.value})} className="w-full px-4 py-2.5 rounded-xl border border-slate-200 dark:border-slate-800 text-sm focus:outline-none focus:border-[#0E9B00]" />
                 </div>
                 <div>
-                  <label className="block text-xs font-semibold text-[#1D293D] mb-1.5">Notes (Optional)</label>
+                  <label className="block text-xs font-semibold text-[#1D293D] dark:text-white mb-1.5">Notes (Optional)</label>
                   <textarea value={bookSlotForm.userNotes} onChange={e => setBookSlotForm({...bookSlotForm, userNotes: e.target.value})} className="w-full px-4 py-2.5 rounded-xl border border-slate-200 dark:border-slate-800 text-sm focus:outline-none focus:border-[#0E9B00] resize-none" rows="2"></textarea>
                 </div>
                 

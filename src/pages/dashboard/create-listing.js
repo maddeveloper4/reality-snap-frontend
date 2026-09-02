@@ -35,7 +35,7 @@ export default function CreateListingPage() {
     balconies: '', floor: '', totalFloors: '', facing: '', age: '', possessionStatus: 'ready_to_move',
     furnishing: 'semi_furnished', parking: { covered: 0, open: 0 }, amenities: [],
     address: { street: '', locality: '', city: CITY, state: STATE, pincode: '', landmark: '' },
-    location: { coordinates: [0, 0] }, rawPolygonPoints: [], media: [], reraNumber: '',
+    location: { coordinates: [0, 0] }, rawPolygonPoints: [], media: [], reraNumber: '', virtualTourUrl: '', ownershipDocument: ''
   });
 
   const updateForm = (field, value) => {
@@ -164,6 +164,8 @@ export default function CreateListingPage() {
         location: form.location,
         parcelPolygon,
         media: form.media,
+        ownershipDocument: form.ownershipDocument || undefined,
+        virtualTourUrl: form.virtualTourUrl || undefined,
         amenities: form.amenities,
         reraNumber: form.reraNumber,
         features: {
@@ -376,6 +378,46 @@ export default function CreateListingPage() {
                 </div>
               )}
             </div>
+
+            <div className="border-2 border-dashed border-slate-300 dark:border-slate-600 rounded-xl p-8 text-center mt-6">
+              <FiUpload className="mx-auto text-slate-400 mb-3" size={32} />
+              <p className="text-sm font-medium text-slate-700 dark:text-slate-300 mb-1">Upload Ownership Document (Optional)</p>
+              <p className="text-xs text-slate-500 dark:text-slate-400 mb-6">Sale Deed, EC, or Property Tax Receipt (PDF/Image)</p>
+              
+              <div className="relative inline-block">
+                <button type="button" className="px-6 py-2.5 bg-slate-100 dark:bg-slate-800 hover:bg-slate-200 dark:hover:bg-slate-700 text-slate-700 dark:text-slate-300 font-semibold text-sm rounded-lg transition-colors cursor-pointer">
+                  {form.ownershipDocument ? 'Document Uploaded (Click to Change)' : 'Choose Document'}
+                </button>
+                <input type="file" accept="image/*,application/pdf" className="absolute inset-0 w-full h-full opacity-0 cursor-pointer" onChange={async (e) => {
+                  const file = e.target.files?.[0];
+                  if (!file) return;
+                  const toastId = toast.loading('Uploading document...');
+                  try {
+                    const formData = new FormData();
+                    formData.append('file', file);
+                    const res = await uploadAPI.documents(formData);
+                    updateForm('ownershipDocument', res.data.data.url);
+                    toast.success('Ownership document uploaded!', { id: toastId });
+                  } catch (err) {
+                    toast.error('Failed to upload document', { id: toastId });
+                  }
+                  e.target.value = '';
+                }} />
+              </div>
+            </div>
+            
+            <div className="mt-6">
+              <label className={labelClass}>Virtual 3D Tour URL (Optional)</label>
+              <input 
+                type="url" 
+                placeholder="Paste Matterport, Kuula, or YouTube 360 link here" 
+                value={form.virtualTourUrl} 
+                onChange={(e) => updateForm('virtualTourUrl', e.target.value)} 
+                className={inputClass} 
+              />
+              <p className="text-xs text-slate-500 mt-1">Provide an external link to a 3D tour to increase buyer engagement.</p>
+            </div>
+
             {form.media.length > 0 && (
               <div className="grid grid-cols-4 gap-2">
                 {form.media.map((item, i) => (

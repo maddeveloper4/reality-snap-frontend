@@ -78,7 +78,7 @@ export default function VendorListingPage() {
           whatsappNumber: v.whatsappNumber || '',
           pricing: { type: v.pricing?.type || 'per_project', startingPrice: v.pricing?.startingPrice ?? '', currency: v.pricing?.currency || 'INR' },
           logo: v.logo || '', coverImage: v.coverImage || '',
-          portfolio: (v.portfolio || []).map((p) => ({ title: p.title || '', description: p.description || '', images: p.images || [], videoUrls: p.videoUrls || [] })),
+          portfolio: (v.portfolio || []).map((p) => ({ title: p.title || '', description: p.description || '', images: p.images || [], videoUrls: p.videoUrls || [], virtualTourUrl: p.virtualTourUrl || '' })),
         });
       })
       .catch(() => { if (id) toast.error('Failed to load listing'); })
@@ -148,7 +148,7 @@ export default function VendorListingPage() {
 
 
 
-  const addPortfolioItem = () => setForm((f) => ({ ...f, portfolio: [...f.portfolio, { title: '', description: '', images: [], videoUrls: [] }] }));
+  const addPortfolioItem = () => setForm((f) => ({ ...f, portfolio: [...f.portfolio, { title: '', description: '', images: [], videoUrls: [], virtualTourUrl: '' }] }));
   const updatePortfolioItem = (i, key, value) => setForm((f) => ({ ...f, portfolio: f.portfolio.map((p, j) => (j === i ? { ...p, [key]: value } : p)) }));
   const removePortfolioItem = (i) => setForm((f) => ({ ...f, portfolio: f.portfolio.filter((_, j) => j !== i) }));
 
@@ -208,8 +208,14 @@ export default function VendorListingPage() {
     logo: form.logo?.trim() || undefined,
     coverImage: form.coverImage?.trim() || undefined,
     portfolio: form.portfolio
-      .filter((p) => p.title || (p.images && p.images.length > 0) || (p.videoUrls && p.videoUrls.length > 0))
-      .map((p) => ({ title: p.title, description: p.description, images: p.images || [], videoUrls: p.videoUrls || [] })),
+      .filter((p) => p.title || (p.images && p.images.length > 0) || (p.videoUrls && p.videoUrls.length > 0) || p.virtualTourUrl)
+      .map((p) => ({ 
+        title: p.title, 
+        description: p.description, 
+        images: p.images || [], 
+        videoUrls: p.videoUrls || [],
+        virtualTourUrl: p.virtualTourUrl || undefined
+      })),
   });
 
   const handleSubmit = async () => {
@@ -417,6 +423,9 @@ export default function VendorListingPage() {
                         <div key={i} className="relative grid grid-cols-2 gap-3 p-4 rounded-xl border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-800/50">
                           <input value={p.title} onChange={(e) => updatePortfolioItem(i, 'title', e.target.value)} placeholder="Project title" className={inputClass} />
                           <input value={p.description} onChange={(e) => updatePortfolioItem(i, 'description', e.target.value)} placeholder="Short description" className={inputClass} />
+                          <div className="col-span-2">
+                            <input value={p.virtualTourUrl || ''} onChange={(e) => updatePortfolioItem(i, 'virtualTourUrl', e.target.value)} placeholder="Virtual 3D Tour URL (e.g., Matterport, Kuula, YouTube 360)" className={inputClass} type="url" />
+                          </div>
                           
                           <div className="col-span-2 grid grid-cols-2 gap-4 mt-2">
                             {/* Images Upload */}

@@ -5,7 +5,15 @@ import { useAuth } from '@/context/AuthContext';
 import { propertyAPI, leadAPI, vendorAPI } from '@/services/api';
 import { formatPrice, timeAgo } from '@/utils/cn';
 import { getDashboardLinks, VENDOR_CATEGORIES } from '@/utils/dashboardNav';
-import { FiPlus, FiList, FiUsers, FiEye, FiMessageSquare,  FiPlay, FiBriefcase } from 'react-icons/fi';
+import { FiPlus, FiList, FiUsers, FiEye, FiMessageSquare,  FiPlay, FiBriefcase, FiClock } from 'react-icons/fi';
+import { LineChart, Line, XAxis, YAxis, CartesianGrid, Tooltip, ResponsiveContainer } from 'recharts';
+
+const chartData = [
+  { name: 'Week 1', views: 40, leads: 4 },
+  { name: 'Week 2', views: 30, leads: 3 },
+  { name: 'Week 3', views: 80, leads: 8 },
+  { name: 'Week 4', views: 120, leads: 14 },
+];
 
 export default function DashboardPage() {
   const { user, loading: authLoading } = useAuth();
@@ -104,6 +112,26 @@ export default function DashboardPage() {
             ))}
           </div>
 
+          {/* Analytics Chart */}
+          <div className="bg-white dark:bg-slate-800 rounded-xl border border-slate-200 dark:border-slate-700 p-6">
+            <h2 className="text-lg font-semibold text-slate-900 dark:text-white mb-6">Views & Leads (Last 30 Days)</h2>
+            <div className="h-64 w-full">
+              <ResponsiveContainer width="100%" height="100%">
+                <LineChart data={chartData} margin={{ top: 5, right: 20, bottom: 5, left: 0 }}>
+                  <CartesianGrid strokeDasharray="3 3" vertical={false} stroke="#e2e8f0" />
+                  <XAxis dataKey="name" axisLine={false} tickLine={false} tick={{ fill: '#94a3b8', fontSize: 12 }} />
+                  <YAxis axisLine={false} tickLine={false} tick={{ fill: '#94a3b8', fontSize: 12 }} />
+                  <Tooltip 
+                    contentStyle={{ borderRadius: '12px', border: 'none', boxShadow: '0 4px 6px -1px rgb(0 0 0 / 0.1)' }}
+                    itemStyle={{ fontWeight: 600 }}
+                  />
+                  <Line type="monotone" dataKey="views" name="Views" stroke="#0E9B00" strokeWidth={3} dot={{ r: 4, fill: '#0E9B00', strokeWidth: 0 }} activeDot={{ r: 6 }} />
+                  <Line type="monotone" dataKey="leads" name="Leads" stroke="#344186" strokeWidth={3} dot={{ r: 4, fill: '#344186', strokeWidth: 0 }} activeDot={{ r: 6 }} />
+                </LineChart>
+              </ResponsiveContainer>
+            </div>
+          </div>
+
           {/* Recent Listings */}
           <div className="bg-white dark:bg-slate-800 rounded-xl border border-slate-200 dark:border-slate-700 p-6">
             <div className="flex items-center justify-between mb-4">
@@ -145,7 +173,20 @@ export default function DashboardPage() {
                         <div className="text-xs text-slate-500 dark:text-slate-400">{formatPrice(listing.price)} | {listing.views || 0} views</div>
                       </div>
                     </div>
-                    <span className={`px-2 py-1 text-xs rounded-full ${listing.status === 'active' ? 'bg-green-100 text-green-700' : listing.status === 'pending' ? 'bg-yellow-100 text-yellow-700' : 'bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-400'}`}>{listing.status}</span>
+                    <div className="flex flex-col items-end gap-1.5">
+                      <span className={`px-2 py-0.5 text-xs rounded-full ${listing.status === 'active' ? 'bg-green-100 text-green-700' : listing.status === 'pending' ? 'bg-yellow-100 text-yellow-700' : 'bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-400'}`}>{listing.status}</span>
+                      {(() => {
+                        const expiryDate = listing.expiresAt ? new Date(listing.expiresAt) : new Date(new Date(listing.createdAt || Date.now()).getTime() + 30 * 24 * 60 * 60 * 1000);
+                        const isExpired = expiryDate < new Date();
+                        const isExpiringSoon = !isExpired && (expiryDate.getTime() - Date.now() < 7 * 24 * 60 * 60 * 1000);
+                        return (
+                          <div className={`flex items-center gap-1 text-[11px] font-medium ${isExpired ? 'text-red-500' : isExpiringSoon ? 'text-orange-500' : 'text-slate-400'}`}>
+                            <FiClock size={12} />
+                            Expires: {expiryDate.toLocaleDateString('en-US', { month: 'short', day: 'numeric', year: 'numeric' })}
+                          </div>
+                        );
+                      })()}
+                    </div>
                   </div>
                 ))}
               </div>

@@ -1,5 +1,6 @@
 import { useState, useEffect, useRef } from 'react';
 import { useAuth } from '@/context/AuthContext';
+import { useSocket } from '@/hooks/useSocket';
 import { chatAPI } from '@/services/api';
 import { FiMessageSquare, FiX, FiSend, FiArrowLeft, FiUser } from 'react-icons/fi';
 import toast from 'react-hot-toast';
@@ -14,20 +15,62 @@ export default function FloatingChatWidget() {
   const [loading, setLoading] = useState(false);
   
   const messagesEndRef = useRef(null);
+  const socket = useSocket();
 
-  // Poll for new messages if chat is open
+  // Fetch initial messages or conversations
   useEffect(() => {
-    let interval;
     if (isOpen && user) {
       if (activeConversation) {
         fetchMessages(activeConversation._id);
-        interval = setInterval(() => fetchMessages(activeConversation._id), 5000);
       } else {
         fetchConversations();
       }
     }
-    return () => clearInterval(interval);
   }, [isOpen, activeConversation, user]);
+
+  // Handle Socket Events for Real-time Chat
+  useEffect(() => {
+    if (!socket || !isOpen || !user || !activeConversation) return;
+
+    const conversationId = activeConversation._id;
+
+    // Join chat room
+    socket.emit('chat:join', { conversationId });
+
+    const handleNewMessage = async (newMsg) => {
+      setMessages(prev => {
+        // Prevent duplicates from optimistic UI updates
+        const isDuplicate = prev.some(m => 
+          m._id === newMsg._id || 
+          (m.content === newMsg.content && m.sender === newMsg.sender && Date.now() - new Date(m.createdAt).getTime() < 5000)
+        );
+        
+        if (isDuplicate) {
+          // Replace the optimistic temp message with the real one from the server
+          return prev.map(m => (m.content === newMsg.content && m.sender === newMsg.sender) ? newMsg : m);
+        }
+        return [...prev, newMsg];
+      });
+
+      // Auto mark as read if it's from the other party
+      const senderId = typeof newMsg.sender === 'object' ? newMsg.sender._id : newMsg.sender;
+      if (senderId !== user._id) {
+        try {
+          await chatAPI.markAsRead(conversationId);
+        } catch (e) {
+          console.error('Failed to mark as read', e);
+        }
+      }
+    };
+
+    socket.on('chat:new_message', handleNewMessage);
+
+    // Cleanup: leave room and remove listener
+    return () => {
+      socket.off('chat:new_message', handleNewMessage);
+      socket.emit('chat:leave', { conversationId });
+    };
+  }, [socket, isOpen, user, activeConversation]);
 
   const scrollToBottom = () => {
     messagesEndRef.current?.scrollIntoView({ behavior: 'smooth' });

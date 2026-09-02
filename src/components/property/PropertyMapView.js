@@ -17,6 +17,7 @@ const filterOptions = {
 };
 
 export default function PropertyMapView({
+  inline = false,
   mapPoints,
   isDrawingMode,
   setIsDrawingMode,
@@ -36,7 +37,7 @@ export default function PropertyMapView({
   changeView
 }) {
   return (
-    <div className="fixed inset-0 md:left-[80px] top-[72px] z-10 bg-slate-100 dark:bg-slate-800 flex">
+    <div className={`${inline ? 'w-full h-full relative' : 'fixed inset-0 md:left-[80px] top-[72px]'} z-10 bg-slate-100 dark:bg-slate-800 flex`}>
       {/* The Map Background */}
       <div className="absolute inset-0">
         <PropertyMap 
@@ -388,9 +389,11 @@ export default function PropertyMapView({
         </div>
 
         {/* Close Map Button (Return to Grid) */}
-        <button onClick={() => changeView('grid')} className="absolute bottom-6 left-1/2 -translate-x-1/2 pointer-events-auto px-6 py-3 bg-[#1D293D] text-white rounded-full font-bold text-sm shadow-xl flex items-center gap-2 hover:bg-black transition-colors">
-          <FiList size={16} /> Return to Grid View
-        </button>
+        {!inline && (
+          <button onClick={() => changeView('grid')} className="absolute bottom-6 left-1/2 -translate-x-1/2 pointer-events-auto px-6 py-3 bg-[#1D293D] text-white rounded-full font-bold text-sm shadow-xl flex items-center gap-2 hover:bg-black transition-colors">
+            <FiList size={16} /> Return to Grid View
+          </button>
+        )}
       </div>
     </div>
   );

@@ -6,9 +6,10 @@ export function cn(...inputs) {
 }
 
 export function formatPrice(price) {
-  if (price >= 10000000) return `₹${(price / 10000000).toFixed(2)} Cr`;
-  if (price >= 100000) return `₹${(price / 100000).toFixed(2)} L`;
-  return `₹${price?.toLocaleString('en-IN')}`;
+  if (!price) return '₹0';
+  if (price >= 10000000) return `₹${(price / 10000000).toLocaleString('en-IN', { maximumFractionDigits: 2 })} Cr`;
+  if (price >= 100000) return `₹${(price / 100000).toLocaleString('en-IN', { maximumFractionDigits: 2 })} L`;
+  return `₹${price.toLocaleString('en-IN')}`;
 }
 
 export function formatArea(area, unit = 'sqft') {

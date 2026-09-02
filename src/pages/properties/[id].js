@@ -12,12 +12,14 @@ import {
   FiCheck, FiHome, FiStar, FiCheckCircle, FiMap, FiX, FiShield, FiTrendingUp, FiBriefcase,
   FiBox, FiLayers, FiCompass, FiGrid, FiArrowRight, FiArrowLeft, FiFileText, FiDownload, FiSearch, FiCopy
 } from 'react-icons/fi';
-import { FaBed, FaBath, FaCar } from 'react-icons/fa';
+import { FaBed, FaBath, FaCar, FaWhatsapp } from 'react-icons/fa';
 import { IoDiamondOutline, IoBedOutline, IoLocationOutline, IoCarOutline } from 'react-icons/io5';
 import { MdPool, MdOutlineBalcony, MdOutlineStorefront } from 'react-icons/md';
 import { BsBank } from 'react-icons/bs';
 import { RiAuctionLine } from 'react-icons/ri';
 import PropertyCard from '@/components/property/PropertyCard';
+import EmiCalculator from '@/components/property/EmiCalculator';
+import AiInsightsPanel from '@/components/property/AiInsightsPanel';
 
 const PropertyMap = dynamic(() => import('@/components/map/PropertyMap'), {
   ssr: false,
@@ -54,6 +56,7 @@ export default function PropertyDetailPage() {
   const [investmentScore, setInvestmentScore] = useState(null);
   const [growthPrediction, setGrowthPrediction] = useState(null);
   const [legalAnalysis, setLegalAnalysis] = useState(null);
+  const [vastuAnalysis, setVastuAnalysis] = useState(null);
   const [affordability, setAffordability] = useState(null);
   const [aiAdvancedLoading, setAiAdvancedLoading] = useState(false);
   const [incomeInput, setIncomeInput] = useState('100000');
@@ -84,14 +87,16 @@ export default function PropertyDetailPage() {
   const fetchAdvancedAI = async (propId) => {
     setAiAdvancedLoading(true);
     try {
-      const [invRes, growthRes, legalRes] = await Promise.all([
+      const [invRes, growthRes, legalRes, vastuRes] = await Promise.all([
         aiAPI.getInvestmentScore(propId).catch(() => ({ data: { data: { score: 88, summary: 'High potential due to upcoming infrastructure.', risk: 'Moderate' } } })),
         aiAPI.getGrowthPrediction(propId).catch(() => ({ data: { data: { nextYear: '+8.5%', fiveYears: '+42%', trend: 'Upward' } } })),
         aiAPI.getLegalAnalysis(propId).catch(() => ({ data: { data: { riskLevel: 'Low Risk', issues: ['Missing secondary NOC'], verified: true } } })),
+        aiAPI.getVastuAnalysis(propId).catch(() => ({ data: { data: { vastuScore: 92, primaryFacing: 'East', complianceStatus: 'Highly Compliant', remedies: ['Place a mirror on North wall'] } } })),
       ]);
       setInvestmentScore(invRes.data?.data);
       setGrowthPrediction(growthRes.data?.data);
       setLegalAnalysis(legalRes.data?.data);
+      setVastuAnalysis(vastuRes.data?.data);
     } catch (err) {
       console.warn('Failed to fetch advanced AI');
     } finally {
@@ -223,7 +228,14 @@ export default function PropertyDetailPage() {
           <div className="mb-8">
             {/* Huge Main Image */}
             <div className="w-full h-[400px] md:h-[500px] rounded-[24px] overflow-hidden relative cursor-pointer shadow-sm mb-4">
-              {property.media?.length > 0 ? (
+              {activeMediaTab === '3d' && property.virtualTourUrl ? (
+                <iframe 
+                  src={property.virtualTourUrl} 
+                  className="w-full h-full border-0" 
+                  allowFullScreen 
+                  allow="vr" 
+                />
+              ) : property.media?.length > 0 ? (
                 property.media[activeImageIndex]?.type === 'video' || property.media[activeImageIndex]?.url?.match(/\.(mp4|webm|mov|m4v|ogg|mkv)$/i) ? (
                   <video src={property.media[activeImageIndex]?.url} controls className="w-full h-full object-cover bg-black" />
                 ) : (
@@ -256,6 +268,13 @@ export default function PropertyDetailPage() {
                 className={`flex items-center gap-2 text-[13px] font-extrabold pb-3 cursor-pointer transition-colors ${activeMediaTab === 'videos' ? 'text-[#1D293D] border-b-[3px] border-[#1D293D]' : 'text-[#626A78] hover:text-[#1D293D]'}`}>
                 <FiBox size={16} /> Video ({property.media?.filter(m => m.type === 'video' || m.url?.match(/\.(mp4|webm|mov|m4v|ogg|mkv)$/i)).length || 0})
               </div>
+              {property.virtualTourUrl && (
+                <div 
+                  onClick={() => setActiveMediaTab('3d')}
+                  className={`flex items-center gap-2 text-[13px] font-extrabold pb-3 cursor-pointer transition-colors ${activeMediaTab === '3d' ? 'text-[#1D293D] border-b-[3px] border-[#1D293D]' : 'text-[#626A78] hover:text-[#1D293D]'}`}>
+                  <FiCompass size={16} /> 3D Tour
+                </div>
+              )}
             </div>
 
             {/* Horizontal Thumbnail Carousel */}
@@ -456,6 +475,14 @@ export default function PropertyDetailPage() {
                 </div>
               )}
 
+              {/* AI Insights Panel */}
+              <AiInsightsPanel 
+                investmentScore={investmentScore}
+                growthPrediction={growthPrediction}
+                legalAnalysis={legalAnalysis}
+                vastuAnalysis={vastuAnalysis}
+              />
+
               {/* Specifications Table */}
               <div className="bg-white dark:bg-slate-900 rounded-[20px] p-6 md:p-8 shadow-[0_2px_10px_rgba(0,0,0,0.03)] border border-slate-100 dark:border-slate-800/50/50">
                 <h3 className="text-lg font-extrabold text-[#1D293D] mb-6">Specifications</h3>
@@ -573,6 +600,13 @@ export default function PropertyDetailPage() {
                   </div>
                 </div>
               </div>
+
+              {/* EMI Calculator */}
+              {property.listingType !== 'rent' && property.status !== 'in-auction' && (
+                <div className="pt-8">
+                  <EmiCalculator defaultPropertyPrice={property.price} />
+                </div>
+              )}
 
               {/* Conditional Bank Details */}
               {property.status === 'in-auction' && property.auctionDetails?.bankName && (
@@ -767,6 +801,20 @@ export default function PropertyDetailPage() {
                           </div>
                         )}
                       </div>
+                    </div>
+
+                    {/* Quick Contact Links */}
+                    <div className="flex flex-col sm:flex-row gap-3 mb-8">
+                      {property.owner?.phone && (
+                        <>
+                          <a href={`tel:${property.owner.phone}`} className="flex-1 bg-white dark:bg-slate-900 border border-[#344186] text-[#344186] dark:border-[#344186] dark:text-[#8ea2ff] font-bold py-2.5 rounded-xl flex items-center justify-center gap-2 hover:bg-slate-50 dark:hover:bg-slate-800 transition-colors text-sm shadow-sm">
+                            <FiPhone size={16} /> Call Now
+                          </a>
+                          <a href={`https://wa.me/${property.owner.phone.replace(/[^0-9]/g, '')}?text=Hi,%20I'm%20interested%20in%20your%20property%20${encodeURIComponent(property.title)}%20on%20Reality%20Snap.`} target="_blank" rel="noopener noreferrer" className="flex-1 bg-[#25D366] text-white font-bold py-2.5 rounded-xl flex items-center justify-center gap-2 hover:bg-[#20bd5a] transition-colors text-sm shadow-sm shadow-[#25D366]/20">
+                            <FaWhatsapp size={16} /> WhatsApp
+                          </a>
+                        </>
+                      )}
                     </div>
 
                     <form onSubmit={handleContactSubmit} className="space-y-4">

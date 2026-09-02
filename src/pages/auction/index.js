@@ -4,6 +4,7 @@ import Link from 'next/link';
 import { auctionAPI } from '@/services/api';
 import AuctionCard from '@/components/auction/AuctionCard';
 import ImageWithFallback from '@/components/common/ImageWithFallback';
+import BuyAbilityCalculator from '@/components/auction/BuyAbilityCalculator';
 
 export default function AuctionLandingPage() {
   const [upcomingAuctions, setUpcomingAuctions] = useState([]);
@@ -51,7 +52,7 @@ export default function AuctionLandingPage() {
       </Head>
       
       {/* Hero Section */}
-      <div className="relative pt-32 pb-20 lg:pt-48 lg:pb-32 overflow-hidden flex flex-col items-center justify-center text-center px-4">
+      <div className="relative min-h-[calc(100vh-72px)] pt-32 pb-20 lg:pt-48 lg:pb-32 overflow-hidden flex flex-col items-center justify-center text-center px-4">
         <div 
           className="absolute inset-0 z-0 bg-cover bg-center" 
           style={{ backgroundImage: 'url("https://real-estate-marketplace-uploads.s3.ap-south-1.amazonaws.com/static-assets/images/auction-hero-bg.png")' }}
@@ -89,6 +90,11 @@ export default function AuctionLandingPage() {
 
       <div className="max-w-7xl mx-auto px-4 py-16">
         
+        {/* Buy Ability Calculator */}
+        <section className="mb-20">
+          <BuyAbilityCalculator />
+        </section>
+
         {/* Live & Upcoming Auctions */}
         <section className="mb-20">
           <div className="flex justify-between items-end mb-8">

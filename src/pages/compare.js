@@ -157,7 +157,7 @@ export default function ComparePage() {
                 </thead>
                 <tbody>
                   {rows.map((row, i) => (
-                    <tr key={row.label} className={i % 2 ? 'bg-slate-50 dark:bg-slate-800/50/60 dark:bg-slate-800/40' : ''}>
+                    <tr key={row.label} className={i % 2 ? 'bg-slate-50 dark:bg-slate-800/50' : ''}>
                       <td className="px-4 py-3 text-slate-500 dark:text-slate-400 font-medium">{row.label}</td>
                       {columns.map((p) => (
                         <td key={p._id} className="px-4 py-3 text-slate-700 dark:text-slate-200">{row.render(p)}</td>
