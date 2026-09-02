@@ -107,14 +107,12 @@ export default function SavedPage() {
   return (
     <div className="bg-[#F4F6F9] min-h-screen pb-12">
       {/* Hero Section */}
-      <div className="max-w-7xl mx-auto px-4 pt-6">
-        <div className="w-full rounded-none overflow-hidden shadow-xl">
-          <img 
-            src="https://real-estate-marketplace-uploads.s3.ap-south-1.amazonaws.com/static-assets/images/banners/hero-banner.png" 
-            alt="Skyline Residences - Live Elevated. Life Redefined." 
-            className="w-full h-auto object-cover"
-          />
-        </div>
+      <div className="w-full overflow-hidden">
+        <img 
+          src="https://real-estate-marketplace-uploads.s3.ap-south-1.amazonaws.com/static-assets/images/banners/hero-banner.png" 
+          alt="Skyline Residences - Live Elevated. Life Redefined." 
+          className="w-full h-auto object-cover"
+        />
       </div>
 
       {/* Filter Tabs and Main Content */}
