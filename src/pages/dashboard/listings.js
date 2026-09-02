@@ -109,25 +109,40 @@ export default function DashboardListings() {
         setBoosting(false);
         return;
       }
-      const { data } = await paymentAPI.upgradeListing({ propertyId: boostProperty._id, plan: boostPlan });
+      const { data } = await paymentAPI.upgradeListing({ propertyId: boostProperty._id, tier: boostPlan });
       // If Razorpay order is returned, open payment
-      if (data.data?.orderId) {
+      if (data.data?.orderId || data.data?.id) {
+        const orderId = data.data.orderId || data.data.id;
         const options = {
           key: process.env.NEXT_PUBLIC_RAZORPAY_KEY,
           amount: data.data.amount,
           currency: 'INR',
           name: 'Reality Snap',
           description: `Upgrade Listing to ${boostPlan}`,
-          order_id: data.data.orderId,
-          handler: function (response) {
-            toast.success('Payment successful! Listing boosted.');
-            setShowBoostModal(false);
-            fetchListings();
+          order_id: orderId,
+          handler: async function (response) {
+            try {
+              await paymentAPI.verifyUpgradeListing({
+                propertyId: boostProperty._id,
+                razorpayOrderId: response.razorpay_order_id,
+                razorpayPaymentId: response.razorpay_payment_id,
+                razorpaySignature: response.razorpay_signature,
+                tier: boostPlan
+              });
+              toast.success('Payment successful! Listing boosted.');
+              setShowBoostModal(false);
+              fetchListings();
+            } catch (verifyErr) {
+              toast.error(verifyErr.response?.data?.message || 'Payment verification failed.');
+            }
           },
           prefill: { email: user.email, name: user.name },
           theme: { color: '#6366f1' }
         };
         const rzp = new window.Razorpay(options);
+        rzp.on('payment.failed', function () {
+          toast.error('Payment failed or cancelled.');
+        });
         rzp.open();
       } else {
         toast.success('Listing boosted successfully!');

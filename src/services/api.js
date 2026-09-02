@@ -19,6 +19,13 @@ api.interceptors.request.use((config) => {
 api.interceptors.response.use(
   (response) => response,
   async (error) => {
+    if (error.response?.status === 429) {
+      if (typeof window !== 'undefined') {
+        const toast = require('react-hot-toast').default;
+        toast.error(error.response.data?.message || 'Too many requests. Please try again later.');
+      }
+    }
+
     const originalRequest = error.config;
     if (
       error.response?.status === 401 && 
@@ -368,7 +375,8 @@ export const paymentAPI = {
   applyCoupon: (data) => api.post('/payments/apply-coupon', data),
   getActiveCoupons: () => api.get('/payments/coupons/active'),
   getInvoice: (transactionId) => api.get(`/payments/invoice/${transactionId}`),
-  upgradeListing: (data) => api.post('/payments/upgrade-listing', data),
+  upgradeListing: (data) => api.post('/payments/upgrade-listing/order', data),
+  verifyUpgradeListing: (data) => api.post('/payments/upgrade-listing/verify', data),
   getMySubscription: () => api.get('/payments/subscription/my'),
   getHistory: () => api.get('/payments/subscription/history'),
   cancelSubscription: (id) => api.put(`/payments/subscription/${id}/cancel`),

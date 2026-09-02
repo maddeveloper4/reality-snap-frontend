@@ -7,7 +7,7 @@ import { savedSearchAPI } from '@/services/api';
 import { timeAgo } from '@/utils/cn';
 import toast from 'react-hot-toast';
 import { FiSearch, FiTrash2, FiExternalLink, FiBell } from 'react-icons/fi';
-import DashboardSidebar from '@/components/dashboard/DashboardSidebar';
+import DashboardSidebar from '@/components/layout/DashboardSidebar';
 
 export default function SavedSearchesPage() {
   const router = useRouter();
