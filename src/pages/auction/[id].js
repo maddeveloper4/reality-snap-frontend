@@ -335,9 +335,22 @@ export default function AuctionDetailPage() {
             <div className="flex flex-col md:flex-row md:items-center justify-between gap-4">
               <div className="flex items-center gap-4">
                 <h1 className="text-[40px] font-semibold text-[#000000] leading-tight">{title}</h1>
-                <span className="px-4 py-1.5 rounded-[28px] text-[16px] font-semibold text-white uppercase tracking-wide" style={{ backgroundColor: '#FF1F2A' }}>
-                  {auction.status === 'active' || auction.status === 'live' ? 'Live Auction' : auction.status === 'upcoming' ? 'Upcoming' : auction.status || 'Upcoming'}
-                </span>
+                {(() => {
+                  const s = auction.status;
+                  const config = {
+                    active:    { label: 'Live Auction', bg: '#FF1F2A' },
+                    live:      { label: 'Live Auction', bg: '#FF1F2A' },
+                    upcoming:  { label: 'Upcoming',     bg: '#FF6B00' },
+                    completed: { label: 'Completed',    bg: '#6B7280' },
+                    cancelled: { label: 'Cancelled',    bg: '#4B5563' },
+                  };
+                  const c = config[s] || { label: s || 'Upcoming', bg: '#FF6B00' };
+                  return (
+                    <span className="px-4 py-1.5 rounded-[28px] text-[16px] font-semibold text-white uppercase tracking-wide" style={{ backgroundColor: c.bg }}>
+                      {c.label}
+                    </span>
+                  );
+                })()}
               </div>
               <div className="hidden md:flex items-center gap-2 px-4 py-1.5 bg-[#ECFCE6] rounded-[28px]">
                 <FiCheckCircle size={20} className="text-[#0E9B00]" />
