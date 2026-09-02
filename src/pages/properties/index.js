@@ -291,33 +291,44 @@ export default function PropertiesPage() {
               mapPoints={mapPoints} isDrawingMode={isDrawingMode} setIsDrawingMode={setIsDrawingMode} polygonPoints={polygonPoints} setPolygonPoints={setPolygonPoints} userLocation={userLocation} setUserLocation={setUserLocation} filters={filters} setFilters={setFilters} handleFilter={handleFilter} fetchProperties={fetchProperties} activeMapDropdown={activeMapDropdown} setActiveMapDropdown={setActiveMapDropdown} nearbyPlacesLoading={nearbyPlacesLoading} nearbyPlaces={nearbyPlaces} handleSaveSearch={handleSaveSearch} changeView={changeView} 
             />
           ) : view === 'split' ? (
-            <div className="flex flex-col lg:flex-row gap-6">
-              <div className="lg:w-1/2 xl:w-[55%] space-y-4 overflow-y-auto max-h-[calc(100vh-200px)] custom-scrollbar pr-2">
-                {properties.length === 0 ? (
-                  <div className="text-center py-20 bg-white dark:bg-slate-900 rounded-2xl border border-slate-200 dark:border-slate-800">
-                    <FiMapPin className="mx-auto text-slate-300 mb-4" size={48} />
-                    <h3 className="text-lg font-bold text-[#1D293D]">No properties found</h3>
-                  </div>
-                ) : (
-                  <div className="grid sm:grid-cols-2 gap-4">
-                    {properties.map((property) => (
-                      <PropertyCard
-                        key={property._id}
-                        property={{ ...property, area: property.area ?? property.size, approvalLabel: property.isVerified ? 'RERA' : undefined, listingType: filters.listingType }}
-                        href={`/properties/${property.slug || property._id}`}
-                        postedAgo={timeAgo(property.createdAt)}
-                        saved={!!property.isSaved}
-                        onToggleSave={handleToggleSave}
-                      />
-                    ))}
-                  </div>
-                )}
+            <div className="flex flex-col gap-6">
+              <div className="flex flex-col md:flex-row md:items-start justify-between gap-4 mb-2">
+                <div>
+                  <h2 className="text-3xl font-bold text-[#1D293D] dark:text-white mb-2">Find Home on the Maps</h2>
+                  <p className="text-slate-500 dark:text-slate-400 text-sm">Pan and zoom across the map to explore listings with live price pins - tap a pin to preview the home.</p>
+                </div>
+                <button onClick={() => changeView('map')} className="shrink-0 inline-flex items-center gap-2 px-5 py-2.5 bg-[#0E9B00] text-white rounded-full text-sm font-bold shadow hover:bg-[#0F7715] transition-colors">
+                  <FiMap size={16} /> Open full map search
+                </button>
               </div>
-              <div className="lg:w-1/2 xl:w-[45%] h-[500px] lg:h-[calc(100vh-200px)] sticky top-24 rounded-2xl overflow-hidden shadow-sm border border-slate-200 dark:border-slate-800 relative z-0">
-                <PropertyMapView 
-                  inline={true}
-                  mapPoints={mapPoints} isDrawingMode={isDrawingMode} setIsDrawingMode={setIsDrawingMode} polygonPoints={polygonPoints} setPolygonPoints={setPolygonPoints} userLocation={userLocation} setUserLocation={setUserLocation} filters={filters} setFilters={setFilters} handleFilter={handleFilter} fetchProperties={fetchProperties} activeMapDropdown={activeMapDropdown} setActiveMapDropdown={setActiveMapDropdown} nearbyPlacesLoading={nearbyPlacesLoading} nearbyPlaces={nearbyPlaces} handleSaveSearch={handleSaveSearch} changeView={changeView} 
-                />
+              <div className="flex flex-col lg:flex-row gap-6">
+                <div className="lg:w-1/2 xl:w-[55%] h-[500px] lg:h-[calc(100vh-250px)] sticky top-24 rounded-2xl overflow-hidden shadow-sm border border-slate-200 dark:border-slate-800 relative z-0">
+                  <PropertyMapView 
+                    inline={true}
+                    mapPoints={mapPoints} isDrawingMode={isDrawingMode} setIsDrawingMode={setIsDrawingMode} polygonPoints={polygonPoints} setPolygonPoints={setPolygonPoints} userLocation={userLocation} setUserLocation={setUserLocation} filters={filters} setFilters={setFilters} handleFilter={handleFilter} fetchProperties={fetchProperties} activeMapDropdown={activeMapDropdown} setActiveMapDropdown={setActiveMapDropdown} nearbyPlacesLoading={nearbyPlacesLoading} nearbyPlaces={nearbyPlaces} handleSaveSearch={handleSaveSearch} changeView={changeView} 
+                  />
+                </div>
+                <div className="lg:w-1/2 xl:w-[45%] space-y-4 overflow-y-auto max-h-[calc(100vh-250px)] custom-scrollbar pr-2">
+                  {properties.length === 0 ? (
+                    <div className="text-center py-20 bg-white dark:bg-slate-900 rounded-2xl border border-slate-200 dark:border-slate-800">
+                      <FiMapPin className="mx-auto text-slate-300 mb-4" size={48} />
+                      <h3 className="text-lg font-bold text-[#1D293D] dark:text-white">No properties found</h3>
+                    </div>
+                  ) : (
+                    <div className="grid sm:grid-cols-2 gap-4">
+                      {properties.map((property) => (
+                        <PropertyCard
+                          key={property._id}
+                          property={{ ...property, area: property.area ?? property.size, approvalLabel: property.isVerified ? 'RERA' : undefined, listingType: filters.listingType }}
+                          href={`/properties/${property.slug || property._id}`}
+                          postedAgo={timeAgo(property.createdAt)}
+                          saved={!!property.isSaved}
+                          onToggleSave={handleToggleSave}
+                        />
+                      ))}
+                    </div>
+                  )}
+                </div>
               </div>
             </div>
           ) : properties.length === 0 ? (
