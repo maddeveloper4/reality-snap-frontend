@@ -63,10 +63,10 @@ export default function WonAuctionsPage() {
       ) : (
         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
           {auctions.map((auction) => (
-            <div key={auction._id} className="bg-white dark:bg-slate-800 rounded-[20px] border border-slate-200 dark:border-slate-700 overflow-hidden shadow-sm hover:shadow-md transition-shadow">
+            <div key={auction.auctionId} className="bg-white dark:bg-slate-800 rounded-[20px] border border-slate-200 dark:border-slate-700 overflow-hidden shadow-sm hover:shadow-md transition-shadow">
               <div className="relative h-48">
                 <ImageWithFallback
-                  src={auction.property?.images?.[0] || 'https://images.unsplash.com/photo-1512917774080-9991f1c4c750?auto=format&fit=crop&w=800&q=80'}
+                  src={auction.property?.image || 'https://images.unsplash.com/photo-1512917774080-9991f1c4c750?auto=format&fit=crop&w=800&q=80'}
                   alt={auction.property?.title || 'Property Image'}
                   className="w-full h-full object-cover"
                 />
@@ -76,14 +76,18 @@ export default function WonAuctionsPage() {
               </div>
               <div className="p-5">
                 <h3 className="font-bold text-lg text-slate-900 dark:text-white mb-2 line-clamp-1">{auction.property?.title}</h3>
-                <p className="text-sm text-slate-500 dark:text-slate-400 mb-4 line-clamp-1">{auction.property?.location?.city}, {auction.property?.location?.state}</p>
+                <p className="text-sm text-slate-500 dark:text-slate-400 mb-4 line-clamp-1">{auction.property?.location}</p>
                 <div className="flex justify-between items-center bg-slate-50 dark:bg-slate-900/50 p-3 rounded-xl mb-4">
                   <div>
                     <p className="text-xs text-slate-500 dark:text-slate-400">Winning Bid</p>
-                    <p className="font-bold text-brand-600">{formatCurrency(auction.winningBidAmount || auction.currentBid)}</p>
+                    <p className="font-bold text-brand-600">{formatCurrency(auction.winningBid)}</p>
+                  </div>
+                  <div className="text-right">
+                    <p className="text-xs text-slate-500 dark:text-slate-400">Status</p>
+                    <p className="font-medium text-slate-700 dark:text-slate-300 text-sm">{auction.nextSteps}</p>
                   </div>
                 </div>
-                <Link href={`/auction/${auction._id}`} className="block w-full text-center bg-brand-600 hover:bg-brand-700 text-white font-medium py-2 rounded-xl transition-colors">
+                <Link href={`/auction/${auction.auctionId}`} className="block w-full text-center bg-brand-600 hover:bg-brand-700 text-white font-medium py-2 rounded-xl transition-colors">
                   View Details
                 </Link>
                 {/* CTA placeholder for future implementation of Payment/Contract steps */}

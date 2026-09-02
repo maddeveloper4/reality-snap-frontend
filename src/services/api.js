@@ -260,6 +260,7 @@ export const auctionAPI = {
   inquire: (id, data) => api.post(`/auctions/${id}/inquire`, data),
   register: (id, data) => api.post(`/auctions/${id}/register`, data),
   placeBid: (id, data) => api.post(`/auctions/${id}/bid`, data),
+  complete: (id) => api.patch(`/auctions/${id}/complete`),
   lockEmd: (id, data) => api.post(`/auctions/${id}/emd/lock`, data),
   getMyRegistration: (id) => api.get(`/auctions/${id}/my-registration`),
   getMyAuctions: () => api.get('/auctions/my-auctions'),

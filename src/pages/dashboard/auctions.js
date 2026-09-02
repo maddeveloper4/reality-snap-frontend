@@ -4,8 +4,9 @@ import { useRouter } from 'next/router';
 import { useAuth } from '@/context/AuthContext';
 import { auctionAPI } from '@/services/api';
 import { formatPrice } from '@/utils/cn';
-import { FiActivity, FiEye, FiTrash2, FiPlus, FiEdit2, FiDollarSign } from 'react-icons/fi';
+import { FiActivity, FiEye, FiTrash2, FiPlus, FiEdit2, FiDollarSign, FiCheckCircle } from 'react-icons/fi';
 import EmptyState from '@/components/common/EmptyState';
+import toast from 'react-hot-toast';
 
 export default function DashboardAuctions() {
   const { user, loading: authLoading } = useAuth();
@@ -37,8 +38,22 @@ export default function DashboardAuctions() {
     try {
       await auctionAPI.delete(id);
       setAuctions(auctions.filter(a => a._id !== id));
+      toast.success('Auction deleted successfully');
     } catch (err) {
       console.error(err);
+      toast.error('Failed to delete auction');
+    }
+  };
+
+  const handleComplete = async (id) => {
+    if (!confirm('Are you sure you want to mark this auction as completed? The highest bidder will be declared the winner.')) return;
+    try {
+      await auctionAPI.complete(id);
+      setAuctions(auctions.map(a => a._id === id ? { ...a, status: 'completed' } : a));
+      toast.success('Auction marked as completed');
+    } catch (err) {
+      console.error(err);
+      toast.error(err.response?.data?.message || 'Failed to complete auction');
     }
   };
 
@@ -110,6 +125,11 @@ export default function DashboardAuctions() {
                             </Link>
                             {user?.role !== 'buyer' && (
                               <>
+                                {(auction.status === 'live' || auction.status === 'active') && (
+                                  <button onClick={() => handleComplete(auction._id)} className="p-2 hover:bg-green-50 text-green-600 rounded-lg" title="Mark as Completed">
+                                    <FiCheckCircle size={16} />
+                                  </button>
+                                )}
                                 <Link href={`/dashboard/edit-auction/${auction._id}`} className="p-2 hover:bg-slate-100 dark:hover:bg-slate-700 rounded-lg text-brand-600" title="Edit Auction">
                                   <FiEdit2 size={16} />
                                 </Link>
