@@ -541,14 +541,14 @@ export default function AuctionDetailPage() {
                           <FiCheckCircle size={18} className="text-green-600" /> {auction.status === 'completed' ? 'Auction Completed' : 'EMD Locked & Registered'}
                         </button>
                       )
-                    ) : (
+                    ) : auction.status !== 'completed' ? (
                       <button
                         className="w-full bg-green-600 text-white font-bold rounded-xl py-4 hover:bg-green-700 transition-colors shadow-md shadow-green-600/20"
                         onClick={() => setShowRegModal(true)}
                       >
                         Register for Auction
                       </button>
-                    )}
+                    ) : null}
                   </div>
                 </div>
               </div>
