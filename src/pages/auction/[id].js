@@ -9,7 +9,7 @@ import { FiMapPin, FiDownload, FiCheckCircle, FiFileText, FiMap, FiX } from 'rea
 import { useAuth } from '@/context/AuthContext';
 import toast from 'react-hot-toast';
 
-import DocumentViewerModal from '@/components/common/DocumentViewerModal';
+
 import ImageWithFallback from '@/components/common/ImageWithFallback';
 
 const loadRazorpay = () => {
@@ -46,7 +46,7 @@ export default function AuctionDetailPage() {
   const [showBidModal, setShowBidModal] = useState(false);
   const [bidAmount, setBidAmount] = useState('');
   const [bidLoading, setBidLoading] = useState(false);
-  
+
   // Document Viewer State
   const [viewDocument, setViewDocument] = useState(null);
   const [selectedImageIndex, setSelectedImageIndex] = useState(0);
@@ -58,7 +58,7 @@ export default function AuctionDetailPage() {
 
   useEffect(() => {
     if (!id) return;
-    
+
     const fetchAuction = async () => {
       try {
         setLoading(true);
@@ -70,7 +70,7 @@ export default function AuctionDetailPage() {
         setLoading(false);
       }
     };
-    
+
     fetchAuction();
   }, [id]);
 
@@ -95,10 +95,10 @@ export default function AuctionDetailPage() {
       router.push('/auth/login');
       return;
     }
-    
+
     setRegLoading(true);
     try {
-      await auctionAPI.register(auction._id, {}); 
+      await auctionAPI.register(auction._id, {});
       toast.success('Successfully registered for auction! Please pay your EMD.');
       setIsRegistered(true);
       setShowRegModal(false);
@@ -119,9 +119,9 @@ export default function AuctionDetailPage() {
         setEmdLoading(false);
         return;
       }
-      
+
       const emdAmount = auction.emdAmount || (auction.reservePrice * 0.1) || (auction.startingBid * 0.1) || 500000;
-      
+
       const options = {
         key: process.env.NEXT_PUBLIC_RAZORPAY_KEY,
         amount: Math.round(emdAmount * 100),
@@ -131,9 +131,9 @@ export default function AuctionDetailPage() {
         handler: async function (response) {
           try {
             toast.loading('Verifying payment...', { id: 'emd-payment' });
-            await auctionAPI.lockEmd(auction._id, { 
+            await auctionAPI.lockEmd(auction._id, {
               depositAmount: emdAmount,
-              depositTransactionId: response.razorpay_payment_id 
+              depositTransactionId: response.razorpay_payment_id
             });
             toast.success('EMD Paid successfully! You are now eligible to bid.', { id: 'emd-payment' });
             setEmdStatus('locked');
@@ -149,7 +149,7 @@ export default function AuctionDetailPage() {
         },
         theme: { color: '#f59e0b' }
       };
-      
+
       const paymentObject = new window.Razorpay(options);
       paymentObject.on('payment.failed', function (response) {
         toast.error(`Payment failed: ${response.error.description}`);
@@ -173,11 +173,11 @@ export default function AuctionDetailPage() {
         setEscrowLoading(false);
         return;
       }
-      
+
       const emdAmount = auction.emdAmount || (auction.reservePrice * 0.1) || (auction.startingBid * 0.1) || 500000;
       const winningBid = auction.winningBid?.amount || auction.currentHighestBid;
       const remainingBalance = winningBid - emdAmount;
-      
+
       const options = {
         key: process.env.NEXT_PUBLIC_RAZORPAY_KEY,
         amount: Math.round(remainingBalance * 100),
@@ -203,7 +203,7 @@ export default function AuctionDetailPage() {
         },
         theme: { color: '#9333ea' }
       };
-      
+
       const paymentObject = new window.Razorpay(options);
       paymentObject.on('payment.failed', function (response) {
         toast.error(`Payment failed: ${response.error.description}`);
@@ -223,7 +223,7 @@ export default function AuctionDetailPage() {
       router.push('/auth/login');
       return;
     }
-    
+
     setBidLoading(true);
     try {
       await auctionAPI.placeBid(auction._id, { bidAmount: Number(bidAmount) });
@@ -296,7 +296,7 @@ export default function AuctionDetailPage() {
               </div>
               <p className="text-slate-500 dark:text-slate-400 flex items-center gap-2"><FiMapPin className="text-brand-500" /> {location}</p>
             </div>
-            
+
             <div className="flex flex-col md:items-end gap-2 text-sm text-slate-600 dark:text-slate-300">
               <div className="flex items-center gap-2">
                 <div className="w-6 h-6 bg-slate-100 dark:bg-slate-800 rounded-full flex items-center justify-center font-bold text-brand-600">B</div>
@@ -308,10 +308,10 @@ export default function AuctionDetailPage() {
         </div>
 
         <div className="flex flex-col lg:flex-row gap-6">
-          
+
           {/* Left Column: Images & Details */}
           <div className="lg:w-2/3 space-y-6">
-            
+
             {/* Gallery */}
             <div className="bg-white dark:bg-slate-900 rounded-2xl p-4 shadow-sm border border-slate-200 dark:border-slate-800">
               <div className="h-[400px] md:h-[500px] rounded-xl overflow-hidden mb-4 bg-slate-100 dark:bg-slate-800">
@@ -320,8 +320,8 @@ export default function AuctionDetailPage() {
               {images.length > 1 && (
                 <div className="flex gap-4 overflow-x-auto pb-2">
                   {images.map((img, i) => (
-                    <div 
-                      key={i} 
+                    <div
+                      key={i}
                       onClick={() => setSelectedImageIndex(i)}
                       className={`w-32 h-24 flex-shrink-0 rounded-lg overflow-hidden border-2 cursor-pointer transition-all ${selectedImageIndex === i ? 'border-brand-500 opacity-100' : 'border-slate-200 dark:border-slate-800 opacity-70 hover:opacity-100'} bg-slate-100 dark:bg-slate-800`}
                     >
@@ -353,12 +353,12 @@ export default function AuctionDetailPage() {
                   <p className="font-bold text-slate-900 dark:text-white">{auction.property?.area?.superBuiltup || 4500} Sq. Ft.</p>
                 </div>
               </div>
-              
+
               <h3 className="font-bold text-slate-900 dark:text-white mb-2">Description</h3>
               <p className="text-slate-600 dark:text-slate-300 text-sm leading-relaxed mb-6">
                 {auction.property?.description || 'A spacious property located in a prime locality with modern architecture and premium fittings.'}
               </p>
-              
+
               <h3 className="font-bold text-slate-900 dark:text-white mb-2">Property Address</h3>
               <p className="text-slate-600 dark:text-slate-300 text-sm">
                 {location}, {auction.property?.address?.state || 'Telangana'} - {auction.property?.address?.pincode || '500000'}
@@ -379,16 +379,16 @@ export default function AuctionDetailPage() {
                   </div>
                   <a href={`mailto:${auction.bankDetails?.email || 'recovery@bank.com'}?subject=Inquiry regarding Auction ID: ${auction.auctionId || auction._id}`} className="inline-block text-center text-brand-600 font-bold text-sm border border-brand-200 rounded-lg px-4 py-2 hover:bg-brand-50 transition-colors">Contact Bank</a>
                 </div>
-                
+
                 <div className="flex-1 space-y-4">
                   <div>
-                     <p className="text-xs text-slate-500 dark:text-slate-400 font-bold uppercase">Authorized Officer</p>
-                     <p className="font-semibold text-slate-800 dark:text-slate-200">{auction.bankDetails?.contactPerson || 'Rajesh Kumar'}</p>
+                    <p className="text-xs text-slate-500 dark:text-slate-400 font-bold uppercase">Authorized Officer</p>
+                    <p className="font-semibold text-slate-800 dark:text-slate-200">{auction.bankDetails?.contactPerson || 'Rajesh Kumar'}</p>
                   </div>
                   <div>
-                     <p className="text-xs text-slate-500 dark:text-slate-400 font-bold uppercase">Contact</p>
-                     <p className="font-semibold text-slate-800 dark:text-slate-200">{auction.bankDetails?.phone || '+91 800 2349 1234'}</p>
-                     <p className="text-brand-600 text-sm">{auction.bankDetails?.email || 'recovery@bank.com'}</p>
+                    <p className="text-xs text-slate-500 dark:text-slate-400 font-bold uppercase">Contact</p>
+                    <p className="font-semibold text-slate-800 dark:text-slate-200">{auction.bankDetails?.phone || '+91 800 2349 1234'}</p>
+                    <p className="text-brand-600 text-sm">{auction.bankDetails?.email || 'recovery@bank.com'}</p>
                   </div>
                 </div>
               </div>
@@ -396,27 +396,27 @@ export default function AuctionDetailPage() {
 
             {/* Property Location Map */}
             <div className="bg-white dark:bg-slate-900 rounded-2xl p-6 shadow-sm border border-slate-200 dark:border-slate-800">
-               <h2 className="text-xl font-bold text-slate-900 dark:text-white mb-6 border-b border-slate-100 dark:border-slate-800 pb-4">Property Location</h2>
-               <div className="w-full h-64 bg-slate-200 dark:bg-slate-700 rounded-xl overflow-hidden relative border border-slate-300 dark:border-slate-700 z-0">
-                  <PropertyMap
-                    properties={[{ ...auction.property, coords: auction.property?.location?.coordinates ? { lng: auction.property.location.coordinates[0], lat: auction.property.location.coordinates[1] } : { lat: 17.3850, lng: 78.4867 } }]}
-                    center={auction.property?.location?.coordinates ? { lng: auction.property.location.coordinates[0], lat: auction.property.location.coordinates[1] } : { lat: 17.3850, lng: 78.4867 }}
-                    zoom={15}
-                  />
-               </div>
+              <h2 className="text-xl font-bold text-slate-900 dark:text-white mb-6 border-b border-slate-100 dark:border-slate-800 pb-4">Property Location</h2>
+              <div className="w-full h-64 bg-slate-200 dark:bg-slate-700 rounded-xl overflow-hidden relative border border-slate-300 dark:border-slate-700 z-0">
+                <PropertyMap
+                  properties={[{ ...auction.property, coords: auction.property?.location?.coordinates ? { lng: auction.property.location.coordinates[0], lat: auction.property.location.coordinates[1] } : { lat: 17.3850, lng: 78.4867 } }]}
+                  center={auction.property?.location?.coordinates ? { lng: auction.property.location.coordinates[0], lat: auction.property.location.coordinates[1] } : { lat: 17.3850, lng: 78.4867 }}
+                  zoom={15}
+                />
+              </div>
             </div>
-            
+
           </div>
 
           {/* Right Column: Highlights & Actions */}
           <div className="lg:w-1/3">
             <div className="sticky top-24 space-y-6">
-              
+
               {/* Highlights Card */}
               <div className="bg-white dark:bg-slate-900 rounded-2xl shadow-lg border border-slate-200 dark:border-slate-800 overflow-hidden">
                 <div className="p-6">
                   <h2 className="text-lg font-bold text-slate-900 dark:text-white mb-6">Auction Highlights</h2>
-                  
+
                   <div className="grid grid-cols-2 gap-y-6 gap-x-4 mb-6">
                     <div>
                       <p className="text-xs text-slate-500 dark:text-slate-400 font-medium mb-1">Reserve Price</p>
@@ -437,14 +437,14 @@ export default function AuctionDetailPage() {
                   </div>
 
                   <AuctionTimer startTime={auction.startTime} endTime={auction.endTime} status={auction.status} />
-                  
+
                   <div className="mt-8 space-y-3">
                     <button onClick={handleDownloadBrochure} className="w-full bg-white dark:bg-slate-900 border border-brand-200 text-brand-600 font-bold rounded-xl py-4 flex items-center justify-center gap-2 hover:bg-brand-50 transition-colors shadow-sm">
                       <FiDownload /> Download Brochure
                     </button>
                     {isRegistered ? (
                       (auction.status === 'active' || auction.status === 'live') && emdStatus === 'locked' ? (
-                        <button 
+                        <button
                           className="w-full bg-brand-600 text-white font-bold rounded-xl py-4 hover:bg-brand-700 transition-colors shadow-md shadow-brand-600/20 flex items-center justify-center gap-2 text-lg"
                           onClick={() => setShowBidModal(true)}
                         >
@@ -452,14 +452,14 @@ export default function AuctionDetailPage() {
                         </button>
                       ) : auction.status === 'completed' && (registration?.status === 'won' || auction?.winningBid?.bidder === user?._id) ? (
                         registration?.escrowSettled ? (
-                          <button 
+                          <button
                             className="w-full bg-slate-100 dark:bg-slate-800 text-green-700 font-bold rounded-xl py-4 flex items-center justify-center gap-2 cursor-not-allowed border border-green-200"
                             disabled
                           >
                             <FiCheckCircle size={18} /> Escrow Settled
                           </button>
                         ) : (
-                          <button 
+                          <button
                             className="w-full bg-purple-600 text-white font-bold rounded-xl py-4 hover:bg-purple-700 transition-colors shadow-md shadow-purple-600/20 flex items-center justify-center gap-2 text-lg animate-pulse"
                             onClick={() => setShowEscrowModal(true)}
                           >
@@ -467,14 +467,14 @@ export default function AuctionDetailPage() {
                           </button>
                         )
                       ) : emdStatus === 'pending' && auction.status !== 'completed' ? (
-                        <button 
+                        <button
                           className="w-full bg-amber-500 text-white font-bold rounded-xl py-4 hover:bg-amber-600 transition-colors shadow-md shadow-amber-500/20 flex items-center justify-center gap-2"
                           onClick={() => setShowEmdModal(true)}
                         >
                           Pay EMD to Bid
                         </button>
                       ) : (
-                        <button 
+                        <button
                           className="w-full bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-300 font-bold rounded-xl py-4 flex items-center justify-center gap-2 cursor-not-allowed border border-slate-200 dark:border-slate-800"
                           disabled
                         >
@@ -482,7 +482,7 @@ export default function AuctionDetailPage() {
                         </button>
                       )
                     ) : (
-                      <button 
+                      <button
                         className="w-full bg-green-600 text-white font-bold rounded-xl py-4 hover:bg-green-700 transition-colors shadow-md shadow-green-600/20"
                         onClick={() => setShowRegModal(true)}
                       >
@@ -507,7 +507,7 @@ export default function AuctionDetailPage() {
                   </div>
                   <div className="flex justify-between items-start text-sm">
                     <span className="text-slate-500 dark:text-slate-400 font-medium">Inspection Date</span>
-                    <span className="font-bold text-slate-900 dark:text-white text-right">15 May 2026<br/>11:00 AM - 04:00 PM</span>
+                    <span className="font-bold text-slate-900 dark:text-white text-right">15 May 2026<br />11:00 AM - 04:00 PM</span>
                   </div>
                   <div className="flex justify-between items-center text-sm">
                     <span className="text-slate-500 dark:text-slate-400 font-medium">EMD Payment Mode</span>
@@ -527,7 +527,7 @@ export default function AuctionDetailPage() {
                 const loanPrincipal = propertyValue - downPaymentAmt;
                 const monthlyInterestRate = interestRate / 12 / 100;
                 const totalMonths = loanTenureYears * 12;
-                const emi = loanPrincipal > 0 && monthlyInterestRate > 0 
+                const emi = loanPrincipal > 0 && monthlyInterestRate > 0
                   ? (loanPrincipal * monthlyInterestRate * Math.pow(1 + monthlyInterestRate, totalMonths)) / (Math.pow(1 + monthlyInterestRate, totalMonths) - 1)
                   : 0;
 
@@ -537,7 +537,7 @@ export default function AuctionDetailPage() {
                       <span>Buy Ability Calculator</span>
                       <span className="text-xs font-bold bg-brand-50 text-brand-600 px-2 py-1 rounded">Beta</span>
                     </h3>
-                    
+
                     <div className="space-y-5">
                       <div>
                         <div className="flex justify-between items-center mb-2">
@@ -600,8 +600,8 @@ export default function AuctionDetailPage() {
                   <h3 className="font-bold text-slate-900 dark:text-white mb-4 pb-2 border-b border-slate-100 dark:border-slate-800">Legal Documents</h3>
                   <div className="space-y-3">
                     {auction.documents.map((doc, idx) => (
-                      <a 
-                        key={idx} 
+                      <a
+                        key={idx}
                         href={doc.url}
                         target="_blank"
                         rel="noopener noreferrer"
@@ -627,11 +627,11 @@ export default function AuctionDetailPage() {
 
             </div>
           </div>
-          
+
         </div>
       </div>
 
-      
+
 
 
       {/* Registration Modal */}
@@ -679,12 +679,12 @@ export default function AuctionDetailPage() {
                   <p className="text-sm font-bold text-brand-600">+{formatPrice(auction.bidIncrement || 500000)}</p>
                 </div>
               </div>
-              
+
               <div className="mb-6">
                 <label className="block text-sm font-bold text-slate-700 dark:text-slate-300 mb-2">Your Bid Amount</label>
                 <div className="relative">
                   <span className="absolute left-4 top-1/2 -translate-y-1/2 text-slate-500 dark:text-slate-400 font-bold">₹</span>
-                  <input 
+                  <input
                     type="number"
                     className="w-full pl-8 pr-4 py-3 bg-white dark:bg-slate-900 border-2 border-slate-200 dark:border-slate-800 rounded-xl font-bold text-lg focus:outline-none focus:border-brand-500"
                     placeholder="Enter amount"
@@ -701,9 +701,9 @@ export default function AuctionDetailPage() {
 
               <div className="flex justify-end gap-3">
                 <button onClick={() => setShowBidModal(false)} className="px-5 py-2.5 rounded-lg border border-slate-300 dark:border-slate-700 text-sm font-medium text-slate-700 dark:text-slate-300 hover:bg-slate-50 dark:bg-slate-800/50">Cancel</button>
-                <button 
-                  onClick={handlePlaceBid} 
-                  disabled={bidLoading || !bidAmount || Number(bidAmount) < ((auction.currentHighestBid || auction.reservePrice) + (auction.bidIncrement || 500000))} 
+                <button
+                  onClick={handlePlaceBid}
+                  disabled={bidLoading || !bidAmount || Number(bidAmount) < ((auction.currentHighestBid || auction.reservePrice) + (auction.bidIncrement || 500000))}
                   className="px-5 py-2.5 rounded-lg bg-brand-600 text-white text-sm font-medium hover:bg-brand-700 disabled:opacity-50"
                 >
                   {bidLoading ? 'Placing Bid...' : 'Submit Bid'}
@@ -730,16 +730,16 @@ export default function AuctionDetailPage() {
                 </div>
               </div>
               <p className="text-sm text-slate-600 dark:text-slate-300 mb-6 leading-relaxed">
-                To participate in the live auction, you must lock in your EMD. This amount is fully refundable if you do not win the auction. 
+                To participate in the live auction, you must lock in your EMD. This amount is fully refundable if you do not win the auction.
               </p>
               <div className="bg-amber-50 text-amber-700 text-xs p-4 rounded-xl border border-amber-200 mb-6">
                 <strong>Simulated Payment:</strong> In a real environment, this would open a Razorpay or Stripe checkout. Click 'Pay Now' to simulate a successful transaction.
               </div>
               <div className="flex justify-end gap-3">
                 <button onClick={() => setShowEmdModal(false)} className="px-5 py-2.5 rounded-lg border border-slate-300 dark:border-slate-700 text-sm font-medium text-slate-700 dark:text-slate-300 hover:bg-slate-50 dark:bg-slate-800/50">Cancel</button>
-                <button 
-                  onClick={handleLockEmd} 
-                  disabled={emdLoading} 
+                <button
+                  onClick={handleLockEmd}
+                  disabled={emdLoading}
                   className="px-5 py-2.5 rounded-lg bg-amber-500 text-white text-sm font-bold hover:bg-amber-600 disabled:opacity-50"
                 >
                   {emdLoading ? 'Processing...' : 'Pay Now'}
@@ -780,9 +780,9 @@ export default function AuctionDetailPage() {
               </p>
               <div className="flex justify-end gap-3">
                 <button onClick={() => setShowEscrowModal(false)} className="px-5 py-2.5 rounded-lg border border-slate-300 dark:border-slate-700 text-sm font-medium text-slate-700 dark:text-slate-300 hover:bg-slate-50 dark:bg-slate-800/50">Cancel</button>
-                <button 
-                  onClick={handleSettleEscrow} 
-                  disabled={escrowLoading} 
+                <button
+                  onClick={handleSettleEscrow}
+                  disabled={escrowLoading}
                   className="px-5 py-2.5 rounded-lg bg-purple-600 text-white text-sm font-bold hover:bg-purple-700 disabled:opacity-50"
                 >
                   {escrowLoading ? 'Processing...' : 'Settle Now'}
