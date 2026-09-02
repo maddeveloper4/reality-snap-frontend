@@ -16,7 +16,7 @@ export default function PropertyHero({
 }) {
   return (
     <>
-      <div className="absolute top-0 left-0 right-0 h-[calc(100vh-64px)] z-0">
+      <div className="absolute top-0 left-0 lg:-left-20 right-0 h-[calc(100vh-64px)] z-0">
         <img
           src={isRent ? "https://real-estate-marketplace-uploads.s3.ap-south-1.amazonaws.com/static-assets/images/rent-hero.jpg" : "https://real-estate-marketplace-uploads.s3.ap-south-1.amazonaws.com/static-assets/images/banners/hero-bg.png"}
           alt="Hero Background"

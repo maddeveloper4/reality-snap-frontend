@@ -57,7 +57,7 @@ export default function ProjectsPage() {
     <div className="max-w-7xl mx-auto px-4 py-8">
       {/* Hero */}
       <div className="bg-gradient-to-br from-brand-600 to-brand-800 rounded-2xl p-8 md:p-12 text-white mb-8">
-        <h1 className="text-3xl font-bold mb-3">New Projects Hub</h1>
+        <h1 className="text-4xl md:text-5xl font-bold mb-4 drop-shadow-md text-white">New Projects Hub</h1>
         <p className="text-brand-100 max-w-xl mb-6">Explore under-construction and upcoming residential and commercial developments with RERA details, floor plans, and AI investment reports.</p>
         <div className="flex flex-wrap gap-6 text-sm">
           <div><span className="text-2xl font-bold">{stats.totalProjects || 0}</span><br />Projects Listed</div>
