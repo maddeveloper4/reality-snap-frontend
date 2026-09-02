@@ -1,5 +1,4 @@
 import { useState, useEffect } from 'react';
-import DashboardLayout from '@/components/layout/DashboardLayout';
 import { useAuth } from '@/context/AuthContext';
 import { useRouter } from 'next/router';
 import { auctionAPI } from '@/services/api';
@@ -40,7 +39,7 @@ export default function WonAuctionsPage() {
   if (!user) return null;
 
   return (
-    <DashboardLayout>
+    <div className="min-h-screen bg-slate-50 dark:bg-[var(--background)] p-4 lg:p-8 max-w-[1400px] mx-auto">
       <div className="mb-8">
         <h1 className="text-2xl font-bold text-slate-900 dark:text-white">Won Auctions</h1>
         <p className="text-slate-500 dark:text-slate-400">Manage the properties you have successfully won at auction.</p>
@@ -99,6 +98,6 @@ export default function WonAuctionsPage() {
           ))}
         </div>
       )}
-    </DashboardLayout>
+    </div>
   );
 }
