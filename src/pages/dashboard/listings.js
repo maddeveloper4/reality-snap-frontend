@@ -6,7 +6,7 @@ import { propertyAPI, aiAPI, paymentAPI } from '@/services/api';
 import { formatPrice } from '@/utils/cn';
 import { FiDollarSign, FiPlus, FiEdit2, FiTrash2, FiEye, FiHome,  FiStar, FiZap, FiUploadCloud, FiImage, FiX } from 'react-icons/fi';
 import toast from 'react-hot-toast';
-
+ 
 const loadRazorpay = () => {
   return new Promise((resolve) => {
     if (window.Razorpay) return resolve(true);
