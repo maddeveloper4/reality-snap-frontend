@@ -23,8 +23,7 @@ export default function SavedPage() {
   const [debouncedSearch, setDebouncedSearch] = useState('');
 
   useEffect(() => {
-    const timer = setTimeout(() => setDebouncedSearch(searchQuery), 500);
-    return () => clearTimeout(timer);
+    // Only fetch saved properties on filter changes, search is handled by button click
   }, [searchQuery]);
 
   useEffect(() => {
@@ -163,8 +162,8 @@ export default function SavedPage() {
         </div>
 
         {/* Search Bar Row */}
-        <div className="mb-8">
-          <div className="relative max-w-md">
+        <div className="mb-8 flex gap-2 max-w-md">
+          <div className="relative flex-1">
             <div className="absolute inset-y-0 left-0 pl-3 flex items-center pointer-events-none">
               <svg className="h-5 w-5 text-slate-400" viewBox="0 0 20 20" fill="currentColor">
                 <path fillRule="evenodd" d="M8 4a4 4 0 100 8 4 4 0 000-8zM2 8a6 6 0 1110.89 3.476l4.817 4.817a1 1 0 01-1.414 1.414l-4.816-4.816A6 6 0 012 8z" clipRule="evenodd" />
@@ -175,9 +174,16 @@ export default function SavedPage() {
               placeholder="Search saved properties by name or locality..."
               value={searchQuery}
               onChange={(e) => setSearchQuery(e.target.value)}
-              className="block w-full pl-10 pr-3 py-2 border border-slate-200 dark:border-slate-800 rounded-lg leading-5 bg-white dark:bg-slate-900 placeholder-slate-400 focus:outline-none focus:ring-1 focus:ring-[#0E9B00] focus:border-[#0E9B00] sm:text-sm transition-colors"
+              onKeyDown={(e) => e.key === 'Enter' && setDebouncedSearch(searchQuery)}
+              className="block w-full pl-10 pr-3 py-2 border border-slate-200 dark:border-slate-800 rounded-lg leading-5 bg-white dark:bg-slate-900 placeholder-slate-400 focus:outline-none focus:ring-1 focus:ring-brand-500 focus:border-brand-500 sm:text-sm transition-colors"
             />
           </div>
+          <button 
+            onClick={() => setDebouncedSearch(searchQuery)}
+            className="px-4 py-2 bg-brand-600 text-white rounded-lg text-sm font-medium hover:bg-brand-700 transition-colors"
+          >
+            Search
+          </button>
         </div>
 
          <h2 className="text-xl font-semibold text-[#1D293D] mb-6">{stats.total || properties.length} Saved Properties</h2>
