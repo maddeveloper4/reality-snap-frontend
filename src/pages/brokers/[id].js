@@ -129,7 +129,7 @@ export default function BrokerDetailPage() {
               <div className="flex-1 text-center md:text-left text-white mt-2">
                 <div className="flex flex-col md:flex-row items-center md:items-start justify-between gap-4">
                   <div>
-                    <div className="inline-flex items-center gap-1.5 px-3 py-1 bg-white dark:bg-slate-900/20 rounded-lg text-xs font-bold text-white mb-3 backdrop-blur-sm">
+                    <div className="inline-flex items-center gap-1.5 px-3 py-1 bg-white dark:bg-slate-900/20 rounded-lg text-xs font-bold text-[#222222] mb-3 backdrop-blur-sm">
                       <FiCheckCircle className="text-[#0E9B00]" size={14} /> Verified
                     </div>
                     <h1 className="text-3xl md:text-4xl font-bold text-white mb-1">{agentName}</h1>
@@ -137,11 +137,11 @@ export default function BrokerDetailPage() {
 
                     <div className="flex flex-wrap items-center justify-center md:justify-start gap-4 text-sm text-white/90">
                       <span className="flex items-center gap-1.5"><FiMapPin className="text-white/80" /> {agent.city || 'Hyderabad'}, {agent.state || 'Telangana'}</span>
-                      <span className="flex items-center gap-1.5 text-yellow-400 font-bold"><FiStar className="fill-yellow-400" /> 4.8 <span className="text-white/80 font-normal">(122 reviews)</span></span>
+                      <span className="flex items-center gap-1.5 text-yellow-400 font-bold"><FiStar className="fill-yellow-400" /> {agent.rating ? agent.rating.toFixed(1) : '0.0'} <span className="text-white/80 font-normal">({agent.reviewCount || 0} reviews)</span></span>
                     </div>
                   </div>
 
-                  <button className="px-6 py-2.5 bg-[#0E9B00] text-white font-bold rounded-full hover:bg-[#0F7715] transition shadow-sm hidden md:block">
+                  <button className="px-8 py-3 bg-white text-[#0E9B00] font-bold rounded-full hover:bg-gray-100 transition shadow-sm hidden md:block">
                     Call Now
                   </button>
                 </div>
@@ -187,26 +187,46 @@ export default function BrokerDetailPage() {
                   {firstName} has over 11 years of extensive real estate experience, specializing in premium residential properties across Hyderabad. With a deep understanding of local market trends and property valuations, {firstName} is committed to providing transparent, end-to-end real estate solutions for buyers, sellers, and investors.
                 </p>
 
-                <div className="grid sm:grid-cols-2 gap-y-4 gap-x-8 text-sm">
-                  <div className="flex items-start gap-3">
-                    <FiBriefcase className="text-[#0E9B00] mt-0.5 shrink-0" size={16} />
-                    <div><span className="text-[#626A78] block mb-0.5 font-medium">Specialization:</span><span className="text-[#1D293D] font-semibold">Residential Sales</span></div>
+                <div className="flex flex-col gap-y-3 text-[15px] mt-6">
+                  <div className="flex items-center gap-3">
+                    <div className="w-[28px] h-[28px] rounded-full bg-[#ECFCE6] flex items-center justify-center shrink-0">
+                      <div className="w-[18px] h-[18px] rounded-full border-[1.5px] border-[#0E9B00] text-[#0E9B00] flex items-center justify-center">
+                        <FiCheck size={10} strokeWidth={3} />
+                      </div>
+                    </div>
+                    <div><span className="text-[#091638] font-bold">Specialization:</span> <span className="text-[#626A78] ml-2 font-medium">Residential Sales</span></div>
                   </div>
-                  <div className="flex items-start gap-3">
-                    <FiHome className="text-[#0E9B00] mt-0.5 shrink-0" size={16} />
-                    <div><span className="text-[#626A78] block mb-0.5 font-medium">Property Types:</span><span className="text-[#1D293D] font-semibold">Apartment, Villa, Plot</span></div>
+                  <div className="flex items-center gap-3">
+                    <div className="w-[28px] h-[28px] rounded-full bg-[#ECFCE6] flex items-center justify-center shrink-0">
+                      <div className="w-[18px] h-[18px] rounded-full border-[1.5px] border-[#0E9B00] text-[#0E9B00] flex items-center justify-center">
+                        <FiCheck size={10} strokeWidth={3} />
+                      </div>
+                    </div>
+                    <div><span className="text-[#091638] font-bold">Property Types:</span> <span className="text-[#626A78] ml-2 font-medium">Apartment, Villa, Plot</span></div>
                   </div>
-                  <div className="flex items-start gap-3">
-                    <FiMessageSquare className="text-[#0E9B00] mt-0.5 shrink-0" size={16} />
-                    <div><span className="text-[#626A78] block mb-0.5 font-medium">Languages:</span><span className="text-[#1D293D] font-semibold">English, Hindi, Telugu</span></div>
+                  <div className="flex items-center gap-3">
+                    <div className="w-[28px] h-[28px] rounded-full bg-[#ECFCE6] flex items-center justify-center shrink-0">
+                      <div className="w-[18px] h-[18px] rounded-full border-[1.5px] border-[#0E9B00] text-[#0E9B00] flex items-center justify-center">
+                        <FiCheck size={10} strokeWidth={3} />
+                      </div>
+                    </div>
+                    <div><span className="text-[#091638] font-bold">Languages:</span> <span className="text-[#626A78] ml-2 font-medium">English, Hindi, Telugu</span></div>
                   </div>
-                  <div className="flex items-start gap-3">
-                    <FiShield className="text-[#0E9B00] mt-0.5 shrink-0" size={16} />
-                    <div><span className="text-[#626A78] block mb-0.5 font-medium">RERA ID:</span><span className="text-[#1D293D] font-semibold">TGRERA12345</span></div>
+                  <div className="flex items-center gap-3">
+                    <div className="w-[28px] h-[28px] rounded-full bg-[#ECFCE6] flex items-center justify-center shrink-0">
+                      <div className="w-[18px] h-[18px] rounded-full border-[1.5px] border-[#0E9B00] text-[#0E9B00] flex items-center justify-center">
+                        <FiCheck size={10} strokeWidth={3} />
+                      </div>
+                    </div>
+                    <div><span className="text-[#091638] font-bold">RERA ID:</span> <span className="text-[#626A78] ml-2 font-medium">TS/AG/2021/1256</span></div>
                   </div>
-                  <div className="flex items-start gap-3">
-                    <FiCalendar className="text-[#0E9B00] mt-0.5 shrink-0" size={16} />
-                    <div><span className="text-[#626A78] block mb-0.5 font-medium">Member Since:</span><span className="text-[#1D293D] font-semibold">Jan {joined}</span></div>
+                  <div className="flex items-center gap-3">
+                    <div className="w-[28px] h-[28px] rounded-full bg-[#ECFCE6] flex items-center justify-center shrink-0">
+                      <div className="w-[18px] h-[18px] rounded-full border-[1.5px] border-[#0E9B00] text-[#0E9B00] flex items-center justify-center">
+                        <FiCheck size={10} strokeWidth={3} />
+                      </div>
+                    </div>
+                    <div><span className="text-[#091638] font-bold">Member Since:</span> <span className="text-[#626A78] ml-2 font-medium">Jan 2021</span></div>
                   </div>
                 </div>
               </div>
@@ -214,26 +234,26 @@ export default function BrokerDetailPage() {
               {/* Areas of Expertise */}
               <div className="bg-white dark:bg-slate-900 rounded-[16px] shadow-[0px_8px_24px_rgba(149,157,165,0.2)] p-6 md:p-8">
                 <h2 className="text-xl font-bold text-[#1D293D] mb-4">Areas of Expertise</h2>
-                <div className="flex flex-wrap gap-2 mb-8">
-                  {['Residential', 'Buy/Sell', 'Rent/Lease', 'Property Valuations', 'Vastu Advice', 'Legal Services'].map(skill => (
-                    <span key={skill} className="px-4 py-1.5 bg-[#ECFCE6] border border-[#0E9B00]/30 text-[#0E9B00] text-xs font-bold rounded-full">
+                <div className="flex flex-wrap gap-2 mb-8 mt-2">
+                  {(agent.operatingLocalities && agent.operatingLocalities.length > 0 ? agent.operatingLocalities : ['Gachibowli', 'Kokapet', 'Madhapur', 'Financial District', 'Nallagandla', 'Manikonda']).map(skill => (
+                    <span key={skill} className="px-4 py-1 bg-[#ECFCE6] border border-[#BDE8B3] text-[#222222] text-[13px] font-medium rounded-full">
                       {skill}
                     </span>
                   ))}
                 </div>
 
-                <h3 className="text-sm font-bold text-[#1D293D] mb-4">Why choose {agentName}?</h3>
-                <ul className="space-y-3">
+                <h3 className="text-base font-bold text-[#000000] mb-4">Why Clients Choose {firstName}?</h3>
+                <ul className="space-y-2.5">
                   {[
                     'In-depth local market knowledge',
-                    'Access to off-market premium listings',
-                    'Strong negotiation skills and network',
-                    'End-to-end legal support',
-                    'Complete post-sale property management'
+                    'Honest advice & transparent deals',
+                    'Quick response & personalized service',
+                    'Best price negotiation',
+                    'Complete support till property registration'
                   ].map((item, i) => (
-                    <li key={i} className="flex items-start gap-3 text-sm text-[#4B566B]">
-                      <div className="w-5 h-5 rounded-full border-[1.5px] border-[#0E9B00] text-[#0E9B00] flex items-center justify-center shrink-0 mt-0.5">
-                        <FiCheck size={12} />
+                    <li key={i} className="flex items-center gap-3 text-[15px] font-medium text-[#222222]">
+                      <div className="w-5 h-5 rounded-full border-[1.5px] border-[#0E9B00] text-[#0E9B00] flex items-center justify-center shrink-0">
+                        <FiCheck size={12} strokeWidth={3} />
                       </div>
                       {item}
                     </li>
