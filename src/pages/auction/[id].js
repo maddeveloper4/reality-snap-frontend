@@ -510,55 +510,55 @@ export default function AuctionDetailPage() {
                   {auction.property?.address?.fullAddress || `${auction.property?.address?.street || ''} ${auction.property?.address?.city || ''} ${auction.property?.address?.state || ''} ${auction.property?.address?.zipCode || ''}`.trim() || 'Plot No. 45, Avenue 12, Kokapet, Hyderabad, Telangana - 500075'}
                 </p>
               </div>
+            </div>
 
-              {/* Bank & Auction Details */}
-              <div className="py-6 border-b border-[#E5E5E5]">
-                <h2 className="text-[20px] font-semibold text-[#000000] mb-6">Bank & Auction Details</h2>
-                <div className="flex flex-col md:flex-row justify-between gap-10">
-                  <div className="flex flex-col gap-4 w-full md:w-[280px]">
-                    <div className="flex items-center gap-4">
-                      {/* Simulated SBI Logo */}
-                      <div className="w-[64px] h-[64px] bg-[#00AEEF] rounded-full flex items-center justify-center shrink-0 relative">
-                        <div className="flex flex-col items-center absolute bottom-[18px]">
-                          <div className="w-[18px] h-[18px] bg-white rounded-full"></div>
-                          <div className="w-[6px] h-[14px] bg-white mt-[-3px]"></div>
-                        </div>
-                      </div>
-                      <div className="flex flex-col gap-1">
-                        <h3 className="text-[16px] font-semibold text-[#000000] leading-[1.2]">{bank}</h3>
-                        <p className="text-[14px] font-normal text-[#666666] leading-[1.4]">{auction.bankDetails?.branch || 'Secunderabad Circle'}</p>
-                        <p className="text-[14px] font-normal text-[#666666] leading-[1.4]">Hyderabad, Telangana</p>
+            {/* Bank & Auction Details */}
+            <div className="bg-white rounded-[16px] p-6 shadow-[0px_8px_24px_rgba(149,157,165,0.2)]">
+              <h2 className="text-[20px] font-semibold text-[#000000] mb-6">Bank & Auction Details</h2>
+              <div className="flex flex-col md:flex-row justify-between gap-10">
+                <div className="flex flex-col gap-4 w-full md:w-[280px]">
+                  <div className="flex items-center gap-4">
+                    {/* Simulated SBI Logo */}
+                    <div className="w-[64px] h-[64px] bg-[#00AEEF] rounded-full flex items-center justify-center shrink-0 relative">
+                      <div className="flex flex-col items-center absolute bottom-[18px]">
+                        <div className="w-[18px] h-[18px] bg-white rounded-full"></div>
+                        <div className="w-[6px] h-[14px] bg-white mt-[-3px]"></div>
                       </div>
                     </div>
-                    <a href={`mailto:${auction.bankDetails?.email || 'recovery@bank.com'}?subject=Inquiry regarding Auction ID: ${auction.auctionId || auction._id}`} className="w-[200px] py-[10px] flex justify-center items-center rounded-[8px] border-[1.5px] border-[#0E9B00] text-[#0E9B00] font-semibold text-[14px] hover:bg-green-50 transition-colors mt-2">
-                      Contact Bank
-                    </a>
+                    <div className="flex flex-col gap-1">
+                      <h3 className="text-[16px] font-semibold text-[#000000] leading-[1.2]">{bank}</h3>
+                      <p className="text-[14px] font-normal text-[#666666] leading-[1.4]">{auction.bankDetails?.branch || 'Secunderabad Circle'}</p>
+                      <p className="text-[14px] font-normal text-[#666666] leading-[1.4]">Hyderabad, Telangana</p>
+                    </div>
                   </div>
+                  <a href={`mailto:${auction.bankDetails?.email || 'recovery@bank.com'}?subject=Inquiry regarding Auction ID: ${auction.auctionId || auction._id}`} className="w-[200px] py-[10px] flex justify-center items-center rounded-[8px] border-[1.5px] border-[#0E9B00] text-[#0E9B00] font-semibold text-[14px] hover:bg-green-50 transition-colors mt-2">
+                    Contact Bank
+                  </a>
+                </div>
 
-                  <div className="flex flex-col gap-5 w-full md:w-[280px]">
-                    <div className="flex flex-col gap-1">
-                      <p className="text-[14px] font-semibold text-[#000000] leading-[1.2]">Authorized Officer</p>
-                      <p className="text-[14px] font-normal text-[#666666] leading-[1.4]">{auction.bankDetails?.contactPerson || 'Mr. Rajesh Kumar'}</p>
-                    </div>
-                    <div className="flex flex-col gap-1">
-                      <p className="text-[14px] font-semibold text-[#000000] leading-[1.2]">Contact</p>
-                      <p className="text-[14px] font-normal text-[#666666] leading-[1.4]">{auction.bankDetails?.phone || '+91 40 2789 1234'}</p>
-                      <p className="text-[14px] font-normal text-[#666666] leading-[1.4]">{auction.bankDetails?.email || 'recovery.hyd@statebankofindia.com'}</p>
-                    </div>
+                <div className="flex flex-col gap-5 w-full md:w-[280px]">
+                  <div className="flex flex-col gap-1">
+                    <p className="text-[14px] font-semibold text-[#000000] leading-[1.2]">Authorized Officer</p>
+                    <p className="text-[14px] font-normal text-[#666666] leading-[1.4]">{auction.bankDetails?.contactPerson || 'Mr. Rajesh Kumar'}</p>
+                  </div>
+                  <div className="flex flex-col gap-1">
+                    <p className="text-[14px] font-semibold text-[#000000] leading-[1.2]">Contact</p>
+                    <p className="text-[14px] font-normal text-[#666666] leading-[1.4]">{auction.bankDetails?.phone || '+91 40 2789 1234'}</p>
+                    <p className="text-[14px] font-normal text-[#666666] leading-[1.4]">{auction.bankDetails?.email || 'recovery.hyd@statebankofindia.com'}</p>
                   </div>
                 </div>
               </div>
+            </div>
 
-              {/* Property Location Map */}
-              <div className="pt-6">
-                <h2 className="text-[24px] font-semibold text-[#000000] mb-6">Property Location</h2>
-                <div className="w-[728px] h-[340px] max-w-full bg-slate-200 rounded-[4px] overflow-hidden relative z-0">
-                  <PropertyMap
-                    properties={[{ ...auction.property, coords: auction.property?.location?.coordinates ? { lng: auction.property.location.coordinates[0], lat: auction.property.location.coordinates[1] } : { lat: 17.3850, lng: 78.4867 } }]}
-                    center={auction.property?.location?.coordinates ? { lng: auction.property.location.coordinates[0], lat: auction.property.location.coordinates[1] } : { lat: 17.3850, lng: 78.4867 }}
-                    zoom={15}
-                  />
-                </div>
+            {/* Property Location Map */}
+            <div className="bg-white rounded-[16px] p-6 shadow-[0px_8px_24px_rgba(149,157,165,0.2)]">
+              <h2 className="text-[24px] font-semibold text-[#000000] mb-6">Property Location</h2>
+              <div className="w-[728px] h-[340px] max-w-full bg-slate-200 rounded-[4px] overflow-hidden relative z-0">
+                <PropertyMap
+                  properties={[{ ...auction.property, coords: auction.property?.location?.coordinates ? { lng: auction.property.location.coordinates[0], lat: auction.property.location.coordinates[1] } : { lat: 17.3850, lng: 78.4867 } }]}
+                  center={auction.property?.location?.coordinates ? { lng: auction.property.location.coordinates[0], lat: auction.property.location.coordinates[1] } : { lat: 17.3850, lng: 78.4867 }}
+                  zoom={15}
+                />
               </div>
             </div>
 
