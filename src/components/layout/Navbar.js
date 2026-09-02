@@ -101,7 +101,7 @@ export default function Navbar() {
   const markAsRead = async (id) => {
     try {
       await notificationAPI.markAsRead(id);
-      setNotifications(prev => prev.map(n => n._id === id ? { ...n, read: true } : n));
+      setNotifications(prev => prev.map(n => n._id === id ? { ...n, isRead: true } : n));
       setUnreadCount(prev => Math.max(0, prev - 1));
     } catch (e) {}
   };
@@ -246,15 +246,15 @@ export default function Navbar() {
                           notifications.map((notif) => (
                             <div 
                               key={notif._id} 
-                              onClick={() => { if(!notif.read) markAsRead(notif._id); }}
-                              className={`p-4 border-b border-ink-50 dark:border-white/5 cursor-pointer hover:bg-sand-50 dark:hover:bg-white dark:bg-slate-900/5 ${!notif.read ? 'bg-brand-50/30 dark:bg-brand-900/10' : ''}`}
+                              onClick={() => { if(!notif.isRead) markAsRead(notif._id); }}
+                              className={`p-4 border-b border-ink-50 dark:border-white/5 cursor-pointer hover:bg-sand-50 dark:hover:bg-white dark:bg-slate-900/5 ${!notif.isRead ? 'bg-brand-50/30 dark:bg-brand-900/10' : ''}`}
                             >
                               <div className="flex gap-3">
-                                <div className={`w-8 h-8 rounded-full flex items-center justify-center shrink-0 ${!notif.read ? 'bg-brand-100 text-brand-600' : 'bg-sand-100 text-ink-400'}`}>
+                                <div className={`w-8 h-8 rounded-full flex items-center justify-center shrink-0 ${!notif.isRead ? 'bg-brand-100 text-brand-600' : 'bg-sand-100 text-ink-400'}`}>
                                   {notif.type === 'message' ? <FiMessageSquare size={14} /> : notif.type === 'auction' ? <FiTrendingUp size={14} /> : <FiBell size={14} />}
                                 </div>
                                 <div>
-                                  <p className={`text-sm ${!notif.read ? 'font-semibold text-ink-900 dark:text-white' : 'text-ink-700 dark:text-slate-300'}`}>{notif.title}</p>
+                                  <p className={`text-sm ${!notif.isRead ? 'font-semibold text-ink-900 dark:text-white' : 'text-ink-700 dark:text-slate-300'}`}>{notif.title}</p>
                                   <p className="text-xs text-ink-500 dark:text-slate-400 mt-0.5 line-clamp-2">{notif.message}</p>
                                   <p className="text-[10px] text-ink-400 mt-1">{new Date(notif.createdAt).toLocaleDateString()}</p>
                                 </div>
