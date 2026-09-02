@@ -38,7 +38,7 @@ function getNavLinks(user) {
 
 function getNavCTA(user) {
   if (!user) return { href: '/auth/login', key: 'nav.cta.postProperty' };
-  if (user.role === 'buyer' || ['admin', 'moderator', 'content_manager'].includes(user.role)) return null;
+  if (['admin', 'moderator', 'content_manager'].includes(user.role)) return null;
   if (['owner', 'agent'].includes(user.role)) return { href: '/dashboard/create-listing', key: 'nav.cta.postProperty' };
   if (user.role === 'builder') return { href: '/dashboard/project', key: 'nav.cta.postProject' };
   if (user.role === 'vendor') return { href: '/dashboard/vendor-listing', key: 'nav.cta.postService' };
