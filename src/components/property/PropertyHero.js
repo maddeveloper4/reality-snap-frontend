@@ -1,4 +1,4 @@
-import React from 'react';
+
 import FloatingSearchBar from '@/components/common/FloatingSearchBar';
 import { FiMapPin, FiSearch, FiX, FiFilter } from 'react-icons/fi';
 
