@@ -49,7 +49,7 @@ export function getDashboardLinks(role) {
       { href: '/dashboard/leads', label: 'My Leads & Inquiries', icon: FiUsers },
       { href: '/dashboard/chat', label: 'Messages', icon: FiMessageSquare },
       { href: '/dashboard/reviews', label: 'My Reviews', icon: FiStar },
-      { href: '/saved', label: 'Saved Properties', icon: FiList },
+      { href: '/dashboard/saved-properties', label: 'Saved Properties', icon: FiList },
       { href: '/dashboard/saved-searches', label: 'Saved Searches', icon: FiList },
       { href: '/dashboard/auctions', label: 'My Registered Auctions', icon: FiDollarSign },
       { href: '/dashboard/won-auctions', label: 'Won Auctions', icon: FiTrendingUp },

@@ -107,14 +107,12 @@ export default function SavedPage() {
   return (
     <div className="bg-[#F4F6F9] min-h-screen pb-12">
       {/* Hero Section */}
-      <div className="max-w-7xl mx-auto px-4 pt-6">
-        <div className="w-full rounded-none overflow-hidden shadow-xl">
-          <img 
-            src="https://real-estate-marketplace-uploads.s3.ap-south-1.amazonaws.com/static-assets/images/banners/hero-banner.png" 
-            alt="Skyline Residences - Live Elevated. Life Redefined." 
-            className="w-full h-auto object-cover"
-          />
-        </div>
+      <div className="w-full overflow-hidden">
+        <img 
+          src="https://real-estate-marketplace-uploads.s3.ap-south-1.amazonaws.com/static-assets/images/banners/hero-banner.png" 
+          alt="Skyline Residences - Live Elevated. Life Redefined." 
+          className="w-full h-auto object-cover"
+        />
       </div>
 
       {/* Filter Tabs and Main Content */}
@@ -161,8 +159,8 @@ export default function SavedPage() {
           </div>
         </div>
 
-        {/* Search Bar Row */}
-        <div className="mb-8 flex gap-2 max-w-md">
+        {/* Search Bar Row - Commented out as requested */}
+        {/* <div className="mb-8 flex gap-2 max-w-md">
           <div className="relative flex-1">
             <div className="absolute inset-y-0 left-0 pl-3 flex items-center pointer-events-none">
               <svg className="h-5 w-5 text-slate-400" viewBox="0 0 20 20" fill="currentColor">
@@ -184,7 +182,7 @@ export default function SavedPage() {
           >
             Search
           </button>
-        </div>
+        </div> */}
 
          <h2 className="text-xl font-semibold text-[#1D293D] mb-6">{stats.total || properties.length} Saved Properties</h2>
 
