@@ -5,7 +5,7 @@ import { useAuth } from '@/context/AuthContext';
 import { propertyAPI, uploadAPI } from '@/services/api';
 import { HYDERABAD_LOCALITIES, CITY, STATE } from '@/utils/locations';
 import toast from 'react-hot-toast';
-import { FiArrowLeft, FiArrowRight, FiUpload, FiLock } from 'react-icons/fi';
+import { FiArrowLeft, FiArrowRight, FiUpload, FiLock, FiX, FiPlay } from 'react-icons/fi';
 
 import { formatPrice } from '@/utils/cn';
 
