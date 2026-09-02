@@ -105,40 +105,40 @@ export default function SavedPage() {
   const sortOptionsList = ['Recently Added', 'Price (Low to High)', 'Price (High to Low)', 'Most Viewed'];
 
   return (
-    <div className="bg-[#F4F6F9] min-h-screen pb-12">
+    <div className="bg-white dark:bg-slate-900 min-h-screen pb-12">
       {/* Hero Section */}
       <div className="w-full overflow-hidden">
         <img 
           src="https://real-estate-marketplace-uploads.s3.ap-south-1.amazonaws.com/static-assets/images/banners/hero-banner.png" 
           alt="Skyline Residences - Live Elevated. Life Redefined." 
-          className="w-full h-auto object-cover"
+          className="w-full h-[700px] object-cover"
         />
       </div>
 
       {/* Filter Tabs and Main Content */}
-      <div className="max-w-7xl mx-auto px-4 mt-8">
-        <div className="flex flex-wrap items-center justify-between mb-8 gap-4">
+      <div className="max-w-[1280px] w-full mx-auto px-4 lg:px-0 mt-10">
+        <div className="flex flex-wrap items-center justify-between mb-6 gap-4">
           <div className="flex flex-wrap items-center gap-2">
             {tabs.map(tab => (
               <button
                 key={tab.name}
                 onClick={() => setActiveTab(tab.name)}
-                className={`px-4 py-2 rounded-full text-sm font-medium transition-colors ${
+                className={`px-6 py-2.5 rounded-full text-base font-semibold transition-colors ${
                   activeTab === tab.name 
-                    ? 'bg-[#0E9B00] text-white' 
-                    : 'bg-white dark:bg-slate-900 text-[#4B566B] hover:bg-slate-50 dark:bg-slate-800/50 border border-slate-200 dark:border-slate-800'
+                    ? 'bg-[#0E9B00] text-white shadow-sm' 
+                    : 'bg-[#F4F6F9] dark:bg-slate-800 text-[#4B566B] hover:bg-slate-200 dark:hover:bg-slate-700'
                 }`}
               >
-                {tab.name} ({tab.count})
+                {tab.name} {tab.count !== undefined ? `(${tab.count})` : ''}
               </button>
             ))}
           </div>
           
           <div className="relative flex items-center gap-3 z-20">
-             <span className="text-sm text-slate-500 dark:text-slate-400">Sort by:</span>
+             <span className="text-base font-medium text-[#4B566B]">Sort by:</span>
              <button 
                onClick={() => setIsSortOpen(!isSortOpen)}
-               className="flex items-center justify-between gap-2 bg-[#F8FAFC] px-4 py-2 rounded-lg text-sm text-[#1D293D] font-medium min-w-[160px]"
+               className="flex items-center justify-between gap-2 bg-[#F4F6F9] dark:bg-slate-800 px-4 py-2.5 rounded-xl text-base text-[#626A78] font-semibold min-w-[180px]"
              >
                {sortOption} <FiChevronDown />
              </button>
@@ -184,7 +184,7 @@ export default function SavedPage() {
           </button>
         </div> */}
 
-         <h2 className="text-xl font-semibold text-[#1D293D] mb-6">{stats.total || properties.length} Saved Properties</h2>
+         <h2 className="text-xl font-semibold text-[#1D293D] mb-4">{stats.total || properties.length} Saved Properties</h2>
 
         {loading && properties.length === 0 ? (
           <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-6">
