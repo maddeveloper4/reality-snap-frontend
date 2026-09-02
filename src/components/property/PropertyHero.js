@@ -18,10 +18,10 @@ export default function PropertyHero({
     <>
       <div className="absolute top-0 left-0 right-0 h-[calc(100vh-64px)] z-0">
         <img
-          src={isRent ? "/images/rent-hero.jpg" : "/images/banners/hero-bg.png"}
-          alt="Hero"
+          src={isRent ? "https://images.unsplash.com/photo-1560518883-ce09059eeffa?auto=format&fit=crop&w=1920&q=80" : "https://images.unsplash.com/photo-1600596542815-ffad4c1539a9?auto=format&fit=crop&w=1920&q=80"}
+          alt="Hero Background"
           className="w-full h-full object-cover"
-          onError={(e) => e.target.src = 'https://via.placeholder.com/1440x500'}
+          onError={(e) => e.target.src = 'https://images.unsplash.com/photo-1512917774080-9991f1c4c750?auto=format&fit=crop&w=1920&q=80'}
         />
         <div className="absolute inset-0" style={{ backgroundColor: 'rgba(0, 44, 27, 0.43)' }}></div>
       </div>
