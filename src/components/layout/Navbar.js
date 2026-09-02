@@ -176,26 +176,7 @@ export default function Navbar() {
           {/* Right — actions */}
           <div className="flex items-center gap-2 justify-self-end min-w-0">
 
-            {/* Language selector (English / Telugu) */}
-            {/* <div className="relative hidden lg:block">
-              <button onClick={() => setLangOpen(!langOpen)} aria-label="Select language" className="flex items-center gap-1.5 px-2.5 py-2 rounded-lg text-ink-400 hover:bg-sand-100 dark:hover:bg-white dark:bg-slate-900/5">
-                <FiGlobe size={18} />
-                <span className="text-xs font-semibold">{langLabels[lang]}</span>
-              </button>
-              {langOpen && (
-                <div className="absolute right-0 mt-2 w-40 bg-white dark:bg-ink-900 rounded-xl shadow-lg border border-ink-100 dark:border-white/10 py-1.5 z-50">
-                  {[{ code: 'en', label: 'English' }, { code: 'te', label: 'తెలుగు (Telugu)' }].map((l) => (
-                    <button key={l.code} onClick={() => { setLang(l.code); setLangOpen(false); }} className={`flex items-center justify-between w-full px-4 py-2 text-sm hover:bg-sand-50 dark:hover:bg-white dark:bg-slate-900/5 ${lang === l.code ? 'text-brand-600 font-semibold' : 'text-ink-600 dark:text-slate-200'}`}>
-                      {l.label} {lang === l.code && <span className="text-brand-600">✓</span>}
-                    </button>
-                  ))}
-                </div>
-              )}
-            </div>
-
-            <button onClick={() => setTheme(theme === 'dark' ? 'light' : 'dark')} aria-label="Toggle theme" className="p-2 rounded-lg text-ink-400 hover:bg-sand-100 dark:hover:bg-white dark:bg-slate-900/5">
-              {mounted && theme === 'dark' ? <FiSun size={18} /> : <FiMoon size={18} />}
-            </button> */}
+            {/* Removed Language selector (dead code) to prevent JSX parsing issues */}
 
             {getNavCTA(user) && (
               <Link href={getNavCTA(user).href} className="hidden lg:inline-flex items-center px-4 py-2 text-sm font-medium text-ink-600 dark:text-slate-200 border border-ink-200 dark:border-white/15 rounded-full hover:border-brand-400 hover:text-brand-600 dark:hover:text-brand-400 transition-colors">
