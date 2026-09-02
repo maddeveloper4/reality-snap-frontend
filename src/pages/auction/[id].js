@@ -272,192 +272,248 @@ export default function AuctionDetailPage() {
   const mainImage = images[selectedImageIndex]?.url || images[0]?.url;
 
   return (
-    <div className="bg-slate-50 dark:bg-slate-800/50 min-h-screen pb-20 pt-6 lg:pt-8">
+    <div className="bg-white min-h-screen pb-20 relative flex flex-col items-center">
       <Head>
         <title>{title} | Reality Snap Auctions</title>
       </Head>
 
-      <div className="max-w-7xl mx-auto px-4">
+      {/* Left Sidebar */}
+      <div className="hidden lg:flex flex-col items-center py-8 gap-8 w-[78px] bg-white h-screen fixed left-0 top-[64px] z-10 border-r border-slate-100">
+        <div className="flex flex-col items-center gap-1 cursor-pointer group">
+          <div className="w-12 h-12 rounded-full flex items-center justify-center text-[#4B566B] group-hover:bg-slate-50 transition-colors border-2 border-transparent">
+            <FiSearch size={24} />
+          </div>
+          <span className="text-[12px] font-medium text-[#4B566B]">Search</span>
+        </div>
+        <div className="flex flex-col items-center gap-1 cursor-pointer">
+          <div className="w-12 h-12 rounded-full flex items-center justify-center bg-[#EAFFE3] text-[#0E9B00]">
+            <FiTrendingUp size={24} />
+          </div>
+          <span className="text-[12px] font-semibold text-[#0E9B00]">Auction</span>
+        </div>
+        <div className="flex flex-col items-center gap-1 cursor-pointer group">
+          <div className="w-12 h-12 rounded-full flex items-center justify-center text-[#4B566B] group-hover:bg-slate-50 transition-colors">
+            <FiHeart size={24} />
+          </div>
+          <span className="text-[12px] font-medium text-[#4B566B]">Favorites</span>
+        </div>
+        <div className="flex flex-col items-center gap-1 cursor-pointer group">
+          <div className="w-12 h-12 rounded-full flex items-center justify-center text-[#4B566B] group-hover:bg-slate-50 transition-colors">
+            <FiMapPin size={24} />
+          </div>
+          <span className="text-[12px] font-medium text-[#4B566B]">Maps</span>
+        </div>
+        <div className="flex flex-col items-center gap-1 cursor-pointer group">
+          <div className="w-12 h-12 rounded-full flex items-center justify-center text-[#4B566B] group-hover:bg-slate-50 transition-colors">
+            <FiBookOpen size={24} />
+          </div>
+          <span className="text-[12px] font-medium text-[#4B566B]">Magazine</span>
+        </div>
+      </div>
+
+      <div className="w-full lg:max-w-[1300px] lg:pl-[78px] px-4 pt-10 pb-20 mx-auto">
         {/* Breadcrumb & Header */}
-        <div className="mb-6">
-          <button onClick={() => router.back()} className="text-sm text-slate-500 dark:text-slate-400 hover:text-slate-800 dark:text-slate-200 mb-4 flex items-center gap-2 font-medium transition-colors">
-            &larr; Back
-          </button>
-          <div className="flex flex-col md:flex-row md:items-center justify-between gap-4 bg-white dark:bg-slate-900 p-6 rounded-2xl shadow-sm border border-slate-200 dark:border-slate-800">
-            <div>
-              <div className="flex items-center gap-3 mb-2">
-                <h1 className="text-3xl font-bold text-slate-900 dark:text-white">{title}</h1>
-                <span className={`px-3 py-1 text-xs font-bold rounded-full text-white ${auction.status === 'live' ? 'bg-red-500' : 'bg-blue-500'}`}>
+        <div className="mb-6 flex flex-col gap-4 max-w-[1220px] mx-auto">
+          <div className="text-[17px] font-semibold text-[#091638] flex items-center gap-2 mb-2">
+            <button onClick={() => router.back()} className="flex items-center justify-center bg-[#091638] text-white rounded-full w-5 h-5 cursor-pointer">
+              <FiChevronLeft size={16} />
+            </button>
+            <span>Home &gt; Auction &gt; Live & Upcoming Auctions &gt; {title}</span>
+          </div>
+          
+          <div className="flex flex-col gap-3">
+            <div className="flex flex-col md:flex-row md:items-center justify-between gap-4">
+              <div className="flex items-center gap-4">
+                <h1 className="text-[40px] font-semibold text-[#000000] leading-tight">{title}</h1>
+                <span className="px-4 py-1.5 rounded-[28px] text-[16px] font-semibold text-white uppercase tracking-wide" style={{ backgroundColor: '#FF1F2A' }}>
                   {auction.status === 'live' ? 'Live Auction' : 'Upcoming'}
                 </span>
-                <span className="px-3 py-1 text-xs font-bold rounded-full bg-green-100 text-green-700 flex items-center gap-1">
-                  <FiCheckCircle /> Verified
-                </span>
               </div>
-              <p className="text-slate-500 dark:text-slate-400 flex items-center gap-2"><FiMapPin className="text-brand-500" /> {location}</p>
+              <div className="hidden md:flex items-center gap-2 px-4 py-1.5 bg-[#ECFCE6] rounded-[28px]">
+                <FiCheckCircle size={20} className="text-[#0E9B00]" />
+                <span className="text-[16px] font-medium text-[#222222]">Verified</span>
+              </div>
             </div>
-
-            <div className="flex flex-col md:items-end gap-2 text-sm text-slate-600 dark:text-slate-300">
-              <div className="flex items-center gap-2">
-                <div className="w-6 h-6 bg-brand-50 dark:bg-brand-500/10 rounded-full flex items-center justify-center font-bold text-brand-600 border border-brand-100">
-                  <FaUniversity size={12} />
-                </div>
-                <span className="font-bold">{bank}</span>
+            
+            <div className="flex items-center gap-2 text-[20px] font-semibold text-[#222222]">
+              <FiMapPin size={24} className="text-[#0E9B00]" /> {location}
+            </div>
+            
+            <div className="flex items-center gap-6 mt-1">
+              <div className="flex items-center gap-2 bg-white rounded-[30px] border border-[#E5E7EB] px-4 py-1.5 shadow-sm">
+                 <FaUniversity size={16} className="text-[#222222]" />
+                 <span className="text-[16px] font-semibold text-[#222222]">{bank}</span>
               </div>
-              <p>Auction ID: {auction.auctionId || auction._id}</p>
+              <div className="flex items-center gap-2 bg-white rounded-[30px] border border-[#E5E7EB] px-4 py-1.5 shadow-sm">
+                 <FiFileText size={16} className="text-[#222222]" />
+                 <span className="text-[16px] font-semibold text-[#222222]">Auction ID: {auction.auctionId || auction._id || 'SBI/2026/4S789'}</span>
+              </div>
             </div>
           </div>
         </div>
 
-        <div className="flex flex-col lg:flex-row gap-6">
-
-          {/* Left Column: Images & Details */}
-          <div className="lg:w-2/3 space-y-6">
-
+        {/* Main Content Split */}
+        <div className="flex flex-col lg:flex-row gap-10 mt-8 relative max-w-[1220px] mx-auto">
+          
+          {/* Left Column: Images & Overview */}
+          <div className="lg:w-[776px] flex flex-col gap-8 shrink-0">
+            
             {/* Gallery */}
-            <div className="bg-white dark:bg-slate-900 rounded-2xl p-4 shadow-sm border border-slate-200 dark:border-slate-800">
-              <div className="h-[400px] md:h-[500px] rounded-xl overflow-hidden mb-4 bg-slate-100 dark:bg-slate-800">
+            <div className="w-full rounded-xl overflow-hidden relative group">
+              <div className="h-[340px] md:h-[600px] w-full bg-slate-100 relative">
                 <ImageWithFallback src={mainImage} alt={title} className="w-full h-full object-cover" />
-              </div>
-              {images.length > 1 && (
-                <div className="flex gap-4 overflow-x-auto pb-2">
-                  {images.map((img, i) => (
-                    <div
-                      key={i}
-                      onClick={() => setSelectedImageIndex(i)}
-                      className={`w-32 h-24 flex-shrink-0 rounded-lg overflow-hidden border-2 cursor-pointer transition-all ${selectedImageIndex === i ? 'border-brand-500 opacity-100' : 'border-slate-200 dark:border-slate-800 opacity-70 hover:opacity-100'} bg-slate-100 dark:bg-slate-800`}
-                    >
-                      <ImageWithFallback src={img.url} alt="thumbnail" className="w-full h-full object-cover" />
-                    </div>
-                  ))}
+                {/* Pagination Arrows */}
+                <div className="absolute top-1/2 left-4 -translate-y-1/2 w-14 h-14 bg-[#E1E1EC] rounded-full flex items-center justify-center cursor-pointer shadow-md opacity-0 group-hover:opacity-100 transition-opacity">
+                   <FiChevronLeft size={24} className="text-gray-700" />
                 </div>
-              )}
+                <div className="absolute top-1/2 right-4 -translate-y-1/2 w-14 h-14 bg-[#018752] rounded-full flex items-center justify-center cursor-pointer shadow-md opacity-0 group-hover:opacity-100 transition-opacity">
+                   <FiChevronRight size={24} className="text-white" />
+                </div>
+              </div>
+              
+              
+              {/* Thumbnails */}
+              <div className="absolute bottom-6 left-1/2 -translate-x-1/2 flex gap-4">
+                {images.slice(0, 3).map((img, i) => (
+                  <div key={i} className={`w-[120px] md:w-[205px] h-[60px] md:h-[84px] rounded-xl overflow-hidden border-2 cursor-pointer shadow-lg transition-all ${selectedImageIndex === i ? 'border-white scale-105' : 'border-transparent opacity-80 hover:opacity-100'}`} onClick={() => setSelectedImageIndex(i)}>
+                    <ImageWithFallback src={img.url} alt="thumbnail" className="w-full h-full object-cover" />
+                  </div>
+                ))}
+              </div>
             </div>
 
             {/* Property Overview */}
-            <div className="bg-white dark:bg-slate-900 rounded-2xl p-6 shadow-sm border border-slate-200 dark:border-slate-800">
-              <h2 className="text-xl font-bold text-slate-900 dark:text-white mb-6 border-b border-slate-100 dark:border-slate-800 pb-4">Property Overview</h2>
-              <div className="grid grid-cols-2 md:grid-cols-4 gap-6 mb-8">
+            <div className="bg-white rounded-[16px] p-6 pb-5 shadow-[0px_8px_24px_rgba(149,157,165,0.2)]">
+              <h2 className="text-[24px] font-semibold text-[#000000] mb-5">Property Overview</h2>
+              
+              <div className="grid grid-cols-2 md:grid-cols-4 gap-y-8 gap-x-4 pb-6 border-b border-[#C5C5C5]">
                 <div className="flex items-center gap-3">
-                  <div className="w-10 h-10 rounded-full bg-brand-50 dark:bg-brand-500/10 text-brand-600 flex items-center justify-center shrink-0 border border-brand-100">
-                    <FiHome size={18} />
+                  <div className="w-[50px] h-[50px] rounded-full bg-[#F3FFEE] text-[#0E9B00] border-[1.5px] border-[#0E9B00] flex items-center justify-center shrink-0">
+                    <FiHome size={24} />
                   </div>
-                  <div>
-                    <p className="text-[10px] text-slate-500 dark:text-slate-400 font-bold mb-0.5 uppercase tracking-wider">Property Type</p>
-                    <p className="font-bold text-sm text-slate-900 dark:text-white">{auction.property?.propertyType || 'Villa'}</p>
+                  <div className="flex flex-col">
+                    <span className="text-[16px] font-medium text-[#595959]">Property Type</span>
+                    <span className="font-semibold text-[16px] text-[#000000]">{auction.property?.propertyType || 'Villa'}</span>
                   </div>
                 </div>
                 <div className="flex items-center gap-3">
-                  <div className="w-10 h-10 rounded-full bg-brand-50 dark:bg-brand-500/10 text-brand-600 flex items-center justify-center shrink-0 border border-brand-100">
-                    <FaBed size={18} />
+                  <div className="w-[50px] h-[50px] rounded-full bg-[#F3FFEE] text-[#0E9B00] border-[1.5px] border-[#0E9B00] flex items-center justify-center shrink-0">
+                    <FaBed size={24} />
                   </div>
-                  <div>
-                    <p className="text-[10px] text-slate-500 dark:text-slate-400 font-bold mb-0.5 uppercase tracking-wider">Bedrooms</p>
-                    <p className="font-bold text-sm text-slate-900 dark:text-white">{auction.property?.bedrooms || 4}</p>
-                  </div>
-                </div>
-                <div className="flex items-center gap-3">
-                  <div className="w-10 h-10 rounded-full bg-brand-50 dark:bg-brand-500/10 text-brand-600 flex items-center justify-center shrink-0 border border-brand-100">
-                    <FaBath size={18} />
-                  </div>
-                  <div>
-                    <p className="text-[10px] text-slate-500 dark:text-slate-400 font-bold mb-0.5 uppercase tracking-wider">Bathrooms</p>
-                    <p className="font-bold text-sm text-slate-900 dark:text-white">{auction.property?.bathrooms || 4}</p>
+                  <div className="flex flex-col">
+                    <span className="text-[16px] font-medium text-[#595959]">Bedrooms</span>
+                    <span className="font-semibold text-[16px] text-[#000000]">{auction.property?.bedrooms || 4}</span>
                   </div>
                 </div>
                 <div className="flex items-center gap-3">
-                  <div className="w-10 h-10 rounded-full bg-brand-50 dark:bg-brand-500/10 text-brand-600 flex items-center justify-center shrink-0 border border-brand-100">
-                    <FiBox size={18} />
+                  <div className="w-[50px] h-[50px] rounded-full bg-[#F3FFEE] text-[#0E9B00] border-[1.5px] border-[#0E9B00] flex items-center justify-center shrink-0">
+                    <FaBath size={24} />
                   </div>
-                  <div>
-                    <p className="text-[10px] text-slate-500 dark:text-slate-400 font-bold mb-0.5 uppercase tracking-wider">Built-up Area</p>
-                    <p className="font-bold text-sm text-slate-900 dark:text-white">{auction.property?.area?.superBuiltup || 4200} Sq. Ft.</p>
-                  </div>
-                </div>
-                <div className="flex items-center gap-3">
-                  <div className="w-10 h-10 rounded-full bg-brand-50 dark:bg-brand-500/10 text-brand-600 flex items-center justify-center shrink-0 border border-brand-100">
-                    <FiLayers size={18} />
-                  </div>
-                  <div>
-                    <p className="text-[10px] text-slate-500 dark:text-slate-400 font-bold mb-0.5 uppercase tracking-wider">Plot Area</p>
-                    <p className="font-bold text-sm text-slate-900 dark:text-white">{auction.property?.area?.plot || 500} Sq. Yd.</p>
+                  <div className="flex flex-col">
+                    <span className="text-[16px] font-medium text-[#595959]">Bathrooms</span>
+                    <span className="font-semibold text-[16px] text-[#000000]">{auction.property?.bathrooms || 4}</span>
                   </div>
                 </div>
                 <div className="flex items-center gap-3">
-                  <div className="w-10 h-10 rounded-full bg-brand-50 dark:bg-brand-500/10 text-brand-600 flex items-center justify-center shrink-0 border border-brand-100">
-                    <FiCompass size={18} />
+                  <div className="w-[50px] h-[50px] rounded-full bg-[#F3FFEE] text-[#0E9B00] border-[1.5px] border-[#0E9B00] flex items-center justify-center shrink-0">
+                    <FiBox size={24} />
                   </div>
-                  <div>
-                    <p className="text-[10px] text-slate-500 dark:text-slate-400 font-bold mb-0.5 uppercase tracking-wider">Facing</p>
-                    <p className="font-bold text-sm text-slate-900 dark:text-white">{auction.property?.facing || 'East'}</p>
-                  </div>
-                </div>
-                <div className="flex items-center gap-3">
-                  <div className="w-10 h-10 rounded-full bg-brand-50 dark:bg-brand-500/10 text-brand-600 flex items-center justify-center shrink-0 border border-brand-100">
-                    <FaBuilding size={18} />
-                  </div>
-                  <div>
-                    <p className="text-[10px] text-slate-500 dark:text-slate-400 font-bold mb-0.5 uppercase tracking-wider">Floor</p>
-                    <p className="font-bold text-sm text-slate-900 dark:text-white">{auction.property?.floor || 'Ground'}</p>
+                  <div className="flex flex-col">
+                    <span className="text-[16px] font-medium text-[#595959]">Built-up Area</span>
+                    <span className="font-semibold text-[16px] text-[#000000]">{auction.property?.area?.superBuiltup || 4200} Sq. Ft.</span>
                   </div>
                 </div>
                 <div className="flex items-center gap-3">
-                  <div className="w-10 h-10 rounded-full bg-brand-50 dark:bg-brand-500/10 text-brand-600 flex items-center justify-center shrink-0 border border-brand-100">
-                    <FaCar size={18} />
+                  <div className="w-[50px] h-[50px] rounded-full bg-[#F3FFEE] text-[#0E9B00] border-[1.5px] border-[#0E9B00] flex items-center justify-center shrink-0">
+                    <FiLayers size={24} />
                   </div>
-                  <div>
-                    <p className="text-[10px] text-slate-500 dark:text-slate-400 font-bold mb-0.5 uppercase tracking-wider">Parking</p>
-                    <p className="font-bold text-sm text-slate-900 dark:text-white">{auction.property?.parking || 2}</p>
+                  <div className="flex flex-col">
+                    <span className="text-[16px] font-medium text-[#595959]">Plot Area</span>
+                    <span className="font-semibold text-[16px] text-[#000000]">{auction.property?.area?.plot || 500} Sq. Yd.</span>
+                  </div>
+                </div>
+                <div className="flex items-center gap-3">
+                  <div className="w-[50px] h-[50px] rounded-full bg-[#F3FFEE] text-[#0E9B00] border-[1.5px] border-[#0E9B00] flex items-center justify-center shrink-0">
+                    <FiCompass size={24} />
+                  </div>
+                  <div className="flex flex-col">
+                    <span className="text-[16px] font-medium text-[#595959]">Facing</span>
+                    <span className="font-semibold text-[16px] text-[#000000]">{auction.property?.facing || 'East'}</span>
+                  </div>
+                </div>
+                <div className="flex items-center gap-3">
+                  <div className="w-[50px] h-[50px] rounded-full bg-[#F3FFEE] text-[#0E9B00] border-[1.5px] border-[#0E9B00] flex items-center justify-center shrink-0">
+                    <FaBuilding size={24} />
+                  </div>
+                  <div className="flex flex-col">
+                    <span className="text-[16px] font-medium text-[#595959]">Floor</span>
+                    <span className="font-semibold text-[16px] text-[#000000]">{auction.property?.floor || 'Ground'}</span>
+                  </div>
+                </div>
+                <div className="flex items-center gap-3">
+                  <div className="w-[50px] h-[50px] rounded-full bg-[#F3FFEE] text-[#0E9B00] border-[1.5px] border-[#0E9B00] flex items-center justify-center shrink-0">
+                    <FaCar size={24} />
+                  </div>
+                  <div className="flex flex-col">
+                    <span className="text-[16px] font-medium text-[#595959]">Parking</span>
+                    <span className="font-semibold text-[16px] text-[#000000]">{auction.property?.parking || 2}</span>
                   </div>
                 </div>
               </div>
+              
+              <div className="py-6 border-b border-[#C5C5C5]">
+                <h3 className="text-[20px] font-semibold text-[#000000] mb-2">Description</h3>
+                <p className="text-[16px] font-normal text-[#595959] leading-[150%]">
+                  {auction.property?.description || 'Spacious 4 BHK villa located in the prime locality of Kokapet. The property is well-constructed with modern architecture, ample ventilation, and premium quality fittings. Ideal for families looking for luxury living.'}
+                </p>
+              </div>
 
-              <h3 className="font-bold text-slate-900 dark:text-white mb-2">Description</h3>
-              <p className="text-slate-600 dark:text-slate-300 text-sm leading-relaxed mb-6">
-                {auction.property?.description || 'A spacious property located in a prime locality with modern architecture and premium fittings.'}
-              </p>
-
-              <h3 className="font-bold text-slate-900 dark:text-white mb-2">Property Address</h3>
-              <p className="text-slate-600 dark:text-slate-300 text-sm">
-                {location}, {auction.property?.address?.state || 'Telangana'} - {auction.property?.address?.pincode || '500000'}
-              </p>
+              <div className="pt-6">
+                <h3 className="text-[20px] font-semibold text-[#000000] mb-2">Property Address</h3>
+                <p className="text-[16px] font-normal text-[#595959] leading-[150%]">
+                  {location}, {auction.property?.address?.state || 'Telangana'} - {auction.property?.address?.pincode || '500075'}
+                </p>
+              </div>
             </div>
 
             {/* Bank & Auction Details */}
-            <div className="bg-white dark:bg-slate-900 rounded-2xl p-6 shadow-sm border border-slate-200 dark:border-slate-800">
-              <h2 className="text-xl font-bold text-slate-900 dark:text-white mb-6 border-b border-slate-100 dark:border-slate-800 pb-4">Bank & Auction Details</h2>
-              <div className="flex flex-col md:flex-row gap-8">
-                <div className="flex-1">
-                  <div className="flex items-center gap-4 mb-4">
-                    <div className="w-12 h-12 bg-brand-50 dark:bg-brand-500/10 rounded-full flex items-center justify-center font-bold text-brand-600 text-xl border border-brand-100">
-                      <FaUniversity />
+            <div className="bg-white rounded-[16px] p-6 shadow-[0px_8px_24px_rgba(149,157,165,0.2)]">
+              <h2 className="text-[24px] font-semibold text-[#000000] mb-6">Bank & Auction Details</h2>
+              <div className="flex flex-col md:flex-row justify-between gap-10">
+                <div className="flex flex-col gap-4 w-full md:w-[266px]">
+                  <div className="flex items-center gap-4">
+                    <div className="w-[70px] h-[70px] bg-blue-500 rounded-full flex items-center justify-center text-white shrink-0 shadow-sm border border-slate-200">
+                      <FaUniversity size={32} />
                     </div>
-                    <div>
-                      <h3 className="font-bold text-slate-900 dark:text-white">{bank}</h3>
-                      <p className="text-sm text-slate-500 dark:text-slate-400">{auction.bankDetails?.branch || 'Secunderabad Circle'}</p>
+                    <div className="flex flex-col gap-1">
+                      <h3 className="text-[20px] font-semibold text-[#000000] leading-[24px]">{bank}</h3>
+                      <p className="text-[16px] font-medium text-[#595959] leading-[150%]">{auction.bankDetails?.branch || 'Secunderabad Circle'}</p>
+                      <p className="text-[16px] font-medium text-[#595959] leading-[150%]">Hyderabad, Telangana</p>
                     </div>
                   </div>
-                  <a href={`mailto:${auction.bankDetails?.email || 'recovery@bank.com'}?subject=Inquiry regarding Auction ID: ${auction.auctionId || auction._id}`} className="inline-block text-center text-brand-600 font-bold text-sm border border-brand-200 rounded-lg px-4 py-2 hover:bg-brand-50 transition-colors">Contact Bank</a>
+                  <a href={`mailto:${auction.bankDetails?.email || 'recovery@bank.com'}?subject=Inquiry regarding Auction ID: ${auction.auctionId || auction._id}`} className="w-full py-[12px] flex justify-center items-center rounded-[16px] border border-[#0E9B00] text-[#0E9B00] font-bold text-[14px] hover:bg-green-50 transition-colors">
+                    Contact Bank
+                  </a>
                 </div>
 
-                <div className="flex-1 space-y-4">
-                  <div>
-                    <p className="text-xs text-slate-500 dark:text-slate-400 font-bold uppercase">Authorized Officer</p>
-                    <p className="font-semibold text-slate-800 dark:text-slate-200">{auction.bankDetails?.contactPerson || 'Rajesh Kumar'}</p>
+                <div className="flex flex-col gap-4 w-full md:w-[281px]">
+                  <div className="flex flex-col gap-1">
+                    <p className="text-[16px] font-semibold text-[#000000] leading-[19px]">Authorized Officer</p>
+                    <p className="text-[16px] font-medium text-[#595959] leading-[24px]">{auction.bankDetails?.contactPerson || 'Mr. Rajesh Kumar'}</p>
                   </div>
-                  <div>
-                    <p className="text-xs text-slate-500 dark:text-slate-400 font-bold uppercase">Contact</p>
-                    <p className="font-semibold text-slate-800 dark:text-slate-200">{auction.bankDetails?.phone || '+91 800 2349 1234'}</p>
-                    <p className="text-brand-600 text-sm">{auction.bankDetails?.email || 'recovery@bank.com'}</p>
+                  <div className="flex flex-col gap-1">
+                    <p className="text-[16px] font-semibold text-[#000000] leading-[19px]">Contact</p>
+                    <p className="text-[16px] font-medium text-[#595959] leading-[24px]">{auction.bankDetails?.phone || '+91 40 2789 1234'}</p>
+                    <p className="text-[16px] font-medium text-[#595959] leading-[24px]">{auction.bankDetails?.email || 'recovery.hyd@statebankofindia.com'}</p>
                   </div>
                 </div>
               </div>
             </div>
 
             {/* Property Location Map */}
-            <div className="bg-white dark:bg-slate-900 rounded-2xl p-6 shadow-sm border border-slate-200 dark:border-slate-800">
-              <h2 className="text-xl font-bold text-slate-900 dark:text-white mb-6 border-b border-slate-100 dark:border-slate-800 pb-4">Property Location</h2>
-              <div className="w-full h-64 bg-slate-200 dark:bg-slate-700 rounded-xl overflow-hidden relative border border-slate-300 dark:border-slate-700 z-0">
+            <div className="bg-white rounded-[16px] p-6 shadow-[0px_8px_24px_rgba(149,157,165,0.2)]">
+              <h2 className="text-[24px] font-semibold text-[#000000] mb-6">Property Location</h2>
+              <div className="w-[728px] h-[340px] max-w-full bg-slate-200 rounded-[4px] overflow-hidden relative z-0">
                 <PropertyMap
                   properties={[{ ...auction.property, coords: auction.property?.location?.coordinates ? { lng: auction.property.location.coordinates[0], lat: auction.property.location.coordinates[1] } : { lat: 17.3850, lng: 78.4867 } }]}
                   center={auction.property?.location?.coordinates ? { lng: auction.property.location.coordinates[0], lat: auction.property.location.coordinates[1] } : { lat: 17.3850, lng: 78.4867 }}
@@ -469,225 +525,158 @@ export default function AuctionDetailPage() {
           </div>
 
           {/* Right Column: Highlights & Actions */}
-          <div className="lg:w-1/3">
-            <div className="sticky top-24 space-y-6">
+          <div className="lg:w-[420px] flex flex-col gap-6 shrink-0 w-full">
+            
+            {/* Auction Highlights */}
+            <div className="bg-[#FFFFFF] rounded-[20px] p-6 shadow-[0px_8px_24px_rgba(149,157,165,0.2)] flex flex-col gap-6">
+              <h2 className="text-[21.25px] font-semibold text-[#000000] leading-[120%]">Auction Highlights</h2>
+              
+              <div className="flex justify-between items-center w-full">
+                <div className="flex flex-col gap-1">
+                  <span className="text-[16px] font-semibold text-[#626A78]">Reserve Price</span>
+                  <span className="text-[20px] font-bold text-[#070303]">{formatPrice(auction.reservePrice)}</span>
+                </div>
+                <div className="flex flex-col gap-1 text-right">
+                  <span className="text-[16px] font-semibold text-[#626A78]">EMD Amount</span>
+                  <span className="text-[20px] font-bold text-[#070303]">{formatPrice(auction.emdAmount || (auction.reservePrice * 0.1) || (auction.startingBid * 0.1))}</span>
+                </div>
+              </div>
+              
+              <div className="flex justify-between items-center w-full">
+                <div className="flex flex-col gap-1">
+                  <span className="text-[16px] font-semibold text-[#626A78]">Auction Date</span>
+                  <span className="text-[20px] font-bold text-[#070303]">{auctionDate}</span>
+                </div>
+                <div className="flex flex-col gap-1 text-right">
+                  <span className="text-[16px] font-semibold text-[#626A78]">Auction Time</span>
+                  <span className="text-[20px] font-bold text-[#070303]">{auctionTime}</span>
+                </div>
+              </div>
+              
+              <div>
+                <span className="text-[16px] font-semibold text-[#626A78] mb-3 block">Time Remaining</span>
+                {/* Auction Timer rendered directly */}
+                <AuctionTimer startTime={auction.startTime} endTime={auction.endTime} status={auction.status} />
+              </div>
 
-              {/* Highlights Card */}
-              <div className="bg-white dark:bg-slate-900 rounded-2xl shadow-lg border border-slate-200 dark:border-slate-800 overflow-hidden">
-                <div className="p-6">
-                  <h2 className="text-lg font-bold text-slate-900 dark:text-white mb-6">Auction Highlights</h2>
-
-                  <div className="grid grid-cols-2 gap-y-6 gap-x-4 mb-6">
-                    <div>
-                      <p className="text-xs text-slate-500 dark:text-slate-400 font-medium mb-1">Reserve Price</p>
-                      <p className="text-xl font-black text-brand-700">{formatPrice(auction.reservePrice)}</p>
-                    </div>
-                    <div>
-                      <p className="text-xs text-slate-500 dark:text-slate-400 font-medium mb-1">EMD Amount</p>
-                      <p className="text-xl font-black text-slate-900 dark:text-white">{formatPrice(auction.emdAmount || (auction.reservePrice * 0.1) || (auction.startingBid * 0.1))}</p>
-                    </div>
-                    <div>
-                      <p className="text-xs text-slate-500 dark:text-slate-400 font-medium mb-1">Auction Date</p>
-                      <p className="font-bold text-slate-800 dark:text-slate-200">{auctionDate}</p>
-                    </div>
-                    <div>
-                      <p className="text-xs text-slate-500 dark:text-slate-400 font-medium mb-1">Auction Time</p>
-                      <p className="font-bold text-slate-800 dark:text-slate-200">{auctionTime}</p>
-                    </div>
-                  </div>
-
-                  <AuctionTimer startTime={auction.startTime} endTime={auction.endTime} status={auction.status} />
-
-                  <div className="mt-8 space-y-3">
-                    <button onClick={handleDownloadBrochure} className="w-full bg-white dark:bg-slate-900 border border-brand-200 text-brand-600 font-bold rounded-xl py-4 flex items-center justify-center gap-2 hover:bg-brand-50 transition-colors shadow-sm">
-                      <FiDownload /> Download Brochure
+              <div className="flex flex-col gap-4 mt-2">
+                <button onClick={handleDownloadBrochure} className="w-full h-[56px] flex justify-center items-center gap-2 rounded-[14px] border-[2px] border-[#0E9B00] text-[#0E9B00] font-semibold text-[17px] hover:bg-green-50 transition-colors">
+                  <FiDownload size={20} /> Download Brochure
+                </button>
+                {isRegistered ? (
+                  (auction.status === 'active' || auction.status === 'live') && emdStatus === 'locked' ? (
+                    <button
+                      className="w-full h-[56px] flex justify-center items-center bg-[#0E9B00] text-white font-bold text-[17px] rounded-[14px] hover:bg-green-700 transition-colors"
+                      onClick={() => setShowBidModal(true)}
+                    >
+                      Place Bid
                     </button>
-                    {isRegistered ? (
-                      (auction.status === 'active' || auction.status === 'live') && emdStatus === 'locked' ? (
-                        <button
-                          className="w-full bg-brand-600 text-white font-bold rounded-xl py-4 hover:bg-brand-700 transition-colors shadow-md shadow-brand-600/20 flex items-center justify-center gap-2 text-lg"
-                          onClick={() => setShowBidModal(true)}
-                        >
-                          Place Bid
-                        </button>
-                      ) : auction.status === 'completed' && (registration?.status === 'won' || auction?.winningBid?.bidder === user?._id) ? (
-                        registration?.escrowSettled ? (
-                          <button
-                            className="w-full bg-slate-100 dark:bg-slate-800 text-green-700 font-bold rounded-xl py-4 flex items-center justify-center gap-2 cursor-not-allowed border border-green-200"
-                            disabled
-                          >
-                            <FiCheckCircle size={18} /> Escrow Settled
-                          </button>
-                        ) : (
-                          <button
-                            className="w-full bg-purple-600 text-white font-bold rounded-xl py-4 hover:bg-purple-700 transition-colors shadow-md shadow-purple-600/20 flex items-center justify-center gap-2 text-lg animate-pulse"
-                            onClick={() => setShowEscrowModal(true)}
-                          >
-                            Action Required: Settle Escrow
-                          </button>
-                        )
-                      ) : emdStatus === 'pending' && auction.status !== 'completed' ? (
-                        <button
-                          className="w-full bg-amber-500 text-white font-bold rounded-xl py-4 hover:bg-amber-600 transition-colors shadow-md shadow-amber-500/20 flex items-center justify-center gap-2"
-                          onClick={() => setShowEmdModal(true)}
-                        >
-                          Pay EMD to Bid
-                        </button>
-                      ) : (
-                        <button
-                          className="w-full bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-300 font-bold rounded-xl py-4 flex items-center justify-center gap-2 cursor-not-allowed border border-slate-200 dark:border-slate-800"
-                          disabled
-                        >
-                          <FiCheckCircle size={18} className="text-green-600" /> {auction.status === 'completed' ? 'Auction Completed' : 'EMD Locked & Registered'}
-                        </button>
-                      )
-                    ) : auction.status !== 'completed' ? (
+                  ) : auction.status === 'completed' && (registration?.status === 'won' || auction?.winningBid?.bidder === user?._id) ? (
+                    registration?.escrowSettled ? (
                       <button
-                        className="w-full bg-green-600 text-white font-bold rounded-xl py-4 hover:bg-green-700 transition-colors shadow-md shadow-green-600/20"
-                        onClick={() => setShowRegModal(true)}
+                        className="w-full h-[56px] flex justify-center items-center bg-slate-100 text-green-700 font-bold rounded-[14px] gap-2 cursor-not-allowed border border-green-200"
+                        disabled
                       >
-                        Register for Auction
+                        <FiCheckCircle size={18} /> Escrow Settled
                       </button>
-                    ) : null}
-                  </div>
+                    ) : (
+                      <button
+                        className="w-full h-[56px] flex justify-center items-center bg-purple-600 text-white font-bold rounded-[14px] gap-2 hover:bg-purple-700 transition-colors animate-pulse text-[17px]"
+                        onClick={() => setShowEscrowModal(true)}
+                      >
+                        Action Required: Settle Escrow
+                      </button>
+                    )
+                  ) : emdStatus === 'pending' && auction.status !== 'completed' ? (
+                    <button
+                      className="w-full h-[56px] flex justify-center items-center bg-amber-500 text-white font-bold rounded-[14px] gap-2 hover:bg-amber-600 transition-colors text-[17px]"
+                      onClick={() => setShowEmdModal(true)}
+                    >
+                      Pay EMD to Bid
+                    </button>
+                  ) : (
+                    <button
+                      className="w-full h-[56px] flex justify-center items-center bg-slate-100 text-slate-600 font-bold rounded-[14px] gap-2 cursor-not-allowed border border-slate-200"
+                      disabled
+                    >
+                      <FiCheckCircle size={18} className="text-green-600" /> {auction.status === 'completed' ? 'Auction Completed' : 'EMD Locked & Registered'}
+                    </button>
+                  )
+                ) : auction.status !== 'completed' ? (
+                  <button
+                    className="w-full h-[56px] flex justify-center items-center bg-[#0E9B00] text-white font-bold text-[17px] rounded-[14px] hover:bg-green-700 transition-colors"
+                    onClick={() => setShowRegModal(true)}
+                  >
+                    Register
+                  </button>
+                ) : null}
+              </div>
+            </div>
+
+            {/* Bidding Information */}
+            <div className="bg-[#FFFFFF] rounded-[20px] p-6 shadow-[0px_8px_24px_rgba(149,157,165,0.2)] flex flex-col gap-6">
+              <h2 className="text-[21.25px] font-semibold text-[#000000] leading-[120%]">Bidding Information</h2>
+              <div className="flex flex-col gap-4">
+                <div className="flex items-start justify-between gap-6">
+                  <span className="w-[156px] text-[16px] font-semibold text-[#000000]">Bid Increment</span>
+                  <span className="flex-1 text-[16px] font-normal text-[#222222] leading-[22px]">{formatPrice(auction.bidIncrement || 500000)}</span>
+                </div>
+                <div className="flex items-start justify-between gap-6">
+                  <span className="w-[156px] text-[16px] font-semibold text-[#000000]">Last Date for EMD</span>
+                  <span className="flex-1 text-[16px] font-normal text-[#222222] leading-[22px]">23 May 2024 (05:00 PM)</span>
+                </div>
+                <div className="flex items-start justify-between gap-6">
+                  <span className="w-[156px] text-[16px] font-semibold text-[#000000]">Inspection Date</span>
+                  <span className="flex-1 text-[16px] font-normal text-[#222222] leading-[22px]">18 May 2024 (11:00 AM – 04:00 PM)</span>
+                </div>
+                <div className="flex items-start justify-between gap-6">
+                  <span className="w-[156px] text-[16px] font-semibold text-[#000000]">EMD Payment Mode</span>
+                  <span className="flex-1 text-[16px] font-normal text-[#222222] leading-[22px]">NEFT / RTGS / DD</span>
+                </div>
+                <div className="flex items-start justify-between gap-6">
+                  <span className="w-[156px] text-[16px] font-semibold text-[#000000]">Auction Type</span>
+                  <span className="flex-1 text-[16px] font-normal text-[#222222] leading-[22px]">Online Auction</span>
+                </div>
+                <div className="flex items-start justify-between gap-6">
+                  <span className="w-[156px] text-[16px] font-semibold text-[#000000]">Authority</span>
+                  <span className="flex-1 text-[16px] font-normal text-[#222222] leading-[22px]">{bank}</span>
+                </div>
+                <div className="flex items-start justify-between gap-6">
+                  <span className="w-[156px] text-[16px] font-semibold text-[#000000]">Auction Platform</span>
+                  <span className="flex-1 text-[16px] font-normal text-[#222222] leading-[22px]">Bank's Official Portal</span>
                 </div>
               </div>
+            </div>
 
-              {/* Bidding Info Card */}
-              <div className="bg-white dark:bg-slate-900 rounded-2xl p-6 shadow-sm border border-slate-200 dark:border-slate-800">
-                <h3 className="font-bold text-slate-900 dark:text-white mb-4 pb-2 border-b border-slate-100 dark:border-slate-800">Bidding Information</h3>
-                <div className="space-y-4">
-                  <div className="flex justify-between items-center text-sm">
-                    <span className="text-slate-500 dark:text-slate-400 font-medium">Bid Increment</span>
-                    <span className="font-bold text-slate-900 dark:text-white">{formatPrice(auction.bidIncrement || 500000)}</span>
-                  </div>
-                  <div className="flex justify-between items-center text-sm">
-                    <span className="text-slate-500 dark:text-slate-400 font-medium">Last Date for EMD</span>
-                    <span className="font-bold text-slate-900 dark:text-white">22 May 2026, 05:00 PM</span>
-                  </div>
-                  <div className="flex justify-between items-start text-sm">
-                    <span className="text-slate-500 dark:text-slate-400 font-medium">Inspection Date</span>
-                    <span className="font-bold text-slate-900 dark:text-white text-right">15 May 2026<br />11:00 AM - 04:00 PM</span>
-                  </div>
-                  <div className="flex justify-between items-center text-sm">
-                    <span className="text-slate-500 dark:text-slate-400 font-medium">EMD Payment Mode</span>
-                    <span className="font-bold text-slate-900 dark:text-white">NEFT / RTGS / DD</span>
-                  </div>
-                  <div className="flex justify-between items-center text-sm">
-                    <span className="text-slate-500 dark:text-slate-400 font-medium">Auction Type</span>
-                    <span className="font-bold text-slate-900 dark:text-white">Online e-Auction</span>
-                  </div>
-                </div>
-              </div>
-
-              {/* Buy Ability Calculator Card */}
-              {/* {(() => {
-                const propertyValue = auction.currentHighestBid || auction.reservePrice || 5000000;
-                const downPaymentAmt = (propertyValue * downPaymentPct) / 100;
-                const loanPrincipal = propertyValue - downPaymentAmt;
-                const monthlyInterestRate = interestRate / 12 / 100;
-                const totalMonths = loanTenureYears * 12;
-                const emi = loanPrincipal > 0 && monthlyInterestRate > 0
-                  ? (loanPrincipal * monthlyInterestRate * Math.pow(1 + monthlyInterestRate, totalMonths)) / (Math.pow(1 + monthlyInterestRate, totalMonths) - 1)
-                  : 0;
-
-                return (
-                  <div className="bg-white dark:bg-slate-900 rounded-2xl p-6 shadow-sm border border-slate-200 dark:border-slate-800">
-                    <h3 className="font-bold text-slate-900 dark:text-white mb-4 pb-2 border-b border-slate-100 dark:border-slate-800 flex items-center justify-between">
-                      <span>Buy Ability Calculator</span>
-                      <span className="text-xs font-bold bg-brand-50 text-brand-600 px-2 py-1 rounded">Beta</span>
-                    </h3>
-
-                    <div className="space-y-5">
-                      <div>
-                        <div className="flex justify-between items-center mb-2">
-                          <label className="text-xs font-bold text-slate-700 dark:text-slate-300">Down Payment ({downPaymentPct}%)</label>
-                          <span className="text-sm font-bold text-brand-600">{formatPrice(downPaymentAmt)}</span>
-                        </div>
-                        <input type="range" min="10" max="90" step="5" value={downPaymentPct} onChange={e => setDownPaymentPct(Number(e.target.value))} className="w-full accent-brand-500" />
-                      </div>
-
-                      <div>
-                        <div className="flex justify-between items-center mb-2">
-                          <label className="text-xs font-bold text-slate-700 dark:text-slate-300">Interest Rate ({interestRate}%)</label>
-                        </div>
-                        <input type="range" min="6" max="15" step="0.1" value={interestRate} onChange={e => setInterestRate(Number(e.target.value))} className="w-full accent-brand-500" />
-                      </div>
-
-                      <div>
-                        <div className="flex justify-between items-center mb-2">
-                          <label className="text-xs font-bold text-slate-700 dark:text-slate-300">Loan Tenure ({loanTenureYears} Years)</label>
-                        </div>
-                        <input type="range" min="5" max="30" step="1" value={loanTenureYears} onChange={e => setLoanTenureYears(Number(e.target.value))} className="w-full accent-brand-500" />
-                      </div>
-
-                      <div className="p-4 bg-slate-50 dark:bg-slate-800/50 rounded-xl border border-slate-100 dark:border-slate-800 flex flex-col items-center justify-center text-center mt-2">
-                        <span className="text-xs text-slate-500 dark:text-slate-400 font-bold uppercase tracking-wider mb-1">Estimated EMI</span>
-                        <span className="text-2xl font-black text-slate-900 dark:text-white">{formatPrice(Math.round(emi))} <span className="text-sm text-slate-500 font-medium">/mo</span></span>
-                        <span className="text-[10px] text-slate-400 mt-2">For a loan of {formatPrice(loanPrincipal)}</span>
-                      </div>
+            {/* Legal Documents */}
+            <div className="bg-[#FFFFFF] rounded-[20px] p-6 shadow-[0px_8px_24px_rgba(149,157,165,0.2)] flex flex-col gap-6">
+              <h2 className="text-[21.25px] font-semibold text-[#000000] leading-[120%]">Legal Documents</h2>
+              
+              <div className="flex flex-col gap-4">
+                {[
+                  { title: 'Auction Notice', size: '245 KB' },
+                  { title: 'Property Details', size: '312 KB' },
+                  { title: 'Sale Terms & Conditions', size: '189 KB' },
+                  { title: 'EMD Payment Details', size: '156 KB' },
+                  { title: 'Title Report', size: '512 KB' },
+                ].map((doc, idx) => (
+                  <div key={idx} className="flex items-center gap-4 w-full">
+                    <div className="w-[48px] h-[48px] bg-[#ECFCE6] rounded-[47.5px] border-[1.5px] border-[#222222] flex items-center justify-center shrink-0">
+                      <FiFileText size={20} className="text-[#222222]" />
+                    </div>
+                    <div className="flex flex-col flex-1">
+                      <span className="text-[16px] font-semibold text-[#000000] leading-[150%]">{doc.title}</span>
+                      <span className="text-[16px] font-normal text-[#222222] leading-[22px]">PDF - {doc.size}</span>
+                    </div>
+                    <div className="cursor-pointer">
+                      <FiDownload size={24} className="text-[#0E9B00]" />
                     </div>
                   </div>
-                );
-              })()} */}
-
-              {/* Bid History Feed */}
-              {auction.bids && auction.bids.length > 0 && (
-                <div className="bg-white dark:bg-slate-900 rounded-2xl p-6 shadow-sm border border-slate-200 dark:border-slate-800">
-                  <div className="flex justify-between items-end mb-4 pb-2 border-b border-slate-100 dark:border-slate-800">
-                    <h3 className="font-bold text-slate-900 dark:text-white">Bid History</h3>
-                    <span className="text-xs font-bold text-brand-600 bg-brand-50 px-2 py-1 rounded">{auction.bids.length} Bids</span>
-                  </div>
-                  <div className="space-y-3 max-h-[300px] overflow-y-auto pr-2 custom-scrollbar">
-                    {[...auction.bids].sort((a, b) => new Date(b.createdAt) - new Date(a.createdAt)).map((bid, idx) => (
-                      <div key={bid._id || idx} className="flex justify-between items-center p-3 bg-slate-50 dark:bg-slate-800/50 border border-slate-100 dark:border-slate-800 rounded-xl">
-                        <div>
-                          <p className="font-bold text-slate-900 dark:text-white">{formatPrice(bid.amount)}</p>
-                          <p className="text-[10px] text-slate-500 dark:text-slate-400">{new Date(bid.createdAt).toLocaleString('en-IN', { month: 'short', day: 'numeric', hour: '2-digit', minute: '2-digit' })}</p>
-                        </div>
-                        {idx === 0 ? (
-                          <span className="text-[10px] font-bold text-emerald-700 bg-emerald-100 px-2 py-1 rounded">Highest</span>
-                        ) : null}
-                      </div>
-                    ))}
-                  </div>
-                </div>
-              )}
-
-              {/* Legal Documents */}
-              {auction.documents?.length > 0 && (
-                <div className="bg-white dark:bg-slate-900 rounded-2xl p-6 shadow-sm border border-slate-200 dark:border-slate-800">
-                  <h3 className="font-bold text-slate-900 dark:text-white mb-4 pb-2 border-b border-slate-100 dark:border-slate-800">Legal Documents</h3>
-                  <div className="space-y-3">
-                    {auction.documents.map((doc, idx) => (
-                      <a
-                        key={idx}
-                        href={doc.url}
-                        target="_blank"
-                        rel="noopener noreferrer"
-                        className="flex items-center justify-between p-3 rounded-xl border border-slate-100 dark:border-slate-800 hover:border-brand-200 hover:bg-brand-50/50 cursor-pointer transition-colors group"
-                      >
-                        <div className="flex items-center gap-3">
-                          <div className="w-10 h-10 rounded-full bg-brand-50 dark:bg-brand-500/10 flex items-center justify-center text-brand-600 border border-brand-100 transition-colors">
-                            <FiFileText />
-                          </div>
-                          <div>
-                            <p className="font-bold text-sm text-slate-800 dark:text-slate-200">{doc.name}</p>
-                            <p className="text-xs text-slate-500 dark:text-slate-400">Document</p>
-                          </div>
-                        </div>
-                        <div className="text-slate-400 group-hover:text-brand-500 transition-colors px-2">
-                          <FiDownload />
-                        </div>
-                      </a>
-                    ))}
-                  </div>
-                </div>
-              )}
-
+                ))}
+              </div>
             </div>
-          </div>
 
+          </div>
         </div>
       </div>
 
