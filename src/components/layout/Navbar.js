@@ -29,13 +29,10 @@ function getNavLinks(user) {
   return [
     { href: '/properties?listingType=sale', key: 'nav.buy', label: 'Buy' },
     { href: '/properties?listingType=rent', key: 'nav.rent', label: 'Rent' },
-    { href: '/dashboard/create-listing', key: 'nav.sell', label: 'Sell' },
-    { href: '/projects', key: 'nav.projects', label: 'Projects' },
-    { href: '/vendors', key: 'nav.vendors', label: 'Vendors' },
     { href: '/builders', key: 'nav.builders', label: 'Builders' },
-    { href: '/brokers', key: 'nav.brokers', label: 'Brokers' },
-    { href: '/auction', key: 'nav.auction', label: 'Auction' },
-    { href: '/magazine', key: 'nav.magazine', label: 'Magazine' },
+    { href: '/brokers', key: 'nav.brokers', label: 'Agents' },
+    { href: '/vendors', key: 'nav.vendors', label: 'Vendors' },
+    { href: '#', key: 'nav.explore', label: 'Explore' },
   ];
 }
 
@@ -134,6 +131,32 @@ export default function Navbar() {
             </button>
             <div className="hidden lg:flex items-center gap-1">
               {getNavLinks(user).map((link) => {
+                if (link.key === 'nav.explore') {
+                  return (
+                    <div key={link.key} className="group relative">
+                      <button className="px-3 py-2 text-sm font-medium text-ink-500 dark:text-slate-300 hover:text-brand-600 dark:hover:text-brand-400 rounded-lg hover:bg-sand-50 dark:hover:bg-white dark:bg-slate-900/5 transition-colors inline-flex items-center gap-1">
+                        {link.label || t(link.key)}
+                        <FiChevronDown size={14} className="group-hover:rotate-180 transition-transform duration-200" />
+                      </button>
+                      
+                      <div className="absolute top-full left-0 pt-4 opacity-0 invisible group-hover:opacity-100 group-hover:visible transition-all duration-200 z-50 w-48">
+                        <div className="bg-white dark:bg-ink-900 rounded-2xl shadow-xl border border-ink-100 dark:border-white/10 p-3 flex flex-col gap-1">
+                          {[
+                            { label: 'Sell Property', href: '/dashboard/create-listing' },
+                            { label: 'Projects', href: '/projects' },
+                            { label: 'Auction', href: '/auction' },
+                            { label: 'Magazine', href: '/magazine' }
+                          ].map(item => (
+                            <Link key={item.label} href={item.href} className="px-3 py-2 text-sm font-medium text-ink-600 dark:text-slate-300 hover:text-brand-600 dark:hover:text-brand-400 hover:bg-sand-50 dark:hover:bg-brand-900/20 rounded-lg transition-colors">
+                              {item.label}
+                            </Link>
+                          ))}
+                        </div>
+                      </div>
+                    </div>
+                  );
+                }
+
                 if (link.key === 'nav.vendors') {
                   return (
                     <div key={link.href} className="group relative">
@@ -328,6 +351,28 @@ export default function Navbar() {
       {mobileOpen && (
         <div className="lg:hidden border-t border-[var(--border)] bg-white dark:bg-ink-900 px-4 py-3 space-y-1">
           {getNavLinks(user).map((link) => {
+            if (link.key === 'nav.explore') {
+              return (
+                <div key={link.key} className="block">
+                  <div className="block px-3 py-2 text-sm font-medium text-ink-500 dark:text-slate-300">
+                    {link.label || t(link.key)}
+                  </div>
+                  <div className="pl-6 py-1 space-y-1">
+                    {[
+                      { label: 'Sell Property', href: '/dashboard/create-listing' },
+                      { label: 'Projects', href: '/projects' },
+                      { label: 'Auction', href: '/auction' },
+                      { label: 'Magazine', href: '/magazine' }
+                    ].map(item => (
+                      <Link key={item.label} href={item.href} onClick={() => setMobileOpen(false)} className="block px-3 py-1.5 text-xs font-medium text-ink-500 dark:text-slate-400 hover:text-brand-600 dark:hover:text-brand-400 hover:bg-sand-50 dark:hover:bg-white dark:bg-slate-900/5 rounded-lg transition-colors">
+                        {item.label}
+                      </Link>
+                    ))}
+                  </div>
+                </div>
+              );
+            }
+
             if (link.key === 'nav.vendors') {
               return (
                 <div key={link.href} className="block">
