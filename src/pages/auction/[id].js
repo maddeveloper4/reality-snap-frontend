@@ -313,10 +313,10 @@ export default function AuctionDetailPage() {
         </div>
       </div>
 
-      <div className="w-full lg:max-w-[1300px] lg:pl-[78px] px-4 pt-10 pb-20 mx-auto">
+      <div className="w-full lg:max-w-[1320px] lg:pl-[78px] px-4 pt-6 pb-12 mx-auto">
         {/* Breadcrumb & Header */}
-        <div className="mb-6 flex flex-col gap-4 max-w-[1220px] mx-auto">
-          <div className="text-[17px] font-semibold text-[#091638] flex items-center gap-2 mb-2">
+        <div className="flex flex-col gap-3 max-w-[1220px] mx-auto">
+          <div className="text-[17px] font-semibold text-[#091638] flex items-center gap-2 mb-1">
             <button onClick={() => router.back()} className="flex items-center justify-center text-[#091638] cursor-pointer hover:opacity-80">
               <FiArrowLeft size={18} />
             </button>
@@ -362,7 +362,7 @@ export default function AuctionDetailPage() {
               <MdLocationOn size={24} className="text-[#0E9B00]" /> {location}
             </div>
 
-            <div className="flex items-center gap-6">
+            <div className="flex items-center gap-6 mt-1">
               <div className="flex items-center gap-2">
                 <FaUniversity size={20} className="text-[#00AEEF]" />
                 <span className="text-[16px] font-semibold text-[#222222]">{bank}</span>
@@ -377,35 +377,35 @@ export default function AuctionDetailPage() {
           </div>
         </div>
 
+        {/* Main Image (Full Width) */}
+        <div className="max-w-[1220px] mx-auto mt-6">
+          <div className="h-[340px] md:h-[600px] w-full bg-slate-100 relative rounded-[16px] overflow-hidden shadow-sm group">
+            <ImageWithFallback src={mainImage} alt={title} className="w-full h-full object-cover" />
+          </div>
+        </div>
+
         {/* Main Content Split */}
-        <div className="flex flex-col lg:flex-row gap-10 mt-8 relative max-w-[1220px] mx-auto">
+        <div className="flex flex-col lg:flex-row gap-6 mt-6 relative max-w-[1220px] mx-auto">
 
           {/* Left Column: Images & Overview */}
-          <div className="lg:w-[776px] flex flex-col gap-8 shrink-0">
+          <div className="lg:w-[776px] flex flex-col gap-6 shrink-0">
 
-            {/* Gallery */}
-            <div className="w-full flex flex-col gap-3 group">
-              <div className="h-[340px] md:h-[600px] w-full bg-slate-100 relative rounded-[12px] overflow-hidden">
-                <ImageWithFallback src={mainImage} alt={title} className="w-full h-full object-cover" />
+            {/* Thumbnails row with arrows */}
+            <div className="flex items-center gap-3 w-full justify-between">
+              <div onClick={() => setSelectedImageIndex(prev => prev > 0 ? prev - 1 : Math.max(0, images.length - 1))} className="w-[56px] h-[56px] shrink-0 bg-[#E1E1EC] rounded-full flex items-center justify-center cursor-pointer shadow-sm hover:bg-[#d5d5e5] transition-colors">
+                <FiChevronLeft size={24} className="text-[#4B566B]" />
               </div>
 
-              {/* Thumbnails row with arrows */}
-              <div className="flex items-center gap-3 w-full pt-1 justify-between">
-                <div onClick={() => setSelectedImageIndex(prev => prev > 0 ? prev - 1 : Math.max(0, images.length - 1))} className="w-[56px] h-[56px] shrink-0 bg-[#E1E1EC] rounded-full flex items-center justify-center cursor-pointer shadow-md">
-                  <FiChevronLeft size={24} className="text-[#4B566B]" />
-                </div>
+              <div className="flex gap-3 overflow-x-auto w-full justify-center">
+                {images.slice(0, 3).map((img, i) => (
+                  <div key={i} className={`w-[120px] md:w-[205px] shrink-0 h-[60px] md:h-[84px] rounded-[12px] overflow-hidden border-2 cursor-pointer shadow-sm transition-all ${selectedImageIndex === i ? 'border-[#0E9B00]' : 'border-transparent opacity-80 hover:opacity-100'}`} onClick={() => setSelectedImageIndex(i)}>
+                    <ImageWithFallback src={img.url} alt="thumbnail" className="w-full h-full object-cover" />
+                  </div>
+                ))}
+              </div>
 
-                <div className="flex gap-3 overflow-x-auto w-full justify-center">
-                  {images.slice(0, 3).map((img, i) => (
-                    <div key={i} className={`w-[120px] md:w-[205px] shrink-0 h-[60px] md:h-[84px] rounded-[12px] overflow-hidden border-2 cursor-pointer shadow-sm transition-all ${selectedImageIndex === i ? 'border-[#0E9B00]' : 'border-transparent opacity-80 hover:opacity-100'}`} onClick={() => setSelectedImageIndex(i)}>
-                      <ImageWithFallback src={img.url} alt="thumbnail" className="w-full h-full object-cover" />
-                    </div>
-                  ))}
-                </div>
-
-                <div onClick={() => setSelectedImageIndex(prev => prev < images.length - 1 ? prev + 1 : 0)} className="w-[56px] h-[56px] shrink-0 bg-[#018752] rounded-full flex items-center justify-center cursor-pointer shadow-md">
-                  <FiChevronRight size={24} className="text-white" />
-                </div>
+              <div onClick={() => setSelectedImageIndex(prev => prev < images.length - 1 ? prev + 1 : 0)} className="w-[56px] h-[56px] shrink-0 bg-[#0E9B00] rounded-full flex items-center justify-center cursor-pointer shadow-sm hover:bg-green-700 transition-colors">
+                <FiChevronRight size={24} className="text-white" />
               </div>
             </div>
 
@@ -699,11 +699,11 @@ export default function AuctionDetailPage() {
                       <div className="w-[48px] h-[48px] bg-[#EAFFE3] rounded-full flex items-center justify-center shrink-0">
                         <FiFileText size={20} className="text-[#0E9B00]" />
                       </div>
-                      <div className="flex flex-col flex-1">
-                        <span className="text-[15px] font-semibold text-[#000000] leading-[1.2]">
+                      <div className="flex flex-col flex-1 min-w-0 pr-2">
+                        <span className="text-[15px] font-semibold text-[#000000] leading-[1.2] truncate block">
                           {doc.name || doc.category || 'Document'}
                         </span>
-                        <span className="text-[14px] font-normal text-[#666666] leading-[1.4] mt-[2px]">
+                        <span className="text-[14px] font-normal text-[#666666] leading-[1.4] mt-[2px] truncate block">
                           PDF - {doc.size ? `${Math.round(doc.size / 1024)} KB` : '245 KB'}
                         </span>
                       </div>
