@@ -131,9 +131,9 @@ export default function AuctionLandingPage() {
       <div className="max-w-[1280px] mx-auto px-4 lg:px-[80px] py-16">
 
         {/* Buy Ability Calculator */}
-        <section className="mb-20">
+        {/* <section className="mb-20">
           <BuyAbilityCalculator />
-        </section>
+        </section> */}
 
         {/* Live & Upcoming Auctions */}
         <section className="mb-20">
@@ -172,7 +172,7 @@ export default function AuctionLandingPage() {
           <div className="grid grid-cols-2 md:grid-cols-4 gap-[24px]">
             {/* Bank Card 1 */}
             <div className="bg-white dark:bg-slate-900 rounded-[24px] p-[24px] flex flex-col items-center justify-center shadow-[0px_4px_16px_rgba(11,32,71,0.08)] border border-[#E6E9ED] hover:shadow-xl transition-shadow gap-4 cursor-pointer">
-              <img src="https://logo.clearbit.com/sbi.co.in" alt="SBI" className="w-[80px] h-[80px] object-contain rounded-full border border-slate-100" />
+              <img src="https://ui-avatars.com/api/?name=SBI&background=0B2047&color=fff&size=128&font-size=0.4" alt="SBI" className="w-[80px] h-[80px] object-contain rounded-full border border-slate-100" />
               <div className="text-center">
                 <h3 className="text-[20px] font-semibold text-[#000000] dark:text-white leading-[1.5]">State Bank of India</h3>
                 <p className="text-[16px] font-medium text-[#45556C] dark:text-slate-400">48 Properties</p>
@@ -180,7 +180,7 @@ export default function AuctionLandingPage() {
             </div>
             {/* Bank Card 2 */}
             <div className="bg-white dark:bg-slate-900 rounded-[24px] p-[24px] flex flex-col items-center justify-center shadow-[0px_4px_16px_rgba(11,32,71,0.08)] border border-[#E6E9ED] hover:shadow-xl transition-shadow gap-4 cursor-pointer">
-              <img src="https://logo.clearbit.com/bankofbaroda.in" alt="Bank of Baroda" className="w-[80px] h-[80px] object-contain rounded-full border border-slate-100" />
+              <img src="https://ui-avatars.com/api/?name=BoB&background=0E9B00&color=fff&size=128&font-size=0.4" alt="Bank of Baroda" className="w-[80px] h-[80px] object-contain rounded-full border border-slate-100" />
               <div className="text-center">
                 <h3 className="text-[20px] font-semibold text-[#000000] dark:text-white leading-[1.5]">Bank of Baroda</h3>
                 <p className="text-[16px] font-medium text-[#45556C] dark:text-slate-400">32 Properties</p>
@@ -188,7 +188,7 @@ export default function AuctionLandingPage() {
             </div>
             {/* Bank Card 3 */}
             <div className="bg-white dark:bg-slate-900 rounded-[24px] p-[24px] flex flex-col items-center justify-center shadow-[0px_4px_16px_rgba(11,32,71,0.08)] border border-[#E6E9ED] hover:shadow-xl transition-shadow gap-4 cursor-pointer">
-              <img src="https://logo.clearbit.com/canarabank.com" alt="Canara Bank" className="w-[80px] h-[80px] object-contain rounded-full border border-slate-100" />
+              <img src="https://ui-avatars.com/api/?name=Canara&background=0B2047&color=fff&size=128&font-size=0.3" alt="Canara Bank" className="w-[80px] h-[80px] object-contain rounded-full border border-slate-100" />
               <div className="text-center">
                 <h3 className="text-[20px] font-semibold text-[#000000] dark:text-white leading-[1.5]">Canara Bank</h3>
                 <p className="text-[16px] font-medium text-[#45556C] dark:text-slate-400">24 Properties</p>
@@ -196,7 +196,7 @@ export default function AuctionLandingPage() {
             </div>
             {/* Bank Card 4 */}
             <div className="bg-white dark:bg-slate-900 rounded-[24px] p-[24px] flex flex-col items-center justify-center shadow-[0px_4px_16px_rgba(11,32,71,0.08)] border border-[#E6E9ED] hover:shadow-xl transition-shadow gap-4 cursor-pointer">
-              <img src="https://logo.clearbit.com/icicibank.com" alt="ICICI Bank" className="w-[80px] h-[80px] object-contain rounded-full border border-slate-100" />
+              <img src="https://ui-avatars.com/api/?name=ICICI&background=0E9B00&color=fff&size=128&font-size=0.35" alt="ICICI Bank" className="w-[80px] h-[80px] object-contain rounded-full border border-slate-100" />
               <div className="text-center">
                 <h3 className="text-[20px] font-semibold text-[#000000] dark:text-white leading-[1.5]">ICICI Bank</h3>
                 <p className="text-[16px] font-medium text-[#45556C] dark:text-slate-400">18 Properties</p>
