@@ -4,7 +4,7 @@ import { useRouter } from 'next/router';
 import { auctionAPI } from '@/services/api';
 import EmptyState from '@/components/common/EmptyState';
 import ImageWithFallback from '@/components/common/ImageWithFallback';
-import { formatCurrency } from '@/utils/cn';
+import { formatPrice } from '@/utils/cn';
 import { FiTrendingUp, FiCheckCircle } from 'react-icons/fi';
 import Link from 'next/link';
 
@@ -79,7 +79,7 @@ export default function WonAuctionsPage() {
                 <div className="flex justify-between items-center bg-slate-50 dark:bg-slate-900/50 p-3 rounded-xl mb-4">
                   <div>
                     <p className="text-xs text-slate-500 dark:text-slate-400">Winning Bid</p>
-                    <p className="font-bold text-brand-600">{formatCurrency(auction.winningBid)}</p>
+                    <p className="font-bold text-brand-600">{formatPrice(auction.winningBid)}</p>
                   </div>
                   <div className="text-right">
                     <p className="text-xs text-slate-500 dark:text-slate-400">Status</p>
