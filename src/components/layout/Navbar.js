@@ -12,7 +12,7 @@ import Logo from '@/components/layout/Logo';
 // Dynamic Top-bar links based on role (per the 05 Jun design draft and roles.md).
 function getNavLinks(user) {
   const role = user?.role || 'buyer';
-  
+
   // Admins get management links
   if (['admin', 'moderator', 'content_manager'].includes(role)) {
     return [
@@ -22,7 +22,7 @@ function getNavLinks(user) {
       { href: '/auction', key: 'nav.auction', label: 'Auction' },
     ];
   }
-  
+
   // All other roles (buyer, seller, vendor, builder) use the DashboardSidebar 
   // for their specific management tools. The top navbar should remain consistent 
   // and strictly serve as global marketplace navigation.
@@ -58,7 +58,7 @@ export default function Navbar() {
   const [mounted, setMounted] = useState(false);
   const [notifications, setNotifications] = useState([]);
   const [unreadCount, setUnreadCount] = useState(0);
-  
+
   const socket = useSocket();
 
   useEffect(() => setMounted(true), []);
@@ -100,7 +100,7 @@ export default function Navbar() {
       await notificationAPI.markAsRead(id);
       setNotifications(prev => prev.map(n => n._id === id ? { ...n, isRead: true } : n));
       setUnreadCount(prev => Math.max(0, prev - 1));
-    } catch (e) {}
+    } catch (e) { }
   };
 
   const handleMarkAllRead = async () => {
@@ -108,7 +108,7 @@ export default function Navbar() {
       await notificationAPI.markAllRead();
       setNotifications(prev => prev.map(n => ({ ...n, read: true })));
       setUnreadCount(0);
-    } catch (e) {}
+    } catch (e) { }
   };
 
   const handleClearAll = async () => {
@@ -116,7 +116,7 @@ export default function Navbar() {
       await notificationAPI.clearAll();
       setNotifications([]);
       setUnreadCount(0);
-    } catch (e) {}
+    } catch (e) { }
   };
 
   return (
@@ -138,7 +138,7 @@ export default function Navbar() {
                         {link.label || t(link.key)}
                         <FiChevronDown size={14} className="group-hover:rotate-180 transition-transform duration-200" />
                       </button>
-                      
+
                       <div className="absolute top-full left-0 pt-4 opacity-0 invisible group-hover:opacity-100 group-hover:visible transition-all duration-200 z-50 w-48">
                         <div className="bg-white dark:bg-ink-900 rounded-2xl shadow-xl border border-ink-100 dark:border-white/10 p-3 flex flex-col gap-1">
                           {[
@@ -157,37 +157,7 @@ export default function Navbar() {
                   );
                 }
 
-                if (link.key === 'nav.vendors') {
-                  return (
-                    <div key={link.href} className="group relative">
-                      <Link href={link.href} className="px-3 py-2 text-sm font-medium text-ink-500 dark:text-slate-300 hover:text-brand-600 dark:hover:text-brand-400 rounded-lg hover:bg-sand-50 dark:hover:bg-white dark:bg-slate-900/5 transition-colors inline-flex items-center gap-1">
-                        {link.label || t(link.key)}
-                        <FiChevronDown size={14} className="group-hover:rotate-180 transition-transform duration-200" />
-                      </Link>
-                      
-                      <div className="absolute top-full left-0 pt-4 opacity-0 invisible group-hover:opacity-100 group-hover:visible transition-all duration-200 z-50 w-[450px]">
-                        <div className="bg-white dark:bg-ink-900 rounded-2xl shadow-xl border border-ink-100 dark:border-white/10 p-6">
-                          <h3 className="text-xs font-bold text-ink-900 dark:text-white mb-4 px-2 uppercase tracking-wider">Services</h3>
-                          <div className="grid grid-cols-2 gap-x-4 gap-y-2">
-                            {[
-                              { label: 'Property Management', href: '/vendors?category=property-management' },
-                              { label: 'Interiors', href: '/vendors?category=interiors' },
-                              { label: 'Home Vastu', href: '/vendors?category=home-vastu' },
-                              { label: 'Furniture', href: '/vendors?category=furniture' },
-                              { label: 'Electrical', href: '/vendors?category=electrical' },
-                              { label: 'Decor', href: '/vendors?category=decor' },
-                              { label: 'Flooring & Tiles', href: '/vendors?category=flooring-tiles' }
-                            ].map(category => (
-                              <Link key={category.label} href={category.href} className="px-3 py-2 text-sm font-medium text-ink-600 dark:text-slate-300 hover:text-brand-600 dark:hover:text-brand-400 hover:bg-brand-50 dark:hover:bg-brand-900/20 rounded-lg transition-colors">
-                                {category.label}
-                              </Link>
-                            ))}
-                          </div>
-                        </div>
-                      </div>
-                    </div>
-                  );
-                }
+
 
                 return (
                   <Link key={link.href} href={link.href} className="px-3 py-2 text-sm font-medium text-ink-500 dark:text-slate-300 hover:text-brand-600 dark:hover:text-brand-400 rounded-lg hover:bg-sand-50 dark:hover:bg-white dark:bg-slate-900/5 transition-colors">
@@ -195,7 +165,7 @@ export default function Navbar() {
                   </Link>
                 );
               })}
-              
+
 
             </div>
           </div>
@@ -207,6 +177,12 @@ export default function Navbar() {
 
           {/* Right — actions */}
           <div className="flex items-center gap-2 justify-self-end min-w-0">
+
+            {getNavCTA(user) && (
+              <Link href={getNavCTA(user).href} className="hidden lg:inline-flex items-center px-4 py-2 text-sm font-medium text-ink-600 dark:text-slate-200 border border-ink-200 dark:border-white/15 rounded-full hover:border-brand-400 hover:text-brand-600 dark:hover:text-brand-400 transition-colors">
+                {t(getNavCTA(user).key)}
+              </Link>
+            )}
             {/* Language selector (English / Telugu) */}
             <div className="relative hidden lg:block">
               <button onClick={() => setLangOpen(!langOpen)} aria-label="Select language" className="flex items-center gap-1.5 px-2.5 py-2 rounded-lg text-ink-400 hover:bg-sand-100 dark:hover:bg-white dark:bg-slate-900/5">
@@ -228,20 +204,14 @@ export default function Navbar() {
               {mounted && theme === 'dark' ? <FiSun size={18} /> : <FiMoon size={18} />}
             </button>
 
-            {getNavCTA(user) && (
-              <Link href={getNavCTA(user).href} className="hidden lg:inline-flex items-center px-4 py-2 text-sm font-medium text-ink-600 dark:text-slate-200 border border-ink-200 dark:border-white/15 rounded-full hover:border-brand-400 hover:text-brand-600 dark:hover:text-brand-400 transition-colors">
-                {t(getNavCTA(user).key)}
-              </Link>
-            )}
-
             {user ? (
               <>
                 <div className="relative hidden sm:block">
-                  <button 
+                  <button
                     onClick={() => {
                       setNotificationsOpen(!notificationsOpen);
                       if (profileOpen) setProfileOpen(false);
-                    }} 
+                    }}
                     className="p-2 rounded-lg text-ink-400 hover:bg-sand-100 dark:hover:bg-white dark:bg-slate-900/5 relative"
                   >
                     <FiBell size={18} />
@@ -267,9 +237,9 @@ export default function Navbar() {
                           <div className="p-4 text-center text-sm text-ink-400">No new notifications</div>
                         ) : (
                           notifications.map((notif) => (
-                            <div 
-                              key={notif._id} 
-                              onClick={() => { if(!notif.isRead) markAsRead(notif._id); }}
+                            <div
+                              key={notif._id}
+                              onClick={() => { if (!notif.isRead) markAsRead(notif._id); }}
                               className={`p-4 border-b border-ink-50 dark:border-white/5 cursor-pointer hover:bg-sand-50 dark:hover:bg-white dark:bg-slate-900/5 ${!notif.isRead ? 'bg-brand-50/30 dark:bg-brand-900/10' : ''}`}
                             >
                               <div className="flex gap-3">
@@ -373,31 +343,8 @@ export default function Navbar() {
               );
             }
 
-            if (link.key === 'nav.vendors') {
-              return (
-                <div key={link.href} className="block">
-                  <Link href={link.href} className="block px-3 py-2 text-sm font-medium text-ink-500 dark:text-slate-300 hover:bg-sand-50 dark:hover:bg-white dark:bg-slate-900/5 rounded-lg" onClick={() => setMobileOpen(false)}>
-                    {link.label || t(link.key)}
-                  </Link>
-                  <div className="pl-6 py-1 space-y-1">
-                    {[
-                      { label: 'Property Management', href: '/vendors?category=property-management' },
-                      { label: 'Interiors', href: '/vendors?category=interiors' },
-                      { label: 'Home Vastu', href: '/vendors?category=home-vastu' },
-                      { label: 'Furniture', href: '/vendors?category=furniture' },
-                      { label: 'Electrical', href: '/vendors?category=electrical' },
-                      { label: 'Decor', href: '/vendors?category=decor' },
-                      { label: 'Flooring & Tiles', href: '/vendors?category=flooring-tiles' }
-                    ].map(category => (
-                      <Link key={category.label} href={category.href} onClick={() => setMobileOpen(false)} className="block px-3 py-1.5 text-xs font-medium text-ink-500 dark:text-slate-400 hover:text-brand-600 dark:hover:text-brand-400 hover:bg-sand-50 dark:hover:bg-white dark:bg-slate-900/5 rounded-lg transition-colors">
-                        {category.label}
-                      </Link>
-                    ))}
-                  </div>
-                </div>
-              );
-            }
-            
+
+
             return (
               <Link key={link.href} href={link.href} className="block px-3 py-2 text-sm font-medium text-ink-500 dark:text-slate-300 hover:bg-sand-50 dark:hover:bg-white dark:bg-slate-900/5 rounded-lg" onClick={() => setMobileOpen(false)}>
                 {link.label || t(link.key)}

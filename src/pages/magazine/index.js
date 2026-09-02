@@ -44,13 +44,13 @@ export default function MagazinePage() {
   };
 
   return (
-    <div className="bg-white dark:bg-slate-900 min-h-screen pb-20">
+    <div className="bg-white dark:bg-slate-900 min-h-screen pb-20 relative w-full">
       <Head>
         <title>Magazine · Reality Snap</title>
       </Head>
 
       {/* Dynamic Hero Section */}
-      <div className="absolute top-0 left-0 right-0 h-[700px] z-0">
+      <div className="absolute top-0 left-0 right-0 h-[700px] z-0 overflow-hidden">
         <img
           src="https://real-estate-marketplace-uploads.s3.ap-south-1.amazonaws.com/static-assets/images/magazine-hero.png"
           alt="Magazine Hero"

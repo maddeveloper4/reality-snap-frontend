@@ -15,8 +15,8 @@ export default function PropertyHero({
   setShowFilters,
 }) {
   return (
-    <>
-      <div className="absolute top-0 left-0 lg:-left-20 right-0 h-[calc(100vh-64px)] z-0">
+    <div className="relative w-full">
+      <div className="absolute top-0 left-0 right-0 h-[calc(100vh-64px)] z-0 overflow-hidden">
         <img
           src={isRent ? "https://real-estate-marketplace-uploads.s3.ap-south-1.amazonaws.com/static-assets/images/rent-hero.jpg" : "https://real-estate-marketplace-uploads.s3.ap-south-1.amazonaws.com/static-assets/images/banners/hero-bg.png"}
           alt="Hero Background"
@@ -26,7 +26,7 @@ export default function PropertyHero({
         <div className="absolute inset-0" style={{ backgroundColor: 'rgba(0, 44, 27, 0.43)' }}></div>
       </div>
 
-      <div className="h-[calc(50vh-32px)] flex flex-col items-center justify-end px-4 text-center pb-8">
+      <div className="relative z-10 h-[calc(50vh-32px)] flex flex-col items-center justify-end px-4 text-center pb-8">
         <h1 className="text-4xl md:text-5xl font-bold text-white mb-4 drop-shadow-md">
           {heroData.title}
         </h1>
@@ -132,6 +132,6 @@ export default function PropertyHero({
         </FloatingSearchBar>
       </div>
       <div className="h-[calc(50vh-160px)]"></div>
-    </>
+    </div>
   );
 }
