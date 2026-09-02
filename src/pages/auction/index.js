@@ -10,6 +10,7 @@ export default function AuctionLandingPage() {
   const [upcomingAuctions, setUpcomingAuctions] = useState([]);
   const [newlyAdded, setNewlyAdded] = useState([]);
   const [soldAuctions, setSoldAuctions] = useState([]);
+  
   const [loading, setLoading] = useState(true);
 
   useEffect(() => {
@@ -62,68 +63,54 @@ export default function AuctionLandingPage() {
           </div>
 
           {/* Advanced Search Bar */}
-          <div className="w-full max-w-[1000px] bg-white rounded-[16px] p-[24px] shadow-lg mt-4">
+          <form 
+            onSubmit={(e) => {
+              e.preventDefault();
+              const q = e.target.search.value;
+              window.location.href = `/auction/search${q ? `?q=${encodeURIComponent(q)}` : ''}`;
+            }}
+            className="w-full max-w-[1000px] bg-white rounded-[16px] p-[12px] shadow-lg mt-4 flex flex-col md:flex-row items-center gap-[24px]"
+          >
             
-            <div className="flex flex-col md:flex-row items-center gap-[16px] w-full">
-              
-              {/* Main Search Inputs Wrapper */}
-              <div className="flex flex-1 items-center bg-white border border-[#D0D3D9] rounded-[12px] h-[54px] relative">
-                
-                {/* Property Types Dropdown (Desktop only) */}
-                <div className="hidden md:flex items-center gap-2 px-[16px] h-full border-r border-[#D0D3D9]">
-                  <span className="text-[16px] font-semibold text-[#626A78]">City</span>
-                  <svg width="12" height="8" viewBox="0 0 12 8" fill="none" xmlns="http://www.w3.org/2000/svg">
-                    <path d="M1 1.5L6 6.5L11 1.5" stroke="#626A78" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round"/>
-                  </svg>
-                </div>
-                
-                {/* Search by location */}
-                <div className="flex flex-1 items-center gap-[10px] px-[16px] h-full">
-                  <svg width="18" height="18" viewBox="0 0 18 18" fill="none" xmlns="http://www.w3.org/2000/svg">
-                    <circle cx="8" cy="8" r="6" stroke="#626A78" strokeWidth="1.5"/>
-                    <path d="M12.5 12.5L16 16" stroke="#626A78" strokeWidth="1.5" strokeLinecap="round"/>
-                  </svg>
-                  <input 
-                    type="text" 
-                    placeholder="Search by location, bank name" 
-                    className="w-full bg-transparent border-none outline-none text-[16px] font-medium text-[#626A78] placeholder-[#626A78]"
-                  />
-                </div>
+            {/* Input Group (City + Search) */}
+            <div className="flex flex-1 items-center h-[48px] border border-[#D0D3D9] rounded-[8px] w-full">
+              <div className="hidden md:flex items-center gap-2 px-[16px] h-full border-r border-[#D0D3D9] cursor-pointer">
+                <span className="text-[14px] font-semibold text-[#45556C]">City</span>
+                <svg width="10" height="6" viewBox="0 0 12 8" fill="none" stroke="#45556C" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round"><path d="M1 1.5L6 6.5L11 1.5"/></svg>
               </div>
-
-              {/* Filters & Button Wrapper */}
-              <div className="flex flex-col md:flex-row items-center gap-[16px] w-full md:w-auto">
-                
-                <div className="flex items-center h-[54px]">
-                  {/* Auction Type */}
-                  <div className="flex items-center justify-between gap-2 px-[16px] h-full min-w-[150px] border-y md:border-y-0 md:border-l border-[#D0D3D9] bg-white">
-                    <span className="text-[16px] font-semibold text-[#626A78]">Auction type</span>
-                    <svg width="12" height="8" viewBox="0 0 12 8" fill="none" xmlns="http://www.w3.org/2000/svg">
-                      <path d="M1 1.5L6 6.5L11 1.5" stroke="#626A78" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round"/>
-                    </svg>
-                  </div>
-                  
-                  {/* Price */}
-                  <div className="flex items-center justify-between gap-2 px-[16px] h-full min-w-[120px] border-y md:border-y-0 md:border-l border-[#D0D3D9] bg-white">
-                    <span className="text-[16px] font-semibold text-[#626A78]">Price</span>
-                    <svg width="12" height="8" viewBox="0 0 12 8" fill="none" xmlns="http://www.w3.org/2000/svg">
-                      <path d="M1 1.5L6 6.5L11 1.5" stroke="#626A78" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round"/>
-                    </svg>
-                  </div>
-                </div>
-
-                {/* Search Button */}
-                <button className="flex items-center justify-center gap-[8px] h-[54px] px-[32px] w-full md:w-[145px] border border-[#0E9B00] rounded-[12px] shadow-[0px_1px_3px_rgba(0,0,0,0.1)] hover:bg-[#0E9B00] group transition-colors">
-                  <svg width="18" height="18" viewBox="0 0 18 18" fill="none" xmlns="http://www.w3.org/2000/svg" className="text-[#0E9B00] group-hover:text-white transition-colors">
-                    <circle cx="8" cy="8" r="6" stroke="currentColor" strokeWidth="1.5"/>
-                    <path d="M12.5 12.5L16 16" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round"/>
-                  </svg>
-                  <span className="text-[16px] font-semibold text-[#0E9B00] group-hover:text-white transition-colors">Search</span>
-                </button>
+              <div className="flex flex-1 items-center gap-[8px] px-[16px] h-full">
+                <svg width="16" height="16" viewBox="0 0 18 18" fill="none" stroke="#626A78" strokeWidth="1.5" strokeLinecap="round"><circle cx="8" cy="8" r="6"/><path d="M12.5 12.5L16 16"/></svg>
+                <input 
+                  type="text" 
+                  name="search"
+                  placeholder="Search by location, bank name" 
+                  className="w-full bg-transparent border-none outline-none text-[14px] font-medium text-[#45556C] placeholder-[#626A78]"
+                />
               </div>
-
             </div>
-          </div>
+
+            {/* Auction Type */}
+            <div className="flex items-center gap-2 px-2 cursor-pointer whitespace-nowrap">
+              <span className="text-[14px] font-semibold text-[#45556C]">Auction type</span>
+              <svg width="10" height="6" viewBox="0 0 12 8" fill="none" stroke="#45556C" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round"><path d="M1 1.5L6 6.5L11 1.5"/></svg>
+            </div>
+
+            {/* Divider */}
+            <div className="hidden md:block w-[1px] h-[24px] bg-[#D0D3D9]"></div>
+
+            {/* Price */}
+            <div className="flex items-center gap-2 px-2 cursor-pointer whitespace-nowrap">
+              <span className="text-[14px] font-semibold text-[#45556C]">Price</span>
+              <svg width="10" height="6" viewBox="0 0 12 8" fill="none" stroke="#45556C" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round"><path d="M1 1.5L6 6.5L11 1.5"/></svg>
+            </div>
+
+            {/* Search Button */}
+            <button type="submit" className="flex items-center justify-center gap-[8px] h-[48px] px-[24px] border border-[#0E9B00] rounded-[8px] hover:bg-[#0E9B00] group transition-colors whitespace-nowrap w-full md:w-auto">
+              <svg width="16" height="16" viewBox="0 0 18 18" fill="none" className="text-[#0E9B00] group-hover:text-white transition-colors" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round"><circle cx="8" cy="8" r="6"/><path d="M12.5 12.5L16 16"/></svg>
+              <span className="text-[14px] font-semibold text-[#0E9B00] group-hover:text-white transition-colors">Search</span>
+            </button>
+            
+          </form>
 
         </div>
       </div>
@@ -169,37 +156,45 @@ export default function AuctionLandingPage() {
             <Link href="/banks" className="text-[20px] font-semibold text-[#0E9B00] hover:underline">View all</Link>
           </div>
           
-          <div className="grid grid-cols-2 md:grid-cols-4 gap-[24px]">
+          <div className="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-5 gap-[24px]">
             {/* Bank Card 1 */}
             <div className="bg-white dark:bg-slate-900 rounded-[24px] p-[24px] flex flex-col items-center justify-center shadow-[0px_4px_16px_rgba(11,32,71,0.08)] border border-[#E6E9ED] hover:shadow-xl transition-shadow gap-4 cursor-pointer">
-              <img src="https://ui-avatars.com/api/?name=SBI&background=0B2047&color=fff&size=128&font-size=0.4" alt="SBI" className="w-[80px] h-[80px] object-contain rounded-full border border-slate-100" />
+              <img src="https://icon.horse/icon/onlinesbi.sbi" alt="State Bank of India" className="w-[80px] h-[80px] object-contain rounded-full border border-slate-100 p-2 bg-white" />
               <div className="text-center">
-                <h3 className="text-[20px] font-semibold text-[#000000] dark:text-white leading-[1.5]">State Bank of India</h3>
-                <p className="text-[16px] font-medium text-[#45556C] dark:text-slate-400">48 Properties</p>
+                <h3 className="text-[18px] font-semibold text-[#000000] dark:text-white leading-[1.5]">State Bank of India</h3>
+                <p className="text-[14px] font-medium text-[#45556C] dark:text-slate-400 mt-1">48 Properties</p>
               </div>
             </div>
             {/* Bank Card 2 */}
             <div className="bg-white dark:bg-slate-900 rounded-[24px] p-[24px] flex flex-col items-center justify-center shadow-[0px_4px_16px_rgba(11,32,71,0.08)] border border-[#E6E9ED] hover:shadow-xl transition-shadow gap-4 cursor-pointer">
-              <img src="https://ui-avatars.com/api/?name=BoB&background=0E9B00&color=fff&size=128&font-size=0.4" alt="Bank of Baroda" className="w-[80px] h-[80px] object-contain rounded-full border border-slate-100" />
+              <img src="https://icon.horse/icon/bankofbaroda.in" alt="Bank of Baroda" className="w-[80px] h-[80px] object-contain rounded-full border border-slate-100 p-2 bg-white" />
               <div className="text-center">
-                <h3 className="text-[20px] font-semibold text-[#000000] dark:text-white leading-[1.5]">Bank of Baroda</h3>
-                <p className="text-[16px] font-medium text-[#45556C] dark:text-slate-400">32 Properties</p>
+                <h3 className="text-[18px] font-semibold text-[#000000] dark:text-white leading-[1.5]">Bank of Baroda</h3>
+                <p className="text-[14px] font-medium text-[#45556C] dark:text-slate-400 mt-1">36 Properties</p>
               </div>
             </div>
             {/* Bank Card 3 */}
             <div className="bg-white dark:bg-slate-900 rounded-[24px] p-[24px] flex flex-col items-center justify-center shadow-[0px_4px_16px_rgba(11,32,71,0.08)] border border-[#E6E9ED] hover:shadow-xl transition-shadow gap-4 cursor-pointer">
-              <img src="https://ui-avatars.com/api/?name=Canara&background=0B2047&color=fff&size=128&font-size=0.3" alt="Canara Bank" className="w-[80px] h-[80px] object-contain rounded-full border border-slate-100" />
+              <img src="https://icon.horse/icon/canarabank.com" alt="Canara Bank" className="w-[80px] h-[80px] object-contain rounded-full border border-slate-100 p-2 bg-white" />
               <div className="text-center">
-                <h3 className="text-[20px] font-semibold text-[#000000] dark:text-white leading-[1.5]">Canara Bank</h3>
-                <p className="text-[16px] font-medium text-[#45556C] dark:text-slate-400">24 Properties</p>
+                <h3 className="text-[18px] font-semibold text-[#000000] dark:text-white leading-[1.5]">Canara Bank</h3>
+                <p className="text-[14px] font-medium text-[#45556C] dark:text-slate-400 mt-1">28 Properties</p>
               </div>
             </div>
             {/* Bank Card 4 */}
             <div className="bg-white dark:bg-slate-900 rounded-[24px] p-[24px] flex flex-col items-center justify-center shadow-[0px_4px_16px_rgba(11,32,71,0.08)] border border-[#E6E9ED] hover:shadow-xl transition-shadow gap-4 cursor-pointer">
-              <img src="https://ui-avatars.com/api/?name=ICICI&background=0E9B00&color=fff&size=128&font-size=0.35" alt="ICICI Bank" className="w-[80px] h-[80px] object-contain rounded-full border border-slate-100" />
+              <img src="https://icon.horse/icon/axisbank.com" alt="Axis Bank" className="w-[80px] h-[80px] object-contain rounded-full border border-slate-100 p-2 bg-white" />
               <div className="text-center">
-                <h3 className="text-[20px] font-semibold text-[#000000] dark:text-white leading-[1.5]">ICICI Bank</h3>
-                <p className="text-[16px] font-medium text-[#45556C] dark:text-slate-400">18 Properties</p>
+                <h3 className="text-[18px] font-semibold text-[#000000] dark:text-white leading-[1.5]">Axis Bank</h3>
+                <p className="text-[14px] font-medium text-[#45556C] dark:text-slate-400 mt-1">24 Properties</p>
+              </div>
+            </div>
+            {/* Bank Card 5 */}
+            <div className="bg-white dark:bg-slate-900 rounded-[24px] p-[24px] flex flex-col items-center justify-center shadow-[0px_4px_16px_rgba(11,32,71,0.08)] border border-[#E6E9ED] hover:shadow-xl transition-shadow gap-4 cursor-pointer">
+              <img src="https://icon.horse/icon/icicibank.com" alt="ICICI Bank" className="w-[80px] h-[80px] object-contain rounded-full border border-slate-100 p-2 bg-white" />
+              <div className="text-center">
+                <h3 className="text-[18px] font-semibold text-[#000000] dark:text-white leading-[1.5]">ICICI Bank</h3>
+                <p className="text-[14px] font-medium text-[#45556C] dark:text-slate-400 mt-1">22 Properties</p>
               </div>
             </div>
           </div>
