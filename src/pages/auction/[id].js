@@ -2,6 +2,7 @@ import React, { useEffect, useState } from 'react';
 import Head from 'next/head';
 import { useRouter } from 'next/router';
 import dynamic from 'next/dynamic';
+import Link from 'next/link';
 import { auctionAPI } from '@/services/api';
 import AuctionTimer from '@/components/auction/AuctionTimer';
 import { formatPrice } from '@/utils/cn';
@@ -318,7 +319,15 @@ export default function AuctionDetailPage() {
             <button onClick={() => router.back()} className="flex items-center justify-center bg-[#091638] text-white rounded-full w-5 h-5 cursor-pointer">
               <FiChevronLeft size={16} />
             </button>
-            <span>Home &gt; Auction &gt; Live & Upcoming Auctions &gt; {title}</span>
+            <div className="flex items-center gap-1">
+              <Link href="/" className="hover:underline">Home</Link>
+              <span>&gt;</span>
+              <Link href="/auction" className="hover:underline">Auction</Link>
+              <span>&gt;</span>
+              <Link href="/auction" className="hover:underline">Live & Upcoming Auctions</Link>
+              <span>&gt;</span>
+              <span>{title}</span>
+            </div>
           </div>
           
           <div className="flex flex-col gap-3">
@@ -386,14 +395,14 @@ export default function AuctionDetailPage() {
             <div className="bg-white rounded-[16px] p-6 pb-5 shadow-[0px_8px_24px_rgba(149,157,165,0.2)]">
               <h2 className="text-[24px] font-semibold text-[#000000] mb-5">Property Overview</h2>
               
-              <div className="grid grid-cols-2 md:grid-cols-4 gap-y-8 gap-x-4 pb-6 border-b border-[#C5C5C5]">
+              <div className="grid grid-cols-2 md:grid-cols-4 gap-y-8 gap-x-3 pb-6 border-b border-[#C5C5C5]">
                 <div className="flex items-center gap-3">
                   <div className="w-[50px] h-[50px] rounded-full bg-[#F3FFEE] text-[#0E9B00] border-[1.5px] border-[#0E9B00] flex items-center justify-center shrink-0">
                     <FiHome size={24} />
                   </div>
                   <div className="flex flex-col">
                     <span className="text-[16px] font-medium text-[#595959]">Property Type</span>
-                    <span className="font-semibold text-[16px] text-[#000000]">{auction.property?.propertyType || 'Villa'}</span>
+                    <span className="font-semibold text-[16px] text-[#000000]">{auction.property?.propertyType || 'N/A'}</span>
                   </div>
                 </div>
                 <div className="flex items-center gap-3">
@@ -402,7 +411,7 @@ export default function AuctionDetailPage() {
                   </div>
                   <div className="flex flex-col">
                     <span className="text-[16px] font-medium text-[#595959]">Bedrooms</span>
-                    <span className="font-semibold text-[16px] text-[#000000]">{auction.property?.bedrooms || 4}</span>
+                    <span className="font-semibold text-[16px] text-[#000000]">{auction.property?.bedrooms || 'N/A'}</span>
                   </div>
                 </div>
                 <div className="flex items-center gap-3">
@@ -411,7 +420,7 @@ export default function AuctionDetailPage() {
                   </div>
                   <div className="flex flex-col">
                     <span className="text-[16px] font-medium text-[#595959]">Bathrooms</span>
-                    <span className="font-semibold text-[16px] text-[#000000]">{auction.property?.bathrooms || 4}</span>
+                    <span className="font-semibold text-[16px] text-[#000000]">{auction.property?.bathrooms || 'N/A'}</span>
                   </div>
                 </div>
                 <div className="flex items-center gap-3">
@@ -420,7 +429,7 @@ export default function AuctionDetailPage() {
                   </div>
                   <div className="flex flex-col">
                     <span className="text-[16px] font-medium text-[#595959]">Built-up Area</span>
-                    <span className="font-semibold text-[16px] text-[#000000]">{auction.property?.area?.superBuiltup || 4200} Sq. Ft.</span>
+                    <span className="font-semibold text-[16px] text-[#000000]">{auction.property?.area?.superBuiltup ? `${auction.property.area.superBuiltup} Sq. Ft.` : 'N/A'}</span>
                   </div>
                 </div>
                 <div className="flex items-center gap-3">
@@ -429,7 +438,7 @@ export default function AuctionDetailPage() {
                   </div>
                   <div className="flex flex-col">
                     <span className="text-[16px] font-medium text-[#595959]">Plot Area</span>
-                    <span className="font-semibold text-[16px] text-[#000000]">{auction.property?.area?.plot || 500} Sq. Yd.</span>
+                    <span className="font-semibold text-[16px] text-[#000000]">{auction.property?.area?.plot ? `${auction.property.area.plot} Sq. Yd.` : 'N/A'}</span>
                   </div>
                 </div>
                 <div className="flex items-center gap-3">
@@ -438,7 +447,7 @@ export default function AuctionDetailPage() {
                   </div>
                   <div className="flex flex-col">
                     <span className="text-[16px] font-medium text-[#595959]">Facing</span>
-                    <span className="font-semibold text-[16px] text-[#000000]">{auction.property?.facing || 'East'}</span>
+                    <span className="font-semibold text-[16px] text-[#000000]">{auction.property?.facing || 'N/A'}</span>
                   </div>
                 </div>
                 <div className="flex items-center gap-3">
@@ -447,7 +456,7 @@ export default function AuctionDetailPage() {
                   </div>
                   <div className="flex flex-col">
                     <span className="text-[16px] font-medium text-[#595959]">Floor</span>
-                    <span className="font-semibold text-[16px] text-[#000000]">{auction.property?.floor || 'Ground'}</span>
+                    <span className="font-semibold text-[16px] text-[#000000]">{auction.property?.floor || 'N/A'}</span>
                   </div>
                 </div>
                 <div className="flex items-center gap-3">
@@ -456,7 +465,7 @@ export default function AuctionDetailPage() {
                   </div>
                   <div className="flex flex-col">
                     <span className="text-[16px] font-medium text-[#595959]">Parking</span>
-                    <span className="font-semibold text-[16px] text-[#000000]">{auction.property?.parking || 2}</span>
+                    <span className="font-semibold text-[16px] text-[#000000]">{auction.property?.parking || 'N/A'}</span>
                   </div>
                 </div>
               </div>
@@ -471,7 +480,7 @@ export default function AuctionDetailPage() {
               <div className="pt-6">
                 <h3 className="text-[20px] font-semibold text-[#000000] mb-2">Property Address</h3>
                 <p className="text-[16px] font-normal text-[#595959] leading-[150%]">
-                  {location}, {auction.property?.address?.state || 'Telangana'} - {auction.property?.address?.pincode || '500075'}
+                  {auction.property?.address?.fullAddress || `${auction.property?.address?.street || ''} ${auction.property?.address?.city || ''} ${auction.property?.address?.state || ''} ${auction.property?.address?.zipCode || ''}`.trim() || 'Address not available'}
                 </p>
               </div>
             </div>
@@ -619,15 +628,15 @@ export default function AuctionDetailPage() {
               <div className="flex flex-col gap-4">
                 <div className="flex items-start justify-between gap-6">
                   <span className="w-[156px] text-[16px] font-semibold text-[#000000]">Bid Increment</span>
-                  <span className="flex-1 text-[16px] font-normal text-[#222222] leading-[22px]">{formatPrice(auction.bidIncrement || 500000)}</span>
+                  <span className="flex-1 text-[16px] font-normal text-[#222222] leading-[22px]">{formatPrice(auction.bidIncrement || 0)}</span>
                 </div>
                 <div className="flex items-start justify-between gap-6">
                   <span className="w-[156px] text-[16px] font-semibold text-[#000000]">Last Date for EMD</span>
-                  <span className="flex-1 text-[16px] font-normal text-[#222222] leading-[22px]">23 May 2024 (05:00 PM)</span>
+                  <span className="flex-1 text-[16px] font-normal text-[#222222] leading-[22px]">{auction.startTime ? new Date(new Date(auction.startTime).getTime() - 24*60*60*1000).toLocaleDateString('en-IN', { day: '2-digit', month: 'short', year: 'numeric' }) : 'N/A'} (05:00 PM)</span>
                 </div>
                 <div className="flex items-start justify-between gap-6">
                   <span className="w-[156px] text-[16px] font-semibold text-[#000000]">Inspection Date</span>
-                  <span className="flex-1 text-[16px] font-normal text-[#222222] leading-[22px]">18 May 2024 (11:00 AM – 04:00 PM)</span>
+                  <span className="flex-1 text-[16px] font-normal text-[#222222] leading-[22px]">{auction.startTime ? new Date(new Date(auction.startTime).getTime() - 3*24*60*60*1000).toLocaleDateString('en-IN', { day: '2-digit', month: 'short', year: 'numeric' }) : 'N/A'} (11:00 AM – 04:00 PM)</span>
                 </div>
                 <div className="flex items-start justify-between gap-6">
                   <span className="w-[156px] text-[16px] font-semibold text-[#000000]">EMD Payment Mode</span>
@@ -653,26 +662,31 @@ export default function AuctionDetailPage() {
               <h2 className="text-[21.25px] font-semibold text-[#000000] leading-[120%]">Legal Documents</h2>
               
               <div className="flex flex-col gap-4">
-                {[
-                  { title: 'Auction Notice', size: '245 KB' },
-                  { title: 'Property Details', size: '312 KB' },
-                  { title: 'Sale Terms & Conditions', size: '189 KB' },
-                  { title: 'EMD Payment Details', size: '156 KB' },
-                  { title: 'Title Report', size: '512 KB' },
-                ].map((doc, idx) => (
-                  <div key={idx} className="flex items-center gap-4 w-full">
-                    <div className="w-[48px] h-[48px] bg-[#ECFCE6] rounded-[47.5px] border-[1.5px] border-[#222222] flex items-center justify-center shrink-0">
-                      <FiFileText size={20} className="text-[#222222]" />
+                {auction.documents && auction.documents.length > 0 ? (
+                  auction.documents.map((doc, idx) => (
+                    <div key={idx} className="flex items-center gap-4 w-full">
+                      <div className="w-[48px] h-[48px] bg-[#ECFCE6] rounded-[47.5px] border-[1.5px] border-[#222222] flex items-center justify-center shrink-0">
+                        <FiFileText size={20} className="text-[#222222]" />
+                      </div>
+                      <div className="flex flex-col flex-1">
+                        <span className="text-[16px] font-semibold text-[#000000] leading-[150%]">{doc.name || doc.category || 'Document'}</span>
+                        <span className="text-[16px] font-normal text-[#222222] leading-[22px]">
+                          PDF {doc.url ? '' : '- Not Available'}
+                        </span>
+                      </div>
+                      {doc.url && (
+                        <div 
+                          className="cursor-pointer"
+                          onClick={() => window.open(doc.url, '_blank')}
+                        >
+                          <FiDownload size={24} className="text-[#0E9B00]" />
+                        </div>
+                      )}
                     </div>
-                    <div className="flex flex-col flex-1">
-                      <span className="text-[16px] font-semibold text-[#000000] leading-[150%]">{doc.title}</span>
-                      <span className="text-[16px] font-normal text-[#222222] leading-[22px]">PDF - {doc.size}</span>
-                    </div>
-                    <div className="cursor-pointer">
-                      <FiDownload size={24} className="text-[#0E9B00]" />
-                    </div>
-                  </div>
-                ))}
+                  ))
+                ) : (
+                  <div className="text-[16px] text-[#595959]">No legal documents available for this auction.</div>
+                )}
               </div>
             </div>
 
