@@ -23,11 +23,11 @@ export default function AuctionCard({ auction }) {
   const getBankLogo = (bankName) => {
     if (!bankName) return null;
     const name = bankName.toLowerCase();
-    if (name.includes('state bank') || name === 'sbi') return 'https://logo.clearbit.com/sbi.co.in';
-    if (name.includes('baroda')) return 'https://logo.clearbit.com/bankofbaroda.in';
-    if (name.includes('canara')) return 'https://logo.clearbit.com/canarabank.com';
-    if (name.includes('axis')) return 'https://logo.clearbit.com/axisbank.com';
-    if (name.includes('icici')) return 'https://logo.clearbit.com/icicibank.com';
+    if (name.includes('state bank') || name === 'sbi') return 'https://www.google.com/s2/favicons?sz=128&domain=sbi.co.in';
+    if (name.includes('baroda')) return 'https://www.google.com/s2/favicons?sz=128&domain=bankofbaroda.in';
+    if (name.includes('canara')) return 'https://www.google.com/s2/favicons?sz=128&domain=canarabank.com';
+    if (name.includes('axis')) return 'https://www.google.com/s2/favicons?sz=128&domain=axisbank.com';
+    if (name.includes('icici')) return 'https://www.google.com/s2/favicons?sz=128&domain=icicibank.com';
     return null;
   };
   const bankLogo = getBankLogo(bank);

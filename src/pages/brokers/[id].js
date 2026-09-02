@@ -98,18 +98,19 @@ export default function BrokerDetailPage() {
         <div className="max-w-[1200px] mx-auto px-4 pt-6">
 
           {/* Breadcrumb */}
-          <div className="flex items-center gap-2 text-xs font-medium text-slate-500 dark:text-slate-400 mb-6">
-            <Link href="/" className="hover:text-[#0E9B00]">Home</Link>
-            <span>&gt;</span>
+          <div className="flex items-center gap-2 text-[17px] font-semibold text-[#091638] dark:text-slate-300 mb-6">
+            <Link href="/brokers" className="hover:text-[#0E9B00]">
+              &larr;
+            </Link>
+            <Link href="/" className="hover:text-[#0E9B00] ml-1">Home</Link>
+            <span className="text-sm">&gt;</span>
             <Link href="/brokers" className="hover:text-[#0E9B00]">Agents</Link>
-            <span>&gt;</span>
-            <span className="text-slate-700 dark:text-slate-300 font-semibold">{agentName}</span>
+            <span className="text-sm">&gt;</span>
+            <span>{agentName}</span>
           </div>
 
           {/* Hero Banner */}
-          <div className="bg-[#183129] rounded-2xl overflow-hidden relative mb-8 shadow-md">
-            {/* Background Map Overlay (Subtle) */}
-            <div className="absolute top-0 right-0 bottom-0 w-2/3 opacity-30 pointer-events-none" style={{ backgroundImage: 'url("https://real-estate-marketplace-uploads.s3.ap-south-1.amazonaws.com/static-assets/images/banners/agent-detail-bg.png")', backgroundSize: 'cover', backgroundPosition: 'center', WebkitMaskImage: 'linear-gradient(to left, rgba(0,0,0,1), rgba(0,0,0,0))' }}></div>
+          <div className="rounded-2xl overflow-hidden relative mb-8 shadow-md" style={{ background: 'linear-gradient(0deg, rgba(0, 17, 11, 0.8), rgba(0, 17, 11, 0.8)), url("https://real-estate-marketplace-uploads.s3.ap-south-1.amazonaws.com/static-assets/images/banners/agent-detail-bg.png")', backgroundSize: 'cover', backgroundPosition: 'center' }}>
 
             <div className="p-8 md:p-10 relative z-10 flex flex-col md:flex-row items-center md:items-start gap-8">
 
@@ -140,7 +141,7 @@ export default function BrokerDetailPage() {
                     </div>
                   </div>
 
-                  <button className="px-6 py-2 bg-white dark:bg-slate-900 text-[#183129] font-bold rounded-full hover:bg-slate-100 dark:bg-slate-800 transition shadow-sm hidden md:block">
+                  <button className="px-6 py-2.5 bg-[#0E9B00] text-white font-bold rounded-full hover:bg-[#0F7715] transition shadow-sm hidden md:block">
                     Call Now
                   </button>
                 </div>
@@ -180,7 +181,7 @@ export default function BrokerDetailPage() {
             <div className="flex-1 space-y-8">
 
               {/* About Section */}
-              <div className="bg-white dark:bg-slate-900 rounded-2xl shadow-sm border border-slate-100 dark:border-slate-800/50 p-8">
+              <div className="bg-white dark:bg-slate-900 rounded-[16px] shadow-[0px_8px_24px_rgba(149,157,165,0.2)] p-6 md:p-8">
                 <h2 className="text-xl font-bold text-[#1D293D] mb-4">About {firstName}</h2>
                 <p className="text-sm text-[#4B566B] leading-relaxed mb-8">
                   {firstName} has over 11 years of extensive real estate experience, specializing in premium residential properties across Hyderabad. With a deep understanding of local market trends and property valuations, {firstName} is committed to providing transparent, end-to-end real estate solutions for buyers, sellers, and investors.
@@ -211,7 +212,7 @@ export default function BrokerDetailPage() {
               </div>
 
               {/* Areas of Expertise */}
-              <div className="bg-white dark:bg-slate-900 rounded-2xl shadow-sm border border-slate-100 dark:border-slate-800/50 p-8">
+              <div className="bg-white dark:bg-slate-900 rounded-[16px] shadow-[0px_8px_24px_rgba(149,157,165,0.2)] p-6 md:p-8">
                 <h2 className="text-xl font-bold text-[#1D293D] mb-4">Areas of Expertise</h2>
                 <div className="flex flex-wrap gap-2 mb-8">
                   {['Residential', 'Buy/Sell', 'Rent/Lease', 'Property Valuations', 'Vastu Advice', 'Legal Services'].map(skill => (
@@ -231,7 +232,7 @@ export default function BrokerDetailPage() {
                     'Complete post-sale property management'
                   ].map((item, i) => (
                     <li key={i} className="flex items-start gap-3 text-sm text-[#4B566B]">
-                      <div className="w-5 h-5 rounded-full bg-[#0E9B00] text-white flex items-center justify-center shrink-0 mt-0.5">
+                      <div className="w-5 h-5 rounded-full border-[1.5px] border-[#0E9B00] text-[#0E9B00] flex items-center justify-center shrink-0 mt-0.5">
                         <FiCheck size={12} />
                       </div>
                       {item}
@@ -247,7 +248,7 @@ export default function BrokerDetailPage() {
               <div className="sticky top-24">
 
                 {/* Contact Widget */}
-                <div className="bg-white dark:bg-slate-900 rounded-2xl shadow-sm border border-slate-100 dark:border-slate-800/50 p-8">
+                <div className="bg-white dark:bg-slate-900 rounded-[20px] shadow-[0px_8px_24px_rgba(149,157,165,0.2)] p-6 md:p-8">
                   <h3 className="text-xl font-bold text-[#1D293D] mb-4">Contact us</h3>
 
                   <div className="mb-6">
@@ -264,38 +265,38 @@ export default function BrokerDetailPage() {
 
                   <form onSubmit={(e) => e.preventDefault()} className="space-y-4">
                     <div>
-                      <label className="block text-xs font-bold text-[#1D293D] mb-1.5">Name</label>
+                      <label className="block text-[17px] font-semibold text-[#091638] dark:text-slate-200 mb-1.5">Name</label>
                       <input
                         type="text"
                         placeholder="Your full name"
-                        className="w-full px-4 py-2.5 bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-lg text-sm focus:outline-none focus:border-[#0E9B00]"
+                        className="w-full h-[56px] px-4 bg-white dark:bg-slate-900 border border-[#888F9F] shadow-[inset_0px_1px_5px_rgba(0,0,0,0.1)] rounded-[10px] text-[17px] text-[#091638] dark:text-slate-100 placeholder-[#888F9F] focus:outline-none focus:border-[#0E9B00]"
                         value={contactForm.name}
                         onChange={e => setContactForm({ ...contactForm, name: e.target.value })}
                       />
                     </div>
                     <div>
-                      <label className="block text-xs font-bold text-[#1D293D] mb-1.5">Email</label>
+                      <label className="block text-[17px] font-semibold text-[#091638] dark:text-slate-200 mb-1.5">Email</label>
                       <input
                         type="email"
                         placeholder="Your email"
-                        className="w-full px-4 py-2.5 bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-lg text-sm focus:outline-none focus:border-[#0E9B00]"
+                        className="w-full h-[56px] px-4 bg-white dark:bg-slate-900 border border-[#888F9F] shadow-[inset_0px_1px_5px_rgba(0,0,0,0.1)] rounded-[10px] text-[17px] text-[#091638] dark:text-slate-100 placeholder-[#888F9F] focus:outline-none focus:border-[#0E9B00]"
                         value={contactForm.email}
                         onChange={e => setContactForm({ ...contactForm, email: e.target.value })}
                       />
                     </div>
                     <div>
-                      <label className="block text-xs font-bold text-[#1D293D] mb-1.5">Message</label>
+                      <label className="block text-[17px] font-semibold text-[#091638] dark:text-slate-200 mb-1.5">Message</label>
                       <textarea
                         placeholder="Your message"
                         rows={4}
-                        className="w-full px-4 py-3 bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-lg text-sm focus:outline-none focus:border-[#0E9B00] resize-none"
+                        className="w-full h-[120px] px-4 py-3 bg-white dark:bg-slate-900 border border-[#888F9F] shadow-[inset_0px_1px_5px_rgba(0,0,0,0.1)] rounded-[10px] text-[17px] text-[#091638] dark:text-slate-100 placeholder-[#888F9F] focus:outline-none focus:border-[#0E9B00] resize-none"
                         value={contactForm.message}
                         onChange={e => setContactForm({ ...contactForm, message: e.target.value })}
                       ></textarea>
                     </div>
                     <button
                       type="submit"
-                      className="w-full py-2.5 mt-2 bg-white dark:bg-slate-900 border border-[#0E9B00] text-[#0E9B00] font-bold text-sm rounded-full hover:bg-[#ECFCE6] transition-colors"
+                      className="w-full h-[56px] mt-2 bg-white dark:bg-slate-900 border-[2px] border-[#0E9B00] text-[#0E9B00] font-bold text-[17px] rounded-[14px] hover:bg-[#ECFCE6] transition-colors"
                     >
                       Send Message
                     </button>
@@ -323,20 +324,23 @@ export default function BrokerDetailPage() {
               ) : (
                 <div className="grid md:grid-cols-3 gap-6">
                   {listings.slice(0, 3).map((property, idx) => (
-                    <Link key={property._id || idx} href={`/properties/${property._id}`} className="block bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-xl overflow-hidden hover:shadow-md transition-shadow group">
-                      <div className="h-48 bg-slate-200 dark:bg-slate-700 relative overflow-hidden">
+                    <Link key={property._id || idx} href={`/properties/${property._id}`} className="block bg-white dark:bg-slate-900 border border-[#E6E9ED] rounded-[20px] p-5 shadow-[0px_1px_2px_rgba(11,32,71,0.04),_0px_6px_20px_rgba(11,32,71,0.06)] hover:shadow-lg transition-shadow group">
+                      <div className="h-[275px] bg-slate-200 dark:bg-slate-700 rounded-[12px] relative overflow-hidden mb-4">
                         {property.media?.[0]?.url ? (
                           <img src={property.media[0].url} alt={property.title} className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500" />
                         ) : (
                           <div className="w-full h-full flex items-center justify-center text-slate-400 text-xs">No image</div>
                         )}
-                        <span className="absolute top-3 left-3 px-3 py-1 bg-white dark:bg-slate-900/90 backdrop-blur-sm text-[#1D293D] text-[10px] font-bold rounded-full shadow-sm capitalize">
+                        <span className="absolute top-4 left-4 px-[14px] py-[6px] bg-[#ECFCE6] text-[#222222] text-[14px] font-semibold rounded-[28px] shadow-sm capitalize">
                           {property.status || 'Residential'}
                         </span>
                       </div>
-                      <div className="p-5">
-                        <h3 className="font-bold text-[#1D293D] text-sm mb-2 truncate">{property.title}</h3>
-                        <p className="text-xs text-[#626A78] flex items-center gap-1.5 truncate"><FiMapPin className="text-[#0E9B00]" size={14} /> {property.address?.locality}, {property.address?.city}</p>
+                      <div className="px-1">
+                        <h3 className="font-semibold text-[#000000] text-[20px] mb-2 truncate">{property.title}</h3>
+                        <p className="text-[16px] font-semibold text-[#222222] flex items-center gap-1.5 truncate">
+                          <span className="w-6 h-6 rounded-full bg-[#0E9B00] flex items-center justify-center text-white shrink-0"><FiMapPin size={12} /></span>
+                          {property.address?.locality ? `${property.address.locality}, ${property.address.city || ''}` : property.address?.city}
+                        </p>
                       </div>
                     </Link>
                   ))}
@@ -359,25 +363,25 @@ export default function BrokerDetailPage() {
                     <FiChevronLeft />
                   </button>
                   {reviews.map((review, i) => (
-                    <div key={review._id || i} className="flex-1 min-w-[320px] border border-slate-200 dark:border-slate-800 rounded-2xl p-6 bg-white dark:bg-slate-900 shadow-sm">
+                    <div key={review._id || i} className="flex-1 min-w-[350px] border border-[#E6E9ED] rounded-[20px] p-5 bg-white dark:bg-slate-900 shadow-[0px_1px_2px_rgba(11,32,71,0.04),_0px_6px_20px_rgba(11,32,71,0.06)]">
                       <div className="flex items-center gap-3 mb-4">
-                        <div className="w-10 h-10 rounded-full bg-[#1D293D] text-white flex items-center justify-center font-bold text-sm overflow-hidden">
+                        <div className="w-[60px] h-[60px] rounded-full bg-[#1D293D] text-white flex items-center justify-center font-bold text-xl overflow-hidden shrink-0">
                           {(review.userName || review.user?.name || 'U').charAt(0).toUpperCase()}
                         </div>
                         <div>
-                          <p className="font-bold text-[#1D293D] text-sm">{review.userName || review.user?.name}</p>
-                          <p className="text-[10px] text-[#626A78]">{review.user?.city || ''}</p>
+                          <p className="font-semibold text-[#000000] text-[20px] leading-tight">{review.userName || review.user?.name}</p>
+                          <p className="text-[18px] font-medium text-[#999999] mt-0.5">{review.user?.city || 'Hyderabad'}</p>
                         </div>
                       </div>
-                      <div className="flex gap-1 text-yellow-400 mb-3">
-                        <span className="text-xs font-bold text-[#1D293D] mr-1">{review.rating?.toFixed(1)}</span>
+                      <div className="flex items-center gap-1 mb-4">
+                        <span className="text-[16px] font-bold text-[#000000] mr-2">{review.rating?.toFixed(1)}</span>
                         {[...Array(5)].map((_, idx) => (
-                          <FiStar key={idx} className={idx < review.rating ? 'fill-yellow-400' : 'text-slate-300'} size={12} />
+                          <FiStar key={idx} className={idx < review.rating ? 'fill-[#FEB823] text-[#FEB823]' : 'text-slate-300'} size={24} />
                         ))}
                       </div>
-                      <p className="text-xs text-[#4B566B] leading-relaxed mb-5">{review.comment}</p>
+                      <p className="text-[16px] text-[#222222] leading-relaxed mb-5">{review.comment}</p>
                       {review.createdAt && (
-                        <span className="text-[10px] text-[#626A78]">{new Date(review.createdAt).toLocaleDateString('en-IN', { month: 'short', year: 'numeric' })}</span>
+                        <span className="text-sm text-[#626A78]">{new Date(review.createdAt).toLocaleDateString('en-IN', { month: 'short', year: 'numeric' })}</span>
                       )}
                     </div>
                   ))}
