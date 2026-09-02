@@ -6,7 +6,8 @@ import Link from 'next/link';
 import { auctionAPI } from '@/services/api';
 import AuctionTimer from '@/components/auction/AuctionTimer';
 import { formatPrice } from '@/utils/cn';
-import { FiMapPin, FiDownload, FiCheckCircle, FiFileText, FiX, FiHome, FiBox, FiLayers, FiCompass, FiChevronLeft, FiChevronRight, FiTrendingUp, FiHeart, FiBookOpen, FiSearch } from 'react-icons/fi';
+import { FiMapPin, FiDownload, FiCheckCircle, FiFileText, FiX, FiHome, FiBox, FiLayers, FiCompass, FiChevronLeft, FiChevronRight, FiTrendingUp, FiHeart, FiBookOpen, FiSearch, FiArrowLeft } from 'react-icons/fi';
+import { MdGavel } from 'react-icons/md';
 import { FaBed, FaBath, FaBuilding, FaCar, FaUniversity } from 'react-icons/fa';
 import { useAuth } from '@/context/AuthContext';
 import toast from 'react-hot-toast';
@@ -316,26 +317,26 @@ export default function AuctionDetailPage() {
         {/* Breadcrumb & Header */}
         <div className="mb-6 flex flex-col gap-4 max-w-[1220px] mx-auto">
           <div className="text-[17px] font-semibold text-[#091638] flex items-center gap-2 mb-2">
-            <button onClick={() => router.back()} className="flex items-center justify-center bg-[#091638] text-white rounded-full w-5 h-5 cursor-pointer">
-              <FiChevronLeft size={16} />
+            <button onClick={() => router.back()} className="flex items-center justify-center text-[#091638] cursor-pointer hover:opacity-80">
+              <FiArrowLeft size={18} />
             </button>
             <div className="flex items-center gap-1">
               <Link href="/" className="hover:underline">Home</Link>
               <span>&gt;</span>
               <Link href="/auction" className="hover:underline">Auction</Link>
               <span>&gt;</span>
-              <Link href="/auction" className="hover:underline">Live & Upcoming Auctions</Link>
+              <Link href="/auction/search?status=upcoming" className="hover:underline">Live & Upcoming Auctions</Link>
               <span>&gt;</span>
               <span>{title}</span>
             </div>
           </div>
-          
-          <div className="flex flex-col gap-3">
+
+          <div className="flex flex-col gap-2">
             <div className="flex flex-col md:flex-row md:items-center justify-between gap-4">
               <div className="flex items-center gap-4">
                 <h1 className="text-[40px] font-semibold text-[#000000] leading-tight">{title}</h1>
                 <span className="px-4 py-1.5 rounded-[28px] text-[16px] font-semibold text-white uppercase tracking-wide" style={{ backgroundColor: '#FF1F2A' }}>
-                  {auction.status === 'live' ? 'Live Auction' : 'Upcoming'}
+                  {auction.status === 'active' || auction.status === 'live' ? 'Live Auction' : auction.status === 'upcoming' ? 'Upcoming' : auction.status || 'Upcoming'}
                 </span>
               </div>
               <div className="hidden md:flex items-center gap-2 px-4 py-1.5 bg-[#ECFCE6] rounded-[28px]">
@@ -343,44 +344,46 @@ export default function AuctionDetailPage() {
                 <span className="text-[16px] font-medium text-[#222222]">Verified</span>
               </div>
             </div>
-            
+
             <div className="flex items-center gap-2 text-[20px] font-semibold text-[#222222]">
               <FiMapPin size={24} className="text-[#0E9B00]" /> {location}
             </div>
-            
-            <div className="flex items-center gap-6 mt-1">
+
+            <div className="flex items-center gap-4">
               <div className="flex items-center gap-2 bg-white rounded-[30px] border border-[#E5E7EB] px-4 py-1.5 shadow-sm">
-                 <FaUniversity size={16} className="text-[#222222]" />
-                 <span className="text-[16px] font-semibold text-[#222222]">{bank}</span>
+                <FaUniversity size={16} className="text-[#222222]" />
+                <span className="text-[16px] font-semibold text-[#222222]">{bank}</span>
               </div>
-              <div className="flex items-center gap-2 bg-white rounded-[30px] border border-[#E5E7EB] px-4 py-1.5 shadow-sm">
-                 <FiFileText size={16} className="text-[#222222]" />
-                 <span className="text-[16px] font-semibold text-[#222222]">Auction ID: {auction.auctionId || auction._id || 'SBI/2026/4S789'}</span>
-              </div>
+              {(auction.auctionId || auction._id) && (
+                <div className="flex items-center gap-2 bg-white rounded-[30px] border border-[#E5E7EB] px-4 py-1.5 shadow-sm">
+                  <MdGavel size={18} className="text-[#222222]" />
+                  <span className="text-[16px] font-semibold text-[#222222]">Auction ID: {auction.auctionId || auction._id}</span>
+                </div>
+              )}
             </div>
           </div>
         </div>
 
         {/* Main Content Split */}
         <div className="flex flex-col lg:flex-row gap-10 mt-8 relative max-w-[1220px] mx-auto">
-          
+
           {/* Left Column: Images & Overview */}
           <div className="lg:w-[776px] flex flex-col gap-8 shrink-0">
-            
+
             {/* Gallery */}
             <div className="w-full rounded-xl overflow-hidden relative group">
               <div className="h-[340px] md:h-[600px] w-full bg-slate-100 relative">
                 <ImageWithFallback src={mainImage} alt={title} className="w-full h-full object-cover" />
                 {/* Pagination Arrows */}
                 <div className="absolute top-1/2 left-4 -translate-y-1/2 w-14 h-14 bg-[#E1E1EC] rounded-full flex items-center justify-center cursor-pointer shadow-md opacity-0 group-hover:opacity-100 transition-opacity">
-                   <FiChevronLeft size={24} className="text-gray-700" />
+                  <FiChevronLeft size={24} className="text-gray-700" />
                 </div>
                 <div className="absolute top-1/2 right-4 -translate-y-1/2 w-14 h-14 bg-[#018752] rounded-full flex items-center justify-center cursor-pointer shadow-md opacity-0 group-hover:opacity-100 transition-opacity">
-                   <FiChevronRight size={24} className="text-white" />
+                  <FiChevronRight size={24} className="text-white" />
                 </div>
               </div>
-              
-              
+
+
               {/* Thumbnails */}
               <div className="absolute bottom-6 left-1/2 -translate-x-1/2 flex gap-4">
                 {images.slice(0, 3).map((img, i) => (
@@ -394,7 +397,7 @@ export default function AuctionDetailPage() {
             {/* Property Overview */}
             <div className="bg-white rounded-[16px] p-6 pb-5 shadow-[0px_8px_24px_rgba(149,157,165,0.2)]">
               <h2 className="text-[24px] font-semibold text-[#000000] mb-5">Property Overview</h2>
-              
+
               <div className="grid grid-cols-2 md:grid-cols-4 gap-y-8 gap-x-3 pb-6 border-b border-[#C5C5C5]">
                 <div className="flex items-center gap-3">
                   <div className="w-[50px] h-[50px] rounded-full bg-[#F3FFEE] text-[#0E9B00] border-[1.5px] border-[#0E9B00] flex items-center justify-center shrink-0">
@@ -469,7 +472,7 @@ export default function AuctionDetailPage() {
                   </div>
                 </div>
               </div>
-              
+
               <div className="py-6 border-b border-[#C5C5C5]">
                 <h3 className="text-[20px] font-semibold text-[#000000] mb-2">Description</h3>
                 <p className="text-[16px] font-normal text-[#595959] leading-[150%]">
@@ -535,11 +538,11 @@ export default function AuctionDetailPage() {
 
           {/* Right Column: Highlights & Actions */}
           <div className="lg:w-[420px] flex flex-col gap-6 shrink-0 w-full">
-            
+
             {/* Auction Highlights */}
             <div className="bg-[#FFFFFF] rounded-[20px] p-6 shadow-[0px_8px_24px_rgba(149,157,165,0.2)] flex flex-col gap-6">
               <h2 className="text-[21.25px] font-semibold text-[#000000] leading-[120%]">Auction Highlights</h2>
-              
+
               <div className="flex justify-between items-center w-full">
                 <div className="flex flex-col gap-1">
                   <span className="text-[16px] font-semibold text-[#626A78]">Reserve Price</span>
@@ -550,7 +553,7 @@ export default function AuctionDetailPage() {
                   <span className="text-[20px] font-bold text-[#070303]">{formatPrice(auction.emdAmount || (auction.reservePrice * 0.1) || (auction.startingBid * 0.1))}</span>
                 </div>
               </div>
-              
+
               <div className="flex justify-between items-center w-full">
                 <div className="flex flex-col gap-1">
                   <span className="text-[16px] font-semibold text-[#626A78]">Auction Date</span>
@@ -561,7 +564,7 @@ export default function AuctionDetailPage() {
                   <span className="text-[20px] font-bold text-[#070303]">{auctionTime}</span>
                 </div>
               </div>
-              
+
               <div>
                 <span className="text-[16px] font-semibold text-[#626A78] mb-3 block">Time Remaining</span>
                 {/* Auction Timer rendered directly */}
@@ -632,11 +635,11 @@ export default function AuctionDetailPage() {
                 </div>
                 <div className="flex items-start justify-between gap-6">
                   <span className="w-[156px] text-[16px] font-semibold text-[#000000]">Last Date for EMD</span>
-                  <span className="flex-1 text-[16px] font-normal text-[#222222] leading-[22px]">{auction.startTime ? new Date(new Date(auction.startTime).getTime() - 24*60*60*1000).toLocaleDateString('en-IN', { day: '2-digit', month: 'short', year: 'numeric' }) : 'N/A'} (05:00 PM)</span>
+                  <span className="flex-1 text-[16px] font-normal text-[#222222] leading-[22px]">{auction.startTime ? new Date(new Date(auction.startTime).getTime() - 24 * 60 * 60 * 1000).toLocaleDateString('en-IN', { day: '2-digit', month: 'short', year: 'numeric' }) : 'N/A'} (05:00 PM)</span>
                 </div>
                 <div className="flex items-start justify-between gap-6">
                   <span className="w-[156px] text-[16px] font-semibold text-[#000000]">Inspection Date</span>
-                  <span className="flex-1 text-[16px] font-normal text-[#222222] leading-[22px]">{auction.startTime ? new Date(new Date(auction.startTime).getTime() - 3*24*60*60*1000).toLocaleDateString('en-IN', { day: '2-digit', month: 'short', year: 'numeric' }) : 'N/A'} (11:00 AM – 04:00 PM)</span>
+                  <span className="flex-1 text-[16px] font-normal text-[#222222] leading-[22px]">{auction.startTime ? new Date(new Date(auction.startTime).getTime() - 3 * 24 * 60 * 60 * 1000).toLocaleDateString('en-IN', { day: '2-digit', month: 'short', year: 'numeric' }) : 'N/A'} (11:00 AM – 04:00 PM)</span>
                 </div>
                 <div className="flex items-start justify-between gap-6">
                   <span className="w-[156px] text-[16px] font-semibold text-[#000000]">EMD Payment Mode</span>
@@ -660,7 +663,7 @@ export default function AuctionDetailPage() {
             {/* Legal Documents */}
             <div className="bg-[#FFFFFF] rounded-[20px] p-6 shadow-[0px_8px_24px_rgba(149,157,165,0.2)] flex flex-col gap-6">
               <h2 className="text-[21.25px] font-semibold text-[#000000] leading-[120%]">Legal Documents</h2>
-              
+
               <div className="flex flex-col gap-4">
                 {auction.documents && auction.documents.length > 0 ? (
                   auction.documents.map((doc, idx) => (
@@ -675,7 +678,7 @@ export default function AuctionDetailPage() {
                         </span>
                       </div>
                       {doc.url && (
-                        <div 
+                        <div
                           className="cursor-pointer"
                           onClick={() => window.open(doc.url, '_blank')}
                         >
