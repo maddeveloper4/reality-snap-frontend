@@ -5,7 +5,7 @@ import dynamic from 'next/dynamic';
 import { auctionAPI } from '@/services/api';
 import AuctionTimer from '@/components/auction/AuctionTimer';
 import { formatPrice } from '@/utils/cn';
-import { FiMapPin, FiDownload, FiCheckCircle, FiFileText, FiMap, FiX } from 'react-icons/fi';
+import { FiMapPin, FiDownload, FiCheckCircle, FiFileText,  FiX } from 'react-icons/fi';
 import { useAuth } from '@/context/AuthContext';
 import toast from 'react-hot-toast';
 
