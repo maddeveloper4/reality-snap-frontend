@@ -7,7 +7,7 @@ import { auctionAPI } from '@/services/api';
 import AuctionTimer from '@/components/auction/AuctionTimer';
 import { formatPrice } from '@/utils/cn';
 import { FiMapPin, FiDownload, FiCheckCircle, FiFileText, FiX, FiHome, FiBox, FiLayers, FiCompass, FiChevronLeft, FiChevronRight, FiTrendingUp, FiHeart, FiBookOpen, FiSearch, FiArrowLeft } from 'react-icons/fi';
-import { MdGavel } from 'react-icons/md';
+import { MdGavel, MdLocationOn } from 'react-icons/md';
 import { FaBed, FaBath, FaBuilding, FaCar, FaUniversity } from 'react-icons/fa';
 import { useAuth } from '@/context/AuthContext';
 import toast from 'react-hot-toast';
@@ -359,17 +359,17 @@ export default function AuctionDetailPage() {
             </div>
 
             <div className="flex items-center gap-2 text-[20px] font-semibold text-[#222222]">
-              <FiMapPin size={24} className="text-[#0E9B00]" /> {location}
+              <MdLocationOn size={24} className="text-[#0E9B00]" /> {location}
             </div>
 
-            <div className="flex items-center gap-4">
-              <div className="flex items-center gap-2 bg-white rounded-[30px] border border-[#E5E7EB] px-4 py-1.5 shadow-sm">
-                <FaUniversity size={16} className="text-[#222222]" />
+            <div className="flex items-center gap-6">
+              <div className="flex items-center gap-2">
+                <FaUniversity size={20} className="text-[#00AEEF]" />
                 <span className="text-[16px] font-semibold text-[#222222]">{bank}</span>
               </div>
               {(auction.auctionId || auction._id) && (
-                <div className="flex items-center gap-2 bg-white rounded-[30px] border border-[#E5E7EB] px-4 py-1.5 shadow-sm">
-                  <MdGavel size={18} className="text-[#222222]" />
+                <div className="flex items-center gap-2">
+                  <MdGavel size={20} className="text-[#222222]" />
                   <span className="text-[16px] font-semibold text-[#222222]">Auction ID: {auction.auctionId || auction._id}</span>
                 </div>
               )}
@@ -384,23 +384,23 @@ export default function AuctionDetailPage() {
           <div className="lg:w-[776px] flex flex-col gap-8 shrink-0">
 
             {/* Gallery */}
-            <div className="w-full rounded-xl overflow-hidden relative group">
-              <div className="h-[340px] md:h-[600px] w-full bg-slate-100 relative">
+            <div className="w-full flex flex-col gap-3 group">
+              <div className="h-[340px] md:h-[600px] w-full bg-slate-100 relative rounded-[12px] overflow-hidden">
                 <ImageWithFallback src={mainImage} alt={title} className="w-full h-full object-cover" />
                 {/* Pagination Arrows */}
-                <div className="absolute top-1/2 left-4 -translate-y-1/2 w-14 h-14 bg-[#E1E1EC] rounded-full flex items-center justify-center cursor-pointer shadow-md opacity-0 group-hover:opacity-100 transition-opacity">
-                  <FiChevronLeft size={24} className="text-gray-700" />
+                <div className="absolute top-1/2 left-4 -translate-y-1/2 w-[56px] h-[56px] bg-[#E1E1EC] rounded-full flex items-center justify-center cursor-pointer shadow-md transition-opacity">
+                  <FiChevronLeft size={24} className="text-[#4B566B]" />
                 </div>
-                <div className="absolute top-1/2 right-4 -translate-y-1/2 w-14 h-14 bg-[#018752] rounded-full flex items-center justify-center cursor-pointer shadow-md opacity-0 group-hover:opacity-100 transition-opacity">
+                <div className="absolute top-1/2 right-4 -translate-y-1/2 w-[56px] h-[56px] bg-[#018752] rounded-full flex items-center justify-center cursor-pointer shadow-md transition-opacity">
                   <FiChevronRight size={24} className="text-white" />
                 </div>
               </div>
 
 
               {/* Thumbnails */}
-              <div className="absolute bottom-6 left-1/2 -translate-x-1/2 flex gap-4">
+              <div className="flex gap-3 overflow-x-auto w-full pt-1">
                 {images.slice(0, 3).map((img, i) => (
-                  <div key={i} className={`w-[120px] md:w-[205px] h-[60px] md:h-[84px] rounded-xl overflow-hidden border-2 cursor-pointer shadow-lg transition-all ${selectedImageIndex === i ? 'border-white scale-105' : 'border-transparent opacity-80 hover:opacity-100'}`} onClick={() => setSelectedImageIndex(i)}>
+                  <div key={i} className={`w-[120px] md:w-[205px] shrink-0 h-[60px] md:h-[84px] rounded-[12px] overflow-hidden border-2 cursor-pointer shadow-sm transition-all ${selectedImageIndex === i ? 'border-[#0E9B00]' : 'border-transparent opacity-80 hover:opacity-100'}`} onClick={() => setSelectedImageIndex(i)}>
                     <ImageWithFallback src={img.url} alt="thumbnail" className="w-full h-full object-cover" />
                   </div>
                 ))}
