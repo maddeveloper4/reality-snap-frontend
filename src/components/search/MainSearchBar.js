@@ -165,7 +165,7 @@ export default function MainSearchBar() {
                 onClick={() => { setPropertyCategory(cat); setSelectedTypes([]); setDropdownOpen(false); }}
                 className={`px-5 py-2 rounded-full text-sm font-semibold transition-colors border ${
                   propertyCategory === cat 
-                    ? 'bg-[#0E9B00] border-[#0E9B00] text-white' 
+                    ? 'bg-brand-600 border-brand-500 text-white' 
                     : 'bg-[#F4F6F9] border-transparent text-[#1D293D] hover:bg-[#E2E8F0]'
                 }`}
               >
@@ -179,7 +179,7 @@ export default function MainSearchBar() {
              <button
                 onClick={() => setListingType('sale')}
                 className={`px-4 py-1.5 rounded-full text-sm font-semibold transition-colors ${
-                  listingType === 'sale' ? 'bg-white dark:bg-slate-700 shadow-sm text-[#0E9B00]' : 'text-slate-600 dark:text-slate-400 hover:text-slate-900 dark:hover:text-white'
+                  listingType === 'sale' ? 'bg-white dark:bg-slate-700 shadow-sm text-brand-600' : 'text-slate-600 dark:text-slate-400 hover:text-slate-900 dark:hover:text-white'
                 }`}
              >
                Buy
@@ -187,7 +187,7 @@ export default function MainSearchBar() {
              <button
                 onClick={() => setListingType('rent')}
                 className={`px-4 py-1.5 rounded-full text-sm font-semibold transition-colors ${
-                  listingType === 'rent' ? 'bg-white dark:bg-slate-700 shadow-sm text-[#0E9B00]' : 'text-slate-600 dark:text-slate-400 hover:text-slate-900 dark:hover:text-white'
+                  listingType === 'rent' ? 'bg-white dark:bg-slate-700 shadow-sm text-brand-600' : 'text-slate-600 dark:text-slate-400 hover:text-slate-900 dark:hover:text-white'
                 }`}
              >
                Rent
@@ -202,7 +202,7 @@ export default function MainSearchBar() {
           <div className="relative w-full md:w-auto">
             <button 
               onClick={() => setDropdownOpen(!dropdownOpen)}
-              className="w-full md:w-56 flex items-center justify-between px-5 py-3.5 bg-white dark:bg-slate-900 rounded-xl text-sm text-[#1D293D] font-medium border border-slate-200 dark:border-slate-800 hover:border-[#0E9B00] transition-colors"
+              className="w-full md:w-56 flex items-center justify-between px-5 py-3.5 bg-white dark:bg-slate-900 rounded-xl text-sm text-[#1D293D] font-medium border border-slate-200 dark:border-slate-800 hover:border-brand-500 transition-colors"
             >
               <span className="truncate text-slate-600 dark:text-slate-400">{selectedTypes.length > 0 ? `${selectedTypes.length} Selected` : typeLabel}</span>
               <FiChevronDown className={`transition-transform ${dropdownOpen ? 'rotate-180' : ''} text-slate-500 dark:text-slate-400`} />
@@ -214,7 +214,7 @@ export default function MainSearchBar() {
                 <div className="flex justify-between items-center mb-3">
                   <span className="text-xs font-bold text-slate-400 uppercase tracking-wider">{typeLabel}</span>
                   {selectedTypes.length > 0 && (
-                    <button onClick={clearTypes} className="text-xs text-[#0E9B00] font-medium hover:underline">Clear</button>
+                    <button onClick={clearTypes} className="text-xs text-brand-600 font-medium hover:underline">Clear</button>
                   )}
                 </div>
                 
@@ -228,7 +228,7 @@ export default function MainSearchBar() {
                           checked={selectedTypes.includes(option)}
                           onChange={() => toggleType(option)}
                         />
-                        <div className="w-4 h-4 border-2 border-slate-300 dark:border-slate-700 rounded transition-colors peer-checked:bg-[#0E9B00] peer-checked:border-[#0E9B00] flex items-center justify-center">
+                        <div className="w-4 h-4 border-2 border-slate-300 dark:border-slate-700 rounded transition-colors peer-checked:bg-brand-600 peer-checked:border-brand-500 flex items-center justify-center">
                           <FiSearch size={10} className="text-white opacity-0 peer-checked:opacity-100" />
                         </div>
                       </div>
@@ -239,7 +239,7 @@ export default function MainSearchBar() {
                 
                 <button 
                   onClick={() => setDropdownOpen(false)}
-                  className="w-full mt-4 bg-[#0E9B00] text-white py-2 rounded-lg text-sm font-medium hover:bg-[#0F7715] transition-colors"
+                  className="w-full mt-4 bg-brand-600 text-white py-2 rounded-lg text-sm font-medium hover:bg-brand-700 transition-colors"
                 >
                   Apply
                 </button>
@@ -249,7 +249,7 @@ export default function MainSearchBar() {
 
           {/* Search Input */}
           <div className="flex-1 w-full relative" ref={searchContainerRef}>
-            <div className="relative flex items-center border border-slate-200 dark:border-slate-800 rounded-xl bg-white dark:bg-slate-900 focus-within:border-[#0E9B00] transition-colors">
+            <div className="relative flex items-center border border-slate-200 dark:border-slate-800 rounded-xl bg-white dark:bg-slate-900 focus-within:border-brand-500 transition-colors">
               <FiMapPin className="absolute left-4 text-slate-400" size={18} />
               <input 
                 type="text" 
@@ -387,7 +387,7 @@ export default function MainSearchBar() {
           <div className="w-full md:w-auto">
             <button 
               onClick={handleSearch}
-              className="w-full bg-[#0E9B00] hover:bg-[#0F7715] text-white px-8 py-3.5 rounded-xl text-sm font-bold flex items-center justify-center gap-2 transition-colors shadow-sm whitespace-nowrap"
+              className="w-full bg-brand-600 hover:bg-brand-700 text-white px-8 py-3.5 rounded-xl text-sm font-bold flex items-center justify-center gap-2 transition-colors shadow-sm whitespace-nowrap"
             >
               <FiSearch size={16} /> Search
             </button>
