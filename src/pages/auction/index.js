@@ -198,7 +198,7 @@ export default function AuctionLandingPage() {
         </div>
       </div>
 
-      <div className="max-w-[1280px] mx-auto px-4 lg:px-[80px] py-16">
+      <div className="w-full px-4 lg:pl-0 lg:pr-[80px] py-16">
 
         {/* Buy Ability Calculator */}
         {/* <section className="mb-20">

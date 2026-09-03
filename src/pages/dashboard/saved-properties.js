@@ -116,7 +116,7 @@ export default function SavedPage() {
       </div>
 
       {/* Filter Tabs and Main Content */}
-      <div className="w-full px-[78px] mt-10">
+      <div className="w-full px-4 lg:pl-0 lg:pr-[80px] mt-10">
         <div className="flex flex-wrap items-center justify-between mb-6 gap-4">
           <div className="flex flex-wrap items-center gap-2">
             {tabs.map(tab => (
@@ -238,21 +238,21 @@ export default function SavedPage() {
                     
                     <div className="flex gap-2 mb-4">
                       {property.bedrooms && (
-                        <span className="flex items-center gap-1 px-3 py-1 bg-[#ECFCE6] text-[#0E9B00] rounded-full text-xs font-medium">
-                          <FaBed size={12} /> {property.bedrooms}
+                        <span className="flex items-center gap-1 px-3 py-1 bg-[#ECFCE6] dark:bg-slate-800 text-[#1D293D] dark:text-slate-200 rounded-full text-xs font-medium">
+                          <FaBed size={12} className="text-[#4B566B] dark:text-slate-400" /> {property.bedrooms}
                         </span>
                       )}
                       {property.bathrooms && (
-                        <span className="flex items-center gap-1 px-3 py-1 bg-[#ECFCE6] text-[#0E9B00] rounded-full text-xs font-medium">
-                          <FaBath size={12} /> {property.bathrooms}
+                        <span className="flex items-center gap-1 px-3 py-1 bg-[#ECFCE6] dark:bg-slate-800 text-[#1D293D] dark:text-slate-200 rounded-full text-xs font-medium">
+                          <FaBath size={12} className="text-[#4B566B] dark:text-slate-400" /> {property.bathrooms}
                         </span>
                       )}
-                      <span className="flex items-center gap-1 px-3 py-1 bg-[#ECFCE6] text-[#0E9B00] rounded-full text-xs font-medium">
-                        <FaHome size={12} /> {property.propertyType || 'Property'}
+                      <span className={`flex items-center gap-1 px-3 py-1 rounded-full text-xs font-medium bg-[#ECFCE6] dark:bg-slate-800 ${property.bedrooms ? 'text-[#1D293D] dark:text-slate-200' : 'text-[#0E9B00]'}`}>
+                        <FaHome size={12} className={property.bedrooms ? 'text-[#4B566B] dark:text-slate-400' : ''} /> {property.propertyType || 'Property'}
                       </span>
                     </div>
                     
-                    <div className="flex items-end justify-between mt-2 pt-4 border-t border-slate-100 dark:border-slate-800/50">
+                    <div className="flex items-end justify-between mt-2 pt-2">
                       <div>
                         <p className="text-xs text-slate-500 dark:text-slate-400 mb-0.5">Price</p>
                         <p className="text-lg font-bold text-[#1D293D]">{formatPrice(property.price)}</p>
