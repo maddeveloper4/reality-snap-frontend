@@ -17,10 +17,29 @@ export default function MagazinePage() {
   const [loading, setLoading] = useState(true);
   const [activeCategory, setActiveCategory] = useState('');
   const [searchQuery, setSearchQuery] = useState('');
+  
+  const [buyerGuides, setBuyerGuides] = useState([]);
+  const [buyerGuidesLoading, setBuyerGuidesLoading] = useState(true);
 
   useEffect(() => {
     fetchArticles();
   }, [activeCategory]);
+
+  useEffect(() => {
+    fetchBuyerGuides();
+  }, []);
+
+  const fetchBuyerGuides = async () => {
+    setBuyerGuidesLoading(true);
+    try {
+      const { data } = await magazineAPI.getAll({ category: 'buying_guide', limit: 3 });
+      setBuyerGuides(data.data);
+    } catch (err) {
+      console.error(err);
+    } finally {
+      setBuyerGuidesLoading(false);
+    }
+  };
 
   const fetchArticles = async (searchStr = searchQuery) => {
     setLoading(true);
@@ -145,6 +164,43 @@ export default function MagazinePage() {
           )}
 
 
+
+          {/* Buyer Guides Section */}
+          {activeCategory !== 'buying_guide' && (
+            <div className="mt-12 mb-20">
+              <h2 className="text-2xl font-bold text-[#1D293D] dark:text-white mb-6">Buyer Guides</h2>
+              {buyerGuidesLoading ? (
+                <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-6">
+                  {[...Array(3)].map((_, i) => (
+                    <div key={i} className="h-56 bg-slate-200 dark:bg-slate-700 animate-pulse rounded-2xl"></div>
+                  ))}
+                </div>
+              ) : (
+                <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-6">
+                  {buyerGuides.map((guide) => (
+                    <Link key={guide._id} href={`/magazine/${guide.slug || guide._id}`} className="group block relative h-56 rounded-2xl overflow-hidden shadow-sm">
+                      {guide.coverImage ? (
+                        <img src={guide.coverImage} alt={guide.title} className="absolute inset-0 w-full h-full object-cover group-hover:scale-105 transition duration-700" />
+                      ) : (
+                        <div className="absolute inset-0 bg-slate-800"></div>
+                      )}
+                      <div className="absolute inset-0 bg-gradient-to-t from-[#1D293D]/90 via-[#1D293D]/60 to-transparent"></div>
+                      
+                      <div className="absolute inset-0 p-6 flex flex-col justify-end">
+                        <h3 className="font-bold text-white text-lg mb-2 leading-snug">{guide.title}</h3>
+                        <p className="text-white/80 text-xs mb-4 line-clamp-2">{guide.excerpt}</p>
+                        <div>
+                          <span className="inline-block px-4 py-1.5 bg-white/20 hover:bg-white/30 backdrop-blur-md text-white text-xs font-bold rounded-lg transition-colors">
+                            Read Guide
+                          </span>
+                        </div>
+                      </div>
+                    </Link>
+                  ))}
+                </div>
+              )}
+            </div>
+          )}
 
         </div>
       </div>
