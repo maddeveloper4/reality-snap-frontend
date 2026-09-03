@@ -23,6 +23,7 @@ export default function BuilderDetailPage() {
   const { user } = useAuth();
   
   const [contactForm, setContactForm] = useState({ name: '', email: '', message: '' });
+  const [showQAModal, setShowQAModal] = useState(false);
 
   const handleSubmitContact = (e) => {
     e.preventDefault();
@@ -421,7 +422,10 @@ export default function BuilderDetailPage() {
               <div>
                 <div className="flex justify-between items-end mb-6">
                   <h2 className="text-2xl font-bold text-[#1D293D]">Customer Reviews</h2>
-                  <Link href="#" className="text-sm font-bold text-[#0E9B00] hover:underline">View All Reviews</Link>
+                  <div className="flex items-center gap-4">
+                    <button className="text-sm font-bold bg-[#0E9B00] text-white px-4 py-2 rounded-full hover:bg-[#0c8500] transition-colors">Add Review</button>
+                    <Link href="#" className="text-sm font-bold text-[#0E9B00] hover:underline">View All Reviews</Link>
+                  </div>
                 </div>
                 
                 <div className="grid md:grid-cols-3 gap-6">
@@ -452,34 +456,28 @@ export default function BuilderDetailPage() {
                       </div>
                     </div>
                   )) : (
-                    [1,2,3].map((i) => (
-                      <div key={i} className="border border-[#E9ECEF] rounded-[16px] p-6 bg-white shadow-sm">
-                        <div className="flex justify-between items-start mb-4">
-                          <div className="flex items-center gap-3">
-                            <div className="w-12 h-12 rounded-full bg-[#1D293D] text-white flex items-center justify-center font-bold text-lg">
-                              A
-                            </div>
-                            <div>
-                              <p className="font-bold text-[#1D293D] text-lg">Arun Kumar</p>
-                              <p className="text-sm text-[#626A78]">March 2024</p>
-                            </div>
-                          </div>
-                        </div>
-                        <div className="flex gap-1 text-[#F1B105] mb-4">
-                          {[...Array(5)].map((_, idx) => (
-                            <FiStar key={idx} className="fill-[#F1B105]" size={16} />
-                          ))}
-                        </div>
-                        <p className="text-[#4B566B] leading-relaxed mb-6 line-clamp-3">
-                          "Prestige Group delivered our dream home exactly as promised. The build quality and attention to detail are exceptional. Highly recommend!"
-                        </p>
-                        <div className="flex flex-col gap-2 text-sm text-[#626A78] pt-4 border-t border-[#E9ECEF]">
-                          <span><span className="font-semibold text-[#1D293D]">Project:</span> Prestige Shantiniketan</span>
-                          <span><span className="font-semibold text-[#1D293D]">Completed:</span> February 2024</span>
-                        </div>
-                      </div>
-                    ))
+                    <div className="col-span-3 text-center py-12 bg-slate-50 rounded-[16px] border border-dashed border-slate-300">
+                      <p className="text-[#626A78] mb-4">No reviews yet for this builder.</p>
+                      <button className="text-sm font-bold bg-[#1D293D] text-white px-6 py-2 rounded-full hover:bg-slate-800 transition-colors">Be the first to review</button>
+                    </div>
                   )}
+                </div>
+              </div>
+
+              <div className="h-px w-full bg-[#D9D9D9]"></div>
+
+              {/* Questions & Answers */}
+              <div>
+                <div className="flex justify-between items-end mb-6">
+                  <h2 className="text-2xl font-bold text-[#1D293D]">Questions & Answers</h2>
+                  <button onClick={() => setShowQAModal(true)} className="text-sm font-bold bg-[#0E9B00] text-white px-4 py-2 rounded-full hover:bg-[#0c8500] transition-colors">Ask a Question</button>
+                </div>
+                
+                <div className="bg-white border border-[#E9ECEF] rounded-[16px] shadow-sm divide-y divide-[#E9ECEF]">
+                  <div className="p-12 text-center">
+                    <p className="text-[#626A78] mb-4">No questions have been asked yet.</p>
+                    <button onClick={() => setShowQAModal(true)} className="text-sm font-bold bg-[#1D293D] text-white px-6 py-2 rounded-full hover:bg-slate-800 transition-colors">Be the first to ask</button>
+                  </div>
                 </div>
               </div>
 
@@ -487,6 +485,32 @@ export default function BuilderDetailPage() {
         </div>
       </div>
 
+      {/* Q/A Modal */}
+      {showQAModal && (
+        <div className="fixed inset-0 z-[200] flex items-center justify-center p-4 bg-black/50 backdrop-blur-sm">
+          <div className="bg-white rounded-[24px] w-full max-w-md p-8 relative shadow-2xl">
+            <button onClick={() => setShowQAModal(false)} className="absolute top-6 right-6 text-slate-400 hover:text-[#1D293D]">
+              <FiX size={24} />
+            </button>
+            <h3 className="text-2xl font-bold text-[#1D293D] mb-2">Ask a Question</h3>
+            <p className="text-[#626A78] text-sm mb-6">The builder or an authorized agent will reply to your question publicly.</p>
+            
+            <form onSubmit={(e) => { e.preventDefault(); toast.success("Question submitted!"); setShowQAModal(false); }}>
+              <div className="mb-6">
+                <label className="block text-sm font-bold text-[#1D293D] mb-2">Your Question</label>
+                <textarea 
+                  className="w-full border border-slate-200 rounded-[12px] p-4 text-sm focus:outline-none focus:border-[#0E9B00] min-h-[120px]"
+                  placeholder="e.g. Do you offer customization options for the interiors?"
+                  required
+                ></textarea>
+              </div>
+              <button type="submit" className="w-full bg-[#0E9B00] text-white font-bold py-3 rounded-full hover:bg-[#0c8500] transition-colors">
+                Submit Question
+              </button>
+            </form>
+          </div>
+        </div>
+      )}
     </>
   );
 }
