@@ -5,7 +5,11 @@ import Head from 'next/head';
 import { agentAPI, reviewAPI } from '@/services/api';
 import { useLanguage } from '@/context/LanguageContext';
 
-import { FiChevronLeft, FiChevronRight, FiMapPin, FiStar, FiCheck, FiCheckCircle, FiSearch, FiTrendingUp, FiHeart, FiBookOpen } from 'react-icons/fi';
+import { 
+  FiChevronLeft, FiChevronRight, FiMapPin, FiStar, FiCheck, FiCheckCircle, 
+  FiSearch, FiTrendingUp, FiHeart, FiBookOpen,
+  FiCalendar, FiHome, FiBriefcase, FiMessageSquare, FiShield, FiPhone, FiMail
+} from 'react-icons/fi';
 
 export default function BrokerDetailPage() {
   const router = useRouter();
