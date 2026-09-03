@@ -59,28 +59,31 @@ export default function MapPropertyCard({ property }) {
 
         <div className="flex flex-wrap gap-2 mt-3">
           {bedrooms && (
-            <span className="inline-flex items-center gap-1 px-2.5 py-1 rounded-full bg-slate-50 dark:bg-slate-800 border border-slate-100 dark:border-slate-700 text-[11px] font-bold text-[#4B566B] dark:text-slate-300">
-              <LuBedDouble size={12} /> {bedrooms} Beds
+            <span className="inline-flex items-center gap-1.5 px-2.5 py-1.5 rounded-md bg-[#F4F6F9] dark:bg-slate-800 text-[10px] font-bold text-[#1D293D] dark:text-slate-300">
+              <LuBedDouble size={14} /> {bedrooms}-Bedroom
             </span>
           )}
           {bathrooms && (
-            <span className="inline-flex items-center gap-1 px-2.5 py-1 rounded-full bg-slate-50 dark:bg-slate-800 border border-slate-100 dark:border-slate-700 text-[11px] font-bold text-[#4B566B] dark:text-slate-300">
-              <LuBath size={12} /> {bathrooms} Baths
+            <span className="inline-flex items-center gap-1.5 px-2.5 py-1.5 rounded-md bg-[#F4F6F9] dark:bg-slate-800 text-[10px] font-bold text-[#1D293D] dark:text-slate-300">
+              <LuBath size={14} /> {bathrooms}-Bathroom
             </span>
           )}
           {propertyType && (
-            <span className="inline-flex items-center gap-1 px-2.5 py-1 rounded-full bg-slate-50 dark:bg-slate-800 border border-slate-100 dark:border-slate-700 text-[11px] font-bold text-[#4B566B] dark:text-slate-300 capitalize">
-              <MdOutlineApartment size={12} /> {propertyType.replace('_', ' ')}
+            <span className="inline-flex items-center gap-1.5 px-2.5 py-1.5 rounded-md bg-[#F4F6F9] dark:bg-slate-800 text-[10px] font-bold text-[#1D293D] dark:text-slate-300 capitalize">
+              <MdOutlineApartment size={14} /> {propertyType.replace('_', ' ')}
             </span>
           )}
         </div>
 
-        <div className="mt-4 pt-3 flex items-center justify-between border-t border-slate-100 dark:border-slate-800">
-          <p className="text-lg font-bold text-[#1D293D] dark:text-white">
-            {formatPrice(price)}
-          </p>
-          <Link href={link} className="px-4 py-1.5 bg-[#0E9B00] text-white rounded-lg text-xs font-bold hover:bg-[#0F7715] transition-colors">
-            View Details
+        <div className="mt-4 pt-3 flex items-end justify-between border-t border-slate-100 dark:border-slate-800">
+          <div>
+            <span className="text-[10px] text-[#626A78] dark:text-slate-400 font-medium block mb-0.5">Price</span>
+            <p className="text-[15px] font-bold text-[#1D293D] dark:text-white leading-none">
+              {formatPrice(price)}
+            </p>
+          </div>
+          <Link href={link} className="px-5 py-2 bg-[#0E9B00] text-white rounded-md text-[11px] font-bold hover:bg-[#0F7715] transition-colors">
+            View Property Details
           </Link>
         </div>
       </div>

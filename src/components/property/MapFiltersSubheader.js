@@ -111,18 +111,20 @@ export default function MapFiltersSubheader({
 
           {activeMapDropdown === 'type' && (
             <div className="absolute top-full left-0 mt-2 w-[220px] bg-white dark:bg-slate-900 rounded-xl shadow-2xl border border-slate-100 dark:border-slate-800 p-5 z-[500]">
-              <div className="space-y-3 mb-5">
+              <div className="space-y-4 mb-6">
                 {[
                   { label: 'House/Villa', checked: true },
                   { label: 'Apartments', checked: true },
                   { label: 'Builder Floor', checked: false },
+                  { label: 'Farm House', checked: false },
+                  { label: 'Studio', checked: false },
                   { label: 'Plot/Land', checked: false }
                 ].map((pt, i) => (
                   <label key={i} className="flex items-center gap-3 cursor-pointer group">
-                    <div className={`w-4 h-4 rounded-sm border flex items-center justify-center ${pt.checked ? 'bg-[#0E9B00] border-[#0E9B00]' : 'border-slate-300 group-hover:border-[#0E9B00]'}`}>
-                      {pt.checked && <FiCheck className="text-white size-3" />}
+                    <div className={`w-5 h-5 rounded-full flex items-center justify-center transition-colors ${pt.checked ? 'text-[#0E9B00] bg-transparent' : 'bg-slate-200/50 text-slate-500'}`}>
+                      {pt.checked ? <FiCheck strokeWidth={3} className="size-4" /> : <span className="text-lg font-medium leading-none mb-[2px]">+</span>}
                     </div>
-                    <span className="text-sm text-[#1D293D] font-medium">{pt.label}</span>
+                    <span className="text-[14px] text-[#1D293D] font-bold">{pt.label}</span>
                   </label>
                 ))}
               </div>

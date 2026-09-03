@@ -251,7 +251,7 @@ export default function PropertyMap({ properties = [], center, zoom, isDrawingMo
         {(Array.isArray(properties) ? properties : []).map(property => {
           if (!property.location?.coordinates || property.location.coordinates.length < 2) return null;
           const [lng, lat] = property.location.coordinates;
-          const imageUrl = property.media?.[0]?.url || property.images?.[0]?.url;
+          const price = property.price || 0;
 
           return (
             <Marker
@@ -272,15 +272,13 @@ export default function PropertyMap({ properties = [], center, zoom, isDrawingMo
                 });
               }}
             >
-              <div className="relative w-12 h-12 cursor-pointer transition-transform duration-200 hover:scale-110 hover:z-50">
-                <div className="absolute inset-0 bg-white dark:bg-slate-900 rounded-lg shadow-lg border-2 border-white overflow-hidden flex items-center justify-center bg-slate-50 dark:bg-slate-800/50">
-                  {imageUrl ? (
-                    <img src={imageUrl} className="w-full h-full object-cover z-10 bg-white dark:bg-slate-900" alt="Property marker" />
-                  ) : (
-                    <FiHome className="w-6 h-6 text-slate-400" />
-                  )}
+              <div className="relative group cursor-pointer transition-transform duration-200 hover:scale-110 hover:z-[60]">
+                <div className="bg-[#9A0000] text-white px-2 py-1 rounded-full text-[10px] font-bold shadow-md flex items-center gap-1 border border-white">
+                  <FiHome size={10} />
+                  {price >= 1000000 ? `${(price / 1000000).toFixed(2)}M` : price >= 1000 ? `${(price / 1000).toFixed(0)}K` : price}
                 </div>
-                <div className="absolute -bottom-2 left-1/2 -translate-x-1/2 w-0 h-0 border-l-[6px] border-l-transparent border-r-[6px] border-r-transparent border-t-[8px] border-t-white drop-shadow-md"></div>
+                {/* Pointer triangle */}
+                <div className="absolute -bottom-1 left-1/2 -translate-x-1/2 w-0 h-0 border-l-[4px] border-l-transparent border-r-[4px] border-r-transparent border-t-[5px] border-t-[#9A0000]"></div>
               </div>
             </Marker>
           );
