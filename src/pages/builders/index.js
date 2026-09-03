@@ -134,7 +134,7 @@ export default function BuildersPage() {
                       <div className="flex items-center gap-1.5 text-xs text-[#626A78] dark:text-slate-400 mb-3">
                         <FiStar className="text-yellow-400 fill-yellow-400" size={14} />
                         <span className="font-bold text-[#1D293D] dark:text-white">{builder.rating?.toFixed(1) || '0.0'}</span>
-                        <span>({builder.totalReviews || 0} Reviews)</span>
+                        <span>({builder.reviewCount || 0} Reviews)</span>
                       </div>
                       
                       <div className="flex items-center gap-2 text-[13px] text-[#1D293D] dark:text-white font-semibold mb-4 truncate">

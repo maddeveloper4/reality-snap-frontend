@@ -210,7 +210,7 @@ export default function BuilderDetailPage() {
                 {builder.rating?.toFixed(1) || (reviews.length > 0 ? (reviews.reduce((acc, curr) => acc + (curr.rating || 0), 0) / reviews.length).toFixed(1) : '0.0')}
               </span>
               <span className="text-[#626A78]">
-                ({builder.totalReviews || reviews.length} Reviews)
+                ({builder.reviewCount || reviews.length} Reviews)
               </span>
             </div>
           </div>
