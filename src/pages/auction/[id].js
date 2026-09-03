@@ -52,6 +52,16 @@ export default function AuctionDetailPage() {
 
   // Document Viewer State
   const [selectedImageIndex, setSelectedImageIndex] = useState(0);
+  const thumbnailContainerRef = React.useRef(null);
+
+  const scrollToThumbnail = (index) => {
+    if (thumbnailContainerRef.current) {
+      const child = thumbnailContainerRef.current.children[index];
+      if (child) {
+        child.scrollIntoView({ behavior: 'smooth', block: 'nearest', inline: 'center' });
+      }
+    }
+  };
 
   // Buy Ability Calculator State
   const [downPaymentPct, setDownPaymentPct] = useState(20);
@@ -280,7 +290,7 @@ export default function AuctionDetailPage() {
       </Head>
 
       {/* Left Sidebar */}
-      <div className="hidden lg:flex flex-col items-center py-8 gap-8 w-[78px] bg-white h-screen fixed left-0 top-[64px] z-10">
+      <div className="hidden lg:flex flex-col items-center py-8 gap-8 w-20 bg-white h-screen fixed left-0 top-[64px] z-10">
         <div className="flex flex-col items-center gap-1 cursor-pointer group">
           <div className="w-12 h-12 rounded-full flex items-center justify-center text-[#4B566B] group-hover:bg-slate-50 transition-colors border-2 border-transparent">
             <FiSearch size={24} />
@@ -313,7 +323,7 @@ export default function AuctionDetailPage() {
         </div>
       </div>
 
-      <div className="w-full lg:pl-0 lg:pr-[78px] px-4 pt-6 pb-12">
+      <div className="w-full lg:pl-0 lg:pr-[80px] px-4 pt-6 pb-12">
         {/* Breadcrumb & Header */}
         <div className="flex flex-col gap-3 w-full">
           <div className="text-[17px] font-semibold text-[#091638] flex items-center gap-2 mb-1">
@@ -388,24 +398,45 @@ export default function AuctionDetailPage() {
         <div className="flex flex-col lg:flex-row gap-6 mt-6 relative w-full">
 
           {/* Left Column: Images & Overview */}
-          <div className="lg:w-[776px] flex flex-col gap-6 shrink-0">
+          <div className="flex-1 flex flex-col gap-6 min-w-0">
 
             {/* Thumbnails row with arrows */}
             {images.length > 1 && (
               <div className="flex items-center gap-3 w-full justify-between">
-                <div onClick={() => setSelectedImageIndex(prev => prev > 0 ? prev - 1 : Math.max(0, images.length - 1))} className="w-[56px] h-[56px] shrink-0 bg-[#E1E1EC] rounded-full flex items-center justify-center cursor-pointer shadow-sm hover:bg-[#d5d5e5] transition-colors">
+                <div 
+                  onClick={() => {
+                    const newIndex = selectedImageIndex > 0 ? selectedImageIndex - 1 : Math.max(0, images.length - 1);
+                    setSelectedImageIndex(newIndex);
+                    scrollToThumbnail(newIndex);
+                  }} 
+                  className="w-[56px] h-[56px] shrink-0 bg-[#E1E1EC] rounded-full flex items-center justify-center cursor-pointer shadow-sm hover:bg-[#d5d5e5] transition-colors"
+                >
                   <FiChevronLeft size={24} className="text-[#4B566B]" />
                 </div>
 
-                <div className="flex gap-3 overflow-x-auto w-full justify-center scrollbar-hide snap-x">
+                <div ref={thumbnailContainerRef} className="flex gap-3 overflow-hidden w-full justify-start snap-x scroll-smooth">
                   {images.map((img, i) => (
-                    <div key={i} className={`w-[120px] md:w-[205px] shrink-0 h-[60px] md:h-[84px] rounded-[12px] overflow-hidden border-2 cursor-pointer shadow-sm transition-all snap-center ${selectedImageIndex === i ? 'border-[#0E9B00]' : 'border-transparent opacity-80 hover:opacity-100'}`} onClick={() => setSelectedImageIndex(i)}>
+                    <div 
+                      key={i} 
+                      className={`w-[120px] md:w-[205px] shrink-0 h-[60px] md:h-[84px] rounded-[12px] overflow-hidden border-2 cursor-pointer shadow-sm transition-all snap-center ${selectedImageIndex === i ? 'border-[#0E9B00]' : 'border-transparent opacity-80 hover:opacity-100'}`} 
+                      onClick={() => {
+                        setSelectedImageIndex(i);
+                        scrollToThumbnail(i);
+                      }}
+                    >
                       <ImageWithFallback src={img.url} alt={`thumbnail-${i}`} className="w-full h-full object-cover" />
                     </div>
                   ))}
                 </div>
 
-                <div onClick={() => setSelectedImageIndex(prev => prev < images.length - 1 ? prev + 1 : 0)} className="w-[56px] h-[56px] shrink-0 bg-[#0E9B00] rounded-full flex items-center justify-center cursor-pointer shadow-sm hover:bg-green-700 transition-colors">
+                <div 
+                  onClick={() => {
+                    const newIndex = selectedImageIndex < images.length - 1 ? selectedImageIndex + 1 : 0;
+                    setSelectedImageIndex(newIndex);
+                    scrollToThumbnail(newIndex);
+                  }} 
+                  className="w-[56px] h-[56px] shrink-0 bg-[#0E9B00] rounded-full flex items-center justify-center cursor-pointer shadow-sm hover:bg-green-700 transition-colors"
+                >
                   <FiChevronRight size={24} className="text-white" />
                 </div>
               </div>
@@ -555,7 +586,7 @@ export default function AuctionDetailPage() {
             {/* Property Location Map */}
             <div className="bg-white rounded-[16px] p-6 shadow-[0px_8px_24px_rgba(149,157,165,0.2)]">
               <h2 className="text-[24px] font-semibold text-[#000000] mb-6">Property Location</h2>
-              <div className="w-[728px] h-[340px] max-w-full bg-slate-200 rounded-[4px] overflow-hidden relative z-0">
+              <div className="w-full h-[340px] max-w-full bg-slate-200 rounded-[4px] overflow-hidden relative z-0">
                 <PropertyMap
                   properties={[{ ...auction.property, coords: auction.property?.location?.coordinates ? { lng: auction.property.location.coordinates[0], lat: auction.property.location.coordinates[1] } : { lat: 17.3850, lng: 78.4867 } }]}
                   center={auction.property?.location?.coordinates ? { lng: auction.property.location.coordinates[0], lat: auction.property.location.coordinates[1] } : { lat: 17.3850, lng: 78.4867 }}
