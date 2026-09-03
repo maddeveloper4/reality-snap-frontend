@@ -41,14 +41,14 @@ export default function FloatingSearchBar({ children }) {
       <div
         ref={contentRef}
         className={`
-          transition-all duration-300 w-full flex justify-center pointer-events-none
+          transition-all duration-300 w-full flex pointer-events-none
           ${isFloating
-            ? 'fixed z-[100] left-0 lg:left-[80px] right-0 top-[60px] lg:top-[80px] px-4 py-3 drop-shadow-xl'
-            : 'relative'
+            ? 'fixed z-[100] left-0 lg:left-[80px] right-0 top-[60px] lg:top-[80px] px-4 lg:pr-[80px] py-3 drop-shadow-xl justify-start'
+            : 'relative justify-center'
           }
         `}
       >
-        <div className={`w-full ${isFloating ? 'max-w-5xl pointer-events-auto' : 'pointer-events-auto'} flex justify-center`}>
+        <div className={`w-full ${isFloating ? 'pointer-events-auto' : 'pointer-events-auto flex justify-center'}`}>
           {typeof children === 'function' ? children(isFloating) : children}
         </div>
       </div>
