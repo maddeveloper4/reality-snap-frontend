@@ -230,12 +230,12 @@ export default function BuilderDetailPage() {
                 <h2 className="text-[20px] font-bold text-[#1D293D] mb-6">Our Services</h2>
                 <div className="grid sm:grid-cols-2 lg:grid-cols-3 gap-6">
                   {services.map((service, idx) => (
-                    <div key={idx} className="bg-white border border-[#E9ECEF] rounded-[16px] p-6 text-center shadow-[0_2px_10px_-4px_rgba(0,0,0,0.05)] hover:shadow-[0_4px_15px_-4px_rgba(0,0,0,0.1)] transition-shadow flex flex-col items-center justify-center min-h-[220px]">
-                      <div className="w-[70px] h-[70px] rounded-full bg-[#ECFCE6] text-[#0E9B00] flex items-center justify-center mb-4">
+                    <div key={idx} className="bg-white border border-[#E9ECEF] rounded-[16px] p-6 text-center shadow-[0_2px_10px_-4px_rgba(0,0,0,0.05)] hover:shadow-[0_4px_15px_-4px_rgba(0,0,0,0.1)] transition-shadow flex flex-col items-center justify-center min-h-[280px]">
+                      <div className="w-[70px] h-[70px] rounded-full bg-[#ECFCE6] text-[#0E9B00] flex items-center justify-center mb-6">
                         <FiCheckCircle size={32} />
                       </div>
-                      <h3 className="font-bold text-[#1D293D] text-[15px] mb-2">{service.title}</h3>
-                      <p className="text-[#626A78] text-[13px] leading-relaxed">{service.desc}</p>
+                      <h3 className="font-bold text-[#1D293D] text-[16px] mb-3">{service.title}</h3>
+                      <p className="text-[#626A78] text-[13px] leading-relaxed px-2">{service.desc}</p>
                     </div>
                   ))}
                 </div>
