@@ -43,7 +43,7 @@ export default function FloatingSearchBar({ children }) {
         className={`
           transition-all duration-300 w-full flex pointer-events-none
           ${isFloating
-            ? 'fixed z-[100] left-0 lg:left-[80px] right-0 top-[60px] lg:top-[80px] px-4 lg:pr-[80px] py-3 shadow-md bg-white/90 dark:bg-slate-900/90 backdrop-blur-sm justify-center border-b border-slate-200 dark:border-slate-800'
+            ? 'fixed z-[100] left-0 lg:left-[80px] right-0 top-[60px] lg:top-[80px] px-4 lg:pr-[80px] py-3 justify-center'
             : 'relative justify-center'
           }
         `}
