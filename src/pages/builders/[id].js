@@ -7,7 +7,7 @@ import { builderAPI, reviewAPI } from '@/services/api';
 import { 
   FiStar, FiMapPin, FiCheckCircle, FiPhone, FiMail, FiGlobe, 
   FiChevronLeft, FiChevronRight, FiCheck, FiHome, FiAward, FiCalendar,
-  FiTrash2, FiPlus, FiX, FiArrowLeft, FiClock
+  FiTrash2, FiPlus, FiX, FiArrowLeft, FiClock, FiPlay
 } from 'react-icons/fi';
 import { useAuth } from '@/context/AuthContext';
 import toast from 'react-hot-toast';
@@ -180,44 +180,46 @@ export default function BuilderDetailPage() {
           </div>
 
           {/* Main 2-Column Layout */}
-          <div className="flex flex-col lg:flex-row gap-8">
+          <div className="flex flex-col lg:flex-row gap-8 mb-12">
             
             {/* Left Column */}
             <div className="flex-1 space-y-12">
               
               {/* About Section */}
-              <div className="bg-[#F8F9FA] rounded-2xl p-8 border border-[#E9ECEF]">
-                <h2 className="text-2xl font-bold text-[#1D293D] mb-4">About</h2>
-                <p className="text-[#4B566B] leading-relaxed mb-8">
-                  {builder.description || 'Prestige Group has firmly established itself as one of the leading and most successful developers of real estate in India by imprinting its indelible mark across all asset classes. Founded in 1986, the group\'s turnover is today in excess of Rs 3518 Cr (for FY 15); a leap that has been inspired by CMD Irfan Razack and marshaled by his brothers Rezwan Razack and Noaman Razack.'}
+              <div className="bg-white rounded-[16px] p-8 border border-[#E9ECEF] shadow-[0_2px_10px_-4px_rgba(0,0,0,0.1)]">
+                <h2 className="text-[20px] font-bold text-[#1D293D] mb-4">About</h2>
+                <p className="text-[14px] text-[#626A78] leading-relaxed mb-6">
+                  {builder.description || 'Prestige Constructions is one of Hyderabad\'s leading real estate developers with over 25 years of experience delivering residential, commercial, and luxury developments. Known for quality construction, timely delivery, and customer trust, the company has successfully developed landmark projects that redefine modern living and investment opportunities.'}
                 </p>
                 
-                <div className="flex flex-wrap gap-6 border-t border-[#E9ECEF] pt-8">
-                  <div className="flex-1 min-w-[150px] flex items-center gap-4">
-                    <div className="w-12 h-12 rounded-full border border-[#D9D9D9] text-[#0E9B00] flex items-center justify-center shrink-0">
-                      <FiCheckCircle size={24} />
+                <div className="flex items-center justify-between border-t border-[#D9D9D9] pt-6">
+                  <div className="flex items-center gap-3 w-[30%]">
+                    <div className="w-10 h-10 rounded-full bg-[#ECFCE6] text-[#0E9B00] flex items-center justify-center shrink-0">
+                      <FiCheckCircle size={20} />
                     </div>
                     <div>
-                      <p className="text-[24px] font-bold text-[#1D293D]">{builder.completedProjects?.length || 180}</p>
-                      <p className="text-[14px] text-[#626A78]">Projects Completed</p>
+                      <p className="text-[15px] font-bold text-[#1D293D]">{builder.completedProjects?.length || 186}</p>
+                      <p className="text-[12px] text-[#626A78]">Projects Completed</p>
                     </div>
                   </div>
-                  <div className="flex-1 min-w-[150px] flex items-center gap-4">
-                    <div className="w-12 h-12 rounded-full border border-[#D9D9D9] text-[#0E9B00] flex items-center justify-center shrink-0">
-                      <FiClock size={24} />
+                  <div className="h-10 w-px bg-[#D9D9D9]"></div>
+                  <div className="flex items-center gap-3 w-[30%] justify-center">
+                    <div className="w-10 h-10 rounded-full bg-[#ECFCE6] text-[#0E9B00] flex items-center justify-center shrink-0">
+                      <FiClock size={20} />
                     </div>
                     <div>
-                      <p className="text-[24px] font-bold text-[#1D293D]">{builder.ongoingProjects?.length || 80}</p>
-                      <p className="text-[14px] text-[#626A78]">Ongoing Projects</p>
+                      <p className="text-[15px] font-bold text-[#1D293D]">{builder.ongoingProjects?.length || 86}</p>
+                      <p className="text-[12px] text-[#626A78]">Ongoing Projects</p>
                     </div>
                   </div>
-                  <div className="flex-1 min-w-[150px] flex items-center gap-4">
-                    <div className="w-12 h-12 rounded-full border border-[#D9D9D9] text-[#0E9B00] flex items-center justify-center shrink-0">
-                      <FiCheckCircle size={24} />
+                  <div className="h-10 w-px bg-[#D9D9D9]"></div>
+                  <div className="flex items-center gap-3 w-[30%] justify-end">
+                    <div className="w-10 h-10 rounded-full bg-[#ECFCE6] text-[#0E9B00] flex items-center justify-center shrink-0">
+                      <FiCheckCircle size={20} />
                     </div>
                     <div>
-                      <p className="text-[24px] font-bold text-[#1D293D]">10K+</p>
-                      <p className="text-[14px] text-[#626A78]">Happy Families</p>
+                      <p className="text-[15px] font-bold text-[#1D293D]">10K+</p>
+                      <p className="text-[12px] text-[#626A78]">Happy Families</p>
                     </div>
                   </div>
                 </div>
@@ -225,18 +227,154 @@ export default function BuilderDetailPage() {
 
               {/* Our Services */}
               <div>
-                <h2 className="text-2xl font-bold text-[#1D293D] mb-6">Our Services</h2>
+                <h2 className="text-[20px] font-bold text-[#1D293D] mb-6">Our Services</h2>
                 <div className="grid sm:grid-cols-2 lg:grid-cols-3 gap-6">
                   {services.map((service, idx) => (
-                    <div key={idx} className="bg-white border border-[#E9ECEF] rounded-[16px] p-8 text-center hover:shadow-lg transition-shadow flex flex-col items-center justify-center min-h-[220px]">
-                      <div className="w-[80px] h-[80px] rounded-full bg-[#ECFCE6] text-[#0E9B00] flex items-center justify-center mb-6">
-                        <FiCheck size={32} />
+                    <div key={idx} className="bg-white border border-[#E9ECEF] rounded-[16px] p-6 text-center shadow-[0_2px_10px_-4px_rgba(0,0,0,0.05)] hover:shadow-[0_4px_15px_-4px_rgba(0,0,0,0.1)] transition-shadow flex flex-col items-center justify-center min-h-[220px]">
+                      <div className="w-[70px] h-[70px] rounded-full bg-[#ECFCE6] text-[#0E9B00] flex items-center justify-center mb-4">
+                        <FiCheckCircle size={32} />
                       </div>
-                      <h3 className="font-bold text-[#1D293D] text-[18px] mb-2">{service.title}</h3>
+                      <h3 className="font-bold text-[#1D293D] text-[15px] mb-2">{service.title}</h3>
+                      <p className="text-[#626A78] text-[13px] leading-relaxed">{service.desc}</p>
                     </div>
                   ))}
                 </div>
               </div>
+
+            </div>
+
+            <div className="w-full lg:w-[420px] space-y-8">
+              
+              {/* Contact Widget */}
+              <div className="bg-white rounded-[16px] p-6 border border-[#E9ECEF] shadow-[0_2px_10px_-4px_rgba(0,0,0,0.1)]">
+                <h3 className="text-[20px] font-bold text-[#1D293D] mb-6">Contact us</h3>
+                
+                <div className="flex items-center gap-4 mb-8">
+                  <div className="w-12 h-12 rounded-full overflow-hidden border border-[#E9ECEF] flex items-center justify-center bg-white shadow-sm shrink-0">
+                     {builder.logo ? <img src={builder.logo} className="w-full h-full object-cover" alt="" /> : <span className="text-xl font-bold">{builder.name[0]}</span>}
+                  </div>
+                  <div>
+                    <p className="font-bold text-[#091638] text-[15px]">{builder.name}</p>
+                    <a href={`tel:${builder.contactInfo?.phone || '+34555781731'}`} className="text-[#091638] text-[13px] mt-0.5 flex items-center gap-1.5 font-semibold hover:underline">
+                      <FiPhone className="text-[#091638]" size={12} /> <u>{builder.contactInfo?.phone || '+34 555 781 731'}</u>
+                    </a>
+                  </div>
+                </div>
+
+                <form onSubmit={(e) => e.preventDefault()} className="space-y-4">
+                  <div>
+                    <label className="block text-[13px] font-bold text-[#091638] mb-1.5">Name</label>
+                    <input 
+                      type="text" 
+                      placeholder="Your full name" 
+                      className="w-full px-4 py-2.5 bg-white border border-[#D9D9D9] rounded-[8px] text-[14px] text-[#1D293D] focus:outline-none focus:border-[#0E9B00]"
+                      value={contactForm.name}
+                      onChange={e => setContactForm({...contactForm, name: e.target.value})}
+                    />
+                  </div>
+                  <div>
+                    <label className="block text-[13px] font-bold text-[#091638] mb-1.5">Email</label>
+                    <input 
+                      type="email" 
+                      placeholder="Your email" 
+                      className="w-full px-4 py-2.5 bg-white border border-[#D9D9D9] rounded-[8px] text-[14px] text-[#1D293D] focus:outline-none focus:border-[#0E9B00]"
+                      value={contactForm.email}
+                      onChange={e => setContactForm({...contactForm, email: e.target.value})}
+                    />
+                  </div>
+                  <div>
+                    <label className="block text-[13px] font-bold text-[#091638] mb-1.5">Message</label>
+                    <textarea 
+                      placeholder="Your message" 
+                      rows={4}
+                      className="w-full px-4 py-2.5 bg-white border border-[#D9D9D9] rounded-[8px] text-[14px] text-[#1D293D] focus:outline-none focus:border-[#0E9B00] resize-none"
+                      value={contactForm.message}
+                      onChange={e => setContactForm({...contactForm, message: e.target.value})}
+                    ></textarea>
+                  </div>
+                  <button 
+                    type="submit" 
+                    className="w-full py-3 bg-white border-2 border-[#0E9B00] hover:bg-[#ECFCE6] text-[#0E9B00] font-bold rounded-[8px] transition-colors mt-2 text-[15px]"
+                  >
+                    Send Message
+                  </button>
+                </form>
+              </div>
+
+              {/* Builder Information Info Table */}
+              <div className="bg-white rounded-[16px] p-6 border border-[#E9ECEF] shadow-[0_2px_10px_-4px_rgba(0,0,0,0.1)]">
+                <h3 className="text-[18px] font-bold text-[#1D293D] mb-6">Builder Information</h3>
+                <ul className="space-y-5">
+                  <li className="flex items-start text-[#1D293D] text-[13px]">
+                    <div className="flex items-center w-[140px] shrink-0 font-bold">
+                      <FiPlay className="text-[#1D293D] fill-current w-3 h-3 mr-2" />
+                      Location:
+                    </div>
+                    <div className="text-[#626A78] leading-tight">
+                      {builder.operatingCities?.[0] || 'No. 57, 100 Feet Road, Bangalore, Karnataka'}
+                    </div>
+                  </li>
+                  <li className="flex items-start text-[#1D293D] text-[13px]">
+                    <div className="flex items-center w-[140px] shrink-0 font-bold">
+                      <FiPlay className="text-[#1D293D] fill-current w-3 h-3 mr-2" />
+                      Company Type:
+                    </div>
+                    <div className="text-[#626A78]">
+                      {builder.companyType || 'Private Limited'}
+                    </div>
+                  </li>
+                  <li className="flex items-start text-[#1D293D] text-[13px]">
+                    <div className="flex items-center w-[140px] shrink-0 font-bold">
+                      <FiPlay className="text-[#1D293D] fill-current w-3 h-3 mr-2" />
+                      Founded:
+                    </div>
+                    <div className="text-[#626A78]">
+                      {builder.establishedYear || '2008'}
+                    </div>
+                  </li>
+                  <li className="flex items-start text-[#1D293D] text-[13px]">
+                    <div className="flex items-center w-[140px] shrink-0 font-bold">
+                      <FiPlay className="text-[#1D293D] fill-current w-3 h-3 mr-2" />
+                      RERA Number:
+                    </div>
+                    <div className="text-[#626A78]">
+                      {builder.reraNumbers?.[0] || 'P02400001234'}
+                    </div>
+                  </li>
+                  <li className="flex items-start text-[#1D293D] text-[13px]">
+                    <div className="flex items-center w-[140px] shrink-0 font-bold">
+                      <FiPlay className="text-[#1D293D] fill-current w-3 h-3 mr-2" />
+                      Operating Cities:
+                    </div>
+                    <div className="text-[#626A78] leading-tight">
+                      {builder.operatingCities?.join(', ') || 'Hyderabad, Bengaluru, Pune'}
+                    </div>
+                  </li>
+                  <li className="flex items-start text-[#1D293D] text-[13px]">
+                    <div className="flex items-center w-[140px] shrink-0 font-bold">
+                      <FiPlay className="text-[#1D293D] fill-current w-3 h-3 mr-2" />
+                      Email:
+                    </div>
+                    <a href={`mailto:${builder.contactInfo?.email}`} className="text-[#0056b3] hover:underline">
+                      {builder.contactInfo?.email || 'hello@prestige.com'}
+                    </a>
+                  </li>
+                  <li className="flex items-start text-[#1D293D] text-[13px]">
+                    <div className="flex items-center w-[140px] shrink-0 font-bold">
+                      <FiPlay className="text-[#1D293D] fill-current w-3 h-3 mr-2" />
+                      Website:
+                    </div>
+                    <a href={builder.contactInfo?.website} target="_blank" rel="noopener noreferrer" className="text-[#0056b3] hover:underline">
+                      {builder.contactInfo?.website || 'www.prestigeconstructions.com'}
+                    </a>
+                  </li>
+                </ul>
+              </div>
+            </div>
+          </div>
+
+          <div className="space-y-12">
+              <div className="h-px w-full bg-[#D9D9D9] my-8 mb-12"></div>
 
               {/* Featured Projects */}
               <div>
@@ -285,21 +423,9 @@ export default function BuilderDetailPage() {
                   <Link href="#" className="text-sm font-bold text-[#0E9B00] hover:underline">View All Reviews</Link>
                 </div>
                 
-                <div className="flex gap-3 mb-6">
-                  <button className="px-5 py-2 bg-[#1D293D] text-white rounded-full text-sm font-semibold">All</button>
-                  <button className="px-5 py-2 bg-[#F8F9FA] border border-[#E9ECEF] text-[#626A78] rounded-full text-sm font-semibold hover:bg-slate-100">Buy</button>
-                  <button className="px-5 py-2 bg-[#F8F9FA] border border-[#E9ECEF] text-[#626A78] rounded-full text-sm font-semibold hover:bg-slate-100">Rent</button>
-                </div>
-
-                <div className="flex gap-6 overflow-hidden relative pb-4">
-                  <div className="absolute -left-4 top-1/2 -translate-y-1/2 z-10 hidden md:block">
-                    <button className="w-12 h-12 rounded-full bg-[#D9D9D9] flex items-center justify-center text-white hover:bg-slate-400">
-                      <FiChevronLeft size={24} />
-                    </button>
-                  </div>
-                  
+                <div className="grid md:grid-cols-3 gap-6">
                   {reviews.length > 0 ? reviews.map((review, i) => (
-                    <div key={i} className="flex-1 min-w-[320px] border border-[#E9ECEF] rounded-[16px] p-6 bg-white shadow-sm">
+                    <div key={i} className="border border-[#E9ECEF] rounded-[16px] p-6 bg-white shadow-sm">
                       <div className="flex justify-between items-start mb-4">
                         <div className="flex items-center gap-3">
                           <div className="w-12 h-12 rounded-full bg-[#1D293D] text-white flex items-center justify-center font-bold text-lg">
@@ -326,7 +452,7 @@ export default function BuilderDetailPage() {
                     </div>
                   )) : (
                     [1,2,3].map((i) => (
-                      <div key={i} className="flex-1 min-w-[320px] border border-[#E9ECEF] rounded-[16px] p-6 bg-white shadow-sm">
+                      <div key={i} className="border border-[#E9ECEF] rounded-[16px] p-6 bg-white shadow-sm">
                         <div className="flex justify-between items-start mb-4">
                           <div className="flex items-center gap-3">
                             <div className="w-12 h-12 rounded-full bg-[#1D293D] text-white flex items-center justify-center font-bold text-lg">
@@ -353,128 +479,8 @@ export default function BuilderDetailPage() {
                       </div>
                     ))
                   )}
-                  
-                  <div className="absolute -right-4 top-1/2 -translate-y-1/2 z-10 hidden md:block">
-                    <button className="w-12 h-12 rounded-full bg-[#0E9B00] flex items-center justify-center text-white shadow-md hover:bg-[#0F7715]">
-                      <FiChevronRight size={24} />
-                    </button>
-                  </div>
                 </div>
               </div>
-
-            </div>
-
-            {/* Right Column (Sidebar) */}
-            <div className="w-full lg:w-[420px] space-y-8">
-              
-              {/* Contact Widget */}
-              <div className="bg-white rounded-2xl p-8 border border-[#E9ECEF] shadow-sm">
-                <h3 className="text-[24px] font-bold text-[#1D293D] mb-6">Contact Us</h3>
-                
-                <div className="flex items-center gap-4 mb-8">
-                  <div className="w-16 h-16 rounded-full overflow-hidden border border-[#E9ECEF] flex items-center justify-center bg-white">
-                     {builder.logo ? <img src={builder.logo} className="w-full h-full object-contain p-2" alt="" /> : <span className="text-2xl font-bold">{builder.name[0]}</span>}
-                  </div>
-                  <div>
-                    <p className="font-bold text-[#1D293D] text-[18px]">{builder.name}</p>
-                    <p className="text-[#626A78] mt-1">{builder.contactInfo?.phone || '+91 98765 43210'}</p>
-                  </div>
-                </div>
-
-                <form onSubmit={(e) => e.preventDefault()} className="space-y-4">
-                  <div>
-                    <input 
-                      type="text" 
-                      placeholder="Name" 
-                      className="w-full px-4 py-3 bg-white border border-[#888F9F] rounded-[8px] text-[#1D293D] focus:outline-none focus:border-[#0E9B00]"
-                      value={contactForm.name}
-                      onChange={e => setContactForm({...contactForm, name: e.target.value})}
-                    />
-                  </div>
-                  <div>
-                    <input 
-                      type="email" 
-                      placeholder="Email" 
-                      className="w-full px-4 py-3 bg-white border border-[#888F9F] rounded-[8px] text-[#1D293D] focus:outline-none focus:border-[#0E9B00]"
-                      value={contactForm.email}
-                      onChange={e => setContactForm({...contactForm, email: e.target.value})}
-                    />
-                  </div>
-                  <div>
-                    <textarea 
-                      placeholder="Message" 
-                      rows={4}
-                      className="w-full px-4 py-3 bg-white border border-[#888F9F] rounded-[8px] text-[#1D293D] focus:outline-none focus:border-[#0E9B00] resize-none"
-                      value={contactForm.message}
-                      onChange={e => setContactForm({...contactForm, message: e.target.value})}
-                    ></textarea>
-                  </div>
-                  <button 
-                    type="submit" 
-                    className="w-full py-4 bg-white border-2 border-[#0E9B00] hover:bg-[#ECFCE6] text-[#0E9B00] font-bold rounded-[8px] transition-colors mt-2 text-lg"
-                  >
-                    Send Message
-                  </button>
-                </form>
-              </div>
-
-              {/* Builder Information Info Table */}
-              <div className="bg-white rounded-2xl p-8 border border-[#E9ECEF] shadow-sm">
-                <h3 className="text-[24px] font-bold text-[#1D293D] mb-6">Builder Information</h3>
-                <ul className="space-y-5">
-                  <li className="flex justify-between items-center text-[#1D293D]">
-                    <span className="font-medium text-[#626A78]">Location</span>
-                    <div className="flex items-center gap-3">
-                      <span className="font-semibold text-right max-w-[150px] truncate">{builder.operatingCities?.[0] || 'Bengaluru, Karnataka'}</span>
-                      <FiChevronRight className="text-[#888F9F]" />
-                    </div>
-                  </li>
-                  <li className="flex justify-between items-center text-[#1D293D]">
-                    <span className="font-medium text-[#626A78]">Company Type</span>
-                    <div className="flex items-center gap-3">
-                      <span className="font-semibold text-right max-w-[150px] truncate">{builder.companyType || 'Public Limited'}</span>
-                      <FiChevronRight className="text-[#888F9F]" />
-                    </div>
-                  </li>
-                  <li className="flex justify-between items-center text-[#1D293D]">
-                    <span className="font-medium text-[#626A78]">Founded</span>
-                    <div className="flex items-center gap-3">
-                      <span className="font-semibold text-right max-w-[150px] truncate">{builder.establishedYear || '1986'}</span>
-                      <FiChevronRight className="text-[#888F9F]" />
-                    </div>
-                  </li>
-                  <li className="flex justify-between items-center text-[#1D293D]">
-                    <span className="font-medium text-[#626A78]">RERA Number</span>
-                    <div className="flex items-center gap-3">
-                      <span className="font-semibold text-right max-w-[150px] truncate">{builder.reraNumbers?.[0] || 'PRM/KA/RERA/...'}</span>
-                      <FiChevronRight className="text-[#888F9F]" />
-                    </div>
-                  </li>
-                  <li className="flex justify-between items-center text-[#1D293D]">
-                    <span className="font-medium text-[#626A78]">Operating Cities</span>
-                    <div className="flex items-center gap-3">
-                      <span className="font-semibold text-right max-w-[150px] truncate">{builder.operatingCities?.join(', ') || 'Bengaluru, Chennai, ...'}</span>
-                      <FiChevronRight className="text-[#888F9F]" />
-                    </div>
-                  </li>
-                  <li className="flex justify-between items-center text-[#1D293D]">
-                    <span className="font-medium text-[#626A78]">Email</span>
-                    <div className="flex items-center gap-3">
-                      <a href={`mailto:${builder.contactInfo?.email}`} className="font-semibold hover:text-[#0E9B00] text-right max-w-[150px] truncate">{builder.contactInfo?.email || 'info@prestige.com'}</a>
-                      <FiChevronRight className="text-[#888F9F]" />
-                    </div>
-                  </li>
-                  <li className="flex justify-between items-center text-[#1D293D]">
-                    <span className="font-medium text-[#626A78]">Website</span>
-                    <div className="flex items-center gap-3">
-                      <a href={builder.contactInfo?.website} target="_blank" rel="noopener noreferrer" className="font-semibold hover:text-[#0E9B00] text-right max-w-[150px] truncate">{builder.contactInfo?.website || 'www.prestige.com'}</a>
-                      <FiChevronRight className="text-[#888F9F]" />
-                    </div>
-                  </li>
-                </ul>
-              </div>
-
-            </div>
 
           </div>
         </div>
