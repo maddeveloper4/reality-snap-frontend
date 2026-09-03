@@ -281,18 +281,18 @@ export default function BuilderDetailPage() {
             </div>
             
             {/* Inset Logo */}
-            <div className="absolute -bottom-1 left-8 w-[140px] h-[140px] bg-white rounded-[24px] border-4 border-white shadow-lg z-10 translate-y-1/2 flex items-center justify-center overflow-hidden">
+            <div className="absolute bottom-0 left-8 w-[150px] h-[150px] bg-white rounded-[16px] shadow-[0_4px_12px_rgba(0,0,0,0.1)] z-10 translate-y-1/2 flex items-center justify-center overflow-hidden">
               {builder.logo ? (
                 <img src={builder.logo} alt={builder.name} className="w-full h-full object-cover" onError={(e) => { e.target.style.display='none'; e.target.nextSibling.style.display='flex' }} />
               ) : null}
-              <div className="w-full h-full hidden items-center justify-center text-5xl font-bold text-slate-300" style={{ display: builder.logo ? 'none' : 'flex' }}>
+              <div className="w-full h-full hidden items-center justify-center text-4xl font-bold text-slate-300" style={{ display: builder.logo ? 'none' : 'flex' }}>
                 {builder.name?.[0]?.toUpperCase()}
               </div>
             </div>
           </div>
 
           {/* Builder Header Info */}
-          <div className="flex flex-col md:flex-row md:items-start justify-between gap-4 mb-8 pt-10 pl-2">
+          <div className="flex flex-col md:flex-row md:items-start justify-between gap-4 mb-8 pt-20 pl-2">
             <div>
               <div className="flex items-center gap-4 mb-2">
                 <h1 className="text-[32px] font-bold text-[#1D293D]">{builder.name}</h1>
@@ -650,7 +650,7 @@ export default function BuilderDetailPage() {
 
               <div className="h-px w-full bg-[#D9D9D9]"></div>
               {/* Questions & Answers */}
-              <div>
+              <div className="bg-white rounded-[20px] shadow-[0px_1px_2px_rgba(11,32,71,0.04),_0px_6px_20px_rgba(11,32,71,0.06)] p-6 md:p-8">
                 <div className="flex justify-between items-center mb-6">
                   <h2 className="text-[20px] md:text-[22px] font-bold text-[#1D293D]">Questions & Answers {questions.length > 0 ? `(${String(questions.length).padStart(2, '0')})` : ''}</h2>
                   <button onClick={() => setShowQAModal(true)} className="text-sm font-bold bg-[#0E9B00] text-white px-4 py-2 rounded-full hover:bg-[#0c8500] transition-colors shrink-0">Ask a Question</button>
@@ -660,27 +660,22 @@ export default function BuilderDetailPage() {
                     <div className="space-y-6 w-full">
                       {questions.map((q, i) => (
                         <div key={q._id} className="pb-6 border-b border-slate-200 last:border-0 last:pb-0">
-                          <div className="flex items-start justify-between">
-                            <div>
-                              <h4 className="font-bold text-[#1D293D] text-[15px] md:text-[16px] mb-2">Q{i+1}. {q.title}</h4>
-                              <p className="text-[13px] md:text-[14px] text-[#4B566B] mb-2">{q.content}</p>
-                            </div>
-                            {q.isPinned && <span className="bg-blue-50 text-blue-600 text-[10px] uppercase font-bold px-2 py-1 rounded-md shrink-0 border border-blue-100">Pinned</span>}
+                          <div className="flex items-start justify-between mb-2">
+                            <h4 className="font-bold text-[#1D293D] text-[15px] md:text-[16px]">Q{i+1}. {q.content || q.title}</h4>
+                            {q.isPinned && <span className="bg-blue-50 text-blue-600 text-[10px] uppercase font-bold px-2 py-1 rounded-md shrink-0 border border-blue-100 ml-4">Pinned</span>}
                           </div>
 
                           {q.answers && q.answers.length > 0 ? (
-                            <div className="mt-2 text-[13px] md:text-[14px] text-[#4B566B]">
-                              {q.answers.map(a => (
-                                <div key={a._id} className="mb-2 last:mb-0">
-                                  <span className="font-bold">{a.author?.name || 'User'}:</span> {a.content}
-                                </div>
+                            <div className="text-[13px] md:text-[14px] text-[#4B566B]">
+                              {q.answers.map((a, aIdx) => (
+                                <p key={a._id} className="mb-2 last:mb-0">
+                                  {a.content}
+                                </p>
                               ))}
                             </div>
                           ) : (
-                            <p className="text-[13px] md:text-[14px] text-slate-400 italic mt-2">No answers yet.</p>
+                            <p className="text-[13px] md:text-[14px] text-slate-400 italic">No answers yet.</p>
                           )}
-                          
-                          {/* Inline Reply Form Removed. Builders use the Dashboard QA page to reply. */}
                         </div>
                       ))}
                     </div>
