@@ -54,6 +54,8 @@ export default function App({ Component, pageProps }) {
   const isMagazineViewer = router.pathname === '/magazine/[id]';
   const isCustomLayout = router.pathname.startsWith('/admin') || router.pathname.startsWith('/vendor/') || router.pathname === '/vendor' || isMagazineViewer;
   const isDashboard = router.pathname.startsWith('/dashboard') || router.pathname === '/saved-searches' || router.pathname === '/notifications';
+  const isMapView = router.pathname === '/properties' && router.query.view === 'map';
+  
   const [mounted, setMounted] = useState(false);
   const [isNavigating, setIsNavigating] = useState(false);
 
@@ -147,7 +149,7 @@ export default function App({ Component, pageProps }) {
                     </main>
                   </div>
                 </div>
-                {!isCustomLayout && !isDashboard && <Footer />}
+                {!isCustomLayout && !isDashboard && !isMapView && <Footer />}
               </div>
             )}
             {!isCustomLayout && <MobileTabBar />}

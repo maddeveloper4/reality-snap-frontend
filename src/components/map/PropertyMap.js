@@ -89,7 +89,7 @@ export default function PropertyMap({ properties = [], center, zoom, isDrawingMo
       if (hasValidCoords && minLng !== Infinity) {
         mapRef.current.fitBounds(
           [[minLng, minLat], [maxLng, maxLat]],
-          { padding: 50, duration: 1000, maxZoom: 15, pitch: 0, bearing: 0 }
+          { padding: 80, duration: 1500, maxZoom: 17, pitch: 0, bearing: 0 }
         );
       }
     }
