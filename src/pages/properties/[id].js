@@ -888,7 +888,7 @@ export default function PropertyDetailPage() {
       {/* You might be interested in */}
       {similarProperties.length > 0 && (
         <section className="bg-white dark:bg-slate-900 py-20 border-t border-slate-100 dark:border-slate-800/50">
-          <div className="max-w-[1200px] mx-auto px-4">
+          <div className="pl-6 pr-6">
             <h2 className="text-3xl font-bold text-[#344186] text-center mb-12">You might be interested in</h2>
             <div className="grid md:grid-cols-3 gap-6">
               {similarProperties.map((prop) => (
