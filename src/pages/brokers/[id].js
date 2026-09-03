@@ -95,43 +95,7 @@ export default function BrokerDetailPage() {
       </Head>
 
       <div className="bg-[#F4F6F9] min-h-screen pb-16 flex relative">
-        
-        {/* Left Sidebar */}
-        <div className="hidden lg:flex flex-col items-center py-8 gap-8 w-[80px] bg-white h-screen fixed left-0 top-[64px] z-10 border-r border-[#E6E9ED]">
-          <div className="flex flex-col items-center gap-1 cursor-pointer group">
-            <div className="w-12 h-12 rounded-full flex items-center justify-center text-[#4B566B] group-hover:bg-slate-50 transition-colors border-2 border-transparent">
-              <FiSearch size={24} />
-            </div>
-            <span className="text-[12px] font-medium text-[#4B566B]">Search</span>
-          </div>
-          <div className="flex flex-col items-center gap-1 cursor-pointer group">
-            <div className="w-12 h-12 rounded-full flex items-center justify-center text-[#4B566B] group-hover:bg-slate-50 transition-colors">
-              <FiTrendingUp size={24} />
-            </div>
-            <span className="text-[12px] font-medium text-[#4B566B]">Auction</span>
-          </div>
-          <div className="flex flex-col items-center gap-1 cursor-pointer group">
-            <div className="w-12 h-12 rounded-full flex items-center justify-center text-[#4B566B] group-hover:bg-slate-50 transition-colors">
-              <FiHeart size={24} />
-            </div>
-            <span className="text-[12px] font-medium text-[#4B566B]">Favorites</span>
-          </div>
-          <div className="flex flex-col items-center gap-1 cursor-pointer group">
-            <div className="w-12 h-12 rounded-full flex items-center justify-center text-[#4B566B] group-hover:bg-slate-50 transition-colors">
-              <FiMapPin size={24} />
-            </div>
-            <span className="text-[12px] font-medium text-[#4B566B]">Maps</span>
-          </div>
-          <div className="flex flex-col items-center gap-1 cursor-pointer group">
-            <div className="w-12 h-12 rounded-full flex items-center justify-center text-[#4B566B] group-hover:bg-slate-50 transition-colors">
-              <FiBookOpen size={24} />
-            </div>
-            <span className="text-[12px] font-medium text-[#4B566B]">Magazine</span>
-          </div>
-        </div>
-
-        <div className="w-full lg:pl-[80px]">
-          <div className="max-w-[1200px] mx-auto px-4 lg:px-8 pt-6">
+        <div className="w-full lg:pl-[32px] lg:pr-[80px] px-4 pt-6 pb-12">
 
           {/* Breadcrumb */}
           <div className="flex items-center gap-2 text-[17px] font-semibold text-[#091638] dark:text-slate-300 mb-6">
@@ -439,8 +403,7 @@ export default function BrokerDetailPage() {
                 </div>
               </div>
             </div>
-          </div >
-        </div >
+          </div>
         </div>
       </div>
     </>
