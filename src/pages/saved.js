@@ -236,16 +236,16 @@ export default function SavedPage() {
                     </div>
 
                     <div className="flex gap-2 mb-4">
-                      {property.bedrooms && (
+                      {typeof property.bedrooms === 'number' ? (
                         <span className="flex items-center gap-1 px-3 py-1 bg-[#ECFCE6] dark:bg-slate-800 text-[#1D293D] dark:text-slate-200 rounded-full text-xs font-medium">
                           <FaBed size={12} className="text-[#4B566B] dark:text-slate-400" /> {property.bedrooms}
                         </span>
-                      )}
-                      {property.bathrooms && (
+                      ) : null}
+                      {typeof property.bathrooms === 'number' ? (
                         <span className="flex items-center gap-1 px-3 py-1 bg-[#ECFCE6] dark:bg-slate-800 text-[#1D293D] dark:text-slate-200 rounded-full text-xs font-medium">
                           <FaBath size={12} className="text-[#4B566B] dark:text-slate-400" /> {property.bathrooms}
                         </span>
-                      )}
+                      ) : null}
                       <span className={`flex items-center gap-1 px-3 py-1 rounded-full text-xs font-medium bg-[#ECFCE6] dark:bg-slate-800 ${property.bedrooms ? 'text-[#1D293D] dark:text-slate-200' : 'text-[#0E9B00]'}`}>
                         <FaHome size={12} className={property.bedrooms ? 'text-[#4B566B] dark:text-slate-400' : ''} /> {property.propertyType || 'Property'}
                       </span>
