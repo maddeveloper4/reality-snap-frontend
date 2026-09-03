@@ -7,7 +7,7 @@ import FloatingSearchBar from '@/components/common/FloatingSearchBar';
 import { 
   FiSearch, FiMapPin, FiStar, FiChevronDown, FiCheckCircle, FiActivity, FiFilter, FiX
 } from 'react-icons/fi';
-import { MdOutlineBusiness } from 'react-icons/md';
+import { MdOutlineBusiness, MdLocationOn } from 'react-icons/md';
 
 export default function BuildersPage() {
   const [builders, setBuilders] = useState([]);
@@ -137,20 +137,26 @@ export default function BuildersPage() {
                         <span>({builder.totalReviews || builder.reviews || 0} Reviews)</span>
                       </div>
                       
-                      <div className="flex items-center gap-1.5 text-[11px] text-[#4B566B] dark:text-slate-400 mb-4 truncate">
-                        <FiMapPin className="text-[#0E9B00] shrink-0" size={14} />
-                        {builder.location || builder.operatingCities?.[0] || 'Bengaluru, Karnataka'}
+                      <div className="flex items-center gap-2 text-[13px] text-[#1D293D] dark:text-white font-semibold mb-4 truncate">
+                        <MdLocationOn className="text-[#0E9B00] shrink-0" size={16} />
+                        {builder.location || builder.operatingCities?.[0] || 'Bangalore, Karnataka'}
                       </div>
                       
-                      <div className="flex gap-6 text-[11px] text-[#4B566B] dark:text-slate-400 font-medium">
-                        <div className="flex items-center gap-1.5"><MdOutlineBusiness className="text-slate-400" size={14} /> Projects: {builder.projectsCompleted || builder.totalProjectsCompleted || 134}</div>
-                        <div className="flex items-center gap-1.5"><FiActivity className="text-slate-400" size={14} /> Ongoing: {builder.ongoingProjects?.length || builder.ongoingProjects || 27}</div>
+                      <div className="flex gap-2 text-[12px] text-[#1D293D] font-medium">
+                        <div className="flex items-center gap-1.5 px-3 py-1.5 bg-[#ECFCE6] rounded-[8px]">
+                          <FiCheckCircle className="fill-[#1D293D] text-white" size={16} /> 
+                          Projects: {builder.projectsCompleted || builder.totalProjectsCompleted || 186}
+                        </div>
+                        <div className="flex items-center gap-1.5 px-3 py-1.5 bg-[#ECFCE6] rounded-[8px]">
+                          <FiCheckCircle className="fill-[#1D293D] text-white" size={16} /> 
+                          Ongoing: {builder.ongoingProjects?.length || builder.ongoingProjects || 87}
+                        </div>
                       </div>
                     </div>
                     
-                    <div className="mt-6 pt-4 border-t border-slate-100 dark:border-slate-800/50 flex items-center">
-                      <div className="px-3 py-1 bg-[#ECFCE6] text-[#0E9B00] border border-[#0E9B00]/20 rounded-full text-[10px] font-bold flex items-center gap-1">
-                        <FiCheckCircle size={12} /> RERA Registered
+                    <div className="mt-5 flex items-center">
+                      <div className="px-3 py-1.5 bg-[#ECFCE6] text-[#0E9B00] rounded-[8px] text-[12px] font-bold flex items-center">
+                        RERA Registered
                       </div>
                     </div>
                   </div>
