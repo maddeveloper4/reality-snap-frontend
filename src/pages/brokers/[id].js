@@ -2,7 +2,7 @@ import { useState, useEffect } from 'react';
 import { useRouter } from 'next/router';
 import Link from 'next/link';
 import Head from 'next/head';
-import { agentAPI, reviewAPI } from '@/services/api';
+import { agentAPI, reviewAPI, qaAPI } from '@/services/api';
 import { useLanguage } from '@/context/LanguageContext';
 
 import { 
@@ -24,16 +24,23 @@ export default function BrokerDetailPage() {
 
   // Contact Form State
   const [contactForm, setContactForm] = useState({ name: '', email: '', message: '' });
+  
+  // Q&A State
+  const [questions, setQuestions] = useState([]);
+  const [showQAModal, setShowQAModal] = useState(false);
+  const [qaForm, setQaForm] = useState({ question: '' });
+  const [submittingQuestion, setSubmittingQuestion] = useState(false);
 
   useEffect(() => {
     if (!id) return;
     (async () => {
       setLoading(true);
       try {
-        const [agentRes, statsRes, reviewsRes] = await Promise.all([
+        const [agentRes, statsRes, reviewsRes, qaRes] = await Promise.all([
           agentAPI.getOne(id).catch(() => ({ data: { data: null } })),
           agentAPI.getStats(id).catch(() => ({ data: { data: null } })),
-          reviewAPI.getAll({ targetId: id, targetType: 'agent', limit: 6 }).catch(() => ({ data: { data: [] } }))
+          reviewAPI.getAll({ targetId: id, targetType: 'agent', limit: 6 }).catch(() => ({ data: { data: [] } })),
+          qaAPI.getQuestions({ targetType: 'agent', targetId: id }).catch(() => ({ data: { data: [] } }))
         ]);
 
         // agentAPI.getOne returns { data: { data: agentObject } }
@@ -57,6 +64,9 @@ export default function BrokerDetailPage() {
 
         const reviewList = reviewsRes.data?.data;
         setReviews(Array.isArray(reviewList) ? reviewList : (reviewList?.reviews || []));
+
+        const qaList = qaRes.data?.data;
+        setQuestions(Array.isArray(qaList) ? qaList : (qaList?.questions || []));
 
       } catch (err) {
         console.error(err);
@@ -386,26 +396,98 @@ export default function BrokerDetailPage() {
 
             {/* Q&A */}
             <div className="bg-white dark:bg-slate-900 rounded-[20px] shadow-[0px_1px_2px_rgba(11,32,71,0.04),_0px_6px_20px_rgba(11,32,71,0.06)] p-6 md:p-8 mb-12">
-              <h2 className="text-[20px] md:text-[22px] font-bold text-[#1D293D] mb-6">Questions & Answers (03)</h2>
-
-              <div className="space-y-6 w-full">
-                <div className="pb-6 border-b border-slate-200 dark:border-slate-800 last:border-0 last:pb-0">
-                  <h4 className="font-bold text-[#1D293D] text-[15px] md:text-[16px] mb-2">Q1. What are the best areas to invest in Hyderabad right now?</h4>
-                  <p className="text-[13px] md:text-[14px] text-[#4B566B]">Kokapet, Gachibowli, and Financial District are currently best for investment with good ROI.</p>
-                </div>
-                <div className="pb-6 border-b border-slate-200 dark:border-slate-800 last:border-0 last:pb-0">
-                  <h4 className="font-bold text-[#1D293D] text-[15px] md:text-[16px] mb-2">Q2. What is the average property price in Gachibowli?</h4>
-                  <p className="text-[13px] md:text-[14px] text-[#4B566B]">The average price for 3 BHK apartments in Gachibowli is between ₹90 Lakh and ₹1.5 Cr.</p>
-                </div>
-                <div className="pb-6 border-b border-slate-200 dark:border-slate-800 last:border-0 last:pb-0">
-                  <h4 className="font-bold text-[#1D293D] text-[15px] md:text-[16px] mb-2">Q3. Do you help with home loan assistance?</h4>
-                  <p className="text-[13px] md:text-[14px] text-[#4B566B]">Yes, I assist my clients with loan documentation and connect them with trusted lenders.</p>
-                </div>
+              <div className="flex justify-between items-center mb-6">
+                <h2 className="text-[20px] md:text-[22px] font-bold text-[#1D293D]">
+                  Questions & Answers {questions.length > 0 ? `(${String(questions.length).padStart(2, '0')})` : ''}
+                </h2>
+                <button onClick={() => setShowQAModal(true)} className="text-sm font-bold bg-[#0E9B00] text-white px-4 py-2 rounded-full hover:bg-[#0c8500] transition-colors shrink-0">
+                  Ask a Question
+                </button>
               </div>
+
+              {questions.length > 0 ? (
+                <div className="space-y-6 w-full">
+                  {questions.map((q, i) => (
+                    <div key={q._id} className="pb-6 border-b border-slate-200 dark:border-slate-800 last:border-0 last:pb-0">
+                      <div className="flex items-start justify-between mb-2">
+                        <h4 className="font-bold text-[#1D293D] text-[15px] md:text-[16px]">Q{i+1}. {q.content || q.title}</h4>
+                        {q.isPinned && <span className="bg-blue-50 text-blue-600 text-[10px] uppercase font-bold px-2 py-1 rounded-md shrink-0 border border-blue-100 ml-4">Pinned</span>}
+                      </div>
+
+                      {q.answers && q.answers.length > 0 ? (
+                        <div className="text-[13px] md:text-[14px] text-[#4B566B]">
+                          {q.answers.map((a) => (
+                            <p key={a._id} className="mb-2 last:mb-0">
+                              {a.content}
+                            </p>
+                          ))}
+                        </div>
+                      ) : (
+                        <p className="text-[13px] md:text-[14px] text-slate-400 italic">No answers yet.</p>
+                      )}
+                    </div>
+                  ))}
+                </div>
+              ) : (
+                <div className="py-8 text-center">
+                  <p className="text-[#626A78] mb-4">No questions have been asked yet.</p>
+                  <button onClick={() => setShowQAModal(true)} className="text-sm font-bold bg-[#1D293D] text-white px-6 py-2 rounded-full hover:bg-slate-800 transition-colors">Be the first to ask</button>
+                </div>
+              )}
             </div>
           </div>
         </div>
       </div>
+
+      {/* Q/A Modal */}
+      {showQAModal && (
+        <div className="fixed inset-0 z-[200] flex items-center justify-center p-4 bg-black/50 backdrop-blur-sm">
+          <div className="bg-white rounded-[24px] w-full max-w-md p-8 relative shadow-2xl">
+            <button onClick={() => setShowQAModal(false)} className="absolute top-6 right-6 text-slate-400 hover:text-[#1D293D]">
+              <FiX size={24} />
+            </button>
+            
+            <h3 className="text-2xl font-bold text-[#1D293D] mb-2">Ask a Question</h3>
+            <p className="text-slate-500 mb-6 text-sm">Have a question about this agent's services? Ask below and they'll respond.</p>
+            
+            <form onSubmit={async (e) => {
+              e.preventDefault();
+              if (!qaForm.question.trim()) return;
+              try {
+                setSubmittingQuestion(true);
+                await qaAPI.askQuestion({ targetType: 'agent', targetId: id, content: qaForm.question });
+                const qaRes = await qaAPI.getQuestions({ targetType: 'agent', targetId: id });
+                setQuestions(qaRes.data?.data || []);
+                setShowQAModal(false);
+                setQaForm({ question: '' });
+              } catch (err) {
+                console.error(err);
+              } finally {
+                setSubmittingQuestion(false);
+              }
+            }}>
+              <div className="mb-4">
+                <label className="block text-sm font-bold text-[#1D293D] mb-2">Your Question *</label>
+                <textarea
+                  required
+                  rows={4}
+                  placeholder="e.g., Do you help with loan assistance?"
+                  className="w-full px-4 py-3 rounded-xl border border-slate-200 focus:border-[#0E9B00] focus:ring-1 focus:ring-[#0E9B00] outline-none resize-none"
+                  value={qaForm.question}
+                  onChange={(e) => setQaForm({...qaForm, question: e.target.value})}
+                ></textarea>
+              </div>
+              <button
+                type="submit"
+                disabled={submittingQuestion}
+                className="w-full bg-[#0E9B00] text-white font-bold py-3 px-4 rounded-xl hover:bg-[#0c8500] transition-colors disabled:opacity-50"
+              >
+                {submittingQuestion ? 'Submitting...' : 'Post Question'}
+              </button>
+            </form>
+          </div>
+        </div>
+      )}
     </>
   );
 }
