@@ -679,7 +679,7 @@ export default function BuilderDetailPage() {
                         <p className="text-sm text-slate-400 italic pl-4 border-l-2 border-slate-100 mt-2">No answers yet.</p>
                       )}
 
-                      {user && (
+                      {user && user._id !== q.author?._id && (
                         <div className="mt-4 flex flex-col items-start">
                           {replyForm.questionId === q._id ? (
                             <form className="w-full mt-2" onSubmit={handleSubmitReply}>
