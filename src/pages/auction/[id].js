@@ -313,7 +313,7 @@ export default function AuctionDetailPage() {
         </div>
       </div>
 
-      <div className="w-full lg:pl-[78px] lg:pr-[78px] px-4 pt-6 pb-12">
+      <div className="w-full lg:pl-0 lg:pr-[78px] px-4 pt-6 pb-12">
         {/* Breadcrumb & Header */}
         <div className="flex flex-col gap-3 w-full">
           <div className="text-[17px] font-semibold text-[#091638] flex items-center gap-2 mb-1">
