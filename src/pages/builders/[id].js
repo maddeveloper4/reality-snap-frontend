@@ -185,9 +185,9 @@ export default function BuilderDetailPage() {
             </div>
             
             {/* Inset Logo */}
-            <div className="absolute -bottom-8 left-12 w-[150px] h-[150px] bg-white rounded-2xl flex items-center justify-center" style={{ boxShadow: '0px 7px 9px rgba(53, 57, 60, 0.15)' }}>
+            <div className="absolute -bottom-1 left-8 w-[140px] h-[140px] bg-white rounded-[24px] border-4 border-white shadow-lg z-10 translate-y-1/2 flex items-center justify-center overflow-hidden">
               {builder.logo ? (
-                <img src={builder.logo} alt={builder.name} className="w-full h-full object-contain p-4" onError={(e) => { e.target.style.display='none'; e.target.nextSibling.style.display='flex' }} />
+                <img src={builder.logo} alt={builder.name} className="w-full h-full object-cover" onError={(e) => { e.target.style.display='none'; e.target.nextSibling.style.display='flex' }} />
               ) : null}
               <div className="w-full h-full hidden items-center justify-center text-5xl font-bold text-slate-300" style={{ display: builder.logo ? 'none' : 'flex' }}>
                 {builder.name?.[0]?.toUpperCase()}
@@ -213,8 +213,12 @@ export default function BuilderDetailPage() {
             
             <div className="flex items-center gap-2">
               <FiStar className="text-[#F1B105] fill-[#F1B105]" size={24} />
-              <span className="text-[24px] font-bold text-[#1D293D]">{builder.rating?.toFixed(1) || '4.4'}</span>
-              <span className="text-[#626A78]">({builder.totalReviews || 245} Reviews)</span>
+              <span className="text-[24px] font-bold text-[#1D293D]">
+                {builder.rating?.toFixed(1) || (reviews.length > 0 ? (reviews.reduce((acc, curr) => acc + (curr.rating || 0), 0) / reviews.length).toFixed(1) : '0.0')}
+              </span>
+              <span className="text-[#626A78]">
+                ({builder.totalReviews || reviews.length} Reviews)
+              </span>
             </div>
           </div>
 
