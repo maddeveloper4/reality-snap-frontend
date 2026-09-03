@@ -1,5 +1,5 @@
 import React from 'react';
-import { FiCheck } from 'react-icons/fi';
+import { FiCheck, FiX } from 'react-icons/fi';
 import { HYDERABAD_LOCALITIES } from '@/utils/locations';
 
 const filterOptions = {
@@ -12,71 +12,130 @@ const filterOptions = {
 export default function PropertyFiltersPanel({ filters, setFilters, handleFilter, showFilters }) {
   if (!showFilters) return null;
 
+  const clearAll = () => setFilters({
+    ...filters, propertyType: '', locality: '', minPrice: '', maxPrice: '',
+    bedrooms: '', furnishing: '', possessionStatus: '', isVerified: ''
+  });
+
   return (
-    <div className="bg-white dark:bg-slate-900 rounded-2xl shadow-sm border border-slate-200 dark:border-slate-800 p-6 mb-8 animate-slide-up">
-      <div className="grid grid-cols-2 md:grid-cols-4 gap-5">
-        <div>
-          <label className="block text-xs font-bold text-[#1D293D] mb-1.5">Property Type</label>
-          <select value={filters.propertyType} onChange={(e) => setFilters({ ...filters, propertyType: e.target.value })} className="w-full px-3 py-2.5 rounded-lg border border-slate-200 dark:border-slate-800 bg-slate-50 dark:bg-slate-800/50 text-sm focus:outline-none focus:border-[#0E9B00]">
-            <option value="">All Types</option>
-            {filterOptions.propertyType.map((opt) => <option key={opt.value} value={opt.value}>{opt.label}</option>)}
-          </select>
+    <div className="bg-white dark:bg-slate-900 rounded-2xl shadow-[0_4px_24px_rgba(0,0,0,0.07)] border border-slate-200 dark:border-slate-800 overflow-hidden">
+      {/* Header */}
+      <div className="flex items-center justify-between px-5 py-4 border-b border-slate-100 dark:border-slate-800">
+        <h3 className="text-[15px] font-extrabold text-[#1D293D] dark:text-white">Filters</h3>
+        <button onClick={clearAll} className="text-[12px] font-bold text-[#0E9B00] hover:underline">Clear All</button>
+      </div>
+
+      {/* Filter Sections */}
+      <div className="overflow-y-auto max-h-[calc(100vh-220px)] custom-scrollbar">
+
+        {/* Property Type */}
+        <div className="px-5 py-4 border-b border-slate-100 dark:border-slate-800">
+          <p className="text-[11px] font-extrabold text-[#1D293D] dark:text-slate-300 uppercase tracking-wider mb-3">Property Type</p>
+          <div className="flex flex-col gap-2">
+            {filterOptions.propertyType.map((opt) => (
+              <label key={opt.value} className="flex items-center gap-2.5 cursor-pointer group">
+                <div
+                  className={`w-4 h-4 rounded border-[2px] flex items-center justify-center transition-colors shrink-0 ${filters.propertyType === opt.value ? 'bg-[#0E9B00] border-[#0E9B00]' : 'border-slate-300 dark:border-slate-600 group-hover:border-[#0E9B00]'}`}
+                  onClick={() => setFilters({ ...filters, propertyType: filters.propertyType === opt.value ? '' : opt.value })}
+                >
+                  {filters.propertyType === opt.value && <FiCheck className="text-white" size={10} strokeWidth={3} />}
+                </div>
+                <span className="text-[13px] text-[#1D293D] dark:text-slate-300 font-medium">{opt.label}</span>
+              </label>
+            ))}
+          </div>
         </div>
-        <div>
-          <label className="block text-xs font-bold text-[#1D293D] mb-1.5">Locality</label>
-          <select value={filters.locality} onChange={(e) => setFilters({ ...filters, locality: e.target.value })} className="w-full px-3 py-2.5 rounded-lg border border-slate-200 dark:border-slate-800 bg-slate-50 dark:bg-slate-800/50 text-sm focus:outline-none focus:border-[#0E9B00]">
+
+        {/* BHK */}
+        <div className="px-5 py-4 border-b border-slate-100 dark:border-slate-800">
+          <p className="text-[11px] font-extrabold text-[#1D293D] dark:text-slate-300 uppercase tracking-wider mb-3">Bedrooms</p>
+          <div className="flex flex-wrap gap-2">
+            {filterOptions.bedrooms.map((opt) => (
+              <button
+                key={opt.value}
+                onClick={() => setFilters({ ...filters, bedrooms: filters.bedrooms === opt.value ? '' : opt.value })}
+                className={`px-3 py-1.5 rounded-full text-[12px] font-bold border transition-colors ${filters.bedrooms === opt.value ? 'bg-[#0E9B00] text-white border-[#0E9B00]' : 'border-slate-200 dark:border-slate-700 text-[#4B566B] dark:text-slate-300 hover:border-[#0E9B00] hover:text-[#0E9B00]'}`}
+              >{opt.label}</button>
+            ))}
+          </div>
+        </div>
+
+        {/* Price Range */}
+        <div className="px-5 py-4 border-b border-slate-100 dark:border-slate-800">
+          <p className="text-[11px] font-extrabold text-[#1D293D] dark:text-slate-300 uppercase tracking-wider mb-3">Price Range</p>
+          <div className="flex gap-2">
+            <input type="number" value={filters.minPrice} onChange={(e) => setFilters({ ...filters, minPrice: e.target.value })} placeholder="Min" className="w-1/2 px-3 py-2 rounded-lg border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-800 text-[12px] focus:outline-none focus:border-[#0E9B00]" />
+            <input type="number" value={filters.maxPrice} onChange={(e) => setFilters({ ...filters, maxPrice: e.target.value })} placeholder="Max" className="w-1/2 px-3 py-2 rounded-lg border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-800 text-[12px] focus:outline-none focus:border-[#0E9B00]" />
+          </div>
+        </div>
+
+        {/* Locality */}
+        <div className="px-5 py-4 border-b border-slate-100 dark:border-slate-800">
+          <p className="text-[11px] font-extrabold text-[#1D293D] dark:text-slate-300 uppercase tracking-wider mb-3">Locality</p>
+          <select value={filters.locality} onChange={(e) => setFilters({ ...filters, locality: e.target.value })} className="w-full px-3 py-2.5 rounded-lg border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-800 text-[12px] focus:outline-none focus:border-[#0E9B00]">
             <option value="">All Localities</option>
             {HYDERABAD_LOCALITIES.map((loc) => <option key={loc} value={loc}>{loc}</option>)}
           </select>
         </div>
-        <div>
-          <label className="block text-xs font-bold text-[#1D293D] mb-1.5">Min Price</label>
-          <input type="number" value={filters.minPrice} onChange={(e) => setFilters({ ...filters, minPrice: e.target.value })} placeholder="Min" className="w-full px-3 py-2.5 rounded-lg border border-slate-200 dark:border-slate-800 bg-slate-50 dark:bg-slate-800/50 text-sm focus:outline-none focus:border-[#0E9B00]" />
+
+        {/* Furnishing */}
+        <div className="px-5 py-4 border-b border-slate-100 dark:border-slate-800">
+          <p className="text-[11px] font-extrabold text-[#1D293D] dark:text-slate-300 uppercase tracking-wider mb-3">Furnishing</p>
+          <div className="flex flex-col gap-2">
+            {filterOptions.furnishing.map((opt) => (
+              <label key={opt.value} className="flex items-center gap-2.5 cursor-pointer group">
+                <div
+                  className={`w-4 h-4 rounded border-[2px] flex items-center justify-center transition-colors shrink-0 ${filters.furnishing === opt.value ? 'bg-[#0E9B00] border-[#0E9B00]' : 'border-slate-300 dark:border-slate-600 group-hover:border-[#0E9B00]'}`}
+                  onClick={() => setFilters({ ...filters, furnishing: filters.furnishing === opt.value ? '' : opt.value })}
+                >
+                  {filters.furnishing === opt.value && <FiCheck className="text-white" size={10} strokeWidth={3} />}
+                </div>
+                <span className="text-[13px] text-[#1D293D] dark:text-slate-300 font-medium">{opt.label}</span>
+              </label>
+            ))}
+          </div>
         </div>
-        <div>
-          <label className="block text-xs font-bold text-[#1D293D] mb-1.5">Max Price</label>
-          <input type="number" value={filters.maxPrice} onChange={(e) => setFilters({ ...filters, maxPrice: e.target.value })} placeholder="Max" className="w-full px-3 py-2.5 rounded-lg border border-slate-200 dark:border-slate-800 bg-slate-50 dark:bg-slate-800/50 text-sm focus:outline-none focus:border-[#0E9B00]" />
+
+        {/* Possession */}
+        <div className="px-5 py-4 border-b border-slate-100 dark:border-slate-800">
+          <p className="text-[11px] font-extrabold text-[#1D293D] dark:text-slate-300 uppercase tracking-wider mb-3">Possession</p>
+          <div className="flex flex-col gap-2">
+            {filterOptions.possessionStatus.map((opt) => (
+              <label key={opt.value} className="flex items-center gap-2.5 cursor-pointer group">
+                <div
+                  className={`w-4 h-4 rounded border-[2px] flex items-center justify-center transition-colors shrink-0 ${filters.possessionStatus === opt.value ? 'bg-[#0E9B00] border-[#0E9B00]' : 'border-slate-300 dark:border-slate-600 group-hover:border-[#0E9B00]'}`}
+                  onClick={() => setFilters({ ...filters, possessionStatus: filters.possessionStatus === opt.value ? '' : opt.value })}
+                >
+                  {filters.possessionStatus === opt.value && <FiCheck className="text-white" size={10} strokeWidth={3} />}
+                </div>
+                <span className="text-[13px] text-[#1D293D] dark:text-slate-300 font-medium">{opt.label}</span>
+              </label>
+            ))}
+          </div>
         </div>
-        <div>
-          <label className="block text-xs font-bold text-[#1D293D] mb-1.5">Bedrooms</label>
-          <select value={filters.bedrooms} onChange={(e) => setFilters({ ...filters, bedrooms: e.target.value })} className="w-full px-3 py-2.5 rounded-lg border border-slate-200 dark:border-slate-800 bg-slate-50 dark:bg-slate-800/50 text-sm focus:outline-none focus:border-[#0E9B00]">
-            <option value="">Any</option>
-            {filterOptions.bedrooms.map((opt) => <option key={opt.value} value={opt.value}>{opt.label}</option>)}
-          </select>
-        </div>
-        <div>
-          <label className="block text-xs font-bold text-[#1D293D] mb-1.5">Furnishing</label>
-          <select value={filters.furnishing} onChange={(e) => setFilters({ ...filters, furnishing: e.target.value })} className="w-full px-3 py-2.5 rounded-lg border border-slate-200 dark:border-slate-800 bg-slate-50 dark:bg-slate-800/50 text-sm focus:outline-none focus:border-[#0E9B00]">
-            <option value="">Any</option>
-            {filterOptions.furnishing.map((opt) => <option key={opt.value} value={opt.value}>{opt.label}</option>)}
-          </select>
-        </div>
-        <div>
-          <label className="block text-xs font-bold text-[#1D293D] mb-1.5">Possession</label>
-          <select value={filters.possessionStatus} onChange={(e) => setFilters({ ...filters, possessionStatus: e.target.value })} className="w-full px-3 py-2.5 rounded-lg border border-slate-200 dark:border-slate-800 bg-slate-50 dark:bg-slate-800/50 text-sm focus:outline-none focus:border-[#0E9B00]">
-            <option value="">Any</option>
-            {filterOptions.possessionStatus.map((opt) => <option key={opt.value} value={opt.value}>{opt.label}</option>)}
-          </select>
-        </div>
-        <div className="flex items-end pb-2">
-          <label className="flex items-center gap-2 text-sm font-bold text-[#1D293D] cursor-pointer">
-            <div className={`w-4 h-4 rounded border flex items-center justify-center ${filters.isVerified === 'true' ? 'bg-[#0E9B00] border-[#0E9B00]' : 'border-slate-300 dark:border-slate-700'}`}>
-              {filters.isVerified === 'true' && <FiCheck className="text-white size-3" />}
+
+        {/* Verified Only */}
+        <div className="px-5 py-4">
+          <label className="flex items-center gap-3 cursor-pointer">
+            <div
+              className={`w-4 h-4 rounded border-[2px] flex items-center justify-center transition-colors shrink-0 ${filters.isVerified === 'true' ? 'bg-[#0E9B00] border-[#0E9B00]' : 'border-slate-300 dark:border-slate-600'}`}
+              onClick={() => setFilters({ ...filters, isVerified: filters.isVerified === 'true' ? '' : 'true' })}
+            >
+              {filters.isVerified === 'true' && <FiCheck className="text-white" size={10} strokeWidth={3} />}
             </div>
-            <input type="checkbox" checked={filters.isVerified === 'true'} onChange={(e) => setFilters({ ...filters, isVerified: e.target.checked ? 'true' : '' })} className="hidden" />
-            Verified Only
+            <span className="text-[13px] font-bold text-[#1D293D] dark:text-slate-300">Verified Only</span>
           </label>
         </div>
       </div>
 
-      <div className="flex justify-end gap-3 mt-6 pt-6 border-t border-slate-100 dark:border-slate-800/50">
-        <button onClick={() => { setFilters({ ...filters, propertyType: '', locality: '', minPrice: '', maxPrice: '', bedrooms: '', furnishing: '', possessionStatus: '', isVerified: '' }); }} className="px-6 py-2.5 bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-xl text-sm font-bold text-[#4B566B] hover:bg-slate-50 dark:bg-slate-800/50">
-          Clear Filters
-        </button>
-        <button onClick={handleFilter} className="px-6 py-2.5 bg-[#0E9B00] text-white rounded-xl text-sm font-bold hover:bg-[#0F7715]">
+      {/* Apply Button */}
+      <div className="px-5 py-4 border-t border-slate-100 dark:border-slate-800 bg-white dark:bg-slate-900">
+        <button onClick={handleFilter} className="w-full py-2.5 bg-[#0E9B00] text-white rounded-xl text-[13px] font-bold hover:bg-[#0F7715] transition-colors shadow-sm">
           Apply Filters
         </button>
       </div>
     </div>
   );
 }
+
+
