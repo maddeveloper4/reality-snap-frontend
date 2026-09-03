@@ -89,7 +89,7 @@ export default function Navbar() {
       const { data } = await notificationAPI.getAll({ limit: 5 });
       const fetchedNotifications = data?.data || [];
       setNotifications(fetchedNotifications);
-      setUnreadCount(fetchedNotifications.filter(n => !n.read).length);
+      setUnreadCount(fetchedNotifications.filter(n => !n.isRead).length);
     } catch (e) {
       console.warn('Failed to fetch notifications');
     }
@@ -106,7 +106,7 @@ export default function Navbar() {
   const handleMarkAllRead = async () => {
     try {
       await notificationAPI.markAllRead();
-      setNotifications(prev => prev.map(n => ({ ...n, read: true })));
+      setNotifications(prev => prev.map(n => ({ ...n, isRead: true })));
       setUnreadCount(0);
     } catch (e) { }
   };
