@@ -79,7 +79,7 @@ export default function SideRail() {
   return (
     <aside
       aria-label="Quick navigation"
-      className="hidden lg:flex w-20 flex-col items-center border-r border-[var(--border)] bg-[var(--background)]/90 backdrop-blur-md pt-2 pb-6 z-40 shrink-0 fixed left-0 top-[64px] h-[calc(100vh-64px)] overflow-hidden"
+      className="hidden lg:flex w-20 flex-col items-center bg-[var(--background)]/90 backdrop-blur-md pt-2 pb-6 z-40 shrink-0 fixed left-0 top-[64px] h-[calc(100vh-64px)] overflow-hidden"
     >
       <div className="flex flex-col items-center gap-2 w-full h-full pt-2">
         {items.map(({ href, label, icon: Icon, key: itemKey }) => {

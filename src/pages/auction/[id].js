@@ -280,7 +280,7 @@ export default function AuctionDetailPage() {
       </Head>
 
       {/* Left Sidebar */}
-      <div className="hidden lg:flex flex-col items-center py-8 gap-8 w-[78px] bg-white h-screen fixed left-0 top-[64px] z-10 border-r border-slate-100">
+      <div className="hidden lg:flex flex-col items-center py-8 gap-8 w-[78px] bg-white h-screen fixed left-0 top-[64px] z-10">
         <div className="flex flex-col items-center gap-1 cursor-pointer group">
           <div className="w-12 h-12 rounded-full flex items-center justify-center text-[#4B566B] group-hover:bg-slate-50 transition-colors border-2 border-transparent">
             <FiSearch size={24} />
@@ -313,9 +313,9 @@ export default function AuctionDetailPage() {
         </div>
       </div>
 
-      <div className="w-full lg:max-w-[1320px] lg:pl-[78px] px-4 pt-6 pb-12 mx-auto">
+      <div className="w-full lg:pl-[78px] lg:pr-[78px] px-4 pt-6 pb-12">
         {/* Breadcrumb & Header */}
-        <div className="flex flex-col gap-3 max-w-[1220px] mx-auto">
+        <div className="flex flex-col gap-3 w-full">
           <div className="text-[17px] font-semibold text-[#091638] flex items-center gap-2 mb-1">
             <button onClick={() => router.back()} className="flex items-center justify-center text-[#091638] cursor-pointer hover:opacity-80">
               <FiArrowLeft size={18} />
@@ -378,14 +378,14 @@ export default function AuctionDetailPage() {
         </div>
 
         {/* Main Image (Full Width) */}
-        <div className="max-w-[1220px] mx-auto mt-6">
+        <div className="w-full mt-6">
           <div className="h-[340px] md:h-[600px] w-full bg-slate-100 relative rounded-[16px] overflow-hidden shadow-sm group">
             <ImageWithFallback src={mainImage} alt={title} className="w-full h-full object-cover" />
           </div>
         </div>
 
         {/* Main Content Split */}
-        <div className="flex flex-col lg:flex-row gap-6 mt-6 relative max-w-[1220px] mx-auto">
+        <div className="flex flex-col lg:flex-row gap-6 mt-6 relative w-full">
 
           {/* Left Column: Images & Overview */}
           <div className="lg:w-[776px] flex flex-col gap-6 shrink-0">
