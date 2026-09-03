@@ -5,11 +5,7 @@ import Head from 'next/head';
 import { agentAPI, reviewAPI } from '@/services/api';
 import { useLanguage } from '@/context/LanguageContext';
 
-import {
-  FiMapPin, FiCheckCircle,
-  FiCalendar, FiHome, FiStar, FiCheck, FiChevronLeft, FiChevronRight,
-  FiBriefcase, FiMessageSquare, FiShield, FiPhone, FiMail
-} from 'react-icons/fi';
+import { FiChevronLeft, FiChevronRight, FiMapPin, FiStar, FiCheck, FiCheckCircle, FiSearch, FiTrendingUp, FiHeart, FiBookOpen } from 'react-icons/fi';
 
 export default function BrokerDetailPage() {
   const router = useRouter();
@@ -94,8 +90,44 @@ export default function BrokerDetailPage() {
         <meta name="description" content={`${agentName} — verified real estate ${agent.role || 'Agent'} on Reality Snap.`} />
       </Head>
 
-      <div className="bg-[#F4F6F9] min-h-screen pb-16">
-        <div className="max-w-[1200px] mx-auto px-4 pt-6">
+      <div className="bg-[#F4F6F9] min-h-screen pb-16 flex relative">
+        
+        {/* Left Sidebar */}
+        <div className="hidden lg:flex flex-col items-center py-8 gap-8 w-[80px] bg-white h-screen fixed left-0 top-[64px] z-10 border-r border-[#E6E9ED]">
+          <div className="flex flex-col items-center gap-1 cursor-pointer group">
+            <div className="w-12 h-12 rounded-full flex items-center justify-center text-[#4B566B] group-hover:bg-slate-50 transition-colors border-2 border-transparent">
+              <FiSearch size={24} />
+            </div>
+            <span className="text-[12px] font-medium text-[#4B566B]">Search</span>
+          </div>
+          <div className="flex flex-col items-center gap-1 cursor-pointer group">
+            <div className="w-12 h-12 rounded-full flex items-center justify-center text-[#4B566B] group-hover:bg-slate-50 transition-colors">
+              <FiTrendingUp size={24} />
+            </div>
+            <span className="text-[12px] font-medium text-[#4B566B]">Auction</span>
+          </div>
+          <div className="flex flex-col items-center gap-1 cursor-pointer group">
+            <div className="w-12 h-12 rounded-full flex items-center justify-center text-[#4B566B] group-hover:bg-slate-50 transition-colors">
+              <FiHeart size={24} />
+            </div>
+            <span className="text-[12px] font-medium text-[#4B566B]">Favorites</span>
+          </div>
+          <div className="flex flex-col items-center gap-1 cursor-pointer group">
+            <div className="w-12 h-12 rounded-full flex items-center justify-center text-[#4B566B] group-hover:bg-slate-50 transition-colors">
+              <FiMapPin size={24} />
+            </div>
+            <span className="text-[12px] font-medium text-[#4B566B]">Maps</span>
+          </div>
+          <div className="flex flex-col items-center gap-1 cursor-pointer group">
+            <div className="w-12 h-12 rounded-full flex items-center justify-center text-[#4B566B] group-hover:bg-slate-50 transition-colors">
+              <FiBookOpen size={24} />
+            </div>
+            <span className="text-[12px] font-medium text-[#4B566B]">Magazine</span>
+          </div>
+        </div>
+
+        <div className="w-full lg:pl-[80px]">
+          <div className="max-w-[1200px] mx-auto px-4 lg:px-8 pt-6">
 
           {/* Breadcrumb */}
           <div className="flex items-center gap-2 text-[17px] font-semibold text-[#091638] dark:text-slate-300 mb-6">
@@ -185,23 +217,23 @@ export default function BrokerDetailPage() {
 
                 <div className="flex flex-col gap-y-3 text-[13px] md:text-[14px] mt-6">
                   <div className="flex items-center gap-2">
-                    <FiCheckCircle className="text-[#0E9B00]" size={16} />
+                    <FiCheckCircle className="text-[#0E9B00] bg-[#ECFCE6] rounded-full" size={20} />
                     <div><span className="text-[#091638] font-bold">Specialization:</span> <span className="text-[#626A78] ml-2 font-medium">Residential Sales</span></div>
                   </div>
                   <div className="flex items-center gap-2">
-                    <FiCheckCircle className="text-[#0E9B00]" size={16} />
+                    <FiCheckCircle className="text-[#0E9B00] bg-[#ECFCE6] rounded-full" size={20} />
                     <div><span className="text-[#091638] font-bold">Property Types:</span> <span className="text-[#626A78] ml-2 font-medium">Apartment, Villa, Plot</span></div>
                   </div>
                   <div className="flex items-center gap-2">
-                    <FiCheckCircle className="text-[#0E9B00]" size={16} />
+                    <FiCheckCircle className="text-[#0E9B00] bg-[#ECFCE6] rounded-full" size={20} />
                     <div><span className="text-[#091638] font-bold">Languages:</span> <span className="text-[#626A78] ml-2 font-medium">English, Hindi, Telugu</span></div>
                   </div>
                   <div className="flex items-center gap-2">
-                    <FiCheckCircle className="text-[#0E9B00]" size={16} />
+                    <FiCheckCircle className="text-[#0E9B00] bg-[#ECFCE6] rounded-full" size={20} />
                     <div><span className="text-[#091638] font-bold">RERA ID:</span> <span className="text-[#626A78] ml-2 font-medium">TS/AG/2021/1258</span></div>
                   </div>
                   <div className="flex items-center gap-2">
-                    <FiCheckCircle className="text-[#0E9B00]" size={16} />
+                    <FiCheckCircle className="text-[#0E9B00] bg-[#ECFCE6] rounded-full" size={20} />
                     <div><span className="text-[#091638] font-bold">Member Since:</span> <span className="text-[#626A78] ml-2 font-medium">Jan 2021</span></div>
                   </div>
                 </div>
@@ -228,7 +260,7 @@ export default function BrokerDetailPage() {
                     'Complete support till property registration'
                   ].map(reason => (
                     <li key={reason} className="flex items-center gap-2 text-[13px] md:text-[14px] font-medium text-[#222222]">
-                      <FiCheckCircle className="text-[#0E9B00]" size={16} />
+                      <FiCheckCircle className="text-[#0E9B00]" size={20} />
                       {reason}
                     </li>
                   ))}
@@ -385,27 +417,28 @@ export default function BrokerDetailPage() {
             </div >
 
             {/* Q&A */}
-            < div className="bg-transparent pt-4 pb-12" >
-              <h2 className="text-xl font-bold text-[#1D293D] mb-6 border-b border-slate-200 dark:border-slate-800 pb-2">Questions & Answers (03)</h2>
+            <div className="bg-white dark:bg-slate-900 rounded-[20px] shadow-[0px_1px_2px_rgba(11,32,71,0.04),_0px_6px_20px_rgba(11,32,71,0.06)] p-6 md:p-8 mb-12">
+              <h2 className="text-[20px] md:text-[22px] font-bold text-[#1D293D] mb-6">Questions & Answers (03)</h2>
 
-              <div className="space-y-6 max-w-4xl">
+              <div className="space-y-6 w-full">
                 <div className="pb-6 border-b border-slate-200 dark:border-slate-800 last:border-0 last:pb-0">
-                  <h4 className="font-bold text-[#1D293D] text-sm mb-2">Q1. What are the best areas to invest in Hyderabad right now?</h4>
-                  <p className="text-sm text-[#4B566B]">Kokapet, Gachibowli, and Financial District are currently best for investment with good ROI.</p>
+                  <h4 className="font-bold text-[#1D293D] text-[15px] md:text-[16px] mb-2">Q1. What are the best areas to invest in Hyderabad right now?</h4>
+                  <p className="text-[13px] md:text-[14px] text-[#4B566B]">Kokapet, Gachibowli, and Financial District are currently best for investment with good ROI.</p>
                 </div>
                 <div className="pb-6 border-b border-slate-200 dark:border-slate-800 last:border-0 last:pb-0">
-                  <h4 className="font-bold text-[#1D293D] text-sm mb-2">Q2. What is the average property price in Gachibowli?</h4>
-                  <p className="text-sm text-[#4B566B]">The average price for 3 BHK apartment in Gachibowli is between ₹90 Lakh and ₹1.5 Cr.</p>
+                  <h4 className="font-bold text-[#1D293D] text-[15px] md:text-[16px] mb-2">Q2. What is the average property price in Gachibowli?</h4>
+                  <p className="text-[13px] md:text-[14px] text-[#4B566B]">The average price for 3 BHK apartments in Gachibowli is between ₹90 Lakh and ₹1.5 Cr.</p>
                 </div>
                 <div className="pb-6 border-b border-slate-200 dark:border-slate-800 last:border-0 last:pb-0">
-                  <h4 className="font-bold text-[#1D293D] text-sm mb-2">Q3. Do you help with home loan assistance?</h4>
-                  <p className="text-sm text-[#4B566B]">Yes, I assist my clients with loan documentation and connect them with trusted lenders.</p>
+                  <h4 className="font-bold text-[#1D293D] text-[15px] md:text-[16px] mb-2">Q3. Do you help with home loan assistance?</h4>
+                  <p className="text-[13px] md:text-[14px] text-[#4B566B]">Yes, I assist my clients with loan documentation and connect them with trusted lenders.</p>
                 </div>
               </div>
-            </div >
+            </div>
           </div >
         </div >
-      </div >
+        </div>
+      </div>
     </>
   );
 }
