@@ -88,7 +88,7 @@ export default function DashboardQA() {
                     <div className="flex items-start justify-between">
                       <div>
                         <div className="flex items-center gap-2 mb-2">
-                          <span className="font-bold text-slate-900 dark:text-white">{question.author?.name || 'User'}</span>
+                          <span className="font-bold text-slate-900 dark:text-white">{question.asker?.name || 'User'}</span>
                           <span className="text-xs font-bold text-slate-500 dark:text-slate-400 bg-slate-100 dark:bg-slate-700 px-2 py-1 rounded-md">
                             {new Date(question.createdAt).toLocaleDateString()}
                           </span>

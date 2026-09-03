@@ -544,23 +544,24 @@ export default function BuilderDetailPage() {
                 <div className="grid md:grid-cols-3 gap-6">
                   {projects.length > 0 ? projects.map((project, idx) => (
                     <Link key={idx} href={`/projects/${project._id}`} className="block border border-[#E9ECEF] rounded-[16px] overflow-hidden hover:shadow-lg transition-shadow group">
-                      <div className="h-[200px] bg-slate-200 relative overflow-hidden">
-                        <img src={project.media?.[0]?.url || `https://via.placeholder.com/400x300?text=Project+${idx+1}`} alt="" className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500" />
-                        <span className="absolute top-4 left-4 px-3 py-1 bg-white text-[#1D293D] text-xs font-bold rounded-full shadow-sm capitalize">
+                      <div className="h-[200px] bg-[#E2E8F0] relative overflow-hidden flex items-center justify-center">
+                        {project.media?.[0]?.url ? (
+                          <img src={project.media[0].url} alt="" className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500" onError={(e) => { e.target.onerror = null; e.target.style.display = 'none'; }} />
+                        ) : null}
+                        <span className="absolute top-4 left-4 px-3 py-1 bg-white text-[#1D293D] text-xs font-bold rounded-full shadow-sm capitalize z-10">
                           {project.propertyType || 'Residential'}
                         </span>
                       </div>
                       <div className="p-5">
                         <h3 className="font-bold text-[#1D293D] text-lg mb-2 truncate">{project.name}</h3>
-                        <p className="text-sm text-[#626A78] flex items-center gap-1.5 truncate"><FiMapPin className="text-[#0E9B00]" /> {project.address?.locality}, {project.address?.city}</p>
+                        <p className="text-sm text-[#626A78] flex items-center gap-1.5 truncate"><FiMapPin className="text-[#0E9B00]" /> {project.address?.locality || ''}, {project.address?.city || ''}</p>
                       </div>
                     </Link>
                   )) : (
                     [1,2,3].map((idx) => (
                       <div key={idx} className="block border border-[#E9ECEF] rounded-[16px] overflow-hidden hover:shadow-lg transition-shadow group cursor-pointer">
-                        <div className="h-[200px] bg-slate-200 relative overflow-hidden">
-                          <img src={`https://via.placeholder.com/400x300?text=Project+${idx}`} alt="" className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500" />
-                          <span className="absolute top-4 left-4 px-3 py-1 bg-white text-[#1D293D] text-xs font-bold rounded-full shadow-sm capitalize">
+                        <div className="h-[200px] bg-[#E2E8F0] relative overflow-hidden flex items-center justify-center">
+                          <span className="absolute top-4 left-4 px-3 py-1 bg-white text-[#1D293D] text-xs font-bold rounded-full shadow-sm capitalize z-10">
                             Residential
                           </span>
                         </div>
@@ -585,125 +586,110 @@ export default function BuilderDetailPage() {
                   </div>
                 </div>
                 
-                <div className="grid md:grid-cols-3 gap-6">
-                  {reviews.length > 0 ? reviews.map((review, i) => (
-                    <div key={i} className="border border-[#E9ECEF] rounded-[16px] p-6 bg-white shadow-sm">
-                      {/* Header: avatar + name/location + edit/delete */}
-                      <div className="flex justify-between items-start mb-4">
-                        <div className="flex items-center gap-3">
-                          <div className="w-12 h-12 rounded-full bg-[#1D293D] text-white flex items-center justify-center font-bold text-lg shrink-0">
-                            {review.user?.name?.charAt(0) || 'U'}
+                {reviews.length === 0 ? (
+                  <div className="col-span-3 text-center py-12 bg-slate-50 rounded-[16px] border border-dashed border-slate-300">
+                    <p className="text-[#626A78] mb-4">No reviews yet for this builder.</p>
+                    <button onClick={() => setShowReviewModal(true)} className="text-sm font-bold bg-[#1D293D] text-white px-6 py-2 rounded-full hover:bg-slate-800 transition-colors">Be the first to review</button>
+                  </div>
+                ) : (
+                  <div className="flex gap-6 overflow-hidden relative pb-4 px-12">
+                    <button className="absolute left-0 top-1/2 -translate-y-1/2 w-8 h-8 rounded-full bg-slate-200 dark:bg-slate-700 shadow-sm flex items-center justify-center text-slate-500 hover:text-white hover:bg-[#0E9B00] z-10 transition-colors">
+                      <FiChevronLeft />
+                    </button>
+                    {reviews.map((review, i) => (
+                      <div key={i} className="w-full md:w-[350px] shrink-0 border border-[#E9ECEF] rounded-[16px] p-6 bg-white shadow-sm">
+                        {/* Header: avatar + name/location + edit/delete */}
+                        <div className="flex justify-between items-start mb-4">
+                          <div className="flex items-center gap-3">
+                            <div className="w-12 h-12 rounded-full bg-[#1D293D] text-white flex items-center justify-center font-bold text-lg shrink-0">
+                              {review.user?.name?.charAt(0) || 'U'}
+                            </div>
+                            <div>
+                              <p className="font-bold text-[#1D293D] text-base leading-tight">{review.user?.name || 'User'}</p>
+                              <p className="text-sm text-[#626A78]">{review.user?.city || review.user?.locality || ''}</p>
+                            </div>
                           </div>
-                          <div>
-                            <p className="font-bold text-[#1D293D] text-base leading-tight">{review.user?.name || 'User'}</p>
-                            <p className="text-sm text-[#626A78]">{review.user?.city || review.user?.locality || ''}</p>
+                          {user && user._id === review.user?._id && (
+                            <div className="flex gap-2 text-slate-400">
+                              <button onClick={() => handleEditClick(review)} className="hover:text-[#0E9B00] transition-colors" title="Edit Review">
+                                <FiEdit2 size={15} />
+                              </button>
+                              <button onClick={() => handleDeleteReview(review._id)} className="hover:text-red-500 transition-colors" title="Delete Review">
+                                <FiTrash2 size={15} />
+                              </button>
+                            </div>
+                          )}
+                        </div>
+                        {/* Rating number + stars */}
+                        <div className="flex items-center gap-2 mb-3">
+                          <span className="font-bold text-[#1D293D] text-lg">{review.rating?.toFixed(1) || '5.0'}</span>
+                          <div className="flex gap-0.5">
+                            {[...Array(5)].map((_, idx) => (
+                              <FiStar key={idx} className={idx < (review.rating || 5) ? "fill-[#F1B105] text-[#F1B105]" : "text-slate-300"} size={18} />
+                            ))}
                           </div>
                         </div>
-                        {user && user._id === review.user?._id && (
-                          <div className="flex gap-2 text-slate-400">
-                            <button onClick={() => handleEditClick(review)} className="hover:text-[#0E9B00] transition-colors" title="Edit Review">
-                              <FiEdit2 size={15} />
-                            </button>
-                            <button onClick={() => handleDeleteReview(review._id)} className="hover:text-red-500 transition-colors" title="Delete Review">
-                              <FiTrash2 size={15} />
-                            </button>
-                          </div>
-                        )}
-                      </div>
-                      {/* Rating number + stars */}
-                      <div className="flex items-center gap-2 mb-3">
-                        <span className="font-bold text-[#1D293D] text-lg">{review.rating?.toFixed(1) || '5.0'}</span>
-                        <div className="flex gap-0.5">
-                          {[...Array(5)].map((_, idx) => (
-                            <FiStar key={idx} className={idx < (review.rating || 5) ? "fill-[#F1B105] text-[#F1B105]" : "text-slate-300"} size={18} />
-                          ))}
+                        {/* Review text */}
+                        <p className="text-[#4B566B] leading-relaxed mb-4 line-clamp-4 italic text-sm">
+                          {review.comment || 'Great experience.'}
+                        </p>
+                        {/* Project + Completed */}
+                        <div className="flex flex-col gap-1 text-sm pt-4 border-t border-[#E9ECEF]">
+                          {review.project && <span><span className="font-bold text-[#1D293D]">Project:</span> <span className="text-[#626A78]">{review.project}</span></span>}
+                          {review.completedDate && <span><span className="font-bold text-[#1D293D]">Completed:</span> <span className="text-[#626A78]">{review.completedDate}</span></span>}
                         </div>
                       </div>
-                      {/* Review text */}
-                      <p className="text-[#4B566B] leading-relaxed mb-4 line-clamp-4 italic text-sm">
-                        {review.comment || 'Great experience.'}
-                      </p>
-                      {/* Project + Completed */}
-                      <div className="flex flex-col gap-1 text-sm pt-4 border-t border-[#E9ECEF]">
-                        {review.project && <span><span className="font-bold text-[#1D293D]">Project:</span> <span className="text-[#626A78]">{review.project}</span></span>}
-                        {review.completedDate && <span><span className="font-bold text-[#1D293D]">Completed:</span> <span className="text-[#626A78]">{review.completedDate}</span></span>}
-                      </div>
-                    </div>
-                  )) : (
-                    <div className="col-span-3 text-center py-12 bg-slate-50 rounded-[16px] border border-dashed border-slate-300">
-                      <p className="text-[#626A78] mb-4">No reviews yet for this builder.</p>
-                      <button onClick={() => setShowReviewModal(true)} className="text-sm font-bold bg-[#1D293D] text-white px-6 py-2 rounded-full hover:bg-slate-800 transition-colors">Be the first to review</button>
-                    </div>
-                  )}
-                </div>
+                    ))}
+                    <button className="absolute right-0 top-1/2 -translate-y-1/2 w-8 h-8 rounded-full bg-[#0E9B00] text-white shadow-sm flex items-center justify-center hover:bg-[#0F7715] z-10 transition-colors">
+                      <FiChevronRight />
+                    </button>
+                  </div>
+                )}
 
               </div>
 
               <div className="h-px w-full bg-[#D9D9D9]"></div>
-
-              {/* Questions & Answers */}
+              {/* Questions & Answers */}
               <div>
-                <div className="flex justify-between items-end mb-6">
-                  <div>
-                    <h2 className="text-2xl font-bold text-[#1D293D]">Questions & Answers</h2>
-                    {qaStats && <p className="text-sm text-[#626A78] mt-1">{qaStats.answeredQuestions || 0} of {qaStats.totalQuestions || 0} questions answered</p>}
-                  </div>
-                  <button onClick={() => setShowQAModal(true)} className="text-sm font-bold bg-[#0E9B00] text-white px-4 py-2 rounded-full hover:bg-[#0c8500] transition-colors">Ask a Question</button>
+                <div className="flex justify-between items-center mb-6">
+                  <h2 className="text-[20px] md:text-[22px] font-bold text-[#1D293D]">Questions & Answers {questions.length > 0 ? `(${String(questions.length).padStart(2, '0')})` : ''}</h2>
+                  <button onClick={() => setShowQAModal(true)} className="text-sm font-bold bg-[#0E9B00] text-white px-4 py-2 rounded-full hover:bg-[#0c8500] transition-colors shrink-0">Ask a Question</button>
                 </div>
                 
-                <div className="bg-white border border-[#E9ECEF] rounded-[16px] shadow-sm divide-y divide-[#E9ECEF]">
-                  {questions.length > 0 ? questions.map((q) => (
-                    <div key={q._id} className="p-6">
-                      <div className="flex items-start justify-between">
-                        <div>
-                           <h3 className="font-bold text-[#1D293D] text-base mb-1">{q.title}</h3>
-                           <p className="text-[#626A78] text-sm mb-4">{q.content}</p>
-                        </div>
-                        {q.isPinned && <span className="bg-blue-50 text-blue-600 text-[10px] uppercase font-bold px-2 py-1 rounded-md shrink-0 border border-blue-100">Pinned</span>}
-                      </div>
-
-                      {q.answers && q.answers.length > 0 ? (
-                        <div className="space-y-4 pl-4 border-l-2 border-[#E9ECEF] mt-2">
-                          {q.answers.map(a => (
-                            <div key={a._id} className="bg-slate-50 p-4 rounded-xl border border-slate-100">
-                              <div className="flex items-center gap-2 mb-2">
-                                <span className="font-bold text-[#1D293D] text-sm">{a.author?.name || 'User'}</span>
-                                {a.isOfficial && <span className="bg-[#1D293D] text-white text-[10px] uppercase font-bold px-1.5 py-0.5 rounded">Official Response</span>}
-                                {a.isAccepted && <span className="bg-[#ECFCE6] text-[#0E9B00] text-[10px] uppercase font-bold px-1.5 py-0.5 rounded border border-[#0E9B00]/20">Accepted</span>}
-                              </div>
-                              <p className="text-[#4B566B] text-sm leading-relaxed">{a.content}</p>
+                {questions.length > 0 ? (
+                    <div className="space-y-6 w-full">
+                      {questions.map((q, i) => (
+                        <div key={q._id} className="pb-6 border-b border-slate-200 last:border-0 last:pb-0">
+                          <div className="flex items-start justify-between">
+                            <div>
+                              <h4 className="font-bold text-[#1D293D] text-[15px] md:text-[16px] mb-2">Q{i+1}. {q.title}</h4>
+                              <p className="text-[13px] md:text-[14px] text-[#4B566B] mb-2">{q.content}</p>
                             </div>
-                          ))}
-                        </div>
-                      ) : (
-                        <p className="text-sm text-slate-400 italic pl-4 border-l-2 border-slate-100 mt-2">No answers yet.</p>
-                      )}
+                            {q.isPinned && <span className="bg-blue-50 text-blue-600 text-[10px] uppercase font-bold px-2 py-1 rounded-md shrink-0 border border-blue-100">Pinned</span>}
+                          </div>
 
-                      {user && user._id !== q.author?._id && (
-                        <div className="mt-4 flex flex-col items-start">
-                          {replyForm.questionId === q._id ? (
-                            <form className="w-full mt-2" onSubmit={handleSubmitReply}>
-                              <textarea className="w-full text-sm border p-3 rounded-xl focus:border-[#0E9B00] focus:outline-none mb-3 resize-none bg-slate-50" rows={3} placeholder="Type your answer..." value={replyForm.content} onChange={e => setReplyForm({...replyForm, content: e.target.value})} required></textarea>
-                              <div className="flex gap-2">
-                                <button type="submit" className="text-sm bg-[#0E9B00] text-white px-5 py-2 rounded-full font-bold hover:bg-[#0c8500] transition-colors">Post Answer</button>
-                                <button type="button" onClick={() => setReplyForm({questionId: null, content: ''})} className="text-sm text-[#626A78] font-bold px-5 py-2 hover:bg-slate-100 rounded-full transition-colors">Cancel</button>
-                              </div>
-                            </form>
+                          {q.answers && q.answers.length > 0 ? (
+                            <div className="mt-2 text-[13px] md:text-[14px] text-[#4B566B]">
+                              {q.answers.map(a => (
+                                <div key={a._id} className="mb-2 last:mb-0">
+                                  <span className="font-bold">{a.author?.name || 'User'}:</span> {a.content}
+                                </div>
+                              ))}
+                            </div>
                           ) : (
-                            <button onClick={() => setReplyForm({ questionId: q._id, content: '' })} className="text-sm text-[#0E9B00] font-bold hover:underline flex items-center gap-1 mt-2">
-                              <FiEdit2 size={12}/> Reply
-                            </button>
+                            <p className="text-[13px] md:text-[14px] text-slate-400 italic mt-2">No answers yet.</p>
                           )}
+                          
+                          {/* Inline Reply Form Removed. Builders use the Dashboard QA page to reply. */}
                         </div>
-                      )}
+                      ))}
                     </div>
-                  )) : (
-                    <div className="p-12 text-center">
+                  ) : (
+                    <div className="py-8 text-center">
                       <p className="text-[#626A78] mb-4">No questions have been asked yet.</p>
                       <button onClick={() => setShowQAModal(true)} className="text-sm font-bold bg-[#1D293D] text-white px-6 py-2 rounded-full hover:bg-slate-800 transition-colors">Be the first to ask</button>
                     </div>
                   )}
-                </div>
               </div>
 
           </div>

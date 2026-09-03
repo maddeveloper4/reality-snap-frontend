@@ -163,7 +163,7 @@ export default function DashboardReviews() {
 
                       <div className="text-xs text-slate-500 dark:text-slate-400 font-medium">
                         {isBusiness ? (
-                          <p>Reviewed by: <span className="font-bold text-slate-700 dark:text-slate-300">{review.author?.name || 'Anonymous'}</span></p>
+                          <p>Reviewed by: <span className="font-bold text-slate-700 dark:text-slate-300">{review.user?.name || review.author?.name || 'Anonymous'}</span></p>
                         ) : (
                           <p>Target Entity: <span className="font-bold text-slate-700 dark:text-slate-300 capitalize">{review.targetType}</span></p>
                         )}
