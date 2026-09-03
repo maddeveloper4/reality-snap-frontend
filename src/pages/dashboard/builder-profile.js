@@ -235,14 +235,14 @@ export default function BuilderProfilePage() {
                     </button>
                   </div>
                 </div>
-                {builder.description && (
-                  <div className="mt-6 pt-6 border-t border-slate-100 dark:border-slate-700">
-                    <h3 className="text-sm font-bold text-slate-900 dark:text-white mb-2">About Company</h3>
-                    <p className="text-slate-600 dark:text-slate-300 text-sm leading-relaxed whitespace-pre-wrap">{builder.description}</p>
-                  </div>
-                )}
               </div>
             </div>
+            {builder.description && (
+              <div className="bg-white dark:bg-slate-800 rounded-2xl border border-slate-200 dark:border-slate-700 p-8 shadow-sm mb-8">
+                <h3 className="text-[15px] font-bold text-slate-900 dark:text-white mb-2">About Company</h3>
+                <p className="text-slate-600 dark:text-slate-300 text-[14px] leading-relaxed whitespace-pre-wrap">{builder.description}</p>
+              </div>
+            )}
 
             <div className="bg-white dark:bg-slate-800 rounded-2xl border border-slate-200 dark:border-slate-700 p-8 shadow-sm mb-8">
               <div className="flex justify-between items-center mb-4">
@@ -275,12 +275,6 @@ export default function BuilderProfilePage() {
                     {builder.website ? <a href={builder.website} target="_blank" rel="noreferrer" className="text-brand-600 hover:underline">{builder.website}</a> : '-'}
                   </p>
                 </div>
-                {builder.description && (
-                  <div className="col-span-2 md:col-span-3">
-                    <label className="block text-sm text-slate-500 dark:text-slate-400 mb-1">Description</label>
-                    <p className="text-sm text-slate-700 dark:text-slate-300">{builder.description}</p>
-                  </div>
-                )}
               </div>
             </div>
 
