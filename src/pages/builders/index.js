@@ -2,7 +2,7 @@ import { useState, useEffect } from 'react';
 import Link from 'next/link';
 import Head from 'next/head';
 import { builderAPI } from '@/services/api';
-import { CITY } from '@/utils/locations';
+
 import FloatingSearchBar from '@/components/common/FloatingSearchBar';
 import { 
   FiSearch, FiMapPin, FiStar, FiChevronDown, FiCheckCircle, FiActivity, FiFilter, FiX
@@ -19,7 +19,7 @@ export default function BuildersPage() {
   const fetchBuilders = async () => {
     setLoading(true);
     try {
-      const params = { city: CITY };
+      const params = {};
       if (search) params.search = search;
       const { data } = await builderAPI.getAll(params);
       setBuilders(data.data || []);
