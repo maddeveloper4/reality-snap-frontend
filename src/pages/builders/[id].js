@@ -168,15 +168,13 @@ export default function BuilderDetailPage() {
           {/* Breadcrumb */}
           <div className="flex items-center gap-2 text-sm font-semibold text-[#091638] mb-6">
             <Link href="/" className="flex items-center gap-2 hover:opacity-80">
-              <div className="w-5 h-5 bg-[#091638] rounded-full flex items-center justify-center text-white">
-                <FiArrowLeft size={12} />
-              </div>
+              <FiArrowLeft size={16} />
               Home
             </Link>
-            <span className="text-slate-400">&gt;</span>
-            <Link href="/builders" className="text-slate-400 font-medium hover:text-[#0E9B00]">Builders</Link>
-            <span className="text-slate-400">&gt;</span>
-            <span className="text-slate-400 font-medium">{builder.name}</span>
+            <span className="text-[#091638]">&gt;</span>
+            <Link href="/builders" className="text-[#091638] hover:text-[#0E9B00]">Builders</Link>
+            <span className="text-[#091638]">&gt;</span>
+            <span className="text-[#091638]">{builder.name}</span>
           </div>
 
           {/* Hero Banner with Inset Logo */}
