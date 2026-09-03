@@ -259,38 +259,38 @@ export default function BrokerDetailPage() {
 
                   <form onSubmit={(e) => e.preventDefault()} className="space-y-4">
                     <div>
-                      <label className="block text-[17px] font-semibold text-[#091638] dark:text-slate-200 mb-1.5">Name</label>
+                      <label className="block text-[14px] font-bold text-[#091638] dark:text-slate-200 mb-1.5">Name</label>
                       <input
                         type="text"
                         placeholder="Your full name"
-                        className="w-full h-[56px] px-4 bg-white dark:bg-slate-900 border border-[#888F9F] shadow-[inset_0px_1px_5px_rgba(0,0,0,0.1)] rounded-[10px] text-[17px] text-[#091638] dark:text-slate-100 placeholder-[#888F9F] focus:outline-none focus:border-[#0E9B00]"
+                        className="w-full h-[48px] px-4 bg-white dark:bg-slate-900 border border-[#E6E9ED] rounded-[8px] text-[14px] text-[#091638] dark:text-slate-100 placeholder-[#999999] focus:outline-none focus:border-[#0E9B00]"
                         value={contactForm.name}
                         onChange={e => setContactForm({ ...contactForm, name: e.target.value })}
                       />
                     </div>
                     <div>
-                      <label className="block text-[17px] font-semibold text-[#091638] dark:text-slate-200 mb-1.5">Email</label>
+                      <label className="block text-[14px] font-bold text-[#091638] dark:text-slate-200 mb-1.5">Email</label>
                       <input
                         type="email"
                         placeholder="Your email"
-                        className="w-full h-[56px] px-4 bg-white dark:bg-slate-900 border border-[#888F9F] shadow-[inset_0px_1px_5px_rgba(0,0,0,0.1)] rounded-[10px] text-[17px] text-[#091638] dark:text-slate-100 placeholder-[#888F9F] focus:outline-none focus:border-[#0E9B00]"
+                        className="w-full h-[48px] px-4 bg-white dark:bg-slate-900 border border-[#E6E9ED] rounded-[8px] text-[14px] text-[#091638] dark:text-slate-100 placeholder-[#999999] focus:outline-none focus:border-[#0E9B00]"
                         value={contactForm.email}
                         onChange={e => setContactForm({ ...contactForm, email: e.target.value })}
                       />
                     </div>
                     <div>
-                      <label className="block text-[17px] font-semibold text-[#091638] dark:text-slate-200 mb-1.5">Message</label>
+                      <label className="block text-[14px] font-bold text-[#091638] dark:text-slate-200 mb-1.5">Message</label>
                       <textarea
                         placeholder="Your message"
                         rows={4}
-                        className="w-full h-[120px] px-4 py-3 bg-white dark:bg-slate-900 border border-[#888F9F] shadow-[inset_0px_1px_5px_rgba(0,0,0,0.1)] rounded-[10px] text-[17px] text-[#091638] dark:text-slate-100 placeholder-[#888F9F] focus:outline-none focus:border-[#0E9B00] resize-none"
+                        className="w-full px-4 py-3 bg-white dark:bg-slate-900 border border-[#E6E9ED] rounded-[8px] text-[14px] text-[#091638] dark:text-slate-100 placeholder-[#999999] focus:outline-none focus:border-[#0E9B00] resize-none min-h-[110px]"
                         value={contactForm.message}
                         onChange={e => setContactForm({ ...contactForm, message: e.target.value })}
                       ></textarea>
                     </div>
                     <button
                       type="submit"
-                      className="w-full h-[56px] mt-2 bg-white dark:bg-slate-900 border-[2px] border-[#0E9B00] text-[#0E9B00] font-bold text-[17px] rounded-[14px] hover:bg-[#ECFCE6] transition-colors"
+                      className="w-full h-[48px] mt-2 bg-white dark:bg-slate-900 border-[2px] border-[#0E9B00] text-[#0E9B00] font-bold text-[15px] rounded-[8px] hover:bg-[#ECFCE6] transition-colors"
                     >
                       Send Message
                     </button>
