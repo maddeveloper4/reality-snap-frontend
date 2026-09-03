@@ -24,6 +24,45 @@ export default function BuilderDetailPage() {
   
   const [contactForm, setContactForm] = useState({ name: '', email: '', message: '' });
   const [showQAModal, setShowQAModal] = useState(false);
+  const [qaForm, setQaForm] = useState({ question: '' });
+  const [showReviewModal, setShowReviewModal] = useState(false);
+  const [reviewForm, setReviewForm] = useState({ rating: 0, comment: '', project: '', completedDate: '' });
+  const [submittingReview, setSubmittingReview] = useState(false);
+
+  const handleSubmitReview = async (e) => {
+    e.preventDefault();
+    if (!user) {
+      toast.error('Please login to submit a review');
+      return;
+    }
+    if (reviewForm.rating === 0) {
+      toast.error('Please select a rating');
+      return;
+    }
+    try {
+      setSubmittingReview(true);
+      await reviewAPI.create({
+        targetType: 'builder',
+        targetId: id,
+        rating: reviewForm.rating,
+        comment: reviewForm.comment,
+        project: reviewForm.project,
+        completedDate: reviewForm.completedDate
+      });
+      toast.success('Review submitted successfully!');
+      setShowReviewModal(false);
+      setReviewForm({ rating: 0, comment: '', project: '', completedDate: '' });
+      // Reload reviews
+      if (id) {
+        const revRes = await reviewAPI.getAll({ targetType: 'builder', targetId: id });
+        setReviews(revRes.data?.data || []);
+      }
+    } catch (err) {
+      toast.error(err.response?.data?.message || 'Failed to submit review');
+    } finally {
+      setSubmittingReview(false);
+    }
+  };
 
   const handleSubmitContact = (e) => {
     e.preventDefault();
@@ -231,9 +270,9 @@ export default function BuilderDetailPage() {
                 <h2 className="text-[20px] font-bold text-[#1D293D] mb-6">Our Services</h2>
                 <div className="grid sm:grid-cols-2 lg:grid-cols-3 gap-6">
                   {services.map((service, idx) => (
-                    <div key={idx} className="bg-white border border-[#E9ECEF] rounded-[16px] p-6 pt-10 pb-10 text-center shadow-[0_2px_10px_-4px_rgba(0,0,0,0.05)] hover:shadow-[0_4px_15px_-4px_rgba(0,0,0,0.1)] transition-shadow flex flex-col items-center justify-center min-h-[340px]">
-                      <div className="w-[70px] h-[70px] rounded-full bg-[#ECFCE6] text-[#0E9B00] flex items-center justify-center mb-8">
-                        <FiCheckCircle size={32} />
+                    <div key={idx} className="bg-white border border-[#E9ECEF] rounded-[16px] p-6 text-center shadow-[0_2px_10px_-4px_rgba(0,0,0,0.05)] hover:shadow-[0_4px_15px_-4px_rgba(0,0,0,0.1)] transition-shadow flex flex-col items-center justify-center min-h-[260px]">
+                      <div className="w-[60px] h-[60px] rounded-full bg-[#ECFCE6] text-[#0E9B00] flex items-center justify-center mb-6">
+                        <FiCheckCircle size={28} />
                       </div>
                       <h3 className="font-bold text-[#1D293D] text-[16px] mb-4">{service.title}</h3>
                       <p className="text-[#626A78] text-[13px] leading-relaxed px-2">{service.desc}</p>
@@ -423,7 +462,7 @@ export default function BuilderDetailPage() {
                 <div className="flex justify-between items-end mb-6">
                   <h2 className="text-2xl font-bold text-[#1D293D]">Customer Reviews</h2>
                   <div className="flex items-center gap-4">
-                    <button className="text-sm font-bold bg-[#0E9B00] text-white px-4 py-2 rounded-full hover:bg-[#0c8500] transition-colors">Add Review</button>
+                    <button onClick={() => setShowReviewModal(true)} className="text-sm font-bold bg-[#0E9B00] text-white px-4 py-2 rounded-full hover:bg-[#0c8500] transition-colors">Add Review</button>
                     <Link href="#" className="text-sm font-bold text-[#0E9B00] hover:underline">View All Reviews</Link>
                   </div>
                 </div>
@@ -458,10 +497,17 @@ export default function BuilderDetailPage() {
                   )) : (
                     <div className="col-span-3 text-center py-12 bg-slate-50 rounded-[16px] border border-dashed border-slate-300">
                       <p className="text-[#626A78] mb-4">No reviews yet for this builder.</p>
-                      <button className="text-sm font-bold bg-[#1D293D] text-white px-6 py-2 rounded-full hover:bg-slate-800 transition-colors">Be the first to review</button>
+                      <button onClick={() => setShowReviewModal(true)} className="text-sm font-bold bg-[#1D293D] text-white px-6 py-2 rounded-full hover:bg-slate-800 transition-colors">Be the first to review</button>
                     </div>
                   )}
                 </div>
+                {reviews.length > 0 && (
+                  <div className="mt-8">
+                    <button onClick={() => setShowReviewModal(true)} className="text-[15px] font-bold bg-[#0E9B00] text-white px-8 py-3 rounded-full hover:bg-[#0c8500] transition-colors shadow-md">
+                      Write a Review
+                    </button>
+                  </div>
+                )}
               </div>
 
               <div className="h-px w-full bg-[#D9D9D9]"></div>
@@ -506,6 +552,70 @@ export default function BuilderDetailPage() {
               </div>
               <button type="submit" className="w-full bg-[#0E9B00] text-white font-bold py-3 rounded-full hover:bg-[#0c8500] transition-colors">
                 Submit Question
+              </button>
+            </form>
+          </div>
+        </div>
+      )}
+
+      {/* Review Modal */}
+      {showReviewModal && (
+        <div className="fixed inset-0 z-[200] flex items-center justify-center p-4 bg-black/50 backdrop-blur-sm">
+          <div className="bg-white rounded-[24px] w-full max-w-md p-8 relative shadow-2xl">
+            <button onClick={() => setShowReviewModal(false)} className="absolute top-6 right-6 text-slate-400 hover:text-[#1D293D]" disabled={submittingReview}>
+              <FiX size={24} />
+            </button>
+            <h3 className="text-2xl font-bold text-[#1D293D] mb-2">Add a Review</h3>
+            <p className="text-[#626A78] text-sm mb-6">Share your experience with this builder to help others.</p>
+            
+            <form onSubmit={handleSubmitReview}>
+              <div className="mb-4">
+                <label className="block text-sm font-bold text-[#1D293D] mb-2">Rating</label>
+                <div className="flex gap-2">
+                  {[1, 2, 3, 4, 5].map((star) => (
+                    <FiStar 
+                      key={star} 
+                      size={24} 
+                      className={`cursor-pointer transition-colors ${reviewForm.rating >= star ? 'text-[#F1B105] fill-[#F1B105]' : 'text-slate-300 hover:text-[#F1B105]'}`}
+                      onClick={() => setReviewForm({ ...reviewForm, rating: star })}
+                    />
+                  ))}
+                </div>
+              </div>
+              <div className="mb-4">
+                <label className="block text-sm font-bold text-[#1D293D] mb-2">Project Name <span className="text-red-500">*</span></label>
+                <input 
+                  type="text"
+                  className="w-full border border-slate-200 rounded-[12px] p-3 text-sm focus:outline-none focus:border-[#0E9B00]"
+                  placeholder="e.g. Prestige Shantiniketan"
+                  value={reviewForm.project}
+                  onChange={(e) => setReviewForm({ ...reviewForm, project: e.target.value })}
+                  required
+                />
+              </div>
+              <div className="mb-4">
+                <label className="block text-sm font-bold text-[#1D293D] mb-2">Completed Date <span className="text-red-500">*</span></label>
+                <input 
+                  type="text"
+                  className="w-full border border-slate-200 rounded-[12px] p-3 text-sm focus:outline-none focus:border-[#0E9B00]"
+                  placeholder="e.g. March 2024"
+                  value={reviewForm.completedDate}
+                  onChange={(e) => setReviewForm({ ...reviewForm, completedDate: e.target.value })}
+                  required
+                />
+              </div>
+              <div className="mb-6">
+                <label className="block text-sm font-bold text-[#1D293D] mb-2">Your Review <span className="text-red-500">*</span></label>
+                <textarea 
+                  className="w-full border border-slate-200 rounded-[12px] p-4 text-sm focus:outline-none focus:border-[#0E9B00] min-h-[120px]"
+                  placeholder="e.g. Great experience buying a home..."
+                  value={reviewForm.comment}
+                  onChange={(e) => setReviewForm({ ...reviewForm, comment: e.target.value })}
+                  required
+                ></textarea>
+              </div>
+              <button type="submit" disabled={submittingReview} className="w-full bg-[#0E9B00] text-white font-bold py-3 rounded-full hover:bg-[#0c8500] transition-colors disabled:opacity-50">
+                {submittingReview ? 'Submitting...' : 'Submit Review'}
               </button>
             </form>
           </div>
