@@ -310,10 +310,10 @@ export default function BuilderDetailPage() {
             <div className="flex items-center gap-2">
               <FiStar className="text-[#F1B105] fill-[#F1B105]" size={24} />
               <span className="text-[24px] font-bold text-[#1D293D]">
-                {builder.rating?.toFixed(1) || (reviews.length > 0 ? (reviews.reduce((acc, curr) => acc + (curr.rating || 0), 0) / reviews.length).toFixed(1) : '0.0')}
+                {reviews.length > 0 ? (reviews.reduce((acc, curr) => acc + (curr.rating || 0), 0) / reviews.length).toFixed(1) : (builder.rating?.toFixed(1) || '0.0')}
               </span>
               <span className="text-[#626A78]">
-                ({builder.reviewCount || reviews.length} Reviews)
+                ({reviews.length > 0 ? reviews.length : (builder.reviewCount || 0)} Reviews)
               </span>
             </div>
           </div>
@@ -649,7 +649,7 @@ export default function BuilderDetailPage() {
               </div>
 
               <div className="h-px w-full bg-[#D9D9D9]"></div>
-              {/* Questions & Answers */}
+              {/* Questions & Answers Section (Hidden)
               <div className="bg-white rounded-[20px] shadow-[0px_1px_2px_rgba(11,32,71,0.04),_0px_6px_20px_rgba(11,32,71,0.06)] p-6 md:p-8">
                 <div className="flex justify-between items-center mb-6">
                   <h2 className="text-[20px] md:text-[22px] font-bold text-[#1D293D]">Questions & Answers {questions.length > 0 ? `(${String(questions.length).padStart(2, '0')})` : ''}</h2>
@@ -686,6 +686,7 @@ export default function BuilderDetailPage() {
                     </div>
                   )}
               </div>
+              */}
 
           </div>
         </div>
