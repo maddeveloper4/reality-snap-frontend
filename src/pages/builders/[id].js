@@ -7,7 +7,7 @@ import { builderAPI, reviewAPI } from '@/services/api';
 import { 
   FiStar, FiMapPin, FiCheckCircle, FiPhone, FiMail, FiGlobe, 
   FiChevronLeft, FiChevronRight, FiCheck, FiHome, FiAward, FiCalendar,
-  FiTrash2, FiPlus, FiX, FiArrowLeft, FiClock, FiPlay
+  FiTrash2, FiPlus, FiX, FiArrowLeft, FiClock, FiPlay, FiEdit2
 } from 'react-icons/fi';
 import { useAuth } from '@/context/AuthContext';
 import toast from 'react-hot-toast';
@@ -29,6 +29,30 @@ export default function BuilderDetailPage() {
   const [showReviewModal, setShowReviewModal] = useState(false);
   const [reviewForm, setReviewForm] = useState({ rating: 0, comment: '', project: '', completedDate: '' });
   const [submittingReview, setSubmittingReview] = useState(false);
+  const [editingReviewId, setEditingReviewId] = useState(null);
+
+  const handleEditClick = (review) => {
+    setEditingReviewId(review._id);
+    setReviewForm({
+      rating: review.rating || 0,
+      comment: review.comment || '',
+      project: review.project || '',
+      completedDate: review.completedDate || ''
+    });
+    setShowReviewModal(true);
+  };
+
+  const handleDeleteReview = async (reviewId) => {
+    if (!window.confirm('Are you sure you want to delete this review?')) return;
+    try {
+      await reviewAPI.delete(reviewId);
+      toast.success('Review deleted successfully');
+      const revRes = await reviewAPI.getAll({ targetType: 'builder', targetId: id });
+      setReviews(revRes.data?.data || []);
+    } catch (err) {
+      toast.error('Failed to delete review');
+    }
+  };
 
   const handleSubmitReview = async (e) => {
     e.preventDefault();
@@ -42,16 +66,25 @@ export default function BuilderDetailPage() {
     }
     try {
       setSubmittingReview(true);
-      await reviewAPI.create({
+      const payload = {
         targetType: 'builder',
         targetId: id,
         rating: reviewForm.rating,
         comment: reviewForm.comment,
         project: reviewForm.project,
         completedDate: reviewForm.completedDate
-      });
-      toast.success('Review submitted successfully!');
+      };
+      
+      if (editingReviewId) {
+        await reviewAPI.update(editingReviewId, payload);
+        toast.success('Review updated successfully!');
+      } else {
+        await reviewAPI.create(payload);
+        toast.success('Review submitted successfully!');
+      }
+      
       setShowReviewModal(false);
+      setEditingReviewId(null);
       setReviewForm({ rating: 0, comment: '', project: '', completedDate: '' });
       // Reload reviews
       if (id) {
@@ -438,9 +471,21 @@ export default function BuilderDetailPage() {
                           </div>
                           <div>
                             <p className="font-bold text-[#1D293D] text-lg">{review.user?.name || 'User'}</p>
-                            <p className="text-sm text-[#626A78]">{review.date || 'Jan 2024'}</p>
+                            <p className="text-sm text-[#626A78]">
+                              {review.createdAt ? new Date(review.createdAt).toLocaleDateString('en-US', { month: 'short', year: 'numeric' }) : (review.date || 'Jan 2024')}
+                            </p>
                           </div>
                         </div>
+                        {user && user._id === review.user?._id && (
+                          <div className="flex gap-2 text-slate-400">
+                            <button onClick={() => handleEditClick(review)} className="hover:text-brand-600 transition-colors" title="Edit Review">
+                              <FiEdit2 size={16} />
+                            </button>
+                            <button onClick={() => handleDeleteReview(review._id)} className="hover:text-red-500 transition-colors" title="Delete Review">
+                              <FiTrash2 size={16} />
+                            </button>
+                          </div>
+                        )}
                       </div>
                       <div className="flex gap-1 text-[#F1B105] mb-4">
                         {[...Array(5)].map((_, idx) => (
