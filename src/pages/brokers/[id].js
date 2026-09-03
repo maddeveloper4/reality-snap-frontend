@@ -31,6 +31,12 @@ export default function BrokerDetailPage() {
   const [qaForm, setQaForm] = useState({ question: '' });
   const [submittingQuestion, setSubmittingQuestion] = useState(false);
 
+  // Review State
+  const [showReviewModal, setShowReviewModal] = useState(false);
+  const [reviewForm, setReviewForm] = useState({ rating: 0, title: '', comment: '' });
+  const [submittingReview, setSubmittingReview] = useState(false);
+  const [hoverRating, setHoverRating] = useState(0);
+
   useEffect(() => {
     if (!id) return;
     (async () => {
@@ -76,6 +82,24 @@ export default function BrokerDetailPage() {
       }
     })();
   }, [id]);
+
+  const submitReview = async (e) => {
+    e.preventDefault();
+    if (!reviewForm.rating || !reviewForm.comment.trim()) return;
+    setSubmittingReview(true);
+    try {
+      await reviewAPI.create({ targetId: id, targetType: 'agent', rating: reviewForm.rating, title: reviewForm.title, comment: reviewForm.comment });
+      const refreshed = await reviewAPI.getAll({ targetId: id, targetType: 'agent', limit: 6 });
+      const list = refreshed.data?.data;
+      setReviews(Array.isArray(list) ? list : (list?.reviews || []));
+      setShowReviewModal(false);
+      setReviewForm({ rating: 0, title: '', comment: '' });
+    } catch (err) {
+      console.error(err);
+    } finally {
+      setSubmittingReview(false);
+    }
+  };
 
   if (loading) {
     return <div className="max-w-6xl mx-auto px-4 py-10"><div className="h-64 bg-slate-200 dark:bg-slate-700 rounded-2xl animate-pulse mb-6" /></div>;
@@ -354,7 +378,15 @@ export default function BrokerDetailPage() {
             < div className="bg-transparent pt-4" >
               <div className="flex justify-between items-end mb-6 border-b border-slate-200 dark:border-slate-800 pb-2">
                 <h2 className="text-xl font-bold text-[#1D293D]">Customer Reviews{reviews.length > 0 ? ` (${reviews.length})` : ''}</h2>
-                <Link href={`/brokers/${id}/reviews`} className="text-sm font-bold text-[#0E9B00] hover:underline mb-1">View All Reviews</Link>
+                <div className="flex items-center gap-3">
+                  <button
+                    onClick={() => setShowReviewModal(true)}
+                    className="px-4 py-2 bg-[#0E9B00] text-white text-sm font-bold rounded-full hover:bg-[#0F7715] transition-colors"
+                  >
+                    + Add Review
+                  </button>
+                  <Link href={`/brokers/${id}/reviews`} className="text-sm font-bold text-[#0E9B00] hover:underline mb-1">View All Reviews</Link>
+                </div>
               </div>
 
               {reviews.length === 0 ? (
