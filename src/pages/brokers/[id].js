@@ -4,6 +4,8 @@ import Link from 'next/link';
 import Head from 'next/head';
 import { agentAPI, reviewAPI, qaAPI } from '@/services/api';
 import { useLanguage } from '@/context/LanguageContext';
+import DatePicker from 'react-datepicker';
+import 'react-datepicker/dist/react-datepicker.css';
 
 import { 
   FiChevronLeft, FiChevronRight, FiMapPin, FiStar, FiCheck, FiCheckCircle, 
@@ -33,7 +35,7 @@ export default function BrokerDetailPage() {
 
   // Review State
   const [showReviewModal, setShowReviewModal] = useState(false);
-  const [reviewForm, setReviewForm] = useState({ rating: 0, title: '', comment: '' });
+  const [reviewForm, setReviewForm] = useState({ rating: 0, title: '', comment: '', project: '', completedDate: null });
   const [submittingReview, setSubmittingReview] = useState(false);
   const [hoverRating, setHoverRating] = useState(0);
 
@@ -88,12 +90,12 @@ export default function BrokerDetailPage() {
     if (!reviewForm.rating || !reviewForm.comment.trim()) return;
     setSubmittingReview(true);
     try {
-      await reviewAPI.create({ targetId: id, targetType: 'agent', rating: reviewForm.rating, title: reviewForm.title, comment: reviewForm.comment });
+      await reviewAPI.create({ targetId: id, targetType: 'agent', rating: reviewForm.rating, title: reviewForm.title, comment: reviewForm.comment, project: reviewForm.project, completedDate: reviewForm.completedDate });
       const refreshed = await reviewAPI.getAll({ targetId: id, targetType: 'agent', limit: 6 });
       const list = refreshed.data?.data;
       setReviews(Array.isArray(list) ? list : (list?.reviews || []));
       setShowReviewModal(false);
-      setReviewForm({ rating: 0, title: '', comment: '' });
+      setReviewForm({ rating: 0, title: '', comment: '', project: '', completedDate: null });
     } catch (err) {
       console.error(err);
     } finally {
@@ -545,10 +547,43 @@ export default function BrokerDetailPage() {
                   ))}
                 </div>
               </div>
+              {/* Title */}
               <div>
                 <label className="block text-sm font-bold text-[#1D293D] dark:text-slate-200 mb-1">Review Title</label>
                 <input type="text" placeholder="e.g. Excellent Experience" value={reviewForm.title} onChange={(e) => setReviewForm({ ...reviewForm, title: e.target.value })} className="w-full px-4 py-2.5 rounded-xl border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-800 text-sm focus:outline-none focus:border-[#0E9B00]" />
               </div>
+
+              <div className="grid grid-cols-2 gap-4">
+                {/* Project */}
+                <div>
+                  <label className="block text-sm font-bold text-[#1D293D] dark:text-slate-200 mb-1">Project/Service</label>
+                  <select value={reviewForm.project} onChange={(e) => setReviewForm({ ...reviewForm, project: e.target.value })} className="w-full px-4 py-2.5 rounded-xl border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-800 text-sm focus:outline-none focus:border-[#0E9B00]">
+                    <option value="">Select a property/project...</option>
+                    {listings.map((listing) => (
+                      <option key={listing._id} value={listing._id}>
+                        {listing.title}
+                      </option>
+                    ))}
+                    <option value="other">Other Service</option>
+                  </select>
+                </div>
+                {/* Date */}
+                <div className="relative">
+                  <label className="block text-sm font-bold text-[#1D293D] dark:text-slate-200 mb-1">Completion Date</label>
+                  <DatePicker
+                    selected={reviewForm.completedDate}
+                    onChange={(date) => setReviewForm({ ...reviewForm, completedDate: date })}
+                    dateFormat="MM/yyyy"
+                    showMonthYearPicker
+                    placeholderText="mm/yyyy"
+                    className="w-full px-4 py-2.5 rounded-xl border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-800 text-sm focus:outline-none focus:border-[#0E9B00]"
+                    wrapperClassName="w-full"
+                  />
+                  <FiCalendar className="absolute right-4 top-[38px] text-slate-400 pointer-events-none" size={16} />
+                </div>
+              </div>
+
+              {/* Comment */}
               <div>
                 <label className="block text-sm font-bold text-[#1D293D] dark:text-slate-200 mb-1">Your Review *</label>
                 <textarea required rows={4} placeholder="Tell others about your experience..." value={reviewForm.comment} onChange={(e) => setReviewForm({ ...reviewForm, comment: e.target.value })} className="w-full px-4 py-2.5 rounded-xl border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-800 text-sm focus:outline-none focus:border-[#0E9B00] resize-none" />
