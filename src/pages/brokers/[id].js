@@ -525,6 +525,41 @@ export default function BrokerDetailPage() {
           </div>
         </div>
       )}
+
+      {/* Add Review Modal */}
+      {showReviewModal && (
+        <div className="fixed inset-0 z-[999] flex items-center justify-center p-4 bg-black/50 backdrop-blur-sm" onClick={() => setShowReviewModal(false)}>
+          <div className="bg-white dark:bg-slate-900 rounded-2xl shadow-2xl w-full max-w-md p-6 relative" onClick={(e) => e.stopPropagation()}>
+            <button onClick={() => setShowReviewModal(false)} className="absolute top-4 right-4 text-slate-400 hover:text-slate-700 dark:hover:text-white"><FiX size={20} /></button>
+            <h3 className="text-xl font-bold text-[#1D293D] dark:text-white mb-1">Write a Review</h3>
+            <p className="text-sm text-slate-500 mb-6">Share your experience working with {agent?.name}</p>
+
+            <form onSubmit={submitReview} className="space-y-4">
+              <div>
+                <label className="block text-sm font-bold text-[#1D293D] dark:text-slate-200 mb-2">Your Rating *</label>
+                <div className="flex gap-1">
+                  {[1,2,3,4,5].map((star) => (
+                    <button key={star} type="button" onMouseEnter={() => setHoverRating(star)} onMouseLeave={() => setHoverRating(0)} onClick={() => setReviewForm({ ...reviewForm, rating: star })}>
+                      <FiStar size={28} className={`transition-colors ${star <= (hoverRating || reviewForm.rating) ? 'fill-[#FEB823] text-[#FEB823]' : 'text-slate-300'}`} />
+                    </button>
+                  ))}
+                </div>
+              </div>
+              <div>
+                <label className="block text-sm font-bold text-[#1D293D] dark:text-slate-200 mb-1">Review Title</label>
+                <input type="text" placeholder="e.g. Excellent Experience" value={reviewForm.title} onChange={(e) => setReviewForm({ ...reviewForm, title: e.target.value })} className="w-full px-4 py-2.5 rounded-xl border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-800 text-sm focus:outline-none focus:border-[#0E9B00]" />
+              </div>
+              <div>
+                <label className="block text-sm font-bold text-[#1D293D] dark:text-slate-200 mb-1">Your Review *</label>
+                <textarea required rows={4} placeholder="Tell others about your experience..." value={reviewForm.comment} onChange={(e) => setReviewForm({ ...reviewForm, comment: e.target.value })} className="w-full px-4 py-2.5 rounded-xl border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-800 text-sm focus:outline-none focus:border-[#0E9B00] resize-none" />
+              </div>
+              <button type="submit" disabled={submittingReview || !reviewForm.rating} className="w-full py-3 bg-[#0E9B00] text-white font-bold rounded-xl hover:bg-[#0F7715] transition-colors disabled:opacity-50 disabled:cursor-not-allowed">
+                {submittingReview ? 'Submitting...' : 'Submit Review'}
+              </button>
+            </form>
+          </div>
+        </div>
+      )}
     </>
   );
 }
