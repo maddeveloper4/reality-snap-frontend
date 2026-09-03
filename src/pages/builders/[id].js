@@ -27,7 +27,7 @@ export default function BuilderDetailPage() {
   const [showQAModal, setShowQAModal] = useState(false);
   const [qaForm, setQaForm] = useState({ question: '' });
   const [showReviewModal, setShowReviewModal] = useState(false);
-  const [reviewForm, setReviewForm] = useState({ rating: 0, comment: '', project: '', completedDate: '' });
+  const [reviewForm, setReviewForm] = useState({ rating: 0, comment: '', project: '', completedMonth: '', completedYear: '' });
   const [submittingReview, setSubmittingReview] = useState(false);
   const [editingReviewId, setEditingReviewId] = useState(null);
 
@@ -37,7 +37,8 @@ export default function BuilderDetailPage() {
       rating: review.rating || 0,
       comment: review.comment || '',
       project: review.project || '',
-      completedDate: review.completedDate || ''
+      completedMonth: review.completedDate ? review.completedDate.split(' ')[0] : '',
+      completedYear: review.completedDate ? review.completedDate.split(' ')[1] : ''
     });
     setShowReviewModal(true);
   };
@@ -72,7 +73,9 @@ export default function BuilderDetailPage() {
         rating: reviewForm.rating,
         comment: reviewForm.comment,
         project: reviewForm.project,
-        completedDate: reviewForm.completedDate
+        completedDate: reviewForm.completedMonth && reviewForm.completedYear 
+          ? `${reviewForm.completedMonth} ${reviewForm.completedYear}` 
+          : ''
       };
       
       if (editingReviewId) {
@@ -85,7 +88,7 @@ export default function BuilderDetailPage() {
       
       setShowReviewModal(false);
       setEditingReviewId(null);
-      setReviewForm({ rating: 0, comment: '', project: '', completedDate: '' });
+      setReviewForm({ rating: 0, comment: '', project: '', completedMonth: '', completedYear: '' });
       // Reload reviews
       if (id) {
         const revRes = await reviewAPI.getAll({ targetType: 'builder', targetId: id });
@@ -427,7 +430,7 @@ export default function BuilderDetailPage() {
                         </span>
                       </div>
                       <div className="p-5">
-                        <h3 className="font-bold text-[#1D293D] text-lg mb-2 truncate">{project.title}</h3>
+                        <h3 className="font-bold text-[#1D293D] text-lg mb-2 truncate">{project.name}</h3>
                         <p className="text-sm text-[#626A78] flex items-center gap-1.5 truncate"><FiMapPin className="text-[#0E9B00]" /> {project.address?.locality}, {project.address?.city}</p>
                       </div>
                     </Link>
@@ -464,40 +467,45 @@ export default function BuilderDetailPage() {
                 <div className="grid md:grid-cols-3 gap-6">
                   {reviews.length > 0 ? reviews.map((review, i) => (
                     <div key={i} className="border border-[#E9ECEF] rounded-[16px] p-6 bg-white shadow-sm">
+                      {/* Header: avatar + name/location + edit/delete */}
                       <div className="flex justify-between items-start mb-4">
                         <div className="flex items-center gap-3">
-                          <div className="w-12 h-12 rounded-full bg-[#1D293D] text-white flex items-center justify-center font-bold text-lg">
+                          <div className="w-12 h-12 rounded-full bg-[#1D293D] text-white flex items-center justify-center font-bold text-lg shrink-0">
                             {review.user?.name?.charAt(0) || 'U'}
                           </div>
                           <div>
-                            <p className="font-bold text-[#1D293D] text-lg">{review.user?.name || 'User'}</p>
-                            <p className="text-sm text-[#626A78]">
-                              {review.createdAt ? new Date(review.createdAt).toLocaleDateString('en-US', { month: 'short', year: 'numeric' }) : (review.date || 'Jan 2024')}
-                            </p>
+                            <p className="font-bold text-[#1D293D] text-base leading-tight">{review.user?.name || 'User'}</p>
+                            <p className="text-sm text-[#626A78]">{review.user?.city || review.user?.locality || ''}</p>
                           </div>
                         </div>
                         {user && user._id === review.user?._id && (
                           <div className="flex gap-2 text-slate-400">
-                            <button onClick={() => handleEditClick(review)} className="hover:text-brand-600 transition-colors" title="Edit Review">
-                              <FiEdit2 size={16} />
+                            <button onClick={() => handleEditClick(review)} className="hover:text-[#0E9B00] transition-colors" title="Edit Review">
+                              <FiEdit2 size={15} />
                             </button>
                             <button onClick={() => handleDeleteReview(review._id)} className="hover:text-red-500 transition-colors" title="Delete Review">
-                              <FiTrash2 size={16} />
+                              <FiTrash2 size={15} />
                             </button>
                           </div>
                         )}
                       </div>
-                      <div className="flex gap-1 text-[#F1B105] mb-4">
-                        {[...Array(5)].map((_, idx) => (
-                          <FiStar key={idx} className={idx < (review.rating || 5) ? "fill-[#F1B105]" : "text-slate-300"} size={16} />
-                        ))}
+                      {/* Rating number + stars */}
+                      <div className="flex items-center gap-2 mb-3">
+                        <span className="font-bold text-[#1D293D] text-lg">{review.rating?.toFixed(1) || '5.0'}</span>
+                        <div className="flex gap-0.5">
+                          {[...Array(5)].map((_, idx) => (
+                            <FiStar key={idx} className={idx < (review.rating || 5) ? "fill-[#F1B105] text-[#F1B105]" : "text-slate-300"} size={18} />
+                          ))}
+                        </div>
                       </div>
-                      <p className="text-[#4B566B] leading-relaxed mb-6 line-clamp-3">
-                        "{review.comment || 'Great experience.'}"
+                      {/* Review text */}
+                      <p className="text-[#4B566B] leading-relaxed mb-4 line-clamp-4 italic text-sm">
+                        {review.comment || 'Great experience.'}
                       </p>
-                      <div className="flex flex-col gap-2 text-sm text-[#626A78] pt-4 border-t border-[#E9ECEF]">
-                        <span><span className="font-semibold text-[#1D293D]">Project:</span> {review.project || 'General'}</span>
-                        <span><span className="font-semibold text-[#1D293D]">Completed:</span> {review.completedDate || 'Recently'}</span>
+                      {/* Project + Completed */}
+                      <div className="flex flex-col gap-1 text-sm pt-4 border-t border-[#E9ECEF]">
+                        {review.project && <span><span className="font-bold text-[#1D293D]">Project:</span> <span className="text-[#0E9B00]">{review.project}</span></span>}
+                        {review.completedDate && <span><span className="font-bold text-[#1D293D]">Completed:</span> <span className="text-[#0E9B00]">{review.completedDate}</span></span>}
                       </div>
                     </div>
                   )) : (
@@ -592,27 +600,37 @@ export default function BuilderDetailPage() {
                 >
                   <option value="" disabled>Select a project</option>
                   {projects?.map(p => (
-                    <option key={p._id || p.id} value={p.title}>{p.title}</option>
+                    <option key={p._id || p.id} value={p.name}>{p.name}</option>
                   ))}
                   <option value="Other">Other</option>
                 </select>
               </div>
               <div className="mb-4">
                 <label className="block text-sm font-bold text-[#1D293D] mb-2">Completed Date <span className="text-red-500">*</span></label>
-                <select 
-                  className="w-full border border-slate-200 rounded-[12px] p-3 text-sm focus:outline-none focus:border-[#0E9B00] appearance-none bg-white"
-                  value={reviewForm.completedDate}
-                  onChange={(e) => setReviewForm({ ...reviewForm, completedDate: e.target.value })}
-                  required
-                >
-                  <option value="" disabled>Select completion year</option>
-                  <option value="2024">2024</option>
-                  <option value="2023">2023</option>
-                  <option value="2022">2022</option>
-                  <option value="2021">2021</option>
-                  <option value="2020">2020</option>
-                  <option value="Before 2020">Before 2020</option>
-                </select>
+                <div className="flex gap-3">
+                  <select
+                    className="flex-1 border border-slate-200 rounded-[12px] p-3 text-sm focus:outline-none focus:border-[#0E9B00] appearance-none bg-white"
+                    value={reviewForm.completedMonth}
+                    onChange={(e) => setReviewForm({ ...reviewForm, completedMonth: e.target.value })}
+                    required
+                  >
+                    <option value="" disabled>Month</option>
+                    {['January','February','March','April','May','June','July','August','September','October','November','December'].map(m => (
+                      <option key={m} value={m}>{m}</option>
+                    ))}
+                  </select>
+                  <select
+                    className="w-[120px] border border-slate-200 rounded-[12px] p-3 text-sm focus:outline-none focus:border-[#0E9B00] appearance-none bg-white"
+                    value={reviewForm.completedYear}
+                    onChange={(e) => setReviewForm({ ...reviewForm, completedYear: e.target.value })}
+                    required
+                  >
+                    <option value="" disabled>Year</option>
+                    {Array.from({ length: 30 }, (_, i) => new Date().getFullYear() - i).map(y => (
+                      <option key={y} value={y}>{y}</option>
+                    ))}
+                  </select>
+                </div>
               </div>
               <div className="mb-6">
                 <label className="block text-sm font-bold text-[#1D293D] mb-2">Your Review <span className="text-red-500">*</span></label>

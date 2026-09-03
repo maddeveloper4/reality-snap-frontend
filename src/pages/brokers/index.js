@@ -166,9 +166,9 @@ export default function BrokersPage() {
                       <div className="flex items-center gap-1.5 text-[12px] text-[#626A78] mb-2.5">
                         <FiStar className="text-[#FEB823] fill-[#FEB823]" size={14} />
                         <span className="font-bold text-[#1D293D]">
-                          {(agent.totalReviews || agent.reviews || 0) > 0 ? agent.rating?.toFixed(1) || '0.0' : '0.0'}
+                          {(agent.reviewCount || 0) > 0 ? agent.rating?.toFixed(1) || '0.0' : '0.0'}
                         </span>
-                        <span>({agent.totalReviews || agent.reviews || 0} Reviews)</span>
+                        <span>({agent.reviewCount || 0} Reviews)</span>
                       </div>
                       <p className="text-[12px] text-[#1D293D] font-medium mb-0.5 truncate">{agent.city || 'Hyderabad'}, {agent.state || 'Telangana'}</p>
                       <p className="text-[12px] text-[#626A78] truncate">Specialization: {agent.specialization || 'Residential Sales'}</p>

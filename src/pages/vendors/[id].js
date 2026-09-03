@@ -153,7 +153,7 @@ export default function VendorDetailPage() {
             <div className="flex items-center gap-2 pr-2">
               <FiStar className="text-yellow-400 fill-yellow-400" size={24} />
               <span className="text-xl font-bold text-[#1D293D] dark:text-white">{vendor.rating?.toFixed(1) || '4.8'}</span>
-              <span className="text-sm font-medium text-[#626A78] dark:text-slate-400">({vendor.totalReviews || 245} Reviews)</span>
+              <span className="text-sm font-medium text-[#626A78] dark:text-slate-400">({vendor.reviewCount || 0} Reviews)</span>
             </div>
           </div>
 

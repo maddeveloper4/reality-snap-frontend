@@ -147,7 +147,7 @@ export default function ProjectDetailPage() {
                 <FiArrowLeft size={16} /> Back
               </button>
               <div className="flex items-center gap-3 mb-2">
-                <span className={`px-3 py-1 text-xs rounded-full font-bold uppercase tracking-wider ${project.status === 'completed' ? 'bg-[#ECFCE6] text-[#0E9B00]' : project.status === 'ongoing' ? 'bg-blue-100 text-blue-700' : 'bg-amber-100 text-amber-700'}`}>{project.status.replace('_', ' ')}</span>
+                <span className={`px-3 py-1 text-xs rounded-full font-bold uppercase tracking-wider ${project.status === 'ready_to_move' || project.status === 'completed' ? 'bg-[#ECFCE6] text-[#0E9B00]' : project.status === 'under_construction' || project.status === 'ongoing' ? 'bg-blue-100 text-blue-700' : 'bg-amber-100 text-amber-700'}`}>{project.status.replace(/_/g, ' ')}</span>
                 {project.reraNumber && <span className="px-3 py-1 text-xs rounded-full bg-slate-200 dark:bg-slate-700 text-slate-700 dark:text-slate-300 font-bold flex items-center gap-1"><FiShield size={12} /> RERA: {project.reraNumber}</span>}
               </div>
               <h1 className="text-3xl font-bold text-[#1D293D] mb-1">{project.name}</h1>

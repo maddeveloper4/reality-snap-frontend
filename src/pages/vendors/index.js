@@ -377,7 +377,7 @@ export default function VendorsPage() {
                           <div className="flex items-center gap-1.5 text-xs text-[#626A78] mb-3">
                             <FiStar className="text-yellow-400 fill-yellow-400" size={14} />
                             <span className="font-bold text-[#1D293D]">{vendor.rating?.toFixed(1) || '4.8'}</span>
-                            <span>({vendor.totalReviews || vendor.reviews || 0} Reviews)</span>
+                            <span>({vendor.reviewCount || 0} Reviews)</span>
                           </div>
                           
                           <div className="flex items-center gap-1.5 text-xs text-[#4B566B] mb-4 truncate">
