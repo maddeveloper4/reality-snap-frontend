@@ -13,6 +13,7 @@ export default function BuildersPage() {
   const [builders, setBuilders] = useState([]);
   const [loading, setLoading] = useState(true);
   const [search, setSearch] = useState('');
+  const [selectedCity, setSelectedCity] = useState('');
 
   useEffect(() => { fetchBuilders(); }, []);
 
@@ -20,6 +21,7 @@ export default function BuildersPage() {
     setLoading(true);
     try {
       const params = {};
+      if (selectedCity) params.city = selectedCity;
       if (search) params.search = search;
       const { data } = await builderAPI.getAll(params);
       setBuilders(data.data || []);
@@ -55,7 +57,12 @@ export default function BuildersPage() {
               <form onSubmit={(e) => { e.preventDefault(); fetchBuilders(); }} className="bg-white dark:bg-slate-900 p-2 rounded-xl shadow-2xl w-full max-w-3xl flex flex-col md:flex-row gap-2 mt-4">
                 <div className="w-full md:w-48 relative border border-slate-200 dark:border-slate-800 rounded-lg bg-slate-50 dark:bg-slate-800/50 shrink-0">
                   <FiMapPin className="text-[#0E9B00] absolute left-4 top-1/2 -translate-y-1/2" />
-                  <select className="w-full appearance-none pl-10 pr-10 py-3 bg-transparent text-sm text-[#1D293D] dark:text-white font-bold focus:outline-none cursor-pointer">
+                  <select 
+                    value={selectedCity} 
+                    onChange={(e) => setSelectedCity(e.target.value)}
+                    className="w-full appearance-none pl-10 pr-10 py-3 bg-transparent text-sm text-[#1D293D] dark:text-white font-bold focus:outline-none cursor-pointer"
+                  >
+                    <option value="" className="bg-white dark:bg-slate-800 text-slate-900 dark:text-white">Location</option>
                     <option value="Hyderabad" className="bg-white dark:bg-slate-800 text-slate-900 dark:text-white">Hyderabad</option>
                     <option value="Bengaluru" className="bg-white dark:bg-slate-800 text-slate-900 dark:text-white">Bengaluru</option>
                     <option value="Mumbai" className="bg-white dark:bg-slate-800 text-slate-900 dark:text-white">Mumbai</option>
@@ -80,9 +87,6 @@ export default function BuildersPage() {
                 </div>
 
                 <div className="flex gap-2 w-full md:w-auto shrink-0 mt-2 md:mt-0">
-                  <button type="button" className="flex-1 md:w-auto px-6 bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-300 font-bold rounded-lg hover:bg-slate-200 dark:bg-slate-700 transition-colors py-3 border border-slate-200 dark:border-slate-800 flex items-center justify-center gap-2">
-                    <FiFilter size={16} /> Filters
-                  </button>
                   <button type="submit" className="flex-1 md:w-auto px-8 bg-[#0E9B00] text-white font-bold rounded-lg hover:bg-[#0F7715] transition-colors py-3 flex items-center justify-center gap-2">
                     <FiSearch size={16} /> Search
                   </button>
