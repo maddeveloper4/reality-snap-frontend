@@ -6,9 +6,10 @@ import Link from 'next/link';
 import { auctionAPI } from '@/services/api';
 import AuctionTimer from '@/components/auction/AuctionTimer';
 import { formatPrice } from '@/utils/cn';
-import { FiMapPin, FiDownload, FiCheckCircle, FiFileText, FiX, FiHome, FiBox, FiLayers, FiCompass, FiChevronLeft, FiChevronRight, FiTrendingUp, FiHeart, FiBookOpen, FiSearch, FiArrowLeft } from 'react-icons/fi';
+import { FiMapPin, FiDownload, FiCheckCircle, FiFileText, FiX, FiChevronLeft, FiChevronRight, FiTrendingUp, FiHeart, FiBookOpen, FiSearch, FiArrowLeft } from 'react-icons/fi';
 import { MdGavel, MdLocationOn } from 'react-icons/md';
-import { FaBed, FaBath, FaBuilding, FaCar, FaUniversity } from 'react-icons/fa';
+import { FaUniversity } from 'react-icons/fa';
+import { TbHome, TbBed, TbBath, TbStack2, TbArrowsLeftRight, TbElevator, TbCar } from 'react-icons/tb';
 import { useAuth } from '@/context/AuthContext';
 import toast from 'react-hot-toast';
 
@@ -323,7 +324,7 @@ export default function AuctionDetailPage() {
         </div>
       </div>
 
-      <div className="w-full lg:pl-0 lg:pr-[80px] px-4 pt-6 pb-12">
+      <div className="w-full lg:pl-8 lg:pr-[80px] px-4 pt-6 pb-12">
         {/* Breadcrumb & Header */}
         <div className="flex flex-col gap-3 w-full">
           <div className="text-[17px] font-semibold text-[#091638] flex items-center gap-2 mb-1">
@@ -451,7 +452,7 @@ export default function AuctionDetailPage() {
                 <div className="grid grid-cols-2 md:grid-cols-4 gap-y-6 gap-x-3">
                   <div className="flex items-center gap-3">
                     <div className="w-[48px] h-[48px] rounded-full bg-[#EAFFE3] text-[#0E9B00] flex items-center justify-center shrink-0">
-                      <FiHome size={20} />
+                      <TbHome size={24} strokeWidth={1.5} />
                     </div>
                     <div className="flex flex-col">
                       <span className="text-[14px] font-medium text-[#666666]">Property Type</span>
@@ -460,7 +461,7 @@ export default function AuctionDetailPage() {
                   </div>
                   <div className="flex items-center gap-3">
                     <div className="w-[48px] h-[48px] rounded-full bg-[#EAFFE3] text-[#0E9B00] flex items-center justify-center shrink-0">
-                      <FaBed size={20} />
+                      <TbBed size={24} strokeWidth={1.5} />
                     </div>
                     <div className="flex flex-col">
                       <span className="text-[14px] font-medium text-[#666666]">Bedrooms</span>
@@ -469,7 +470,7 @@ export default function AuctionDetailPage() {
                   </div>
                   <div className="flex items-center gap-3">
                     <div className="w-[48px] h-[48px] rounded-full bg-[#EAFFE3] text-[#0E9B00] flex items-center justify-center shrink-0">
-                      <FaBath size={20} />
+                      <TbBath size={24} strokeWidth={1.5} />
                     </div>
                     <div className="flex flex-col">
                       <span className="text-[14px] font-medium text-[#666666]">Bathrooms</span>
@@ -478,7 +479,7 @@ export default function AuctionDetailPage() {
                   </div>
                   <div className="flex items-center gap-3">
                     <div className="w-[48px] h-[48px] rounded-full bg-[#EAFFE3] text-[#0E9B00] flex items-center justify-center shrink-0">
-                      <FiLayers size={20} />
+                      <TbStack2 size={24} strokeWidth={1.5} />
                     </div>
                     <div className="flex flex-col">
                       <span className="text-[14px] font-medium text-[#666666]">Built-up Area</span>
@@ -493,7 +494,7 @@ export default function AuctionDetailPage() {
                 <div className="grid grid-cols-2 md:grid-cols-4 gap-y-6 gap-x-3">
                   <div className="flex items-center gap-3">
                     <div className="w-[48px] h-[48px] rounded-full bg-[#EAFFE3] text-[#0E9B00] flex items-center justify-center shrink-0">
-                      <FiBox size={20} />
+                      <TbStack2 size={24} strokeWidth={1.5} />
                     </div>
                     <div className="flex flex-col">
                       <span className="text-[14px] font-medium text-[#666666]">Plot Area</span>
@@ -502,7 +503,7 @@ export default function AuctionDetailPage() {
                   </div>
                   <div className="flex items-center gap-3">
                     <div className="w-[48px] h-[48px] rounded-full bg-[#EAFFE3] text-[#0E9B00] flex items-center justify-center shrink-0">
-                      <FiCompass size={20} />
+                      <TbArrowsLeftRight size={24} strokeWidth={1.5} />
                     </div>
                     <div className="flex flex-col">
                       <span className="text-[14px] font-medium text-[#666666]">Facing</span>
@@ -511,7 +512,7 @@ export default function AuctionDetailPage() {
                   </div>
                   <div className="flex items-center gap-3">
                     <div className="w-[48px] h-[48px] rounded-full bg-[#EAFFE3] text-[#0E9B00] flex items-center justify-center shrink-0">
-                      <FaBuilding size={20} />
+                      <TbElevator size={24} strokeWidth={1.5} />
                     </div>
                     <div className="flex flex-col">
                       <span className="text-[14px] font-medium text-[#666666]">Floor</span>
@@ -520,7 +521,7 @@ export default function AuctionDetailPage() {
                   </div>
                   <div className="flex items-center gap-3">
                     <div className="w-[48px] h-[48px] rounded-full bg-[#EAFFE3] text-[#0E9B00] flex items-center justify-center shrink-0">
-                      <FaCar size={20} />
+                      <TbCar size={24} strokeWidth={1.5} />
                     </div>
                     <div className="flex flex-col">
                       <span className="text-[14px] font-medium text-[#666666]">Parking</span>
@@ -551,12 +552,9 @@ export default function AuctionDetailPage() {
               <div className="flex flex-col md:flex-row justify-between gap-10">
                 <div className="flex flex-col gap-4 w-full md:w-[280px]">
                   <div className="flex items-center gap-4">
-                    {/* Simulated SBI Logo */}
-                    <div className="w-[64px] h-[64px] bg-[#00AEEF] rounded-full flex items-center justify-center shrink-0 relative">
-                      <div className="flex flex-col items-center absolute bottom-[18px]">
-                        <div className="w-[18px] h-[18px] bg-white rounded-full"></div>
-                        <div className="w-[6px] h-[14px] bg-white mt-[-3px]"></div>
-                      </div>
+                    {/* SBI Logo */}
+                    <div className="w-[64px] h-[64px] rounded-full flex items-center justify-center shrink-0 relative overflow-hidden bg-white border border-[#E6E9ED]">
+                      <img src="/images/banks/sbi-logo.png" alt="SBI Logo" className="w-full h-full object-contain p-1" />
                     </div>
                     <div className="flex flex-col gap-1">
                       <h3 className="text-[16px] font-semibold text-[#000000] leading-[1.2]">{bank}</h3>

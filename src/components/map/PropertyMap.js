@@ -27,27 +27,30 @@ export default function PropertyMap({ properties = [], isDrawingMode, onPolygonC
   const [internalUserLocation, setInternalUserLocation] = useState(null);
 
   // Map Style State
-  const [isSatellite, setIsSatellite] = useState(false);
+  const [mapMode, setMapMode] = useState('default'); // 'default', 'minimal', 'satellite'
 
-  const defaultStyle = "https://tiles.openfreemap.org/styles/liberty";
-  const satelliteStyle = {
-    version: 8,
-    sources: {
-      'satellite': {
-        type: 'raster',
-        tiles: ['https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/tile/{z}/{y}/{x}'],
-        tileSize: 256
-      }
-    },
-    layers: [
-      {
-        id: 'satellite-layer',
-        type: 'raster',
-        source: 'satellite',
-        minzoom: 0,
-        maxzoom: 22
-      }
-    ]
+  const mapStyles = {
+    default: "https://tiles.openfreemap.org/styles/liberty",
+    minimal: "https://tiles.openfreemap.org/styles/positron",
+    satellite: {
+      version: 8,
+      sources: {
+        'satellite': {
+          type: 'raster',
+          tiles: ['https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/tile/{z}/{y}/{x}'],
+          tileSize: 256
+        }
+      },
+      layers: [
+        {
+          id: 'satellite-layer',
+          type: 'raster',
+          source: 'satellite',
+          minzoom: 0,
+          maxzoom: 22
+        }
+      ]
+    }
   };
 
   useEffect(() => {
@@ -126,7 +129,7 @@ export default function PropertyMap({ properties = [], isDrawingMode, onPolygonC
         mapLib={maplibregl}
         {...viewState}
         onMove={evt => setViewState(evt.viewState)}
-        mapStyle={isSatellite ? satelliteStyle : defaultStyle}
+        mapStyle={mapStyles[mapMode]}
         onClick={handleMapClick}
       >
         <NavigationControl position="bottom-right" />
@@ -189,11 +192,14 @@ export default function PropertyMap({ properties = [], isDrawingMode, onPolygonC
             onClick={(e) => {
               e.preventDefault();
               e.stopPropagation();
-              setIsSatellite(!isSatellite);
+              if (mapMode === 'default') setMapMode('minimal');
+              else if (mapMode === 'minimal') setMapMode('satellite');
+              else setMapMode('default');
             }}
             className="bg-white dark:bg-slate-900 px-3 py-2 rounded-lg shadow-[0_4px_12px_rgba(0,0,0,0.1)] border border-slate-200 dark:border-slate-800 text-slate-700 dark:text-slate-300 hover:bg-slate-50 dark:bg-slate-800/50 flex items-center gap-2 font-medium text-sm transition-colors w-fit"
           >
-            <FiMap size={16} /> {isSatellite ? 'Default Map' : 'Satellite View'}
+            <FiMap size={16} /> 
+            {mapMode === 'default' ? 'Minimal View' : mapMode === 'minimal' ? 'Satellite View' : 'Default Map'}
           </button>
         </div>
 

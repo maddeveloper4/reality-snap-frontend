@@ -1,5 +1,6 @@
 import React from 'react';
 import Link from 'next/link';
+import { useRouter } from 'next/router';
 import { FiMapPin } from 'react-icons/fi';
 import { formatPrice } from '@/utils/cn';
 import ImageWithFallback from '@/components/common/ImageWithFallback';
@@ -11,7 +12,7 @@ export default function AuctionCard({ auction }) {
   const location = auction?.property?.address?.locality || auction?.property?.city || 'Location unavailable';
   const bank = auction?.bankDetails?.name || 'Bank/Institution';
   const reservePrice = auction?.reservePrice || 0;
-  const emdAmount = auction?.emdAmount || 0;
+  const emdAmount = auction?.emdAmount || (reservePrice * 0.1);
   const auctionDate = auction?.startTime ? new Date(auction.startTime).toLocaleDateString('en-IN', { day: '2-digit', month: 'short', year: 'numeric' }) : 'TBD';
   const status = auction?.status || 'upcoming';
   const image = auction?.property?.media?.[0]?.url || 
@@ -23,7 +24,7 @@ export default function AuctionCard({ auction }) {
   const getBankLogo = (bankName) => {
     if (!bankName) return null;
     const name = bankName.toLowerCase();
-    if (name.includes('state bank') || name === 'sbi') return 'https://www.google.com/s2/favicons?sz=128&domain=sbi.co.in';
+    if (name.includes('state bank') || name === 'sbi' || name.includes('bank/institution')) return '/images/banks/sbi-logo.png';
     if (name.includes('baroda')) return 'https://www.google.com/s2/favicons?sz=128&domain=bankofbaroda.in';
     if (name.includes('canara')) return 'https://www.google.com/s2/favicons?sz=128&domain=canarabank.com';
     if (name.includes('axis')) return 'https://www.google.com/s2/favicons?sz=128&domain=axisbank.com';
@@ -38,6 +39,7 @@ export default function AuctionCard({ auction }) {
     ? 'bg-[#FFE2E3] text-[#FF1F2A]' 
     : 'bg-[#ECFCE6] text-[#222222]';
   const badgeLabel = isLive ? 'Live Auction' : 'Upcoming';
+  const router = useRouter();
 
   return (
     <div className="bg-white dark:bg-slate-900 border border-[#E6E9ED] dark:border-slate-800 rounded-[16px] p-4 flex flex-col shadow-[0px_1px_2px_rgba(11,32,71,0.04),_0px_5px_16px_rgba(11,32,71,0.06)] hover:shadow-xl transition-shadow w-full h-full relative cursor-pointer group">
@@ -120,7 +122,10 @@ export default function AuctionCard({ auction }) {
           <span className="font-bold text-[11px] leading-[1.5] text-[#FF1F2A]">
             {isLive ? '02 Days : 14 Hrs : 32 Mins' : '13 Days : 11 Hrs : 20 Mins'}
           </span>
-          <button className="px-3 py-1 rounded-[6px] border border-[#0E9B00] text-[#0E9B00] hover:bg-[#0E9B00] hover:text-white text-[11px] font-semibold transition-colors relative z-20">
+          <button 
+            onClick={(e) => { e.preventDefault(); router.push(`/auction/${id}`); }}
+            className="px-3 py-1 rounded-[6px] border border-[#0E9B00] text-[#0E9B00] hover:bg-[#0E9B00] hover:text-white text-[11px] font-semibold transition-colors relative z-20"
+          >
             View Details
           </button>
         </div>

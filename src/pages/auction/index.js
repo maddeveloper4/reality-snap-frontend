@@ -234,7 +234,7 @@ export default function AuctionLandingPage() {
           <div className="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-5 gap-[24px]">
             {/* Bank Card 1 */}
             <div className="bg-white dark:bg-slate-900 rounded-[16px] p-[20px] flex flex-col items-center justify-center shadow-[0px_4px_16px_rgba(11,32,71,0.06)] border border-[#E6E9ED] hover:shadow-xl transition-shadow gap-3 cursor-pointer">
-              <img src="https://www.google.com/s2/favicons?sz=128&domain=onlinesbi.sbi" alt="State Bank of India" className="w-[60px] h-[60px] object-contain rounded-full border border-[#E6E9ED] p-1 bg-white" />
+              <img src="/images/banks/sbi-logo.png" alt="State Bank of India" className="w-[60px] h-[60px] object-contain rounded-full border border-[#E6E9ED] p-1 bg-white" />
               <div className="text-center">
                 <h3 className="text-[14px] font-bold text-[#0B2047] dark:text-white leading-[1.2]">State Bank of India</h3>
                 <p className="text-[12px] font-medium text-[#626A78] dark:text-slate-400 mt-1">48 Properties</p>
