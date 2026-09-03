@@ -13,6 +13,7 @@ import MainSearchBar from '@/components/search/MainSearchBar';
 import PropertyHero from '@/components/property/PropertyHero';
 import PropertyFiltersPanel from '@/components/property/PropertyFiltersPanel';
 import PropertyMapView from '@/components/property/PropertyMapView';
+import MapFiltersSubheader from '@/components/property/MapFiltersSubheader';
 
 const filterOptions = {
   sort: [{ value: 'newest', label: 'Newest First' }, { value: 'price_asc', label: 'Price: Low to High' }, { value: 'price_desc', label: 'Price: High to Low' }, { value: 'views', label: 'Most Popular' }],

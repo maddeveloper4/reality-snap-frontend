@@ -8,7 +8,7 @@ import { useLanguage } from '@/context/LanguageContext';
 import { 
   FiChevronLeft, FiChevronRight, FiMapPin, FiStar, FiCheck, FiCheckCircle, 
   FiSearch, FiTrendingUp, FiHeart, FiBookOpen,
-  FiCalendar, FiHome, FiBriefcase, FiMessageSquare, FiShield, FiPhone, FiMail
+  FiCalendar, FiHome, FiBriefcase, FiMessageSquare, FiShield, FiPhone, FiMail, FiX
 } from 'react-icons/fi';
 
 export default function BrokerDetailPage() {
@@ -455,7 +455,12 @@ export default function BrokerDetailPage() {
               if (!qaForm.question.trim()) return;
               try {
                 setSubmittingQuestion(true);
-                await qaAPI.askQuestion({ targetType: 'agent', targetId: id, content: qaForm.question });
+                await qaAPI.askQuestion({ 
+                  targetType: 'agent', 
+                  targetId: id, 
+                  title: qaForm.question,
+                  content: qaForm.question 
+                });
                 const qaRes = await qaAPI.getQuestions({ targetType: 'agent', targetId: id });
                 setQuestions(qaRes.data?.data || []);
                 setShowQAModal(false);
