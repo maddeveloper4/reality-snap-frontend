@@ -154,7 +154,7 @@ export default function PropertyDetailPage() {
 
 
   if (loading) return (
-    <div className="max-w-[1200px] mx-auto px-4 py-12">
+    <div className="max-w-[1024px] mx-auto px-4 md:px-8 py-12">
       <div className="animate-pulse space-y-6">
         <div className="h-8 bg-slate-200 dark:bg-slate-700 rounded w-1/3"></div>
         <div className="h-[450px] bg-slate-200 dark:bg-slate-700 rounded-2xl"></div>
@@ -203,7 +203,7 @@ export default function PropertyDetailPage() {
       </div>
 
       <div className="bg-[#F8F9FA] min-h-screen pb-20 xl:pl-20">
-        <div className="max-w-[1200px] mx-auto px-4 pt-8">
+        <div className="max-w-[1024px] mx-auto px-4 md:px-8 pt-8">
 
           {/* Header */}
           <div className="mb-6 flex flex-col md:flex-row justify-between items-start md:items-center">
@@ -476,12 +476,12 @@ export default function PropertyDetailPage() {
               )}
 
               {/* AI Insights Panel */}
-              <AiInsightsPanel 
+              {/* <AiInsightsPanel 
                 investmentScore={investmentScore}
                 growthPrediction={growthPrediction}
                 legalAnalysis={legalAnalysis}
                 vastuAnalysis={vastuAnalysis}
-              />
+              /> */}
 
               {/* Specifications Table */}
               <div className="bg-white dark:bg-slate-900 rounded-[20px] p-6 md:p-8 shadow-[0_2px_10px_rgba(0,0,0,0.03)] border border-slate-100 dark:border-slate-800/50/50">
@@ -602,11 +602,11 @@ export default function PropertyDetailPage() {
               </div>
 
               {/* EMI Calculator */}
-              {property.listingType !== 'rent' && property.status !== 'in-auction' && (
+              {/* {property.listingType !== 'rent' && property.status !== 'in-auction' && (
                 <div className="pt-8">
                   <EmiCalculator defaultPropertyPrice={property.price} />
                 </div>
-              )}
+              )} */}
 
               {/* Conditional Bank Details */}
               {property.status === 'in-auction' && property.auctionDetails?.bankName && (
