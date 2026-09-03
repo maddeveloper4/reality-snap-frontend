@@ -15,10 +15,10 @@ export default function MapFiltersSubheader({
   handleSaveSearch
 }) {
   return (
-    <div className="bg-white dark:bg-slate-900 border-b border-slate-200 dark:border-slate-800 px-4 py-3 flex items-center justify-between shadow-sm z-40 relative hidden md:flex">
-      <div className="flex items-center gap-3 flex-wrap">
+    <div className="bg-white dark:bg-slate-900 border-b border-slate-200 dark:border-slate-800 px-6 py-2.5 flex items-center shadow-[0_4px_12px_rgba(0,0,0,0.02)] z-40 relative hidden md:flex w-full">
+      <div className="flex items-center gap-3 w-full max-w-screen-2xl mx-auto">
         {/* Search */}
-        <div className="flex items-center px-4 py-2 border border-slate-200 dark:border-slate-700 rounded-full bg-white relative min-w-[250px]">
+        <div className="flex items-center px-4 py-2 border border-slate-200 dark:border-slate-700 rounded-full bg-white relative w-[280px]">
           <input
             type="text"
             value={filters.search || filters.locality || ''}

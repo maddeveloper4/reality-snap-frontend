@@ -59,7 +59,7 @@ export default function PropertyMapView({
       {/* Floating UI Elements Over Map */}
       <div className="relative z-[400] w-full h-full pointer-events-none">
         {/* Polygon Draw Controls */}
-        <div className="absolute top-24 left-4 pointer-events-auto flex flex-col gap-2 z-50">
+        {/* <div className="absolute top-24 left-4 pointer-events-auto flex flex-col gap-2 z-50">
           <button
             onClick={() => {
               const newDrawingMode = !isDrawingMode;
@@ -87,40 +87,11 @@ export default function PropertyMapView({
               Clear Area
             </button>
           )}
-        </div>
+        </div> */}
 
 
 
-        {/* Nearby Places Floating Panel */}
-        <div className="absolute top-24 right-4 pointer-events-auto bg-white dark:bg-slate-900 rounded-xl shadow-lg border border-slate-200 dark:border-slate-800 w-[300px] overflow-hidden">
-          <div className="p-4 border-b border-slate-100 dark:border-slate-800/50">
-            <h3 className="font-bold text-[#1D293D] mb-3">Nearby Places</h3>
-            <div className="flex items-center px-3 border border-slate-200 dark:border-slate-800 rounded-lg bg-slate-50 dark:bg-slate-800/50 relative">
-              <FiSearch className="text-slate-400" size={14} />
-              <input type="text" placeholder="Search locations..." className="w-full pl-2 py-2 bg-transparent text-xs focus:outline-none text-[#1D293D]" />
-            </div>
-          </div>
-          <div className="p-2 max-h-[300px] overflow-y-auto">
-            {nearbyPlacesLoading ? (
-              <div className="flex justify-center items-center py-8">
-                <div className="animate-spin rounded-full h-6 w-6 border-b-2 border-[#0E9B00]"></div>
-              </div>
-            ) : nearbyPlaces.length > 0 ? (
-              <ul className="space-y-1 text-sm">
-                {nearbyPlaces.map((place, i) => (
-                  <li key={i} className="flex justify-between items-center py-2 px-3 hover:bg-slate-50 dark:bg-slate-800/50 rounded-lg cursor-pointer">
-                    <span className="flex items-center gap-2 font-bold text-[#1D293D] text-xs"><div className="w-1.5 h-1.5 bg-[#0E9B00] rounded-full"></div> {place.name}</span>
-                    <span className="text-[10px] text-[#626A78] font-bold">{place.dist}</span>
-                  </li>
-                ))}
-              </ul>
-            ) : (
-              <div className="text-center py-6 text-xs font-bold text-slate-400">
-                {userLocation ? 'No nearby places found.' : 'Click "Locate Me" to see nearby places.'}
-              </div>
-            )}
-          </div>
-        </div>
+
 
         {/* Close Map Button (Return to Grid) */}
         {!inline && (

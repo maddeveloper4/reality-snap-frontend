@@ -148,7 +148,7 @@ export default function PropertyMap({ properties = [], center, zoom, isDrawingMo
         <NavigationControl position="bottom-right" />
 
         {/* Map Style & Locate Me Toggle */}
-        <div className="absolute bottom-8 left-4 z-50 flex flex-col gap-2">
+        {/* <div className="absolute bottom-8 left-4 z-50 flex flex-col gap-2">
           <button 
             type="button"
             onClick={async (e) => {
@@ -214,7 +214,7 @@ export default function PropertyMap({ properties = [], center, zoom, isDrawingMo
             <FiMap size={16} /> 
             {mapMode === 'default' ? 'Minimal View' : mapMode === 'minimal' ? 'Satellite View' : 'Default Map'}
           </button>
-        </div>
+        </div> */}
 
         {/* Draw Polygon Layer */}
         {polygonData && (
