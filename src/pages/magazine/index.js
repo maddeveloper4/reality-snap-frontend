@@ -63,7 +63,7 @@ export default function MagazinePage() {
       {/* Content Wrapper */}
       <div className="relative z-10 w-full flex flex-col pt-[64px]">
         {/* Hero Text Spacer */}
-        <div className="h-[350px] flex flex-col items-center justify-center px-4 text-center">
+        <div className="h-[350px] flex flex-col items-center justify-center px-4 lg:px-8 xl:px-12 text-center">
           <h1 className="text-4xl md:text-5xl font-bold text-white mb-4 drop-shadow-md">
             Magazine
           </h1>
@@ -73,7 +73,7 @@ export default function MagazinePage() {
         </div>
 
         {/* Integrated Tabs & Search Widget (Sticky) */}
-        <div className="w-full flex justify-center px-4 sticky top-[80px] z-50">
+        <div className="w-full flex justify-center px-4 lg:px-8 xl:px-12 sticky top-[80px] z-50">
           <div className="w-full max-w-4xl bg-white dark:bg-slate-900 rounded-2xl shadow-[0_8px_30px_rgba(0,0,0,0.12)] p-4 md:p-6">
             <div className="flex items-center overflow-x-auto gap-3 mb-6 pb-2 [&::-webkit-scrollbar]:hidden [-ms-overflow-style:none] [scrollbar-width:none]">
             {categories.map((cat) => (
@@ -111,7 +111,7 @@ export default function MagazinePage() {
         {/* Spacer to complete hero height minus text spacer minus widget */}
         <div className="h-[200px]"></div>
 
-        <div className="max-w-[1200px] mx-auto px-4 w-full">
+        <div className="max-w-[1200px] mx-auto px-4 lg:px-8 xl:px-12 w-full">
 
           {/* Article Grid */}
           {loading ? (
