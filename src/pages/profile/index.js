@@ -1,7 +1,7 @@
 import { useState, useEffect } from 'react';
 import { useRouter } from 'next/router';
 import { useAuth } from '@/context/AuthContext';
-import { authAPI } from '@/services/api';
+import { authAPI, uploadAPI } from '@/services/api';
 import toast from 'react-hot-toast';
 import { FiUser, FiMail, FiPhone, FiSave, FiShield, FiGlobe } from 'react-icons/fi';
 
@@ -11,10 +11,11 @@ export default function ProfilePage() {
   const [form, setForm] = useState({ name: user?.name || '', phone: user?.phone || '' });
   const [prefs, setPrefs] = useState(user?.preferences || { language: 'en', theme: 'system', notifications: true });
   const [loading, setLoading] = useState(false);
+  const [uploadingAvatar, setUploadingAvatar] = useState(false);
 
   useEffect(() => {
     if (user) {
-      setForm({ name: user.name || '', phone: user.phone || '' });
+      setForm({ name: user.name || '', phone: user.phone || '', avatar: user.avatar || '' });
       setPrefs(user.preferences || { language: 'en', theme: 'system', notifications: true });
     }
   }, [user]);
@@ -39,13 +40,49 @@ export default function ProfilePage() {
     }
   };
 
+  const handleAvatarChange = async (e) => {
+    const file = e.target.files?.[0];
+    if (!file) return;
+    try {
+      setUploadingAvatar(true);
+      const formData = new FormData();
+      formData.append('image', file);
+      const res = await uploadAPI.uploadProfileImage(formData);
+      const newAvatarUrl = res.data?.data?.url || res.data?.url || res.data?.fileUrl;
+      
+      if (newAvatarUrl) {
+        setForm((prev) => ({ ...prev, avatar: newAvatarUrl }));
+        await authAPI.updateProfile({ ...form, avatar: newAvatarUrl, preferences: prefs });
+        updateUser({ ...form, avatar: newAvatarUrl, preferences: prefs });
+        toast.success('Profile picture updated!');
+      } else {
+        throw new Error('No URL returned');
+      }
+    } catch (err) {
+      console.error(err);
+      toast.error('Failed to upload picture');
+    } finally {
+      setUploadingAvatar(false);
+    }
+  };
+
   return (
     <div className="max-w-3xl mx-auto px-4 py-8">
       <h1 className="text-2xl font-bold text-slate-900 dark:text-white mb-6">My Profile</h1>
 
       <div className="bg-white dark:bg-slate-800 rounded-xl border border-slate-200 dark:border-slate-700 p-6 mb-6">
         <div className="flex items-center gap-4 mb-6">
-          <div className="w-16 h-16 rounded-full bg-brand-600 text-white flex items-center justify-center text-2xl font-bold">{(user.name || user.email || '?')[0].toUpperCase()}</div>
+          <div className="relative w-16 h-16 rounded-full bg-brand-600 text-white flex items-center justify-center text-2xl font-bold overflow-hidden group">
+            {form.avatar ? (
+              <img src={form.avatar} alt="Profile" className="w-full h-full object-cover" />
+            ) : (
+              (user.name || user.email || '?')[0].toUpperCase()
+            )}
+            <label className="absolute inset-0 bg-black/50 flex flex-col items-center justify-center opacity-0 group-hover:opacity-100 cursor-pointer transition-opacity">
+              <span className="text-white text-[10px] font-medium uppercase mt-1">{uploadingAvatar ? '...' : 'Upload'}</span>
+              <input type="file" className="hidden" accept="image/*" onChange={handleAvatarChange} disabled={uploadingAvatar} />
+            </label>
+          </div>
           <div>
             <h2 className="text-lg font-semibold text-slate-900 dark:text-white">{user.name || 'Profile Name Not Set'}</h2>
             <p className="text-sm text-slate-500 dark:text-slate-400">{user.email || 'No email provided'} | <span className="capitalize">{user.role || 'User'}</span></p>
