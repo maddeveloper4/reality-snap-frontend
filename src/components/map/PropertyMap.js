@@ -273,9 +273,9 @@ export default function PropertyMap({ properties = [], center, zoom, isDrawingMo
               }}
             >
               <div className="relative group cursor-pointer transition-transform duration-200 hover:scale-110 hover:z-[60]">
-                <div className="bg-[#9A0000] text-white px-2 py-1 rounded-full text-[10px] font-bold shadow-md flex items-center gap-1 border border-white">
+                <div className="bg-[#9A0000] text-white px-2 py-1 rounded-full text-[10px] font-bold shadow-md flex items-center gap-1 border border-white whitespace-nowrap">
                   <FiHome size={10} />
-                  {price >= 1000000 ? `${(price / 1000000).toFixed(2)}M` : price >= 1000 ? `${(price / 1000).toFixed(0)}K` : price}
+                  {price >= 10000000 ? `${(price / 10000000).toFixed(1)} Cr` : price >= 100000 ? `${(price / 100000).toFixed(1)} L` : price >= 1000 ? `${(price / 1000).toFixed(0)} K` : price}
                 </div>
                 {/* Pointer triangle */}
                 <div className="absolute -bottom-1 left-1/2 -translate-x-1/2 w-0 h-0 border-l-[4px] border-l-transparent border-r-[4px] border-r-transparent border-t-[5px] border-t-[#9A0000]"></div>

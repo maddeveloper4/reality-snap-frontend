@@ -1,5 +1,5 @@
 import React from 'react';
-import { FiMapPin, FiChevronDown, FiFilter, FiCheck, FiX } from 'react-icons/fi';
+import { FiMapPin, FiChevronDown, FiFilter, FiCheck, FiX, FiSearch } from 'react-icons/fi';
 
 const filterOptions = {
   possessionStatus: [{ value: 'ready_to_move', label: 'Ready to Move' }, { value: 'under_construction', label: 'Under Construction' }],
@@ -15,8 +15,8 @@ export default function MapFiltersSubheader({
   handleSaveSearch
 }) {
   return (
-    <div className="bg-white dark:bg-slate-900 border-b border-slate-200 dark:border-slate-800 px-6 py-2.5 flex items-center shadow-[0_4px_12px_rgba(0,0,0,0.02)] z-40 relative hidden md:flex w-full">
-      <div className="flex items-center gap-3 w-full max-w-screen-2xl mx-auto">
+    <div className="bg-white dark:bg-slate-900 border-b border-slate-200 dark:border-slate-800 px-6 py-3 flex items-center w-full z-40 relative">
+      <div className="flex items-center gap-3 w-full">
         {/* Search */}
         <div className="flex items-center px-4 py-2 border border-slate-200 dark:border-slate-700 rounded-full bg-white relative w-[280px]">
           <input
@@ -25,13 +25,16 @@ export default function MapFiltersSubheader({
             onChange={(e) => setFilters({ ...filters, search: e.target.value, locality: '' })}
             onKeyDown={(e) => { if (e.key === 'Enter') handleFilter(); }}
             placeholder="Search property, location..."
-            className="w-full bg-transparent text-sm font-semibold focus:outline-none text-[#1D293D]"
+            className="w-full bg-transparent text-[13px] font-bold text-[#1D293D] focus:outline-none placeholder-slate-400 pr-12"
           />
-          {(filters.search || filters.locality) ? (
-            <button onClick={() => setFilters({ ...filters, search: '', locality: '' })} className="absolute right-3 text-slate-400 hover:text-slate-600"><FiX size={14} /></button>
-          ) : (
-            <FiMapPin className="text-slate-400 absolute right-4" size={14} />
-          )}
+          <div className="absolute right-3 flex items-center gap-2">
+            {(filters.search || filters.locality) && (
+              <button onClick={() => setFilters({ ...filters, search: '', locality: '' })} className="text-slate-700 hover:text-black flex items-center justify-center bg-slate-100 rounded-full p-0.5">
+                <FiX size={12} strokeWidth={3} />
+              </button>
+            )}
+            <FiSearch className="text-[#1D293D]" size={14} strokeWidth={3} />
+          </div>
         </div>
 
         {/* Buy/Rent */}
@@ -142,10 +145,8 @@ export default function MapFiltersSubheader({
             <FiFilter size={14} /> Filters
           </button>
         </div>
-      </div>
 
-      <div>
-        <button onClick={handleSaveSearch} className="px-5 py-2 bg-[#0E9B00] text-white rounded-full text-sm font-bold hover:bg-[#0c8500] shadow-sm">
+        <button onClick={handleSaveSearch} className="ml-auto px-5 py-2 bg-[#0E9B00] text-white rounded-full text-sm font-bold hover:bg-[#0c8500] shadow-sm whitespace-nowrap">
           Save search
         </button>
       </div>
