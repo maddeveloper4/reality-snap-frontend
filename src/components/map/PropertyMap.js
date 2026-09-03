@@ -295,39 +295,52 @@ export default function PropertyMap({ properties = [], center, zoom, isDrawingMo
             closeOnClick={true}
             className="property-popup"
           >
-            <div className="w-64 overflow-hidden rounded-xl bg-white dark:bg-slate-900 shadow-xl border border-slate-100 dark:border-slate-800">
-              {(popupInfo.media?.[0] || popupInfo.images?.[0]) && (
-                <Link href={`/properties/${popupInfo.slug || popupInfo._id}`} className="block h-36 w-full bg-slate-200 dark:bg-slate-700 relative">
-                  <img src={popupInfo.media?.[0]?.url || popupInfo.images?.[0]?.url} alt={popupInfo.title} className="w-full h-full object-cover" />
-                </Link>
-              )}
-              <div className="p-3">
-                <Link href={`/properties/${popupInfo.slug || popupInfo._id}`}>
-                  <h4 className="font-bold text-sm text-[#1D293D] dark:text-white truncate mb-1 hover:text-[#0E9B00] transition-colors">{popupInfo.title || popupInfo.locality}</h4>
-                </Link>
-                
-                <div className="flex flex-wrap gap-1 mb-3 mt-2">
-                  {(popupInfo.features?.bedrooms || popupInfo.bedrooms) && (
-                    <span className="inline-flex items-center gap-1 px-1.5 py-0.5 rounded text-[10px] font-bold bg-slate-50 text-[#626A78]">
-                      {(popupInfo.features?.bedrooms || popupInfo.bedrooms)} Beds
-                    </span>
-                  )}
-                  {(popupInfo.features?.bathrooms || popupInfo.bathrooms) && (
-                    <span className="inline-flex items-center gap-1 px-1.5 py-0.5 rounded text-[10px] font-bold bg-slate-50 text-[#626A78]">
-                      {(popupInfo.features?.bathrooms || popupInfo.bathrooms)} Baths
-                    </span>
-                  )}
-                </div>
-
-                <div className="flex justify-between items-center mt-2 pt-2 border-t border-slate-100 dark:border-slate-800/50">
-                  <div className="font-bold text-[#1D293D] dark:text-white text-sm">
-                    {formatPrice(popupInfo.price)}
+            <div className="w-64 overflow-hidden rounded-xl bg-white dark:bg-slate-900 shadow-xl border border-slate-100 dark:border-slate-800 p-0">
+              <Link href={`/properties/${popupInfo.slug || popupInfo._id}`} className="block">
+                {(popupInfo.media?.[0] || popupInfo.images?.[0]) && (
+                  <div className="h-36 w-full bg-slate-200 dark:bg-slate-700 relative">
+                    <img src={popupInfo.media?.[0]?.url || popupInfo.images?.[0]?.url} alt={popupInfo.title} className="w-full h-full object-cover" />
                   </div>
-                  <Link href={`/properties/${popupInfo.slug || popupInfo._id}`} className="px-3 py-1.5 bg-[#0E9B00] text-white rounded text-[11px] font-bold hover:bg-[#0F7715] transition-colors">
-                    View Property
-                  </Link>
+                )}
+                
+                <div className="p-3">
+                  <h4 className="font-bold text-sm text-[#1D293D] dark:text-white truncate mb-1">{popupInfo.title || popupInfo.locality}</h4>
+                  
+                  {popupInfo.description && (
+                    <p className="text-[11px] text-[#626A78] dark:text-slate-400 line-clamp-2 mb-3">
+                      {popupInfo.description.substring(0, 80)}...
+                    </p>
+                  )}
+                  
+                  <div className="mb-3">
+                    <span className="text-[10px] text-[#626A78] dark:text-slate-400 font-bold block mb-0.5">Price</span>
+                    <div className="font-bold text-[#1D293D] dark:text-white text-base leading-none">
+                      {popupInfo.price >= 10000000 ? `₹${(popupInfo.price/10000000).toFixed(2)} Cr` : popupInfo.price >= 100000 ? `₹${(popupInfo.price/100000).toFixed(2)} L` : `₹${popupInfo.price}`}
+                    </div>
+                  </div>
+                  
+                  <div className="flex flex-wrap gap-1.5 pt-3 border-t border-slate-100 dark:border-slate-800/50">
+                    {(popupInfo.features?.bedrooms || popupInfo.bedrooms) && (
+                      <span className="inline-flex items-center gap-1 px-2 py-1 rounded-full bg-[#ECFCE6] dark:bg-slate-800 text-[9px] font-bold text-[#1D293D] dark:text-slate-300">
+                        <svg stroke="currentColor" fill="none" strokeWidth="2" viewBox="0 0 24 24" strokeLinecap="round" strokeLinejoin="round" height="12" width="12" xmlns="http://www.w3.org/2000/svg"><path d="M2 4v16"></path><path d="M2 8h18a2 2 0 0 1 2 2v10"></path><path d="M2 17h20"></path><path d="M6 8v9"></path></svg>
+                        {(popupInfo.features?.bedrooms || popupInfo.bedrooms)}-Bedroom
+                      </span>
+                    )}
+                    {(popupInfo.features?.bathrooms || popupInfo.bathrooms) && (
+                      <span className="inline-flex items-center gap-1 px-2 py-1 rounded-full bg-[#ECFCE6] dark:bg-slate-800 text-[9px] font-bold text-[#1D293D] dark:text-slate-300">
+                        <svg stroke="currentColor" fill="none" strokeWidth="2" viewBox="0 0 24 24" strokeLinecap="round" strokeLinejoin="round" height="12" width="12" xmlns="http://www.w3.org/2000/svg"><path d="M9 6 6.5 3.5a1.5 1.5 0 0 0-1-.5C4.683 3 4 3.683 4 4.5V17a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-5"></path><line x1="10" y1="5" x2="8" y2="7"></line><line x1="2" y1="12" x2="22" y2="12"></line><line x1="7" y1="19" x2="7" y2="21"></line><line x1="17" y1="19" x2="17" y2="21"></line></svg>
+                        {(popupInfo.features?.bathrooms || popupInfo.bathrooms)}-Bathroom
+                      </span>
+                    )}
+                    {(popupInfo.propertyType || popupInfo.type) && (
+                      <span className="inline-flex items-center gap-1 px-2 py-1 rounded-full bg-[#ECFCE6] dark:bg-slate-800 text-[9px] font-bold text-[#1D293D] dark:text-slate-300 capitalize">
+                        <svg stroke="currentColor" fill="none" strokeWidth="2" viewBox="0 0 24 24" strokeLinecap="round" strokeLinejoin="round" height="12" width="12" xmlns="http://www.w3.org/2000/svg"><rect x="4" y="2" width="16" height="20" rx="2" ry="2"></rect><path d="M9 22v-4h6v4"></path><path d="M8 6h.01"></path><path d="M16 6h.01"></path><path d="M12 6h.01"></path><path d="M12 10h.01"></path><path d="M12 14h.01"></path><path d="M16 10h.01"></path><path d="M16 14h.01"></path><path d="M8 10h.01"></path><path d="M8 14h.01"></path></svg>
+                        {(popupInfo.propertyType || popupInfo.type || '').replace('_', ' ')}
+                      </span>
+                    )}
+                  </div>
                 </div>
-              </div>
+              </Link>
             </div>
           </Popup>
         )}
