@@ -178,32 +178,8 @@ export default function PropertyDetailPage() {
       </Head>
 
       
-      {/* Left Navigation Sidebar */}
-      <div className="hidden xl:flex flex-col items-center fixed left-0 top-16 bottom-0 w-20 bg-white dark:bg-slate-900 border-r border-slate-200 dark:border-slate-800 py-8 z-40 gap-8 shadow-[2px_0_10px_rgba(0,0,0,0.02)]">
-        <div className="flex flex-col items-center gap-1.5 text-slate-400 hover:text-[#0E9B00] cursor-pointer group transition-colors">
-          <FiSearch size={22} className="group-hover:text-[#0E9B00]" />
-          <span className="text-[9px] font-bold uppercase tracking-wider">Search</span>
-        </div>
-        <div className="flex flex-col items-center gap-1.5 text-slate-400 hover:text-[#0E9B00] cursor-pointer group transition-colors">
-          <FaGavel size={22} className="group-hover:text-[#0E9B00]" />
-          <span className="text-[9px] font-bold uppercase tracking-wider">Auction</span>
-        </div>
-        <div className="flex flex-col items-center gap-1.5 text-slate-400 hover:text-[#0E9B00] cursor-pointer group transition-colors">
-          <FiHeart size={22} className="group-hover:text-[#0E9B00]" />
-          <span className="text-[9px] font-bold uppercase tracking-wider">Favorites</span>
-        </div>
-        <div className="flex flex-col items-center gap-1.5 text-slate-400 hover:text-[#0E9B00] cursor-pointer group transition-colors">
-          <FiMapPin size={22} className="group-hover:text-[#0E9B00]" />
-          <span className="text-[9px] font-bold uppercase tracking-wider">Maps</span>
-        </div>
-        <div className="flex flex-col items-center gap-1.5 text-slate-400 hover:text-[#0E9B00] cursor-pointer group transition-colors">
-          <FiBookOpen size={22} className="group-hover:text-[#0E9B00]" />
-          <span className="text-[9px] font-bold uppercase tracking-wider">Magazine</span>
-        </div>
-      </div>
-
-      <div className="bg-white dark:bg-slate-950 min-h-screen pb-20 xl:pl-20">
-        <div className="max-w-[1100px] mx-auto px-6 md:px-16 lg:px-24 pt-8">
+      <div className="bg-white dark:bg-slate-950 min-h-screen pb-20">
+        <div className="w-full px-6 pt-8">
 
           {/* Header */}
           <div className="mb-6 flex flex-col md:flex-row justify-between items-start md:items-center">
@@ -292,7 +268,7 @@ export default function PropertyDetailPage() {
                     </button>
                   )}
 
-                  <div className="flex-1 grid grid-cols-4 gap-4 overflow-hidden h-[80px] md:h-[120px]">
+                  <div className="flex-1 grid grid-cols-4 gap-4 overflow-hidden h-[86px]">
                     {tabMedia.slice(0, 4).map((img, idx) => {
                       const originalIdx = property.media.findIndex(m => m.url === img.url);
                       const isActive = originalIdx === activeImageIndex;
@@ -338,64 +314,67 @@ export default function PropertyDetailPage() {
             <div className="lg:col-span-2 space-y-8">
 
               {/* Description & Quick Specs Card */}
-              <div className="bg-white dark:bg-slate-900 rounded-[20px] p-6 shadow-[0_2px_10px_rgba(0,0,0,0.03)] border border-slate-100 dark:border-slate-800/50/50">
+              <div className="bg-white dark:bg-slate-900 rounded-[20px] p-6 shadow-[0_2px_10px_rgba(0,0,0,0.03)] border border-slate-100 dark:border-slate-800/50">
                 <h2 className="text-xl font-bold text-[#1D293D] mb-4">Description</h2>
                 {property.description && (
-                  <p className="text-sm text-[#626A78] leading-relaxed mb-8">
-                    {property.description.substring(0, 200)}{property.description.length > 200 ? '...' : ''}
+                  <p className="text-sm text-[#626A78] leading-relaxed mb-6">
+                    {property.description}
                   </p>
                 )}
 
-                <div className="flex items-center justify-between border-t border-slate-100 dark:border-slate-800/50 pt-6 px-2">
-                  {property.features?.bedrooms && (
-                    <div className="flex items-center gap-2">
-                      <FaBed size={18} className="text-[#1D293D]" />
-                      <span className="font-bold text-[#1D293D] text-sm">{property.features.bedrooms}</span>
-                    </div>
-                  )}
-                  {property.features?.bathrooms && (
-                    <>
-                      <div className="w-px h-6 bg-slate-200 dark:bg-slate-700"></div>
-                      <div className="flex items-center gap-2">
-                        <FaBath size={18} className="text-[#1D293D]" />
-                        <span className="font-bold text-[#1D293D] text-sm">{property.features.bathrooms}</span>
+                {/* Stats Row */}
+                {(property.features?.bedrooms || property.features?.bathrooms || property.features?.areaSqFt || property.features?.facing) && (
+                  <div className="flex items-stretch border-t border-slate-200 dark:border-slate-700 pt-5">
+                    {property.features?.bedrooms && (
+                      <div className="flex-1 flex items-center gap-2.5 px-4 first:pl-0">
+                        <FaBed size={20} className="text-[#1D293D] dark:text-slate-300 shrink-0" />
+                        <span className="font-extrabold text-[#1D293D] dark:text-white text-[15px]">{property.features.bedrooms}</span>
                       </div>
-                    </>
-                  )}
-                  {property.features?.areaSqFt && (
-                    <>
-                      <div className="w-px h-6 bg-slate-200 dark:bg-slate-700"></div>
-                      <div className="flex items-center gap-2">
-                        <FiBox size={18} className="text-[#1D293D]" />
-                        <span className="font-bold text-[#1D293D] text-sm">{formatArea(property.features.areaSqFt, property.sizeUnit || 'sq. ft')}</span>
-                      </div>
-                    </>
-                  )}
-                  {property.features?.facing && (
-                    <>
-                      <div className="w-px h-6 bg-slate-200 dark:bg-slate-700"></div>
-                      <div className="flex items-center gap-2">
-                        <FiCompass size={18} className="text-[#1D293D]" />
-                        <span className="font-bold text-[#1D293D] text-sm capitalize">{property.features.facing.replace(/_/g, ' ')}</span>
-                      </div>
-                    </>
-                  )}
-                </div>
+                    )}
+                    {property.features?.bathrooms && (
+                      <>
+                        <div className="w-px bg-slate-200 dark:bg-slate-700 self-stretch mx-1" />
+                        <div className="flex-1 flex items-center gap-2.5 px-4">
+                          <FaBath size={20} className="text-[#1D293D] dark:text-slate-300 shrink-0" />
+                          <span className="font-extrabold text-[#1D293D] dark:text-white text-[15px]">{property.features.bathrooms}</span>
+                        </div>
+                      </>
+                    )}
+                    {property.features?.areaSqFt && (
+                      <>
+                        <div className="w-px bg-slate-200 dark:bg-slate-700 self-stretch mx-1" />
+                        <div className="flex-1 flex items-center gap-2.5 px-4">
+                          <FiBox size={20} className="text-[#1D293D] dark:text-slate-300 shrink-0" />
+                          <span className="font-extrabold text-[#1D293D] dark:text-white text-[15px]">{formatArea(property.features.areaSqFt, property.sizeUnit || 'Sq.ft')}</span>
+                        </div>
+                      </>
+                    )}
+                    {property.features?.facing && (
+                      <>
+                        <div className="w-px bg-slate-200 dark:bg-slate-700 self-stretch mx-1" />
+                        <div className="flex-1 flex items-center gap-2.5 px-4 last:pr-0">
+                          <FiCompass size={20} className="text-[#1D293D] dark:text-slate-300 shrink-0" />
+                          <span className="font-extrabold text-[#1D293D] dark:text-white text-[15px] capitalize">{property.features.facing.replace(/_/g, ' ')}</span>
+                        </div>
+                      </>
+                    )}
+                  </div>
+                )}
               </div>
 
               {/* Price & Call CTA */}
-              <div className="bg-white dark:bg-slate-900 rounded-[20px] p-6 shadow-[0_2px_10px_rgba(0,0,0,0.03)] border border-slate-100 dark:border-slate-800/50/50 flex items-center justify-between">
+              <div className="bg-white dark:bg-slate-900 rounded-[20px] px-6 py-5 shadow-[0_2px_10px_rgba(0,0,0,0.03)] border border-slate-100 dark:border-slate-800/50 flex items-center justify-between">
                 <div>
-                  <p className="text-[13px] font-bold text-[#1D293D] mb-1">Price:</p>
-                  <p className="text-2xl font-extrabold text-[#1D293D]">{formatPrice(property.price)}</p>
+                  <p className="text-[11px] font-bold text-[#626A78] dark:text-slate-400 mb-0.5">Price:</p>
+                  <p className="text-[22px] font-extrabold text-[#1D293D] dark:text-white leading-tight">{formatPrice(property.price)}</p>
                 </div>
                 {user?.role !== 'vendor' && user?.role !== 'admin' && (
                   property.owner?.phone ? (
-                    <a href={`tel:${property.owner.phone}`} className="px-8 py-3.5 bg-[#0E9B00] text-white font-bold text-sm rounded-xl shadow-[0_4px_14px_rgba(14,155,0,0.25)] hover:bg-[#0c8a00] transition-colors inline-block">
+                    <a href={`tel:${property.owner.phone}`} className="px-8 py-3.5 bg-[#0E9B00] text-white font-bold text-sm rounded-full shadow-[0_4px_14px_rgba(14,155,0,0.25)] hover:bg-[#0c8a00] transition-colors inline-block">
                       Call Owner
                     </a>
                   ) : (
-                    <button disabled className="px-8 py-3.5 bg-[#0E9B00] opacity-50 text-white font-bold text-sm rounded-xl shadow-[0_4px_14px_rgba(14,155,0,0.25)] cursor-not-allowed">
+                    <button disabled className="px-8 py-3.5 bg-[#0E9B00] opacity-50 text-white font-bold text-sm rounded-full shadow-[0_4px_14px_rgba(14,155,0,0.25)] cursor-not-allowed">
                       Call Owner
                     </button>
                   )
@@ -484,91 +463,91 @@ export default function PropertyDetailPage() {
               /> */}
 
               {/* Specifications Table */}
-              <div className="bg-white dark:bg-slate-900 rounded-[20px] p-6 md:p-8 shadow-[0_2px_10px_rgba(0,0,0,0.03)] border border-slate-100 dark:border-slate-800/50/50">
-                <h3 className="text-lg font-extrabold text-[#1D293D] mb-6">Specifications</h3>
-                <div className="divide-y divide-slate-100">
+              <div className="py-2">
+                <h3 className="text-[22px] font-bold text-[#1D293D] dark:text-white mb-4">Specifications</h3>
+                <div>
                   {property.features?.bedrooms && (
-                    <div className="flex py-3">
-                      <div className="w-1/2 text-[13px] font-bold text-[#626A78]">Bedrooms</div>
-                      <div className="w-1/2 text-[13px] font-bold text-[#1D293D]">{property.features.bedrooms} BHK</div>
+                    <div className="flex items-center py-4 border-b border-slate-200 dark:border-slate-700">
+                      <span className="flex-1 text-[14px] text-[#1D293D] dark:text-slate-300">Bedrooms</span>
+                      <span className="flex-1 text-[14px] font-bold text-[#1D293D] dark:text-white">{property.features.bedrooms} BHK</span>
                     </div>
                   )}
                   {property.features?.bathrooms && (
-                    <div className="flex py-3">
-                      <div className="w-1/2 text-[13px] font-bold text-[#626A78]">Bathrooms</div>
-                      <div className="w-1/2 text-[13px] font-bold text-[#1D293D]">{property.features.bathrooms}</div>
+                    <div className="flex items-center py-4 border-b border-slate-200 dark:border-slate-700">
+                      <span className="flex-1 text-[14px] text-[#1D293D] dark:text-slate-300">Bathrooms</span>
+                      <span className="flex-1 text-[14px] font-bold text-[#1D293D] dark:text-white">{property.features.bathrooms}</span>
                     </div>
                   )}
                   {property.features?.balconies != null && (
-                    <div className="flex py-3">
-                      <div className="w-1/2 text-[13px] font-bold text-[#626A78]">Balconies</div>
-                      <div className="w-1/2 text-[13px] font-bold text-[#1D293D]">{property.features.balconies}</div>
+                    <div className="flex items-center py-4 border-b border-slate-200 dark:border-slate-700">
+                      <span className="flex-1 text-[14px] text-[#1D293D] dark:text-slate-300">Balconies</span>
+                      <span className="flex-1 text-[14px] font-bold text-[#1D293D] dark:text-white">{property.features.balconies}</span>
                     </div>
                   )}
                   {property.features?.areaSqFt && (
-                    <div className="flex py-3">
-                      <div className="w-1/2 text-[13px] font-bold text-[#626A78]">Built-up Area</div>
-                      <div className="w-1/2 text-[13px] font-bold text-[#1D293D]">{formatArea(property.features.areaSqFt, property.sizeUnit || 'sq. ft')}</div>
+                    <div className="flex items-center py-4 border-b border-slate-200 dark:border-slate-700">
+                      <span className="flex-1 text-[14px] text-[#1D293D] dark:text-slate-300">Built-up Area</span>
+                      <span className="flex-1 text-[14px] font-bold text-[#1D293D] dark:text-white">{property.features.areaSqFt?.toLocaleString('en-IN')} Sq.ft</span>
                     </div>
                   )}
                   {property.features?.floor != null && (
-                    <div className="flex py-3">
-                      <div className="w-1/2 text-[13px] font-bold text-[#626A78]">Floor</div>
-                      <div className="w-1/2 text-[13px] font-bold text-[#1D293D]">{property.features.floor}</div>
+                    <div className="flex items-center py-4 border-b border-slate-200 dark:border-slate-700">
+                      <span className="flex-1 text-[14px] text-[#1D293D] dark:text-slate-300">Floor</span>
+                      <span className="flex-1 text-[14px] font-bold text-[#1D293D] dark:text-white">{property.features.floor}</span>
                     </div>
                   )}
                   {property.features?.totalFloors && (
-                    <div className="flex py-3">
-                      <div className="w-1/2 text-[13px] font-bold text-[#626A78]">Total Floors</div>
-                      <div className="w-1/2 text-[13px] font-bold text-[#1D293D]">{property.features.totalFloors}</div>
+                    <div className="flex items-center py-4 border-b border-slate-200 dark:border-slate-700">
+                      <span className="flex-1 text-[14px] text-[#1D293D] dark:text-slate-300">Total Floors</span>
+                      <span className="flex-1 text-[14px] font-bold text-[#1D293D] dark:text-white">{property.features.totalFloors}</span>
                     </div>
                   )}
                   {property.features?.facing && (
-                    <div className="flex py-3">
-                      <div className="w-1/2 text-[13px] font-bold text-[#626A78]">Facing</div>
-                      <div className="w-1/2 text-[13px] font-bold text-[#1D293D] capitalize">{property.features.facing.replace(/_/g, ' ')}</div>
+                    <div className="flex items-center py-4 border-b border-slate-200 dark:border-slate-700">
+                      <span className="flex-1 text-[14px] text-[#1D293D] dark:text-slate-300">Facing</span>
+                      <span className="flex-1 text-[14px] font-bold text-[#1D293D] dark:text-white capitalize">{property.features.facing.replace(/_/g, ' ')}</span>
                     </div>
                   )}
                   {property.features?.parking != null && (
-                    <div className="flex py-3">
-                      <div className="w-1/2 text-[13px] font-bold text-[#626A78]">Car Parking</div>
-                      <div className="w-1/2 text-[13px] font-bold text-[#1D293D]">{property.features.parking} Covered</div>
+                    <div className="flex items-center py-4 border-b border-slate-200 dark:border-slate-700">
+                      <span className="flex-1 text-[14px] text-[#1D293D] dark:text-slate-300">Car Parking</span>
+                      <span className="flex-1 text-[14px] font-bold text-[#1D293D] dark:text-white">{property.features.parking} Covered</span>
                     </div>
                   )}
                   {property.features?.furnishing && (
-                    <div className="flex py-3">
-                      <div className="w-1/2 text-[13px] font-bold text-[#626A78]">Furnishing</div>
-                      <div className="w-1/2 text-[13px] font-bold text-[#1D293D] capitalize">{property.features.furnishing.replace(/_/g, ' ')}</div>
+                    <div className="flex items-center py-4 border-b border-slate-200 dark:border-slate-700">
+                      <span className="flex-1 text-[14px] text-[#1D293D] dark:text-slate-300">Furnishing</span>
+                      <span className="flex-1 text-[14px] font-bold text-[#1D293D] dark:text-white capitalize">{property.features.furnishing.replace(/_/g, ' ')}</span>
                     </div>
                   )}
                   {property.features?.age && (
-                    <div className="flex py-3">
-                      <div className="w-1/2 text-[13px] font-bold text-[#626A78]">Property Age</div>
-                      <div className="w-1/2 text-[13px] font-bold text-[#1D293D] capitalize">{property.features.age.replace(/_/g, ' ')}</div>
+                    <div className="flex items-center py-4 border-b border-slate-200 dark:border-slate-700">
+                      <span className="flex-1 text-[14px] text-[#1D293D] dark:text-slate-300">Property Age</span>
+                      <span className="flex-1 text-[14px] font-bold text-[#1D293D] dark:text-white capitalize">{property.features.age.replace(/_/g, ' ')}</span>
                     </div>
                   )}
                   {property.features?.possessionStatus && (
-                    <div className="flex py-3">
-                      <div className="w-1/2 text-[13px] font-bold text-[#626A78]">Possession Status</div>
-                      <div className="w-1/2 text-[13px] font-bold text-[#1D293D] capitalize">{property.features.possessionStatus.replace(/_/g, ' ')}</div>
+                    <div className="flex items-center py-4 border-b border-slate-200 dark:border-slate-700">
+                      <span className="flex-1 text-[14px] text-[#1D293D] dark:text-slate-300">Possession Status</span>
+                      <span className="flex-1 text-[14px] font-bold text-[#1D293D] dark:text-white capitalize">{property.features.possessionStatus.replace(/_/g, ' ')}</span>
                     </div>
                   )}
                   {property.propertyType && (
-                    <div className="flex py-3">
-                      <div className="w-1/2 text-[13px] font-bold text-[#626A78]">Property Type</div>
-                      <div className="w-1/2 text-[13px] font-bold text-[#1D293D] capitalize">{property.propertyType}</div>
+                    <div className="flex items-center py-4 border-b border-slate-200 dark:border-slate-700">
+                      <span className="flex-1 text-[14px] text-[#1D293D] dark:text-slate-300">Property Type</span>
+                      <span className="flex-1 text-[14px] font-bold text-[#1D293D] dark:text-white capitalize">{property.propertyType}</span>
                     </div>
                   )}
                   {property.owner?.role && (
-                    <div className="flex py-3">
-                      <div className="w-1/2 text-[13px] font-bold text-[#626A78]">Listed By</div>
-                      <div className="w-1/2 text-[13px] font-bold text-[#1D293D] capitalize">{property.owner.role}</div>
+                    <div className="flex items-center py-4 border-b border-slate-200 dark:border-slate-700">
+                      <span className="flex-1 text-[14px] text-[#1D293D] dark:text-slate-300">Listed By</span>
+                      <span className="flex-1 text-[14px] font-bold text-[#1D293D] dark:text-white capitalize">{property.owner.role}</span>
                     </div>
                   )}
                   {property.reraNumber && (
-                    <div className="flex py-3 border-b-transparent">
-                      <div className="w-1/2 text-[13px] font-bold text-[#626A78]">RERA ID</div>
-                      <div className="w-1/2 text-[13px] font-bold text-[#1D293D]">{property.reraNumber}</div>
+                    <div className="flex items-center py-4">
+                      <span className="flex-1 text-[14px] text-[#1D293D] dark:text-slate-300">RERA ID</span>
+                      <span className="flex-1 text-[14px] font-bold text-[#1D293D] dark:text-white">{property.reraNumber}</span>
                     </div>
                   )}
                 </div>

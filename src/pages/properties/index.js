@@ -266,8 +266,26 @@ export default function PropertiesPage() {
                   <h2 className="text-2xl font-bold text-[#1D293D]">{heading}</h2>
                   <p className="text-sm text-slate-500 font-semibold mt-1">{(pagination.total || 0).toLocaleString('en-IN')} results</p>
                 </div>
-                <div className="flex gap-2">
-                  <button onClick={() => changeView('grid')} className="px-4 py-2 text-sm font-bold bg-white text-[#1D293D] border border-slate-200 rounded-lg shadow-sm hover:bg-slate-50">Grid View</button>
+                <div className="flex gap-2 items-center">
+                  {/* View Toggle */}
+                  <div className="flex items-center border border-slate-200 rounded-lg bg-white overflow-hidden shadow-sm">
+                    <button
+                      onClick={() => changeView('map')}
+                      title="Map View"
+                      className={`px-3 py-2 flex items-center gap-1.5 text-[12px] font-bold transition-colors ${view === 'map' ? 'bg-[#1D293D] text-white' : 'text-slate-500 hover:bg-slate-50'}`}
+                    >
+                      <svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round"><polygon points="3 6 9 3 15 6 21 3 21 18 15 21 9 18 3 21"/><line x1="9" y1="3" x2="9" y2="18"/><line x1="15" y1="6" x2="15" y2="21"/></svg>
+                      Map
+                    </button>
+                    <button
+                      onClick={() => changeView('grid')}
+                      title="Grid View"
+                      className={`px-3 py-2 flex items-center gap-1.5 text-[12px] font-bold transition-colors ${view === 'grid' ? 'bg-[#1D293D] text-white' : 'text-slate-500 hover:bg-slate-50'}`}
+                    >
+                      <svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round"><rect x="3" y="3" width="7" height="7"/><rect x="14" y="3" width="7" height="7"/><rect x="3" y="14" width="7" height="7"/><rect x="14" y="14" width="7" height="7"/></svg>
+                      Grid
+                    </button>
+                  </div>
                   <div className="relative border border-slate-200 dark:border-slate-800 rounded-lg bg-white dark:bg-slate-900">
                     <select value={filters.sort} onChange={(e) => { setFilters({ ...filters, sort: e.target.value }); fetchProperties(); }} className="appearance-none pl-4 pr-9 py-2 bg-transparent text-sm font-bold text-[#4B566B] focus:outline-none cursor-pointer">
                       {filterOptions.sort.map((opt) => <option key={opt.value} value={opt.value}>{opt.label}</option>)}
