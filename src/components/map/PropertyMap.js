@@ -12,13 +12,13 @@ import Link from 'next/link';
 import { FiExternalLink, FiMapPin, FiSettings, FiHome, FiMap, FiNavigation } from 'react-icons/fi';
 import { formatPrice } from '@/utils/cn';
 
-export default function PropertyMap({ properties = [], isDrawingMode, onPolygonChange, polygonPoints = [], searchQuery = '', userLocation, setUserLocation }) {
+export default function PropertyMap({ properties = [], center, zoom, isDrawingMode, onPolygonChange, polygonPoints = [], searchQuery = '', userLocation, setUserLocation }) {
   const [viewState, setViewState] = useState({
-    longitude: 78.4744, // Default to Hyderabad
-    latitude: 17.3616,
-    zoom: 12,
-    pitch: 60, // 3D Isometric view
-    bearing: -17.6
+    longitude: center?.lng || 78.4744, // Default to Hyderabad
+    latitude: center?.lat || 17.3616,
+    zoom: zoom || 14,
+    pitch: 0, // Top-down view
+    bearing: 0
   });
 
   const mapRef = useRef();
@@ -27,7 +27,7 @@ export default function PropertyMap({ properties = [], isDrawingMode, onPolygonC
   const [internalUserLocation, setInternalUserLocation] = useState(null);
 
   // Map Style State
-  const [mapMode, setMapMode] = useState('default'); // 'default', 'minimal', 'satellite'
+  const [mapMode, setMapMode] = useState('minimal'); // 'default', 'minimal', 'satellite'
 
   const mapStyles = {
     default: "https://tiles.openfreemap.org/styles/liberty",
@@ -60,6 +60,19 @@ export default function PropertyMap({ properties = [], isDrawingMode, onPolygonC
   // Fit bounds when properties change
   useEffect(() => {
     if (properties && properties.length > 0 && mapRef.current) {
+      // If there is exactly one property, just center on it
+      if (properties.length === 1 && properties[0].location?.coordinates?.length === 2) {
+        const [lng, lat] = properties[0].location.coordinates;
+        mapRef.current.flyTo({
+          center: [lng, lat],
+          zoom: zoom || 15,
+          pitch: 0,
+          bearing: 0,
+          duration: 1000
+        });
+        return;
+      }
+
       let minLng = Infinity, minLat = Infinity, maxLng = -Infinity, maxLat = -Infinity;
       let hasValidCoords = false;
       properties.forEach(p => {
@@ -76,11 +89,11 @@ export default function PropertyMap({ properties = [], isDrawingMode, onPolygonC
       if (hasValidCoords && minLng !== Infinity) {
         mapRef.current.fitBounds(
           [[minLng, minLat], [maxLng, maxLat]],
-          { padding: 50, duration: 1000, maxZoom: 15 }
+          { padding: 50, duration: 1000, maxZoom: 15, pitch: 0, bearing: 0 }
         );
       }
     }
-  }, [properties]);
+  }, [properties, zoom]);
 
   // Fallback to geocoding the search query if no properties found
   useEffect(() => {
@@ -252,7 +265,8 @@ export default function PropertyMap({ properties = [], isDrawingMode, onPolygonC
                 mapRef.current?.flyTo({
                   center: [lng, lat],
                   zoom: 16,
-                  pitch: 65,
+                  pitch: 0,
+                  bearing: 0,
                   duration: 1500,
                   essential: true
                 });

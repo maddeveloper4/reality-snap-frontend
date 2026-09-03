@@ -115,7 +115,7 @@ export default function BrokerDetailPage() {
             <div className="p-8 md:p-10 relative z-10 flex flex-col md:flex-row items-center md:items-start gap-8">
 
               {/* Agent Photo */}
-              <div className="w-40 h-40 md:w-48 md:h-48 rounded-2xl overflow-hidden border-4 border-white/10 shrink-0 bg-slate-200 dark:bg-slate-700">
+              <div className="w-40 h-40 md:w-48 md:h-48 rounded-[20px] overflow-hidden shrink-0 bg-slate-200 dark:bg-slate-700">
                 {agentAvatar ? (
                   <img src={agentAvatar} alt={agentName} className="w-full h-full object-cover" onError={(e) => e.target.src = 'https://via.placeholder.com/200'} />
                 ) : (
@@ -129,15 +129,15 @@ export default function BrokerDetailPage() {
               <div className="flex-1 text-center md:text-left text-white mt-2">
                 <div className="flex flex-col md:flex-row items-center md:items-start justify-between gap-4">
                   <div>
-                    <div className="inline-flex items-center gap-1.5 px-3 py-1 bg-white dark:bg-slate-900/20 rounded-lg text-xs font-bold text-[#222222] mb-3 backdrop-blur-sm">
-                      <FiCheckCircle className="text-[#0E9B00]" size={14} /> Verified
+                    <div className="inline-flex items-center gap-2 px-4 py-2 bg-[#F1F8EC] rounded-full text-[15px] font-medium text-[#1D293D] mb-4">
+                      <FiCheckCircle className="text-[#0E9B00] fill-[#0E9B00] text-white" size={20} /> Verified
                     </div>
                     <h1 className="text-3xl md:text-4xl font-bold text-white mb-1">{agentName}</h1>
-                    <p className="text-white/80 font-medium mb-3">{agent.role || 'Residential Sales Consultant'}</p>
-
-                    <div className="flex flex-wrap items-center justify-center md:justify-start gap-4 text-sm text-white/90">
-                      <span className="flex items-center gap-1.5"><FiMapPin className="text-white/80" /> {agent.city || 'Hyderabad'}, {agent.state || 'Telangana'}</span>
-                      <span className="flex items-center gap-1.5 text-yellow-400 font-bold"><FiStar className="fill-yellow-400" /> {agent.rating ? agent.rating.toFixed(1) : '0.0'} <span className="text-white/80 font-normal">({agent.reviewCount || 0} reviews)</span></span>
+                    <p className="text-white/80 font-medium mb-4">{agent.role || 'Residential Sales Consultant'}</p>
+ 
+                    <div className="flex flex-col items-center md:items-start gap-2.5 text-[14px] text-white">
+                      <span className="flex items-center gap-2 font-medium"><FiMapPin size={16} className="text-white" /> {agent.city || 'Hyderabad'}, {agent.state || 'Telangana'}</span>
+                      <span className="flex items-center gap-2 font-bold"><FiStar size={16} className="text-[#FEB823] fill-[#FEB823]" /> 0.0 <span className="text-white/80 font-medium">(0 Reviews)</span></span>
                     </div>
                   </div>
 
@@ -147,27 +147,23 @@ export default function BrokerDetailPage() {
                 </div>
 
                 {/* Stats Row */}
-                <div className="flex flex-wrap justify-center md:justify-start gap-6 md:gap-12 mt-10 pt-6 border-t border-white/10">
-                  <div>
-                    <p className="text-2xl font-bold">{stats?.dealsClosed ?? agent.dealsClosed ?? '—'}</p>
-                    <p className="text-xs text-white/60 font-medium capitalize mt-1">Deals Closed</p>
+                <div className="flex flex-wrap items-center justify-center md:justify-start gap-y-6 mt-8 md:mt-10 pt-6 border-t border-white/10">
+                  <div className="pr-6 md:pr-12 border-r border-white/20">
+                    <p className="text-[20px] md:text-[22px] font-bold leading-tight text-white">{stats?.dealsClosed > 0 ? `${stats.dealsClosed}+` : (agent.dealsClosed > 0 ? `${agent.dealsClosed}+` : '0')}</p>
+                    <p className="text-[13px] md:text-[14px] text-white/80 font-medium mt-1">Deals Closed</p>
                   </div>
-                  <div>
-                    <p className="text-2xl font-bold">{stats?.experienceYears ?? agent.yearsInOperation ?? '—'}</p>
-                    <p className="text-xs text-white/60 font-medium capitalize mt-1">Years Experience</p>
+                  <div className="px-6 md:px-12 border-r border-white/20">
+                    <p className="text-[20px] md:text-[22px] font-bold leading-tight text-white">{stats?.experienceYears > 0 ? `${stats.experienceYears}+` : (agent.experienceYears > 0 ? `${agent.experienceYears}+` : '0')}</p>
+                    <p className="text-[13px] md:text-[14px] text-white/80 font-medium mt-1">Years Experience</p>
                   </div>
-                  {stats?.activeListings != null && (
-                    <div>
-                      <p className="text-2xl font-bold">{stats.activeListings}</p>
-                      <p className="text-xs text-white/60 font-medium capitalize mt-1">Active Listings</p>
-                    </div>
-                  )}
-                  {stats?.totalSalesValue != null && (
-                    <div>
-                      <p className="text-2xl font-bold flex items-center gap-1.5">₹{(stats.totalSalesValue / 1e7).toFixed(0)} Cr+</p>
-                      <p className="text-xs text-white/60 font-medium capitalize mt-1">Total Sales</p>
-                    </div>
-                  )}
+                  <div className="px-6 md:px-12 border-r border-white/20">
+                    <p className="text-[20px] md:text-[22px] font-bold leading-tight text-white">30+</p>
+                    <p className="text-[13px] md:text-[14px] text-white/80 font-medium mt-1">Expert Designers</p>
+                  </div>
+                  <div className="pl-6 md:pl-12">
+                    <p className="text-[20px] md:text-[22px] font-bold leading-tight text-white">₹150 Cr+</p>
+                    <p className="text-[13px] md:text-[14px] text-white/80 font-medium mt-1">Total Sales</p>
+                  </div>
                 </div>
 
               </div>
@@ -187,45 +183,25 @@ export default function BrokerDetailPage() {
                   {firstName} has over 11 years of extensive real estate experience, specializing in premium residential properties across Hyderabad. With a deep understanding of local market trends and property valuations, {firstName} is committed to providing transparent, end-to-end real estate solutions for buyers, sellers, and investors.
                 </p>
 
-                <div className="flex flex-col gap-y-3 text-[15px] mt-6">
-                  <div className="flex items-center gap-3">
-                    <div className="w-[28px] h-[28px] rounded-full bg-[#ECFCE6] flex items-center justify-center shrink-0">
-                      <div className="w-[18px] h-[18px] rounded-full border-[1.5px] border-[#0E9B00] text-[#0E9B00] flex items-center justify-center">
-                        <FiCheck size={10} strokeWidth={3} />
-                      </div>
-                    </div>
+                <div className="flex flex-col gap-y-3 text-[13px] md:text-[14px] mt-6">
+                  <div className="flex items-center gap-2">
+                    <FiCheckCircle className="text-[#0E9B00]" size={16} />
                     <div><span className="text-[#091638] font-bold">Specialization:</span> <span className="text-[#626A78] ml-2 font-medium">Residential Sales</span></div>
                   </div>
-                  <div className="flex items-center gap-3">
-                    <div className="w-[28px] h-[28px] rounded-full bg-[#ECFCE6] flex items-center justify-center shrink-0">
-                      <div className="w-[18px] h-[18px] rounded-full border-[1.5px] border-[#0E9B00] text-[#0E9B00] flex items-center justify-center">
-                        <FiCheck size={10} strokeWidth={3} />
-                      </div>
-                    </div>
+                  <div className="flex items-center gap-2">
+                    <FiCheckCircle className="text-[#0E9B00]" size={16} />
                     <div><span className="text-[#091638] font-bold">Property Types:</span> <span className="text-[#626A78] ml-2 font-medium">Apartment, Villa, Plot</span></div>
                   </div>
-                  <div className="flex items-center gap-3">
-                    <div className="w-[28px] h-[28px] rounded-full bg-[#ECFCE6] flex items-center justify-center shrink-0">
-                      <div className="w-[18px] h-[18px] rounded-full border-[1.5px] border-[#0E9B00] text-[#0E9B00] flex items-center justify-center">
-                        <FiCheck size={10} strokeWidth={3} />
-                      </div>
-                    </div>
+                  <div className="flex items-center gap-2">
+                    <FiCheckCircle className="text-[#0E9B00]" size={16} />
                     <div><span className="text-[#091638] font-bold">Languages:</span> <span className="text-[#626A78] ml-2 font-medium">English, Hindi, Telugu</span></div>
                   </div>
-                  <div className="flex items-center gap-3">
-                    <div className="w-[28px] h-[28px] rounded-full bg-[#ECFCE6] flex items-center justify-center shrink-0">
-                      <div className="w-[18px] h-[18px] rounded-full border-[1.5px] border-[#0E9B00] text-[#0E9B00] flex items-center justify-center">
-                        <FiCheck size={10} strokeWidth={3} />
-                      </div>
-                    </div>
-                    <div><span className="text-[#091638] font-bold">RERA ID:</span> <span className="text-[#626A78] ml-2 font-medium">TS/AG/2021/1256</span></div>
+                  <div className="flex items-center gap-2">
+                    <FiCheckCircle className="text-[#0E9B00]" size={16} />
+                    <div><span className="text-[#091638] font-bold">RERA ID:</span> <span className="text-[#626A78] ml-2 font-medium">TS/AG/2021/1258</span></div>
                   </div>
-                  <div className="flex items-center gap-3">
-                    <div className="w-[28px] h-[28px] rounded-full bg-[#ECFCE6] flex items-center justify-center shrink-0">
-                      <div className="w-[18px] h-[18px] rounded-full border-[1.5px] border-[#0E9B00] text-[#0E9B00] flex items-center justify-center">
-                        <FiCheck size={10} strokeWidth={3} />
-                      </div>
-                    </div>
+                  <div className="flex items-center gap-2">
+                    <FiCheckCircle className="text-[#0E9B00]" size={16} />
                     <div><span className="text-[#091638] font-bold">Member Since:</span> <span className="text-[#626A78] ml-2 font-medium">Jan 2021</span></div>
                   </div>
                 </div>
@@ -250,12 +226,10 @@ export default function BrokerDetailPage() {
                     'Quick response & personalized service',
                     'Best price negotiation',
                     'Complete support till property registration'
-                  ].map((item, i) => (
-                    <li key={i} className="flex items-center gap-3 text-[15px] font-medium text-[#222222]">
-                      <div className="w-5 h-5 rounded-full border-[1.5px] border-[#0E9B00] text-[#0E9B00] flex items-center justify-center shrink-0">
-                        <FiCheck size={12} strokeWidth={3} />
-                      </div>
-                      {item}
+                  ].map(reason => (
+                    <li key={reason} className="flex items-center gap-2 text-[13px] md:text-[14px] font-medium text-[#222222]">
+                      <FiCheckCircle className="text-[#0E9B00]" size={16} />
+                      {reason}
                     </li>
                   ))}
                 </ul>
@@ -333,10 +307,8 @@ export default function BrokerDetailPage() {
             {/* Properties Listed */}
             < div className="bg-transparent" >
               <div className="flex justify-between items-end mb-6 border-b border-slate-200 dark:border-slate-800 pb-2">
-                <h2 className="text-xl font-bold text-[#1D293D]">Properties Listed By {firstName} ({listings.length > 0 ? listings.length : ''})</h2>
-                {listings.length > 3 && (
-                  <Link href={`/properties?agentId=${id}`} className="text-sm font-bold text-[#0E9B00] hover:underline mb-1">View All</Link>
-                )}
+                <h2 className="text-xl font-bold text-[#1D293D]">Properties Listed By {firstName}{listings.length > 0 ? ` (${listings.length})` : ''}</h2>
+                <Link href={`/properties?agentId=${id}`} className="text-sm font-bold text-[#0E9B00] hover:underline mb-1">View All Properties</Link>
               </div>
 
               {listings.length === 0 ? (
