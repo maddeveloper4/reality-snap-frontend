@@ -539,25 +539,35 @@ export default function BuilderDetailPage() {
               </div>
               <div className="mb-4">
                 <label className="block text-sm font-bold text-[#1D293D] mb-2">Project Name <span className="text-red-500">*</span></label>
-                <input 
-                  type="text"
-                  className="w-full border border-slate-200 rounded-[12px] p-3 text-sm focus:outline-none focus:border-[#0E9B00]"
-                  placeholder="e.g. Prestige Shantiniketan"
+                <select 
+                  className="w-full border border-slate-200 rounded-[12px] p-3 text-sm focus:outline-none focus:border-[#0E9B00] appearance-none bg-white"
                   value={reviewForm.project}
                   onChange={(e) => setReviewForm({ ...reviewForm, project: e.target.value })}
                   required
-                />
+                >
+                  <option value="" disabled>Select a project</option>
+                  {projects?.map(p => (
+                    <option key={p._id || p.id} value={p.title}>{p.title}</option>
+                  ))}
+                  <option value="Other">Other</option>
+                </select>
               </div>
               <div className="mb-4">
                 <label className="block text-sm font-bold text-[#1D293D] mb-2">Completed Date <span className="text-red-500">*</span></label>
-                <input 
-                  type="text"
-                  className="w-full border border-slate-200 rounded-[12px] p-3 text-sm focus:outline-none focus:border-[#0E9B00]"
-                  placeholder="e.g. March 2024"
+                <select 
+                  className="w-full border border-slate-200 rounded-[12px] p-3 text-sm focus:outline-none focus:border-[#0E9B00] appearance-none bg-white"
                   value={reviewForm.completedDate}
                   onChange={(e) => setReviewForm({ ...reviewForm, completedDate: e.target.value })}
                   required
-                />
+                >
+                  <option value="" disabled>Select completion year</option>
+                  <option value="2024">2024</option>
+                  <option value="2023">2023</option>
+                  <option value="2022">2022</option>
+                  <option value="2021">2021</option>
+                  <option value="2020">2020</option>
+                  <option value="Before 2020">Before 2020</option>
+                </select>
               </div>
               <div className="mb-6">
                 <label className="block text-sm font-bold text-[#1D293D] mb-2">Your Review <span className="text-red-500">*</span></label>
