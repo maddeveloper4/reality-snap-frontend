@@ -184,72 +184,106 @@ export default function Navbar() {
               </Link>
             )}
 
-            {user ? (
-              <>
-                <div className="relative hidden sm:block">
-                  <button
-                    onClick={() => {
-                      setNotificationsOpen(!notificationsOpen);
-                      if (profileOpen) setProfileOpen(false);
-                    }}
-                    className="p-2 rounded-lg text-ink-400 hover:bg-sand-100 dark:hover:bg-white dark:bg-slate-900/5 relative"
-                  >
-                    <FiBell size={18} />
-                    {unreadCount > 0 && (
-                      <span className="absolute top-1 right-1 w-2.5 h-2.5 bg-red-500 rounded-full border-2 border-white dark:border-ink-900"></span>
-                    )}
-                  </button>
-                  {notificationsOpen && (
-                    <div className="absolute right-0 mt-2 w-80 bg-white dark:bg-ink-900 rounded-xl shadow-lg border border-ink-100 dark:border-white/10 py-2 animate-slide-up z-50">
-                      <div className="px-4 py-3 border-b border-ink-100 dark:border-white/10 flex justify-between items-center">
-                        <h3 className="text-sm font-bold text-ink-900 dark:text-white">Notifications</h3>
-                        <div className="flex gap-3">
-                          {unreadCount > 0 && (
-                            <span className="text-xs text-brand-600 cursor-pointer hover:underline" onClick={handleMarkAllRead}>Mark all as read</span>
-                          )}
-                          {notifications.length > 0 && (
-                            <span className="text-xs text-red-500 cursor-pointer hover:underline" onClick={handleClearAll}>Clear all</span>
-                          )}
-                        </div>
-                      </div>
-                      <div className="max-h-80 overflow-y-auto">
-                        {notifications.length === 0 ? (
-                          <div className="p-4 text-center text-sm text-ink-400">No new notifications</div>
-                        ) : (
-                          notifications.map((notif) => (
-                            <div
-                              key={notif._id}
-                              onClick={() => { if (!notif.isRead) markAsRead(notif._id); }}
-                              className={`p-4 border-b border-ink-50 dark:border-white/5 cursor-pointer hover:bg-sand-50 dark:hover:bg-white dark:bg-slate-900/5 ${!notif.isRead ? 'bg-brand-50/30 dark:bg-brand-900/10' : ''}`}
-                            >
-                              <div className="flex gap-3">
-                                <div className={`w-8 h-8 rounded-full flex items-center justify-center shrink-0 ${!notif.isRead ? 'bg-brand-100 text-brand-600' : 'bg-sand-100 text-ink-400'}`}>
-                                  {notif.type === 'message' ? <FiMessageSquare size={14} /> : notif.type === 'auction' ? <FiTrendingUp size={14} /> : <FiBell size={14} />}
-                                </div>
-                                <div>
-                                  <p className={`text-sm ${!notif.isRead ? 'font-semibold text-ink-900 dark:text-white' : 'text-ink-700 dark:text-slate-300'}`}>{notif.title}</p>
-                                  <p className="text-xs text-ink-500 dark:text-slate-400 mt-0.5 line-clamp-2">{notif.message}</p>
-                                  <p className="text-[10px] text-ink-400 mt-1">{new Date(notif.createdAt).toLocaleDateString()}</p>
-                                </div>
-                              </div>
-                            </div>
-                          ))
+            {user && (
+              <div className="relative hidden sm:block">
+                <button
+                  onClick={() => {
+                    setNotificationsOpen(!notificationsOpen);
+                    if (profileOpen) setProfileOpen(false);
+                    if (langOpen) setLangOpen(false);
+                  }}
+                  className="p-2 rounded-lg text-ink-400 hover:bg-sand-100 dark:hover:bg-white dark:bg-slate-900/5 relative"
+                >
+                  <FiBell size={18} />
+                  {unreadCount > 0 && (
+                    <span className="absolute top-1 right-1 w-2.5 h-2.5 bg-red-500 rounded-full border-2 border-white dark:border-ink-900"></span>
+                  )}
+                </button>
+                {notificationsOpen && (
+                  <div className="absolute right-0 mt-2 w-80 bg-white dark:bg-ink-900 rounded-xl shadow-lg border border-ink-100 dark:border-white/10 py-2 animate-slide-up z-50">
+                    <div className="px-4 py-3 border-b border-ink-100 dark:border-white/10 flex justify-between items-center">
+                      <h3 className="text-sm font-bold text-ink-900 dark:text-white">Notifications</h3>
+                      <div className="flex gap-3">
+                        {unreadCount > 0 && (
+                          <span className="text-xs text-brand-600 cursor-pointer hover:underline" onClick={handleMarkAllRead}>Mark all as read</span>
+                        )}
+                        {notifications.length > 0 && (
+                          <span className="text-xs text-red-500 cursor-pointer hover:underline" onClick={handleClearAll}>Clear all</span>
                         )}
                       </div>
-                      <div className="px-4 py-2 border-t border-ink-100 dark:border-white/10 text-center">
-                        <Link href="/notifications" onClick={() => setNotificationsOpen(false)} className="text-xs font-semibold text-brand-600 hover:text-brand-700">
-                          View All
-                        </Link>
-                      </div>
                     </div>
-                  )}
+                    <div className="max-h-80 overflow-y-auto">
+                      {notifications.length === 0 ? (
+                        <div className="p-4 text-center text-sm text-ink-400">No new notifications</div>
+                      ) : (
+                        notifications.map((notif) => (
+                          <div
+                            key={notif._id}
+                            onClick={() => { if (!notif.isRead) markAsRead(notif._id); }}
+                            className={`p-4 border-b border-ink-50 dark:border-white/5 cursor-pointer hover:bg-sand-50 dark:hover:bg-white dark:bg-slate-900/5 ${!notif.isRead ? 'bg-brand-50/30 dark:bg-brand-900/10' : ''}`}
+                          >
+                            <div className="flex gap-3">
+                              <div className={`w-8 h-8 rounded-full flex items-center justify-center shrink-0 ${!notif.isRead ? 'bg-brand-100 text-brand-600' : 'bg-sand-100 text-ink-400'}`}>
+                                {notif.type === 'message' ? <FiMessageSquare size={14} /> : notif.type === 'auction' ? <FiTrendingUp size={14} /> : <FiBell size={14} />}
+                              </div>
+                              <div>
+                                <p className={`text-sm ${!notif.isRead ? 'font-semibold text-ink-900 dark:text-white' : 'text-ink-700 dark:text-slate-300'}`}>{notif.title}</p>
+                                <p className="text-xs text-ink-500 dark:text-slate-400 mt-0.5 line-clamp-2">{notif.message}</p>
+                                <p className="text-[10px] text-ink-400 mt-1">{new Date(notif.createdAt).toLocaleDateString()}</p>
+                              </div>
+                            </div>
+                          </div>
+                        ))
+                      )}
+                    </div>
+                    <div className="px-4 py-2 border-t border-ink-100 dark:border-white/10 text-center">
+                      <Link href="/notifications" onClick={() => setNotificationsOpen(false)} className="text-xs font-semibold text-brand-600 hover:text-brand-700">
+                        View All
+                      </Link>
+                    </div>
+                  </div>
+                )}
+              </div>
+            )}
+
+            <div className="relative hidden sm:block">
+              <button
+                onClick={() => {
+                  setLangOpen(!langOpen);
+                  if (profileOpen) setProfileOpen(false);
+                  if (notificationsOpen) setNotificationsOpen(false);
+                }}
+                className="p-2 rounded-lg text-ink-400 hover:bg-sand-100 dark:hover:bg-white dark:bg-slate-900/5 flex items-center gap-1"
+              >
+                <FiGlobe size={18} />
+                <span className="text-xs font-semibold">{langLabels[lang] || 'EN'}</span>
+              </button>
+              {langOpen && (
+                <div className="absolute right-0 mt-2 w-32 bg-white dark:bg-ink-900 rounded-xl shadow-lg border border-ink-100 dark:border-white/10 py-1 animate-slide-up z-50">
+                  {Object.entries(langLabels).map(([code, label]) => (
+                    <button
+                      key={code}
+                      onClick={() => {
+                        setLang(code);
+                        setLangOpen(false);
+                      }}
+                      className={`w-full text-left px-4 py-2 text-sm hover:bg-sand-50 dark:hover:bg-white dark:bg-slate-900/5 ${lang === code ? 'text-brand-600 font-semibold' : 'text-ink-600 dark:text-slate-300'}`}
+                    >
+                      {label}
+                    </button>
+                  ))}
                 </div>
-                <div className="relative">
-                  <button onClick={() => {
-                    setProfileOpen(!profileOpen);
-                    if (notificationsOpen) setNotificationsOpen(false);
-                  }} className="flex items-center gap-2 px-2 py-1.5 rounded-lg hover:bg-sand-100 dark:hover:bg-white dark:bg-slate-900/5">
-                    <div className="w-8 h-8 rounded-full bg-brand-500 flex items-center justify-center text-white text-sm font-medium">
+              )}
+            </div>
+
+            {user ? (
+              <div className="relative">
+                <button onClick={() => {
+                  setProfileOpen(!profileOpen);
+                  if (notificationsOpen) setNotificationsOpen(false);
+                  if (langOpen) setLangOpen(false);
+                }} className="flex items-center gap-2 px-2 py-1.5 rounded-lg hover:bg-sand-100 dark:hover:bg-white dark:bg-slate-900/5">
+                  <div className="w-8 h-8 rounded-full bg-brand-500 flex items-center justify-center text-white text-sm font-medium">
                       {(user.name || user.email || '?')[0].toUpperCase()}
                     </div>
                     <span className="text-sm font-medium text-ink-700 dark:text-slate-200 hidden sm:block">
@@ -287,7 +321,6 @@ export default function Navbar() {
                     </div>
                   )}
                 </div>
-              </>
             ) : (
               <div className="hidden sm:flex items-center gap-1.5">
                 <Link href="/auth/login" className="px-3 py-2 text-sm font-medium text-ink-500 dark:text-slate-300 hover:text-brand-600 transition-colors">{t('nav.login')}</Link>
