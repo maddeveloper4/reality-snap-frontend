@@ -202,8 +202,8 @@ export default function PropertyDetailPage() {
         </div>
       </div>
 
-      <div className="bg-[#F8F9FA] min-h-screen pb-20 xl:pl-20">
-        <div className="max-w-[1024px] mx-auto px-4 md:px-8 pt-8">
+      <div className="bg-white dark:bg-slate-950 min-h-screen pb-20 xl:pl-20">
+        <div className="max-w-[1100px] mx-auto px-6 md:px-16 lg:px-24 pt-8">
 
           {/* Header */}
           <div className="mb-6 flex flex-col md:flex-row justify-between items-start md:items-center">
