@@ -133,31 +133,33 @@ export default function BuildersPage() {
                       
                       <div className="flex items-center gap-1.5 text-xs text-[#626A78] dark:text-slate-400 mb-3">
                         <FiStar className="text-yellow-400 fill-yellow-400" size={14} />
-                        <span className="font-bold text-[#1D293D] dark:text-white">{builder.rating?.toFixed(1) || '4.8'}</span>
-                        <span>({builder.totalReviews || builder.reviews || 0} Reviews)</span>
+                        <span className="font-bold text-[#1D293D] dark:text-white">{builder.rating?.toFixed(1) || '0.0'}</span>
+                        <span>({builder.totalReviews || 0} Reviews)</span>
                       </div>
                       
                       <div className="flex items-center gap-2 text-[13px] text-[#1D293D] dark:text-white font-semibold mb-4 truncate">
                         <MdLocationOn className="text-[#0E9B00] shrink-0" size={16} />
-                        {builder.location || builder.operatingCities?.[0] || 'Bangalore, Karnataka'}
+                        {builder.city || 'Location not specified'}
                       </div>
                       
                       <div className="flex gap-2 text-[12px] text-[#1D293D] font-medium">
                         <div className="flex items-center gap-1.5 px-3 py-1.5 bg-[#ECFCE6] rounded-[8px]">
                           <FiCheckCircle className="fill-[#1D293D] text-white" size={16} /> 
-                          Projects: {builder.projectsCompleted || builder.totalProjectsCompleted || 186}
+                          Projects: {builder.completedProjects || 0}
                         </div>
                         <div className="flex items-center gap-1.5 px-3 py-1.5 bg-[#ECFCE6] rounded-[8px]">
                           <FiCheckCircle className="fill-[#1D293D] text-white" size={16} /> 
-                          Ongoing: {builder.ongoingProjects?.length || builder.ongoingProjects || 87}
+                          Ongoing: {builder.ongoingProjects || 0}
                         </div>
                       </div>
                     </div>
                     
-                    <div className="mt-5 flex items-center">
-                      <div className="px-3 py-1.5 bg-[#ECFCE6] text-[#0E9B00] rounded-[8px] text-[12px] font-bold flex items-center">
-                        RERA Registered
-                      </div>
+                    <div className="mt-5 flex items-center h-[28px]">
+                      {builder.isVerified && (
+                        <div className="px-3 py-1.5 bg-[#ECFCE6] text-[#0E9B00] rounded-[8px] text-[12px] font-bold flex items-center">
+                          RERA Registered
+                        </div>
+                      )}
                     </div>
                   </div>
 
