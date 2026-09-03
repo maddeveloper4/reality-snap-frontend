@@ -20,22 +20,34 @@ export default function NotificationsPage() {
     } catch (err) { console.error(err); } finally { setLoading(false); }
   };
 
-  const markAsRead = async (id) => {
+  const markAsRead = async (id, e) => {
+    if (e) {
+      e.preventDefault();
+      e.stopPropagation();
+    }
     await notificationAPI.markRead(id);
     setNotifications(notifications.map((n) => n._id === id ? { ...n, isRead: true } : n));
   };
 
-  const markAllRead = async () => {
+  const markAllRead = async (e) => {
+    if (e) {
+      e.preventDefault();
+      e.stopPropagation();
+    }
     await notificationAPI.markAllRead();
     setNotifications(notifications.map((n) => ({ ...n, isRead: true })));
   };
 
-  const clearAll = async () => {
+  const clearAll = async (e) => {
+    if (e) {
+      e.preventDefault();
+      e.stopPropagation();
+    }
     try {
       await notificationAPI.clearAll();
       setNotifications([]);
-    } catch (e) {
-      console.error(e);
+    } catch (err) {
+      console.error(err);
     }
   };
 

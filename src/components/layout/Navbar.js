@@ -103,20 +103,28 @@ export default function Navbar() {
     } catch (e) { }
   };
 
-  const handleMarkAllRead = async () => {
+  const handleMarkAllRead = async (e) => {
+    if (e) {
+      e.preventDefault();
+      e.stopPropagation();
+    }
     try {
       await notificationAPI.markAllRead();
       setNotifications(prev => prev.map(n => ({ ...n, isRead: true })));
       setUnreadCount(0);
-    } catch (e) { }
+    } catch (err) { }
   };
 
-  const handleClearAll = async () => {
+  const handleClearAll = async (e) => {
+    if (e) {
+      e.preventDefault();
+      e.stopPropagation();
+    }
     try {
       await notificationAPI.clearAll();
       setNotifications([]);
       setUnreadCount(0);
-    } catch (e) { }
+    } catch (err) { }
   };
 
   return (
