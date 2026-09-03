@@ -14,6 +14,7 @@ import PropertyHero from '@/components/property/PropertyHero';
 import PropertyFiltersPanel from '@/components/property/PropertyFiltersPanel';
 import PropertyMapView from '@/components/property/PropertyMapView';
 import MapFiltersSubheader from '@/components/property/MapFiltersSubheader';
+import MapPropertyCard from '@/components/property/MapPropertyCard';
 
 const filterOptions = {
   sort: [{ value: 'newest', label: 'Newest First' }, { value: 'price_asc', label: 'Price: Low to High' }, { value: 'price_desc', label: 'Price: High to Low' }, { value: 'views', label: 'Most Popular' }],
@@ -239,18 +240,84 @@ export default function PropertiesPage() {
       </Head>
 
 
-      <PropertyHero 
-        isRent={isRent}
-        heroData={heroData}
-        filters={filters}
-        setFilters={setFilters}
-        handleTabClick={handleTabClick}
-        handleFilter={handleFilter}
-        isSearchFocused={isSearchFocused}
-        setIsSearchFocused={setIsSearchFocused}
-        frequentSearches={frequentSearches}
-        setShowFilters={setShowFilters}
-      />
+      {view === 'map' ? (
+        <div className="flex flex-col h-[calc(100vh-72px)] -mt-[24px] -mx-4 lg:-mx-8 overflow-hidden bg-slate-50 dark:bg-slate-900">
+          <MapFiltersSubheader 
+            filters={filters} setFilters={setFilters} handleFilter={handleFilter} 
+            activeMapDropdown={activeMapDropdown} setActiveMapDropdown={setActiveMapDropdown} 
+            handleSaveSearch={handleSaveSearch} 
+          />
+          <div className="flex flex-1 overflow-hidden">
+            <div className="w-1/2 relative h-full">
+              <PropertyMapView 
+                inline={true}
+                mapPoints={mapPoints} isDrawingMode={isDrawingMode} setIsDrawingMode={setIsDrawingMode} 
+                polygonPoints={polygonPoints} setPolygonPoints={setPolygonPoints} 
+                userLocation={userLocation} setUserLocation={setUserLocation} 
+                filters={filters} setFilters={setFilters} handleFilter={handleFilter} 
+                fetchProperties={fetchProperties} activeMapDropdown={activeMapDropdown} 
+                setActiveMapDropdown={setActiveMapDropdown} nearbyPlacesLoading={nearbyPlacesLoading} 
+                nearbyPlaces={nearbyPlaces} handleSaveSearch={handleSaveSearch} changeView={changeView} 
+              />
+            </div>
+            <div className="w-1/2 overflow-y-auto p-6 bg-[#F4F6F9] custom-scrollbar">
+              <div className="flex justify-between items-end mb-6">
+                <div>
+                  <h2 className="text-2xl font-bold text-[#1D293D]">{heading}</h2>
+                  <p className="text-sm text-slate-500 font-semibold mt-1">{(pagination.total || 0).toLocaleString('en-IN')} results</p>
+                </div>
+                <div className="flex gap-2">
+                  <button onClick={() => changeView('grid')} className="px-4 py-2 text-sm font-bold bg-white text-[#1D293D] border border-slate-200 rounded-lg shadow-sm hover:bg-slate-50">Grid View</button>
+                  <div className="relative border border-slate-200 dark:border-slate-800 rounded-lg bg-white dark:bg-slate-900">
+                    <select value={filters.sort} onChange={(e) => { setFilters({ ...filters, sort: e.target.value }); fetchProperties(); }} className="appearance-none pl-4 pr-9 py-2 bg-transparent text-sm font-bold text-[#4B566B] focus:outline-none cursor-pointer">
+                      {filterOptions.sort.map((opt) => <option key={opt.value} value={opt.value}>{opt.label}</option>)}
+                    </select>
+                    <FiChevronDown className="absolute right-3 top-1/2 -translate-y-1/2 text-slate-400 pointer-events-none" />
+                  </div>
+                </div>
+              </div>
+              
+              {loading ? (
+                <div className="grid sm:grid-cols-2 gap-4">
+                  {[...Array(6)].map((_, i) => (
+                    <div key={i} className="bg-white rounded-[20px] overflow-hidden animate-pulse border border-slate-200">
+                      <div className="h-48 bg-slate-200"></div>
+                      <div className="p-4 space-y-3"><div className="h-4 bg-slate-200 rounded w-3/4"></div></div>
+                    </div>
+                  ))}
+                </div>
+              ) : properties.length === 0 ? (
+                <div className="text-center py-20 bg-white rounded-2xl border border-slate-200">
+                  <FiMapPin className="mx-auto text-slate-300 mb-4" size={48} />
+                  <h3 className="text-lg font-bold text-[#1D293D]">No properties found</h3>
+                </div>
+              ) : (
+                <div className="grid sm:grid-cols-2 gap-4">
+                  {properties.map((property) => (
+                    <MapPropertyCard
+                      key={property._id}
+                      property={{ ...property, area: property.area ?? property.size, approvalLabel: property.isVerified ? 'RERA' : undefined, listingType: filters.listingType }}
+                    />
+                  ))}
+                </div>
+              )}
+            </div>
+          </div>
+        </div>
+      ) : (
+        <>
+          <PropertyHero 
+            isRent={isRent}
+            heroData={heroData}
+            filters={filters}
+            setFilters={setFilters}
+            handleTabClick={handleTabClick}
+            handleFilter={handleFilter}
+            isSearchFocused={isSearchFocused}
+            setIsSearchFocused={setIsSearchFocused}
+            frequentSearches={frequentSearches}
+            setShowFilters={setShowFilters}
+          />
 
       <div className="relative z-10 bg-slate-50 dark:bg-[var(--background)] w-full pt-12 pb-20">
         <div className="max-w-[1200px] mx-auto px-4">
@@ -287,10 +354,6 @@ export default function PropertiesPage() {
                 </div>
               ))}
             </div>
-          ) : view === 'map' ? (
-            <PropertyMapView 
-              mapPoints={mapPoints} isDrawingMode={isDrawingMode} setIsDrawingMode={setIsDrawingMode} polygonPoints={polygonPoints} setPolygonPoints={setPolygonPoints} userLocation={userLocation} setUserLocation={setUserLocation} filters={filters} setFilters={setFilters} handleFilter={handleFilter} fetchProperties={fetchProperties} activeMapDropdown={activeMapDropdown} setActiveMapDropdown={setActiveMapDropdown} nearbyPlacesLoading={nearbyPlacesLoading} nearbyPlaces={nearbyPlaces} handleSaveSearch={handleSaveSearch} changeView={changeView} 
-            />
           ) : view === 'split' ? (
             <div className="flex flex-col gap-6">
               <div className="flex flex-col md:flex-row md:items-start justify-between gap-4 mb-2">
@@ -377,6 +440,8 @@ export default function PropertiesPage() {
           )}
         </div>
       </div>
+      </>
+      )}
     </>
   );
 }

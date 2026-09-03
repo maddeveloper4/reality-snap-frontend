@@ -297,29 +297,37 @@ export default function PropertyMap({ properties = [], center, zoom, isDrawingMo
             closeOnClick={true}
             className="property-popup"
           >
-            <div className="w-56 overflow-hidden rounded-xl bg-white dark:bg-slate-900 shadow-xl">
+            <div className="w-64 overflow-hidden rounded-xl bg-white dark:bg-slate-900 shadow-xl border border-slate-100 dark:border-slate-800">
               {(popupInfo.media?.[0] || popupInfo.images?.[0]) && (
-                <div className="h-32 w-full bg-slate-200 dark:bg-slate-700 relative">
+                <Link href={`/properties/${popupInfo.slug || popupInfo._id}`} className="block h-36 w-full bg-slate-200 dark:bg-slate-700 relative">
                   <img src={popupInfo.media?.[0]?.url || popupInfo.images?.[0]?.url} alt={popupInfo.title} className="w-full h-full object-cover" />
-                </div>
+                </Link>
               )}
               <div className="p-3">
-                <h4 className="font-bold text-sm text-slate-900 dark:text-white truncate mb-1">{popupInfo.title}</h4>
-                <p className="text-xs text-slate-500 dark:text-slate-400 mb-2 truncate flex items-center gap-1">
-                  <FiMapPin size={10} /> {popupInfo.locality || popupInfo.city || 'Unknown Location'}
-                </p>
+                <Link href={`/properties/${popupInfo.slug || popupInfo._id}`}>
+                  <h4 className="font-bold text-sm text-[#1D293D] dark:text-white truncate mb-1 hover:text-[#0E9B00] transition-colors">{popupInfo.title || popupInfo.locality}</h4>
+                </Link>
+                
+                <div className="flex flex-wrap gap-1 mb-3 mt-2">
+                  {(popupInfo.features?.bedrooms || popupInfo.bedrooms) && (
+                    <span className="inline-flex items-center gap-1 px-1.5 py-0.5 rounded text-[10px] font-bold bg-slate-50 text-[#626A78]">
+                      {(popupInfo.features?.bedrooms || popupInfo.bedrooms)} Beds
+                    </span>
+                  )}
+                  {(popupInfo.features?.bathrooms || popupInfo.bathrooms) && (
+                    <span className="inline-flex items-center gap-1 px-1.5 py-0.5 rounded text-[10px] font-bold bg-slate-50 text-[#626A78]">
+                      {(popupInfo.features?.bathrooms || popupInfo.bathrooms)} Baths
+                    </span>
+                  )}
+                </div>
+
                 <div className="flex justify-between items-center mt-2 pt-2 border-t border-slate-100 dark:border-slate-800/50">
-                  <div className="font-bold text-[#0E9B00] text-sm">
+                  <div className="font-bold text-[#1D293D] dark:text-white text-sm">
                     {formatPrice(popupInfo.price)}
                   </div>
-                  <div className="flex gap-3">
-                    <a href={`https://www.google.com/maps/search/?api=1&query=${popupInfo.location.coordinates[1]},${popupInfo.location.coordinates[0]}`} target="_blank" rel="noopener noreferrer" className="text-xs font-bold text-slate-500 dark:text-slate-400 hover:text-slate-800 dark:text-slate-200 flex items-center gap-1 transition-colors">
-                      Maps <FiExternalLink size={10} />
-                    </a>
-                    <Link href={`/properties/${popupInfo._id}`} className="text-xs font-bold text-blue-600 hover:underline flex items-center gap-1">
-                      View <FiExternalLink size={10} />
-                    </Link>
-                  </div>
+                  <Link href={`/properties/${popupInfo.slug || popupInfo._id}`} className="px-3 py-1.5 bg-[#0E9B00] text-white rounded text-[11px] font-bold hover:bg-[#0F7715] transition-colors">
+                    View Property
+                  </Link>
                 </div>
               </div>
             </div>
