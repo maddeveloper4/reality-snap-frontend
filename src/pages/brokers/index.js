@@ -7,8 +7,9 @@ import { useAuth } from '@/context/AuthContext';
 import { CITY } from '@/utils/locations';
 import FloatingSearchBar from '@/components/common/FloatingSearchBar';
 import {
-  FiSearch, FiMapPin, FiStar, FiChevronDown, FiFilter, FiX
+  FiSearch, FiMapPin, FiStar, FiChevronDown, FiFilter, FiX, FiHome, FiTrendingUp
 } from 'react-icons/fi';
+import { TbGavel } from 'react-icons/tb';
 
 export default function BrokersPage() {
   const { t } = useLanguage();
@@ -108,8 +109,31 @@ export default function BrokersPage() {
         </div>
 
         {/* All Agents Grid */}
-        <div className="max-w-[1200px] mx-auto px-4 mt-12">
-          <h2 className="text-2xl font-bold text-[#1D293D] mb-8">All Agents</h2>
+        <div className="max-w-[1200px] mx-auto px-4 mt-8">
+          
+          {/* Top Info Cards */}
+          <div className="grid grid-cols-1 md:grid-cols-3 gap-4 mb-10">
+            <div className="bg-white dark:bg-slate-900 rounded-[20px] shadow-[0px_2px_8px_rgba(11,32,71,0.04)] border border-slate-100 dark:border-slate-800 p-6 flex flex-col items-center text-center justify-center">
+              <div className="w-12 h-12 rounded-full bg-[#ECFCE6] text-[#0E9B00] flex items-center justify-center mb-3">
+                <FiHome size={22} />
+              </div>
+              <p className="font-bold text-[14px] text-[#1D293D] leading-snug">Looking to sell?<br/>Get a free appraisal</p>
+            </div>
+            <div className="bg-white dark:bg-slate-900 rounded-[20px] shadow-[0px_2px_8px_rgba(11,32,71,0.04)] border border-slate-100 dark:border-slate-800 p-6 flex flex-col items-center text-center justify-center">
+              <div className="w-12 h-12 rounded-full bg-[#ECFCE6] text-[#0E9B00] flex items-center justify-center mb-3">
+                <FiTrendingUp size={22} />
+              </div>
+              <p className="font-bold text-[14px] text-[#1D293D] leading-snug">Follow your property<br/>to understand its value</p>
+            </div>
+            <div className="bg-white dark:bg-slate-900 rounded-[20px] shadow-[0px_2px_8px_rgba(11,32,71,0.04)] border border-slate-100 dark:border-slate-800 p-6 flex flex-col items-center text-center justify-center">
+              <div className="w-12 h-12 rounded-full bg-[#ECFCE6] text-[#0E9B00] flex items-center justify-center mb-3">
+                <TbGavel size={22} />
+              </div>
+              <p className="font-bold text-[14px] text-[#1D293D] leading-snug">See recently sold<br/>properties in your area</p>
+            </div>
+          </div>
+
+          <h2 className="text-[22px] font-bold text-[#1D293D] mb-6">All Agents</h2>
 
           {loading ? (
             <div className="grid sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-6">
@@ -121,11 +145,11 @@ export default function BrokersPage() {
               <p className="text-sm text-[#626A78]">Try adjusting your search filters or try a different location.</p>
             </div>
           ) : (
-            <div className="grid sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-6">
+            <div className="grid sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-4">
               {brokers.map((agent) => (
-                <Link key={agent._id} href={`/brokers/${agent._id}`} className="bg-white dark:bg-slate-900 rounded-2xl border border-slate-200 dark:border-slate-800 overflow-hidden hover:shadow-lg transition-shadow group flex flex-col">
+                <Link key={agent._id} href={`/brokers/${agent._id}`} className="bg-white dark:bg-slate-900 rounded-[16px] border border-[#E6E9ED] dark:border-slate-800 overflow-hidden hover:shadow-lg transition-shadow group flex flex-col">
                   {/* Photo Top Half */}
-                  <div className="h-48 bg-slate-200 dark:bg-slate-700 relative overflow-hidden shrink-0">
+                  <div className="h-44 bg-slate-200 dark:bg-slate-700 relative overflow-hidden shrink-0">
                     {agent.user?.avatar ? (
                       <img src={agent.user.avatar} alt={agent.user?.name || 'Agent'} className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500" onError={(e) => e.target.src = 'https://via.placeholder.com/300'} />
                     ) : (
@@ -134,21 +158,21 @@ export default function BrokersPage() {
                       </div>
                     )}
                   </div>
-
+ 
                   {/* Info Bottom Half */}
-                  <div className="p-5 flex-1 flex flex-col justify-between">
+                  <div className="p-4 flex-1 flex flex-col justify-between">
                     <div>
-                      <h3 className="font-bold text-[#1D293D] text-base mb-1 truncate">{agent.user?.name || 'Agent'}</h3>
-                      <div className="flex items-center gap-1.5 text-xs text-[#626A78] mb-3">
-                        <FiStar className="text-yellow-400 fill-yellow-400" size={14} />
+                      <h3 className="font-bold text-[#1D293D] text-[15px] mb-1 truncate">{agent.user?.name || 'Agent'}</h3>
+                      <div className="flex items-center gap-1.5 text-[12px] text-[#626A78] mb-2.5">
+                        <FiStar className="text-[#FEB823] fill-[#FEB823]" size={14} />
                         <span className="font-bold text-[#1D293D]">{agent.rating?.toFixed(1) || '4.8'}</span>
                         <span>({agent.totalReviews || agent.reviews || 120} Reviews)</span>
                       </div>
-                      <p className="text-[11px] text-[#4B566B] mb-1 truncate">{agent.city || 'Hyderabad'}, {agent.state || 'Telangana'}</p>
-                      <p className="text-[11px] text-[#4B566B] truncate">Specialization: {agent.specialization || 'Residential Sales'}</p>
+                      <p className="text-[12px] text-[#1D293D] font-medium mb-0.5 truncate">{agent.city || 'Hyderabad'}, {agent.state || 'Telangana'}</p>
+                      <p className="text-[12px] text-[#626A78] truncate">Specialization: {agent.specialization || 'Residential Sales'}</p>
                     </div>
-                    <div className="mt-4 pt-3 border-t border-slate-100 dark:border-slate-800/50">
-                      <p className="text-xs font-bold text-[#1D293D]">Deals Closed: {agent.dealsClosed || '150+'}</p>
+                    <div className="mt-2.5 pt-2 border-t border-slate-100 dark:border-slate-800/50">
+                      <p className="text-[12px] font-bold text-[#1D293D]">Deals Closed: {agent.dealsClosed || '150+'}</p>
                     </div>
                   </div>
                 </Link>
