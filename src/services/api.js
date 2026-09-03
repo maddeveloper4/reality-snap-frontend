@@ -567,5 +567,26 @@ export const adminAPI = {
   exportData: (params) => api.get('/admin/export', { params }),
 };
 
+export const qaAPI = {
+  getQuestions: (params) => api.get('/qa/questions', { params }),
+  getQuestion: (id) => api.get(`/qa/questions/${id}`),
+  askQuestion: (data) => api.post('/qa/questions', data),
+  updateQuestion: (id, data) => api.patch(`/qa/questions/${id}`, data),
+  deleteQuestion: (id) => api.delete(`/qa/questions/${id}`),
+  toggleHelpfulQuestion: (id) => api.post(`/qa/questions/${id}/helpful`),
+  pinQuestion: (id, isPinned) => api.patch(`/qa/questions/${id}/pin`, { isPinned }),
+  updateQuestionStatus: (id, status) => api.patch(`/qa/questions/${id}/status`, { status }),
+  reportQuestion: (id, data) => api.post(`/qa/questions/${id}/report`, data),
+  postAnswer: (id, data) => api.post(`/qa/questions/${id}/answers`, data),
+  updateAnswer: (id, answerId, data) => api.patch(`/qa/questions/${id}/answers/${answerId}`, data),
+  deleteAnswer: (id, answerId) => api.delete(`/qa/questions/${id}/answers/${answerId}`),
+  toggleHelpfulAnswer: (id, answerId) => api.post(`/qa/questions/${id}/answers/${answerId}/helpful`),
+  acceptAnswer: (id, answerId) => api.post(`/qa/questions/${id}/answers/${answerId}/accept`),
+  reportAnswer: (id, answerId, data) => api.post(`/qa/questions/${id}/answers/${answerId}/report`, data),
+  getStats: (targetType, targetId) => api.get(`/qa/stats/${targetType}/${targetId}`),
+  getMyQuestions: () => api.get('/qa/my-questions'),
+  getMyAssigned: () => api.get('/qa/my-assigned'),
+};
+
 export default api;
 

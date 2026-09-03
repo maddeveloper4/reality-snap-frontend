@@ -2,7 +2,7 @@ import { useState, useEffect } from 'react';
 import { useRouter } from 'next/router';
 import Link from 'next/link';
 import Head from 'next/head';
-import { builderAPI, reviewAPI } from '@/services/api';
+import { builderAPI, reviewAPI, qaAPI } from '@/services/api';
 
 import { 
   FiStar, FiMapPin, FiCheckCircle, FiPhone, FiMail, FiGlobe, 
@@ -26,6 +26,11 @@ export default function BuilderDetailPage() {
   const [contactForm, setContactForm] = useState({ name: '', email: '', message: '' });
   const [showQAModal, setShowQAModal] = useState(false);
   const [qaForm, setQaForm] = useState({ question: '' });
+  const [questions, setQuestions] = useState([]);
+  const [qaStats, setQaStats] = useState(null);
+  const [submittingQuestion, setSubmittingQuestion] = useState(false);
+  const [replyForm, setReplyForm] = useState({ questionId: null, content: '' });
+
   const [showReviewModal, setShowReviewModal] = useState(false);
   const [reviewForm, setReviewForm] = useState({ rating: 0, comment: '', project: '', completedMonth: '', completedYear: '' });
   const [submittingReview, setSubmittingReview] = useState(false);
@@ -176,19 +181,66 @@ export default function BuilderDetailPage() {
       setServices(builderRes.data.data.services || defaultServices);
 
       try {
-        const reviewRes = await reviewAPI.getAll({ targetType: 'builder', targetId: id });
-        setReviews(reviewRes.data.data || []);
-      } catch (reviewErr) {
-        console.warn('Failed to load reviews:', reviewErr);
-        setReviews([]);
+        const [reviewRes, qaRes, qaStatsRes] = await Promise.allSettled([
+          reviewAPI.getAll({ targetType: 'builder', targetId: id }),
+          qaAPI.getQuestions({ targetType: 'builder', targetId: id }),
+          qaAPI.getStats('builder', id)
+        ]);
+        if (reviewRes.status === 'fulfilled') setReviews(reviewRes.value.data.data || []);
+        if (qaRes.status === 'fulfilled') setQuestions(qaRes.value.data.data || []);
+        if (qaStatsRes.status === 'fulfilled') setQaStats(qaStatsRes.value.data.data || null);
+      } catch (err) {
+        console.warn('Failed to load secondary data:', err);
       }
     } catch (err) { 
       console.error(err);
       setBuilder(null);
       setProjects([]);
       setReviews([]);
+      setQuestions([]);
     } finally { setLoading(false); }
   };
+
+  const handleSubmitQuestion = async (e) => {
+    e.preventDefault();
+    if (!user) {
+      toast.error('Please login to ask a question');
+      return;
+    }
+    try {
+      setSubmittingQuestion(true);
+      await qaAPI.askQuestion({
+        targetType: 'builder',
+        targetId: id,
+        title: qaForm.question,
+        content: qaForm.question,
+      });
+      toast.success("Question submitted!");
+      setShowQAModal(false);
+      setQaForm({ question: '' });
+      const qaRes = await qaAPI.getQuestions({ targetType: 'builder', targetId: id });
+      setQuestions(qaRes.data.data || []);
+    } catch (err) {
+      toast.error(err.response?.data?.message || 'Failed to submit question');
+    } finally {
+      setSubmittingQuestion(false);
+    }
+  };
+
+  const handleSubmitReply = async (e) => {
+    e.preventDefault();
+    if (!user) return;
+    try {
+      await qaAPI.postAnswer(replyForm.questionId, { content: replyForm.content });
+      toast.success("Answer posted!");
+      setReplyForm({ questionId: null, content: '' });
+      const qaRes = await qaAPI.getQuestions({ targetType: 'builder', targetId: id });
+      setQuestions(qaRes.data.data || []);
+    } catch (err) {
+      toast.error(err.response?.data?.message || 'Failed to post answer');
+    }
+  };
+
   if (loading) return (
     <div className="max-w-6xl mx-auto px-4 py-8">
       <div className="h-64 bg-slate-200 dark:bg-slate-700 rounded-xl animate-pulse mb-6"></div>
@@ -592,15 +644,65 @@ export default function BuilderDetailPage() {
               {/* Questions & Answers */}
               <div>
                 <div className="flex justify-between items-end mb-6">
-                  <h2 className="text-2xl font-bold text-[#1D293D]">Questions & Answers</h2>
+                  <div>
+                    <h2 className="text-2xl font-bold text-[#1D293D]">Questions & Answers</h2>
+                    {qaStats && <p className="text-sm text-[#626A78] mt-1">{qaStats.answeredQuestions || 0} of {qaStats.totalQuestions || 0} questions answered</p>}
+                  </div>
                   <button onClick={() => setShowQAModal(true)} className="text-sm font-bold bg-[#0E9B00] text-white px-4 py-2 rounded-full hover:bg-[#0c8500] transition-colors">Ask a Question</button>
                 </div>
                 
                 <div className="bg-white border border-[#E9ECEF] rounded-[16px] shadow-sm divide-y divide-[#E9ECEF]">
-                  <div className="p-12 text-center">
-                    <p className="text-[#626A78] mb-4">No questions have been asked yet.</p>
-                    <button onClick={() => setShowQAModal(true)} className="text-sm font-bold bg-[#1D293D] text-white px-6 py-2 rounded-full hover:bg-slate-800 transition-colors">Be the first to ask</button>
-                  </div>
+                  {questions.length > 0 ? questions.map((q) => (
+                    <div key={q._id} className="p-6">
+                      <div className="flex items-start justify-between">
+                        <div>
+                           <h3 className="font-bold text-[#1D293D] text-base mb-1">{q.title}</h3>
+                           <p className="text-[#626A78] text-sm mb-4">{q.content}</p>
+                        </div>
+                        {q.isPinned && <span className="bg-blue-50 text-blue-600 text-[10px] uppercase font-bold px-2 py-1 rounded-md shrink-0 border border-blue-100">Pinned</span>}
+                      </div>
+
+                      {q.answers && q.answers.length > 0 ? (
+                        <div className="space-y-4 pl-4 border-l-2 border-[#E9ECEF] mt-2">
+                          {q.answers.map(a => (
+                            <div key={a._id} className="bg-slate-50 p-4 rounded-xl border border-slate-100">
+                              <div className="flex items-center gap-2 mb-2">
+                                <span className="font-bold text-[#1D293D] text-sm">{a.author?.name || 'User'}</span>
+                                {a.isOfficial && <span className="bg-[#1D293D] text-white text-[10px] uppercase font-bold px-1.5 py-0.5 rounded">Official Response</span>}
+                                {a.isAccepted && <span className="bg-[#ECFCE6] text-[#0E9B00] text-[10px] uppercase font-bold px-1.5 py-0.5 rounded border border-[#0E9B00]/20">Accepted</span>}
+                              </div>
+                              <p className="text-[#4B566B] text-sm leading-relaxed">{a.content}</p>
+                            </div>
+                          ))}
+                        </div>
+                      ) : (
+                        <p className="text-sm text-slate-400 italic pl-4 border-l-2 border-slate-100 mt-2">No answers yet.</p>
+                      )}
+
+                      {user && (
+                        <div className="mt-4 flex flex-col items-start">
+                          {replyForm.questionId === q._id ? (
+                            <form className="w-full mt-2" onSubmit={handleSubmitReply}>
+                              <textarea className="w-full text-sm border p-3 rounded-xl focus:border-[#0E9B00] focus:outline-none mb-3 resize-none bg-slate-50" rows={3} placeholder="Type your answer..." value={replyForm.content} onChange={e => setReplyForm({...replyForm, content: e.target.value})} required></textarea>
+                              <div className="flex gap-2">
+                                <button type="submit" className="text-sm bg-[#0E9B00] text-white px-5 py-2 rounded-full font-bold hover:bg-[#0c8500] transition-colors">Post Answer</button>
+                                <button type="button" onClick={() => setReplyForm({questionId: null, content: ''})} className="text-sm text-[#626A78] font-bold px-5 py-2 hover:bg-slate-100 rounded-full transition-colors">Cancel</button>
+                              </div>
+                            </form>
+                          ) : (
+                            <button onClick={() => setReplyForm({ questionId: q._id, content: '' })} className="text-sm text-[#0E9B00] font-bold hover:underline flex items-center gap-1 mt-2">
+                              <FiEdit2 size={12}/> Reply
+                            </button>
+                          )}
+                        </div>
+                      )}
+                    </div>
+                  )) : (
+                    <div className="p-12 text-center">
+                      <p className="text-[#626A78] mb-4">No questions have been asked yet.</p>
+                      <button onClick={() => setShowQAModal(true)} className="text-sm font-bold bg-[#1D293D] text-white px-6 py-2 rounded-full hover:bg-slate-800 transition-colors">Be the first to ask</button>
+                    </div>
+                  )}
                 </div>
               </div>
 
@@ -618,17 +720,19 @@ export default function BuilderDetailPage() {
             <h3 className="text-2xl font-bold text-[#1D293D] mb-2">Ask a Question</h3>
             <p className="text-[#626A78] text-sm mb-6">The builder or an authorized agent will reply to your question publicly.</p>
             
-            <form onSubmit={(e) => { e.preventDefault(); toast.success("Question submitted!"); setShowQAModal(false); }}>
+            <form onSubmit={handleSubmitQuestion}>
               <div className="mb-6">
                 <label className="block text-sm font-bold text-[#1D293D] mb-2">Your Question</label>
                 <textarea 
                   className="w-full border border-slate-200 rounded-[12px] p-4 text-sm focus:outline-none focus:border-[#0E9B00] min-h-[120px]"
                   placeholder="e.g. Do you offer customization options for the interiors?"
+                  value={qaForm.question}
+                  onChange={(e) => setQaForm({ ...qaForm, question: e.target.value })}
                   required
                 ></textarea>
               </div>
-              <button type="submit" className="w-full bg-[#0E9B00] text-white font-bold py-3 rounded-full hover:bg-[#0c8500] transition-colors">
-                Submit Question
+              <button type="submit" disabled={submittingQuestion} className="w-full bg-[#0E9B00] text-white font-bold py-3 rounded-full hover:bg-[#0c8500] transition-colors disabled:opacity-50">
+                {submittingQuestion ? 'Submitting...' : 'Submit Question'}
               </button>
             </form>
           </div>
