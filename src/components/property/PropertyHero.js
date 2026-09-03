@@ -46,11 +46,13 @@ export default function PropertyHero({
                   className={`px-6 py-2 text-sm font-semibold rounded-full transition-colors ${!isRent && !filters.propertyType && !filters.possessionStatus ? 'bg-[#0E9B00] text-white shadow-sm' : 'bg-slate-100 dark:bg-slate-700 hover:bg-slate-200 dark:hover:bg-slate-600 text-slate-700 dark:text-slate-200'}`}>
                   Buy
                 </button>
-                <button
-                  onClick={() => handleTabClick({ listingType: 'rent', propertyType: '', possessionStatus: '' })}
-                  className={`px-6 py-2 text-sm font-semibold rounded-full transition-colors ${isRent && !filters.propertyType && !filters.possessionStatus ? 'bg-[#0E9B00] text-white shadow-sm' : 'bg-slate-100 dark:bg-slate-700 hover:bg-slate-200 dark:hover:bg-slate-600 text-slate-700 dark:text-slate-200'}`}>
-                  Rent
-                </button>
+                {isRent && (
+                  <button
+                    onClick={() => handleTabClick({ listingType: 'rent', propertyType: '', possessionStatus: '' })}
+                    className={`px-6 py-2 text-sm font-semibold rounded-full transition-colors ${isRent && !filters.propertyType && !filters.possessionStatus ? 'bg-[#0E9B00] text-white shadow-sm' : 'bg-slate-100 dark:bg-slate-700 hover:bg-slate-200 dark:hover:bg-slate-600 text-slate-700 dark:text-slate-200'}`}>
+                    Rent
+                  </button>
+                )}
                 <button
                   onClick={() => handleTabClick({ propertyType: 'commercial', possessionStatus: '' })}
                   className={`px-6 py-2 text-sm font-semibold rounded-full transition-colors ${filters.propertyType === 'commercial' ? 'bg-[#0E9B00] text-white shadow-sm' : 'bg-slate-100 dark:bg-slate-700 hover:bg-slate-200 dark:hover:bg-slate-600 text-slate-700 dark:text-slate-200'}`}>
@@ -69,26 +71,42 @@ export default function PropertyHero({
               </div>
 
               <form onSubmit={handleFilter} className="flex flex-col md:flex-row gap-4 relative z-20 mt-6">
+                <div className="flex-1 flex items-center border border-slate-200 dark:border-slate-700 rounded-xl bg-white dark:bg-slate-800 relative shadow-sm">
+                  
+                  {/* Property Types Dropdown */}
+                  <div className="hidden md:flex items-center px-4 h-full border-r border-slate-200 dark:border-slate-700 text-sm font-semibold text-[#1D293D] dark:text-slate-200 shrink-0 cursor-pointer hover:bg-slate-50 dark:hover:bg-slate-700/50 rounded-l-xl">
+                    <span className="mr-2">Property Types</span>
+                    <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><path d="m6 9 6 6 6-6"/></svg>
+                  </div>
 
-                <div className="flex-1 flex items-center px-4 border border-slate-200 dark:border-slate-700 rounded-xl bg-white dark:bg-slate-800 relative">
-                  <FiMapPin className="text-slate-400 absolute left-4" />
-                  <input
-                    type="text"
-                    value={filters.search || filters.locality || ''}
-                    onChange={(e) => setFilters({ ...filters, search: e.target.value, locality: '' })}
-                    onFocus={() => setIsSearchFocused(true)}
-                    onBlur={() => setTimeout(() => setIsSearchFocused(false), 200)}
-                    placeholder="Search by location, landmark or project..."
-                    className={`w-full pl-8 pr-10 bg-transparent text-sm focus:outline-none text-slate-900 dark:text-white py-3.5 placeholder:text-slate-400`}
-                  />
-                  {(filters.search || filters.locality) && (
-                    <button type="button" onClick={() => setFilters({ ...filters, search: '', locality: '' })} className="absolute right-4 text-slate-400 hover:text-slate-600 dark:text-slate-400 focus:outline-none flex items-center justify-center p-1">
-                      <FiX size={16} />
+                  <div className="flex-1 flex items-center relative pl-4 md:pl-0">
+                    <FiMapPin className="text-slate-400 ml-4 hidden md:block" />
+                    <input
+                      type="text"
+                      value={filters.search || filters.locality || ''}
+                      onChange={(e) => setFilters({ ...filters, search: e.target.value, locality: '' })}
+                      onFocus={() => setIsSearchFocused(true)}
+                      onBlur={() => setTimeout(() => setIsSearchFocused(false), 200)}
+                      placeholder="Search by location, landmark or project..."
+                      className="w-full pl-8 md:pl-4 pr-10 bg-transparent text-sm focus:outline-none text-slate-900 dark:text-white py-3.5 placeholder:text-[#626A78]"
+                    />
+                    <FiMapPin className="text-slate-400 absolute left-4 md:hidden" />
+                    {(filters.search || filters.locality) && (
+                      <button type="button" onClick={() => setFilters({ ...filters, search: '', locality: '' })} className="absolute right-4 text-slate-400 hover:text-slate-600 dark:text-slate-400 focus:outline-none flex items-center justify-center p-1">
+                        <FiX size={16} />
+                      </button>
+                    )}
+                  </div>
+
+                  {/* Search Button integrated inside the input wrapper */}
+                  <div className="pr-1.5 py-1.5 shrink-0 hidden md:block">
+                    <button type="submit" className="px-6 py-2.5 bg-[#0E9B00] text-white font-bold rounded-lg hover:bg-[#0c8500] transition-colors flex items-center justify-center gap-2 text-sm shadow-sm">
+                      <FiSearch size={14} /> Search
                     </button>
-                  )}
+                  </div>
 
                   {isSearchFocused && frequentSearches && (
-                    <div className="absolute top-[110%] left-0 w-full md:w-[450px] bg-white dark:bg-slate-900 rounded-xl shadow-[0_10px_40px_rgba(0,0,0,0.1)] border border-slate-100 dark:border-slate-800/50 p-4 z-[60] flex flex-col gap-4 text-left max-h-[350px] overflow-y-auto">
+                    <div className="absolute top-[110%] left-0 w-full bg-white dark:bg-slate-900 rounded-xl shadow-[0_10px_40px_rgba(0,0,0,0.1)] border border-slate-100 dark:border-slate-800/50 p-4 z-[60] flex flex-col gap-4 text-left max-h-[350px] overflow-y-auto">
                       {frequentSearches.trendingLocalities?.length > 0 && (
                         <div>
                           <h4 className="text-xs font-bold text-slate-400 uppercase tracking-wider mb-2">Trending Localities</h4>
@@ -118,14 +136,10 @@ export default function PropertyHero({
                   )}
                 </div>
 
-                <div className="flex gap-2 w-full md:w-auto shrink-0 mt-4 md:mt-0">
-                  <button type="button" onClick={() => { setShowFilters(true); window.scrollTo({ top: 500, behavior: 'smooth' }); }} className="flex-1 md:w-auto px-6 bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-300 font-bold rounded-xl hover:bg-slate-200 dark:bg-slate-700 transition-colors py-3.5 border border-slate-200 dark:border-slate-800 flex items-center justify-center gap-2">
-                    <FiFilter size={16} /> Filters
-                  </button>
-                  <button type="submit" className={`flex-1 md:w-auto px-8 bg-[#0E9B00] text-white font-bold rounded-xl hover:bg-[#0F7715] transition-colors py-3.5 flex items-center justify-center gap-2`}>
-                    <FiSearch size={16} /> Search
-                  </button>
-                </div>
+                {/* Mobile Search Button */}
+                <button type="submit" className="md:hidden w-full px-8 bg-[#0E9B00] text-white font-bold rounded-xl hover:bg-[#0F7715] transition-colors py-3.5 flex items-center justify-center gap-2">
+                  <FiSearch size={16} /> Search
+                </button>
               </form>
             </div>
           )}

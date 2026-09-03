@@ -146,14 +146,7 @@ export default function BuilderDetailPage() {
 
   if (!builder) return <div className="text-center py-20"><p className="text-slate-500 dark:text-slate-400">Builder not found.</p></div>;
 
-  const services = [
-    { title: 'Residential Projects', desc: 'Premium homes crafted to elevate your lifestyle.' },
-    { title: 'Commercial Projects', desc: 'Business spaces in prime locations designed for success.' },
-    { title: 'Luxury Villas', desc: 'Exclusive villas with world-class amenities and privacy.' },
-    { title: 'Townships', desc: 'Integrated townships with a complete ecosystem.' },
-    { title: 'Apartments', desc: 'Modern apartments in the heart of the city.' },
-    { title: 'Mixed-use Developments', desc: 'Live, work, and play in one seamless environment.' },
-  ];
+
 
   return (
     <>
@@ -180,7 +173,7 @@ export default function BuilderDetailPage() {
           {/* Hero Banner with Inset Logo */}
           <div className="relative mb-8">
             <div className="w-full h-[400px] rounded-[16px] overflow-hidden bg-slate-900 shadow-sm relative">
-              <img src="https://real-estate-marketplace-uploads.s3.ap-south-1.amazonaws.com/static-assets/images/banners/hero-banner.png" alt="Builder Hero" className="w-full h-full object-cover opacity-80" onError={(e) => e.target.src='https://via.placeholder.com/1200x400'} />
+              <img src={builder.coverImage || "https://images.unsplash.com/photo-1545324418-cc1a3fa10c00?w=1600&h=400&fit=crop"} alt="Builder Hero" className="w-full h-full object-cover opacity-80" onError={(e) => e.target.src='https://via.placeholder.com/1200x400'} />
               <div className="absolute inset-0 bg-gradient-to-t from-black/50 to-transparent"></div>
             </div>
             
@@ -207,7 +200,7 @@ export default function BuilderDetailPage() {
                 )}
               </div>
               <p className="text-[15px] font-bold text-[#1D293D] flex items-center gap-1.5 mt-2">
-                <MdLocationOn className="text-[#0E9B00]" size={20} /> {builder.operatingCities?.[0] || '245, Bangalore, Karnataka'}
+                <MdLocationOn className="text-[#0E9B00]" size={20} /> {builder.city || 'Location not specified'}
               </p>
             </div>
             
@@ -232,7 +225,7 @@ export default function BuilderDetailPage() {
               <div className="bg-white rounded-[16px] p-8 border border-[#E9ECEF] shadow-[0_2px_10px_-4px_rgba(0,0,0,0.1)]">
                 <h2 className="text-[20px] font-bold text-[#1D293D] mb-4">About</h2>
                 <p className="text-[14px] text-[#626A78] leading-relaxed mb-6">
-                  {builder.description || 'Prestige Constructions is one of Hyderabad\'s leading real estate developers with over 25 years of experience delivering residential, commercial, and luxury developments. Known for quality construction, timely delivery, and customer trust, the company has successfully developed landmark projects that redefine modern living and investment opportunities.'}
+                  {builder.description || 'No description available for this builder.'}
                 </p>
                 
                 <div className="flex items-center justify-between border-t border-[#D9D9D9] pt-6">
@@ -241,7 +234,7 @@ export default function BuilderDetailPage() {
                       <FiCheckCircle size={20} />
                     </div>
                     <div>
-                      <p className="text-[15px] font-bold text-[#1D293D]">{builder.completedProjects?.length || 186}</p>
+                      <p className="text-[15px] font-bold text-[#1D293D]">{builder.completedProjects || 0}</p>
                       <p className="text-[12px] text-[#626A78]">Projects Completed</p>
                     </div>
                   </div>
@@ -251,7 +244,7 @@ export default function BuilderDetailPage() {
                       <FiClock size={20} />
                     </div>
                     <div>
-                      <p className="text-[15px] font-bold text-[#1D293D]">{builder.ongoingProjects?.length || 86}</p>
+                      <p className="text-[15px] font-bold text-[#1D293D]">{builder.ongoingProjects || 0}</p>
                       <p className="text-[12px] text-[#626A78]">Ongoing Projects</p>
                     </div>
                   </div>
@@ -261,28 +254,14 @@ export default function BuilderDetailPage() {
                       <FiCheckCircle size={20} />
                     </div>
                     <div>
-                      <p className="text-[15px] font-bold text-[#1D293D]">10K+</p>
-                      <p className="text-[12px] text-[#626A78]">Happy Families</p>
+                      <p className="text-[15px] font-bold text-[#1D293D]">{builder.totalProjects || 0}</p>
+                      <p className="text-[12px] text-[#626A78]">Total Projects</p>
                     </div>
                   </div>
                 </div>
               </div>
 
-              {/* Our Services */}
-              <div>
-                <h2 className="text-[20px] font-bold text-[#1D293D] mb-6">Our Services</h2>
-                <div className="grid sm:grid-cols-2 lg:grid-cols-3 gap-6">
-                  {services.map((service, idx) => (
-                    <div key={idx} className="bg-white border border-[#E9ECEF] rounded-[16px] p-6 text-center shadow-[0_2px_10px_-4px_rgba(0,0,0,0.05)] hover:shadow-[0_4px_15px_-4px_rgba(0,0,0,0.1)] transition-shadow flex flex-col items-center justify-center min-h-[260px]">
-                      <div className="w-[60px] h-[60px] rounded-full bg-[#ECFCE6] text-[#0E9B00] flex items-center justify-center mb-6">
-                        <FiCheckCircle size={28} />
-                      </div>
-                      <h3 className="font-bold text-[#1D293D] text-[16px] mb-4">{service.title}</h3>
-                      <p className="text-[#626A78] text-[13px] leading-relaxed px-2">{service.desc}</p>
-                    </div>
-                  ))}
-                </div>
-              </div>
+
 
             </div>
 
@@ -298,9 +277,11 @@ export default function BuilderDetailPage() {
                   </div>
                   <div>
                     <p className="font-bold text-[#091638] text-[15px]">{builder.name}</p>
-                    <a href={`tel:${builder.contactInfo?.phone || '+34555781731'}`} className="text-[#091638] text-[13px] mt-0.5 flex items-center gap-1.5 font-semibold hover:underline">
-                      <FiPhone className="text-[#091638]" size={12} /> <u>{builder.contactInfo?.phone || '+34 555 781 731'}</u>
-                    </a>
+                    {builder.contactPhone && (
+                      <a href={`tel:${builder.contactPhone}`} className="text-[#091638] text-[13px] mt-0.5 flex items-center gap-1.5 font-semibold hover:underline">
+                        <FiPhone className="text-[#091638]" size={12} /> <u>{builder.contactPhone}</u>
+                      </a>
+                    )}
                   </div>
                 </div>
 
@@ -344,74 +325,51 @@ export default function BuilderDetailPage() {
                 </form>
               </div>
 
-              {/* Builder Information Info Table */}
+              {/* Builder Info */}
               <div className="bg-white rounded-[16px] p-6 border border-[#E9ECEF] shadow-[0_2px_10px_-4px_rgba(0,0,0,0.1)]">
-                <h3 className="text-[18px] font-bold text-[#1D293D] mb-6">Builder Information</h3>
-                <ul className="space-y-5">
-                  <li className="flex items-start text-[#1D293D] text-[13px]">
-                    <div className="flex items-center w-[140px] shrink-0 font-bold">
-                      <FiPlay className="text-[#1D293D] fill-current w-3 h-3 mr-2" />
-                      Location:
+                <h3 className="text-[16px] font-bold text-[#1D293D] mb-4">Builder Information</h3>
+                <div className="space-y-4">
+                  <div className="flex justify-between items-start">
+                    <div className="flex items-center gap-2 text-[#626A78] w-[40%] shrink-0">
+                      <FiMapPin size={16} />
+                      <span className="text-[13px] font-semibold">Location:</span>
                     </div>
-                    <div className="text-[#626A78] leading-tight">
-                      {builder.operatingCities?.[0] || 'No. 57, 100 Feet Road, Bangalore, Karnataka'}
+                    <div className="text-[13px] font-medium text-[#1D293D] text-right">
+                      {builder.city || 'N/A'}
                     </div>
-                  </li>
-                  <li className="flex items-start text-[#1D293D] text-[13px]">
-                    <div className="flex items-center w-[140px] shrink-0 font-bold">
-                      <FiPlay className="text-[#1D293D] fill-current w-3 h-3 mr-2" />
-                      Company Type:
+                  </div>
+                  <div className="flex justify-between items-start">
+                    <div className="flex items-center gap-2 text-[#626A78] w-[40%] shrink-0">
+                      <FiCalendar size={16} />
+                      <span className="text-[13px] font-semibold">Founded:</span>
                     </div>
-                    <div className="text-[#626A78]">
-                      {builder.companyType || 'Private Limited'}
+                    <div className="text-[13px] font-medium text-[#1D293D] text-right">
+                      {builder.establishedYear || 'N/A'}
                     </div>
-                  </li>
-                  <li className="flex items-start text-[#1D293D] text-[13px]">
-                    <div className="flex items-center w-[140px] shrink-0 font-bold">
-                      <FiPlay className="text-[#1D293D] fill-current w-3 h-3 mr-2" />
-                      Founded:
+                  </div>
+                  {builder.contactEmail && (
+                    <div className="flex justify-between items-start">
+                      <div className="flex items-center gap-2 text-[#626A78] w-[40%] shrink-0">
+                        <FiMail size={16} />
+                        <span className="text-[13px] font-semibold">Email:</span>
+                      </div>
+                      <div className="text-[13px] font-medium text-[#0E9B00] hover:underline text-right break-all">
+                        <a href={`mailto:${builder.contactEmail}`}>{builder.contactEmail}</a>
+                      </div>
                     </div>
-                    <div className="text-[#626A78]">
-                      {builder.establishedYear || '2008'}
+                  )}
+                  {builder.website && (
+                    <div className="flex justify-between items-start">
+                      <div className="flex items-center gap-2 text-[#626A78] w-[40%] shrink-0">
+                        <FiGlobe size={16} />
+                        <span className="text-[13px] font-semibold">Website:</span>
+                      </div>
+                      <div className="text-[13px] font-medium text-[#0E9B00] hover:underline text-right break-all">
+                        <a href={builder.website} target="_blank" rel="noopener noreferrer">{builder.website}</a>
+                      </div>
                     </div>
-                  </li>
-                  <li className="flex items-start text-[#1D293D] text-[13px]">
-                    <div className="flex items-center w-[140px] shrink-0 font-bold">
-                      <FiPlay className="text-[#1D293D] fill-current w-3 h-3 mr-2" />
-                      RERA Number:
-                    </div>
-                    <div className="text-[#626A78]">
-                      {builder.reraNumbers?.[0] || 'P02400001234'}
-                    </div>
-                  </li>
-                  <li className="flex items-start text-[#1D293D] text-[13px]">
-                    <div className="flex items-center w-[140px] shrink-0 font-bold">
-                      <FiPlay className="text-[#1D293D] fill-current w-3 h-3 mr-2" />
-                      Operating Cities:
-                    </div>
-                    <div className="text-[#626A78] leading-tight">
-                      {builder.operatingCities?.join(', ') || 'Hyderabad, Bengaluru, Pune'}
-                    </div>
-                  </li>
-                  <li className="flex items-start text-[#1D293D] text-[13px]">
-                    <div className="flex items-center w-[140px] shrink-0 font-bold">
-                      <FiPlay className="text-[#1D293D] fill-current w-3 h-3 mr-2" />
-                      Email:
-                    </div>
-                    <a href={`mailto:${builder.contactInfo?.email}`} className="text-[#0056b3] hover:underline">
-                      {builder.contactInfo?.email || 'hello@prestige.com'}
-                    </a>
-                  </li>
-                  <li className="flex items-start text-[#1D293D] text-[13px]">
-                    <div className="flex items-center w-[140px] shrink-0 font-bold">
-                      <FiPlay className="text-[#1D293D] fill-current w-3 h-3 mr-2" />
-                      Website:
-                    </div>
-                    <a href={builder.contactInfo?.website} target="_blank" rel="noopener noreferrer" className="text-[#0056b3] hover:underline">
-                      {builder.contactInfo?.website || 'www.prestigeconstructions.com'}
-                    </a>
-                  </li>
-                </ul>
+                  )}
+                </div>
               </div>
             </div>
           </div>
@@ -504,13 +462,7 @@ export default function BuilderDetailPage() {
                     </div>
                   )}
                 </div>
-                {reviews.length > 0 && (
-                  <div className="mt-8">
-                    <button onClick={() => setShowReviewModal(true)} className="text-[15px] font-bold bg-[#0E9B00] text-white px-8 py-3 rounded-full hover:bg-[#0c8500] transition-colors shadow-md">
-                      Write a Review
-                    </button>
-                  </div>
-                )}
+
               </div>
 
               <div className="h-px w-full bg-[#D9D9D9]"></div>
