@@ -36,11 +36,11 @@ export default function BuildersPage() {
         <title>Builder Directory · Reality Snap</title>
         <meta name="description" content="Research verified builder profiles with completed, ongoing, and upcoming projects." />
       </Head>
-      <div className="bg-white dark:bg-slate-950 min-h-screen pb-20 xl:pl-20">
+      <div className="bg-white dark:bg-slate-950 min-h-screen pb-20">
         
-        <div className="max-w-[1100px] mx-auto px-6 md:px-16 lg:px-24 pt-8">
+        <div className="w-full">
           {/* Hero Section */}
-          <div className="relative w-full h-[320px] rounded-[24px] overflow-hidden flex flex-col items-center justify-center">
+          <div className="relative w-full h-[320px] md:h-[400px] overflow-hidden flex flex-col items-center justify-center">
             <div className="absolute inset-0">
               <img src="https://real-estate-marketplace-uploads.s3.ap-south-1.amazonaws.com/static-assets/images/banners/builders-hero.jpg" alt="Builders Hero" className="w-full h-full object-cover" onError={(e) => e.target.src = 'https://via.placeholder.com/1200x500'} />
             </div>
@@ -95,10 +95,11 @@ export default function BuildersPage() {
               </form>
             </div>
           </div>
+        </div>
 
-          {/* Top Builders Grid */}
-          <div className="mt-12">
-            <h2 className="text-[22px] font-bold text-[#091638] dark:text-white mb-6">Top Builders</h2>
+        {/* Top Builders Grid */}
+        <div className="w-full pl-4 md:pl-6 pr-4 md:pr-24 lg:pr-28 mt-12">
+          <h2 className="text-[22px] font-bold text-[#091638] dark:text-white mb-6">Top Builders</h2>
 
           {loading ? (
             <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-8">
@@ -107,10 +108,10 @@ export default function BuildersPage() {
           ) : (
             <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-8">
               {displayBuilders.map((builder) => (
-                <Link key={builder._id} href={`/builders/${builder._id}`} className="bg-white dark:bg-slate-900 rounded-2xl border border-slate-200 dark:border-slate-800 shadow-sm hover:shadow-xl transition-shadow flex flex-col group overflow-hidden">
+                <Link key={builder._id} href={`/builders/${builder._id}`} className="bg-white dark:bg-slate-900 rounded-[24px] border border-slate-200 dark:border-slate-800 shadow-sm hover:shadow-xl transition-shadow flex flex-col group overflow-hidden">
 
                   {/* Top Half: Project Image & Logo */}
-                  <div className="h-48 bg-slate-200 dark:bg-slate-700 relative overflow-hidden shrink-0">
+                  <div className="h-[220px] relative shrink-0 w-full rounded-b-[24px] overflow-hidden z-20">
                     <img
                       src={builder.coverImage || builder.projectImage || builder.images?.[0]?.url || `https://via.placeholder.com/600x400?text=${builder.name}`}
                       alt={builder.name}
@@ -121,46 +122,46 @@ export default function BuildersPage() {
                       }}
                     />
 
-                    {/* Floating Builder Logo */}
-                    <div className="absolute -bottom-6 left-6 w-16 h-16 bg-white dark:bg-slate-900 rounded-xl shadow-sm border border-slate-200 dark:border-slate-800 overflow-hidden flex items-center justify-center text-[#1D293D] dark:text-white font-bold text-2xl">
-                      <img src={builder.logo} alt={builder.name} className="w-full h-full object-contain p-1" onError={(e) => { e.target.style.display = 'none'; e.target.nextSibling.style.display = 'flex' }} />
-                      <span className="hidden w-full h-full items-center justify-center bg-[#F4F6F9]">
+                    {/* Builder Logo (Inside the image) */}
+                    <div className="absolute bottom-4 left-4 w-[76px] h-[76px] bg-white dark:bg-slate-900 rounded-[16px] shadow-sm flex items-center justify-center overflow-hidden z-30">
+                      <img src={builder.logo} alt={builder.name} className="w-full h-full object-cover" onError={(e) => { e.target.style.display = 'none'; e.target.nextSibling.style.display = 'flex' }} />
+                      <span className="hidden w-full h-full items-center justify-center bg-[#F4F6F9] text-[#1D293D] font-bold text-2xl">
                         {builder.name?.[0]?.toUpperCase()}
                       </span>
                     </div>
                   </div>
 
                   {/* Bottom Half: Builder Info */}
-                  <div className="p-6 pt-10 flex-1 flex flex-col justify-between bg-white dark:bg-slate-900 relative z-10">
+                  <div className="px-5 pt-6 pb-5 flex-1 flex flex-col justify-between bg-white dark:bg-slate-900 relative z-10">
                     <div className="flex-1 min-w-0">
-                      <h3 className="text-lg font-bold text-[#1D293D] dark:text-white mb-1.5 truncate">{builder.name}</h3>
+                      <h3 className="text-[20px] font-bold text-[#091638] dark:text-white mb-2 truncate">{builder.name}</h3>
 
-                      <div className="flex items-center gap-1.5 text-xs text-[#626A78] dark:text-slate-400 mb-3">
-                        <FiStar className="text-yellow-400 fill-yellow-400" size={14} />
-                        <span className="font-bold text-[#1D293D] dark:text-white">{builder.rating?.toFixed(1) || '0.0'}</span>
-                        <span>({builder.reviewCount || 0} Reviews)</span>
+                      <div className="flex items-center gap-2 text-[14px] text-[#091638] dark:text-slate-300 mb-4">
+                        <FiStar className="text-[#FFB800] fill-[#FFB800]" size={18} />
+                        <span className="font-bold">{builder.rating?.toFixed(1) || '0.0'}</span>
+                        <span className="text-[#626A78]">({builder.reviewCount || 0} Reviews)</span>
                       </div>
 
-                      <div className="flex items-center gap-2 text-[13px] text-[#1D293D] dark:text-white font-semibold mb-4 truncate">
-                        <MdLocationOn className="text-[#0E9B00] shrink-0" size={16} />
+                      <div className="flex items-center gap-2 text-[15px] text-[#091638] dark:text-white font-semibold mb-5 truncate">
+                        <MdLocationOn className="text-[#0E9B00] shrink-0" size={20} />
                         {builder.city || 'Location not specified'}
                       </div>
 
-                      <div className="flex gap-2 text-[12px] text-[#1D293D] font-medium">
-                        <div className="flex items-center gap-1.5 px-3 py-1.5 bg-[#ECFCE6] rounded-[8px]">
-                          <FiCheckCircle className="fill-[#1D293D] text-white" size={16} />
+                      <div className="flex gap-2 text-[14px] text-[#091638] font-medium">
+                        <div className="flex items-center gap-1.5 px-3 py-1.5 bg-[#F2FCEE] rounded-full">
+                          <FiCheckCircle className="fill-[#1D293D] text-white" size={18} />
                           Projects: {builder.completedProjects || 0}
                         </div>
-                        <div className="flex items-center gap-1.5 px-3 py-1.5 bg-[#ECFCE6] rounded-[8px]">
-                          <FiCheckCircle className="fill-[#1D293D] text-white" size={16} />
+                        <div className="flex items-center gap-1.5 px-3 py-1.5 bg-[#F2FCEE] rounded-full">
+                          <FiCheckCircle className="fill-[#1D293D] text-white" size={18} />
                           Ongoing: {builder.ongoingProjects || 0}
                         </div>
                       </div>
                     </div>
 
-                    <div className="mt-5 flex items-center h-[28px]">
+                    <div className="mt-5 flex items-center h-[32px]">
                       {builder.isVerified && (
-                        <div className="px-3 py-1.5 bg-[#ECFCE6] text-[#0E9B00] rounded-[8px] text-[12px] font-bold flex items-center">
+                        <div className="px-4 py-1.5 bg-[#F2FCEE] text-[#0E9B00] rounded-full text-[13px] font-bold flex items-center">
                           RERA Registered
                         </div>
                       )}
@@ -172,7 +173,6 @@ export default function BuildersPage() {
             </div>
           )}
         </div>
-      </div>
       </div>
     </>
   );

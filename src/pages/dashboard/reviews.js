@@ -2,7 +2,7 @@ import { useEffect, useState } from 'react';
 import { useRouter } from 'next/router';
 import { useAuth } from '@/context/AuthContext';
 import Navbar from '@/components/layout/Navbar';
-import { reviewAPI } from '@/services/api';
+import { reviewAPI, builderAPI, vendorAPI, agentAPI } from '@/services/api';
 import toast from 'react-hot-toast';
 import { FiStar, FiTrash2, FiEdit2, FiAlertCircle } from 'react-icons/fi';
 import WriteReviewModal from '@/components/reviews/WriteReviewModal';
@@ -17,7 +17,7 @@ export default function DashboardReviews() {
   // For buyers editing a review
   const [editReviewModal, setEditReviewModal] = useState({ isOpen: false, review: null });
 
-  const isBusiness = user?.role === 'vendor' || user?.role === 'builder';
+  const isBusiness = user?.role === 'vendor' || user?.role === 'builder' || user?.role === 'agent';
   const pageTitle = isBusiness ? 'Customer Reviews' : 'My Reviews';
 
   useEffect(() => {
@@ -32,11 +32,31 @@ export default function DashboardReviews() {
   const fetchReviews = async () => {
     setLoading(true);
     try {
-      // If business (vendor/builder), fetch reviews targeting them.
-      // If buyer/agent/owner, fetch reviews written by them.
+      let targetId = user._id;
+
+      if (isBusiness) {
+        if (user.role === 'builder') {
+          const { data } = await builderAPI.getMyProfile();
+          targetId = data.data?._id;
+        } else if (user.role === 'vendor') {
+          const { data } = await vendorAPI.getMyProfile();
+          targetId = data.data?._id;
+        } else if (user.role === 'agent') {
+          const { data } = await agentAPI.getAll({ user: user._id });
+          if (data.data && data.data.length > 0) {
+            targetId = data.data[0]._id;
+          }
+        }
+      }
+
+      if (!targetId && isBusiness) {
+         setReviews([]);
+         return;
+      }
+
       const params = isBusiness 
-        ? { targetType: user.role, targetId: user._id } 
-        : { targetType: 'property', targetId: '000000000000000000000000' };
+        ? { targetType: user.role, targetId } 
+        : { targetType: 'property', targetId: '000000000000000000000000' }; // TODO: buyer reviews logic
         
       const { data } = await reviewAPI.getAll(params);
       setReviews(data.data || []);
