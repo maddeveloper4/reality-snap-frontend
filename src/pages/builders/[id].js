@@ -11,6 +11,7 @@ import {
 } from 'react-icons/fi';
 import { useAuth } from '@/context/AuthContext';
 import toast from 'react-hot-toast';
+import { MdLocationOn } from 'react-icons/md';
 
 export default function BuilderDetailPage() {
   const router = useRouter();
@@ -207,8 +208,8 @@ export default function BuilderDetailPage() {
                   </span>
                 )}
               </div>
-              <p className="text-[#626A78] flex items-center gap-2">
-                <FiMapPin className="text-slate-400" /> {builder.operatingCities?.[0] || 'India'}
+              <p className="text-[15px] font-bold text-[#1D293D] flex items-center gap-1.5 mt-2">
+                <MdLocationOn className="text-[#0E9B00]" size={20} /> {builder.operatingCities?.[0] || '245, Bangalore, Karnataka'}
               </p>
             </div>
             
