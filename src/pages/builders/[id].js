@@ -504,8 +504,8 @@ export default function BuilderDetailPage() {
                       </p>
                       {/* Project + Completed */}
                       <div className="flex flex-col gap-1 text-sm pt-4 border-t border-[#E9ECEF]">
-                        {review.project && <span><span className="font-bold text-[#1D293D]">Project:</span> <span className="text-[#0E9B00]">{review.project}</span></span>}
-                        {review.completedDate && <span><span className="font-bold text-[#1D293D]">Completed:</span> <span className="text-[#0E9B00]">{review.completedDate}</span></span>}
+                        {review.project && <span><span className="font-bold text-[#1D293D]">Project:</span> <span className="text-[#626A78]">{review.project}</span></span>}
+                        {review.completedDate && <span><span className="font-bold text-[#1D293D]">Completed:</span> <span className="text-[#626A78]">{review.completedDate}</span></span>}
                       </div>
                     </div>
                   )) : (
