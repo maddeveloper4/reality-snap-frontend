@@ -22,9 +22,20 @@ export default function VendorDetailPage() {
   const [showAllProjects, setShowAllProjects] = useState(false);
   const [showAllReviews, setShowAllReviews] = useState(false);
   const [isReviewModalOpen, setIsReviewModalOpen] = useState(false);
-  const [contactForm, setContactForm] = useState({ name: '', email: '', message: '' });
+  const [contactForm, setContactForm] = useState({ name: '', email: '', phone: '', message: '' });
   const [showQuoteModal, setShowQuoteModal] = useState(false);
   const [quoteForm, setQuoteForm] = useState({ name: '', email: '', phone: '', message: '' });
+
+  useEffect(() => {
+    if (user) {
+      setContactForm((prev) => ({
+        ...prev,
+        name: prev.name || user.name || '',
+        email: prev.email || user.email || '',
+        phone: prev.phone || user.phone || '',
+      }));
+    }
+  }, [user]);
 
   // Slots State
   const [slots, setSlots] = useState([]);
@@ -76,6 +87,21 @@ export default function VendorDetailPage() {
       setShowQuoteModal(false);
       setQuoteForm({ name: '', email: '', phone: '', message: '' });
     } catch (err) { toast.error('Failed to request quote'); }
+  };
+
+  const handleContactSubmit = async (e) => {
+    e.preventDefault();
+    if (!contactForm.phone || contactForm.phone.trim().length < 5) {
+      toast.error('Please provide a valid contact phone number (min 5 digits)');
+      return;
+    }
+    try {
+      await vendorAPI.requestQuote(id, contactForm);
+      toast.success('Your message has been sent to the vendor!');
+      setContactForm({ name: user?.name || '', email: user?.email || '', phone: user?.phone || '', message: '' });
+    } catch (err) {
+      toast.error(err.response?.data?.message || 'Failed to send message');
+    }
   };
 
   const handleBookSlot = async (e) => {
@@ -424,11 +450,12 @@ export default function VendorDetailPage() {
                   </div>
                 </div>
 
-                <form onSubmit={(e) => e.preventDefault()} className="space-y-4">
+                <form onSubmit={handleContactSubmit} className="space-y-4">
                   <div>
                     <label className="block text-xs font-bold text-[#1D293D] dark:text-white mb-1.5">Name</label>
                     <input
                       type="text"
+                      required
                       placeholder="Your full name"
                       className="w-full px-4 py-2.5 bg-[#F4F6F9] dark:bg-slate-950 border border-slate-200 dark:border-slate-800 rounded-xl text-sm focus:outline-none focus:border-[#0E9B00] focus:ring-1 focus:ring-[#0E9B00]"
                       value={contactForm.name}
@@ -439,6 +466,7 @@ export default function VendorDetailPage() {
                     <label className="block text-xs font-bold text-[#1D293D] dark:text-white mb-1.5">Email</label>
                     <input
                       type="email"
+                      required
                       placeholder="Your email address"
                       className="w-full px-4 py-2.5 bg-[#F4F6F9] dark:bg-slate-950 border border-slate-200 dark:border-slate-800 rounded-xl text-sm focus:outline-none focus:border-[#0E9B00] focus:ring-1 focus:ring-[#0E9B00]"
                       value={contactForm.email}
@@ -446,8 +474,20 @@ export default function VendorDetailPage() {
                     />
                   </div>
                   <div>
+                    <label className="block text-xs font-bold text-[#1D293D] dark:text-white mb-1.5">Phone Number</label>
+                    <input
+                      type="tel"
+                      required
+                      placeholder="Your phone number"
+                      className="w-full px-4 py-2.5 bg-[#F4F6F9] dark:bg-slate-950 border border-slate-200 dark:border-slate-800 rounded-xl text-sm focus:outline-none focus:border-[#0E9B00] focus:ring-1 focus:ring-[#0E9B00]"
+                      value={contactForm.phone}
+                      onChange={e => setContactForm({ ...contactForm, phone: e.target.value })}
+                    />
+                  </div>
+                  <div>
                     <label className="block text-xs font-bold text-[#1D293D] dark:text-white mb-1.5">Message</label>
                     <textarea
+                      required
                       placeholder="I'm interested in..."
                       rows={4}
                       className="w-full px-4 py-3 bg-[#F4F6F9] dark:bg-slate-950 border border-slate-200 dark:border-slate-800 rounded-xl text-sm focus:outline-none focus:border-[#0E9B00] focus:ring-1 focus:ring-[#0E9B00] resize-none"

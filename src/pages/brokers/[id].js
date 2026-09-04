@@ -2,8 +2,10 @@ import { useState, useEffect } from 'react';
 import { useRouter } from 'next/router';
 import Link from 'next/link';
 import Head from 'next/head';
+import { useAuth } from '@/context/AuthContext';
 import { agentAPI, reviewAPI, qaAPI } from '@/services/api';
 import { useLanguage } from '@/context/LanguageContext';
+import toast from 'react-hot-toast';
 import DatePicker from 'react-datepicker';
 import 'react-datepicker/dist/react-datepicker.css';
 
@@ -17,6 +19,7 @@ export default function BrokerDetailPage() {
   const router = useRouter();
   const { id } = router.query;
   const { t } = useLanguage();
+  const { user } = useAuth();
   const [agent, setAgent] = useState(null);
   const [listings, setListings] = useState([]);
   const [stats, setStats] = useState(null);
@@ -25,7 +28,18 @@ export default function BrokerDetailPage() {
   const [notFound, setNotFound] = useState(false);
 
   // Contact Form State
-  const [contactForm, setContactForm] = useState({ name: '', email: '', message: '' });
+  const [contactForm, setContactForm] = useState({ name: '', email: '', phone: '', message: '' });
+
+  useEffect(() => {
+    if (user) {
+      setContactForm((prev) => ({
+        ...prev,
+        name: prev.name || user.name || '',
+        email: prev.email || user.email || '',
+        phone: prev.phone || user.phone || '',
+      }));
+    }
+  }, [user]);
   
   // Q&A State
   const [questions, setQuestions] = useState([]);
@@ -100,6 +114,21 @@ export default function BrokerDetailPage() {
       console.error(err);
     } finally {
       setSubmittingReview(false);
+    }
+  };
+
+  const handleContactSubmit = async (e) => {
+    e.preventDefault();
+    if (!contactForm.phone || contactForm.phone.trim().length < 5) {
+      toast.error('Please enter a valid phone number (min 5 digits)');
+      return;
+    }
+    try {
+      await agentAPI.inquire(id, contactForm);
+      toast.success('Your message has been sent to the agent!');
+      setContactForm({ name: user?.name || '', email: user?.email || '', phone: user?.phone || '', message: '' });
+    } catch (err) {
+      toast.error(err.response?.data?.message || 'Failed to send message');
     }
   };
 
@@ -293,11 +322,12 @@ export default function BrokerDetailPage() {
                     </div>
                   </div>
 
-                  <form onSubmit={(e) => e.preventDefault()} className="space-y-4">
+                  <form onSubmit={handleContactSubmit} className="space-y-4">
                     <div>
                       <label className="block text-[14px] font-bold text-[#091638] dark:text-slate-200 mb-1.5">Name</label>
                       <input
                         type="text"
+                        required
                         placeholder="Your full name"
                         className="w-full h-[48px] px-4 bg-white dark:bg-slate-900 border border-[#E6E9ED] rounded-[8px] text-[14px] text-[#091638] dark:text-slate-100 placeholder-[#999999] focus:outline-none focus:border-[#0E9B00]"
                         value={contactForm.name}
@@ -308,6 +338,7 @@ export default function BrokerDetailPage() {
                       <label className="block text-[14px] font-bold text-[#091638] dark:text-slate-200 mb-1.5">Email</label>
                       <input
                         type="email"
+                        required
                         placeholder="Your email"
                         className="w-full h-[48px] px-4 bg-white dark:bg-slate-900 border border-[#E6E9ED] rounded-[8px] text-[14px] text-[#091638] dark:text-slate-100 placeholder-[#999999] focus:outline-none focus:border-[#0E9B00]"
                         value={contactForm.email}
@@ -315,8 +346,20 @@ export default function BrokerDetailPage() {
                       />
                     </div>
                     <div>
+                      <label className="block text-[14px] font-bold text-[#091638] dark:text-slate-200 mb-1.5">Phone Number</label>
+                      <input
+                        type="tel"
+                        required
+                        placeholder="Your phone number"
+                        className="w-full h-[48px] px-4 bg-white dark:bg-slate-900 border border-[#E6E9ED] rounded-[8px] text-[14px] text-[#091638] dark:text-slate-100 placeholder-[#999999] focus:outline-none focus:border-[#0E9B00]"
+                        value={contactForm.phone}
+                        onChange={e => setContactForm({ ...contactForm, phone: e.target.value })}
+                      />
+                    </div>
+                    <div>
                       <label className="block text-[14px] font-bold text-[#091638] dark:text-slate-200 mb-1.5">Message</label>
                       <textarea
+                        required
                         placeholder="Your message"
                         rows={4}
                         className="w-full px-4 py-3 bg-white dark:bg-slate-900 border border-[#E6E9ED] rounded-[8px] text-[14px] text-[#091638] dark:text-slate-100 placeholder-[#999999] focus:outline-none focus:border-[#0E9B00] resize-none min-h-[110px]"

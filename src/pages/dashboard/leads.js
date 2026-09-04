@@ -5,13 +5,17 @@ import { useAuth } from '@/context/AuthContext';
 import { leadAPI, vendorInquiryAPI } from '@/services/api';
 import { timeAgo } from '@/utils/cn';
 import { FiBarChart2, FiUsers, FiSettings, FiList, FiDollarSign, FiPlus, FiEdit2, FiTrash2, FiEye, FiHome, FiHeart, FiPhone, FiMail, FiDownload, FiFilter, FiCheck, FiStar, FiZap, FiAward, FiLock, FiBell, FiMoreVertical, FiMapPin, FiCheckCircle, FiClock, FiSearch, FiChevronDown, FiUploadCloud, FiMessageSquare } from 'react-icons/fi';
+import toast from 'react-hot-toast';
 
 
 const statusColors = {
   new: 'bg-brand-100 text-brand-700',
   contacted: 'bg-yellow-100 text-yellow-700',
   interested: 'bg-green-100 text-green-700',
+  qualified: 'bg-green-100 text-green-700',
   not_interested: 'bg-red-100 text-red-700',
+  lost: 'bg-red-100 text-red-700',
+  rejected: 'bg-red-100 text-red-700',
   closed: 'bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-300',
 };
 
@@ -70,8 +74,12 @@ export default function DashboardLeads() {
   const handleStatusUpdate = async (id, status) => {
     try {
       await leadAPI.updateStatus(id, { status });
-      setLeads(leads.map(l => l._id === id ? { ...l, status } : l));
-    } catch (err) { console.error(err); }
+      setLeads(prev => prev.map(l => l._id === id ? { ...l, status } : l));
+      toast.success('Lead status updated');
+    } catch (err) { 
+      console.error(err);
+      toast.error('Failed to update lead status');
+    }
   };
 
   const handleExport = async () => {
@@ -122,14 +130,14 @@ export default function DashboardLeads() {
                 <FiStar size={18} />
                 <span className="text-xs font-bold uppercase tracking-wider">Interested</span>
               </div>
-              <p className="text-3xl font-extrabold text-green-700 dark:text-green-300">{leads.filter(l => l.status === 'interested').length}</p>
+              <p className="text-3xl font-extrabold text-green-700 dark:text-green-300">{leads.filter(l => l.status === 'interested' || l.status === 'qualified').length}</p>
             </div>
             <div className="bg-blue-50 dark:bg-blue-900/20 p-5 rounded-xl border border-blue-100 dark:border-blue-800/30 shadow-sm">
               <div className="flex items-center gap-3 text-blue-600 dark:text-blue-400 mb-2">
                 <FiAward size={18} />
                 <span className="text-xs font-bold uppercase tracking-wider">Closed</span>
               </div>
-              <p className="text-3xl font-extrabold text-blue-700 dark:text-blue-300">{leads.filter(l => l.status === 'closed').length}</p>
+              <p className="text-3xl font-extrabold text-blue-700 dark:text-blue-300">{leads.filter(l => l.status === 'closed' || l.status === 'lost' || l.status === 'not_interested' || l.status === 'rejected').length}</p>
             </div>
           </div>
 
@@ -202,15 +210,22 @@ export default function DashboardLeads() {
             const columns = [
               { id: 'new', label: 'New Lead', color: 'border-brand-500 bg-brand-50 dark:bg-brand-900/20 text-brand-700 dark:text-brand-400' },
               { id: 'contacted', label: 'Contacted', color: 'border-yellow-500 bg-yellow-50 dark:bg-yellow-900/20 text-yellow-700 dark:text-yellow-400' },
-              { id: 'interested', label: 'Interested / Quote Sent', color: 'border-green-500 bg-green-50 dark:bg-green-900/20 text-green-700 dark:text-green-400' },
-              { id: 'closed', label: 'Closed / Won', color: 'border-blue-500 bg-blue-50 dark:bg-blue-900/20 text-blue-700 dark:text-blue-400' }
+              { id: 'interested', label: 'Interested / Qualified', color: 'border-green-500 bg-green-50 dark:bg-green-900/20 text-green-700 dark:text-green-400' },
+              { id: 'closed', label: 'Closed / Won / Lost', color: 'border-blue-500 bg-blue-50 dark:bg-blue-900/20 text-blue-700 dark:text-blue-400' }
             ];
 
             return (
               <div className="grid grid-cols-1 md:grid-cols-4 gap-6 overflow-x-auto pb-4">
                 {columns.map(col => {
-                  // Fallback undefined status to 'new'
-                  const colLeads = leads.filter(l => (l.status || 'new') === col.id || (col.id === 'closed' && l.status === 'not_interested'));
+                  // Filter leads matching column status
+                  const colLeads = leads.filter(l => {
+                    const s = l.status || 'new';
+                    if (col.id === 'new') return s === 'new';
+                    if (col.id === 'contacted') return s === 'contacted';
+                    if (col.id === 'interested') return s === 'interested' || s === 'qualified';
+                    if (col.id === 'closed') return s === 'closed' || s === 'lost' || s === 'not_interested' || s === 'rejected';
+                    return false;
+                  });
                   
                   return (
                     <div key={col.id} className="flex flex-col min-w-[280px]">
@@ -249,17 +264,27 @@ export default function DashboardLeads() {
                             </div>
                             
                             <div className="pt-3 border-t border-slate-100 dark:border-slate-800 flex items-center justify-between">
-                              <select 
-                                value={lead.status || 'new'} 
-                                onChange={(e) => handleStatusUpdate(lead._id, e.target.value)} 
-                                className="text-xs font-semibold bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 text-slate-700 dark:text-slate-300 rounded-lg px-2 py-1.5 focus:outline-none focus:border-brand-500 cursor-pointer"
-                              >
-                                <option value="new">New</option>
-                                <option value="contacted">Contacted</option>
-                                <option value="interested">Interested</option>
-                                <option value="not_interested">Lost</option>
-                                <option value="closed">Won/Closed</option>
-                              </select>
+                              {(() => {
+                                const currentStatus = (lead.status === 'qualified' || lead.status === 'interested')
+                                  ? 'qualified'
+                                  : (lead.status === 'lost' || lead.status === 'not_interested' || lead.status === 'rejected')
+                                  ? 'lost'
+                                  : (lead.status || 'new');
+
+                                return (
+                                  <select 
+                                    value={currentStatus} 
+                                    onChange={(e) => handleStatusUpdate(lead._id, e.target.value)} 
+                                    className="text-xs font-semibold bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 text-slate-700 dark:text-slate-300 rounded-lg px-2 py-1.5 focus:outline-none focus:border-brand-500 cursor-pointer"
+                                  >
+                                    <option value="new">New</option>
+                                    <option value="contacted">Contacted</option>
+                                    <option value="qualified">Qualified / Interested</option>
+                                    <option value="lost">Lost / Rejected</option>
+                                    <option value="closed">Won / Closed</option>
+                                  </select>
+                                );
+                              })()}
                               
                               {lead.userId && (
                                 <button onClick={() => router.push(`/dashboard/chat?user=${lead.userId}`)} className="p-1.5 text-brand-600 hover:bg-brand-50 rounded-lg transition-colors tooltip-trigger" title="Quick Reply via Chat">

@@ -59,9 +59,13 @@ export default function DashboardListings() {
   const handleDelete = async (id) => {
     if (!window.confirm('Delete this listing?')) return;
     try {
-      await propertyAPI.deleteListing(id);
+      await propertyAPI.delete(id);
       setListings(listings.filter(l => l._id !== id));
-    } catch (err) { console.error(err); }
+      toast.success('Listing deleted successfully');
+    } catch (err) {
+      console.error(err);
+      toast.error(err.response?.data?.message || 'Failed to delete listing');
+    }
   };
 
   const handleStatusChange = async (id, status) => {

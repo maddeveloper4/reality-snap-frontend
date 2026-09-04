@@ -23,7 +23,18 @@ export default function BuilderDetailPage() {
   
   const { user } = useAuth();
   
-  const [contactForm, setContactForm] = useState({ name: '', email: '', message: '' });
+  const [contactForm, setContactForm] = useState({ name: '', email: '', phone: '', message: '' });
+
+  useEffect(() => {
+    if (user) {
+      setContactForm((prev) => ({
+        ...prev,
+        name: prev.name || user.name || '',
+        email: prev.email || user.email || '',
+        phone: prev.phone || user.phone || '',
+      }));
+    }
+  }, [user]);
   const [showQAModal, setShowQAModal] = useState(false);
   const [qaForm, setQaForm] = useState({ question: '' });
   const [questions, setQuestions] = useState([]);
@@ -120,10 +131,19 @@ export default function BuilderDetailPage() {
     }
   };
 
-  const handleSubmitContact = (e) => {
+  const handleSubmitContact = async (e) => {
     e.preventDefault();
-    toast.success('Your message has been sent to the builder.');
-    setContactForm({ name: '', email: '', message: '' });
+    if (!contactForm.phone || contactForm.phone.trim().length < 5) {
+      toast.error('Please enter a valid phone number (min 5 digits)');
+      return;
+    }
+    try {
+      await builderAPI.inquire(id, contactForm);
+      toast.success('Your message has been sent to the builder!');
+      setContactForm({ name: user?.name || '', email: user?.email || '', phone: user?.phone || '', message: '' });
+    } catch (err) {
+      toast.error(err.response?.data?.message || 'Failed to send message');
+    }
   };
 
   const handleVerifyAward = async (awardId) => {
@@ -415,11 +435,12 @@ export default function BuilderDetailPage() {
                   </div>
                 </div>
 
-                <form onSubmit={(e) => e.preventDefault()} className="space-y-4">
+                <form onSubmit={handleSubmitContact} className="space-y-4">
                   <div>
                     <label className="block text-[13px] font-bold text-[#091638] mb-1.5">Name</label>
                     <input 
                       type="text" 
+                      required
                       placeholder="Your full name" 
                       className="w-full px-4 py-2.5 bg-white border border-[#D9D9D9] rounded-[8px] text-[14px] text-[#1D293D] focus:outline-none focus:border-[#0E9B00]"
                       value={contactForm.name}
@@ -430,6 +451,7 @@ export default function BuilderDetailPage() {
                     <label className="block text-[13px] font-bold text-[#091638] mb-1.5">Email</label>
                     <input 
                       type="email" 
+                      required
                       placeholder="Your email" 
                       className="w-full px-4 py-2.5 bg-white border border-[#D9D9D9] rounded-[8px] text-[14px] text-[#1D293D] focus:outline-none focus:border-[#0E9B00]"
                       value={contactForm.email}
@@ -437,8 +459,20 @@ export default function BuilderDetailPage() {
                     />
                   </div>
                   <div>
+                    <label className="block text-[13px] font-bold text-[#091638] mb-1.5">Phone Number</label>
+                    <input 
+                      type="tel" 
+                      required
+                      placeholder="Your phone number" 
+                      className="w-full px-4 py-2.5 bg-white border border-[#D9D9D9] rounded-[8px] text-[14px] text-[#1D293D] focus:outline-none focus:border-[#0E9B00]"
+                      value={contactForm.phone}
+                      onChange={e => setContactForm({...contactForm, phone: e.target.value})}
+                    />
+                  </div>
+                  <div>
                     <label className="block text-[13px] font-bold text-[#091638] mb-1.5">Message</label>
                     <textarea 
+                      required
                       placeholder="Your message" 
                       rows={4}
                       className="w-full px-4 py-2.5 bg-white border border-[#D9D9D9] rounded-[8px] text-[14px] text-[#1D293D] focus:outline-none focus:border-[#0E9B00] resize-none"

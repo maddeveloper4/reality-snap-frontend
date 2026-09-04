@@ -25,11 +25,12 @@ export default function WonAuctionsPage() {
   const fetchWonAuctions = async () => {
     try {
       const res = await auctionAPI.getWon();
-      // Assume res.data.data contains the list of won auctions
-      setAuctions(res.data?.data || []);
+      const list = Array.isArray(res.data?.data)
+        ? res.data.data
+        : (res.data?.data?.auctions || []);
+      setAuctions(list);
     } catch (error) {
       console.error('Failed to fetch won auctions:', error);
-      // For now, if the API isn't implemented, we just fallback to empty state
       setAuctions([]);
     } finally {
       setLoading(false);

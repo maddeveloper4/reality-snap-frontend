@@ -69,6 +69,17 @@ export default function PropertyDetailPage() {
     }
   }, [id]);
 
+  useEffect(() => {
+    if (user) {
+      setContactForm((prev) => ({
+        ...prev,
+        name: prev.name || user.name || '',
+        email: prev.email || user.email || '',
+        phone: prev.phone || user.phone || '',
+      }));
+    }
+  }, [user]);
+
   const fetchProperty = async () => {
     try {
       const { data } = await propertyAPI.getOne(id);
@@ -129,6 +140,10 @@ export default function PropertyDetailPage() {
   const handleContactSubmit = async (e) => {
     e.preventDefault();
     if (!user) return router.push('/auth/login');
+    if (!contactForm.phone || contactForm.phone.trim().length < 5) {
+      toast.error('Please enter a valid phone number (min 5 digits)');
+      return;
+    }
     setSending(true);
     try {
       await leadAPI.create({
@@ -144,7 +159,7 @@ export default function PropertyDetailPage() {
       toast.success('Message sent successfully!');
       setContactForm({ ...contactForm, message: '' });
     } catch (err) {
-      toast.error('Failed to send message');
+      toast.error(err.response?.data?.message || 'Failed to send message');
     } finally {
       setSending(false);
     }
@@ -808,6 +823,18 @@ export default function PropertyDetailPage() {
                           className="w-full px-4 py-3 bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-xl text-xs focus:outline-none focus:border-[#344186] disabled:opacity-60 disabled:bg-slate-50 dark:bg-slate-800/50 shadow-sm"
                           value={contactForm.email}
                           onChange={e => setContactForm({ ...contactForm, email: e.target.value })}
+                        />
+                      </div>
+                      <div>
+                        <label className="block text-[11px] font-bold text-[#344186] mb-1.5">Phone Number</label>
+                        <input
+                          type="tel"
+                          required
+                          disabled={property.status !== 'available'}
+                          placeholder="Your phone number"
+                          className="w-full px-4 py-3 bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-xl text-xs focus:outline-none focus:border-[#344186] disabled:opacity-60 disabled:bg-slate-50 dark:bg-slate-800/50 shadow-sm"
+                          value={contactForm.phone}
+                          onChange={e => setContactForm({ ...contactForm, phone: e.target.value })}
                         />
                       </div>
                       <div>
