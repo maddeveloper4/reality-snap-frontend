@@ -44,11 +44,12 @@ export default function BrokerDetailPage() {
     (async () => {
       setLoading(true);
       try {
-        const [agentRes, statsRes, reviewsRes, qaRes] = await Promise.all([
+        const [agentRes, statsRes, reviewsRes, qaRes, propertiesRes] = await Promise.all([
           agentAPI.getOne(id).catch(() => ({ data: { data: null } })),
           agentAPI.getStats(id).catch(() => ({ data: { data: null } })),
           reviewAPI.getAll({ targetId: id, targetType: 'agent', limit: 6 }).catch(() => ({ data: { data: [] } })),
-          qaAPI.getQuestions({ targetType: 'agent', targetId: id }).catch(() => ({ data: { data: [] } }))
+          qaAPI.getQuestions({ targetType: 'agent', targetId: id }).catch(() => ({ data: { data: [] } })),
+          agentAPI.getProperties(id).catch(() => ({ data: { data: { properties: [] } } }))
         ]);
 
         // agentAPI.getOne returns { data: { data: agentObject } }
@@ -59,13 +60,15 @@ export default function BrokerDetailPage() {
           return;
         }
 
+        const agentListings = propertiesRes.data?.data?.properties || propertiesRes.data?.data || [];
+
         // Handle both response shapes: { agent, listings } or flat agent object
         if (agentData.agent) {
           setAgent(agentData.agent);
-          setListings(agentData.listings || []);
+          setListings(agentData.listings?.length ? agentData.listings : agentListings);
         } else {
           setAgent(agentData);
-          setListings([]);
+          setListings(agentListings);
         }
 
         if (statsRes.data?.data) setStats(statsRes.data.data);
@@ -153,7 +156,7 @@ export default function BrokerDetailPage() {
               {/* Agent Photo */}
               <div className="w-40 h-40 md:w-48 md:h-48 rounded-[20px] overflow-hidden shrink-0 bg-slate-200 dark:bg-slate-700">
                 {agentAvatar ? (
-                  <img src={agentAvatar} alt={agentName} className="w-full h-full object-cover" onError={(e) => e.target.src = 'https://via.placeholder.com/200'} />
+                  <img src={agentAvatar} alt={agentName} className="w-full h-full object-cover" onError={(e) => { e.target.onerror = null; e.target.src = 'https://via.placeholder.com/200'; }} />
                 ) : (
                   <div className="w-full h-full flex items-center justify-center bg-[#0E9B00] text-white text-5xl font-bold">
                     {agentName[0]?.toUpperCase()}

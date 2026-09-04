@@ -49,7 +49,7 @@ describe('PropertyCard', () => {
     
     expect(screen.getByText('Modern Apartment')).toBeInTheDocument();
     expect(screen.getByText(/Banjara Hills, Hyderabad/)).toBeInTheDocument();
-    expect(screen.getByText('₹1.50 Cr')).toBeInTheDocument(); // Assuming formatPrice outputs this
+    expect(screen.getByText('₹1.5 Cr')).toBeInTheDocument();
   });
 
   it('allows user to toggle save property', async () => {

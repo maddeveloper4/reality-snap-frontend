@@ -185,7 +185,7 @@ export default function VendorDetailPage() {
               <div className="bg-white dark:bg-slate-900 rounded-2xl shadow-sm border border-slate-100 dark:border-slate-800/50 p-8">
                 <h2 className="text-xl font-bold text-[#1D293D] dark:text-white mb-4">About</h2>
                 <p className="text-sm text-[#4B566B] dark:text-slate-400 leading-relaxed mb-8">
-                  {vendor.description}
+                  {vendor.description || vendor.about}
                 </p>
 
                 <div className="flex flex-wrap gap-4">
@@ -396,12 +396,6 @@ export default function VendorDetailPage() {
                   <div className="text-center py-8 bg-slate-50 dark:bg-slate-800/50 rounded-xl border border-dashed border-slate-200 dark:border-slate-800 mb-6">
                     <p className="text-sm text-slate-500 dark:text-slate-400">No reviews yet for this vendor.</p>
                   </div>
-                )}
-
-                {user?.role !== 'admin' && (
-                  <button onClick={() => setIsReviewModalOpen(true)} className="px-6 py-2 bg-[#0E9B00] text-white text-sm font-bold rounded-lg hover:bg-[#0F7715] transition-colors">
-                    Write a Review
-                  </button>
                 )}
               </div>
 

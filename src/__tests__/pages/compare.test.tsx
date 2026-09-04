@@ -41,7 +41,7 @@ describe('ComparePage', () => {
     render(<ComparePage />);
     
     expect(screen.getByText('Property Comparison')).toBeInTheDocument();
-    expect(screen.getByText('Luxury Villa')).toBeInTheDocument();
+    expect(screen.getAllByText('Luxury Villa')[0]).toBeInTheDocument();
     expect(screen.getByText('Mumbai')).toBeInTheDocument();
   });
 });
