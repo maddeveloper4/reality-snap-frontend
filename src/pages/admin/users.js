@@ -200,8 +200,8 @@ export default function AdminUsers() {
             </select>
           </div>
 
-          <div className="bg-white dark:bg-slate-800 rounded-xl border border-slate-200 dark:border-slate-700 overflow-hidden">
-            <table className="w-full text-sm">
+          <div className="bg-white dark:bg-slate-800 rounded-xl border border-slate-200 dark:border-slate-700 overflow-x-auto">
+            <table className="w-full text-sm min-w-[640px]">
               <thead><tr className="border-b border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-800">
                 <th className="text-left px-4 py-3 text-slate-500 dark:text-slate-400 font-medium">User</th>
                 <th className="text-left px-4 py-3 text-slate-500 dark:text-slate-400 font-medium">Role</th>
