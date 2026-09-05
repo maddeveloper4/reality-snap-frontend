@@ -442,34 +442,52 @@ export default function BrokerDetailPage() {
               {reviews.length === 0 ? (
                 <p className="text-sm text-slate-400 py-4">No reviews yet.</p>
               ) : (
-                <div className="flex gap-6 overflow-hidden relative pb-4">
-                  <button className="absolute left-0 top-1/2 -translate-y-1/2 w-8 h-8 rounded-full bg-slate-200 dark:bg-slate-700 shadow-sm flex items-center justify-center text-slate-500 dark:text-slate-400 hover:text-white hover:bg-[#0E9B00] z-10 transition-colors">
+                <div className="flex items-center relative">
+                  <button className="absolute -left-4 md:-left-6 top-1/2 -translate-y-1/2 w-8 h-8 rounded-full bg-slate-200 dark:bg-slate-700 shadow-sm flex items-center justify-center text-slate-500 hover:text-white hover:bg-[#0E9B00] z-10 transition-colors">
                     <FiChevronLeft />
                   </button>
-                  {reviews.map((review, i) => (
-                    <div key={review._id || i} className="flex-1 min-w-[350px] border border-[#E6E9ED] rounded-[20px] p-5 bg-white dark:bg-slate-900 shadow-[0px_1px_2px_rgba(11,32,71,0.04),_0px_6px_20px_rgba(11,32,71,0.06)]">
-                      <div className="flex items-center gap-3 mb-4">
-                        <div className="w-[60px] h-[60px] rounded-full bg-[#1D293D] text-white flex items-center justify-center font-bold text-xl overflow-hidden shrink-0">
-                          {(review.userName || review.user?.name || 'U').charAt(0).toUpperCase()}
-                        </div>
+                  <div className="flex gap-[12px] overflow-x-auto scrollbar-hide py-4 w-full snap-x snap-mandatory px-1 md:px-0">
+                    {reviews.map((review, i) => (
+                      <div key={review._id || i} className="shrink-0 border border-[#E6E9ED] rounded-[20px] p-[20px] bg-white snap-center flex flex-col justify-between" style={{ width: '394px', maxWidth: '394px', minWidth: '394px', height: '296px' }}>
                         <div>
-                          <p className="font-semibold text-[#000000] text-[20px] leading-tight">{review.userName || review.user?.name}</p>
-                          <p className="text-[18px] font-medium text-[#999999] mt-0.5">{review.user?.city || 'Hyderabad'}</p>
+                          {/* Header: avatar + name/location */}
+                          <div className="flex justify-between items-start mb-4">
+                            <div className="flex items-center gap-3">
+                              <div className="w-12 h-12 rounded-full bg-[#1D293D] text-white flex items-center justify-center font-bold text-lg shrink-0">
+                                {(review.userName || review.user?.name || 'U').charAt(0).toUpperCase()}
+                              </div>
+                              <div>
+                                <p className="font-bold text-[#1D293D] text-[16px] leading-tight mb-1">{review.userName || review.user?.name}</p>
+                                <p className="text-[14px] text-[#626A78] leading-tight">{review.user?.city || 'Hyderabad'}</p>
+                              </div>
+                            </div>
+                          </div>
+                          {/* Rating number + stars */}
+                          <div className="flex items-center gap-2 mb-3">
+                            <span className="font-bold text-[#1D293D] text-[14px]">{review.rating?.toFixed(1) || '5.0'}</span>
+                            <div className="flex gap-0.5">
+                              {[...Array(5)].map((_, idx) => (
+                                <FiStar key={idx} className={idx < (review.rating || 5) ? "fill-[#F1B105] text-[#F1B105]" : "text-slate-300"} size={16} />
+                              ))}
+                            </div>
+                          </div>
+                          {/* Review text */}
+                          <p className="text-[#4B566B] leading-relaxed mb-4 line-clamp-4 text-[14px]">
+                            {review.comment}
+                          </p>
+                        </div>
+                        {/* Project + Completed */}
+                        <div className="flex flex-col gap-1 text-[13px]">
+                          {review.createdAt ? (
+                            <span><span className="font-bold text-[#1D293D]">Date:</span> <span className="text-[#626A78]">{new Date(review.createdAt).toLocaleDateString('en-IN', { month: 'short', year: 'numeric' })}</span></span>
+                          ) : (
+                            <span><span className="font-bold text-[#1D293D]">Date:</span> <span className="text-[#626A78]">N/A</span></span>
+                          )}
                         </div>
                       </div>
-                      <div className="flex items-center gap-1 mb-4">
-                        <span className="text-[16px] font-bold text-[#000000] mr-2">{review.rating?.toFixed(1)}</span>
-                        {[...Array(5)].map((_, idx) => (
-                          <FiStar key={idx} className={idx < review.rating ? 'fill-[#FEB823] text-[#FEB823]' : 'text-slate-300'} size={24} />
-                        ))}
-                      </div>
-                      <p className="text-[16px] text-[#222222] leading-relaxed mb-5">{review.comment}</p>
-                      {review.createdAt && (
-                        <span className="text-sm text-[#626A78]">{new Date(review.createdAt).toLocaleDateString('en-IN', { month: 'short', year: 'numeric' })}</span>
-                      )}
-                    </div>
-                  ))}
-                  <button className="absolute right-0 top-1/2 -translate-y-1/2 w-8 h-8 rounded-full bg-[#0E9B00] text-white shadow-sm flex items-center justify-center hover:bg-[#0F7715] z-10 transition-colors">
+                    ))}
+                  </div>
+                  <button className="absolute -right-4 md:-right-6 top-1/2 -translate-y-1/2 w-8 h-8 rounded-full bg-[#0E9B00] text-white shadow-sm flex items-center justify-center hover:bg-[#0F7715] z-10 transition-colors">
                     <FiChevronRight />
                   </button>
                 </div>
