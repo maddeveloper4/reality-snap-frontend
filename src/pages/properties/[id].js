@@ -274,30 +274,30 @@ export default function PropertyDetailPage() {
               if (tabMedia.length === 0) return null;
 
               return (
-                <div className="flex items-center gap-4">
+                <div className="relative flex items-center">
                   {tabMedia.length > 1 && (
                     <button 
                       onClick={() => setActiveImageIndex(prev => (prev > 0 ? prev - 1 : property.media.length - 1))}
-                      className="w-10 h-10 shrink-0 rounded-full bg-[#E9ECEF] hover:bg-slate-300 flex items-center justify-center text-slate-500 dark:text-slate-400 transition-colors">
-                      <FiArrowLeft size={18} />
+                      className="absolute left-0 z-10 w-8 h-8 sm:w-10 sm:h-10 -ml-2 sm:-ml-4 rounded-full bg-white dark:bg-slate-800 border border-slate-200 dark:border-slate-700 hover:bg-slate-100 flex items-center justify-center text-slate-500 dark:text-slate-400 shadow-md transition-colors">
+                      <FiArrowLeft size={16} />
                     </button>
                   )}
 
-                  <div className="flex-1 grid grid-cols-4 gap-4 overflow-hidden h-[86px]">
-                    {tabMedia.slice(0, 4).map((img, idx) => {
+                  <div className="flex-1 flex overflow-x-auto gap-2 sm:gap-4 scrollbar-hide py-2 px-6 sm:px-8 snap-x">
+                    {tabMedia.map((img, idx) => {
                       const originalIdx = property.media.findIndex(m => m.url === img.url);
                       const isActive = originalIdx === activeImageIndex;
                       
                       return (
-                        <div key={idx} className={`rounded-[16px] overflow-hidden relative cursor-pointer shadow-sm group border-[3px] transition-all ${isActive ? 'border-[#1D293D]' : 'border-transparent'}`} onClick={() => {
+                        <div key={idx} className={`shrink-0 w-20 h-20 sm:w-24 sm:h-24 md:w-[160px] md:h-[86px] rounded-[12px] md:rounded-[16px] overflow-hidden relative cursor-pointer shadow-sm group border-[2px] sm:border-[3px] transition-all snap-center ${isActive ? 'border-[#1D293D] dark:border-white scale-105' : 'border-transparent'}`} onClick={() => {
                           if (originalIdx !== -1) setActiveImageIndex(originalIdx);
                         }}>
                           {img.type === 'video' || img.url?.match(/\.(mp4|webm|mov|m4v|ogg|mkv)$/i) ? (
                             <>
                               <video src={img.url} className={`w-full h-full object-cover transition-opacity ${isActive ? 'opacity-100' : 'opacity-80 group-hover:opacity-100'}`} />
                               <div className="absolute inset-0 flex items-center justify-center bg-black/20 group-hover:bg-black/10 transition-colors">
-                                <div className="w-8 h-8 rounded-full bg-white dark:bg-slate-900/90 flex items-center justify-center text-[#1D293D] shadow-sm">
-                                  <svg className="w-4 h-4 ml-0.5" fill="currentColor" viewBox="0 0 24 24"><path d="M8 5v14l11-7z" /></svg>
+                                <div className="w-6 h-6 sm:w-8 sm:h-8 rounded-full bg-white dark:bg-slate-900/90 flex items-center justify-center text-[#1D293D] shadow-sm">
+                                  <svg className="w-3 h-3 sm:w-4 sm:h-4 ml-0.5" fill="currentColor" viewBox="0 0 24 24"><path d="M8 5v14l11-7z" /></svg>
                                 </div>
                               </div>
                             </>
@@ -312,8 +312,8 @@ export default function PropertyDetailPage() {
                   {tabMedia.length > 1 && (
                     <button 
                       onClick={() => setActiveImageIndex(prev => (prev < property.media.length - 1 ? prev + 1 : 0))}
-                      className="w-10 h-10 shrink-0 rounded-full bg-[#032D60] hover:bg-[#021d3d] flex items-center justify-center text-white shadow-md transition-colors">
-                      <FiArrowRight size={18} />
+                      className="absolute right-0 z-10 w-8 h-8 sm:w-10 sm:h-10 -mr-2 sm:-mr-4 rounded-full bg-white dark:bg-slate-800 border border-slate-200 dark:border-slate-700 hover:bg-slate-100 flex items-center justify-center text-slate-500 dark:text-slate-400 shadow-md transition-colors">
+                      <FiArrowRight size={16} />
                     </button>
                   )}
                 </div>
@@ -339,39 +339,30 @@ export default function PropertyDetailPage() {
 
                 {/* Stats Row */}
                 {(property.features?.bedrooms || property.features?.bathrooms || property.features?.areaSqFt || property.features?.facing) && (
-                  <div className="flex items-stretch border-t border-slate-200 dark:border-slate-700 pt-5">
+                  <div className="grid grid-cols-2 sm:grid-cols-4 gap-y-4 gap-x-2 border-t border-slate-200 dark:border-slate-700 pt-5">
                     {property.features?.bedrooms && (
-                      <div className="flex-1 flex items-center gap-2.5 px-4 first:pl-0">
-                        <FaBed size={20} className="text-[#1D293D] dark:text-slate-300 shrink-0" />
-                        <span className="font-extrabold text-[#1D293D] dark:text-white text-[15px]">{property.features.bedrooms}</span>
+                      <div className="flex items-center gap-2">
+                        <FaBed size={18} className="text-[#1D293D] dark:text-slate-300 shrink-0" />
+                        <span className="font-extrabold text-[#1D293D] dark:text-white text-[14px] sm:text-[15px] truncate">{property.features.bedrooms}</span>
                       </div>
                     )}
                     {property.features?.bathrooms && (
-                      <>
-                        <div className="w-px bg-slate-200 dark:bg-slate-700 self-stretch mx-1" />
-                        <div className="flex-1 flex items-center gap-2.5 px-4">
-                          <FaBath size={20} className="text-[#1D293D] dark:text-slate-300 shrink-0" />
-                          <span className="font-extrabold text-[#1D293D] dark:text-white text-[15px]">{property.features.bathrooms}</span>
-                        </div>
-                      </>
+                      <div className="flex items-center gap-2">
+                        <FaBath size={18} className="text-[#1D293D] dark:text-slate-300 shrink-0" />
+                        <span className="font-extrabold text-[#1D293D] dark:text-white text-[14px] sm:text-[15px] truncate">{property.features.bathrooms}</span>
+                      </div>
                     )}
                     {property.features?.areaSqFt && (
-                      <>
-                        <div className="w-px bg-slate-200 dark:bg-slate-700 self-stretch mx-1" />
-                        <div className="flex-1 flex items-center gap-2.5 px-4">
-                          <FiBox size={20} className="text-[#1D293D] dark:text-slate-300 shrink-0" />
-                          <span className="font-extrabold text-[#1D293D] dark:text-white text-[15px]">{formatArea(property.features.areaSqFt, property.sizeUnit || 'Sq.ft')}</span>
-                        </div>
-                      </>
+                      <div className="flex items-center gap-2 overflow-hidden">
+                        <FiBox size={18} className="text-[#1D293D] dark:text-slate-300 shrink-0" />
+                        <span className="font-extrabold text-[#1D293D] dark:text-white text-[14px] sm:text-[15px] truncate">{formatArea(property.features.areaSqFt, property.sizeUnit || 'Sq.ft')}</span>
+                      </div>
                     )}
                     {property.features?.facing && (
-                      <>
-                        <div className="w-px bg-slate-200 dark:bg-slate-700 self-stretch mx-1" />
-                        <div className="flex-1 flex items-center gap-2.5 px-4 last:pr-0">
-                          <FiCompass size={20} className="text-[#1D293D] dark:text-slate-300 shrink-0" />
-                          <span className="font-extrabold text-[#1D293D] dark:text-white text-[15px] capitalize">{property.features.facing.replace(/_/g, ' ')}</span>
-                        </div>
-                      </>
+                      <div className="flex items-center gap-2 overflow-hidden">
+                        <FiCompass size={18} className="text-[#1D293D] dark:text-slate-300 shrink-0" />
+                        <span className="font-extrabold text-[#1D293D] dark:text-white text-[14px] sm:text-[15px] capitalize truncate">{property.features.facing.replace(/_/g, ' ')}</span>
+                      </div>
                     )}
                   </div>
                 )}
