@@ -369,7 +369,7 @@ export default function PropertyDetailPage() {
               </div>
 
               {/* Price & Call CTA */}
-              <div className="bg-[#F6FCF6] dark:bg-[#0E9B00]/10 rounded-[20px] px-6 py-5 flex items-center justify-between shadow-[0_4px_24px_rgba(14,155,0,0.06)] dark:shadow-none">
+              <div className="bg-[#F6FCF6] dark:bg-[#0E9B00]/10 rounded-[20px] px-6 py-5 flex items-center justify-between shadow-[0_4px_20px_rgba(0,0,0,0.05)] dark:shadow-none border border-[#0E9B00]/10 dark:border-[#0E9B00]/20">
                 <div>
                   <p className="text-[11px] font-bold text-[#626A78] dark:text-slate-400 mb-0.5">Price:</p>
                   <p className="text-[22px] font-extrabold text-[#1D293D] dark:text-white leading-tight">{formatPrice(property.price)}</p>
