@@ -635,55 +635,65 @@ export default function BuilderDetailPage() {
                     <button onClick={() => setShowReviewModal(true)} className="text-sm font-bold bg-[#1D293D] text-white px-6 py-2 rounded-full hover:bg-slate-800 transition-colors">Be the first to review</button>
                   </div>
                 ) : (
-                  <div className="flex gap-6 overflow-hidden relative pb-4 px-12">
-                    <button className="absolute left-0 top-1/2 -translate-y-1/2 w-8 h-8 rounded-full bg-slate-200 dark:bg-slate-700 shadow-sm flex items-center justify-center text-slate-500 hover:text-white hover:bg-[#0E9B00] z-10 transition-colors">
+                  <div className="flex items-center relative">
+                    <button className="absolute -left-4 md:-left-6 top-1/2 -translate-y-1/2 w-8 h-8 rounded-full bg-slate-200 dark:bg-slate-700 shadow-sm flex items-center justify-center text-slate-500 hover:text-white hover:bg-[#0E9B00] z-10 transition-colors">
                       <FiChevronLeft />
                     </button>
-                    {reviews.map((review, i) => (
-                      <div key={i} className="w-full md:w-[350px] shrink-0 border border-[#E9ECEF] rounded-[16px] p-6 bg-white shadow-sm">
-                        {/* Header: avatar + name/location + edit/delete */}
-                        <div className="flex justify-between items-start mb-4">
-                          <div className="flex items-center gap-3">
-                            <div className="w-12 h-12 rounded-full bg-[#1D293D] text-white flex items-center justify-center font-bold text-lg shrink-0">
-                              {review.user?.name?.charAt(0) || 'U'}
+                    <div className="flex gap-[12px] overflow-x-auto scrollbar-hide py-4 w-full snap-x snap-mandatory px-1 md:px-0">
+                      {reviews.map((review, i) => (
+                        <div key={i} className="shrink-0 border border-[#E6E9ED] rounded-[20px] p-[20px] bg-white snap-center flex flex-col justify-between" style={{ width: '394px', maxWidth: '394px', minWidth: '394px', height: '296px' }}>
+                          <div>
+                            {/* Header: avatar + name/location + edit/delete */}
+                            <div className="flex justify-between items-start mb-4">
+                              <div className="flex items-center gap-3">
+                                <div className="w-12 h-12 rounded-full bg-[#1D293D] text-white flex items-center justify-center font-bold text-lg shrink-0">
+                                  {review.user?.name?.charAt(0) || 'U'}
+                                </div>
+                                <div>
+                                  <p className="font-bold text-[#1D293D] text-[16px] leading-tight mb-1">{review.user?.name || 'User'}</p>
+                                  <p className="text-[14px] text-[#626A78] leading-tight">{review.user?.city || review.user?.locality || 'Hyderabad'}</p>
+                                </div>
+                              </div>
+                              {user && user._id === review.user?._id && (
+                                <div className="flex gap-2 text-slate-400">
+                                  <button onClick={() => handleEditClick(review)} className="hover:text-[#0E9B00] transition-colors" title="Edit Review">
+                                    <FiEdit2 size={15} />
+                                  </button>
+                                  <button onClick={() => handleDeleteReview(review._id)} className="hover:text-red-500 transition-colors" title="Delete Review">
+                                    <FiTrash2 size={15} />
+                                  </button>
+                                </div>
+                              )}
                             </div>
-                            <div>
-                              <p className="font-bold text-[#1D293D] text-base leading-tight">{review.user?.name || 'User'}</p>
-                              <p className="text-sm text-[#626A78]">{review.user?.city || review.user?.locality || ''}</p>
+                            {/* Rating number + stars */}
+                            <div className="flex items-center gap-2 mb-3">
+                              <span className="font-bold text-[#1D293D] text-[14px]">{review.rating?.toFixed(1) || '5.0'}</span>
+                              <div className="flex gap-0.5">
+                                {[...Array(5)].map((_, idx) => (
+                                  <FiStar key={idx} className={idx < (review.rating || 5) ? "fill-[#F1B105] text-[#F1B105]" : "text-slate-300"} size={16} />
+                                ))}
+                              </div>
                             </div>
+                            {/* Review text */}
+                            <p className="text-[#4B566B] leading-relaxed mb-4 line-clamp-4 text-[14px]">
+                              {review.comment || 'Great experience.'}
+                            </p>
                           </div>
-                          {user && user._id === review.user?._id && (
-                            <div className="flex gap-2 text-slate-400">
-                              <button onClick={() => handleEditClick(review)} className="hover:text-[#0E9B00] transition-colors" title="Edit Review">
-                                <FiEdit2 size={15} />
-                              </button>
-                              <button onClick={() => handleDeleteReview(review._id)} className="hover:text-red-500 transition-colors" title="Delete Review">
-                                <FiTrash2 size={15} />
-                              </button>
-                            </div>
-                          )}
-                        </div>
-                        {/* Rating number + stars */}
-                        <div className="flex items-center gap-2 mb-3">
-                          <span className="font-bold text-[#1D293D] text-lg">{review.rating?.toFixed(1) || '5.0'}</span>
-                          <div className="flex gap-0.5">
-                            {[...Array(5)].map((_, idx) => (
-                              <FiStar key={idx} className={idx < (review.rating || 5) ? "fill-[#F1B105] text-[#F1B105]" : "text-slate-300"} size={18} />
-                            ))}
+                          {/* Project + Completed */}
+                          <div className="flex flex-col gap-1 text-[13px]">
+                            {review.project ? 
+                              <span><span className="font-bold text-[#1D293D]">Project:</span> <span className="text-[#626A78]">{review.project}</span></span> 
+                              : <span><span className="font-bold text-[#1D293D]">Project:</span> <span className="text-[#626A78]">N/A</span></span>
+                            }
+                            {review.completedDate ? 
+                              <span><span className="font-bold text-[#1D293D]">Completed:</span> <span className="text-[#626A78]">{review.completedDate}</span></span> 
+                              : <span><span className="font-bold text-[#1D293D]">Completed:</span> <span className="text-[#626A78]">N/A</span></span>
+                            }
                           </div>
                         </div>
-                        {/* Review text */}
-                        <p className="text-[#4B566B] leading-relaxed mb-4 line-clamp-4 italic text-sm">
-                          {review.comment || 'Great experience.'}
-                        </p>
-                        {/* Project + Completed */}
-                        <div className="flex flex-col gap-1 text-sm pt-4 border-t border-[#E9ECEF]">
-                          {review.project && <span><span className="font-bold text-[#1D293D]">Project:</span> <span className="text-[#626A78]">{review.project}</span></span>}
-                          {review.completedDate && <span><span className="font-bold text-[#1D293D]">Completed:</span> <span className="text-[#626A78]">{review.completedDate}</span></span>}
-                        </div>
-                      </div>
-                    ))}
-                    <button className="absolute right-0 top-1/2 -translate-y-1/2 w-8 h-8 rounded-full bg-[#0E9B00] text-white shadow-sm flex items-center justify-center hover:bg-[#0F7715] z-10 transition-colors">
+                      ))}
+                    </div>
+                    <button className="absolute -right-4 md:-right-6 top-1/2 -translate-y-1/2 w-8 h-8 rounded-full bg-[#0E9B00] text-white shadow-sm flex items-center justify-center hover:bg-[#0F7715] z-10 transition-colors">
                       <FiChevronRight />
                     </button>
                   </div>
