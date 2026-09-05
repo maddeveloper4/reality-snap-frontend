@@ -184,13 +184,15 @@ export default function MagazinePage() {
                       ) : (
                         <div className="absolute inset-0 bg-slate-800"></div>
                       )}
-                      <div className="absolute inset-0 bg-gradient-to-t from-[#1D293D]/90 via-[#1D293D]/60 to-transparent"></div>
+                      <div className="absolute inset-0 bg-gradient-to-t from-[#1D293D]/95 via-[#1D293D]/50 to-transparent"></div>
                       
                       <div className="absolute inset-0 p-6 flex flex-col justify-end">
-                        <h3 className="font-bold text-white text-[14px] leading-snug mb-2">{guide.title}</h3>
-                        <p className="text-white/75 text-[11px] leading-relaxed mb-4 line-clamp-2">{guide.excerpt}</p>
-                        <div>
-                          <span className="inline-block px-4 py-2 bg-white/20 backdrop-blur-sm border border-white/30 text-white text-[11px] font-bold rounded-full transition-colors hover:bg-white/30">
+                        <h3 className="font-bold text-white text-[16px] leading-snug mb-2">{guide.title}</h3>
+                        {guide.excerpt && (
+                          <p className="text-white/80 text-[13px] leading-relaxed mb-4 line-clamp-2">{guide.excerpt}</p>
+                        )}
+                        <div className={!guide.excerpt ? "mt-4" : ""}>
+                          <span className="inline-block px-4 py-2 bg-white/20 backdrop-blur-md text-white text-[13px] font-medium rounded-lg transition-colors hover:bg-white/30">
                             Read Guide
                           </span>
                         </div>
