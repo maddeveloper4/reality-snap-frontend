@@ -389,16 +389,19 @@ export default function BuilderDetailPage() {
                 <div className="flex justify-between items-center mb-6">
                   <h2 className="text-[20px] font-bold text-[#1D293D]">Our Services</h2>
                 </div>
-                <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4">
-                  {services.map((service, idx) => (
-                    <div key={service._id || idx} className="bg-white rounded-[16px] p-6 border border-[#E9ECEF] flex flex-col items-center text-center shadow-sm relative group">
-                       <div className="w-14 h-14 rounded-full bg-[#ECFCE6] text-[#0E9B00] flex items-center justify-center mb-4">
-                          <FiCheck size={24} />
-                       </div>
-                       <h3 className="text-[15px] font-bold text-[#1D293D] mb-2">{service.split(' || ')[0] || service}</h3>
-                       <p className="text-[13px] text-[#626A78] leading-relaxed">{service.split(' || ')[1] || ''}</p>
-                    </div>
-                  ))}
+                <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5">
+                  {services.map((service, idx) => {
+                    const [name, description] = service.split(' || ');
+                    return (
+                      <div key={idx} className="bg-white rounded-[20px] px-6 py-10 border border-[#E9ECEF] flex flex-col items-center text-center shadow-sm h-[260px]">
+                        <div className="w-[72px] h-[72px] rounded-full bg-[#ECFCE6] text-[#0E9B00] flex items-center justify-center mb-6 shrink-0">
+                          <FiCheckCircle size={34} strokeWidth={2} />
+                        </div>
+                        <h3 className="text-[15px] font-bold text-[#1D293D] mb-2 leading-snug">{name || service}</h3>
+                        {description && <p className="text-[13px] text-[#626A78] leading-relaxed mt-1">{description}</p>}
+                      </div>
+                    );
+                  })}
                 </div>
               </div>
 
