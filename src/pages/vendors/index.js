@@ -409,8 +409,8 @@ export default function VendorsPage() {
 
                               <div className="flex items-center gap-1.5 text-xs text-[#626A78] mb-3">
                                 <FiStar className="text-yellow-400 fill-yellow-400" size={14} />
-                                <span className="font-bold text-[#1D293D]">{vendor.rating?.toFixed(1) || '4.8'}</span>
-                                <span>({vendor.reviewCount || 0} Reviews)</span>
+                                <span className="font-bold text-[#1D293D]">{vendor.rating ? vendor.rating.toFixed(1) : 'New'}</span>
+                                {vendor.reviewCount > 0 && <span>({vendor.reviewCount} Reviews)</span>}
                               </div>
 
                               <div className="flex items-center gap-1.5 text-xs text-[#4B566B] mb-4 truncate">
@@ -418,13 +418,17 @@ export default function VendorsPage() {
                                 {vendor.address?.city || 'Hyderabad'}
                               </div>
 
-                              <div className="flex gap-2 text-[10px] text-[#0E9B00] font-bold mb-5">
-                                <span className="px-2 py-1 bg-[#ECFCE6] border border-[#0E9B00]/20 rounded-full flex items-center gap-1">
-                                  <FiShield size={12} /> Verified Vendor
-                                </span>
-                                <span className="px-2 py-1 bg-[#ECFCE6] border border-[#0E9B00]/20 rounded-full flex items-center gap-1">
-                                  <FiBriefcase size={12} /> 50+ Projects
-                                </span>
+                              <div className="flex gap-2 text-[10px] text-[#0E9B00] font-bold mb-5 min-h-[24px]">
+                                {vendor.isVerified && (
+                                  <span className="px-2 py-1 bg-[#ECFCE6] border border-[#0E9B00]/20 rounded-full flex items-center gap-1">
+                                    <FiShield size={12} /> Verified Vendor
+                                  </span>
+                                )}
+                                {vendor.completedProjects > 0 && (
+                                  <span className="px-2 py-1 bg-[#ECFCE6] border border-[#0E9B00]/20 rounded-full flex items-center gap-1">
+                                    <FiBriefcase size={12} /> {vendor.completedProjects}+ Projects
+                                  </span>
+                                )}
                               </div>
 
                               <div className="mt-auto flex justify-between items-end pt-4 border-t border-slate-100 dark:border-slate-800/50">

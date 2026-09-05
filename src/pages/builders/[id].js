@@ -23,7 +23,6 @@ export default function BuilderDetailPage() {
   const [reviews, setReviews] = useState([]);
   const [loading, setLoading] = useState(true);
   const [services, setServices] = useState([]);
-  const [guides, setGuides] = useState([]);
   const [questions, setQuestions] = useState([]);
 
   const [contactForm, setContactForm] = useState({ name: '', email: '', phone: '', message: '' });
@@ -60,11 +59,6 @@ export default function BuilderDetailPage() {
       setBuilder(builderRes.data.data);
       setProjects(projectRes.data.data || []);
       setServices(builderRes.data.data.services?.length ? builderRes.data.data.services : defaultServices);
-
-      try {
-        const guidesRes = await magazineAPI.getAll({ limit: 3, category: 'buying_guide' });
-        setGuides(guidesRes.data?.data || []);
-      } catch (e) {}
 
       try {
         const [reviewRes, qaRes] = await Promise.allSettled([
@@ -248,29 +242,7 @@ export default function BuilderDetailPage() {
                 </div>
               </div>
 
-              {/* Buyer Guides */}
-              {guides.length > 0 && (
-                <div className="mt-10">
-                  <h2 className="text-[20px] font-bold text-[#1D293D] mb-6">Buyer Guides</h2>
-                  <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
-                    {guides.map((guide, idx) => (
-                      <Link key={idx} href={`/magazine/${guide.slug || guide._id}`} className="group block relative rounded-[16px] overflow-hidden shadow-sm" style={{ height: '176px' }}>
-                        <img src={guide.image || guide.coverImage || 'https://images.unsplash.com/photo-1560518883-ce09059eeffa?w=800&q=80'} alt={guide.title}
-                          className="absolute inset-0 w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"
-                          onError={e => { e.target.src = 'https://images.unsplash.com/photo-1560518883-ce09059eeffa?w=800&q=80'; }} />
-                        <div className="absolute inset-0 bg-black/55" />
-                        <div className="absolute inset-0 p-5 flex flex-col justify-between">
-                          <div>
-                            <h3 className="text-white font-bold text-[14px] leading-snug mb-2">{guide.title}</h3>
-                            {guide.excerpt && <p className="text-white/75 text-[11px] leading-relaxed line-clamp-2">{guide.excerpt}</p>}
-                          </div>
-                          <span className="inline-block bg-white/20 backdrop-blur-sm text-white text-[11px] font-bold px-4 py-2 rounded-full w-fit border border-white/30">Read Guide</span>
-                        </div>
-                      </Link>
-                    ))}
-                  </div>
-                </div>
-              )}
+
             </div>
 
             {/* Right Column */}

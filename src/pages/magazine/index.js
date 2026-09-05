@@ -187,10 +187,10 @@ export default function MagazinePage() {
                       <div className="absolute inset-0 bg-gradient-to-t from-[#1D293D]/90 via-[#1D293D]/60 to-transparent"></div>
                       
                       <div className="absolute inset-0 p-6 flex flex-col justify-end">
-                        <h3 className="font-bold text-white text-lg mb-2 leading-snug">{guide.title}</h3>
-                        <p className="text-white/80 text-xs mb-4 line-clamp-2">{guide.excerpt}</p>
+                        <h3 className="font-bold text-white text-[14px] leading-snug mb-2">{guide.title}</h3>
+                        <p className="text-white/75 text-[11px] leading-relaxed mb-4 line-clamp-2">{guide.excerpt}</p>
                         <div>
-                          <span className="inline-block px-4 py-1.5 bg-white/20 hover:bg-white/30 backdrop-blur-md text-white text-xs font-bold rounded-lg transition-colors">
+                          <span className="inline-block px-4 py-2 bg-white/20 backdrop-blur-sm border border-white/30 text-white text-[11px] font-bold rounded-full transition-colors hover:bg-white/30">
                             Read Guide
                           </span>
                         </div>
