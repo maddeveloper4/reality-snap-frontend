@@ -339,29 +339,29 @@ export default function PropertyDetailPage() {
 
                 {/* Stats Row */}
                 {(property.features?.bedrooms || property.features?.bathrooms || property.features?.areaSqFt || property.features?.facing) && (
-                  <div className="grid grid-cols-2 sm:grid-cols-4 gap-y-4 gap-x-2 border-t border-slate-200 dark:border-slate-700 pt-5">
+                  <div className="flex items-stretch overflow-x-auto scrollbar-hide border-t border-slate-200 dark:border-slate-700 pt-5 pb-2 -mb-2 divide-x divide-slate-200 dark:divide-slate-700">
                     {property.features?.bedrooms && (
-                      <div className="flex items-center gap-2">
+                      <div className="flex-1 flex items-center gap-2 sm:gap-2.5 px-3 sm:px-4 shrink-0 first:pl-0">
                         <FaBed size={18} className="text-[#1D293D] dark:text-slate-300 shrink-0" />
-                        <span className="font-extrabold text-[#1D293D] dark:text-white text-[14px] sm:text-[15px] truncate">{property.features.bedrooms}</span>
+                        <span className="font-extrabold text-[#1D293D] dark:text-white text-[14px] sm:text-[15px] whitespace-nowrap">{property.features.bedrooms}</span>
                       </div>
                     )}
                     {property.features?.bathrooms && (
-                      <div className="flex items-center gap-2">
+                      <div className="flex-1 flex items-center gap-2 sm:gap-2.5 px-3 sm:px-4 shrink-0">
                         <FaBath size={18} className="text-[#1D293D] dark:text-slate-300 shrink-0" />
-                        <span className="font-extrabold text-[#1D293D] dark:text-white text-[14px] sm:text-[15px] truncate">{property.features.bathrooms}</span>
+                        <span className="font-extrabold text-[#1D293D] dark:text-white text-[14px] sm:text-[15px] whitespace-nowrap">{property.features.bathrooms}</span>
                       </div>
                     )}
                     {property.features?.areaSqFt && (
-                      <div className="flex items-center gap-2 overflow-hidden">
+                      <div className="flex-1 flex items-center gap-2 sm:gap-2.5 px-3 sm:px-4 shrink-0">
                         <FiBox size={18} className="text-[#1D293D] dark:text-slate-300 shrink-0" />
-                        <span className="font-extrabold text-[#1D293D] dark:text-white text-[14px] sm:text-[15px] truncate">{formatArea(property.features.areaSqFt, property.sizeUnit || 'Sq.ft')}</span>
+                        <span className="font-extrabold text-[#1D293D] dark:text-white text-[14px] sm:text-[15px] whitespace-nowrap">{formatArea(property.features.areaSqFt, property.sizeUnit || 'Sq.ft')}</span>
                       </div>
                     )}
                     {property.features?.facing && (
-                      <div className="flex items-center gap-2 overflow-hidden">
+                      <div className="flex-1 flex items-center gap-2 sm:gap-2.5 px-3 sm:px-4 shrink-0 last:pr-0">
                         <FiCompass size={18} className="text-[#1D293D] dark:text-slate-300 shrink-0" />
-                        <span className="font-extrabold text-[#1D293D] dark:text-white text-[14px] sm:text-[15px] capitalize truncate">{property.features.facing.replace(/_/g, ' ')}</span>
+                        <span className="font-extrabold text-[#1D293D] dark:text-white text-[14px] sm:text-[15px] capitalize whitespace-nowrap">{property.features.facing.replace(/_/g, ' ')}</span>
                       </div>
                     )}
                   </div>
@@ -369,7 +369,7 @@ export default function PropertyDetailPage() {
               </div>
 
               {/* Price & Call CTA */}
-              <div className="bg-white dark:bg-slate-900 rounded-[20px] px-6 py-5 shadow-[0_2px_10px_rgba(0,0,0,0.03)] border border-slate-100 dark:border-slate-800/50 flex items-center justify-between">
+              <div className="bg-[#F6FCF6] dark:bg-[#0E9B00]/10 rounded-[20px] px-6 py-5 flex items-center justify-between">
                 <div>
                   <p className="text-[11px] font-bold text-[#626A78] dark:text-slate-400 mb-0.5">Price:</p>
                   <p className="text-[22px] font-extrabold text-[#1D293D] dark:text-white leading-tight">{formatPrice(property.price)}</p>
