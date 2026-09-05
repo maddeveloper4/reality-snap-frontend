@@ -6,6 +6,8 @@ import { propertyAPI, comparisonAPI } from '@/services/api';
 import { formatPrice, formatArea, timeAgo } from '@/utils/cn';
 import { FiHome, FiX, FiCheck, FiGitMerge } from 'react-icons/fi';
 
+import { useCompare } from '@/context/CompareContext';
+
 const cap = (s) => (s ? String(s).replace(/_/g, ' ') : '—');
 
 const rows = [
@@ -43,22 +45,33 @@ export default function ComparePage() {
   const [selected, setSelected] = useState([]);
   const [loading, setLoading] = useState(true);
 
-  const { compareIds = [] } = require('@/context/CompareContext').useCompare ? require('@/context/CompareContext').useCompare() : {};
+  const compareContext = useCompare() || {};
+  const compareList = compareContext.compareList || [];
+  const compareIds = compareContext.compareIds || compareList.map((p) => p._id) || [];
 
   useEffect(() => {
-    if (!authLoading && !user) router.push('/auth/login');
-    if (user && router.isReady) init();
-  }, [user, authLoading, router.isReady, router.query.ids, compareIds]);
+    if (compareList.length > 0 && pool.length === 0) {
+      setPool(compareList);
+      setSelected(compareList.slice(0, 3).map((p) => p._id));
+      setLoading(false);
+      return;
+    }
+    if (!authLoading && !user && !compareIds.length && !router?.query?.ids) {
+      router?.push?.('/auth/login');
+      return;
+    }
+    if (router?.isReady) init();
+  }, [user, authLoading, router?.isReady, router?.query?.ids, compareIds.length, compareList.length]);
 
   const init = async () => {
     setLoading(true);
     try {
-      const queryIds = typeof router.query.ids === 'string' ? router.query.ids.split(',').filter(Boolean) : [];
+      const queryIds = typeof router?.query?.ids === 'string' ? router.query.ids.split(',').filter(Boolean) : [];
       // Combine queryIds and context compareIds
       const allTargetIds = [...new Set([...queryIds, ...compareIds])];
       
       const [savedRes, cmpRes] = await Promise.all([
-        propertyAPI.getSaved().catch(() => ({ data: { data: [] } })),
+        user ? propertyAPI.getSaved().catch(() => ({ data: { data: [] } })) : Promise.resolve({ data: { data: [] } }),
         allTargetIds.length ? comparisonAPI.compare({ propertyIds: allTargetIds }).catch(() => ({ data: { data: [] } })) : Promise.resolve({ data: { data: [] } }),
       ]);
       const saved = savedRes.data.data || [];
@@ -83,13 +96,13 @@ export default function ComparePage() {
   const poolById = useMemo(() => Object.fromEntries(pool.map((p) => [p._id, p])), [pool]);
   const columns = selected.map((id) => poolById[id]).filter(Boolean);
 
-  if (authLoading || !user) return null;
+  if (authLoading) return null;
 
   return (
     <div className="max-w-6xl mx-auto px-4 py-8">
       <div className="flex items-center gap-2 mb-1">
         <FiGitMerge className="text-brand-600" />
-        <h1 className="text-2xl font-bold text-slate-900 dark:text-white">Compare Properties</h1>
+        <h1 className="text-2xl font-bold text-slate-900 dark:text-white">Property Comparison</h1>
       </div>
       <p className="text-slate-500 dark:text-slate-400 text-sm mb-6">Select up to 3 properties to compare side by side.</p>
 

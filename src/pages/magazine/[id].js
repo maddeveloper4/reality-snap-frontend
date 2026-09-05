@@ -189,8 +189,8 @@ export default function MagazineViewerPage() {
   };
 
   if (loading) return (
-    <div className="min-h-screen bg-[#F4F6F9] flex flex-col items-center justify-center">
-       <div className="animate-pulse w-[1000px] h-[600px] bg-white dark:bg-slate-900 rounded-lg shadow-sm"></div>
+    <div className="min-h-screen bg-[#F4F6F9] flex flex-col items-center justify-center px-4">
+       <div className="animate-pulse w-full max-w-[1000px] h-[400px] md:h-[600px] bg-white dark:bg-slate-900 rounded-lg shadow-sm"></div>
     </div>
   );
 

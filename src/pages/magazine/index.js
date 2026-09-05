@@ -74,7 +74,7 @@ export default function MagazinePage() {
           src="https://real-estate-marketplace-uploads.s3.ap-south-1.amazonaws.com/static-assets/images/magazine-hero.png"
           alt="Magazine Hero"
           className="w-full h-full object-cover"
-          onError={(e) => e.target.src = 'https://via.placeholder.com/1440x700'}
+          onError={(e) => { e.target.onerror = null; e.target.src = 'https://via.placeholder.com/1440x700'; }}
         />
         <div className="absolute inset-0" style={{ backgroundColor: 'rgba(0, 44, 27, 0.43)' }}></div>
       </div>

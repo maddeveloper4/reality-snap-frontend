@@ -44,7 +44,7 @@ export default function BrokersPage() {
         {/* Hero Section */}
         <div className="relative w-full h-[calc(100vh-60px)] lg:h-[calc(100vh-80px)] overflow-hidden flex flex-col items-center justify-center pt-8">
           <div className="absolute inset-0">
-            <img src="https://real-estate-marketplace-uploads.s3.ap-south-1.amazonaws.com/static-assets/images/banners/agents-hero.png" alt="Agents Hero" className="w-full h-full object-cover" onError={(e) => e.target.src = 'https://via.placeholder.com/1200x500'} />
+            <img src="https://real-estate-marketplace-uploads.s3.ap-south-1.amazonaws.com/static-assets/images/banners/agents-hero.png" alt="Agents Hero" className="w-full h-full object-cover" onError={(e) => { e.target.onerror = null; e.target.src = 'https://via.placeholder.com/1200x500'; }} />
           </div>
           <div className="absolute inset-0 pointer-events-none" style={{ backgroundColor: 'rgba(0, 44, 27, 0.43)' }}></div>
 
@@ -149,7 +149,7 @@ export default function BrokersPage() {
                   {/* Photo Top Half */}
                   <div className="h-44 bg-slate-200 dark:bg-slate-700 relative overflow-hidden shrink-0">
                     {agent.user?.avatar ? (
-                      <img src={agent.user.avatar} alt={agent.user?.name || 'Agent'} className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500" onError={(e) => e.target.src = 'https://via.placeholder.com/300'} />
+                      <img src={agent.user.avatar} alt={agent.user?.name || 'Agent'} className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500" onError={(e) => { e.target.onerror = null; e.target.src = 'https://via.placeholder.com/300'; }} />
                     ) : (
                       <div className="w-full h-full flex items-center justify-center bg-[#1D293D] text-white text-4xl font-bold">
                         {agent.user?.name?.[0]?.toUpperCase() || 'A'}

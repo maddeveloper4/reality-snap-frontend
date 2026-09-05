@@ -116,10 +116,12 @@ export default function PropertyFiltersPanel({ filters, setFilters, handleFilter
 
         {/* Verified Only */}
         <div className="px-5 py-4">
-          <label className="flex items-center gap-3 cursor-pointer">
+          <label
+            className="flex items-center gap-3 cursor-pointer"
+            onClick={() => setFilters({ ...filters, isVerified: filters.isVerified === 'true' ? '' : 'true' })}
+          >
             <div
               className={`w-4 h-4 rounded border-[2px] flex items-center justify-center transition-colors shrink-0 ${filters.isVerified === 'true' ? 'bg-[#0E9B00] border-[#0E9B00]' : 'border-slate-300 dark:border-slate-600'}`}
-              onClick={() => setFilters({ ...filters, isVerified: filters.isVerified === 'true' ? '' : 'true' })}
             >
               {filters.isVerified === 'true' && <FiCheck className="text-white" size={10} strokeWidth={3} />}
             </div>

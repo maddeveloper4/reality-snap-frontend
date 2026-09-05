@@ -30,6 +30,9 @@ describe('AdminUsersPage', () => {
     (adminAPI.listEntities as jest.Mock).mockResolvedValue({
       data: { data: [] }
     });
+    (adminAPI.getUsers as jest.Mock).mockResolvedValue({
+      data: { data: [], pagination: { total: 0 } }
+    });
   });
 
   it('redirects non-admin users', () => {
