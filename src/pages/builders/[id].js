@@ -10,6 +10,7 @@ import {
 import { useAuth } from '@/context/AuthContext';
 import toast from 'react-hot-toast';
 import { MdLocationOn } from 'react-icons/md';
+import QASection from '@/components/profile/QASection';
 
 import BuilderReviews, { BuilderReviewModal, BuilderQAModal } from '@/components/builder/BuilderReviews';
 
@@ -242,6 +243,10 @@ export default function BuilderDetailPage() {
                 </div>
               </div>
 
+              {/* Q&A Section */}
+              <div className="mt-8">
+                <QASection targetId={builder._id} targetType="builder" />
+              </div>
 
             </div>
 

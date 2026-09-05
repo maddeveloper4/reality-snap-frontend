@@ -5,6 +5,7 @@ import Head from 'next/head';
 import { useAuth } from '@/context/AuthContext';
 import { agentAPI, reviewAPI, qaAPI } from '@/services/api';
 import { useLanguage } from '@/context/LanguageContext';
+import QASection from '@/components/profile/QASection';
 import toast from 'react-hot-toast';
 import DatePicker from 'react-datepicker';
 import 'react-datepicker/dist/react-datepicker.css';
@@ -303,6 +304,11 @@ export default function BrokerDetailPage() {
                     </li>
                   ))}
                 </ul>
+              </div>
+
+              {/* Q&A Section */}
+              <div className="bg-white dark:bg-slate-900 rounded-[16px] shadow-[0px_8px_24px_rgba(149,157,165,0.2)]">
+                <QASection targetId={agent._id} targetType="agent" />
               </div>
 
             </div>
