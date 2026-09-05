@@ -178,12 +178,12 @@ export default function BrokerDetailPage() {
           </div>
 
           {/* Hero Banner */}
-          <div className="rounded-2xl overflow-hidden relative mb-8 shadow-md" style={{ background: 'linear-gradient(0deg, rgba(0, 17, 11, 0.8), rgba(0, 17, 11, 0.8)), url("https://real-estate-marketplace-uploads.s3.ap-south-1.amazonaws.com/static-assets/images/banners/agent-detail-bg.png")', backgroundSize: 'cover', backgroundPosition: 'center' }}>
+          <div className="rounded-2xl overflow-hidden relative mb-8 shadow-md" style={{ background: 'linear-gradient(90deg, #2A3632 0%, #212C28 40%, rgba(33, 44, 40, 0.8) 100%), url("https://real-estate-marketplace-uploads.s3.ap-south-1.amazonaws.com/static-assets/images/banners/agent-detail-bg.png")', backgroundSize: 'cover', backgroundPosition: 'right' }}>
 
-            <div className="p-8 md:p-10 relative z-10 flex flex-col md:flex-row items-center md:items-start gap-8">
+            <div className="p-6 md:p-8 relative z-10 flex flex-col md:flex-row items-center md:items-stretch gap-8">
 
               {/* Agent Photo */}
-              <div className="w-40 h-40 md:w-48 md:h-48 rounded-[20px] overflow-hidden shrink-0 bg-slate-200 dark:bg-slate-700">
+              <div className="w-48 h-48 md:w-[220px] md:h-[260px] rounded-2xl overflow-hidden shrink-0 bg-slate-200 dark:bg-slate-700">
                 {agentAvatar ? (
                   <img src={agentAvatar} alt={agentName} className="w-full h-full object-cover" onError={(e) => { e.target.onerror = null; e.target.src = 'https://via.placeholder.com/200'; }} />
                 ) : (
@@ -194,43 +194,45 @@ export default function BrokerDetailPage() {
               </div>
 
               {/* Agent Info */}
-              <div className="flex-1 text-center md:text-left text-white mt-2">
-                <div className="flex flex-col md:flex-row items-center md:items-start justify-between gap-4">
-                  <div>
-                    <div className="inline-flex items-center gap-2 px-4 py-2 bg-[#F1F8EC] rounded-full text-[15px] font-medium text-[#1D293D] mb-4">
-                      <FiCheckCircle className="text-[#0E9B00] fill-[#0E9B00] text-white" size={20} /> Verified
+              <div className="flex-1 flex flex-col justify-between py-2 text-center md:text-left text-white">
+                <div>
+                  <div className="flex flex-col md:flex-row items-center md:items-start justify-between gap-4">
+                    <div>
+                      <div className="inline-flex items-center gap-1.5 px-3 py-1.5 bg-white rounded-full text-[13px] font-semibold text-[#1D293D] mb-4">
+                        <FiCheckCircle className="text-[#0E9B00] fill-white" size={16} /> Verified
+                      </div>
+                      <h1 className="text-3xl md:text-[32px] font-bold text-white mb-1.5">{agentName}</h1>
+                      <p className="text-white/80 text-[15px] mb-4">{agent.role || 'Residential Sales Consultant'}</p>
+   
+                      <div className="flex flex-col items-center md:items-start gap-2 text-[13px] text-white">
+                        <span className="flex items-center gap-1.5 font-medium"><FiMapPin size={14} className="text-white" /> {agent.city || 'Hyderabad'}, {agent.state || 'Telangana'}</span>
+                        <span className="flex items-center gap-1.5 font-bold"><FiStar size={14} className="text-[#FEB823] fill-[#FEB823]" /> 0.0 <span className="text-white/80 font-medium ml-1">(0 Reviews)</span></span>
+                      </div>
                     </div>
-                    <h1 className="text-3xl md:text-4xl font-bold text-white mb-1">{agentName}</h1>
-                    <p className="text-white/80 font-medium mb-4">{agent.role || 'Residential Sales Consultant'}</p>
- 
-                    <div className="flex flex-col items-center md:items-start gap-2.5 text-[14px] text-white">
-                      <span className="flex items-center gap-2 font-medium"><FiMapPin size={16} className="text-white" /> {agent.city || 'Hyderabad'}, {agent.state || 'Telangana'}</span>
-                      <span className="flex items-center gap-2 font-bold"><FiStar size={16} className="text-[#FEB823] fill-[#FEB823]" /> 0.0 <span className="text-white/80 font-medium">(0 Reviews)</span></span>
-                    </div>
-                  </div>
 
-                  <button className="px-8 py-3 bg-white text-[#0E9B00] font-bold rounded-full hover:bg-gray-100 transition shadow-sm hidden md:block">
-                    Call Now
-                  </button>
+                    <button className="px-6 py-2.5 bg-white text-[#0E9B00] text-[14px] font-bold rounded-full hover:bg-gray-100 transition shadow-sm hidden md:block self-start">
+                      Call Now
+                    </button>
+                  </div>
                 </div>
 
                 {/* Stats Row */}
-                <div className="flex flex-wrap items-center justify-center md:justify-start gap-y-6 mt-8 md:mt-10 pt-6 border-t border-white/10">
-                  <div className="pr-6 md:pr-12 border-r border-white/20">
+                <div className="flex flex-wrap items-center justify-center md:justify-start gap-y-4 mt-8 md:mt-0 pt-6 border-t border-white/10 md:border-t-0 md:pt-0">
+                  <div className="pr-6 md:pr-10 border-r border-white/20">
                     <p className="text-[20px] md:text-[22px] font-bold leading-tight text-white">{stats?.dealsClosed > 0 ? `${stats.dealsClosed}+` : (agent.dealsClosed > 0 ? `${agent.dealsClosed}+` : '0')}</p>
-                    <p className="text-[13px] md:text-[14px] text-white/80 font-medium mt-1">Deals Closed</p>
+                    <p className="text-[12px] md:text-[13px] text-white/80 font-medium mt-1">Deals Closed</p>
                   </div>
-                  <div className="px-6 md:px-12 border-r border-white/20">
+                  <div className="px-6 md:px-10 border-r border-white/20">
                     <p className="text-[20px] md:text-[22px] font-bold leading-tight text-white">{stats?.experienceYears > 0 ? `${stats.experienceYears}+` : (agent.experienceYears > 0 ? `${agent.experienceYears}+` : '0')}</p>
-                    <p className="text-[13px] md:text-[14px] text-white/80 font-medium mt-1">Years Experience</p>
+                    <p className="text-[12px] md:text-[13px] text-white/80 font-medium mt-1">Years Experience</p>
                   </div>
-                  <div className="px-6 md:px-12 border-r border-white/20">
+                  <div className="px-6 md:px-10 border-r border-white/20">
                     <p className="text-[20px] md:text-[22px] font-bold leading-tight text-white">30+</p>
-                    <p className="text-[13px] md:text-[14px] text-white/80 font-medium mt-1">Expert Designers</p>
+                    <p className="text-[12px] md:text-[13px] text-white/80 font-medium mt-1">Expert Designers</p>
                   </div>
-                  <div className="pl-6 md:pl-12">
+                  <div className="pl-6 md:pl-10">
                     <p className="text-[20px] md:text-[22px] font-bold leading-tight text-white">₹150 Cr+</p>
-                    <p className="text-[13px] md:text-[14px] text-white/80 font-medium mt-1">Total Sales</p>
+                    <p className="text-[12px] md:text-[13px] text-white/80 font-medium mt-1">Total Sales</p>
                   </div>
                 </div>
 

@@ -21,6 +21,7 @@ export default function CreateAuctionPage() {
     endDate: '',
     terms: '',
     brochureUrl: '',
+    auctionId: '',
     termsAccepted: false
   });
   const [documents, setDocuments] = useState([]);
@@ -78,6 +79,7 @@ export default function CreateAuctionPage() {
         endTime: new Date(form.endDate).toISOString(),
         terms: form.terms || undefined,
         brochureUrl: form.brochureUrl || undefined,
+        auctionId: form.auctionId || undefined,
         documents: uploadedDocs.length > 0 ? uploadedDocs : undefined
       };
 
@@ -154,6 +156,19 @@ export default function CreateAuctionPage() {
                     />
                   </div>
                   <p className="text-xs text-slate-500 dark:text-slate-400 mt-2">The minimum acceptable bid for this property.</p>
+                </div>
+
+                {/* Auction ID */}
+                <div>
+                  <label className="block text-sm font-medium text-slate-700 dark:text-slate-300 mb-2">Custom Auction ID (Optional)</label>
+                  <input
+                    type="text"
+                    value={form.auctionId}
+                    onChange={(e) => setForm({ ...form, auctionId: e.target.value })}
+                    className="w-full px-4 py-2.5 rounded-lg border border-slate-300 dark:border-slate-600 bg-white dark:bg-slate-800 text-slate-900 dark:text-white focus:ring-2 focus:ring-brand-500"
+                    placeholder="E.g., AUC-2026-001"
+                  />
+                  <p className="text-xs text-slate-500 mt-1">Leave blank to auto-generate.</p>
                 </div>
 
                 <div className="grid md:grid-cols-2 gap-6">

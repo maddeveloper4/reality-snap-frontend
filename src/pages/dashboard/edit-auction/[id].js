@@ -56,6 +56,7 @@ export default function EditAuctionPage() {
             endDate: auction.endTime ? new Date(auction.endTime).toISOString().slice(0, 16) : '',
             terms: auction.terms || '',
             brochureUrl: auction.brochureUrl || '',
+            auctionId: auction.auctionId || '',
             status: auction.status || '',
             termsAccepted: true
           });
@@ -131,6 +132,7 @@ export default function EditAuctionPage() {
         endTime: new Date(form.endDate).toISOString(),
         terms: form.terms || undefined,
         brochureUrl: form.brochureUrl || undefined,
+        auctionId: form.auctionId || undefined,
         status: form.status || undefined
       };
 
@@ -196,7 +198,7 @@ export default function EditAuctionPage() {
                         ))}
                       </select>
                     </div>
-                    <p className="text-xs text-slate-500 dark:text-slate-400 mt-2">The property attached to an active auction cannot be changed.</p>
+                    <p className="text-xs text-slate-500 mt-1">The property attached to an active auction cannot be changed.</p>
                   </div>
 
                   <div>
@@ -204,14 +206,28 @@ export default function EditAuctionPage() {
                     <select
                       value={form.status}
                       onChange={(e) => setForm({ ...form, status: e.target.value })}
-                      className="w-full px-4 py-2.5 rounded-lg border border-slate-300 dark:border-slate-700 focus:ring-2 focus:ring-brand-500 focus:border-brand-500 text-sm appearance-none bg-white dark:bg-slate-900"
+                      className="w-full px-4 py-2.5 rounded-lg border border-slate-300 dark:border-slate-600 bg-white dark:bg-slate-800 text-slate-900 dark:text-white focus:ring-2 focus:ring-brand-500 disabled:opacity-50"
                     >
-                      <option value="upcoming">Upcoming</option>
+                      <option value="pending">Pending</option>
+                      <option value="approved">Approved</option>
                       <option value="active">Active</option>
                       <option value="completed">Completed</option>
                       <option value="cancelled">Cancelled</option>
                     </select>
                   </div>
+                </div>
+
+                {/* Custom Auction ID */}
+                <div>
+                  <label className="block text-sm font-medium text-slate-700 dark:text-slate-300 mb-2">Custom Auction ID (Optional)</label>
+                  <input
+                    type="text"
+                    value={form.auctionId}
+                    onChange={(e) => setForm({ ...form, auctionId: e.target.value })}
+                    className="w-full px-4 py-2.5 rounded-lg border border-slate-300 dark:border-slate-600 bg-white dark:bg-slate-800 text-slate-900 dark:text-white focus:ring-2 focus:ring-brand-500"
+                    placeholder="E.g., AUC-2026-001"
+                  />
+                  <p className="text-xs text-slate-500 mt-1">Leave blank to use the system-generated ID.</p>
                 </div>
 
                 <div>
