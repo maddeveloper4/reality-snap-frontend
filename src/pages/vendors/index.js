@@ -10,16 +10,18 @@ import {
   MdOutlineDesignServices, MdOutlineHouseSiding, MdOutlineElectricalServices, 
   MdOutlineChair, MdOutlinePlumbing, MdOutlineGavel, MdOutlineApps, MdOutlineWidgets
 } from 'react-icons/md';
+import { FiHome, FiSettings, FiGrid, FiSun, FiMap } from 'react-icons/fi';
 
 const categories = [
   { id: '', name: 'All', icon: <MdOutlineApps size={28} />, iconColor: 'text-[#0E9B00]', bg: 'bg-[#F4FDF4]' },
-  { id: 'interior_design', name: 'Interior Design', icon: <MdOutlineDesignServices size={28} />, iconColor: 'text-blue-500', bg: 'bg-blue-50' },
-  { id: 'legal_advisory', name: 'Legal Advisory', icon: <MdOutlineGavel size={28} />, iconColor: 'text-purple-500', bg: 'bg-purple-50' },
-  { id: 'architecture', name: 'Architecture', icon: <MdOutlineHouseSiding size={28} />, iconColor: 'text-slate-500 dark:text-slate-400', bg: 'bg-slate-50 dark:bg-slate-800/50' },
-  { id: 'home_loans', name: 'Home Loans', icon: <MdOutlineWidgets size={28} />, iconColor: 'text-indigo-500', bg: 'bg-indigo-50' },
-  { id: 'cleaning', name: 'Cleaning', icon: <MdOutlinePlumbing size={28} />, iconColor: 'text-teal-500', bg: 'bg-teal-50' },
-  { id: 'packers_movers', name: 'Packers & Movers', icon: <MdOutlineChair size={28} />, iconColor: 'text-stone-500', bg: 'bg-stone-50' },
-  { id: 'general_maintenance', name: 'General Maintenance', icon: <MdOutlineElectricalServices size={28} />, iconColor: 'text-emerald-500', bg: 'bg-emerald-50' },
+  { id: 'home_vastu', name: 'Home Vastu', icon: <FiSun size={28} />, iconColor: 'text-blue-500', bg: 'bg-blue-50' },
+  { id: 'property_management', name: 'Property Management', icon: <FiSettings size={28} />, iconColor: 'text-purple-500', bg: 'bg-purple-50' },
+  { id: 'interiors', name: 'Interiors', icon: <MdOutlineDesignServices size={28} />, iconColor: 'text-teal-500', bg: 'bg-teal-50' },
+  { id: 'legal_analysis', name: 'Legal Analysis', icon: <MdOutlineGavel size={28} />, iconColor: 'text-slate-600', bg: 'bg-slate-100' },
+  { id: 'furniture', name: 'Furniture', icon: <MdOutlineChair size={28} />, iconColor: 'text-rose-500', bg: 'bg-rose-50' },
+  { id: 'electrical', name: 'Electrical', icon: <MdOutlineElectricalServices size={28} />, iconColor: 'text-yellow-600', bg: 'bg-yellow-50' },
+  { id: 'decor', name: 'Decor', icon: <MdOutlineWidgets size={28} />, iconColor: 'text-indigo-500', bg: 'bg-indigo-50' },
+  { id: 'flooring_tiles', name: 'Flooring & Tiles', icon: <FiGrid size={28} />, iconColor: 'text-emerald-500', bg: 'bg-emerald-50' },
 ];
 
 export default function VendorsPage() {
@@ -173,19 +175,19 @@ export default function VendorsPage() {
             <div className="max-w-[1200px] mx-auto px-4">
           
           {/* Categories Grid */}
-          <div className="grid grid-cols-2 sm:grid-cols-4 lg:grid-cols-5 xl:grid-cols-8 gap-4 mb-16 justify-center">
+          <div className="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-5 gap-4 mb-16 w-fit mx-auto">
             {categories.map((cat) => (
               <button 
                 key={cat.id || 'all'} 
                 onClick={() => setSelectedCategory(cat.id)} 
-                className={`flex flex-col items-center justify-center text-center transition-all bg-white dark:bg-slate-900 rounded-3xl p-6 ${selectedCategory === cat.id ? 'border-2 border-[#0E9B00] shadow-md' : 'border border-slate-100 dark:border-slate-800/50 hover:border-slate-300 dark:border-slate-700 shadow-sm'}`}
+                className={`flex flex-col items-center justify-center text-center transition-all bg-white dark:bg-slate-900 rounded-[24px] p-4 w-[140px] h-[120px] shrink-0 ${selectedCategory === cat.id ? 'border-2 border-[#0E9B00] shadow-md' : 'border border-slate-100 dark:border-slate-800/50 hover:border-slate-300 dark:border-slate-700 shadow-sm'}`}
               >
-                <div className={`w-14 h-14 rounded-full flex items-center justify-center mb-3 transition-colors ${selectedCategory === cat.id ? cat.bg : 'bg-slate-50 dark:bg-slate-800/50'}`}>
-                  <div className={selectedCategory === cat.id ? cat.iconColor : 'text-slate-400'}>
+                <div className={`w-14 h-14 rounded-full flex items-center justify-center mb-3 transition-colors ${cat.bg}`}>
+                  <div className={cat.iconColor}>
                     {cat.icon}
                   </div>
                 </div>
-                <span className={`text-[12px] font-bold px-1 ${selectedCategory === cat.id ? 'text-[#1D293D]' : 'text-[#626A78]'}`}>{cat.name}</span>
+                <span className={`text-[12px] font-bold px-1 leading-tight ${selectedCategory === cat.id ? 'text-[#0E9B00]' : 'text-[#626A78]'}`}>{cat.name}</span>
               </button>
             ))}
           </div>
