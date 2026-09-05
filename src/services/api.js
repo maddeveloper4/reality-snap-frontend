@@ -1,4 +1,5 @@
 import axios from 'axios';
+import Router from 'next/router';
 
 const API_URL = process.env.NEXT_PUBLIC_API_URL || 'http://localhost:5001/api/v1';
 
@@ -46,7 +47,7 @@ api.interceptors.response.use(
         } catch {
           localStorage.removeItem('token');
           localStorage.removeItem('refreshToken');
-          if (typeof window !== 'undefined') window.location.href = '/auth/login';
+          if (typeof window !== 'undefined') Router.push('/auth/login');
         }
       }
     }
