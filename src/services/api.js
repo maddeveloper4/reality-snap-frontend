@@ -98,6 +98,7 @@ export const propertyAPI = {
   getSaved: (params) => api.get('/properties/saved', { params }),
   getMyListings: (params) => api.get('/properties/my-listings', { params }),
   getAnalytics: (id) => api.get(`/properties/${id}/analytics`),
+  getBrochure: (id) => api.get(`/properties/${id}/brochure`, { responseType: 'blob' }),
   updateStatus: (id, status) => api.put(`/properties/${id}/status`, status),
   upgrade: (id, data) => api.put(`/properties/${id}/upgrade`, data),
   report: (id, data) => api.post(`/properties/${id}/report`, data),
@@ -109,7 +110,6 @@ export const propertyAPI = {
   getTopBanks: () => api.get('/properties/top-banks'),
   getHotspots: () => api.get('/properties/hotspots'),
   getSimilar: (id) => api.get(`/properties/${id}/similar`),
-  getBrochure: (id) => api.get(`/properties/${id}/brochure`, { responseType: 'blob' }),
 };
 
 export const vendorAuthAPI = {

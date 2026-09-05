@@ -38,6 +38,7 @@ export default function PropertyDetailPage() {
   const [showMapModal, setShowMapModal] = useState(false);
   const [activeImageIndex, setActiveImageIndex] = useState(0);
   const [activeMediaTab, setActiveMediaTab] = useState('photos');
+  const [downloadingBrochure, setDownloadingBrochure] = useState(false);
 
   useEffect(() => {
     if (id) { fetchProperty(); fetchSimilarProperties(); }
@@ -70,6 +71,25 @@ export default function PropertyDetailPage() {
       const { data } = await propertyAPI.getAll({ limit: 3 });
       setSimilarProperties(data.data || []);
     } catch (err) {}
+  };
+
+  const handleDownloadBrochure = async () => {
+    try {
+      setDownloadingBrochure(true);
+      const res = await propertyAPI.getBrochure(id);
+      const url = window.URL.createObjectURL(new Blob([res.data], { type: 'application/pdf' }));
+      const link = document.createElement('a');
+      link.href = url;
+      link.setAttribute('download', `${property.title || 'property'}-brochure.pdf`);
+      document.body.appendChild(link);
+      link.click();
+      link.remove();
+      window.URL.revokeObjectURL(url);
+    } catch (err) {
+      toast.error('Brochure not available for this property');
+    } finally {
+      setDownloadingBrochure(false);
+    }
   };
 
   const handleContactSubmit = async (e) => {
@@ -269,6 +289,19 @@ export default function PropertyDetailPage() {
                 />
               )}
               {!isLand && <PropertyAmenities amenities={property.amenities} />}
+
+              {/* Download Brochure Button */}
+              <button
+                onClick={handleDownloadBrochure}
+                disabled={downloadingBrochure}
+                className="w-full flex items-center justify-center gap-2 py-3.5 bg-white dark:bg-slate-900 border-2 border-[#0E9B00] text-[#0E9B00] font-bold text-sm rounded-xl hover:bg-[#ECFCE6] transition-colors disabled:opacity-60"
+              >
+                {downloadingBrochure ? (
+                  <><span className="w-4 h-4 border-2 border-[#0E9B00]/30 border-t-[#0E9B00] rounded-full animate-spin" /> Downloading...</>
+                ) : (
+                  <><FiDownload size={16} /> Download Brochure</>
+                )}
+              </button>
             </div>
           </div>
         </div>
