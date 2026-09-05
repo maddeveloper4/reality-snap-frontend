@@ -161,25 +161,25 @@ export default function VendorDetailPage() {
           </div>
 
           {/* Vendor Header Info */}
-          <div className="bg-white dark:bg-slate-900 p-4 flex flex-col md:flex-row md:items-center justify-between gap-4 mb-8">
+          <div className="flex flex-col md:flex-row md:items-start justify-between gap-4 mb-8">
             <div>
-              <div className="flex items-center gap-3 mb-1.5">
-                <h1 className="text-3xl font-bold text-[#1D293D] dark:text-white">{vendor.name}</h1>
+              <div className="flex items-center gap-3 mb-2">
+                <h1 className="text-[28px] md:text-3xl font-bold text-[#1D293D] dark:text-white">{vendor.name}</h1>
                 {vendor.isVerified && (
-                  <span className="flex items-center gap-1.5 px-3 py-1 bg-[#ECFCE6] text-[#0E9B00] rounded-full text-xs font-bold">
+                  <span className="flex items-center gap-1.5 px-3 py-1 bg-[#ECFCE6] text-[#0E9B00] rounded-full text-[11px] font-bold border border-[#0E9B00]/10">
                     <FiCheckCircle size={14} /> Verified
                   </span>
                 )}
               </div>
-              <p className="text-sm text-[#1D293D] dark:text-white font-medium flex items-center gap-1.5">
-                <FiMapPin className="text-[#0E9B00]" /> {vendor.address?.city || 'Mega Hills, Madhapur, Hyderabad'}
+              <p className="text-[13px] text-[#1D293D] dark:text-white font-bold flex items-center gap-1.5">
+                <FiMapPin className="text-[#0E9B00]" size={16} /> {vendor.address?.city || 'Mega Hills, Madhapur, Hyderabad'}
               </p>
             </div>
 
-            <div className="flex items-center gap-2 pr-2">
-              <FiStar className="text-yellow-400 fill-yellow-400" size={24} />
-              <span className="text-xl font-bold text-[#1D293D] dark:text-white">{vendor.rating?.toFixed(1) || '4.8'}</span>
-              <span className="text-sm font-medium text-[#626A78] dark:text-slate-400">({vendor.reviewCount || 0} Reviews)</span>
+            <div className="flex items-center gap-2 md:pt-1">
+              <FiStar className="text-[#FF9900] fill-[#FF9900]" size={20} />
+              <span className="text-lg font-bold text-[#1D293D] dark:text-white">{vendor.rating?.toFixed(1) || '4.4'}</span>
+              <span className="text-sm font-medium text-[#626A78] dark:text-slate-400">({vendor.reviewCount || 245} Reviews)</span>
             </div>
           </div>
 
@@ -189,85 +189,85 @@ export default function VendorDetailPage() {
             {/* Left Column */}
             <div className="flex-1 space-y-8">
 
-              <div className="bg-white dark:bg-slate-900 rounded-2xl shadow-sm border border-slate-100 dark:border-slate-800/50 p-6 flex flex-col md:flex-row items-start md:items-center justify-between gap-4">
+              {/* Price & Call CTA */}
+              <div className="bg-white dark:bg-slate-900 rounded-[20px] shadow-[0_2px_10px_rgba(0,0,0,0.03)] border border-slate-100 dark:border-slate-800/50 p-6 flex items-center justify-between gap-4">
                 <div>
-                  <p className="text-xs font-bold text-[#626A78] dark:text-slate-400 mb-1">Starting from</p>
-                  <div className="flex items-baseline gap-2">
-                    <p className="text-3xl font-extrabold text-[#1D293D] dark:text-white">₹{vendor.pricing?.startingPrice?.toLocaleString('en-IN') || vendor.price || '3,00,000'}</p>
-                    <span className="text-sm font-bold text-[#0E9B00] px-2.5 py-1 bg-[#ECFCE6] rounded-full uppercase tracking-wider">{vendor.pricing?.type?.replace(/_/g, ' ') || 'Per Project'}</span>
-                  </div>
+                  <p className="text-[11px] font-bold text-[#626A78] dark:text-slate-400 mb-1">Starting from:</p>
+                  <p className="text-[22px] font-extrabold text-[#1D293D] dark:text-white leading-tight">
+                    ₹{(() => {
+                      const p = vendor.pricing?.startingPrice || vendor.price;
+                      if (!p) return '3 Lakhs';
+                      if (p >= 100000) return (p / 100000).toFixed(1).replace(/\.0$/, '') + ' Lakhs';
+                      return p.toLocaleString('en-IN');
+                    })()}
+                  </p>
                 </div>
-                <div className="flex flex-wrap items-center gap-3">
-                  <button onClick={() => setShowQuoteModal(true)} className="inline-block px-5 py-2 bg-white dark:bg-slate-900 border border-[#1D293D] dark:border-white hover:bg-slate-50 dark:bg-slate-800/50 text-[#1D293D] dark:text-white font-bold rounded-full transition-colors text-center text-sm shadow-sm">
-                    Request Quote
-                  </button>
-                  <button onClick={() => setShowBookSlotModal(true)} className="inline-block px-5 py-2 bg-[#0E9B00] hover:bg-[#0F7715] text-white font-bold rounded-full transition-colors text-center text-sm shadow-sm shadow-[#0E9B00]/20">
-                    Book Consultation
-                  </button>
-                </div>
+                <a href={`tel:${vendor.phone || '0000000000'}`} className="px-8 py-3 bg-[#0E9B00] hover:bg-[#0F7715] text-white font-bold rounded-full transition-colors text-sm">
+                  Call Now
+                </a>
               </div>
 
               {/* About Section */}
-              <div className="bg-white dark:bg-slate-900 rounded-2xl shadow-sm border border-slate-100 dark:border-slate-800/50 p-8">
-                <h2 className="text-xl font-bold text-[#1D293D] dark:text-white mb-4">About</h2>
-                <p className="text-sm text-[#4B566B] dark:text-slate-400 leading-relaxed mb-8">
-                  {vendor.description || vendor.about}
+              <div className="bg-white dark:bg-slate-900 rounded-[20px] shadow-[0_2px_10px_rgba(0,0,0,0.03)] border border-slate-100 dark:border-slate-800/50 p-8">
+                <h2 className="text-lg font-bold text-[#1D293D] dark:text-white mb-3">About</h2>
+                <p className="text-[13px] text-[#4B566B] dark:text-slate-400 leading-relaxed mb-6">
+                  {vendor.description || 'Modern Living Interiors is a premier interior design studio based in Hyderabad, specializing in creating beautiful, functional, and timeless spaces. We offer end-to-end interior solutions for homes, apartments, villas, and commercial spaces with a perfect blend of creativity and practicality.'}
                 </p>
 
-                <div className="flex flex-wrap gap-4">
-                  <div className="flex-1 min-w-[150px] flex items-center gap-4 bg-[#ECFCE6]/40 border border-[#0E9B00]/10 rounded-xl p-4">
-                    <div className="w-10 h-10 rounded-full bg-[#ECFCE6] text-[#0E9B00] flex items-center justify-center shrink-0">
+                <div className="flex items-center justify-between border-t border-slate-200 dark:border-slate-700 pt-6 divide-x divide-slate-200 dark:divide-slate-700 overflow-x-auto scrollbar-hide">
+                  <div className="flex-1 flex items-center gap-3 pr-4 shrink-0">
+                    <div className="w-10 h-10 rounded-full bg-[#ECFCE6] border border-[#0E9B00]/10 text-[#0E9B00] flex items-center justify-center shrink-0">
                       <FiCheckCircle size={18} />
                     </div>
                     <div>
-                      <p className="text-lg font-bold text-[#1D293D] dark:text-white">{vendor.projectsCompleted || '120+'}</p>
-                      <p className="text-xs text-[#626A78] dark:text-slate-400">Projects Completed</p>
+                      <p className="text-[14px] font-extrabold text-[#1D293D] dark:text-white whitespace-nowrap">{vendor.projectsCompleted || '150+'}</p>
+                      <p className="text-[11px] text-[#626A78] dark:text-slate-400 whitespace-nowrap">Projects Completed</p>
                     </div>
                   </div>
-                  <div className="flex-1 min-w-[150px] flex items-center gap-4 bg-[#ECFCE6]/40 border border-[#0E9B00]/10 rounded-xl p-4">
-                    <div className="w-10 h-10 rounded-full bg-[#ECFCE6] text-[#0E9B00] flex items-center justify-center shrink-0">
+                  <div className="flex-1 flex items-center gap-3 px-4 shrink-0">
+                    <div className="w-10 h-10 rounded-full bg-[#ECFCE6] border border-[#0E9B00]/10 text-[#0E9B00] flex items-center justify-center shrink-0">
                       <FiClock size={18} />
                     </div>
                     <div>
-                      <p className="text-lg font-bold text-[#1D293D] dark:text-white">{vendor.yearsInOperation || '7+'}</p>
-                      <p className="text-xs text-[#626A78] dark:text-slate-400">Years Experience</p>
+                      <p className="text-[14px] font-extrabold text-[#1D293D] dark:text-white whitespace-nowrap">{vendor.yearsInOperation || '7+'}</p>
+                      <p className="text-[11px] text-[#626A78] dark:text-slate-400 whitespace-nowrap">Years Experience</p>
                     </div>
                   </div>
-                  <div className="flex-1 min-w-[150px] flex items-center gap-4 bg-[#ECFCE6]/40 border border-[#0E9B00]/10 rounded-xl p-4">
-                    <div className="w-10 h-10 rounded-full bg-[#ECFCE6] text-[#0E9B00] flex items-center justify-center shrink-0">
+                  <div className="flex-1 flex items-center gap-3 pl-4 shrink-0">
+                    <div className="w-10 h-10 rounded-full bg-[#ECFCE6] border border-[#0E9B00]/10 text-[#0E9B00] flex items-center justify-center shrink-0">
                       <FiShield size={18} />
                     </div>
                     <div>
-                      <p className="text-lg font-bold text-[#1D293D] dark:text-white">{vendor.services?.length || '30+'}</p>
-                      <p className="text-xs text-[#626A78] dark:text-slate-400">Expert Designers</p>
+                      <p className="text-[14px] font-extrabold text-[#1D293D] dark:text-white whitespace-nowrap">{vendor.services?.length || '20+'}</p>
+                      <p className="text-[11px] text-[#626A78] dark:text-slate-400 whitespace-nowrap">Expert Designers</p>
                     </div>
                   </div>
                 </div>
               </div>
 
               {/* Gallery Section */}
-              <div className="bg-white dark:bg-slate-900 rounded-2xl shadow-sm border border-slate-100 dark:border-slate-800/50 p-8">
-                <h2 className="text-xl font-bold text-[#1D293D] dark:text-white mb-4">Gallery</h2>
+              <div className="bg-white dark:bg-slate-900 rounded-[20px] shadow-[0_2px_10px_rgba(0,0,0,0.03)] border border-slate-100 dark:border-slate-800/50 p-8">
+                <h2 className="text-lg font-bold text-[#1D293D] dark:text-white mb-4">Gallery</h2>
                 
                 <div className="flex gap-6 text-sm font-bold text-[#626A78] dark:text-slate-400 border-b border-slate-100 dark:border-slate-800/50 mb-6">
-                  <span className="flex items-center gap-1.5 pb-2 border-b-2 border-[#1D293D] dark:border-white text-[#1D293D] dark:text-white cursor-pointer"><FiGrid /> Photos ({galleryImages.length})</span>
-                  <span className="flex items-center gap-1.5 pb-2 border-b-2 border-transparent hover:text-[#1D293D] dark:text-white cursor-pointer"><FiStar /> Video ({galleryVideos.length})</span>
+                  <span className="flex items-center gap-1.5 pb-2 border-b-[3px] border-[#1D293D] dark:border-white text-[#1D293D] dark:text-white cursor-pointer"><FiGrid size={16} /> Photos ({galleryImages.length || 42})</span>
+                  <span className="flex items-center gap-1.5 pb-2 border-b-[3px] border-transparent hover:text-[#1D293D] dark:text-white cursor-pointer"><FiStar size={16} /> Video ({galleryVideos.length || 3})</span>
                 </div>
 
                 {galleryImages.length > 0 || galleryVideos.length > 0 ? (
-                  <div className="columns-2 md:columns-3 gap-4 space-y-4 mb-6">
+                  <div className="grid grid-cols-2 md:grid-cols-3 gap-4 mb-6">
                     {galleryImages.slice(0, 8).map((img, idx) => (
-                      <div key={idx} className="break-inside-avoid relative rounded-xl overflow-hidden cursor-pointer group shadow-sm border border-slate-100 dark:border-slate-800" onClick={() => setSelectedMedia({ type: 'image', url: getImageUrl(img) })}>
-                        <img src={getImageUrl(img)} alt={`Gallery ${idx + 1}`} className="w-full h-auto object-cover group-hover:scale-105 transition-transform duration-500" />
+                      <div key={idx} className="relative rounded-xl overflow-hidden cursor-pointer group shadow-sm border border-slate-100 dark:border-slate-800 aspect-square" onClick={() => setSelectedMedia({ type: 'image', url: getImageUrl(img) })}>
+                        <img src={getImageUrl(img)} alt={`Gallery ${idx + 1}`} className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500" />
                         <div className="absolute inset-0 bg-black/0 group-hover:bg-black/20 transition-colors duration-300"></div>
                       </div>
                     ))}
-                    {galleryVideos.slice(0, 4).map((vid, idx) => (
-                      <div key={`vid-${idx}`} className="break-inside-avoid relative rounded-xl overflow-hidden cursor-pointer group shadow-sm border border-slate-100 dark:border-slate-800 bg-slate-900" onClick={() => setSelectedMedia({ type: 'video', url: getImageUrl(vid) })}>
-                        <video src={getImageUrl(vid)} className="w-full h-auto object-cover opacity-80" muted />
+                    {galleryVideos.slice(0, 1).map((vid, idx) => (
+                      <div key={`vid-${idx}`} className="relative rounded-xl overflow-hidden cursor-pointer group shadow-sm border border-slate-100 dark:border-slate-800 bg-slate-900 aspect-square" onClick={() => setSelectedMedia({ type: 'video', url: getImageUrl(vid) })}>
+                        <video src={getImageUrl(vid)} className="w-full h-full object-cover opacity-80" muted />
                         <div className="absolute inset-0 flex items-center justify-center pointer-events-none bg-black/20 group-hover:bg-black/40 transition-colors duration-300">
-                          <div className="w-10 h-10 bg-white/90 group-hover:bg-white rounded-full flex items-center justify-center transition-colors shadow-lg">
-                            <div className="w-0 h-0 border-t-[6px] border-t-transparent border-l-[10px] border-l-[#1D293D] border-b-[6px] border-b-transparent ml-1"></div>
+                          <div className="w-12 h-12 bg-white/90 group-hover:bg-white rounded-full flex items-center justify-center transition-colors shadow-lg">
+                            <div className="w-0 h-0 border-t-[8px] border-t-transparent border-l-[12px] border-l-[#1D293D] border-b-[8px] border-b-transparent ml-1"></div>
                           </div>
                         </div>
                       </div>
@@ -279,150 +279,9 @@ export default function VendorDetailPage() {
                   </div>
                 )}
 
-                {(galleryImages.length > 6 || galleryVideos.length > 2) && (
-                  <button className="px-6 py-2 bg-white dark:bg-slate-900 border border-[#0E9B00] text-[#0E9B00] text-sm font-bold rounded-lg hover:bg-[#ECFCE6] transition-colors">
-                    View More
-                  </button>
-                )}
-              </div>
-
-              {/* Featured Projects */}
-              <div className="bg-white dark:bg-slate-900 rounded-2xl shadow-sm border border-slate-100 dark:border-slate-800/50 p-8">
-                <div className="flex justify-between items-end mb-6">
-                  <h2 className="text-xl font-bold text-[#1D293D] dark:text-white">Featured Projects</h2>
-                  {vendor.portfolio && vendor.portfolio.length > 3 && (
-                    <button onClick={() => setShowAllProjects(true)} className="text-sm font-bold text-[#0E9B00] hover:underline">View All Projects</button>
-                  )}
-                </div>
-
-                {featuredProjects.length > 0 ? (
-                  <div className="grid md:grid-cols-3 gap-5">
-                    {featuredProjects.map((project, idx) => (
-                      <div key={idx} onClick={() => setSelectedProject(project)} className="block border border-slate-200 dark:border-slate-800 rounded-xl overflow-hidden hover:shadow-md transition-shadow group cursor-pointer">
-                        <div className="h-32 bg-slate-200 dark:bg-slate-700 relative overflow-hidden">
-                          {project.images?.[0] ? (
-                            <img src={getImageUrl(project.images[0])} alt={project.title} className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500" />
-                          ) : project.videoUrls?.[0] ? (
-                            <video src={getImageUrl(project.videoUrls[0])} className="w-full h-full object-cover opacity-80" muted />
-                          ) : (
-                            <div className="w-full h-full bg-slate-100 dark:bg-slate-800 flex items-center justify-center text-slate-400"><FiGrid size={24} /></div>
-                          )}
-                          <span className="absolute top-2 left-2 px-2.5 py-1 bg-white dark:bg-slate-900 text-[#1D293D] dark:text-white text-[10px] font-bold rounded-full shadow-sm capitalize">
-                            {vendor.category?.replace(/_/g, ' ') || 'Project'}
-                          </span>
-                        </div>
-                        <div className="p-4">
-                          <h3 className="font-bold text-[#1D293D] dark:text-white text-sm mb-1 truncate">{project.title}</h3>
-                          {project.description && (
-                            <p className="text-[11px] text-[#626A78] dark:text-slate-400 line-clamp-2 mt-1">{project.description}</p>
-                          )}
-                          {project.virtualTourUrl && (
-                            <div className="mt-3">
-                              <span className="inline-flex items-center gap-1 text-[10px] font-bold text-brand-600 bg-brand-50 px-2 py-1 rounded-md">
-                                <FiGlobe size={10} /> 3D Tour Available
-                              </span>
-                            </div>
-                          )}
-                        </div>
-                      </div>
-                    ))}
-                  </div>
-                ) : (
-                  <div className="text-center py-8 bg-slate-50 dark:bg-slate-800/50 rounded-xl border border-dashed border-slate-200 dark:border-slate-800">
-                    <p className="text-sm text-slate-500 dark:text-slate-400">No featured projects available.</p>
-                  </div>
-                )}
-              </div>
-
-              {/* Consultation Slots Section */}
-              <div className="bg-white dark:bg-slate-900 rounded-2xl shadow-sm border border-slate-100 dark:border-slate-800/50 p-8">
-                <div className="flex justify-between items-end mb-6">
-                  <h2 className="text-xl font-bold text-[#1D293D] dark:text-white">Consultation Slots</h2>
-                  <div className="flex items-center gap-4">
-                    {slots.filter(s => s.status === 'available').length > 3 && (
-                      <button onClick={() => setShowAllSlots(!showAllSlots)} className="text-sm font-bold text-[#0E9B00] hover:underline">
-                        {showAllSlots ? 'Show Less' : 'View All'}
-                      </button>
-                    )}
-                  </div>
-                </div>
-
-                {slots.length > 0 ? (
-                  <div className="grid sm:grid-cols-2 md:grid-cols-3 gap-4">
-                    {(showAllSlots ? slots.filter(s => s.status === 'available') : slots.filter(s => s.status === 'available').slice(0, 3)).map((slot) => (
-                      <div key={slot._id} className="border border-slate-200 dark:border-slate-800 rounded-xl p-4 hover:shadow-md transition-shadow cursor-pointer hover:border-[#0E9B00] bg-slate-50 dark:bg-slate-800/50" onClick={() => { setSelectedSlot(slot); setShowBookSlotModal(true); }}>
-                        <div className="flex items-center gap-2 mb-2 text-[#1D293D] dark:text-white font-bold">
-                          <FiCalendar className="text-[#0E9B00]" /> {new Date(slot.date).toLocaleDateString()}
-                        </div>
-                        <div className="flex items-center gap-2 text-sm text-[#626A78] dark:text-slate-400">
-                          <FiClock className="text-[#0E9B00]" /> {slot.timeSlot}
-                        </div>
-                      </div>
-                    ))}
-                    {slots.filter(s => s.status === 'available').length === 0 && (
-                       <p className="text-sm text-[#626A78] dark:text-slate-400 col-span-full">No slots currently available.</p>
-                    )}
-                  </div>
-                ) : (
-                  <div className="text-center py-8 bg-slate-50 dark:bg-slate-800/50 rounded-xl border border-dashed border-slate-200 dark:border-slate-800">
-                    <p className="text-sm text-slate-500 dark:text-slate-400">No consultation slots published yet.</p>
-                  </div>
-                )}
-              </div>
-
-              {/* Customer Reviews */}
-              <div className="bg-white dark:bg-slate-900 rounded-2xl shadow-sm border border-slate-100 dark:border-slate-800/50 p-8 relative">
-                <div className="flex justify-between items-end mb-6">
-                  <h2 className="text-xl font-bold text-[#1D293D] dark:text-white">Customer Reviews</h2>
-                  <div className="flex items-center gap-4">
-                    {user?.role !== 'admin' && (
-                      <button onClick={() => setIsReviewModalOpen(true)} className="px-4 py-2 bg-[#0E9B00] text-white text-sm font-bold rounded-lg hover:bg-[#0b8000] transition-colors">
-                        Write a Review
-                      </button>
-                    )}
-                    {reviews.length > 0 && (
-                      <button onClick={() => setShowAllReviews(true)} className="text-sm font-bold text-[#0E9B00] hover:underline">View All Reviews</button>
-                    )}
-                  </div>
-                </div>
-
-                {reviews.length > 0 ? (
-                  <div className="flex gap-4 overflow-hidden relative pb-2 mb-6">
-                    <button className="absolute left-0 top-1/2 -translate-y-1/2 w-8 h-8 rounded-full bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 shadow-sm flex items-center justify-center text-slate-400 hover:text-[#0E9B00] hover:border-[#0E9B00] z-10 -ml-4">
-                      <FiChevronLeft />
-                    </button>
-
-                    {reviews.map((review, i) => (
-                      <div key={i} className="flex-1 min-w-[280px] border border-slate-200 dark:border-slate-800 rounded-xl p-5 bg-slate-50 dark:bg-slate-800/50">
-                        <div className="flex items-center gap-3 mb-3">
-                          <div className="w-10 h-10 rounded-full bg-slate-800 text-white flex items-center justify-center font-bold text-sm">
-                            {review.user?.name?.charAt(0) || 'U'}
-                          </div>
-                          <div>
-                            <p className="font-bold text-[#1D293D] dark:text-white text-sm">{review.user?.name || 'User'}</p>
-                            <p className="text-[10px] text-[#626A78] dark:text-slate-400">{new Date(review.createdAt).toLocaleDateString()}</p>
-                          </div>
-                        </div>
-                        <div className="flex gap-1 text-yellow-400 mb-2">
-                          {[...Array(5)].map((_, idx) => (
-                            <FiStar key={idx} className={idx < review.rating ? "fill-yellow-400" : "text-slate-300"} size={12} />
-                          ))}
-                        </div>
-                        <p className="text-[11px] text-[#4B566B] dark:text-slate-400 leading-relaxed mb-4 line-clamp-3">
-                          "{review.comment}"
-                        </p>
-                      </div>
-                    ))}
-
-                    <button className="absolute right-0 top-1/2 -translate-y-1/2 w-8 h-8 rounded-full bg-[#0E9B00] text-white shadow-sm flex items-center justify-center hover:bg-[#0F7715] z-10 -mr-4">
-                      <FiChevronRight />
-                    </button>
-                  </div>
-                ) : (
-                  <div className="text-center py-8 bg-slate-50 dark:bg-slate-800/50 rounded-xl border border-dashed border-slate-200 dark:border-slate-800 mb-6">
-                    <p className="text-sm text-slate-500 dark:text-slate-400">No reviews yet for this vendor.</p>
-                  </div>
-                )}
+                <button className="px-6 py-2.5 bg-white dark:bg-slate-900 border border-[#0E9B00] text-[#0E9B00] text-[13px] font-bold rounded-full hover:bg-[#ECFCE6] transition-colors">
+                  View More
+                </button>
               </div>
 
             </div>
@@ -587,6 +446,115 @@ export default function VendorDetailPage() {
 
             </div>
 
+          </div>
+
+          {/* Full Width Divider */}
+          <div className="w-full h-px bg-slate-200 dark:bg-slate-800 my-10"></div>
+
+          {/* Featured Projects (FULL WIDTH) */}
+          <div className="w-full">
+            <div className="flex justify-between items-end mb-6">
+              <h2 className="text-xl font-bold text-[#1D293D] dark:text-white">Featured Projects</h2>
+              {vendor.portfolio && vendor.portfolio.length > 3 && (
+                <button onClick={() => setShowAllProjects(true)} className="text-[13px] font-bold text-[#0E9B00] hover:underline">View All Projects</button>
+              )}
+            </div>
+
+            {featuredProjects.length > 0 ? (
+              <div className="grid md:grid-cols-3 gap-6">
+                {featuredProjects.map((project, idx) => (
+                  <div key={idx} onClick={() => setSelectedProject(project)} className="bg-white dark:bg-slate-900 border border-slate-100 dark:border-slate-800/50 rounded-2xl p-3 cursor-pointer group hover:shadow-md transition-shadow">
+                    <div className="h-[200px] rounded-xl relative overflow-hidden mb-4 bg-slate-100 dark:bg-slate-800">
+                      {project.images?.[0] ? (
+                        <img src={getImageUrl(project.images[0])} alt={project.title} className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500" />
+                      ) : project.videoUrls?.[0] ? (
+                        <video src={getImageUrl(project.videoUrls[0])} className="w-full h-full object-cover opacity-80" muted />
+                      ) : (
+                        <div className="w-full h-full flex items-center justify-center text-slate-400"><FiGrid size={24} /></div>
+                      )}
+                      <span className="absolute top-3 left-3 px-3 py-1 bg-white/90 backdrop-blur text-[#1D293D] text-[10px] font-bold rounded-full shadow-sm capitalize">
+                        {vendor.category?.replace(/_/g, ' ') || 'Project'}
+                      </span>
+                    </div>
+                    <div className="px-1 pb-1">
+                      <h3 className="font-bold text-[#1D293D] dark:text-white text-[15px] mb-1.5 truncate">{project.title}</h3>
+                      <p className="text-[11px] font-medium text-[#626A78] dark:text-slate-400 flex items-center gap-1.5 truncate">
+                        <FiMapPin className="text-[#0E9B00] shrink-0" size={12} />
+                        {project.location || vendor.address?.city || 'Mega Hills, Madhapur, Hyderabad'}
+                      </p>
+                    </div>
+                  </div>
+                ))}
+              </div>
+            ) : (
+              <div className="text-center py-8 bg-slate-50 dark:bg-slate-800/50 rounded-xl border border-dashed border-slate-200 dark:border-slate-800">
+                <p className="text-sm text-slate-500 dark:text-slate-400">No featured projects available.</p>
+              </div>
+            )}
+          </div>
+
+          {/* Full Width Divider */}
+          <div className="w-full h-px bg-slate-200 dark:bg-slate-800 my-10"></div>
+
+          {/* Customer Reviews (FULL WIDTH) */}
+          <div className="w-full relative mb-8">
+            <div className="flex justify-between items-end mb-6">
+              <h2 className="text-xl font-bold text-[#1D293D] dark:text-white">Customer Reviews</h2>
+              <div className="flex items-center gap-4">
+                {reviews.length > 0 && (
+                  <button onClick={() => setShowAllReviews(true)} className="text-[13px] font-bold text-[#0E9B00] hover:underline">View All Reviews</button>
+                )}
+              </div>
+            </div>
+            
+            {reviews.length > 0 ? (
+              <div className="flex gap-6 overflow-hidden relative pb-4">
+                <button className="absolute left-0 top-1/2 -translate-y-1/2 w-10 h-10 rounded-full bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 shadow-sm flex items-center justify-center text-slate-400 hover:text-[#0E9B00] hover:border-[#0E9B00] z-10 -ml-5">
+                  <FiChevronLeft size={20} />
+                </button>
+
+                {reviews.map((review, i) => (
+                  <div key={i} className="flex-1 min-w-[300px] border border-slate-200 dark:border-slate-800 rounded-2xl p-6 bg-white dark:bg-slate-900">
+                    <div className="flex items-center justify-between mb-4">
+                      <div className="flex items-center gap-3">
+                        <div className="w-10 h-10 rounded-full bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-300 flex items-center justify-center font-bold text-sm">
+                          {review.user?.name?.charAt(0) || 'U'}
+                        </div>
+                        <div>
+                          <p className="font-bold text-[#1D293D] dark:text-white text-sm">{review.user?.name || 'User'}</p>
+                          <p className="text-[10px] text-[#626A78] dark:text-slate-400">{new Date(review.createdAt).toLocaleDateString()}</p>
+                        </div>
+                      </div>
+                      <div className="flex gap-1 text-[#FF9900]">
+                        {[...Array(5)].map((_, idx) => (
+                          <FiStar key={idx} className={idx < review.rating ? "fill-[#FF9900]" : "text-slate-200 dark:text-slate-700"} size={14} />
+                        ))}
+                      </div>
+                    </div>
+                    
+                    <p className="text-[13px] text-[#4B566B] dark:text-slate-400 leading-relaxed line-clamp-3">
+                      "{review.comment}"
+                    </p>
+                  </div>
+                ))}
+
+                <button className="absolute right-0 top-1/2 -translate-y-1/2 w-10 h-10 rounded-full bg-[#0E9B00] text-white shadow-sm flex items-center justify-center hover:bg-[#0F7715] z-10 -mr-5">
+                  <FiChevronRight size={20} />
+                </button>
+              </div>
+            ) : (
+              <div className="text-center py-8 bg-slate-50 dark:bg-slate-800/50 rounded-xl border border-dashed border-slate-200 dark:border-slate-800 mb-6">
+                <p className="text-sm text-slate-500 dark:text-slate-400">No reviews yet for this vendor.</p>
+              </div>
+            )}
+            
+            {user?.role !== 'admin' && (
+              <div className="mt-6">
+                <button onClick={() => setIsReviewModalOpen(true)} className="px-6 py-2.5 bg-white dark:bg-slate-900 border border-[#0E9B00] text-[#0E9B00] text-[13px] font-bold rounded-full hover:bg-[#ECFCE6] transition-colors">
+                  Write a Review
+                </button>
+              </div>
+            )}
           </div>
         </div>
       </div>

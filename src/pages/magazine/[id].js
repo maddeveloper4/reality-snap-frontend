@@ -4,7 +4,7 @@ import Head from 'next/head';
 import Link from 'next/link';
 import dynamic from 'next/dynamic';
 import { magazineAPI } from '@/services/api';
-import { FiArrowLeft, FiChevronLeft, FiChevronRight, FiZoomIn, FiZoomOut, FiDownload } from 'react-icons/fi';
+import { FiArrowLeft, FiChevronLeft, FiChevronRight, FiZoomIn, FiZoomOut, FiDownload, FiMaximize, FiMinimize } from 'react-icons/fi';
 import ImageWithFallback from '@/components/common/ImageWithFallback';
 import DOMPurify from 'isomorphic-dompurify';
 import toast from 'react-hot-toast';
@@ -17,7 +17,7 @@ const MagazineFlipBook = dynamic(() => import('@/components/common/MagazineFlipB
 const Page = React.forwardRef((props, ref) => {
   return (
     <div className="page bg-white dark:bg-slate-900 h-full shadow-[inset_0_0_20px_rgba(0,0,0,0.05)] border-l border-r border-slate-100 dark:border-slate-800/50/50 overflow-hidden" ref={ref} data-density="soft">
-      <div className="page-content px-12 py-12 h-full flex flex-col relative z-10">
+      <div className="page-content px-6 md:px-12 py-6 md:py-12 h-full flex flex-col relative z-10 break-words overflow-y-auto scrollbar-hide">
         {props.children}
       </div>
     </div>
@@ -36,6 +36,28 @@ export default function MagazineViewerPage() {
   // Digital Viewer State
   const [currentPage, setCurrentPage] = useState(0);
   const bookRef = useRef();
+
+  // Full Screen State
+  const [isFullscreen, setIsFullscreen] = useState(false);
+  const containerRef = useRef(null);
+
+  useEffect(() => {
+    const handleFullscreenChange = () => {
+      setIsFullscreen(!!document.fullscreenElement);
+    };
+    document.addEventListener('fullscreenchange', handleFullscreenChange);
+    return () => document.removeEventListener('fullscreenchange', handleFullscreenChange);
+  }, []);
+
+  const toggleFullscreen = () => {
+    if (!document.fullscreenElement) {
+      containerRef.current?.requestFullscreen().catch(err => {
+        console.error(`Error attempting to enable fullscreen: ${err.message}`);
+      });
+    } else {
+      document.exitFullscreen();
+    }
+  };
 
   const handleDownloadPDF = async () => {
     try {
@@ -123,9 +145,9 @@ export default function MagazineViewerPage() {
       
       // Format basic markdown if present
       if (text.startsWith('# ')) {
-         text = text.replace(/^#\s*(.*)/, '<h1 class="text-3xl font-serif text-[#1D293D] mt-6 mb-4 leading-tight">$1</h1>');
+         text = text.replace(/^#\s*(.*)/, '<h1 class="text-xl md:text-3xl font-serif text-[#1D293D] mt-4 md:mt-6 mb-2 md:mb-4 leading-tight">$1</h1>');
       } else if (text.startsWith('## ')) {
-         text = text.replace(/^##\s*(.*)/, '<h2 class="text-2xl font-serif text-[#1D293D] mt-5 mb-3 leading-tight">$1</h2>');
+         text = text.replace(/^##\s*(.*)/, '<h2 class="text-lg md:text-2xl font-serif text-[#1D293D] mt-3 md:mt-5 mb-2 md:mb-3 leading-tight">$1</h2>');
       } else if (text.startsWith('### ')) {
          text = text.replace(/^###\s*(.*)/, '<strong class="block text-brand-700 mt-4 mb-1 text-lg">$1</strong>');
       } else {
@@ -140,8 +162,9 @@ export default function MagazineViewerPage() {
       }
       
       const pWeight = getVisualWeight(text);
-      // Page 0 has a 120px hardcoded header, so it needs a smaller limit
-      let limit = (pageIndex === 0) ? 900 : 1200; 
+      const isMobile = typeof window !== 'undefined' && window.innerWidth < 640;
+      // Page 0 has a header, so it needs a smaller limit
+      let limit = (pageIndex === 0) ? (isMobile ? 250 : 700) : (isMobile ? 400 : 900); 
       
       if (currentWeight + pWeight > limit && currentChunk.length > 0) {
         contentChunks.push(currentChunk);
@@ -213,34 +236,45 @@ export default function MagazineViewerPage() {
         <title>{article.title} · Reality Snap Magazine Viewer</title>
       </Head>
 
-      <div className="max-w-[1400px] mx-auto px-4 relative">
+      <div ref={containerRef} className={`mx-auto px-4 relative transition-all ${isFullscreen ? 'w-screen h-screen max-w-none bg-[#F4F6F9] dark:bg-slate-900 pt-6 overflow-y-auto' : 'max-w-[1400px]'}`}>
         
         {/* Top Header */}
         <div className="flex justify-between items-center mb-6 print:hidden">
            <button onClick={() => router.back()} className="flex items-center gap-2 text-sm font-bold text-[#1D293D] hover:text-[#0E9B00] transition-colors">
              <FiArrowLeft size={16} /> Back
            </button>
-           
-           <button 
-             onClick={handleDownloadPDF} 
-             className="flex items-center gap-2 px-4 py-2 bg-[#1D293D] text-white rounded-lg text-sm font-bold hover:bg-[#0E9B00] transition-colors"
-           >
-             <FiDownload size={16} /> Download PDF
-           </button>
+           <div className="flex gap-2">
+             <button 
+               onClick={toggleFullscreen} 
+               className="flex items-center gap-2 px-3 sm:px-4 py-2 bg-white dark:bg-slate-800 text-[#1D293D] dark:text-white border border-slate-200 dark:border-slate-700 rounded-lg text-sm font-bold hover:bg-slate-50 dark:hover:bg-slate-700 transition-colors"
+               title={isFullscreen ? "Exit Full Screen" : "Full Screen"}
+             >
+               {isFullscreen ? <FiMinimize size={16} /> : <FiMaximize size={16} />} 
+               <span className="hidden sm:inline">{isFullscreen ? 'Exit Fullscreen' : 'Fullscreen'}</span>
+             </button>
+             
+             <button 
+               onClick={handleDownloadPDF} 
+               className="flex items-center gap-2 px-3 sm:px-4 py-2 bg-[#1D293D] text-white rounded-lg text-sm font-bold hover:bg-[#0E9B00] transition-colors"
+               title="Download PDF"
+             >
+               <FiDownload size={16} /> <span className="hidden sm:inline">Download PDF</span>
+             </button>
+           </div>
         </div>
 
         {/* Digital Magazine Viewer Container (Hidden on Print) */}
-        <div className="relative w-full max-w-[1200px] mx-auto mb-10 print:hidden overflow-hidden py-10 -my-10">
+        <div className="relative w-full max-w-[1200px] mx-auto mb-10 print:hidden py-12 -my-10">
           
-          <div className="flex justify-center w-full h-[750px] drop-shadow-2xl items-center" style={{ transform: `scale(${zoom})`, transition: 'transform 0.3s ease' }}>
+          <div className="flex justify-center w-full px-2 sm:px-16 h-[500px] sm:h-[600px] md:h-[750px] drop-shadow-2xl items-center overflow-visible" style={{ transform: `scale(${zoom})`, transition: 'transform 0.3s ease' }}>
             <MagazineFlipBook 
               key={article._id || id}
               width={550} 
               height={700} 
               size="stretch"
-              minWidth={315}
+              minWidth={250}
               maxWidth={1000}
-              minHeight={400}
+              minHeight={350}
               maxHeight={1533}
               maxShadowOpacity={0.3}
               showCover={true}
@@ -252,32 +286,32 @@ export default function MagazineViewerPage() {
             >
                {/* MAGAZINE COVER */}
                <Page>
-                  <div className="w-full h-full relative bg-slate-900 flex flex-col justify-between overflow-hidden p-8 rounded-r-xl shadow-[inset_-10px_0_20px_rgba(0,0,0,0.5)]">
+                  <div className="w-full h-full relative bg-slate-900 flex flex-col justify-between overflow-hidden p-6 md:p-8 rounded-r-xl shadow-[inset_-10px_0_20px_rgba(0,0,0,0.5)]">
                      <div className="absolute inset-0 z-0">
                        <ImageWithFallback src={article.coverImage?.url || article.coverImage || null} alt="Cover" className="w-full h-full object-cover opacity-70" />
                      </div>
                      <div className="absolute inset-0 bg-gradient-to-t from-black/80 via-transparent to-black/40 z-0"></div>
                      
-                     <div className="relative z-10 text-center mt-6">
-                       <h1 className="text-4xl md:text-5xl font-serif font-bold text-white tracking-widest uppercase drop-shadow-md">REALITY SNAP</h1>
-                       <div className="text-brand-400 text-sm font-bold tracking-[0.3em] mt-3 drop-shadow">MAGAZINE</div>
+                     <div className="relative z-10 text-center mt-4 md:mt-6">
+                       <h1 className="text-3xl md:text-5xl font-serif font-bold text-white tracking-widest uppercase drop-shadow-md">REALITY SNAP</h1>
+                       <div className="text-brand-400 text-[10px] md:text-sm font-bold tracking-[0.3em] mt-2 md:mt-3 drop-shadow">MAGAZINE</div>
                      </div>
 
-                     <div className="relative z-10 mt-auto bg-black/30 backdrop-blur-md p-6 md:p-8 rounded-2xl border border-white/20 shadow-xl">
-                       <div className="text-brand-400 text-xs font-bold tracking-widest uppercase mb-3">
+                     <div className="relative z-10 mt-auto bg-black/30 backdrop-blur-md p-4 md:p-8 rounded-2xl border border-white/20 shadow-xl">
+                       <div className="text-brand-400 text-[10px] md:text-xs font-bold tracking-widest uppercase mb-2 md:mb-3">
                          {article.category || 'Featured Article'}
                        </div>
-                       <h2 className="text-3xl md:text-4xl font-serif font-bold text-white leading-tight mb-4 drop-shadow-md">
+                       <h2 className="text-xl md:text-4xl font-serif font-bold text-white leading-tight mb-2 md:mb-4 drop-shadow-md">
                          {article.title || "How to Stage Your Home for a Quick Sale"}
                        </h2>
-                       <p className="text-white/90 text-sm md:text-base line-clamp-3 leading-relaxed">
+                       <p className="text-white/90 text-xs md:text-base line-clamp-2 md:line-clamp-3 leading-relaxed">
                          {article.summary || "Read this exclusive market insight."}
                        </p>
-                       <div className="mt-6 pt-6 border-t border-white/20 flex items-center justify-between">
-                         <span className="text-xs text-white/70 font-bold tracking-wider uppercase">
+                       <div className="mt-4 md:mt-6 pt-4 md:pt-6 border-t border-white/20 flex items-center justify-between">
+                         <span className="text-[10px] md:text-xs text-white/70 font-bold tracking-wider uppercase">
                            {article.publishedAt ? new Date(article.publishedAt).toLocaleDateString('en-US', { month: 'short', year: 'numeric' }) : 'New Edition'}
                          </span>
-                         <span className="text-xs text-white/70 font-bold tracking-wider uppercase">
+                         <span className="text-[10px] md:text-xs text-white/70 font-bold tracking-wider uppercase">
                            Vol. {Math.floor(Math.random() * 10) + 1}
                          </span>
                        </div>
@@ -289,30 +323,30 @@ export default function MagazineViewerPage() {
                <Page>
                   {/* We omit the hardcoded title if the user provides their own h1 at the very beginning of the content */}
                   {!contentChunks[0]?.startsWith('<h1') && (
-                    <div className="h-[120px] shrink-0 mb-6 flex flex-col justify-end pb-4 border-b-2 border-brand-500">
-                      <h1 className="text-3xl md:text-4xl font-serif font-bold text-[#1D293D] leading-tight line-clamp-2">
+                    <div className="shrink-0 flex flex-col justify-end border-b-2 border-brand-500 mb-4 pb-2 md:mb-6 md:pb-4">
+                      <h1 className="text-2xl md:text-4xl font-serif font-bold text-[#1D293D] leading-tight line-clamp-2">
                         {article.title || "How to Stage Your Home for a Quick Sale"}
                       </h1>
                     </div>
                   )}
                   
-                  <div className="text-sm text-[#4B566B] text-justify leading-relaxed gap-6 flipbook-content" dangerouslySetInnerHTML={{ __html: contentChunks[0] }}></div>
+                  <div className="text-xs md:text-sm text-[#4B566B] text-justify leading-relaxed gap-6 flipbook-content" dangerouslySetInnerHTML={{ __html: contentChunks[0] }}></div>
                </Page>
 
                {/* PAGE 2: RIGHT */}
                <Page>
                   <div className="h-full flex flex-col">
-                    <div className="h-[100px] shrink-0 mb-6 flex flex-col justify-end pb-2">
-                      <div className="text-right text-xs font-bold text-[#626A78] uppercase tracking-wider">
+                    <div className="shrink-0 flex flex-col justify-end mb-4 pb-2">
+                      <div className="text-right text-[10px] md:text-xs font-bold text-[#626A78] uppercase tracking-wider">
                         {article.publishedAt ? new Date(article.publishedAt).toLocaleDateString('en-US', { weekday: 'long', year: 'numeric', month: 'long', day: 'numeric' }) : 'Recently Published'}
                       </div>
                     </div>
                     
-                    <div className="text-sm text-[#4B566B] text-justify leading-relaxed gap-6 flipbook-content" dangerouslySetInnerHTML={{ __html: contentChunks[1] }}></div>
+                    <div className="text-xs md:text-sm text-[#4B566B] text-justify leading-relaxed gap-6 flipbook-content" dangerouslySetInnerHTML={{ __html: contentChunks[1] }}></div>
                     
-                    <div className="text-center shrink-0 mt-auto pt-6 pb-4">
-                       <p className="text-xs font-bold text-[#0E9B00] uppercase tracking-widest mb-1">Presented By</p>
-                       <p className="font-serif text-lg text-[#1D293D]">Jarro & "Y" Kay & Burton</p>
+                    <div className="text-center shrink-0 mt-auto pt-4 pb-2 md:pt-6 md:pb-4">
+                       <p className="text-[10px] md:text-xs font-bold text-[#0E9B00] uppercase tracking-widest mb-1">Presented By</p>
+                       <p className="font-serif text-sm md:text-lg text-[#1D293D]">Jarro & "Y" Kay & Burton</p>
                     </div>
                   </div>
                </Page>
@@ -321,7 +355,7 @@ export default function MagazineViewerPage() {
                {contentChunks.slice(2).map((chunk, idx) => (
                  <Page key={`extra-page-${idx}`}>
                     <div className="h-full flex flex-col pt-12 pb-12">
-                       <div className="text-sm text-[#4B566B] text-justify leading-relaxed gap-6 flipbook-content" dangerouslySetInnerHTML={{ __html: chunk }}></div>
+                       <div className="text-xs md:text-sm text-[#4B566B] text-justify leading-relaxed gap-6 flipbook-content" dangerouslySetInnerHTML={{ __html: chunk }}></div>
                     </div>
                  </Page>
                ))}
@@ -336,25 +370,25 @@ export default function MagazineViewerPage() {
 
                {/* PAGE 4 */}
                <Page>
-                  <div className="h-full flex items-center justify-center p-8">
+                  <div className="h-full flex items-center justify-center p-2 sm:p-4 md:p-8">
                      {nextArticle ? (
                        <div className="w-full h-full bg-slate-50 dark:bg-slate-800/50 rounded-xl border border-slate-200 dark:border-slate-800 overflow-hidden flex flex-col hover:shadow-lg transition-shadow">
-                          <div className="h-48 bg-slate-200 dark:bg-slate-700 shrink-0">
+                          <div className="h-32 sm:h-40 md:h-48 bg-slate-200 dark:bg-slate-700 shrink-0">
                              <ImageWithFallback src={nextArticle.coverImage || nextArticle.page1Image || null} alt={nextArticle.title} className="w-full h-full object-cover" />
                           </div>
-                          <div className="p-6 flex flex-col flex-1">
-                             <span className="text-xs font-bold text-[#0E9B00] mb-2 uppercase tracking-wider">Next Article</span>
-                             <h3 className="text-xl font-serif font-bold text-slate-900 dark:text-white mb-2">{nextArticle.title}</h3>
-                             <p className="text-sm text-slate-500 dark:text-slate-400 mb-6 line-clamp-3">{nextArticle.excerpt || 'Read our next featured property story.'}</p>
-                             <Link href={`/magazine/${nextArticle.slug || nextArticle._id}`} className="mt-auto block w-full py-3 bg-[#1D293D] text-white text-center rounded-lg font-bold hover:bg-black transition-colors">
+                          <div className="p-4 md:p-6 flex flex-col flex-1">
+                             <span className="text-[10px] md:text-xs font-bold text-[#0E9B00] mb-1 md:mb-2 uppercase tracking-wider">Next Article</span>
+                             <h3 className="text-base sm:text-lg md:text-xl font-serif font-bold text-slate-900 dark:text-white mb-2 line-clamp-2 md:line-clamp-none">{nextArticle.title}</h3>
+                             <p className="text-[10px] sm:text-xs md:text-sm text-slate-500 dark:text-slate-400 mb-2 md:mb-6 line-clamp-2 md:line-clamp-3">{nextArticle.excerpt || 'Read our next featured property story.'}</p>
+                             <Link href={`/magazine/${nextArticle.slug || nextArticle._id}`} className="mt-auto block w-full py-2 md:py-3 bg-[#1D293D] text-white text-center rounded-lg text-sm md:text-base font-bold hover:bg-black transition-colors">
                                Read Now
                              </Link>
                           </div>
                        </div>
                      ) : (
-                       <div className="w-[80%] h-[80%] bg-slate-50 dark:bg-slate-800/50 rounded-xl border-2 border-dashed border-slate-200 dark:border-slate-800 flex flex-col items-center justify-center text-center p-6">
-                         <span className="text-slate-400 font-serif text-2xl mb-2">Stay tuned...</span>
-                         <span className="text-slate-400 text-sm">More incredible property stories are coming soon.</span>
+                       <div className="w-full h-full md:w-[80%] md:h-[80%] bg-slate-50 dark:bg-slate-800/50 rounded-xl border-2 border-dashed border-slate-200 dark:border-slate-800 flex flex-col items-center justify-center text-center p-4 md:p-6">
+                         <span className="text-slate-400 font-serif text-lg md:text-2xl mb-2">Stay tuned...</span>
+                         <span className="text-slate-400 text-xs md:text-sm">More incredible property stories are coming soon.</span>
                        </div>
                      )}
                   </div>
@@ -363,11 +397,11 @@ export default function MagazineViewerPage() {
           </div>
 
           {/* Navigation Arrows */}
-          <button onClick={prevPage} className="absolute left-4 top-1/2 -translate-y-1/2 w-10 h-10 rounded-full bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 shadow-md flex items-center justify-center text-[#1D293D] hover:text-[#0E9B00] hover:border-[#0E9B00] transition-colors z-[100] print:hidden">
+          <button onClick={prevPage} className="absolute left-1/3 md:left-4 bottom-2 md:bottom-auto md:top-1/2 md:-translate-y-1/2 w-10 h-10 rounded-full bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 shadow-md flex items-center justify-center text-[#1D293D] hover:text-[#0E9B00] hover:border-[#0E9B00] transition-colors z-[100] print:hidden -translate-x-1/2 md:translate-x-0">
              <FiChevronLeft size={20} />
           </button>
           
-          <button onClick={nextPage} className="absolute right-4 top-1/2 -translate-y-1/2 w-10 h-10 rounded-full bg-[#1D293D] shadow-md flex items-center justify-center text-white hover:bg-[#0E9B00] transition-colors z-[100] print:hidden">
+          <button onClick={nextPage} className="absolute right-1/3 md:right-4 bottom-2 md:bottom-auto md:top-1/2 md:-translate-y-1/2 w-10 h-10 rounded-full bg-[#1D293D] shadow-md flex items-center justify-center text-white hover:bg-[#0E9B00] transition-colors z-[100] print:hidden translate-x-1/2 md:translate-x-0">
              <FiChevronRight size={20} />
           </button>
           

@@ -4,7 +4,7 @@ import { useAuth } from '@/context/AuthContext';
 
 import { builderAPI } from '@/services/api';
 import toast from 'react-hot-toast';
-import { FiPlus, FiTrash2, FiAward, FiCheckCircle } from 'react-icons/fi';
+import { FiPlus, FiTrash2, FiAward, FiCheckCircle, FiEdit2, FiX } from 'react-icons/fi';
 import ImageCropperModal from '@/components/common/ImageCropperModal';
 
 export default function BuilderProfilePage() {
@@ -24,6 +24,13 @@ export default function BuilderProfilePage() {
   const [saving, setSaving] = useState(false);
   const [uploadingLogo, setUploadingLogo] = useState(false);
   const [uploadingCover, setUploadingCover] = useState(false);
+
+  // Services state
+  const [services, setServices] = useState([]);
+  const [showServiceModal, setShowServiceModal] = useState(false);
+  const [serviceForm, setServiceForm] = useState({ name: '', description: '' });
+  const [editingServiceIdx, setEditingServiceIdx] = useState(null);
+  const [savingService, setSavingService] = useState(false);
 
   // Cropper State
   const [cropperState, setCropperState] = useState({
@@ -50,6 +57,7 @@ export default function BuilderProfilePage() {
       if (res.data.data) {
         setBuilder(res.data.data);
         setEditForm(res.data.data);
+        setServices(res.data.data.services || []);
       } else {
         router.replace('/dashboard/builder-verification');
       }
@@ -116,6 +124,45 @@ export default function BuilderProfilePage() {
       fetchProfile();
     } catch (err) {
       toast.error('Failed to remove accreditation');
+    }
+  };
+
+  const handleSaveService = async (e) => {
+    e.preventDefault();
+    if (!builder?._id) return;
+    setSavingService(true);
+    try {
+      let updatedServices;
+      const serviceString = serviceForm.description.trim()
+        ? `${serviceForm.name.trim()} || ${serviceForm.description.trim()}`
+        : serviceForm.name.trim();
+      if (editingServiceIdx !== null) {
+        updatedServices = services.map((s, i) => i === editingServiceIdx ? serviceString : s);
+      } else {
+        updatedServices = [...services, serviceString];
+      }
+      await builderAPI.update(builder._id, { services: updatedServices });
+      setServices(updatedServices);
+      toast.success(`Service ${editingServiceIdx !== null ? 'updated' : 'added'} successfully!`);
+      setShowServiceModal(false);
+      setServiceForm({ name: '', description: '' });
+      setEditingServiceIdx(null);
+    } catch (err) {
+      toast.error('Failed to save service');
+    } finally {
+      setSavingService(false);
+    }
+  };
+
+  const handleDeleteService = async (idx) => {
+    if (!window.confirm('Delete this service?')) return;
+    try {
+      const updatedServices = services.filter((_, i) => i !== idx);
+      await builderAPI.update(builder._id, { services: updatedServices });
+      setServices(updatedServices);
+      toast.success('Service removed');
+    } catch (err) {
+      toast.error('Failed to remove service');
     }
   };
 
@@ -276,6 +323,55 @@ export default function BuilderProfilePage() {
                   </p>
                 </div>
               </div>
+            </div>
+
+            {/* Services Section */}
+            <div className="bg-white dark:bg-slate-800 rounded-2xl border border-slate-200 dark:border-slate-700 p-8 shadow-sm mt-8">
+              <div className="flex justify-between items-center mb-6">
+                <div>
+                  <h2 className="text-xl font-bold text-slate-900 dark:text-white flex items-center gap-2">
+                    <FiCheckCircle className="text-brand-600" /> Our Services
+                  </h2>
+                  <p className="text-sm text-slate-500 dark:text-slate-400">Services you offer, shown on your public profile</p>
+                </div>
+              <button
+                  onClick={() => { setServiceForm({ name: '' }); setEditingServiceIdx(null); setShowServiceModal(true); }}
+                  className="bg-brand-50 hover:bg-brand-100 text-brand-700 px-4 py-2 rounded-xl text-sm font-bold flex items-center gap-2 transition-colors"
+                >
+                  <FiPlus /> Add Service
+                </button>
+              </div>
+
+              {services.length > 0 ? (
+                <div className="grid sm:grid-cols-2 gap-4">
+                  {services.map((service, idx) => (
+                    <div key={idx} className="border border-slate-200 dark:border-slate-700 rounded-xl p-5 flex flex-col justify-between group">
+                      <div>
+                        <h3 className="font-bold text-slate-900 dark:text-white text-sm">{service.split(' || ')[0] || service}</h3>
+                        {service.split(' || ')[1] && <p className="text-xs text-slate-500 dark:text-slate-400 mt-1 leading-relaxed">{service.split(' || ')[1]}</p>}
+                      </div>
+                      <div className="mt-4 pt-3 border-t border-slate-100 dark:border-slate-800 flex justify-end gap-3">
+                        <button
+                          onClick={() => { setServiceForm({ name: service.split(' || ')[0] || service, description: service.split(' || ')[1] || '' }); setEditingServiceIdx(idx); setShowServiceModal(true); }}
+                          className="text-brand-600 hover:text-brand-700 text-xs font-bold flex items-center gap-1 transition-colors"
+                        >
+                          <FiEdit2 size={12} /> Edit
+                        </button>
+                        <button
+                          onClick={() => handleDeleteService(idx)}
+                          className="text-red-500 hover:text-red-700 text-xs font-bold flex items-center gap-1 transition-colors"
+                        >
+                          <FiTrash2 size={12} /> Remove
+                        </button>
+                      </div>
+                    </div>
+                  ))}
+                </div>
+              ) : (
+                <div className="text-center py-8 border-2 border-dashed border-slate-200 dark:border-slate-700 rounded-xl">
+                  <p className="text-sm text-slate-500 dark:text-slate-400">No services added yet. Add services to showcase what you offer.</p>
+                </div>
+              )}
             </div>
 
             <div className="bg-white dark:bg-slate-800 rounded-2xl border border-slate-200 dark:border-slate-700 p-8 shadow-sm">
@@ -583,6 +679,51 @@ export default function BuilderProfilePage() {
                 </button>
                 <button type="submit" className="flex-1 py-3 bg-brand-600 text-white font-bold text-sm hover:bg-brand-700 rounded-xl transition-colors">
                   Add Accreditation
+                </button>
+              </div>
+            </form>
+          </div>
+        </div>
+      )}
+
+      {/* Service Modal */}
+      {showServiceModal && (
+        <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-slate-900/50 backdrop-blur-sm">
+          <div className="bg-white dark:bg-slate-800 rounded-2xl shadow-xl w-full max-w-md overflow-hidden">
+            <div className="px-6 py-4 border-b border-slate-100 dark:border-slate-700 flex justify-between items-center">
+              <h3 className="font-bold text-slate-900 dark:text-white text-lg">{editingServiceIdx !== null ? 'Edit Service' : 'Add New Service'}</h3>
+              <button onClick={() => setShowServiceModal(false)} className="text-slate-400 hover:text-slate-600">
+                <FiX size={20} />
+              </button>
+            </div>
+            <form onSubmit={handleSaveService} className="p-6 space-y-4">
+              <div>
+                <label className="block text-xs font-bold text-slate-700 dark:text-slate-300 mb-1.5">Service Name</label>
+                <input
+                  type="text"
+                  required
+                  className="w-full px-4 py-2.5 bg-slate-50 dark:bg-slate-900 border border-slate-200 dark:border-slate-700 rounded-xl text-sm focus:outline-none focus:border-brand-500 dark:text-white"
+                  placeholder="e.g. Residential Projects"
+                  value={serviceForm.name}
+                  onChange={e => setServiceForm({ ...serviceForm, name: e.target.value })}
+                />
+              </div>
+              <div>
+                <label className="block text-xs font-bold text-slate-700 dark:text-slate-300 mb-1.5">Description <span className="font-normal text-slate-400">(optional)</span></label>
+                <textarea
+                  rows={3}
+                  className="w-full px-4 py-2.5 bg-slate-50 dark:bg-slate-900 border border-slate-200 dark:border-slate-700 rounded-xl text-sm focus:outline-none focus:border-brand-500 dark:text-white resize-none"
+                  placeholder="e.g. Modern homes for family living..."
+                  value={serviceForm.description}
+                  onChange={e => setServiceForm({ ...serviceForm, description: e.target.value })}
+                />
+              </div>
+              <div className="pt-2 flex gap-3">
+                <button type="button" onClick={() => setShowServiceModal(false)} className="flex-1 py-3 text-slate-600 dark:text-slate-400 font-bold text-sm bg-slate-100 dark:bg-slate-700 hover:bg-slate-200 dark:hover:bg-slate-600 rounded-xl transition-colors">
+                  Cancel
+                </button>
+                <button type="submit" disabled={savingService} className="flex-1 py-3 bg-brand-600 text-white font-bold text-sm hover:bg-brand-700 rounded-xl transition-colors disabled:opacity-50">
+                  {savingService ? 'Saving...' : editingServiceIdx !== null ? 'Update Service' : 'Add Service'}
                 </button>
               </div>
             </form>

@@ -388,28 +388,20 @@ export default function BuilderDetailPage() {
               <div className="mt-8">
                 <div className="flex justify-between items-center mb-6">
                   <h2 className="text-[20px] font-bold text-[#1D293D]">Our Services</h2>
-                  {user?._id === builder?.owner?._id && (
-                     <button onClick={() => { setServiceForm({name: '', description: ''}); setEditingServiceId(null); setShowServiceModal(true); }} className="text-sm text-[#0E9B00] font-bold flex items-center gap-1 hover:underline">
-                        <FiPlus /> Add Service
-                     </button>
-                  )}
                 </div>
-                <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4">
-                  {services.map((service, idx) => (
-                    <div key={service._id || idx} className="bg-white rounded-[16px] p-6 border border-[#E9ECEF] flex flex-col items-center text-center shadow-sm relative group">
-                       {user?._id === builder?.owner?._id && (
-                          <div className="absolute top-3 right-3 hidden group-hover:flex gap-2 bg-white/90 p-1 rounded-md shadow-sm">
-                             <button onClick={() => { setServiceForm({name: service.name, description: service.description}); setEditingServiceId(service._id); setShowServiceModal(true); }} className="text-slate-400 hover:text-blue-500"><FiEdit2 size={14}/></button>
-                             <button onClick={() => { if(window.confirm('Delete service?')) setServices(prev => prev.filter(s => s._id !== service._id)); }} className="text-slate-400 hover:text-red-500"><FiTrash2 size={14}/></button>
-                          </div>
-                       )}
-                       <div className="w-14 h-14 rounded-full bg-[#ECFCE6] text-[#0E9B00] flex items-center justify-center mb-4">
-                          <FiCheck size={24} />
-                       </div>
-                       <h3 className="text-[15px] font-bold text-[#1D293D] mb-2">{service.name}</h3>
-                       <p className="text-[13px] text-[#626A78] leading-relaxed">{service.description}</p>
-                    </div>
-                  ))}
+                <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5">
+                  {services.map((service, idx) => {
+                    const [name, description] = service.split(' || ');
+                    return (
+                      <div key={idx} className="bg-white rounded-[20px] px-6 py-10 border border-[#E9ECEF] flex flex-col items-center text-center shadow-sm h-[260px]">
+                        <div className="w-[72px] h-[72px] rounded-full bg-[#ECFCE6] text-[#0E9B00] flex items-center justify-center mb-6 shrink-0">
+                          <FiCheckCircle size={34} strokeWidth={2} />
+                        </div>
+                        <h3 className="text-[15px] font-bold text-[#1D293D] mb-2 leading-snug">{name || service}</h3>
+                        {description && <p className="text-[13px] text-[#626A78] leading-relaxed mt-1">{description}</p>}
+                      </div>
+                    );
+                  })}
                 </div>
               </div>
 
@@ -839,54 +831,6 @@ export default function BuilderDetailPage() {
         </div>
       )}
 
-      {/* Service Modal */}
-      {showServiceModal && (
-        <div className="fixed inset-0 z-[200] flex items-center justify-center p-4 bg-black/50 backdrop-blur-sm">
-          <div className="bg-white rounded-[24px] w-full max-w-md p-8 relative shadow-2xl">
-            <button onClick={() => setShowServiceModal(false)} className="absolute top-6 right-6 text-slate-400 hover:text-[#1D293D]">
-              <FiX size={24} />
-            </button>
-            <h3 className="text-2xl font-bold text-[#1D293D] mb-2">{editingServiceId ? 'Edit Service' : 'Add Service'}</h3>
-            <p className="text-[#626A78] text-sm mb-6">Describe a service your company offers.</p>
-            
-            <form onSubmit={(e) => { 
-              e.preventDefault(); 
-              if (editingServiceId) {
-                setServices(prev => prev.map(s => s._id === editingServiceId ? { ...s, ...serviceForm } : s));
-              } else {
-                setServices(prev => [...prev, { _id: Date.now().toString(), ...serviceForm }]);
-              }
-              toast.success(`Service ${editingServiceId ? 'updated' : 'added'} successfully!`); 
-              setShowServiceModal(false); 
-            }}>
-              <div className="mb-4">
-                <label className="block text-sm font-bold text-[#1D293D] mb-2">Service Name</label>
-                <input 
-                  type="text"
-                  className="w-full border border-slate-200 rounded-[12px] p-3 text-sm focus:outline-none focus:border-[#0E9B00]"
-                  placeholder="e.g. Residential Projects"
-                  value={serviceForm.name}
-                  onChange={(e) => setServiceForm({ ...serviceForm, name: e.target.value })}
-                  required
-                />
-              </div>
-              <div className="mb-6">
-                <label className="block text-sm font-bold text-[#1D293D] mb-2">Description</label>
-                <textarea 
-                  className="w-full border border-slate-200 rounded-[12px] p-4 text-sm focus:outline-none focus:border-[#0E9B00] min-h-[120px]"
-                  placeholder="e.g. Modern homes for family living..."
-                  value={serviceForm.description}
-                  onChange={(e) => setServiceForm({ ...serviceForm, description: e.target.value })}
-                  required
-                ></textarea>
-              </div>
-              <button type="submit" className="w-full bg-[#0E9B00] text-white font-bold py-3 rounded-full hover:bg-[#0c8500] transition-colors">
-                {editingServiceId ? 'Update Service' : 'Add Service'}
-              </button>
-            </form>
-          </div>
-        </div>
-      )}
     </>
   );
 }
