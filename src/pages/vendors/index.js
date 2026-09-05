@@ -3,11 +3,11 @@ import Link from 'next/link';
 import Head from 'next/head';
 import { vendorAPI } from '@/services/api';
 import { CITY } from '@/utils/locations';
-import { 
-  FiSearch, FiMapPin, FiStar, FiChevronDown, FiHeart, FiShield, FiBriefcase, FiCheckCircle 
+import {
+  FiSearch, FiMapPin, FiStar, FiChevronDown, FiHeart, FiShield, FiBriefcase, FiCheckCircle
 } from 'react-icons/fi';
-import { 
-  MdOutlineDesignServices, MdOutlineHouseSiding, MdOutlineElectricalServices, 
+import {
+  MdOutlineDesignServices, MdOutlineHouseSiding, MdOutlineElectricalServices,
   MdOutlineChair, MdOutlinePlumbing, MdOutlineGavel, MdOutlineApps, MdOutlineWidgets
 } from 'react-icons/md';
 import { FiHome, FiSettings, FiGrid, FiSun, FiMap } from 'react-icons/fi';
@@ -30,7 +30,7 @@ export default function VendorsPage() {
   const [loading, setLoading] = useState(true);
   const [selectedCategory, setSelectedCategory] = useState('');
   const [search, setSearch] = useState('');
-  
+
   // Custom dropdown states
   const [isRatingOpen, setIsRatingOpen] = useState(false);
   const [rating, setRating] = useState('');
@@ -87,18 +87,18 @@ export default function VendorsPage() {
         <title>Vendors & Services Marketplace · Reality Snap</title>
         <meta name="description" content="Connect with trusted property-related service providers in Hyderabad." />
       </Head>
-      
+
       <div className="bg-[#F4F6F9] min-h-screen pb-20 relative">
-        
+
         {/* Hero Background (Absolutely positioned behind everything) */}
         <div className="absolute top-0 left-0 right-0 h-[calc(100vh-64px)] bg-[#183129] z-0 overflow-hidden">
-          <img src="https://real-estate-marketplace-uploads.s3.ap-south-1.amazonaws.com/static-assets/images/banners/vendors-bg.png" alt="Vendors Hero" className="w-full h-full object-cover opacity-80" onError={(e) => { e.target.onerror = null; e.target.src='https://via.placeholder.com/1200x400'; }} />
+          <img src="https://real-estate-marketplace-uploads.s3.ap-south-1.amazonaws.com/static-assets/images/banners/vendors-bg.png" alt="Vendors Hero" className="w-full h-full object-cover opacity-80" onError={(e) => { e.target.onerror = null; e.target.src = 'https://via.placeholder.com/1200x400'; }} />
           <div className="absolute inset-0 bg-gradient-to-t from-[#183129]/80 to-transparent mix-blend-multiply"></div>
         </div>
 
         {/* Content Wrapper */}
         <div className="relative z-10 w-full flex flex-col">
-          
+
           {/* Hero Text Spacer */}
           <div className="h-[calc(50vh-32px)] flex flex-col items-center justify-end px-4 text-center pb-8">
             <h1 className="text-4xl md:text-5xl font-bold text-white mb-4 drop-shadow-lg">Vendors</h1>
@@ -110,21 +110,21 @@ export default function VendorsPage() {
           {/* Sticky Search Bar */}
           <div className="w-[95%] max-w-[1000px] mx-auto sticky top-[80px] z-50">
             <form onSubmit={(e) => { e.preventDefault(); fetchVendors(); setIsRatingOpen(false); }} className="bg-white dark:bg-slate-900 p-4 md:p-6 rounded-2xl shadow-xl w-full flex flex-col md:flex-row gap-4">
-              
+
               <div className="flex-1 flex items-center px-4 border border-slate-200 dark:border-slate-800 rounded-xl bg-white dark:bg-slate-900 relative">
                 <FiMapPin className="text-slate-400 absolute left-4" />
-                <input 
-                  type="text" 
-                  value={search} 
-                  onChange={(e) => setSearch(e.target.value)} 
-                  placeholder="Search by location..." 
-                  className="w-full pl-8 py-3.5 bg-transparent text-sm focus:outline-none text-[#1D293D]" 
+                <input
+                  type="text"
+                  value={search}
+                  onChange={(e) => setSearch(e.target.value)}
+                  placeholder="Search by location..."
+                  className="w-full pl-8 py-3.5 bg-transparent text-sm focus:outline-none text-[#1D293D]"
                 />
               </div>
 
               {/* Custom Rating Dropdown */}
               <div className="w-full md:w-56 relative border border-slate-200 dark:border-slate-800 rounded-xl bg-white dark:bg-slate-900" ref={ratingRef}>
-                <div 
+                <div
                   className="w-full h-full flex items-center justify-between px-5 py-3.5 cursor-pointer"
                   onClick={() => setIsRatingOpen(!isRatingOpen)}
                 >
@@ -133,7 +133,7 @@ export default function VendorsPage() {
                   </span>
                   <FiChevronDown className="text-slate-400" />
                 </div>
-                
+
                 {isRatingOpen && (
                   <div className="absolute top-full left-0 mt-2 w-full bg-white dark:bg-slate-900 border border-slate-100 dark:border-slate-800/50 shadow-xl rounded-xl py-2 z-50">
                     <div className="px-4 py-2 hover:bg-slate-50 dark:bg-slate-800/50 cursor-pointer flex items-center justify-between" onClick={() => { setRating(''); setIsRatingOpen(false); }}>
@@ -173,261 +173,263 @@ export default function VendorsPage() {
 
           <div className="w-full bg-[#F4F6F9] relative z-10 pt-8">
             <div className="max-w-[1200px] mx-auto px-4">
-          
-          {/* Categories Grid */}
-          <div className="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-5 gap-4 mb-16 w-fit mx-auto">
-            {categories.map((cat) => (
-              <button 
-                key={cat.id || 'all'} 
-                onClick={() => setSelectedCategory(cat.id)} 
-                className={`flex flex-col items-center justify-center text-center transition-all bg-white dark:bg-slate-900 rounded-[24px] p-4 w-[140px] h-[120px] shrink-0 ${selectedCategory === cat.id ? 'border-2 border-[#0E9B00] shadow-md' : 'border border-slate-100 dark:border-slate-800/50 hover:border-slate-300 dark:border-slate-700 shadow-sm'}`}
-              >
-                <div className={`w-14 h-14 rounded-full flex items-center justify-center mb-3 transition-colors ${cat.bg}`}>
-                  <div className={cat.iconColor}>
-                    {cat.icon}
-                  </div>
-                </div>
-                <span className={`text-[12px] font-bold px-1 leading-tight ${selectedCategory === cat.id ? 'text-[#0E9B00]' : 'text-[#626A78]'}`}>{cat.name}</span>
-              </button>
-            ))}
-          </div>
 
-          <div className="flex flex-col lg:flex-row gap-8">
-            
-            {/* Sidebar Filters */}
-            <div className="w-full lg:w-64 shrink-0">
-              <div className="flex items-center justify-between mb-6">
-                <h2 className="text-xl font-bold text-[#1D293D]">Filters</h2>
-                <button 
-                  onClick={() => {
-                    setSelectedLocations([]);
-                    setSelectedSpecializations([]);
-                    setRating('');
-                    setMinPrice(50000);
-                    setMaxPrice(1000000);
-                    setLocationSearch('');
-                  }}
-                  className="text-sm font-bold text-[#0E9B00] hover:underline"
-                >
-                  Clear All
-                </button>
-              </div>
-              
-              <div className="space-y-8">
-                
-                {/* Subcategory */}
-                <div>
-                  <h3 className="text-sm font-bold text-[#1D293D] mb-4">Subcategory</h3>
-                  
-                  <div className="flex flex-col gap-4">
-                    <div>
-                      <p className="text-xs font-bold text-[#1D293D] mb-2">Location</p>
-                      <div className="relative mb-3">
-                        <FiSearch className="absolute left-3 top-1/2 -translate-y-1/2 text-slate-400 size-3.5" />
-                        <input 
-                          type="text" 
-                          placeholder="Search location" 
-                          value={locationSearch}
-                          onChange={(e) => setLocationSearch(e.target.value)}
-                          className="w-full pl-8 py-2 bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-lg text-xs focus:outline-none focus:border-[#0E9B00]" 
-                        />
+              {/* Categories Grid */}
+              <div className="w-full pl-[20px] pr-[88px] mb-16">
+                <div className="flex flex-wrap justify-center gap-6 w-full">
+                  {categories.map((cat) => (
+                    <button
+                      key={cat.id || 'all'}
+                      onClick={() => setSelectedCategory(cat.id)}
+                      className={`flex flex-col items-center justify-center text-center transition-all bg-white dark:bg-slate-900 rounded-[20px] p-4 w-[calc(20%-19.2px)] h-[143px] ${selectedCategory === cat.id ? 'border border-[#0E9B00] shadow-sm' : 'border border-slate-100 dark:border-slate-800/50 hover:border-slate-300 dark:border-slate-700 shadow-sm'}`}
+                    >
+                      <div className={`w-20 h-20 rounded-full flex items-center justify-center mb-3 transition-colors shrink-0 ${cat.bg}`}>
+                        <div className={cat.iconColor}>
+                          {cat.icon}
+                        </div>
                       </div>
-                      <div className="space-y-2 max-h-48 overflow-y-auto scrollbar-hide">
-                        {['Kukatpally', 'Secunderabad', 'Madhapur', 'Gachibowli', 'Jubilee Hills', 'Banjara Hills']
-                          .filter(loc => loc.toLowerCase().includes(locationSearch.toLowerCase()))
-                          .map(loc => {
-                            const isSelected = selectedLocations.includes(loc);
-                            return (
-                              <label key={loc} className="flex items-center gap-2 cursor-pointer group" onClick={(e) => {
-                                e.preventDefault();
-                                setSelectedLocations(prev => isSelected ? prev.filter(l => l !== loc) : [...prev, loc]);
-                              }}>
-                                <div className={`w-4 h-4 rounded border flex items-center justify-center ${isSelected ? 'border-[#0E9B00] bg-[#0E9B00]' : 'border-slate-300 dark:border-slate-700 group-hover:border-[#0E9B00]'}`}>
-                                  {isSelected && <FiCheckCircle size={12} className="text-white" />}
-                                </div>
-                                <span className="text-sm text-[#4B566B]">{loc}</span>
-                              </label>
-                            );
+                      <span className={`text-[14px] font-bold px-1 leading-tight ${selectedCategory === cat.id ? 'text-[#0E9B00]' : 'text-[#626A78]'}`}>{cat.name}</span>
+                    </button>
+                  ))}
+                </div>
+              </div>
+
+              <div className="flex flex-col lg:flex-row gap-8">
+
+                {/* Sidebar Filters */}
+                <div className="w-full lg:w-64 shrink-0">
+                  <div className="flex items-center justify-between mb-6">
+                    <h2 className="text-xl font-bold text-[#1D293D]">Filters</h2>
+                    <button
+                      onClick={() => {
+                        setSelectedLocations([]);
+                        setSelectedSpecializations([]);
+                        setRating('');
+                        setMinPrice(50000);
+                        setMaxPrice(1000000);
+                        setLocationSearch('');
+                      }}
+                      className="text-sm font-bold text-[#0E9B00] hover:underline"
+                    >
+                      Clear All
+                    </button>
+                  </div>
+
+                  <div className="space-y-8">
+
+                    {/* Subcategory */}
+                    <div>
+                      <h3 className="text-sm font-bold text-[#1D293D] mb-4">Subcategory</h3>
+
+                      <div className="flex flex-col gap-4">
+                        <div>
+                          <p className="text-xs font-bold text-[#1D293D] mb-2">Location</p>
+                          <div className="relative mb-3">
+                            <FiSearch className="absolute left-3 top-1/2 -translate-y-1/2 text-slate-400 size-3.5" />
+                            <input
+                              type="text"
+                              placeholder="Search location"
+                              value={locationSearch}
+                              onChange={(e) => setLocationSearch(e.target.value)}
+                              className="w-full pl-8 py-2 bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-lg text-xs focus:outline-none focus:border-[#0E9B00]"
+                            />
+                          </div>
+                          <div className="space-y-2 max-h-48 overflow-y-auto scrollbar-hide">
+                            {['Kukatpally', 'Secunderabad', 'Madhapur', 'Gachibowli', 'Jubilee Hills', 'Banjara Hills']
+                              .filter(loc => loc.toLowerCase().includes(locationSearch.toLowerCase()))
+                              .map(loc => {
+                                const isSelected = selectedLocations.includes(loc);
+                                return (
+                                  <label key={loc} className="flex items-center gap-2 cursor-pointer group" onClick={(e) => {
+                                    e.preventDefault();
+                                    setSelectedLocations(prev => isSelected ? prev.filter(l => l !== loc) : [...prev, loc]);
+                                  }}>
+                                    <div className={`w-4 h-4 rounded border flex items-center justify-center ${isSelected ? 'border-[#0E9B00] bg-[#0E9B00]' : 'border-slate-300 dark:border-slate-700 group-hover:border-[#0E9B00]'}`}>
+                                      {isSelected && <FiCheckCircle size={12} className="text-white" />}
+                                    </div>
+                                    <span className="text-sm text-[#4B566B]">{loc}</span>
+                                  </label>
+                                );
+                              })}
+                          </div>
+                        </div>
+                      </div>
+                    </div>
+
+                    {/* Specialization */}
+                    <div>
+                      <h3 className="text-sm font-bold text-[#1D293D] mb-3">Specialization</h3>
+                      <div className="flex flex-wrap gap-2">
+                        {['Residential Interiors', 'Commercial Spaces', 'Turnkey Projects'].map(spec => {
+                          const isSelected = selectedSpecializations.includes(spec);
+                          return (
+                            <span
+                              key={spec}
+                              onClick={() => setSelectedSpecializations(prev => isSelected ? prev.filter(s => s !== spec) : [...prev, spec])}
+                              className={`px-3 py-1.5 border rounded-lg text-[11px] font-bold cursor-pointer transition-colors ${isSelected ? 'border-[#0E9B00] bg-[#0E9B00] text-white' : 'border-slate-200 dark:border-slate-800 text-[#4B566B] bg-white dark:bg-slate-900 hover:border-[#0E9B00]'}`}
+                            >
+                              {spec}
+                            </span>
+                          );
                         })}
                       </div>
                     </div>
-                  </div>
-                </div>
 
-                {/* Specialization */}
-                <div>
-                  <h3 className="text-sm font-bold text-[#1D293D] mb-3">Specialization</h3>
-                  <div className="flex flex-wrap gap-2">
-                    {['Residential Interiors', 'Commercial Spaces', 'Turnkey Projects'].map(spec => {
-                      const isSelected = selectedSpecializations.includes(spec);
-                      return (
-                        <span 
-                          key={spec}
-                          onClick={() => setSelectedSpecializations(prev => isSelected ? prev.filter(s => s !== spec) : [...prev, spec])}
-                          className={`px-3 py-1.5 border rounded-lg text-[11px] font-bold cursor-pointer transition-colors ${isSelected ? 'border-[#0E9B00] bg-[#0E9B00] text-white' : 'border-slate-200 dark:border-slate-800 text-[#4B566B] bg-white dark:bg-slate-900 hover:border-[#0E9B00]'}`}
-                        >
-                          {spec}
-                        </span>
-                      );
-                    })}
-                  </div>
-                </div>
-
-                {/* Rating */}
-                <div>
-                  <h3 className="text-sm font-bold text-[#1D293D] mb-3">Rating</h3>
-                  <div className="space-y-2">
-                    {[5, 4, 3, 2, 1].map(stars => (
-                      <label key={stars} className="flex items-center gap-2 cursor-pointer group" onClick={() => setRating(stars === Number(rating) ? '' : stars.toString())}>
-                        <div className={`w-4 h-4 rounded border flex items-center justify-center ${Number(rating) === stars ? 'border-[#0E9B00] bg-[#0E9B00]' : 'border-slate-300 dark:border-slate-700 group-hover:border-[#0E9B00]'}`}>
-                          {Number(rating) === stars && <FiCheckCircle size={12} className="text-white" />}
-                        </div>
-                        <div className="flex gap-0.5">
-                          {[...Array(5)].map((_, i) => <FiStar key={i} className={i < stars ? "fill-[#0E9B00] text-[#0E9B00]" : "text-slate-200"} size={12} />)}
-                        </div>
-                      </label>
-                    ))}
-                  </div>
-                </div>
-
-                {/* Price Range */}
-                <div>
-                  <h3 className="text-sm font-bold text-[#1D293D] mb-4">Price Range</h3>
-                  <div className="flex justify-between items-center text-xs font-bold text-[#4B566B] mb-2">
-                    <span>₹{(minPrice/1000).toFixed(0)}k</span>
-                    <span>₹{(maxPrice/100000).toFixed(1)}L+</span>
-                  </div>
-                  <div className="w-full relative py-4">
-                    <input 
-                      type="range" 
-                      min="50000" 
-                      max="1000000" 
-                      step="50000"
-                      value={minPrice} 
-                      onChange={(e) => setMinPrice(Math.min(Number(e.target.value), maxPrice - 50000))}
-                      className="absolute w-full h-1 bg-slate-200 dark:bg-slate-700 rounded-full appearance-none pointer-events-auto z-20 top-1/2 -translate-y-1/2 opacity-0"
-                      style={{ cursor: 'pointer' }}
-                    />
-                    <input 
-                      type="range" 
-                      min="50000" 
-                      max="1000000" 
-                      step="50000"
-                      value={maxPrice} 
-                      onChange={(e) => setMaxPrice(Math.max(Number(e.target.value), minPrice + 50000))}
-                      className="absolute w-full h-1 bg-slate-200 dark:bg-slate-700 rounded-full appearance-none pointer-events-auto z-20 top-1/2 -translate-y-1/2 opacity-0"
-                      style={{ cursor: 'pointer' }}
-                    />
-                    {/* Visual Track */}
-                    <div className="absolute top-1/2 -translate-y-1/2 left-0 right-0 h-1.5 bg-slate-200 dark:bg-slate-700 rounded-full pointer-events-none z-10">
-                      <div 
-                        className="absolute h-full bg-[#0E9B00] rounded-full" 
-                        style={{ left: `${((minPrice - 50000) / 950000) * 100}%`, right: `${100 - ((maxPrice - 50000) / 950000) * 100}%` }}
-                      ></div>
-                    </div>
-                    {/* Thumbs */}
-                    <div className="absolute top-1/2 -translate-y-1/2 w-4 h-4 bg-white dark:bg-slate-900 border-2 border-[#0E9B00] rounded-full shadow-sm pointer-events-none z-30" style={{ left: `calc(${((minPrice - 50000) / 950000) * 100}% - 8px)` }}></div>
-                    <div className="absolute top-1/2 -translate-y-1/2 w-4 h-4 bg-white dark:bg-slate-900 border-2 border-[#0E9B00] rounded-full shadow-sm pointer-events-none z-30" style={{ left: `calc(${((maxPrice - 50000) / 950000) * 100}% - 8px)` }}></div>
-                  </div>
-                </div>
-                
-              </div>
-            </div>
-
-            {/* Vendor Grid */}
-            <div className="flex-1">
-              <div className="flex justify-between items-center mb-6">
-                <p className="text-sm font-bold text-[#1D293D]">{total} {total === 1 ? 'Result' : 'Results'}</p>
-                <div className="flex items-center gap-2 text-sm">
-                  <span className="text-[#626A78]">Sort by:</span>
-                  <select className="bg-transparent font-bold text-[#1D293D] dark:text-white focus:outline-none">
-                    <option className="bg-white dark:bg-slate-800 text-slate-900 dark:text-white">Recommended</option>
-                    <option className="bg-white dark:bg-slate-800 text-slate-900 dark:text-white">Highest Rated</option>
-                  </select>
-                </div>
-              </div>
-
-              {loading ? (
-                <div className="grid sm:grid-cols-2 gap-6">
-                  {[...Array(4)].map((_, i) => <div key={i} className="h-80 bg-slate-200 dark:bg-slate-700 rounded-2xl animate-pulse"></div>)}
-                </div>
-              ) : (
-                <>
-                  <div className="grid sm:grid-cols-2 gap-6 mb-10">
-                    {displayVendors.map((vendor) => (
-                      <div key={vendor._id} className="bg-white dark:bg-slate-900 rounded-2xl border border-slate-200 dark:border-slate-800 shadow-sm hover:shadow-lg transition-shadow flex flex-col group overflow-hidden relative">
-                        
-                        {/* Top Image */}
-                        <div className="h-40 bg-slate-200 dark:bg-slate-700 relative">
-                          <img src={vendor.coverImage || vendor.banner || vendor.image || vendor.logo || `https://via.placeholder.com/600x400?text=${vendor.name}`} alt={vendor.name} className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500" />
-                          <div className="absolute top-3 left-3 bg-white dark:bg-slate-900 px-2.5 py-1 rounded-full shadow-sm flex items-center gap-1.5">
-                            <span className="w-2 h-2 rounded-full bg-[#FFB800]"></span>
-                            <span className="text-[10px] font-bold text-[#1D293D] uppercase tracking-wider">{vendor.category?.replace(/_/g, ' ') || 'Interior Design'}</span>
-                          </div>
-                          <button className="absolute top-3 right-3 w-8 h-8 rounded-full bg-white dark:bg-slate-900/80 backdrop-blur-sm shadow-sm flex items-center justify-center text-slate-400 hover:text-[#FF1F2A] hover:bg-white dark:bg-slate-900 transition-colors">
-                            <FiHeart size={16} />
-                          </button>
-                        </div>
-
-                        {/* Bottom Info */}
-                        <div className="p-5 flex-1 flex flex-col bg-white dark:bg-slate-900">
-                          <div className="flex justify-between items-start mb-2">
-                            <h3 className="text-base font-bold text-[#1D293D] truncate pr-2">{vendor.name}</h3>
-                            {vendor.isVerified && <FiCheckCircle className="text-[#0E9B00] shrink-0" size={16}/>}
-                          </div>
-                          
-                          <div className="flex items-center gap-1.5 text-xs text-[#626A78] mb-3">
-                            <FiStar className="text-yellow-400 fill-yellow-400" size={14} />
-                            <span className="font-bold text-[#1D293D]">{vendor.rating?.toFixed(1) || '4.8'}</span>
-                            <span>({vendor.reviewCount || 0} Reviews)</span>
-                          </div>
-                          
-                          <div className="flex items-center gap-1.5 text-xs text-[#4B566B] mb-4 truncate">
-                            <FiMapPin className="text-[#0E9B00] shrink-0" size={14} />
-                            {vendor.address?.city || 'Hyderabad'}
-                          </div>
-                          
-                          <div className="flex gap-2 text-[10px] text-[#0E9B00] font-bold mb-5">
-                            <span className="px-2 py-1 bg-[#ECFCE6] border border-[#0E9B00]/20 rounded-full flex items-center gap-1">
-                              <FiShield size={12} /> Verified Vendor
-                            </span>
-                            <span className="px-2 py-1 bg-[#ECFCE6] border border-[#0E9B00]/20 rounded-full flex items-center gap-1">
-                              <FiBriefcase size={12} /> 50+ Projects
-                            </span>
-                          </div>
-                          
-                          <div className="mt-auto flex justify-between items-end pt-4 border-t border-slate-100 dark:border-slate-800/50">
-                            <div>
-                              <p className="text-[10px] text-[#626A78] uppercase font-bold mb-0.5">Starting</p>
-                              <p className="font-bold text-[#1D293D] text-sm">{vendor.price || (vendor.pricing?.startingPrice ? `₹${vendor.pricing.startingPrice}` : '₹2 Lakhs')}</p>
+                    {/* Rating */}
+                    <div>
+                      <h3 className="text-sm font-bold text-[#1D293D] mb-3">Rating</h3>
+                      <div className="space-y-2">
+                        {[5, 4, 3, 2, 1].map(stars => (
+                          <label key={stars} className="flex items-center gap-2 cursor-pointer group" onClick={() => setRating(stars === Number(rating) ? '' : stars.toString())}>
+                            <div className={`w-4 h-4 rounded border flex items-center justify-center ${Number(rating) === stars ? 'border-[#0E9B00] bg-[#0E9B00]' : 'border-slate-300 dark:border-slate-700 group-hover:border-[#0E9B00]'}`}>
+                              {Number(rating) === stars && <FiCheckCircle size={12} className="text-white" />}
                             </div>
-                            <Link href={`/vendors/${vendor._id}`} className="px-4 py-2 bg-white dark:bg-slate-900 border border-[#0E9B00] text-[#0E9B00] font-bold text-xs rounded-lg hover:bg-[#ECFCE6] transition-colors">
-                              View Profile
-                            </Link>
-                          </div>
-                        </div>
-
+                            <div className="flex gap-0.5">
+                              {[...Array(5)].map((_, i) => <FiStar key={i} className={i < stars ? "fill-[#0E9B00] text-[#0E9B00]" : "text-slate-200"} size={12} />)}
+                            </div>
+                          </label>
+                        ))}
                       </div>
-                    ))}
+                    </div>
+
+                    {/* Price Range */}
+                    <div>
+                      <h3 className="text-sm font-bold text-[#1D293D] mb-4">Price Range</h3>
+                      <div className="flex justify-between items-center text-xs font-bold text-[#4B566B] mb-2">
+                        <span>₹{(minPrice / 1000).toFixed(0)}k</span>
+                        <span>₹{(maxPrice / 100000).toFixed(1)}L+</span>
+                      </div>
+                      <div className="w-full relative py-4">
+                        <input
+                          type="range"
+                          min="50000"
+                          max="1000000"
+                          step="50000"
+                          value={minPrice}
+                          onChange={(e) => setMinPrice(Math.min(Number(e.target.value), maxPrice - 50000))}
+                          className="absolute w-full h-1 bg-slate-200 dark:bg-slate-700 rounded-full appearance-none pointer-events-auto z-20 top-1/2 -translate-y-1/2 opacity-0"
+                          style={{ cursor: 'pointer' }}
+                        />
+                        <input
+                          type="range"
+                          min="50000"
+                          max="1000000"
+                          step="50000"
+                          value={maxPrice}
+                          onChange={(e) => setMaxPrice(Math.max(Number(e.target.value), minPrice + 50000))}
+                          className="absolute w-full h-1 bg-slate-200 dark:bg-slate-700 rounded-full appearance-none pointer-events-auto z-20 top-1/2 -translate-y-1/2 opacity-0"
+                          style={{ cursor: 'pointer' }}
+                        />
+                        {/* Visual Track */}
+                        <div className="absolute top-1/2 -translate-y-1/2 left-0 right-0 h-1.5 bg-slate-200 dark:bg-slate-700 rounded-full pointer-events-none z-10">
+                          <div
+                            className="absolute h-full bg-[#0E9B00] rounded-full"
+                            style={{ left: `${((minPrice - 50000) / 950000) * 100}%`, right: `${100 - ((maxPrice - 50000) / 950000) * 100}%` }}
+                          ></div>
+                        </div>
+                        {/* Thumbs */}
+                        <div className="absolute top-1/2 -translate-y-1/2 w-4 h-4 bg-white dark:bg-slate-900 border-2 border-[#0E9B00] rounded-full shadow-sm pointer-events-none z-30" style={{ left: `calc(${((minPrice - 50000) / 950000) * 100}% - 8px)` }}></div>
+                        <div className="absolute top-1/2 -translate-y-1/2 w-4 h-4 bg-white dark:bg-slate-900 border-2 border-[#0E9B00] rounded-full shadow-sm pointer-events-none z-30" style={{ left: `calc(${((maxPrice - 50000) / 950000) * 100}% - 8px)` }}></div>
+                      </div>
+                    </div>
+
+                  </div>
+                </div>
+
+                {/* Vendor Grid */}
+                <div className="flex-1">
+                  <div className="flex justify-between items-center mb-6">
+                    <p className="text-sm font-bold text-[#1D293D]">{total} {total === 1 ? 'Result' : 'Results'}</p>
+                    <div className="flex items-center gap-2 text-sm">
+                      <span className="text-[#626A78]">Sort by:</span>
+                      <select className="bg-transparent font-bold text-[#1D293D] dark:text-white focus:outline-none">
+                        <option className="bg-white dark:bg-slate-800 text-slate-900 dark:text-white">Recommended</option>
+                        <option className="bg-white dark:bg-slate-800 text-slate-900 dark:text-white">Highest Rated</option>
+                      </select>
+                    </div>
                   </div>
 
-                  {/* Pagination placeholder */}
-                  <div className="flex justify-center items-center gap-1">
-                    <button className="w-8 h-8 rounded border border-slate-200 dark:border-slate-800 flex items-center justify-center text-[#4B566B] hover:border-[#0E9B00] hover:text-[#0E9B00]">&lt;</button>
-                    <button className="w-8 h-8 rounded border border-[#0E9B00] bg-[#ECFCE6] flex items-center justify-center text-[#0E9B00] font-bold">1</button>
-                    <button className="w-8 h-8 rounded border border-slate-200 dark:border-slate-800 flex items-center justify-center text-[#4B566B] hover:border-[#0E9B00] hover:text-[#0E9B00]">2</button>
-                    <button className="w-8 h-8 rounded border border-slate-200 dark:border-slate-800 flex items-center justify-center text-[#4B566B] hover:border-[#0E9B00] hover:text-[#0E9B00]">3</button>
-                    <span className="px-2 text-slate-400">...</span>
-                    <button className="w-8 h-8 rounded border border-slate-200 dark:border-slate-800 flex items-center justify-center text-[#4B566B] hover:border-[#0E9B00] hover:text-[#0E9B00]">&gt;</button>
-                  </div>
-                </>
-              )}
-            </div>
+                  {loading ? (
+                    <div className="grid sm:grid-cols-2 gap-6">
+                      {[...Array(4)].map((_, i) => <div key={i} className="h-80 bg-slate-200 dark:bg-slate-700 rounded-2xl animate-pulse"></div>)}
+                    </div>
+                  ) : (
+                    <>
+                      <div className="grid sm:grid-cols-2 gap-6 mb-10">
+                        {displayVendors.map((vendor) => (
+                          <div key={vendor._id} className="bg-white dark:bg-slate-900 rounded-2xl border border-slate-200 dark:border-slate-800 shadow-sm hover:shadow-lg transition-shadow flex flex-col group overflow-hidden relative">
 
+                            {/* Top Image */}
+                            <div className="h-40 bg-slate-200 dark:bg-slate-700 relative">
+                              <img src={vendor.coverImage || vendor.banner || vendor.image || vendor.logo || `https://via.placeholder.com/600x400?text=${vendor.name}`} alt={vendor.name} className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500" />
+                              <div className="absolute top-3 left-3 bg-white dark:bg-slate-900 px-2.5 py-1 rounded-full shadow-sm flex items-center gap-1.5">
+                                <span className="w-2 h-2 rounded-full bg-[#FFB800]"></span>
+                                <span className="text-[10px] font-bold text-[#1D293D] uppercase tracking-wider">{vendor.category?.replace(/_/g, ' ') || 'Interior Design'}</span>
+                              </div>
+                              <button className="absolute top-3 right-3 w-8 h-8 rounded-full bg-white dark:bg-slate-900/80 backdrop-blur-sm shadow-sm flex items-center justify-center text-slate-400 hover:text-[#FF1F2A] hover:bg-white dark:bg-slate-900 transition-colors">
+                                <FiHeart size={16} />
+                              </button>
+                            </div>
+
+                            {/* Bottom Info */}
+                            <div className="p-5 flex-1 flex flex-col bg-white dark:bg-slate-900">
+                              <div className="flex justify-between items-start mb-2">
+                                <h3 className="text-base font-bold text-[#1D293D] truncate pr-2">{vendor.name}</h3>
+                                {vendor.isVerified && <FiCheckCircle className="text-[#0E9B00] shrink-0" size={16} />}
+                              </div>
+
+                              <div className="flex items-center gap-1.5 text-xs text-[#626A78] mb-3">
+                                <FiStar className="text-yellow-400 fill-yellow-400" size={14} />
+                                <span className="font-bold text-[#1D293D]">{vendor.rating?.toFixed(1) || '4.8'}</span>
+                                <span>({vendor.reviewCount || 0} Reviews)</span>
+                              </div>
+
+                              <div className="flex items-center gap-1.5 text-xs text-[#4B566B] mb-4 truncate">
+                                <FiMapPin className="text-[#0E9B00] shrink-0" size={14} />
+                                {vendor.address?.city || 'Hyderabad'}
+                              </div>
+
+                              <div className="flex gap-2 text-[10px] text-[#0E9B00] font-bold mb-5">
+                                <span className="px-2 py-1 bg-[#ECFCE6] border border-[#0E9B00]/20 rounded-full flex items-center gap-1">
+                                  <FiShield size={12} /> Verified Vendor
+                                </span>
+                                <span className="px-2 py-1 bg-[#ECFCE6] border border-[#0E9B00]/20 rounded-full flex items-center gap-1">
+                                  <FiBriefcase size={12} /> 50+ Projects
+                                </span>
+                              </div>
+
+                              <div className="mt-auto flex justify-between items-end pt-4 border-t border-slate-100 dark:border-slate-800/50">
+                                <div>
+                                  <p className="text-[10px] text-[#626A78] uppercase font-bold mb-0.5">Starting</p>
+                                  <p className="font-bold text-[#1D293D] text-sm">{vendor.price || (vendor.pricing?.startingPrice ? `₹${vendor.pricing.startingPrice}` : '₹2 Lakhs')}</p>
+                                </div>
+                                <Link href={`/vendors/${vendor._id}`} className="px-4 py-2 bg-white dark:bg-slate-900 border border-[#0E9B00] text-[#0E9B00] font-bold text-xs rounded-lg hover:bg-[#ECFCE6] transition-colors">
+                                  View Profile
+                                </Link>
+                              </div>
+                            </div>
+
+                          </div>
+                        ))}
+                      </div>
+
+                      {/* Pagination placeholder */}
+                      <div className="flex justify-center items-center gap-1">
+                        <button className="w-8 h-8 rounded border border-slate-200 dark:border-slate-800 flex items-center justify-center text-[#4B566B] hover:border-[#0E9B00] hover:text-[#0E9B00]">&lt;</button>
+                        <button className="w-8 h-8 rounded border border-[#0E9B00] bg-[#ECFCE6] flex items-center justify-center text-[#0E9B00] font-bold">1</button>
+                        <button className="w-8 h-8 rounded border border-slate-200 dark:border-slate-800 flex items-center justify-center text-[#4B566B] hover:border-[#0E9B00] hover:text-[#0E9B00]">2</button>
+                        <button className="w-8 h-8 rounded border border-slate-200 dark:border-slate-800 flex items-center justify-center text-[#4B566B] hover:border-[#0E9B00] hover:text-[#0E9B00]">3</button>
+                        <span className="px-2 text-slate-400">...</span>
+                        <button className="w-8 h-8 rounded border border-slate-200 dark:border-slate-800 flex items-center justify-center text-[#4B566B] hover:border-[#0E9B00] hover:text-[#0E9B00]">&gt;</button>
+                      </div>
+                    </>
+                  )}
+                </div>
+
+              </div>
             </div>
           </div>
         </div>
-      </div>
       </div>
     </>
   );
