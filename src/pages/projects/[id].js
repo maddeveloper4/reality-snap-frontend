@@ -8,7 +8,7 @@ import { formatPrice } from '@/utils/cn';
 import toast from 'react-hot-toast';
 import {
   FiMapPin, FiHeart, FiSearch, FiFileText, FiMap, FiX, FiShield,
-  FiHome, FiStar, FiCheckCircle, FiLayers, FiClock, FiBox, FiArrowLeft, FiArrowRight, FiPhone
+  FiHome, FiStar, FiCheckCircle, FiLayers, FiClock, FiBox, FiArrowLeft, FiArrowRight, FiPhone, FiDownload
 } from 'react-icons/fi';
 import { RiAuctionLine } from 'react-icons/ri';
 import WriteReviewModal from '@/components/reviews/WriteReviewModal';
@@ -37,8 +37,28 @@ export default function ProjectDetailPage() {
   const [activeMediaTab, setActiveMediaTab] = useState('photos');
   const [activeImageIndex, setActiveImageIndex] = useState(0);
   const [showMapModal, setShowMapModal] = useState(false);
+  const [downloadingBrochure, setDownloadingBrochure] = useState(false);
 
   useEffect(() => { if (id) fetchProject(); }, [id]);
+
+  const handleDownloadBrochure = async () => {
+    try {
+      setDownloadingBrochure(true);
+      const res = await projectAPI.getBrochure(id);
+      const url = window.URL.createObjectURL(new Blob([res.data], { type: 'application/pdf' }));
+      const link = document.createElement('a');
+      link.href = url;
+      link.setAttribute('download', `${project.name || 'project'}-brochure.pdf`);
+      document.body.appendChild(link);
+      link.click();
+      link.remove();
+      window.URL.revokeObjectURL(url);
+    } catch (err) {
+      toast.error('Brochure not available for this project');
+    } finally {
+      setDownloadingBrochure(false);
+    }
+  };
 
   const fetchProject = async () => {
     try {
@@ -378,6 +398,19 @@ export default function ProjectDetailPage() {
                     </a>
                   )}
                 </div>
+
+                {/* Download Brochure */}
+                <button
+                  onClick={handleDownloadBrochure}
+                  disabled={downloadingBrochure}
+                  className="w-full flex items-center justify-center gap-2 py-3.5 bg-white dark:bg-slate-900 border-2 border-[#0E9B00] text-[#0E9B00] font-bold text-sm rounded-xl hover:bg-[#ECFCE6] transition-colors disabled:opacity-60"
+                >
+                  {downloadingBrochure ? (
+                    <><span className="w-4 h-4 border-2 border-[#0E9B00]/30 border-t-[#0E9B00] rounded-full animate-spin" /> Downloading...</>
+                  ) : (
+                    <><FiDownload size={16} /> Download Brochure</>
+                  )}
+                </button>
               </div>
 
               {project.timeline?.length > 0 && (

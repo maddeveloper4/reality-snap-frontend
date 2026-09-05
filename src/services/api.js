@@ -1,4 +1,5 @@
 import axios from 'axios';
+import Router from 'next/router';
 
 const API_URL = process.env.NEXT_PUBLIC_API_URL || 'http://localhost:5001/api/v1';
 
@@ -46,7 +47,7 @@ api.interceptors.response.use(
         } catch {
           localStorage.removeItem('token');
           localStorage.removeItem('refreshToken');
-          if (typeof window !== 'undefined') window.location.href = '/auth/login';
+          if (typeof window !== 'undefined') Router.push('/auth/login');
         }
       }
     }
@@ -75,6 +76,10 @@ export const authAPI = {
   getSessions: () => api.get('/auth/sessions'),
   deleteSession: (id) => api.delete(`/auth/sessions/${id}`),
   logoutAll: () => api.post('/auth/logout-all'),
+  verifyEmailCode: (data) => api.post('/auth/email/verify', data),
+  changePasswordV2: (data) => api.post('/auth/password/change', data),
+  forgotPasswordV2: (data) => api.post('/auth/password/forgot', data),
+  resetPasswordV2: (data) => api.post('/auth/password/reset', data),
 };
 
 export const propertyAPI = {
@@ -93,6 +98,7 @@ export const propertyAPI = {
   getSaved: (params) => api.get('/properties/saved', { params }),
   getMyListings: (params) => api.get('/properties/my-listings', { params }),
   getAnalytics: (id) => api.get(`/properties/${id}/analytics`),
+  getBrochure: (id) => api.get(`/properties/${id}/brochure`, { responseType: 'blob' }),
   updateStatus: (id, status) => api.put(`/properties/${id}/status`, status),
   upgrade: (id, data) => api.put(`/properties/${id}/upgrade`, data),
   report: (id, data) => api.post(`/properties/${id}/report`, data),
@@ -101,6 +107,9 @@ export const propertyAPI = {
   getSold: (params) => api.get('/properties/sold', { params }),
   getRented: (params) => api.get('/properties/rented', { params }),
   getInAuction: (params) => api.get('/properties/in-auction', { params }),
+  getTopBanks: () => api.get('/properties/top-banks'),
+  getHotspots: () => api.get('/properties/hotspots'),
+  getSimilar: (id) => api.get(`/properties/${id}/similar`),
 };
 
 export const vendorAuthAPI = {
@@ -139,8 +148,10 @@ export const vendorInquiryAPI = { getAll: (params) => api.get('/vendors/inquirie
 export const vendorListingAPI = {
   createListing: (data) => api.post('/vendors/listings', data),
   updateListing: (id, data) => api.put(`/vendors/listings/${id}`, data),
+  patchListing: (id, data) => api.patch(`/vendors/listings/${id}`, data),
   deleteListing: (id) => api.delete(`/vendors/listings/${id}`),
   getMyListings: (params) => api.get('/vendors/my-listings', { params }),
+  getAllListings: (params) => api.get('/vendors/listings', { params }),
   getOne: (id) => api.get(`/vendors/listings/${id}`)
 };
 
@@ -151,12 +162,12 @@ export const vendorVerificationAPI = {
 
 // Backup management helpers (Admin only)
 export const backupAPI = {
-  getAll: () => api.get('/admin/backups'),
-  run: () => api.post('/admin/backups/run'),
-  getById: (id) => api.get(`/admin/backups/${id}`),
-  downloadUrl: (id) => `${api.defaults.baseURL}/admin/backups/${id}/download-file`,
-  restore: (id) => api.post(`/admin/backups/${id}/restore`),
-  delete: (id) => api.delete(`/admin/backups/${id}`)
+  getAll: () => api.get('/backups'),
+  run: () => api.post('/backups/run'),
+  getById: (id) => api.get(`/backups/${id}`),
+  downloadUrl: (id) => `${api.defaults.baseURL}/backups/${id}/download-file`,
+  restore: (id) => api.post(`/backups/${id}/restore`),
+  delete: (id) => api.delete(`/backups/${id}`)
 };
 
 // Vendor authentication helpers (moved up)
@@ -189,6 +200,10 @@ export const projectAPI = {
   removeFloorPlan: (id, planId) => api.delete(`/projects/${id}/floor-plans/${planId}`),
   addBankPartner: (id, data) => api.post(`/projects/${id}/bank-partners`, data),
   removeBankPartner: (id, partnerId) => api.delete(`/projects/${id}/bank-partners/${partnerId}`),
+  getBrochure: (id) => api.get(`/projects/${id}/brochure`, { responseType: 'blob' }),
+  getBrochureBySlug: (slug) => api.get(`/projects/slug/${slug}/brochure`, { responseType: 'blob' }),
+  getSiteVisits: (id) => api.get(`/projects/${id}/site-visits`),
+  updateSiteVisit: (id, visitId, data) => api.patch(`/projects/${id}/site-visits/${visitId}`, data),
 };
 
 export const builderAPI = {
@@ -208,6 +223,9 @@ export const builderAPI = {
   verifyAccreditation: (id, accreditationId, data) => api.patch(`/builders/${id}/accreditations/${accreditationId}/verify`, data),
   removeAccreditation: (id, accreditationId) => api.delete(`/builders/${id}/accreditations/${accreditationId}`),
   inquire: (id, data) => api.post(`/builders/${id}/inquire`, data),
+  getQAStats: (id) => api.get(`/builders/${id}/qa-stats`),
+  getQuestions: (id) => api.get(`/builders/${id}/questions`),
+  postQuestion: (id, data) => api.post(`/builders/${id}/questions`, data),
 };
 
 export const agentAPI = {
@@ -220,6 +238,13 @@ export const agentAPI = {
   getStats: (id) => api.get(`/agents/${id}/stats`),
   getProperties: (id) => api.get(`/agents/${id}/properties`),
   inquire: (id, data) => api.post(`/agents/${id}/inquire`, data),
+  getTeam: (id) => api.get(`/agents/${id}/team`),
+  addTeamMember: (id, data) => api.post(`/agents/${id}/team`, data),
+  updateTeamMember: (id, memberId, data) => api.patch(`/agents/${id}/team/${memberId}`, data),
+  removeTeamMember: (id, memberId) => api.delete(`/agents/${id}/team/${memberId}`),
+  getQAStats: (id) => api.get(`/agents/${id}/qa-stats`),
+  getQuestions: (id) => api.get(`/agents/${id}/questions`),
+  postQuestion: (id, data) => api.post(`/agents/${id}/questions`, data),
 };
 
 
@@ -233,6 +258,11 @@ export const magazineAPI = {
   delete: (id) => api.delete(`/content/${id}`),
   getFeatured: () => api.get('/content?category=magazine_edition'),
   getTrending: () => api.get('/content?category=magazine_edition&sort=-views'),
+  getCategories: () => api.get('/magazine/categories'),
+  getPopularLocations: () => api.get('/magazine/locations/popular'),
+  suggestLocations: (params) => api.get('/magazine/locations/suggest', { params }),
+  publish: (id) => api.post(`/magazine/${id}/publish`),
+  putUpdate: (id, data) => api.put(`/magazine/${id}`, data),
 };
 
 
@@ -292,6 +322,7 @@ export const auctionAPI = {
   downloadBrochure: (id) => api.get(`/auctions/${id}/brochure`, { responseType: 'blob' }),
   addDocument: (id, data) => api.post(`/auctions/${id}/documents`, data),
   deleteDocument: (id, docId) => api.delete(`/auctions/${id}/documents/${docId}`),
+  getTopBanks: () => api.get('/auctions/top-banks'),
 };
 
 export const aiAPI = {
@@ -322,6 +353,10 @@ export const leadAPI = {
   getMyLeads: (params) => api.get('/leads/my-leads', { params }),
   updateStatus: (id, data) => api.patch(`/leads/${id}/status`, data),
   export: (params) => api.get('/leads/export', { params }),
+  getMarketplace: (params) => api.get('/leads/marketplace', { params }),
+  purchaseFromMarketplace: (id, data) => api.post(`/leads/marketplace/${id}/purchase`, data),
+  getLead: (id) => api.get(`/leads/${id}`),
+  deleteLead: (id) => api.delete(`/leads/${id}`),
 };
 
 // ------------------------------------------------------------------
@@ -368,6 +403,7 @@ export const notificationAPI = {
   clearAll: () => api.delete('/notifications/clear-all'),
   registerFCM: (token) => api.post('/notifications/push-token', { token, platform: 'web' }),
   registerFCMToken: (token) => api.post('/notifications/push-token', { token, platform: 'web' }),
+  registerPushToken: (token) => api.post('/notifications/fcm-token', { token, platform: 'web' }),
   getPreferences: () => api.get('/notifications/preferences'),
   updatePreferences: (data) => api.put('/notifications/preferences', data),
 };
@@ -377,6 +413,7 @@ export const paymentAPI = {
   createOrder: (data) => api.post('/payments/create-order', data),
   verify: (data) => api.post('/payments/verify', data),
   verifyStripe: (data) => api.post('/payments/verify-stripe', data),
+  webhook: (data) => api.post('/payments/webhook', data),
   applyCoupon: (data) => api.post('/payments/apply-coupon', data),
   getActiveCoupons: () => api.get('/payments/coupons/active'),
   getInvoice: (transactionId) => api.get(`/payments/invoice/${transactionId}`),
@@ -393,8 +430,10 @@ export const reviewAPI = {
   getAll: (params) => api.get('/reviews', { params }),
   create: (data) => api.post('/reviews', data),
   update: (id, data) => api.put(`/reviews/${id}`, data),
+  patchReview: (id, data) => api.patch(`/reviews/${id}`, data),
   delete: (id) => api.delete(`/reviews/${id}`),
   markHelpful: (id) => api.post(`/reviews/${id}/helpful`),
+  reply: (id, data) => api.post(`/reviews/${id}/reply`, data),
 };
 
 export const newsletterAPI = {
@@ -420,32 +459,37 @@ export const supportAPI = {
 };
 
 export const uploadAPI = {
-  propertyImages: (formData, config) => api.post('/uploads/property-images', formData, { headers: { 'Content-Type': 'multipart/form-data' }, ...config }),
-  propertyVideos: (formData, config) => api.post('/uploads/property-videos', formData, { headers: { 'Content-Type': 'multipart/form-data' }, ...config }),
-  documents: (formData, config) => api.post('/uploads/documents', formData, { headers: { 'Content-Type': 'multipart/form-data' }, ...config }),
-  profileImage: (formData) => api.post('/uploads/profile-image', formData, { headers: { 'Content-Type': 'multipart/form-data' } }),
-  uploadPropertyImages: (formData) => api.post('/uploads/property-images', formData, { headers: { 'Content-Type': 'multipart/form-data' } }),
-  uploadProfileImage: (formData) => api.post('/uploads/profile-image', formData, { headers: { 'Content-Type': 'multipart/form-data' } }),
-  uploadDocuments: (formData) => api.post('/uploads/documents', formData, { headers: { 'Content-Type': 'multipart/form-data' } }),
-  uploadBrochures: (formData) => api.post('/uploads/brochures', formData, { headers: { 'Content-Type': 'multipart/form-data' } }),
-  uploadPropertyVideos: (formData) => api.post('/uploads/property-videos', formData, { headers: { 'Content-Type': 'multipart/form-data' } }),
-  getPresignedUrl: (data) => api.post('/uploads/presigned-url', data),
-  uploadDocumentSecure: (formData) => api.post('/uploads/document-secure', formData, { headers: { 'Content-Type': 'multipart/form-data' } }),
-  deleteFile: (key) => api.delete(`/uploads/${key}`),
+  propertyImages: (formData, config) => api.post('/upload/property-images', formData, { headers: { 'Content-Type': 'multipart/form-data' }, ...config }),
+  propertyVideos: (formData, config) => api.post('/upload/property-videos', formData, { headers: { 'Content-Type': 'multipart/form-data' }, ...config }),
+  documents: (formData, config) => api.post('/upload/documents', formData, { headers: { 'Content-Type': 'multipart/form-data' }, ...config }),
+  profileImage: (formData) => api.post('/upload/profile-image', formData, { headers: { 'Content-Type': 'multipart/form-data' } }),
+  uploadPropertyImages: (formData) => api.post('/upload/property-images', formData, { headers: { 'Content-Type': 'multipart/form-data' } }),
+  uploadProfileImage: (formData) => api.post('/upload/profile-image', formData, { headers: { 'Content-Type': 'multipart/form-data' } }),
+  uploadDocuments: (formData) => api.post('/upload/documents', formData, { headers: { 'Content-Type': 'multipart/form-data' } }),
+  uploadBrochures: (formData) => api.post('/upload/brochures', formData, { headers: { 'Content-Type': 'multipart/form-data' } }),
+  uploadPropertyVideos: (formData) => api.post('/upload/property-videos', formData, { headers: { 'Content-Type': 'multipart/form-data' } }),
+  getPresignedUrl: (data) => api.post('/upload/presigned-url', data),
+  uploadDocumentSecure: (formData) => api.post('/upload/document-secure', formData, { headers: { 'Content-Type': 'multipart/form-data' } }),
+  deleteFile: (key) => api.delete(`/upload/${key}`),
 };
 
 
 
 export const userAPI = {
   getProfile: () => api.get('/users/profile'),
+  getMe: () => api.get('/users/me'),
+  deleteMe: () => api.delete('/users/me'),
   getKYCStatus: () => api.get('/users/kyc/status'),
   submitKYC: (data) => api.post('/users/kyc', data),
   updatePreferences: (data) => api.put('/users/preferences', data),
+  patchProfile: (data) => api.patch('/users/profile', data),
   getAddresses: () => api.get('/users/addresses'),
   addAddress: (data) => api.post('/users/addresses', data),
   deleteAddress: (id) => api.delete(`/users/addresses/${id}`),
   getSearchHistory: () => api.get('/users/search-history'),
   clearSearchHistory: () => api.delete('/users/search-history'),
+  changePasswordV2: (data) => api.post('/users/change-password', data),
+  saveSearch: (data) => api.post('/users/save-search', data),
 };
 
 export const analyticsAPI = {

@@ -43,18 +43,26 @@ export default function VendorsPage() {
   const [minPrice, setMinPrice] = useState(50000);
   const [maxPrice, setMaxPrice] = useState(1000000);
 
+  // Search Specialization State
+  const [searchSpec, setSearchSpec] = useState('');
+  const [isSearchSpecOpen, setIsSearchSpecOpen] = useState(false);
+  const searchSpecRef = useRef(null);
+
   // Close dropdown when clicking outside
   useEffect(() => {
     function handleClickOutside(event) {
       if (ratingRef.current && !ratingRef.current.contains(event.target)) {
         setIsRatingOpen(false);
       }
+      if (searchSpecRef.current && !searchSpecRef.current.contains(event.target)) {
+        setIsSearchSpecOpen(false);
+      }
     }
     document.addEventListener("mousedown", handleClickOutside);
     return () => document.removeEventListener("mousedown", handleClickOutside);
   }, []);
 
-  useEffect(() => { fetchVendors(); }, [selectedCategory, rating, selectedLocations, selectedSpecializations, minPrice, maxPrice]);
+  useEffect(() => { fetchVendors(); }, [selectedCategory, rating, selectedLocations, selectedSpecializations, minPrice, maxPrice, searchSpec]);
 
   const fetchVendors = async () => {
     setLoading(true);
@@ -67,7 +75,11 @@ export default function VendorsPage() {
         // If multiple, just use the first for the global city filter or combine into search
         params.city = selectedLocations.join(' ');
       }
-      if (selectedSpecializations.length > 0) params.specializations = selectedSpecializations;
+      if (selectedSpecializations.length > 0) {
+        params.specializations = searchSpec ? [...selectedSpecializations, searchSpec] : selectedSpecializations;
+      } else if (searchSpec) {
+        params.specializations = [searchSpec];
+      }
       if (minPrice !== 50000 || maxPrice !== 1000000) {
         params.minPrice = minPrice;
         params.maxPrice = maxPrice;
@@ -153,13 +165,30 @@ export default function VendorsPage() {
                 )}
               </div>
 
-              <div className="w-full md:w-56 relative border border-slate-200 dark:border-slate-800 rounded-xl bg-white dark:bg-slate-900">
-                <select className="w-full appearance-none pl-5 pr-10 py-3.5 bg-transparent text-sm text-[#4B566B] dark:text-slate-300 font-bold focus:outline-none cursor-pointer">
-                  <option value="" className="bg-white dark:bg-slate-800 text-slate-900 dark:text-white">Specialization</option>
-                  <option value="residential" className="bg-white dark:bg-slate-800 text-slate-900 dark:text-white">Residential</option>
-                  <option value="commercial" className="bg-white dark:bg-slate-800 text-slate-900 dark:text-white">Commercial</option>
-                </select>
-                <FiChevronDown className="absolute right-4 top-1/2 -translate-y-1/2 text-slate-400 pointer-events-none" />
+              <div className="w-full md:w-64 relative bg-white dark:bg-slate-900 border border-[#E6E9ED] rounded-[16px]" ref={searchSpecRef}>
+                <div 
+                  className="w-full pl-5 pr-10 py-3.5 flex items-center justify-between cursor-pointer"
+                  onClick={() => setIsSearchSpecOpen(!isSearchSpecOpen)}
+                >
+                  <span className={`text-[16px] font-bold ${searchSpec ? 'text-[#1D293D] dark:text-white' : 'text-[#4B566B] dark:text-slate-300'}`}>
+                    {searchSpec || 'Specialization'}
+                  </span>
+                  <FiChevronDown className="text-slate-400" size={20} />
+                </div>
+                
+                {isSearchSpecOpen && (
+                  <div className="absolute top-full left-0 right-0 mt-2 bg-white dark:bg-slate-900 border border-[#E6E9ED] rounded-[16px] py-2 z-50 shadow-[0px_4px_20px_rgba(11,32,71,0.08)]">
+                    {['Residential Interiors', 'Commercial Spaces', 'Turnkey Projects'].map((spec) => (
+                      <div 
+                        key={spec} 
+                        className="px-5 py-3 hover:bg-slate-50 dark:hover:bg-slate-800 cursor-pointer text-[16px] font-bold text-[#1D293D] dark:text-white"
+                        onClick={() => { setSearchSpec(spec); setIsSearchSpecOpen(false); }}
+                      >
+                        {spec}
+                      </div>
+                    ))}
+                  </div>
+                )}
               </div>
 
               <button type="submit" className="w-full md:w-[140px] py-3.5 bg-white dark:bg-slate-900 border-2 border-[#0E9B00] text-[#0E9B00] font-bold rounded-xl hover:bg-[#ECFCE6] transition-colors flex items-center justify-center gap-2 shrink-0">
@@ -172,7 +201,7 @@ export default function VendorsPage() {
           <div className="h-[calc(50vh-120px)]"></div>
 
           <div className="w-full bg-[#F4F6F9] relative z-10 pt-8">
-            <div className="max-w-[1200px] mx-auto px-4">
+            <div className="w-full">
 
               {/* Categories Grid */}
               <div className="w-full pl-[20px] pr-[88px] mb-16">
@@ -194,7 +223,7 @@ export default function VendorsPage() {
                 </div>
               </div>
 
-              <div className="flex flex-col lg:flex-row gap-8">
+              <div className="flex flex-col lg:flex-row gap-8 pl-[20px] pr-[88px]">
 
                 {/* Sidebar Filters */}
                 <div className="w-full lg:w-64 shrink-0">
@@ -380,8 +409,8 @@ export default function VendorsPage() {
 
                               <div className="flex items-center gap-1.5 text-xs text-[#626A78] mb-3">
                                 <FiStar className="text-yellow-400 fill-yellow-400" size={14} />
-                                <span className="font-bold text-[#1D293D]">{vendor.rating?.toFixed(1) || '4.8'}</span>
-                                <span>({vendor.reviewCount || 0} Reviews)</span>
+                                <span className="font-bold text-[#1D293D]">{vendor.rating ? vendor.rating.toFixed(1) : 'New'}</span>
+                                {vendor.reviewCount > 0 && <span>({vendor.reviewCount} Reviews)</span>}
                               </div>
 
                               <div className="flex items-center gap-1.5 text-xs text-[#4B566B] mb-4 truncate">
@@ -389,13 +418,17 @@ export default function VendorsPage() {
                                 {vendor.address?.city || 'Hyderabad'}
                               </div>
 
-                              <div className="flex gap-2 text-[10px] text-[#0E9B00] font-bold mb-5">
-                                <span className="px-2 py-1 bg-[#ECFCE6] border border-[#0E9B00]/20 rounded-full flex items-center gap-1">
-                                  <FiShield size={12} /> Verified Vendor
-                                </span>
-                                <span className="px-2 py-1 bg-[#ECFCE6] border border-[#0E9B00]/20 rounded-full flex items-center gap-1">
-                                  <FiBriefcase size={12} /> 50+ Projects
-                                </span>
+                              <div className="flex gap-2 text-[10px] text-[#0E9B00] font-bold mb-5 min-h-[24px]">
+                                {vendor.isVerified && (
+                                  <span className="px-2 py-1 bg-[#ECFCE6] border border-[#0E9B00]/20 rounded-full flex items-center gap-1">
+                                    <FiShield size={12} /> Verified Vendor
+                                  </span>
+                                )}
+                                {vendor.completedProjects > 0 && (
+                                  <span className="px-2 py-1 bg-[#ECFCE6] border border-[#0E9B00]/20 rounded-full flex items-center gap-1">
+                                    <FiBriefcase size={12} /> {vendor.completedProjects}+ Projects
+                                  </span>
+                                )}
                               </div>
 
                               <div className="mt-auto flex justify-between items-end pt-4 border-t border-slate-100 dark:border-slate-800/50">

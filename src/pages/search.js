@@ -1,15 +1,19 @@
 import React, { useEffect, useState } from 'react';
 import { useRouter } from 'next/router';
 import Link from 'next/link';
-import { searchAPI } from '@/services/api';
-import { FiSearch, FiHome, FiBriefcase, FiUser } from 'react-icons/fi';
+import { searchAPI, savedSearchAPI } from '@/services/api';
+import { useAuth } from '@/context/AuthContext';
+import { FiSearch, FiHome, FiBriefcase, FiUser, FiBookmark } from 'react-icons/fi';
 import { formatPrice } from '@/utils/cn';
 
 export default function GlobalSearch() {
   const router = useRouter();
+  const { user } = useAuth();
   const [query, setQuery] = useState('');
   const [results, setResults] = useState({ properties: [], projects: [], builders: [] });
   const [loading, setLoading] = useState(false);
+  const [savingSearch, setSavingSearch] = useState(false);
+  const [searchSaved, setSearchSaved] = useState(false);
 
   // Initialize query from URL on load
   useEffect(() => {
@@ -43,9 +47,23 @@ export default function GlobalSearch() {
   const handleSearch = (e) => {
     e.preventDefault();
     if (!query.trim()) return;
-    // Update URL query string
+    setSearchSaved(false);
     router.push({ pathname: '/search', query: { q: query } }, undefined, { shallow: true });
     performSearch(query);
+  };
+
+  const handleSaveSearch = async () => {
+    if (!user) { router.push('/auth/login'); return; }
+    try {
+      setSavingSearch(true);
+      await savedSearchAPI.create({ name: query, query: { q: query } });
+      setSearchSaved(true);
+      toast && toast.success('Search saved!');
+    } catch (err) {
+      console.error(err);
+    } finally {
+      setSavingSearch(false);
+    }
   };
 
   return (
@@ -73,6 +91,27 @@ export default function GlobalSearch() {
           </form>
         </div>
       </div>
+
+      {/* Save Search bar */}
+      {query && !loading && (results.properties?.length > 0 || results.projects?.length > 0) && (
+        <div className="max-w-6xl mx-auto px-4 py-4 flex items-center justify-between border-b border-slate-200 dark:border-slate-700">
+          <p className="text-[14px] text-slate-600 dark:text-slate-400">
+            Showing results for <span className="font-bold text-slate-900 dark:text-white">"{query}"</span>
+          </p>
+          <button
+            onClick={handleSaveSearch}
+            disabled={savingSearch || searchSaved}
+            className={`flex items-center gap-2 px-4 py-2 rounded-lg text-[13px] font-bold transition-colors ${
+              searchSaved
+                ? 'bg-[#ECFCE6] text-[#0E9B00] border border-[#0E9B00]/20 cursor-default'
+                : 'bg-white dark:bg-slate-800 border border-slate-200 dark:border-slate-700 text-slate-600 dark:text-slate-300 hover:border-[#0E9B00] hover:text-[#0E9B00]'
+            }`}
+          >
+            <FiBookmark size={14} className={searchSaved ? 'fill-[#0E9B00]' : ''} />
+            {searchSaved ? 'Search Saved!' : savingSearch ? 'Saving...' : 'Save This Search'}
+          </button>
+        </div>
+      )}
 
       <div className="max-w-6xl mx-auto px-4 py-10">
         {loading ? (

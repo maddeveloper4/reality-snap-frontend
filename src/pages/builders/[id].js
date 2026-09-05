@@ -3,73 +3,108 @@ import { useRouter } from 'next/router';
 import Link from 'next/link';
 import Head from 'next/head';
 import { builderAPI, reviewAPI, qaAPI, magazineAPI } from '@/services/api';
-
-import { 
-  FiStar, FiMapPin, FiCheckCircle, FiPhone, FiMail, FiGlobe, 
-  FiChevronLeft, FiChevronRight, FiCheck, FiHome, FiAward, FiCalendar,
-  FiTrash2, FiPlus, FiX, FiArrowLeft, FiClock, FiPlay, FiEdit2
+import {
+  FiStar, FiMapPin, FiCheckCircle, FiPhone, FiMail, FiGlobe,
+  FiCheck, FiHome, FiAward, FiCalendar, FiArrowLeft, FiClock
 } from 'react-icons/fi';
 import { useAuth } from '@/context/AuthContext';
 import toast from 'react-hot-toast';
 import { MdLocationOn } from 'react-icons/md';
+import QASection from '@/components/profile/QASection';
+
+import BuilderReviews, { BuilderReviewModal, BuilderQAModal } from '@/components/builder/BuilderReviews';
 
 export default function BuilderDetailPage() {
   const router = useRouter();
   const { id } = router.query;
+  const { user } = useAuth();
+
   const [builder, setBuilder] = useState(null);
   const [projects, setProjects] = useState([]);
   const [reviews, setReviews] = useState([]);
   const [loading, setLoading] = useState(true);
-  
-  const { user } = useAuth();
-  
+  const [services, setServices] = useState([]);
+  const [questions, setQuestions] = useState([]);
+
   const [contactForm, setContactForm] = useState({ name: '', email: '', phone: '', message: '' });
 
-  useEffect(() => {
-    if (user) {
-      setContactForm((prev) => ({
-        ...prev,
-        name: prev.name || user.name || '',
-        email: prev.email || user.email || '',
-        phone: prev.phone || user.phone || '',
-      }));
-    }
-  }, [user]);
   const [showQAModal, setShowQAModal] = useState(false);
   const [qaForm, setQaForm] = useState({ question: '' });
-  const [questions, setQuestions] = useState([]);
-  const [qaStats, setQaStats] = useState(null);
   const [submittingQuestion, setSubmittingQuestion] = useState(false);
-  const [replyForm, setReplyForm] = useState({ questionId: null, content: '' });
 
   const [showReviewModal, setShowReviewModal] = useState(false);
   const [reviewForm, setReviewForm] = useState({ rating: 0, comment: '', project: '', completedMonth: '', completedYear: '' });
   const [submittingReview, setSubmittingReview] = useState(false);
   const [editingReviewId, setEditingReviewId] = useState(null);
 
-  const [showServiceModal, setShowServiceModal] = useState(false);
-  const [serviceForm, setServiceForm] = useState({ name: '', description: '' });
-  const [editingServiceId, setEditingServiceId] = useState(null);
-  const [services, setServices] = useState([]);
-  const [guides, setGuides] = useState([]);
-
   const defaultServices = [
-    { _id: '1', name: 'Residential Projects', description: 'Modern homes for family living. Built with quality and comfort.' },
-    { _id: '2', name: 'Commercial Projects', description: 'Business spaces in prime locations. Designed for growth and success.' },
-    { _id: '3', name: 'Luxury Villas', description: 'Exclusive villas with premium living. Designed for comfort and privacy.' },
-    { _id: '4', name: 'Townships', description: 'Integrated communities with amenities. Everything you need in one place.' },
-    { _id: '5', name: 'Apartments', description: 'Modern apartments for urban lifestyles. Smart layouts and convenience.' },
-    { _id: '6', name: 'Mixed-use Developments', description: 'Live, work, and connect seamlessly. A blend of homes and businesses.' },
+    'Residential Projects || Modern homes for family living. Built with quality and comfort.',
+    'Commercial Projects || Business spaces in prime locations. Designed for growth and success.',
+    'Luxury Villas || Exclusive villas with premium living. Designed for comfort and privacy.',
+    'Townships || Integrated communities with amenities. Everything you need in one place.',
+    'Apartments || Modern apartments for urban lifestyles. Smart layouts and convenience.',
+    'Mixed-use Developments || Live, work, and connect seamlessly. A blend of homes and businesses.',
   ];
 
-  const handleEditClick = (review) => {
+  useEffect(() => {
+    if (user) {
+      setContactForm(prev => ({ ...prev, name: prev.name || user.name || '', email: prev.email || user.email || '', phone: prev.phone || user.phone || '' }));
+    }
+  }, [user]);
+
+  useEffect(() => { if (id) fetchBuilder(); }, [id]);
+
+  const fetchBuilder = async () => {
+    try {
+      const [builderRes, projectRes] = await Promise.all([builderAPI.getById(id), builderAPI.getProjects(id)]);
+      setBuilder(builderRes.data.data);
+      setProjects(projectRes.data.data || []);
+      setServices(builderRes.data.data.services?.length ? builderRes.data.data.services : defaultServices);
+
+      try {
+        const [reviewRes, qaRes] = await Promise.allSettled([
+          reviewAPI.getAll({ targetType: 'builder', targetId: id }),
+          qaAPI.getQuestions({ targetType: 'builder', targetId: id }),
+        ]);
+        if (reviewRes.status === 'fulfilled') setReviews(reviewRes.value.data.data || []);
+        if (qaRes.status === 'fulfilled') setQuestions(qaRes.value.data.data || []);
+      } catch (err) {}
+    } catch (err) {
+      setBuilder(null); setProjects([]); setReviews([]); setQuestions([]);
+    } finally { setLoading(false); }
+  };
+
+  const reloadReviews = async () => {
+    const revRes = await reviewAPI.getAll({ targetType: 'builder', targetId: id });
+    setReviews(revRes.data?.data || []);
+  };
+
+  const handleSubmitReview = async (e) => {
+    e.preventDefault();
+    if (!user) { toast.error('Please login to submit a review'); return; }
+    if (reviewForm.rating === 0) { toast.error('Please select a rating'); return; }
+    try {
+      setSubmittingReview(true);
+      const payload = {
+        targetType: 'builder', targetId: id,
+        rating: reviewForm.rating, comment: reviewForm.comment, project: reviewForm.project,
+        completedDate: reviewForm.completedMonth && reviewForm.completedYear ? `${reviewForm.completedMonth} ${reviewForm.completedYear}` : '',
+      };
+      if (editingReviewId) { await reviewAPI.update(editingReviewId, payload); toast.success('Review updated!'); }
+      else { await reviewAPI.create(payload); toast.success('Review submitted!'); }
+      setShowReviewModal(false); setEditingReviewId(null);
+      setReviewForm({ rating: 0, comment: '', project: '', completedMonth: '', completedYear: '' });
+      await reloadReviews();
+    } catch (err) { toast.error(err.response?.data?.message || 'Failed to submit review'); }
+    finally { setSubmittingReview(false); }
+  };
+
+  const handleEditReview = (review) => {
     setEditingReviewId(review._id);
     setReviewForm({
-      rating: review.rating || 0,
-      comment: review.comment || '',
-      project: review.project || '',
+      rating: review.rating || 0, comment: review.comment || '', project: review.project || '',
       completedMonth: review.completedDate ? review.completedDate.split(' ')[0] : '',
-      completedYear: review.completedDate ? review.completedDate.split(' ')[1] : ''
+      completedYear: review.completedDate ? review.completedDate.split(' ')[1] : '',
     });
     setShowReviewModal(true);
   };
@@ -78,185 +113,42 @@ export default function BuilderDetailPage() {
     if (!window.confirm('Are you sure you want to delete this review?')) return;
     try {
       await reviewAPI.delete(reviewId);
-      toast.success('Review deleted successfully');
-      const revRes = await reviewAPI.getAll({ targetType: 'builder', targetId: id });
-      setReviews(revRes.data?.data || []);
-    } catch (err) {
-      toast.error('Failed to delete review');
-    }
-  };
-
-  const handleSubmitReview = async (e) => {
-    e.preventDefault();
-    if (!user) {
-      toast.error('Please login to submit a review');
-      return;
-    }
-    if (reviewForm.rating === 0) {
-      toast.error('Please select a rating');
-      return;
-    }
-    try {
-      setSubmittingReview(true);
-      const payload = {
-        targetType: 'builder',
-        targetId: id,
-        rating: reviewForm.rating,
-        comment: reviewForm.comment,
-        project: reviewForm.project,
-        completedDate: reviewForm.completedMonth && reviewForm.completedYear 
-          ? `${reviewForm.completedMonth} ${reviewForm.completedYear}` 
-          : ''
-      };
-      
-      if (editingReviewId) {
-        await reviewAPI.update(editingReviewId, payload);
-        toast.success('Review updated successfully!');
-      } else {
-        await reviewAPI.create(payload);
-        toast.success('Review submitted successfully!');
-      }
-      
-      setShowReviewModal(false);
-      setEditingReviewId(null);
-      setReviewForm({ rating: 0, comment: '', project: '', completedMonth: '', completedYear: '' });
-      // Reload reviews
-      if (id) {
-        const revRes = await reviewAPI.getAll({ targetType: 'builder', targetId: id });
-        setReviews(revRes.data?.data || []);
-      }
-    } catch (err) {
-      toast.error(err.response?.data?.message || 'Failed to submit review');
-    } finally {
-      setSubmittingReview(false);
-    }
+      toast.success('Review deleted'); await reloadReviews();
+    } catch (err) { toast.error('Failed to delete review'); }
   };
 
   const handleSubmitContact = async (e) => {
     e.preventDefault();
-    if (!contactForm.phone || contactForm.phone.trim().length < 5) {
-      toast.error('Please enter a valid phone number (min 5 digits)');
-      return;
-    }
+    if (!contactForm.phone || contactForm.phone.trim().length < 5) { toast.error('Please enter a valid phone number (min 5 digits)'); return; }
     try {
       await builderAPI.inquire(id, contactForm);
       toast.success('Your message has been sent to the builder!');
       setContactForm({ name: user?.name || '', email: user?.email || '', phone: user?.phone || '', message: '' });
-    } catch (err) {
-      toast.error(err.response?.data?.message || 'Failed to send message');
-    }
-  };
-
-  const handleVerifyAward = async (awardId) => {
-    try {
-      await builderAPI.verifyAward(id, awardId, { isVerified: true });
-      toast.success('Award verified successfully');
-      fetchBuilder();
-    } catch (err) {
-      toast.error('Failed to verify award');
-    }
-  };
-
-  const handleRejectAward = async (awardId) => {
-    if (!window.confirm('Are you sure you want to reject and delete this award?')) return;
-    try {
-      await builderAPI.removeAward(id, awardId);
-      toast.success('Award rejected and removed');
-      fetchBuilder();
-    } catch (err) {
-      toast.error('Failed to reject award');
-    }
-  };
-
-
-
-  useEffect(() => { if (id) fetchBuilder(); }, [id]);
-
-  const fetchBuilder = async () => {
-    try {
-      const [builderRes, projectRes] = await Promise.all([
-        builderAPI.getById(id),
-        builderAPI.getProjects(id)
-      ]);
-      setBuilder(builderRes.data.data);
-      setProjects(projectRes.data.data || []);
-      setServices(builderRes.data.data.services || defaultServices);
-
-      try {
-        const guidesRes = await magazineAPI.getAll({ limit: 3, category: 'buying_guide' });
-        setGuides(guidesRes.data?.data || []);
-      } catch (e) { /* guides optional */ }
-
-      try {
-        const [reviewRes, qaRes, qaStatsRes] = await Promise.allSettled([
-          reviewAPI.getAll({ targetType: 'builder', targetId: id }),
-          qaAPI.getQuestions({ targetType: 'builder', targetId: id }),
-          qaAPI.getStats('builder', id)
-        ]);
-        if (reviewRes.status === 'fulfilled') setReviews(reviewRes.value.data.data || []);
-        if (qaRes.status === 'fulfilled') setQuestions(qaRes.value.data.data || []);
-        if (qaStatsRes.status === 'fulfilled') setQaStats(qaStatsRes.value.data.data || null);
-      } catch (err) {
-        console.warn('Failed to load secondary data:', err);
-      }
-    } catch (err) { 
-      console.error(err);
-      setBuilder(null);
-      setProjects([]);
-      setReviews([]);
-      setQuestions([]);
-    } finally { setLoading(false); }
+    } catch (err) { toast.error(err.response?.data?.message || 'Failed to send message'); }
   };
 
   const handleSubmitQuestion = async (e) => {
     e.preventDefault();
-    if (!user) {
-      toast.error('Please login to ask a question');
-      return;
-    }
+    if (!user) { toast.error('Please login to ask a question'); return; }
     try {
       setSubmittingQuestion(true);
-      await qaAPI.askQuestion({
-        targetType: 'builder',
-        targetId: id,
-        title: qaForm.question,
-        content: qaForm.question,
-      });
-      toast.success("Question submitted!");
-      setShowQAModal(false);
-      setQaForm({ question: '' });
+      await qaAPI.askQuestion({ targetType: 'builder', targetId: id, title: qaForm.question, content: qaForm.question });
+      toast.success('Question submitted!');
+      setShowQAModal(false); setQaForm({ question: '' });
       const qaRes = await qaAPI.getQuestions({ targetType: 'builder', targetId: id });
       setQuestions(qaRes.data.data || []);
-    } catch (err) {
-      toast.error(err.response?.data?.message || 'Failed to submit question');
-    } finally {
-      setSubmittingQuestion(false);
-    }
-  };
-
-  const handleSubmitReply = async (e) => {
-    e.preventDefault();
-    if (!user) return;
-    try {
-      await qaAPI.postAnswer(replyForm.questionId, { content: replyForm.content });
-      toast.success("Answer posted!");
-      setReplyForm({ questionId: null, content: '' });
-      const qaRes = await qaAPI.getQuestions({ targetType: 'builder', targetId: id });
-      setQuestions(qaRes.data.data || []);
-    } catch (err) {
-      toast.error(err.response?.data?.message || 'Failed to post answer');
-    }
+    } catch (err) { toast.error(err.response?.data?.message || 'Failed to submit question'); }
+    finally { setSubmittingQuestion(false); }
   };
 
   if (loading) return (
     <div className="max-w-6xl mx-auto px-4 py-8">
-      <div className="h-64 bg-slate-200 dark:bg-slate-700 rounded-xl animate-pulse mb-6"></div>
+      <div className="h-64 bg-slate-200 dark:bg-slate-700 rounded-xl animate-pulse mb-6" />
     </div>
   );
-
   if (!builder) return <div className="text-center py-20"><p className="text-slate-500 dark:text-slate-400">Builder not found.</p></div>;
 
-
+  const avgRating = reviews.length > 0 ? (reviews.reduce((acc, curr) => acc + (curr.rating || 0), 0) / reviews.length).toFixed(1) : (builder.rating?.toFixed(1) || '0.0');
 
   return (
     <>
@@ -264,127 +156,86 @@ export default function BuilderDetailPage() {
         <title>{builder.name} · Reality Snap</title>
         <meta name="description" content={`View projects and reviews for ${builder.name} on Reality Snap.`} />
       </Head>
-      
+
       <div className="bg-[#FFFFFF] min-h-screen pb-16">
         <div className="w-full mx-auto px-4 lg:pl-[32px] lg:pr-[80px] pt-6">
-          
+
           {/* Breadcrumb */}
           <div className="flex items-center gap-2 text-sm font-semibold text-[#091638] mb-6">
-            <Link href="/" className="flex items-center gap-2 hover:opacity-80">
-              <FiArrowLeft size={16} />
-              Home
-            </Link>
-            <span className="text-[#091638]">&gt;</span>
-            <Link href="/builders" className="text-[#091638] hover:text-[#0E9B00]">Builders</Link>
-            <span className="text-[#091638]">&gt;</span>
-            <span className="text-[#091638]">{builder.name}</span>
+            <Link href="/" className="flex items-center gap-2 hover:opacity-80"><FiArrowLeft size={16} /> Home</Link>
+            <span>&gt;</span>
+            <Link href="/builders" className="hover:text-[#0E9B00]">Builders</Link>
+            <span>&gt;</span>
+            <span>{builder.name}</span>
           </div>
 
           {/* Hero Banner with Inset Logo */}
           <div className="relative mb-8">
             <div className="w-full h-[400px] rounded-[16px] overflow-hidden bg-slate-900 shadow-sm relative">
-              <img src={builder.coverImage || "https://images.unsplash.com/photo-1545324418-cc1a3fa10c00?w=1600&h=400&fit=crop"} alt="Builder Hero" className="w-full h-full object-cover opacity-80" onError={(e) => { e.target.onerror = null; e.target.src='https://via.placeholder.com/1200x400'; }} />
-              <div className="absolute inset-0 bg-gradient-to-t from-black/50 to-transparent"></div>
+              <img src={builder.coverImage || 'https://images.unsplash.com/photo-1545324418-cc1a3fa10c00?w=1600&h=400&fit=crop'} alt="Builder Hero" className="w-full h-full object-cover opacity-80" onError={e => { e.target.onerror = null; e.target.src = 'https://via.placeholder.com/1200x400'; }} />
+              <div className="absolute inset-0 bg-gradient-to-t from-black/50 to-transparent" />
             </div>
-            
-            {/* Inset Logo */}
             <div className="absolute bottom-0 left-8 w-[150px] h-[150px] bg-white rounded-[16px] shadow-[0_4px_12px_rgba(0,0,0,0.1)] z-10 translate-y-1/2 flex items-center justify-center overflow-hidden">
-              {builder.logo ? (
-                <img src={builder.logo} alt={builder.name} className="w-full h-full object-cover" onError={(e) => { e.target.style.display='none'; e.target.nextSibling.style.display='flex' }} />
-              ) : null}
-              <div className="w-full h-full hidden items-center justify-center text-4xl font-bold text-slate-300" style={{ display: builder.logo ? 'none' : 'flex' }}>
-                {builder.name?.[0]?.toUpperCase()}
-              </div>
+              {builder.logo ? <img src={builder.logo} alt={builder.name} className="w-full h-full object-cover" /> : (
+                <div className="w-full h-full flex items-center justify-center text-4xl font-bold text-slate-300">{builder.name?.[0]?.toUpperCase()}</div>
+              )}
             </div>
           </div>
 
-          {/* Builder Header Info */}
+          {/* Header Info */}
           <div className="flex flex-col md:flex-row md:items-start justify-between gap-4 mb-8 pt-20 pl-2">
             <div>
               <div className="flex items-center gap-4 mb-2">
                 <h1 className="text-[32px] font-bold text-[#1D293D]">{builder.name}</h1>
-                {builder.isVerified && (
-                  <span className="flex items-center gap-1.5 px-3 py-1 bg-[#ECFCE6] text-[#0E9B00] rounded-full text-xs font-bold">
-                    <FiCheckCircle size={14} /> Verified
-                  </span>
-                )}
+                {builder.isVerified && <span className="flex items-center gap-1.5 px-3 py-1 bg-[#ECFCE6] text-[#0E9B00] rounded-full text-xs font-bold"><FiCheckCircle size={14} /> Verified</span>}
               </div>
               <p className="text-[15px] font-bold text-[#1D293D] flex items-center gap-1.5 mt-2">
                 <MdLocationOn className="text-[#0E9B00]" size={20} /> {builder.city || 'Location not specified'}
               </p>
             </div>
-            
             <div className="flex items-center gap-2">
               <FiStar className="text-[#F1B105] fill-[#F1B105]" size={24} />
-              <span className="text-[24px] font-bold text-[#1D293D]">
-                {reviews.length > 0 ? (reviews.reduce((acc, curr) => acc + (curr.rating || 0), 0) / reviews.length).toFixed(1) : (builder.rating?.toFixed(1) || '0.0')}
-              </span>
-              <span className="text-[#626A78]">
-                ({reviews.length > 0 ? reviews.length : (builder.reviewCount || 0)} Reviews)
-              </span>
+              <span className="text-[24px] font-bold text-[#1D293D]">{avgRating}</span>
+              <span className="text-[#626A78]">({reviews.length > 0 ? reviews.length : (builder.reviewCount || 0)} Reviews)</span>
             </div>
           </div>
 
           {/* Main 2-Column Layout */}
           <div className="flex flex-col lg:flex-row gap-8 mb-12">
-            
+
             {/* Left Column */}
             <div className="flex-1 space-y-12">
-              
-              {/* About Section */}
+              {/* About */}
               <div className="bg-white rounded-[16px] p-8 border border-[#E9ECEF] shadow-[0_2px_10px_-4px_rgba(0,0,0,0.1)]">
                 <h2 className="text-[20px] font-bold text-[#1D293D] mb-4">About</h2>
-                <p className="text-[14px] text-[#626A78] leading-relaxed mb-6">
-                  {builder.description || 'No description available for this builder.'}
-                </p>
-                
+                <p className="text-[14px] text-[#626A78] leading-relaxed mb-6">{builder.description || 'No description available.'}</p>
                 <div className="flex items-center justify-between border-t border-[#D9D9D9] pt-6">
-                  <div className="flex items-center gap-3 w-[30%]">
-                    <div className="w-10 h-10 rounded-full bg-[#ECFCE6] text-[#0E9B00] flex items-center justify-center shrink-0">
-                      <FiCheckCircle size={20} />
+                  {[
+                    { icon: <FiCheckCircle size={20} />, value: builder.completedProjects || 0, label: 'Projects Completed' },
+                    { icon: <FiClock size={20} />, value: builder.ongoingProjects || 0, label: 'Ongoing Projects' },
+                    { icon: <FiCheckCircle size={20} />, value: builder.totalProjects || 0, label: 'Total Projects' },
+                  ].map(({ icon, value, label }, i) => (
+                    <div key={i} className="flex items-center gap-3 w-[30%]" style={{ justifyContent: i === 1 ? 'center' : i === 2 ? 'flex-end' : 'flex-start' }}>
+                      <div className="w-10 h-10 rounded-full bg-[#ECFCE6] text-[#0E9B00] flex items-center justify-center shrink-0">{icon}</div>
+                      <div>
+                        <p className="text-[15px] font-bold text-[#1D293D]">{value}</p>
+                        <p className="text-[12px] text-[#626A78]">{label}</p>
+                      </div>
                     </div>
-                    <div>
-                      <p className="text-[15px] font-bold text-[#1D293D]">{builder.completedProjects || 0}</p>
-                      <p className="text-[12px] text-[#626A78]">Projects Completed</p>
-                    </div>
-                  </div>
-                  <div className="h-10 w-px bg-[#D9D9D9]"></div>
-                  <div className="flex items-center gap-3 w-[30%] justify-center">
-                    <div className="w-10 h-10 rounded-full bg-[#ECFCE6] text-[#0E9B00] flex items-center justify-center shrink-0">
-                      <FiClock size={20} />
-                    </div>
-                    <div>
-                      <p className="text-[15px] font-bold text-[#1D293D]">{builder.ongoingProjects || 0}</p>
-                      <p className="text-[12px] text-[#626A78]">Ongoing Projects</p>
-                    </div>
-                  </div>
-                  <div className="h-10 w-px bg-[#D9D9D9]"></div>
-                  <div className="flex items-center gap-3 w-[30%] justify-end">
-                    <div className="w-10 h-10 rounded-full bg-[#ECFCE6] text-[#0E9B00] flex items-center justify-center shrink-0">
-                      <FiCheckCircle size={20} />
-                    </div>
-                    <div>
-                      <p className="text-[15px] font-bold text-[#1D293D]">{builder.totalProjects || 0}</p>
-                      <p className="text-[12px] text-[#626A78]">Total Projects</p>
-                    </div>
-                  </div>
+                  ))}
                 </div>
               </div>
 
-              {/* Our Services Section */}
+              {/* Services */}
               <div className="mt-8">
-                <div className="flex justify-between items-center mb-6">
-                  <h2 className="text-[20px] font-bold text-[#1D293D]">Our Services</h2>
-                </div>
+                <h2 className="text-[20px] font-bold text-[#1D293D] mb-6">Our Services</h2>
                 <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5">
                   {services.map((service, idx) => {
-                    const [name, description] = service.split(' || ');
+                    const [name, description] = (typeof service === 'string' ? service : service.name + (service.description ? ' || ' + service.description : '')).split(' || ');
                     return (
                       <div key={idx} className="bg-white rounded-[20px] px-6 py-10 border border-[#E9ECEF] flex flex-col items-center text-center shadow-sm h-[260px]">
-                        <div className="w-[72px] h-[72px] rounded-full bg-[#ECFCE6] text-[#0E9B00] flex items-center justify-center mb-6 shrink-0">
-                          <FiCheckCircle size={34} strokeWidth={2} />
-                        </div>
-                        <h3 className="text-[15px] font-bold text-[#1D293D] mb-2 leading-snug">{name || service}</h3>
+                        <div className="w-[72px] h-[72px] rounded-full bg-[#ECFCE6] text-[#0E9B00] flex items-center justify-center mb-6 shrink-0"><FiCheckCircle size={34} strokeWidth={2} /></div>
+                        <h3 className="text-[15px] font-bold text-[#1D293D] mb-2 leading-snug">{name}</h3>
                         {description && <p className="text-[13px] text-[#626A78] leading-relaxed mt-1">{description}</p>}
                       </div>
                     );
@@ -392,47 +243,21 @@ export default function BuilderDetailPage() {
                 </div>
               </div>
 
-              {/* Buyer Guides Section */}
-              {guides.length > 0 && (
-                <div className="mt-10">
-                  <h2 className="text-[20px] font-bold text-[#1D293D] mb-6">Buyer Guides</h2>
-                  <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
-                    {guides.map((guide, idx) => (
-                      <Link key={idx} href={`/magazine/${guide.slug || guide._id}`} className="group block relative rounded-[16px] overflow-hidden shadow-sm" style={{height: '176px'}}>
-                        <img
-                          src={guide.image || guide.coverImage || 'https://images.unsplash.com/photo-1560518883-ce09059eeffa?w=800&q=80'}
-                          alt={guide.title}
-                          className="absolute inset-0 w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"
-                          onError={(e) => { e.target.src = 'https://images.unsplash.com/photo-1560518883-ce09059eeffa?w=800&q=80'; }}
-                        />
-                        <div className="absolute inset-0 bg-black/55" />
-                        <div className="absolute inset-0 p-5 flex flex-col justify-between">
-                          <div>
-                            <h3 className="text-white font-bold text-[14px] leading-snug mb-2">{guide.title}</h3>
-                            {guide.excerpt && <p className="text-white/75 text-[11px] leading-relaxed line-clamp-2">{guide.excerpt}</p>}
-                          </div>
-                          <span className="inline-block bg-white/20 backdrop-blur-sm text-white text-[11px] font-bold px-4 py-2 rounded-full w-fit border border-white/30">
-                            Read Guide
-                          </span>
-                        </div>
-                      </Link>
-                    ))}
-                  </div>
-                </div>
-              )}
-
+              {/* Q&A Section */}
+              <div className="mt-8">
+                <QASection targetId={builder._id} targetType="builder" />
+              </div>
 
             </div>
 
+            {/* Right Column */}
             <div className="w-full lg:w-[420px] space-y-8">
-              
               {/* Contact Widget */}
               <div className="bg-white rounded-[16px] p-6 border border-[#E9ECEF] shadow-[0_2px_10px_-4px_rgba(0,0,0,0.1)]">
                 <h3 className="text-[20px] font-bold text-[#1D293D] mb-6">Contact us</h3>
-                
                 <div className="flex items-center gap-4 mb-8">
                   <div className="w-12 h-12 rounded-full overflow-hidden border border-[#E9ECEF] flex items-center justify-center bg-white shadow-sm shrink-0">
-                     {builder.logo ? <img src={builder.logo} className="w-full h-full object-cover" alt="" /> : <span className="text-xl font-bold">{builder.name[0]}</span>}
+                    {builder.logo ? <img src={builder.logo} className="w-full h-full object-cover" alt="" /> : <span className="text-xl font-bold">{builder.name[0]}</span>}
                   </div>
                   <div>
                     <p className="font-bold text-[#091638] text-[15px]">{builder.name}</p>
@@ -443,58 +268,24 @@ export default function BuilderDetailPage() {
                     )}
                   </div>
                 </div>
-
                 <form onSubmit={handleSubmitContact} className="space-y-4">
-                  <div>
-                    <label className="block text-[13px] font-bold text-[#091638] mb-1.5">Name</label>
-                    <input 
-                      type="text" 
-                      required
-                      placeholder="Your full name" 
-                      className="w-full px-4 py-2.5 bg-white border border-[#D9D9D9] rounded-[8px] text-[14px] text-[#1D293D] focus:outline-none focus:border-[#0E9B00]"
-                      value={contactForm.name}
-                      onChange={e => setContactForm({...contactForm, name: e.target.value})}
-                    />
-                  </div>
-                  <div>
-                    <label className="block text-[13px] font-bold text-[#091638] mb-1.5">Email</label>
-                    <input 
-                      type="email" 
-                      required
-                      placeholder="Your email" 
-                      className="w-full px-4 py-2.5 bg-white border border-[#D9D9D9] rounded-[8px] text-[14px] text-[#1D293D] focus:outline-none focus:border-[#0E9B00]"
-                      value={contactForm.email}
-                      onChange={e => setContactForm({...contactForm, email: e.target.value})}
-                    />
-                  </div>
-                  <div>
-                    <label className="block text-[13px] font-bold text-[#091638] mb-1.5">Phone Number</label>
-                    <input 
-                      type="tel" 
-                      required
-                      placeholder="Your phone number" 
-                      className="w-full px-4 py-2.5 bg-white border border-[#D9D9D9] rounded-[8px] text-[14px] text-[#1D293D] focus:outline-none focus:border-[#0E9B00]"
-                      value={contactForm.phone}
-                      onChange={e => setContactForm({...contactForm, phone: e.target.value})}
-                    />
-                  </div>
+                  {[
+                    { label: 'Name', key: 'name', type: 'text', placeholder: 'Your full name' },
+                    { label: 'Email', key: 'email', type: 'email', placeholder: 'Your email' },
+                    { label: 'Phone Number', key: 'phone', type: 'tel', placeholder: 'Your phone number' },
+                  ].map(({ label, key, type, placeholder }) => (
+                    <div key={key}>
+                      <label className="block text-[13px] font-bold text-[#091638] mb-1.5">{label}</label>
+                      <input type={type} required placeholder={placeholder} className="w-full px-4 py-2.5 bg-white border border-[#D9D9D9] rounded-[8px] text-[14px] text-[#1D293D] focus:outline-none focus:border-[#0E9B00]"
+                        value={contactForm[key]} onChange={e => setContactForm({ ...contactForm, [key]: e.target.value })} />
+                    </div>
+                  ))}
                   <div>
                     <label className="block text-[13px] font-bold text-[#091638] mb-1.5">Message</label>
-                    <textarea 
-                      required
-                      placeholder="Your message" 
-                      rows={4}
-                      className="w-full px-4 py-2.5 bg-white border border-[#D9D9D9] rounded-[8px] text-[14px] text-[#1D293D] focus:outline-none focus:border-[#0E9B00] resize-none"
-                      value={contactForm.message}
-                      onChange={e => setContactForm({...contactForm, message: e.target.value})}
-                    ></textarea>
+                    <textarea required placeholder="Your message" rows={4} className="w-full px-4 py-2.5 bg-white border border-[#D9D9D9] rounded-[8px] text-[14px] text-[#1D293D] focus:outline-none focus:border-[#0E9B00] resize-none"
+                      value={contactForm.message} onChange={e => setContactForm({ ...contactForm, message: e.target.value })} />
                   </div>
-                  <button 
-                    type="submit" 
-                    className="w-full py-3 bg-white border-2 border-[#0E9B00] hover:bg-[#ECFCE6] text-[#0E9B00] font-bold rounded-[8px] transition-colors mt-2 text-[15px]"
-                  >
-                    Send Message
-                  </button>
+                  <button type="submit" className="w-full py-3 bg-white border-2 border-[#0E9B00] hover:bg-[#ECFCE6] text-[#0E9B00] font-bold rounded-[8px] transition-colors mt-2 text-[15px]">Send Message</button>
                 </form>
               </div>
 
@@ -502,71 +293,28 @@ export default function BuilderDetailPage() {
               <div className="bg-white rounded-[16px] p-6 border border-[#E9ECEF] shadow-[0_2px_10px_-4px_rgba(0,0,0,0.1)]">
                 <h3 className="text-[16px] font-bold text-[#1D293D] mb-4">Builder Information</h3>
                 <div className="space-y-4">
-                  <div className="flex justify-between items-start">
-                    <div className="flex items-center gap-2 text-[#1D293D] font-bold text-[14px] w-[40%] shrink-0">
-                      <FiMapPin size={16} className="text-[#626A78]" />
-                      Location:
+                  {[
+                    { icon: <FiMapPin size={16} className="text-[#626A78]" />, label: 'Location:', value: builder.city || 'N/A' },
+                    { icon: <FiHome size={16} className="text-[#626A78]" />, label: 'Company Type:', value: builder.companyType || 'Private Limited' },
+                    { icon: <FiCalendar size={16} className="text-[#626A78]" />, label: 'Founded:', value: builder.establishedYear || 'N/A' },
+                    { icon: <FiAward size={16} className="text-[#626A78]" />, label: 'RERA Number:', value: builder.reraNumber || 'Not provided' },
+                    { icon: <FiMapPin size={16} className="text-[#626A78]" />, label: 'Operating Cities:', value: builder.operatingCities?.join(', ') || builder.city || 'N/A' },
+                  ].map(({ icon, label, value }) => (
+                    <div key={label} className="flex justify-between items-start">
+                      <div className="flex items-center gap-2 text-[#1D293D] font-bold text-[14px] w-[40%] shrink-0">{icon} {label}</div>
+                      <div className="text-[14px] font-medium text-[#626A78] text-right">{value}</div>
                     </div>
-                    <div className="text-[14px] font-medium text-[#626A78] text-right">
-                      {builder.city || 'N/A'}
-                    </div>
-                  </div>
-                  <div className="flex justify-between items-start">
-                    <div className="flex items-center gap-2 text-[#1D293D] font-bold text-[14px] w-[40%] shrink-0">
-                      <FiHome size={16} className="text-[#626A78]" />
-                      Company Type:
-                    </div>
-                    <div className="text-[14px] font-medium text-[#626A78] text-right">
-                      {builder.companyType || 'Private Limited'}
-                    </div>
-                  </div>
-                  <div className="flex justify-between items-start">
-                    <div className="flex items-center gap-2 text-[#1D293D] font-bold text-[14px] w-[40%] shrink-0">
-                      <FiCalendar size={16} className="text-[#626A78]" />
-                      Founded:
-                    </div>
-                    <div className="text-[14px] font-medium text-[#626A78] text-right">
-                      {builder.establishedYear || 'N/A'}
-                    </div>
-                  </div>
-                  <div className="flex justify-between items-start">
-                    <div className="flex items-center gap-2 text-[#1D293D] font-bold text-[14px] w-[40%] shrink-0">
-                      <FiAward size={16} className="text-[#626A78]" />
-                      RERA Number:
-                    </div>
-                    <div className="text-[14px] font-medium text-[#626A78] text-right">
-                      {builder.reraNumber || 'Not provided'}
-                    </div>
-                  </div>
-                  <div className="flex justify-between items-start">
-                    <div className="flex items-center gap-2 text-[#1D293D] font-bold text-[14px] w-[40%] shrink-0">
-                      <FiMapPin size={16} className="text-[#626A78]" />
-                      Operating Cities:
-                    </div>
-                    <div className="text-[14px] font-medium text-[#626A78] text-right">
-                      {builder.operatingCities?.join(', ') || builder.city || 'N/A'}
-                    </div>
-                  </div>
+                  ))}
                   {builder.contactEmail && (
                     <div className="flex justify-between items-start">
-                      <div className="flex items-center gap-2 text-[#1D293D] font-bold text-[14px] w-[40%] shrink-0">
-                        <FiMail size={16} className="text-[#626A78]" />
-                        Email:
-                      </div>
-                      <div className="text-[14px] font-medium text-[#4491ED] hover:underline text-right break-all">
-                        <a href={`mailto:${builder.contactEmail}`}>{builder.contactEmail}</a>
-                      </div>
+                      <div className="flex items-center gap-2 text-[#1D293D] font-bold text-[14px] w-[40%] shrink-0"><FiMail size={16} className="text-[#626A78]" /> Email:</div>
+                      <div className="text-[14px] font-medium text-[#4491ED] hover:underline text-right break-all"><a href={`mailto:${builder.contactEmail}`}>{builder.contactEmail}</a></div>
                     </div>
                   )}
                   {builder.website && (
                     <div className="flex justify-between items-start">
-                      <div className="flex items-center gap-2 text-[#1D293D] font-bold text-[14px] w-[40%] shrink-0">
-                        <FiGlobe size={16} className="text-[#626A78]" />
-                        Website:
-                      </div>
-                      <div className="text-[14px] font-medium text-[#4491ED] hover:underline text-right break-all">
-                        <a href={builder.website} target="_blank" rel="noopener noreferrer">{builder.website.replace(/^https?:\/\//, '')}</a>
-                      </div>
+                      <div className="flex items-center gap-2 text-[#1D293D] font-bold text-[14px] w-[40%] shrink-0"><FiGlobe size={16} className="text-[#626A78]" /> Website:</div>
+                      <div className="text-[14px] font-medium text-[#4491ED] hover:underline text-right break-all"><a href={builder.website} target="_blank" rel="noopener noreferrer">{builder.website.replace(/^https?:\/\//, '')}</a></div>
                     </div>
                   )}
                 </div>
@@ -575,289 +323,60 @@ export default function BuilderDetailPage() {
           </div>
 
           <div className="space-y-12">
-              <div className="h-px w-full bg-[#D9D9D9] my-8 mb-12"></div>
+            <div className="h-px w-full bg-[#D9D9D9] my-8 mb-12" />
 
-              {/* Featured Projects */}
-              <div>
-                <div className="flex justify-between items-end mb-6">
-                  <h2 className="text-2xl font-bold text-[#1D293D]">Featured Projects</h2>
-                  <Link href="#" className="text-sm font-bold text-[#0E9B00] hover:underline">View All Projects</Link>
-                </div>
-                
-                <div className="grid md:grid-cols-3 gap-6">
-                  {projects.length > 0 ? projects.map((project, idx) => (
-                    <Link key={idx} href={`/projects/${project._id}`} className="block border border-[#E9ECEF] rounded-[16px] overflow-hidden hover:shadow-lg transition-shadow group">
-                      <div className="h-[200px] bg-[#E2E8F0] relative overflow-hidden flex items-center justify-center">
-                        {project.media?.[0]?.url ? (
-                          <img src={project.media[0].url} alt="" className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500" onError={(e) => { e.target.onerror = null; e.target.style.display = 'none'; }} />
-                        ) : null}
-                        <span className="absolute top-4 left-4 px-3 py-1 bg-white text-[#1D293D] text-xs font-bold rounded-full shadow-sm capitalize z-10">
-                          {project.propertyType || 'Residential'}
-                        </span>
-                      </div>
-                      <div className="p-5">
-                        <h3 className="font-bold text-[#1D293D] text-lg mb-2 truncate">{project.name}</h3>
-                        <p className="text-sm text-[#626A78] flex items-center gap-1.5 truncate"><FiMapPin className="text-[#0E9B00]" /> {project.address?.locality || ''}, {project.address?.city || ''}</p>
-                      </div>
-                    </Link>
-                  )) : (
-                    [1,2,3].map((idx) => (
-                      <div key={idx} className="block border border-[#E9ECEF] rounded-[16px] overflow-hidden hover:shadow-lg transition-shadow group cursor-pointer">
-                        <div className="h-[200px] bg-[#E2E8F0] relative overflow-hidden flex items-center justify-center">
-                          <span className="absolute top-4 left-4 px-3 py-1 bg-white text-[#1D293D] text-xs font-bold rounded-full shadow-sm capitalize z-10">
-                            Residential
-                          </span>
-                        </div>
-                        <div className="p-5">
-                          <h3 className="font-bold text-[#1D293D] text-lg mb-2 truncate">Project Name {idx}</h3>
-                          <p className="text-sm text-[#626A78] flex items-center gap-1.5 truncate"><FiMapPin className="text-[#0E9B00]" /> Bengaluru, Karnataka</p>
-                        </div>
-                      </div>
-                    ))
-                  )}
-                </div>
+            {/* Featured Projects */}
+            <div>
+              <div className="flex justify-between items-end mb-6">
+                <h2 className="text-2xl font-bold text-[#1D293D]">Featured Projects</h2>
+                <Link href="#" className="text-sm font-bold text-[#0E9B00] hover:underline">View All Projects</Link>
               </div>
-              <div className="h-px w-full bg-[#D9D9D9]"></div>
-
-              {/* Customer Reviews */}
-              <div>
-                <div className="flex justify-between items-end mb-6">
-                  <h2 className="text-2xl font-bold text-[#1D293D]">Customer Reviews</h2>
-                  <div className="flex items-center gap-4">
-                    <button onClick={() => setShowReviewModal(true)} className="text-sm font-bold bg-[#0E9B00] text-white px-4 py-2 rounded-full hover:bg-[#0c8500] transition-colors">Add Review</button>
-                    <Link href="#" className="text-sm font-bold text-[#0E9B00] hover:underline">View All Reviews</Link>
-                  </div>
-                </div>
-                
-                {reviews.length === 0 ? (
-                  <div className="col-span-3 text-center py-12 bg-slate-50 rounded-[16px] border border-dashed border-slate-300">
-                    <p className="text-[#626A78] mb-4">No reviews yet for this builder.</p>
-                    <button onClick={() => setShowReviewModal(true)} className="text-sm font-bold bg-[#1D293D] text-white px-6 py-2 rounded-full hover:bg-slate-800 transition-colors">Be the first to review</button>
-                  </div>
-                ) : (
-                  <div className="flex items-center relative">
-                    <button className="absolute -left-4 md:-left-6 top-1/2 -translate-y-1/2 w-8 h-8 rounded-full bg-slate-200 dark:bg-slate-700 shadow-sm flex items-center justify-center text-slate-500 hover:text-white hover:bg-[#0E9B00] z-10 transition-colors">
-                      <FiChevronLeft />
-                    </button>
-                    <div className="flex gap-[12px] overflow-x-auto scrollbar-hide py-4 w-full snap-x snap-mandatory px-1 md:px-0">
-                      {reviews.map((review, i) => (
-                        <div key={i} className="shrink-0 border border-[#E6E9ED] rounded-[20px] p-[20px] bg-white snap-center flex flex-col justify-between" style={{ width: '394px', maxWidth: '394px', minWidth: '394px', height: '296px' }}>
-                          <div>
-                            {/* Header: avatar + name/location + edit/delete */}
-                            <div className="flex justify-between items-start mb-4">
-                              <div className="flex items-center gap-3">
-                                <div className="w-12 h-12 rounded-full bg-[#1D293D] text-white flex items-center justify-center font-bold text-lg shrink-0">
-                                  {review.user?.name?.charAt(0) || 'U'}
-                                </div>
-                                <div>
-                                  <p className="font-bold text-[#1D293D] text-[16px] leading-tight mb-1">{review.user?.name || 'User'}</p>
-                                  <p className="text-[14px] text-[#626A78] leading-tight">{review.user?.city || review.user?.locality || 'Hyderabad'}</p>
-                                </div>
-                              </div>
-                              {user && user._id === review.user?._id && (
-                                <div className="flex gap-2 text-slate-400">
-                                  <button onClick={() => handleEditClick(review)} className="hover:text-[#0E9B00] transition-colors" title="Edit Review">
-                                    <FiEdit2 size={15} />
-                                  </button>
-                                  <button onClick={() => handleDeleteReview(review._id)} className="hover:text-red-500 transition-colors" title="Delete Review">
-                                    <FiTrash2 size={15} />
-                                  </button>
-                                </div>
-                              )}
-                            </div>
-                            {/* Rating number + stars */}
-                            <div className="flex items-center gap-2 mb-3">
-                              <span className="font-bold text-[#1D293D] text-[14px]">{review.rating?.toFixed(1) || '5.0'}</span>
-                              <div className="flex gap-0.5">
-                                {[...Array(5)].map((_, idx) => (
-                                  <FiStar key={idx} className={idx < (review.rating || 5) ? "fill-[#F1B105] text-[#F1B105]" : "text-slate-300"} size={16} />
-                                ))}
-                              </div>
-                            </div>
-                            {/* Review text */}
-                            <p className="text-[#4B566B] leading-relaxed mb-4 line-clamp-4 text-[14px]">
-                              {review.comment || 'Great experience.'}
-                            </p>
-                          </div>
-                          {/* Project + Completed */}
-                          <div className="flex flex-col gap-1 text-[13px]">
-                            {review.project ? 
-                              <span><span className="font-bold text-[#1D293D]">Project:</span> <span className="text-[#626A78]">{review.project}</span></span> 
-                              : <span><span className="font-bold text-[#1D293D]">Project:</span> <span className="text-[#626A78]">N/A</span></span>
-                            }
-                            {review.completedDate ? 
-                              <span><span className="font-bold text-[#1D293D]">Completed:</span> <span className="text-[#626A78]">{review.completedDate}</span></span> 
-                              : <span><span className="font-bold text-[#1D293D]">Completed:</span> <span className="text-[#626A78]">N/A</span></span>
-                            }
-                          </div>
-                        </div>
-                      ))}
+              <div className="grid md:grid-cols-3 gap-6">
+                {projects.length > 0 ? projects.map((project, idx) => (
+                  <Link key={idx} href={`/projects/${project._id}`} className="block border border-[#E9ECEF] rounded-[16px] overflow-hidden hover:shadow-lg transition-shadow group">
+                    <div className="h-[200px] bg-[#E2E8F0] relative overflow-hidden flex items-center justify-center">
+                      {project.media?.[0]?.url && <img src={project.media[0].url} alt="" className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500" onError={e => { e.target.style.display = 'none'; }} />}
+                      <span className="absolute top-4 left-4 px-3 py-1 bg-white text-[#1D293D] text-xs font-bold rounded-full shadow-sm capitalize z-10">{project.propertyType || 'Residential'}</span>
                     </div>
-                    <button className="absolute -right-4 md:-right-6 top-1/2 -translate-y-1/2 w-8 h-8 rounded-full bg-[#0E9B00] text-white shadow-sm flex items-center justify-center hover:bg-[#0F7715] z-10 transition-colors">
-                      <FiChevronRight />
-                    </button>
+                    <div className="p-5">
+                      <h3 className="font-bold text-[#1D293D] text-lg mb-2 truncate">{project.name}</h3>
+                      <p className="text-sm text-[#626A78] flex items-center gap-1.5 truncate"><FiMapPin className="text-[#0E9B00]" /> {project.address?.locality || ''}, {project.address?.city || ''}</p>
+                    </div>
+                  </Link>
+                )) : [1,2,3].map(idx => (
+                  <div key={idx} className="block border border-[#E9ECEF] rounded-[16px] overflow-hidden hover:shadow-lg transition-shadow">
+                    <div className="h-[200px] bg-[#E2E8F0] relative overflow-hidden flex items-center justify-center">
+                      <span className="absolute top-4 left-4 px-3 py-1 bg-white text-[#1D293D] text-xs font-bold rounded-full shadow-sm capitalize z-10">Residential</span>
+                    </div>
+                    <div className="p-5">
+                      <h3 className="font-bold text-[#1D293D] text-lg mb-2 truncate">Project Name {idx}</h3>
+                      <p className="text-sm text-[#626A78] flex items-center gap-1.5 truncate"><FiMapPin className="text-[#0E9B00]" /> Bengaluru, Karnataka</p>
+                    </div>
                   </div>
-                )}
-
+                ))}
               </div>
+            </div>
+            <div className="h-px w-full bg-[#D9D9D9]" />
 
-              <div className="h-px w-full bg-[#D9D9D9]"></div>
-              {/* Questions & Answers Section (Hidden)
-              <div className="bg-white rounded-[20px] shadow-[0px_1px_2px_rgba(11,32,71,0.04),_0px_6px_20px_rgba(11,32,71,0.06)] p-6 md:p-8">
-                <div className="flex justify-between items-center mb-6">
-                  <h2 className="text-[20px] md:text-[22px] font-bold text-[#1D293D]">Questions & Answers {questions.length > 0 ? `(${String(questions.length).padStart(2, '0')})` : ''}</h2>
-                  <button onClick={() => setShowQAModal(true)} className="text-sm font-bold bg-[#0E9B00] text-white px-4 py-2 rounded-full hover:bg-[#0c8500] transition-colors shrink-0">Ask a Question</button>
-                </div>
-                
-                {questions.length > 0 ? (
-                    <div className="space-y-6 w-full">
-                      {questions.map((q, i) => (
-                        <div key={q._id} className="pb-6 border-b border-slate-200 last:border-0 last:pb-0">
-                          <div className="flex items-start justify-between mb-2">
-                            <h4 className="font-bold text-[#1D293D] text-[15px] md:text-[16px]">Q{i+1}. {q.content || q.title}</h4>
-                            {q.isPinned && <span className="bg-blue-50 text-blue-600 text-[10px] uppercase font-bold px-2 py-1 rounded-md shrink-0 border border-blue-100 ml-4">Pinned</span>}
-                          </div>
-
-                          {q.answers && q.answers.length > 0 ? (
-                            <div className="text-[13px] md:text-[14px] text-[#4B566B]">
-                              {q.answers.map((a, aIdx) => (
-                                <p key={a._id} className="mb-2 last:mb-0">
-                                  {a.content}
-                                </p>
-                              ))}
-                            </div>
-                          ) : (
-                            <p className="text-[13px] md:text-[14px] text-slate-400 italic">No answers yet.</p>
-                          )}
-                        </div>
-                      ))}
-                    </div>
-                  ) : (
-                    <div className="py-8 text-center">
-                      <p className="text-[#626A78] mb-4">No questions have been asked yet.</p>
-                      <button onClick={() => setShowQAModal(true)} className="text-sm font-bold bg-[#1D293D] text-white px-6 py-2 rounded-full hover:bg-slate-800 transition-colors">Be the first to ask</button>
-                    </div>
-                  )}
-              </div>
-              */}
-
+            {/* Customer Reviews */}
+            <BuilderReviews reviews={reviews} user={user} onAddReview={() => setShowReviewModal(true)} onEdit={handleEditReview} onDelete={handleDeleteReview} />
+            <div className="h-px w-full bg-[#D9D9D9]" />
           </div>
         </div>
       </div>
 
-      {/* Q/A Modal */}
-      {showQAModal && (
-        <div className="fixed inset-0 z-[200] flex items-center justify-center p-4 bg-black/50 backdrop-blur-sm">
-          <div className="bg-white rounded-[24px] w-full max-w-md p-8 relative shadow-2xl">
-            <button onClick={() => setShowQAModal(false)} className="absolute top-6 right-6 text-slate-400 hover:text-[#1D293D]">
-              <FiX size={24} />
-            </button>
-            <h3 className="text-2xl font-bold text-[#1D293D] mb-2">Ask a Question</h3>
-            <p className="text-[#626A78] text-sm mb-6">The builder or an authorized agent will reply to your question publicly.</p>
-            
-            <form onSubmit={handleSubmitQuestion}>
-              <div className="mb-6">
-                <label className="block text-sm font-bold text-[#1D293D] mb-2">Your Question</label>
-                <textarea 
-                  className="w-full border border-slate-200 rounded-[12px] p-4 text-sm focus:outline-none focus:border-[#0E9B00] min-h-[120px]"
-                  placeholder="e.g. Do you offer customization options for the interiors?"
-                  value={qaForm.question}
-                  onChange={(e) => setQaForm({ ...qaForm, question: e.target.value })}
-                  required
-                ></textarea>
-              </div>
-              <button type="submit" disabled={submittingQuestion} className="w-full bg-[#0E9B00] text-white font-bold py-3 rounded-full hover:bg-[#0c8500] transition-colors disabled:opacity-50">
-                {submittingQuestion ? 'Submitting...' : 'Submit Question'}
-              </button>
-            </form>
-          </div>
-        </div>
-      )}
-
-      {/* Review Modal */}
-      {showReviewModal && (
-        <div className="fixed inset-0 z-[200] flex items-center justify-center p-4 bg-black/50 backdrop-blur-sm">
-          <div className="bg-white rounded-[24px] w-full max-w-md p-8 relative shadow-2xl">
-            <button onClick={() => setShowReviewModal(false)} className="absolute top-6 right-6 text-slate-400 hover:text-[#1D293D]" disabled={submittingReview}>
-              <FiX size={24} />
-            </button>
-            <h3 className="text-2xl font-bold text-[#1D293D] mb-2">Add a Review</h3>
-            <p className="text-[#626A78] text-sm mb-6">Share your experience with this builder to help others.</p>
-            
-            <form onSubmit={handleSubmitReview}>
-              <div className="mb-4">
-                <label className="block text-sm font-bold text-[#1D293D] mb-2">Rating</label>
-                <div className="flex gap-2">
-                  {[1, 2, 3, 4, 5].map((star) => (
-                    <FiStar 
-                      key={star} 
-                      size={24} 
-                      className={`cursor-pointer transition-colors ${reviewForm.rating >= star ? 'text-[#F1B105] fill-[#F1B105]' : 'text-slate-300 hover:text-[#F1B105]'}`}
-                      onClick={() => setReviewForm({ ...reviewForm, rating: star })}
-                    />
-                  ))}
-                </div>
-              </div>
-              <div className="mb-4">
-                <label className="block text-sm font-bold text-[#1D293D] mb-2">Project Name <span className="text-red-500">*</span></label>
-                <select 
-                  className="w-full border border-slate-200 rounded-[12px] p-3 text-sm focus:outline-none focus:border-[#0E9B00] appearance-none bg-white"
-                  value={reviewForm.project}
-                  onChange={(e) => setReviewForm({ ...reviewForm, project: e.target.value })}
-                  required
-                >
-                  <option value="" disabled>Select a project</option>
-                  {projects?.map(p => (
-                    <option key={p._id || p.id} value={p.name}>{p.name}</option>
-                  ))}
-                  <option value="Other">Other</option>
-                </select>
-              </div>
-              <div className="mb-4">
-                <label className="block text-sm font-bold text-[#1D293D] mb-2">Completed Date <span className="text-red-500">*</span></label>
-                <div className="flex gap-3">
-                  <select
-                    className="flex-1 border border-slate-200 rounded-[12px] p-3 text-sm focus:outline-none focus:border-[#0E9B00] appearance-none bg-white"
-                    value={reviewForm.completedMonth}
-                    onChange={(e) => setReviewForm({ ...reviewForm, completedMonth: e.target.value })}
-                    required
-                  >
-                    <option value="" disabled>Month</option>
-                    {['January','February','March','April','May','June','July','August','September','October','November','December'].map(m => (
-                      <option key={m} value={m}>{m}</option>
-                    ))}
-                  </select>
-                  <select
-                    className="w-[120px] border border-slate-200 rounded-[12px] p-3 text-sm focus:outline-none focus:border-[#0E9B00] appearance-none bg-white"
-                    value={reviewForm.completedYear}
-                    onChange={(e) => setReviewForm({ ...reviewForm, completedYear: e.target.value })}
-                    required
-                  >
-                    <option value="" disabled>Year</option>
-                    {Array.from({ length: 30 }, (_, i) => new Date().getFullYear() - i).map(y => (
-                      <option key={y} value={y}>{y}</option>
-                    ))}
-                  </select>
-                </div>
-              </div>
-              <div className="mb-6">
-                <label className="block text-sm font-bold text-[#1D293D] mb-2">Your Review <span className="text-red-500">*</span></label>
-                <textarea 
-                  className="w-full border border-slate-200 rounded-[12px] p-4 text-sm focus:outline-none focus:border-[#0E9B00] min-h-[120px]"
-                  placeholder="e.g. Great experience buying a home..."
-                  value={reviewForm.comment}
-                  onChange={(e) => setReviewForm({ ...reviewForm, comment: e.target.value })}
-                  required
-                ></textarea>
-              </div>
-              <button type="submit" disabled={submittingReview} className="w-full bg-[#0E9B00] text-white font-bold py-3 rounded-full hover:bg-[#0c8500] transition-colors disabled:opacity-50">
-                {submittingReview ? 'Submitting...' : 'Submit Review'}
-              </button>
-            </form>
-          </div>
-        </div>
-      )}
-
+      {/* Modals */}
+      <BuilderReviewModal
+        show={showReviewModal}
+        onClose={() => { setShowReviewModal(false); setEditingReviewId(null); setReviewForm({ rating: 0, comment: '', project: '', completedMonth: '', completedYear: '' }); }}
+        onSubmit={handleSubmitReview}
+        reviewForm={reviewForm} setReviewForm={setReviewForm}
+        submitting={submittingReview} editingId={editingReviewId} projects={projects}
+      />
+      <BuilderQAModal
+        show={showQAModal} onClose={() => setShowQAModal(false)}
+        onSubmit={handleSubmitQuestion} qaForm={qaForm} setQaForm={setQaForm} submitting={submittingQuestion}
+      />
     </>
   );
 }

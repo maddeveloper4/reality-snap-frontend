@@ -1,169 +1,249 @@
-import { useEffect, useState } from 'react';
-import { useRouter } from 'next/router';
-import { useAuth } from '@/context/AuthContext';
-import { qaAPI, builderAPI, vendorAPI, agentAPI } from '@/services/api';
-import toast from 'react-hot-toast';
-import { FiMessageCircle, FiCheck, FiX, FiAlertCircle, FiSend } from 'react-icons/fi';
+import { useState, useEffect } from 'react';
 import Head from 'next/head';
+import { useAuth } from '@/context/AuthContext';
+import { agentAPI, builderAPI, qaAPI } from '@/services/api';
+import toast from 'react-hot-toast';
+import { FiMessageCircle, FiCheckCircle, FiClock, FiAlertCircle, FiSend } from 'react-icons/fi';
+import { timeAgo } from '@/utils/cn';
 
 export default function DashboardQA() {
-  const router = useRouter();
   const { user, loading: authLoading } = useAuth();
   
+  const [stats, setStats] = useState(null);
   const [questions, setQuestions] = useState([]);
   const [loading, setLoading] = useState(true);
-  
-  const [replyForm, setReplyForm] = useState({ isOpen: false, question: null, content: '' });
-
-  const isBusiness = user?.role === 'vendor' || user?.role === 'builder' || user?.role === 'agent';
-  const pageTitle = isBusiness ? 'Customer Q&A' : 'My Questions';
+  const [replyContent, setReplyContent] = useState('');
+  const [replyingTo, setReplyingTo] = useState(null);
+  const [submitting, setSubmitting] = useState(false);
+  const [activeFilter, setActiveFilter] = useState('unanswered');
 
   useEffect(() => {
-    if (authLoading) return;
-    if (!user) {
-      router.replace('/auth/login');
-    } else {
-      fetchQuestions();
+    if (user && (user.role === 'agent' || user.role === 'builder')) {
+      fetchQAData();
     }
-  }, [authLoading, user, router]);
+  }, [user]);
 
-  const fetchQuestions = async () => {
-    setLoading(true);
+  const fetchQAData = async () => {
     try {
-      if (isBusiness) {
-        const { data } = await qaAPI.getMyAssigned();
-        setQuestions(data.data || []);
-      } else {
-        const { data } = await qaAPI.getMyQuestions();
-        setQuestions(data.data || []);
-      }
+      setLoading(true);
+      const api = user.role === 'agent' ? agentAPI : builderAPI;
+      
+      const [statsRes, questionsRes] = await Promise.all([
+        api.getQAStats(user.profileId || user.id),
+        api.getQuestions(user.profileId || user.id)
+      ]);
+      
+      setStats(statsRes.data.data);
+      setQuestions(questionsRes.data.data || []);
     } catch (err) {
-      toast.error('Failed to load questions');
+      console.error('Error fetching Q&A data:', err);
+      toast.error('Failed to load Q&A data');
     } finally {
       setLoading(false);
     }
   };
 
-  const handleReplySubmit = async (e) => {
+  const handleReply = async (e, questionId) => {
     e.preventDefault();
-    if (!replyForm.content.trim()) return toast.error('Reply cannot be empty');
+    if (!replyContent.trim()) return;
 
     try {
-      await qaAPI.postAnswer(replyForm.question._id, { content: replyForm.content });
-      toast.success('Reply submitted successfully');
-      setReplyForm({ isOpen: false, question: null, content: '' });
-      fetchQuestions(); // Refresh list to show new reply
+      setSubmitting(true);
+      await qaAPI.postAnswer(questionId, { content: replyContent });
+      
+      toast.success('Reply posted successfully!');
+      setReplyContent('');
+      setReplyingTo(null);
+      
+      // Refresh data
+      fetchQAData();
     } catch (err) {
-      toast.error(err.response?.data?.message || 'Failed to submit reply');
+      toast.error(err.response?.data?.message || 'Failed to post reply');
+    } finally {
+      setSubmitting(false);
     }
   };
 
-  if (authLoading || loading) return <div className="min-h-screen bg-slate-50 dark:bg-slate-800/50 flex items-center justify-center">Loading...</div>;
+  if (authLoading || loading) {
+    return (
+      <div className="p-8">
+        <div className="animate-pulse space-y-8">
+          <div className="h-8 bg-slate-200 rounded w-1/4"></div>
+          <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
+            <div className="h-32 bg-slate-200 rounded-xl"></div>
+            <div className="h-32 bg-slate-200 rounded-xl"></div>
+            <div className="h-32 bg-slate-200 rounded-xl"></div>
+          </div>
+          <div className="h-[400px] bg-slate-200 rounded-xl"></div>
+        </div>
+      </div>
+    );
+  }
+
+  if (user?.role !== 'agent' && user?.role !== 'builder') {
+    return <div className="p-8 text-center text-slate-500">Access Denied. Only Agents and Builders can manage Q&A.</div>;
+  }
+
+  const hasAnswered = (q) => q.answers && q.answers.length > 0;
+  
+  const filteredQuestions = questions.filter(q => {
+    if (activeFilter === 'unanswered') return !hasAnswered(q);
+    if (activeFilter === 'answered') return hasAnswered(q);
+    return true; // 'all'
+  });
 
   return (
-    <div className="min-h-screen bg-slate-50 dark:bg-slate-900 flex flex-col">
+    <div className="p-4 md:p-8 max-w-7xl mx-auto">
       <Head>
-        <title>{pageTitle} · Reality Snap Dashboard</title>
+        <title>Manage Q&A · Dashboard</title>
       </Head>
-      <div className="flex-1 max-w-7xl w-full mx-auto flex flex-col md:flex-row">
-                
-        <main className="flex-1 p-6 md:p-10 border-l border-slate-200 dark:border-slate-800">
-          <div className="max-w-5xl mx-auto">
-            <div className="mb-8">
-              <h1 className="text-3xl font-extrabold text-slate-900 dark:text-white mb-2">{pageTitle}</h1>
-              <p className="text-slate-600 dark:text-slate-400">
-                {isBusiness ? 'Answer questions from potential buyers to build trust.' : 'View questions you have asked and the answers you received.'}
-              </p>
+
+      <div className="mb-8">
+        <h1 className="text-[28px] font-bold text-[#1D293D] mb-2">Questions & Answers</h1>
+        <p className="text-[14px] text-[#626A78]">Engage with users who are interested in your profile and properties.</p>
+      </div>
+
+      {/* Stats Cards */}
+      {stats && (
+        <div className="grid grid-cols-1 md:grid-cols-3 gap-6 mb-10">
+          <div className="bg-white rounded-xl p-6 border border-[#E9ECEF] shadow-sm flex items-center gap-4">
+            <div className="w-12 h-12 rounded-full bg-[#ECFCE6] text-[#0E9B00] flex items-center justify-center shrink-0">
+              <FiMessageCircle size={24} />
             </div>
-
-            <div className="space-y-4">
-              {questions.length === 0 ? (
-                <div className="bg-white dark:bg-slate-800 rounded-2xl border border-slate-200 dark:border-slate-700 p-10 text-center shadow-sm">
-                  <FiMessageCircle size={40} className="mx-auto text-slate-300 mb-4" />
-                  <p className="text-slate-500 dark:text-slate-400 font-medium">No questions found.</p>
-                </div>
-              ) : (
-                questions.map(question => (
-                  <div key={question._id} className="bg-white dark:bg-slate-800 rounded-2xl border border-slate-200 dark:border-slate-700 p-6 shadow-sm flex flex-col gap-4">
-                    <div className="flex items-start justify-between">
-                      <div>
-                        <div className="flex items-center gap-2 mb-2">
-                          <span className="font-bold text-slate-900 dark:text-white">{question.asker?.name || 'User'}</span>
-                          <span className="text-xs font-bold text-slate-500 dark:text-slate-400 bg-slate-100 dark:bg-slate-700 px-2 py-1 rounded-md">
-                            {new Date(question.createdAt).toLocaleDateString()}
-                          </span>
-                          {question.status === 'answered' ? (
-                            <span className="text-xs font-bold text-emerald-600 bg-emerald-50 px-2 py-1 rounded-md">Answered</span>
-                          ) : (
-                            <span className="text-xs font-bold text-amber-600 bg-amber-50 px-2 py-1 rounded-md">Pending</span>
-                          )}
-                        </div>
-                        <h3 className="font-bold text-lg text-slate-900 dark:text-white">{question.title || 'Question'}</h3>
-                        <p className="text-slate-600 dark:text-slate-400 text-sm leading-relaxed mt-1">{question.content}</p>
-                      </div>
-                    </div>
-                    
-                    {/* Display existing answers */}
-                    {question.answers && question.answers.length > 0 && (
-                      <div className="mt-2 space-y-3 pl-4 border-l-2 border-brand-200 dark:border-brand-900/30">
-                        {question.answers.map(ans => (
-                          <div key={ans._id} className="bg-slate-50 dark:bg-slate-800/50 p-4 rounded-xl">
-                            <div className="flex items-center gap-2 mb-1">
-                              <span className="font-bold text-sm text-brand-700 dark:text-brand-400">{ans.author?.name || 'You'} (Agent/Builder)</span>
-                              <span className="text-xs text-slate-500">{new Date(ans.createdAt).toLocaleDateString()}</span>
-                            </div>
-                            <p className="text-sm text-slate-700 dark:text-slate-300">{ans.content}</p>
-                          </div>
-                        ))}
-                      </div>
-                    )}
-
-                    {/* Action buttons */}
-                    {isBusiness && (!question.answers || question.answers.length === 0) && (
-                      <div className="mt-2">
-                        {replyForm.isOpen && replyForm.question?._id === question._id ? (
-                          <form onSubmit={handleReplySubmit} className="mt-3">
-                            <textarea
-                              className="w-full bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-700 rounded-xl p-3 text-sm focus:ring-2 focus:ring-brand-500 focus:border-brand-500"
-                              rows="3"
-                              placeholder="Type your answer here..."
-                              value={replyForm.content}
-                              onChange={(e) => setReplyForm({ ...replyForm, content: e.target.value })}
-                              required
-                            />
-                            <div className="flex justify-end gap-2 mt-2">
-                              <button
-                                type="button"
-                                onClick={() => setReplyForm({ isOpen: false, question: null, content: '' })}
-                                className="px-4 py-2 text-sm font-bold text-slate-600 bg-slate-100 hover:bg-slate-200 rounded-xl transition-colors"
-                              >
-                                Cancel
-                              </button>
-                              <button
-                                type="submit"
-                                className="px-4 py-2 text-sm font-bold text-white bg-brand-600 hover:bg-brand-700 rounded-xl transition-colors flex items-center gap-2"
-                              >
-                                <FiSend size={14} /> Submit Reply
-                              </button>
-                            </div>
-                          </form>
-                        ) : (
-                          <button 
-                            onClick={() => setReplyForm({ isOpen: true, question, content: '' })}
-                            className="inline-flex items-center gap-2 px-4 py-2 bg-slate-100 dark:bg-slate-700 hover:bg-slate-200 dark:hover:bg-slate-600 text-slate-700 dark:text-slate-300 rounded-xl text-sm font-bold transition-colors"
-                          >
-                            Reply to Question
-                          </button>
-                        )}
-                      </div>
-                    )}
-                  </div>
-                ))
-              )}
+            <div>
+              <p className="text-[13px] font-medium text-[#626A78] mb-1">Total Questions</p>
+              <h3 className="text-[24px] font-bold text-[#1D293D] leading-none">{stats.totalQuestions || 0}</h3>
             </div>
-
           </div>
-        </main>
+          
+          <div className="bg-white rounded-xl p-6 border border-[#E9ECEF] shadow-sm flex items-center gap-4">
+            <div className="w-12 h-12 rounded-full bg-blue-50 text-blue-600 flex items-center justify-center shrink-0">
+              <FiCheckCircle size={24} />
+            </div>
+            <div>
+              <p className="text-[13px] font-medium text-[#626A78] mb-1">Answer Rate</p>
+              <h3 className="text-[24px] font-bold text-[#1D293D] leading-none">
+                {stats.totalQuestions > 0 ? Math.round((stats.answeredQuestions / stats.totalQuestions) * 100) : 0}%
+              </h3>
+            </div>
+          </div>
+          
+          <div className="bg-white rounded-xl p-6 border border-[#E9ECEF] shadow-sm flex items-center gap-4">
+            <div className="w-12 h-12 rounded-full bg-orange-50 text-orange-600 flex items-center justify-center shrink-0">
+              <FiClock size={24} />
+            </div>
+            <div>
+              <p className="text-[13px] font-medium text-[#626A78] mb-1">Avg Response Time</p>
+              <h3 className="text-[24px] font-bold text-[#1D293D] leading-none">{stats.avgResponseTimeHours ? `${stats.avgResponseTimeHours} hrs` : 'N/A'}</h3>
+            </div>
+          </div>
+        </div>
+      )}
+
+      {/* Questions Inbox */}
+      <div className="bg-white rounded-[16px] border border-[#E9ECEF] shadow-sm overflow-hidden">
+        <div className="p-6 border-b border-[#E9ECEF] flex flex-col md:flex-row items-center justify-between gap-4">
+          <h2 className="text-[18px] font-bold text-[#1D293D]">Inbox</h2>
+          <div className="flex bg-slate-100 p-1 rounded-lg">
+            <button 
+              onClick={() => setActiveFilter('unanswered')}
+              className={`px-4 py-1.5 text-[13px] font-bold rounded-md transition-all ${activeFilter === 'unanswered' ? 'bg-white text-[#091638] shadow-sm' : 'text-slate-500 hover:text-slate-700'}`}
+            >
+              Unanswered
+            </button>
+            <button 
+              onClick={() => setActiveFilter('answered')}
+              className={`px-4 py-1.5 text-[13px] font-bold rounded-md transition-all ${activeFilter === 'answered' ? 'bg-white text-[#091638] shadow-sm' : 'text-slate-500 hover:text-slate-700'}`}
+            >
+              Answered
+            </button>
+            <button 
+              onClick={() => setActiveFilter('all')}
+              className={`px-4 py-1.5 text-[13px] font-bold rounded-md transition-all ${activeFilter === 'all' ? 'bg-white text-[#091638] shadow-sm' : 'text-slate-500 hover:text-slate-700'}`}
+            >
+              All
+            </button>
+          </div>
+        </div>
+
+        <div className="divide-y divide-[#E9ECEF]">
+          {filteredQuestions.length === 0 ? (
+            <div className="p-12 text-center">
+              <div className="w-16 h-16 bg-slate-100 rounded-full flex items-center justify-center mx-auto mb-4">
+                <FiMessageCircle size={24} className="text-slate-400" />
+              </div>
+              <h3 className="text-[16px] font-bold text-[#1D293D] mb-1">No questions found</h3>
+              <p className="text-[14px] text-[#626A78]">You're all caught up!</p>
+            </div>
+          ) : (
+            filteredQuestions.map(q => (
+              <div key={q._id} className="p-6 hover:bg-slate-50 transition-colors">
+                <div className="flex flex-col md:flex-row md:items-start justify-between gap-4 mb-4">
+                  <div>
+                    <div className="flex items-center gap-2 mb-2">
+                      <span className="font-bold text-[#1D293D] text-[14px]">{q.author?.name || 'User'}</span>
+                      <span className="text-[12px] text-[#626A78]">• {timeAgo(q.createdAt)}</span>
+                      {!hasAnswered(q) && <span className="flex items-center gap-1 text-[10px] font-bold px-2 py-0.5 rounded bg-orange-100 text-orange-700"><FiAlertCircle size={10} /> Action Needed</span>}
+                    </div>
+                    <h3 className="text-[16px] font-semibold text-[#091638]">{q.title}</h3>
+                  </div>
+                  {!hasAnswered(q) && replyingTo !== q._id && (
+                    <button 
+                      onClick={() => { setReplyingTo(q._id); setReplyContent(''); }}
+                      className="shrink-0 px-4 py-2 bg-white border border-[#0E9B00] text-[#0E9B00] hover:bg-[#ECFCE6] rounded-md text-[13px] font-bold transition-colors"
+                    >
+                      Reply Now
+                    </button>
+                  )}
+                </div>
+
+                {hasAnswered(q) && (
+                  <div className="mt-4 pl-4 border-l-2 border-[#0E9B00] space-y-3">
+                    {q.answers.map(ans => (
+                      <div key={ans._id} className="bg-[#ECFCE6]/30 p-4 rounded-xl border border-[#0E9B00]/10">
+                        <div className="flex items-center gap-2 mb-2">
+                          <span className="font-bold text-[#0E9B00] text-[13px]">Your Reply</span>
+                          <span className="text-[11px] text-[#626A78]">• {timeAgo(ans.createdAt)}</span>
+                        </div>
+                        <p className="text-[14px] text-[#4A5568] whitespace-pre-wrap">{ans.content}</p>
+                      </div>
+                    ))}
+                  </div>
+                )}
+
+                {replyingTo === q._id && (
+                  <form onSubmit={(e) => handleReply(e, q._id)} className="mt-4 bg-white p-4 rounded-xl border border-[#D9D9D9] shadow-inner">
+                    <textarea 
+                      autoFocus
+                      required
+                      rows={3} 
+                      placeholder="Write your official answer here..." 
+                      className="w-full px-3 py-2 text-[14px] text-[#1D293D] focus:outline-none resize-none bg-transparent"
+                      value={replyContent}
+                      onChange={(e) => setReplyContent(e.target.value)}
+                    />
+                    <div className="flex items-center justify-end gap-3 mt-3 pt-3 border-t border-slate-100">
+                      <button 
+                        type="button" 
+                        onClick={() => setReplyingTo(null)}
+                        className="px-4 py-2 text-slate-500 hover:text-slate-700 text-[13px] font-bold transition-colors"
+                      >
+                        Cancel
+                      </button>
+                      <button 
+                        type="submit"
+                        disabled={submitting || !replyContent.trim()}
+                        className="px-5 py-2 bg-[#0E9B00] hover:bg-green-700 text-white text-[13px] font-bold rounded-md transition-colors flex items-center gap-2 disabled:opacity-50"
+                      >
+                        {submitting ? <span className="w-4 h-4 border-2 border-white/30 border-t-white rounded-full animate-spin"></span> : <><FiSend size={14} /> Send Reply</>}
+                      </button>
+                    </div>
+                  </form>
+                )}
+              </div>
+            ))
+          )}
+        </div>
       </div>
     </div>
   );

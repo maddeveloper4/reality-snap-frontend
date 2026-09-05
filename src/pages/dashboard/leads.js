@@ -6,6 +6,7 @@ import { leadAPI, vendorInquiryAPI } from '@/services/api';
 import { timeAgo } from '@/utils/cn';
 import { FiBarChart2, FiUsers, FiSettings, FiList, FiDollarSign, FiPlus, FiEdit2, FiTrash2, FiEye, FiHome, FiHeart, FiPhone, FiMail, FiDownload, FiFilter, FiCheck, FiStar, FiZap, FiAward, FiLock, FiBell, FiMoreVertical, FiMapPin, FiCheckCircle, FiClock, FiSearch, FiChevronDown, FiUploadCloud, FiMessageSquare } from 'react-icons/fi';
 import toast from 'react-hot-toast';
+import LeadsMarketplace from '@/components/dashboard/LeadsMarketplace';
 
 
 const statusColors = {
@@ -29,6 +30,7 @@ export default function DashboardLeads() {
   const [searchTerm, setSearchTerm] = useState('');
   const [startDate, setStartDate] = useState('');
   const [endDate, setEndDate] = useState('');
+  const [activeTab, setActiveTab] = useState('pipeline');
 
   const [debouncedSearch, setDebouncedSearch] = useState('');
 
@@ -102,14 +104,44 @@ export default function DashboardLeads() {
       <div className="flex flex-col gap-8 px-4 lg:px-8 py-8 max-w-[1400px] mx-auto">
         
         <main className="flex-1 p-0">
-          <div className="flex items-center justify-between mb-6">
-            <h1 className="text-2xl font-bold text-slate-900 dark:text-white">Lead Pipeline</h1>
-            <button onClick={handleExport} className="flex items-center gap-2 px-4 py-2.5 border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-900 rounded-lg text-sm font-medium hover:bg-slate-50 dark:hover:bg-slate-800 transition-colors shadow-sm">
+          <div className="flex flex-col sm:flex-row sm:items-center justify-between mb-8 gap-4">
+            <h1 className="text-2xl font-bold text-slate-900 dark:text-white">Lead Management</h1>
+            <button onClick={handleExport} className="flex items-center justify-center gap-2 px-4 py-2.5 border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-900 rounded-lg text-sm font-medium hover:bg-slate-50 dark:hover:bg-slate-800 transition-colors shadow-sm w-full sm:w-auto">
               <FiDownload size={16} /> Export CSV
             </button>
           </div>
 
-          {/* Analytics Header */}
+          {/* Tab Navigation */}
+          <div className="flex items-center gap-2 p-1 bg-slate-200/50 dark:bg-slate-800 rounded-xl max-w-fit mb-8">
+            <button
+              onClick={() => setActiveTab('pipeline')}
+              className={`px-6 py-2.5 rounded-lg text-sm font-bold transition-all ${
+                activeTab === 'pipeline' 
+                  ? 'bg-white dark:bg-slate-900 text-brand-600 dark:text-brand-400 shadow-sm' 
+                  : 'text-slate-600 dark:text-slate-400 hover:text-slate-900 dark:hover:text-white hover:bg-white/50 dark:hover:bg-slate-700/50'
+              }`}
+            >
+              My Pipeline
+            </button>
+            <button
+              onClick={() => setActiveTab('marketplace')}
+              className={`px-6 py-2.5 rounded-lg text-sm font-bold transition-all flex items-center gap-2 ${
+                activeTab === 'marketplace' 
+                  ? 'bg-white dark:bg-slate-900 text-brand-600 dark:text-brand-400 shadow-sm' 
+                  : 'text-slate-600 dark:text-slate-400 hover:text-slate-900 dark:hover:text-white hover:bg-white/50 dark:hover:bg-slate-700/50'
+              }`}
+            >
+              <FiUnlock size={14} />
+              Marketplace
+            </button>
+          </div>
+
+          {/* Content Area */}
+          {activeTab === 'marketplace' ? (
+            <LeadsMarketplace onPurchaseSuccess={fetchLeads} />
+          ) : (
+            <>
+              {/* Analytics Header (Only in Pipeline view) */}
           <div className="grid grid-cols-2 md:grid-cols-4 gap-4 mb-8">
             <div className="bg-white dark:bg-slate-900 p-5 rounded-xl border border-slate-200 dark:border-slate-700 shadow-sm">
               <div className="flex items-center gap-3 text-slate-500 dark:text-slate-400 mb-2">
@@ -250,15 +282,15 @@ export default function DashboardLeads() {
                               {lead.message || 'No message provided.'}
                             </p>
                             
-                            <div className="space-y-2 mb-4">
-                              {lead.email && (
-                                <a href={`mailto:${lead.email}`} className="flex items-center gap-2 text-xs text-slate-500 hover:text-brand-600 truncate">
-                                  <FiMail className="shrink-0" /> <span className="truncate">{lead.email}</span>
+                            <div className="flex items-center gap-3 mb-4">
+                              {lead.phone && (
+                                <a href={`tel:${lead.phone}`} className="w-8 h-8 rounded-full bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 flex items-center justify-center text-slate-500 hover:text-brand-600 dark:hover:text-brand-400 transition-colors">
+                                  <FiPhone size={12} />
                                 </a>
                               )}
-                              {lead.phone && (
-                                <a href={`tel:${lead.phone}`} className="flex items-center gap-2 text-xs text-slate-500 hover:text-brand-600 truncate">
-                                  <FiPhone className="shrink-0" /> <span>{lead.phone}</span>
+                              {lead.email && (
+                                <a href={`mailto:${lead.email}`} className="w-8 h-8 rounded-full bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 flex items-center justify-center text-slate-500 hover:text-brand-600 dark:hover:text-brand-400 transition-colors">
+                                  <FiMail size={12} />
                                 </a>
                               )}
                             </div>
@@ -307,6 +339,8 @@ export default function DashboardLeads() {
               </div>
             );
           })()}
+          </>
+          )}
         </main>
       </div>
     </div>

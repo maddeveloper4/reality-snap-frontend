@@ -23,6 +23,7 @@ export default function DashboardSettings() {
   const [otpSent, setOtpSent] = useState(false);
   const [phoneLoading, setPhoneLoading] = useState(false);
   const [phoneVerified, setPhoneVerified] = useState(false);
+  const [deletingAccount, setDeletingAccount] = useState(false);
 
   useEffect(() => {
     if (authLoading) return;
@@ -67,6 +68,27 @@ export default function DashboardSettings() {
     } catch (err) {
       toast.error(err.response?.data?.message || 'Failed to change password');
     } finally { setLoading(false); }
+  };
+
+  const handleDeleteAccount = async () => {
+    const confirmed = window.confirm(
+      'Are you absolutely sure? This will permanently delete your account and all associated data. This action CANNOT be undone.'
+    );
+    if (!confirmed) return;
+    const doubleConfirm = window.confirm('Last warning: click OK to permanently delete your account.');
+    if (!doubleConfirm) return;
+    try {
+      setDeletingAccount(true);
+      await userAPI.deleteMe();
+      toast.success('Your account has been deleted.');
+      localStorage.removeItem('token');
+      localStorage.removeItem('refreshToken');
+      router.push('/');
+    } catch (err) {
+      toast.error(err.response?.data?.message || 'Failed to delete account');
+    } finally {
+      setDeletingAccount(false);
+    }
   };
 
   const handleSavePreferences = async () => {
@@ -370,7 +392,17 @@ export default function DashboardSettings() {
       <div className="bg-white dark:bg-slate-800 rounded-xl border border-red-200 dark:border-red-800 p-6">
         <h2 className="text-lg font-semibold text-red-600 mb-2 flex items-center gap-2"><FiTrash2 /> Danger Zone</h2>
         <p className="text-sm text-slate-500 dark:text-slate-400 mb-4">Once you delete your account, there is no going back. Please be certain.</p>
-        <button className="px-6 py-2.5 border border-red-300 text-red-600 rounded-lg text-sm font-medium hover:bg-red-50 dark:hover:bg-red-900/10">Delete Account</button>
+        <button
+          onClick={handleDeleteAccount}
+          disabled={deletingAccount}
+          className="px-6 py-2.5 border border-red-300 bg-red-50 text-red-600 rounded-lg text-sm font-bold hover:bg-red-100 dark:hover:bg-red-900/10 transition-colors disabled:opacity-50 flex items-center gap-2"
+        >
+          {deletingAccount ? (
+            <><span className="w-4 h-4 border-2 border-red-400/30 border-t-red-500 rounded-full animate-spin" /> Deleting...</>
+          ) : (
+            <><FiTrash2 size={14} /> Delete My Account</>
+          )}
+        </button>
       </div>
     </>
   );

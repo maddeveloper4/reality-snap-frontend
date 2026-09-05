@@ -5,7 +5,7 @@ import { useAuth } from '@/context/AuthContext';
 
 import api, { magazineAPI } from '@/services/api';
 import toast from 'react-hot-toast';
-import { FiSave, FiArrowLeft, FiImage, FiEye, FiX } from 'react-icons/fi';
+import { FiSave, FiArrowLeft, FiImage, FiEye, FiX, FiGlobe, FiZap } from 'react-icons/fi';
 import dynamic from 'next/dynamic';
 import DOMPurify from 'isomorphic-dompurify';
 
@@ -44,7 +44,9 @@ export default function ArticleEditor() {
     featured: false,
     authorName: '',
     thumbnail: null,
-    page2Image: null
+    page2Image: null,
+    locationTags: [],
+    locationTagInput: '',
   });
 
   useEffect(() => {
@@ -64,8 +66,6 @@ export default function ArticleEditor() {
 
   const fetchArticle = async () => {
     try {
-      // Workaround: Backend /content/:slug only accepts slugs, but getAll() doesn't return slugs.
-      // So we fetch the list and find the article by ID locally.
       const { data } = await magazineAPI.getAll({ limit: 100 });
       const found = data?.data?.find(a => a._id === id || a.slug === id);
       if (found) {
@@ -79,7 +79,9 @@ export default function ArticleEditor() {
           featured: found.featured || false,
           authorName: found.author?.name || found.authorName || 'Admin',
           thumbnail: found.thumbnail || found.coverImage || null,
-          page2Image: found.page2Image || null
+          page2Image: found.page2Image || null,
+          locationTags: found.locationTags || [],
+          locationTagInput: '',
         });
       }
     } catch (error) {
@@ -196,6 +198,45 @@ export default function ArticleEditor() {
     }
   };
 
+  const handlePublishToggle = async () => {
+    const newStatus = form.status === 'published' ? 'draft' : 'published';
+    setSaving(true);
+    try {
+      const payload = { ...form, status: newStatus };
+      if (payload.thumbnail && typeof payload.thumbnail !== 'string') {
+        payload.coverImage = payload.thumbnail.url || payload.thumbnail;
+      } else if (payload.thumbnail) {
+        payload.coverImage = payload.thumbnail;
+      }
+      if (isEdit) {
+        await magazineAPI.update(id, payload);
+      } else {
+        const res = await magazineAPI.create(payload);
+        router.push(`/dashboard/magazine/${res.data.data._id}`);
+      }
+      setForm(prev => ({ ...prev, status: newStatus }));
+      toast.success(newStatus === 'published' ? 'Article published!' : 'Article moved to draft');
+    } catch (err) {
+      toast.error(err.response?.data?.message || 'Failed to update status');
+    } finally {
+      setSaving(false);
+    }
+  };
+
+  const handleAddLocationTag = (e) => {
+    if (e.key === 'Enter' || e.key === ',') {
+      e.preventDefault();
+      const tag = form.locationTagInput.trim().replace(/,$/, '');
+      if (tag && !form.locationTags.includes(tag)) {
+        setForm(prev => ({ ...prev, locationTags: [...prev.locationTags, tag], locationTagInput: '' }));
+      }
+    }
+  };
+
+  const handleRemoveLocationTag = (tag) => {
+    setForm(prev => ({ ...prev, locationTags: prev.locationTags.filter(t => t !== tag) }));
+  };
+
   if (authLoading || loading) return <div className="min-h-screen bg-slate-50 dark:bg-slate-800/50 flex items-center justify-center">Loading...</div>;
 
   return (
@@ -221,6 +262,18 @@ export default function ArticleEditor() {
                   className="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 hover:bg-slate-50 dark:bg-slate-800/50 text-slate-700 dark:text-slate-300 px-6 py-2.5 rounded-xl text-sm font-bold flex items-center gap-2 transition-colors"
                 >
                   <FiEye /> Preview
+                </button>
+                <button
+                  onClick={handlePublishToggle}
+                  disabled={saving || !form.title || !form.content}
+                  className={`px-5 py-2.5 rounded-xl text-sm font-bold flex items-center gap-2 transition-colors disabled:opacity-50 ${
+                    form.status === 'published'
+                      ? 'bg-amber-100 text-amber-700 border border-amber-300 hover:bg-amber-200'
+                      : 'bg-[#ECFCE6] text-[#0E9B00] border border-[#0E9B00]/30 hover:bg-green-100'
+                  }`}
+                >
+                  <FiZap size={14} />
+                  {form.status === 'published' ? 'Move to Draft' : 'Publish Now'}
                 </button>
                 <button
                   onClick={handleSave}
@@ -361,6 +414,32 @@ export default function ArticleEditor() {
                       </div>
                     )}
                   </div>
+                </div>
+
+                {/* Location Tags */}
+                <div className="bg-white dark:bg-slate-800 rounded-2xl border border-slate-200 dark:border-slate-700 p-6 shadow-sm">
+                  <h3 className="font-bold text-slate-900 dark:text-white mb-1 flex items-center gap-2"><FiGlobe size={14} /> Location Tags</h3>
+                  <p className="text-xs text-slate-500 mb-3">Tag specific localities (press Enter or comma to add)</p>
+                  
+                  {form.locationTags.length > 0 && (
+                    <div className="flex flex-wrap gap-1.5 mb-3">
+                      {form.locationTags.map(tag => (
+                        <span key={tag} className="inline-flex items-center gap-1 px-2.5 py-1 bg-[#ECFCE6] text-[#0E9B00] text-xs font-bold rounded-full border border-[#0E9B00]/20">
+                          {tag}
+                          <button onClick={() => handleRemoveLocationTag(tag)} className="hover:text-red-500 transition-colors"><FiX size={10} /></button>
+                        </span>
+                      ))}
+                    </div>
+                  )}
+
+                  <input
+                    type="text"
+                    placeholder="e.g. Gachibowli, Kokapet"
+                    className="w-full px-3 py-2 bg-slate-50 dark:bg-slate-900 border border-slate-200 dark:border-slate-700 rounded-lg text-sm focus:outline-none focus:border-[#0E9B00] dark:text-white"
+                    value={form.locationTagInput}
+                    onChange={e => setForm({ ...form, locationTagInput: e.target.value })}
+                    onKeyDown={handleAddLocationTag}
+                  />
                 </div>
               </div>
             </div>

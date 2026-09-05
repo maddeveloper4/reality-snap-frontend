@@ -4,7 +4,7 @@ import { useAuth } from '@/context/AuthContext';
 import Navbar from '@/components/layout/Navbar';
 import { reviewAPI, builderAPI, vendorAPI, agentAPI } from '@/services/api';
 import toast from 'react-hot-toast';
-import { FiStar, FiTrash2, FiEdit2, FiAlertCircle } from 'react-icons/fi';
+import { FiStar, FiTrash2, FiEdit2, FiAlertCircle, FiMessageSquare, FiSend, FiCornerDownRight } from 'react-icons/fi';
 import WriteReviewModal from '@/components/reviews/WriteReviewModal';
 
 export default function DashboardReviews() {
@@ -16,6 +16,11 @@ export default function DashboardReviews() {
   
   // For buyers editing a review
   const [editReviewModal, setEditReviewModal] = useState({ isOpen: false, review: null });
+
+  // For business replying to a review
+  const [replyingTo, setReplyingTo] = useState(null);
+  const [replyText, setReplyText] = useState('');
+  const [submittingReply, setSubmittingReply] = useState(false);
 
   const isBusiness = user?.role === 'vendor' || user?.role === 'builder' || user?.role === 'agent';
   const pageTitle = isBusiness ? 'Customer Reviews' : 'My Reviews';
@@ -75,6 +80,23 @@ export default function DashboardReviews() {
       fetchReviews();
     } catch (err) {
       toast.error('Failed to delete review');
+    }
+  };
+
+  const handleReply = async (e, reviewId) => {
+    e.preventDefault();
+    if (!replyText.trim()) return;
+    try {
+      setSubmittingReply(true);
+      await reviewAPI.reply(reviewId, { content: replyText });
+      toast.success('Reply posted successfully!');
+      setReplyText('');
+      setReplyingTo(null);
+      fetchReviews();
+    } catch (err) {
+      toast.error(err.response?.data?.message || 'Failed to post reply');
+    } finally {
+      setSubmittingReply(false);
     }
   };
 
@@ -161,32 +183,76 @@ export default function DashboardReviews() {
                         ))}
                       </div>
 
-                      <div className="text-xs text-slate-500 dark:text-slate-400 font-medium">
-                        {isBusiness ? (
-                          <p>Reviewed by: <span className="font-bold text-slate-700 dark:text-slate-300">{review.user?.name || review.author?.name || 'Anonymous'}</span></p>
-                        ) : (
-                          <p>Target Entity: <span className="font-bold text-slate-700 dark:text-slate-300 capitalize">{review.targetType}</span></p>
-                        )}
-                      </div>
+                       {/* Business Reply Section */}
+                      {isBusiness && (
+                        <div className="mt-4 pt-4 border-t border-slate-100 dark:border-slate-700">
+                          {review.reply ? (
+                            <div className="bg-[#ECFCE6]/40 rounded-xl p-4 border border-[#0E9B00]/10">
+                              <div className="flex items-center gap-2 mb-2">
+                                <FiCornerDownRight size={14} className="text-[#0E9B00]" />
+                                <span className="text-[12px] font-bold text-[#0E9B00] uppercase tracking-wide">Your Reply</span>
+                                {review.reply.createdAt && <span className="text-[11px] text-slate-400 ml-auto">{new Date(review.reply.createdAt).toLocaleDateString()}</span>}
+                              </div>
+                              <p className="text-[13px] text-slate-600 dark:text-slate-400 leading-relaxed">{review.reply.content}</p>
+                            </div>
+                          ) : replyingTo === review._id ? (
+                            <form onSubmit={(e) => handleReply(e, review._id)} className="mt-1">
+                              <textarea
+                                autoFocus
+                                required
+                                rows={2}
+                                placeholder="Write a professional reply to this review..."
+                                className="w-full px-4 py-3 bg-white dark:bg-slate-900 border border-[#D9D9D9] dark:border-slate-600 rounded-xl text-[13px] text-[#1D293D] dark:text-white focus:outline-none focus:border-[#0E9B00] resize-none mb-3"
+                                value={replyText}
+                                onChange={(e) => setReplyText(e.target.value)}
+                              />
+                              <div className="flex items-center justify-end gap-3">
+                                <button
+                                  type="button"
+                                  onClick={() => { setReplyingTo(null); setReplyText(''); }}
+                                  className="text-[13px] font-bold text-slate-500 hover:text-slate-700 px-3 py-1.5 transition-colors"
+                                >
+                                  Cancel
+                                </button>
+                                <button
+                                  type="submit"
+                                  disabled={submittingReply || !replyText.trim()}
+                                  className="flex items-center gap-2 px-4 py-1.5 bg-[#0E9B00] hover:bg-green-700 text-white text-[13px] font-bold rounded-lg transition-colors disabled:opacity-50"
+                                >
+                                  {submittingReply ? <span className="w-3.5 h-3.5 border-2 border-white/30 border-t-white rounded-full animate-spin" /> : <FiSend size={13} />}
+                                  Post Reply
+                                </button>
+                              </div>
+                            </form>
+                          ) : (
+                            <button
+                              onClick={() => { setReplyingTo(review._id); setReplyText(''); }}
+                              className="flex items-center gap-2 text-[13px] font-bold text-[#0E9B00] hover:underline transition-colors"
+                            >
+                              <FiMessageSquare size={14} /> Reply to this review
+                            </button>
+                          )}
+                        </div>
+                      )}
+
+                      {/* Action buttons (only buyers can edit/delete their own reviews here) */}
+                     {!isBusiness && (
+                        <div className="flex md:flex-col gap-2 shrink-0 md:border-l md:border-slate-100 dark:md:border-slate-700 md:pl-6">
+                          <button 
+                            onClick={() => setEditReviewModal({ isOpen: true, review })}
+                            className="flex items-center justify-center gap-2 px-4 py-2 bg-slate-50 dark:bg-slate-800/50 hover:bg-slate-100 dark:bg-slate-700 dark:hover:bg-slate-600 text-slate-700 dark:text-slate-300 rounded-xl text-sm font-bold transition-colors w-full"
+                          >
+                            <FiEdit2 size={16} /> Edit
+                          </button>
+                          <button 
+                            onClick={() => handleDelete(review._id)}
+                            className="flex items-center justify-center gap-2 px-4 py-2 bg-rose-50 hover:bg-rose-100 text-rose-600 rounded-xl text-sm font-bold transition-colors w-full"
+                          >
+                            <FiTrash2 size={16} /> Delete
+                          </button>
+                        </div>
+                      )}
                     </div>
-                    
-                    {/* Action buttons (only buyers can edit/delete their own reviews here) */}
-                    {!isBusiness && (
-                      <div className="flex md:flex-col gap-2 shrink-0 md:border-l md:border-slate-100 dark:md:border-slate-700 md:pl-6">
-                        <button 
-                          onClick={() => setEditReviewModal({ isOpen: true, review })}
-                          className="flex items-center justify-center gap-2 px-4 py-2 bg-slate-50 dark:bg-slate-800/50 hover:bg-slate-100 dark:bg-slate-700 dark:hover:bg-slate-600 text-slate-700 dark:text-slate-300 rounded-xl text-sm font-bold transition-colors w-full"
-                        >
-                          <FiEdit2 size={16} /> Edit
-                        </button>
-                        <button 
-                          onClick={() => handleDelete(review._id)}
-                          className="flex items-center justify-center gap-2 px-4 py-2 bg-rose-50 hover:bg-rose-100 text-rose-600 rounded-xl text-sm font-bold transition-colors w-full"
-                        >
-                          <FiTrash2 size={16} /> Delete
-                        </button>
-                      </div>
-                    )}
                   </div>
                 ))
               )}
