@@ -201,7 +201,7 @@ export default function VendorsPage() {
           <div className="h-[calc(50vh-120px)]"></div>
 
           <div className="w-full bg-[#F4F6F9] relative z-10 pt-8">
-            <div className="max-w-[1200px] mx-auto px-4">
+            <div className="w-full">
 
               {/* Categories Grid */}
               <div className="w-full pl-[20px] pr-[88px] mb-16">
@@ -223,7 +223,7 @@ export default function VendorsPage() {
                 </div>
               </div>
 
-              <div className="flex flex-col lg:flex-row gap-8">
+              <div className="flex flex-col lg:flex-row gap-8 pl-[20px] pr-[88px]">
 
                 {/* Sidebar Filters */}
                 <div className="w-full lg:w-64 shrink-0">
