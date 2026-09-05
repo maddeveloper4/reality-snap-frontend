@@ -230,9 +230,9 @@ export default function MagazineViewerPage() {
         </div>
 
         {/* Digital Magazine Viewer Container (Hidden on Print) */}
-        <div className="relative w-full max-w-[1200px] mx-auto mb-10 print:hidden overflow-hidden py-10 -my-10">
+        <div className="relative w-full max-w-[1200px] mx-auto mb-10 print:hidden py-10 -my-10">
           
-          <div className="flex justify-center w-full h-[750px] drop-shadow-2xl items-center" style={{ transform: `scale(${zoom})`, transition: 'transform 0.3s ease' }}>
+          <div className="flex justify-center w-full h-[450px] sm:h-[600px] md:h-[750px] drop-shadow-2xl items-center overflow-visible" style={{ transform: `scale(${zoom})`, transition: 'transform 0.3s ease' }}>
             <MagazineFlipBook 
               key={article._id || id}
               width={550} 
