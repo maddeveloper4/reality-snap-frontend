@@ -144,11 +144,11 @@ export default function FloatingChatWidget() {
   if (!user) return null; // Don't show chat to unauthenticated users
 
   return (
-    <div className="fixed bottom-24 lg:bottom-6 right-6 z-[9999] flex flex-col items-end pointer-events-none">
+    <div className="fixed bottom-20 lg:bottom-6 right-4 lg:right-6 z-[9999] flex flex-col items-end pointer-events-none">
       
       {/* Chat Drawer */}
       <div 
-        className={`bg-white dark:bg-slate-800 rounded-2xl shadow-2xl border border-slate-200 dark:border-slate-700 w-80 sm:w-96 mb-4 overflow-hidden flex flex-col transition-all duration-300 pointer-events-auto origin-bottom-right
+        className={`bg-white dark:bg-slate-800 rounded-2xl shadow-2xl border border-slate-200 dark:border-slate-700 w-[calc(100vw-2rem)] sm:w-96 mb-4 overflow-hidden flex flex-col transition-all duration-300 pointer-events-auto origin-bottom-right
           ${isOpen ? 'scale-100 opacity-100 h-[500px]' : 'scale-0 opacity-0 h-0'}
         `}
       >

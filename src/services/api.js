@@ -367,6 +367,7 @@ export const notificationAPI = {
   delete: (id) => api.delete(`/notifications/${id}`),
   clearAll: () => api.delete('/notifications/clear-all'),
   registerFCM: (token) => api.post('/notifications/push-token', { token, platform: 'web' }),
+  registerFCMToken: (token) => api.post('/notifications/push-token', { token, platform: 'web' }),
   getPreferences: () => api.get('/notifications/preferences'),
   updatePreferences: (data) => api.put('/notifications/preferences', data),
 };
@@ -512,15 +513,7 @@ export const adAPI = {
   getAdminOverview: (params) => api.get('/ads/admin/overview', { params }),
 };
 
-export const notificationsAPI = {
-  // Register this device's FCM token with the backend
-  registerFCMToken: (fcmToken) => api.post('/notifications/push-token', { token: fcmToken, platform: 'web' }),
-  // Fetch user notifications
-  getAll: (params) => api.get('/notifications', { params }),
-  markAsRead: (id) => api.patch(`/notifications/${id}/read`),
-  markAllAsRead: () => api.patch('/notifications/read-all'),
-  delete: (id) => api.delete(`/notifications/${id}`),
-};
+export const notificationsAPI = notificationAPI;
 
 export const adminAPI = {
   // Dashboard & Analytics

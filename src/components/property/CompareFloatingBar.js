@@ -15,7 +15,7 @@ export default function CompareFloatingBar() {
   if (!mounted || compareIds.length === 0) return null;
 
   return (
-    <div className="fixed bottom-4 left-1/2 -translate-x-1/2 z-[100] animate-fade-in-up">
+    <div className="fixed bottom-20 lg:bottom-4 left-1/2 -translate-x-1/2 z-[100] animate-fade-in-up">
       <div className="bg-white dark:bg-slate-800 rounded-full shadow-2xl border border-slate-200 dark:border-slate-700 p-2 pr-4 flex items-center gap-4 text-sm font-medium">
         <div className="flex -space-x-2 pl-2">
           {compareIds.map((id, index) => (

@@ -361,16 +361,16 @@ export default function PropertiesPage() {
             </div>
           </div>
 
-          <div className="flex gap-6 items-start">
+          <div className="flex flex-col lg:flex-row gap-6 items-start">
             {/* Sticky Filter Card */}
             {showFilters && (
-              <div className="w-[260px] shrink-0 sticky top-6 self-start">
+              <div className="w-full lg:w-[260px] shrink-0 lg:sticky top-6 self-start">
                 <PropertyFiltersPanel filters={filters} setFilters={setFilters} handleFilter={handleFilter} showFilters={showFilters} />
               </div>
             )}
 
             {/* Property Grid */}
-            <div className="flex-1 min-w-0">
+            <div className="flex-1 min-w-0 w-full">
           {loading ? (
             <div className="grid md:grid-cols-2 lg:grid-cols-4 gap-6">
               {[...Array(8)].map((_, i) => (

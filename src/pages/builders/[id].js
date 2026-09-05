@@ -296,7 +296,7 @@ export default function BuilderDetailPage() {
           {/* Hero Banner with Inset Logo */}
           <div className="relative mb-8">
             <div className="w-full h-[400px] rounded-[16px] overflow-hidden bg-slate-900 shadow-sm relative">
-              <img src={builder.coverImage || "https://images.unsplash.com/photo-1545324418-cc1a3fa10c00?w=1600&h=400&fit=crop"} alt="Builder Hero" className="w-full h-full object-cover opacity-80" onError={(e) => e.target.src='https://via.placeholder.com/1200x400'} />
+              <img src={builder.coverImage || "https://images.unsplash.com/photo-1545324418-cc1a3fa10c00?w=1600&h=400&fit=crop"} alt="Builder Hero" className="w-full h-full object-cover opacity-80" onError={(e) => { e.target.onerror = null; e.target.src='https://via.placeholder.com/1200x400'; }} />
               <div className="absolute inset-0 bg-gradient-to-t from-black/50 to-transparent"></div>
             </div>
             
