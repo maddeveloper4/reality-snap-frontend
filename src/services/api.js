@@ -397,8 +397,8 @@ export const notificationAPI = {
   getUnreadCount: () => api.get('/notifications/unread-count'),
   markRead: (id) => api.put(`/notifications/${id}/read`),
   markAsRead: (id) => api.patch(`/notifications/${id}/read`),
-  markAllRead: () => api.put('/notifications/read-all'),
-  markAllAsRead: () => api.post('/notifications/mark-all-read'),
+  markAllRead: () => api.patch('/notifications/read-all'),
+  markAllAsRead: () => api.patch('/notifications/read-all'),
   delete: (id) => api.delete(`/notifications/${id}`),
   clearAll: () => api.delete('/notifications/clear-all'),
   registerFCM: (token) => api.post('/notifications/push-token', { token, platform: 'web' }),
@@ -459,6 +459,8 @@ export const supportAPI = {
 };
 
 export const uploadAPI = {
+  uploadSingle: (formData) => api.post('/upload/single', formData, { headers: { 'Content-Type': 'multipart/form-data' } }),
+  uploadMultiple: (formData) => api.post('/upload/multiple', formData, { headers: { 'Content-Type': 'multipart/form-data' } }),
   propertyImages: (formData, config) => api.post('/upload/property-images', formData, { headers: { 'Content-Type': 'multipart/form-data' }, ...config }),
   propertyVideos: (formData, config) => api.post('/upload/property-videos', formData, { headers: { 'Content-Type': 'multipart/form-data' }, ...config }),
   documents: (formData, config) => api.post('/upload/documents', formData, { headers: { 'Content-Type': 'multipart/form-data' }, ...config }),
@@ -628,6 +630,7 @@ export const qaAPI = {
   getMyQuestions: () => api.get('/qa/my-questions'),
   getMyAssigned: () => api.get('/qa/my-assigned'),
 };
+
 
 export default api;
 

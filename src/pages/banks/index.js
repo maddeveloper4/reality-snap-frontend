@@ -1,6 +1,7 @@
 import React, { useEffect, useState } from 'react';
 import Head from 'next/head';
 import Link from 'next/link';
+import { auctionAPI } from '@/services/api';
 
 export default function BanksPage() {
   const [banks, setBanks] = useState([]);
@@ -9,15 +10,13 @@ export default function BanksPage() {
   useEffect(() => {
     const fetchTopBanks = async () => {
       try {
-        // Attempt to fetch from the new endpoint once the backend is ready
-        const res = await fetch('/api/auctions/top-banks?limit=20');
-        if (res.ok) {
-          const data = await res.json();
-          if (data.success && data.data) {
-            setBanks(data.data);
-            setLoading(false);
-            return;
-          }
+        const res = await auctionAPI.getTopBanks();
+        const data = res.data;
+        const bankList = data?.data || data;
+        if (Array.isArray(bankList) && bankList.length > 0) {
+          setBanks(bankList);
+          setLoading(false);
+          return;
         }
       } catch (err) {
         console.error("Failed to fetch top banks API", err);

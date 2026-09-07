@@ -121,13 +121,16 @@ export default function PropertiesPage() {
   useEffect(() => {
     if (!ready) return;
     fetchProperties();
-  }, [ready, filters.page, filters.sort, filters.listingType, filters.propertyType, filters.locality, filters.search]);
+  }, [ready, filters]);
 
   const fetchProperties = async (currentFilters = filters, currentPolygon = polygonPoints) => {
     setLoading(true);
     try {
       const { sort, page, ...rest } = currentFilters;
-      const params = Object.fromEntries(Object.entries({ ...rest, city: CITY, sort, page }).filter(([_, v]) => v));
+      const params = Object.fromEntries(
+        Object.entries({ ...rest, city: CITY, sort, page })
+          .filter(([_, v]) => v !== undefined && v !== null && v !== '')
+      );
 
       let res;
       if (currentPolygon && currentPolygon.length >= 3) {
