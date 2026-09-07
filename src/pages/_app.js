@@ -82,7 +82,7 @@ export default function App({ Component, pageProps }) {
 
   return (
     <GoogleOAuthProvider clientId={GOOGLE_CLIENT_ID}>
-      <ThemeProvider attribute="class" defaultTheme="system" enableSystem>
+      <ThemeProvider attribute="class" defaultTheme="dark" enableSystem>
         <CompareProvider>
         <LanguageProvider>
         <AuthProvider>

@@ -199,7 +199,7 @@ export default function Navbar() {
                 aria-label="Toggle theme"
                 className="p-2 rounded-lg text-ink-400 hover:bg-sand-100 dark:hover:bg-slate-800 transition-colors"
               >
-                {theme === 'dark' ? <FiSun size={18} /> : <FiMoon size={18} />}
+                {theme === 'dark' ? <FiMoon size={18} /> : <FiSun size={18} />}
               </button>
             )}
 

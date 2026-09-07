@@ -35,10 +35,13 @@ export default function AuctionCard({ auction }) {
 
   // Time left calculation mock
   const isLive = status === 'live';
+  const isCompleted = status === 'completed';
   const badgeColors = isLive 
     ? 'bg-[#FFE2E3] text-[#FF1F2A]' 
-    : 'bg-[#ECFCE6] text-[#222222]';
-  const badgeLabel = isLive ? 'Live Auction' : 'Upcoming';
+    : isCompleted 
+      ? 'bg-slate-200 text-slate-700 dark:bg-slate-700 dark:text-slate-300' 
+      : 'bg-[#ECFCE6] text-[#222222]';
+  const badgeLabel = isLive ? 'Live Auction' : isCompleted ? 'Sold' : 'Upcoming';
   const router = useRouter();
 
   return (
