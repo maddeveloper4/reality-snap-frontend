@@ -1,7 +1,7 @@
-import React from 'react';
+
 import Link from 'next/link';
 import { useRouter } from 'next/router';
-import { FiMapPin } from 'react-icons/fi';
+
 import { formatPrice } from '@/utils/cn';
 import ImageWithFallback from '@/components/common/ImageWithFallback';
 
