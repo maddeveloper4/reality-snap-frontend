@@ -2,7 +2,7 @@ import { useState, useEffect } from 'react';
 import { supportAPI } from '@/services/api';
 import Navbar from '@/components/layout/Navbar';
 import AdminSidebar from '@/components/layout/AdminSidebar';
-import { FiMessageSquare, FiClock, FiSearch, FiFilter, FiX, FiSend, FiUser, FiAlertTriangle } from 'react-icons/fi';
+import { FiMessageSquare, FiClock, FiSearch, FiFilter, FiX, FiSend, FiUser, FiAlertTriangle, FiChevronLeft, FiChevronRight } from 'react-icons/fi';
 import toast from 'react-hot-toast';
 
 export default function AdminSupportPage() {
@@ -241,6 +241,39 @@ export default function AdminSupportPage() {
           </table>
         </div>
       </div>
+
+        {/* Pagination */}
+        {!loading && totalPages > 1 && (
+          <div className="flex items-center justify-center gap-2 mt-6 mb-4">
+            <button
+              onClick={() => setPage(Math.max(1, page - 1))}
+              disabled={page <= 1}
+              className="w-9 h-9 flex items-center justify-center rounded-lg border border-slate-200 dark:border-slate-700 text-slate-500 dark:text-slate-400 hover:bg-slate-100 dark:hover:bg-slate-800 disabled:opacity-40 disabled:cursor-not-allowed transition-colors"
+            >
+              <FiChevronLeft size={16} />
+            </button>
+            {Array.from({ length: Math.min(totalPages, 10) }, (_, i) => (
+              <button
+                key={i + 1}
+                onClick={() => setPage(i + 1)}
+                className={`w-9 h-9 flex items-center justify-center rounded-lg text-sm font-semibold transition-colors ${
+                  page === i + 1
+                    ? 'bg-brand-600 text-white'
+                    : 'border border-slate-200 dark:border-slate-700 text-slate-600 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-800'
+                }`}
+              >
+                {i + 1}
+              </button>
+            ))}
+            <button
+              onClick={() => setPage(Math.min(totalPages, page + 1))}
+              disabled={page >= totalPages}
+              className="w-9 h-9 flex items-center justify-center rounded-lg border border-slate-200 dark:border-slate-700 text-slate-500 dark:text-slate-400 hover:bg-slate-100 dark:hover:bg-slate-800 disabled:opacity-40 disabled:cursor-not-allowed transition-colors"
+            >
+              <FiChevronRight size={16} />
+            </button>
+          </div>
+        )}
         </main>
       </div>
 
