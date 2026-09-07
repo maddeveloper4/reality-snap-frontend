@@ -34,8 +34,9 @@ export default function DashboardTeam() {
     try {
       setLoading(true);
       const res = await agentAPI.getAll({ user: user._id });
-      if (res.data.data && res.data.data.length > 0) {
-        const agentData = res.data.data[0];
+      const agents = res.data.data || [];
+      const agentData = agents.find(a => (a.user?._id || a.user) === user._id || (a.user?._id || a.user) === user.id) || agents[0];
+      if (agentData) {
         setAgent(agentData);
         
         // Fetch team using the new dedicated team API
