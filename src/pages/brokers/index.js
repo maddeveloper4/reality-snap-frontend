@@ -17,20 +17,24 @@ export default function BrokersPage() {
   const [brokers, setBrokers] = useState([]);
   const [loading, setLoading] = useState(true);
   const [search, setSearch] = useState('');
+  const [page, setPage] = useState(1);
+  const [totalPages, setTotalPages] = useState(1);
 
-  useEffect(() => { fetchBrokers(); }, []);
+  useEffect(() => { setPage(1); }, [search]);
+  useEffect(() => { fetchBrokers(); }, [search, page]);
 
   const fetchBrokers = async () => {
     setLoading(true);
     try {
-      const params = { city: CITY };
+      const params = { city: CITY, page, limit: 12 };
       if (search) params.search = search;
       const { data } = await agentAPI.getAll(params);
       setBrokers(data.data || []);
+      setTotalPages(data.meta?.totalPages || 1);
     } catch (err) { console.error(err); } finally { setLoading(false); }
   };
 
-  const onSubmit = (e) => { e.preventDefault(); fetchBrokers(); };
+  const onSubmit = (e) => { e.preventDefault(); setPage(1); fetchBrokers(); };
 
   return (
     <>
@@ -177,6 +181,29 @@ export default function BrokersPage() {
                   </div>
                 </Link>
               ))}
+            </div>
+          )}
+
+          {/* Real Pagination Controls */}
+          {!loading && totalPages > 1 && (
+            <div className="flex justify-center items-center gap-2 mt-12 mb-8">
+              <button 
+                onClick={() => setPage(Math.max(1, page - 1))}
+                disabled={page === 1}
+                className="px-4 py-2 rounded-lg border border-slate-200 dark:border-slate-800 text-[#4B566B] hover:border-[#0E9B00] hover:text-[#0E9B00] disabled:opacity-50 disabled:cursor-not-allowed bg-white"
+              >&lt;</button>
+              {Array.from({ length: Math.max(1, Math.min(totalPages, 10)) }, (_, i) => (
+                <button
+                  key={i}
+                  onClick={() => setPage(i + 1)}
+                  className={`w-10 h-10 rounded-lg text-sm font-bold flex items-center justify-center ${page === i + 1 ? 'bg-[#0E9B00] text-white border-[#0E9B00]' : 'bg-white border border-slate-200 dark:border-slate-800 text-[#4B566B] hover:border-[#0E9B00] hover:text-[#0E9B00]'}`}
+                >{i + 1}</button>
+              ))}
+              <button 
+                onClick={() => setPage(Math.min(totalPages, page + 1))}
+                disabled={page >= totalPages}
+                className="px-4 py-2 rounded-lg border border-slate-200 dark:border-slate-800 text-[#4B566B] hover:border-[#0E9B00] hover:text-[#0E9B00] disabled:opacity-50 disabled:cursor-not-allowed bg-white"
+              >&gt;</button>
             </div>
           )}
         </div>
