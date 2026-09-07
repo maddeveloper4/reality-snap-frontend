@@ -140,10 +140,10 @@ export default function PropertyDetailPage() {
           {/* Header */}
           <div className="mb-6 flex flex-col md:flex-row justify-between items-start md:items-center">
             <div>
-              <button onClick={() => router.back()} className="flex items-center gap-2 text-sm font-bold text-[#1D293D] hover:text-[#0E9B00] transition-colors mb-4">
+              <button onClick={() => router.back()} className="flex items-center gap-2 text-sm font-bold text-[#1D293D] dark:text-slate-300 hover:text-[#0E9B00] dark:hover:text-[#0E9B00] transition-colors mb-4">
                 <FiArrowLeft size={16} /> Back
               </button>
-              <h1 className="text-3xl font-bold text-[#1D293D] flex items-center gap-2">
+              <h1 className="text-3xl font-bold text-[#1D293D] dark:text-white flex items-center gap-2">
                 {property.title}
                 {property.isVerified && <FiCheckCircle className="text-[#0E9B00] shrink-0" size={24} title="Verified Property" />}
               </h1>
