@@ -49,11 +49,6 @@ export default function PropertyMapView({
           userLocation={userLocation}
           setUserLocation={setUserLocation}
         />
-        {mapPoints.length === 0 && (
-          <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 bg-white dark:bg-slate-900/95 px-6 py-4 rounded-xl shadow-lg text-center text-sm font-bold text-slate-500 dark:text-slate-400 z-[400]">
-            None of these listings have map coordinates yet.
-          </div>
-        )}
       </div>
 
       {/* Floating UI Elements Over Map */}
