@@ -15,7 +15,7 @@ export default function MapFiltersSubheader({
   handleSaveSearch
 }) {
   return (
-    <div className="bg-white pt-4 md:pt-10 dark:bg-slate-900 border-b border-slate-200 dark:border-slate-800 px-4 md:pl-[96px] md:pr-16 md:ml-8 py-3 flex items-center w-full z-40 relative overflow-x-auto scrollbar-hide">
+    <div className="bg-white dark:bg-slate-900 border-b border-slate-200 dark:border-slate-800 px-4 md:px-8 py-2.5 flex items-center w-full z-[100] relative overflow-visible">
       <div className="flex items-center gap-3 w-full min-w-max md:min-w-0">
         {/* Search */}
         <div className="flex items-center px-4 py-2 border border-slate-200 dark:border-slate-700 rounded-full bg-white relative w-[280px]">

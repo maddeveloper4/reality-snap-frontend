@@ -257,7 +257,7 @@ export default function PropertiesPage() {
 
 
       {view === 'map' || view === 'split' ? (
-        <div className="flex flex-col h-[calc(100vh-72px)] -mt-[24px] -mx-4 lg:-mx-8 overflow-hidden bg-slate-50 dark:bg-slate-900">
+        <div className="flex flex-col h-[calc(100vh-64px)] -mx-4 lg:-mx-8 overflow-hidden bg-slate-50 dark:bg-slate-900">
           <MapFiltersSubheader 
             filters={filters} setFilters={setFilters} handleFilter={handleFilter} 
             activeMapDropdown={activeMapDropdown} setActiveMapDropdown={setActiveMapDropdown} 
