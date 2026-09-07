@@ -7,8 +7,8 @@ import {
   FiSearch, FiMapPin, FiStar, FiChevronDown, FiHeart, FiShield, FiBriefcase, FiCheckCircle
 } from 'react-icons/fi';
 import {
-  MdOutlineDesignServices, MdOutlineHouseSiding, MdOutlineElectricalServices,
-  MdOutlineChair, MdOutlinePlumbing, MdOutlineGavel, MdOutlineApps, MdOutlineWidgets
+  MdOutlineDesignServices, MdOutlineElectricalServices,
+  MdOutlineChair,  MdOutlineGavel, MdOutlineApps, MdOutlineWidgets
 } from 'react-icons/md';
 import { FiHome, FiSettings, FiGrid, FiSun, FiMap } from 'react-icons/fi';
 
