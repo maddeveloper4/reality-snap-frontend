@@ -20,9 +20,9 @@ const COMMERCIAL_TYPES = [
 export default function MainSearchBar() {
   const { performSearch, results, loading, error } = useSearch();
   const { user } = useAuth();
-  const [propertyCategory, setPropertyCategory] = useState('Residential');
-  const [listingType, setListingType] = useState('sale');
-  const [dropdownOpen, setDropdownOpen] = useState(false);
+  const [activeTab, setActiveTab] = useState('buy');
+  const [propertyType, setPropertyType] = useState('');
+  const [showTypeDropdown, setShowTypeDropdown] = useState(false);
   const [searchQuery, setSearchQuery] = useState('');
   
   // Search suggestions state
@@ -35,8 +35,14 @@ export default function MainSearchBar() {
   
   const searchContainerRef = useRef(null);
   
-  // Selected types
-  const [selectedTypes, setSelectedTypes] = useState([]);
+  const propertyTypes = [
+    { value: '', label: 'All Types' },
+    { value: 'apartment', label: 'Apartment' },
+    { value: 'villa', label: 'Villa' },
+    { value: 'house', label: 'House' },
+    { value: 'commercial', label: 'Commercial' },
+    { value: 'land', label: 'Plot/Land' },
+  ];
 
   useEffect(() => {
     const handleClickOutside = (event) => {
@@ -97,39 +103,32 @@ export default function MainSearchBar() {
     return () => clearTimeout(delayDebounceFn);
   }, [searchQuery]);
 
-  const toggleType = (type) => {
-    if (selectedTypes.includes(type)) {
-      setSelectedTypes(selectedTypes.filter(t => t !== type));
-    } else {
-      setSelectedTypes([...selectedTypes, type]);
-    }
-  };
-
-  const clearTypes = () => {
-    setSelectedTypes([]);
-  };
-
-  const router = useRouter();
-
-  const handleSearch = () => {
+  const handleSearchClick = (e) => {
+    e?.preventDefault();
     setShowSuggestions(false);
     const query = new URLSearchParams();
     if (searchQuery) query.append('search', searchQuery);
     
-    // Always append listingType
-    query.append('listingType', listingType);
+    if (activeTab === 'rent') {
+      query.append('listingType', 'rent');
+    } else {
+      query.append('listingType', 'sale');
+    }
     
-    // Map primary property category
-    if (propertyCategory === 'Commercial') query.append('propertyType', 'commercial');
-    else if (propertyCategory === 'Land Plots') query.append('propertyType', 'land');
-    else if (propertyCategory === 'Residential') query.append('propertyType', 'residential');
-
-    if (selectedTypes.length > 0) {
-      // Future: map detailed subtypes
+    if (activeTab === 'commercial') query.append('propertyType', 'commercial');
+    else if (activeTab === 'plot_land') query.append('propertyType', 'land');
+    else if (activeTab === 'new_homes') query.append('possessionStatus', 'ready_to_move');
+    
+    if (propertyType) {
+      query.set('propertyType', propertyType);
     }
     
     router.push(`/properties?${query.toString()}`);
   };
+
+  const router = useRouter();
+
+
 
   const handleClearHistory = async (e) => {
     e.stopPropagation();
@@ -144,122 +143,100 @@ export default function MainSearchBar() {
   const handleSuggestionClick = (text) => {
     setSearchQuery(text);
     setShowSuggestions(false);
-    performSearch(text, { propertyCategory, listingType, selectedTypes });
+    // Since state updates are async, we can just push directly
+    const query = new URLSearchParams();
+    query.append('search', text);
+    if (activeTab === 'rent') query.append('listingType', 'rent');
+    else query.append('listingType', 'sale');
+    if (activeTab === 'commercial') query.append('propertyType', 'commercial');
+    else if (activeTab === 'plot_land') query.append('propertyType', 'land');
+    else if (activeTab === 'new_homes') query.append('possessionStatus', 'ready_to_move');
+    if (propertyType) query.set('propertyType', propertyType);
+    router.push(`/properties?${query.toString()}`);
   };
 
-  const isCommercial = propertyCategory === 'Commercial';
-  const isLand = propertyCategory === 'Land Plots';
-  const typeLabel = isCommercial ? 'Commercial Types' : isLand ? 'Land Types' : 'Property Types';
-  const options = isCommercial ? COMMERCIAL_TYPES : RESIDENTIAL_TYPES;
 
   return (
     <div className="w-full max-w-4xl mx-auto">
-      <div className="bg-white dark:bg-slate-900 rounded-[32px] p-6 shadow-xl relative z-10 text-left">
-        {/* Search Controls Header */}
-        <div className="flex flex-col sm:flex-row justify-between items-start sm:items-center gap-4 mb-6">
-          {/* Primary Property Category Toggle (3-Option) */}
-          <div className="flex flex-wrap gap-2">
-            {['Residential', 'Commercial', 'Land Plots'].map(cat => (
-              <button
-                key={cat}
-                onClick={() => { setPropertyCategory(cat); setSelectedTypes([]); setDropdownOpen(false); }}
-                className={`px-5 py-2 rounded-full text-sm font-semibold transition-colors border ${
-                  propertyCategory === cat 
-                    ? 'bg-brand-600 border-brand-500 text-white' 
-                    : 'bg-[#F4F6F9] border-transparent text-[#1D293D] hover:bg-[#E2E8F0]'
-                }`}
-              >
-                {cat}
-              </button>
-            ))}
-          </div>
-
-          {/* Listing Type Toggle */}
-          <div className="flex bg-[#F4F6F9] dark:bg-slate-800 p-1 rounded-full border border-slate-200 dark:border-slate-700">
-             <button
-                onClick={() => setListingType('sale')}
-                className={`px-4 py-1.5 rounded-full text-sm font-semibold transition-colors ${
-                  listingType === 'sale' ? 'bg-white dark:bg-slate-700 shadow-sm text-brand-600' : 'text-slate-600 dark:text-slate-400 hover:text-slate-900 dark:hover:text-white'
-                }`}
-             >
-               Buy
-             </button>
-             <button
-                onClick={() => setListingType('rent')}
-                className={`px-4 py-1.5 rounded-full text-sm font-semibold transition-colors ${
-                  listingType === 'rent' ? 'bg-white dark:bg-slate-700 shadow-sm text-brand-600' : 'text-slate-600 dark:text-slate-400 hover:text-slate-900 dark:hover:text-white'
-                }`}
-             >
-               Rent
-             </button>
-          </div>
+      <div className="bg-white dark:bg-slate-900 transition-all duration-300 shadow-[0_8px_30px_rgba(0,0,0,0.12)] p-6 md:p-8 rounded-2xl w-[95%] sm:w-full mx-auto">
+        <div className="flex flex-wrap gap-3">
+          <button
+            onClick={() => { setActiveTab('buy'); setPropertyType(''); }}
+            className={`px-6 py-2 text-sm font-semibold rounded-full transition-colors ${activeTab === 'buy' ? 'bg-[#0E9B00] text-white shadow-sm' : 'bg-slate-100 dark:bg-slate-700 hover:bg-slate-200 dark:hover:bg-slate-600 text-slate-700 dark:text-slate-200'}`}>
+            Buy
+          </button>
+          <button
+            onClick={() => { setActiveTab('rent'); setPropertyType(''); }}
+            className={`px-6 py-2 text-sm font-semibold rounded-full transition-colors ${activeTab === 'rent' ? 'bg-[#0E9B00] text-white shadow-sm' : 'bg-slate-100 dark:bg-slate-700 hover:bg-slate-200 dark:hover:bg-slate-600 text-slate-700 dark:text-slate-200'}`}>
+            Rent
+          </button>
+          <button
+            onClick={() => { setActiveTab('commercial'); setPropertyType('commercial'); }}
+            className={`px-6 py-2 text-sm font-semibold rounded-full transition-colors ${activeTab === 'commercial' ? 'bg-[#0E9B00] text-white shadow-sm' : 'bg-slate-100 dark:bg-slate-700 hover:bg-slate-200 dark:hover:bg-slate-600 text-slate-700 dark:text-slate-200'}`}>
+            Commercial
+          </button>
+          <button
+            onClick={() => { setActiveTab('new_homes'); setPropertyType(''); }}
+            className={`px-6 py-2 text-sm font-semibold rounded-full transition-colors ${activeTab === 'new_homes' ? 'bg-[#0E9B00] text-white shadow-sm' : 'bg-slate-100 dark:bg-slate-700 hover:bg-slate-200 dark:hover:bg-slate-600 text-slate-700 dark:text-slate-200'}`}>
+            New Homes
+          </button>
+          <button
+            onClick={() => { setActiveTab('plot_land'); setPropertyType('land'); }}
+            className={`px-6 py-2 text-sm font-semibold rounded-full transition-colors ${activeTab === 'plot_land' ? 'bg-[#0E9B00] text-white shadow-sm' : 'bg-slate-100 dark:bg-slate-700 hover:bg-slate-200 dark:hover:bg-slate-600 text-slate-700 dark:text-slate-200'}`}>
+            Plot/Land
+          </button>
         </div>
 
-        {/* Search Row */}
-        <div className="flex flex-col md:flex-row items-center gap-4 relative z-20">
-          
-          {/* Dropdown Trigger */}
-          <div className="relative w-full md:w-auto">
-            <button 
-              onClick={() => setDropdownOpen(!dropdownOpen)}
-              className="w-full md:w-56 flex items-center justify-between px-5 py-3.5 bg-white dark:bg-slate-900 rounded-xl text-sm text-[#1D293D] font-medium border border-slate-200 dark:border-slate-800 hover:border-brand-500 transition-colors"
-            >
-              <span className="truncate text-slate-600 dark:text-slate-400">{selectedTypes.length > 0 ? `${selectedTypes.length} Selected` : typeLabel}</span>
-              <FiChevronDown className={`transition-transform ${dropdownOpen ? 'rotate-180' : ''} text-slate-500 dark:text-slate-400`} />
-            </button>
+        <form onSubmit={handleSearchClick} className="flex flex-col md:flex-row gap-4 relative z-20 mt-6">
+          <div className="flex-1 flex items-center border border-slate-200 dark:border-slate-700 rounded-xl bg-white dark:bg-slate-800 relative shadow-sm">
             
-            {/* Dropdown Panel */}
-            {dropdownOpen && (
-              <div className="absolute top-full left-0 mt-2 w-72 bg-white dark:bg-slate-900 rounded-xl shadow-xl border border-slate-100 dark:border-slate-800/50 p-4 z-50">
-                <div className="flex justify-between items-center mb-3">
-                  <span className="text-xs font-bold text-slate-400 uppercase tracking-wider">{typeLabel}</span>
-                  {selectedTypes.length > 0 && (
-                    <button onClick={clearTypes} className="text-xs text-brand-600 font-medium hover:underline">Clear</button>
-                  )}
-                </div>
-                
-                <div className="grid grid-cols-2 gap-2 max-h-60 overflow-y-auto pr-1">
-                  {options.map(option => (
-                    <label key={option} className="flex items-start gap-2 cursor-pointer group">
-                      <div className="relative flex items-center pt-0.5">
-                        <input 
-                          type="checkbox" 
-                          className="peer sr-only"
-                          checked={selectedTypes.includes(option)}
-                          onChange={() => toggleType(option)}
-                        />
-                        <div className="w-4 h-4 border-2 border-slate-300 dark:border-slate-700 rounded transition-colors peer-checked:bg-brand-600 peer-checked:border-brand-500 flex items-center justify-center">
-                          <FiSearch size={10} className="text-white opacity-0 peer-checked:opacity-100" />
-                        </div>
-                      </div>
-                      <span className="text-xs text-slate-600 dark:text-slate-400 group-hover:text-[#1D293D] leading-tight">{option}</span>
-                    </label>
-                  ))}
-                </div>
-                
-                <button 
-                  onClick={() => setDropdownOpen(false)}
-                  className="w-full mt-4 bg-brand-600 text-white py-2 rounded-lg text-sm font-medium hover:bg-brand-700 transition-colors"
-                >
-                  Apply
-                </button>
+            {/* Property Types Dropdown */}
+            <div className="relative hidden md:flex h-full">
+              <div 
+                onClick={() => setShowTypeDropdown(!showTypeDropdown)}
+                className="flex items-center px-4 h-full border-r border-slate-200 dark:border-slate-700 text-sm font-semibold text-[#1D293D] dark:text-slate-200 shrink-0 cursor-pointer hover:bg-slate-50 dark:hover:bg-slate-700/50 rounded-l-xl"
+              >
+                <span className="mr-2">
+                  {propertyType 
+                    ? propertyTypes.find(t => t.value === propertyType)?.label || 'Property Types'
+                    : 'Property Types'}
+                </span>
+                <FiChevronDown className="text-slate-500" size={14} />
               </div>
-            )}
-          </div>
+              {showTypeDropdown && (
+                <>
+                  <div className="fixed inset-0 z-40" onClick={() => setShowTypeDropdown(false)}></div>
+                  <div className="absolute top-full left-0 mt-2 w-48 bg-white dark:bg-slate-900 rounded-xl shadow-xl border border-slate-100 dark:border-slate-800 py-2 z-50">
+                    {propertyTypes.map((type) => (
+                      <div 
+                        key={type.value}
+                        onClick={() => {
+                          setPropertyType(type.value);
+                          setShowTypeDropdown(false);
+                        }}
+                        className={`px-4 py-2 text-sm cursor-pointer hover:bg-slate-50 dark:hover:bg-slate-800 ${propertyType === type.value ? 'text-[#0E9B00] font-bold bg-[#ECFCE6] dark:bg-[#0E9B00]/10' : 'text-slate-700 dark:text-slate-300'}`}
+                      >
+                        {type.label}
+                      </div>
+                    ))}
+                  </div>
+                </>
+              )}
+            </div>
 
-          {/* Search Input */}
-          <div className="flex-1 w-full relative" ref={searchContainerRef}>
-            <div className="relative flex items-center border border-slate-200 dark:border-slate-800 rounded-xl bg-white dark:bg-slate-900 focus-within:border-brand-500 transition-colors">
-              <FiMapPin className="absolute left-4 text-slate-400" size={18} />
+            <div className="flex-1 w-full relative" ref={searchContainerRef}>
+              <div className="relative flex items-center bg-transparent transition-colors">
+                <FiMapPin className="absolute left-4 text-slate-400 hidden md:block" size={18} />
               <input 
                 type="text" 
                 placeholder="Search by location, landmark or project..." 
                 value={searchQuery}
                 onChange={(e) => setSearchQuery(e.target.value)}
                 onFocus={() => setShowSuggestions(true)}
-                className="w-full pl-11 pr-10 py-3.5 bg-transparent text-sm text-[#1D293D] placeholder-slate-400 focus:outline-none rounded-xl"
-                onKeyDown={(e) => e.key === 'Enter' && handleSearch()}
+                className="w-full pl-4 md:pl-11 pr-10 py-3.5 bg-transparent text-sm text-[#1D293D] placeholder-slate-400 focus:outline-none rounded-r-xl"
+                onKeyDown={(e) => e.key === 'Enter' && handleSearchClick()}
               />
+              <FiMapPin className="text-slate-400 absolute left-4 md:hidden" />
               {searchQuery && (
                 <button type="button" onClick={() => { setSearchQuery(''); setShowSuggestions(false); }} className="absolute right-3 text-slate-400 hover:text-slate-600 dark:text-slate-400 focus:outline-none">
                   <FiX size={16} />
@@ -383,16 +360,20 @@ export default function MainSearchBar() {
             )}
           </div>
 
-          {/* Search Button */}
-          <div className="w-full md:w-auto">
-            <button 
-              onClick={handleSearch}
-              className="w-full bg-brand-600 hover:bg-brand-700 text-white px-8 py-3.5 rounded-xl text-sm font-bold flex items-center justify-center gap-2 transition-colors shadow-sm whitespace-nowrap"
-            >
-              <FiSearch size={16} /> Search
+          {/* Search Button integrated inside the input wrapper */}
+          <div className="pr-1.5 py-1.5 shrink-0 hidden md:block">
+            <button type="submit" className="px-6 py-2.5 bg-[#0E9B00] text-white font-bold rounded-lg hover:bg-[#0c8500] transition-colors flex items-center justify-center gap-2 text-sm shadow-sm">
+              <FiSearch size={14} /> Search
             </button>
           </div>
+          
         </div>
+        
+        {/* Mobile Search Button */}
+        <button type="submit" className="md:hidden w-full px-8 bg-[#0E9B00] text-white font-bold rounded-xl hover:bg-[#0F7715] transition-colors py-3.5 flex items-center justify-center gap-2 mt-4">
+          <FiSearch size={16} /> Search
+        </button>
+        </form>
       </div>
     </div>
   );
