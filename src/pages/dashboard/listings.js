@@ -2,7 +2,7 @@ import { useState, useEffect } from 'react';
 import Link from 'next/link';
 import { useRouter } from 'next/router';
 import { useAuth } from '@/context/AuthContext';
-import { propertyAPI, aiAPI, paymentAPI } from '@/services/api';
+import { propertyAPI, aiAPI, paymentAPI, uploadAPI } from '@/services/api';
 import { formatPrice } from '@/utils/cn';
 import { FiDollarSign, FiPlus, FiEdit2, FiTrash2, FiEye, FiHome,  FiStar, FiZap, FiUploadCloud, FiImage, FiX } from 'react-icons/fi';
 import toast from 'react-hot-toast';
@@ -82,14 +82,21 @@ export default function DashboardListings() {
     setIsStaging(true);
     
     try {
-      const formData = new FormData();
-      formData.append('image', stagingFile);
-      formData.append('style', stagingForm.style);
-      formData.append('roomDescription', stagingForm.roomDescription);
+      const imgFd = new FormData();
+      imgFd.append('file', stagingFile);
+      const uploadRes = await uploadAPI.uploadSingle(imgFd);
+      const inputImageUrl = uploadRes.data?.data?.url || uploadRes.data?.url;
+
+      const payload = {
+        inputImageUrl,
+        style: stagingForm.style,
+        roomDescription: stagingForm.roomDescription,
+      };
       
-      const { data } = await aiAPI.generateStaging(stagingProperty._id, formData);
-      if (data.data?.imageUrl) {
-        setStagingResult(data.data.imageUrl);
+      const { data } = await aiAPI.generateStaging(stagingProperty._id, payload);
+      const resultUrl = data.data?.url || data.data?.imageUrl || data.url;
+      if (resultUrl) {
+        setStagingResult(resultUrl);
         toast.success('Virtual staging generated successfully!');
       } else {
         setStagingResult('error');
@@ -97,7 +104,7 @@ export default function DashboardListings() {
       }
     } catch (err) {
       setStagingResult('error');
-      toast.error('Failed to generate virtual staging.');
+      toast.error(err.response?.data?.message || 'Failed to generate virtual staging.');
     } finally {
       setIsStaging(false);
     }

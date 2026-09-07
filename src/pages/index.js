@@ -62,7 +62,7 @@ export default function LandingPage() {
       }).catch(() => {
         // Mock fallback if endpoint is returning 404 or not fully wired up for this user
         if (propertyAPI.getAll) {
-          propertyAPI.getAll({ limit: 3, sort: '-views' }).then(res => {
+          propertyAPI.getAll({ limit: 3, sort: 'views' }).then(res => {
             setRecommendations(res.data?.data || []);
           });
         }

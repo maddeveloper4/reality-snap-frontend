@@ -30,18 +30,22 @@ export function AuthProvider({ children }) {
 
   const login = async (email, password, isVendor = false) => {
     const response = isVendor ? await vendorAuthAPI.login({ email, password }) : await authAPI.login({ email, password });
-    const payload = response.data.data;
-    localStorage.setItem('token', payload.accessToken);
-    localStorage.setItem('refreshToken', payload.refreshToken);
+    const payload = response.data.data || response.data;
+    const accessToken = payload.accessToken || payload.tokens?.accessToken || response.data.token;
+    const refreshToken = payload.refreshToken || payload.tokens?.refreshToken;
+    if (accessToken) localStorage.setItem('token', accessToken);
+    if (refreshToken) localStorage.setItem('refreshToken', refreshToken);
     setUser(payload.user || payload.vendor);
     return payload;
   };
 
   const register = async (formData) => {
     const response = await authAPI.register(formData);
-    const payload = response.data.data;
-    localStorage.setItem('token', payload.accessToken);
-    localStorage.setItem('refreshToken', payload.refreshToken);
+    const payload = response.data.data || response.data;
+    const accessToken = payload.accessToken || payload.tokens?.accessToken || response.data.token;
+    const refreshToken = payload.refreshToken || payload.tokens?.refreshToken;
+    if (accessToken) localStorage.setItem('token', accessToken);
+    if (refreshToken) localStorage.setItem('refreshToken', refreshToken);
     setUser(payload.user);
     return payload;
   };

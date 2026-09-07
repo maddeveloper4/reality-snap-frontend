@@ -2,7 +2,7 @@ import { useState, useEffect } from 'react';
 import Head from 'next/head';
 import { useRouter } from 'next/router';
 import { useAuth } from '@/context/AuthContext';
-import { userAPI } from '@/services/api';
+import { userAPI, uploadAPI } from '@/services/api';
 
 import { FiUploadCloud, FiCheckCircle, FiShield, FiAlertCircle, FiClock } from 'react-icons/fi';
 import toast from 'react-hot-toast';
@@ -40,17 +40,26 @@ export default function BuyerVerificationPage() {
     
     setLoading(true);
     try {
-      const formData = new FormData();
-      formData.append('idType', form.idType);
-      formData.append('idNumber', form.idNumber);
-      formData.append('idDocument', form.idDocument);
-      formData.append('addressProof', form.addressProof);
+      const frontFd = new FormData();
+      frontFd.append('file', form.idDocument);
+      const frontRes = await uploadAPI.uploadSingle(frontFd);
+      const frontImageUrl = frontRes.data?.data?.url || frontRes.data?.url;
+
+      const backFd = new FormData();
+      backFd.append('file', form.addressProof);
+      const backRes = await uploadAPI.uploadSingle(backFd);
+      const backImageUrl = backRes.data?.data?.url || backRes.data?.url;
       
-      await userAPI.submitKYC(formData);
+      await userAPI.submitKYC({
+        docType: form.idType,
+        docNumberMasked: form.idNumber,
+        frontImageUrl,
+        backImageUrl,
+      });
       setStatus('pending');
       toast.success('Verification documents submitted successfully!');
     } catch (error) {
-      toast.error('Failed to submit verification.');
+      toast.error(error.response?.data?.message || 'Failed to submit verification.');
     } finally {
       setLoading(false);
     }

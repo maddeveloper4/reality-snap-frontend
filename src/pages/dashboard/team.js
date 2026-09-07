@@ -14,7 +14,7 @@ export default function DashboardTeam() {
   const [loading, setLoading] = useState(true);
   
   const [isModalOpen, setIsModalOpen] = useState(false);
-  const [form, setForm] = useState({ name: '', email: '', role: 'member' });
+  const [form, setForm] = useState({ name: '', email: '', role: 'associate' });
   const [saving, setSaving] = useState(false);
 
   useEffect(() => {
@@ -203,9 +203,11 @@ export default function DashboardTeam() {
                     onChange={e => setForm({...form, role: e.target.value})}
                     className="w-full px-4 py-2.5 bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 rounded-xl text-sm focus:outline-none focus:ring-2 focus:ring-brand-500 appearance-none"
                   >
-                    <option value="admin">Admin (Full Access)</option>
-                    <option value="editor">Editor (Edit Listings & Leads)</option>
-                    <option value="member">Member (View Only)</option>
+                    <option value="associate">Associate Agent</option>
+                    <option value="specialist">Property Specialist</option>
+                    <option value="junior_agent">Junior Agent</option>
+                    <option value="team_lead">Team Lead</option>
+                    <option value="coordinator">Listing Coordinator</option>
                   </select>
                 </div>
               </div>
