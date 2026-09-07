@@ -196,10 +196,21 @@ export default function PropertiesPage() {
 
   const handleFilter = (e) => {
     if (e) e.preventDefault();
+    if (filters.minPrice !== '' && Number(filters.minPrice) < 0) {
+      toast.error('Min price cannot be negative.');
+      return;
+    }
+    if (filters.maxPrice !== '' && Number(filters.maxPrice) < 0) {
+      toast.error('Max price cannot be negative.');
+      return;
+    }
+    if (filters.minPrice !== '' && filters.maxPrice !== '' && Number(filters.maxPrice) < Number(filters.minPrice)) {
+      toast.error('Max price must be greater than or equal to Min price.');
+      return;
+    }
     const newFilters = { ...filters, page: 1 };
     setFilters(newFilters);
     fetchProperties(newFilters);
-    setShowFilters(false);
   };
 
   const handleTabClick = (updates) => {

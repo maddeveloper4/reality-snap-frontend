@@ -64,9 +64,38 @@ export default function PropertyFiltersPanel({ filters, setFilters, handleFilter
         <div className="px-5 py-4 border-b border-slate-100 dark:border-slate-800">
           <p className="text-[11px] font-extrabold text-[#1D293D] dark:text-slate-300 uppercase tracking-wider mb-3">Price Range</p>
           <div className="flex gap-2">
-            <input type="number" value={filters.minPrice} onChange={(e) => setFilters({ ...filters, minPrice: e.target.value })} placeholder="Min" className="w-1/2 px-3 py-2 rounded-lg border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-800 text-[12px] focus:outline-none focus:border-[#0E9B00]" />
-            <input type="number" value={filters.maxPrice} onChange={(e) => setFilters({ ...filters, maxPrice: e.target.value })} placeholder="Max" className="w-1/2 px-3 py-2 rounded-lg border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-800 text-[12px] focus:outline-none focus:border-[#0E9B00]" />
+            <input
+              type="number"
+              min="0"
+              value={filters.minPrice}
+              onChange={(e) => {
+                const val = e.target.value;
+                if (val !== '' && Number(val) < 0) return;
+                setFilters({ ...filters, minPrice: val });
+              }}
+              placeholder="Min"
+              className="w-1/2 px-3 py-2 rounded-lg border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-800 text-[12px] focus:outline-none focus:border-[#0E9B00]"
+            />
+            <input
+              type="number"
+              min={filters.minPrice !== '' && Number(filters.minPrice) > 0 ? filters.minPrice : "0"}
+              value={filters.maxPrice}
+              onChange={(e) => {
+                const val = e.target.value;
+                if (val !== '' && Number(val) < 0) return;
+                setFilters({ ...filters, maxPrice: val });
+              }}
+              placeholder="Max"
+              className={`w-1/2 px-3 py-2 rounded-lg border bg-slate-50 dark:bg-slate-800 text-[12px] focus:outline-none ${
+                filters.minPrice !== '' && filters.maxPrice !== '' && Number(filters.maxPrice) < Number(filters.minPrice)
+                  ? 'border-red-500 focus:border-red-500'
+                  : 'border-slate-200 dark:border-slate-700 focus:border-[#0E9B00]'
+              }`}
+            />
           </div>
+          {filters.minPrice !== '' && filters.maxPrice !== '' && Number(filters.maxPrice) < Number(filters.minPrice) && (
+            <p className="text-[10px] text-red-500 font-semibold mt-1">Max price must be greater than or equal to Min price.</p>
+          )}
         </div>
 
         {/* Locality */}
