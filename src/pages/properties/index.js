@@ -36,7 +36,7 @@ export default function PropertiesPage() {
     locality: '',
     search: '',
     minPrice: '', maxPrice: '', bedrooms: '', furnishing: '',
-    possessionStatus: '', isVerified: '', sort: 'newest', page: 1,
+    possessionStatus: '', isVerified: '', sort: 'views', page: 1,
     nearLat: '', nearLng: '', radiusKm: '',
   });
   const [frequentSearches, setFrequentSearches] = useState(null);
@@ -414,8 +414,8 @@ export default function PropertiesPage() {
             {/* Property Grid */}
             <div className="flex-1 min-w-0 w-full">
           {loading ? (
-            <div className="grid md:grid-cols-2 lg:grid-cols-4 gap-6">
-              {[...Array(8)].map((_, i) => (
+            <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-6">
+              {[...Array(6)].map((_, i) => (
                 <div key={i} className="bg-white dark:bg-slate-900 rounded-2xl overflow-hidden animate-pulse border border-slate-200 dark:border-slate-800">
                   <div className="h-48 bg-slate-200 dark:bg-slate-700"></div>
                   <div className="p-4 space-y-3"><div className="h-4 bg-slate-200 dark:bg-slate-700 rounded w-3/4"></div><div className="h-6 bg-slate-200 dark:bg-slate-700 rounded w-1/2"></div><div className="h-4 bg-slate-200 dark:bg-slate-700 rounded w-full"></div></div>
@@ -431,7 +431,7 @@ export default function PropertiesPage() {
             </div>
           ) : (
             <>
-              <div className="grid sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-6">
+              <div className="grid sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-3 gap-6">
                 {properties.map((property) => (
                   <PropertyCard
                     key={property._id}
@@ -450,7 +450,7 @@ export default function PropertiesPage() {
                   disabled={filters.page === 1}
                   className="px-4 py-2 rounded-lg text-sm font-bold transition flex items-center justify-center bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 text-[#4B566B] hover:border-[#0E9B00] hover:text-[#0E9B00] disabled:opacity-50 disabled:cursor-not-allowed"
                 >&lt;</button>
-                {Array.from({ length: Math.max(1, Math.min(pagination.pages || 1, 10)) }, (_, i) => (
+                {Array.from({ length: Math.max(1, Math.min(pagination.totalPages || 1, 10)) }, (_, i) => (
                   <button
                     key={i}
                     onClick={() => { const f = { ...filters, page: i + 1 }; setFilters(f); fetchProperties(f); }}
@@ -458,8 +458,8 @@ export default function PropertiesPage() {
                   >{i + 1}</button>
                 ))}
                 <button
-                  onClick={() => { const f = { ...filters, page: Math.min(pagination.pages || 1, filters.page + 1) }; setFilters(f); fetchProperties(f); }}
-                  disabled={filters.page >= (pagination.pages || 1)}
+                  onClick={() => { const f = { ...filters, page: Math.min(pagination.totalPages || 1, filters.page + 1) }; setFilters(f); fetchProperties(f); }}
+                  disabled={filters.page >= (pagination.totalPages || 1)}
                   className="px-4 py-2 rounded-lg text-sm font-bold transition flex items-center justify-center bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 text-[#4B566B] hover:border-[#0E9B00] hover:text-[#0E9B00] disabled:opacity-50 disabled:cursor-not-allowed"
                 >&gt;</button>
               </div>
