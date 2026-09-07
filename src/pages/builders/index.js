@@ -3,7 +3,7 @@ import Link from 'next/link';
 import Head from 'next/head';
 import { builderAPI } from '@/services/api';
 
-import FloatingSearchBar from '@/components/common/FloatingSearchBar';
+
 import {
   FiSearch, FiMapPin, FiStar, FiChevronDown, FiCheckCircle, FiActivity, FiFilter, FiX
 } from 'react-icons/fi';
