@@ -102,6 +102,7 @@ export default function PropertiesPage() {
     else if (qSort === '-views') qSort = 'views';
     let qPropertyType = router.query.propertyType;
     if (qPropertyType === 'residential') qPropertyType = '';
+    else if (qPropertyType === 'land') qPropertyType = 'plot';
 
     setFilters((f) => ({
       ...f,
@@ -121,7 +122,7 @@ export default function PropertiesPage() {
   useEffect(() => {
     if (!ready) return;
     fetchProperties();
-  }, [ready, filters]);
+  }, [ready, filters.page, filters.sort]);
 
   const fetchProperties = async (currentFilters = filters, currentPolygon = polygonPoints) => {
     setLoading(true);

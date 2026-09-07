@@ -41,7 +41,7 @@ export default function MainSearchBar() {
     { value: 'villa', label: 'Villa' },
     { value: 'house', label: 'House' },
     { value: 'commercial', label: 'Commercial' },
-    { value: 'land', label: 'Plot/Land' },
+    { value: 'plot', label: 'Plot/Land' },
   ];
 
   useEffect(() => {

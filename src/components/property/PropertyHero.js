@@ -21,7 +21,7 @@ export default function PropertyHero({
     { value: 'villa', label: 'Villa' },
     { value: 'house', label: 'House' },
     { value: 'commercial', label: 'Commercial' },
-    { value: 'land', label: 'Plot/Land' },
+    { value: 'plot', label: 'Plot/Land' },
   ];
 
   return (
@@ -74,8 +74,8 @@ export default function PropertyHero({
                   New Homes
                 </button>
                 <button
-                  onClick={() => handleTabClick({ propertyType: 'land', possessionStatus: '' })}
-                  className={`px-6 py-2 text-sm font-semibold rounded-full transition-colors ${filters.propertyType === 'land' ? 'bg-[#0E9B00] text-white shadow-sm' : 'bg-slate-100 dark:bg-slate-700 hover:bg-slate-200 dark:hover:bg-slate-600 text-slate-700 dark:text-slate-200'}`}>
+                  onClick={() => handleTabClick({ propertyType: 'plot', possessionStatus: '' })}
+                  className={`px-6 py-2 text-sm font-semibold rounded-full transition-colors ${filters.propertyType === 'plot' || filters.propertyType === 'land' ? 'bg-[#0E9B00] text-white shadow-sm' : 'bg-slate-100 dark:bg-slate-700 hover:bg-slate-200 dark:hover:bg-slate-600 text-slate-700 dark:text-slate-200'}`}>
                   Plot/Land
                 </button>
               </div>
