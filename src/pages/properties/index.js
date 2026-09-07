@@ -9,7 +9,7 @@ import { CITY } from '@/utils/locations';
 import PropertyCard from '@/components/property/PropertyCard';
 import { FiGrid, FiMap, FiFilter, FiChevronDown, FiMapPin } from 'react-icons/fi';
 
-import MainSearchBar from '@/components/search/MainSearchBar';
+
 import PropertyHero from '@/components/property/PropertyHero';
 import PropertyFiltersPanel from '@/components/property/PropertyFiltersPanel';
 import PropertyMapView from '@/components/property/PropertyMapView';
