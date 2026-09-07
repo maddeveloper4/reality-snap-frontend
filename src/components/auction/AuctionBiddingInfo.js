@@ -8,7 +8,10 @@ export default function AuctionBiddingInfo({ auction }) {
       <h2 className="text-[21.25px] font-semibold text-[#000000] leading-[120%]">Bidding Information</h2>
       <div className="flex flex-col gap-4">
         {[
-          { label: 'Bid Increment', value: formatPrice(auction.bidIncrement || 0) },
+          {
+            label: 'Bid Increment',
+            value: formatPrice(auction.bidIncrement || 0)
+          },
           {
             label: 'Last Date for EMD',
             value: auction.startTime
