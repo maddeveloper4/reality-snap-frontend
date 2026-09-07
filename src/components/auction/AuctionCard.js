@@ -33,15 +33,22 @@ export default function AuctionCard({ auction }) {
   };
   const bankLogo = getBankLogo(bank);
 
-  // Time left calculation mock
-  const isLive = status === 'live';
-  const isCompleted = status === 'completed';
-  const badgeColors = isLive 
-    ? 'bg-[#FFE2E3] text-[#FF1F2A]' 
-    : isCompleted 
-      ? 'bg-slate-200 text-slate-700 dark:bg-slate-700 dark:text-slate-300' 
-      : 'bg-[#ECFCE6] text-[#222222]';
-  const badgeLabel = isLive ? 'Live Auction' : isCompleted ? 'Sold' : 'Upcoming';
+  const isLive = status?.toLowerCase() === 'live';
+  const isCompleted = status?.toLowerCase() === 'completed' || status?.toLowerCase() === 'sold';
+
+  const getBadgeConfig = (statusStr) => {
+    switch (statusStr?.toLowerCase()) {
+      case 'live':
+        return { label: 'Live Auction', className: 'bg-[#FFE2E3] text-[#FF1F2A]' };
+      case 'completed':
+      case 'sold':
+        return { label: 'Sold', className: 'bg-slate-200 text-slate-700 dark:bg-slate-700 dark:text-slate-300' };
+      case 'upcoming':
+      default:
+        return { label: 'Upcoming', className: 'bg-[#ECFCE6] text-[#222222]' };
+    }
+  };
+  const { label: badgeLabel, className: badgeColors } = getBadgeConfig(status);
   const router = useRouter();
 
   return (
@@ -122,8 +129,8 @@ export default function AuctionCard({ auction }) {
 
         {/* Countdown & Button */}
         <div className="flex justify-between items-center mt-auto pb-1">
-          <span className="font-bold text-[11px] leading-[1.5] text-[#FF1F2A]">
-            {isLive ? '02 Days : 14 Hrs : 32 Mins' : '13 Days : 11 Hrs : 20 Mins'}
+          <span className={`font-bold text-[11px] leading-[1.5] ${isCompleted ? 'text-slate-500' : 'text-[#FF1F2A]'}`}>
+            {isCompleted ? 'Auction Ended' : isLive ? '02 Days : 14 Hrs : 32 Mins' : '13 Days : 11 Hrs : 20 Mins'}
           </span>
           <button 
             onClick={(e) => { e.preventDefault(); router.push(`/auction/${id}`); }}
