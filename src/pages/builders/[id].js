@@ -30,7 +30,6 @@ export default function BuilderDetailPage() {
 
   const [showQAModal, setShowQAModal] = useState(false);
   const [qaForm, setQaForm] = useState({ question: '' });
-  const [formInitialized, setFormInitialized] = useState(false);
   const [submittingQuestion, setSubmittingQuestion] = useState(false);
 
   const [showReviewModal, setShowReviewModal] = useState(false);
@@ -46,18 +45,6 @@ export default function BuilderDetailPage() {
     'Apartments || Modern apartments for urban lifestyles. Smart layouts and convenience.',
     'Mixed-use Developments || Live, work, and connect seamlessly. A blend of homes and businesses.',
   ];
-
-  useEffect(() => {
-    if (user && !formInitialized) {
-      setContactForm((prev) => ({
-        ...prev,
-        name: user.name || '',
-        email: user.email || '',
-        phone: user.phone || '',
-      }));
-      setFormInitialized(true);
-    }
-  }, [user, formInitialized]);
 
   useEffect(() => { if (id) fetchBuilder(); }, [id]);
 

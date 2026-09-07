@@ -20,7 +20,6 @@ export default function VendorDetailPage() {
   const [vendor, setVendor] = useState(null);
   const [reviews, setReviews] = useState([]);
   const [loading, setLoading] = useState(true);
-  const [formInitialized, setFormInitialized] = useState(false);
   const [selectedMedia, setSelectedMedia] = useState(null);
   const [selectedProject, setSelectedProject] = useState(null);
   const [showAllProjects, setShowAllProjects] = useState(false);
@@ -35,18 +34,6 @@ export default function VendorDetailPage() {
   const [showBookSlotModal, setShowBookSlotModal] = useState(false);
   const [selectedSlot, setSelectedSlot] = useState(null);
   const [bookSlotForm, setBookSlotForm] = useState({ clientName: '', clientPhone: '', clientEmail: '', userNotes: '' });
-
-  useEffect(() => {
-    if (user && !formInitialized) {
-      setContactForm((prev) => ({
-        ...prev,
-        name: user.name || '',
-        email: user.email || '',
-        phone: user.phone || '',
-      }));
-      setFormInitialized(true);
-    }
-  }, [user, formInitialized]);
 
   useEffect(() => {
     if (id) { fetchVendor(); fetchSlots(); }

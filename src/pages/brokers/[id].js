@@ -30,19 +30,6 @@ export default function BrokerDetailPage() {
 
   // Contact Form State
   const [contactForm, setContactForm] = useState({ name: '', email: '', phone: '', message: '' });
-  const [formInitialized, setFormInitialized] = useState(false);
-
-  useEffect(() => {
-    if (user && !formInitialized) {
-      setContactForm((prev) => ({
-        ...prev,
-        name: user.name || '',
-        email: user.email || '',
-        phone: user.phone || '',
-      }));
-      setFormInitialized(true);
-    }
-  }, [user, formInitialized]);
   
   // Q&A State
   const [questions, setQuestions] = useState([]);
