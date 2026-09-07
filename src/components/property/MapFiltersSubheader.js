@@ -230,7 +230,8 @@ export default function MapFiltersSubheader({
                   { label: 'Builder Floor', value: 'builder_floor' },
                   { label: 'Farm House', value: 'farm_house' },
                   { label: 'Studio', value: 'studio' },
-                  { label: 'Plot/Land', value: 'land' }
+                  { label: 'Plot', value: 'plot' },
+                  { label: 'Land', value: 'land' }
                 ].map((pt, i) => {
                   const isChecked = filters.propertyType === pt.value;
                   return (
