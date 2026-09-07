@@ -30,17 +30,19 @@ export default function BrokerDetailPage() {
 
   // Contact Form State
   const [contactForm, setContactForm] = useState({ name: '', email: '', phone: '', message: '' });
+  const [formInitialized, setFormInitialized] = useState(false);
 
   useEffect(() => {
-    if (user) {
+    if (user && !formInitialized) {
       setContactForm((prev) => ({
         ...prev,
-        name: prev.name || user.name || '',
-        email: prev.email || user.email || '',
-        phone: prev.phone || user.phone || '',
+        name: user.name || '',
+        email: user.email || '',
+        phone: user.phone || '',
       }));
+      setFormInitialized(true);
     }
-  }, [user]);
+  }, [user, formInitialized]);
   
   // Q&A State
   const [questions, setQuestions] = useState([]);

@@ -30,6 +30,7 @@ export default function BuilderDetailPage() {
 
   const [showQAModal, setShowQAModal] = useState(false);
   const [qaForm, setQaForm] = useState({ question: '' });
+  const [formInitialized, setFormInitialized] = useState(false);
   const [submittingQuestion, setSubmittingQuestion] = useState(false);
 
   const [showReviewModal, setShowReviewModal] = useState(false);
@@ -47,10 +48,16 @@ export default function BuilderDetailPage() {
   ];
 
   useEffect(() => {
-    if (user) {
-      setContactForm(prev => ({ ...prev, name: prev.name || user.name || '', email: prev.email || user.email || '', phone: prev.phone || user.phone || '' }));
+    if (user && !formInitialized) {
+      setContactForm((prev) => ({
+        ...prev,
+        name: user.name || '',
+        email: user.email || '',
+        phone: user.phone || '',
+      }));
+      setFormInitialized(true);
     }
-  }, [user]);
+  }, [user, formInitialized]);
 
   useEffect(() => { if (id) fetchBuilder(); }, [id]);
 

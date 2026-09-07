@@ -59,8 +59,8 @@ export default function PropertyContactCard({ property, contactForm, setContactF
             required
             disabled={property.status !== 'available'}
             rows={4}
-            placeholder="Your message"
-            className="w-full px-4 py-3 bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-xl text-xs focus:outline-none focus:border-[#344186] resize-none disabled:opacity-60 shadow-sm"
+            placeholder="Your message..."
+            className="w-full px-4 py-3 bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-xl text-xs focus:outline-none focus:border-[#344186] disabled:opacity-60 resize-none shadow-sm"
             value={contactForm.message}
             onChange={e => setContactForm({ ...contactForm, message: e.target.value })}
           />

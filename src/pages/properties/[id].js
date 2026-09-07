@@ -34,6 +34,7 @@ export default function PropertyDetailPage() {
   const [similarProperties, setSimilarProperties] = useState([]);
   const [loading, setLoading] = useState(true);
   const [contactForm, setContactForm] = useState({ name: '', email: '', phone: '', message: "I'm interested in this property..." });
+  const [formInitialized, setFormInitialized] = useState(false);
   const [sending, setSending] = useState(false);
   const [showMapModal, setShowMapModal] = useState(false);
   const [activeImageIndex, setActiveImageIndex] = useState(0);
@@ -45,15 +46,16 @@ export default function PropertyDetailPage() {
   }, [id]);
 
   useEffect(() => {
-    if (user) {
+    if (user && !formInitialized) {
       setContactForm((prev) => ({
         ...prev,
-        name: prev.name || user.name || '',
-        email: prev.email || user.email || '',
-        phone: prev.phone || user.phone || '',
+        name: user.name || '',
+        email: user.email || '',
+        phone: user.phone || '',
       }));
+      setFormInitialized(true);
     }
-  }, [user]);
+  }, [user, formInitialized]);
 
   const fetchProperty = async () => {
     try {
