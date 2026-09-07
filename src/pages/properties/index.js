@@ -395,7 +395,7 @@ export default function PropertiesPage() {
               </div>
               <button onClick={() => setShowFilters(!showFilters)} className={`flex items-center gap-2 px-4 py-1.5 border rounded-lg text-sm font-bold transition-colors ${showFilters ? 'bg-[#ECFCE6] border-[#0E9B00]/30 text-[#0E9B00]' : 'border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 text-[#4B566B] hover:bg-slate-50 dark:bg-slate-800/50'}`}><FiFilter size={16} /> Filters</button>
               <div className="relative border border-slate-200 dark:border-slate-800 rounded-lg bg-white dark:bg-slate-900">
-                <select value={filters.sort} onChange={(e) => { setFilters({ ...filters, sort: e.target.value }); fetchProperties(); }} className="appearance-none pl-4 pr-9 py-1.5 bg-transparent text-sm font-bold text-[#4B566B] focus:outline-none cursor-pointer">
+                <select value={filters.sort} onChange={(e) => { const newFilters = { ...filters, sort: e.target.value, page: 1 }; setFilters(newFilters); fetchProperties(newFilters); }} className="appearance-none pl-4 pr-9 py-1.5 bg-transparent text-sm font-bold text-[#4B566B] focus:outline-none cursor-pointer">
                   {filterOptions.sort.map((opt) => <option key={opt.value} value={opt.value}>{opt.label}</option>)}
                 </select>
                 <FiChevronDown className="absolute right-3 top-1/2 -translate-y-1/2 text-slate-400 pointer-events-none" />
