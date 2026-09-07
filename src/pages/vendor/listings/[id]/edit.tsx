@@ -65,15 +65,11 @@ export default function EditListing() {
       }
 
       const payload: any = {
-        title: form.title,
+        name: form.title,
         description: form.description,
-        price: Number(form.price),
-        address: {
-          locality: form.city, // fallback
-          city: form.city,
-          state: form.state,
-          country: 'India'
-        }
+        pricing: { startingPrice: Number(form.price) },
+        address: [form.city, form.state, 'India'].filter(Boolean).join(', '),
+        city: form.city
       };
 
       if (mediaUrls.length > 0) {

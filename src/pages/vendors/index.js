@@ -27,6 +27,8 @@ const categories = [
 export default function VendorsPage() {
   const [vendors, setVendors] = useState([]);
   const [total, setTotal] = useState(0);
+  const [page, setPage] = useState(1);
+  const [totalPages, setTotalPages] = useState(1);
   const [loading, setLoading] = useState(true);
   const [selectedCategory, setSelectedCategory] = useState('');
   const [search, setSearch] = useState('');
@@ -62,12 +64,14 @@ export default function VendorsPage() {
     return () => document.removeEventListener("mousedown", handleClickOutside);
   }, []);
 
-  useEffect(() => { fetchVendors(); }, [selectedCategory, rating, selectedLocations, selectedSpecializations, minPrice, maxPrice, searchSpec]);
+  useEffect(() => { setPage(1); }, [selectedCategory, rating, selectedLocations, selectedSpecializations, minPrice, maxPrice, searchSpec, search]);
+
+  useEffect(() => { fetchVendors(); }, [selectedCategory, rating, selectedLocations, selectedSpecializations, minPrice, maxPrice, searchSpec, search, page]);
 
   const fetchVendors = async () => {
     setLoading(true);
     try {
-      const params = { city: CITY, limit: 50 };
+      const params = { city: CITY, limit: 12, page };
       if (selectedCategory) params.category = selectedCategory;
       if (search) params.search = search;
       if (rating) params.rating = rating;
@@ -88,6 +92,7 @@ export default function VendorsPage() {
       const { data } = await vendorAPI.getAll(params);
       setVendors(data.data || []);
       setTotal(data.meta?.total ?? (data.data?.length || 0));
+      setTotalPages(data.meta?.totalPages || 1);
     } catch (err) { console.error(err); } finally { setLoading(false); }
   };
 
@@ -446,15 +451,28 @@ export default function VendorsPage() {
                         ))}
                       </div>
 
-                      {/* Pagination placeholder */}
-                      <div className="flex justify-center items-center gap-1">
-                        <button className="w-8 h-8 rounded border border-slate-200 dark:border-slate-800 flex items-center justify-center text-[#4B566B] hover:border-[#0E9B00] hover:text-[#0E9B00]">&lt;</button>
-                        <button className="w-8 h-8 rounded border border-[#0E9B00] bg-[#ECFCE6] flex items-center justify-center text-[#0E9B00] font-bold">1</button>
-                        <button className="w-8 h-8 rounded border border-slate-200 dark:border-slate-800 flex items-center justify-center text-[#4B566B] hover:border-[#0E9B00] hover:text-[#0E9B00]">2</button>
-                        <button className="w-8 h-8 rounded border border-slate-200 dark:border-slate-800 flex items-center justify-center text-[#4B566B] hover:border-[#0E9B00] hover:text-[#0E9B00]">3</button>
-                        <span className="px-2 text-slate-400">...</span>
-                        <button className="w-8 h-8 rounded border border-slate-200 dark:border-slate-800 flex items-center justify-center text-[#4B566B] hover:border-[#0E9B00] hover:text-[#0E9B00]">&gt;</button>
-                      </div>
+                      {/* Real Pagination Controls */}
+                      {totalPages > 1 && (
+                        <div className="flex justify-center items-center gap-2 mt-8 mb-4">
+                          <button 
+                            onClick={() => setPage(Math.max(1, page - 1))}
+                            disabled={page === 1}
+                            className="px-4 py-2 rounded-lg border border-slate-200 dark:border-slate-800 text-[#4B566B] hover:border-[#0E9B00] hover:text-[#0E9B00] disabled:opacity-50 disabled:cursor-not-allowed"
+                          >&lt;</button>
+                          {Array.from({ length: Math.max(1, Math.min(totalPages, 10)) }, (_, i) => (
+                            <button
+                              key={i}
+                              onClick={() => setPage(i + 1)}
+                              className={`w-10 h-10 rounded-lg text-sm font-bold flex items-center justify-center ${page === i + 1 ? 'bg-[#0E9B00] text-white border-[#0E9B00]' : 'border border-slate-200 dark:border-slate-800 text-[#4B566B] hover:border-[#0E9B00] hover:text-[#0E9B00]'}`}
+                            >{i + 1}</button>
+                          ))}
+                          <button 
+                            onClick={() => setPage(Math.min(totalPages, page + 1))}
+                            disabled={page >= totalPages}
+                            className="px-4 py-2 rounded-lg border border-slate-200 dark:border-slate-800 text-[#4B566B] hover:border-[#0E9B00] hover:text-[#0E9B00] disabled:opacity-50 disabled:cursor-not-allowed"
+                          >&gt;</button>
+                        </div>
+                      )}
                     </>
                   )}
                 </div>
