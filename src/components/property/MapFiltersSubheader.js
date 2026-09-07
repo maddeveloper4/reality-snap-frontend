@@ -249,173 +249,99 @@ export default function MapFiltersSubheader({
           )}
         </div>
 
-        {/* Filters */}
+        {/* Sort */}
         <div className="relative">
           <button
-            onClick={() => setActiveMapDropdown(activeMapDropdown === 'more' ? null : 'more')}
-            className={`px-4 py-2 border rounded-full text-sm font-semibold flex items-center justify-center gap-1.5 transition-colors ${activeMapDropdown === 'more' ? 'bg-[#ECFCE6] border-[#0E9B00]/30 text-[#0E9B00]' : 'border-slate-200 dark:border-slate-700 bg-white text-[#1D293D] hover:bg-slate-50'}`}
+            onClick={() => setActiveMapDropdown(activeMapDropdown === 'sort' ? null : 'sort')}
+            className={`px-4 py-2 border rounded-full text-[13px] font-bold flex items-center gap-1.5 transition-colors ${activeMapDropdown === 'sort' || filters.sort ? 'bg-[#ECFCE6] border-[#0E9B00] text-[#0E9B00]' : 'border-slate-200 dark:border-slate-700 bg-white text-[#1D293D] hover:bg-slate-50'}`}
           >
-            <FiFilter size={14} /> Filters <FiChevronDown className="ml-1 size-4 text-slate-400" />
+            {filters.sort === 'price_asc' ? 'Price ↑' : filters.sort === 'price_desc' ? 'Price ↓' : filters.sort === 'views' ? 'Popular' : 'Newest'} <FiChevronDown className="size-4 text-slate-400" />
           </button>
 
-          {activeMapDropdown === 'more' && (
-            <div className="absolute top-full right-0 lg:left-0 mt-2 w-[440px] bg-white dark:bg-slate-900 rounded-xl shadow-2xl border border-slate-100 dark:border-slate-800 flex flex-col z-[500] max-h-[70vh]">
-              <div className="p-5 overflow-y-auto custom-scrollbar flex-1 space-y-6">
-                
-                {/* Sale Type */}
-                <div>
-                  <h4 className="text-[12px] font-bold text-[#1D293D] mb-3">Sale Type</h4>
-                  <div className="flex flex-wrap gap-2">
-                    {['New Properties', 'Resale Properties'].map(s => (
-                      <button key={s} onClick={() => setFilters({...filters, saleType: filters.saleType === s ? '' : s})} className={`px-4 py-2 rounded-lg text-[11px] font-bold transition-colors ${filters.saleType === s ? 'bg-[#2E3C8A] text-white' : 'bg-[#F3F4F6] text-[#1D293D] hover:bg-[#e5e7eb]'}`}>{s}</button>
-                    ))}
-                  </div>
+          {activeMapDropdown === 'sort' && (
+            <div className="absolute top-full left-0 mt-2 w-[200px] bg-white dark:bg-slate-900 rounded-xl shadow-2xl border border-slate-100 dark:border-slate-800 p-3 z-[500]">
+              {[
+                { label: 'Newest First', value: 'newest' },
+                { label: 'Price: Low to High', value: 'price_asc' },
+                { label: 'Price: High to Low', value: 'price_desc' },
+                { label: 'Most Popular', value: 'views' },
+              ].map((s) => (
+                <button
+                  key={s.value}
+                  onClick={() => { setFilters({ ...filters, sort: s.value }); setActiveMapDropdown(null); handleFilter(); }}
+                  className={`w-full text-left px-3 py-2 rounded-lg text-[13px] font-bold transition-colors ${filters.sort === s.value ? 'bg-[#ECFCE6] text-[#0E9B00]' : 'text-[#1D293D] hover:bg-slate-50'}`}
+                >
+                  {s.label}
+                </button>
+              ))}
+            </div>
+          )}
+        </div>
+
+        {/* Nearby Search */}
+        <div className="relative">
+          <button
+            onClick={() => setActiveMapDropdown(activeMapDropdown === 'nearby' ? null : 'nearby')}
+            className={`px-4 py-2 border rounded-full text-[13px] font-bold flex items-center gap-1.5 transition-colors ${activeMapDropdown === 'nearby' || filters.nearLat ? 'bg-[#ECFCE6] border-[#0E9B00] text-[#0E9B00]' : 'border-slate-200 dark:border-slate-700 bg-white text-[#1D293D] hover:bg-slate-50'}`}
+          >
+            <FiMapPin size={13} /> {filters.nearLat ? `Nearby · ${filters.radiusKm || 5} km` : 'Nearby'} <FiChevronDown className="size-4 text-slate-400" />
+          </button>
+
+          {activeMapDropdown === 'nearby' && (
+            <div className="absolute top-full left-0 mt-2 w-[280px] bg-white dark:bg-slate-900 rounded-xl shadow-2xl border border-slate-100 dark:border-slate-800 p-5 z-[500]">
+              <h4 className="text-[13px] font-extrabold text-[#1D293D] mb-1">Search Nearby</h4>
+              <p className="text-[11px] text-slate-500 mb-4">Pin your location and find properties within a radius.</p>
+
+              {/* Radius Selector */}
+              <div className="mb-4">
+                <label className="text-[11px] font-bold text-[#1D293D] uppercase tracking-wider mb-2 block">Radius</label>
+                <div className="flex gap-2 flex-wrap">
+                  {[1, 2, 5, 10, 20].map(km => (
+                    <button
+                      key={km}
+                      onClick={() => setFilters({ ...filters, radiusKm: km })}
+                      className={`px-3 py-1.5 rounded-full text-[11px] font-bold border transition-colors ${(filters.radiusKm || 5) === km ? 'bg-[#0E9B00] text-white border-[#0E9B00]' : 'border-slate-200 text-[#1D293D] hover:border-[#0E9B00] hover:text-[#0E9B00]'}`}
+                    >
+                      {km} km
+                    </button>
+                  ))}
                 </div>
-
-                <div className="h-px bg-slate-100 w-full"></div>
-
-                {/* Possession */}
-                <div>
-                  <h4 className="text-[12px] font-bold text-[#1D293D] mb-3">Possession</h4>
-                  <div className="flex flex-wrap gap-2">
-                    {['Under Construction', 'Ready to move', 'In 1 year', 'In 3 years'].map(s => (
-                      <button key={s} onClick={() => setFilters({...filters, possession: filters.possession === s ? '' : s})} className={`px-4 py-2 rounded-lg text-[11px] font-bold transition-colors ${filters.possession === s ? 'bg-[#2E3C8A] text-white' : 'bg-[#F3F4F6] text-[#1D293D] hover:bg-[#e5e7eb]'}`}>{s}</button>
-                    ))}
-                  </div>
-                </div>
-
-                <div className="h-px bg-slate-100 w-full"></div>
-
-                {/* BHK Type */}
-                <div>
-                  <h4 className="text-[12px] font-bold text-[#1D293D] mb-3">BHK Type</h4>
-                  <div className="flex flex-wrap gap-2">
-                    {['1 BHK', '2 BHK', '3 BHK', '3+ BHK'].map(b => (
-                      <button key={b} onClick={() => setFilters({...filters, bhkType: filters.bhkType === b ? '' : b})} className={`px-3 py-1.5 rounded-full text-[11px] font-bold flex items-center gap-1.5 transition-colors ${filters.bhkType === b ? 'bg-[#2E3C8A] text-white' : 'bg-[#F3F4F6] text-[#1D293D] hover:bg-[#e5e7eb]'}`}>
-                        {b}
-                        <div className={`w-3.5 h-3.5 rounded-full flex items-center justify-center ${filters.bhkType === b ? 'bg-white text-[#2E3C8A]' : 'bg-[#D1D5DB] text-slate-500'}`}>
-                          {filters.bhkType === b ? <FiCheck size={10} strokeWidth={4} /> : <span className="text-[10px] leading-none mb-[1px]">+</span>}
-                        </div>
-                      </button>
-                    ))}
-                  </div>
-                </div>
-
-                {/* Property Age */}
-                <div>
-                  <h4 className="text-[12px] font-bold text-[#1D293D] mb-3">Property Age</h4>
-                  <div className="flex flex-wrap gap-2">
-                    {['Less than 1 year', 'Less than 3 years', 'Less than 5 years', 'Less than 10 years', 'More than 10 years'].map(a => (
-                      <button key={a} onClick={() => setFilters({...filters, propertyAge: filters.propertyAge === a ? '' : a})} className={`px-4 py-2 rounded-lg text-[11px] font-bold transition-colors ${filters.propertyAge === a ? 'bg-[#2E3C8A] text-white' : 'bg-[#F3F4F6] text-[#1D293D] hover:bg-[#e5e7eb]'}`}>{a}</button>
-                    ))}
-                  </div>
-                </div>
-
-                <div className="h-px bg-slate-100 w-full"></div>
-
-                {/* Square Feet Slider */}
-                <div>
-                  <div className="flex justify-between items-center mb-6">
-                    <h4 className="text-[12px] font-bold text-[#1D293D]">Square feet</h4>
-                    <div className="flex items-center gap-2">
-                      <span className="text-[12px] font-bold text-[#1D293D]">0 - 4500</span>
-                      <span className="text-[12px] font-bold text-[#2E3C8A] flex items-center gap-0.5 cursor-pointer">sqft <FiChevronDown size={12} /></span>
-                    </div>
-                  </div>
-                  <div className="relative h-6 flex items-center justify-center mb-2 px-1">
-                    <div className="absolute left-1 right-1 h-0.5 bg-[#E5E7EB] rounded-full"></div>
-                    <div className="absolute h-0.5 bg-[#2E3C8A] rounded-full left-1 right-1"></div>
-                    <div className="absolute w-[20px] h-[20px] bg-[#2E3C8A] rounded-[4px] text-white flex items-center justify-center shadow-md z-40 transform -translate-x-1/2 left-[5%]"><span className="text-[8px] font-bold tracking-tighter ml-[1px]">&lt;&gt;</span></div>
-                    <div className="absolute w-[20px] h-[20px] bg-[#2E3C8A] rounded-[4px] text-white flex items-center justify-center shadow-md z-40 transform translate-x-1/2 right-[5%]"><span className="text-[8px] font-bold tracking-tighter ml-[1px]">&lt;&gt;</span></div>
-                  </div>
-                </div>
-
-                <div className="h-px bg-slate-100 w-full"></div>
-
-                {/* Built-up Area Slider */}
-                <div>
-                  <div className="flex justify-between items-center mb-6">
-                    <h4 className="text-[12px] font-bold text-[#1D293D]">Built-up Area</h4>
-                    <div className="flex items-center gap-2">
-                      <span className="text-[12px] font-bold text-[#1D293D]">600 - 3160</span>
-                      <span className="text-[12px] font-bold text-[#2E3C8A] flex items-center gap-0.5 cursor-pointer">sqft <FiChevronDown size={12} /></span>
-                    </div>
-                  </div>
-                  <div className="relative h-6 flex items-center justify-center mb-2 px-1">
-                    <div className="absolute left-1 right-1 h-0.5 bg-[#E5E7EB] rounded-full"></div>
-                    <div className="absolute h-0.5 bg-[#2E3C8A] rounded-full left-1 right-1"></div>
-                    <div className="absolute w-[20px] h-[20px] bg-[#2E3C8A] rounded-[4px] text-white flex items-center justify-center shadow-md z-40 transform -translate-x-1/2 left-[10%]"><span className="text-[8px] font-bold tracking-tighter ml-[1px]">&lt;&gt;</span></div>
-                    <div className="absolute w-[20px] h-[20px] bg-[#2E3C8A] rounded-[4px] text-white flex items-center justify-center shadow-md z-40 transform translate-x-1/2 right-[15%]"><span className="text-[8px] font-bold tracking-tighter ml-[1px]">&lt;&gt;</span></div>
-                  </div>
-                </div>
-
-                <div className="h-px bg-slate-100 w-full"></div>
-
-                {/* Amenities */}
-                <div>
-                  <h4 className="text-[12px] font-bold text-[#1D293D] mb-3">Amenities</h4>
-                  <div className="flex flex-wrap gap-2">
-                    {['Parking', 'Lift', 'Gas Pipeline', 'Gym', 'Gated Community', 'Swimming Pool', 'Security'].map(a => (
-                      <button key={a} onClick={() => {
-                        const am = filters.amenities || [];
-                        if (am.includes(a)) setFilters({...filters, amenities: am.filter(x => x !== a)});
-                        else setFilters({...filters, amenities: [...am, a]});
-                      }} className={`px-3 py-1.5 rounded-full text-[11px] font-bold flex items-center gap-1.5 transition-colors ${(filters.amenities || []).includes(a) ? 'bg-[#2E3C8A] text-white' : 'bg-[#F3F4F6] text-[#1D293D] hover:bg-[#e5e7eb]'}`}>
-                        {a}
-                        <div className={`w-3.5 h-3.5 rounded-full flex items-center justify-center ${(filters.amenities || []).includes(a) ? 'bg-white text-[#2E3C8A]' : 'bg-[#D1D5DB] text-slate-500'}`}>
-                          {(filters.amenities || []).includes(a) ? <FiCheck size={10} strokeWidth={4} /> : <span className="text-[10px] leading-none mb-[1px]">+</span>}
-                        </div>
-                      </button>
-                    ))}
-                  </div>
-                </div>
-
-                {/* Furnishing Status */}
-                <div>
-                  <h4 className="text-[12px] font-bold text-[#1D293D] mb-3">Furnishing Status</h4>
-                  <div className="flex flex-wrap gap-2">
-                    {['Furnished', 'Unfurnished', 'Semi-furnished'].map(a => (
-                      <button key={a} onClick={() => setFilters({...filters, furnishing: filters.furnishing === a ? '' : a})} className={`px-3 py-1.5 rounded-full text-[11px] font-bold flex items-center gap-1.5 transition-colors ${filters.furnishing === a ? 'bg-[#2E3C8A] text-white' : 'bg-[#F3F4F6] text-[#1D293D] hover:bg-[#e5e7eb]'}`}>
-                        {a}
-                        <div className={`w-3.5 h-3.5 rounded-full flex items-center justify-center ${filters.furnishing === a ? 'bg-white text-[#2E3C8A]' : 'bg-[#D1D5DB] text-slate-500'}`}>
-                          {filters.furnishing === a ? <FiCheck size={10} strokeWidth={4} /> : <span className="text-[10px] leading-none mb-[1px]">+</span>}
-                        </div>
-                      </button>
-                    ))}
-                  </div>
-                </div>
-
-                {/* Listed By */}
-                <div>
-                  <h4 className="text-[12px] font-bold text-[#1D293D] mb-3">Listed By</h4>
-                  <div className="flex flex-wrap gap-2">
-                    {['Dealer', 'Owner', 'Builder', 'Agent'].map(a => (
-                      <button key={a} onClick={() => setFilters({...filters, listedBy: filters.listedBy === a ? '' : a})} className={`px-3 py-1.5 rounded-full text-[11px] font-bold flex items-center gap-1.5 transition-colors ${filters.listedBy === a ? 'bg-[#2E3C8A] text-white' : 'bg-[#F3F4F6] text-[#1D293D] hover:bg-[#e5e7eb]'}`}>
-                        {a}
-                        <div className={`w-3.5 h-3.5 rounded-full flex items-center justify-center ${filters.listedBy === a ? 'bg-white text-[#2E3C8A]' : 'bg-[#D1D5DB] text-slate-500'}`}>
-                          {filters.listedBy === a ? <FiCheck size={10} strokeWidth={4} /> : <span className="text-[10px] leading-none mb-[1px]">+</span>}
-                        </div>
-                      </button>
-                    ))}
-                  </div>
-                </div>
-
               </div>
-              
-              <div className="p-4 border-t border-slate-100 dark:border-slate-800 bg-white dark:bg-slate-900 rounded-b-xl shrink-0">
-                <label className="flex items-center gap-3 cursor-pointer group mb-4" onClick={() => setFilters({ ...filters, reraApproved: !filters.reraApproved })}>
-                  <div className={`w-5 h-5 rounded-full flex items-center justify-center transition-colors ${filters.reraApproved ? 'text-white bg-[#2E3C8A]' : 'bg-[#D1D5DB] text-transparent'}`}>
-                    <FiCheck strokeWidth={4} className="size-3" />
-                  </div>
-                  <span className="text-[12px] text-[#1D293D] font-bold">RERA Approved only</span>
-                </label>
-                <button onClick={() => { setActiveMapDropdown(null); handleFilter(); }} className="w-full py-2.5 bg-[#0E9B00] text-white rounded-lg text-[13px] font-bold hover:bg-[#0F7715]">Apply</button>
-              </div>
+
+              {/* Use My Location button */}
+              <button
+                onClick={() => {
+                  if (!navigator.geolocation) return;
+                  navigator.geolocation.getCurrentPosition(
+                    (pos) => {
+                      const newFilters = { ...filters, nearLat: pos.coords.latitude, nearLng: pos.coords.longitude, radiusKm: filters.radiusKm || 5 };
+                      setFilters(newFilters);
+                      setActiveMapDropdown(null);
+                      handleFilter();
+                    },
+                    () => alert('Location access denied. Please allow location access.')
+                  );
+                }}
+                className="w-full py-2.5 bg-[#0E9B00] text-white rounded-lg text-[13px] font-bold hover:bg-[#0F7715] flex items-center justify-center gap-2 mb-2"
+              >
+                <FiMapPin size={14} /> Use My Location
+              </button>
+
+              {/* Clear nearby */}
+              {filters.nearLat && (
+                <button
+                  onClick={() => { setFilters({ ...filters, nearLat: '', nearLng: '', radiusKm: '' }); setActiveMapDropdown(null); handleFilter(); }}
+                  className="w-full py-2 border border-slate-200 text-slate-600 rounded-lg text-[12px] font-bold hover:bg-slate-50 flex items-center justify-center gap-1.5"
+                >
+                  <FiX size={12} /> Clear Nearby Filter
+                </button>
+              )}
             </div>
           )}
         </div>
 
       </div>{/* end center pills */}
+
 
       {/* Right – Save Search */}
       <button onClick={handleSaveSearch} className="shrink-0 ml-4 px-5 py-2 bg-[#0E9B00] text-white rounded-full text-sm font-bold hover:bg-[#0c8500] shadow-sm whitespace-nowrap">
