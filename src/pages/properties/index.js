@@ -37,7 +37,7 @@ export default function PropertiesPage() {
     search: '',
     minPrice: '', maxPrice: '', bedrooms: '', furnishing: '',
     possessionStatus: '', isVerified: '', sort: 'views', page: 1,
-    nearLat: '', nearLng: '', radiusKm: '',
+    nearLat: '', nearLng: '', radiusKm: '', city: '',
   });
   const [frequentSearches, setFrequentSearches] = useState(null);
   const [isSearchFocused, setIsSearchFocused] = useState(false);

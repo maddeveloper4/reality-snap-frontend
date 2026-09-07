@@ -3,7 +3,8 @@ import { FiCheck, FiX } from 'react-icons/fi';
 import { HYDERABAD_LOCALITIES } from '@/utils/locations';
 
 const filterOptions = {
-  propertyType: [{ value: 'apartment', label: 'Apartment' }, { value: 'villa', label: 'Villa' }, { value: 'house', label: 'House' }, { value: 'commercial', label: 'Commercial' }, { value: 'plot', label: 'Plot' }, { value: 'land', label: 'Land' }],
+  listingType: [{ value: 'sale', label: 'Buy / Sale' }, { value: 'rent', label: 'Rent' }, { value: 'lease', label: 'Lease' }],
+  propertyType: [{ value: 'apartment', label: 'Apartment' }, { value: 'villa', label: 'Villa' }, { value: 'house', label: 'House' }, { value: 'commercial', label: 'Commercial' }, { value: 'office', label: 'Office' }, { value: 'plot', label: 'Plot' }, { value: 'land', label: 'Land' }],
   bedrooms: [{ value: '1', label: '1 BHK' }, { value: '2', label: '2 BHK' }, { value: '3', label: '3 BHK' }, { value: '4', label: '4 BHK' }, { value: '5', label: '5+ BHK' }],
   furnishing: [{ value: 'furnished', label: 'Furnished' }, { value: 'fully-furnished', label: 'Fully Furnished' }, { value: 'semi-furnished', label: 'Semi Furnished' }, { value: 'unfurnished', label: 'Unfurnished' }],
   possessionStatus: [{ value: 'ready_to_move', label: 'Ready to Move' }, { value: 'under_construction', label: 'Under Construction' }]
@@ -14,7 +15,8 @@ export default function PropertyFiltersPanel({ filters, setFilters, handleFilter
 
   const clearAll = () => setFilters({
     ...filters, propertyType: '', locality: '', minPrice: '', maxPrice: '',
-    bedrooms: '', furnishing: '', possessionStatus: '', isVerified: ''
+    bedrooms: '', furnishing: '', possessionStatus: '', isVerified: '',
+    city: '', nearLat: '', nearLng: '', radiusKm: ''
   });
 
   return (
@@ -27,6 +29,34 @@ export default function PropertyFiltersPanel({ filters, setFilters, handleFilter
 
       {/* Filter Sections */}
       <div className="overflow-y-auto max-h-[calc(100vh-220px)] custom-scrollbar">
+
+        {/* City */}
+        <div className="px-5 py-4 border-b border-slate-100 dark:border-slate-800">
+          <p className="text-[11px] font-extrabold text-[#1D293D] dark:text-slate-300 uppercase tracking-wider mb-3">City</p>
+          <select value={filters.city || ''} onChange={(e) => setFilters({ ...filters, city: e.target.value })} className="w-full px-3 py-2.5 rounded-lg border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-800 text-[12px] focus:outline-none focus:border-[#0E9B00]">
+            <option value="">Any City</option>
+            <option value="Hyderabad">Hyderabad</option>
+            <option value="Bangalore">Bangalore</option>
+            <option value="Mumbai">Mumbai</option>
+            <option value="Delhi">Delhi</option>
+            <option value="Pune">Pune</option>
+            <option value="Chennai">Chennai</option>
+          </select>
+        </div>
+
+        {/* Listing Type */}
+        <div className="px-5 py-4 border-b border-slate-100 dark:border-slate-800">
+          <p className="text-[11px] font-extrabold text-[#1D293D] dark:text-slate-300 uppercase tracking-wider mb-3">Listing Type</p>
+          <div className="flex flex-wrap gap-2">
+            {filterOptions.listingType.map((opt) => (
+              <button
+                key={opt.value}
+                onClick={() => setFilters({ ...filters, listingType: filters.listingType === opt.value ? '' : opt.value })}
+                className={`px-3 py-1.5 rounded-full text-[12px] font-bold border transition-colors ${filters.listingType === opt.value ? 'bg-[#0E9B00] text-white border-[#0E9B00]' : 'border-slate-200 dark:border-slate-700 text-[#4B566B] dark:text-slate-300 hover:border-[#0E9B00] hover:text-[#0E9B00]'}`}
+              >{opt.label}</button>
+            ))}
+          </div>
+        </div>
 
         {/* Property Type */}
         <div className="px-5 py-4 border-b border-slate-100 dark:border-slate-800">
@@ -98,13 +128,100 @@ export default function PropertyFiltersPanel({ filters, setFilters, handleFilter
           )}
         </div>
 
+        {/* Furnishing */}
+        <div className="px-5 py-4 border-b border-slate-100 dark:border-slate-800">
+          <p className="text-[11px] font-extrabold text-[#1D293D] dark:text-slate-300 uppercase tracking-wider mb-3">Furnishing</p>
+          <div className="flex flex-col gap-2">
+            {filterOptions.furnishing.map((opt) => (
+              <label key={opt.value} className="flex items-center gap-2.5 cursor-pointer group">
+                <div
+                  className={`w-4 h-4 rounded border-[2px] flex items-center justify-center transition-colors shrink-0 ${filters.furnishing === opt.value ? 'bg-[#0E9B00] border-[#0E9B00]' : 'border-slate-300 dark:border-slate-600 group-hover:border-[#0E9B00]'}`}
+                  onClick={() => setFilters({ ...filters, furnishing: filters.furnishing === opt.value ? '' : opt.value })}
+                >
+                  {filters.furnishing === opt.value && <FiCheck className="text-white" size={10} strokeWidth={3} />}
+                </div>
+                <span className="text-[13px] text-[#1D293D] dark:text-slate-300 font-medium">{opt.label}</span>
+              </label>
+            ))}
+          </div>
+        </div>
+
+        {/* Possession Status */}
+        <div className="px-5 py-4 border-b border-slate-100 dark:border-slate-800">
+          <p className="text-[11px] font-extrabold text-[#1D293D] dark:text-slate-300 uppercase tracking-wider mb-3">Possession Status</p>
+          <div className="flex flex-col gap-2">
+            {filterOptions.possessionStatus.map((opt) => (
+              <label key={opt.value} className="flex items-center gap-2.5 cursor-pointer group">
+                <div
+                  className={`w-4 h-4 rounded border-[2px] flex items-center justify-center transition-colors shrink-0 ${filters.possessionStatus === opt.value ? 'bg-[#0E9B00] border-[#0E9B00]' : 'border-slate-300 dark:border-slate-600 group-hover:border-[#0E9B00]'}`}
+                  onClick={() => setFilters({ ...filters, possessionStatus: filters.possessionStatus === opt.value ? '' : opt.value })}
+                >
+                  {filters.possessionStatus === opt.value && <FiCheck className="text-white" size={10} strokeWidth={3} />}
+                </div>
+                <span className="text-[13px] text-[#1D293D] dark:text-slate-300 font-medium">{opt.label}</span>
+              </label>
+            ))}
+          </div>
+        </div>
+
         {/* Locality */}
-        <div className="px-5 py-4">
-          <p className="text-[11px] font-extrabold text-[#1D293D] dark:text-slate-300 uppercase tracking-wider mb-3">Locality</p>
+        <div className="px-5 py-4 border-b border-slate-100 dark:border-slate-800">
+          <p className="text-[11px] font-extrabold text-[#1D293D] dark:text-slate-300 uppercase tracking-wider mb-3">Locality (Hyderabad)</p>
           <select value={filters.locality} onChange={(e) => setFilters({ ...filters, locality: e.target.value })} className="w-full px-3 py-2.5 rounded-lg border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-800 text-[12px] focus:outline-none focus:border-[#0E9B00]">
             <option value="">All Localities</option>
             {HYDERABAD_LOCALITIES.map((loc) => <option key={loc} value={loc}>{loc}</option>)}
           </select>
+        </div>
+
+        {/* Geospatial Search */}
+        <div className="px-5 py-4 border-b border-slate-100 dark:border-slate-800">
+          <div className="flex justify-between items-center mb-3">
+            <p className="text-[11px] font-extrabold text-[#1D293D] dark:text-slate-300 uppercase tracking-wider">Location</p>
+            <button
+              onClick={() => {
+                if (navigator.geolocation) {
+                  navigator.geolocation.getCurrentPosition(
+                    (pos) => setFilters({ ...filters, nearLat: pos.coords.latitude.toString(), nearLng: pos.coords.longitude.toString() }),
+                    (err) => alert('Location error: ' + err.message)
+                  );
+                } else alert('Geolocation not supported.');
+              }}
+              className="text-[10px] font-bold text-[#0E9B00] hover:underline"
+            >
+              Use Current
+            </button>
+          </div>
+          <div className="flex gap-2">
+            <input
+              type="number"
+              step="any"
+              value={filters.nearLat}
+              onChange={(e) => setFilters({ ...filters, nearLat: e.target.value })}
+              placeholder="Latitude"
+              className="w-1/2 px-3 py-2 rounded-lg border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-800 text-[12px] focus:outline-none focus:border-[#0E9B00]"
+            />
+            <input
+              type="number"
+              step="any"
+              value={filters.nearLng}
+              onChange={(e) => setFilters({ ...filters, nearLng: e.target.value })}
+              placeholder="Longitude"
+              className="w-1/2 px-3 py-2 rounded-lg border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-800 text-[12px] focus:outline-none focus:border-[#0E9B00]"
+            />
+          </div>
+        </div>
+
+        {/* Radius */}
+        <div className="px-5 py-4">
+          <p className="text-[11px] font-extrabold text-[#1D293D] dark:text-slate-300 uppercase tracking-wider mb-3">Search Radius (km)</p>
+          <input
+            type="number"
+            min="0"
+            value={filters.radiusKm}
+            onChange={(e) => setFilters({ ...filters, radiusKm: e.target.value })}
+            placeholder="e.g. 10"
+            className="w-full px-3 py-2.5 rounded-lg border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-800 text-[12px] focus:outline-none focus:border-[#0E9B00]"
+          />
         </div>
       </div>
 
