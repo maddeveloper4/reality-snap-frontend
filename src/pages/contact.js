@@ -9,7 +9,7 @@ const contactCards = [
   { icon: FiMapPin, title: 'Office', lines: ['Hyderabad, Telangana', 'India'] },
   { icon: FiMail, title: 'Email', lines: [SUPPORT_EMAIL], href: `mailto:${SUPPORT_EMAIL}` },
   { icon: FiPhone, title: 'Phone', lines: ['+91 9550100002'], href: 'tel:+919550100002' },
-  { icon: FiClock, title: 'Hours', lines: ['Mon – Sat', '9:00 AM – 7:00 PM IST'] },
+  { icon: FiClock, title: 'Hours', lines: ['Mon - Sat', '9:00 AM - 7:00 PM IST'] },
 ];
 
 export default function ContactPage() {
