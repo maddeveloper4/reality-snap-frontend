@@ -4,7 +4,6 @@ import { getAuth } from "firebase/auth";
 import { getFirestore } from "firebase/firestore";
 import { getMessaging, type Messaging } from "firebase/messaging";
 
-
 // Firebase config — NEXT_PUBLIC_ vars with hardcoded fallbacks.
 // These are safe to expose client-side (they are not secret keys).
 const firebaseConfig = {

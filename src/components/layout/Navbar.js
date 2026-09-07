@@ -192,6 +192,17 @@ export default function Navbar() {
               </Link>
             )}
 
+            {/* Dark / Light mode toggle */}
+            {mounted && (
+              <button
+                onClick={() => setTheme(theme === 'dark' ? 'light' : 'dark')}
+                aria-label="Toggle theme"
+                className="p-2 rounded-lg text-ink-400 hover:bg-sand-100 dark:hover:bg-slate-800 transition-colors"
+              >
+                {theme === 'dark' ? <FiSun size={18} /> : <FiMoon size={18} />}
+              </button>
+            )}
+
             {user && (
               <div className="relative hidden sm:block">
                 <button
