@@ -149,7 +149,7 @@ export default function PropertyHero({
                           <h4 className="text-xs font-bold text-slate-400 uppercase tracking-wider mb-2">Trending Localities</h4>
                           <div className="flex flex-wrap gap-2">
                             {frequentSearches.trendingLocalities.map((loc, i) => (
-                              <button key={i} type="button" onClick={() => { setFilters({ ...filters, locality: loc.locality }); setIsSearchFocused(false); }} className="px-3 py-1.5 bg-slate-50 dark:bg-slate-800/50 hover:bg-slate-100 dark:bg-slate-800 border border-slate-100 dark:border-slate-800/50 rounded-lg text-sm text-slate-700 dark:text-slate-300 transition-colors">
+                              <button key={i} type="button" onClick={() => { setFilters({ ...filters, locality: loc.locality }); setIsSearchFocused(false); }} className="px-3 py-1.5 bg-slate-50 dark:bg-slate-800/50 hover:bg-slate-100 dark:bg-slate-800 border border-slate-100 dark:border-slate-800/50 rounded-lg text-sm text-slate-700 dark:text-slate-300 transition-colors cursor-pointer">
                                 <FiMapPin className="inline mr-1 text-slate-400" size={12} /> {loc.locality}
                               </button>
                             ))}
