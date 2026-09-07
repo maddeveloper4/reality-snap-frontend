@@ -112,7 +112,7 @@ export default function PropertyDetailPage() {
         contactMethod: 'in_app',
       });
       toast.success('Message sent successfully!');
-      setContactForm({ ...contactForm, message: '' });
+      setContactForm({ name: '', email: '', phone: '', message: '' });
     } catch (err) {
       toast.error(err.response?.data?.message || 'Failed to send message');
     } finally {

@@ -84,7 +84,7 @@ export default function VendorDetailPage() {
     try {
       await vendorAPI.requestQuote(id, contactForm);
       toast.success('Your message has been sent to the vendor!');
-      setContactForm({ name: user?.name || '', email: user?.email || '', phone: user?.phone || '', message: '' });
+      setContactForm({ name: '', email: '', phone: '', message: '' });
     } catch (err) { toast.error(err.response?.data?.message || 'Failed to send message'); }
   };
 
