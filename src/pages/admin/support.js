@@ -11,26 +11,32 @@ export default function AdminSupportPage() {
   const [statusFilter, setStatusFilter] = useState('');
   const [searchQuery, setSearchQuery] = useState('');
   const [activeTab, setActiveTab] = useState('all'); // 'all' or 'sla'
-  
+  const [page, setPage] = useState(1);
+  const [totalPages, setTotalPages] = useState(1);
+
   // Modal state
   const [selectedTicket, setSelectedTicket] = useState(null);
   const [reply, setReply] = useState('');
   const [sending, setSending] = useState(false);
 
+  useEffect(() => { setPage(1); }, [activeTab, statusFilter]);
   useEffect(() => {
     fetchTickets();
-  }, [activeTab]);
+  }, [activeTab, statusFilter, page]);
 
   const fetchTickets = async () => {
     try {
       setLoading(true);
       let res;
+      const params = { page, limit: 20 };
+      if (statusFilter) params.status = statusFilter;
       if (activeTab === 'sla') {
-        res = await supportAPI.getSlaBreached();
+        res = await supportAPI.getSlaBreached(params);
       } else {
-        res = await supportAPI.getAdminTickets();
+        res = await supportAPI.getAdminTickets(params);
       }
       setTickets(res.data?.data || []);
+      setTotalPages(res.data?.meta?.totalPages || 1);
     } catch (err) {
       toast.error('Failed to load tickets');
     } finally {
@@ -38,16 +44,16 @@ export default function AdminSupportPage() {
     }
   };
 
+  // Status is now filtered server-side; only apply client-side search filter
   const filteredTickets = tickets.filter(ticket => {
-    const matchesStatus = statusFilter ? ticket.status === statusFilter : true;
+    if (!searchQuery) return true;
     const searchLower = searchQuery.toLowerCase();
-    const matchesSearch = searchQuery 
-      ? (ticket.name?.toLowerCase().includes(searchLower) || 
-         ticket.email?.toLowerCase().includes(searchLower) || 
-         ticket.subject?.toLowerCase().includes(searchLower) ||
-         ticket.ticketId?.toLowerCase().includes(searchLower))
-      : true;
-    return matchesStatus && matchesSearch;
+    return (
+      ticket.name?.toLowerCase().includes(searchLower) ||
+      ticket.email?.toLowerCase().includes(searchLower) ||
+      ticket.subject?.toLowerCase().includes(searchLower) ||
+      ticket.ticketId?.toLowerCase().includes(searchLower)
+    );
   });
 
   const getStatusColor = (status) => {
