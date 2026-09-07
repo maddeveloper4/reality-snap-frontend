@@ -40,9 +40,9 @@ export default function BuildersPage() {
         
         <div className="w-full">
           {/* Hero Section */}
-          <div className="relative w-full h-[320px] md:h-[400px] overflow-hidden flex flex-col items-center justify-center">
+          <div className="relative w-full lg:w-[calc(100%+5rem)] lg:-ml-20 h-[calc(100vh-56px)] overflow-hidden flex flex-col items-center justify-center">
             <div className="absolute inset-0">
-              <img src="https://real-estate-marketplace-uploads.s3.ap-south-1.amazonaws.com/static-assets/images/banners/builders-hero.jpg" alt="Builders Hero" className="w-full h-full object-cover" onError={(e) => { e.target.onerror = null; e.target.src = 'https://via.placeholder.com/1200x500'; }} />
+              <img src="https://real-estate-marketplace-uploads.s3.ap-south-1.amazonaws.com/static-assets/images/banners/builders-hero.jpg" alt="Builders Hero" className="w-full h-full object-cover" onError={(e) => { e.target.onerror = null; e.target.src = 'https://placehold.co/1200x500/e2e8f0/64748b?text=Builders'; }} />
             </div>
             <div className="absolute inset-0 pointer-events-none" style={{ backgroundColor: 'rgba(0, 44, 27, 0.43)' }}></div>
             
@@ -113,12 +113,12 @@ export default function BuildersPage() {
                   {/* Top Half: Project Image & Logo */}
                   <div className="h-[220px] relative shrink-0 w-full rounded-b-[24px] overflow-hidden z-20">
                     <img
-                      src={builder.coverImage || builder.projectImage || builder.images?.[0]?.url || `https://via.placeholder.com/600x400?text=${builder.name}`}
+                      src={builder.coverImage || builder.projectImage || builder.images?.[0]?.url || `https://placehold.co/600x400/e2e8f0/64748b?text=${encodeURIComponent(builder.name || 'Builder')}`}
                       alt={builder.name}
                       className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"
                       onError={(e) => {
                         e.target.onerror = null;
-                        e.target.src = `https://via.placeholder.com/600x400?text=${encodeURIComponent(builder.name || 'Builder')}`;
+                        e.target.src = `https://placehold.co/600x400/e2e8f0/64748b?text=${encodeURIComponent(builder.name || 'Builder')}`;
                       }}
                     />
 

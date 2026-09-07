@@ -149,7 +149,7 @@ export default function App({ Component, pageProps }) {
                     </main>
                   </div>
                 </div>
-                {!isCustomLayout && !isDashboard && !isMapView && <Footer />}
+                {!isCustomLayout && !isDashboard && !isMapView && router.pathname !== '/profile' && <Footer />}
               </div>
             )}
             {!isCustomLayout && <MobileTabBar />}
