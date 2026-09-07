@@ -1,6 +1,8 @@
 import React from 'react';
 import Link from 'next/link';
 import { FiArrowRight } from 'react-icons/fi';
+import { LuBedDouble, LuBath } from 'react-icons/lu';
+import { MdOutlineApartment } from 'react-icons/md';
 import ImageWithFallback from '@/components/common/ImageWithFallback';
 
 export default function NewDevelopmentsSection({ properties = [] }) {
@@ -58,13 +60,13 @@ export default function NewDevelopmentsSection({ properties = [] }) {
               
               <div className="flex gap-2 mb-5">
                 <span className="flex items-center gap-1.5 bg-[#f4f7f4] px-3 py-1.5 rounded-lg text-xs font-bold text-slate-700 dark:text-slate-300">
-                  <span className="text-slate-400">🛏</span> {p.beds}
+                  <LuBedDouble className="text-slate-400" size={14} /> {p.beds}
                 </span>
                 <span className="flex items-center gap-1.5 bg-[#f4f7f4] px-3 py-1.5 rounded-lg text-xs font-bold text-slate-700 dark:text-slate-300">
-                  <span className="text-slate-400">🚿</span> {p.baths}
+                  <LuBath className="text-slate-400" size={14} /> {p.baths}
                 </span>
                 <span className="flex items-center gap-1.5 bg-[#f4f7f4] px-3 py-1.5 rounded-lg text-xs font-bold text-slate-700 dark:text-slate-300 capitalize">
-                  <span className="text-slate-400">🏛</span> {p.type.replace('_', ' ')}
+                  <MdOutlineApartment className="text-slate-400" size={14} /> {p.type.replace('_', ' ')}
                 </span>
               </div>
               
