@@ -23,7 +23,7 @@ import { useFCM } from '@/hooks/useFCM';
 import { useAuth } from '@/context/AuthContext';
 import { notificationsAPI } from '@/services/api';
 
-// UI typeface — Inter (per 05 Jun meeting). Was Poppins (Domain F37 Bolton stand-in).
+// UI typeface — Inter Was Poppins (Domain F37 Bolton stand-in).
 const inter = Inter({
   subsets: ['latin'],
   weight: ['300', '400', '500', '600', '700'],
