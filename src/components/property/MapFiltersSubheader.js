@@ -15,7 +15,7 @@ export default function MapFiltersSubheader({
   handleSaveSearch
 }) {
   return (
-    <div className="bg-white dark:bg-slate-900 border-b border-slate-200 dark:border-slate-800 px-4 md:px-8 py-2.5 flex items-center w-full z-[100] relative overflow-visible">
+    <div className="bg-white dark:bg-slate-900 border-b border-slate-200 dark:border-slate-800 px-4 lg:px-6 py-2.5 flex items-center w-full z-[100] relative overflow-visible">
       <div className="flex items-center gap-3 w-full min-w-max md:min-w-0">
         {/* Search */}
         <div className="flex items-center px-4 py-2 border border-slate-200 dark:border-slate-700 rounded-full bg-white relative w-[280px]">
@@ -82,7 +82,7 @@ export default function MapFiltersSubheader({
               <div className="flex justify-between items-center mb-8">
                 <span className="text-[14px] font-bold text-[#1D293D]">Price</span>
                 <span className="text-[15px] font-bold text-[#1D293D]">
-                  ₹{(Number(filters.minPrice || 5000000) / 100000).toFixed(1)} L - ₹{(Number(filters.maxPrice || 150000000) / 10000000).toFixed(1)} Cr
+                  ₹{(Number(filters.minPrice || 0) / 100000).toFixed(1)} L - {Number(filters.maxPrice || 150000000) >= 150000000 ? '₹15.0 Cr+' : `₹${(Number(filters.maxPrice) / 10000000).toFixed(1)} Cr`}
                 </span>
               </div>
 
@@ -94,7 +94,7 @@ export default function MapFiltersSubheader({
                 <div 
                   className="absolute h-1 bg-[#2E3C8A] rounded-full"
                   style={{
-                    left: `calc(0.25rem + ${((Number(filters.minPrice || 5000000)) / 150000000) * 100}%)`,
+                    left: `calc(0.25rem + ${((Number(filters.minPrice || 0)) / 150000000) * 100}%)`,
                     right: `calc(0.25rem + ${100 - ((Number(filters.maxPrice || 150000000)) / 150000000) * 100}%)`
                   }}
                 ></div>
@@ -105,7 +105,7 @@ export default function MapFiltersSubheader({
                   min="0" 
                   max="150000000" 
                   step="1000000"
-                  value={filters.minPrice || 5000000} 
+                  value={filters.minPrice || 0} 
                   onChange={(e) => setFilters({...filters, minPrice: Math.min(Number(e.target.value), Number(filters.maxPrice || 150000000) - 1000000)})}
                   className="absolute left-1 right-1 h-1 w-[calc(100%-0.5rem)] appearance-none bg-transparent pointer-events-none z-20 custom-range-slider" 
                 />
@@ -115,14 +115,14 @@ export default function MapFiltersSubheader({
                   max="150000000" 
                   step="1000000"
                   value={filters.maxPrice || 150000000} 
-                  onChange={(e) => setFilters({...filters, maxPrice: Math.max(Number(e.target.value), Number(filters.minPrice || 5000000) + 1000000)})}
+                  onChange={(e) => setFilters({...filters, maxPrice: Math.max(Number(e.target.value), Number(filters.minPrice || 0) + 1000000)})}
                   className="absolute left-1 right-1 h-1 w-[calc(100%-0.5rem)] appearance-none bg-transparent pointer-events-none z-30 custom-range-slider" 
                 />
 
                 {/* Custom Thumbs (overlay logic) */}
                 <div 
                   className="absolute w-[22px] h-[22px] bg-[#2E3C8A] rounded-[4px] text-white flex items-center justify-center shadow-md pointer-events-none z-40 transform -translate-x-1/2"
-                  style={{ left: `calc(0.25rem + ${((Number(filters.minPrice || 5000000)) / 150000000) * 100}%)` }}
+                  style={{ left: `calc(0.25rem + ${((Number(filters.minPrice || 0)) / 150000000) * 100}%)` }}
                 >
                   <span className="text-[10px] font-bold tracking-tighter ml-[1px]">&lt;&gt;</span>
                 </div>

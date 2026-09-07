@@ -128,6 +128,9 @@ export default function PropertiesPage() {
     setLoading(true);
     try {
       const { sort, page, city, ...rest } = currentFilters;
+      if (Number(rest.maxPrice) >= 150000000) {
+        delete rest.maxPrice;
+      }
       const queryCity = city || (rest.locality ? CITY : undefined);
       const params = Object.fromEntries(
         Object.entries({ ...rest, city: queryCity, sort, page })
@@ -257,7 +260,7 @@ export default function PropertiesPage() {
 
 
       {view === 'map' || view === 'split' ? (
-        <div className="flex flex-col h-[calc(100vh-64px)] -mx-4 lg:-mx-8 overflow-hidden bg-slate-50 dark:bg-slate-900">
+        <div className="flex flex-col h-[calc(100vh-64px)] overflow-hidden bg-slate-50 dark:bg-slate-900">
           <MapFiltersSubheader 
             filters={filters} setFilters={setFilters} handleFilter={handleFilter} 
             activeMapDropdown={activeMapDropdown} setActiveMapDropdown={setActiveMapDropdown} 
