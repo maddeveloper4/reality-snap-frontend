@@ -3,7 +3,7 @@ import { FiCheck, FiX } from 'react-icons/fi';
 import { HYDERABAD_LOCALITIES } from '@/utils/locations';
 
 const filterOptions = {
-  propertyType: [{ value: 'apartment', label: 'Apartment' }, { value: 'villa', label: 'Villa' }, { value: 'house', label: 'House' }, { value: 'commercial', label: 'Commercial' }, { value: 'land', label: 'Land' }],
+  propertyType: [{ value: 'apartment', label: 'Apartment' }, { value: 'villa', label: 'Villa' }, { value: 'house', label: 'House' }, { value: 'commercial', label: 'Commercial' }, { value: 'plot', label: 'Plot' }, { value: 'land', label: 'Land' }],
   bedrooms: [{ value: '1', label: '1 BHK' }, { value: '2', label: '2 BHK' }, { value: '3', label: '3 BHK' }, { value: '4', label: '4 BHK' }, { value: '5', label: '5+ BHK' }],
   furnishing: [{ value: 'furnished', label: 'Furnished' }, { value: 'fully-furnished', label: 'Fully Furnished' }, { value: 'semi-furnished', label: 'Semi Furnished' }, { value: 'unfurnished', label: 'Unfurnished' }],
   possessionStatus: [{ value: 'ready_to_move', label: 'Ready to Move' }, { value: 'under_construction', label: 'Under Construction' }]

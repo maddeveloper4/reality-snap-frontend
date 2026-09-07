@@ -126,9 +126,10 @@ export default function PropertiesPage() {
   const fetchProperties = async (currentFilters = filters, currentPolygon = polygonPoints) => {
     setLoading(true);
     try {
-      const { sort, page, ...rest } = currentFilters;
+      const { sort, page, city, ...rest } = currentFilters;
+      const queryCity = city || (rest.locality ? CITY : undefined);
       const params = Object.fromEntries(
-        Object.entries({ ...rest, city: CITY, sort, page })
+        Object.entries({ ...rest, city: queryCity, sort, page })
           .filter(([_, v]) => v !== undefined && v !== null && v !== '')
       );
 
