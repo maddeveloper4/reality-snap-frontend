@@ -1,4 +1,4 @@
-
+import { useState } from 'react';
 import FloatingSearchBar from '@/components/common/FloatingSearchBar';
 import { FiMapPin, FiSearch, FiX, FiFilter } from 'react-icons/fi';
 
@@ -14,6 +14,16 @@ export default function PropertyHero({
   frequentSearches,
   setShowFilters,
 }) {
+  const [showTypeDropdown, setShowTypeDropdown] = useState(false);
+  const propertyTypes = [
+    { value: '', label: 'All Types' },
+    { value: 'apartment', label: 'Apartment' },
+    { value: 'villa', label: 'Villa' },
+    { value: 'house', label: 'House' },
+    { value: 'commercial', label: 'Commercial' },
+    { value: 'land', label: 'Plot/Land' },
+  ];
+
   return (
     <div className="relative w-full">
       <div className="absolute top-0 left-0 right-0 h-[calc(100vh-64px)] z-0 overflow-hidden">
@@ -74,9 +84,37 @@ export default function PropertyHero({
                 <div className="flex-1 flex items-center border border-slate-200 dark:border-slate-700 rounded-xl bg-white dark:bg-slate-800 relative shadow-sm">
                   
                   {/* Property Types Dropdown */}
-                  <div className="hidden md:flex items-center px-4 h-full border-r border-slate-200 dark:border-slate-700 text-sm font-semibold text-[#1D293D] dark:text-slate-200 shrink-0 cursor-pointer hover:bg-slate-50 dark:hover:bg-slate-700/50 rounded-l-xl">
-                    <span className="mr-2">Property Types</span>
-                    <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><path d="m6 9 6 6 6-6"/></svg>
+                  <div className="relative hidden md:flex h-full">
+                    <div 
+                      onClick={() => setShowTypeDropdown(!showTypeDropdown)}
+                      className="flex items-center px-4 h-full border-r border-slate-200 dark:border-slate-700 text-sm font-semibold text-[#1D293D] dark:text-slate-200 shrink-0 cursor-pointer hover:bg-slate-50 dark:hover:bg-slate-700/50 rounded-l-xl"
+                    >
+                      <span className="mr-2">
+                        {filters.propertyType 
+                          ? propertyTypes.find(t => t.value === filters.propertyType)?.label || 'Property Types'
+                          : 'Property Types'}
+                      </span>
+                      <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><path d="m6 9 6 6 6-6"/></svg>
+                    </div>
+                    {showTypeDropdown && (
+                      <>
+                        <div className="fixed inset-0 z-40" onClick={() => setShowTypeDropdown(false)}></div>
+                        <div className="absolute top-full left-0 mt-2 w-48 bg-white dark:bg-slate-900 rounded-xl shadow-xl border border-slate-100 dark:border-slate-800 py-2 z-50">
+                          {propertyTypes.map((type) => (
+                            <div 
+                              key={type.value}
+                              onClick={() => {
+                                setFilters({ ...filters, propertyType: type.value });
+                                setShowTypeDropdown(false);
+                              }}
+                              className={`px-4 py-2 text-sm cursor-pointer hover:bg-slate-50 dark:hover:bg-slate-800 ${filters.propertyType === type.value ? 'text-[#0E9B00] font-bold bg-[#ECFCE6] dark:bg-[#0E9B00]/10' : 'text-slate-700 dark:text-slate-300'}`}
+                            >
+                              {type.label}
+                            </div>
+                          ))}
+                        </div>
+                      </>
+                    )}
                   </div>
 
                   <div className="flex-1 flex items-center relative pl-4 md:pl-0">
