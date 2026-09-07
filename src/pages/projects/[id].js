@@ -11,7 +11,7 @@ import {
   FiHome, FiStar, FiCheckCircle, FiLayers, FiClock, FiBox, FiArrowLeft, FiArrowRight, FiPhone, FiDownload
 } from 'react-icons/fi';
 import { RiAuctionLine } from 'react-icons/ri';
-import WriteReviewModal from '@/components/reviews/WriteReviewModal';
+
 
 const PropertyMap = dynamic(() => import('@/components/map/PropertyMap'), {
   ssr: false,
