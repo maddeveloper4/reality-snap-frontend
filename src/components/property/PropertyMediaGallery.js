@@ -5,7 +5,7 @@ export default function PropertyMediaGallery({ property, activeImageIndex, setAc
   return (
     <div className="mb-8">
       {/* Main image/video/3D */}
-      <div className="w-full h-[400px] md:h-[500px] rounded-[24px] overflow-hidden relative cursor-pointer shadow-sm mb-4">
+      <div className="w-full h-[400px] md:h-[500px] rounded-[24px] overflow-hidden relative cursor-pointer shadow-sm mb-6">
         {activeMediaTab === '3d' && property.virtualTourUrl ? (
           <iframe src={property.virtualTourUrl} className="w-full h-full border-0" allowFullScreen allow="vr" />
         ) : property.media?.length > 0 ? (

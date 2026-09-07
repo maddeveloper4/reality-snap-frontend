@@ -1,7 +1,7 @@
 import React, { useEffect, useState } from 'react';
 import Head from 'next/head';
 import { useRouter } from 'next/router';
-import { FiSearch, FiChevronLeft } from 'react-icons/fi';
+import { FiSearch, FiChevronLeft, FiChevronRight } from 'react-icons/fi';
 import { auctionAPI } from '@/services/api';
 import AuctionCard from '@/components/auction/AuctionCard';
 
@@ -9,19 +9,18 @@ export default function AuctionSearchPage() {
   const router = useRouter();
   const [auctions, setAuctions] = useState([]);
   const [loading, setLoading] = useState(true);
+  const [page, setPage] = useState(1);
+  const [totalPages, setTotalPages] = useState(1);
 
   useEffect(() => {
     if (!router.isReady) return;
     const fetchAuctions = async () => {
       setLoading(true);
       try {
-        const params = { ...router.query };
+        const params = { ...router.query, page, limit: 12 };
         const res = await auctionAPI.getAll(params);
         let data = Array.isArray(res.data?.data) ? res.data.data : [];
-        if (params.status === 'upcoming') {
-          // Temporarily filter out completed in frontend if backend returns them
-          data = data.filter(a => a.status !== 'completed');
-        }
+        setTotalPages(res.data?.meta?.totalPages || 1);
         setAuctions(data);
       } catch (err) {
         console.error(err);
@@ -30,7 +29,7 @@ export default function AuctionSearchPage() {
       }
     };
     fetchAuctions();
-  }, [router.isReady, router.query]);
+  }, [router.isReady, router.query, page]);
 
   return (
     <div className="bg-slate-50 dark:bg-slate-900 min-h-screen pt-8 pb-20">
@@ -67,6 +66,35 @@ export default function AuctionSearchPage() {
             {auctions.map(auction => (
               <AuctionCard key={auction._id || auction.id} auction={auction} />
             ))}
+          </div>
+        )}
+
+        {/* Pagination */}
+        {!loading && totalPages > 1 && (
+          <div className="flex items-center justify-center gap-2 mt-12">
+            <button
+              onClick={() => setPage(Math.max(1, page - 1))}
+              disabled={page <= 1}
+              className="w-9 h-9 flex items-center justify-center rounded-lg border border-slate-200 dark:border-slate-700 text-slate-500 dark:text-slate-400 hover:bg-slate-100 dark:hover:bg-slate-800 disabled:opacity-40 disabled:cursor-not-allowed transition-colors"
+            >
+              <FiChevronLeft size={16} />
+            </button>
+            {Array.from({ length: Math.max(1, Math.min(totalPages, 10)) }, (_, i) => (
+              <button
+                key={i + 1}
+                onClick={() => setPage(i + 1)}
+                className={`w-9 h-9 flex items-center justify-center rounded-lg text-sm font-semibold transition-colors ${page === i + 1 ? 'bg-[#0E9B00] text-white' : 'border border-slate-200 dark:border-slate-700 text-slate-600 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-800'}`}
+              >
+                {i + 1}
+              </button>
+            ))}
+            <button
+              onClick={() => setPage(Math.min(totalPages, page + 1))}
+              disabled={page >= totalPages}
+              className="w-9 h-9 flex items-center justify-center rounded-lg border border-slate-200 dark:border-slate-700 text-slate-500 dark:text-slate-400 hover:bg-slate-100 dark:hover:bg-slate-800 disabled:opacity-40 disabled:cursor-not-allowed transition-colors"
+            >
+              <FiChevronRight size={16} />
+            </button>
           </div>
         )}
       </div>
