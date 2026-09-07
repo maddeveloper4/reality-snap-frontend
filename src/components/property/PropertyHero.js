@@ -57,13 +57,11 @@ export default function PropertyHero({
                   className={`px-6 py-2 text-sm font-semibold rounded-full transition-colors ${!isRent && !filters.propertyType && !filters.possessionStatus ? 'bg-[#0E9B00] text-white shadow-sm' : 'bg-slate-100 dark:bg-slate-700 hover:bg-slate-200 dark:hover:bg-slate-600 text-slate-700 dark:text-slate-200'}`}>
                   Buy
                 </button>
-                {isRent && (
-                  <button
-                    onClick={() => handleTabClick({ listingType: 'rent', propertyType: '', possessionStatus: '' })}
-                    className={`px-6 py-2 text-sm font-semibold rounded-full transition-colors ${isRent && !filters.propertyType && !filters.possessionStatus ? 'bg-[#0E9B00] text-white shadow-sm' : 'bg-slate-100 dark:bg-slate-700 hover:bg-slate-200 dark:hover:bg-slate-600 text-slate-700 dark:text-slate-200'}`}>
-                    Rent
-                  </button>
-                )}
+                <button
+                  onClick={() => handleTabClick({ listingType: 'rent', propertyType: '', possessionStatus: '' })}
+                  className={`px-6 py-2 text-sm font-semibold rounded-full transition-colors ${isRent && !filters.propertyType && !filters.possessionStatus ? 'bg-[#0E9B00] text-white shadow-sm' : 'bg-slate-100 dark:bg-slate-700 hover:bg-slate-200 dark:hover:bg-slate-600 text-slate-700 dark:text-slate-200'}`}>
+                  Rent
+                </button>
                 <button
                   onClick={() => handleTabClick({ propertyType: 'commercial', possessionStatus: '' })}
                   className={`px-6 py-2 text-sm font-semibold rounded-full transition-colors ${filters.propertyType === 'commercial' ? 'bg-[#0E9B00] text-white shadow-sm' : 'bg-slate-100 dark:bg-slate-700 hover:bg-slate-200 dark:hover:bg-slate-600 text-slate-700 dark:text-slate-200'}`}>

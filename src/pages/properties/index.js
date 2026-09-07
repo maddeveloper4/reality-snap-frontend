@@ -380,7 +380,7 @@ export default function PropertiesPage() {
           />
 
       <div className="relative z-10 bg-slate-50 dark:bg-[var(--background)] w-full pt-12 pb-20">
-        <div className="max-w-[1200px] mx-auto px-4">
+        <div className="w-full mx-auto px-4 lg:px-6 xl:px-8">
           <div className="flex flex-wrap items-center justify-between gap-3 mb-6">
             <div>
               <p className="text-sm font-semibold text-slate-900 dark:text-white">
