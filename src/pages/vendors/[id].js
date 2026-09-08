@@ -3,8 +3,8 @@ import { useRouter } from 'next/router';
 import { useAuth } from '@/context/AuthContext';
 import Link from 'next/link';
 import Head from 'next/head';
-import { vendorAPI, reviewAPI } from '@/services/api';
-import { FiStar, FiMapPin, FiPhone, FiChevronRight, FiClock, FiShield, FiX, FiCheckCircle, FiGlobe, FiCalendar, FiGrid } from 'react-icons/fi';
+import { vendorAPI, reviewAPI, userAPI } from '@/services/api';
+import { FiStar, FiMapPin, FiPhone, FiChevronRight, FiClock, FiShield, FiX, FiCheckCircle, FiGlobe, FiCalendar, FiGrid, FiHeart } from 'react-icons/fi';
 import toast from 'react-hot-toast';
 
 import WriteReviewModal from '@/components/reviews/WriteReviewModal';
@@ -14,7 +14,7 @@ import { getImageUrl } from '@/utils/media';
 
 export default function VendorDetailPage() {
   const router = useRouter();
-  const { user } = useAuth();
+  const { user, updateUser } = useAuth();
   const { id } = router.query;
 
   const [vendor, setVendor] = useState(null);
@@ -58,6 +58,37 @@ export default function VendorDetailPage() {
       setVendor(null);
       setReviews([]);
     } finally { setLoading(false); }
+  };
+
+  const isSaved = user?.savedVendors?.includes(id);
+
+  const toggleSave = async () => {
+    if (!user) {
+      toast.error('Please login to save vendors');
+      return;
+    }
+    
+    const newSavedVendors = isSaved 
+      ? (user.savedVendors || []).filter(vId => vId !== id)
+      : [...(user.savedVendors || []), id];
+      
+    updateUser({ savedVendors: newSavedVendors });
+
+    try {
+      if (isSaved) {
+        await userAPI.unsaveVendor(id);
+        toast.success('Vendor removed from saved list');
+      } else {
+        await userAPI.saveVendor(id);
+        toast.success('Vendor saved successfully');
+      }
+    } catch (err) {
+      const revertVendors = isSaved 
+        ? [...(user.savedVendors || []), id]
+        : (user.savedVendors || []).filter(vId => vId !== id);
+      updateUser({ savedVendors: revertVendors });
+      toast.error('Failed to update saved status');
+    }
   };
 
   const handleRequestQuote = async () => {
@@ -152,10 +183,19 @@ export default function VendorDetailPage() {
                 <FiMapPin className="text-[#0E9B00]" size={16} /> {vendor.address?.city || 'Mega Hills, Madhapur, Hyderabad'}
               </p>
             </div>
-            <div className="flex items-center gap-2 md:pt-1">
-              <FiStar className="text-[#FF9900] fill-[#FF9900]" size={20} />
-              <span className="text-lg font-bold text-[#1D293D] dark:text-white">{vendor.rating?.toFixed(1) || '4.4'}</span>
-              <span className="text-sm font-medium text-[#626A78] dark:text-slate-400">({vendor.reviewCount || 245} Reviews)</span>
+            <div className="flex items-center gap-4 md:pt-1">
+              <div className="flex items-center gap-2">
+                <FiStar className="text-[#FF9900] fill-[#FF9900]" size={20} />
+                <span className="text-lg font-bold text-[#1D293D] dark:text-white">{vendor.rating?.toFixed(1) || '4.4'}</span>
+                <span className="text-sm font-medium text-[#626A78] dark:text-slate-400">({vendor.reviewCount || 245} Reviews)</span>
+              </div>
+              <button 
+                onClick={toggleSave} 
+                className={`w-10 h-10 rounded-full flex items-center justify-center shadow-sm border transition-all ${isSaved ? 'bg-rose-50 border-rose-200 text-rose-500' : 'bg-white dark:bg-slate-900 border-slate-200 dark:border-slate-700 text-slate-400 hover:text-rose-500 hover:border-rose-200'}`}
+                title={isSaved ? "Remove from Saved" : "Save Vendor"}
+              >
+                <FiHeart size={18} className={isSaved ? 'fill-rose-500' : ''} />
+              </button>
             </div>
           </div>
 

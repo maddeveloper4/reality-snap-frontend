@@ -1,4 +1,4 @@
-import { FiBarChart2, FiPlus, FiList, FiUsers, FiCreditCard, FiSettings, FiMessageSquare, FiHelpCircle, FiGlobe, FiDollarSign, FiBriefcase, FiShield, FiFileText, FiStar, FiCpu, FiTrendingUp } from 'react-icons/fi';
+import { FiBarChart2, FiPlus, FiList, FiUsers, FiCreditCard, FiSettings, FiMessageSquare, FiHelpCircle, FiGlobe, FiDollarSign, FiBriefcase, FiShield, FiFileText, FiStar, FiCpu, FiTrendingUp, FiHeart } from 'react-icons/fi';
 
 /**
  * Role-aware dashboard sidebar links.
@@ -51,7 +51,8 @@ export function getDashboardLinks(role) {
       { href: '/dashboard/leads', label: 'My Leads & Inquiries', icon: FiUsers },
       { href: '/dashboard/chat', label: 'Messages', icon: FiMessageSquare },
       { href: '/dashboard/reviews', label: 'My Reviews', icon: FiStar },
-      { href: '/dashboard/saved-properties', label: 'Saved Properties', icon: FiList },
+      { href: '/dashboard/saved-properties', label: 'Saved Properties', icon: FiHeart },
+      { href: '/dashboard/saved-vendors', label: 'Saved Vendors', icon: FiStar },
       { href: '/dashboard/saved-searches', label: 'Saved Searches', icon: FiList },
       { href: '/dashboard/auctions', label: 'My Registered Auctions', icon: FiDollarSign },
       { href: '/dashboard/won-auctions', label: 'Won Auctions', icon: FiTrendingUp },
