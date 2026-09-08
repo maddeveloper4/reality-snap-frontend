@@ -543,7 +543,7 @@ export default function VendorsPage() {
                                     <div className="w-[18px] h-[18px] bg-[#1D293D] rounded-full flex items-center justify-center">
                                       <FiCheck className="text-white w-3 h-3" strokeWidth={3} />
                                     </div>
-                                    {vendor.completedProjects || '0' }+ Projects
+                                    {vendor.completedProjects}+ Projects
                                   </span>
                                 )}
                               </div>
