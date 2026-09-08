@@ -494,6 +494,9 @@ export const userAPI = {
   clearSearchHistory: () => api.delete('/users/search-history'),
   changePasswordV2: (data) => api.post('/users/change-password', data),
   saveSearch: (data) => api.post('/users/save-search', data),
+  saveVendor: (id) => api.post(`/users/saved-vendors/${id}`),
+  unsaveVendor: (id) => api.delete(`/users/saved-vendors/${id}`),
+  getSavedVendors: () => api.get('/users/saved-vendors'),
 };
 
 export const analyticsAPI = {
