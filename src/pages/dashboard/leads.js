@@ -45,7 +45,7 @@ export default function DashboardLeads() {
     if (authLoading) return;
     if (!user) router.push('/auth/login'); 
     else fetchLeads(); 
-  }, [user, statusFilter, typeFilter, debouncedSearch, startDate, endDate]);
+  }, [user, authLoading, statusFilter, typeFilter, debouncedSearch, startDate, endDate]);
 
   const fetchLeads = async () => {
     try {
@@ -96,8 +96,7 @@ export default function DashboardLeads() {
     } catch (err) { console.error(err); }
   };
 
-  if (authLoading) return;
-    if (!user) return null;
+  if (authLoading || !user) return null;
 
   return (
     <div className="min-h-screen bg-slate-50 dark:bg-[var(--background)]">

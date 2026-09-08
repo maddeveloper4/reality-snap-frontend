@@ -22,6 +22,19 @@ type CustomFixtures = {
 };
 
 export const test = baseTest.extend<CustomFixtures>({
+  page: async ({ page }, use) => {
+    await page.addInitScript(() => {
+      try {
+        window.localStorage.setItem('cookie-consent', JSON.stringify({
+          necessary: true,
+          analytics: true,
+          marketing: true,
+          ts: Date.now()
+        }));
+      } catch (e) {}
+    });
+    await use(page);
+  },
   homePage: async ({ page }, use) => {
     await use(new HomePage(page));
   },
