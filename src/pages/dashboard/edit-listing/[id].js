@@ -194,11 +194,15 @@ export default function EditListingPage() {
         };
       }
 
+      const validPropertyTypes = ['apartment', 'villa', 'plot', 'commercial', 'office', 'land', 'house', 'independent_house', 'penthouse', 'studio', 'shop', 'warehouse', 'residential_plot', 'commercial_plot', 'agricultural_land', 'residential', 'factory', 'industrial_plot', 'cold_storage', 'hotel_resort', 'serviced_apartment', 'builder_floor'];
+      const resolvedPropertyType = validPropertyTypes.includes(form.propertySubType) 
+        ? form.propertySubType 
+        : (validPropertyTypes.includes(form.propertyType) ? form.propertyType : 'residential');
+
       const payload = {
         title: form.title,
         description: form.description,
-        // Backend now natively supports all sub-types as valid propertyType values
-        propertyType: form.propertySubType || form.propertyType,
+        propertyType: resolvedPropertyType,
         propertySubType: form.propertySubType,
         listingType: form.listingType === 'buy' ? 'sale' : form.listingType,
         price: Number(form.price),
@@ -224,8 +228,7 @@ export default function EditListingPage() {
           floorNumber: Number(form.floor) || undefined,
           totalFloors: form.totalFloors ? Number(form.totalFloors) : undefined,
           areaSqFt: Number(form.size) || 0,
-          // Backend now accepts 'furnished' directly (no underscore replacement needed)
-          furnishing: form.furnishing === 'semi_furnished' ? 'semi-furnished' : form.furnishing,
+          furnishing: form.furnishing ? form.furnishing.replace(/_/g, '-') : undefined,
           parking: (Number(form.parking.covered) || 0) + (Number(form.parking.open) || 0),
           facing: form.facing || undefined,
           age: form.age || undefined,
