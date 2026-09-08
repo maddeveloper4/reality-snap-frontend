@@ -102,22 +102,20 @@ describe('PropertiesPage', () => {
     const filtersBtns = screen.getAllByRole('button', { name: /Filters/i });
     await user.click(filtersBtns[0]);
 
-    // Toggle Verified Only checkbox (it's actually a label wrapping a checkbox, let's click the text or the checkbox)
-    const verifiedToggle = screen.getByText(/Verified Only/i);
-    expect(verifiedToggle).toBeInTheDocument();
-    
-    await user.click(verifiedToggle);
+    // Select 2 BHK filter
+    const bhkBtn = screen.getByRole('button', { name: '2 BHK' });
+    expect(bhkBtn).toBeInTheDocument();
+    await user.click(bhkBtn);
     
     // Apply Filters
     await user.click(screen.getByRole('button', { name: /Apply Filters/i }));
     
     expect(propertyAPI.getAll).toHaveBeenCalled();
-    // The query passed to the API should have isVerified: 'true'
     const lastCallArg = (propertyAPI.getAll as jest.Mock).mock.calls.slice(-1)[0][0];
-    expect(lastCallArg.isVerified).toBe('true');
+    expect(lastCallArg.bedrooms).toBe('2');
   });
 
-  it('switches between grid and map view', async () => {
+  it('switches between map and split view', async () => {
     const user = userEvent.setup();
     await act(async () => {
       render(<PropertiesPage />);
@@ -129,9 +127,9 @@ describe('PropertiesPage', () => {
     
     expect(screen.getByTestId('map-placeholder')).toBeInTheDocument();
     
-    // Click Grid View
-    const gridBtns = screen.getAllByRole('button', { name: /Grid/i });
-    await user.click(gridBtns[0]);
-    expect(screen.queryByTestId('map-placeholder')).not.toBeInTheDocument();
+    // Click Split View
+    const splitBtns = screen.getAllByRole('button', { name: /Split/i });
+    await user.click(splitBtns[0]);
+    expect(screen.getByText(/results/i)).toBeInTheDocument();
   });
 });

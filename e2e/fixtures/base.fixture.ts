@@ -2,11 +2,23 @@ import { test as baseTest } from '@playwright/test';
 import { HomePage } from '../models/HomePage';
 import { LoginPage } from '../models/LoginPage';
 import { PropertiesPage } from '../models/PropertiesPage';
+import { PropertyDetailPage } from '../models/PropertyDetailPage';
+import { DashboardPage } from '../models/DashboardPage';
+import { RegisterPage } from '../models/RegisterPage';
+import { CreateListingPage } from '../models/CreateListingPage';
+import { LeadsPage } from '../models/LeadsPage';
+import { AdminDashboardPage } from '../models/AdminDashboardPage';
 
 type CustomFixtures = {
   homePage: HomePage;
   loginPage: LoginPage;
   propertiesPage: PropertiesPage;
+  propertyDetailPage: PropertyDetailPage;
+  dashboardPage: DashboardPage;
+  registerPage: RegisterPage;
+  createListingPage: CreateListingPage;
+  leadsPage: LeadsPage;
+  adminDashboardPage: AdminDashboardPage;
 };
 
 export const test = baseTest.extend<CustomFixtures>({
@@ -18,6 +30,24 @@ export const test = baseTest.extend<CustomFixtures>({
   },
   propertiesPage: async ({ page }, use) => {
     await use(new PropertiesPage(page));
+  },
+  propertyDetailPage: async ({ page }, use) => {
+    await use(new PropertyDetailPage(page));
+  },
+  dashboardPage: async ({ page }, use) => {
+    await use(new DashboardPage(page));
+  },
+  registerPage: async ({ page }, use) => {
+    await use(new RegisterPage(page));
+  },
+  createListingPage: async ({ page }, use) => {
+    await use(new CreateListingPage(page));
+  },
+  leadsPage: async ({ page }, use) => {
+    await use(new LeadsPage(page));
+  },
+  adminDashboardPage: async ({ page }, use) => {
+    await use(new AdminDashboardPage(page));
   },
 });
 

@@ -51,7 +51,7 @@ export default function DashboardSettings() {
     };
     fetchPrefs();
     fetchAddresses();
-  }, [user, router]);
+  }, [user, authLoading, router]);
 
   if (!user) return null;
 
