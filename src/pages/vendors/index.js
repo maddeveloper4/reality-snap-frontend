@@ -4,7 +4,7 @@ import Head from 'next/head';
 import { vendorAPI } from '@/services/api';
 import { CITY } from '@/utils/locations';
 import {
-  FiSearch, FiMapPin, FiStar, FiChevronDown, FiHeart, FiShield, FiBriefcase, FiCheckCircle
+  FiSearch, FiMapPin, FiStar, FiChevronDown, FiHeart, FiShield, FiBriefcase, FiCheckCircle, FiCheck
 } from 'react-icons/fi';
 import {
   MdOutlineDesignServices, MdOutlineElectricalServices,
@@ -446,8 +446,8 @@ export default function VendorsPage() {
                             {/* Top Image */}
                             <div className="h-44 bg-slate-200 dark:bg-slate-700 relative">
                               <img src={vendor.coverImage || vendor.banner || vendor.image || vendor.logo || `https://via.placeholder.com/600x400?text=${vendor.name}`} alt={vendor.name} className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500" />
-                              <div className="absolute top-3 left-3 bg-white dark:bg-slate-900 px-3 py-1.5 rounded-full shadow-sm flex items-center">
-                                <span className="text-[10px] font-bold text-[#1D293D] tracking-wide">{vendor.category?.replace(/_/g, ' ') || 'Electrical Installation'}</span>
+                              <div className="absolute top-3 left-3 bg-[#F0FDF4] px-3 py-1.5 rounded-full shadow-sm flex items-center">
+                                <span className="text-[11px] font-bold text-[#1D293D] capitalize">{vendor.category?.replace(/_/g, ' ') || 'Interiors'}</span>
                               </div>
                               <button className="absolute top-3 right-3 w-8 h-8 rounded-full bg-slate-900/50 backdrop-blur-sm flex items-center justify-center text-white hover:text-[#FF1F2A] hover:bg-white dark:hover:bg-slate-900 transition-colors">
                                 <FiHeart size={16} />
@@ -472,15 +472,21 @@ export default function VendorsPage() {
                                 {vendor.address?.city || 'Hyderabad'}
                               </div>
 
-                              <div className="flex gap-2 text-[10px] text-[#0E9B00] font-bold mb-5 min-h-[24px]">
+                              <div className="flex gap-2 text-[11px] text-[#1D293D] font-medium mb-5 min-h-[24px]">
                                 {vendor.isVerified && (
-                                  <span className="px-2 py-1 bg-[#ECFCE6] border border-[#0E9B00]/20 rounded-full flex items-center gap-1">
-                                    <FiShield size={12} /> Verified Vendor
+                                  <span className="pl-1 pr-2.5 py-1 bg-[#F0FDF4] rounded-full flex items-center gap-1.5">
+                                    <div className="w-[18px] h-[18px] bg-[#1D293D] rounded-full flex items-center justify-center">
+                                      <FiCheck className="text-white w-3 h-3" strokeWidth={3} />
+                                    </div>
+                                    Verified Vendor
                                   </span>
                                 )}
                                 {vendor.completedProjects > 0 && (
-                                  <span className="px-2 py-1 bg-[#ECFCE6] border border-[#0E9B00]/20 rounded-full flex items-center gap-1">
-                                    <FiBriefcase size={12} /> {vendor.completedProjects}+ Projects
+                                  <span className="pl-1 pr-2.5 py-1 bg-[#F0FDF4] rounded-full flex items-center gap-1.5">
+                                    <div className="w-[18px] h-[18px] bg-[#1D293D] rounded-full flex items-center justify-center">
+                                      <FiCheck className="text-white w-3 h-3" strokeWidth={3} />
+                                    </div>
+                                    {vendor.completedProjects}+ Projects
                                   </span>
                                 )}
                               </div>
