@@ -73,12 +73,9 @@ export default function SavedSearchesPage() {
   return (
     <>
       <Head><title>Saved Searches · Reality Snap Dashboard</title></Head>
-      <div className="min-h-screen bg-slate-50 dark:bg-[var(--background)]">
-        <div className="flex">
-          <DashboardSidebar />
-          <main className="flex-1 p-8 lg:ml-64">
-            <div className="max-w-6xl mx-auto">
-              <div className="mb-8 flex items-center justify-between">
+      <div className="p-8">
+        <div className="max-w-6xl mx-auto">
+          <div className="mb-8 flex items-center justify-between">
                 <div>
                   <h1 className="text-3xl font-bold text-slate-900 dark:text-white">Saved Searches</h1>
                   <p className="text-slate-500 dark:text-slate-400 mt-1">Manage your saved map filters and alerts</p>
@@ -139,8 +136,6 @@ export default function SavedSearchesPage() {
                 </div>
               )}
             </div>
-          </main>
-        </div>
       </div>
     </>
   );
