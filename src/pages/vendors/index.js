@@ -1,7 +1,9 @@
 import { useState, useEffect, useRef } from 'react';
 import Link from 'next/link';
 import Head from 'next/head';
-import { vendorAPI } from '@/services/api';
+import { vendorAPI, userAPI } from '@/services/api';
+import { useAuth } from '@/context/AuthContext';
+import toast from 'react-hot-toast';
 import { CITY } from '@/utils/locations';
 import {
   FiSearch, FiMapPin, FiStar, FiChevronDown, FiHeart, FiShield, FiBriefcase, FiCheckCircle, FiCheck
@@ -25,6 +27,8 @@ const categories = [
 ];
 
 export default function VendorsPage() {
+  const { user } = useAuth();
+  const [savedVendorIds, setSavedVendorIds] = useState(new Set());
   const [vendors, setVendors] = useState([]);
   const [total, setTotal] = useState(0);
   const [page, setPage] = useState(1);
@@ -68,6 +72,56 @@ export default function VendorsPage() {
   useEffect(() => { setPage(1); }, [selectedCategory, rating, selectedLocations, selectedSpecializations, minPrice, maxPrice, searchSpec, search]);
 
   useEffect(() => { fetchVendors(); }, [selectedCategory, rating, selectedLocations, selectedSpecializations, minPrice, maxPrice, searchSpec, search, page]);
+
+  useEffect(() => {
+    if (user) {
+      fetchSavedVendors();
+    } else {
+      setSavedVendorIds(new Set());
+    }
+  }, [user]);
+
+  const fetchSavedVendors = async () => {
+    try {
+      const { data } = await userAPI.getSavedVendors();
+      setSavedVendorIds(new Set(data.data.map(v => v._id)));
+    } catch (err) {
+      console.error('Failed to fetch saved vendors');
+    }
+  };
+
+  const toggleSave = async (vendorId, e) => {
+    e.preventDefault();
+    e.stopPropagation();
+    if (!user) {
+      toast.error('Please login to save vendors');
+      return;
+    }
+    const isSaved = savedVendorIds.has(vendorId);
+    
+    // Optimistic update
+    const newSet = new Set(savedVendorIds);
+    if (isSaved) newSet.delete(vendorId);
+    else newSet.add(vendorId);
+    setSavedVendorIds(newSet);
+
+    try {
+      if (isSaved) {
+        await userAPI.unsaveVendor(vendorId);
+        toast.success('Vendor removed from saved list');
+      } else {
+        await userAPI.saveVendor(vendorId);
+        toast.success('Vendor saved successfully');
+      }
+    } catch (err) {
+      // Revert on failure
+      const revertSet = new Set(savedVendorIds);
+      if (isSaved) revertSet.add(vendorId);
+      else revertSet.delete(vendorId);
+      setSavedVendorIds(revertSet);
+      toast.error('Failed to update saved status');
+    }
+  };
 
   const fetchVendors = async () => {
     setLoading(true);
@@ -449,8 +503,11 @@ export default function VendorsPage() {
                               <div className="absolute top-3 left-3 bg-[#F0FDF4] px-3 py-1.5 rounded-full shadow-sm flex items-center">
                                 <span className="text-[11px] font-bold text-[#1D293D] capitalize">{vendor.category?.replace(/_/g, ' ') || 'Interiors'}</span>
                               </div>
-                              <button className="absolute top-3 right-3 w-8 h-8 rounded-full bg-slate-900/50 backdrop-blur-sm flex items-center justify-center text-white hover:text-[#FF1F2A] hover:bg-white dark:hover:bg-slate-900 transition-colors">
-                                <FiHeart size={16} />
+                              <button 
+                                onClick={(e) => toggleSave(vendor._id, e)}
+                                className={`absolute top-3 right-3 w-8 h-8 rounded-full flex items-center justify-center transition-colors ${savedVendorIds.has(vendor._id) ? 'bg-white text-[#FF1F2A] shadow-md' : 'bg-slate-900/50 backdrop-blur-sm text-white hover:text-[#FF1F2A] hover:bg-white dark:hover:bg-slate-900'}`}
+                              >
+                                <FiHeart size={16} className={savedVendorIds.has(vendor._id) ? 'fill-[#FF1F2A]' : ''} />
                               </button>
                             </div>
 
