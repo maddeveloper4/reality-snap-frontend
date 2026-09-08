@@ -42,6 +42,7 @@ export default function VendorsPage() {
   const [locationSearch, setLocationSearch] = useState('');
   const [selectedLocations, setSelectedLocations] = useState([]);
   const [selectedSpecializations, setSelectedSpecializations] = useState([]);
+  const [selectedSubcategories, setSelectedSubcategories] = useState([]);
   const [minPrice, setMinPrice] = useState(50000);
   const [maxPrice, setMaxPrice] = useState(1000000);
 
@@ -232,67 +233,79 @@ export default function VendorsPage() {
 
                 {/* Sidebar Filters */}
                 <div className="w-full lg:w-64 shrink-0">
-                  <div className="flex items-center justify-between mb-6">
-                    <h2 className="text-xl font-bold text-[#1D293D]">Filters</h2>
+                  <div className="flex items-center justify-between mb-6 border-b border-slate-200 dark:border-slate-800 pb-4">
+                    <h2 className="text-lg font-bold text-[#1D293D] dark:text-white">Filters</h2>
                     <button
                       onClick={() => {
                         setSelectedLocations([]);
                         setSelectedSpecializations([]);
+                        setSelectedSubcategories([]);
                         setRating('');
                         setMinPrice(50000);
                         setMaxPrice(1000000);
                         setLocationSearch('');
                       }}
-                      className="text-sm font-bold text-[#0E9B00] hover:underline"
+                      className="text-xs font-bold text-[#0E9B00] hover:underline"
                     >
                       Clear All
                     </button>
                   </div>
 
-                  <div className="space-y-8">
+                  <div className="space-y-6">
 
                     {/* Subcategory */}
-                    <div>
-                      <h3 className="text-sm font-bold text-[#1D293D] mb-4">Subcategory</h3>
+                    <div className="border-b border-slate-200 dark:border-slate-800 pb-6">
+                      <h3 className="text-[13px] font-bold text-[#1D293D] dark:text-white mb-4">Subcategory</h3>
+                      <div className="flex flex-wrap gap-2">
+                        {['Electrical Installation', 'Lighting Installation', 'Solar Solutions', 'CCTV Installation', 'EV Charging Station', 'Generator & Inverter', 'Electrical Maintenance', 'Smart Home Automation'].map(sub => {
+                          const isSelected = selectedSubcategories.includes(sub);
+                          return (
+                            <span
+                              key={sub}
+                              onClick={() => setSelectedSubcategories(prev => isSelected ? prev.filter(s => s !== sub) : [...prev, sub])}
+                              className={`px-3 py-1.5 rounded-full text-[10px] font-bold cursor-pointer transition-colors ${isSelected ? 'bg-[#0E9B00] text-white border border-[#0E9B00]' : 'bg-[#F8F9FA] dark:bg-slate-800 text-[#4B566B] dark:text-slate-300 border border-[#E6E9ED] dark:border-slate-700 hover:border-[#0E9B00]'}`}
+                            >
+                              {sub}
+                            </span>
+                          );
+                        })}
+                      </div>
+                    </div>
 
-                      <div className="flex flex-col gap-4">
-                        <div>
-                          <p className="text-xs font-bold text-[#1D293D] mb-2">Location</p>
-                          <div className="relative mb-3">
-                            <FiSearch className="absolute left-3 top-1/2 -translate-y-1/2 text-slate-400 size-3.5" />
-                            <input
-                              type="text"
-                              placeholder="Search location"
-                              value={locationSearch}
-                              onChange={(e) => setLocationSearch(e.target.value)}
-                              className="w-full pl-8 py-2 bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-lg text-xs focus:outline-none focus:border-[#0E9B00]"
-                            />
-                          </div>
-                          <div className="space-y-2 max-h-48 overflow-y-auto scrollbar-hide">
-                            {['Kukatpally', 'Secunderabad', 'Madhapur', 'Gachibowli', 'Jubilee Hills', 'Banjara Hills']
-                              .filter(loc => loc.toLowerCase().includes(locationSearch.toLowerCase()))
-                              .map(loc => {
-                                const isSelected = selectedLocations.includes(loc);
-                                return (
-                                  <label key={loc} className="flex items-center gap-2 cursor-pointer group" onClick={(e) => {
-                                    e.preventDefault();
-                                    setSelectedLocations(prev => isSelected ? prev.filter(l => l !== loc) : [...prev, loc]);
-                                  }}>
-                                    <div className={`w-4 h-4 rounded border flex items-center justify-center ${isSelected ? 'border-[#0E9B00] bg-[#0E9B00]' : 'border-slate-300 dark:border-slate-700 group-hover:border-[#0E9B00]'}`}>
-                                      {isSelected && <FiCheckCircle size={12} className="text-white" />}
-                                    </div>
-                                    <span className="text-sm text-[#4B566B]">{loc}</span>
-                                  </label>
-                                );
-                              })}
-                          </div>
-                        </div>
+                    {/* Location */}
+                    <div className="border-b border-slate-200 dark:border-slate-800 pb-6">
+                      <h3 className="text-[13px] font-bold text-[#1D293D] dark:text-white mb-4">Location</h3>
+                      <div className="relative mb-4">
+                        <FiSearch className="absolute left-3 top-1/2 -translate-y-1/2 text-[#4B566B] size-3.5" />
+                        <input
+                          type="text"
+                          placeholder="Search location"
+                          value={locationSearch}
+                          onChange={(e) => setLocationSearch(e.target.value)}
+                          className="w-full pl-8 py-2 bg-white dark:bg-slate-900 border border-[#E6E9ED] dark:border-slate-800 rounded-lg text-xs font-medium text-[#1D293D] dark:text-white placeholder-[#626A78] focus:outline-none focus:border-[#0E9B00]"
+                        />
+                      </div>
+                      <div className="flex flex-wrap gap-2">
+                        {['Hyderabad', 'Secunderabad', 'Kondapur', 'Madhapur', 'HITEC City', 'Banjara Hills', 'Gachibowli']
+                          .filter(loc => loc.toLowerCase().includes(locationSearch.toLowerCase()))
+                          .map(loc => {
+                            const isSelected = selectedLocations.includes(loc);
+                            return (
+                              <button
+                                key={loc}
+                                onClick={() => setSelectedLocations(prev => isSelected ? prev.filter(l => l !== loc) : [...prev, loc])}
+                                className={`flex items-center gap-1.5 px-3 py-1.5 rounded-full text-[10px] font-bold transition-colors ${isSelected ? 'bg-[#2B3C9B] text-white border border-[#2B3C9B]' : 'bg-[#F8F9FA] dark:bg-slate-800 text-[#4B566B] dark:text-slate-300 border border-[#E6E9ED] dark:border-slate-700 hover:border-[#2B3C9B]'}`}
+                              >
+                                {loc} {isSelected ? <FiCheckCircle size={10} /> : <span className="text-slate-400 font-normal">+</span>}
+                              </button>
+                            );
+                          })}
                       </div>
                     </div>
 
                     {/* Specialization */}
-                    <div>
-                      <h3 className="text-sm font-bold text-[#1D293D] mb-3">Specialization</h3>
+                    <div className="border-b border-slate-200 dark:border-slate-800 pb-6">
+                      <h3 className="text-[13px] font-bold text-[#1D293D] dark:text-white mb-4">Specialization</h3>
                       <div className="flex flex-wrap gap-2">
                         {['Residential Interiors', 'Commercial Spaces', 'Turnkey Projects'].map(spec => {
                           const isSelected = selectedSpecializations.includes(spec);
@@ -300,7 +313,7 @@ export default function VendorsPage() {
                             <span
                               key={spec}
                               onClick={() => setSelectedSpecializations(prev => isSelected ? prev.filter(s => s !== spec) : [...prev, spec])}
-                              className={`px-3 py-1.5 border rounded-lg text-[11px] font-bold cursor-pointer transition-colors ${isSelected ? 'border-[#0E9B00] bg-[#0E9B00] text-white' : 'border-slate-200 dark:border-slate-800 text-[#4B566B] bg-white dark:bg-slate-900 hover:border-[#0E9B00]'}`}
+                              className={`px-3 py-1.5 rounded-full text-[10px] font-bold cursor-pointer transition-colors ${isSelected ? 'bg-[#2B3C9B] text-white border border-[#2B3C9B]' : 'bg-[#F8F9FA] dark:bg-slate-800 text-[#4B566B] dark:text-slate-300 border border-[#E6E9ED] dark:border-slate-700 hover:border-[#2B3C9B]'}`}
                             >
                               {spec}
                             </span>
@@ -310,30 +323,34 @@ export default function VendorsPage() {
                     </div>
 
                     {/* Rating */}
-                    <div>
-                      <h3 className="text-sm font-bold text-[#1D293D] mb-3">Rating</h3>
-                      <div className="space-y-2">
-                        {[5, 4, 3, 2, 1].map(stars => (
-                          <label key={stars} className="flex items-center gap-2 cursor-pointer group" onClick={() => setRating(stars === Number(rating) ? '' : stars.toString())}>
-                            <div className={`w-4 h-4 rounded border flex items-center justify-center ${Number(rating) === stars ? 'border-[#0E9B00] bg-[#0E9B00]' : 'border-slate-300 dark:border-slate-700 group-hover:border-[#0E9B00]'}`}>
-                              {Number(rating) === stars && <FiCheckCircle size={12} className="text-white" />}
-                            </div>
-                            <div className="flex gap-0.5">
-                              {[...Array(5)].map((_, i) => <FiStar key={i} className={i < stars ? "fill-[#0E9B00] text-[#0E9B00]" : "text-slate-200"} size={12} />)}
-                            </div>
-                          </label>
-                        ))}
+                    <div className="border-b border-slate-200 dark:border-slate-800 pb-6">
+                      <h3 className="text-[13px] font-bold text-[#1D293D] dark:text-white mb-4">Rating</h3>
+                      <div className="flex flex-wrap gap-2">
+                        {[5, 4, 3, 2, 1].map(stars => {
+                          const isSelected = Number(rating) === stars;
+                          return (
+                            <button
+                              key={stars}
+                              onClick={() => setRating(isSelected ? '' : stars.toString())}
+                              className={`flex items-center gap-1.5 px-3 py-2 rounded-full text-[11px] font-bold transition-colors ${isSelected ? 'bg-[#2B3C9B] text-white border border-[#2B3C9B]' : 'bg-[#F8F9FA] dark:bg-slate-800 text-[#4B566B] dark:text-slate-300 border border-[#E6E9ED] dark:border-slate-700 hover:border-[#2B3C9B]'}`}
+                            >
+                              {stars} 
+                              <div className="flex gap-0.5">
+                                {[...Array(5)].map((_, i) => <FiStar key={i} className={i < stars ? "fill-current" : "fill-slate-300 text-slate-300"} size={10} />)}
+                              </div>
+                            </button>
+                          );
+                        })}
                       </div>
                     </div>
 
                     {/* Price Range */}
                     <div>
-                      <h3 className="text-sm font-bold text-[#1D293D] mb-4">Price Range</h3>
-                      <div className="flex justify-between items-center text-xs font-bold text-[#4B566B] mb-2">
-                        <span>₹{(minPrice / 1000).toFixed(0)}k</span>
-                        <span>₹{(maxPrice / 100000).toFixed(1)}L+</span>
+                      <div className="flex justify-between items-center mb-4">
+                        <h3 className="text-[13px] font-bold text-[#1D293D] dark:text-white">Price Range</h3>
+                        <span className="text-[10px] font-bold text-[#1D293D] dark:text-white">₹{(minPrice / 100000).toFixed(1)} L - ₹{(maxPrice / 10000000).toFixed(1)} Cr</span>
                       </div>
-                      <div className="w-full relative py-4">
+                      <div className="w-full relative py-2">
                         <input
                           type="range"
                           min="50000"
@@ -355,15 +372,15 @@ export default function VendorsPage() {
                           style={{ cursor: 'pointer' }}
                         />
                         {/* Visual Track */}
-                        <div className="absolute top-1/2 -translate-y-1/2 left-0 right-0 h-1.5 bg-slate-200 dark:bg-slate-700 rounded-full pointer-events-none z-10">
+                        <div className="absolute top-1/2 -translate-y-1/2 left-0 right-0 h-1 bg-[#E6E9ED] dark:bg-slate-700 rounded-full pointer-events-none z-10">
                           <div
-                            className="absolute h-full bg-[#0E9B00] rounded-full"
+                            className="absolute h-full bg-[#2B3C9B] rounded-full"
                             style={{ left: `${((minPrice - 50000) / 950000) * 100}%`, right: `${100 - ((maxPrice - 50000) / 950000) * 100}%` }}
                           ></div>
                         </div>
                         {/* Thumbs */}
-                        <div className="absolute top-1/2 -translate-y-1/2 w-4 h-4 bg-white dark:bg-slate-900 border-2 border-[#0E9B00] rounded-full shadow-sm pointer-events-none z-30" style={{ left: `calc(${((minPrice - 50000) / 950000) * 100}% - 8px)` }}></div>
-                        <div className="absolute top-1/2 -translate-y-1/2 w-4 h-4 bg-white dark:bg-slate-900 border-2 border-[#0E9B00] rounded-full shadow-sm pointer-events-none z-30" style={{ left: `calc(${((maxPrice - 50000) / 950000) * 100}% - 8px)` }}></div>
+                        <div className="absolute top-1/2 -translate-y-1/2 w-3.5 h-3.5 bg-[#2B3C9B] rounded-full shadow-sm pointer-events-none z-30" style={{ left: `calc(${((minPrice - 50000) / 950000) * 100}% - 7px)` }}></div>
+                        <div className="absolute top-1/2 -translate-y-1/2 w-3.5 h-3.5 bg-[#2B3C9B] rounded-full shadow-sm pointer-events-none z-30" style={{ left: `calc(${((maxPrice - 50000) / 950000) * 100}% - 7px)` }}></div>
                       </div>
                     </div>
 
@@ -394,13 +411,12 @@ export default function VendorsPage() {
                           <div key={vendor._id} className="bg-white dark:bg-slate-900 rounded-2xl border border-slate-200 dark:border-slate-800 shadow-sm hover:shadow-lg transition-shadow flex flex-col group overflow-hidden relative">
 
                             {/* Top Image */}
-                            <div className="h-40 bg-slate-200 dark:bg-slate-700 relative">
+                            <div className="h-44 bg-slate-200 dark:bg-slate-700 relative">
                               <img src={vendor.coverImage || vendor.banner || vendor.image || vendor.logo || `https://via.placeholder.com/600x400?text=${vendor.name}`} alt={vendor.name} className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500" />
-                              <div className="absolute top-3 left-3 bg-white dark:bg-slate-900 px-2.5 py-1 rounded-full shadow-sm flex items-center gap-1.5">
-                                <span className="w-2 h-2 rounded-full bg-[#FFB800]"></span>
-                                <span className="text-[10px] font-bold text-[#1D293D] uppercase tracking-wider">{vendor.category?.replace(/_/g, ' ') || 'Interior Design'}</span>
+                              <div className="absolute top-3 left-3 bg-white dark:bg-slate-900 px-3 py-1.5 rounded-full shadow-sm flex items-center">
+                                <span className="text-[10px] font-bold text-[#1D293D] tracking-wide">{vendor.category?.replace(/_/g, ' ') || 'Electrical Installation'}</span>
                               </div>
-                              <button className="absolute top-3 right-3 w-8 h-8 rounded-full bg-white dark:bg-slate-900/80 backdrop-blur-sm shadow-sm flex items-center justify-center text-slate-400 hover:text-[#FF1F2A] hover:bg-white dark:bg-slate-900 transition-colors">
+                              <button className="absolute top-3 right-3 w-8 h-8 rounded-full bg-slate-900/50 backdrop-blur-sm flex items-center justify-center text-white hover:text-[#FF1F2A] hover:bg-white dark:hover:bg-slate-900 transition-colors">
                                 <FiHeart size={16} />
                               </button>
                             </div>
@@ -436,12 +452,12 @@ export default function VendorsPage() {
                                 )}
                               </div>
 
-                              <div className="mt-auto flex justify-between items-end pt-4 border-t border-slate-100 dark:border-slate-800/50">
-                                <div>
-                                  <p className="text-[10px] text-[#626A78] uppercase font-bold mb-0.5">Starting</p>
-                                  <p className="font-bold text-[#1D293D] text-sm">{vendor.price || (vendor.pricing?.startingPrice ? `₹${vendor.pricing.startingPrice}` : '₹2 Lakhs')}</p>
+                              <div className="mt-auto flex justify-between items-center pt-4 border-t border-slate-100 dark:border-slate-800/50">
+                                <div className="flex flex-col">
+                                  <p className="text-[10px] text-[#626A78] font-bold">Starting</p>
+                                  <p className="font-bold text-[#1D293D] text-[13px]">{vendor.price || (vendor.pricing?.startingPrice ? `₹${vendor.pricing.startingPrice}` : '₹3 Lakhs')}</p>
                                 </div>
-                                <Link href={`/vendors/${vendor._id}`} className="px-4 py-2 bg-white dark:bg-slate-900 border border-[#0E9B00] text-[#0E9B00] font-bold text-xs rounded-lg hover:bg-[#ECFCE6] transition-colors">
+                                <Link href={`/vendors/${vendor._id}`} className="px-5 py-2 bg-white dark:bg-slate-900 border border-[#0E9B00] text-[#0E9B00] font-bold text-[11px] rounded-full hover:bg-[#ECFCE6] transition-colors">
                                   View Profile
                                 </Link>
                               </div>
