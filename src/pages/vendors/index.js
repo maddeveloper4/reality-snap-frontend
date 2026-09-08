@@ -232,7 +232,7 @@ export default function VendorsPage() {
               <div className="flex flex-col lg:flex-row gap-8 pl-[20px] pr-[88px]">
 
                 {/* Sidebar Filters */}
-                <div className="w-full lg:w-64 shrink-0">
+                <div className="w-full lg:w-[280px] shrink-0 bg-white dark:bg-slate-900 rounded-[16px] shadow-[0px_4px_16px_rgba(11,32,71,0.06)] border border-slate-100 dark:border-slate-800 p-6 self-start">
                   <div className="flex items-center justify-between mb-6 border-b border-slate-200 dark:border-slate-800 pb-4">
                     <h2 className="text-lg font-bold text-[#1D293D] dark:text-white">Filters</h2>
                     <button
