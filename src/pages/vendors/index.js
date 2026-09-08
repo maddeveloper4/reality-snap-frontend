@@ -332,11 +332,11 @@ export default function VendorsPage() {
                             <button
                               key={stars}
                               onClick={() => setRating(isSelected ? '' : stars.toString())}
-                              className={`flex items-center gap-1.5 px-3 py-2 rounded-full text-[11px] font-bold transition-colors ${isSelected ? 'bg-[#2B3C9B] text-white border border-[#2B3C9B]' : 'bg-[#F8F9FA] dark:bg-slate-800 text-[#4B566B] dark:text-slate-300 border border-[#E6E9ED] dark:border-slate-700 hover:border-[#2B3C9B]'}`}
+                              className={`flex items-center gap-1.5 px-4 py-2.5 rounded-[12px] text-[13px] font-bold transition-colors ${isSelected ? 'bg-[#2B3C9B] text-white' : 'bg-[#F4F5F8] dark:bg-slate-800 text-[#1D293D] dark:text-white hover:bg-[#EAECEF]'}`}
                             >
-                              {stars} 
-                              <div className="flex gap-0.5">
-                                {[...Array(5)].map((_, i) => <FiStar key={i} className={i < stars ? "fill-current" : "fill-slate-300 text-slate-300"} size={10} />)}
+                              <span>{stars}</span>
+                              <div className="flex gap-0.5 text-[#0E9B00]">
+                                {[...Array(stars)].map((_, i) => <FiStar key={i} className="fill-current" size={12} />)}
                               </div>
                             </button>
                           );
