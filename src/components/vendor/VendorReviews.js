@@ -2,6 +2,16 @@ import React from 'react';
 import { FiStar, FiChevronLeft, FiChevronRight, FiX } from 'react-icons/fi';
 
 export default function VendorReviews({ reviews, vendor, user, onWriteReview, onViewAll }) {
+  const scrollRef = React.useRef(null);
+
+  const scrollLeft = () => {
+    if (scrollRef.current) scrollRef.current.scrollBy({ left: -320, behavior: 'smooth' });
+  };
+
+  const scrollRight = () => {
+    if (scrollRef.current) scrollRef.current.scrollBy({ left: 320, behavior: 'smooth' });
+  };
+
   return (
     <div className="w-full relative mb-8">
       <div className="flex justify-between items-end mb-6">
@@ -14,34 +24,36 @@ export default function VendorReviews({ reviews, vendor, user, onWriteReview, on
       </div>
 
       {reviews.length > 0 ? (
-        <div className="flex gap-6 overflow-hidden relative pb-4">
-          <button className="absolute left-0 top-1/2 -translate-y-1/2 w-10 h-10 rounded-full bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 shadow-sm flex items-center justify-center text-slate-400 hover:text-[#0E9B00] hover:border-[#0E9B00] z-10 -ml-5">
+        <div className="relative pb-4 group">
+          <button onClick={scrollLeft} className="absolute left-0 top-1/2 -translate-y-1/2 w-10 h-10 rounded-full bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 shadow-sm flex items-center justify-center text-slate-400 hover:text-[#0E9B00] hover:border-[#0E9B00] z-10 -ml-3">
             <FiChevronLeft size={20} />
           </button>
 
-          {reviews.map((review, i) => (
-            <div key={i} className="flex-1 min-w-[300px] border border-slate-200 dark:border-slate-800 rounded-2xl p-6 bg-white dark:bg-slate-900">
-              <div className="flex items-center justify-between mb-4">
-                <div className="flex items-center gap-3">
-                  <div className="w-10 h-10 rounded-full bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-300 flex items-center justify-center font-bold text-sm">
-                    {review.user?.name?.charAt(0) || 'U'}
+          <div ref={scrollRef} className="flex gap-6 overflow-x-auto scrollbar-hide pb-2 snap-x px-4">
+            {reviews.map((review, i) => (
+              <div key={i} className="flex-1 min-w-[300px] snap-center border border-slate-200 dark:border-slate-800 rounded-2xl p-6 bg-white dark:bg-slate-900">
+                <div className="flex items-center justify-between mb-4">
+                  <div className="flex items-center gap-3">
+                    <div className="w-10 h-10 rounded-full bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-300 flex items-center justify-center font-bold text-sm">
+                      {review.user?.name?.charAt(0) || 'U'}
+                    </div>
+                    <div>
+                      <p className="font-bold text-[#1D293D] dark:text-white text-sm">{review.user?.name || 'User'}</p>
+                      <p className="text-[10px] text-[#626A78] dark:text-slate-400">{new Date(review.createdAt).toLocaleDateString()}</p>
+                    </div>
                   </div>
-                  <div>
-                    <p className="font-bold text-[#1D293D] dark:text-white text-sm">{review.user?.name || 'User'}</p>
-                    <p className="text-[10px] text-[#626A78] dark:text-slate-400">{new Date(review.createdAt).toLocaleDateString()}</p>
+                  <div className="flex gap-1 text-[#FF9900]">
+                    {[...Array(5)].map((_, idx) => (
+                      <FiStar key={idx} className={idx < review.rating ? 'fill-[#FF9900]' : 'text-slate-200 dark:text-slate-700'} size={14} />
+                    ))}
                   </div>
                 </div>
-                <div className="flex gap-1 text-[#FF9900]">
-                  {[...Array(5)].map((_, idx) => (
-                    <FiStar key={idx} className={idx < review.rating ? 'fill-[#FF9900]' : 'text-slate-200 dark:text-slate-700'} size={14} />
-                  ))}
-                </div>
+                <p className="text-[13px] text-[#4B566B] dark:text-slate-400 leading-relaxed line-clamp-3">"{review.comment}"</p>
               </div>
-              <p className="text-[13px] text-[#4B566B] dark:text-slate-400 leading-relaxed line-clamp-3">"{review.comment}"</p>
-            </div>
-          ))}
+            ))}
+          </div>
 
-          <button className="absolute right-0 top-1/2 -translate-y-1/2 w-10 h-10 rounded-full bg-[#0E9B00] text-white shadow-sm flex items-center justify-center hover:bg-[#0F7715] z-10 -mr-5">
+          <button onClick={scrollRight} className="absolute right-0 top-1/2 -translate-y-1/2 w-10 h-10 rounded-full bg-[#0E9B00] text-white shadow-sm flex items-center justify-center hover:bg-[#0F7715] z-10 -mr-3">
             <FiChevronRight size={20} />
           </button>
         </div>
