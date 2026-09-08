@@ -57,6 +57,7 @@ export function getDashboardLinks(role) {
       { href: '/dashboard/won-auctions', label: 'Won Auctions', icon: FiTrendingUp },
       { href: '/notifications', label: 'Notifications', icon: FiFileText },
       { href: '/dashboard/buyer-verification', label: 'KYC Verification', icon: FiShield },
+      { href: '/dashboard/subscription', label: 'Subscription', icon: FiCreditCard },
       { href: '/dashboard/support', label: 'Help & Support', icon: FiHelpCircle },
       { href: '/dashboard/settings', label: 'Settings', icon: FiSettings },
     ];
