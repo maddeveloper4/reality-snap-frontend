@@ -31,10 +31,12 @@ api.interceptors.response.use(
     if (
       error.response?.status === 401 && 
       originalRequest && 
+      !originalRequest._retry &&
       !originalRequest.url.includes('/auth/login') && 
       !originalRequest.url.includes('/auth/register') && 
       !originalRequest.url.includes('/auth/refresh')
     ) {
+      originalRequest._retry = true;
       const refreshToken = localStorage.getItem('refreshToken');
       if (refreshToken) {
         try {
@@ -44,10 +46,11 @@ api.interceptors.response.use(
           localStorage.setItem('refreshToken', payload.refreshToken);
           error.config.headers.Authorization = `Bearer ${payload.accessToken}`;
           return api(error.config);
-        } catch {
+        } catch (refreshError) {
           localStorage.removeItem('token');
           localStorage.removeItem('refreshToken');
           if (typeof window !== 'undefined') Router.push('/auth/login');
+          return Promise.reject(refreshError);
         }
       }
     }

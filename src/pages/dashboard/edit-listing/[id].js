@@ -45,7 +45,7 @@ export default function EditListingPage() {
 
   const fetchProperty = async (id) => {
     try {
-      setLoading(true);
+      setIsFetching(true);
       const { data } = await propertyAPI.getOne(id);
       const p = data.data;
       setForm({
