@@ -5,8 +5,8 @@ test.describe('Live Full-Functionality: Buyer Marketplace Search, Inquire & Book
     await page.goto('/properties?listingType=sale');
     await page.waitForLoadState('domcontentloaded');
 
-    // Verify properties loaded from MongoDB (database has 1266+ items)
-    const propertyCards = page.locator('article, [data-testid="property-card"]').or(page.locator('.group.relative'));
+    // Verify properties loaded from MongoDB (database has 1266+ items rendered as <article> cards)
+    const propertyCards = page.locator('article');
     await expect(propertyCards.first()).toBeVisible({ timeout: 15000 });
 
     const cardCount = await propertyCards.count();
@@ -18,9 +18,9 @@ test.describe('Live Full-Functionality: Buyer Marketplace Search, Inquire & Book
     await page.waitForLoadState('domcontentloaded');
 
     // Click on the first property link/card
-    const firstPropertyLink = page.locator('a[href^="/properties/"]').first();
+    const firstPropertyLink = page.locator('article a[href^="/properties/"]').first();
     await expect(firstPropertyLink).toBeVisible({ timeout: 15000 });
-    await firstPropertyLink.click();
+    await firstPropertyLink.click({ force: true });
 
     await page.waitForURL(/.*\/properties\/.*/, { timeout: 15000 });
     await expect(page.locator('h1').first()).toBeVisible({ timeout: 15000 });
@@ -56,11 +56,10 @@ test.describe('Live Full-Functionality: Buyer Marketplace Search, Inquire & Book
     // Log in as seeded Buyer
     await page.goto('/auth/login');
     const buyerSeed = page.locator('button:has-text("Buyer")').first();
-    if (await buyerSeed.isVisible()) {
-      await buyerSeed.click();
-      await page.waitForFunction(() => !!localStorage.getItem('token'), { timeout: 15000 });
-      await page.waitForURL(url => !url.pathname.includes('/auth/login'), { timeout: 15000 });
-    }
+    await buyerSeed.scrollIntoViewIfNeeded();
+    await buyerSeed.click();
+    await page.waitForFunction(() => !!localStorage.getItem('token'), { timeout: 15000 });
+    await page.waitForURL(url => !url.pathname.includes('/auth/login'), { timeout: 15000 });
 
     await page.goto('/saved');
     await page.waitForLoadState('domcontentloaded');

@@ -5,11 +5,10 @@ test.describe('Live Full-Functionality: Admin Governance & User Management', () 
     // Log in with seeded Admin account
     await page.goto('/auth/login');
     const adminSeed = page.locator('button:has-text("Admin")').first();
-    if (await adminSeed.isVisible()) {
-      await adminSeed.click();
-      await page.waitForFunction(() => !!localStorage.getItem('token'), { timeout: 15000 });
-      await page.waitForURL(url => !url.pathname.includes('/auth/login'), { timeout: 15000 });
-    }
+    await adminSeed.scrollIntoViewIfNeeded();
+    await adminSeed.click();
+    await page.waitForFunction(() => !!localStorage.getItem('token'), { timeout: 15000 });
+    await page.waitForURL(url => !url.pathname.includes('/auth/login'), { timeout: 15000 });
   });
 
   test('should load live admin dashboard with platform metrics and moderation queues', async ({ page }) => {

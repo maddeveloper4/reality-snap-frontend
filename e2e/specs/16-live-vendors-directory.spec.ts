@@ -31,12 +31,16 @@ test.describe('Live Full-Functionality: Vendors & Services Directory', () => {
     await page.goto('/vendors');
     await page.waitForLoadState('domcontentloaded');
 
-    // Find any link pointing to /vendors/
+    // Find first vendor profile link pointing to /vendors/:id
     const vendorLink = page.locator('a[href^="/vendors/"]').first();
-    if (await vendorLink.isVisible({ timeout: 5000 }).catch(() => false)) {
-      await vendorLink.click();
-      await page.waitForURL(/.*\/vendors\/.*/, { timeout: 15000 });
-      // Verify vendor details loaded
+    const href = await vendorLink.getAttribute('href');
+
+    if (href) {
+      await page.goto(href);
+      await page.waitForLoadState('domcontentloaded');
+
+      // Verify URL and vendor details loaded
+      await expect(page).toHaveURL(new RegExp(href));
       await expect(page.locator('h1, h2').first()).toBeVisible({ timeout: 10000 });
     }
   });

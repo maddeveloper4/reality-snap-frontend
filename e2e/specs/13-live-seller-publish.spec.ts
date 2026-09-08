@@ -27,11 +27,10 @@ test.describe('Live Full-Functionality: Seller Registration & Property Publishin
     // Log in with seeded Owner account for guaranteed dashboard permissions
     await page.goto('/auth/login');
     const ownerSeed = page.locator('button:has-text("Owner")').first();
-    if (await ownerSeed.isVisible()) {
-      await ownerSeed.click();
-      await page.waitForFunction(() => !!localStorage.getItem('token'), { timeout: 15000 });
-      await page.waitForURL(url => !url.pathname.includes('/auth/login'), { timeout: 15000 });
-    }
+    await ownerSeed.scrollIntoViewIfNeeded();
+    await ownerSeed.click();
+    await page.waitForFunction(() => !!localStorage.getItem('token'), { timeout: 15000 });
+    await page.waitForURL(url => !url.pathname.includes('/auth/login'), { timeout: 15000 });
 
     await page.goto('/dashboard/create-listing');
     await page.waitForLoadState('domcontentloaded');
@@ -52,11 +51,10 @@ test.describe('Live Full-Functionality: Seller Registration & Property Publishin
   test('should retrieve and display live seller listings from MongoDB', async ({ page }) => {
     await page.goto('/auth/login');
     const ownerSeed = page.locator('button:has-text("Owner")').first();
-    if (await ownerSeed.isVisible()) {
-      await ownerSeed.click();
-      await page.waitForFunction(() => !!localStorage.getItem('token'), { timeout: 15000 });
-      await page.waitForURL(url => !url.pathname.includes('/auth/login'), { timeout: 15000 });
-    }
+    await ownerSeed.scrollIntoViewIfNeeded();
+    await ownerSeed.click();
+    await page.waitForFunction(() => !!localStorage.getItem('token'), { timeout: 15000 });
+    await page.waitForURL(url => !url.pathname.includes('/auth/login'), { timeout: 15000 });
 
     await page.goto('/dashboard/listings');
     await page.waitForLoadState('domcontentloaded');

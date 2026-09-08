@@ -5,11 +5,10 @@ test.describe('Live Full-Functionality: Leads CRM & Inquiries Pipeline', () => {
     // Log in with seeded Owner account for leads access
     await page.goto('/auth/login');
     const ownerSeed = page.locator('button:has-text("Owner")').first();
-    if (await ownerSeed.isVisible()) {
-      await ownerSeed.click();
-      await page.waitForFunction(() => !!localStorage.getItem('token'), { timeout: 15000 });
-      await page.waitForURL(url => !url.pathname.includes('/auth/login'), { timeout: 15000 });
-    }
+    await ownerSeed.scrollIntoViewIfNeeded();
+    await ownerSeed.click();
+    await page.waitForFunction(() => !!localStorage.getItem('token'), { timeout: 15000 });
+    await page.waitForURL(url => !url.pathname.includes('/auth/login'), { timeout: 15000 });
   });
 
   test('should load live leads management dashboard and pipeline statistics', async ({ page }) => {
