@@ -175,6 +175,11 @@ export default function VendorDetailPage() {
                       if (p >= 100000) return (p / 100000).toFixed(1).replace(/\.0$/, '') + ' Lakhs';
                       return p.toLocaleString('en-IN');
                     })()}
+                    {vendor.pricing?.type && (
+                      <span className="text-sm font-bold text-[#626A78] dark:text-slate-400 ml-1">
+                        {vendor.pricing.type.replace(/_/g, ' ')}
+                      </span>
+                    )}
                   </p>
                 </div>
                 <a href={`tel:${vendor.phone || '0000000000'}`} className="px-8 py-3 bg-[#0E9B00] hover:bg-[#0F7715] text-white font-bold rounded-full transition-colors text-sm">
