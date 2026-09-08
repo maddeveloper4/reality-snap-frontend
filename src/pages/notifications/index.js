@@ -3,7 +3,7 @@ import { useRouter } from 'next/router';
 import { useAuth } from '@/context/AuthContext';
 import { notificationAPI } from '@/services/api';
 import { timeAgo } from '@/utils/cn';
-import { FiBell, FiCheck, FiCheckCircle, FiTrash2 } from 'react-icons/fi';
+import { FiBell, FiCheckCircle, FiTrash2 } from 'react-icons/fi';
 
 export default function NotificationsPage() {
   const { user } = useAuth();
