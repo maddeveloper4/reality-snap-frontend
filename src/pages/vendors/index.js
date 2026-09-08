@@ -10,7 +10,7 @@ import {
 } from 'react-icons/fi';
 import {
   MdOutlineDesignServices, MdOutlineElectricalServices,
-  MdOutlineChair,  MdOutlineGavel, MdOutlineApps, MdOutlineWidgets
+  MdOutlineChair, MdOutlineGavel, MdOutlineApps, MdOutlineWidgets
 } from 'react-icons/md';
 import { FiHome, FiSettings, FiGrid, FiSun, FiMap } from 'react-icons/fi';
 
@@ -98,7 +98,7 @@ export default function VendorsPage() {
       return;
     }
     const isSaved = savedVendorIds.has(vendorId);
-    
+
     // Optimistic update
     const newSet = new Set(savedVendorIds);
     if (isSaved) newSet.delete(vendorId);
@@ -226,7 +226,7 @@ export default function VendorsPage() {
               </div>
 
               <div className="w-full md:w-64 relative bg-white dark:bg-slate-900 border border-[#E6E9ED] rounded-[16px]" ref={searchSpecRef}>
-                <div 
+                <div
                   className="w-full pl-5 pr-10 py-3.5 flex items-center justify-between cursor-pointer"
                   onClick={() => setIsSearchSpecOpen(!isSearchSpecOpen)}
                 >
@@ -235,12 +235,12 @@ export default function VendorsPage() {
                   </span>
                   <FiChevronDown className="text-slate-400" size={20} />
                 </div>
-                
+
                 {isSearchSpecOpen && (
                   <div className="absolute top-full left-0 right-0 mt-2 bg-white dark:bg-slate-900 border border-[#E6E9ED] rounded-[16px] py-2 z-50 shadow-[0px_4px_20px_rgba(11,32,71,0.08)]">
                     {['Residential Interiors', 'Commercial Spaces', 'Turnkey Projects'].map((spec) => (
-                      <div 
-                        key={spec} 
+                      <div
+                        key={spec}
                         className="px-5 py-3 hover:bg-slate-50 dark:hover:bg-slate-800 cursor-pointer text-[16px] font-bold text-[#1D293D] dark:text-white"
                         onClick={() => { setSearchSpec(spec); setIsSearchSpecOpen(false); }}
                       >
@@ -406,7 +406,7 @@ export default function VendorsPage() {
                           {minPrice >= 10000000 ? `₹${(minPrice / 10000000).toFixed(1)} Cr` : minPrice >= 100000 ? `₹${(minPrice / 100000).toFixed(1)} L` : minPrice > 0 ? `₹${(minPrice / 1000).toFixed(0)} K` : '₹0'} - {maxPrice >= 10000000 ? `₹${(maxPrice / 10000000).toFixed(1)} Cr` : maxPrice >= 100000 ? `₹${(maxPrice / 100000).toFixed(1)} L` : `₹${(maxPrice / 1000).toFixed(0)} K`}
                         </span>
                       </div>
-                      
+
                       {/* Range Slider */}
                       <div className="w-full relative py-2 mb-6">
                         <input
@@ -445,11 +445,11 @@ export default function VendorsPage() {
                       <div className="flex items-center gap-2">
                         <div className="relative flex-1">
                           <span className="absolute left-3 top-1/2 -translate-y-1/2 text-[#626A78] text-[11px] font-bold">₹</span>
-                          <input 
-                            type="number" 
-                            min="0" 
-                            max="50000000" 
-                            value={minPrice} 
+                          <input
+                            type="number"
+                            min="0"
+                            max="50000000"
+                            value={minPrice}
                             onChange={(e) => setMinPrice(Math.min(Number(e.target.value), maxPrice))}
                             className="w-full pl-6 pr-2 py-2 bg-[#F8F9FA] dark:bg-slate-800 border border-[#E6E9ED] dark:border-slate-700 rounded-lg text-[11px] font-bold text-[#1D293D] dark:text-white focus:outline-none focus:border-[#2B3C9B]"
                             placeholder="Min"
@@ -458,11 +458,11 @@ export default function VendorsPage() {
                         <span className="text-[#626A78]">-</span>
                         <div className="relative flex-1">
                           <span className="absolute left-3 top-1/2 -translate-y-1/2 text-[#626A78] text-[11px] font-bold">₹</span>
-                          <input 
-                            type="number" 
-                            min="0" 
-                            max="50000000" 
-                            value={maxPrice} 
+                          <input
+                            type="number"
+                            min="0"
+                            max="50000000"
+                            value={maxPrice}
                             onChange={(e) => setMaxPrice(Math.max(Number(e.target.value), minPrice))}
                             className="w-full pl-6 pr-2 py-2 bg-[#F8F9FA] dark:bg-slate-800 border border-[#E6E9ED] dark:border-slate-700 rounded-lg text-[11px] font-bold text-[#1D293D] dark:text-white focus:outline-none focus:border-[#2B3C9B]"
                             placeholder="Max"
@@ -503,7 +503,7 @@ export default function VendorsPage() {
                               <div className="absolute top-3 left-3 bg-[#F0FDF4] px-3 py-1.5 rounded-full shadow-sm flex items-center">
                                 <span className="text-[11px] font-bold text-[#1D293D] capitalize">{vendor.category?.replace(/_/g, ' ') || 'Interiors'}</span>
                               </div>
-                              <button 
+                              <button
                                 onClick={(e) => toggleSave(vendor._id, e)}
                                 className={`absolute top-3 right-3 w-8 h-8 rounded-full flex items-center justify-center transition-colors ${savedVendorIds.has(vendor._id) ? 'bg-white text-[#FF1F2A] shadow-md' : 'bg-slate-900/50 backdrop-blur-sm text-white hover:text-[#FF1F2A] hover:bg-white dark:hover:bg-slate-900'}`}
                               >
@@ -543,7 +543,7 @@ export default function VendorsPage() {
                                     <div className="w-[18px] h-[18px] bg-[#1D293D] rounded-full flex items-center justify-center">
                                       <FiCheck className="text-white w-3 h-3" strokeWidth={3} />
                                     </div>
-                                    {vendor.completedProjects || vendor.portfolio?.length || '0'}+ Projects
+                                    {vendor.completedProjects || '0' }+ Projects
                                   </span>
                                 )}
                               </div>
@@ -566,7 +566,7 @@ export default function VendorsPage() {
                       {/* Real Pagination Controls */}
                       {totalPages > 1 && (
                         <div className="flex justify-center items-center gap-2 mt-8 mb-4">
-                          <button 
+                          <button
                             onClick={() => setPage(Math.max(1, page - 1))}
                             disabled={page === 1}
                             className="px-4 py-2 rounded-lg border border-slate-200 dark:border-slate-800 text-[#4B566B] hover:border-[#0E9B00] hover:text-[#0E9B00] disabled:opacity-50 disabled:cursor-not-allowed"
@@ -578,7 +578,7 @@ export default function VendorsPage() {
                               className={`w-10 h-10 rounded-lg text-sm font-bold flex items-center justify-center ${page === i + 1 ? 'bg-[#0E9B00] text-white border-[#0E9B00]' : 'border border-slate-200 dark:border-slate-800 text-[#4B566B] hover:border-[#0E9B00] hover:text-[#0E9B00]'}`}
                             >{i + 1}</button>
                           ))}
-                          <button 
+                          <button
                             onClick={() => setPage(Math.min(totalPages, page + 1))}
                             disabled={page >= totalPages}
                             className="px-4 py-2 rounded-lg border border-slate-200 dark:border-slate-800 text-[#4B566B] hover:border-[#0E9B00] hover:text-[#0E9B00] disabled:opacity-50 disabled:cursor-not-allowed"
