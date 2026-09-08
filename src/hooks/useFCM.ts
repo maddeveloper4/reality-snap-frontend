@@ -46,7 +46,6 @@ export function useFCM(onToken?: (token: string) => void, enabled = false) {
 
           if (token) {
             tokenSentRef.current = true;
-            console.log('[FCM] Device token:', token);
             onToken?.(token);
           } else {
             console.warn('[FCM] No token received. Check VAPID key and SW registration.');
