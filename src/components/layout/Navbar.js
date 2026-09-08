@@ -128,7 +128,7 @@ export default function Navbar() {
   };
 
   return (
-    <nav className="sticky top-0 z-[60] bg-[var(--background)]/85 dark:bg-ink-900/85 backdrop-blur-md border-b border-[var(--border)]">
+    <nav className="sticky top-0 z-[999] bg-[var(--background)]/85 dark:bg-ink-900/85 backdrop-blur-md border-b border-[var(--border)]">
       <div className="w-full px-4 lg:px-6">
         {/* 3-column grid keeps the logo centred (draft) while nav sits left and actions right */}
         <div className="flex items-center justify-between lg:grid lg:grid-cols-[1fr_auto_1fr] h-16 gap-3">
