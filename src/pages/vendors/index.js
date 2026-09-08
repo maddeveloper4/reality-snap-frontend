@@ -362,7 +362,7 @@ export default function VendorsPage() {
                           step="100000"
                           value={minPrice}
                           onChange={(e) => setMinPrice(Math.min(Number(e.target.value), maxPrice - 100000))}
-                          className="absolute w-full h-1 bg-slate-200 dark:bg-slate-700 rounded-full appearance-none pointer-events-auto z-20 top-1/2 -translate-y-1/2 opacity-0"
+                          className="absolute w-full h-1 bg-slate-200 dark:bg-slate-700 rounded-full appearance-none pointer-events-none [&::-webkit-slider-thumb]:pointer-events-auto [&::-moz-range-thumb]:pointer-events-auto z-20 top-1/2 -translate-y-1/2 opacity-0"
                           style={{ cursor: 'pointer' }}
                         />
                         <input
@@ -372,7 +372,7 @@ export default function VendorsPage() {
                           step="100000"
                           value={maxPrice}
                           onChange={(e) => setMaxPrice(Math.max(Number(e.target.value), minPrice + 100000))}
-                          className="absolute w-full h-1 bg-slate-200 dark:bg-slate-700 rounded-full appearance-none pointer-events-auto z-20 top-1/2 -translate-y-1/2 opacity-0"
+                          className="absolute w-full h-1 bg-slate-200 dark:bg-slate-700 rounded-full appearance-none pointer-events-none [&::-webkit-slider-thumb]:pointer-events-auto [&::-moz-range-thumb]:pointer-events-auto z-20 top-1/2 -translate-y-1/2 opacity-0"
                           style={{ cursor: 'pointer' }}
                         />
                         {/* Visual Track */}
