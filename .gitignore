@@ -30,3 +30,9 @@ next-env.d.ts
 # Env files
 .env*
 !.env.example
+
+# Playwright
+/test-results/
+/playwright-report/
+/playwright/.cache/
+
