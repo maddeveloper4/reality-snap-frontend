@@ -379,12 +379,12 @@ export default function VendorsPage() {
                         <div className="absolute top-1/2 -translate-y-1/2 left-0 right-0 h-1 bg-[#E6E9ED] dark:bg-slate-700 rounded-full pointer-events-none z-10">
                           <div
                             className="absolute h-full bg-[#2B3C9B] rounded-full"
-                            style={{ left: `${(minPrice / 50000000) * 100}%`, right: `${100 - (maxPrice / 50000000) * 100}%` }}
+                            style={{ left: `${Math.max(0, Math.min(100, (minPrice / 50000000) * 100))}%`, right: `${100 - Math.max(0, Math.min(100, (maxPrice / 50000000) * 100))}%` }}
                           ></div>
                         </div>
                         {/* Thumbs */}
-                        <div className="absolute top-1/2 -translate-y-1/2 w-3.5 h-3.5 bg-[#2B3C9B] rounded-full shadow-sm pointer-events-none z-30" style={{ left: `calc(${(minPrice / 50000000) * 100}% - 7px)` }}></div>
-                        <div className="absolute top-1/2 -translate-y-1/2 w-3.5 h-3.5 bg-[#2B3C9B] rounded-full shadow-sm pointer-events-none z-30" style={{ left: `calc(${(maxPrice / 50000000) * 100}% - 7px)` }}></div>
+                        <div className="absolute top-1/2 -translate-y-1/2 w-3.5 h-3.5 bg-[#2B3C9B] rounded-full shadow-sm pointer-events-none z-30" style={{ left: `calc(${Math.max(0, Math.min(100, (minPrice / 50000000) * 100))}% - 7px)` }}></div>
+                        <div className="absolute top-1/2 -translate-y-1/2 w-3.5 h-3.5 bg-[#2B3C9B] rounded-full shadow-sm pointer-events-none z-30" style={{ left: `calc(${Math.max(0, Math.min(100, (maxPrice / 50000000) * 100))}% - 7px)` }}></div>
                       </div>
 
                       {/* Manual Inputs */}
