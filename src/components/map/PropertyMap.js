@@ -246,6 +246,38 @@ export default function PropertyMap({ properties = [], center, zoom, isDrawingMo
             <div className="w-5 h-5 bg-blue-500 border-2 border-white rounded-full shadow-[0_0_10px_rgba(59,130,246,0.8)] animate-[pulse_2s_ease-in-out_infinite]"></div>
           </Marker>
         )}
+        {/* Draw Polygons from parcelPolygon */}
+        {(Array.isArray(properties) ? properties : []).map((property, idx) => {
+          if (!property.parcelPolygon || !property.parcelPolygon.coordinates) return null;
+          
+          const geojson = {
+            type: 'Feature',
+            geometry: property.parcelPolygon,
+            properties: { id: property._id }
+          };
+
+          return (
+            <Source key={`source-poly-${property._id || idx}`} id={`polygon-${property._id || idx}`} type="geojson" data={geojson}>
+              <Layer
+                id={`polygon-fill-${property._id || idx}`}
+                type="fill"
+                paint={{
+                  'fill-color': '#0E9B00',
+                  'fill-opacity': 0.15
+                }}
+              />
+              <Layer
+                id={`polygon-outline-${property._id || idx}`}
+                type="line"
+                paint={{
+                  'line-color': '#0E9B00',
+                  'line-width': 2,
+                  'line-dasharray': [2, 2]
+                }}
+              />
+            </Source>
+          );
+        })}
 
         {/* Draw Markers */}
         {(Array.isArray(properties) ? properties : []).map(property => {
