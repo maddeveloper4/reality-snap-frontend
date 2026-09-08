@@ -25,7 +25,7 @@ export default function AuctionImageGallery({ images, selectedImageIndex, setSel
 
       {/* Thumbnails */}
       {images.length > 1 && (
-        <div className="flex items-center gap-3 w-full justify-between">
+        <div className="flex items-center gap-3 w-full justify-between mt-6">
           <div
             onClick={() => {
               const newIndex = selectedImageIndex > 0 ? selectedImageIndex - 1 : Math.max(0, images.length - 1);
