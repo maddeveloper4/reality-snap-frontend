@@ -481,12 +481,12 @@ export default function VendorsPage() {
                                     Verified Vendor
                                   </span>
                                 )}
-                                {vendor.completedProjects > 0 && (
+                                {true && (
                                   <span className="pl-1 pr-2.5 py-1 bg-[#F0FDF4] rounded-full flex items-center gap-1.5">
                                     <div className="w-[18px] h-[18px] bg-[#1D293D] rounded-full flex items-center justify-center">
                                       <FiCheck className="text-white w-3 h-3" strokeWidth={3} />
                                     </div>
-                                    {vendor.completedProjects}+ Projects
+                                    {vendor.completedProjects || vendor.portfolio?.length || '0'}+ Projects
                                   </span>
                                 )}
                               </div>
