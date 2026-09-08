@@ -43,8 +43,8 @@ export default function VendorsPage() {
   const [selectedLocations, setSelectedLocations] = useState([]);
   const [selectedSpecializations, setSelectedSpecializations] = useState([]);
   const [selectedSubcategories, setSelectedSubcategories] = useState([]);
-  const [minPrice, setMinPrice] = useState(50000);
-  const [maxPrice, setMaxPrice] = useState(1000000);
+  const [minPrice, setMinPrice] = useState(0);
+  const [maxPrice, setMaxPrice] = useState(50000000);
 
   // Search Specialization State
   const [searchSpec, setSearchSpec] = useState('');
@@ -348,26 +348,30 @@ export default function VendorsPage() {
                     <div>
                       <div className="flex justify-between items-center mb-4">
                         <h3 className="text-[13px] font-bold text-[#1D293D] dark:text-white">Price Range</h3>
-                        <span className="text-[10px] font-bold text-[#1D293D] dark:text-white">₹{(minPrice / 100000).toFixed(1)} L - ₹{(maxPrice / 10000000).toFixed(1)} Cr</span>
+                        <span className="text-[11px] font-bold text-[#4B566B] dark:text-slate-300">
+                          {minPrice >= 10000000 ? `₹${(minPrice / 10000000).toFixed(1)} Cr` : minPrice >= 100000 ? `₹${(minPrice / 100000).toFixed(1)} L` : minPrice > 0 ? `₹${(minPrice / 1000).toFixed(0)} K` : '₹0'} - {maxPrice >= 10000000 ? `₹${(maxPrice / 10000000).toFixed(1)} Cr` : maxPrice >= 100000 ? `₹${(maxPrice / 100000).toFixed(1)} L` : `₹${(maxPrice / 1000).toFixed(0)} K`}
+                        </span>
                       </div>
-                      <div className="w-full relative py-2">
+                      
+                      {/* Range Slider */}
+                      <div className="w-full relative py-2 mb-6">
                         <input
                           type="range"
-                          min="50000"
-                          max="1000000"
-                          step="50000"
+                          min="0"
+                          max="50000000"
+                          step="100000"
                           value={minPrice}
-                          onChange={(e) => setMinPrice(Math.min(Number(e.target.value), maxPrice - 50000))}
+                          onChange={(e) => setMinPrice(Math.min(Number(e.target.value), maxPrice - 100000))}
                           className="absolute w-full h-1 bg-slate-200 dark:bg-slate-700 rounded-full appearance-none pointer-events-auto z-20 top-1/2 -translate-y-1/2 opacity-0"
                           style={{ cursor: 'pointer' }}
                         />
                         <input
                           type="range"
-                          min="50000"
-                          max="1000000"
-                          step="50000"
+                          min="0"
+                          max="50000000"
+                          step="100000"
                           value={maxPrice}
-                          onChange={(e) => setMaxPrice(Math.max(Number(e.target.value), minPrice + 50000))}
+                          onChange={(e) => setMaxPrice(Math.max(Number(e.target.value), minPrice + 100000))}
                           className="absolute w-full h-1 bg-slate-200 dark:bg-slate-700 rounded-full appearance-none pointer-events-auto z-20 top-1/2 -translate-y-1/2 opacity-0"
                           style={{ cursor: 'pointer' }}
                         />
@@ -375,12 +379,41 @@ export default function VendorsPage() {
                         <div className="absolute top-1/2 -translate-y-1/2 left-0 right-0 h-1 bg-[#E6E9ED] dark:bg-slate-700 rounded-full pointer-events-none z-10">
                           <div
                             className="absolute h-full bg-[#2B3C9B] rounded-full"
-                            style={{ left: `${((minPrice - 50000) / 950000) * 100}%`, right: `${100 - ((maxPrice - 50000) / 950000) * 100}%` }}
+                            style={{ left: `${(minPrice / 50000000) * 100}%`, right: `${100 - (maxPrice / 50000000) * 100}%` }}
                           ></div>
                         </div>
                         {/* Thumbs */}
-                        <div className="absolute top-1/2 -translate-y-1/2 w-3.5 h-3.5 bg-[#2B3C9B] rounded-full shadow-sm pointer-events-none z-30" style={{ left: `calc(${((minPrice - 50000) / 950000) * 100}% - 7px)` }}></div>
-                        <div className="absolute top-1/2 -translate-y-1/2 w-3.5 h-3.5 bg-[#2B3C9B] rounded-full shadow-sm pointer-events-none z-30" style={{ left: `calc(${((maxPrice - 50000) / 950000) * 100}% - 7px)` }}></div>
+                        <div className="absolute top-1/2 -translate-y-1/2 w-3.5 h-3.5 bg-[#2B3C9B] rounded-full shadow-sm pointer-events-none z-30" style={{ left: `calc(${(minPrice / 50000000) * 100}% - 7px)` }}></div>
+                        <div className="absolute top-1/2 -translate-y-1/2 w-3.5 h-3.5 bg-[#2B3C9B] rounded-full shadow-sm pointer-events-none z-30" style={{ left: `calc(${(maxPrice / 50000000) * 100}% - 7px)` }}></div>
+                      </div>
+
+                      {/* Manual Inputs */}
+                      <div className="flex items-center gap-2">
+                        <div className="relative flex-1">
+                          <span className="absolute left-3 top-1/2 -translate-y-1/2 text-[#626A78] text-[11px] font-bold">₹</span>
+                          <input 
+                            type="number" 
+                            min="0" 
+                            max="50000000" 
+                            value={minPrice} 
+                            onChange={(e) => setMinPrice(Math.min(Number(e.target.value), maxPrice))}
+                            className="w-full pl-6 pr-2 py-2 bg-[#F8F9FA] dark:bg-slate-800 border border-[#E6E9ED] dark:border-slate-700 rounded-lg text-[11px] font-bold text-[#1D293D] dark:text-white focus:outline-none focus:border-[#2B3C9B]"
+                            placeholder="Min"
+                          />
+                        </div>
+                        <span className="text-[#626A78]">-</span>
+                        <div className="relative flex-1">
+                          <span className="absolute left-3 top-1/2 -translate-y-1/2 text-[#626A78] text-[11px] font-bold">₹</span>
+                          <input 
+                            type="number" 
+                            min="0" 
+                            max="50000000" 
+                            value={maxPrice} 
+                            onChange={(e) => setMaxPrice(Math.max(Number(e.target.value), minPrice))}
+                            className="w-full pl-6 pr-2 py-2 bg-[#F8F9FA] dark:bg-slate-800 border border-[#E6E9ED] dark:border-slate-700 rounded-lg text-[11px] font-bold text-[#1D293D] dark:text-white focus:outline-none focus:border-[#2B3C9B]"
+                            placeholder="Max"
+                          />
+                        </div>
                       </div>
                     </div>
 
