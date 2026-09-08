@@ -307,6 +307,11 @@ export default function EditListingPage() {
                         <option value="penthouse">Penthouse</option><option value="studio">Studio</option><option value="office">Office</option>
                         <option value="shop">Shop</option><option value="warehouse">Warehouse</option><option value="residential_plot">Residential Plot</option>
                         <option value="commercial_plot">Commercial Plot</option><option value="agricultural_land">Agricultural Land</option>
+                        <option value="plot">Plot</option><option value="commercial">Commercial</option><option value="land">Land</option>
+                        <option value="house">House</option><option value="residential">Residential</option><option value="factory">Factory</option>
+                        <option value="industrial_plot">Industrial Plot</option><option value="cold_storage">Cold Storage</option>
+                        <option value="hotel_resort">Hotel / Resort</option><option value="serviced_apartment">Serviced Apartment</option>
+                        <option value="builder_floor">Builder Floor</option>
                       </select>
                     </div>
                   </div>
@@ -330,7 +335,7 @@ export default function EditListingPage() {
                     </div>
                     <div className="grid grid-cols-2 md:grid-cols-3 gap-4">
                       <div><label className={labelClass}>Facing</label><select value={form.facing} onChange={(e) => updateForm('facing', e.target.value)} className={inputClass}><option value="">Select</option><option value="north">North</option><option value="south">South</option><option value="east">East</option><option value="west">West</option><option value="north_east">North East</option><option value="north_west">North West</option><option value="south_east">South East</option><option value="south_west">South West</option></select></div>
-                      <div><label className={labelClass}>Furnishing</label><select value={form.furnishing} onChange={(e) => updateForm('furnishing', e.target.value)} className={inputClass}><option value="furnished">Furnished</option><option value="semi_furnished">Semi Furnished</option><option value="unfurnished">Unfurnished</option></select></div>
+                      <div><label className={labelClass}>Furnishing</label><select value={form.furnishing} onChange={(e) => updateForm('furnishing', e.target.value)} className={inputClass}><option value="unfurnished">Unfurnished</option><option value="semi_furnished">Semi Furnished</option><option value="fully_furnished">Fully Furnished</option><option value="furnished">Furnished</option></select></div>
                       <div><label className={labelClass}>Age</label><select value={form.age} onChange={(e) => updateForm('age', e.target.value)} className={inputClass}><option value="">Select</option><option value="under_construction">Under Construction</option><option value="less_than_1">Less than 1 year</option><option value="1_to_3">1-3 years</option><option value="3_to_5">3-5 years</option><option value="5_to_10">5-10 years</option><option value="more_than_10">10+ years</option></select></div>
                     </div>
                     <div>
