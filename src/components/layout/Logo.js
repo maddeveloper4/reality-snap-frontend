@@ -5,18 +5,26 @@
 // whole mark adapts to any surface via `markClassName` (default brand green —
 // reads on white, navy and the dark-green auth panels alike).
 
+export function LogoMark({ size = 36, className = 'text-brand-500' }) {
+  return (
+    <img src="/logo.svg" alt="Logo" width={size} height={size} className={className} />
+  );
+}
+
 export default function Logo({
-  size = 36,
+  size = 48,
   showText = true,
   textClassName = 'text-ink-900 dark:text-white',
   accentClassName = 'text-brand-500',
+  markClassName = 'text-brand-500',
   className = '',
 }) {
   return (
-    <span className={`inline-flex items-center gap-2.5 ${className}`}>
+    <span className={`inline-flex items-center gap-3 ${className}`}>
+      <LogoMark size={size} className={markClassName} />
       {showText && (
-        <span className={`font-bold text-xl tracking-tight ${textClassName}`}>
-          Relisty <span className={accentClassName}>Snap</span>
+        <span className={`font-extrabold text-3xl tracking-tight ${textClassName}`}>
+          Reality <span className={accentClassName}>Snap</span>
         </span>
       )}
     </span>
