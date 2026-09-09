@@ -138,7 +138,7 @@ export default function App({ Component, pageProps }) {
                     <>
                       <SideRail />
                       {/* Placeholder to prevent layout shift since SideRail is fixed */}
-                      <div className="hidden lg:block w-20 shrink-0"></div>
+                      <div className="hidden lg:block w-[78px] shrink-0"></div>
                     </>
                   )}
                   {mounted && isDashboard && <DashboardSidebar />}

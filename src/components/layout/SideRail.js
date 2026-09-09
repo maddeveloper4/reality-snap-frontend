@@ -4,7 +4,7 @@ import { useRouter } from 'next/router';
 import { useAuth } from '@/context/AuthContext';
 import { useLanguage } from '@/context/LanguageContext';
 import { FiSearch, FiCompass, FiHeart, FiMapPin, FiBookOpen, FiShield } from 'react-icons/fi';
-import { FaGavel } from 'react-icons/fa';
+import AuctionIcon from '@/components/icons/AuctionIcon';
 
 /**
  * Dynamic left-side vertical icon navigation
@@ -17,7 +17,7 @@ export function getRailItems(user) {
   const defaultItems = [
     { href: '/properties', key: 'common.search', label: 'Search', icon: FiSearch },
     { href: '/projects', key: 'nav.projects', label: 'Explore Projects', icon: FiCompass },
-    { href: '/auction', key: 'nav.auction', label: 'Auction', icon: FaGavel },
+    { href: '/auction', key: 'nav.auction', label: 'Auction', icon: AuctionIcon },
     { href: '/saved', key: 'nav.favorites', label: 'Favorites', icon: FiHeart },
     { href: '/properties?view=map', key: 'nav.maps', label: 'Maps', icon: FiMapPin },
     { href: '/magazine', key: 'nav.magazine', label: 'Magazine', icon: FiBookOpen },
@@ -27,7 +27,7 @@ export function getRailItems(user) {
     return [
       { href: '/properties', key: 'common.search', label: 'Search', icon: FiSearch },
       { href: '/projects', key: 'nav.projects', label: 'Explore Projects', icon: FiCompass },
-      { href: '/auction', key: 'nav.auction', label: 'Auction', icon: FaGavel },
+      { href: '/auction', key: 'nav.auction', label: 'Auction', icon: AuctionIcon },
       { href: '/properties?view=map', key: 'nav.maps', label: 'Maps', icon: FiMapPin },
       { href: '/magazine', key: 'nav.magazine', label: 'Magazine', icon: FiBookOpen },
       { href: '/admin', key: 'nav.adminPanel', label: 'Admin', icon: FiShield },
@@ -41,7 +41,7 @@ export function getRailItems(user) {
       { href: '/dashboard/leads', key: 'nav.leads', label: 'Leads', icon: FiHeart },
       { href: '/properties?view=map', key: 'nav.maps', label: 'Maps', icon: FiMapPin },
       { href: '/magazine', key: 'nav.magazine', label: 'Magazine', icon: FiBookOpen },
-      { href: '/auction', key: 'nav.auction', label: 'Auction', icon: FaGavel },
+      { href: '/auction', key: 'nav.auction', label: 'Auction', icon: AuctionIcon },
     ];
   }
 
@@ -52,7 +52,7 @@ export function getRailItems(user) {
       { href: '/dashboard/leads', key: 'nav.leads', label: 'Leads', icon: FiHeart },
       { href: '/properties?view=map', key: 'nav.maps', label: 'Maps', icon: FiMapPin },
       { href: '/magazine', key: 'nav.magazine', label: 'Magazine', icon: FiBookOpen },
-      { href: '/auction', key: 'nav.auction', label: 'Auction', icon: FaGavel },
+      { href: '/auction', key: 'nav.auction', label: 'Auction', icon: AuctionIcon },
     ];
   }
 
@@ -62,7 +62,7 @@ export function getRailItems(user) {
       { href: '/dashboard/vendor-listings', key: 'nav.myServices', label: 'Services', icon: FiCompass },
       { href: '/dashboard/leads', key: 'nav.leads', label: 'Inquiries', icon: FiHeart },
       { href: '/magazine', key: 'nav.magazine', label: 'Magazine', icon: FiBookOpen },
-      { href: '/auction', key: 'nav.auction', label: 'Auction', icon: FaGavel },
+      { href: '/auction', key: 'nav.auction', label: 'Auction', icon: AuctionIcon },
     ];
   }
 
@@ -78,8 +78,7 @@ export default function SideRail() {
 
   return (
     <aside
-      aria-label="Quick navigation"
-      className="hidden lg:flex w-20 flex-col items-center bg-[var(--background)]/90 backdrop-blur-md pt-2 pb-6 z-40 shrink-0 fixed left-0 top-[64px] h-[calc(100vh-64px)] overflow-hidden"
+      className="hidden lg:flex w-[78px] flex-col items-center bg-[var(--background)]/90 backdrop-blur-md pt-[90px] pb-6 z-40 shrink-0 fixed left-0 top-[100px] h-[calc(100vh-100px)] overflow-hidden border-r border-[var(--border)]"
     >
       <div className="flex flex-col items-center gap-2 w-full h-full pt-2">
         {items.map(({ href, label, icon: Icon, key: itemKey }) => {
