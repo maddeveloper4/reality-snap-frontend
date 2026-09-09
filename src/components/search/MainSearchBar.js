@@ -189,7 +189,7 @@ export default function MainSearchBar() {
         </div>
 
         <form onSubmit={handleSearchClick} className="flex flex-col md:flex-row gap-4 relative z-20 mt-6">
-          <div className="flex-1 flex items-center border border-slate-200 dark:border-slate-700 rounded-xl bg-white dark:bg-slate-800 relative shadow-sm h-[53px]">
+          <div className="flex-1 flex items-center border border-slate-200 dark:border-slate-700 rounded-[12px] bg-white dark:bg-slate-800 relative shadow-sm" style={{ height: '53px' }}>
             
             {/* Property Types Dropdown */}
             <div className="relative hidden md:flex h-full w-[183px] shrink-0">
