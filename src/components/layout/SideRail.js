@@ -1,5 +1,8 @@
 'use client';
 import Link from 'next/link';
+import { useRouter } from 'next/router';
+import { useAuth } from '@/context/AuthContext';
+import { useLanguage } from '@/context/LanguageContext';
 import { FiSearch, FiCompass, FiShield } from 'react-icons/fi';
 import AuctionIcon from '@/components/icons/AuctionIcon';
 import FavoritesIcon from '@/components/icons/FavoritesIcon';
@@ -78,7 +81,7 @@ export default function SideRail() {
 
   return (
     <aside
-      className="hidden lg:flex w-[78px] flex-col items-center bg-[var(--background)]/90 backdrop-blur-md pt-[90px] pb-6 z-40 shrink-0 fixed left-0 top-[100px] h-[calc(100vh-100px)] overflow-hidden border-r border-[var(--border)]"
+      className="hidden lg:flex w-[78px] flex-col items-center bg-[var(--background)]/90 backdrop-blur-md pt-6 pb-6 z-40 shrink-0 fixed left-0 top-[100px] h-[calc(100vh-100px)] overflow-hidden border-r border-[var(--border)]"
     >
       <div className="flex flex-col items-center gap-2 w-full h-full pt-2">
         {items.map(({ href, label, icon: Icon, key: itemKey }) => {
