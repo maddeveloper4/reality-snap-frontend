@@ -1,10 +1,10 @@
 'use client';
 import Link from 'next/link';
-import { useRouter } from 'next/router';
-import { useAuth } from '@/context/AuthContext';
-import { useLanguage } from '@/context/LanguageContext';
-import { FiSearch, FiCompass, FiHeart, FiMapPin, FiBookOpen, FiShield } from 'react-icons/fi';
+import { FiSearch, FiCompass, FiShield } from 'react-icons/fi';
 import AuctionIcon from '@/components/icons/AuctionIcon';
+import FavoritesIcon from '@/components/icons/FavoritesIcon';
+import MapsIcon from '@/components/icons/MapsIcon';
+import MagazineIcon from '@/components/icons/MagazineIcon';
 
 /**
  * Dynamic left-side vertical icon navigation
@@ -18,9 +18,9 @@ export function getRailItems(user) {
     { href: '/properties', key: 'common.search', label: 'Search', icon: FiSearch },
     { href: '/projects', key: 'nav.projects', label: 'Explore Projects', icon: FiCompass },
     { href: '/auction', key: 'nav.auction', label: 'Auction', icon: AuctionIcon },
-    { href: '/saved', key: 'nav.favorites', label: 'Favorites', icon: FiHeart },
-    { href: '/properties?view=map', key: 'nav.maps', label: 'Maps', icon: FiMapPin },
-    { href: '/magazine', key: 'nav.magazine', label: 'Magazine', icon: FiBookOpen },
+    { href: '/saved', key: 'nav.favorites', label: 'Favorites', icon: FavoritesIcon },
+    { href: '/properties?view=map', key: 'nav.maps', label: 'Maps', icon: MapsIcon },
+    { href: '/magazine', key: 'nav.magazine', label: 'Magazine', icon: MagazineIcon },
   ];
 
   if (['admin', 'moderator', 'content_manager'].includes(role)) {
@@ -28,8 +28,8 @@ export function getRailItems(user) {
       { href: '/properties', key: 'common.search', label: 'Search', icon: FiSearch },
       { href: '/projects', key: 'nav.projects', label: 'Explore Projects', icon: FiCompass },
       { href: '/auction', key: 'nav.auction', label: 'Auction', icon: AuctionIcon },
-      { href: '/properties?view=map', key: 'nav.maps', label: 'Maps', icon: FiMapPin },
-      { href: '/magazine', key: 'nav.magazine', label: 'Magazine', icon: FiBookOpen },
+      { href: '/properties?view=map', key: 'nav.maps', label: 'Maps', icon: MapsIcon },
+      { href: '/magazine', key: 'nav.magazine', label: 'Magazine', icon: MagazineIcon },
       { href: '/admin', key: 'nav.adminPanel', label: 'Admin', icon: FiShield },
     ];
   }
@@ -38,9 +38,9 @@ export function getRailItems(user) {
     return [
       { href: '/dashboard', key: 'nav.dashboard', label: 'Dashboard', icon: FiSearch },
       { href: '/dashboard/listings', key: 'nav.myProperties', label: 'Properties', icon: FiCompass },
-      { href: '/dashboard/leads', key: 'nav.leads', label: 'Leads', icon: FiHeart },
-      { href: '/properties?view=map', key: 'nav.maps', label: 'Maps', icon: FiMapPin },
-      { href: '/magazine', key: 'nav.magazine', label: 'Magazine', icon: FiBookOpen },
+      { href: '/dashboard/leads', key: 'nav.leads', label: 'Leads', icon: FavoritesIcon },
+      { href: '/properties?view=map', key: 'nav.maps', label: 'Maps', icon: MapsIcon },
+      { href: '/magazine', key: 'nav.magazine', label: 'Magazine', icon: MagazineIcon },
       { href: '/auction', key: 'nav.auction', label: 'Auction', icon: AuctionIcon },
     ];
   }
@@ -49,9 +49,9 @@ export function getRailItems(user) {
     return [
       { href: '/dashboard', key: 'nav.dashboard', label: 'Dashboard', icon: FiSearch },
       { href: '/dashboard/projects', key: 'nav.myProjects', label: 'Projects', icon: FiCompass },
-      { href: '/dashboard/leads', key: 'nav.leads', label: 'Leads', icon: FiHeart },
-      { href: '/properties?view=map', key: 'nav.maps', label: 'Maps', icon: FiMapPin },
-      { href: '/magazine', key: 'nav.magazine', label: 'Magazine', icon: FiBookOpen },
+      { href: '/dashboard/leads', key: 'nav.leads', label: 'Leads', icon: FavoritesIcon },
+      { href: '/properties?view=map', key: 'nav.maps', label: 'Maps', icon: MapsIcon },
+      { href: '/magazine', key: 'nav.magazine', label: 'Magazine', icon: MagazineIcon },
       { href: '/auction', key: 'nav.auction', label: 'Auction', icon: AuctionIcon },
     ];
   }
@@ -60,8 +60,8 @@ export function getRailItems(user) {
     return [
       { href: '/dashboard', key: 'nav.dashboard', label: 'Dashboard', icon: FiSearch },
       { href: '/dashboard/vendor-listings', key: 'nav.myServices', label: 'Services', icon: FiCompass },
-      { href: '/dashboard/leads', key: 'nav.leads', label: 'Inquiries', icon: FiHeart },
-      { href: '/magazine', key: 'nav.magazine', label: 'Magazine', icon: FiBookOpen },
+      { href: '/dashboard/leads', key: 'nav.leads', label: 'Inquiries', icon: FavoritesIcon },
+      { href: '/magazine', key: 'nav.magazine', label: 'Magazine', icon: MagazineIcon },
       { href: '/auction', key: 'nav.auction', label: 'Auction', icon: AuctionIcon },
     ];
   }
