@@ -189,7 +189,7 @@ export default function MainSearchBar() {
         </div>
 
         <form onSubmit={handleSearchClick} className="flex flex-col md:flex-row gap-4 relative z-20 mt-6">
-          <div className="flex-1 flex items-center border border-slate-200 dark:border-slate-700 rounded-xl bg-white dark:bg-slate-800 relative shadow-sm">
+          <div className="flex-1 flex items-center border border-slate-200 dark:border-slate-700 rounded-xl bg-white dark:bg-slate-800 relative shadow-sm h-[53px]">
             
             {/* Property Types Dropdown */}
             <div className="relative hidden md:flex h-full">
@@ -226,7 +226,7 @@ export default function MainSearchBar() {
             </div>
 
             <div className="flex-1 w-full relative" ref={searchContainerRef}>
-              <div className="relative flex items-center bg-transparent transition-colors">
+              <div className="relative flex items-center h-full bg-transparent transition-colors">
                 <FiMapPin className="absolute left-4 text-slate-400 hidden md:block" size={18} />
               <input 
                 type="text" 
@@ -234,7 +234,7 @@ export default function MainSearchBar() {
                 value={searchQuery}
                 onChange={(e) => setSearchQuery(e.target.value)}
                 onFocus={() => setShowSuggestions(true)}
-                className="w-full pl-4 md:pl-11 pr-10 py-3.5 bg-transparent text-sm text-[#1D293D] placeholder-slate-400 focus:outline-none rounded-r-xl"
+                className="w-full h-full pl-4 md:pl-11 pr-10 bg-transparent text-sm text-[#1D293D] placeholder-slate-400 focus:outline-none rounded-r-xl"
                 onKeyDown={(e) => e.key === 'Enter' && handleSearchClick()}
               />
               <FiMapPin className="text-slate-400 absolute left-4 md:hidden" />
@@ -361,17 +361,17 @@ export default function MainSearchBar() {
             )}
           </div>
 
-          {/* Search Button integrated inside the input wrapper */}
-          <div className="pr-1.5 py-1.5 shrink-0 hidden md:block">
-            <button type="submit" className="px-6 py-2.5 bg-[#0E9B00] text-white font-bold rounded-lg hover:bg-[#0c8500] transition-colors flex items-center justify-center gap-2 text-sm shadow-sm">
-              <FiSearch size={14} /> Search
-            </button>
           </div>
+
+          {/* Search Button moved outside to match Figma 16px gap */}
+          <button type="submit" className="hidden md:flex px-8 h-[53px] bg-[#0E9B00] text-white font-bold rounded-xl hover:bg-[#0c8500] transition-colors items-center justify-center gap-2 text-base shadow-sm shrink-0">
+            <FiSearch size={18} /> Search
+          </button>
           
         </div>
         
         {/* Mobile Search Button */}
-        <button type="submit" className="md:hidden w-full px-8 bg-[#0E9B00] text-white font-bold rounded-xl hover:bg-[#0F7715] transition-colors py-3.5 flex items-center justify-center gap-2 mt-4">
+        <button type="submit" className="md:hidden w-full h-[53px] px-8 bg-[#0E9B00] text-white font-bold rounded-xl hover:bg-[#0F7715] transition-colors flex items-center justify-center gap-2 mt-4">
           <FiSearch size={16} /> Search
         </button>
         </form>
