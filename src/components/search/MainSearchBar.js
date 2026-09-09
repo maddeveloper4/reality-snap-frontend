@@ -158,8 +158,8 @@ export default function MainSearchBar() {
 
 
   return (
-    <div className="w-full max-w-4xl mx-auto">
-      <div className="bg-white dark:bg-slate-900 transition-all duration-300 shadow-[0_8px_30px_rgba(0,0,0,0.12)] p-6 md:p-8 rounded-2xl w-[95%] sm:w-full mx-auto">
+    <div className="w-full max-w-[880px]">
+      <div className="bg-white dark:bg-slate-900 transition-all duration-300 shadow-[0_8px_30px_rgba(0,0,0,0.12)] p-6 md:p-8 rounded-2xl w-[95%] sm:w-full">
         <div className="flex flex-wrap gap-3">
           <button
             onClick={() => { setActiveTab('buy'); setPropertyType(''); }}
@@ -368,8 +368,6 @@ export default function MainSearchBar() {
             <FiSearch size={18} /> Search
           </button>
           
-        </div>
-        
         {/* Mobile Search Button */}
         <button type="submit" className="md:hidden w-full h-[53px] px-8 bg-[#0E9B00] text-white font-bold rounded-xl hover:bg-[#0F7715] transition-colors flex items-center justify-center gap-2 mt-4">
           <FiSearch size={16} /> Search
