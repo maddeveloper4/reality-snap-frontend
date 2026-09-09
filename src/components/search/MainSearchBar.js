@@ -192,22 +192,22 @@ export default function MainSearchBar() {
           <div className="flex-1 flex items-center border border-slate-200 dark:border-slate-700 rounded-xl bg-white dark:bg-slate-800 relative shadow-sm h-[53px]">
             
             {/* Property Types Dropdown */}
-            <div className="relative hidden md:flex h-full">
+            <div className="relative hidden md:flex h-full w-[183px] shrink-0">
               <div 
                 onClick={() => setShowTypeDropdown(!showTypeDropdown)}
-                className="flex items-center px-4 h-full border-r border-slate-200 dark:border-slate-700 text-base font-semibold text-[#1D293D] dark:text-slate-200 shrink-0 cursor-pointer hover:bg-slate-50 dark:hover:bg-slate-700/50 rounded-l-xl"
+                className="flex items-center justify-between px-4 gap-2 h-full w-full border-r border-slate-200 dark:border-slate-700 text-base font-semibold text-[#1D293D] dark:text-slate-200 cursor-pointer hover:bg-slate-50 dark:hover:bg-slate-700/50 rounded-l-[12px]"
               >
-                <span className="mr-2">
+                <span className="truncate">
                   {propertyType 
                     ? propertyTypes.find(t => t.value === propertyType)?.label || 'Property Types'
                     : 'Property Types'}
                 </span>
-                <FiChevronDown className="text-slate-500" size={14} />
+                <FiChevronDown className="text-slate-500 shrink-0" size={14} />
               </div>
               {showTypeDropdown && (
                 <>
                   <div className="fixed inset-0 z-40" onClick={() => setShowTypeDropdown(false)}></div>
-                  <div className="absolute top-full left-0 mt-2 w-48 bg-white dark:bg-slate-900 rounded-xl shadow-xl border border-slate-100 dark:border-slate-800 py-2 z-50">
+                  <div className="absolute top-[calc(100%+8px)] left-0 w-full bg-white dark:bg-slate-900 rounded-[12px] shadow-[0_4px_20px_rgba(0,0,0,0.1)] border border-slate-100 dark:border-slate-800 py-2 z-50">
                     {propertyTypes.map((type) => (
                       <div 
                         key={type.value}
@@ -215,7 +215,7 @@ export default function MainSearchBar() {
                           setPropertyType(type.value);
                           setShowTypeDropdown(false);
                         }}
-                        className={`px-4 py-2 text-sm cursor-pointer hover:bg-slate-50 dark:hover:bg-slate-800 ${propertyType === type.value ? 'text-[#0E9B00] font-bold bg-[#ECFCE6] dark:bg-[#0E9B00]/10' : 'text-slate-700 dark:text-slate-300'}`}
+                        className={`px-4 py-2.5 text-sm cursor-pointer hover:bg-slate-50 dark:hover:bg-slate-800 ${propertyType === type.value ? 'text-[#0E9B00] font-bold bg-[#ECFCE6] dark:bg-[#0E9B00]/10' : 'text-slate-700 dark:text-slate-300'}`}
                       >
                         {type.label}
                       </div>
