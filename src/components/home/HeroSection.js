@@ -10,7 +10,7 @@ export default function HeroSection() {
       </div>
       
       <div className="relative z-10 w-full max-w-4xl mx-auto text-white mt-12">
-        <h1 className="text-4xl md:text-6xl font-bold mb-10 drop-shadow-md text-white">Find Your Dream Property</h1>
+        <h1 className="text-[40px] md:text-[64px] leading-[1.1] md:leading-[70px] font-black mb-10 drop-shadow-md text-white">Find Your Dream Property</h1>
         <div className="w-full max-w-4xl mx-auto">
           <MainSearchBar />
         </div>

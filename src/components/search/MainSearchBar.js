@@ -163,27 +163,27 @@ export default function MainSearchBar() {
         <div className="flex flex-wrap gap-3">
           <button
             onClick={() => { setActiveTab('buy'); setPropertyType(''); }}
-            className={`px-6 py-2 text-sm font-semibold rounded-full transition-colors ${activeTab === 'buy' ? 'bg-[#0E9B00] text-white shadow-sm' : 'bg-slate-100 dark:bg-slate-700 hover:bg-slate-200 dark:hover:bg-slate-600 text-slate-700 dark:text-slate-200'}`}>
+            className={`px-6 py-2 text-base font-semibold rounded-full transition-colors ${activeTab === 'buy' ? 'bg-[#0E9B00] text-white shadow-sm' : 'bg-slate-100 dark:bg-slate-700 hover:bg-slate-200 dark:hover:bg-slate-600 text-slate-700 dark:text-slate-200'}`}>
             Buy
           </button>
           <button
             onClick={() => { setActiveTab('rent'); setPropertyType(''); }}
-            className={`px-6 py-2 text-sm font-semibold rounded-full transition-colors ${activeTab === 'rent' ? 'bg-[#0E9B00] text-white shadow-sm' : 'bg-slate-100 dark:bg-slate-700 hover:bg-slate-200 dark:hover:bg-slate-600 text-slate-700 dark:text-slate-200'}`}>
+            className={`px-6 py-2 text-base font-semibold rounded-full transition-colors ${activeTab === 'rent' ? 'bg-[#0E9B00] text-white shadow-sm' : 'bg-slate-100 dark:bg-slate-700 hover:bg-slate-200 dark:hover:bg-slate-600 text-slate-700 dark:text-slate-200'}`}>
             Rent
           </button>
           <button
             onClick={() => { setActiveTab('commercial'); setPropertyType('commercial'); }}
-            className={`px-6 py-2 text-sm font-semibold rounded-full transition-colors ${activeTab === 'commercial' ? 'bg-[#0E9B00] text-white shadow-sm' : 'bg-slate-100 dark:bg-slate-700 hover:bg-slate-200 dark:hover:bg-slate-600 text-slate-700 dark:text-slate-200'}`}>
+            className={`px-6 py-2 text-base font-semibold rounded-full transition-colors ${activeTab === 'commercial' ? 'bg-[#0E9B00] text-white shadow-sm' : 'bg-slate-100 dark:bg-slate-700 hover:bg-slate-200 dark:hover:bg-slate-600 text-slate-700 dark:text-slate-200'}`}>
             Commercial
           </button>
           <button
             onClick={() => { setActiveTab('new_homes'); setPropertyType(''); }}
-            className={`px-6 py-2 text-sm font-semibold rounded-full transition-colors ${activeTab === 'new_homes' ? 'bg-[#0E9B00] text-white shadow-sm' : 'bg-slate-100 dark:bg-slate-700 hover:bg-slate-200 dark:hover:bg-slate-600 text-slate-700 dark:text-slate-200'}`}>
+            className={`px-6 py-2 text-base font-semibold rounded-full transition-colors ${activeTab === 'new_homes' ? 'bg-[#0E9B00] text-white shadow-sm' : 'bg-slate-100 dark:bg-slate-700 hover:bg-slate-200 dark:hover:bg-slate-600 text-slate-700 dark:text-slate-200'}`}>
             New Homes
           </button>
           <button
             onClick={() => { setActiveTab('plot_land'); setPropertyType('land'); }}
-            className={`px-6 py-2 text-sm font-semibold rounded-full transition-colors ${activeTab === 'plot_land' ? 'bg-[#0E9B00] text-white shadow-sm' : 'bg-slate-100 dark:bg-slate-700 hover:bg-slate-200 dark:hover:bg-slate-600 text-slate-700 dark:text-slate-200'}`}>
+            className={`px-6 py-2 text-base font-semibold rounded-full transition-colors ${activeTab === 'plot_land' ? 'bg-[#0E9B00] text-white shadow-sm' : 'bg-slate-100 dark:bg-slate-700 hover:bg-slate-200 dark:hover:bg-slate-600 text-slate-700 dark:text-slate-200'}`}>
             Plot/Land
           </button>
         </div>
@@ -195,7 +195,7 @@ export default function MainSearchBar() {
             <div className="relative hidden md:flex h-full">
               <div 
                 onClick={() => setShowTypeDropdown(!showTypeDropdown)}
-                className="flex items-center px-4 h-full border-r border-slate-200 dark:border-slate-700 text-sm font-semibold text-[#1D293D] dark:text-slate-200 shrink-0 cursor-pointer hover:bg-slate-50 dark:hover:bg-slate-700/50 rounded-l-xl"
+                className="flex items-center px-4 h-full border-r border-slate-200 dark:border-slate-700 text-base font-semibold text-[#1D293D] dark:text-slate-200 shrink-0 cursor-pointer hover:bg-slate-50 dark:hover:bg-slate-700/50 rounded-l-xl"
               >
                 <span className="mr-2">
                   {propertyType 
