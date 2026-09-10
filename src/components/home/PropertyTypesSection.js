@@ -13,9 +13,9 @@ export default function PropertyTypesSection() {
   ];
 
   return (
-    <div className="py-24 px-4 max-w-5xl mx-auto">
+    <div className="py-24 px-4 max-w-[1248px] mx-auto">
       <div className="mb-12 text-left">
-        <h2 className="text-[28px] md:text-[32px] font-extrabold text-[#111827]">Discover Properties by Type</h2>
+        <h2 className="text-[28px] md:text-[32px] font-extrabold text-[#0A1F46]">Discover Properties by Type</h2>
       </div>
       
       <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-8">
