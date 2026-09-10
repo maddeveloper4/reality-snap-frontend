@@ -50,6 +50,7 @@ export default function PopularBuildersSection({ builders: apiBuilders = [] }) {
               <div className="flex items-center gap-2 mt-2 text-[16px] font-[500] text-[#222222] dark:text-slate-300">
                 <svg width="16" height="20" viewBox="0 0 16 20" fill="none" xmlns="http://www.w3.org/2000/svg">
                   <path d="M16 8C16 12.418 8 20 8 20C8 20 0 12.418 0 8C0 5.87827 0.842855 3.84344 2.34315 2.34315C3.84344 0.842855 5.87827 0 8 0C10.1217 0 12.1566 0.842855 13.6569 2.34315C15.1571 3.84344 16 5.87827 16 8Z" fill="#0E9B00"/>
+                  <circle cx="8" cy="8" r="3.5" fill="white" />
                 </svg>
                 <span>{b.location}</span>
               </div>
