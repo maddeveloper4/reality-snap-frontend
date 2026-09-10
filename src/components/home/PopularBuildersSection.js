@@ -1,6 +1,6 @@
 
 import Link from 'next/link';
-import { FiCheckCircle, FiMapPin } from 'react-icons/fi';
+import { FaCheckCircle } from 'react-icons/fa';
 import ImageWithFallback from '@/components/common/ImageWithFallback';
 
 export default function PopularBuildersSection({ builders: apiBuilders = [] }) {
@@ -27,9 +27,9 @@ export default function PopularBuildersSection({ builders: apiBuilders = [] }) {
   });
 
   return (
-    <div className="py-12 px-4 max-w-[1300px] mx-auto">
+    <div className="py-12 px-4 max-w-[1300px] mx-auto font-sans">
       <div className="mb-8">
-        <h2 className="text-2xl md:text-[28px] font-bold text-[#1a2b4b] dark:text-white tracking-tight">Popular Builders</h2>
+        <h2 className="text-[36px] font-[800] leading-[40px] text-[#0B2047] dark:text-white tracking-tight">Popular Builders</h2>
       </div>
       
       <div className="flex flex-wrap justify-center xl:justify-between gap-6">
@@ -43,28 +43,30 @@ export default function PopularBuildersSection({ builders: apiBuilders = [] }) {
             </div>
             
             <div className="pt-5 pb-2 flex-grow flex flex-col">
-              <h3 className="font-bold text-[#1a2b4b] dark:text-white text-[18px]">
+              <h3 className="text-[20px] font-[600] leading-[30px] text-[#000000] dark:text-white">
                 {b.name}
               </h3>
               
-              <div className="flex items-center gap-2 mt-2.5 text-[14px] text-slate-600 dark:text-slate-400">
-                <FiMapPin className="text-[#00B14F]" size={15} />
+              <div className="flex items-center gap-2 mt-2 text-[16px] font-[500] text-[#222222] dark:text-slate-300">
+                <svg width="16" height="20" viewBox="0 0 16 20" fill="none" xmlns="http://www.w3.org/2000/svg">
+                  <path d="M16 8C16 12.418 8 20 8 20C8 20 0 12.418 0 8C0 5.87827 0.842855 3.84344 2.34315 2.34315C3.84344 0.842855 5.87827 0 8 0C10.1217 0 12.1566 0.842855 13.6569 2.34315C15.1571 3.84344 16 5.87827 16 8Z" fill="#0E9B00"/>
+                </svg>
                 <span>{b.location}</span>
               </div>
               
-              <div className="flex items-center gap-5 mt-5 text-[13px] font-medium text-slate-700 dark:text-slate-300">
-                <div className="flex items-center gap-2 bg-slate-50 dark:bg-slate-800/50 px-2 py-1 rounded">
-                  <FiCheckCircle className="text-slate-800 dark:text-white" size={14} />
-                  <span>Projects: {b.projects}</span>
+              <div className="flex items-center gap-4 mt-5">
+                <div className="flex items-center gap-2 bg-[#F0FDF4] dark:bg-[#F0FDF4]/10 px-3 py-1.5 rounded-full">
+                  <FaCheckCircle className="text-[#222222] dark:text-white" size={16} />
+                  <span className="text-[14px] font-[500] leading-[21px] text-[#222222] dark:text-slate-200">Projects: {b.projects}</span>
                 </div>
-                <div className="flex items-center gap-2 bg-slate-50 dark:bg-slate-800/50 px-2 py-1 rounded">
-                  <FiCheckCircle className="text-slate-800 dark:text-white" size={14} />
-                  <span>Ongoing: {b.ongoing}</span>
+                <div className="flex items-center gap-2 bg-[#F0FDF4] dark:bg-[#F0FDF4]/10 px-3 py-1.5 rounded-full">
+                  <FaCheckCircle className="text-[#222222] dark:text-white" size={16} />
+                  <span className="text-[14px] font-[500] leading-[21px] text-[#222222] dark:text-slate-200">Ongoing: {b.ongoing}</span>
                 </div>
               </div>
               
               <div className="mt-auto pt-6">
-                <span className="inline-block bg-[#00B14F]/10 text-[#00B14F] px-3 py-1.5 rounded text-[11px] font-bold uppercase tracking-wide">
+                <span className="inline-block bg-[#F0FDF4] dark:bg-[#F0FDF4]/10 text-[#00A651] px-4 py-2 rounded-[10px] text-[14px] font-[600]">
                   RERA Registered
                 </span>
               </div>
