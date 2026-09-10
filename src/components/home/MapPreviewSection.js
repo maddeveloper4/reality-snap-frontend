@@ -66,24 +66,27 @@ export default function MapPreviewSection({ properties = [] }) {
 
                   {/* Details */}
                   <div className="flex-1 flex flex-col justify-center py-1 min-w-0">
-                    <h4 className="font-[700] text-[#0A1F46] dark:text-white text-[16px] leading-tight mb-1 truncate">{prop.title}</h4>
-                    <p className="text-[12px] text-[#626A78] dark:text-slate-400 line-clamp-2 leading-snug mb-2">A stunning {bedrooms || 3}-bedroom, {bathrooms || 2.5}-bathroom {(prop.propertyType || 'townhouse').toLowerCase().replace('_', ' ')} in a gated...</p>
-                    <p className="font-[700] text-[#0A1F46] dark:text-white text-[18px] mb-1.5">{price}</p>
+                    <h4 className="font-[800] text-[#0A1F46] dark:text-white text-[16px] leading-tight mb-1 truncate">{prop.title}</h4>
+                    <p className="text-[12px] text-[#A9AFBA] dark:text-slate-400 line-clamp-2 leading-snug mb-2 font-[400]">{prop.description || `An elegant ${bedrooms || 3}-bedroom, ${bathrooms || 2.5}-bathroom ${(prop.propertyType || 'townhouse').toLowerCase().replace('_', ' ')} in a gated community...`}</p>
+                    <p className="font-[800] text-[#1b4b82] dark:text-[#3b82f6] text-[18px] mb-1.5">{price}</p>
                     
-                    <div className="flex items-center gap-1.5 mb-2.5">
-                      <svg width="14" height="14" viewBox="0 0 16 20" fill="none" xmlns="http://www.w3.org/2000/svg" className="shrink-0">
+                    <div className="flex items-center gap-1.5 mb-3">
+                      <svg width="12" height="16" viewBox="0 0 16 20" fill="none" xmlns="http://www.w3.org/2000/svg" className="shrink-0">
                         <path d="M16 8C16 12.418 8 20 8 20C8 20 0 12.418 0 8C0 5.87827 0.842855 3.84344 2.34315 2.34315C3.84344 0.842855 5.87827 0 8 0C10.1217 0 12.1566 0.842855 13.6569 2.34315C15.1571 3.84344 16 5.87827 16 8Z" fill="#0E9B00"/>
                         <circle cx="8" cy="8" r="3.5" fill="white" />
                       </svg>
-                      <p className="text-[12px] text-[#3c475b] dark:text-slate-300 truncate font-[500]">{locality}</p>
+                      <p className="text-[12px] text-[#0A1F46] dark:text-slate-200 truncate font-[700]">{locality}</p>
                     </div>
 
-                    <div className="flex gap-4 mt-auto">
-                      <span className="flex items-center gap-1.5 text-[12px] font-[500] text-[#626A78] dark:text-slate-400">
-                        <LuBedDouble size={14} className="text-[#a9afba]" /> {bedrooms || 3}
+                    <div className="flex gap-2 mt-auto">
+                      <span className="flex items-center gap-1 bg-[#F0FDF4] dark:bg-slate-800 px-2.5 py-1 rounded-md text-[11px] font-[700] text-[#0A1F46] dark:text-slate-300">
+                        <LuBedDouble size={12} className="text-[#0E9B00]" /> {bedrooms || 3}
                       </span>
-                      <span className="flex items-center gap-1.5 text-[12px] font-[500] text-[#626A78] dark:text-slate-400">
-                        <MdOutlineApartment size={14} className="text-[#a9afba]" /> {bathrooms || 2.5}
+                      <span className="flex items-center gap-1 bg-[#F0FDF4] dark:bg-slate-800 px-2.5 py-1 rounded-md text-[11px] font-[700] text-[#0A1F46] dark:text-slate-300">
+                        <LuBath size={12} className="text-[#0E9B00]" /> {bathrooms || 2}
+                      </span>
+                      <span className="flex items-center gap-1 bg-[#F0FDF4] dark:bg-slate-800 px-2.5 py-1 rounded-md text-[11px] font-[700] text-[#0A1F46] dark:text-slate-300 capitalize">
+                        <MdOutlineApartment size={12} className="text-[#0E9B00]" /> {(prop.propertyType || 'Apartment').replace('_', ' ')}
                       </span>
                     </div>
                   </div>
