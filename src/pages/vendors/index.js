@@ -657,14 +657,19 @@ export default function VendorsPage() {
                             {/* Top Image */}
                             <div className="h-[220px] w-full bg-slate-200 dark:bg-slate-700 relative rounded-[12px] overflow-hidden shrink-0">
                               <img src={vendor.coverImage || vendor.banner || vendor.image || vendor.logo || `https://via.placeholder.com/600x400?text=${vendor.name}`} alt={vendor.name} className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500" />
-                              <div className="absolute top-3 left-3 bg-white px-3 py-1.5 rounded-full shadow-sm flex items-center">
+                              <div className="absolute top-3 left-3 bg-[#F0FDF4] px-3 py-1.5 rounded-full shadow-sm flex items-center">
                                 <span className="text-[11px] font-bold text-[#1D293D] capitalize">{vendor.category?.replace(/_/g, ' ') || 'Interiors'}</span>
                               </div>
                               <button
                                 onClick={(e) => toggleSave(vendor._id, e)}
-                                className={`absolute top-3 right-3 w-8 h-8 rounded-full flex items-center justify-center transition-colors ${savedVendorIds.has(vendor._id) ? 'bg-white text-[#FF1F2A] shadow-md' : 'bg-slate-900/50 backdrop-blur-sm text-white hover:text-[#FF1F2A] hover:bg-white dark:hover:bg-slate-900'}`}
+                                className="absolute top-3 right-3 transition-transform hover:scale-110 drop-shadow-md"
                               >
-                                <FiHeart size={16} className={savedVendorIds.has(vendor._id) ? 'fill-[#FF1F2A]' : ''} />
+                                <FiHeart 
+                                  style={{ width: '37px', height: '33px' }} 
+                                  fill={savedVendorIds.has(vendor._id) ? '#FF1F2A' : 'rgba(75, 86, 107, 1)'}
+                                  stroke={savedVendorIds.has(vendor._id) ? '#FF1F2A' : 'white'}
+                                  strokeWidth={1.5}
+                                />
                               </button>
                             </div>
 

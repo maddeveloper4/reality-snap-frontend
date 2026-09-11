@@ -41,7 +41,7 @@ export default function BuildersPage() {
         <meta name="description" content="Research verified builder profiles with completed, ongoing, and upcoming projects." />
       </Head>
       <div className="bg-white dark:bg-slate-950 min-h-screen pb-20">
-        
+
         <div className="w-full">
           {/* Hero Section */}
           <div className="relative w-full lg:w-[calc(100%+5rem)] lg:-ml-20 h-[calc(100vh-56px)] overflow-hidden flex flex-col items-center justify-center">
@@ -49,51 +49,54 @@ export default function BuildersPage() {
               <img src="https://real-estate-marketplace-uploads.s3.ap-south-1.amazonaws.com/static-assets/images/banners/builders-hero.jpg" alt="Builders Hero" className="w-full h-full object-cover" onError={(e) => { e.target.onerror = null; e.target.src = 'https://placehold.co/1200x500/e2e8f0/64748b?text=Builders'; }} />
             </div>
             <div className="absolute inset-0 pointer-events-none" style={{ backgroundColor: 'rgba(0, 44, 27, 0.43)' }}></div>
-            
+
             <div className="relative z-40 text-center px-4 w-full flex flex-col items-center">
-              <h1 className="text-4xl md:text-5xl font-bold text-white mb-3 drop-shadow-md">Builder Directory</h1>
-              <p className="text-[14px] text-white/90 drop-shadow-sm max-w-2xl leading-relaxed">
+              <h1 className="text-4xl md:text-[64px] font-bold text-white mb-4 drop-shadow-md leading-tight">Builder Directory</h1>
+              <p className="text-base md:text-[17px] text-white/90 drop-shadow-sm max-w-4xl leading-relaxed">
                 Research verified builder profiles with completed, ongoing, and upcoming projects. Check RERA credentials and buyer reviews before investing.
               </p>
-              
-              {/* Integrated Search Bar */}
-              <form onSubmit={(e) => { e.preventDefault(); setPage(1); fetchBuilders(); }} className="bg-white dark:bg-slate-900 p-2 rounded-[12px] shadow-lg w-full max-w-[700px] flex items-center mt-8">
-                
-                {/* City Dropdown */}
-                <div className="w-[140px] relative border-r border-slate-200 dark:border-slate-800 shrink-0">
-                  <select
-                    value={selectedCity}
-                    onChange={(e) => setSelectedCity(e.target.value)}
-                    className="w-full appearance-none pl-4 pr-8 py-2.5 bg-transparent text-[14px] text-[#4B566B] dark:text-slate-300 font-medium focus:outline-none cursor-pointer"
-                  >
-                    <option value="" className="bg-white dark:bg-slate-800 text-slate-900 dark:text-white">City</option>
-                    <option value="Hyderabad" className="bg-white dark:bg-slate-800 text-slate-900 dark:text-white">Hyderabad</option>
-                    <option value="Bengaluru" className="bg-white dark:bg-slate-800 text-slate-900 dark:text-white">Bengaluru</option>
-                    <option value="Mumbai" className="bg-white dark:bg-slate-800 text-slate-900 dark:text-white">Mumbai</option>
-                  </select>
-                  <FiChevronDown className="absolute right-4 top-1/2 -translate-y-1/2 text-slate-400 pointer-events-none" size={16} />
-                </div>
 
-                {/* Search Input */}
-                <div className="flex-1 flex items-center px-4 relative">
-                  <FiMapPin className="text-slate-400 mr-2 shrink-0" size={16} />
-                  <input
-                    type="text"
-                    value={search}
-                    onChange={(e) => setSearch(e.target.value)}
-                    placeholder="Search by locality, landmark or project..."
-                    className="w-full bg-transparent text-[14px] focus:outline-none text-[#1D293D] dark:text-white placeholder-[#999999]"
-                  />
-                  {search && (
-                    <button type="button" onClick={() => setSearch('')} className="absolute right-2 text-slate-400 hover:text-slate-600 focus:outline-none">
-                      <FiX size={16} />
-                    </button>
-                  )}
+              {/* Integrated Search Bar */}
+              <form onSubmit={(e) => { e.preventDefault(); setPage(1); fetchBuilders(); }} className="bg-white dark:bg-slate-900 p-[24px] rounded-[16px] shadow-lg w-full max-w-[896px] flex flex-col md:flex-row items-center gap-4 mt-8">
+                
+                {/* Inputs Container */}
+                <div className="flex-1 flex items-center border border-slate-300 dark:border-slate-700 rounded-[8px] h-[54px] w-full">
+                  {/* City Dropdown */}
+                  <div className="w-[140px] h-full relative border-r border-slate-300 dark:border-slate-700 shrink-0">
+                    <select
+                      value={selectedCity}
+                      onChange={(e) => setSelectedCity(e.target.value)}
+                      className="w-full h-full appearance-none pl-6 pr-8 bg-transparent text-[16px] text-[#4B566B] dark:text-slate-300 font-bold focus:outline-none cursor-pointer"
+                    >
+                      <option value="" className="bg-white dark:bg-slate-800 text-slate-900 dark:text-white">City</option>
+                      <option value="Hyderabad" className="bg-white dark:bg-slate-800 text-slate-900 dark:text-white">Hyderabad</option>
+                      <option value="Bengaluru" className="bg-white dark:bg-slate-800 text-slate-900 dark:text-white">Bengaluru</option>
+                      <option value="Mumbai" className="bg-white dark:bg-slate-800 text-slate-900 dark:text-white">Mumbai</option>
+                    </select>
+                    <FiChevronDown className="absolute right-4 top-1/2 -translate-y-1/2 text-[#4B566B] dark:text-slate-400 pointer-events-none" size={20} />
+                  </div>
+
+                  {/* Search Input */}
+                  <div className="flex-1 flex items-center px-4 relative h-full">
+                    <FiMapPin className="text-[#999999] mr-3 shrink-0" size={20} />
+                    <input
+                      type="text"
+                      value={search}
+                      onChange={(e) => setSearch(e.target.value)}
+                      placeholder="Search by locality, landmark or project..."
+                      className="w-full h-full bg-transparent text-[16px] focus:outline-none text-[#1D293D] dark:text-white placeholder-[#999999]"
+                    />
+                    {search && (
+                      <button type="button" onClick={() => setSearch('')} className="absolute right-4 text-slate-400 hover:text-slate-600 focus:outline-none">
+                        <FiX size={20} />
+                      </button>
+                    )}
+                  </div>
                 </div>
 
                 {/* Search Button */}
-                <button type="submit" className="px-6 py-2.5 bg-[#0E9B00] text-white text-[14px] font-bold rounded-[8px] hover:bg-[#0F7715] transition-colors flex items-center gap-2 shrink-0">
-                  <FiSearch size={16} /> Search
+                <button type="submit" className="px-8 h-[54px] bg-[#0E9B00] text-white text-[16px] font-bold rounded-[8px] hover:bg-[#0F7715] transition-colors flex items-center justify-center gap-2 shrink-0 w-full md:w-auto">
+                  <FiSearch size={20} strokeWidth={2.5} /> Search
                 </button>
                 
               </form>
@@ -180,7 +183,7 @@ export default function BuildersPage() {
           {/* Real Pagination Controls */}
           {!loading && totalPages > 1 && (
             <div className="flex justify-center items-center gap-2 mt-12 mb-8">
-              <button 
+              <button
                 onClick={() => setPage(Math.max(1, page - 1))}
                 disabled={page === 1}
                 className="px-4 py-2 rounded-lg border border-slate-200 dark:border-slate-800 text-[#4B566B] hover:border-[#0E9B00] hover:text-[#0E9B00] disabled:opacity-50 disabled:cursor-not-allowed bg-white"
@@ -192,7 +195,7 @@ export default function BuildersPage() {
                   className={`w-10 h-10 rounded-lg text-sm font-bold flex items-center justify-center ${page === i + 1 ? 'bg-[#0E9B00] text-white border-[#0E9B00]' : 'bg-white border border-slate-200 dark:border-slate-800 text-[#4B566B] hover:border-[#0E9B00] hover:text-[#0E9B00]'}`}
                 >{i + 1}</button>
               ))}
-              <button 
+              <button
                 onClick={() => setPage(Math.min(totalPages, page + 1))}
                 disabled={page >= totalPages}
                 className="px-4 py-2 rounded-lg border border-slate-200 dark:border-slate-800 text-[#4B566B] hover:border-[#0E9B00] hover:text-[#0E9B00] disabled:opacity-50 disabled:cursor-not-allowed bg-white"
