@@ -30,7 +30,7 @@ export default function ExplorePlatformSection() {
         
         {/* Right Stacked Cards */}
         <div className="flex-1 flex flex-col gap-4">
-          <Link href="/brokers" className="bg-white dark:bg-ink-900 rounded-[24px] p-3 shadow-[0_8px_30px_rgb(0,0,0,0.04)] flex items-center justify-between hover:-translate-y-1 transition-transform border border-slate-50 dark:border-white/5 group flex-1">
+          <Link href="/brokers" className="bg-white dark:bg-ink-900 rounded-[24px] p-3 shadow-[0_48px_80px_0_rgba(17,12,46,0.15)] flex items-center justify-between hover:-translate-y-1 transition-transform border border-slate-50 dark:border-white/5 group flex-1">
              <div className="flex items-center gap-5">
                 <img src="https://real-estate-marketplace-uploads.s3.ap-south-1.amazonaws.com/static-assets/images/explore-brokers.png" alt="Brokers & Agents" className="w-[132px] h-[120px] rounded-[16px] object-cover flex-shrink-0" />
                 <div>
@@ -41,7 +41,7 @@ export default function ExplorePlatformSection() {
              <span className="text-slate-300 group-hover:text-brand-500 transition-colors hidden md:block text-2xl font-light pr-4">›</span>
           </Link>
           
-          <Link href="/auction" className="bg-white dark:bg-ink-900 rounded-[24px] p-3 shadow-[0_8px_30px_rgb(0,0,0,0.04)] flex items-center justify-between hover:-translate-y-1 transition-transform border border-slate-50 dark:border-white/5 group flex-1">
+          <Link href="/auction" className="bg-white dark:bg-ink-900 rounded-[24px] p-3 shadow-[0_48px_80px_0_rgba(17,12,46,0.15)] flex items-center justify-between hover:-translate-y-1 transition-transform border border-slate-50 dark:border-white/5 group flex-1">
              <div className="flex items-center gap-5">
                 <img src="https://real-estate-marketplace-uploads.s3.ap-south-1.amazonaws.com/static-assets/images/explore-auction.png" alt="Auction Properties" className="w-[132px] h-[120px] rounded-[16px] object-cover flex-shrink-0" />
                 <div>
@@ -52,7 +52,7 @@ export default function ExplorePlatformSection() {
              <span className="text-slate-300 group-hover:text-brand-500 transition-colors hidden md:block text-2xl font-light pr-4">›</span>
           </Link>
           
-          <Link href="/ai-insights" className="bg-white dark:bg-ink-900 rounded-[24px] p-3 shadow-[0_8px_30px_rgb(0,0,0,0.04)] flex items-center justify-between hover:-translate-y-1 transition-transform border border-slate-50 dark:border-white/5 group flex-1">
+          <Link href="/ai-insights" className="bg-white dark:bg-ink-900 rounded-[24px] p-3 shadow-[0_48px_80px_0_rgba(17,12,46,0.15)] flex items-center justify-between hover:-translate-y-1 transition-transform border border-slate-50 dark:border-white/5 group flex-1">
              <div className="flex items-center gap-5">
                 <img src="https://real-estate-marketplace-uploads.s3.ap-south-1.amazonaws.com/static-assets/images/explore-ai.png" alt="AI Scoring" className="w-[132px] h-[120px] rounded-[16px] object-cover flex-shrink-0" />
                 <div>
@@ -67,7 +67,7 @@ export default function ExplorePlatformSection() {
       
       {/* Stats Cards Section */}
       <div className="grid grid-cols-2 md:grid-cols-4 gap-6 max-w-5xl mx-auto">
-        <div className="bg-white dark:bg-ink-900 p-8 rounded-[24px] shadow-[0_8px_30px_rgb(0,0,0,0.04)] flex flex-col items-center justify-center text-center">
+        <div className="bg-white dark:bg-ink-900 p-8 rounded-[24px] shadow-[0_48px_80px_0_rgba(17,12,46,0.15)] flex flex-col items-center justify-center text-center">
           <div className="w-12 h-12 bg-green-50 text-[#0E9B00] rounded-full flex items-center justify-center mb-4">
             <FaHome size={20} />
           </div>
@@ -75,7 +75,7 @@ export default function ExplorePlatformSection() {
           <p className="text-[10px] font-bold text-slate-400 uppercase tracking-wider">Properties Listed</p>
         </div>
         
-        <div className="bg-white dark:bg-ink-900 p-8 rounded-[24px] shadow-[0_8px_30px_rgb(0,0,0,0.04)] flex flex-col items-center justify-center text-center">
+        <div className="bg-white dark:bg-ink-900 p-8 rounded-[24px] shadow-[0_48px_80px_0_rgba(17,12,46,0.15)] flex flex-col items-center justify-center text-center">
           <div className="w-12 h-12 bg-green-50 text-[#0E9B00] rounded-full flex items-center justify-center mb-4">
             <FaMapMarkerAlt size={20} />
           </div>
@@ -83,7 +83,7 @@ export default function ExplorePlatformSection() {
           <p className="text-[10px] font-bold text-slate-400 uppercase tracking-wider">Prime Locations</p>
         </div>
         
-        <div className="bg-white dark:bg-ink-900 p-8 rounded-[24px] shadow-[0_8px_30px_rgb(0,0,0,0.04)] flex flex-col items-center justify-center text-center">
+        <div className="bg-white dark:bg-ink-900 p-8 rounded-[24px] shadow-[0_48px_80px_0_rgba(17,12,46,0.15)] flex flex-col items-center justify-center text-center">
           <div className="w-12 h-12 bg-green-50 text-[#0E9B00] rounded-full flex items-center justify-center mb-4">
             <FaSmile size={20} />
           </div>
@@ -91,7 +91,7 @@ export default function ExplorePlatformSection() {
           <p className="text-[10px] font-bold text-slate-400 uppercase tracking-wider">Happy Buyers</p>
         </div>
         
-        <div className="bg-white dark:bg-ink-900 p-8 rounded-[24px] shadow-[0_8px_30px_rgb(0,0,0,0.04)] flex flex-col items-center justify-center text-center">
+        <div className="bg-white dark:bg-ink-900 p-8 rounded-[24px] shadow-[0_48px_80px_0_rgba(17,12,46,0.15)] flex flex-col items-center justify-center text-center">
           <div className="w-12 h-12 bg-green-50 text-[#0E9B00] rounded-full flex items-center justify-center mb-4">
             <FaStar size={20} />
           </div>

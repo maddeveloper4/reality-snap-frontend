@@ -25,7 +25,7 @@ export default function WhyChooseUsSection() {
         
         {/* Right Side: 2x2 Grid of Cards */}
         <div className="flex-1 w-full grid grid-cols-1 sm:grid-cols-2 gap-6 lg:gap-8">
-          <div className="bg-white dark:bg-ink-900 p-8 rounded-[24px] shadow-[0_8px_30px_rgb(0,0,0,0.04)] text-center hover:-translate-y-1 transition-transform">
+          <div className="bg-white dark:bg-ink-900 p-8 rounded-[24px] shadow-[0_48px_80px_0_rgba(17,12,46,0.15)] text-center hover:-translate-y-1 transition-transform">
             <div className="w-14 h-14 bg-green-100 text-green-600 rounded-full flex items-center justify-center mx-auto mb-5">
                <FiSearch className="w-6 h-6" />
             </div>
@@ -33,7 +33,7 @@ export default function WhyChooseUsSection() {
             <p className="text-[13px] text-slate-500 dark:text-slate-400 leading-relaxed">Smart recommendations based on your preferences and browsing patterns.</p>
           </div>
           
-          <div className="bg-white dark:bg-ink-900 p-8 rounded-[24px] shadow-[0_8px_30px_rgb(0,0,0,0.04)] text-center hover:-translate-y-1 transition-transform">
+          <div className="bg-white dark:bg-ink-900 p-8 rounded-[24px] shadow-[0_48px_80px_0_rgba(17,12,46,0.15)] text-center hover:-translate-y-1 transition-transform">
             <div className="w-14 h-14 bg-blue-100 text-blue-600 rounded-full flex items-center justify-center mx-auto mb-5">
                <FiCheckCircle className="w-6 h-6" />
             </div>
@@ -41,7 +41,7 @@ export default function WhyChooseUsSection() {
             <p className="text-[13px] text-slate-500 dark:text-slate-400 leading-relaxed">Every listing goes through an ownership document verification process.</p>
           </div>
           
-          <div className="bg-white dark:bg-ink-900 p-8 rounded-[24px] shadow-[0_8px_30px_rgb(0,0,0,0.04)] text-center hover:-translate-y-1 transition-transform">
+          <div className="bg-white dark:bg-ink-900 p-8 rounded-[24px] shadow-[0_48px_80px_0_rgba(17,12,46,0.15)] text-center hover:-translate-y-1 transition-transform">
             <div className="w-14 h-14 bg-purple-100 text-purple-600 rounded-full flex items-center justify-center mx-auto mb-5">
                <FiMap className="w-6 h-6" />
             </div>
@@ -49,7 +49,7 @@ export default function WhyChooseUsSection() {
             <p className="text-[13px] text-slate-500 dark:text-slate-400 leading-relaxed">Interactive map with price pins, satellite view, and nearby landmarks.</p>
           </div>
           
-          <div className="bg-white dark:bg-ink-900 p-8 rounded-[24px] shadow-[0_8px_30px_rgb(0,0,0,0.04)] text-center hover:-translate-y-1 transition-transform">
+          <div className="bg-white dark:bg-ink-900 p-8 rounded-[24px] shadow-[0_48px_80px_0_rgba(17,12,46,0.15)] text-center hover:-translate-y-1 transition-transform">
             <div className="w-14 h-14 bg-teal-100 text-teal-600 rounded-full flex items-center justify-center mx-auto mb-5">
                <FiTrendingUp className="w-6 h-6" />
             </div>
