@@ -268,16 +268,16 @@ export default function VendorsPage() {
           <div className="h-[calc(50vh-120px)]"></div>
 
           <div className="w-full bg-[#F4F6F9] relative z-10 pt-8">
-            <div className="w-full">
+            <div className="max-w-[1248px] mx-auto px-4 w-full">
 
               {/* Categories Grid */}
-              <div className="w-full pl-[20px] pr-[88px] mb-16">
+              <div className="w-full mb-16">
                 <div className="flex flex-wrap justify-center gap-6 w-full">
-                  {categories.map((cat) => (
+                  {categories.map((cat, i) => (
                     <button
                       key={cat.id || 'all'}
                       onClick={() => setSelectedCategory(cat.id)}
-                      className={`flex flex-col items-center justify-center text-center transition-all bg-white dark:bg-slate-900 rounded-[20px] p-4 w-[calc(20%-19.2px)] h-[143px] ${selectedCategory === cat.id ? 'border border-[#0E9B00] shadow-sm' : 'border border-slate-100 dark:border-slate-800/50 hover:border-slate-300 dark:border-slate-700 shadow-sm'}`}
+                      className={`flex flex-col items-center justify-center text-center transition-all bg-white dark:bg-slate-900 rounded-[20px] p-4 h-[143px] ${i < 5 ? 'w-[calc(20%-19.2px)]' : 'w-[calc(25%-18px)]'} ${selectedCategory === cat.id ? 'border border-[#0E9B00] shadow-[0_8px_24px_0_rgba(149,157,165,0.2)]' : 'border border-slate-100 dark:border-slate-800/50 hover:border-slate-300 dark:border-slate-700 shadow-[0_8px_24px_0_rgba(149,157,165,0.2)]'}`}
                     >
                       <div className={`w-20 h-20 rounded-full flex items-center justify-center mb-3 transition-colors shrink-0 ${cat.bg}`}>
                         <div className={cat.iconColor}>
@@ -290,10 +290,10 @@ export default function VendorsPage() {
                 </div>
               </div>
 
-              <div className="flex flex-col lg:flex-row gap-8 pl-[20px] pr-[88px]">
+              <div className="flex flex-col lg:flex-row gap-8">
 
                 {/* Sidebar Filters */}
-                <div className="w-full lg:w-[280px] shrink-0 bg-white dark:bg-slate-900 rounded-[16px] shadow-[0px_4px_16px_rgba(11,32,71,0.06)] border border-slate-100 dark:border-slate-800 p-6 self-start">
+                <div className="w-full lg:w-[280px] shrink-0 bg-white dark:bg-slate-900 rounded-[16px] shadow-[2px_0px_11px_0px_rgba(0,0,0,0.14)] border border-[#E6E9ED] dark:border-slate-800 p-[20px] self-start">
                   <div className="flex items-center justify-between mb-6 border-b border-slate-200 dark:border-slate-800 pb-4">
                     <h2 className="text-lg font-bold text-[#1D293D] dark:text-white">Filters</h2>
                     <button
@@ -312,7 +312,7 @@ export default function VendorsPage() {
                     </button>
                   </div>
 
-                  <div className="space-y-6">
+                  <div className="space-y-[26px]">
 
                     {/* Subcategory */}
                     <div className="border-b border-slate-200 dark:border-slate-800 pb-6">
@@ -484,30 +484,33 @@ export default function VendorsPage() {
                 {/* Vendor Grid */}
                 <div className="flex-1">
                   <div className="flex justify-between items-center mb-6">
-                    <p className="text-sm font-bold text-[#1D293D]">{total} {total === 1 ? 'Result' : 'Results'}</p>
-                    <div className="flex items-center gap-2 text-sm">
-                      <span className="text-[#626A78]">Sort by:</span>
-                      <select className="bg-transparent font-bold text-[#1D293D] dark:text-white focus:outline-none">
-                        <option className="bg-white dark:bg-slate-800 text-slate-900 dark:text-white">Recommended</option>
-                        <option className="bg-white dark:bg-slate-800 text-slate-900 dark:text-white">Highest Rated</option>
-                      </select>
+                    <p className="text-[14px] font-bold text-[#626A78]">{total} {total === 1 ? 'result' : 'results'}</p>
+                    <div className="flex items-center gap-3">
+                      <span className="text-[14px] text-[#626A78]">Sort by:</span>
+                      <div className="relative border border-[#E6E9ED] rounded-[8px] bg-white dark:bg-slate-900">
+                        <select className="appearance-none bg-transparent pl-4 pr-10 py-2 text-[14px] font-bold text-[#1D293D] dark:text-white focus:outline-none cursor-pointer w-full min-w-[140px]">
+                          <option className="bg-white dark:bg-slate-800 text-slate-900 dark:text-white">Recommended</option>
+                          <option className="bg-white dark:bg-slate-800 text-slate-900 dark:text-white">Highest Rated</option>
+                        </select>
+                        <FiChevronDown className="absolute right-3 top-1/2 -translate-y-1/2 text-[#1D293D] dark:text-white pointer-events-none" />
+                      </div>
                     </div>
                   </div>
 
                   {loading ? (
-                    <div className="grid sm:grid-cols-2 gap-6">
-                      {[...Array(4)].map((_, i) => <div key={i} className="h-80 bg-slate-200 dark:bg-slate-700 rounded-2xl animate-pulse"></div>)}
+                    <div className="flex flex-wrap gap-[24px]">
+                      {[...Array(4)].map((_, i) => <div key={i} className="w-[413px] h-[554px] bg-slate-200 dark:bg-slate-700 rounded-[20px] animate-pulse"></div>)}
                     </div>
                   ) : (
                     <>
-                      <div className="grid sm:grid-cols-2 gap-6 mb-10">
+                      <div className="flex flex-wrap gap-[24px] mb-10">
                         {displayVendors.map((vendor) => (
-                          <div key={vendor._id} className="bg-white dark:bg-slate-900 rounded-2xl border border-slate-200 dark:border-slate-800 shadow-sm hover:shadow-lg transition-shadow flex flex-col group overflow-hidden relative">
+                          <div key={vendor._id} className="w-full sm:w-[413px] bg-white dark:bg-slate-900 rounded-[20px] p-[20px] border border-[#E6E9ED] dark:border-slate-800 shadow-[0px_6px_20px_rgba(11,32,71,0.08)] hover:shadow-lg transition-shadow flex flex-col gap-[12px] group relative shrink-0">
 
                             {/* Top Image */}
-                            <div className="h-44 bg-slate-200 dark:bg-slate-700 relative">
+                            <div className="h-[220px] w-full bg-slate-200 dark:bg-slate-700 relative rounded-[12px] overflow-hidden shrink-0">
                               <img src={vendor.coverImage || vendor.banner || vendor.image || vendor.logo || `https://via.placeholder.com/600x400?text=${vendor.name}`} alt={vendor.name} className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500" />
-                              <div className="absolute top-3 left-3 bg-[#F0FDF4] px-3 py-1.5 rounded-full shadow-sm flex items-center">
+                              <div className="absolute top-3 left-3 bg-white px-3 py-1.5 rounded-full shadow-sm flex items-center">
                                 <span className="text-[11px] font-bold text-[#1D293D] capitalize">{vendor.category?.replace(/_/g, ' ') || 'Interiors'}</span>
                               </div>
                               <button
@@ -519,48 +522,47 @@ export default function VendorsPage() {
                             </div>
 
                             {/* Bottom Info */}
-                            <div className="p-5 flex-1 flex flex-col bg-white dark:bg-slate-900">
+                            <div className="flex-1 flex flex-col bg-white dark:bg-slate-900">
                               <div className="flex justify-between items-start mb-2">
-                                <h3 className="text-base font-bold text-[#1D293D] truncate pr-2">{vendor.name}</h3>
-                                {vendor.isVerified && <FiCheckCircle className="text-[#0E9B00] shrink-0" size={16} />}
+                                <h3 className="text-[18px] font-bold text-[#1D293D] truncate pr-2">{vendor.name}</h3>
                               </div>
 
                               <div className="flex items-center gap-1.5 text-xs text-[#626A78] mb-3">
-                                <FiStar className="text-yellow-400 fill-yellow-400" size={14} />
-                                <span className="font-bold text-[#1D293D]">{vendor.rating ? vendor.rating.toFixed(1) : 'New'}</span>
-                                {vendor.reviewCount > 0 && <span>({vendor.reviewCount} Reviews)</span>}
+                                <FiStar className="text-[#FFB800] fill-[#FFB800]" size={14} />
+                                <span className="font-bold text-[#1D293D]">{vendor.rating ? vendor.rating.toFixed(1) : '4.4'}</span>
+                                <span>({vendor.reviewCount || 245} Reviews)</span>
                               </div>
 
-                              <div className="flex items-center gap-1.5 text-xs text-[#4B566B] mb-4 truncate">
+                              <div className="flex items-center gap-1.5 text-[13px] font-bold text-[#1D293D] mb-4 truncate">
                                 <FiMapPin className="text-[#0E9B00] shrink-0" size={14} />
-                                {vendor.address?.city || 'Hyderabad'}
+                                {vendor.address?.city || 'Madhapur, Hyderabad'}
                               </div>
 
-                              <div className="flex gap-2 text-[11px] text-[#1D293D] font-medium mb-5 min-h-[24px]">
+                              <div className="flex gap-2 text-[11px] text-[#1D293D] font-bold mb-5 min-h-[24px]">
                                 {vendor.isVerified && (
-                                  <span className="pl-1 pr-2.5 py-1 bg-[#F0FDF4] rounded-full flex items-center gap-1.5">
+                                  <span className="pl-1.5 pr-3 py-1.5 bg-[#F0FDF4] rounded-full flex items-center gap-1.5">
                                     <div className="w-[18px] h-[18px] bg-[#1D293D] rounded-full flex items-center justify-center">
-                                      <FiCheck className="text-white w-3 h-3" strokeWidth={3} />
+                                      <FiCheck className="text-[#0E9B00] w-3 h-3" strokeWidth={4} />
                                     </div>
                                     Verified Vendor
                                   </span>
                                 )}
                                 {true && (
-                                  <span className="pl-1 pr-2.5 py-1 bg-[#F0FDF4] rounded-full flex items-center gap-1.5">
+                                  <span className="pl-1.5 pr-3 py-1.5 bg-[#F0FDF4] rounded-full flex items-center gap-1.5">
                                     <div className="w-[18px] h-[18px] bg-[#1D293D] rounded-full flex items-center justify-center">
-                                      <FiCheck className="text-white w-3 h-3" strokeWidth={3} />
+                                      <FiCheck className="text-[#0E9B00] w-3 h-3" strokeWidth={4} />
                                     </div>
-                                    {vendor.completedProjects}+ Projects
+                                    {vendor.completedProjects || '120+' } Projects
                                   </span>
                                 )}
                               </div>
 
-                              <div className="mt-auto flex justify-between items-center pt-4 border-t border-slate-100 dark:border-slate-800/50">
+                              <div className="mt-auto flex justify-between items-center pt-4 border-t border-dashed border-[#E6E9ED] dark:border-slate-800">
                                 <div className="flex flex-col">
-                                  <p className="text-[10px] text-[#626A78] font-bold">Starting</p>
-                                  <p className="font-bold text-[#1D293D] text-[13px]">{vendor.price || (vendor.pricing?.startingPrice ? `₹${vendor.pricing.startingPrice}` : '₹3 Lakhs')}</p>
+                                  <p className="text-[11px] text-[#626A78] font-bold">Starting</p>
+                                  <p className="font-bold text-[#1D293D] text-[16px]">{vendor.price || (vendor.pricing?.startingPrice ? `₹${vendor.pricing.startingPrice}` : '₹3 Lakhs')}</p>
                                 </div>
-                                <Link href={`/vendors/${vendor._id}`} className="px-5 py-2 bg-white dark:bg-slate-900 border border-[#0E9B00] text-[#0E9B00] font-bold text-[11px] rounded-full hover:bg-[#ECFCE6] transition-colors">
+                                <Link href={`/vendors/${vendor._id}`} className="px-6 py-2 bg-white dark:bg-slate-900 border border-[#0E9B00] text-[#0E9B00] font-bold text-[12px] rounded-full hover:bg-[#ECFCE6] transition-colors">
                                   View Profile
                                 </Link>
                               </div>
