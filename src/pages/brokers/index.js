@@ -111,31 +111,31 @@ export default function BrokersPage() {
         </div>
 
         {/* All Agents Grid */}
-        <div className="w-full px-4 lg:pr-[80px] mt-8 mb-12">
-          
+        <div className="w-full px-[80px] pb-[70px] mt-8 flex flex-col gap-[50px]">
+
           {/* Top Info Cards */}
-          <div className="grid grid-cols-1 md:grid-cols-3 gap-4 mb-10">
+          <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
             <div className="bg-white dark:bg-slate-900 rounded-[20px] shadow-[0px_2px_8px_rgba(11,32,71,0.04)] border border-slate-100 dark:border-slate-800 p-6 flex flex-col items-center text-center justify-center">
               <div className="w-12 h-12 rounded-full bg-[#ECFCE6] text-[#0E9B00] flex items-center justify-center mb-3">
                 <FiHome size={22} />
               </div>
-              <p className="font-bold text-[14px] text-[#1D293D] leading-snug">Looking to sell?<br/>Get a free appraisal</p>
+              <p className="font-bold text-[14px] text-[#1D293D] leading-snug">Looking to sell?<br />Get a free appraisal</p>
             </div>
             <div className="bg-white dark:bg-slate-900 rounded-[20px] shadow-[0px_2px_8px_rgba(11,32,71,0.04)] border border-slate-100 dark:border-slate-800 p-6 flex flex-col items-center text-center justify-center">
               <div className="w-12 h-12 rounded-full bg-[#ECFCE6] text-[#0E9B00] flex items-center justify-center mb-3">
                 <FiTrendingUp size={22} />
               </div>
-              <p className="font-bold text-[14px] text-[#1D293D] leading-snug">Follow your property<br/>to understand its value</p>
+              <p className="font-bold text-[14px] text-[#1D293D] leading-snug">Follow your property<br />to understand its value</p>
             </div>
             <div className="bg-white dark:bg-slate-900 rounded-[20px] shadow-[0px_2px_8px_rgba(11,32,71,0.04)] border border-slate-100 dark:border-slate-800 p-6 flex flex-col items-center text-center justify-center">
               <div className="w-12 h-12 rounded-full bg-[#ECFCE6] text-[#0E9B00] flex items-center justify-center mb-3">
                 <TbGavel size={22} />
               </div>
-              <p className="font-bold text-[14px] text-[#1D293D] leading-snug">See recently sold<br/>properties in your area</p>
+              <p className="font-bold text-[14px] text-[#1D293D] leading-snug">See recently sold<br />properties in your area</p>
             </div>
           </div>
 
-          <h2 className="text-[32px] font-bold text-[#1D293D] mb-6">All Agents</h2>
+          <h2 className="text-[32px] font-bold text-[#1D293D] dark:text-white mb-6">All Agents</h2>
 
           {loading ? (
             <div className="grid sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-6">
@@ -147,37 +147,37 @@ export default function BrokersPage() {
               <p className="text-sm text-[#626A78]">Try adjusting your search filters or try a different location.</p>
             </div>
           ) : (
-            <div className="flex flex-wrap gap-4">
+            <div className="flex flex-wrap gap-[20px]">
               {brokers.map((agent) => (
                 <Link key={agent._id} href={`/brokers/${agent._id}`} className="w-[290px] shrink-0 bg-white dark:bg-slate-900 rounded-[20px] border border-[#E6E9ED] dark:border-slate-800 overflow-hidden hover:shadow-lg transition-shadow group flex flex-col">
-                  {/* Photo Top Half */}
-                  <div className="h-44 bg-slate-200 dark:bg-slate-700 relative overflow-hidden shrink-0">
-                    {agent.user?.avatar ? (
-                      <img src={agent.user.avatar} alt={agent.user?.name || 'Agent'} className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500" onError={(e) => { e.target.onerror = null; e.target.src = 'https://via.placeholder.com/300'; }} />
-                    ) : (
-                      <div className="w-full h-full flex items-center justify-center bg-[#1D293D] text-white text-4xl font-bold">
-                        {agent.user?.name?.[0]?.toUpperCase() || 'A'}
-                      </div>
-                    )}
+                  {/* Photo with padding */}
+                  <div className="p-[12px] pb-0">
+                    <div className="h-44 bg-slate-200 dark:bg-slate-700 relative overflow-hidden rounded-[12px] shrink-0">
+                      {agent.user?.avatar ? (
+                        <img src={agent.user.avatar} alt={agent.user?.name || 'Agent'} className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500" onError={(e) => { e.target.onerror = null; e.target.src = 'https://via.placeholder.com/300'; }} />
+                      ) : (
+                        <div className="w-full h-full flex items-center justify-center bg-[#1D293D] text-white text-4xl font-bold">
+                          {agent.user?.name?.[0]?.toUpperCase() || 'A'}
+                        </div>
+                      )}
+                    </div>
                   </div>
- 
+
                   {/* Info Bottom Half */}
                   <div className="p-4 flex-1 flex flex-col justify-between">
                     <div>
-                      <h3 className="font-bold text-[#1D293D] text-[15px] mb-1 truncate">{agent.user?.name || 'Agent'}</h3>
-                      <div className="flex items-center gap-1.5 text-[12px] text-[#626A78] mb-2.5">
+                      <h3 className="font-bold text-[#1D293D] dark:text-white text-[18px] mb-1 truncate">{agent.user?.name || 'Agent'}</h3>
+                      <div className="flex items-center gap-1.5 text-[14px] text-[#626A78] dark:text-slate-400 mb-2.5">
                         <FiStar className="text-[#FEB823] fill-[#FEB823]" size={14} />
-                        <span className="font-bold text-[#1D293D]">
+                        <span className="font-bold text-[16px] text-[#1D293D] dark:text-white">
                           {(agent.reviewCount || 0) > 0 ? agent.rating?.toFixed(1) || '0.0' : '0.0'}
                         </span>
                         <span>({agent.reviewCount || 0} Reviews)</span>
                       </div>
-                      <p className="text-[12px] text-[#1D293D] font-medium mb-0.5 truncate">{agent.city || 'Hyderabad'}, {agent.state || 'Telangana'}</p>
-                      <p className="text-[12px] text-[#626A78] truncate">Specialization: {agent.specialization || 'Residential Sales'}</p>
+                      <p className="text-[14px] text-[#222222] dark:text-slate-300 font-medium mb-0.5 truncate">{agent.city || 'Hyderabad'}, {agent.state || 'Telangana'}</p>
+                      <p className="text-[12px] text-[#626A78] dark:text-slate-400 truncate">Specialization: {agent.specialization || 'Residential Sales'}</p>
                     </div>
-                    <div className="mt-2.5 pt-2 border-t border-slate-100 dark:border-slate-800/50">
-                      <p className="text-[12px] font-bold text-[#1D293D]">Deals Closed: {agent.dealsClosed || '150+'}</p>
-                    </div>
+                    <p className="text-[12px] text-[#626A78] dark:text-slate-400 truncate">Deals Closed: {agent.dealsClosed || '320'}+</p>
                   </div>
                 </Link>
               ))}
@@ -187,7 +187,7 @@ export default function BrokersPage() {
           {/* Real Pagination Controls */}
           {!loading && totalPages > 1 && (
             <div className="flex justify-center items-center gap-2 mt-12 mb-8">
-              <button 
+              <button
                 onClick={() => setPage(Math.max(1, page - 1))}
                 disabled={page === 1}
                 className="px-4 py-2 rounded-lg border border-slate-200 dark:border-slate-800 text-[#4B566B] hover:border-[#0E9B00] hover:text-[#0E9B00] disabled:opacity-50 disabled:cursor-not-allowed bg-white"
@@ -199,7 +199,7 @@ export default function BrokersPage() {
                   className={`w-10 h-10 rounded-lg text-sm font-bold flex items-center justify-center ${page === i + 1 ? 'bg-[#0E9B00] text-white border-[#0E9B00]' : 'bg-white border border-slate-200 dark:border-slate-800 text-[#4B566B] hover:border-[#0E9B00] hover:text-[#0E9B00]'}`}
                 >{i + 1}</button>
               ))}
-              <button 
+              <button
                 onClick={() => setPage(Math.min(totalPages, page + 1))}
                 disabled={page >= totalPages}
                 className="px-4 py-2 rounded-lg border border-slate-200 dark:border-slate-800 text-[#4B566B] hover:border-[#0E9B00] hover:text-[#0E9B00] disabled:opacity-50 disabled:cursor-not-allowed bg-white"
