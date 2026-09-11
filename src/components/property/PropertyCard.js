@@ -1,4 +1,4 @@
-import { useState } from 'react';
+import { useState, useEffect } from 'react';
 import Link from 'next/link';
 import { useAuth } from '@/context/AuthContext';
 import { FiMapPin, FiHeart, FiEdit2, FiTrash2, FiCheckCircle, FiGitMerge } from 'react-icons/fi';
@@ -72,8 +72,14 @@ export default function PropertyCard({
   // Uncontrolled by default so the heart still works without a save handler;
   // pass `saved` + `onToggleSave` to drive it from a parent instead.
   const [localSaved, setLocalSaved] = useState(initialSaved);
+  
+  // Sync state if initialSaved prop changes asynchronously
+  useEffect(() => {
+    setLocalSaved(initialSaved);
+  }, [initialSaved]);
+
   const isControlled = typeof onToggleSave === 'function';
-  const isSaved = isControlled ? initialSaved : localSaved;
+  const isSaved = isControlled ? saved !== undefined ? saved : localSaved : localSaved;
   const { user } = useAuth();
   const isAdmin = user && ['admin', 'moderator', 'content_manager'].includes(user.role);
   
@@ -104,7 +110,7 @@ export default function PropertyCard({
   const isLand = propertyType === 'land' || propertyType === 'plot';
 
   return (
-    <article className="group flex flex-col w-[413px] shrink-0 rounded-[20px] border border-[#E6E9ED] dark:border-white/10 bg-white dark:bg-[var(--card)] p-[20px] gap-[12px] shadow-[0px_2px_8px_rgba(0,0,0,0.06)] transition-all duration-300 hover:-translate-y-1.5 hover:shadow-lg">
+    <article className="group flex flex-col w-full rounded-[20px] border border-[#E6E9ED] dark:border-white/10 bg-white dark:bg-[var(--card)] p-[20px] gap-[12px] shadow-[0px_2px_8px_rgba(0,0,0,0.06)] transition-all duration-300 hover:-translate-y-1.5 hover:shadow-lg">
       <div className="relative overflow-hidden rounded-xl">
         <Link href={link} className="block aspect-[4/3] bg-ink-50 dark:bg-white dark:bg-slate-900/5">
           {cover ? (
