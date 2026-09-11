@@ -23,7 +23,7 @@ export default function Logo({
     <span className={`inline-flex items-center gap-3 ${className}`}>
       <LogoMark size={size} className={markClassName} />
       {showText && (
-        <span className={`font-bold text-[40px] tracking-tight ${textClassName}`}>
+        <span className={`font-bold text-2xl sm:text-[40px] whitespace-nowrap tracking-tight ${textClassName}`}>
           Reality <span className={accentClassName}>Snap</span>
         </span>
       )}
