@@ -164,19 +164,17 @@ export default function BrokersPage() {
                   </div>
 
                   {/* Info Bottom Half */}
-                  <div className="p-4 flex-1 flex flex-col justify-between">
-                    <div>
-                      <h3 className="font-bold text-[#1D293D] dark:text-white text-[18px] mb-1 truncate">{agent.user?.name || 'Agent'}</h3>
-                      <div className="flex items-center gap-1.5 text-[14px] text-[#626A78] dark:text-slate-400 mb-2.5">
-                        <FiStar className="text-[#FEB823] fill-[#FEB823]" size={14} />
-                        <span className="font-bold text-[16px] text-[#1D293D] dark:text-white">
-                          {(agent.reviewCount || 0) > 0 ? agent.rating?.toFixed(1) || '0.0' : '0.0'}
-                        </span>
-                        <span>({agent.reviewCount || 0} Reviews)</span>
-                      </div>
-                      <p className="text-[14px] text-[#222222] dark:text-slate-300 font-medium mb-0.5 truncate">{agent.city || 'Hyderabad'}, {agent.state || 'Telangana'}</p>
-                      <p className="text-[12px] text-[#626A78] dark:text-slate-400 truncate">Specialization: {agent.specialization || 'Residential Sales'}</p>
+                  <div className="p-4 flex flex-col gap-[4px]">
+                    <h3 className="font-bold text-[#1D293D] dark:text-white text-[18px] truncate">{agent.user?.name || 'Agent'}</h3>
+                    <div className="flex items-center gap-1.5 text-[14px] text-[#626A78] dark:text-slate-400">
+                      <FiStar className="text-[#FEB823] fill-[#FEB823]" size={14} />
+                      <span className="font-bold text-[16px] text-[#1D293D] dark:text-white">
+                        {(agent.reviewCount || 0) > 0 ? agent.rating?.toFixed(1) || '0.0' : '0.0'}
+                      </span>
+                      <span>({agent.reviewCount || 0} Reviews)</span>
                     </div>
+                    <p className="text-[14px] text-[#222222] dark:text-slate-300 font-medium truncate">{agent.city || 'Hyderabad'}, {agent.state || 'Telangana'}</p>
+                    <p className="text-[12px] text-[#626A78] dark:text-slate-400 truncate">Specialization: {agent.specialization || 'Residential Sales'}</p>
                     <p className="text-[12px] text-[#626A78] dark:text-slate-400 truncate">Deals Closed: {agent.dealsClosed || '320'}+</p>
                   </div>
                 </Link>
