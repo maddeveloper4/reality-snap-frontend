@@ -237,8 +237,8 @@ export default function PropertyCard({
         <div className="mt-3 flex flex-wrap gap-2">
           {isLand ? (
             <>
-              {area > 0 && <Chip icon={LuRuler}>{area} Sq.Yards</Chip>}
-              <Chip icon={MdOutlineApartment}>Plot/Land</Chip>
+              {area > 0 && <Chip icon={AreaIcon}>{area} Sq.Yards</Chip>}
+              <Chip icon={HouseTypeIcon}>Plot/Land</Chip>
             </>
           ) : (
             <>

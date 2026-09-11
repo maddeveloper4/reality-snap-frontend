@@ -135,7 +135,7 @@ export default function BrokersPage() {
             </div>
           </div>
 
-          <h2 className="text-[22px] font-bold text-[#1D293D] mb-6">All Agents</h2>
+          <h2 className="text-[32px] font-bold text-[#1D293D] mb-6">All Agents</h2>
 
           {loading ? (
             <div className="grid sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-6">
@@ -147,9 +147,9 @@ export default function BrokersPage() {
               <p className="text-sm text-[#626A78]">Try adjusting your search filters or try a different location.</p>
             </div>
           ) : (
-            <div className="grid sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-4">
+            <div className="flex flex-wrap gap-4">
               {brokers.map((agent) => (
-                <Link key={agent._id} href={`/brokers/${agent._id}`} className="bg-white dark:bg-slate-900 rounded-[16px] border border-[#E6E9ED] dark:border-slate-800 overflow-hidden hover:shadow-lg transition-shadow group flex flex-col">
+                <Link key={agent._id} href={`/brokers/${agent._id}`} className="w-[290px] shrink-0 bg-white dark:bg-slate-900 rounded-[20px] border border-[#E6E9ED] dark:border-slate-800 overflow-hidden hover:shadow-lg transition-shadow group flex flex-col">
                   {/* Photo Top Half */}
                   <div className="h-44 bg-slate-200 dark:bg-slate-700 relative overflow-hidden shrink-0">
                     {agent.user?.avatar ? (
