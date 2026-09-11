@@ -181,78 +181,85 @@ export default function VendorsPage() {
 
           {/* Sticky Search Bar */}
           <div className="w-[95%] max-w-[1000px] mx-auto sticky top-[80px] z-50">
-            <form onSubmit={(e) => { e.preventDefault(); fetchVendors(); setIsRatingOpen(false); }} className="bg-white dark:bg-slate-900 p-4 md:p-6 rounded-2xl shadow-xl w-full flex flex-col md:flex-row gap-4">
-
-              <div className="flex-1 flex items-center px-4 border border-slate-200 dark:border-slate-800 rounded-xl bg-white dark:bg-slate-900 relative">
-                <FiMapPin className="text-slate-400 absolute left-4" />
-                <input
-                  type="text"
-                  value={search}
-                  onChange={(e) => setSearch(e.target.value)}
-                  placeholder="Search by location..."
-                  className="w-full pl-8 py-3.5 bg-transparent text-sm focus:outline-none text-[#1D293D]"
-                />
-              </div>
-
-              {/* Custom Rating Dropdown */}
-              <div className="w-full md:w-56 relative border border-slate-200 dark:border-slate-800 rounded-xl bg-white dark:bg-slate-900" ref={ratingRef}>
-                <div
-                  className="w-full h-full flex items-center justify-between px-5 py-3.5 cursor-pointer"
-                  onClick={() => setIsRatingOpen(!isRatingOpen)}
-                >
-                  <span className="text-sm font-bold text-[#4B566B]">
-                    {rating ? `${rating} Stars & Up` : 'Rating'}
-                  </span>
-                  <FiChevronDown className="text-slate-400" />
+            <form onSubmit={(e) => { e.preventDefault(); fetchVendors(); setIsRatingOpen(false); }} className="w-full flex flex-col md:flex-row gap-3 items-center">
+              
+              {/* Inputs Container */}
+              <div className="flex-1 flex flex-col md:flex-row w-full bg-white dark:bg-slate-900 border border-[#E6E9ED] dark:border-slate-800 rounded-[12px] divide-y md:divide-y-0 md:divide-x divide-[#E6E9ED] dark:divide-slate-800 shadow-sm">
+                
+                {/* Search Location */}
+                <div className="flex-1 flex items-center px-4 relative h-[52px]">
+                  <FiMapPin className="text-[#626A78] absolute left-4 size-4" />
+                  <input
+                    type="text"
+                    value={search}
+                    onChange={(e) => setSearch(e.target.value)}
+                    placeholder="Search by location"
+                    className="w-full pl-8 py-0 h-full bg-transparent text-sm focus:outline-none text-[#1D293D] placeholder-[#626A78] font-medium"
+                  />
                 </div>
 
-                {isRatingOpen && (
-                  <div className="absolute top-full left-0 mt-2 w-full bg-white dark:bg-slate-900 border border-slate-100 dark:border-slate-800/50 shadow-xl rounded-xl py-2 z-50">
-                    <div className="px-4 py-2 hover:bg-slate-50 dark:bg-slate-800/50 cursor-pointer flex items-center justify-between" onClick={() => { setRating(''); setIsRatingOpen(false); }}>
-                      <span className="text-sm font-bold text-[#1D293D]">All Ratings</span>
-                    </div>
-                    {[5, 4, 3, 2, 1].map(num => (
-                      <div key={num} className="px-4 py-2 hover:bg-slate-50 dark:bg-slate-800/50 cursor-pointer flex items-center gap-2" onClick={() => { setRating(num.toString()); setIsRatingOpen(false); }}>
-                        <span className="text-sm font-bold text-[#1D293D]">{num}</span>
-                        <div className="flex gap-0.5">
-                          {[...Array(5)].map((_, i) => (
-                            <FiStar key={i} size={14} className={i < num ? "fill-[#0E9B00] text-[#0E9B00]" : "fill-slate-200 text-slate-200"} />
-                          ))}
+                {/* Custom Rating Dropdown */}
+                <div className="w-full md:w-[180px] relative h-[52px]" ref={ratingRef}>
+                  <div
+                    className="w-full h-full flex items-center justify-between px-5 cursor-pointer"
+                    onClick={() => setIsRatingOpen(!isRatingOpen)}
+                  >
+                    <span className="text-sm font-bold text-[#4B566B]">
+                      {rating ? `${rating} Stars & Up` : 'Rating'}
+                    </span>
+                    <FiChevronDown className="text-[#4B566B]" />
+                  </div>
+
+                  {isRatingOpen && (
+                    <div className="absolute top-full left-0 mt-2 w-full bg-white dark:bg-slate-900 border border-[#E6E9ED] dark:border-slate-800 shadow-xl rounded-[12px] py-2 z-50">
+                      <div className="px-4 py-2 hover:bg-slate-50 dark:bg-slate-800/50 cursor-pointer flex items-center justify-between" onClick={() => { setRating(''); setIsRatingOpen(false); }}>
+                        <span className="text-sm font-bold text-[#1D293D]">All Ratings</span>
+                      </div>
+                      {[5, 4, 3, 2, 1].map(num => (
+                        <div key={num} className="px-4 py-2 hover:bg-slate-50 dark:bg-slate-800/50 cursor-pointer flex items-center gap-2" onClick={() => { setRating(num.toString()); setIsRatingOpen(false); }}>
+                          <span className="text-sm font-bold text-[#1D293D]">{num}</span>
+                          <div className="flex gap-0.5">
+                            {[...Array(5)].map((_, i) => (
+                              <FiStar key={i} size={14} className={i < num ? "fill-[#0E9B00] text-[#0E9B00]" : "fill-slate-200 text-slate-200"} />
+                            ))}
+                          </div>
                         </div>
-                      </div>
-                    ))}
-                  </div>
-                )}
-              </div>
-
-              <div className="w-full md:w-64 relative bg-white dark:bg-slate-900 border border-[#E6E9ED] rounded-[16px]" ref={searchSpecRef}>
-                <div
-                  className="w-full pl-5 pr-10 py-3.5 flex items-center justify-between cursor-pointer"
-                  onClick={() => setIsSearchSpecOpen(!isSearchSpecOpen)}
-                >
-                  <span className={`text-[16px] font-bold ${searchSpec ? 'text-[#1D293D] dark:text-white' : 'text-[#4B566B] dark:text-slate-300'}`}>
-                    {searchSpec || 'Specialization'}
-                  </span>
-                  <FiChevronDown className="text-slate-400" size={20} />
+                      ))}
+                    </div>
+                  )}
                 </div>
 
-                {isSearchSpecOpen && (
-                  <div className="absolute top-full left-0 right-0 mt-2 bg-white dark:bg-slate-900 border border-[#E6E9ED] rounded-[16px] py-2 z-50 shadow-[0px_4px_20px_rgba(11,32,71,0.08)]">
-                    {['Residential Interiors', 'Commercial Spaces', 'Turnkey Projects'].map((spec) => (
-                      <div
-                        key={spec}
-                        className="px-5 py-3 hover:bg-slate-50 dark:hover:bg-slate-800 cursor-pointer text-[16px] font-bold text-[#1D293D] dark:text-white"
-                        onClick={() => { setSearchSpec(spec); setIsSearchSpecOpen(false); }}
-                      >
-                        {spec}
-                      </div>
-                    ))}
+                {/* Specialization */}
+                <div className="w-full md:w-[220px] relative h-[52px]" ref={searchSpecRef}>
+                  <div
+                    className="w-full h-full pl-5 pr-5 flex items-center justify-between cursor-pointer"
+                    onClick={() => setIsSearchSpecOpen(!isSearchSpecOpen)}
+                  >
+                    <span className={`text-sm font-bold ${searchSpec ? 'text-[#1D293D] dark:text-white' : 'text-[#4B566B] dark:text-slate-300'}`}>
+                      {searchSpec || 'Specialization'}
+                    </span>
+                    <FiChevronDown className="text-[#4B566B]" size={16} />
                   </div>
-                )}
+
+                  {isSearchSpecOpen && (
+                    <div className="absolute top-full left-0 right-0 mt-2 bg-white dark:bg-slate-900 border border-[#E6E9ED] rounded-[12px] py-2 z-50 shadow-xl">
+                      {['Residential Interiors', 'Commercial Spaces', 'Turnkey Projects'].map((spec) => (
+                        <div
+                          key={spec}
+                          className="px-5 py-3 hover:bg-slate-50 dark:hover:bg-slate-800 cursor-pointer text-sm font-bold text-[#1D293D] dark:text-white"
+                          onClick={() => { setSearchSpec(spec); setIsSearchSpecOpen(false); }}
+                        >
+                          {spec}
+                        </div>
+                      ))}
+                    </div>
+                  )}
+                </div>
               </div>
 
-              <button type="submit" className="w-full md:w-[140px] py-3.5 bg-white dark:bg-slate-900 border-2 border-[#0E9B00] text-[#0E9B00] font-bold rounded-xl hover:bg-[#ECFCE6] transition-colors flex items-center justify-center gap-2 shrink-0">
-                <FiSearch /> Search
+              {/* Search Button */}
+              <button type="submit" className="w-full md:w-[120px] h-[52px] bg-white dark:bg-slate-900 border border-[#0E9B00] text-[#0E9B00] font-bold text-sm rounded-[12px] hover:bg-[#ECFCE6] transition-colors flex items-center justify-center gap-2 shrink-0 shadow-sm">
+                <FiSearch size={16} /> Search
               </button>
             </form>
           </div>
