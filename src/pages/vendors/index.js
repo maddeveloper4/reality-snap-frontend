@@ -697,7 +697,7 @@ export default function VendorsPage() {
                                 {true && (
                                   <span className="pl-1.5 pr-3 py-1.5 bg-[#F0FDF4] rounded-full flex items-center gap-1.5">
                                     <div className="w-[18px] h-[18px] bg-[#1D293D] rounded-full flex items-center justify-center">
-                                      <FiCheck className="text-[#0E9B00] w-3 h-3" strokeWidth={4} />
+                                      <FiCheck className="text-white w-3 h-3" strokeWidth={4} />
                                     </div>
                                     {vendor.completedProjects || '120+' } Projects
                                   </span>
