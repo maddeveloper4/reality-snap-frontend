@@ -180,8 +180,8 @@ export default function VendorsPage() {
           </div>
 
           {/* Sticky Search Bar */}
-          <div className="w-[95%] max-w-[1000px] mx-auto sticky top-[80px] z-50">
-            <form onSubmit={(e) => { e.preventDefault(); fetchVendors(); setIsRatingOpen(false); }} className="w-full flex flex-col md:flex-row gap-3 items-center">
+          <div className="w-[95%] max-w-[1000px] mx-auto sticky top-[120px] z-50">
+            <form onSubmit={(e) => { e.preventDefault(); fetchVendors(); setIsRatingOpen(false); }} className="w-full flex flex-col md:flex-row gap-6 items-center bg-white dark:bg-slate-900 p-6 rounded-[16px] shadow-sm">
               
               {/* Inputs Container */}
               <div className="flex-1 flex flex-col md:flex-row w-full bg-white dark:bg-slate-900 border border-[#E6E9ED] dark:border-slate-800 rounded-[12px] divide-y md:divide-y-0 md:divide-x divide-[#E6E9ED] dark:divide-slate-800 shadow-sm">
