@@ -1,4 +1,4 @@
-import { useState, useEffect } from 'react';
+import { useState, useEffect, useCallback } from 'react';
 import Link from 'next/link';
 import Head from 'next/head';
 import { agentAPI } from '@/services/api';
@@ -20,10 +20,7 @@ export default function BrokersPage() {
   const [page, setPage] = useState(1);
   const [totalPages, setTotalPages] = useState(1);
 
-  useEffect(() => { setPage(1); }, [search]);
-  useEffect(() => { fetchBrokers(); }, [search, page]);
-
-  const fetchBrokers = async () => {
+  const fetchBrokers = useCallback(async () => {
     setLoading(true);
     try {
       const params = { city: CITY, page, limit: 12 };
@@ -32,7 +29,10 @@ export default function BrokersPage() {
       setBrokers(data.data || []);
       setTotalPages(data.meta?.totalPages || 1);
     } catch (err) { console.error(err); } finally { setLoading(false); }
-  };
+  }, [search, page]);
+
+  useEffect(() => { setPage(1); }, [search]);
+  useEffect(() => { fetchBrokers(); }, [fetchBrokers]);
 
   const onSubmit = (e) => { e.preventDefault(); setPage(1); fetchBrokers(); };
 
