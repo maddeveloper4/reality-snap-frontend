@@ -23,8 +23,8 @@ export default function PropertyTypesSection() {
           <Link href={`/properties?type=${type.title.replace('\n', ' ')}`} key={i} className="group relative aspect-[4/3] rounded-[24px] overflow-hidden bg-slate-100 dark:bg-white dark:bg-slate-900/5 shadow-sm hover:shadow-md transition-shadow">
             <ImageWithFallback src={type.image} alt={type.title.replace('\n', ' ')} className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-700 ease-in-out" />
             
-            {/* Gradient overlay just at the bottom for text readability */}
-            <div className="absolute inset-0 bg-gradient-to-t from-[#000000]/90 via-[#000000]/30 to-transparent opacity-80"></div>
+            {/* Gradient overlay for text readability matching design */}
+            <div className="absolute inset-0 bg-gradient-to-t from-black to-transparent"></div>
             
             <div className="absolute inset-0 p-6 flex flex-col justify-end">
               <h3 className="text-white font-bold text-[22px] md:text-[24px] leading-[1.2] mb-1.5 whitespace-pre-line">
