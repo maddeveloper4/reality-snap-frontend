@@ -74,7 +74,7 @@ export default function MapPropertyCard({ property }) {
 
   return (
     <article className="group flex flex-col w-[343.5px] h-[371.91px] rounded-[11.07px] border-[0.69px] border-[#E2E8F0] dark:border-slate-800 bg-white dark:bg-slate-900 p-[19.37px] gap-[5.05px] shadow-[0_2px_12px_rgba(0,0,0,0.04)] transition-all hover:shadow-lg justify-between shrink-0">
-      <Link href={link} className="block aspect-[16/10] h-[155px] w-full rounded-[10px] bg-slate-100 dark:bg-slate-800 relative overflow-hidden shrink-0">
+      <Link href={link} className="block w-[303.37px] h-[176.44px] rounded-[6.92px] bg-slate-100 dark:bg-slate-800 relative overflow-hidden shrink-0">
         {cover ? (
           <img
             src={cover}
@@ -89,8 +89,8 @@ export default function MapPropertyCard({ property }) {
         )}
       </Link>
 
-      <div className="flex flex-col flex-1 justify-between min-h-0 pt-0.5">
-        <div className="flex flex-col gap-1">
+      <div className="flex flex-col flex-1 justify-between min-h-0 pt-1">
+        <div className="flex flex-col gap-[5.05px]">
           <Link href={link}>
             <h3 className="text-[13.84px] font-semibold text-[#000000] dark:text-white leading-[150%] line-clamp-1 hover:text-[#0E9B00] transition-colors font-['Inter']">
               {title || locality}
@@ -100,7 +100,7 @@ export default function MapPropertyCard({ property }) {
             {shortDesc}
           </p>
 
-          <div className="flex flex-wrap gap-1.5 mt-0.5">
+          <div className="flex flex-wrap gap-[5.05px]">
             {isLand ? (
               <>
                 {area > 0 && <Chip icon={LuRuler}>{area} Sq.Yds</Chip>}
@@ -120,7 +120,7 @@ export default function MapPropertyCard({ property }) {
           </div>
         </div>
 
-        <div className="flex justify-between items-center w-[303.37px] h-[34.37px] gap-[27.68px] pt-1">
+        <div className="flex justify-between items-center w-[303.37px] h-[34.37px] gap-[27.68px]">
           <div>
             <span className="text-[10.5px] text-slate-400 font-semibold block leading-none mb-1">Price</span>
             <p className="text-[15px] font-bold text-[#000000] dark:text-white leading-none">
