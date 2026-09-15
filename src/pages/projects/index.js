@@ -74,7 +74,7 @@ export default function ProjectsPage() {
           </p>
 
           {/* Search Bar Container */}
-          <div className="bg-white dark:bg-slate-900 rounded-2xl p-6 flex flex-col md:flex-row items-center shadow-[0_8px_30px_rgb(0,0,0,0.12)] w-full max-w-[769px] mx-auto gap-6 h-auto md:h-[102px]">
+          <div className="bg-white dark:bg-slate-900 rounded-2xl p-6 flex flex-col md:flex-row items-center shadow-[0_8px_30px_rgb(0,0,0,0.12)] w-full max-w-[769px] mx-auto gap-4 h-auto md:h-[102px]">
             
             {/* Inputs Group */}
             <div className="flex-1 w-full h-[54px] flex items-center border border-slate-200 dark:border-slate-700 rounded-xl overflow-hidden">
