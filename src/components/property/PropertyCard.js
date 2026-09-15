@@ -270,7 +270,7 @@ export default function PropertyCard({
           {cta ? (
             <Link
               href={link}
-              className="rounded-lg bg-brand-500 px-4 py-2.5 text-[13px] font-semibold text-white transition hover:bg-brand-600"
+              className="rounded-[8px] bg-[#00A600] hover:bg-[#008f00] px-5 py-2.5 text-[12px] font-bold text-white transition-colors"
             >
               {cta}
             </Link>

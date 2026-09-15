@@ -89,14 +89,14 @@ export default function MapPropertyCard({ property }) {
           </div>
         </div>
 
-        <div className="flex justify-between items-end pt-1">
+        <div className="flex justify-between items-center w-[303.37px] h-[34.37px] gap-[27.68px] pt-1">
           <div>
-            <span className="text-[10px] text-slate-400 font-bold block mb-0.5 uppercase tracking-wide">Price</span>
-            <p className="text-[16px] font-bold text-[#1D293D] dark:text-white leading-none">
+            <span className="text-[10.5px] text-slate-400 font-semibold block mb-0.5">Price</span>
+            <p className="text-[15px] font-bold text-[#000000] dark:text-white leading-none">
               {price >= 10000000 ? `₹${(price/10000000).toFixed(2)} Cr` : price >= 100000 ? `₹${(price/100000).toFixed(2)} L` : `$${(price || 550000).toLocaleString('en-US')}`}
             </p>
           </div>
-          <Link href={link} className="px-4 py-2 bg-[#0E9B00] text-white rounded-[8px] text-[12px] font-bold hover:bg-[#0c8500] transition-colors shadow-sm whitespace-nowrap">
+          <Link href={link} className="w-[208.69px] h-[34.37px] bg-[#0E9B00] hover:bg-[#0c8500] text-white rounded-[5.54px] text-[12px] font-semibold transition-colors shrink-0 flex items-center justify-center gap-[5.54px] px-[13.84px] py-[9.69px]">
             View Property Details
           </Link>
         </div>
