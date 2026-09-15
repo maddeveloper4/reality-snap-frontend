@@ -4,7 +4,7 @@ import Link from 'next/link';
 import { projectAPI } from '@/services/api';
 import { formatPrice } from '@/utils/cn';
 import Select from 'react-select';
-import { FiMapPin, FiCalendar, FiCheck, FiSearch, FiBarChart2, FiLock } from 'react-icons/fi';
+import { FiMapPin, FiCalendar, FiCheck, FiSearch, FiBarChart2, FiLock, FiChevronDown } from 'react-icons/fi';
 
 const CITY_OPTIONS = [
   "Mumbai", "Delhi", "Bangalore", "Hyderabad", "Ahmedabad", "Chennai", 
@@ -89,17 +89,20 @@ export default function ProjectsPage() {
                 />
               </div>
               
-              <div className="flex-1 h-full px-4 flex items-center">
+              <div className="flex-1 h-full px-4 flex items-center relative">
                 <select 
                   value={filters.projectType} 
                   onChange={(e) => setFilters({ ...filters, projectType: e.target.value })} 
-                  className="w-full outline-none text-[15px] font-medium text-[#1D293D] dark:text-white bg-transparent cursor-pointer appearance-none"
+                  className="w-full outline-none text-[15px] font-medium text-[#1D293D] dark:text-white bg-transparent cursor-pointer appearance-none pr-8 relative z-10"
                 >
                   <option value="" className="text-slate-800">Property type</option>
                   <option value="residential" className="text-slate-800">Residential</option>
                   <option value="commercial" className="text-slate-800">Commercial</option>
                   <option value="mixed" className="text-slate-800">Mixed</option>
                 </select>
+                <div className="absolute right-4 top-1/2 -translate-y-1/2 pointer-events-none text-[#1D293D] dark:text-slate-400 z-0">
+                  <FiChevronDown size={18} />
+                </div>
               </div>
             </div>
             
