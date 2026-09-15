@@ -10,7 +10,7 @@ import {
   FiMapPin, FiHeart, FiSearch, FiFileText, FiMap, FiX, FiShield,
   FiHome, FiStar, FiCheckCircle, FiLayers, FiClock, FiBox, FiArrowLeft, FiArrowRight, FiPhone, FiDownload
 } from 'react-icons/fi';
-import { RiAuctionLine } from 'react-icons/ri';
+
 
 
 const PropertyMap = dynamic(() => import('@/components/map/PropertyMap'), {
