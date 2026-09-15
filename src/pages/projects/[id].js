@@ -133,32 +133,8 @@ export default function ProjectDetailPage() {
         <title>{project.name} · Reality Snap</title>
       </Head>
 
-      {/* Left Navigation Sidebar */}
-      <div className="hidden xl:flex flex-col items-center fixed left-0 top-16 bottom-0 w-20 bg-white dark:bg-slate-900 border-r border-slate-200 dark:border-slate-800 py-8 z-40 gap-8 shadow-[2px_0_10px_rgba(0,0,0,0.02)]">
-        <div className="flex flex-col items-center gap-1.5 text-slate-400 hover:text-[#0E9B00] cursor-pointer group transition-colors">
-          <FiSearch size={22} className="group-hover:text-[#0E9B00]" />
-          <span className="text-[9px] font-bold uppercase tracking-wider">Search</span>
-        </div>
-        <div className="flex flex-col items-center gap-1.5 text-slate-400 hover:text-[#0E9B00] cursor-pointer group transition-colors">
-          <RiAuctionLine size={22} className="group-hover:text-[#0E9B00]" />
-          <span className="text-[9px] font-bold uppercase tracking-wider">Auction</span>
-        </div>
-        <div className="flex flex-col items-center gap-1.5 text-slate-400 hover:text-[#0E9B00] cursor-pointer group transition-colors">
-          <FiHeart size={22} className="group-hover:text-[#0E9B00]" />
-          <span className="text-[9px] font-bold uppercase tracking-wider">Favorites</span>
-        </div>
-        <div className="flex flex-col items-center gap-1.5 text-slate-400 hover:text-[#0E9B00] cursor-pointer group transition-colors">
-          <FiMapPin size={22} className="group-hover:text-[#0E9B00]" />
-          <span className="text-[9px] font-bold uppercase tracking-wider">Maps</span>
-        </div>
-        <div className="flex flex-col items-center gap-1.5 text-slate-400 hover:text-[#0E9B00] cursor-pointer group transition-colors">
-          <FiFileText size={22} className="group-hover:text-[#0E9B00]" />
-          <span className="text-[9px] font-bold uppercase tracking-wider">Magazine</span>
-        </div>
-      </div>
-
-      <div className="bg-white dark:bg-slate-950 min-h-screen pb-20 xl:pl-20">
-        <div className="max-w-[1100px] mx-auto pt-8">
+      <div className="bg-white dark:bg-slate-950 min-h-screen pb-20">
+        <div className="w-full px-6 pt-8">
           
           {/* Header */}
           <div className="mb-6 flex flex-col md:flex-row justify-between items-start md:items-center">
@@ -397,20 +373,20 @@ export default function ProjectDetailPage() {
                       <FiPhone size={16} /> Contact Builder
                     </a>
                   )}
-                </div>
 
-                {/* Download Brochure */}
-                <button
-                  onClick={handleDownloadBrochure}
-                  disabled={downloadingBrochure}
-                  className="w-full flex items-center justify-center gap-2 py-3.5 bg-white dark:bg-slate-900 border-2 border-[#0E9B00] text-[#0E9B00] font-bold text-sm rounded-xl hover:bg-[#ECFCE6] transition-colors disabled:opacity-60"
-                >
-                  {downloadingBrochure ? (
-                    <><span className="w-4 h-4 border-2 border-[#0E9B00]/30 border-t-[#0E9B00] rounded-full animate-spin" /> Downloading...</>
-                  ) : (
-                    <><FiDownload size={16} /> Download Brochure</>
-                  )}
-                </button>
+                  {/* Download Brochure */}
+                  <button
+                    onClick={handleDownloadBrochure}
+                    disabled={downloadingBrochure}
+                    className="w-full flex items-center justify-center gap-2 py-3.5 bg-white dark:bg-slate-900 border-2 border-[#0E9B00] text-[#0E9B00] font-bold text-sm rounded-xl hover:bg-[#ECFCE6] transition-colors disabled:opacity-60 mt-3"
+                  >
+                    {downloadingBrochure ? (
+                      <><span className="w-4 h-4 border-2 border-[#0E9B00]/30 border-t-[#0E9B00] rounded-full animate-spin" /> Downloading...</>
+                    ) : (
+                      <><FiDownload size={16} /> Download Brochure</>
+                    )}
+                  </button>
+                </div>
               </div>
 
               {project.timeline?.length > 0 && (
