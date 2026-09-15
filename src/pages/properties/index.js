@@ -268,7 +268,7 @@ export default function PropertiesPage() {
             handleSaveSearch={handleSaveSearch} 
           />
           <div className="flex flex-1 overflow-hidden relative">
-            <div className={`relative h-full transition-all duration-300 ${view === 'fullmap' ? 'w-full' : 'w-1/2'}`}>
+            <div className={`relative h-full transition-all duration-300 ${view === 'split' ? 'w-1/2' : 'w-full'}`}>
               <PropertyMapView 
                 inline={true}
                 mapPoints={mapPoints} isDrawingMode={isDrawingMode} setIsDrawingMode={setIsDrawingMode} 
@@ -281,22 +281,22 @@ export default function PropertiesPage() {
               />
               <div className="absolute top-4 right-12 z-[400] flex items-center border border-slate-200 dark:border-slate-800 rounded-full bg-white dark:bg-slate-900 overflow-hidden shadow-md p-0.5">
                 <button
-                  onClick={() => changeView('fullmap')}
+                  onClick={() => changeView('map')}
                   title="Full Map View"
-                  className={`px-3 py-1.5 rounded-full flex items-center gap-1.5 text-xs font-bold transition-colors ${view === 'fullmap' ? 'bg-[#1D293D] text-white' : 'text-slate-600 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-800'}`}
+                  className={`px-3 py-1.5 rounded-full flex items-center gap-1.5 text-xs font-bold transition-colors ${view !== 'split' ? 'bg-[#1D293D] text-white' : 'text-slate-600 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-800'}`}
                 >
                   Map
                 </button>
                 <button
-                  onClick={() => changeView('map')}
+                  onClick={() => changeView('split')}
                   title="Split View"
-                  className={`px-3 py-1.5 rounded-full flex items-center gap-1.5 text-xs font-bold transition-colors ${view !== 'fullmap' ? 'bg-[#1D293D] text-white' : 'text-slate-600 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-800'}`}
+                  className={`px-3 py-1.5 rounded-full flex items-center gap-1.5 text-xs font-bold transition-colors ${view === 'split' ? 'bg-[#1D293D] text-white' : 'text-slate-600 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-800'}`}
                 >
                   Split
                 </button>
               </div>
             </div>
-            {view !== 'fullmap' && (
+            {view === 'split' && (
               <div className="w-1/2 overflow-y-auto p-6 bg-white dark:bg-slate-900 custom-scrollbar border-l border-slate-200 dark:border-slate-800 relative">
               <div className="flex justify-between items-end mb-6">
                 <div>
@@ -320,7 +320,7 @@ export default function PropertiesPage() {
                   </div>
 
                   <button
-                    onClick={() => changeView('fullmap')}
+                    onClick={() => changeView('map')}
                     title="Close Panel & View Full Map"
                     className="w-8 h-8 rounded-full border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-800 text-slate-500 hover:text-slate-900 dark:hover:text-white flex items-center justify-center transition-colors shadow-sm"
                   >
