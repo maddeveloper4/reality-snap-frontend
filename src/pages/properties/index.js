@@ -300,8 +300,8 @@ export default function PropertiesPage() {
               <div className="w-1/2 overflow-y-auto p-6 bg-white dark:bg-slate-900 custom-scrollbar border-l border-slate-200 dark:border-slate-800 relative">
               <div className="flex justify-between items-end mb-6">
                 <div>
-                  <h2 className="text-xl md:text-2xl font-bold text-[#1D293D] dark:text-white leading-tight">{heading}</h2>
-                  <p className="text-sm text-slate-500 font-semibold mt-1">{(pagination.total || properties.length || 0).toLocaleString('en-IN')} results</p>
+                  <h2 className="text-[20px] font-semibold text-[#2A2A33] dark:text-white leading-[24px] tracking-normal font-['Inter']">{heading}</h2>
+                  <p className="text-[13px] font-semibold text-[#626A78] dark:text-slate-400 mt-1">{(pagination.total || properties.length || 0).toLocaleString('en-IN')} results</p>
                 </div>
                 <div className="flex gap-2 items-center shrink-0">
                   <div className="relative border border-slate-200 dark:border-slate-800 rounded-full bg-white dark:bg-slate-900 px-3 py-1.5 flex items-center gap-1 text-sm font-bold text-[#4B566B]">
@@ -318,14 +318,6 @@ export default function PropertiesPage() {
                     </select>
                     <FiChevronDown className="absolute right-3 top-1/2 -translate-y-1/2 text-slate-400 pointer-events-none" size={14} />
                   </div>
-
-                  <button
-                    onClick={() => changeView('map')}
-                    title="Close Panel & View Full Map"
-                    className="w-8 h-8 rounded-full border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-800 text-slate-500 hover:text-slate-900 dark:hover:text-white flex items-center justify-center transition-colors shadow-sm"
-                  >
-                    <FiX size={16} strokeWidth={2.5} />
-                  </button>
                 </div>
               </div>
               

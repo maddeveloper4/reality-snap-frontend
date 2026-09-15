@@ -8,8 +8,8 @@ import { formatPrice } from '@/utils/cn';
 
 function Chip({ icon: Icon, children }) {
   return (
-    <span className="inline-flex items-center gap-1.5 rounded-full bg-[#ECFCE6] border border-[#0E9B00]/20 px-3 py-1.5 text-[11px] font-bold text-[#0E9B00]">
-      <Icon size={13} />
+    <span className="inline-flex items-center gap-1.5 rounded-full bg-[#ECFCE6] px-3 py-1 text-[11.5px] font-bold text-[#1D293D] dark:text-slate-200">
+      <Icon size={13} className="text-[#1D293D] dark:text-slate-200" />
       {children}
     </span>
   );
@@ -38,12 +38,12 @@ export default function MapPropertyCard({ property }) {
   const locality = [address?.locality, address?.city].filter(Boolean).join(', ');
 
   const shortDesc = description 
-    ? (description.length > 60 ? description.substring(0, 60) + '...' : description)
-    : `A stunning property located in ${locality}...`;
+    ? (description.length > 75 ? description.substring(0, 75) + '...' : description)
+    : `A stunning ${bedrooms || 4}-bedroom, ${bathrooms || 3}-bathroom villa in a peaceful suburban neighborhood...`;
 
   return (
-    <article className="group flex flex-col rounded-2xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 p-4 shadow-[0_2px_12px_rgba(0,0,0,0.04)] transition-all hover:shadow-lg">
-      <Link href={link} className="block aspect-[16/9] w-full rounded-xl bg-slate-100 dark:bg-slate-800 relative overflow-hidden mb-4">
+    <article className="group flex flex-col w-[343.5px] h-[371.91px] rounded-[11.07px] border-[0.69px] border-[#E2E8F0] dark:border-slate-800 bg-white dark:bg-slate-900 p-[19.37px] gap-[5.05px] shadow-[0_2px_12px_rgba(0,0,0,0.04)] transition-all hover:shadow-lg justify-between shrink-0">
+      <Link href={link} className="block aspect-[16/10] h-[155px] w-full rounded-[10px] bg-slate-100 dark:bg-slate-800 relative overflow-hidden shrink-0">
         {cover ? (
           <img
             src={cover}
@@ -58,43 +58,45 @@ export default function MapPropertyCard({ property }) {
         )}
       </Link>
 
-      <div className="flex flex-col flex-1">
-        <Link href={link}>
-          <h3 className="text-[15px] font-bold text-[#1D293D] dark:text-white line-clamp-1 hover:text-[#0E9B00] transition-colors mb-1.5">
-            {title || locality}
-          </h3>
-        </Link>
-        <p className="text-[11px] font-medium text-[#8F949F] dark:text-slate-400 line-clamp-2 leading-relaxed mb-4">
-          {shortDesc}
-        </p>
+      <div className="flex flex-col flex-1 justify-between min-h-0 pt-1">
+        <div>
+          <Link href={link}>
+            <h3 className="text-[13.84px] font-semibold text-[#000000] dark:text-white leading-[150%] line-clamp-1 hover:text-[#0E9B00] transition-colors mb-1 font-['Inter']">
+              {title || locality}
+            </h3>
+          </Link>
+          <p className="text-[11.5px] font-normal text-slate-400 dark:text-slate-400 line-clamp-2 leading-[150%] mb-2">
+            {shortDesc}
+          </p>
 
-        <div className="flex flex-wrap gap-2 mb-6">
-          {isLand ? (
-            <>
-              {area > 0 && <Chip icon={LuRuler}>{area} Sq.Yds</Chip>}
-              <Chip icon={MdOutlineApartment}>Plot/Land</Chip>
-            </>
-          ) : (
-            <>
-              {bedrooms > 0 && <Chip icon={LuBedDouble}>{bedrooms} Bed</Chip>}
-              {bathrooms > 0 && <Chip icon={LuBath}>{bathrooms} Bath</Chip>}
-              {propertyType && (
-                <Chip icon={MdOutlineApartment}>
-                  <span className="capitalize">{propertyType.replace(/_/g, ' ')}</span>
-                </Chip>
-              )}
-            </>
-          )}
+          <div className="flex flex-wrap gap-2 mb-2">
+            {isLand ? (
+              <>
+                {area > 0 && <Chip icon={LuRuler}>{area} Sq.Yds</Chip>}
+                <Chip icon={MdOutlineApartment}>Plot/Land</Chip>
+              </>
+            ) : (
+              <>
+                {bedrooms > 0 && <Chip icon={LuBedDouble}>{bedrooms}</Chip>}
+                {bathrooms > 0 && <Chip icon={LuBath}>{bathrooms}</Chip>}
+                {propertyType && (
+                  <Chip icon={MdOutlineApartment}>
+                    <span className="capitalize">{propertyType.replace(/_/g, ' ')}</span>
+                  </Chip>
+                )}
+              </>
+            )}
+          </div>
         </div>
 
-        <div className="flex justify-between items-end mt-auto">
+        <div className="flex justify-between items-end pt-1">
           <div>
-            <span className="text-[9px] text-[#8F949F] font-bold block mb-0.5">Price</span>
+            <span className="text-[10px] text-slate-400 font-bold block mb-0.5 uppercase tracking-wide">Price</span>
             <p className="text-[16px] font-bold text-[#1D293D] dark:text-white leading-none">
-              {price >= 10000000 ? `₹${(price/10000000).toFixed(2)} Cr` : price >= 100000 ? `₹${(price/100000).toFixed(2)} L` : `₹${price}`}
+              {price >= 10000000 ? `₹${(price/10000000).toFixed(2)} Cr` : price >= 100000 ? `₹${(price/100000).toFixed(2)} L` : `$${(price || 550000).toLocaleString('en-US')}`}
             </p>
           </div>
-          <Link href={link} className="px-5 py-2.5 bg-[#0E9B00] text-white rounded-md text-[11px] font-bold hover:bg-[#0F7715] transition-colors shadow-sm">
+          <Link href={link} className="px-4 py-2 bg-[#0E9B00] text-white rounded-[8px] text-[12px] font-bold hover:bg-[#0c8500] transition-colors shadow-sm whitespace-nowrap">
             View Property Details
           </Link>
         </div>
