@@ -19,7 +19,7 @@ export function getRailItems(user) {
 
   const defaultItems = [
     { href: '/properties', key: 'common.search', label: 'Search', icon: FiSearch },
-    { href: '/projects', key: 'nav.projects', label: 'Explore Projects', icon: FiCompass },
+
     { href: '/auction', key: 'nav.auction', label: 'Auction', icon: AuctionIcon },
     { href: '/saved', key: 'nav.favorites', label: 'Favorites', icon: FavoritesIcon },
     { href: '/properties?view=map', key: 'nav.maps', label: 'Maps', icon: MapsIcon },
@@ -29,7 +29,7 @@ export function getRailItems(user) {
   if (['admin', 'moderator', 'content_manager'].includes(role)) {
     return [
       { href: '/properties', key: 'common.search', label: 'Search', icon: FiSearch },
-      { href: '/projects', key: 'nav.projects', label: 'Explore Projects', icon: FiCompass },
+
       { href: '/auction', key: 'nav.auction', label: 'Auction', icon: AuctionIcon },
       { href: '/properties?view=map', key: 'nav.maps', label: 'Maps', icon: MapsIcon },
       { href: '/magazine', key: 'nav.magazine', label: 'Magazine', icon: MagazineIcon },
@@ -51,7 +51,7 @@ export function getRailItems(user) {
   if (role === 'builder') {
     return [
       { href: '/dashboard', key: 'nav.dashboard', label: 'Dashboard', icon: FiSearch },
-      { href: '/dashboard/projects', key: 'nav.myProjects', label: 'Projects', icon: FiCompass },
+
       { href: '/dashboard/leads', key: 'nav.leads', label: 'Leads', icon: FavoritesIcon },
       { href: '/properties?view=map', key: 'nav.maps', label: 'Maps', icon: MapsIcon },
       { href: '/magazine', key: 'nav.magazine', label: 'Magazine', icon: MagazineIcon },
