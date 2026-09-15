@@ -276,9 +276,9 @@ export default function PropertyDetailPage() {
               </div>
 
               {/* Specifications Table */}
-              <div className="py-2">
-                <h3 className="text-[22px] font-bold text-[#1D293D] dark:text-white mb-4">Specifications</h3>
-                <div>
+              <div className="bg-white dark:bg-slate-900 rounded-[20px] pt-[24px] px-[20px] pb-[24px] shadow-[0_8px_24px_rgba(149,157,165,0.2)] dark:shadow-none dark:border dark:border-slate-800 flex flex-col gap-[16px]">
+                <h3 className="text-[22px] font-bold text-[#1D293D] dark:text-white">Specifications</h3>
+                <div className="flex flex-col">
                   {[
                     { label: 'Bedrooms', value: property.features?.bedrooms ? `${property.features.bedrooms} BHK` : null },
                     { label: 'Bathrooms', value: property.features?.bathrooms },
