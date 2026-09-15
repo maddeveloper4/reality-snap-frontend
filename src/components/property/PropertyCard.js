@@ -247,6 +247,7 @@ export default function PropertyCard({
             </>
           ) : (
             <>
+              {area > 0 && <Chip icon={AreaIcon}>{area} sq.ft</Chip>}
               {bedrooms > 0 && <Chip icon={BedIcon}>{bedrooms} Bed</Chip>}
               {bathrooms > 0 && <Chip icon={BathIcon}>{bathrooms} Bath</Chip>}
               {propertyType && (
