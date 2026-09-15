@@ -81,12 +81,12 @@ export default function SavedVendorsPage() {
             </Link>
           </div>
         ) : (
-          <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-6 mb-10">
+          <div className="flex flex-wrap gap-[24px] mb-10">
             {vendors.map((vendor) => (
-              <div key={vendor._id} className="bg-white dark:bg-slate-900 rounded-2xl border border-slate-200 dark:border-slate-800 shadow-sm hover:shadow-lg transition-shadow flex flex-col group overflow-hidden relative">
+              <div key={vendor._id} className="w-full sm:w-[413px] bg-white dark:bg-slate-900 rounded-[20px] p-[20px] border border-[#E6E9ED] dark:border-slate-800 shadow-sm hover:shadow-lg transition-shadow flex flex-col gap-[12px] group relative shrink-0">
 
                 {/* Top Image */}
-                <div className="h-44 bg-slate-200 dark:bg-slate-700 relative">
+                <div className="h-[220px] w-full bg-slate-200 dark:bg-slate-700 relative rounded-[12px] overflow-hidden shrink-0">
                   <img src={vendor.coverImage || vendor.banner || vendor.image || vendor.logo || `https://via.placeholder.com/600x400?text=${vendor.name}`} alt={vendor.name} className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500" />
                   <div className="absolute top-3 left-3 bg-[#F0FDF4] px-3 py-1.5 rounded-full shadow-sm flex items-center">
                     <span className="text-[11px] font-bold text-[#1D293D] capitalize">{vendor.category?.replace(/_/g, ' ') || 'Interiors'}</span>
@@ -101,40 +101,47 @@ export default function SavedVendorsPage() {
                 </div>
 
                 {/* Bottom Info */}
-                <div className="p-5 flex-1 flex flex-col bg-white dark:bg-slate-900">
+                <div className="flex-1 flex flex-col bg-white dark:bg-slate-900">
                   <div className="flex justify-between items-start mb-2">
-                    <h3 className="text-base font-bold text-[#1D293D] dark:text-white truncate pr-2">{vendor.name}</h3>
-                    {vendor.isVerified && <FiCheckCircle className="text-[#0E9B00] shrink-0" size={16} />}
+                    <h3 className="text-[18px] font-bold text-[#1D293D] dark:text-white truncate pr-2">{vendor.name}</h3>
                   </div>
 
                   <div className="flex items-center gap-1.5 text-xs text-[#626A78] dark:text-slate-400 mb-3">
-                    <FiStar className="text-yellow-400 fill-yellow-400" size={14} />
-                    <span className="font-bold text-[#1D293D] dark:text-white">{vendor.rating ? vendor.rating.toFixed(1) : 'New'}</span>
-                    {vendor.reviewCount > 0 && <span>({vendor.reviewCount} Reviews)</span>}
+                    <FiStar className="text-[#FFB800] fill-[#FFB800]" size={14} />
+                    <span className="font-bold text-[#1D293D] dark:text-white">{vendor.rating ? vendor.rating.toFixed(1) : '4.4'}</span>
+                    <span>({vendor.reviewCount || 245} Reviews)</span>
                   </div>
 
-                  <div className="flex items-center gap-1.5 text-xs text-[#4B566B] dark:text-slate-400 mb-4 truncate">
+                  <div className="flex items-center gap-1.5 text-[13px] font-bold text-[#1D293D] dark:text-white mb-4 truncate">
                     <FiMapPin className="text-[#0E9B00] shrink-0" size={14} />
                     {vendor.address?.city || 'Hyderabad'}
                   </div>
 
-                  <div className="flex gap-2 text-[11px] text-[#1D293D] dark:text-white font-medium mb-5 min-h-[24px]">
+                  <div className="flex gap-2 text-[11px] text-[#1D293D] font-bold mb-5 min-h-[24px]">
                     {vendor.isVerified && (
-                      <span className="pl-1 pr-2.5 py-1 bg-[#F0FDF4] dark:bg-slate-800 rounded-full flex items-center gap-1.5">
+                      <span className="pl-1.5 pr-3 py-1.5 bg-[#F0FDF4] dark:bg-slate-800 rounded-full flex items-center gap-1.5">
                         <div className="w-[18px] h-[18px] bg-[#1D293D] dark:bg-slate-700 rounded-full flex items-center justify-center">
-                          <FiCheck className="text-white w-3 h-3" strokeWidth={3} />
+                          <FiCheck className="text-white w-3 h-3" strokeWidth={4} />
                         </div>
                         Verified Vendor
                       </span>
                     )}
+                    {true && (
+                      <span className="pl-1.5 pr-3 py-1.5 bg-[#F0FDF4] dark:bg-slate-800 rounded-full flex items-center gap-1.5">
+                        <div className="w-[18px] h-[18px] bg-[#1D293D] dark:bg-slate-700 rounded-full flex items-center justify-center">
+                          <FiCheck className="text-white w-3 h-3" strokeWidth={4} />
+                        </div>
+                        {vendor.completedProjects || '120+'} Projects
+                      </span>
+                    )}
                   </div>
 
-                  <div className="mt-auto flex justify-between items-center pt-4 border-t border-slate-100 dark:border-slate-800/50">
+                  <div className="mt-auto flex justify-between items-center pt-4 border-t border-dashed border-[#E6E9ED] dark:border-slate-800">
                     <div className="flex flex-col">
-                      <p className="text-[10px] text-[#626A78] dark:text-slate-400 font-bold">Starting</p>
-                      <p className="font-bold text-[#1D293D] dark:text-white text-[13px]">{vendor.price || (vendor.pricing?.startingPrice ? `₹${vendor.pricing.startingPrice}` : '₹3 Lakhs')}</p>
+                      <p className="text-[11px] text-[#626A78] font-bold">Starting</p>
+                      <p className="font-bold text-[#1D293D] dark:text-white text-[16px]">{vendor.price || (vendor.pricing?.startingPrice ? `₹${vendor.pricing.startingPrice}` : '₹3 Lakhs')}</p>
                     </div>
-                    <Link href={`/vendors/${vendor._id}`} className="px-5 py-2 bg-white dark:bg-slate-900 border border-[#0E9B00] text-[#0E9B00] font-bold text-[11px] rounded-full hover:bg-[#ECFCE6] dark:hover:bg-[#0E9B00]/10 transition-colors">
+                    <Link href={`/vendors/${vendor._id}`} className="px-6 py-2 bg-white dark:bg-slate-900 border border-[#0E9B00] text-[#0E9B00] font-bold text-[12px] rounded-2xl hover:bg-[#ECFCE6] transition-colors">
                       View Profile
                     </Link>
                   </div>

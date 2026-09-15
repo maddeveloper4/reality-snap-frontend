@@ -717,7 +717,7 @@ export default function VendorsPage() {
                                   <p className="text-[11px] text-[#626A78] font-bold">Starting</p>
                                   <p className="font-bold text-[#1D293D] text-[16px]">{vendor.price || (vendor.pricing?.startingPrice ? `₹${vendor.pricing.startingPrice}` : '₹3 Lakhs')}</p>
                                 </div>
-                                <Link href={`/vendors/${vendor._id}`} className="px-6 py-2 bg-white dark:bg-slate-900 border border-[#0E9B00] text-[#0E9B00] font-bold text-[12px] rounded-full hover:bg-[#ECFCE6] transition-colors">
+                                <Link href={`/vendors/${vendor._id}`} className="px-6 py-2 bg-white dark:bg-slate-900 border border-[#0E9B00] text-[#0E9B00] font-bold text-[12px] rounded-2xl hover:bg-[#ECFCE6] transition-colors">
                                   View Profile
                                 </Link>
                               </div>
