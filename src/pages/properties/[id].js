@@ -240,10 +240,19 @@ export default function PropertyDetailPage() {
           <div className="grid lg:grid-cols-3 gap-8">
             {/* Left Column */}
             <div className="lg:col-span-2 space-y-8">
-              {/* Quick Specs */}
-              {(property.features?.bedrooms || property.features?.bathrooms || property.features?.areaSqFt || property.features?.facing) && (
-                <div className="bg-white dark:bg-slate-900 rounded-[20px] p-6 shadow-[0_2px_10px_rgba(0,0,0,0.03)] border border-slate-100 dark:border-slate-800/50">
-                  <div className="flex items-stretch overflow-x-auto scrollbar-hide divide-x divide-slate-200 dark:divide-slate-700">
+              {/* Description & Quick Specs */}
+              <div className="bg-white dark:bg-slate-900 rounded-[20px] p-6 shadow-[0_2px_10px_rgba(0,0,0,0.03)] border border-slate-100 dark:border-slate-800/50">
+                <h2 className="text-xl font-bold text-[#1D293D] mb-4">Description</h2>
+                {property.description && (
+                  <div className="text-sm text-[#626A78] leading-relaxed mb-6 space-y-4">
+                    {property.description.split('\n\n').map((paragraph, index) => (
+                      <p key={index}>{paragraph}</p>
+                    ))}
+                  </div>
+                )}
+
+                {(property.features?.bedrooms || property.features?.bathrooms || property.features?.areaSqFt || property.features?.facing) && (
+                  <div className="flex items-stretch overflow-x-auto scrollbar-hide border-t border-slate-200 dark:border-slate-700 pt-5 pb-2 -mb-2 divide-x divide-slate-200 dark:divide-slate-700">
                     {property.features?.bedrooms && (
                       <div className="flex-1 flex items-center gap-2 sm:gap-2.5 px-3 sm:px-4 shrink-0 first:pl-0">
                         <DescBedIcon className="text-[#1D293D] dark:text-slate-300 shrink-0 w-[18px] h-[18px]" />
@@ -269,45 +278,6 @@ export default function PropertyDetailPage() {
                       </div>
                     )}
                   </div>
-                </div>
-              )}
-
-              {/* Property Highlights */}
-              {property.highlights && property.highlights.length > 0 && (
-                <div className="space-y-6 pt-2">
-                  {property.highlights.map((h, i) => (
-                    <div key={i} className="flex items-start gap-4">
-                      <div className="w-10 h-10 flex items-center justify-center shrink-0">
-                        {getHighlightIcon(h.icon)}
-                      </div>
-                      <div className="flex-1 pt-0.5">
-                        <h4 className="text-[16px] font-bold text-[#1D293D] dark:text-white mb-1.5">{h.title}</h4>
-                        <p className="text-[14px] text-[#626A78] dark:text-slate-400 leading-[1.6]">{h.description}</p>
-                      </div>
-                    </div>
-                  ))}
-                </div>
-              )}
-
-              {/* Description & Briefing */}
-              <div className="bg-white dark:bg-slate-900 rounded-[20px] p-6 shadow-[0_2px_10px_rgba(0,0,0,0.03)] border border-slate-100 dark:border-slate-800/50">
-                {property.briefing && (
-                  <div className="mb-8">
-                    <h2 className="text-xl font-bold text-[#1D293D] mb-4">Briefing</h2>
-                    <div className="text-sm text-[#626A78] leading-relaxed space-y-4">
-                      {property.briefing.split('\n\n').map((paragraph, index) => (
-                        <p key={index}>{paragraph}</p>
-                      ))}
-                    </div>
-                  </div>
-                )}
-                <h2 className="text-xl font-bold text-[#1D293D] mb-4">Description</h2>
-                {property.description && (
-                  <div className="text-sm text-[#626A78] leading-relaxed space-y-4">
-                    {property.description.split('\n\n').map((paragraph, index) => (
-                      <p key={index}>{paragraph}</p>
-                    ))}
-                  </div>
                 )}
               </div>
 
@@ -329,6 +299,40 @@ export default function PropertyDetailPage() {
                   )
                 )}
               </div>
+
+              {/* Property Highlights & Briefing */}
+              {(property.highlights?.length > 0 || property.briefing) && (
+                <div className="pt-2">
+                  {property.highlights && property.highlights.length > 0 && (
+                    <div className="space-y-6">
+                      {property.highlights.map((h, i) => (
+                        <div key={i} className="flex items-start gap-4">
+                          <div className="w-10 h-10 flex items-center justify-center shrink-0">
+                            {getHighlightIcon(h.icon)}
+                          </div>
+                          <div className="flex-1 pt-0.5">
+                            <h4 className="text-[16px] font-bold text-[#1D293D] dark:text-white mb-1.5">{h.title}</h4>
+                            <p className="text-[14px] text-[#626A78] dark:text-slate-400 leading-[1.6]">{h.description}</p>
+                          </div>
+                        </div>
+                      ))}
+                    </div>
+                  )}
+
+                  {property.briefing && (
+                    <>
+                      {property.highlights && property.highlights.length > 0 && (
+                        <hr className="border-slate-200 dark:border-slate-700 my-8" />
+                      )}
+                      <div className="text-[14.5px] text-[#626A78] dark:text-slate-400 leading-relaxed space-y-4">
+                        {property.briefing.split('\n\n').map((paragraph, index) => (
+                          <p key={index}>{paragraph}</p>
+                        ))}
+                      </div>
+                    </>
+                  )}
+                </div>
+              )}
 
               {/* Specifications Table */}
               <div className="bg-white dark:bg-slate-900 rounded-[20px] pt-[24px] px-[20px] pb-[24px] shadow-[0_8px_24px_rgba(149,157,165,0.2)] dark:shadow-none dark:border dark:border-slate-800 flex flex-col gap-[16px]">
