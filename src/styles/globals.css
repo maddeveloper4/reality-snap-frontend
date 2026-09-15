@@ -139,7 +139,27 @@
   box-shadow: 0 12px 24px rgba(11, 32, 71, 0.1);
 }
 
-input[type="range"]::-webkit-slider-thumb {
+input[type="range"].custom-range-slider::-webkit-slider-thumb {
+  pointer-events: auto;
+  -webkit-appearance: none;
+  width: 24px;
+  height: 24px;
+  border-radius: 50%;
+  background: transparent;
+  cursor: pointer;
+}
+
+input[type="range"].custom-range-slider::-moz-range-thumb {
+  pointer-events: auto;
+  width: 24px;
+  height: 24px;
+  border-radius: 50%;
+  background: transparent;
+  border: none;
+  cursor: pointer;
+}
+
+input[type="range"]:not(.custom-range-slider)::-webkit-slider-thumb {
   -webkit-appearance: none;
   width: 20px;
   height: 20px;

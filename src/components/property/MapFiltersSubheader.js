@@ -106,7 +106,7 @@ export default function MapFiltersSubheader({
                 step="1000000"
                 value={filters.minPrice || 0} 
                 onChange={(e) => setFilters({...filters, minPrice: Math.min(Number(e.target.value), Number(filters.maxPrice || 150000000) - 1000000)})}
-                className="absolute left-2 right-2 h-4 w-[calc(100%-1rem)] appearance-none bg-transparent cursor-pointer z-30 opacity-0" 
+                className={`absolute left-2 right-2 h-6 w-[calc(100%-1rem)] appearance-none bg-transparent cursor-pointer pointer-events-none ${Number(filters.minPrice || 0) > 140000000 ? 'z-50' : 'z-40'} custom-range-slider`} 
               />
               <input 
                 type="range" 
@@ -115,7 +115,7 @@ export default function MapFiltersSubheader({
                 step="1000000"
                 value={filters.maxPrice || 150000000} 
                 onChange={(e) => setFilters({...filters, maxPrice: Math.max(Number(e.target.value), Number(filters.minPrice || 0) + 1000000)})}
-                className="absolute left-2 right-2 h-4 w-[calc(100%-1rem)] appearance-none bg-transparent cursor-pointer z-40 opacity-0" 
+                className={`absolute left-2 right-2 h-6 w-[calc(100%-1rem)] appearance-none bg-transparent cursor-pointer pointer-events-none ${Number(filters.minPrice || 0) > 140000000 ? 'z-40' : 'z-30'} custom-range-slider`} 
               />
 
               {/* Min price handle */}
