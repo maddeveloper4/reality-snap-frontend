@@ -224,12 +224,16 @@ export default function PropertyCard({
 
       <div className="flex flex-1 flex-col px-1 pt-3.5">
         <Link href={link}>
-          <h3 className="line-clamp-2 text-[20px] font-semibold leading-snug text-[#222222] dark:text-white transition group-hover:text-brand-600">
+          <h3 className="line-clamp-2 text-[20px] font-semibold leading-[30px] text-[#222222] dark:text-white transition group-hover:text-brand-600">
             {title}
           </h3>
         </Link>
 
-        {locality && (
+        {property.description ? (
+          <p className="mt-1 text-[16px] font-normal leading-[24px] text-[#555555] dark:text-slate-400 line-clamp-2">
+            {property.description.length > 80 ? property.description.slice(0, 80) + '...' : property.description} <span className="text-[#0E9B00] cursor-pointer">Read More</span>
+          </p>
+        ) : locality ? (
           <p className="mt-1 flex items-center gap-2 text-[16px] font-medium leading-snug text-[#222222] dark:text-slate-400">
             <svg width="14" height="18" viewBox="0 0 16 20" fill="none" xmlns="http://www.w3.org/2000/svg" className="shrink-0">
               <path d="M16 8C16 12.418 8 20 8 20C8 20 0 12.418 0 8C0 5.87827 0.842855 3.84344 2.34315 2.34315C3.84344 0.842855 5.87827 0 8 0C10.1217 0 12.1566 0.842855 13.6569 2.34315C15.1571 3.84344 16 5.87827 16 8Z" fill="#0E9B00"/>
@@ -237,7 +241,7 @@ export default function PropertyCard({
             </svg>
             <span className="line-clamp-1">{locality}</span>
           </p>
-        )}
+        ) : null}
 
         <div className="mt-3 flex flex-wrap gap-2">
           {isLand ? (
@@ -270,7 +274,7 @@ export default function PropertyCard({
           {cta ? (
             <Link
               href={link}
-              className="rounded-[8px] bg-[#00A600] hover:bg-[#008f00] px-5 py-2.5 text-[12px] font-bold text-white transition-colors"
+              className="rounded-[8px] bg-[#0E9B00] hover:bg-[#0B7A00] px-[20px] py-[14px] text-[16px] font-semibold text-white transition-colors text-center"
             >
               {cta}
             </Link>
