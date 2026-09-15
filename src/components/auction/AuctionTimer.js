@@ -38,28 +38,22 @@ export default function AuctionTimer({ startTime, endTime, status }) {
   }
 
   return (
-    <div>
-      <p className="text-xs text-slate-500 dark:text-slate-400 font-bold mb-2 uppercase tracking-wider">{status === 'upcoming' ? 'Time until auction' : 'Time remaining'}</p>
-      <div className="flex justify-between items-center bg-brand-50 rounded-xl p-3 border border-brand-100">
-        <div className="text-center flex-1">
-          <p className="text-xl font-bold text-brand-600">{String(timeLeft.days).padStart(2, '0')}</p>
-          <p className="text-[10px] uppercase font-bold text-brand-600/70 mt-1">Days</p>
-        </div>
-        <div className="w-px h-8 bg-brand-200"></div>
-        <div className="text-center flex-1">
-          <p className="text-xl font-bold text-brand-600">{String(timeLeft.hours).padStart(2, '0')}</p>
-          <p className="text-[10px] uppercase font-bold text-brand-600/70 mt-1">Hours</p>
-        </div>
-        <div className="w-px h-8 bg-brand-200"></div>
-        <div className="text-center flex-1">
-          <p className="text-xl font-bold text-brand-600">{String(timeLeft.mins).padStart(2, '0')}</p>
-          <p className="text-[10px] uppercase font-bold text-brand-600/70 mt-1">Mins</p>
-        </div>
-        <div className="w-px h-8 bg-brand-200"></div>
-        <div className="text-center flex-1">
-          <p className="text-xl font-bold text-slate-400">{String(timeLeft.secs).padStart(2, '0')}</p>
-          <p className="text-[10px] uppercase font-bold text-slate-400 mt-1">Secs</p>
-        </div>
+    <div className="flex justify-between items-center w-full px-2">
+      <div className="flex flex-col items-center">
+        <p className="text-[20px] font-bold text-[#FF3B30] leading-none">{String(timeLeft.days).padStart(2, '0')}</p>
+        <p className="text-[14px] font-semibold text-[#FF3B30] mt-1 capitalize">Days</p>
+      </div>
+      <div className="flex flex-col items-center">
+        <p className="text-[20px] font-bold text-[#FF3B30] leading-none">{String(timeLeft.hours).padStart(2, '0')}</p>
+        <p className="text-[14px] font-semibold text-[#FF3B30] mt-1 capitalize">Hours</p>
+      </div>
+      <div className="flex flex-col items-center">
+        <p className="text-[20px] font-bold text-[#FF3B30] leading-none">{String(timeLeft.mins).padStart(2, '0')}</p>
+        <p className="text-[14px] font-semibold text-[#FF3B30] mt-1 capitalize">Min</p>
+      </div>
+      <div className="flex flex-col items-center">
+        <p className="text-[20px] font-bold text-[#FF3B30] leading-none">{String(timeLeft.secs).padStart(2, '0')}</p>
+        <p className="text-[14px] font-semibold text-[#FF3B30] mt-1 capitalize">Sec</p>
       </div>
     </div>
   );
