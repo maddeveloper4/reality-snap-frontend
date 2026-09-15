@@ -133,15 +133,9 @@ export default function PropertyCard({
         </Link>
 
         {/* Listing type tag */}
-        <span className="absolute left-[16px] top-[16px] bg-[#ECFCE6] text-[#1D293D] text-[12px] font-bold px-3 py-1.5 rounded-full z-10 capitalize">
+        <span className="absolute left-[16px] top-[16px] bg-[#ECFCE6] text-[#1D293D] text-[12px] font-bold px-3 py-1.5 rounded-full z-10 capitalize shadow-sm">
           {property.listingType === 'rent' ? 'Rent' : 'Sale'}
         </span>
-
-        {approvalLabel && (
-          <span className="absolute left-3 top-3 rounded-full bg-white dark:bg-slate-900/95 px-3 py-1 text-[11px] font-semibold text-ink-900 shadow-sm backdrop-blur">
-            {approvalLabel}
-          </span>
-        )}
 
         {isAdmin && (
           <div className="absolute left-3 bottom-3 flex gap-2 z-10">
