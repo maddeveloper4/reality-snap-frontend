@@ -54,8 +54,13 @@ export default function AuctionHighlights({
       </div>
 
       <div className="flex flex-col gap-[16px] mt-2">
-        <button onClick={onDownloadBrochure} className="w-full h-[48px] flex justify-center items-center gap-2 rounded-[8px] border border-[#0E9B00] text-[#0E9B00] font-semibold text-[15px] hover:bg-green-50 transition-colors">
-          <FiDownload size={18} /> Download Brochure
+        <button onClick={onDownloadBrochure} className="w-full h-[48px] flex justify-center items-center gap-2 rounded-[12px] border border-[#0E9B00] text-[#0E9B00] font-semibold text-[15px] hover:bg-green-50 transition-colors">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <path d="M8.48324 22.5666H14.9832C20.3999 22.5666 22.5666 20.3999 22.5666 14.9832V8.48324C22.5666 3.06657 20.3999 0.899902 14.9832 0.899902H8.48324C3.06657 0.899902 0.899902 3.06657 0.899902 8.48324V14.9832C0.899902 20.3999 3.06657 22.5666 8.48324 22.5666Z" stroke="#0E9B00" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round"/>
+            <path d="M7.5 10H16.5" stroke="#0E9B00" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round"/>
+            <path d="M7.5 14H16.5" stroke="#0E9B00" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round"/>
+          </svg>
+          Download Brochure
         </button>
 
         {isRegistered ? (
