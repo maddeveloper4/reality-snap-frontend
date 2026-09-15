@@ -15,7 +15,7 @@ export default function MapFiltersSubheader({
   handleSaveSearch
 }) {
   return (
-    <div className="bg-white dark:bg-slate-900 border-b border-slate-200 dark:border-slate-800 px-4 lg:px-6 h-[60px] flex items-center justify-center gap-2.5 w-full z-[100] relative overflow-x-auto scrollbar-hide">
+    <div className="bg-white dark:bg-slate-900 border-b border-slate-200 dark:border-slate-800 px-4 lg:px-6 h-[60px] flex items-center justify-center gap-2.5 w-full z-[100] relative">
       {/* 1. Search Box (345.88px x 38px, 20px radius) */}
       <div className="flex items-center px-4 h-[38px] border border-[#E2E8F0] dark:border-slate-700 rounded-[20px] bg-white dark:bg-slate-800 relative w-[346px] shrink-0">
         <input
@@ -46,8 +46,8 @@ export default function MapFiltersSubheader({
         </button>
 
         {activeMapDropdown === 'listingType' && (
-          <div className="absolute top-full left-0 mt-2 w-[220px] bg-white dark:bg-slate-900 rounded-xl shadow-2xl border border-slate-100 dark:border-slate-800 p-5 z-[500]">
-            <div className="space-y-4 mb-6">
+          <div className="absolute top-full left-0 mt-2 w-[281px] bg-white dark:bg-slate-900 rounded-[12px] shadow-[0_15px_30px_rgba(0,0,0,0.12)] border border-slate-100 dark:border-slate-800 p-[20px] z-[500] flex flex-col gap-[26px]">
+            <div className="flex flex-col gap-[16px]">
               {[
                 { label: 'Buy', value: 'sale' },
                 { label: 'Rent', value: 'rent' },
@@ -58,11 +58,13 @@ export default function MapFiltersSubheader({
                   <div className={`w-[18px] h-[18px] rounded-full flex items-center justify-center transition-colors border-[2px] ${filters.listingType === lt.value ? 'border-[#0E9B00]' : 'border-slate-300'}`}>
                     {filters.listingType === lt.value && <div className="w-[10px] h-[10px] rounded-full bg-[#0E9B00]"></div>}
                   </div>
-                  <span className="text-[14px] text-[#1D293D] font-bold">{lt.label}</span>
+                  <span className="text-[14px] text-[#1D293D] dark:text-white font-medium">{lt.label}</span>
                 </label>
               ))}
             </div>
-            <button onClick={() => { setActiveMapDropdown(null); handleFilter(); }} className="w-full py-2.5 bg-[#0E9B00] text-white rounded-lg text-sm font-bold hover:bg-[#0F7715]">Apply</button>
+            <button onClick={() => { setActiveMapDropdown(null); handleFilter(); }} className="w-full py-[10px] bg-[#0E9B00] text-white rounded-[8px] text-[14px] font-bold hover:bg-[#0c8500] transition-colors">
+              Apply
+            </button>
           </div>
         )}
       </div>
@@ -85,13 +87,15 @@ export default function MapFiltersSubheader({
               </span>
             </div>
 
-            <div className="relative h-12 flex items-center justify-center mb-6 px-1">
-              <div className="absolute left-1 right-1 h-1 bg-[#E5E7EB] rounded-full"></div>
+            <div className="relative h-10 flex items-center justify-center mb-6 px-2">
+              {/* Background grey line */}
+              <div className="absolute left-2 right-2 h-[3px] bg-[#E5E7EB] rounded-full"></div>
+              {/* Active blue line */}
               <div 
-                className="absolute h-1 bg-[#2E3C8A] rounded-full"
+                className="absolute h-[3px] bg-[#1E2B5B] rounded-full"
                 style={{
-                  left: `calc(0.25rem + ${((Number(filters.minPrice || 0)) / 150000000) * 100}%)`,
-                  right: `calc(0.25rem + ${100 - ((Number(filters.maxPrice || 150000000)) / 150000000) * 100}%)`
+                  left: `calc(0.5rem + ${((Number(filters.minPrice || 0)) / 150000000) * 100}%)`,
+                  right: `calc(0.5rem + ${100 - ((Number(filters.maxPrice || 150000000)) / 150000000) * 100}%)`
                 }}
               ></div>
               
@@ -102,7 +106,7 @@ export default function MapFiltersSubheader({
                 step="1000000"
                 value={filters.minPrice || 0} 
                 onChange={(e) => setFilters({...filters, minPrice: Math.min(Number(e.target.value), Number(filters.maxPrice || 150000000) - 1000000)})}
-                className="absolute left-1 right-1 h-1 w-[calc(100%-0.5rem)] appearance-none bg-transparent pointer-events-none z-20 custom-range-slider" 
+                className="absolute left-2 right-2 h-4 w-[calc(100%-1rem)] appearance-none bg-transparent cursor-pointer z-30 opacity-0" 
               />
               <input 
                 type="range" 
@@ -111,25 +115,29 @@ export default function MapFiltersSubheader({
                 step="1000000"
                 value={filters.maxPrice || 150000000} 
                 onChange={(e) => setFilters({...filters, maxPrice: Math.max(Number(e.target.value), Number(filters.minPrice || 0) + 1000000)})}
-                className="absolute left-1 right-1 h-1 w-[calc(100%-0.5rem)] appearance-none bg-transparent pointer-events-none z-30 custom-range-slider" 
+                className="absolute left-2 right-2 h-4 w-[calc(100%-1rem)] appearance-none bg-transparent cursor-pointer z-40 opacity-0" 
               />
 
+              {/* Min price handle */}
               <div 
-                className="absolute w-[22px] h-[22px] bg-[#2E3C8A] rounded-[4px] text-white flex items-center justify-center shadow-md pointer-events-none z-40 transform -translate-x-1/2"
-                style={{ left: `calc(0.25rem + ${((Number(filters.minPrice || 0)) / 150000000) * 100}%)` }}
+                className="absolute w-[24px] h-[24px] bg-[#1E2B5B] rounded-full text-white flex items-center justify-center shadow-lg border-2 border-white pointer-events-none z-10 transform -translate-x-1/2"
+                style={{ left: `calc(0.5rem + ${((Number(filters.minPrice || 0)) / 150000000) * 100}%)` }}
               >
-                <span className="text-[10px] font-bold tracking-tighter ml-[1px]">&lt;&gt;</span>
+                <span className="text-[10px] font-bold tracking-tighter">&lt;&gt;</span>
               </div>
               
+              {/* Max price handle */}
               <div 
-                className="absolute w-[22px] h-[22px] bg-[#2E3C8A] rounded-[4px] text-white flex items-center justify-center shadow-md pointer-events-none z-40 transform translate-x-1/2"
-                style={{ right: `calc(0.25rem + ${100 - ((Number(filters.maxPrice || 150000000)) / 150000000) * 100}%)` }}
+                className="absolute w-[24px] h-[24px] bg-[#1E2B5B] rounded-full text-white flex items-center justify-center shadow-lg border-2 border-white pointer-events-none z-10 transform translate-x-1/2"
+                style={{ right: `calc(0.5rem + ${100 - ((Number(filters.maxPrice || 150000000)) / 150000000) * 100}%)` }}
               >
-                <span className="text-[10px] font-bold tracking-tighter ml-[1px]">&lt;&gt;</span>
+                <span className="text-[10px] font-bold tracking-tighter">&lt;&gt;</span>
               </div>
             </div>
 
-            <button onClick={() => { setActiveMapDropdown(null); handleFilter(); }} className="w-full py-2.5 bg-[#0E9B00] text-white rounded-lg text-sm font-bold hover:bg-[#0F7715]">Apply</button>
+            <button onClick={() => { setActiveMapDropdown(null); handleFilter(); }} className="w-full py-[10px] bg-[#00A600] hover:bg-[#008f00] text-white rounded-[10px] text-[14px] font-bold transition-colors">
+              Apply
+            </button>
           </div>
         )}
       </div>
