@@ -58,71 +58,62 @@ export default function ProjectsPage() {
   };
 
   return (
-    <div className="max-w-7xl mx-auto px-4 py-8">
+    <>
       {/* Hero */}
-      <div className="bg-gradient-to-br from-brand-600 to-brand-800 rounded-2xl p-8 md:p-12 text-white mb-8">
-        <h1 className="text-4xl md:text-5xl font-bold mb-4 drop-shadow-md text-white">New Projects Hub</h1>
-        <p className="text-brand-100 max-w-xl mb-6">Explore under-construction and upcoming residential and commercial developments with RERA details, floor plans, and AI investment reports.</p>
-        <div className="flex flex-wrap gap-6 text-sm">
-          <div><span className="text-2xl font-bold">{stats.totalProjects || 0}</span><br />Projects Listed</div>
-          <div><span className="text-2xl font-bold">{stats.totalLocalities ?? stats.totalCities ?? 0}</span><br />Localities Covered</div>
+      <div className="relative overflow-hidden mb-12 h-[700px] w-full flex flex-col items-center justify-center text-center p-6 shadow-sm">
+        <div 
+          className="absolute inset-0 bg-cover bg-center z-0" 
+          style={{ backgroundImage: "url('https://real-estate-marketplace-uploads.s3.ap-south-1.amazonaws.com/static-assets/images/projects-hero.jpg')" }} 
+        />
+        <div className="absolute inset-0 bg-slate-900/40 z-10" />
+        
+        <div className="relative z-20 w-full mt-4">
+          <h1 className="text-4xl md:text-[64px] leading-[64px] font-bold text-white mb-6 drop-shadow-md">Explore Our Projects</h1>
+          <p className="text-[17px] font-medium leading-[17px] text-white max-w-[823px] mx-auto mb-[42px] drop-shadow-md">
+            Explore under-construction and upcoming residential and commercial developments with RERA details, floor plans, and AI investment reports.
+          </p>
+
+          {/* Search Bar Container */}
+          <div className="bg-white dark:bg-slate-900 rounded-2xl p-6 flex flex-col md:flex-row items-center shadow-[0_8px_30px_rgb(0,0,0,0.12)] w-full max-w-[769px] mx-auto gap-6 h-auto md:h-[102px]">
+            
+            {/* Inputs Group */}
+            <div className="flex-1 w-full h-[54px] flex items-center border border-slate-200 dark:border-slate-700 rounded-xl overflow-hidden">
+              <div className="flex-[1.5] h-full px-4 flex items-center gap-3 border-r border-slate-200 dark:border-slate-700">
+                <FiMapPin className="text-slate-400 shrink-0" size={18} />
+                <input 
+                  type="text" 
+                  placeholder="Search by location..." 
+                  value={filters.q} 
+                  onChange={(e) => setFilters({ ...filters, q: e.target.value })} 
+                  className="w-full outline-none text-[15px] font-medium text-[#1D293D] dark:text-white bg-transparent placeholder-slate-400"
+                />
+              </div>
+              
+              <div className="flex-1 h-full px-4 flex items-center">
+                <select 
+                  value={filters.projectType} 
+                  onChange={(e) => setFilters({ ...filters, projectType: e.target.value })} 
+                  className="w-full outline-none text-[15px] font-medium text-[#1D293D] dark:text-white bg-transparent cursor-pointer appearance-none"
+                >
+                  <option value="" className="text-slate-800">Property type</option>
+                  <option value="residential" className="text-slate-800">Residential</option>
+                  <option value="commercial" className="text-slate-800">Commercial</option>
+                  <option value="mixed" className="text-slate-800">Mixed</option>
+                </select>
+              </div>
+            </div>
+            
+            <button 
+              onClick={() => fetchProjects()} 
+              className="w-full md:w-auto h-[54px] bg-white border border-[#0E9B00] text-[#0E9B00] px-8 rounded-xl font-bold flex items-center justify-center gap-2 hover:bg-[#ECFCE6] transition-colors shrink-0 shadow-sm"
+            >
+              <FiSearch size={18} /> Search
+            </button>
+          </div>
         </div>
       </div>
 
-      {/* Filters */}
-      <div className="flex flex-wrap gap-3 mb-8">
-        <input 
-          type="text" 
-          placeholder="Search projects by name..." 
-          value={filters.q} 
-          onChange={(e) => setFilters({ ...filters, q: e.target.value })} 
-          className="flex-[2] min-w-[200px] px-4 py-2.5 rounded-lg border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-800 text-sm placeholder-slate-400"
-        />
-        <Select 
-          options={CITY_OPTIONS}
-          value={CITY_OPTIONS.find(c => c.value === filters.city) || null}
-          onChange={(selected) => setFilters({ ...filters, city: selected ? selected.value : '' })}
-          placeholder="Enter City"
-          isClearable
-          className="flex-1 min-w-[160px] text-sm"
-          classNames={{
-            control: () => "rounded-lg border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-800",
-            input: () => "dark:text-white",
-            singleValue: () => "dark:text-slate-200",
-            menuList: () => "bg-white dark:bg-slate-800 rounded-lg shadow-lg border border-slate-100 dark:border-slate-700 p-1",
-            option: (state) => `cursor-pointer px-3 py-2 rounded-md ${state.isFocused ? 'bg-slate-100 dark:bg-slate-700 text-brand-600 dark:text-brand-400' : 'text-slate-700 dark:text-slate-300'}`
-          }}
-          styles={{
-            control: (base) => ({ ...base, minHeight: '42px', border: 'none', boxShadow: 'none', backgroundColor: 'transparent' }),
-            menu: (base) => ({ ...base, backgroundColor: 'transparent', boxShadow: 'none', border: 'none', zIndex: 50 })
-          }}
-        />
-        <input 
-          type="text" 
-          placeholder="Enter Locality" 
-          value={filters.locality} 
-          onChange={(e) => setFilters({ ...filters, locality: e.target.value })} 
-          className="flex-1 min-w-[140px] px-4 py-2.5 rounded-lg border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-800 text-sm placeholder-slate-400"
-        />
-        <select value={filters.projectType} onChange={(e) => setFilters({ ...filters, projectType: e.target.value })} className="px-4 py-2.5 rounded-lg border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-800 text-sm">
-          <option value="">All Types</option><option value="residential">Residential</option><option value="commercial">Commercial</option><option value="mixed">Mixed</option>
-        </select>
-        <select value={filters.status} onChange={(e) => setFilters({ ...filters, status: e.target.value })} className="px-4 py-2.5 rounded-lg border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-800 text-sm">
-          <option value="">All Status</option><option value="upcoming">Upcoming</option><option value="under_construction">Under Construction</option><option value="ready_to_move">Ready to Move</option>
-        </select>
-        <button onClick={() => fetchProjects()} className="px-6 py-2.5 bg-brand-500 text-white rounded-lg text-sm font-medium hover:bg-brand-600">Search</button>
-        <button 
-          onClick={() => {
-            const emptyFilters = { q: '', city: '', locality: '', projectType: '', status: '' };
-            setFilters(emptyFilters);
-            fetchProjects(emptyFilters);
-            router.push('/projects', undefined, { shallow: true });
-          }} 
-          className="px-6 py-2.5 bg-slate-200 dark:bg-slate-700 text-slate-700 dark:text-slate-300 rounded-lg text-sm font-medium hover:bg-slate-300 dark:hover:bg-slate-600"
-        >
-          Clear
-        </button>
-      </div>
+      <div className="max-w-7xl mx-auto px-4 pb-8">
 
       {/* Project Grid */}
       {loading ? (
@@ -180,6 +171,7 @@ export default function ProjectsPage() {
           >&gt;</button>
         </div>
       )}
-    </div>
+      </div>
+    </>
   );
 }
