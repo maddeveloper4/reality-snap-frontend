@@ -5,7 +5,8 @@ import { useAuth } from '@/context/AuthContext';
 import { propertyAPI, uploadAPI } from '@/services/api';
 import { HYDERABAD_LOCALITIES, CITY, STATE } from '@/utils/locations';
 import toast from 'react-hot-toast';
-import { FiArrowLeft, FiArrowRight, FiUpload, FiX, FiLock } from 'react-icons/fi';
+import { FiArrowLeft, FiArrowRight, FiUpload, FiX, FiLock, FiMapPin, FiCommand, FiStar, FiCheckCircle, FiShield, FiZap, FiCheck, FiUploadCloud } from 'react-icons/fi';
+import { HighlightLocationIcon, HighlightLayoutIcon, HighlightLuxuryIcon, HighlightCheckIcon, HighlightShieldIcon, HighlightZapIcon } from '@/components/property/HighlightIcons';
 
 import { formatPrice } from '@/utils/cn';
 
@@ -30,10 +31,10 @@ export default function CreateListingPage() {
     if (user?.role === 'vendor') router.replace('/dashboard/vendor-listing');
   }, [user]);
   const [form, setForm] = useState({
-    title: '', description: '', propertyType: 'residential', propertySubType: 'apartment',
+    title: '', description: '', briefing: '', propertyType: 'residential', propertySubType: 'apartment',
     listingType: 'buy', price: '', size: '', sizeUnit: 'sqft', bedrooms: '', bathrooms: '',
     balconies: '', floor: '', totalFloors: '', facing: '', age: '', possessionStatus: 'ready_to_move',
-    furnishing: 'semi_furnished', parking: { covered: 0, open: 0 }, amenities: [],
+    furnishing: 'semi_furnished', parking: { covered: 0, open: 0 }, amenities: [], highlights: [],
     address: { street: '', locality: '', city: CITY, state: STATE, pincode: '', landmark: '' },
     location: { coordinates: [0, 0] }, rawPolygonPoints: [], media: [], reraNumber: '', virtualTourUrl: '', ownershipDocument: ''
   });
@@ -50,6 +51,31 @@ export default function CreateListingPage() {
   const toggleAmenity = (amenity) => {
     const amenities = form.amenities.includes(amenity) ? form.amenities.filter((a) => a !== amenity) : [...form.amenities, amenity];
     setForm({ ...form, amenities });
+  };
+
+  const addHighlight = () => setForm({ ...form, highlights: [...(form.highlights || []), { icon: 'FiMapPin', title: '', description: '' }] });
+  const updateHighlight = (index, field, value) => {
+    const newHighlights = [...(form.highlights || [])];
+    newHighlights[index] = { ...newHighlights[index], [field]: value };
+    setForm({ ...form, highlights: newHighlights });
+  };
+  const removeHighlight = (index) => {
+    const newHighlights = [...(form.highlights || [])];
+    newHighlights.splice(index, 1);
+    setForm({ ...form, highlights: newHighlights });
+  };
+
+  const getHighlightIcon = (iconName) => {
+    const props = { className: "w-full h-full" };
+    switch(iconName) {
+      case 'FiMapPin': return <HighlightLocationIcon {...props} />;
+      case 'FiCommand': return <HighlightLayoutIcon {...props} />;
+      case 'FiStar': return <HighlightLuxuryIcon {...props} />;
+      case 'FiCheckCircle': return <HighlightCheckIcon {...props} />;
+      case 'FiShield': return <HighlightShieldIcon {...props} />;
+      case 'FiZap': return <HighlightZapIcon {...props} />;
+      default: return <HighlightCheckIcon {...props} />;
+    }
   };
 
   const handleFileUpload = async (files) => {
@@ -152,6 +178,7 @@ export default function CreateListingPage() {
       const payload = {
         title: form.title,
         description: form.description,
+        briefing: form.briefing,
         propertyType: resolvedPropertyType,
         propertySubType: form.propertySubType,
         listingType: form.listingType === 'buy' ? 'sale' : form.listingType,
@@ -171,6 +198,7 @@ export default function CreateListingPage() {
         ownershipDocument: form.ownershipDocument || undefined,
         virtualTourUrl: form.virtualTourUrl || undefined,
         amenities: form.amenities,
+        highlights: form.highlights,
         reraNumber: form.reraNumber,
         features: {
           bedrooms: Number(form.bedrooms) || 0,
@@ -310,6 +338,52 @@ export default function CreateListingPage() {
                   }
                 }}
               />
+            </div>
+
+            <div>
+              <div className="flex items-center justify-between mb-2">
+                <label className={labelClass}>Property Highlights (Optional)</label>
+                <button type="button" onClick={addHighlight} className="text-xs font-semibold text-brand-600 hover:text-brand-700">+ Add Highlight</button>
+              </div>
+              <p className="text-xs text-slate-500 dark:text-slate-400 mb-3">Add key highlights like "Prime Location" or "Luxury Interior" to stand out.</p>
+              
+              <div className="space-y-3">
+                {(form.highlights || []).map((highlight, index) => (
+                  <div key={index} className="p-4 border border-slate-200 dark:border-slate-700 rounded-lg space-y-3 relative">
+                    <button type="button" onClick={() => removeHighlight(index)} className="absolute top-3 right-3 text-red-500 hover:text-red-600 text-xs font-medium">Remove</button>
+                    <div className="grid grid-cols-1 md:grid-cols-3 gap-3">
+                      <div>
+                        <label className="text-xs font-medium text-slate-700 dark:text-slate-300 mb-1 block">Icon</label>
+                        <div className="flex gap-2 items-center">
+                          <div className="w-10 h-10 shrink-0 flex items-center justify-center">
+                            {getHighlightIcon(highlight.icon)}
+                          </div>
+                          <select value={highlight.icon} onChange={(e) => updateHighlight(index, 'icon', e.target.value)} className="flex-1 rounded-lg border border-slate-200 dark:border-slate-700 bg-transparent px-3 py-2 text-sm outline-none focus:border-brand-500 min-w-0">
+                            <option value="FiMapPin">Location (Map Pin)</option>
+                            <option value="FiCommand">Layout (Command)</option>
+                            <option value="FiStar">Luxury (Star)</option>
+                            <option value="FiCheckCircle">Verified (Check)</option>
+                            <option value="FiShield">Secure (Shield)</option>
+                            <option value="FiZap">Quick (Zap)</option>
+                          </select>
+                        </div>
+                      </div>
+                      <div className="md:col-span-2">
+                        <label className="text-xs font-medium text-slate-700 dark:text-slate-300 mb-1 block">Title</label>
+                        <input value={highlight.title} onChange={(e) => updateHighlight(index, 'title', e.target.value)} placeholder="e.g. Prime Location" className="w-full rounded-lg border border-slate-200 dark:border-slate-700 bg-transparent px-3 py-2 text-sm outline-none focus:border-brand-500" />
+                      </div>
+                    </div>
+                    <div>
+                      <label className="text-xs font-medium text-slate-700 dark:text-slate-300 mb-1 block">Brief Description</label>
+                      <textarea value={highlight.description} onChange={(e) => updateHighlight(index, 'description', e.target.value)} rows={2} placeholder="e.g. Located in a peaceful premium neighborhood..." className="w-full rounded-lg border border-slate-200 dark:border-slate-700 bg-transparent px-3 py-2 text-sm outline-none focus:border-brand-500" />
+                    </div>
+                  </div>
+                ))}
+              </div>
+            </div>
+            <div>
+              <label className={labelClass}>Property Briefing (Optional)</label>
+              <textarea value={form.briefing} onChange={(e) => updateForm('briefing', e.target.value)} rows={5} placeholder="Add detailed briefing or additional paragraphs here..." className={inputClass} />
             </div>
           </div>
         )}

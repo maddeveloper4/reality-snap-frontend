@@ -231,7 +231,7 @@ export default function PropertyCard({
 
         {property.description ? (
           <p className="mt-1 text-[16px] font-normal leading-[24px] text-[#555555] dark:text-slate-400 line-clamp-2">
-            {property.description.length > 80 ? property.description.slice(0, 80) + '...' : property.description} <span className="text-[#0E9B00] cursor-pointer">Read More</span>
+            {property.description.length > 80 ? property.description.slice(0, 80) + '...' : property.description}
           </p>
         ) : locality ? (
           <p className="mt-1 flex items-center gap-2 text-[16px] font-medium leading-snug text-[#222222] dark:text-slate-400">

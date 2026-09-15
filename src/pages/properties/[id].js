@@ -9,8 +9,10 @@ import { formatPrice, formatArea } from '@/utils/cn';
 import toast from 'react-hot-toast';
 import {
   FiMapPin, FiHeart, FiPhone, FiCheck, FiHome, FiCheckCircle, FiMap, FiX,
-  FiBox, FiCompass, FiArrowLeft, FiFileText, FiDownload, FiCopy
+  FiBox, FiCompass, FiArrowLeft, FiFileText, FiDownload, FiCopy,
+  FiCommand, FiStar, FiShield, FiZap
 } from 'react-icons/fi';
+import { HighlightLocationIcon, HighlightLayoutIcon, HighlightLuxuryIcon, HighlightCheckIcon, HighlightShieldIcon, HighlightZapIcon } from '@/components/property/HighlightIcons';
 import { FaBed, FaBath, FaCar } from 'react-icons/fa';
 import { IoDiamondOutline, IoBedOutline, IoLocationOutline, IoCarOutline } from 'react-icons/io5';
 import { BsBank } from 'react-icons/bs';
@@ -167,6 +169,24 @@ export default function PropertyDetailPage() {
     }
   };
 
+  const copyLink = () => {
+    navigator.clipboard.writeText(window.location.href);
+    toast.success('Link copied to clipboard');
+  };
+
+  const getHighlightIcon = (iconName) => {
+    const props = { className: "w-full h-full" };
+    switch(iconName) {
+      case 'FiMapPin': return <HighlightLocationIcon {...props} />;
+      case 'FiCommand': return <HighlightLayoutIcon {...props} />;
+      case 'FiStar': return <HighlightLuxuryIcon {...props} />;
+      case 'FiCheckCircle': return <HighlightCheckIcon {...props} />;
+      case 'FiShield': return <HighlightShieldIcon {...props} />;
+      case 'FiZap': return <HighlightZapIcon {...props} />;
+      default: return <HighlightCheckIcon {...props} />;
+    }
+  };
+
   if (loading) return (
     <div className="max-w-[1024px] mx-auto px-4 md:px-8 py-12">
       <div className="animate-pulse space-y-6">
@@ -220,13 +240,10 @@ export default function PropertyDetailPage() {
           <div className="grid lg:grid-cols-3 gap-8">
             {/* Left Column */}
             <div className="lg:col-span-2 space-y-8">
-              {/* Description & Quick Specs */}
-              <div className="bg-white dark:bg-slate-900 rounded-[20px] p-6 shadow-[0_2px_10px_rgba(0,0,0,0.03)] border border-slate-100 dark:border-slate-800/50">
-                <h2 className="text-xl font-bold text-[#1D293D] mb-4">Description</h2>
-                {property.description && <p className="text-sm text-[#626A78] leading-relaxed mb-6">{property.description}</p>}
-
-                {(property.features?.bedrooms || property.features?.bathrooms || property.features?.areaSqFt || property.features?.facing) && (
-                  <div className="flex items-stretch overflow-x-auto scrollbar-hide border-t border-slate-200 dark:border-slate-700 pt-5 pb-2 -mb-2 divide-x divide-slate-200 dark:divide-slate-700">
+              {/* Quick Specs */}
+              {(property.features?.bedrooms || property.features?.bathrooms || property.features?.areaSqFt || property.features?.facing) && (
+                <div className="bg-white dark:bg-slate-900 rounded-[20px] p-6 shadow-[0_2px_10px_rgba(0,0,0,0.03)] border border-slate-100 dark:border-slate-800/50">
+                  <div className="flex items-stretch overflow-x-auto scrollbar-hide divide-x divide-slate-200 dark:divide-slate-700">
                     {property.features?.bedrooms && (
                       <div className="flex-1 flex items-center gap-2 sm:gap-2.5 px-3 sm:px-4 shrink-0 first:pl-0">
                         <DescBedIcon className="text-[#1D293D] dark:text-slate-300 shrink-0 w-[18px] h-[18px]" />
@@ -251,6 +268,45 @@ export default function PropertyDetailPage() {
                         <span className="font-extrabold text-[#1D293D] dark:text-white text-[14px] sm:text-[15px] capitalize whitespace-nowrap">{property.features.facing.replace(/_/g, ' ')}</span>
                       </div>
                     )}
+                  </div>
+                </div>
+              )}
+
+              {/* Property Highlights */}
+              {property.highlights && property.highlights.length > 0 && (
+                <div className="space-y-6 pt-2">
+                  {property.highlights.map((h, i) => (
+                    <div key={i} className="flex items-start gap-4">
+                      <div className="w-10 h-10 flex items-center justify-center shrink-0">
+                        {getHighlightIcon(h.icon)}
+                      </div>
+                      <div className="flex-1 pt-0.5">
+                        <h4 className="text-[16px] font-bold text-[#1D293D] dark:text-white mb-1.5">{h.title}</h4>
+                        <p className="text-[14px] text-[#626A78] dark:text-slate-400 leading-[1.6]">{h.description}</p>
+                      </div>
+                    </div>
+                  ))}
+                </div>
+              )}
+
+              {/* Description & Briefing */}
+              <div className="bg-white dark:bg-slate-900 rounded-[20px] p-6 shadow-[0_2px_10px_rgba(0,0,0,0.03)] border border-slate-100 dark:border-slate-800/50">
+                {property.briefing && (
+                  <div className="mb-8">
+                    <h2 className="text-xl font-bold text-[#1D293D] mb-4">Briefing</h2>
+                    <div className="text-sm text-[#626A78] leading-relaxed space-y-4">
+                      {property.briefing.split('\n\n').map((paragraph, index) => (
+                        <p key={index}>{paragraph}</p>
+                      ))}
+                    </div>
+                  </div>
+                )}
+                <h2 className="text-xl font-bold text-[#1D293D] mb-4">Description</h2>
+                {property.description && (
+                  <div className="text-sm text-[#626A78] leading-relaxed space-y-4">
+                    {property.description.split('\n\n').map((paragraph, index) => (
+                      <p key={index}>{paragraph}</p>
+                    ))}
                   </div>
                 )}
               </div>
