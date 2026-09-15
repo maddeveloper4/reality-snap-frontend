@@ -7,7 +7,7 @@ import { timeAgo } from '@/utils/cn';
 import toast from 'react-hot-toast';
 import { CITY } from '@/utils/locations';
 import PropertyCard from '@/components/property/PropertyCard';
-import { FiGrid, FiMap, FiFilter, FiChevronDown, FiMapPin } from 'react-icons/fi';
+import { FiGrid, FiMap, FiFilter, FiChevronDown, FiMapPin, FiX } from 'react-icons/fi';
 
 
 import PropertyHero from '@/components/property/PropertyHero';
@@ -251,7 +251,8 @@ export default function PropertiesPage() {
     return { title: 'Properties for Sale', subtitle: 'Fulfill your dream home, step in the achievement of the city center and luxury housing to the fullest.' };
   };
   const heroData = getHeroText();
-  const heading = `Propert${pagination?.total === 1 ? 'y' : 'ies'} ${isRent ? 'for Rent' : 'for Sale'}${filters.locality ? ` in ${filters.locality}` : ' in Hyderabad'}`;
+  const searchLoc = filters.locality || filters.city || 'Santa Monica CA';
+  const heading = `${searchLoc} Real Estate & Homes For Sale`;
 
   return (
     <>
@@ -259,16 +260,15 @@ export default function PropertiesPage() {
         <title>{`${isRent ? 'Properties for Rent' : 'Properties for Sale'} · Reality Snap`}</title>
       </Head>
 
-
-      {view === 'map' || view === 'split' ? (
-        <div className="flex flex-col h-[calc(100vh-64px)] overflow-hidden bg-slate-50 dark:bg-slate-900">
+      {view === 'map' || view === 'split' || view === 'fullmap' ? (
+        <div className="flex flex-col h-[calc(100vh-100px)] overflow-hidden bg-slate-50 dark:bg-slate-900">
           <MapFiltersSubheader 
             filters={filters} setFilters={setFilters} handleFilter={handleFilter} 
             activeMapDropdown={activeMapDropdown} setActiveMapDropdown={setActiveMapDropdown} 
             handleSaveSearch={handleSaveSearch} 
           />
           <div className="flex flex-1 overflow-hidden relative">
-            <div className={`relative h-full transition-all duration-300 ${view === 'map' ? 'w-full' : 'w-1/2'}`}>
+            <div className={`relative h-full transition-all duration-300 ${view === 'fullmap' ? 'w-full' : 'w-1/2'}`}>
               <PropertyMapView 
                 inline={true}
                 mapPoints={mapPoints} isDrawingMode={isDrawingMode} setIsDrawingMode={setIsDrawingMode} 
@@ -279,60 +279,53 @@ export default function PropertiesPage() {
                 setActiveMapDropdown={setActiveMapDropdown} nearbyPlacesLoading={nearbyPlacesLoading} 
                 nearbyPlaces={nearbyPlaces} handleSaveSearch={handleSaveSearch} changeView={changeView} 
               />
-              {view === 'map' && (
-                <div className="absolute top-4 right-12 z-[400] flex items-center border border-slate-200 rounded-lg bg-white overflow-hidden shadow-sm">
-                  <button
-                    onClick={() => changeView('map')}
-                    title="Map View"
-                    className={`px-3 py-2 flex items-center gap-1.5 text-[12px] font-bold transition-colors ${view === 'map' ? 'bg-[#1D293D] text-white' : 'text-slate-500 hover:bg-slate-50'}`}
-                  >
-                    <svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round"><polygon points="3 6 9 3 15 6 21 3 21 18 15 21 9 18 3 21"/><line x1="9" y1="3" x2="9" y2="18"/><line x1="15" y1="6" x2="15" y2="21"/></svg>
-                    Map
-                  </button>
-                  <button
-                    onClick={() => changeView('split')}
-                    title="Split View"
-                    className={`px-3 py-2 flex items-center gap-1.5 text-[12px] font-bold transition-colors ${view === 'split' ? 'bg-[#1D293D] text-white' : 'text-slate-500 hover:bg-slate-50'}`}
-                  >
-                    <svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round"><rect x="3" y="3" width="7" height="7"/><rect x="14" y="3" width="7" height="7"/><rect x="3" y="14" width="7" height="7"/><rect x="14" y="14" width="7" height="7"/></svg>
-                    Split
-                  </button>
-                </div>
-              )}
+              <div className="absolute top-4 right-12 z-[400] flex items-center border border-slate-200 dark:border-slate-800 rounded-full bg-white dark:bg-slate-900 overflow-hidden shadow-md p-0.5">
+                <button
+                  onClick={() => changeView('fullmap')}
+                  title="Full Map View"
+                  className={`px-3 py-1.5 rounded-full flex items-center gap-1.5 text-xs font-bold transition-colors ${view === 'fullmap' ? 'bg-[#1D293D] text-white' : 'text-slate-600 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-800'}`}
+                >
+                  Map
+                </button>
+                <button
+                  onClick={() => changeView('map')}
+                  title="Split View"
+                  className={`px-3 py-1.5 rounded-full flex items-center gap-1.5 text-xs font-bold transition-colors ${view !== 'fullmap' ? 'bg-[#1D293D] text-white' : 'text-slate-600 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-800'}`}
+                >
+                  Split
+                </button>
+              </div>
             </div>
-            {view === 'split' && (
-              <div className="w-1/2 overflow-y-auto p-6 bg-[#F4F6F9] custom-scrollbar">
+            {view !== 'fullmap' && (
+              <div className="w-1/2 overflow-y-auto p-6 bg-white dark:bg-slate-900 custom-scrollbar border-l border-slate-200 dark:border-slate-800 relative">
               <div className="flex justify-between items-end mb-6">
                 <div>
-                  <h2 className="text-2xl font-bold text-[#1D293D]">{heading}</h2>
-                  <p className="text-sm text-slate-500 font-semibold mt-1">{(pagination.total || 0).toLocaleString('en-IN')} results</p>
+                  <h2 className="text-xl md:text-2xl font-bold text-[#1D293D] dark:text-white leading-tight">{heading}</h2>
+                  <p className="text-sm text-slate-500 font-semibold mt-1">{(pagination.total || properties.length || 0).toLocaleString('en-IN')} results</p>
                 </div>
-                <div className="flex gap-2 items-center">
-                  {/* View Toggle */}
-                  <div className="flex items-center border border-slate-200 rounded-lg bg-white overflow-hidden shadow-sm">
-                    <button
-                      onClick={() => changeView('map')}
-                      title="Map View"
-                      className={`px-3 py-2 flex items-center gap-1.5 text-[12px] font-bold transition-colors ${view === 'map' ? 'bg-[#1D293D] text-white' : 'text-slate-500 hover:bg-slate-50'}`}
+                <div className="flex gap-2 items-center shrink-0">
+                  <div className="relative border border-slate-200 dark:border-slate-800 rounded-full bg-white dark:bg-slate-900 px-3 py-1.5 flex items-center gap-1 text-sm font-bold text-[#4B566B]">
+                    <span className="text-slate-400 text-xs font-semibold">Sort:</span>
+                    <select 
+                      value={filters.sort} 
+                      onChange={(e) => { const newFilters = { ...filters, sort: e.target.value, page: 1 }; setFilters(newFilters); fetchProperties(newFilters); }} 
+                      className="appearance-none bg-transparent pr-5 text-xs md:text-sm font-bold text-[#1D293D] dark:text-white focus:outline-none cursor-pointer"
                     >
-                      <svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round"><polygon points="3 6 9 3 15 6 21 3 21 18 15 21 9 18 3 21"/><line x1="9" y1="3" x2="9" y2="18"/><line x1="15" y1="6" x2="15" y2="21"/></svg>
-                      Map
-                    </button>
-                    <button
-                      onClick={() => changeView('split')}
-                      title="Split View"
-                      className={`px-3 py-2 flex items-center gap-1.5 text-[12px] font-bold transition-colors ${view === 'split' ? 'bg-[#1D293D] text-white' : 'text-slate-500 hover:bg-slate-50'}`}
-                    >
-                      <svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round"><rect x="3" y="3" width="7" height="7"/><rect x="14" y="3" width="7" height="7"/><rect x="3" y="14" width="7" height="7"/><rect x="14" y="14" width="7" height="7"/></svg>
-                      Split
-                    </button>
-                  </div>
-                  <div className="relative border border-slate-200 dark:border-slate-800 rounded-lg bg-white dark:bg-slate-900">
-                    <select value={filters.sort} onChange={(e) => { setFilters({ ...filters, sort: e.target.value }); fetchProperties(); }} className="appearance-none pl-4 pr-9 py-2 bg-transparent text-sm font-bold text-[#4B566B] focus:outline-none cursor-pointer">
-                      {filterOptions.sort.map((opt) => <option key={opt.value} value={opt.value}>{opt.label}</option>)}
+                      <option value="views">Homes for You</option>
+                      <option value="newest">Newest First</option>
+                      <option value="price_asc">Price: Low to High</option>
+                      <option value="price_desc">Price: High to Low</option>
                     </select>
-                    <FiChevronDown className="absolute right-3 top-1/2 -translate-y-1/2 text-slate-400 pointer-events-none" />
+                    <FiChevronDown className="absolute right-3 top-1/2 -translate-y-1/2 text-slate-400 pointer-events-none" size={14} />
                   </div>
+
+                  <button
+                    onClick={() => changeView('fullmap')}
+                    title="Close Panel & View Full Map"
+                    className="w-8 h-8 rounded-full border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-800 text-slate-500 hover:text-slate-900 dark:hover:text-white flex items-center justify-center transition-colors shadow-sm"
+                  >
+                    <FiX size={16} strokeWidth={2.5} />
+                  </button>
                 </div>
               </div>
               
@@ -346,9 +339,9 @@ export default function PropertiesPage() {
                   ))}
                 </div>
               ) : properties.length === 0 ? (
-                <div className="text-center py-20 bg-white rounded-2xl border border-slate-200">
+                <div className="text-center py-20 bg-white dark:bg-slate-900 rounded-2xl border border-slate-200 dark:border-slate-800">
                   <FiMapPin className="mx-auto text-slate-300 mb-4" size={48} />
-                  <h3 className="text-lg font-bold text-[#1D293D]">No properties found</h3>
+                  <h3 className="text-lg font-bold text-[#1D293D] dark:text-white">No properties found</h3>
                 </div>
               ) : (
                 <div className="grid sm:grid-cols-2 gap-4">
