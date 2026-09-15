@@ -16,9 +16,9 @@ export default function AdminBuilders() {
           header: 'Builder Info',
           render: (b) => (
             <div className="min-w-[200px]">
-              <div className="font-bold text-slate-900 dark:text-white line-clamp-1 flex items-center gap-1.5">
-                {b.name}
-                {b.isVerified && <span title="Verified Builder" className="w-4 h-4 bg-blue-100 text-blue-600 rounded-full inline-flex items-center justify-center text-[10px]">✓</span>}
+              <div className="font-bold text-slate-900 dark:text-white flex items-center gap-1.5">
+                <span className="line-clamp-1">{b.name}</span>
+                {b.isVerified && <span title="Verified Builder" className="w-4 h-4 bg-blue-100 text-blue-600 rounded-full inline-flex items-center justify-center text-[10px] shrink-0">✓</span>}
               </div>
               <div className="text-xs text-slate-500 dark:text-slate-400">
                 Est. {b.establishedYear || '—'} • {b.city || [b.address?.city, b.address?.state].filter(Boolean).join(', ') || '—'}
