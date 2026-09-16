@@ -242,7 +242,7 @@ export default function SavedPage() {
 
                     <div className="flex gap-2">
                       {typeof property.bedrooms === 'number' ? (
-                        <span className="flex items-center gap-1 px-3 py-1 bg-[#ECFCE6] dark:bg-slate-800 text-[#222222] dark:text-slate-200 rounded-full text-[15px] font-semibold leading-none">
+                        <span className="flex items-center gap-[5px] px-[14px] py-[6px] h-[33px] bg-[#ECFCE6] dark:bg-slate-800 text-[#222222] dark:text-slate-200 rounded-full text-[15px] font-semibold leading-none">
                           <span className="text-black dark:text-white flex items-center">
                             <svg width="20" height="20" viewBox="0 0 20 20" fill="none" xmlns="http://www.w3.org/2000/svg" className="w-[12px] h-auto shrink-0">
                               <path d="M5.83398 5.46516V7.24849C6.36668 7.39357 6.91606 7.46837 7.46815 7.47099C8.042 7.47415 8.61362 7.3993 9.16732 7.24849V5.46516C8.07129 5.20627 6.93001 5.20627 5.83398 5.46516ZM10.834 7.24849V5.46516C11.9299 5.20562 13.0714 5.20562 14.1673 5.46516V7.24849C13.6136 7.3993 13.042 7.47415 12.4682 7.47099C11.9161 7.46837 11.3667 7.39357 10.834 7.24849Z" fill="currentColor"/>
@@ -253,7 +253,7 @@ export default function SavedPage() {
                         </span>
                       ) : null}
                       {typeof property.bathrooms === 'number' ? (
-                        <span className="flex items-center gap-1 px-3 py-1 bg-[#ECFCE6] dark:bg-slate-800 text-[#222222] dark:text-slate-200 rounded-full text-[15px] font-semibold leading-none">
+                        <span className="flex items-center gap-[5px] px-[14px] py-[6px] h-[33px] bg-[#ECFCE6] dark:bg-slate-800 text-[#222222] dark:text-slate-200 rounded-full text-[15px] font-semibold leading-none">
                           <span className="text-black dark:text-white flex items-center">
                             <svg width="20" height="19" viewBox="0 0 20 19" fill="none" xmlns="http://www.w3.org/2000/svg" className="w-[12px] h-auto shrink-0">
                               <path d="M14.04 6.66667C14.3758 7.13917 14.5783 7.71167 14.5817 8.33333H17.1208C17.0753 8.45369 17.039 8.5774 17.0125 8.70333L16.0067 14.3117C15.9233 14.71 15.515 15 15.0367 15H4.96333C4.485 15 4.0775 14.71 3.99833 14.335L2.9825 8.67917C2.95725 8.56161 2.92355 8.44604 2.88167 8.33333H9.22417C9.655 8.36417 10 8.7125 10 9.15333V10.8333H13.3333V8.33333C13.3333 7.89131 13.1577 7.46738 12.8452 7.15482C12.5326 6.84226 12.1087 6.66667 11.6667 6.66667H7.5V2.7375C7.5 2.07667 7.98083 1.66667 8.75417 1.66667C9.5225 1.66667 10 2.07667 10 2.7375V3.3275H11.6667V2.7375C11.6667 1.15 10.4417 0 8.75417 0C7.0625 0 5.83333 1.15083 5.83333 2.7375V6.66667H0V8.33333H0.381667C0.86 8.33333 1.2675 8.62333 1.34667 8.99833L2.3625 14.6533C2.50917 15.3533 2.965 15.9333 3.57583 16.2892L2.76083 18.3333H4.555L5.22 16.6667H14.7808L15.445 18.3333H17.2392L16.4233 16.2883C17.035 15.93 17.4925 15.3442 17.6425 14.63L18.6483 9.0225C18.7325 8.6225 19.14 8.33333 19.6183 8.33333H20V6.66667H14.04Z" fill="currentColor"/>
@@ -262,7 +262,7 @@ export default function SavedPage() {
                           <span className="ml-1">{property.bathrooms}</span>
                         </span>
                       ) : null}
-                      <span className={`flex items-center gap-1 px-3 py-1 rounded-full text-[15px] font-semibold leading-none bg-[#ECFCE6] dark:bg-slate-800 text-[#222222] dark:text-slate-200`}>
+                      <span className={`flex items-center gap-[5px] px-[14px] py-[6px] h-[33px] rounded-full text-[15px] font-semibold leading-none bg-[#ECFCE6] dark:bg-slate-800 text-[#222222] dark:text-slate-200`}>
                         <span className="flex items-center text-black dark:text-white">
                           <svg width="20" height="20" viewBox="0 0 20 20" fill="none" xmlns="http://www.w3.org/2000/svg" className="w-[12px] h-auto shrink-0">
                             <path d="M1.66666 18.3335H18.3333" stroke="currentColor" strokeWidth="1.5" strokeMiterlimit="10" strokeLinecap="round" strokeLinejoin="round"/>
