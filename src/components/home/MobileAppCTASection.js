@@ -173,12 +173,12 @@ export default function MobileAppCTASection() {
   return (
     <div className="relative min-h-[calc(100vh-64px)] xl:h-[754px] flex flex-col justify-center overflow-hidden bg-cover bg-center" style={{ backgroundImage: "url('https://real-estate-marketplace-uploads.s3.ap-south-1.amazonaws.com/static-assets/images/app-cta-bg.png')" }}>
       {/* Desktop / Large Screen layout */}
-      <div className="hidden xl:flex max-w-4xl mx-auto w-full h-[406px] relative z-10 items-center justify-between">
-        <div className="w-[500px]">
-          <h2 className="text-[56px] font-[700] text-[#000000] mb-4 leading-[1.1] tracking-[-2px]">
+      <div className="hidden xl:flex max-w-[1050px] mx-auto w-full h-[406px] relative z-10 items-center justify-between">
+        <div className="w-[674px]">
+          <h2 className="text-[80px] font-[700] text-[#000000] mb-6 leading-none tracking-[-3px]">
             Take Reality Snap<br />Wherever You Go
           </h2>
-          <p className="text-[18px] font-[500] text-[#575757] dark:text-slate-300 mb-[40px] max-w-[450px] leading-[26px]">
+          <p className="text-[20px] font-[500] text-[#575757] dark:text-slate-300 mb-[74px] max-w-[548px] leading-[26px]">
             Search properties, connect with owners and manage everything on the go.
           </p>
 
