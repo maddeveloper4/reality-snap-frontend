@@ -9,7 +9,7 @@ export default function HeroSection() {
         <div className="absolute inset-0 bg-gradient-to-b from-transparent to-slate-900/60"></div>
       </div>
       
-      <div className="relative z-10 w-full max-w-[1440px] mx-auto px-4 lg:px-20 text-white mt-12 text-left">
+      <div className="relative z-10 w-full max-w-[1440px] mx-auto px-4 xl:px-0 lg:px-20 text-white mt-12 text-left">
         <h1 className="text-[40px] md:text-[64px] leading-[1.1] md:leading-[70px] font-black mb-10 drop-shadow-md text-white text-left">Find Your Dream Property</h1>
         <div className="w-full">
           <MainSearchBar />

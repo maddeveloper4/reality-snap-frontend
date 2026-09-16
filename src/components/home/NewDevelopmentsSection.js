@@ -44,7 +44,7 @@ export default function NewDevelopmentsSection({ properties = [] }) {
 
   return (
     <section className="bg-[#F2FFFA] dark:bg-ink-900/30">
-      <div className="py-20 px-4 max-w-7xl mx-auto">
+      <div className="py-20 px-4 xl:px-0 max-w-[1146px] mx-auto">
         <div className="flex justify-between items-end mb-10">
           <div>
             <h2 className="text-[36px] font-extrabold text-[#0b2047] dark:text-white leading-[40px] tracking-tight">New Developments</h2>
@@ -105,7 +105,7 @@ export default function NewDevelopmentsSection({ properties = [] }) {
                     <p className="text-[11px] text-[#A9AFBA] font-[700] capitalize mb-0.5">Price</p>
                     <p className="text-[18px] font-[800] text-[#0A1F46] dark:text-white">{displayPrice}</p>
                   </div>
-                  <button className="bg-[#0E9B00] text-white text-[12px] font-[700] px-4 py-2.5 rounded-lg hover:bg-[#0b7d00] transition-colors">
+                  <button className="bg-[#0E9B00] text-white text-[12px] font-[700] px-4 xl:px-0 py-2.5 rounded-lg hover:bg-[#0b7d00] transition-colors">
                     View Property Details
                   </button>
                 </div>

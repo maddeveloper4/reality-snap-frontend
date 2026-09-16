@@ -13,7 +13,7 @@ export default function PropertyTypesSection() {
   ];
 
   return (
-    <div className="py-24 px-4 max-w-[1248px] mx-auto">
+    <div className="py-24 px-4 xl:px-0 max-w-[1146px] mx-auto">
       <div className="mb-12 text-left">
         <h2 className="text-[36px] font-extrabold text-[#0b2047] dark:text-white leading-[40px] tracking-tight">Discover Properties by Type</h2>
       </div>

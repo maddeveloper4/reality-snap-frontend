@@ -15,6 +15,7 @@ export default function MagazineSection({ articles: initialArticles = [] }) {
   const [activeCategory, setActiveCategory] = useState('');
   const [articles, setArticles] = useState(initialArticles);
   const [loading, setLoading] = useState(false);
+  const [currentPage, setCurrentPage] = useState(0);
 
   // Update articles if initialArticles changes (e.g. from SSR/parent fetch)
   useEffect(() => {
@@ -32,7 +33,7 @@ export default function MagazineSection({ articles: initialArticles = [] }) {
     const fetchArts = async () => {
       setLoading(true);
       try {
-        const params = { limit: 3, status: 'published' };
+        const params = { limit: 9, status: 'published' };
         if (activeCategory) params.category = activeCategory;
         const res = await magazineAPI.getAll(params);
         setArticles(res.data?.data || []);
@@ -46,7 +47,7 @@ export default function MagazineSection({ articles: initialArticles = [] }) {
   }, [activeCategory]);
 
   return (
-    <div className="py-20 px-4 max-w-6xl mx-auto">
+    <div className="py-20 px-4 xl:px-0 max-w-[1146px] mx-auto">
       <div className="mb-10">
         <h2 className="text-[32px] font-extrabold text-[#111827] dark:text-white mb-3">
           Magazine
@@ -77,7 +78,7 @@ export default function MagazineSection({ articles: initialArticles = [] }) {
       {articles && articles.length > 0 ? (
         <>
           <div className="grid grid-cols-1 md:grid-cols-3 gap-8">
-            {articles.slice(0, 3).map((art, i) => (
+            {articles.slice(currentPage * 3, (currentPage + 1) * 3).map((art, i) => (
               <Link href={`/magazine/${art.slug || art._id || i}`} key={i} className="group block">
                 <div className="w-full h-[240px] relative overflow-hidden rounded-[30px] bg-slate-100 dark:bg-white dark:bg-slate-900/5 mb-5 shadow-[10px_10px_30px_0px_rgba(0,0,0,0.2)]">
                    <ImageWithFallback 
@@ -97,11 +98,20 @@ export default function MagazineSection({ articles: initialArticles = [] }) {
           </div>
           
           {/* Pagination Indicators */}
-          <div className="flex justify-center items-center gap-4 mt-12">
-            <div className="h-[3px] w-[60px] bg-[#0E9B00] rounded-full"></div>
-            <div className="h-[3px] w-[60px] bg-[#E5E7EB] dark:bg-slate-700 rounded-full"></div>
-            <div className="h-[3px] w-[60px] bg-[#E5E7EB] dark:bg-slate-700 rounded-full"></div>
-          </div>
+          {Math.ceil(articles.length / 3) > 1 && (
+            <div className="flex justify-center items-center gap-4 mt-12">
+              {Array.from({ length: Math.ceil(articles.length / 3) }).map((_, idx) => (
+                <button
+                  key={idx}
+                  onClick={() => setCurrentPage(idx)}
+                  className={`h-[3px] w-[60px] rounded-full transition-colors ${
+                    currentPage === idx ? 'bg-[#0E9B00]' : 'bg-[#E5E7EB] dark:bg-slate-700'
+                  }`}
+                  aria-label={`Go to page ${idx + 1}`}
+                />
+              ))}
+            </div>
+          )}
         </>
       ) : (
         <div className="bg-slate-50 dark:bg-ink-900/40 rounded-2xl p-10 text-center border border-slate-100 dark:border-white/5">
