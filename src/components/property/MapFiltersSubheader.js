@@ -241,189 +241,188 @@ export default function MapFiltersSubheader({
         {activeMapDropdown === 'allFilters' && (
           <div className="absolute top-full right-0 mt-2 w-[595px] max-h-[80vh] overflow-y-auto bg-white dark:bg-slate-900 rounded-xl shadow-2xl border border-slate-100 dark:border-slate-800 p-5 z-[500] scrollbar-hide">
             <div className="flex flex-col gap-6">
-              
-              {/* Sale Type */}
-              <div>
-                <label className="block text-[13px] font-bold text-[#1D293D] mb-3">Sale Type</label>
-                <div className="flex flex-wrap gap-2">
-                  {['New Properties', 'Resale Properties'].map(st => (
-                    <button
-                      key={st}
-                      onClick={() => setFilters({ ...filters, saleType: filters.saleType === st ? '' : st })}
-                      className={`py-1.5 px-4 rounded-full text-[12px] font-bold transition-colors ${filters.saleType === st ? 'bg-[#2E3C8A] text-white' : 'bg-white border border-[#E2E8F0] text-[#1D293D] hover:bg-slate-50'}`}
-                    >
-                      {st}
-                    </button>
-                  ))}
-                </div>
+            {/* Sale Type */}
+            <div>
+              <label className="block text-[13px] font-bold text-[#1D293D] mb-3">Sale Type</label>
+              <div className="flex flex-wrap gap-2">
+                {['New Properties', 'Resale Properties'].map(st => (
+                  <button
+                    key={st}
+                    onClick={() => setFilters({ ...filters, saleType: filters.saleType === st ? '' : st })}
+                    className={`py-1.5 px-4 rounded-full text-[12px] font-bold transition-colors ${filters.saleType === st ? 'bg-[#2E3C8A] text-white' : 'bg-white border border-[#E2E8F0] text-[#1D293D] hover:bg-slate-50'}`}
+                  >
+                    {st}
+                  </button>
+                ))}
               </div>
+            </div>
 
-              {/* Possession */}
-              <div>
-                <label className="block text-[13px] font-bold text-[#1D293D] mb-3">Possession</label>
-                <div className="flex flex-wrap gap-2">
-                  {['Under Construction', 'Ready to move', 'In 1 year', 'In 3 years'].map(pos => (
-                    <button
-                      key={pos}
-                      onClick={() => setFilters({ ...filters, possessionStatus: filters.possessionStatus === pos ? '' : pos })}
-                      className={`py-1.5 px-4 rounded-full text-[12px] font-bold transition-colors ${filters.possessionStatus === pos ? 'bg-[#2E3C8A] text-white' : 'bg-white border border-[#E2E8F0] text-[#1D293D] hover:bg-slate-50'}`}
-                    >
-                      {pos}
-                    </button>
-                  ))}
-                </div>
+            {/* Possession */}
+            <div>
+              <label className="block text-[13px] font-bold text-[#1D293D] mb-3">Possession</label>
+              <div className="flex flex-wrap gap-2">
+                {['Under Construction', 'Ready to move', 'In 1 year', 'In 3 years'].map(pos => (
+                  <button
+                    key={pos}
+                    onClick={() => setFilters({ ...filters, possessionStatus: filters.possessionStatus === pos ? '' : pos })}
+                    className={`py-1.5 px-4 rounded-full text-[12px] font-bold transition-colors ${filters.possessionStatus === pos ? 'bg-[#2E3C8A] text-white' : 'bg-white border border-[#E2E8F0] text-[#1D293D] hover:bg-slate-50'}`}
+                  >
+                    {pos}
+                  </button>
+                ))}
               </div>
+            </div>
 
-              {/* BHK Type */}
-              <div>
-                <label className="block text-[13px] font-bold text-[#1D293D] mb-3">BHK Type</label>
-                <div className="flex flex-wrap gap-2">
-                  {['1 RK', '1 BHK', '2 BHK', '3 BHK', '3+ BHK'].map(bhk => (
-                    <button
-                      key={bhk}
-                      onClick={() => setFilters({ ...filters, bhkType: filters.bhkType === bhk ? '' : bhk })}
-                      className={`py-1.5 px-3 rounded-full text-[12px] font-bold flex items-center gap-1.5 transition-colors ${filters.bhkType === bhk ? 'bg-[#2E3C8A] text-white' : 'bg-white border border-[#E2E8F0] text-[#1D293D] hover:bg-slate-50'}`}
-                    >
-                      {bhk}
-                      <div className={`w-3.5 h-3.5 rounded-full flex items-center justify-center ${filters.bhkType === bhk ? 'bg-white text-[#2E3C8A]' : 'bg-[#D1D5DB] text-slate-500'}`}>
-                        {filters.bhkType === bhk ? <FiCheck size={10} strokeWidth={4} /> : <span className="text-[10px] leading-none mb-[1px]">+</span>}
-                      </div>
-                    </button>
-                  ))}
-                </div>
+            {/* BHK Type */}
+            <div>
+              <label className="block text-[13px] font-bold text-[#1D293D] mb-3">BHK Type</label>
+              <div className="flex flex-wrap gap-2">
+                {['1 RK', '1 BHK', '2 BHK', '3 BHK', '3+ BHK'].map(bhk => (
+                  <button
+                    key={bhk}
+                    onClick={() => setFilters({ ...filters, bhkType: filters.bhkType === bhk ? '' : bhk })}
+                    className={`py-1.5 px-3 rounded-full text-[12px] font-bold flex items-center gap-1.5 transition-colors ${filters.bhkType === bhk ? 'bg-[#2E3C8A] text-white' : 'bg-white border border-[#E2E8F0] text-[#1D293D] hover:bg-slate-50'}`}
+                  >
+                    {bhk}
+                    <div className={`w-3.5 h-3.5 rounded-full flex items-center justify-center ${filters.bhkType === bhk ? 'bg-white text-[#2E3C8A]' : 'bg-[#D1D5DB] text-slate-500'}`}>
+                      {filters.bhkType === bhk ? <FiCheck size={10} strokeWidth={4} /> : <span className="text-[10px] leading-none mb-[1px]">+</span>}
+                    </div>
+                  </button>
+                ))}
               </div>
+            </div>
 
-              {/* Property Age */}
-              <div>
-                <label className="block text-[13px] font-bold text-[#1D293D] mb-3">Property Age</label>
-                <div className="flex flex-wrap gap-2">
-                  {['Less than 1 year', 'Less than 3 years', 'Less than 5 years', 'Less than 10 years', 'More than 10 years'].map(age => (
-                    <button
-                      key={age}
-                      onClick={() => setFilters({ ...filters, propertyAge: filters.propertyAge === age ? '' : age })}
-                      className={`py-1.5 px-4 rounded-full text-[12px] font-bold transition-colors ${filters.propertyAge === age ? 'bg-[#2E3C8A] text-white' : 'bg-white border border-[#E2E8F0] text-[#1D293D] hover:bg-slate-50'}`}
-                    >
-                      {age}
-                    </button>
-                  ))}
-                </div>
+            {/* Property Age */}
+            <div>
+              <label className="block text-[13px] font-bold text-[#1D293D] mb-3">Property Age</label>
+              <div className="flex flex-wrap gap-2">
+                {['Less than 1 year', 'Less than 3 years', 'Less than 5 years', 'Less than 10 years', 'More than 10 years'].map(age => (
+                  <button
+                    key={age}
+                    onClick={() => setFilters({ ...filters, propertyAge: filters.propertyAge === age ? '' : age })}
+                    className={`py-1.5 px-4 rounded-full text-[12px] font-bold transition-colors ${filters.propertyAge === age ? 'bg-[#2E3C8A] text-white' : 'bg-white border border-[#E2E8F0] text-[#1D293D] hover:bg-slate-50'}`}
+                  >
+                    {age}
+                  </button>
+                ))}
               </div>
+            </div>
 
-              {/* Square feet (Static mock since functional dual slider logic is complex for this view without state) */}
-              <div className="border border-[#1E2B5B] rounded-[8px] p-4 relative">
-                <div className="flex justify-between items-center mb-4">
-                  <span className="text-[13px] font-bold text-[#1D293D]">Square feet</span>
-                  <div className="flex items-center gap-1">
-                    <span className="text-[13px] font-bold text-[#1D293D]">0 - 4500</span>
-                    <span className="text-[12px] font-bold text-[#1E2B5B] flex items-center cursor-pointer">sqft <FiChevronDown className="ml-0.5" /></span>
-                  </div>
-                </div>
-                <div className="relative h-10 flex items-center justify-center px-2">
-                  <div className="absolute left-2 right-2 h-[3px] bg-[#E5E7EB] rounded-full"></div>
-                  <div className="absolute h-[3px] bg-[#1E2B5B] rounded-full left-2 right-2"></div>
-                  <div className="absolute left-2 w-[20px] h-[20px] bg-[#1E2B5B] rounded-full text-white flex items-center justify-center shadow-lg border-2 border-white z-10 transform -translate-x-1/2">
-                    <span className="text-[8px] font-bold tracking-tighter">&lt;&gt;</span>
-                  </div>
-                  <div className="absolute right-2 w-[20px] h-[20px] bg-[#1E2B5B] rounded-full text-white flex items-center justify-center shadow-lg border-2 border-white z-10 transform translate-x-1/2">
-                    <span className="text-[8px] font-bold tracking-tighter">&lt;&gt;</span>
-                  </div>
+            {/* Square feet */}
+            <div className="border border-[#1E2B5B] rounded-[8px] p-4 relative">
+              <div className="flex justify-between items-center mb-4">
+                <span className="text-[13px] font-bold text-[#1D293D]">Square feet</span>
+                <div className="flex items-center gap-1">
+                  <span className="text-[13px] font-bold text-[#1D293D]">0 - 4500</span>
+                  <span className="text-[12px] font-bold text-[#1E2B5B] flex items-center cursor-pointer">sqft <FiChevronDown className="ml-0.5" /></span>
                 </div>
               </div>
+              <div className="relative h-10 flex items-center justify-center px-2">
+                <div className="absolute left-2 right-2 h-[3px] bg-[#E5E7EB] rounded-full"></div>
+                <div className="absolute h-[3px] bg-[#1E2B5B] rounded-full left-2 right-2"></div>
+                <div className="absolute left-2 w-[20px] h-[20px] bg-[#1E2B5B] rounded-full text-white flex items-center justify-center shadow-lg border-2 border-white z-10 transform -translate-x-1/2">
+                  <span className="text-[8px] font-bold tracking-tighter">&lt;&gt;</span>
+                </div>
+                <div className="absolute right-2 w-[20px] h-[20px] bg-[#1E2B5B] rounded-full text-white flex items-center justify-center shadow-lg border-2 border-white z-10 transform translate-x-1/2">
+                  <span className="text-[8px] font-bold tracking-tighter">&lt;&gt;</span>
+                </div>
+              </div>
+            </div>
 
-              {/* Built-up Area */}
-              <div>
-                 <div className="flex justify-between items-center mb-4">
-                  <span className="text-[13px] font-bold text-[#1D293D]">Built-up Area</span>
-                  <div className="flex items-center gap-1">
-                    <span className="text-[13px] font-bold text-[#1D293D]">600 - 3160</span>
-                    <span className="text-[12px] font-bold text-[#1E2B5B] flex items-center cursor-pointer">sqft <FiChevronDown className="ml-0.5" /></span>
-                  </div>
-                </div>
-                <div className="relative h-10 flex items-center justify-center px-2">
-                  <div className="absolute left-2 right-2 h-[3px] bg-[#E5E7EB] rounded-full"></div>
-                  <div className="absolute h-[3px] bg-[#1E2B5B] rounded-full" style={{ left: '10%', right: '30%' }}></div>
-                  <div className="absolute w-[20px] h-[20px] bg-[#1E2B5B] rounded-full text-white flex items-center justify-center shadow-lg border-2 border-white z-10 transform -translate-x-1/2" style={{ left: '10%' }}>
-                    <span className="text-[8px] font-bold tracking-tighter">&lt;&gt;</span>
-                  </div>
-                  <div className="absolute w-[20px] h-[20px] bg-[#1E2B5B] rounded-full text-white flex items-center justify-center shadow-lg border-2 border-white z-10 transform translate-x-1/2" style={{ right: '30%' }}>
-                    <span className="text-[8px] font-bold tracking-tighter">&lt;&gt;</span>
-                  </div>
+            {/* Built-up Area */}
+            <div>
+               <div className="flex justify-between items-center mb-4">
+                <span className="text-[13px] font-bold text-[#1D293D]">Built-up Area</span>
+                <div className="flex items-center gap-1">
+                  <span className="text-[13px] font-bold text-[#1D293D]">600 - 3160</span>
+                  <span className="text-[12px] font-bold text-[#1E2B5B] flex items-center cursor-pointer">sqft <FiChevronDown className="ml-0.5" /></span>
                 </div>
               </div>
+              <div className="relative h-10 flex items-center justify-center px-2">
+                <div className="absolute left-2 right-2 h-[3px] bg-[#E5E7EB] rounded-full"></div>
+                <div className="absolute h-[3px] bg-[#1E2B5B] rounded-full" style={{ left: '10%', right: '30%' }}></div>
+                <div className="absolute w-[20px] h-[20px] bg-[#1E2B5B] rounded-full text-white flex items-center justify-center shadow-lg border-2 border-white z-10 transform -translate-x-1/2" style={{ left: '10%' }}>
+                  <span className="text-[8px] font-bold tracking-tighter">&lt;&gt;</span>
+                </div>
+                <div className="absolute w-[20px] h-[20px] bg-[#1E2B5B] rounded-full text-white flex items-center justify-center shadow-lg border-2 border-white z-10 transform translate-x-1/2" style={{ right: '30%' }}>
+                  <span className="text-[8px] font-bold tracking-tighter">&lt;&gt;</span>
+                </div>
+              </div>
+            </div>
 
-              {/* Amenities */}
-              <div>
-                <label className="block text-[13px] font-bold text-[#1D293D] mb-3">Amenities</label>
-                <div className="flex flex-wrap gap-2">
-                  {['Parking', 'Lift', 'Gas Pipeline', 'Gym', 'Gated Community', 'Swimming Pool', 'Security'].map(amn => (
-                    <button
-                      key={amn}
-                      onClick={() => {
-                        const amns = filters.amenities || [];
-                        setFilters({ 
-                          ...filters, 
-                          amenities: amns.includes(amn) ? amns.filter(a => a !== amn) : [...amns, amn] 
-                        });
-                      }}
-                      className={`py-1.5 px-3 rounded-full text-[12px] font-bold flex items-center gap-1.5 transition-colors ${(filters.amenities || []).includes(amn) ? 'bg-[#2E3C8A] text-white' : 'bg-white border border-[#E2E8F0] text-[#1D293D] hover:bg-slate-50'}`}
-                    >
-                      {amn}
-                      <div className={`w-3.5 h-3.5 rounded-full flex items-center justify-center ${(filters.amenities || []).includes(amn) ? 'bg-white text-[#2E3C8A]' : 'bg-[#D1D5DB] text-slate-500'}`}>
-                        {(filters.amenities || []).includes(amn) ? <FiCheck size={10} strokeWidth={4} /> : <span className="text-[10px] leading-none mb-[1px]">+</span>}
-                      </div>
-                    </button>
-                  ))}
-                </div>
+            {/* Amenities */}
+            <div>
+              <label className="block text-[13px] font-bold text-[#1D293D] mb-3">Amenities</label>
+              <div className="flex flex-wrap gap-2">
+                {['Parking', 'Lift', 'Gas Pipeline', 'Gym', 'Gated Community', 'Swimming Pool', 'Security'].map(amn => (
+                  <button
+                    key={amn}
+                    onClick={() => {
+                      const amns = filters.amenities || [];
+                      setFilters({ 
+                        ...filters, 
+                        amenities: amns.includes(amn) ? amns.filter(a => a !== amn) : [...amns, amn] 
+                      });
+                    }}
+                    className={`py-1.5 px-3 rounded-full text-[12px] font-bold flex items-center gap-1.5 transition-colors ${(filters.amenities || []).includes(amn) ? 'bg-[#2E3C8A] text-white' : 'bg-white border border-[#E2E8F0] text-[#1D293D] hover:bg-slate-50'}`}
+                  >
+                    {amn}
+                    <div className={`w-3.5 h-3.5 rounded-full flex items-center justify-center ${(filters.amenities || []).includes(amn) ? 'bg-white text-[#2E3C8A]' : 'bg-[#D1D5DB] text-slate-500'}`}>
+                      {(filters.amenities || []).includes(amn) ? <FiCheck size={10} strokeWidth={4} /> : <span className="text-[10px] leading-none mb-[1px]">+</span>}
+                    </div>
+                  </button>
+                ))}
               </div>
+            </div>
 
-              {/* Furnishing Status */}
-              <div>
-                <label className="block text-[13px] font-bold text-[#1D293D] mb-3">Furnishing Status</label>
-                <div className="flex flex-wrap gap-2">
-                  {['Furnished', 'Unfurnished', 'Semi-furnished'].map(furn => (
-                    <button
-                      key={furn}
-                      onClick={() => setFilters({ ...filters, furnishingStatus: filters.furnishingStatus === furn ? '' : furn })}
-                      className={`py-1.5 px-3 rounded-full text-[12px] font-bold flex items-center gap-1.5 transition-colors ${filters.furnishingStatus === furn ? 'bg-[#2E3C8A] text-white' : 'bg-white border border-[#E2E8F0] text-[#1D293D] hover:bg-slate-50'}`}
-                    >
-                      {furn}
-                      <div className={`w-3.5 h-3.5 rounded-full flex items-center justify-center ${filters.furnishingStatus === furn ? 'bg-white text-[#2E3C8A]' : 'bg-[#D1D5DB] text-slate-500'}`}>
-                        {filters.furnishingStatus === furn ? <FiCheck size={10} strokeWidth={4} /> : <span className="text-[10px] leading-none mb-[1px]">+</span>}
-                      </div>
-                    </button>
-                  ))}
-                </div>
+            {/* Furnishing Status */}
+            <div>
+              <label className="block text-[13px] font-bold text-[#1D293D] mb-3">Furnishing Status</label>
+              <div className="flex flex-wrap gap-2">
+                {['Furnished', 'Unfurnished', 'Semi-furnished'].map(furn => (
+                  <button
+                    key={furn}
+                    onClick={() => setFilters({ ...filters, furnishingStatus: filters.furnishingStatus === furn ? '' : furn })}
+                    className={`py-1.5 px-3 rounded-full text-[12px] font-bold flex items-center gap-1.5 transition-colors ${filters.furnishingStatus === furn ? 'bg-[#2E3C8A] text-white' : 'bg-white border border-[#E2E8F0] text-[#1D293D] hover:bg-slate-50'}`}
+                  >
+                    {furn}
+                    <div className={`w-3.5 h-3.5 rounded-full flex items-center justify-center ${filters.furnishingStatus === furn ? 'bg-white text-[#2E3C8A]' : 'bg-[#D1D5DB] text-slate-500'}`}>
+                      {filters.furnishingStatus === furn ? <FiCheck size={10} strokeWidth={4} /> : <span className="text-[10px] leading-none mb-[1px]">+</span>}
+                    </div>
+                  </button>
+                ))}
               </div>
+            </div>
 
-              {/* Listed By */}
-              <div>
-                <label className="block text-[13px] font-bold text-[#1D293D] mb-3">Listed By</label>
-                <div className="flex flex-wrap gap-2">
-                  {['Dealer', 'Owner', 'Builder', 'Agent'].map(lb => (
-                    <button
-                      key={lb}
-                      onClick={() => setFilters({ ...filters, listedBy: filters.listedBy === lb ? '' : lb })}
-                      className={`py-1.5 px-3 rounded-full text-[12px] font-bold flex items-center gap-1.5 transition-colors ${filters.listedBy === lb ? 'bg-[#2E3C8A] text-white' : 'bg-white border border-[#E2E8F0] text-[#1D293D] hover:bg-slate-50'}`}
-                    >
-                      {lb}
-                      <div className={`w-3.5 h-3.5 rounded-full flex items-center justify-center ${filters.listedBy === lb ? 'bg-white text-[#2E3C8A]' : 'bg-[#D1D5DB] text-slate-500'}`}>
-                        {filters.listedBy === lb ? <FiCheck size={10} strokeWidth={4} /> : <span className="text-[10px] leading-none mb-[1px]">+</span>}
-                      </div>
-                    </button>
-                  ))}
-                </div>
+            {/* Listed By */}
+            <div>
+              <label className="block text-[13px] font-bold text-[#1D293D] mb-3">Listed By</label>
+              <div className="flex flex-wrap gap-2">
+                {['Dealer', 'Owner', 'Builder', 'Agent'].map(lb => (
+                  <button
+                    key={lb}
+                    onClick={() => setFilters({ ...filters, listedBy: filters.listedBy === lb ? '' : lb })}
+                    className={`py-1.5 px-3 rounded-full text-[12px] font-bold flex items-center gap-1.5 transition-colors ${filters.listedBy === lb ? 'bg-[#2E3C8A] text-white' : 'bg-white border border-[#E2E8F0] text-[#1D293D] hover:bg-slate-50'}`}
+                  >
+                    {lb}
+                    <div className={`w-3.5 h-3.5 rounded-full flex items-center justify-center ${filters.listedBy === lb ? 'bg-white text-[#2E3C8A]' : 'bg-[#D1D5DB] text-slate-500'}`}>
+                      {filters.listedBy === lb ? <FiCheck size={10} strokeWidth={4} /> : <span className="text-[10px] leading-none mb-[1px]">+</span>}
+                    </div>
+                  </button>
+                ))}
               </div>
+            </div>
 
-              {/* RERA Approved */}
-              <div>
-                <label className="flex items-center gap-2 cursor-pointer w-fit">
-                  <div className={`w-4 h-4 rounded flex items-center justify-center transition-colors ${filters.reraApproved ? 'bg-[#0E9B00] border-[#0E9B00]' : 'border border-slate-300'}`}>
-                    {filters.reraApproved && <FiCheck size={12} strokeWidth={4} className="text-white" />}
-                  </div>
-                  <span className="text-[13px] font-bold text-[#1D293D]">RERA Approved only</span>
-                  <input type="checkbox" className="hidden" checked={filters.reraApproved || false} onChange={(e) => setFilters({ ...filters, reraApproved: e.target.checked })} />
-                </label>
-              </div>
+            {/* RERA Approved */}
+            <div>
+              <label className="flex items-center gap-2 cursor-pointer w-fit">
+                <div className={`w-4 h-4 rounded flex items-center justify-center transition-colors ${filters.reraApproved ? 'bg-[#0E9B00] border-[#0E9B00]' : 'border border-slate-300'}`}>
+                  {filters.reraApproved && <FiCheck size={12} strokeWidth={4} className="text-white" />}
+                </div>
+                <span className="text-[13px] font-bold text-[#1D293D]">RERA Approved only</span>
+                <input type="checkbox" className="hidden" checked={filters.reraApproved || false} onChange={(e) => setFilters({ ...filters, reraApproved: e.target.checked })} />
+              </label>
+            </div>
 
               {/* Apply Button */}
               <button onClick={() => { setActiveMapDropdown(null); handleFilter(); }} className="w-full py-3 bg-[#0E9B00] text-white rounded-[10px] text-[14px] font-bold hover:bg-[#0c8500]">

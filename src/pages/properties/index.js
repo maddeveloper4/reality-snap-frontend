@@ -279,7 +279,7 @@ export default function PropertiesPage() {
                 setActiveMapDropdown={setActiveMapDropdown} nearbyPlacesLoading={nearbyPlacesLoading} 
                 nearbyPlaces={nearbyPlaces} handleSaveSearch={handleSaveSearch} changeView={changeView} 
               />
-              <div className="absolute top-4 right-12 z-[400] flex items-center border border-slate-200 dark:border-slate-800 rounded-full bg-white dark:bg-slate-900 overflow-hidden shadow-md p-0.5">
+              <div className="absolute top-4 left-4 z-[400] flex items-center border border-slate-200 dark:border-slate-800 rounded-full bg-white dark:bg-slate-900 overflow-hidden shadow-md p-0.5">
                 <button
                   onClick={() => changeView('map')}
                   title="Full Map View"
