@@ -14,6 +14,30 @@ const CITY_OPTIONS = [
   "Meerut", "Rajkot", "Varanasi"
 ].map(c => ({ value: c, label: c }));
 
+const BedIcon = () => (
+  <svg width="20" height="20" viewBox="0 0 20 20" fill="none" xmlns="http://www.w3.org/2000/svg" className="w-[12px] h-auto shrink-0">
+    <path d="M5.83398 5.46516V7.24849C6.36668 7.39357 6.91606 7.46837 7.46815 7.47099C8.042 7.47415 8.61362 7.3993 9.16732 7.24849V5.46516C8.07129 5.20627 6.93001 5.20627 5.83398 5.46516ZM10.834 7.24849V5.46516C11.9299 5.20562 13.0714 5.20562 14.1673 5.46516V7.24849C13.6136 7.3993 13.042 7.47415 12.4682 7.47099C11.9161 7.46837 11.3667 7.39357 10.834 7.24849Z" fill="currentColor"/>
+    <path fillRule="evenodd" clipRule="evenodd" d="M17.5007 8.4865V1.6665H2.50065V8.4865C2.01456 8.65772 1.59338 8.97521 1.29497 9.39538C0.996546 9.81556 0.835515 10.3178 0.833984 10.8332V15.8332H2.93648L1.93648 18.3332H3.73148L4.73148 15.8332H15.2698L16.2698 18.3332H18.0648L17.0648 15.8332H19.1673V10.8332C19.1658 10.3178 19.0048 9.81556 18.7063 9.39538C18.4079 8.97521 17.9867 8.65772 17.5007 8.4865ZM4.16732 3.33317H15.834V8.33317H4.16732V3.33317ZM17.5007 14.1665H2.50065V10.8332C2.50065 10.374 2.87482 9.99984 3.33398 9.99984H16.6673C17.1265 9.99984 17.5007 10.374 17.5007 10.8332V14.1665Z" fill="currentColor"/>
+  </svg>
+);
+
+const BathIcon = () => (
+  <svg width="20" height="19" viewBox="0 0 20 19" fill="none" xmlns="http://www.w3.org/2000/svg" className="w-[12px] h-auto shrink-0">
+    <path d="M14.04 6.66667C14.3758 7.13917 14.5783 7.71167 14.5817 8.33333H17.1208C17.0753 8.45369 17.039 8.5774 17.0125 8.70333L16.0067 14.3117C15.9233 14.71 15.515 15 15.0367 15H4.96333C4.485 15 4.0775 14.71 3.99833 14.335L2.9825 8.67917C2.95725 8.56161 2.92355 8.44604 2.88167 8.33333H9.22417C9.655 8.36417 10 8.7125 10 9.15333V10.8333H13.3333V8.33333C13.3333 7.89131 13.1577 7.46738 12.8452 7.15482C12.5326 6.84226 12.1087 6.66667 11.6667 6.66667H7.5V2.7375C7.5 2.07667 7.98083 1.66667 8.75417 1.66667C9.5225 1.66667 10 2.07667 10 2.7375V3.3275H11.6667V2.7375C11.6667 1.15 10.4417 0 8.75417 0C7.0625 0 5.83333 1.15083 5.83333 2.7375V6.66667H0V8.33333H0.381667C0.86 8.33333 1.2675 8.62333 1.34667 8.99833L2.3625 14.6533C2.50917 15.3533 2.965 15.9333 3.57583 16.2892L2.76083 18.3333H4.555L5.22 16.6667H14.7808L15.445 18.3333H17.2392L16.4233 16.2883C17.035 15.93 17.4925 15.3442 17.6425 14.63L18.6483 9.0225C18.7325 8.6225 19.14 8.33333 19.6183 8.33333H20V6.66667H14.04Z" fill="currentColor"/>
+  </svg>
+);
+
+const HouseTypeIcon = () => (
+  <svg width="20" height="20" viewBox="0 0 20 20" fill="none" xmlns="http://www.w3.org/2000/svg" className="w-[12px] h-auto shrink-0">
+    <path d="M1.66602 18.3335H18.3327" stroke="currentColor" strokeWidth="1.5" strokeMiterlimit="10" strokeLinecap="round" strokeLinejoin="round"/>
+    <path d="M2.45898 18.3334L2.50065 8.30836C2.50065 7.80003 2.74232 7.31674 3.14232 7.00008L8.97565 2.4584C9.57565 1.99173 10.4173 1.99173 11.0256 2.4584L16.859 6.99173C17.2673 7.3084 17.5007 7.7917 17.5007 8.30836V18.3334" stroke="currentColor" strokeWidth="1.5" strokeMiterlimit="10" strokeLinejoin="round"/>
+    <path d="M10.8327 14.1665H9.16602C8.47435 14.1665 7.91602 14.7248 7.91602 15.4165V18.3332H12.0827V15.4165C12.0827 14.7248 11.5243 14.1665 10.8327 14.1665Z" stroke="currentColor" strokeWidth="1.5" strokeMiterlimit="10" strokeLinejoin="round"/>
+    <path d="M7.91602 11.4582H6.24935C5.79102 11.4582 5.41602 11.0832 5.41602 10.6248V9.37484C5.41602 8.9165 5.79102 8.5415 6.24935 8.5415H7.91602C8.37435 8.5415 8.74935 8.9165 8.74935 9.37484V10.6248C8.74935 11.0832 8.37435 11.4582 7.91602 11.4582Z" stroke="currentColor" strokeWidth="1.3" strokeMiterlimit="10" strokeLinejoin="round"/>
+    <path d="M13.75 11.4582H12.0833C11.625 11.4582 11.25 11.0832 11.25 10.6248V9.37484C11.25 8.9165 11.625 8.5415 12.0833 8.5415H13.75C14.2083 8.5415 14.5833 8.9165 14.5833 9.37484V10.6248C14.5833 11.0832 14.2083 11.4582 13.75 11.4582Z" stroke="currentColor" strokeWidth="1.3" strokeMiterlimit="10" strokeLinejoin="round"/>
+    <path d="M15.8342 5.8335L15.8092 3.3335H12.1426" stroke="currentColor" strokeWidth="1.2" strokeMiterlimit="10" strokeLinecap="round" strokeLinejoin="round"/>
+  </svg>
+);
+
 export default function ProjectsPage() {
   const router = useRouter();
   const [projects, setProjects] = useState([]);
@@ -93,15 +117,15 @@ export default function ProjectsPage() {
                 <select 
                   value={filters.projectType} 
                   onChange={(e) => setFilters({ ...filters, projectType: e.target.value })} 
-                  className="w-full outline-none text-[15px] font-medium text-[#1D293D] dark:text-white bg-transparent cursor-pointer appearance-none pr-8 relative z-10"
+                  className="w-full outline-none text-[16px] font-semibold text-[#626A78] dark:text-white bg-transparent cursor-pointer appearance-none pr-8 relative z-10"
                 >
                   <option value="" className="text-slate-800">Property type</option>
                   <option value="residential" className="text-slate-800">Residential</option>
                   <option value="commercial" className="text-slate-800">Commercial</option>
                   <option value="mixed" className="text-slate-800">Mixed</option>
                 </select>
-                <div className="absolute right-4 top-1/2 -translate-y-1/2 pointer-events-none text-[#1D293D] dark:text-slate-400 z-0">
-                  <FiChevronDown size={18} />
+                <div className="absolute right-4 top-1/2 -translate-y-1/2 pointer-events-none text-[#626A78] dark:text-slate-400 z-0">
+                  <FiChevronDown size={20} />
                 </div>
               </div>
             </div>
@@ -126,25 +150,66 @@ export default function ProjectsPage() {
       ) : (
         <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-6">
           {projects.map((project) => (
-            <Link key={project._id} href={`/projects/${project._id}`} className="bg-white dark:bg-slate-800 rounded-xl border border-slate-200 dark:border-slate-700 overflow-hidden hover:shadow-lg transition">
-              <div className="h-48 bg-slate-200 dark:bg-slate-700">
-                {project.media?.[0] && <img src={project.media[0].url} alt={project.name} className="w-full h-full object-cover" />}
+            <Link key={project._id} href={`/projects/${project._id}`} className="group flex flex-col w-full rounded-[20px] border border-[#E6E9ED] dark:border-white/10 bg-white dark:bg-[var(--card)] p-[20px] gap-[12px] shadow-[0px_2px_8px_rgba(0,0,0,0.06)] transition-all duration-300 hover:-translate-y-1.5 hover:shadow-lg">
+              <div className="relative overflow-hidden rounded-[20px]">
+                <div className="block aspect-[4/3] bg-ink-50 dark:bg-slate-900/5">
+                  {project.media?.[0] ? (
+                    <img src={project.media[0].url || project.media[0]} alt={project.name} className="w-full h-full object-cover transition-transform duration-700 ease-out group-hover:scale-110" />
+                  ) : (
+                    <div className="w-full h-full bg-slate-200"></div>
+                  )}
+                </div>
+                
+                <span className="absolute left-[16px] top-[16px] bg-[#ECFCE6] text-[#222222] text-[14px] font-semibold px-[14px] py-[6px] rounded-[28px] z-10 capitalize shadow-sm leading-[21px]">
+                  {project.status === 'ready_to_move' ? 'Available' : 'New'}
+                </span>
               </div>
-              <div className="p-4">
-                <div className="flex items-center gap-2 mb-2">
-                  <span className={`px-2 py-0.5 text-xs rounded-full font-medium ${project.status === 'ready_to_move' ? 'bg-green-100 text-green-700' : project.status === 'under_construction' ? 'bg-yellow-100 text-yellow-700' : 'bg-brand-100 text-brand-700'}`}>
-                    {project.status?.replace(/_/g, ' ')}
+
+              <div className="flex flex-col mt-2">
+                <h3 className="line-clamp-1 text-[20px] font-semibold leading-[30px] text-[#222222] dark:text-white transition group-hover:text-[#0E9B00]">
+                  {project.name}
+                </h3>
+                
+                <p className="mt-1 flex items-center gap-2 text-[16px] font-medium leading-snug text-[#222222] dark:text-slate-400">
+                  <svg width="14" height="18" viewBox="0 0 16 20" fill="none" xmlns="http://www.w3.org/2000/svg" className="shrink-0">
+                    <path d="M16 8C16 12.418 8 20 8 20C8 20 0 12.418 0 8C0 5.87827 0.842855 3.84344 2.34315 2.34315C3.84344 0.842855 5.87827 0 8 0C10.1217 0 12.1566 0.842855 13.6569 2.34315C15.1571 3.84344 16 5.87827 16 8Z" fill="#0E9B00"/>
+                    <path d="M8.00078 8.80039C8.31904 8.80039 8.62426 8.67396 8.84931 8.44892C9.07435 8.22388 9.20078 7.91865 9.20078 7.60039C9.20078 7.28213 9.07435 6.97691 8.84931 6.75186C8.62426 6.52682 8.31904 6.40039 8.00078 6.40039C7.68252 6.40039 7.3773 6.52682 7.15225 6.75186C6.92721 6.97691 6.80078 7.28213 6.80078 7.60039C6.80078 7.91865 6.92721 8.22388 7.15225 8.44892C7.3773 8.67396 7.68252 8.80039 8.00078 8.80039Z" fill="white" stroke="white" strokeWidth="1.25" strokeLinecap="round" strokeLinejoin="round"/>
+                  </svg>
+                  <span className="line-clamp-1">{project.address?.locality}{project.address?.locality && project.address?.city ? ', ' : ''}{project.address?.city}</span>
+                </p>
+                
+                <div className="mt-4 flex flex-col gap-1">
+                  <div className="flex justify-between items-center text-[13px] text-[#555555] dark:text-slate-400 font-medium">
+                    <span>Price</span>
+                    <span>{project.createdAt ? (() => {
+                      const days = Math.floor((new Date() - new Date(project.createdAt)) / (1000 * 60 * 60 * 24));
+                      return days > 0 ? `${days} days ago` : 'Today';
+                    })() : '5 days ago'}</span>
+                  </div>
+                  <p className="text-[20px] font-bold text-[#1D293D] dark:text-white">
+                    {project.priceRange?.min ? `${formatPrice(project.priceRange.min)} - ${formatPrice(project.priceRange.max)}` : formatPrice(project.price || 0)}
+                  </p>
+                </div>
+                
+                <div className="mt-4 flex gap-2">
+                  <span className="flex items-center gap-[5px] px-[14px] py-[6px] h-[33px] bg-[#ECFCE6] dark:bg-slate-800 text-[#222222] dark:text-slate-200 rounded-full text-[15px] font-semibold leading-none">
+                    <span className="text-black dark:text-white flex items-center">
+                      <BedIcon />
+                    </span>
+                    <span className="ml-1">{project.features?.bedrooms || project.bedrooms || 4}</span>
                   </span>
-                  {project.reraNumber && <span className="flex items-center gap-1 text-xs text-green-600"><FiCheck size={10} /> RERA</span>}
-                </div>
-                <h3 className="font-semibold text-slate-900 dark:text-white">{project.name}</h3>
-                <p className="text-sm text-slate-500 dark:text-slate-400 flex items-center gap-1 mt-1"><FiMapPin size={12} /> {project.address?.locality}, {project.address?.city}</p>
-                <div className="flex items-center justify-between mt-3">
-                  <span className="text-brand-600 font-semibold">{formatPrice(project.priceRange?.min)} - {formatPrice(project.priceRange?.max)}</span>
-                </div>
-                <div className="flex items-center gap-3 mt-2 text-xs text-slate-500 dark:text-slate-400">
-                  {project.possessionDate && <span className="flex items-center gap-1"><FiCalendar size={10} /> {new Date(project.possessionDate).toLocaleDateString('en-IN', { month: 'short', year: 'numeric' })}</span>}
-                  {project.builder?.name && <span>by {project.builder.name}</span>}
+                  <span className="flex items-center gap-[5px] px-[14px] py-[6px] h-[33px] bg-[#ECFCE6] dark:bg-slate-800 text-[#222222] dark:text-slate-200 rounded-full text-[15px] font-semibold leading-none">
+                    <span className="text-black dark:text-white flex items-center">
+                      <BathIcon />
+                    </span>
+                    <span className="ml-1">{project.features?.bathrooms || project.bathrooms || '3'}</span>
+                  </span>
+                  <span className="flex items-center gap-[5px] px-[14px] py-[6px] h-[33px] bg-[#ECFCE6] dark:bg-slate-800 text-[#222222] dark:text-slate-200 rounded-full text-[15px] font-semibold leading-none">
+                    <span className="text-black dark:text-white flex items-center">
+                      <HouseTypeIcon />
+                    </span>
+                    <span className="ml-1 capitalize">{project.projectType || 'Villa'}</span>
+                  </span>
                 </div>
               </div>
             </Link>
