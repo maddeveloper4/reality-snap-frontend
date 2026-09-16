@@ -218,13 +218,13 @@ export default function SavedPage() {
                       <div className="flex items-center justify-center h-full bg-slate-100 dark:bg-slate-800 text-slate-400"><FiHome size={32} /></div>
                     )}
                     <div className="absolute top-[16px] left-[16px]">
-                      <span className="px-3 py-1 bg-white dark:bg-slate-900/90 text-[#1D293D] text-[12px] font-bold rounded-full shadow-sm">RERA</span>
+                      <span className="px-3 py-1 bg-[#0E9B00] text-white text-[12px] font-bold rounded-full shadow-sm">RERA</span>
                     </div>
                     <button
                       onClick={(e) => handleUnsave(e, property._id)}
-                      className="absolute top-[16px] right-[16px] w-[37px] h-[33px] rounded-full bg-white dark:bg-slate-900/90 flex items-center justify-center text-[#FF1F2A] hover:bg-slate-50 transition-colors shadow-sm"
+                      className="absolute top-[16px] right-[16px] w-[34px] h-[34px] rounded-full bg-white flex items-center justify-center text-[#FF1F2A] hover:bg-slate-50 transition-colors shadow-sm"
                     >
-                      <FiHeart size={16} className="fill-[#FF1F2A] mt-px" />
+                      <FaHeart size={16} className="text-[#FF1F2A]" />
                     </button>
                   </div>
 
