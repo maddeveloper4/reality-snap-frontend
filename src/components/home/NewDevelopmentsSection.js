@@ -44,7 +44,7 @@ export default function NewDevelopmentsSection({ properties = [] }) {
 
   return (
     <section className="bg-[#F2FFFA] dark:bg-ink-900/30">
-      <div className="py-20 px-4 max-w-7xl mx-auto">
+      <div className="py-20 max-w-[1440px] mx-auto px-4 lg:px-20">
         <div className="flex justify-between items-end mb-10">
           <div>
             <h2 className="text-[36px] font-extrabold text-[#0b2047] dark:text-white leading-[40px] tracking-tight">New Developments</h2>

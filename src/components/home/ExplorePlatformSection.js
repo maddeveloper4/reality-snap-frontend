@@ -5,7 +5,7 @@ import { FaHome, FaMapMarkerAlt, FaSmile, FaStar } from 'react-icons/fa';
 
 export default function ExplorePlatformSection() {
   return (
-    <div className="py-20 px-4 max-w-7xl mx-auto">
+    <div className="py-20 max-w-[1440px] mx-auto px-4 lg:px-20">
       <div className="text-center mb-12">
         <h2 className="text-[28px] md:text-[32px] font-extrabold text-[#111827] dark:text-white mb-2">Explore Our Platform</h2>
       </div>
