@@ -88,7 +88,7 @@ export default function App({ Component, pageProps }) {
         <AuthProvider>
           <FCMInitializer />
           <Head>
-            <title>Reality Snap - Find Your Dream Property in Hyderabad</title>
+            <title>Realto - Find Your Dream Property in Hyderabad</title>
             <meta name="description" content="Hyderabad's comprehensive real estate marketplace. Buy, sell, rent properties. Explore new projects, vendors, and AI-powered investment insights." />
             <meta name="viewport" content="width=device-width, initial-scale=1" />
             <meta name="theme-color" content="#0e9a00" />

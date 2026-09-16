@@ -207,7 +207,7 @@ export default function PropertyDetailPage() {
   return (
     <>
       <Head>
-        <title>{`${property.title} · Reality Snap`}</title>
+        <title>{`${property.title} · Realto`}</title>
       </Head>
 
       <div className="bg-white dark:bg-slate-950 min-h-screen pb-20">

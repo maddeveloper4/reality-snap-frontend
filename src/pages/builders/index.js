@@ -37,7 +37,7 @@ export default function BuildersPage() {
   return (
     <>
       <Head>
-        <title>Builder Directory · Reality Snap</title>
+        <title>Builder Directory · Realto</title>
         <meta name="description" content="Research verified builder profiles with completed, ongoing, and upcoming projects." />
       </Head>
       <div className="bg-white dark:bg-slate-950 min-h-screen pb-20">

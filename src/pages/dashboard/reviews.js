@@ -116,7 +116,7 @@ export default function DashboardReviews() {
             <div className="mb-8">
               <h1 className="text-3xl font-extrabold text-slate-900 dark:text-white mb-2">{pageTitle}</h1>
               <p className="text-slate-600 dark:text-slate-400">
-                {isBusiness ? 'Manage and monitor the feedback left by your customers.' : 'Manage all the reviews you have written on Reality Snap.'}
+                {isBusiness ? 'Manage and monitor the feedback left by your customers.' : 'Manage all the reviews you have written on Realto.'}
               </p>
             </div>
             

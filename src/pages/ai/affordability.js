@@ -51,7 +51,7 @@ export default function AffordabilityPage() {
 
   return (
     <>
-      <Head><title>Affordability Calculator · Reality Snap</title></Head>
+      <Head><title>Affordability Calculator · Realto</title></Head>
       <div className="max-w-5xl mx-auto px-4 py-10">
         <div className="mb-8">
           <h1 className="text-3xl font-bold text-slate-900 dark:text-white mb-2">Home Affordability Calculator</h1>

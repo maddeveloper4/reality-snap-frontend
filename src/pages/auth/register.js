@@ -61,11 +61,11 @@ export default function RegisterPage() {
   return (
     <div className="min-h-screen flex bg-sand-50 dark:bg-[var(--background)]">
       <div className="hidden lg:flex lg:w-1/2 bg-gradient-to-br from-brand-700 to-brand-900 text-white p-12 flex-col justify-between">
-        <Link href="/" className="inline-flex" aria-label="Reality Snap home">
+        <Link href="/" className="inline-flex" aria-label="Realto home">
           <Logo size={36} textClassName="text-white" accentClassName="text-brand-200" markClassName="text-white" />
         </Link>
         <div>
-          <h1 className="text-4xl font-bold mb-4">Join Reality Snap</h1>
+          <h1 className="text-4xl font-bold mb-4">Join Realto</h1>
           <p className="text-brand-100 text-lg">Create your account to explore properties, connect with agents, and leverage AI-powered insights for smarter investment decisions.</p>
         </div>
         <p className="text-brand-200 text-sm">Trusted by 10,000+ users across Hyderabad</p>
@@ -73,7 +73,7 @@ export default function RegisterPage() {
 
       <div className="flex-1 flex items-center justify-center p-8">
         <div className="w-full max-w-md">
-          <Link href="/" className="lg:hidden inline-flex mb-8" aria-label="Reality Snap home">
+          <Link href="/" className="lg:hidden inline-flex mb-8" aria-label="Realto home">
             <Logo size={36} textClassName="text-slate-900 dark:text-white" accentClassName="text-brand-500" />
           </Link>
 

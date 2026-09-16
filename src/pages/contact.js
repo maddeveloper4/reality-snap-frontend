@@ -35,7 +35,7 @@ export default function ContactPage() {
 
   return (
     <>
-      <Head><title>Contact Us · Reality Snap</title></Head>
+      <Head><title>Contact Us · Realto</title></Head>
       <div className="max-w-6xl mx-auto px-4 py-8">
         <div className="text-center mb-10">
           <h1 className="text-3xl font-bold text-slate-900 dark:text-white mb-3">Get in Touch</h1>

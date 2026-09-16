@@ -147,8 +147,8 @@ export default function BuilderDetailPage() {
   return (
     <>
       <Head>
-        <title>{builder.name} · Reality Snap</title>
-        <meta name="description" content={`View projects and reviews for ${builder.name} on Reality Snap.`} />
+        <title>{builder.name} · Realto</title>
+        <meta name="description" content={`View projects and reviews for ${builder.name} on Realto.`} />
       </Head>
 
       <div className="bg-[#FFFFFF] min-h-screen pb-16">

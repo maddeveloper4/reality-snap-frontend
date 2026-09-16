@@ -71,7 +71,7 @@ export default function BuyerVerificationPage() {
   return (
     <>
       <Head>
-        <title>Buyer Verification - Reality Snap Dashboard</title>
+        <title>Buyer Verification - Realto Dashboard</title>
       </Head>
       
       <div className="min-h-screen bg-slate-50 dark:bg-slate-800/50 flex flex-col md:flex-row">

@@ -23,7 +23,7 @@ export default function AboutPage() {
 
   return (
     <>
-      <Head><title>{t('about.title')} · Reality Snap</title></Head>
+      <Head><title>{t('about.title')} · Realto</title></Head>
       <div className="max-w-7xl mx-auto px-4 py-8">
         {/* Hero */}
         <div className="bg-gradient-to-br from-brand-600 to-brand-800 rounded-2xl p-8 md:p-12 text-white mb-12">

@@ -148,8 +148,8 @@ export default function BrokerDetailPage() {
   return (
     <>
       <Head>
-        <title>{agentName} · Reality Snap</title>
-        <meta name="description" content={`${agentName} — verified real estate ${agent.role || 'Agent'} on Reality Snap.`} />
+        <title>{agentName} · Realto</title>
+        <meta name="description" content={`${agentName} — verified real estate ${agent.role || 'Agent'} on Realto.`} />
       </Head>
 
       <div className="bg-[#F4F6F9] min-h-screen pb-16 flex relative">

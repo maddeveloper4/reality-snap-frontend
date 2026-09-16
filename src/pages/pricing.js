@@ -108,7 +108,7 @@ export default function PricingPage() {
         key: order.keyId || process.env.NEXT_PUBLIC_RAZORPAY_KEY_ID,
         amount: (order.amount || plan.monthlyPrice) * 100, // Amount in paise
         currency: order.currency || 'INR',
-        name: 'Reality Snap',
+        name: 'Realto',
         description: `Subscription to ${plan.name} Plan`,
         order_id: order.orderId || order.id,
         handler: async function (response) {
@@ -151,7 +151,7 @@ export default function PricingPage() {
   return (
     <>
       <Head>
-        <title>Pricing & Subscriptions - Reality Snap</title>
+        <title>Pricing & Subscriptions - Realto</title>
       </Head>
       <Navbar />
       

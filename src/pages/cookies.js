@@ -31,7 +31,7 @@ const sections = [
     title: 'What Are Cookies?',
     body: [
       'Cookies are small text files placed on your device when you visit a website. They are widely used to make websites work efficiently, remember your preferences, and provide information to site owners.',
-      'Reality Snap uses cookies and similar technologies (such as local storage) to deliver and improve our services.',
+      'Realto uses cookies and similar technologies (such as local storage) to deliver and improve our services.',
     ],
   },
   {
@@ -64,7 +64,7 @@ const sections = [
 export default function CookiesPage() {
   return (
     <>
-      <Head><title>Cookie Policy · Reality Snap</title></Head>
+      <Head><title>Cookie Policy · Realto</title></Head>
       <div className="max-w-3xl mx-auto px-4 py-12">
         <h1 className="text-3xl font-bold text-slate-900 dark:text-white mb-2">Cookie Policy</h1>
         <p className="text-sm text-slate-500 dark:text-slate-400 mb-10">Last updated: {LAST_UPDATED}</p>

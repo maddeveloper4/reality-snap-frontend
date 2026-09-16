@@ -74,7 +74,7 @@ export default function DashboardSubscription() {
         key: order.keyId || process.env.NEXT_PUBLIC_RAZORPAY_KEY_ID,
         amount: (order.amount || 0) * 100, // Amount in paise
         currency: order.currency || 'INR',
-        name: 'Reality Snap',
+        name: 'Realto',
         description: `Subscription to ${plan} Plan`,
         order_id: order.orderId || order.id,
         handler: async (response) => {
@@ -152,7 +152,7 @@ export default function DashboardSubscription() {
       doc.setFontSize(14);
       doc.text('Seller Details:', 20, 80);
       doc.setFontSize(11);
-      doc.text(invoice.sellerDetails?.companyName || 'Reality Snap', 20, 88);
+      doc.text(invoice.sellerDetails?.companyName || 'Realto', 20, 88);
       doc.text(`GSTIN: ${invoice.sellerDetails?.gstin || 'N/A'}`, 20, 96);
       const addressLines = doc.splitTextToSize(invoice.sellerDetails?.registeredAddress || '', 80);
       doc.text(addressLines, 20, 104);

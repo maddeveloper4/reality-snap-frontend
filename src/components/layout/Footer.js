@@ -14,7 +14,7 @@ export default function Footer() {
             
           {/* Column 1: Brand & Description */}
           <div className="lg:col-span-4">
-            <Link href="/" className="inline-flex mb-6" aria-label="Reality Snap home">
+            <Link href="/" className="inline-flex mb-6" aria-label="Realto home">
               <Logo size={32} textClassName="text-[#1D293D] dark:text-white" accentClassName="text-[#0E9B00]" />
             </Link>
             <p className="text-sm text-[#626A78] dark:text-slate-400 mb-4 max-w-sm leading-relaxed">
@@ -104,7 +104,7 @@ export default function Footer() {
 
         {/* Bottom Row */}
         <div className="border-t border-slate-200 dark:border-slate-800 mt-12 pt-6 flex flex-col sm:flex-row items-center justify-between gap-4">
-          <p className="text-sm text-[#626A78] dark:text-slate-400">&copy; {new Date().getFullYear()} Reality Snap. {t('footer.rights')}</p>
+          <p className="text-sm text-[#626A78] dark:text-slate-400">&copy; {new Date().getFullYear()} Realto. {t('footer.rights')}</p>
         </div>
       </div>
     </footer>

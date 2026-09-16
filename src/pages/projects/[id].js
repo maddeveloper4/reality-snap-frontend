@@ -130,7 +130,7 @@ export default function ProjectDetailPage() {
   return (
     <>
       <Head>
-        <title>{project.name} · Reality Snap</title>
+        <title>{project.name} · Realto</title>
       </Head>
 
       <div className="bg-white dark:bg-slate-950 min-h-screen pb-20">

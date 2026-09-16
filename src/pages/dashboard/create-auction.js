@@ -99,7 +99,7 @@ export default function CreateAuctionPage() {
   return (
     <>
       <Head>
-        <title>Create Auction - Reality Snap Dashboard</title>
+        <title>Create Auction - Realto Dashboard</title>
       </Head>
       
       <div className="min-h-screen bg-slate-50 dark:bg-slate-800/50 flex flex-col md:flex-row">

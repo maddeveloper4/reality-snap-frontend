@@ -7,14 +7,14 @@ const sections = [
   {
     title: '1. Acceptance of Terms',
     body: [
-      'By accessing or using Reality Snap ("the Platform"), you agree to be bound by these Terms of Service and our Privacy Policy. If you do not agree with any part of these terms, you must not use the Platform.',
+      'By accessing or using Realto ("the Platform"), you agree to be bound by these Terms of Service and our Privacy Policy. If you do not agree with any part of these terms, you must not use the Platform.',
       'These terms apply to all visitors, registered users, agents, builders, vendors, and anyone else who accesses or uses the Platform.',
     ],
   },
   {
     title: '2. Eligibility',
     body: [
-      'You must be at least 18 years of age and capable of entering into a legally binding contract to use the Platform. By using Reality Snap, you represent and warrant that you meet these requirements.',
+      'You must be at least 18 years of age and capable of entering into a legally binding contract to use the Platform. By using Realto, you represent and warrant that you meet these requirements.',
     ],
   },
   {
@@ -27,7 +27,7 @@ const sections = [
   {
     title: '4. Listings & Content',
     body: [
-      'Users who post property listings, projects, or vendor profiles are solely responsible for the accuracy, legality, and completeness of the information they provide. Reality Snap does not guarantee the accuracy of any user-generated content.',
+      'Users who post property listings, projects, or vendor profiles are solely responsible for the accuracy, legality, and completeness of the information they provide. Realto does not guarantee the accuracy of any user-generated content.',
       'You agree not to post content that is false, misleading, fraudulent, infringing, or that violates any applicable law including RERA regulations.',
       'We reserve the right to review, moderate, edit, or remove any listing or content that violates these terms, without prior notice.',
     ],
@@ -35,7 +35,7 @@ const sections = [
   {
     title: '5. Property Transactions',
     body: [
-      'Reality Snap is a marketplace that connects buyers, sellers, tenants, landlords, and service providers. We are not a party to any transaction between users and do not act as a broker, agent, or legal advisor unless explicitly stated.',
+      'Realto is a marketplace that connects buyers, sellers, tenants, landlords, and service providers. We are not a party to any transaction between users and do not act as a broker, agent, or legal advisor unless explicitly stated.',
       'You are responsible for conducting your own due diligence, verifying legal documents, and obtaining independent professional advice before entering into any property transaction or auction.',
     ],
   },
@@ -43,7 +43,7 @@ const sections = [
     title: '6. Auctions',
     body: [
       'Auction listings, including bank and Debt Recovery Tribunal (DRT) auctions, are provided for informational purposes. Always verify reserve prices, EMD requirements, and legal documents independently with the relevant authority before bidding.',
-      'Reality Snap is not responsible for the outcome of any auction or the conduct of any auctioning authority.',
+      'Realto is not responsible for the outcome of any auction or the conduct of any auctioning authority.',
     ],
   },
   {
@@ -62,13 +62,13 @@ const sections = [
   {
     title: '9. Intellectual Property',
     body: [
-      'All content on the Platform, excluding user-generated content, including the Reality Snap name, logo, design, and software, is owned by us or our licensors and is protected by intellectual property laws. You may not use it without our prior written consent.',
+      'All content on the Platform, excluding user-generated content, including the Realto name, logo, design, and software, is owned by us or our licensors and is protected by intellectual property laws. You may not use it without our prior written consent.',
     ],
   },
   {
     title: '10. Disclaimers & Limitation of Liability',
     body: [
-      'The Platform is provided "as is" without warranties of any kind. To the maximum extent permitted by law, Reality Snap disclaims all liability for any indirect, incidental, or consequential damages arising from your use of the Platform.',
+      'The Platform is provided "as is" without warranties of any kind. To the maximum extent permitted by law, Realto disclaims all liability for any indirect, incidental, or consequential damages arising from your use of the Platform.',
       'AI-powered insights, investment scores, and predictions are estimates for informational purposes only and should not be treated as financial or legal advice.',
     ],
   },
@@ -101,7 +101,7 @@ const sections = [
 export default function TermsPage() {
   return (
     <>
-      <Head><title>Terms of Service · Reality Snap</title></Head>
+      <Head><title>Terms of Service · Realto</title></Head>
       <div className="max-w-3xl mx-auto px-4 py-12">
         <h1 className="text-3xl font-bold text-slate-900 dark:text-white mb-2">Terms of Service</h1>
         <p className="text-sm text-slate-500 dark:text-slate-400 mb-10">Last updated: {LAST_UPDATED}</p>

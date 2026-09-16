@@ -42,7 +42,7 @@ export default function BanksPage() {
   return (
     <div className="bg-white dark:bg-slate-900 min-h-screen pb-16">
       <Head>
-        <title>Reality Snap - Top Banks & Institutions</title>
+        <title>Realto - Top Banks & Institutions</title>
       </Head>
 
       <div className="w-full px-4 lg:pl-0 lg:pr-[80px] pt-12">

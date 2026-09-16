@@ -97,7 +97,7 @@ export default function AdminBackups() {
   return (
     <div className="min-h-screen bg-slate-50 dark:bg-ink-950 flex flex-col">
       <Head>
-        <title>Database Backups - Admin | Reality Snap</title>
+        <title>Database Backups - Admin | Realto</title>
       </Head>
       
       <Navbar />

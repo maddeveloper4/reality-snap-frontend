@@ -155,7 +155,7 @@ export default function EditAuctionPage() {
   return (
     <>
       <Head>
-        <title>Edit Auction - Reality Snap Dashboard</title>
+        <title>Edit Auction - Realto Dashboard</title>
       </Head>
 
       <div className="min-h-screen bg-slate-50 dark:bg-slate-800/50 flex flex-col md:flex-row">

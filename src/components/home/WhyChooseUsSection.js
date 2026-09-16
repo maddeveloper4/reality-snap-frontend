@@ -8,7 +8,7 @@ export default function WhyChooseUsSection() {
         {/* Left Side: Text and Image */}
         <div className="flex-1 w-full text-center lg:text-left">
           <h2 className="text-[28px] md:text-[32px] font-extrabold text-[#111827] dark:text-white mb-6">
-            Why Choose Reality Snap?
+            Why Choose Realto?
           </h2>
           <p className="text-slate-500 dark:text-slate-400 mb-10 max-w-lg mx-auto lg:mx-0 text-[15px] leading-relaxed">
             AI-powered platform with verified listings and comprehensive tools for property buyers, sellers, and investors.

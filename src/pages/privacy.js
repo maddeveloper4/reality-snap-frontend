@@ -7,8 +7,8 @@ const sections = [
   {
     title: '1. Introduction',
     body: [
-      'Reality Snap ("we", "us", "our") is committed to protecting your privacy. This Privacy Policy explains how we collect, use, disclose, and safeguard your information when you use our Platform.',
-      'By using Reality Snap, you consent to the practices described in this policy.',
+      'Realto ("we", "us", "our") is committed to protecting your privacy. This Privacy Policy explains how we collect, use, disclose, and safeguard your information when you use our Platform.',
+      'By using Realto, you consent to the practices described in this policy.',
     ],
   },
   {
@@ -34,7 +34,7 @@ const sections = [
     body: [
       'With other users when you choose to make an enquiry, post a listing, or contact an agent — limited contact details may be shared to facilitate the interaction.',
       'With trusted service providers (payment processors, cloud hosting, communication tools) who process data on our behalf under confidentiality obligations.',
-      'When required by law, regulation, legal process, or to protect the rights, property, or safety of Reality Snap and its users.',
+      'When required by law, regulation, legal process, or to protect the rights, property, or safety of Realto and its users.',
       'We do not sell your personal information to third parties.',
     ],
   },
@@ -86,7 +86,7 @@ const sections = [
 export default function PrivacyPage() {
   return (
     <>
-      <Head><title>Privacy Policy · Reality Snap</title></Head>
+      <Head><title>Privacy Policy · Realto</title></Head>
       <div className="max-w-3xl mx-auto px-4 py-12">
         <h1 className="text-3xl font-bold text-slate-900 dark:text-white mb-2">Privacy Policy</h1>
         <p className="text-sm text-slate-500 dark:text-slate-400 mb-10">Last updated: {LAST_UPDATED}</p>

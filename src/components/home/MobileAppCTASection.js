@@ -176,7 +176,7 @@ export default function MobileAppCTASection() {
       <div className="hidden xl:flex max-w-[1050px] mx-auto w-full relative  z-10 items-start justify-between" style={{ marginTop: '151.5px', height: '406px' }}>
         <div className="w-[674px] pt-0">
           <h2 className="text-[80px] font-[700] text-[#000000] mb-6 leading-none tracking-[-3px]">
-            Take Reality Snap<br />Wherever You Go
+            Take Realto<br />Wherever You Go
           </h2>
           <p className="text-[20px] font-[500] text-[#575757] dark:text-slate-300 mb-[74px] max-w-[548px] leading-[26px]">
             Search properties, connect with owners and manage everything on the go.
@@ -192,7 +192,7 @@ export default function MobileAppCTASection() {
         <div className="relative w-[252px]">
           <img
             src="https://real-estate-marketplace-uploads.s3.ap-south-1.amazonaws.com/static-assets/images/iphone-mockup.png"
-            alt="Reality Snap Mobile App"
+            alt="Realto Mobile App"
             className="w-[252px] h-[520px] object-contain drop-shadow-[0_20px_30px_rgba(0,0,0,0.2)] absolute"
             style={{ top: '-71px', left: '0' }}
           />
@@ -203,7 +203,7 @@ export default function MobileAppCTASection() {
       <div className="xl:hidden max-w-6xl mx-auto flex flex-col md:flex-row items-center gap-12 relative z-10 px-4">
         <div className="flex-1 w-full text-center md:text-left pt-10 md:pt-0">
           <h2 className="text-[80px] font-[700] text-[#000000] mb-6 leading-none tracking-[-1px]">
-            Take Reality Snap<br />Wherever You Go
+            Take Realto<br />Wherever You Go
           </h2>
           <p className="text-[20px] font-[500] text-[#575757] dark:text-slate-300 mb-10 max-w-[548px] mx-auto md:mx-0 leading-[26px]">
             Search properties, connect with owners and manage everything on the go.
@@ -221,7 +221,7 @@ export default function MobileAppCTASection() {
         <div className="hidden  md:block relative self-end md:mb-[80px] ">
           <img
             src="https://real-estate-marketplace-uploads.s3.ap-south-1.amazonaws.com/static-assets/images/iphone-mockup.png"
-            alt="Reality Snap Mobile App"
+            alt="Realto Mobile App"
             className="w-[252px] h-[520px] object-contain drop-shadow-[0_20px_30px_rgba(0,0,0,0.2)]"
           />
         </div>

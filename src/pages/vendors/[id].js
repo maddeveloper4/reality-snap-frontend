@@ -144,7 +144,7 @@ export default function VendorDetailPage() {
 
   return (
     <>
-      <Head><title>{vendor.name} · Reality Snap</title></Head>
+      <Head><title>{vendor.name} · Realto</title></Head>
 
       <div className="bg-[#F4F6F9] dark:bg-slate-950 min-h-screen pb-16">
         <div className="max-w-[1200px] mx-auto px-4 pt-6">

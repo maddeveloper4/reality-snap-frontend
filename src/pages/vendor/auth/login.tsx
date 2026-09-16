@@ -52,7 +52,7 @@ export default function VendorLogin() {
   return (
     <>
       <Head>
-        <title>Vendor Portal | Reality Snap</title>
+        <title>Vendor Portal | Realto</title>
       </Head>
       <div className="min-h-screen flex bg-white dark:bg-slate-900 font-sans overflow-hidden">
         
@@ -70,7 +70,7 @@ export default function VendorLogin() {
                 <div className="w-10 h-10 bg-[#0E9B00] rounded-xl flex items-center justify-center">
                   <span className="text-white text-xl">R</span>
                 </div>
-                Reality Snap
+                Realto
               </Link>
             </div>
             
@@ -103,7 +103,7 @@ export default function VendorLogin() {
             <div className="w-8 h-8 bg-[#0E9B00] rounded-lg flex items-center justify-center">
               <span className="text-white text-sm">R</span>
             </div>
-            Reality Snap
+            Realto
           </Link>
 
           <div className="w-full max-w-md">

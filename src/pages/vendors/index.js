@@ -303,7 +303,7 @@ export default function VendorsPage() {
   return (
     <>
       <Head>
-        <title>Vendors & Services Marketplace · Reality Snap</title>
+        <title>Vendors & Services Marketplace · Realto</title>
         <meta name="description" content="Connect with trusted property-related service providers in Hyderabad." />
       </Head>
 

@@ -12,7 +12,7 @@ export default function AiInsightsPanel({ investmentScore, growthPrediction, leg
         </div>
         <div>
           <h3 className="text-xl font-extrabold text-[#1D293D] dark:text-white">AI Property Insights</h3>
-          <p className="text-xs text-slate-500 font-medium">Powered by Reality Snap AI Models</p>
+          <p className="text-xs text-slate-500 font-medium">Powered by Realto AI Models</p>
         </div>
       </div>
 

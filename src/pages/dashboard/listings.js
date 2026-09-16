@@ -128,7 +128,7 @@ export default function DashboardListings() {
           key: process.env.NEXT_PUBLIC_RAZORPAY_KEY,
           amount: data.data.amount,
           currency: 'INR',
-          name: 'Reality Snap',
+          name: 'Realto',
           description: `Upgrade Listing to ${boostPlan}`,
           order_id: orderId,
           handler: async function (response) {

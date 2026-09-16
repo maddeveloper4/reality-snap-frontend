@@ -39,7 +39,7 @@ export default function BrokersPage() {
   return (
     <>
       <Head>
-        <title>Find Expert Agents · Reality Snap</title>
+        <title>Find Expert Agents · Realto</title>
         <meta name="description" content="Connect with verified agents who can help you buy, sell or rent property." />
       </Head>
 

@@ -80,7 +80,7 @@ export default function MagazineViewerPage() {
       
       await pdf.html(element, {
         callback: function (doc) {
-          doc.save(`${article?.slug || 'reality-snap-magazine'}.pdf`);
+          doc.save(`${article?.slug || 'realto-magazine'}.pdf`);
           
           // Hide it again
           element.classList.add('hidden');
@@ -233,7 +233,7 @@ export default function MagazineViewerPage() {
   return (
     <div className="bg-[#F4F6F9] min-h-[calc(100vh-80px)] pt-6 pb-20 overflow-x-hidden">
       <Head>
-        <title>{article.title} · Reality Snap Magazine Viewer</title>
+        <title>{article.title} · Realto Magazine Viewer</title>
       </Head>
 
       <div ref={containerRef} className={`mx-auto px-4 relative transition-all ${isFullscreen ? 'w-screen h-screen max-w-none bg-[#F4F6F9] dark:bg-slate-900 pt-6 overflow-y-auto' : 'max-w-[1400px]'}`}>
@@ -432,7 +432,7 @@ export default function MagazineViewerPage() {
              {article.title || "How to Stage Your Home for a Quick Sale"}
            </h1>
            <div className="text-sm font-bold text-gray-500 uppercase tracking-wider mb-6 border-b border-gray-200 pb-4">
-             Reality Snap Magazine · {new Date().toLocaleDateString('en-US', { weekday: 'long', year: 'numeric', month: 'long', day: 'numeric' })}
+             Realto Magazine · {new Date().toLocaleDateString('en-US', { weekday: 'long', year: 'numeric', month: 'long', day: 'numeric' })}
            </div>
            
            {article.coverImage && (

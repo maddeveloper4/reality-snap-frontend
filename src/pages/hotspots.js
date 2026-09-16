@@ -39,7 +39,7 @@ export default function HotspotsPage() {
   return (
     <>
       <Head>
-        <title>Market Heatmap - Reality Snap</title>
+        <title>Market Heatmap - Realto</title>
       </Head>
 
       <div className="flex flex-col h-[calc(100vh)] pt-16">

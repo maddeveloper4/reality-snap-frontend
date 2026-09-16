@@ -34,7 +34,7 @@ export default function AuctionSearchPage() {
   return (
     <div className="bg-slate-50 dark:bg-slate-900 min-h-screen pt-8 pb-20">
       <Head>
-        <title>Search Auctions | Reality Snap</title>
+        <title>Search Auctions | Realto</title>
       </Head>
       
       <div className="max-w-7xl mx-auto px-4">

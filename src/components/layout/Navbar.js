@@ -177,7 +177,7 @@ export default function Navbar() {
           </div>
 
           {/* Center — logo (Reality green / Snap dark, per draft) */}
-          <Link href="/" aria-label="Reality Snap home" className="justify-self-center">
+          <Link href="/" aria-label="Realto home" className="justify-self-center">
             <Logo size={36} textClassName="text-brand-500" accentClassName="text-ink-900 dark:text-white" />
           </Link>
 

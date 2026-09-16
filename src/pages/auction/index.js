@@ -93,7 +93,7 @@ export default function AuctionLandingPage() {
   return (
     <div className="bg-white dark:bg-slate-900 min-h-screen">
       <Head>
-        <title>Reality Snap - Bank & DRT Auctions</title>
+        <title>Realto - Bank & DRT Auctions</title>
       </Head>
 
       {/* Hero Section */}

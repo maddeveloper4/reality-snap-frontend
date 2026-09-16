@@ -23,7 +23,7 @@ const openings = [
 export default function CareersPage() {
   return (
     <>
-      <Head><title>Careers · Reality Snap</title></Head>
+      <Head><title>Careers · Realto</title></Head>
       <div className="max-w-7xl mx-auto px-4 py-8">
         {/* Hero */}
         <div className="bg-gradient-to-br from-brand-600 to-brand-800 rounded-2xl p-8 md:p-12 text-white mb-12">
@@ -53,7 +53,7 @@ export default function CareersPage() {
         <div className="max-w-3xl mx-auto space-y-3 mb-12">
           {openings.map((o) => {
             const subject = encodeURIComponent(`Application: ${o.role}`);
-            const body = encodeURIComponent(`Hi Reality Snap team,\n\nI'd like to apply for the ${o.role} role (${o.team}).\n\n`);
+            const body = encodeURIComponent(`Hi Realto team,\n\nI'd like to apply for the ${o.role} role (${o.team}).\n\n`);
             return (
               <a
                 key={o.role}

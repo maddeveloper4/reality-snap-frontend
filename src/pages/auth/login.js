@@ -125,7 +125,7 @@ export default function LoginPage() {
   return (
     <div className="min-h-screen flex bg-sand-50 dark:bg-[var(--background)]">
       <div className="hidden lg:flex lg:w-1/2 bg-gradient-to-br from-brand-700 to-brand-900 text-white p-12 flex-col justify-between">
-        <Link href="/" className="inline-flex" aria-label="Reality Snap home">
+        <Link href="/" className="inline-flex" aria-label="Realto home">
           <Logo size={36} textClassName="text-white" accentClassName="text-brand-200" markClassName="text-white" />
         </Link>
         <div>
@@ -137,7 +137,7 @@ export default function LoginPage() {
 
       <div className="flex-1 flex items-center justify-center p-8 overflow-y-auto">
         <div className="w-full max-w-md">
-          <Link href="/" className="lg:hidden inline-flex mb-8" aria-label="Reality Snap home">
+          <Link href="/" className="lg:hidden inline-flex mb-8" aria-label="Realto home">
             <Logo size={36} textClassName="text-slate-900 dark:text-white" accentClassName="text-brand-500" />
           </Link>
 

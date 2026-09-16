@@ -61,7 +61,7 @@ export default function AgentReviewsPage() {
   return (
     <div className="min-h-screen bg-[#F8F9FA] pt-24 pb-16">
       <Head>
-        <title>{agentName} Reviews | Reality Snap</title>
+        <title>{agentName} Reviews | Realto</title>
       </Head>
 
       <div className="container mx-auto px-4 md:px-8 max-w-[1200px]">

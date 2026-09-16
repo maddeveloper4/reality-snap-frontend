@@ -124,11 +124,11 @@ export const translations = {
     'brokers.viewProfile': 'View Profile',
 
     // About
-    'about.title': 'About Reality Snap',
+    'about.title': 'About Realto',
     'about.heroDesc': "Hyderabad's comprehensive real estate marketplace — helping buyers, sellers, tenants, and investors find the right property and make informed decisions with AI-powered insights.",
     'about.mission.title': 'Our Mission',
     'about.mission.p1': "Buying or renting a home is one of life's biggest decisions. We're on a mission to make that journey transparent, simple, and trustworthy — bringing listings, projects, builders, vendors, auctions, and market intelligence together in one place.",
-    'about.mission.p2': 'From your first search to the final handshake, Reality Snap gives you the tools and verified information you need at every step.',
+    'about.mission.p2': 'From your first search to the final handshake, Realto gives you the tools and verified information you need at every step.',
     'about.stats.categories': 'Property Categories',
     'about.stats.bilingual': 'Bilingual Platform',
     'about.stats.insights': 'Powered Insights',

@@ -14,7 +14,7 @@ const quickLinks = [
 export default function NotFoundPage() {
   return (
     <>
-      <Head><title>Page Not Found · Reality Snap</title></Head>
+      <Head><title>Page Not Found · Realto</title></Head>
       <div className="max-w-2xl mx-auto px-4 py-20 text-center">
         <div className="w-20 h-20 rounded-2xl bg-brand-50 dark:bg-brand-900/30 text-brand-600 flex items-center justify-center mx-auto mb-6">
           <FiHome size={36} />

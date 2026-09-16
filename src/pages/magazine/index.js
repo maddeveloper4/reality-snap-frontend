@@ -65,7 +65,7 @@ export default function MagazinePage() {
   return (
     <div className="bg-white dark:bg-slate-900 min-h-screen pb-20 relative w-full">
       <Head>
-        <title>Magazine · Reality Snap</title>
+        <title>Magazine · Realto</title>
       </Head>
 
       {/* Dynamic Hero Section */}

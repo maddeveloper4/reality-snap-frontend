@@ -72,7 +72,7 @@ export default function SavedSearchesPage() {
 
   return (
     <>
-      <Head><title>Saved Searches · Reality Snap Dashboard</title></Head>
+      <Head><title>Saved Searches · Realto Dashboard</title></Head>
       <div className="p-8">
         <div className="max-w-6xl mx-auto">
           <div className="mb-8 flex items-center justify-between">

@@ -1,4 +1,4 @@
-// Reality Snap brand logo.
+// Realto brand logo.
 // Mark: a house silhouette with a location pin cut out of it — "find your
 // place." Drawn in a single colour with the pin punched through the roof
 // (fill-rule: evenodd), so the cut-out shows the background through it and the

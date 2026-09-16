@@ -114,7 +114,7 @@ export default function AuctionDetailPage() {
         key: process.env.NEXT_PUBLIC_RAZORPAY_KEY,
         amount: Math.round(emdAmount * 100),
         currency: 'INR',
-        name: 'Reality Snap',
+        name: 'Realto',
         description: `EMD for Auction ${auction.auctionId || auction._id}`,
         handler: async (response) => {
           try {
@@ -154,7 +154,7 @@ export default function AuctionDetailPage() {
         key: process.env.NEXT_PUBLIC_RAZORPAY_KEY,
         amount: Math.round(remainingBalance * 100),
         currency: 'INR',
-        name: 'Reality Snap',
+        name: 'Realto',
         description: `Escrow Settlement for Auction ${auction.auctionId || auction._id}`,
         handler: async (response) => {
           try {
@@ -228,7 +228,7 @@ export default function AuctionDetailPage() {
   return (
     <div className="bg-white min-h-screen pb-20 relative flex flex-col items-center">
       <Head>
-        <title>{title} | Reality Snap Auctions</title>
+        <title>{title} | Realto Auctions</title>
       </Head>
 
       {/* Left Sidebar */}

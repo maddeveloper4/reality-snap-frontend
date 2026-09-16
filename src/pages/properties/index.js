@@ -257,7 +257,7 @@ export default function PropertiesPage() {
   return (
     <>
       <Head>
-        <title>{`${isRent ? 'Properties for Rent' : 'Properties for Sale'} · Reality Snap`}</title>
+        <title>{`${isRent ? 'Properties for Rent' : 'Properties for Sale'} · Realto`}</title>
       </Head>
 
       {view === 'map' || view === 'split' || view === 'fullmap' ? (
