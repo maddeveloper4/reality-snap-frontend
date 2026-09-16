@@ -75,25 +75,34 @@ export default function MagazineSection({ articles: initialArticles = [] }) {
 
       {/* Articles Grid */}
       {articles && articles.length > 0 ? (
-        <div className="grid grid-cols-1 md:grid-cols-3 gap-8">
-          {articles.slice(0, 3).map((art, i) => (
-            <Link href={`/magazine/${art.slug || art._id || i}`} key={i} className="group block">
-              <div className="w-full h-[240px] relative overflow-hidden rounded-[30px] bg-slate-100 dark:bg-white dark:bg-slate-900/5 mb-5 shadow-[10px_10px_30px_0px_rgba(0,0,0,0.2)]">
-                 <ImageWithFallback 
-                   src={art.image || art.coverImage || 'https://images.unsplash.com/photo-1560518883-ce09059eeffa?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80'} 
-                   alt={art.title} 
-                   className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-700" 
-                 />
-              </div>
-              <h3 className="text-[28px] font-[500] text-[#0B2047] dark:text-white mb-3 group-hover:text-brand-600 transition-colors leading-[1] line-clamp-2">
-                {art.title}
-              </h3>
-              <p className="text-[#626A78] dark:text-slate-400 text-[14px] font-[400] leading-[22.75px] line-clamp-2">
-                {art.desc || art.excerpt || art.description || 'Discover the latest insights and trends in the real estate market.'}
-              </p>
-            </Link>
-          ))}
-        </div>
+        <>
+          <div className="grid grid-cols-1 md:grid-cols-3 gap-8">
+            {articles.slice(0, 3).map((art, i) => (
+              <Link href={`/magazine/${art.slug || art._id || i}`} key={i} className="group block">
+                <div className="w-full h-[240px] relative overflow-hidden rounded-[30px] bg-slate-100 dark:bg-white dark:bg-slate-900/5 mb-5 shadow-[10px_10px_30px_0px_rgba(0,0,0,0.2)]">
+                   <ImageWithFallback 
+                     src={art.image || art.coverImage || 'https://images.unsplash.com/photo-1560518883-ce09059eeffa?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80'} 
+                     alt={art.title} 
+                     className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-700" 
+                   />
+                </div>
+                <h3 className="text-[28px] font-[500] text-[#0B2047] dark:text-white mb-3 group-hover:text-brand-600 transition-colors leading-[1] line-clamp-2">
+                  {art.title}
+                </h3>
+                <p className="text-[#626A78] dark:text-slate-400 text-[14px] font-[400] leading-[22.75px] line-clamp-2">
+                  {art.desc || art.excerpt || art.description || 'Discover the latest insights and trends in the real estate market.'}
+                </p>
+              </Link>
+            ))}
+          </div>
+          
+          {/* Pagination Indicators */}
+          <div className="flex justify-center items-center gap-4 mt-12">
+            <div className="h-[3px] w-[60px] bg-[#0E9B00] rounded-full"></div>
+            <div className="h-[3px] w-[60px] bg-[#E5E7EB] dark:bg-slate-700 rounded-full"></div>
+            <div className="h-[3px] w-[60px] bg-[#E5E7EB] dark:bg-slate-700 rounded-full"></div>
+          </div>
+        </>
       ) : (
         <div className="bg-slate-50 dark:bg-ink-900/40 rounded-2xl p-10 text-center border border-slate-100 dark:border-white/5">
           <p className="text-slate-500 dark:text-slate-400 text-lg">
