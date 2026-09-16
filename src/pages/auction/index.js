@@ -121,76 +121,74 @@ export default function AuctionLandingPage() {
               const q = e.target.search.value;
               window.location.href = `/auction/search${q ? `?q=${encodeURIComponent(q)}` : ''}`;
             }}
-            className="w-full max-w-[1000px] bg-white rounded-[16px] p-[12px] shadow-lg mt-4 flex flex-col md:flex-row items-center gap-[24px]"
+            className="w-full max-w-[987px] bg-white rounded-[16px] p-[24px] shadow-lg mt-4 flex flex-col md:flex-row items-center gap-[16px] justify-between"
           >
             
-            {/* Input Group (City + Search) */}
-            <div className="flex flex-1 items-center h-[48px] border border-[#D0D3D9] rounded-[8px] w-full">
-              <div className="hidden md:flex items-center px-[16px] h-full border-r border-[#D0D3D9]">
-                <CustomDropdown 
-                  name="city" 
-                  placeholder="City" 
-                  options={[
-                    { value: 'hyderabad', label: 'Hyderabad' },
-                    { value: 'mumbai', label: 'Mumbai' },
-                    { value: 'bangalore', label: 'Bangalore' },
-                    { value: 'delhi', label: 'Delhi' },
-                    { value: 'chennai', label: 'Chennai' },
-                    { value: 'kolkata', label: 'Kolkata' },
-                    { value: 'pune', label: 'Pune' },
-                  ]}
-                  className="h-full pr-1"
-                />
-              </div>
-              <div className="flex flex-1 items-center gap-[8px] px-[16px] h-full">
-                <svg width="16" height="16" viewBox="0 0 18 18" fill="none" stroke="#626A78" strokeWidth="1.5" strokeLinecap="round"><circle cx="8" cy="8" r="6"/><path d="M12.5 12.5L16 16"/></svg>
+            {/* Input Group (Search + Type + Price) */}
+            <div className="flex flex-1 items-center h-[54px] border border-[#D0D3D9] rounded-[8px] w-full">
+              
+              <div className="flex flex-1 items-center gap-[12px] px-[16px] py-[11px] h-full">
+                <svg width="18" height="18" viewBox="0 0 18 18" fill="none" xmlns="http://www.w3.org/2000/svg" className="shrink-0">
+                  <g clipPath="url(#clip0_2867_13910)">
+                    <path d="M15.75 7.5C15.75 12.75 9 17.25 9 17.25C9 17.25 2.25 12.75 2.25 7.5C2.25 5.70979 2.96116 3.9929 4.22703 2.72703C5.4929 1.46116 7.20979 0.75 9 0.75C10.7902 0.75 12.5071 1.46116 13.773 2.72703C15.0388 3.9929 15.75 5.70979 15.75 7.5Z" stroke="#626A78" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round"/>
+                    <path d="M9 9.75C10.2426 9.75 11.25 8.74264 11.25 7.5C11.25 6.25736 10.2426 5.25 9 5.25C7.75736 5.25 6.75 6.25736 6.75 7.5C6.75 8.74264 7.75736 9.75 9 9.75Z" stroke="#626A78" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round"/>
+                  </g>
+                  <defs>
+                    <clipPath id="clip0_2867_13910">
+                      <rect width="18" height="18" fill="white"/>
+                    </clipPath>
+                  </defs>
+                </svg>
                 <input 
                   type="text" 
                   name="search"
                   placeholder="Search by location, bank name" 
-                  className="w-full bg-transparent border-none outline-none text-[14px] font-medium text-[#45556C] placeholder-[#626A78]"
+                  className="w-full bg-transparent border-none outline-none text-[16px] font-medium text-[#45556C] placeholder-[#626A78]"
+                />
+              </div>
+
+              {/* Divider */}
+              <div className="hidden md:block w-[1px] h-[30px] bg-[#D0D3D9]"></div>
+
+              {/* Auction Type */}
+              <div className="flex items-center px-[16px] h-full min-w-[180px]">
+                <CustomDropdown 
+                  name="type" 
+                  placeholder="Auction type" 
+                  options={[
+                    { value: 'bank', label: 'Bank Auction' },
+                    { value: 'drt', label: 'DRT Auction' },
+                    { value: 'private', label: 'Private Auction' },
+                    { value: 'government', label: 'Government Auction' }
+                  ]}
+                  className="h-full w-full"
+                />
+              </div>
+
+              {/* Divider */}
+              <div className="hidden md:block w-[1px] h-[30px] bg-[#D0D3D9]"></div>
+
+              {/* Price */}
+              <div className="flex items-center px-[16px] h-full min-w-[150px]">
+                <CustomDropdown 
+                  name="price" 
+                  placeholder="Price" 
+                  options={[
+                    { value: '0-50', label: 'Under ₹50 Lakhs' },
+                    { value: '50-100', label: '₹50 Lakhs - ₹1 Cr' },
+                    { value: '100-300', label: '₹1 Cr - ₹3 Cr' },
+                    { value: '300-500', label: '₹3 Cr - ₹5 Cr' },
+                    { value: '500+', label: 'Above ₹5 Cr' }
+                  ]}
+                  className="h-full w-full"
                 />
               </div>
             </div>
 
-            {/* Auction Type */}
-            <div className="flex items-center px-2 h-[48px]">
-              <CustomDropdown 
-                name="type" 
-                placeholder="Auction type" 
-                options={[
-                  { value: 'bank', label: 'Bank Auction' },
-                  { value: 'drt', label: 'DRT Auction' },
-                  { value: 'private', label: 'Private Auction' },
-                  { value: 'government', label: 'Government Auction' }
-                ]}
-                className="h-full"
-              />
-            </div>
-
-            {/* Divider */}
-            <div className="hidden md:block w-[1px] h-[24px] bg-[#D0D3D9]"></div>
-
-            {/* Price */}
-            <div className="flex items-center px-2 h-[48px]">
-              <CustomDropdown 
-                name="price" 
-                placeholder="Price" 
-                options={[
-                  { value: '0-50', label: 'Under ₹50 Lakhs' },
-                  { value: '50-100', label: '₹50 Lakhs - ₹1 Cr' },
-                  { value: '100-300', label: '₹1 Cr - ₹3 Cr' },
-                  { value: '300-500', label: '₹3 Cr - ₹5 Cr' },
-                  { value: '500+', label: 'Above ₹5 Cr' }
-                ]}
-                className="h-full"
-              />
-            </div>
-
             {/* Search Button */}
-            <button type="submit" className="flex items-center justify-center gap-[8px] h-[48px] px-[24px] border border-[#0E9B00] rounded-[8px] hover:bg-[#0E9B00] group transition-colors whitespace-nowrap w-full md:w-auto">
-              <svg width="16" height="16" viewBox="0 0 18 18" fill="none" className="text-[#0E9B00] group-hover:text-white transition-colors" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round"><circle cx="8" cy="8" r="6"/><path d="M12.5 12.5L16 16"/></svg>
-              <span className="text-[14px] font-semibold text-[#0E9B00] group-hover:text-white transition-colors">Search</span>
+            <button type="submit" className="flex items-center justify-center gap-[8px] h-[54px] px-[32px] border border-[#0E9B00] rounded-[8px] bg-white text-[#0E9B00] hover:bg-[#ECFCE6] font-semibold text-[16px] transition-colors whitespace-nowrap w-full md:w-auto shrink-0">
+              <svg width="20" height="20" viewBox="0 0 18 18" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round"><circle cx="8" cy="8" r="6"/><path d="M12.5 12.5L16 16"/></svg>
+              Search
             </button>
             
           </form>
