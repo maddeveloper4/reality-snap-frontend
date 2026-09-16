@@ -106,7 +106,7 @@ export default function AuctionLandingPage() {
         <div className="flex flex-col items-center gap-[32px] w-full max-w-[1280px]">
           
           <div className="flex flex-col items-center gap-[12px] w-full max-w-[823px]">
-            <h1 className="text-[40px] md:text-[64px] font-bold text-white text-center leading-[1.2] tracking-[1px] drop-shadow-[0px_4px_4px_rgba(0,0,0,0.25)]">
+            <h1 className="text-[40px] md:text-[64px] font-bold text-white text-center leading-none tracking-[1px]" style={{ textShadow: '0px 4px 4px rgba(0, 0, 0, 0.25)' }}>
               Find Great Properties at Best Prices
             </h1>
             <p className="text-[17px] font-medium text-white text-center leading-[1.2]">

@@ -39,7 +39,7 @@ export default function AuctionCard({ auction }) {
   const getBadgeConfig = (statusStr) => {
     switch (statusStr?.toLowerCase()) {
       case 'live':
-        return { label: 'Live Auction', className: 'bg-[#FFE2E3] text-[#FF1F2A]' };
+        return { label: 'Live Auction', className: 'bg-white text-[#FF1F2A]' };
       case 'completed':
       case 'sold':
         return { label: 'Completed', className: 'bg-slate-200 text-slate-700 dark:bg-slate-700 dark:text-slate-300' };
@@ -60,13 +60,13 @@ export default function AuctionCard({ auction }) {
         <ImageWithFallback src={image} alt={title} className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500" />
         
         {/* Status Badge */}
-        <div className={`absolute top-3 left-3 px-3 py-1 rounded-full flex items-center justify-center ${badgeColors}`}>
-          <span className="font-semibold text-[11px] leading-[1.5]">{badgeLabel}</span>
+        <div className={`absolute top-[16px] left-[16px] px-[14px] py-[6px] h-[33px] rounded-[28px] flex items-center justify-center shadow-sm z-20 ${badgeColors}`}>
+          <span className="font-semibold text-[12px] leading-[21px] whitespace-nowrap">{badgeLabel}</span>
         </div>
 
         {/* Date Badge */}
-        <div className="absolute top-3 right-3 px-3 py-1 rounded-full flex items-center justify-center bg-white/90 backdrop-blur-sm shadow-sm">
-          <span className="font-semibold text-[11px] leading-[1.5] text-[#222222]">{auctionDate}</span>
+        <div className="absolute top-[16px] right-[16px] px-[14px] py-[6px] h-[33px] rounded-[28px] flex items-center justify-center bg-white shadow-sm z-20">
+          <span className="font-semibold text-[12px] leading-[21px] text-[#222222] whitespace-nowrap">{auctionDate}</span>
         </div>
       </div>
       
@@ -128,13 +128,13 @@ export default function AuctionCard({ auction }) {
         <div className="w-full h-[1px] bg-[#E6E9ED] dark:bg-slate-800 my-2"></div>
 
         {/* Countdown & Button */}
-        <div className="flex justify-between items-center mt-auto pb-1">
-          <span className={`font-bold text-[11px] leading-[1.5] ${isCompleted ? 'text-slate-500' : 'text-[#FF1F2A]'}`}>
+        <div className="flex justify-between items-center mt-auto pt-2">
+          <span className={`font-bold text-[16px] leading-[24px] ${isCompleted ? 'text-slate-500' : 'text-[#FF1F2A]'}`}>
             {isCompleted ? 'Completed' : isLive ? '02 Days : 14 Hrs : 32 Mins' : '13 Days : 11 Hrs : 20 Mins'}
           </span>
           <button 
             onClick={(e) => { e.preventDefault(); router.push(`/auction/${id}`); }}
-            className="px-3 py-1 rounded-[6px] border border-[#0E9B00] text-[#0E9B00] hover:bg-[#0E9B00] hover:text-white text-[11px] font-semibold transition-colors relative z-20"
+            className="px-[25px] py-[12px] h-[45px] flex items-center justify-center rounded-[16px] border border-[#0E9B00] text-[#0E9B00] hover:bg-[#0E9B00] hover:text-white text-[14px] font-bold transition-colors relative z-20 shrink-0"
           >
             View Details
           </button>
