@@ -13,9 +13,6 @@ import {
   FiCommand, FiStar, FiShield, FiZap
 } from 'react-icons/fi';
 import { HighlightLocationIcon, HighlightLayoutIcon, HighlightLuxuryIcon, HighlightCheckIcon, HighlightShieldIcon, HighlightZapIcon } from '@/components/property/HighlightIcons';
-import { FaBed, FaBath, FaCar } from 'react-icons/fa';
-import { IoDiamondOutline, IoBedOutline, IoLocationOutline, IoCarOutline } from 'react-icons/io5';
-import { BsBank } from 'react-icons/bs';
 
 import PropertyCard from '@/components/property/PropertyCard';
 import PropertyMediaGallery from '@/components/property/PropertyMediaGallery';
