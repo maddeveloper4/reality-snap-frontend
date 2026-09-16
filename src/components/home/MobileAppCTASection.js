@@ -178,13 +178,15 @@ export default function MobileAppCTASection() {
           <h2 className="text-[80px] font-[700] text-[#000000] mb-6 leading-none tracking-[-3px]">
             Take Reality Snap<br />Wherever You Go
           </h2>
-          <p className="text-[20px] font-[500] text-[#575757] dark:text-slate-300 mb-10 max-w-[548px] leading-[26px]">
+          <p className="text-[20px] font-[500] text-[#575757] dark:text-slate-300 mb-[74px] max-w-[548px] leading-[26px]">
             Search properties, connect with owners and manage everything on the go.
           </p>
 
-          <Link href="#" className="inline-block transition-transform hover:scale-105">
+          <div className="relative inline-block">
             <AppStorePlayStoreIcon className="w-[425px] h-auto max-h-[67px]" />
-          </Link>
+            <Link href="#app-store" className="absolute top-0 left-0 w-[48%] h-full" aria-label="Download on the App Store"></Link>
+            <Link href="#google-play" className="absolute top-0 right-0 w-[48%] h-full" aria-label="Get it on Google Play"></Link>
+          </div>
         </div>
 
         <div className="absolute top-[80.5px] left-[945px]">
@@ -207,9 +209,11 @@ export default function MobileAppCTASection() {
           </p>
 
           <div className="flex justify-center md:justify-start">
-            <Link href="#" className="inline-block transition-transform hover:scale-105">
+            <div className="relative inline-block">
               <AppStorePlayStoreIcon className="w-[300px] md:w-[380px] h-auto max-h-[60px]" />
-            </Link>
+              <Link href="#app-store" className="absolute top-0 left-0 w-[48%] h-full" aria-label="Download on the App Store"></Link>
+              <Link href="#google-play" className="absolute top-0 right-0 w-[48%] h-full" aria-label="Get it on Google Play"></Link>
+            </div>
           </div>
         </div>
 
