@@ -27,7 +27,7 @@ export default function PopularBuildersSection({ builders: apiBuilders = [] }) {
   });
 
   return (
-    <div className="py-12 px-4 xl:px-0 max-w-[1146px] mx-auto font-sans">
+    <div className="py-12 px-4 max-w-[1300px] mx-auto font-sans">
       <div className="mb-8">
         <h2 className="text-[36px] font-[800] leading-[40px] text-[#0B2047] dark:text-white tracking-tight">Popular Builders</h2>
       </div>
@@ -67,7 +67,7 @@ export default function PopularBuildersSection({ builders: apiBuilders = [] }) {
               </div>
               
               <div className="mt-auto pt-6">
-                <span className="inline-block bg-[#F0FDF4] dark:bg-[#F0FDF4]/10 text-[#00A651] px-4 xl:px-0 py-2 rounded-[10px] text-[14px] font-[600]">
+                <span className="inline-block bg-[#F0FDF4] dark:bg-[#F0FDF4]/10 text-[#00A651] px-4 py-2 rounded-[10px] text-[14px] font-[600]">
                   RERA Registered
                 </span>
               </div>

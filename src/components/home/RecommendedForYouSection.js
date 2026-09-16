@@ -9,7 +9,7 @@ export default function RecommendedForYouSection({ recommendations }) {
     <section className="py-16 bg-gradient-to-b from-brand-50 to-white relative overflow-hidden">
       <div className="absolute -top-40 -right-40 w-80 h-80 bg-brand-200/40 rounded-full blur-3xl z-0 pointer-events-none"></div>
       
-      <div className="max-w-[1146px] mx-auto px-4 xl:px-0 relative z-10">
+      <div className="max-w-[1200px] mx-auto px-4 relative z-10">
         <div className="flex flex-col md:flex-row justify-between items-end mb-8">
           <div>
             <div className="flex items-center gap-2 mb-2">
