@@ -6,7 +6,7 @@ import { propertyAPI } from '@/services/api';
 import { formatPrice, formatArea, timeAgo } from '@/utils/cn';
 import toast from 'react-hot-toast';
 import { FiMapPin, FiHeart, FiCheck, FiHome, FiGitMerge, FiChevronDown } from 'react-icons/fi';
-import { FaBed, FaBath, FaHome } from 'react-icons/fa';
+import { FaBed, FaBath, FaHome, FaHeart } from 'react-icons/fa';
 
 export default function SavedPage() {
   const { user, loading: authLoading } = useAuth();
@@ -219,27 +219,29 @@ export default function SavedPage() {
                       <div className="flex items-center justify-center h-full bg-slate-100 dark:bg-slate-800 text-slate-400"><FiHome size={32} /></div>
                     )}
                     <div className="absolute top-[16px] left-[16px]">
-                      <span className="px-3 py-1 bg-[#0E9B00] text-white text-[12px] font-bold rounded-full shadow-sm">RERA</span>
+                      <span className="w-[60px] h-[33px] px-[14px] py-[6px] bg-[#ECFCE6] text-[#1D293D] text-[12px] font-bold rounded-[28px] shadow-sm flex items-center justify-center">RERA</span>
                     </div>
                     <button
                       onClick={(e) => handleUnsave(e, property._id)}
-                      className="absolute top-[16px] right-[16px] w-[34px] h-[34px] rounded-full bg-white flex items-center justify-center text-[#FF1F2A] hover:bg-slate-50 transition-colors shadow-sm"
+                      className="absolute top-[16px] right-[16px] drop-shadow-md hover:scale-110 transition-transform"
                     >
-                      <FaHeart size={16} className="text-[#FF1F2A]" />
+                      <svg width="34" height="30" viewBox="0 0 24 24" fill="#FF1F2A" stroke="white" strokeWidth="2" strokeLinejoin="round">
+                        <path d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z" />
+                      </svg>
                     </button>
                   </div>
                   
                   <div className="p-[20px] flex flex-col gap-[12px]">
-                    <h3 className="text-lg font-semibold text-[#1D293D] truncate">{property.title}</h3>
-                    <div className="flex items-center gap-1.5 text-xs text-slate-500 dark:text-slate-400">
-                      <svg width="16" height="20" viewBox="0 0 16 20" fill="none" xmlns="http://www.w3.org/2000/svg" className="w-[12px] h-auto shrink-0">
+                    <h3 className="text-[20px] font-semibold text-[#000000] leading-[1.5] truncate">{property.title}</h3>
+                    <div className="flex items-center gap-1.5 text-[16px] font-semibold text-[#222222] leading-[1.5]">
+                      <svg width="16" height="20" viewBox="0 0 16 20" fill="none" xmlns="http://www.w3.org/2000/svg" className="w-[14px] h-auto shrink-0">
                         <path d="M16 8C16 12.418 8 20 8 20C8 20 0 12.418 0 8C0 5.87827 0.842855 3.84344 2.34315 2.34315C3.84344 0.842855 5.87827 0 8 0C10.1217 0 12.1566 0.842855 13.6569 2.34315C15.1571 3.84344 16 5.87827 16 8Z" fill="#0E9B00"/>
                         <path d="M8.00078 8.80039C8.31904 8.80039 8.62426 8.67396 8.84931 8.44892C9.07435 8.22388 9.20078 7.91865 9.20078 7.60039C9.20078 7.28213 9.07435 6.97691 8.84931 6.75186C8.62426 6.52682 8.31904 6.40039 8.00078 6.40039C7.68252 6.40039 7.3773 6.52682 7.15225 6.75186C6.92721 6.97691 6.80078 7.28213 6.80078 7.60039C6.80078 7.91865 6.92721 8.22388 7.15225 8.44892C7.3773 8.67396 7.68252 8.80039 8.00078 8.80039Z" fill="white" stroke="white" strokeWidth="1.25" strokeLinecap="round" strokeLinejoin="round"/>
                       </svg>
                       <span className="truncate">{property.address?.locality}, {property.address?.city}</span>
                     </div>
                     
-                    <div className="flex gap-2 mb-4">
+                    <div className="flex gap-2">
                       {typeof property.bedrooms === 'number' ? (
                         <span className="flex items-center gap-1 px-3 py-1 bg-[#ECFCE6] dark:bg-slate-800 text-[#1D293D] dark:text-slate-200 rounded-full text-xs font-medium">
                           <span className="text-[#4B566B] dark:text-slate-400 flex items-center">
@@ -276,7 +278,7 @@ export default function SavedPage() {
                       </span>
                     </div>
                     
-                    <div className="flex items-end justify-between mt-2 pt-2">
+                    <div className="flex items-end justify-between">
                       <div>
                         <p className="text-xs text-slate-500 dark:text-slate-400 mb-0.5">Price</p>
                         <p className="text-lg font-bold text-[#1D293D]">{formatPrice(property.price)}</p>
