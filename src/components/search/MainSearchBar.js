@@ -195,14 +195,14 @@ export default function MainSearchBar() {
             <div className="relative hidden md:flex h-full w-[183px] shrink-0">
               <div 
                 onClick={() => setShowTypeDropdown(!showTypeDropdown)}
-                className="flex items-center justify-between px-4 gap-2 h-full w-full border-r border-slate-200 dark:border-slate-700 text-base font-semibold text-[#1D293D] dark:text-slate-200 cursor-pointer hover:bg-slate-50 dark:hover:bg-slate-700/50 rounded-l-[12px]"
+                className="flex items-center justify-between px-4 gap-2 h-full w-full border-r border-slate-200 dark:border-slate-700 text-[16px] font-semibold text-[#626A78] dark:text-slate-300 cursor-pointer hover:bg-slate-50 dark:hover:bg-slate-700/50 rounded-l-[12px]"
               >
-                <span className="truncate">
+                <span className="truncate text-left w-full">
                   {propertyType 
                     ? propertyTypes.find(t => t.value === propertyType)?.label || 'Property Types'
                     : 'Property Types'}
                 </span>
-                <FiChevronDown className="text-slate-500 shrink-0" size={14} />
+                <FiChevronDown className="text-slate-500 shrink-0" size={20} />
               </div>
               {showTypeDropdown && (
                 <>
