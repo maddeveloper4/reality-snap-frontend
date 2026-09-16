@@ -155,7 +155,7 @@ const AppStorePlayStoreIcon = ({ className }) => (
         <stop offset="0.00657" stopColor="#40B9FF" />
         <stop offset="0.2601" stopColor="#40CEFF" />
         <stop offset="0.5122" stopColor="#40DDFF" />
-        <stop offset="0.7604" stop-color="#40E7FF" />
+        <stop offset="0.7604" stopColor="#40E7FF" />
         <stop offset="1" stopColor="#40EAFF" />
       </linearGradient>
       <linearGradient id="paint9_linear_2867_10972" x1="313.921" y1="15.353" x2="324.674" y2="24.9949" gradientUnits="userSpaceOnUse">
@@ -172,28 +172,28 @@ const AppStorePlayStoreIcon = ({ className }) => (
 export default function MobileAppCTASection() {
   return (
     <div className="relative min-h-[calc(100vh-64px)] xl:h-[754px] flex flex-col justify-center overflow-hidden bg-cover bg-center" style={{ backgroundImage: "url('https://real-estate-marketplace-uploads.s3.ap-south-1.amazonaws.com/static-assets/images/app-cta-bg.png')" }}>
-      {/* Desktop absolute layout container */}
-      <div className="hidden xl:block max-w-[1440px] mx-auto w-full h-full relative z-10">
-        <div className="absolute top-[151.5px] left-[147px] w-[674px]">
-          <h2 className="text-[80px] font-[700] text-[#000000] mb-6 leading-none tracking-[-3px]">
+      {/* Desktop / Large Screen layout */}
+      <div className="hidden xl:flex max-w-4xl mx-auto w-full h-[406px] relative z-10 items-center justify-between">
+        <div className="w-[500px]">
+          <h2 className="text-[56px] font-[700] text-[#000000] mb-4 leading-[1.1] tracking-[-2px]">
             Take Reality Snap<br />Wherever You Go
           </h2>
-          <p className="text-[20px] font-[500] text-[#575757] dark:text-slate-300 mb-[74px] max-w-[548px] leading-[26px]">
+          <p className="text-[18px] font-[500] text-[#575757] dark:text-slate-300 mb-[40px] max-w-[450px] leading-[26px]">
             Search properties, connect with owners and manage everything on the go.
           </p>
 
           <div className="relative inline-block">
-            <AppStorePlayStoreIcon className="w-[425px] h-auto max-h-[67px]" />
+            <AppStorePlayStoreIcon className="w-[380px] h-auto max-h-[60px]" />
             <Link href="#app-store" className="absolute top-0 left-0 w-[48%] h-full" aria-label="Download on the App Store"></Link>
             <Link href="#google-play" className="absolute top-0 right-0 w-[48%] h-full" aria-label="Get it on Google Play"></Link>
           </div>
         </div>
 
-        <div className="absolute top-[80.5px] left-[945px]">
+        <div className="relative w-[252px] h-[520px]">
           <img
             src="https://real-estate-marketplace-uploads.s3.ap-south-1.amazonaws.com/static-assets/images/iphone-mockup.png"
             alt="Reality Snap Mobile App"
-            className="w-[252px] h-[520px] object-contain drop-shadow-[0_20px_30px_rgba(0,0,0,0.2)]"
+            className="w-[252px] h-[520px] object-contain drop-shadow-[0_20px_30px_rgba(0,0,0,0.2)] absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2"
           />
         </div>
       </div>
@@ -201,10 +201,10 @@ export default function MobileAppCTASection() {
       {/* Mobile / Tablet flex layout container */}
       <div className="xl:hidden max-w-6xl mx-auto flex flex-col md:flex-row items-center gap-12 relative z-10 px-4">
         <div className="flex-1 w-full text-center md:text-left pt-10 md:pt-0">
-          <h2 className="text-[42px] font-[700] text-[#000000] mb-6 leading-none tracking-[-1px]">
+          <h2 className="text-[80px] font-[700] text-[#000000] mb-6 leading-none tracking-[-1px]">
             Take Reality Snap<br />Wherever You Go
           </h2>
-          <p className="text-[16px] font-[500] text-[#575757] dark:text-slate-300 mb-10 max-w-[548px] mx-auto md:mx-0 leading-[26px]">
+          <p className="text-[20px] font-[500] text-[#575757] dark:text-slate-300 mb-10 max-w-[548px] mx-auto md:mx-0 leading-[26px]">
             Search properties, connect with owners and manage everything on the go.
           </p>
 
@@ -217,7 +217,7 @@ export default function MobileAppCTASection() {
           </div>
         </div>
 
-        <div className="hidden md:block relative self-end md:mb-[50px]">
+        <div className="hidden  md:block relative self-end md:mb-[80px] ">
           <img
             src="https://real-estate-marketplace-uploads.s3.ap-south-1.amazonaws.com/static-assets/images/iphone-mockup.png"
             alt="Reality Snap Mobile App"
