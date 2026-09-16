@@ -171,10 +171,10 @@ const AppStorePlayStoreIcon = ({ className }) => (
 
 export default function MobileAppCTASection() {
   return (
-    <div className="relative min-h-[calc(100vh-64px)] xl:h-[754px] flex flex-col justify-center overflow-hidden bg-cover bg-center" style={{ backgroundImage: "url('https://real-estate-marketplace-uploads.s3.ap-south-1.amazonaws.com/static-assets/images/app-cta-bg.png')" }}>
+    <div className="relative min-h-[calc(100vh-64px)] xl:h-[754px] flex pb-40 pr-16 flex-col justify-center overflow-hidden bg-cover bg-center" style={{ backgroundImage: "url('https://real-estate-marketplace-uploads.s3.ap-south-1.amazonaws.com/static-assets/images/app-cta-bg.png')" }}>
       {/* Desktop / Large Screen layout */}
-      <div className="hidden xl:flex max-w-[1050px] mx-auto w-full h-[406px] relative z-10 items-center justify-between">
-        <div className="w-[674px]">
+      <div className="hidden xl:flex max-w-[1050px] mx-auto w-full relative  z-10 items-start justify-between" style={{ marginTop: '151.5px', height: '406px' }}>
+        <div className="w-[674px] pt-0">
           <h2 className="text-[80px] font-[700] text-[#000000] mb-6 leading-none tracking-[-3px]">
             Take Reality Snap<br />Wherever You Go
           </h2>
@@ -189,11 +189,12 @@ export default function MobileAppCTASection() {
           </div>
         </div>
 
-        <div className="relative w-[252px] h-[520px]">
+        <div className="relative w-[252px]">
           <img
             src="https://real-estate-marketplace-uploads.s3.ap-south-1.amazonaws.com/static-assets/images/iphone-mockup.png"
             alt="Reality Snap Mobile App"
-            className="w-[252px] h-[520px] object-contain drop-shadow-[0_20px_30px_rgba(0,0,0,0.2)] absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2"
+            className="w-[252px] h-[520px] object-contain drop-shadow-[0_20px_30px_rgba(0,0,0,0.2)] absolute"
+            style={{ top: '-71px', left: '0' }}
           />
         </div>
       </div>
