@@ -74,7 +74,7 @@ export const translations = {
     'footer.sitemap': 'Sitemap',
     'footer.location': 'Hyderabad, Telangana, India',
     'footer.rights': 'All rights reserved.',
-    'footer.madeWith': 'Made with Love in Hyderabad',
+    
 
     // Common actions
     'common.search': 'Search',
@@ -264,7 +264,6 @@ export const translations = {
     'footer.sitemap': 'సైట్‌మ్యాప్',
     'footer.location': 'హైదరాబాద్, తెలంగాణ, ఇండియా',
     'footer.rights': 'సర్వ హక్కులు ప్రత్యేకించబడినవి.',
-    'footer.madeWith': 'హైదరాబాద్‌లో ❤️ తో తయారు చేయబడింది',
 
     // Common actions
     'common.search': 'వెతకండి',

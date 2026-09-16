@@ -24,7 +24,10 @@ export default function MagazineSection({ articles: initialArticles = [] }) {
   }, [initialArticles]);
 
   useEffect(() => {
-    if (activeCategory === '' && initialArticles.length > 0) return; // Use initial if 'All'
+    if (activeCategory === '' && initialArticles.length > 0) {
+      setArticles(initialArticles); // Restore initial articles if 'All' is selected again
+      return;
+    }
 
     const fetchArts = async () => {
       setLoading(true);

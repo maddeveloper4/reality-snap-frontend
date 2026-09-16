@@ -105,7 +105,6 @@ export default function Footer() {
         {/* Bottom Row */}
         <div className="border-t border-slate-200 dark:border-slate-800 mt-12 pt-6 flex flex-col sm:flex-row items-center justify-between gap-4">
           <p className="text-sm text-[#626A78] dark:text-slate-400">&copy; {new Date().getFullYear()} Reality Snap. {t('footer.rights')}</p>
-          <p className="text-xs text-[#626A78] dark:text-slate-400">{t('footer.madeWith')}</p>
         </div>
       </div>
     </footer>
