@@ -129,7 +129,7 @@ export default function AuctionCard({ auction }) {
 
         {/* Countdown & Button */}
         <div className="flex justify-between items-center mt-auto pt-2">
-          <span className={`font-bold text-[16px] leading-[24px] ${isCompleted ? 'text-slate-500' : 'text-[#FF1F2A]'}`}>
+          <span className={`font-bold text-[16px] leading-[24px] ${isCompleted ? 'text-slate-500' : isLive ? 'text-[#FF1F2A]' : 'text-[#0E9B00]'}`}>
             {isCompleted ? 'Completed' : isLive ? '02 Days : 14 Hrs : 32 Mins' : '13 Days : 11 Hrs : 20 Mins'}
           </span>
           <button 
