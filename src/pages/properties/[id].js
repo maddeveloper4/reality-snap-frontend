@@ -18,6 +18,7 @@ import PropertyCard from '@/components/property/PropertyCard';
 import PropertyMediaGallery from '@/components/property/PropertyMediaGallery';
 import PropertyContactCard from '@/components/property/PropertyContactCard';
 import PropertyAmenities from '@/components/property/PropertyAmenities';
+import PropertyQA from '@/components/property/PropertyQA';
 
 const DescBedIcon = ({ className }) => (
   <svg className={className} width="26" height="26" viewBox="0 0 26 26" fill="none" xmlns="http://www.w3.org/2000/svg">
@@ -381,6 +382,9 @@ export default function PropertyDetailPage() {
                   </div>
                 </div>
               </div>
+
+              {/* Q&A Section */}
+              <PropertyQA propertyId={property._id} questions={property.qa || []} />
             </div>
 
             {/* Right Column (Sidebar) */}
