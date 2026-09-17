@@ -17,8 +17,8 @@ export default function ExplorePlatformSection() {
           <div className="absolute inset-0 bg-gradient-to-r from-[#f0f8f1] via-[#f0f8f1]/95 to-transparent w-full md:w-3/4 z-0"></div>
           
           <div className="relative z-10 w-full max-w-sm">
-            <h3 className="text-2xl font-bold text-slate-900 dark:text-white mb-3">Vendors Marketplace</h3>
-            <p className="text-slate-600 dark:text-[#0D1931] dark:text-[#B8CDF4] mb-6 leading-relaxed text-[15px]">Property management, interiors, vastu, furniture, electrical, decor, flooring & tiles.</p>
+              <h3 className="text-2xl font-bold text-slate-900 mb-3">Vendors Marketplace</h3>
+              <p className="text-slate-600 mb-6 leading-relaxed text-[15px]">Property management, interiors, vastu, furniture, electrical, decor, flooring & tiles.</p>
             <div className="flex flex-col gap-3 mb-8">
                <span className="flex items-center gap-2 font-bold text-green-800 text-[13px]"><FiTool className="text-green-600"/> 1200+ Verified Vendors</span>
                <span className="flex items-center gap-2 font-bold text-green-800 text-[13px]"><FiTool className="text-green-600"/> Transparent Pricing</span>
@@ -33,10 +33,10 @@ export default function ExplorePlatformSection() {
           <Link href="/brokers" className="bg-white dark:bg-[#0D1931] rounded-[24px] p-3 flex items-center justify-between hover:-translate-y-1 transition-transform border border-white/5 group flex-1">
              <div className="flex items-center gap-5">
                 <img src="https://real-estate-marketplace-uploads.s3.ap-south-1.amazonaws.com/static-assets/images/explore-brokers.png" alt="Brokers & Agents" className="w-[132px] h-[120px] rounded-[16px] object-cover flex-shrink-0" />
-                <div>
-                  <h3 className="text-[17px] font-bold text-white mb-1">Brokers & Agents</h3>
-                  <p className="text-[#0D1931] dark:text-[#B8CDF4] text-[13px] leading-snug max-w-[280px] line-clamp-2">Connect with verified brokers and agents, browse active listings, and get expert guidance.</p>
-                </div>
+                  <div>
+                    <h3 className="text-[17px] font-bold text-slate-900 dark:text-white mb-1">Brokers & Agents</h3>
+                    <p className="text-slate-600 dark:text-[#B8CDF4] text-[13px] leading-snug max-w-[280px] line-clamp-2">Connect with verified brokers and agents, browse active listings, and get expert guidance.</p>
+                  </div>
              </div>
              <span className="text-[#0D1931] dark:text-[#B8CDF4] group-hover:text-[#0E9B00] transition-colors hidden md:block text-2xl font-light pr-4">›</span>
           </Link>
@@ -44,10 +44,10 @@ export default function ExplorePlatformSection() {
           <Link href="/auction" className="bg-white dark:bg-[#0D1931] rounded-[24px] p-3 flex items-center justify-between hover:-translate-y-1 transition-transform border border-white/5 group flex-1">
              <div className="flex items-center gap-5">
                 <img src="https://real-estate-marketplace-uploads.s3.ap-south-1.amazonaws.com/static-assets/images/explore-auction.png" alt="Auction Properties" className="w-[132px] h-[120px] rounded-[16px] object-cover flex-shrink-0" />
-                <div>
-                  <h3 className="text-[17px] font-bold text-white mb-1">Auction Properties</h3>
-                  <p className="text-[#0D1931] dark:text-[#B8CDF4] text-[13px] leading-snug max-w-[280px] line-clamp-2">Discover verified bank and DRT auction properties. Find high-value investment opportunities...</p>
-                </div>
+                  <div>
+                    <h3 className="text-[17px] font-bold text-slate-900 dark:text-white mb-1">Auction Properties</h3>
+                    <p className="text-slate-600 dark:text-[#B8CDF4] text-[13px] leading-snug max-w-[280px] line-clamp-2">Discover verified bank and DRT auction properties. Find high-value investment opportunities...</p>
+                  </div>
              </div>
              <span className="text-[#0D1931] dark:text-[#B8CDF4] group-hover:text-[#0E9B00] transition-colors hidden md:block text-2xl font-light pr-4">›</span>
           </Link>
@@ -55,10 +55,10 @@ export default function ExplorePlatformSection() {
           <Link href="/ai-insights" className="bg-white dark:bg-[#0D1931] rounded-[24px] p-3 flex items-center justify-between hover:-translate-y-1 transition-transform border border-white/5 group flex-1">
              <div className="flex items-center gap-5">
                 <img src="https://real-estate-marketplace-uploads.s3.ap-south-1.amazonaws.com/static-assets/images/explore-ai.png" alt="AI Scoring" className="w-[132px] h-[120px] rounded-[16px] object-cover flex-shrink-0" />
-                <div>
-                  <h3 className="text-[17px] font-bold text-white mb-1">AI Scoring</h3>
-                  <p className="text-[#0D1931] dark:text-[#B8CDF4] text-[13px] leading-snug max-w-[280px] line-clamp-2">Make smarter property decisions with AI insights. Analyze every property with data-driven confidence.</p>
-                </div>
+                  <div>
+                    <h3 className="text-[17px] font-bold text-slate-900 dark:text-white mb-1">AI Scoring</h3>
+                    <p className="text-slate-600 dark:text-[#B8CDF4] text-[13px] leading-snug max-w-[280px] line-clamp-2">Make smarter property decisions with AI insights. Analyze every property with data-driven confidence.</p>
+                  </div>
              </div>
              <span className="text-[#0D1931] dark:text-[#B8CDF4] group-hover:text-[#0E9B00] transition-colors hidden md:block text-2xl font-light pr-4">›</span>
           </Link>
