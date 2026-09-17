@@ -6,6 +6,7 @@ import { agentAPI, uploadAPI } from '@/services/api';
 import toast from 'react-hot-toast';
 import { FiPlus, FiTrash2, FiUsers, FiSave } from 'react-icons/fi';
 import ImageCropperModal from '@/components/common/ImageCropperModal';
+import CircularProgress from '@/components/common/CircularProgress';
 
 export default function AgentProfilePage() {
   const router = useRouter();
@@ -20,6 +21,7 @@ export default function AgentProfilePage() {
   const [editForm, setEditForm] = useState({});
   const [uploadingLogo, setUploadingLogo] = useState(false);
   const [uploadingCover, setUploadingCover] = useState(false);
+  const [completion, setCompletion] = useState(0);
 
   // Cropper State
   const [cropperState, setCropperState] = useState({
@@ -49,6 +51,12 @@ export default function AgentProfilePage() {
         setAgent(agentData);
         setEditForm(agentData);
         setTeamMembers(agentData.teamMembers || []);
+        try {
+          const compRes = await agentAPI.getCompletion(agentData._id);
+          setCompletion(compRes.data?.data?.percentage || 0);
+        } catch (e) {
+          console.error('Failed to load completion', e);
+        }
       } else {
         router.replace('/dashboard/agent-verification');
       }
@@ -172,15 +180,21 @@ export default function AgentProfilePage() {
                 <img src={agent.coverImage} alt="Cover" className="w-full h-full object-cover" />
               </div>
             )}
-            <div className="flex items-center gap-6 mb-8">
-              {agent.logo && (
-                <div className="w-20 h-20 bg-white dark:bg-[#112240] rounded-xl border border-slate-200 dark:border-white/5 shadow-sm p-2 flex shrink-0 items-center justify-center overflow-hidden">
-                  <img src={agent.logo} alt="Logo" className="w-full h-full object-contain" />
+            <div className="flex items-center justify-between gap-6 mb-8 flex-wrap">
+              <div className="flex items-center gap-6">
+                {agent.logo && (
+                  <div className="w-20 h-20 bg-white dark:bg-[#112240] rounded-xl border border-slate-200 dark:border-white/5 shadow-sm p-2 flex shrink-0 items-center justify-center overflow-hidden">
+                    <img src={agent.logo} alt="Logo" className="w-full h-full object-contain" />
+                  </div>
+                )}
+                <div>
+                  <h1 className="text-3xl font-extrabold text-slate-900 dark:text-white mb-2">Agent Profile</h1>
+                  <p className="text-slate-600 dark:text-[#B8CDF4]">Manage your agency details and team members.</p>
                 </div>
-              )}
-              <div>
-                <h1 className="text-3xl font-extrabold text-slate-900 dark:text-white mb-2">Agent Profile</h1>
-                <p className="text-slate-600 dark:text-[#B8CDF4]">Manage your agency details and team members.</p>
+              </div>
+              
+              <div className="flex shrink-0">
+                <CircularProgress percentage={completion} size={64} strokeWidth={5} label="Profile Completion" />
               </div>
             </div>
             

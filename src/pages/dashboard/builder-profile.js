@@ -6,6 +6,7 @@ import { builderAPI, uploadAPI } from '@/services/api';
 import toast from 'react-hot-toast';
 import { FiPlus, FiTrash2, FiAward, FiCheckCircle, FiEdit2, FiX, FiImage, FiUploadCloud } from 'react-icons/fi';
 import ImageCropperModal from '@/components/common/ImageCropperModal';
+import CircularProgress from '@/components/common/CircularProgress';
 import PortfolioGallery from '@/components/common/PortfolioGallery';
 
 export default function BuilderProfilePage() {
@@ -25,6 +26,7 @@ export default function BuilderProfilePage() {
   const [saving, setSaving] = useState(false);
   const [uploadingLogo, setUploadingLogo] = useState(false);
   const [uploadingCover, setUploadingCover] = useState(false);
+  const [completion, setCompletion] = useState(0);
 
   // Services state
   const [services, setServices] = useState([]);
@@ -63,10 +65,17 @@ export default function BuilderProfilePage() {
   const fetchProfile = async () => {
     try {
       const res = await builderAPI.getMyProfile();
-      if (res.data.data) {
-        setBuilder(res.data.data);
-        setEditForm(res.data.data);
-        setServices(res.data.data.services || []);
+      const builderData = res.data.data;
+      if (builderData) {
+        setBuilder(builderData);
+        setEditForm(builderData);
+        setServices(builderData.services || []);
+        try {
+          const compRes = await builderAPI.getCompletion(builderData._id);
+          setCompletion(compRes.data?.data?.percentage || 0);
+        } catch (e) {
+          console.error('Failed to load completion', e);
+        }
       } else {
         router.replace('/dashboard/builder-verification');
       }
@@ -326,17 +335,22 @@ export default function BuilderProfilePage() {
               <div className="px-8 pb-8 relative z-10 pt-6">
                 <div className="flex justify-between items-start">
                   <div className="flex flex-col gap-4 items-start">
-                    <div className="w-24 h-24 rounded-xl bg-white dark:bg-[#112240] p-1 border-4 border-slate-100 dark:border-white/5 shadow-lg shrink-0 overflow-hidden">
-                      {builder.logo ? (
-                        <img src={builder.logo} alt="Logo" className="w-full h-full object-cover rounded-lg" />
-                      ) : (
-                        <div className="w-full h-full bg-brand-50 dark:bg-brand-900/30 text-brand-600 flex items-center justify-center rounded-lg text-2xl font-bold">
-                          {builder.name?.charAt(0)}
-                        </div>
-                      )}
+                    <div className="flex gap-6 items-center">
+                      <div className="w-24 h-24 rounded-xl bg-white dark:bg-[#112240] p-1 border-4 border-slate-100 dark:border-white/5 shadow-lg shrink-0 overflow-hidden">
+                        {builder.logo ? (
+                          <img src={builder.logo} alt="Logo" className="w-full h-full object-cover rounded-lg" />
+                        ) : (
+                          <div className="w-full h-full bg-brand-50 dark:bg-brand-900/30 text-brand-600 flex items-center justify-center rounded-lg text-2xl font-bold">
+                            {builder.name?.charAt(0)}
+                          </div>
+                        )}
+                      </div>
+                      <div className="hidden md:block">
+                        <CircularProgress percentage={completion} size={64} strokeWidth={5} label="Profile Completion" />
+                      </div>
                     </div>
-                    <div className="pb-2">
-                      <h1 className="text-2xl font-extrabold text-slate-900 dark:text-white flex items-center gap-2">
+                    <div>
+                      <h1 className="text-3xl font-extrabold text-slate-900 dark:text-white flex items-center gap-2">
                         {builder.name} 
                         {builder.isVerified && <FiCheckCircle className="text-brand-500 size-5" />}
                       </h1>
