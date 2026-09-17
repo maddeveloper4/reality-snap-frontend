@@ -571,35 +571,46 @@ export default function BuilderProfilePage() {
               {builder.portfolio?.length > 0 ? (
                 <div className="grid sm:grid-cols-2 gap-6">
                   {builder.portfolio.map((item) => (
-                    <div key={item._id} className="border border-slate-200 dark:border-white/5 rounded-xl overflow-hidden">
-                      {item.images?.length > 0 && (
-                        <div className="grid grid-cols-3 gap-1 h-32">
-                          {item.images.slice(0, 3).map((img, i) => (
-                            <img key={i} src={img} alt={item.title} className="w-full h-full object-cover" />
-                          ))}
+                    <div key={item._id} className="border border-slate-200 dark:border-white/5 rounded-2xl overflow-hidden bg-white dark:bg-[#112240] shadow-sm hover:shadow-md transition-shadow group flex flex-col">
+                      {item.images?.length > 0 ? (
+                        <div className="relative h-48 overflow-hidden bg-slate-100 dark:bg-slate-800">
+                          <img src={item.images[0]} alt={item.title} className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500" />
+                          {item.images.length > 1 && (
+                            <div className="absolute bottom-2 right-2 px-2 py-1 bg-black/60 backdrop-blur-sm text-white text-[10px] font-bold rounded-lg flex items-center gap-1">
+                              <FiImage size={12} /> +{item.images.length - 1}
+                            </div>
+                          )}
+                        </div>
+                      ) : (
+                        <div className="h-48 bg-slate-50 dark:bg-slate-800/50 flex items-center justify-center border-b border-slate-100 dark:border-white/5">
+                          <FiGrid size={32} className="text-slate-300 dark:text-slate-600" />
                         </div>
                       )}
-                      <div className="p-4">
-                        <h3 className="font-bold text-slate-900 dark:text-white text-sm mb-1">{item.title}</h3>
-                        {item.description && <p className="text-xs text-slate-500 dark:text-[#B8CDF4] mb-2">{item.description}</p>}
-                        <div className="flex items-center gap-3 text-xs text-slate-400">
-                          {item.location && <span>📍 {item.location}</span>}
-                          {item.completionYear && <span>📅 {item.completionYear}</span>}
-                          {item.images?.length > 0 && <span>🖼 {item.images.length} photos</span>}
-                        </div>
-                        <div className="mt-3 flex justify-end gap-2">
-                          <button
-                            onClick={() => { setPortfolioForm({ title: item.title, description: item.description || '', completionYear: item.completionYear || '', location: item.location || '' }); setPortfolioImages(item.images || []); setEditingPortfolioId(item._id); setShowPortfolioModal(true); }}
-                            className="text-brand-600 hover:text-brand-700 text-xs font-bold flex items-center gap-1"
-                          >
-                            <FiEdit2 size={12} /> Edit
-                          </button>
-                          <button
-                            onClick={() => handleDeletePortfolioItem(item._id)}
-                            className="text-red-500 hover:text-red-700 text-xs font-bold flex items-center gap-1"
-                          >
-                            <FiTrash2 size={12} /> Remove
-                          </button>
+                      <div className="p-5 flex flex-col flex-1">
+                        <h3 className="font-bold text-slate-900 dark:text-white text-lg mb-1.5 leading-snug">{item.title}</h3>
+                        {item.description && <p className="text-sm text-slate-500 dark:text-[#B8CDF4] mb-4 line-clamp-2 leading-relaxed">{item.description}</p>}
+                        
+                        <div className="mt-auto pt-4 border-t border-slate-100 dark:border-white/5 flex items-center justify-between">
+                          <div className="flex items-center gap-3 text-[11px] font-semibold text-slate-500 dark:text-[#B8CDF4]">
+                            {item.location && <span className="flex items-center gap-1 px-2 py-1 bg-slate-50 dark:bg-slate-800 rounded-md"><FiMapPin className="text-brand-500" /> {item.location}</span>}
+                            {item.completionYear && <span className="flex items-center gap-1 px-2 py-1 bg-slate-50 dark:bg-slate-800 rounded-md"><FiCalendar className="text-brand-500" /> {item.completionYear}</span>}
+                          </div>
+                          <div className="flex justify-end gap-2 shrink-0">
+                            <button
+                              onClick={() => { setPortfolioForm({ title: item.title, description: item.description || '', completionYear: item.completionYear || '', location: item.location || '' }); setPortfolioImages(item.images || []); setEditingPortfolioId(item._id); setShowPortfolioModal(true); }}
+                              className="w-8 h-8 flex items-center justify-center rounded-lg bg-slate-50 dark:bg-slate-800 text-brand-600 hover:bg-brand-50 hover:text-brand-700 transition-colors"
+                              title="Edit Project"
+                            >
+                              <FiEdit2 size={14} />
+                            </button>
+                            <button
+                              onClick={() => handleDeletePortfolioItem(item._id)}
+                              className="w-8 h-8 flex items-center justify-center rounded-lg bg-slate-50 dark:bg-slate-800 text-red-500 hover:bg-red-50 transition-colors"
+                              title="Remove Project"
+                            >
+                              <FiTrash2 size={14} />
+                            </button>
+                          </div>
                         </div>
                       </div>
                     </div>
