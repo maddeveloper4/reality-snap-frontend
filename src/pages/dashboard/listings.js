@@ -265,12 +265,21 @@ export default function DashboardListings() {
                               <div className="flex items-center gap-2">
                                 {(() => {
                                   const p = getProgress(property);
-                                  let color = 'bg-red-50 text-red-600 border-red-200 dark:bg-red-900/20 dark:border-red-800';
-                                  if (p >= 100) color = 'bg-green-50 text-green-600 border-green-200 dark:bg-green-900/20 dark:border-green-800';
-                                  else if (p >= 50) color = 'bg-amber-50 text-amber-600 border-amber-200 dark:bg-amber-900/20 dark:border-amber-800';
-                                  
+                                  // Red: ≤20% | Yellow: 21–79% | Green: ≥80%
+                                  let badgeStyle, dotColor;
+                                  if (p >= 80) {
+                                    badgeStyle = 'bg-[#ECFCE6] text-[#0E9B00] border-[#B8F0AA] dark:bg-[#0E9B00]/10 dark:border-[#0E9B00]/30 dark:text-[#4ade80]';
+                                    dotColor = '#0E9B00';
+                                  } else if (p > 20) {
+                                    badgeStyle = 'bg-[#FFFBEB] text-[#B45309] border-[#FDE68A] dark:bg-yellow-900/20 dark:border-yellow-700/40 dark:text-yellow-400';
+                                    dotColor = '#EAB308';
+                                  } else {
+                                    badgeStyle = 'bg-[#FEF2F2] text-[#DC2626] border-[#FECACA] dark:bg-red-900/20 dark:border-red-800/40 dark:text-red-400';
+                                    dotColor = '#EF4444';
+                                  }
                                   return (
-                                    <span className={`text-[10px] font-bold px-2 py-0.5 rounded-md border ${color}`}>
+                                    <span className={`inline-flex items-center gap-1.5 text-[10px] font-bold px-2 py-0.5 rounded-md border ${badgeStyle}`}>
+                                      <span className="w-1.5 h-1.5 rounded-full flex-shrink-0" style={{ backgroundColor: dotColor }} />
                                       {p}% Complete
                                     </span>
                                   );
