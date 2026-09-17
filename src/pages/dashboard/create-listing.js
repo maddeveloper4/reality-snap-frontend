@@ -317,11 +317,11 @@ export default function CreateListingPage() {
           <div className="space-y-4">
             <div>
               <label className={labelClass}>Title <span className="text-red-500">*</span></label>
-              <input value={form.title} onChange={(e) => updateForm('title', e.target.value)} placeholder="e.g. Spacious 3 BHK Apartment in Jubilee Hills" className={inputClass} />
+              <input value={form.title} onChange={(e) => updateForm('title', e.target.value)} required minLength={5} placeholder="e.g. Spacious 3 BHK Apartment in Jubilee Hills" className={inputClass} />
             </div>
             <div>
               <label className={labelClass}>Description <span className="text-red-500">*</span></label>
-              <textarea value={form.description} onChange={(e) => updateForm('description', e.target.value)} rows={4} placeholder="Describe the property in detail..." className={inputClass} />
+              <textarea value={form.description} onChange={(e) => updateForm('description', e.target.value)} required minLength={10} rows={4} placeholder="Describe the property in detail..." className={inputClass} />
             </div>
             <div className="grid grid-cols-2 md:grid-cols-4 gap-4">
               <div><label className={labelClass}>Bedrooms</label><input type="number" value={form.bedrooms} onChange={(e) => updateForm('bedrooms', e.target.value)} className={inputClass} /></div>
@@ -414,16 +414,16 @@ export default function CreateListingPage() {
             <div className="grid grid-cols-2 gap-4">
               <div><label className={labelClass}>Street</label><input value={form.address.street} onChange={(e) => updateForm('address.street', e.target.value)} className={inputClass} /></div>
               <div>
-                <label className={labelClass}>Locality *</label>
-                <input list="hyd-localities" value={form.address.locality} onChange={(e) => updateForm('address.locality', e.target.value)} required placeholder="e.g. Gachibowli" className={inputClass} />
+                <label className={labelClass}>Locality <span className="text-red-500">*</span></label>
+                <input list="hyd-localities" value={form.address.locality} onChange={(e) => updateForm('address.locality', e.target.value)} required minLength={1} placeholder="e.g. Gachibowli" className={inputClass} />
                 <datalist id="hyd-localities">{HYDERABAD_LOCALITIES.map((loc) => <option key={loc} value={loc} />)}</datalist>
               </div>
               <div>
-                <label className={labelClass}>City *</label>
+                <label className={labelClass}>City <span className="text-red-500">*</span></label>
                 <div className={lockedClass} title="This marketplace operates in Hyderabad only"><FiLock size={13} /> {CITY}</div>
               </div>
               <div>
-                <label className={labelClass}>State *</label>
+                <label className={labelClass}>State <span className="text-red-500">*</span></label>
                 <div className={lockedClass}><FiLock size={13} /> {STATE}</div>
               </div>
               <div><label className={labelClass}>Pincode</label><input value={form.address.pincode} onChange={(e) => updateForm('address.pincode', e.target.value)} className={inputClass} /></div>
@@ -551,8 +551,8 @@ export default function CreateListingPage() {
         {step === 4 && (
           <div className="space-y-4">
             <div className="grid grid-cols-2 gap-4">
-              <div><label className={labelClass}>Price (INR) *</label><input type="number" value={form.price} onChange={(e) => updateForm('price', e.target.value)} required className={inputClass} /></div>
-              <div><label className={labelClass}>Size *</label><div className="flex gap-2"><input type="number" value={form.size} onChange={(e) => updateForm('size', e.target.value)} required className={inputClass} /><select value={form.sizeUnit} onChange={(e) => updateForm('sizeUnit', e.target.value)} className="px-3 py-2 rounded-lg border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-800 text-sm"><option value="sqft">sqft</option><option value="sqm">sqm</option><option value="acres">acres</option></select></div></div>
+              <div><label className={labelClass}>Price (INR) <span className="text-red-500">*</span></label><input type="number" min={1} value={form.price} onChange={(e) => updateForm('price', e.target.value)} required className={inputClass} /></div>
+              <div><label className={labelClass}>Size <span className="text-red-500">*</span></label><div className="flex gap-2"><input type="number" min={1} value={form.size} onChange={(e) => updateForm('size', e.target.value)} required className={inputClass} /><select value={form.sizeUnit} onChange={(e) => updateForm('sizeUnit', e.target.value)} className="px-3 py-2 rounded-lg border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-800 text-sm"><option value="sqft">sqft</option><option value="sqm">sqm</option><option value="acres">acres</option></select></div></div>
             </div>
             <div className="grid grid-cols-2 gap-4">
               <div><label className={labelClass}>Covered Parking</label><input type="number" value={form.parking.covered} onChange={(e) => setForm({ ...form, parking: { ...form.parking, covered: e.target.value } })} className={inputClass} /></div>

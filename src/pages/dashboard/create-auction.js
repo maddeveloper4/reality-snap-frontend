@@ -144,11 +144,13 @@ export default function CreateAuctionPage() {
                 </div>
 
                 <div>
-                  <label className="block text-sm font-medium text-slate-700 dark:text-slate-300 mb-2">Reserve Price (₹)</label>
+                  <label className="block text-sm font-medium text-slate-700 dark:text-slate-300 mb-2">Reserve Price (₹) <span className="text-red-500">*</span></label>
                   <div className="relative">
                     <FiDollarSign className="absolute left-3 top-1/2 -translate-y-1/2 text-slate-400" />
                     <input 
                       type="number" 
+                      min={1}
+                      required
                       placeholder="e.g. 15000000"
                       value={form.reservePrice}
                       onChange={(e) => setForm({...form, reservePrice: e.target.value})}
@@ -163,6 +165,7 @@ export default function CreateAuctionPage() {
                   <label className="block text-sm font-medium text-slate-700 dark:text-slate-300 mb-2">Custom Auction ID (Optional)</label>
                   <input
                     type="text"
+                    maxLength={100}
                     value={form.auctionId}
                     onChange={(e) => setForm({ ...form, auctionId: e.target.value })}
                     className="w-full px-4 py-2.5 rounded-lg border border-slate-300 dark:border-slate-600 bg-white dark:bg-slate-800 text-slate-900 dark:text-white focus:ring-2 focus:ring-brand-500"
@@ -203,6 +206,7 @@ export default function CreateAuctionPage() {
                   <label className="block text-sm font-medium text-slate-700 dark:text-slate-300 mb-2">Auction Terms & Conditions</label>
                   <textarea 
                     rows={4}
+                    maxLength={3000}
                     placeholder="Enter any specific terms for this auction..."
                     value={form.terms}
                     onChange={(e) => setForm({...form, terms: e.target.value})}

@@ -318,11 +318,11 @@ export default function VendorListingPage() {
                   {step === 0 && (
                     <div className="space-y-4">
                 <div>
-                  <label className={labelClass}>Company / Business Name *</label>
+                  <label className={labelClass}>Company / Business Name <span className="text-red-500">*</span></label>
                   <input value={form.name} onChange={(e) => updateForm('name', e.target.value)} placeholder="e.g. DesignCraft Interiors" className={inputClass} />
                 </div>
                 <div>
-                  <label className={labelClass}>Category *</label>
+                  <label className={labelClass}>Category <span className="text-red-500">*</span></label>
                   <div className="grid grid-cols-2 md:grid-cols-3 gap-2">
                     {VENDOR_CATEGORIES.map((c) => (
                       <button key={c.id} type="button" onClick={() => updateForm('category', c.id)} className={`px-4 py-3 rounded-lg text-sm font-medium border ${form.category === c.id ? 'border-brand-500 bg-brand-50 dark:bg-brand-900/20 text-brand-600' : 'border-slate-200 dark:border-slate-700 text-slate-600 dark:text-slate-300'}`}>
@@ -332,7 +332,7 @@ export default function VendorListingPage() {
                   </div>
                 </div>
                 <div>
-                  <label className={labelClass}>Description *</label>
+                  <label className={labelClass}>Description <span className="text-red-500">*</span></label>
                   <textarea value={form.description} onChange={(e) => updateForm('description', e.target.value)} rows={4} placeholder="Describe your services, specialities, and what sets you apart..." className={inputClass} />
                 </div>
               </div>
@@ -358,18 +358,18 @@ export default function VendorListingPage() {
                 <div className="grid grid-cols-2 gap-4">
                   <div className="col-span-2"><label className={labelClass}>Street / Office Address</label><input value={form.address.street} onChange={(e) => updateForm('address.street', e.target.value)} className={inputClass} /></div>
                   <div>
-                    <label className={labelClass}>City *</label>
+                    <label className={labelClass}>City <span className="text-red-500">*</span></label>
                     <div className={lockedClass} title="This marketplace operates in Hyderabad only"><FiLock size={13} /> {CITY}</div>
                   </div>
                   <div>
-                    <label className={labelClass}>State *</label>
+                    <label className={labelClass}>State <span className="text-red-500">*</span></label>
                     <div className={lockedClass}><FiLock size={13} /> {STATE}</div>
                   </div>
                   <div><label className={labelClass}>Pincode</label><input value={form.address.pincode} onChange={(e) => updateForm('address.pincode', e.target.value)} className={inputClass} /></div>
                 </div>
                 <div className="grid grid-cols-2 gap-4 pt-2 border-t border-slate-100 dark:border-slate-700">
-                  <div><label className={labelClass}>Contact Email</label><input type="email" value={form.contactEmail} onChange={(e) => updateForm('contactEmail', e.target.value)} placeholder="contact@business.com" className={inputClass} /></div>
-                  <div><label className={labelClass}>Contact Phone</label><input value={form.contactPhone} onChange={(e) => updateForm('contactPhone', e.target.value)} placeholder="+91 98765 43210" className={inputClass} /></div>
+                  <div><label className={labelClass}>Contact Email <span className="text-red-500">*</span></label><input type="email" value={form.contactEmail} onChange={(e) => updateForm('contactEmail', e.target.value)} required placeholder="contact@business.com" className={inputClass} /></div>
+                  <div><label className={labelClass}>Contact Phone <span className="text-red-500">*</span></label><input type="tel" minLength={5} value={form.contactPhone} onChange={(e) => updateForm('contactPhone', e.target.value)} required placeholder="+91 98765 43210" className={inputClass} /></div>
                   <div><label className={labelClass}>WhatsApp Number</label><input value={form.whatsappNumber} onChange={(e) => updateForm('whatsappNumber', e.target.value)} placeholder="+91 98765 43210" className={inputClass} /></div>
                 </div>
               </div>
