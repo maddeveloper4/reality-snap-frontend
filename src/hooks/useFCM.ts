@@ -39,10 +39,20 @@ export function useFCM(onToken?: (token: string) => void, enabled = false) {
 
         // Get the FCM device token
         if (!tokenSentRef.current) {
-          const token = await getToken(messaging!, {
-            vapidKey: VAPID_KEY,
-            serviceWorkerRegistration: registration,
-          });
+          if (!VAPID_KEY) {
+            console.warn('[FCM] VAPID_KEY is missing. Push notifications disabled.');
+            return;
+          }
+          let token = null;
+          try {
+            token = await getToken(messaging!, {
+              vapidKey: VAPID_KEY,
+              serviceWorkerRegistration: registration,
+            });
+          } catch (tokenErr: any) {
+            console.warn('[FCM] Token generation failed. Firebase project might lack permissions:', tokenErr.message);
+            return;
+          }
 
           if (token) {
             tokenSentRef.current = true;
