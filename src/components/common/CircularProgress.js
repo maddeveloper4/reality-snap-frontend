@@ -7,7 +7,7 @@ export default function CircularProgress({
   label = "Completion",
   showLabel = true
 }) {
-  const [offset, setOffset] = useState(0);
+  const [offset, setOffset] = useState(null);
   const center = size / 2;
   const radius = center - strokeWidth;
   const circumference = 2 * Math.PI * radius;
@@ -23,23 +23,27 @@ export default function CircularProgress({
   }, [percentage, circumference]);
 
   // Determine color based on threshold matching the requested logic
-  let colorClass = 'text-red-500'; // <= 20%
-  if (percentage >= 80) colorClass = 'text-[#0E9B00]';
-  else if (percentage > 20) colorClass = 'text-yellow-500'; // 21-79%
+  let colorClass = '#ef4444'; // text-red-500
+  if (percentage >= 80) colorClass = '#0E9B00';
+  else if (percentage > 20) colorClass = '#eab308'; // text-yellow-500
 
   return (
     <div className="flex flex-col items-center justify-center">
       <div className="relative" style={{ width: size, height: size }}>
         {/* Background Track */}
-        <svg className="w-full h-full transform -rotate-90">
+        <svg 
+          className="w-full h-full transform -rotate-90"
+          width={size}
+          height={size}
+          viewBox={`0 0 ${size} ${size}`}
+        >
           <circle
             cx={center}
             cy={center}
             r={radius}
             fill="transparent"
-            stroke="currentColor"
+            stroke="#E2E8F0"
             strokeWidth={strokeWidth}
-            className="text-slate-200 dark:text-white/10"
           />
           {/* Progress Ring */}
           <circle
@@ -47,12 +51,12 @@ export default function CircularProgress({
             cy={center}
             r={radius}
             fill="transparent"
-            stroke="currentColor"
+            stroke={colorClass}
             strokeWidth={strokeWidth}
             strokeDasharray={circumference}
-            strokeDashoffset={offset || circumference}
+            strokeDashoffset={offset !== null ? offset : circumference}
             strokeLinecap="round"
-            className={`transition-all duration-1000 ease-out ${colorClass}`}
+            className="transition-all duration-1000 ease-out"
           />
         </svg>
         
