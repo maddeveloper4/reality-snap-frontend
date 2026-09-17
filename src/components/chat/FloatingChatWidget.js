@@ -198,9 +198,16 @@ export default function FloatingChatWidget() {
                         <FiUser />
                       </div>
                       <div className="flex-1 overflow-hidden">
-                        <div className="font-bold text-sm truncate dark:text-white">
-                          {conv.type === 'support' ? 'Support Team' : 'Property Inquiry'}
-                        </div>
+                        {(() => {
+                          const otherParticipant = conv.participants?.find(p => p._id !== user._id) || conv.participants?.[0];
+                          const isSupport = otherParticipant?.role === 'admin';
+                          const title = isSupport ? 'Support Team' : (conv.property?.title || otherParticipant?.name || 'Conversation');
+                          return (
+                            <div className="font-bold text-sm truncate dark:text-white">
+                              {title}
+                            </div>
+                          );
+                        })()}
                         <div className="text-xs text-slate-500 dark:text-slate-400 truncate">
                           {conv.lastMessage?.content || 'Started a conversation'}
                         </div>
@@ -219,20 +226,27 @@ export default function FloatingChatWidget() {
             </div>
           ) : (
             <div className="flex flex-col space-y-4">
-              {messages.map((msg, i) => {
-                const senderId = typeof msg.sender === 'object' ? msg.sender?._id : msg.sender;
-                const isMe = senderId === user._id;
-                return (
-                  <div key={msg._id || i} className={`flex flex-col ${isMe ? 'items-end' : 'items-start'}`}>
-                    <div className={`max-w-[85%] rounded-2xl p-3 text-sm ${isMe ? 'bg-brand-600 text-white rounded-br-sm' : 'bg-white dark:bg-slate-700 border border-slate-100 dark:border-slate-600 text-slate-900 dark:text-white rounded-bl-sm shadow-sm'}`}>
-                      {msg.content}
+              {messages.length === 0 ? (
+                <div className="flex-1 flex flex-col items-center justify-center text-slate-500 dark:text-slate-400 py-10">
+                  <FiMessageSquare size={32} className="mb-2 opacity-50" />
+                  <p className="text-sm">No messages yet. Send a message to start the conversation!</p>
+                </div>
+              ) : (
+                messages.map((msg, i) => {
+                  const senderId = typeof msg.sender === 'object' ? msg.sender?._id : msg.sender;
+                  const isMe = senderId === user._id;
+                  return (
+                    <div key={msg._id || i} className={`flex flex-col ${isMe ? 'items-end' : 'items-start'}`}>
+                      <div className={`max-w-[85%] rounded-2xl p-3 text-sm ${isMe ? 'bg-brand-600 text-white rounded-br-sm' : 'bg-white dark:bg-slate-700 border border-slate-100 dark:border-slate-600 text-slate-900 dark:text-white rounded-bl-sm shadow-sm'}`}>
+                        {msg.content}
+                      </div>
+                      <span className="text-[10px] text-slate-400 mt-1">
+                        {new Date(msg.createdAt).toLocaleTimeString([], {hour: '2-digit', minute:'2-digit'})}
+                      </span>
                     </div>
-                    <span className="text-[10px] text-slate-400 mt-1">
-                      {new Date(msg.createdAt).toLocaleTimeString([], {hour: '2-digit', minute:'2-digit'})}
-                    </span>
-                  </div>
-                )
-              })}
+                  )
+                })
+              )}
               <div ref={messagesEndRef} />
             </div>
           )}
