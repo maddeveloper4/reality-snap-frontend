@@ -164,14 +164,14 @@ export default function FloatingChatWidget() {
             {activeConversation && (
               <button
                 onClick={() => setActiveConversation(null)}
-                className="flex items-center gap-1 px-2 py-1 hover:bg-white dark:bg-slate-900/20 rounded-lg text-sm font-medium transition-colors"
+                className="flex items-center gap-1 px-2 py-1 hover:bg-white/20 dark:hover:bg-slate-900/20 rounded-lg text-sm font-medium transition-colors"
                 aria-label="Back to conversations"
               >
                 <FiArrowLeft size={16} />
                 <span>Back</span>
               </button>
             )}
-            <button onClick={() => setIsOpen(false)} className="p-1 hover:bg-white dark:bg-slate-900/20 rounded">
+            <button onClick={() => setIsOpen(false)} className="p-1 hover:bg-white/20 dark:hover:bg-slate-900/20 rounded transition-colors">
               <FiX size={18} />
             </button>
           </div>
