@@ -12,13 +12,13 @@ export default function ExplorePlatformSection() {
       
       <div className="flex flex-col lg:flex-row gap-6 mb-20">
         {/* Featured Left Card - Vendors */}
-        <Link href="/vendors" className="flex-[1.5] bg-[#f0f8f1] rounded-[24px] p-8 md:p-10 flex flex-col justify-between hover:shadow-xl transition-shadow border border-slate-100 dark:border-slate-800/50 min-h-[420px] relative overflow-hidden group">
+        <Link href="/vendors" className="flex-[1.5] bg-[#f0f8f1] rounded-[24px] p-8 md:p-10 flex flex-col justify-between hover:shadow-xl transition-shadow border border-slate-100 dark:border-white/5 min-h-[420px] relative overflow-hidden group">
           <div className="absolute inset-0 bg-[url('https://real-estate-marketplace-uploads.s3.ap-south-1.amazonaws.com/static-assets/images/vendor-marketplace.jpg')] bg-cover bg-right z-0 transition-transform duration-700 group-hover:scale-105"></div>
           <div className="absolute inset-0 bg-gradient-to-r from-[#f0f8f1] via-[#f0f8f1]/95 to-transparent w-full md:w-3/4 z-0"></div>
           
           <div className="relative z-10 w-full max-w-sm">
             <h3 className="text-2xl font-bold text-slate-900 dark:text-white mb-3">Vendors Marketplace</h3>
-            <p className="text-slate-600 dark:text-slate-300 mb-6 leading-relaxed text-[15px]">Property management, interiors, vastu, furniture, electrical, decor, flooring & tiles.</p>
+            <p className="text-slate-600 dark:text-[#B8CDF4] mb-6 leading-relaxed text-[15px]">Property management, interiors, vastu, furniture, electrical, decor, flooring & tiles.</p>
             <div className="flex flex-col gap-3 mb-8">
                <span className="flex items-center gap-2 font-bold text-green-800 text-[13px]"><FiTool className="text-green-600"/> 1200+ Verified Vendors</span>
                <span className="flex items-center gap-2 font-bold text-green-800 text-[13px]"><FiTool className="text-green-600"/> Transparent Pricing</span>
@@ -67,7 +67,7 @@ export default function ExplorePlatformSection() {
       
       {/* Stats Cards Section */}
       <div className="grid grid-cols-2 md:grid-cols-4 gap-6 max-w-5xl mx-auto">
-        <div className="bg-white dark:bg-ink-900 p-8 rounded-[24px] shadow-[0_48px_80px_0_rgba(17,12,46,0.15)] flex flex-col items-center justify-center text-center">
+        <div className="bg-white dark:bg-[#112240] p-8 rounded-[24px] shadow-[0_48px_80px_0_rgba(17,12,46,0.15)] flex flex-col items-center justify-center text-center">
           <div className="w-12 h-12 bg-green-50 text-[#0E9B00] rounded-full flex items-center justify-center mb-4">
             <FaHome size={20} />
           </div>
@@ -75,7 +75,7 @@ export default function ExplorePlatformSection() {
           <p className="text-[10px] font-bold text-slate-400 uppercase tracking-wider">Properties Listed</p>
         </div>
         
-        <div className="bg-white dark:bg-ink-900 p-8 rounded-[24px] shadow-[0_48px_80px_0_rgba(17,12,46,0.15)] flex flex-col items-center justify-center text-center">
+        <div className="bg-white dark:bg-[#112240] p-8 rounded-[24px] shadow-[0_48px_80px_0_rgba(17,12,46,0.15)] flex flex-col items-center justify-center text-center">
           <div className="w-12 h-12 bg-green-50 text-[#0E9B00] rounded-full flex items-center justify-center mb-4">
             <FaMapMarkerAlt size={20} />
           </div>
@@ -83,7 +83,7 @@ export default function ExplorePlatformSection() {
           <p className="text-[10px] font-bold text-slate-400 uppercase tracking-wider">Prime Locations</p>
         </div>
         
-        <div className="bg-white dark:bg-ink-900 p-8 rounded-[24px] shadow-[0_48px_80px_0_rgba(17,12,46,0.15)] flex flex-col items-center justify-center text-center">
+        <div className="bg-white dark:bg-[#112240] p-8 rounded-[24px] shadow-[0_48px_80px_0_rgba(17,12,46,0.15)] flex flex-col items-center justify-center text-center">
           <div className="w-12 h-12 bg-green-50 text-[#0E9B00] rounded-full flex items-center justify-center mb-4">
             <FaSmile size={20} />
           </div>
@@ -91,7 +91,7 @@ export default function ExplorePlatformSection() {
           <p className="text-[10px] font-bold text-slate-400 uppercase tracking-wider">Happy Buyers</p>
         </div>
         
-        <div className="bg-white dark:bg-ink-900 p-8 rounded-[24px] shadow-[0_48px_80px_0_rgba(17,12,46,0.15)] flex flex-col items-center justify-center text-center">
+        <div className="bg-white dark:bg-[#112240] p-8 rounded-[24px] shadow-[0_48px_80px_0_rgba(17,12,46,0.15)] flex flex-col items-center justify-center text-center">
           <div className="w-12 h-12 bg-green-50 text-[#0E9B00] rounded-full flex items-center justify-center mb-4">
             <FaStar size={20} />
           </div>
