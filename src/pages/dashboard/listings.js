@@ -4,7 +4,7 @@ import { useRouter } from 'next/router';
 import { useAuth } from '@/context/AuthContext';
 import { propertyAPI, aiAPI, paymentAPI, uploadAPI } from '@/services/api';
 import { formatPrice } from '@/utils/cn';
-import { FiDollarSign, FiPlus, FiEdit2, FiTrash2, FiEye, FiHome,  FiStar, FiZap, FiUploadCloud, FiImage, FiX } from 'react-icons/fi';
+import { FiDollarSign, FiPlus, FiEdit2, FiTrash2, FiEye, FiHome,  FiStar, FiZap, FiUploadCloud, FiImage, FiX, FiRefreshCw } from 'react-icons/fi';
 import toast from 'react-hot-toast';
  
 const loadRazorpay = () => {
@@ -44,6 +44,29 @@ export default function DashboardListings() {
     else if (user.role === 'vendor') router.replace('/dashboard/vendor-listings');
     else fetchListings();
   }, [user]);
+
+  const getProgress = (prop) => {
+    const requiredFields = [
+      prop.listingType,
+      prop.propertyType,
+      prop.title,
+      prop.description,
+      prop.price,
+      prop.size || prop.features?.areaSqFt,
+      prop.location?.locality || prop.address?.locality,
+      prop.location?.city || prop.address?.city,
+    ];
+    let count = requiredFields.filter(field => {
+      if (typeof field === 'string') return field.trim().length > 0;
+      if (typeof field === 'number') return field > 0;
+      return !!field;
+    }).length;
+    
+    if (prop.media && (prop.media.length > 0 || prop.media.images?.length > 0)) count++;
+    if (prop.location?.coordinates && (prop.location.coordinates[0] !== 0 || prop.location.coordinates[1] !== 0)) count++;
+
+    return Math.round((count / 10) * 100);
+  };
 
   const fetchListings = async () => {
     try {
@@ -107,6 +130,16 @@ export default function DashboardListings() {
       toast.error(err.response?.data?.message || 'Failed to generate virtual staging.');
     } finally {
       setIsStaging(false);
+    }
+  };
+
+  const handleRenewProperty = async (id) => {
+    try {
+      await propertyAPI.renewListing(id);
+      toast.success('Listing renewed successfully for 45 days!');
+      fetchListings();
+    } catch (err) {
+      toast.error(err.response?.data?.message || 'Failed to renew listing');
     }
   };
 
@@ -216,7 +249,21 @@ export default function DashboardListings() {
                             <p className="text-sm text-slate-500 dark:text-slate-400">
                               {[property.location?.locality, property.location?.city].filter(Boolean).join(', ') || 'Location not specified'}
                             </p>
-                            <p className="text-brand-600 dark:text-brand-400 font-bold text-sm mt-0.5">{formatPrice(property.price)}</p>
+                            <div className="flex items-center gap-3 mt-1">
+                              <p className="text-brand-600 dark:text-brand-400 font-bold text-sm">{formatPrice(property.price)}</p>
+                              {(() => {
+                                const p = getProgress(property);
+                                let color = 'bg-red-50 text-red-600 border-red-200 dark:bg-red-900/20 dark:border-red-800';
+                                if (p >= 100) color = 'bg-green-50 text-green-600 border-green-200 dark:bg-green-900/20 dark:border-green-800';
+                                else if (p >= 50) color = 'bg-amber-50 text-amber-600 border-amber-200 dark:bg-amber-900/20 dark:border-amber-800';
+                                
+                                return (
+                                  <span className={`text-[10px] font-bold px-2 py-0.5 rounded-md border ${color}`}>
+                                    {p}% Complete
+                                  </span>
+                                );
+                              })()}
+                            </div>
                           </div>
                         </div>
                       </td>
@@ -227,6 +274,7 @@ export default function DashboardListings() {
                             onChange={(e) => handleStatusChange(property._id, e.target.value)}
                             className={`text-xs font-bold px-3 py-1.5 rounded-full border-none focus:ring-2 focus:ring-brand-500 outline-none cursor-pointer ${
                               property.status === 'available' ? 'bg-green-100 text-green-700 dark:bg-green-900/30 dark:text-green-400' :
+                              property.status === 'expired' ? 'bg-red-100 text-red-700 dark:bg-red-900/30 dark:text-red-400' :
                               property.status === 'in-auction' ? 'bg-purple-100 text-purple-700 dark:bg-purple-900/30 dark:text-purple-400' :
                               (property.status === 'sold' || property.status === 'rented') ? 'bg-slate-100 dark:bg-slate-800 text-slate-700 dark:bg-slate-700 dark:text-slate-300' :
                               'bg-amber-100 text-amber-700 dark:bg-amber-900/30 dark:text-amber-400'
@@ -237,11 +285,13 @@ export default function DashboardListings() {
                             <option value="sold">Sold</option>
                             <option value="rented">Rented</option>
                             <option value="in-auction" disabled>In Auction</option>
+                            <option value="expired" disabled>Expired</option>
                           </select>
                         ) : (
                           <span
                             className={`inline-block text-xs font-bold px-3 py-1.5 rounded-full ${
                               property.status === 'available' ? 'bg-green-100 text-green-700 dark:bg-green-900/30 dark:text-green-400' :
+                              property.status === 'expired' ? 'bg-red-100 text-red-700 dark:bg-red-900/30 dark:text-red-400' :
                               property.status === 'in-auction' ? 'bg-purple-100 text-purple-700 dark:bg-purple-900/30 dark:text-purple-400' :
                               (property.status === 'sold' || property.status === 'rented') ? 'bg-slate-100 dark:bg-slate-800 text-slate-700 dark:bg-slate-700 dark:text-slate-300' :
                               'bg-amber-100 text-amber-700 dark:bg-amber-900/30 dark:text-amber-400'
@@ -266,8 +316,13 @@ export default function DashboardListings() {
                         </div>
                       </td>
                       <td className="p-4 text-right">
-                        <div className="flex items-center justify-end gap-2">
-                          <Link href={`/properties/${property._id}`} className="p-2 text-slate-600 dark:text-slate-400 hover:bg-slate-50 dark:hover:bg-slate-800 rounded-lg tooltip-trigger" title="View Listing">
+                        <div className="flex items-center justify-end gap-1">
+                          {property.status === 'expired' && (
+                            <button onClick={() => handleRenewProperty(property._id)} className="p-2 rounded-lg text-green-600 hover:bg-green-50 dark:hover:bg-green-900/30 font-bold text-xs" title="Renew Listing">
+                              <span className="flex items-center gap-1"><FiRefreshCw size={14} /> Renew</span>
+                            </button>
+                          )}
+                          <Link href={`/properties/${property._id}`} className="p-2 rounded-lg text-slate-400 hover:text-brand-600 hover:bg-brand-50 dark:hover:bg-brand-900/30 transition" title="View">
                             <FiEye size={18} />
                           </Link>
                           <button onClick={() => { setStagingProperty(property); setShowStagingModal(true); }} className="p-2 text-purple-600 hover:bg-purple-50 dark:hover:bg-purple-900/20 rounded-lg tooltip-trigger" title="AI Virtual Staging">

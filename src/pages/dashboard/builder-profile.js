@@ -253,10 +253,10 @@ export default function BuilderProfilePage() {
                   <div className="w-full h-full bg-gradient-to-r from-brand-500 to-brand-700 opacity-20"></div>
                 )}
               </div>
-              <div className="px-8 pb-8 relative z-10">
+              <div className="px-8 pb-8 relative z-10 pt-6">
                 <div className="flex justify-between items-start">
-                  <div className="flex gap-6 -mt-12 items-end">
-                    <div className="w-24 h-24 rounded-xl bg-white dark:bg-slate-800 p-1 border-4 border-white dark:border-slate-800 shadow-lg shrink-0 overflow-hidden">
+                  <div className="flex flex-col gap-4 items-start">
+                    <div className="w-24 h-24 rounded-xl bg-white dark:bg-slate-800 p-1 border-4 border-slate-100 dark:border-slate-700 shadow-lg shrink-0 overflow-hidden">
                       {builder.logo ? (
                         <img src={builder.logo} alt="Logo" className="w-full h-full object-cover rounded-lg" />
                       ) : (

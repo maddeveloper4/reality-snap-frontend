@@ -103,6 +103,7 @@ export const propertyAPI = {
   deleteListing: (id) => api.delete(`/properties/${id}`),
   getAnalytics: (id) => api.get(`/properties/${id}/analytics`),
   updateStatus: (id, status) => api.put(`/properties/${id}/status`, typeof status === 'object' ? status : { status }),
+  renewListing: (id) => api.post(`/properties/${id}/renew`),
   upgrade: (id, data) => api.put(`/properties/${id}/upgrade`, typeof data === 'object' ? data : { listingTier: data }),
   report: (id, data) => api.post(`/properties/${id}/report`, data),
   getSimilar: (id, params) => api.get(`/properties/${id}/similar`, { params }),
