@@ -191,7 +191,7 @@ export default function BuilderProfilePage() {
     try {
       const formData = new FormData();
       files.forEach(f => formData.append('images', f));
-      const res = await uploadAPI.uploadMultiple(formData);
+      const res = await uploadAPI.uploadPropertyImages(formData);
       const urls = (res.data.data || []).map(f => f.url || f);
       setPortfolioImages(prev => [...prev, ...urls]);
       toast.success(`${urls.length} image(s) uploaded`);
@@ -345,9 +345,6 @@ export default function BuilderProfilePage() {
                           </div>
                         )}
                       </div>
-                      <div className="hidden md:block">
-                        <CircularProgress percentage={completion} size={64} strokeWidth={5} label="Profile Completion" />
-                      </div>
                     </div>
                     <div>
                       <h1 className="text-3xl font-extrabold text-slate-900 dark:text-white flex items-center gap-2">
@@ -357,13 +354,16 @@ export default function BuilderProfilePage() {
                       <p className="text-sm text-slate-500 dark:text-[#B8CDF4]">{builder.city} • Est. {builder.establishedYear}</p>
                     </div>
                   </div>
-                  <div className="mt-4">
+                  <div className="mt-4 flex flex-col items-end gap-6">
                     <button
                       onClick={() => router.push('/dashboard/builder-verification')}
                       className="px-4 py-2 bg-slate-100 dark:bg-[#112240] hover:bg-slate-200 dark:bg-slate-700 dark:hover:bg-slate-600 text-slate-700 dark:text-white text-sm font-bold rounded-lg transition-colors"
                     >
                       Edit Profile
                     </button>
+                    <div className="hidden md:block">
+                      <CircularProgress percentage={completion} size={64} strokeWidth={5} label="PROFILE COMPLETION" />
+                    </div>
                   </div>
                 </div>
               </div>

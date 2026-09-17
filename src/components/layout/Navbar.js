@@ -1,4 +1,4 @@
-'use client';
+﻿'use client';
 import { useState, useEffect } from 'react';
 import Link from 'next/link';
 import { useAuth } from '@/context/AuthContext';
@@ -45,7 +45,7 @@ function getNavCTA(user) {
   return { href: '/dashboard/create-listing', key: 'nav.cta.postProperty' }; // fallback
 }
 
-const langLabels = { en: 'EN', te: 'తె' };
+const langLabels = { en: 'EN', te: 'తెలుగు' };
 
 export default function Navbar() {
   const { user, logout } = useAuth();
@@ -132,7 +132,7 @@ export default function Navbar() {
       <div className="w-full max-w-[1440px] mx-auto px-4 lg:px-20">
         {/* 3-column grid keeps the logo centred (draft) while nav sits left and actions right */}
         <div className="flex items-center justify-between lg:grid lg:grid-cols-[1fr_auto_1fr] h-[72px] gap-3">
-          {/* Left — desktop nav + mobile hamburger */}
+          {/* Left â€” desktop nav + mobile hamburger */}
           <div className="flex items-center gap-1 justify-self-start min-w-0">
             <button onClick={() => setMobileOpen(!mobileOpen)} className="lg:hidden p-2 rounded-lg text-ink-400 hover:bg-sand-100 dark:hover:bg-white dark:bg-[#0D1931]" aria-label="Toggle menu">
               {mobileOpen ? <FiX size={20} /> : <FiMenu size={20} />}
@@ -176,12 +176,12 @@ export default function Navbar() {
             </div>
           </div>
 
-          {/* Center — logo (Reality green / Snap dark, per draft) */}
+          {/* Center â€” logo (Reality green / Snap dark, per draft) */}
           <Link href="/" aria-label="Realto home" className="justify-self-center">
             <Logo size={36} textClassName="text-brand-500" accentClassName="text-ink-900 dark:text-white" />
           </Link>
 
-          {/* Right — actions */}
+          {/* Right â€” actions */}
           <div className="flex items-center gap-2 justify-self-end min-w-0">
 
             {/* Removed Language selector (dead code) to prevent JSX parsing issues */}
@@ -404,3 +404,4 @@ export default function Navbar() {
     </nav>
   );
 }
+
