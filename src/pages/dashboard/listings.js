@@ -253,8 +253,8 @@ export default function DashboardListings() {
                       </td>
                       <td className="p-4">
                         <div className="flex flex-col gap-1">
-                          <span className="text-sm font-medium"><FiEye className="inline mr-1 text-slate-400" /> {property.stats?.views || 0}</span>
-                          <span className="text-sm font-medium"><FiStar className="inline mr-1 text-brand-400" /> {property.stats?.saves || 0}</span>
+                          <span className="text-sm font-medium"><FiEye className="inline mr-1 text-slate-400" /> {property.views || 0}</span>
+                          <span className="text-sm font-medium"><FiStar className="inline mr-1 text-brand-400" /> {property.saves || 0}</span>
                         </div>
                       </td>
                       <td className="p-4">
