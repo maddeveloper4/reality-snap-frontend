@@ -42,7 +42,7 @@ export default function AuctionCard({ auction }) {
         return { label: 'Live Auction', className: 'bg-white text-[#FF1F2A]' };
       case 'completed':
       case 'sold':
-        return { label: 'Completed', className: 'bg-slate-200 text-slate-700 dark:bg-slate-700 dark:text-slate-300' };
+        return { label: 'Completed', className: 'bg-slate-200 text-slate-700 dark:bg-slate-700 dark:text-[#B8CDF4]' };
       case 'upcoming':
       default:
         return { label: 'Upcoming', className: 'bg-[#ECFCE6] text-[#222222]' };
@@ -52,11 +52,11 @@ export default function AuctionCard({ auction }) {
   const router = useRouter();
 
   return (
-    <div className="bg-white dark:bg-slate-900 border border-[#E6E9ED] dark:border-slate-800 rounded-[16px] p-4 flex flex-col shadow-[0px_1px_2px_rgba(11,32,71,0.04),_0px_5px_16px_rgba(11,32,71,0.06)] hover:shadow-xl transition-shadow w-full h-full relative cursor-pointer group">
+    <div className="bg-white dark:bg-[#112240] border border-[#E6E9ED] dark:border-white/5 rounded-[16px] p-4 flex flex-col shadow-[0px_1px_2px_rgba(11,32,71,0.04),_0px_5px_16px_rgba(11,32,71,0.06)] hover:shadow-xl transition-shadow w-full h-full relative cursor-pointer group">
       <Link href={`/auction/${id}`} className="absolute inset-0 z-10" aria-label="View auction details"></Link>
       
       {/* Image Container */}
-      <div className="relative w-full h-[170px] bg-slate-100 dark:bg-slate-800 rounded-[10px] overflow-hidden shrink-0 mb-3">
+      <div className="relative w-full h-[170px] bg-slate-100 dark:bg-[#112240] rounded-[10px] overflow-hidden shrink-0 mb-3">
         <ImageWithFallback src={image} alt={title} className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500" />
         
         {/* Status Badge */}
@@ -82,7 +82,7 @@ export default function AuctionCard({ auction }) {
           <svg width="13" height="16" viewBox="0 0 13 16" fill="none" xmlns="http://www.w3.org/2000/svg" className="shrink-0 text-[#0E9B00]">
             <path d="M6.5 0C2.91015 0 0 2.8228 0 6.30606C0 10.9856 5.86595 15.6811 6.1368 15.8972C6.34027 16.0594 6.65991 16.0592 6.8632 15.8972C7.13405 15.6811 13 10.9856 13 6.30606C13 2.8228 10.0898 0 6.5 0ZM6.5 8.51318C5.24584 8.51318 4.225 7.5232 4.225 6.30606C4.225 5.08892 5.24584 4.09894 6.5 4.09894C7.75416 4.09894 8.775 5.08892 8.775 6.30606C8.775 7.5232 7.75416 8.51318 6.5 8.51318Z" fill="currentColor"/>
           </svg>
-          <span className="font-semibold text-[13px] leading-[1.5] text-[#222222] dark:text-slate-300 truncate">
+          <span className="font-semibold text-[13px] leading-[1.5] text-[#222222] dark:text-[#B8CDF4] truncate">
             {location}
           </span>
         </div>
@@ -96,7 +96,7 @@ export default function AuctionCard({ auction }) {
                <span className="text-[9px] font-bold text-[#0E9B00]">B</span>
              )}
           </div>
-          <span className="font-semibold text-[13px] leading-[1.5] text-[#222222] dark:text-slate-300 truncate">
+          <span className="font-semibold text-[13px] leading-[1.5] text-[#222222] dark:text-[#B8CDF4] truncate">
             {bank}
           </span>
         </div>
@@ -105,7 +105,7 @@ export default function AuctionCard({ auction }) {
         <div className="grid grid-cols-2 gap-2 mt-1">
           {/* Reserve Price */}
           <div className="flex flex-col">
-            <span className="font-medium text-[11px] leading-[1.5] text-[#626A78] dark:text-slate-400">
+            <span className="font-medium text-[11px] leading-[1.5] text-[#626A78] dark:text-[#B8CDF4]">
               Reserve Price
             </span>
             <span className="font-bold text-[13px] leading-[1.5] text-[#070303] dark:text-white">
@@ -115,7 +115,7 @@ export default function AuctionCard({ auction }) {
           
           {/* EMD Amount */}
           <div className="flex flex-col items-end">
-            <span className="font-medium text-[11px] leading-[1.5] text-[#626A78] dark:text-slate-400">
+            <span className="font-medium text-[11px] leading-[1.5] text-[#626A78] dark:text-[#B8CDF4]">
               EMD Amount
             </span>
             <span className="font-bold text-[13px] leading-[1.5] text-[#070303] dark:text-white">
@@ -125,7 +125,7 @@ export default function AuctionCard({ auction }) {
         </div>
 
         {/* Divider */}
-        <div className="w-full h-[1px] bg-[#E6E9ED] dark:bg-slate-800 my-2"></div>
+        <div className="w-full h-[1px] bg-[#E6E9ED] dark:bg-[#112240] my-2"></div>
 
         {/* Countdown & Button */}
         <div className="flex justify-between items-center mt-auto pt-2">

@@ -9,12 +9,13 @@ import { HYDERABAD_LOCALITIES, CITY, STATE } from '@/utils/locations';
 import toast from 'react-hot-toast';
 import { FiArrowLeft, FiArrowRight, FiPlus, FiX, FiLock, FiShield } from 'react-icons/fi';
 import ImageCropperModal from '@/components/common/ImageCropperModal';
+import CompletionIndicator from '@/components/common/CompletionIndicator';
 
 
 const steps = ['Business', 'Experience', 'Location & Contact', 'Pricing & Media', 'Review'];
 
 const emptyForm = {
-  name: '', category: 'interior_design', description: '',
+  name: '', category: 'interior_design', subcategories: [], description: '',
   yearsInOperation: '', teamSize: '', completedProjects: '', availability: true,
   address: { street: '', city: CITY, state: STATE, pincode: '' },
   contactEmail: '', contactPhone: '', whatsappNumber: '',
@@ -37,6 +38,31 @@ export default function VendorListingPage() {
   });
   const [kycStatus, setKycStatus] = useState('loading');
   const [form, setForm] = useState(emptyForm);
+
+  const calculateProgress = () => {
+    const requiredFields = [
+      form.name,
+      form.category,
+      form.description,
+      form.contactPhone,
+      form.contactEmail,
+      form.address?.street,
+      form.address?.city,
+      form.address?.pincode,
+      form.pricing?.type,
+      form.pricing?.startingPrice,
+    ];
+    
+    // Add media requirement if at least one media item exists
+    if (form.logo || form.coverImage || (form.portfolio && form.portfolio.length > 0)) {
+      requiredFields.push(true);
+    } else {
+      requiredFields.push(false);
+    }
+    
+    const filled = requiredFields.filter(field => field && field.toString().trim() !== '').length;
+    return Math.round((filled / requiredFields.length) * 100);
+  };
 
   // Guard: vendors only.
   useEffect(() => {
@@ -70,7 +96,7 @@ export default function VendorListingPage() {
         const v = listings.find((x) => x._id === id);
         if (!v) { toast.error('Listing not found'); router.replace('/dashboard/vendor-listings'); return; }
         setForm({
-          name: v.name || '', category: v.category || 'interior_design', description: v.description || '',
+          name: v.name || '', category: v.category || 'interior_design', subcategories: v.subcategories || [], description: v.description || '',
           yearsInOperation: v.yearsInOperation ?? '', teamSize: v.teamSize ?? '', completedProjects: v.completedProjects ?? '',
           availability: v.availability !== false,
           address: { street: v.address ? v.address.split(', ')[0] || '' : '', city: CITY, state: STATE, pincode: v.address ? v.address.split(', ')[1] || '' : '' },
@@ -191,6 +217,7 @@ export default function VendorListingPage() {
   const buildPayload = () => ({
     name: form.name,
     category: form.category,
+    subcategories: form.subcategories || [],
     description: form.description,
     phone: form.contactPhone,
     email: form.contactEmail,
@@ -242,9 +269,9 @@ export default function VendorListingPage() {
     }
   };
 
-  const inputClass = "w-full px-3 py-2.5 rounded-lg border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-800 text-slate-900 dark:text-white text-sm focus:ring-2 focus:ring-brand-500 outline-none";
-  const labelClass = "block text-sm font-medium text-slate-700 dark:text-slate-300 mb-1";
-  const lockedClass = "w-full px-3 py-2.5 rounded-lg border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-900/40 text-slate-500 dark:text-slate-400 text-sm flex items-center gap-2 cursor-not-allowed";
+  const inputClass = "w-full px-3 py-2.5 rounded-lg border border-slate-200 dark:border-white/5 bg-white dark:bg-[#112240] text-slate-900 dark:text-white text-sm focus:ring-2 focus:ring-brand-500 outline-none";
+  const labelClass = "block text-sm font-medium text-slate-700 dark:text-[#B8CDF4] mb-1";
+  const lockedClass = "w-full px-3 py-2.5 rounded-lg border border-slate-200 dark:border-white/5 bg-slate-50 dark:bg-[#0D1931] text-slate-500 dark:text-[#B8CDF4] text-sm flex items-center gap-2 cursor-not-allowed";
 
   if (authLoading || !user || user.role !== 'vendor') return null;
 
@@ -254,15 +281,15 @@ export default function VendorListingPage() {
         <div className="flex flex-col lg:flex-row gap-8 px-4 lg:px-8 py-8 max-w-7xl mx-auto">
           
           <main className="flex-1 min-w-0">
-            <div className="max-w-3xl mx-auto bg-white dark:bg-slate-800 rounded-xl border border-slate-200 dark:border-slate-700 p-8">
+            <div className="max-w-3xl mx-auto bg-white dark:bg-[#112240] rounded-xl border border-slate-200 dark:border-white/5 p-8">
               <h1 className="text-2xl font-bold text-slate-900 dark:text-white mb-3">Vendor KYC Required</h1>
-              <p className="text-slate-600 dark:text-slate-300 mb-6">
+              <p className="text-slate-600 dark:text-[#B8CDF4] mb-6">
                 You need an approved verification record before creating vendor listings.
               </p>
               <div className="rounded-lg border border-amber-200 bg-amber-50 dark:border-amber-900/40 dark:bg-amber-900/20 p-4 text-sm text-amber-900 dark:text-amber-100 mb-6">
                 Current status: <span className="font-semibold capitalize">{kycStatus}</span>
               </div>
-              <p className="text-sm text-slate-500 dark:text-slate-400">
+              <p className="text-sm text-slate-500 dark:text-[#B8CDF4]">
                 Submit your verification documents from the verification flow, then return here once approved.
               </p>
               <div className="mt-6 flex flex-wrap gap-3">
@@ -276,7 +303,7 @@ export default function VendorListingPage() {
                 <button
                   type="button"
                   onClick={() => router.push('/dashboard')}
-                  className="inline-flex items-center gap-2 rounded-full border border-ink-200 px-5 py-3 text-sm font-semibold text-ink-700 transition hover:bg-slate-50 dark:border-white/10 dark:text-slate-200 dark:hover:bg-white dark:bg-slate-900/5"
+                  className="inline-flex items-center gap-2 rounded-full border border-ink-200 px-5 py-3 text-sm font-semibold text-ink-700 transition hover:bg-slate-50 dark:border-white/10 dark:text-white dark:hover:bg-white dark:bg-[#0D1931]"
                 >
                   <FiArrowLeft size={16} /> Back to Dashboard
                 </button>
@@ -295,14 +322,21 @@ export default function VendorListingPage() {
 
         <main className="flex-1 min-w-0">
           <div className="max-w-4xl mx-auto px-0 py-0 lg:py-0">
-            <h1 className="text-2xl font-bold text-slate-900 dark:text-white mb-2">{id ? 'Edit Vendor Listing' : 'Create Vendor Listing'}</h1>
-            <p className="text-sm text-slate-500 dark:text-slate-400 mb-6">List your services so buyers and owners in Hyderabad can discover and contact you.</p>
+            <div className="flex items-center justify-between mb-2">
+              <h1 className="text-2xl font-bold text-slate-900 dark:text-white">
+                {id ? 'Edit Vendor Listing' : 'Create Vendor Listing'}
+              </h1>
+              <div className="scale-90 origin-right">
+                <CompletionIndicator percentage={calculateProgress()} />
+              </div>
+            </div>
+            <p className="text-sm text-slate-500 dark:text-[#B8CDF4] mb-6">List your services so buyers and owners in Hyderabad can discover and contact you.</p>
 
             {/* Progress */}
             <div className="flex items-center gap-2 mb-8 overflow-x-auto">
               {steps.map((s, i) => (
                 <div key={s} className="flex items-center gap-2">
-                  <button onClick={() => setStep(i)} className={`px-3 py-1.5 rounded-full text-xs font-medium whitespace-nowrap ${i === step ? 'bg-brand-600 text-white' : i < step ? 'bg-green-100 text-green-700' : 'bg-slate-100 dark:bg-slate-800 text-slate-500 dark:text-slate-400'}`}>
+                  <button onClick={() => setStep(i)} className={`px-3 py-1.5 rounded-full text-xs font-medium whitespace-nowrap ${i === step ? 'bg-brand-600 text-white' : i < step ? 'bg-green-100 text-green-700' : 'bg-slate-100 dark:bg-[#112240] text-slate-500 dark:text-[#B8CDF4]'}`}>
                     {i + 1}. {s}
                   </button>
                   {i < steps.length - 1 && <div className="w-6 h-px bg-slate-300 dark:bg-slate-700"></div>}
@@ -310,7 +344,7 @@ export default function VendorListingPage() {
               ))}
             </div>
 
-            <div className="bg-white dark:bg-slate-800 rounded-xl border border-slate-200 dark:border-slate-700 p-6">
+            <div className="bg-white dark:bg-[#112240] rounded-xl border border-slate-200 dark:border-white/5 p-6">
               {hydrating ? (
                 <div className="space-y-3">{[...Array(4)].map((_, i) => <div key={i} className="h-10 bg-slate-100 dark:bg-slate-700/50 rounded-lg animate-pulse"></div>)}</div>
               ) : (
@@ -318,21 +352,38 @@ export default function VendorListingPage() {
                   {step === 0 && (
                     <div className="space-y-4">
                 <div>
-                  <label className={labelClass}>Company / Business Name *</label>
+                  <label className={labelClass}>Company / Business Name <span className="text-red-500">*</span></label>
                   <input value={form.name} onChange={(e) => updateForm('name', e.target.value)} placeholder="e.g. DesignCraft Interiors" className={inputClass} />
                 </div>
                 <div>
-                  <label className={labelClass}>Category *</label>
+                  <label className={labelClass}>Category <span className="text-red-500">*</span></label>
                   <div className="grid grid-cols-2 md:grid-cols-3 gap-2">
                     {VENDOR_CATEGORIES.map((c) => (
-                      <button key={c.id} type="button" onClick={() => updateForm('category', c.id)} className={`px-4 py-3 rounded-lg text-sm font-medium border ${form.category === c.id ? 'border-brand-500 bg-brand-50 dark:bg-brand-900/20 text-brand-600' : 'border-slate-200 dark:border-slate-700 text-slate-600 dark:text-slate-300'}`}>
+                      <button key={c.id} type="button" onClick={() => updateForm('category', c.id)} className={`px-4 py-3 rounded-lg text-sm font-medium border ${form.category === c.id ? 'border-brand-500 bg-brand-50 dark:bg-brand-900/20 text-brand-600' : 'border-slate-200 dark:border-white/5 text-slate-600 dark:text-[#B8CDF4]'}`}>
                         {c.name}
                       </button>
                     ))}
                   </div>
                 </div>
                 <div>
-                  <label className={labelClass}>Description *</label>
+                  <label className={labelClass}>Subcategories (Optional)</label>
+                  <div className="flex gap-4 mt-2">
+                    <label className="flex items-center gap-2 text-sm text-slate-700 dark:text-[#B8CDF4]">
+                      <input type="checkbox" checked={form.subcategories?.includes('residential')} onChange={(e) => {
+                        const subs = form.subcategories || [];
+                        updateForm('subcategories', e.target.checked ? [...subs, 'residential'] : subs.filter(s => s !== 'residential'));
+                      }} className="rounded border-slate-300 dark:border-white/5" /> Residential
+                    </label>
+                    <label className="flex items-center gap-2 text-sm text-slate-700 dark:text-[#B8CDF4]">
+                      <input type="checkbox" checked={form.subcategories?.includes('commercial')} onChange={(e) => {
+                        const subs = form.subcategories || [];
+                        updateForm('subcategories', e.target.checked ? [...subs, 'commercial'] : subs.filter(s => s !== 'commercial'));
+                      }} className="rounded border-slate-300 dark:border-white/5" /> Commercial
+                    </label>
+                  </div>
+                </div>
+                <div>
+                  <label className={labelClass}>Description <span className="text-red-500">*</span></label>
                   <textarea value={form.description} onChange={(e) => updateForm('description', e.target.value)} rows={4} placeholder="Describe your services, specialities, and what sets you apart..." className={inputClass} />
                 </div>
               </div>
@@ -346,8 +397,8 @@ export default function VendorListingPage() {
                   <div><label className={labelClass}>Completed Projects</label><input type="number" min="0" value={form.completedProjects} onChange={(e) => updateForm('completedProjects', e.target.value)} className={inputClass} /></div>
                 </div>
 
-                <label className="flex items-center gap-3 text-sm text-slate-700 dark:text-slate-300 cursor-pointer">
-                  <input type="checkbox" checked={form.availability} onChange={(e) => updateForm('availability', e.target.checked)} className="rounded border-slate-300 dark:border-slate-700" />
+                <label className="flex items-center gap-3 text-sm text-slate-700 dark:text-[#B8CDF4] cursor-pointer">
+                  <input type="checkbox" checked={form.availability} onChange={(e) => updateForm('availability', e.target.checked)} className="rounded border-slate-300 dark:border-white/5" />
                   Currently available for new projects
                 </label>
               </div>
@@ -358,18 +409,18 @@ export default function VendorListingPage() {
                 <div className="grid grid-cols-2 gap-4">
                   <div className="col-span-2"><label className={labelClass}>Street / Office Address</label><input value={form.address.street} onChange={(e) => updateForm('address.street', e.target.value)} className={inputClass} /></div>
                   <div>
-                    <label className={labelClass}>City *</label>
+                    <label className={labelClass}>City <span className="text-red-500">*</span></label>
                     <div className={lockedClass} title="This marketplace operates in Hyderabad only"><FiLock size={13} /> {CITY}</div>
                   </div>
                   <div>
-                    <label className={labelClass}>State *</label>
+                    <label className={labelClass}>State <span className="text-red-500">*</span></label>
                     <div className={lockedClass}><FiLock size={13} /> {STATE}</div>
                   </div>
                   <div><label className={labelClass}>Pincode</label><input value={form.address.pincode} onChange={(e) => updateForm('address.pincode', e.target.value)} className={inputClass} /></div>
                 </div>
-                <div className="grid grid-cols-2 gap-4 pt-2 border-t border-slate-100 dark:border-slate-700">
-                  <div><label className={labelClass}>Contact Email</label><input type="email" value={form.contactEmail} onChange={(e) => updateForm('contactEmail', e.target.value)} placeholder="contact@business.com" className={inputClass} /></div>
-                  <div><label className={labelClass}>Contact Phone</label><input value={form.contactPhone} onChange={(e) => updateForm('contactPhone', e.target.value)} placeholder="+91 98765 43210" className={inputClass} /></div>
+                <div className="grid grid-cols-2 gap-4 pt-2 border-t border-slate-100 dark:border-white/5">
+                  <div><label className={labelClass}>Contact Email <span className="text-red-500">*</span></label><input type="email" value={form.contactEmail} onChange={(e) => updateForm('contactEmail', e.target.value)} required placeholder="contact@business.com" className={inputClass} /></div>
+                  <div><label className={labelClass}>Contact Phone <span className="text-red-500">*</span></label><input type="tel" minLength={5} value={form.contactPhone} onChange={(e) => updateForm('contactPhone', e.target.value)} required placeholder="+91 98765 43210" className={inputClass} /></div>
                   <div><label className={labelClass}>WhatsApp Number</label><input value={form.whatsappNumber} onChange={(e) => updateForm('whatsappNumber', e.target.value)} placeholder="+91 98765 43210" className={inputClass} /></div>
                 </div>
               </div>
@@ -422,7 +473,7 @@ export default function VendorListingPage() {
                   ) : (
                     <div className="space-y-3">
                       {form.portfolio.map((p, i) => (
-                        <div key={i} className="relative grid grid-cols-2 gap-3 p-4 rounded-xl border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-800/50">
+                        <div key={i} className="relative grid grid-cols-2 gap-3 p-4 rounded-xl border border-slate-200 dark:border-white/5 bg-slate-50 dark:bg-[#112240]/50">
                           <input value={p.title} onChange={(e) => updatePortfolioItem(i, 'title', e.target.value)} placeholder="Project title" className={inputClass} />
                           <input value={p.description} onChange={(e) => updatePortfolioItem(i, 'description', e.target.value)} placeholder="Short description" className={inputClass} />
                           <div className="col-span-2">
@@ -431,7 +482,7 @@ export default function VendorListingPage() {
                           
                           <div className="col-span-2 grid grid-cols-2 gap-4 mt-2">
                             {/* Images Upload */}
-                            <div className="bg-white dark:bg-slate-900 p-3 rounded-lg border border-slate-200 dark:border-slate-700">
+                            <div className="bg-white dark:bg-[#112240] p-3 rounded-lg border border-slate-200 dark:border-white/5">
                               <div className="flex justify-between items-center mb-2">
                                 <label className="text-xs font-semibold block">Images ({p.images?.length || 0})</label>
                               </div>
@@ -439,7 +490,7 @@ export default function VendorListingPage() {
                               {p.images && p.images.length > 0 && (
                                 <div className="grid grid-cols-4 gap-2 mb-3">
                                   {p.images.map((imgUrl, imgIdx) => (
-                                    <div key={imgIdx} className="relative group aspect-square rounded-md overflow-hidden bg-slate-100 dark:bg-slate-800 border border-slate-200 dark:border-slate-800">
+                                    <div key={imgIdx} className="relative group aspect-square rounded-md overflow-hidden bg-slate-100 dark:bg-[#112240] border border-slate-200 dark:border-white/5">
                                       <img src={getImageUrl(imgUrl)} className="w-full h-full object-cover" alt="Portfolio upload" />
                                       <button 
                                         type="button"
@@ -463,7 +514,7 @@ export default function VendorListingPage() {
                             </div>
                             
                             {/* Videos Upload */}
-                            <div className="bg-white dark:bg-slate-900 p-3 rounded-lg border border-slate-200 dark:border-slate-700">
+                            <div className="bg-white dark:bg-[#112240] p-3 rounded-lg border border-slate-200 dark:border-white/5">
                               <div className="flex justify-between items-center mb-2">
                                 <label className="text-xs font-semibold block">Videos ({p.videoUrls?.length || 0})</label>
                               </div>
@@ -471,7 +522,7 @@ export default function VendorListingPage() {
                               {p.videoUrls && p.videoUrls.length > 0 && (
                                 <div className="grid grid-cols-2 gap-2 mb-3">
                                   {p.videoUrls.map((vidUrl, vidIdx) => (
-                                    <div key={vidIdx} className="relative group aspect-video rounded-md overflow-hidden bg-slate-800 border border-slate-200 dark:border-slate-800">
+                                    <div key={vidIdx} className="relative group aspect-video rounded-md overflow-hidden bg-slate-800 border border-slate-200 dark:border-white/5">
                                       <video src={getImageUrl(vidUrl)} className="w-full h-full object-cover opacity-80" />
                                       <button 
                                         type="button"
@@ -513,22 +564,22 @@ export default function VendorListingPage() {
                     <div className="space-y-4">
                 <h3 className="font-semibold text-slate-900 dark:text-white">Review Your Listing</h3>
                 <div className="grid grid-cols-2 gap-4 text-sm">
-                  <div><span className="text-slate-500 dark:text-slate-400">Company:</span> <span className="font-medium text-slate-900 dark:text-white">{form.name || '—'}</span></div>
-                  <div><span className="text-slate-500 dark:text-slate-400">Category:</span> <span className="font-medium capitalize">{form.category?.replace(/_/g, ' ')}</span></div>
-                  <div><span className="text-slate-500 dark:text-slate-400">Experience:</span> <span className="font-medium">{form.yearsInOperation ? `${form.yearsInOperation} yrs` : '—'}</span></div>
-                  <div><span className="text-slate-500 dark:text-slate-400">Team Size:</span> <span className="font-medium">{form.teamSize || '—'}</span></div>
+                  <div><span className="text-slate-500 dark:text-[#B8CDF4]">Company:</span> <span className="font-medium text-slate-900 dark:text-white">{form.name || '—'}</span></div>
+                  <div><span className="text-slate-500 dark:text-[#B8CDF4]">Category:</span> <span className="font-medium capitalize">{form.category?.replace(/_/g, ' ')}</span></div>
+                  <div><span className="text-slate-500 dark:text-[#B8CDF4]">Experience:</span> <span className="font-medium">{form.yearsInOperation ? `${form.yearsInOperation} yrs` : '—'}</span></div>
+                  <div><span className="text-slate-500 dark:text-[#B8CDF4]">Team Size:</span> <span className="font-medium">{form.teamSize || '—'}</span></div>
 
-                  <div><span className="text-slate-500 dark:text-slate-400">Pricing:</span> <span className="font-medium">{form.pricing.startingPrice ? `₹${Number(form.pricing.startingPrice).toLocaleString('en-IN')} / ${form.pricing.type.replace(/_/g, ' ')}` : '—'}</span></div>
-                  <div><span className="text-slate-500 dark:text-slate-400">Contact:</span> <span className="font-medium">{form.contactPhone || form.contactEmail || '—'}</span></div>
-                  <div><span className="text-slate-500 dark:text-slate-400">Projects:</span> <span className="font-medium">{form.portfolio.filter((p) => p.title || p.image).length} project(s)</span></div>
+                  <div><span className="text-slate-500 dark:text-[#B8CDF4]">Pricing:</span> <span className="font-medium">{form.pricing.startingPrice ? `₹${Number(form.pricing.startingPrice).toLocaleString('en-IN')} / ${form.pricing.type.replace(/_/g, ' ')}` : '—'}</span></div>
+                  <div><span className="text-slate-500 dark:text-[#B8CDF4]">Contact:</span> <span className="font-medium">{form.contactPhone || form.contactEmail || '—'}</span></div>
+                  <div><span className="text-slate-500 dark:text-[#B8CDF4]">Projects:</span> <span className="font-medium">{form.portfolio.filter((p) => p.title || p.image).length} project(s)</span></div>
                 </div>
-                <p className="text-xs text-slate-400 pt-2 border-t border-slate-100 dark:border-slate-700">New listings are submitted for review and go live once approved.</p>
+                <p className="text-xs text-slate-400 pt-2 border-t border-slate-100 dark:border-white/5">New listings are submitted for review and go live once approved.</p>
               </div>
             )}
 
                   {/* Navigation */}
-                  <div className="flex justify-between mt-8 pt-6 border-t border-slate-100 dark:border-slate-700">
-                    <button onClick={() => setStep(Math.max(0, step - 1))} disabled={step === 0} className="flex items-center gap-2 px-4 py-2 border border-slate-200 dark:border-slate-700 rounded-lg text-sm font-medium text-slate-600 dark:text-slate-300 disabled:opacity-50">
+                  <div className="flex justify-between mt-8 pt-6 border-t border-slate-100 dark:border-white/5">
+                    <button onClick={() => setStep(Math.max(0, step - 1))} disabled={step === 0} className="flex items-center gap-2 px-4 py-2 border border-slate-200 dark:border-white/5 rounded-lg text-sm font-medium text-slate-600 dark:text-[#B8CDF4] disabled:opacity-50">
                       <FiArrowLeft size={16} /> Previous
                     </button>
                     {step < steps.length - 1 ? (

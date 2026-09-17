@@ -43,13 +43,13 @@ export default function WonAuctionsPage() {
     <div className="min-h-screen bg-slate-50 dark:bg-[var(--background)] p-4 lg:p-8 max-w-[1400px] mx-auto">
       <div className="mb-8">
         <h1 className="text-2xl font-bold text-slate-900 dark:text-white">Won Auctions</h1>
-        <p className="text-slate-500 dark:text-slate-400">Manage the properties you have successfully won at auction.</p>
+        <p className="text-slate-500 dark:text-[#B8CDF4]">Manage the properties you have successfully won at auction.</p>
       </div>
 
       {loading ? (
         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
           {[...Array(3)].map((_, i) => (
-            <div key={i} className="animate-pulse bg-white dark:bg-slate-800 rounded-[20px] h-[300px] border border-slate-200 dark:border-slate-700"></div>
+            <div key={i} className="animate-pulse bg-white dark:bg-[#112240] rounded-[20px] h-[300px] border border-slate-200 dark:border-white/5"></div>
           ))}
         </div>
       ) : auctions.length === 0 ? (
@@ -63,7 +63,7 @@ export default function WonAuctionsPage() {
       ) : (
         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
           {auctions.map((auction) => (
-            <div key={auction.auctionId} className="bg-white dark:bg-slate-800 rounded-[20px] border border-slate-200 dark:border-slate-700 overflow-hidden shadow-sm hover:shadow-md transition-shadow">
+            <div key={auction.auctionId} className="bg-white dark:bg-[#112240] rounded-[20px] border border-slate-200 dark:border-white/5 overflow-hidden shadow-sm hover:shadow-md transition-shadow">
               <div className="relative h-48">
                 <ImageWithFallback
                   src={auction.property?.image || 'https://images.unsplash.com/photo-1512917774080-9991f1c4c750?auto=format&fit=crop&w=800&q=80'}
@@ -76,15 +76,15 @@ export default function WonAuctionsPage() {
               </div>
               <div className="p-5">
                 <h3 className="font-bold text-lg text-slate-900 dark:text-white mb-2 line-clamp-1">{auction.property?.title}</h3>
-                <p className="text-sm text-slate-500 dark:text-slate-400 mb-4 line-clamp-1">{auction.property?.location}</p>
-                <div className="flex justify-between items-center bg-slate-50 dark:bg-slate-900/50 p-3 rounded-xl mb-4">
+                <p className="text-sm text-slate-500 dark:text-[#B8CDF4] mb-4 line-clamp-1">{auction.property?.location}</p>
+                <div className="flex justify-between items-center bg-slate-50 dark:bg-[#0D1931] p-3 rounded-xl mb-4">
                   <div>
-                    <p className="text-xs text-slate-500 dark:text-slate-400">Winning Bid</p>
+                    <p className="text-xs text-slate-500 dark:text-[#B8CDF4]">Winning Bid</p>
                     <p className="font-bold text-brand-600">{formatPrice(auction.winningBid)}</p>
                   </div>
                   <div className="text-right">
-                    <p className="text-xs text-slate-500 dark:text-slate-400">Status</p>
-                    <p className="font-medium text-slate-700 dark:text-slate-300 text-sm">{auction.nextSteps}</p>
+                    <p className="text-xs text-slate-500 dark:text-[#B8CDF4]">Status</p>
+                    <p className="font-medium text-slate-700 dark:text-[#B8CDF4] text-sm">{auction.nextSteps}</p>
                   </div>
                 </div>
                 <Link href={`/auction/${auction.auctionId}`} className="block w-full text-center bg-brand-600 hover:bg-brand-700 text-white font-medium py-2 rounded-xl transition-colors">

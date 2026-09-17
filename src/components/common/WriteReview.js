@@ -6,7 +6,7 @@ export default function WriteReview() {
   const [hoverRating, setHoverRating] = useState(0);
 
   return (
-    <div className="bg-white dark:bg-slate-900 rounded-2xl shadow-lg border border-slate-100 dark:border-slate-800/50 p-6 max-w-[600px] w-full">
+    <div className="bg-white dark:bg-[#112240] rounded-2xl shadow-lg border border-slate-100 dark:border-white/5 p-6 max-w-[600px] w-full">
       <h3 className="text-xl font-bold text-[#1D293D] mb-6">Write a Review</h3>
       
       <div className="mb-6">
@@ -34,7 +34,7 @@ export default function WriteReview() {
         <input 
           type="text" 
           placeholder="Excellent Experience" 
-          className="w-full px-4 py-3 bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-xl text-sm focus:outline-none focus:border-[#0E9B00] placeholder-slate-400"
+          className="w-full px-4 py-3 bg-white dark:bg-[#112240] border border-slate-200 dark:border-white/5 rounded-xl text-sm focus:outline-none focus:border-[#0E9B00] placeholder-slate-400"
         />
       </div>
 
@@ -43,7 +43,7 @@ export default function WriteReview() {
         <textarea 
           rows="4"
           placeholder="Share your experience with this vendor/agent/builder" 
-          className="w-full px-4 py-3 bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-xl text-sm focus:outline-none focus:border-[#0E9B00] placeholder-slate-400 resize-none"
+          className="w-full px-4 py-3 bg-white dark:bg-[#112240] border border-slate-200 dark:border-white/5 rounded-xl text-sm focus:outline-none focus:border-[#0E9B00] placeholder-slate-400 resize-none"
         ></textarea>
       </div>
 
@@ -53,7 +53,7 @@ export default function WriteReview() {
           <input 
             type="text" 
             placeholder="Enter Name" 
-            className="w-full px-4 py-3 bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-xl text-sm focus:outline-none focus:border-[#0E9B00] placeholder-slate-400"
+            className="w-full px-4 py-3 bg-white dark:bg-[#112240] border border-slate-200 dark:border-white/5 rounded-xl text-sm focus:outline-none focus:border-[#0E9B00] placeholder-slate-400"
           />
         </div>
         <div>
@@ -61,19 +61,19 @@ export default function WriteReview() {
           <input 
             type="email" 
             placeholder="Enter Email" 
-            className="w-full px-4 py-3 bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-xl text-sm focus:outline-none focus:border-[#0E9B00] placeholder-slate-400"
+            className="w-full px-4 py-3 bg-white dark:bg-[#112240] border border-slate-200 dark:border-white/5 rounded-xl text-sm focus:outline-none focus:border-[#0E9B00] placeholder-slate-400"
           />
         </div>
       </div>
 
       <div className="mb-8">
-        <div className="w-full py-8 border-2 border-dashed border-slate-200 dark:border-slate-800 rounded-xl flex flex-col items-center justify-center text-slate-400 hover:bg-slate-50 dark:bg-slate-800/50 hover:border-[#0E9B00]/30 transition-colors cursor-pointer">
+        <div className="w-full py-8 border-2 border-dashed border-slate-200 dark:border-white/5 rounded-xl flex flex-col items-center justify-center text-slate-400 hover:bg-slate-50 dark:bg-[#112240]/50 hover:border-[#0E9B00]/30 transition-colors cursor-pointer">
           <FiUploadCloud size={24} className="mb-2" />
           <span className="text-xs font-bold text-[#626A78]">Upload Photos (Optional)</span>
         </div>
       </div>
 
-      <button className="w-full py-3.5 bg-white dark:bg-slate-900 border-2 border-[#0E9B00] text-[#0E9B00] font-bold text-sm rounded-xl hover:bg-[#0E9B00] hover:text-white transition-colors">
+      <button className="w-full py-3.5 bg-white dark:bg-[#112240] border-2 border-[#0E9B00] text-[#0E9B00] font-bold text-sm rounded-xl hover:bg-[#0E9B00] hover:text-white transition-colors">
         Submit Review
       </button>
     </div>

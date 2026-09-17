@@ -8,7 +8,7 @@ import { useLanguage } from '@/context/LanguageContext';
 export default function Footer() {
   const { t } = useLanguage();
   return (
-    <footer className="bg-[#EFFEFF] dark:bg-slate-900 border-t border-slate-200 dark:border-slate-800 text-[#4B566B] dark:text-slate-400">
+    <footer className="bg-[#EFFEFF] dark:bg-[#112240] border-t border-slate-200 dark:border-white/5 text-[#4B566B] dark:text-[#B8CDF4]">
       <div className="max-w-7xl mx-auto px-4 py-12">
         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-12 gap-8 lg:gap-12">
             
@@ -17,10 +17,10 @@ export default function Footer() {
             <Link href="/" className="inline-flex mb-6" aria-label="Realto home">
               <Logo size={32} textClassName="text-[#1D293D] dark:text-white" accentClassName="text-[#0E9B00]" />
             </Link>
-            <p className="text-sm text-[#626A78] dark:text-slate-400 mb-4 max-w-sm leading-relaxed">
+            <p className="text-sm text-[#626A78] dark:text-[#B8CDF4] mb-4 max-w-sm leading-relaxed">
               {t('footer.desc')}
             </p>
-            <p className="text-sm text-[#626A78] dark:text-slate-400 max-w-sm leading-relaxed">
+            <p className="text-sm text-[#626A78] dark:text-[#B8CDF4] max-w-sm leading-relaxed">
               {t('footer.desc2')}
             </p>
           </div>
@@ -77,7 +77,7 @@ export default function Footer() {
               </div>
             </div>
 
-            <div className="space-y-3 text-sm text-[#626A78] dark:text-slate-400">
+            <div className="space-y-3 text-sm text-[#626A78] dark:text-[#B8CDF4]">
               <div className="flex items-start gap-3">
                 <FiMapPin size={16} className="mt-0.5 shrink-0" /> 
                 <span>{t('footer.location')}</span>
@@ -91,7 +91,7 @@ export default function Footer() {
                 <span>+91 9550100002</span>
               </a>
             </div>
-            <div className="flex gap-4 mt-6 text-[#626A78] dark:text-slate-400">
+            <div className="flex gap-4 mt-6 text-[#626A78] dark:text-[#B8CDF4]">
               <a href="#" aria-label="Facebook" className="hover:text-[#0E9B00] transition-colors"><FaFacebook size={18} /></a>
               <a href="#" aria-label="Twitter" className="hover:text-[#0E9B00] transition-colors"><FaTwitter size={18} /></a>
               <a href="#" aria-label="Instagram" className="hover:text-[#0E9B00] transition-colors"><FaInstagram size={18} /></a>
@@ -103,8 +103,8 @@ export default function Footer() {
         </div>
 
         {/* Bottom Row */}
-        <div className="border-t border-slate-200 dark:border-slate-800 mt-12 pt-6 flex flex-col sm:flex-row items-center justify-between gap-4">
-          <p className="text-sm text-[#626A78] dark:text-slate-400">&copy; {new Date().getFullYear()} Realto. {t('footer.rights')}</p>
+        <div className="border-t border-slate-200 dark:border-white/5 mt-12 pt-6 flex flex-col sm:flex-row items-center justify-between gap-4">
+          <p className="text-sm text-[#626A78] dark:text-[#B8CDF4]">&copy; {new Date().getFullYear()} Realto. {t('footer.rights')}</p>
         </div>
       </div>
     </footer>

@@ -261,7 +261,7 @@ export default function PropertiesPage() {
       </Head>
 
       {view === 'map' || view === 'split' || view === 'fullmap' ? (
-        <div className="flex flex-col h-[calc(100vh-100px)] overflow-hidden bg-slate-50 dark:bg-slate-900">
+        <div className="flex flex-col h-[calc(100vh-100px)] overflow-hidden bg-slate-50 dark:bg-[#112240]">
           <MapFiltersSubheader 
             filters={filters} setFilters={setFilters} handleFilter={handleFilter} 
             activeMapDropdown={activeMapDropdown} setActiveMapDropdown={setActiveMapDropdown} 
@@ -279,32 +279,32 @@ export default function PropertiesPage() {
                 setActiveMapDropdown={setActiveMapDropdown} nearbyPlacesLoading={nearbyPlacesLoading} 
                 nearbyPlaces={nearbyPlaces} handleSaveSearch={handleSaveSearch} changeView={changeView} 
               />
-              <div className="absolute top-4 left-4 z-[400] flex items-center border border-slate-200 dark:border-slate-800 rounded-full bg-white dark:bg-slate-900 overflow-hidden shadow-md p-0.5">
+              <div className="absolute top-4 left-4 z-[400] flex items-center border border-slate-200 dark:border-white/5 rounded-full bg-white dark:bg-[#112240] overflow-hidden shadow-md p-0.5">
                 <button
                   onClick={() => changeView('map')}
                   title="Full Map View"
-                  className={`px-3 py-1.5 rounded-full flex items-center gap-1.5 text-xs font-bold transition-colors ${view !== 'split' ? 'bg-[#1D293D] text-white' : 'text-slate-600 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-800'}`}
+                  className={`px-3 py-1.5 rounded-full flex items-center gap-1.5 text-xs font-bold transition-colors ${view !== 'split' ? 'bg-[#1D293D] text-white' : 'text-slate-600 dark:text-[#B8CDF4] hover:bg-slate-100 dark:hover:bg-slate-800'}`}
                 >
                   Map
                 </button>
                 <button
                   onClick={() => changeView('split')}
                   title="Split View"
-                  className={`px-3 py-1.5 rounded-full flex items-center gap-1.5 text-xs font-bold transition-colors ${view === 'split' ? 'bg-[#1D293D] text-white' : 'text-slate-600 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-800'}`}
+                  className={`px-3 py-1.5 rounded-full flex items-center gap-1.5 text-xs font-bold transition-colors ${view === 'split' ? 'bg-[#1D293D] text-white' : 'text-slate-600 dark:text-[#B8CDF4] hover:bg-slate-100 dark:hover:bg-slate-800'}`}
                 >
                   Split
                 </button>
               </div>
             </div>
             {view === 'split' && (
-              <div className="w-1/2 overflow-y-auto p-6 bg-white dark:bg-slate-900 custom-scrollbar border-l border-slate-200 dark:border-slate-800 relative">
+              <div className="w-1/2 overflow-y-auto p-6 bg-white dark:bg-[#112240] custom-scrollbar border-l border-slate-200 dark:border-white/5 relative">
               <div className="flex justify-between items-end mb-6">
                 <div>
                   <h2 className="text-[20px] font-semibold text-[#2A2A33] dark:text-white leading-[24px] tracking-normal font-['Inter']">{heading}</h2>
-                  <p className="text-[13px] font-semibold text-[#626A78] dark:text-slate-400 mt-1">{(pagination.total || properties.length || 0).toLocaleString('en-IN')} results</p>
+                  <p className="text-[13px] font-semibold text-[#626A78] dark:text-[#B8CDF4] mt-1">{(pagination.total || properties.length || 0).toLocaleString('en-IN')} results</p>
                 </div>
                 <div className="flex gap-2 items-center shrink-0">
-                  <div className="relative border border-slate-200 dark:border-slate-800 rounded-full bg-white dark:bg-slate-900 px-3 py-1.5 flex items-center gap-1 text-sm font-bold text-[#4B566B]">
+                  <div className="relative border border-slate-200 dark:border-white/5 rounded-full bg-white dark:bg-[#112240] px-3 py-1.5 flex items-center gap-1 text-sm font-bold text-[#4B566B]">
                     <span className="text-slate-400 text-xs font-semibold">Sort:</span>
                     <select 
                       value={filters.sort} 
@@ -331,7 +331,7 @@ export default function PropertiesPage() {
                   ))}
                 </div>
               ) : properties.length === 0 ? (
-                <div className="text-center py-20 bg-white dark:bg-slate-900 rounded-2xl border border-slate-200 dark:border-slate-800">
+                <div className="text-center py-20 bg-white dark:bg-[#112240] rounded-2xl border border-slate-200 dark:border-white/5">
                   <FiMapPin className="mx-auto text-slate-300 mb-4" size={48} />
                   <h3 className="text-lg font-bold text-[#1D293D] dark:text-white">No properties found</h3>
                 </div>
@@ -369,17 +369,17 @@ export default function PropertiesPage() {
           <div className="flex flex-wrap items-center justify-between gap-3 mb-6">
             <div>
               <p className="text-sm font-semibold text-slate-900 dark:text-white">
-                {(pagination.total || 0).toLocaleString('en-IN')} results <span className="text-slate-300 mx-1">|</span> <span className="font-medium text-slate-500 dark:text-slate-400">{heading}</span>
+                {(pagination.total || 0).toLocaleString('en-IN')} results <span className="text-slate-300 mx-1">|</span> <span className="font-medium text-slate-500 dark:text-[#B8CDF4]">{heading}</span>
               </p>
             </div>
             <div className="flex flex-wrap gap-2">
-              <div className="inline-flex rounded-lg border border-slate-200 dark:border-slate-800 p-0.5" role="group">
-                <button onClick={() => changeView('grid')} className={`inline-flex items-center gap-1.5 px-3 py-1.5 rounded-md text-sm font-medium transition ${view === 'grid' ? 'bg-[#0E9B00] text-white shadow-sm' : 'text-[#626A78] hover:bg-slate-50 dark:bg-slate-800/50'}`}><FiGrid size={15} /> Grid</button>
-                <button onClick={() => changeView('split')} className={`inline-flex items-center gap-1.5 px-3 py-1.5 rounded-md text-sm font-medium transition ${view === 'split' ? 'bg-[#0E9B00] text-white shadow-sm' : 'text-[#626A78] hover:bg-slate-50 dark:bg-slate-800/50'}`}><FiGrid size={15} /> Split</button>
-                <button onClick={() => changeView('map')} className={`inline-flex items-center gap-1.5 px-3 py-1.5 rounded-md text-sm font-medium transition ${view === 'map' ? 'bg-[#0E9B00] text-white shadow-sm' : 'text-[#626A78] hover:bg-slate-50 dark:bg-slate-800/50'}`}><FiMap size={15} /> Map</button>
+              <div className="inline-flex rounded-lg border border-slate-200 dark:border-white/5 p-0.5" role="group">
+                <button onClick={() => changeView('grid')} className={`inline-flex items-center gap-1.5 px-3 py-1.5 rounded-md text-sm font-medium transition ${view === 'grid' ? 'bg-[#0E9B00] text-white shadow-sm' : 'text-[#626A78] hover:bg-slate-50 dark:bg-[#112240]/50'}`}><FiGrid size={15} /> Grid</button>
+                <button onClick={() => changeView('split')} className={`inline-flex items-center gap-1.5 px-3 py-1.5 rounded-md text-sm font-medium transition ${view === 'split' ? 'bg-[#0E9B00] text-white shadow-sm' : 'text-[#626A78] hover:bg-slate-50 dark:bg-[#112240]/50'}`}><FiGrid size={15} /> Split</button>
+                <button onClick={() => changeView('map')} className={`inline-flex items-center gap-1.5 px-3 py-1.5 rounded-md text-sm font-medium transition ${view === 'map' ? 'bg-[#0E9B00] text-white shadow-sm' : 'text-[#626A78] hover:bg-slate-50 dark:bg-[#112240]/50'}`}><FiMap size={15} /> Map</button>
               </div>
-              <button onClick={() => setShowFilters(!showFilters)} className={`flex items-center gap-2 px-4 py-1.5 border rounded-lg text-sm font-bold transition-colors ${showFilters ? 'bg-[#ECFCE6] border-[#0E9B00]/30 text-[#0E9B00]' : 'border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 text-[#4B566B] hover:bg-slate-50 dark:bg-slate-800/50'}`}><FiFilter size={16} /> Filters</button>
-              <div className="relative border border-slate-200 dark:border-slate-800 rounded-lg bg-white dark:bg-slate-900">
+              <button onClick={() => setShowFilters(!showFilters)} className={`flex items-center gap-2 px-4 py-1.5 border rounded-lg text-sm font-bold transition-colors ${showFilters ? 'bg-[#ECFCE6] border-[#0E9B00]/30 text-[#0E9B00]' : 'border-slate-200 dark:border-white/5 bg-white dark:bg-[#112240] text-[#4B566B] hover:bg-slate-50 dark:bg-[#112240]/50'}`}><FiFilter size={16} /> Filters</button>
+              <div className="relative border border-slate-200 dark:border-white/5 rounded-lg bg-white dark:bg-[#112240]">
                 <select value={filters.sort} onChange={(e) => { const newFilters = { ...filters, sort: e.target.value, page: 1 }; setFilters(newFilters); fetchProperties(newFilters); }} className="appearance-none pl-4 pr-9 py-1.5 bg-transparent text-sm font-bold text-[#4B566B] focus:outline-none cursor-pointer">
                   {filterOptions.sort.map((opt) => <option key={opt.value} value={opt.value}>{opt.label}</option>)}
                 </select>
@@ -401,14 +401,14 @@ export default function PropertiesPage() {
           {loading ? (
             <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-6">
               {[...Array(6)].map((_, i) => (
-                <div key={i} className="bg-white dark:bg-slate-900 rounded-2xl overflow-hidden animate-pulse border border-slate-200 dark:border-slate-800">
+                <div key={i} className="bg-white dark:bg-[#112240] rounded-2xl overflow-hidden animate-pulse border border-slate-200 dark:border-white/5">
                   <div className="h-48 bg-slate-200 dark:bg-slate-700"></div>
                   <div className="p-4 space-y-3"><div className="h-4 bg-slate-200 dark:bg-slate-700 rounded w-3/4"></div><div className="h-6 bg-slate-200 dark:bg-slate-700 rounded w-1/2"></div><div className="h-4 bg-slate-200 dark:bg-slate-700 rounded w-full"></div></div>
                 </div>
               ))}
             </div>
           ) : properties.length === 0 ? (
-            <div className="text-center py-20 bg-white dark:bg-slate-900 rounded-2xl border border-slate-200 dark:border-slate-800">
+            <div className="text-center py-20 bg-white dark:bg-[#112240] rounded-2xl border border-slate-200 dark:border-white/5">
               <FiMapPin className="mx-auto text-slate-300 mb-4" size={48} />
               <h3 className="text-lg font-bold text-[#1D293D]">No properties found</h3>
               <p className="text-[#626A78] mt-1 text-sm">Try adjusting your filters or search in a different area</p>
@@ -433,19 +433,19 @@ export default function PropertiesPage() {
                 <button
                   onClick={() => { const f = { ...filters, page: Math.max(1, filters.page - 1) }; setFilters(f); fetchProperties(f); }}
                   disabled={filters.page === 1}
-                  className="px-4 py-2 rounded-lg text-sm font-bold transition flex items-center justify-center bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 text-[#4B566B] hover:border-[#0E9B00] hover:text-[#0E9B00] disabled:opacity-50 disabled:cursor-not-allowed"
+                  className="px-4 py-2 rounded-lg text-sm font-bold transition flex items-center justify-center bg-white dark:bg-[#112240] border border-slate-200 dark:border-white/5 text-[#4B566B] hover:border-[#0E9B00] hover:text-[#0E9B00] disabled:opacity-50 disabled:cursor-not-allowed"
                 >&lt;</button>
                 {Array.from({ length: Math.max(1, Math.min(pagination.totalPages || 1, 10)) }, (_, i) => (
                   <button
                     key={i}
                     onClick={() => { const f = { ...filters, page: i + 1 }; setFilters(f); fetchProperties(f); }}
-                    className={`w-10 h-10 rounded-lg text-sm font-bold transition flex items-center justify-center ${filters.page === i + 1 ? 'bg-[#0E9B00] text-white' : 'bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 text-[#4B566B] hover:border-[#0E9B00] hover:text-[#0E9B00]'}`}
+                    className={`w-10 h-10 rounded-lg text-sm font-bold transition flex items-center justify-center ${filters.page === i + 1 ? 'bg-[#0E9B00] text-white' : 'bg-white dark:bg-[#112240] border border-slate-200 dark:border-white/5 text-[#4B566B] hover:border-[#0E9B00] hover:text-[#0E9B00]'}`}
                   >{i + 1}</button>
                 ))}
                 <button
                   onClick={() => { const f = { ...filters, page: Math.min(pagination.totalPages || 1, filters.page + 1) }; setFilters(f); fetchProperties(f); }}
                   disabled={filters.page >= (pagination.totalPages || 1)}
-                  className="px-4 py-2 rounded-lg text-sm font-bold transition flex items-center justify-center bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 text-[#4B566B] hover:border-[#0E9B00] hover:text-[#0E9B00] disabled:opacity-50 disabled:cursor-not-allowed"
+                  className="px-4 py-2 rounded-lg text-sm font-bold transition flex items-center justify-center bg-white dark:bg-[#112240] border border-slate-200 dark:border-white/5 text-[#4B566B] hover:border-[#0E9B00] hover:text-[#0E9B00] disabled:opacity-50 disabled:cursor-not-allowed"
                 >&gt;</button>
               </div>
             </>

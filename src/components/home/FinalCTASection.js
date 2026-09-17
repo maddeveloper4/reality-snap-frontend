@@ -8,7 +8,7 @@ export default function FinalCTASection() {
       <div className="absolute inset-0 bg-[#002C1B]/50"></div>
 
       <div className="max-w-3xl mx-auto text-center relative z-10">
-        <h2 className="text-[32px] md:text-[40px] font-bold text-white mb-4 leading-tight">
+        <h2 className="text-[32px] md:text-[40px] font-bold text-[#0D1931] dark:text-[#B8CDF4] mb-4 leading-tight">
           Ready to Find Your Perfect Property?
         </h2>
         <p className="text-[17px] text-white/90 mb-10">
@@ -19,8 +19,8 @@ export default function FinalCTASection() {
           <Link href="/auth/register" className="px-8 py-[14px] bg-[#0E9B00] hover:bg-brand-500 text-white font-semibold rounded-xl border-2 border-white transition-colors">
             Get Started Free
           </Link>
-          <Link href="/properties" className="px-8 py-[14px] bg-white dark:bg-slate-900 hover:bg-slate-50 dark:bg-slate-800/50 text-brand-700 font-semibold rounded-xl transition-colors flex items-center gap-2">
-            Browse Properties <FiArrowUpRight className="w-5 h-5 text-brand-500" />
+          <Link href="/properties" className="px-8 py-[14px] bg-white hover:bg-slate-100 text-[#0E9B00] font-semibold rounded-xl transition-colors flex items-center gap-2">
+            Browse Properties <FiArrowUpRight className="w-5 h-5 text-[#0E9B00]" />
           </Link>
         </div>
       </div>

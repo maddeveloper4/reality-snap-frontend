@@ -10,6 +10,7 @@ import toast from 'react-hot-toast';
 import WriteReviewModal from '@/components/reviews/WriteReviewModal';
 import VendorReviews, { AllReviewsModal } from '@/components/vendor/VendorReviews';
 import VendorProjects, { ProjectDetailModal, AllProjectsModal } from '@/components/vendor/VendorProjects';
+import PortfolioGallery from '@/components/common/PortfolioGallery';
 import { getImageUrl } from '@/utils/media';
 
 export default function VendorDetailPage() {
@@ -20,7 +21,6 @@ export default function VendorDetailPage() {
   const [vendor, setVendor] = useState(null);
   const [reviews, setReviews] = useState([]);
   const [loading, setLoading] = useState(true);
-  const [selectedMedia, setSelectedMedia] = useState(null);
   const [selectedProject, setSelectedProject] = useState(null);
   const [showAllProjects, setShowAllProjects] = useState(false);
   const [showAllReviews, setShowAllReviews] = useState(false);
@@ -129,7 +129,7 @@ export default function VendorDetailPage() {
       <div className="h-64 bg-slate-200 dark:bg-slate-700 rounded-xl animate-pulse mb-6" />
     </div>
   );
-  if (!vendor) return <div className="text-center py-20"><p className="text-slate-500 dark:text-slate-400">Vendor not found.</p></div>;
+  if (!vendor) return <div className="text-center py-20"><p className="text-slate-500 dark:text-[#B8CDF4]">Vendor not found.</p></div>;
 
   const galleryImages = [];
   const galleryVideos = [];
@@ -150,12 +150,12 @@ export default function VendorDetailPage() {
         <div className="max-w-[1200px] mx-auto px-4 pt-6">
 
           {/* Breadcrumb */}
-          <div className="flex items-center gap-2 text-xs font-medium text-slate-500 dark:text-slate-400 mb-6">
+          <div className="flex items-center gap-2 text-xs font-medium text-slate-500 dark:text-[#B8CDF4] mb-6">
             <Link href="/" className="hover:text-[#0E9B00]">Home</Link>
             <span>&gt;</span>
             <Link href="/vendors" className="hover:text-[#0E9B00]">Vendors</Link>
             <span>&gt;</span>
-            <span className="text-slate-700 dark:text-slate-300 font-semibold">{vendor.name}</span>
+            <span className="text-slate-700 dark:text-[#B8CDF4] font-semibold">{vendor.name}</span>
           </div>
 
           {/* Hero Banner */}
@@ -187,11 +187,11 @@ export default function VendorDetailPage() {
               <div className="flex items-center gap-2">
                 <FiStar className="text-[#FF9900] fill-[#FF9900]" size={20} />
                 <span className="text-lg font-bold text-[#1D293D] dark:text-white">{vendor.rating?.toFixed(1) || '4.4'}</span>
-                <span className="text-sm font-medium text-[#626A78] dark:text-slate-400">({vendor.reviewCount || 245} Reviews)</span>
+                <span className="text-sm font-medium text-[#626A78] dark:text-[#B8CDF4]">({vendor.reviewCount || 245} Reviews)</span>
               </div>
               <button 
                 onClick={toggleSave} 
-                className={`w-10 h-10 rounded-full flex items-center justify-center shadow-sm border transition-all ${isSaved ? 'bg-rose-50 border-rose-200 text-rose-500' : 'bg-white dark:bg-slate-900 border-slate-200 dark:border-slate-700 text-slate-400 hover:text-rose-500 hover:border-rose-200'}`}
+                className={`w-10 h-10 rounded-full flex items-center justify-center shadow-sm border transition-all ${isSaved ? 'bg-rose-50 border-rose-200 text-rose-500' : 'bg-white dark:bg-[#112240] border-slate-200 dark:border-white/5 text-slate-400 hover:text-rose-500 hover:border-rose-200'}`}
                 title={isSaved ? "Remove from Saved" : "Save Vendor"}
               >
                 <FiHeart size={18} className={isSaved ? 'fill-rose-500' : ''} />
@@ -205,9 +205,9 @@ export default function VendorDetailPage() {
             {/* Left Column */}
             <div className="flex-1 space-y-8">
               {/* Price & Call CTA */}
-              <div className="bg-white dark:bg-slate-900 rounded-[20px] shadow-[0_2px_10px_rgba(0,0,0,0.03)] border border-slate-100 dark:border-slate-800/50 p-6 flex items-center justify-between gap-4">
+              <div className="bg-white dark:bg-[#112240] rounded-[20px] shadow-[0_2px_10px_rgba(0,0,0,0.03)] border border-slate-100 dark:border-white/5 p-6 flex items-center justify-between gap-4">
                 <div>
-                  <p className="text-[11px] font-bold text-[#626A78] dark:text-slate-400 mb-1">Starting from:</p>
+                  <p className="text-[11px] font-bold text-[#626A78] dark:text-[#B8CDF4] mb-1">Starting from:</p>
                   <p className="text-[22px] font-extrabold text-[#1D293D] dark:text-white leading-tight">
                     ₹{(() => {
                       const p = vendor.pricing?.startingPrice || vendor.price;
@@ -216,7 +216,7 @@ export default function VendorDetailPage() {
                       return p.toLocaleString('en-IN');
                     })()}
                     {vendor.pricing?.type && (
-                      <span className="text-sm font-bold text-[#626A78] dark:text-slate-400 ml-1">
+                      <span className="text-sm font-bold text-[#626A78] dark:text-[#B8CDF4] ml-1">
                         {vendor.pricing.type.replace(/_/g, ' ')}
                       </span>
                     )}
@@ -228,12 +228,12 @@ export default function VendorDetailPage() {
               </div>
 
               {/* About Section */}
-              <div className="bg-white dark:bg-slate-900 rounded-[20px] shadow-[0_2px_10px_rgba(0,0,0,0.03)] border border-slate-100 dark:border-slate-800/50 p-8">
+              <div className="bg-white dark:bg-[#112240] rounded-[20px] shadow-[0_2px_10px_rgba(0,0,0,0.03)] border border-slate-100 dark:border-white/5 p-8">
                 <h2 className="text-lg font-bold text-[#1D293D] dark:text-white mb-3">About</h2>
-                <p className="text-[13px] text-[#4B566B] dark:text-slate-400 leading-relaxed mb-6">
+                <p className="text-[13px] text-[#4B566B] dark:text-[#B8CDF4] leading-relaxed mb-6">
                   {vendor.description || 'Modern Living Interiors is a premier interior design studio based in Hyderabad, specializing in creating beautiful, functional, and timeless spaces.'}
                 </p>
-                <div className="flex items-center justify-between border-t border-slate-200 dark:border-slate-700 pt-6 divide-x divide-slate-200 dark:divide-slate-700 overflow-x-auto scrollbar-hide">
+                <div className="flex items-center justify-between border-t border-slate-200 dark:border-white/5 pt-6 divide-x divide-slate-200 dark:divide-slate-700 overflow-x-auto scrollbar-hide">
                   {[
                     { icon: <FiCheckCircle size={18} />, value: vendor.projectsCompleted || '150+', label: 'Projects Completed' },
                     { icon: <FiClock size={18} />, value: vendor.yearsInOperation || '7+', label: 'Years Experience' },
@@ -243,7 +243,7 @@ export default function VendorDetailPage() {
                       <div className="w-10 h-10 rounded-full bg-[#ECFCE6] border border-[#0E9B00]/10 text-[#0E9B00] flex items-center justify-center shrink-0">{icon}</div>
                       <div>
                         <p className="text-[14px] font-extrabold text-[#1D293D] dark:text-white whitespace-nowrap">{value}</p>
-                        <p className="text-[11px] text-[#626A78] dark:text-slate-400 whitespace-nowrap">{label}</p>
+                        <p className="text-[11px] text-[#626A78] dark:text-[#B8CDF4] whitespace-nowrap">{label}</p>
                       </div>
                     </div>
                   ))}
@@ -251,48 +251,21 @@ export default function VendorDetailPage() {
               </div>
 
               {/* Gallery Section */}
-              <div className="bg-white dark:bg-slate-900 rounded-[20px] shadow-[0_2px_10px_rgba(0,0,0,0.03)] border border-slate-100 dark:border-slate-800/50 p-8">
-                <h2 className="text-lg font-bold text-[#1D293D] dark:text-white mb-4">Gallery</h2>
-                {galleryImages.length > 0 || galleryVideos.length > 0 ? (
-                  <div className="grid grid-cols-2 md:grid-cols-3 gap-4 mb-6">
-                    {galleryImages.slice(0, 8).map((img, idx) => (
-                      <div key={idx} className="relative rounded-xl overflow-hidden cursor-pointer group shadow-sm border border-slate-100 aspect-square" onClick={() => setSelectedMedia({ type: 'image', url: getImageUrl(img) })}>
-                        <img src={getImageUrl(img)} alt={`Gallery ${idx + 1}`} className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500" />
-                        <div className="absolute inset-0 bg-black/0 group-hover:bg-black/20 transition-colors duration-300" />
-                      </div>
-                    ))}
-                    {galleryVideos.slice(0, 1).map((vid, idx) => (
-                      <div key={`vid-${idx}`} className="relative rounded-xl overflow-hidden cursor-pointer group shadow-sm border border-slate-100 bg-slate-900 aspect-square" onClick={() => setSelectedMedia({ type: 'video', url: getImageUrl(vid) })}>
-                        <video src={getImageUrl(vid)} className="w-full h-full object-cover opacity-80" muted />
-                        <div className="absolute inset-0 flex items-center justify-center pointer-events-none bg-black/20 group-hover:bg-black/40 transition-colors duration-300">
-                          <div className="w-12 h-12 bg-white/90 group-hover:bg-white rounded-full flex items-center justify-center shadow-lg">
-                            <div className="w-0 h-0 border-t-[8px] border-t-transparent border-l-[12px] border-l-[#1D293D] border-b-[8px] border-b-transparent ml-1" />
-                          </div>
-                        </div>
-                      </div>
-                    ))}
-                  </div>
-                ) : (
-                  <div className="text-center py-8 bg-slate-50 dark:bg-slate-800/50 rounded-xl mb-6">
-                    <p className="text-sm text-slate-500 dark:text-slate-400">No media in portfolio yet.</p>
-                  </div>
-                )}
-                <button className="px-6 py-2.5 bg-white dark:bg-slate-900 border border-[#0E9B00] text-[#0E9B00] text-[13px] font-bold rounded-full hover:bg-[#ECFCE6] transition-colors">View More</button>
-              </div>
+              <PortfolioGallery images={galleryImages} videos={galleryVideos} title="Gallery" />
             </div>
 
             {/* Right Column (Sidebar) */}
             <div className="w-full lg:w-[350px] space-y-6 sticky top-24 h-fit">
               {/* Contact Widget */}
-              <div className="bg-white dark:bg-slate-900 rounded-2xl shadow-lg border border-slate-100 dark:border-slate-800/50 p-6">
+              <div className="bg-white dark:bg-[#112240] rounded-2xl shadow-lg border border-slate-100 dark:border-white/5 p-6">
                 <h3 className="text-lg font-bold text-[#1D293D] dark:text-white mb-4">Contact Us</h3>
                 <div className="flex items-center gap-4 p-4 bg-[#F4F6F9] dark:bg-slate-950 rounded-xl mb-6">
-                  <div className="w-12 h-12 bg-white dark:bg-slate-900 rounded-full shadow-sm border border-slate-100 flex items-center justify-center text-[#1D293D] font-bold text-xl overflow-hidden">
+                  <div className="w-12 h-12 bg-white dark:bg-[#112240] rounded-full shadow-sm border border-slate-100 flex items-center justify-center text-[#1D293D] font-bold text-xl overflow-hidden">
                     {vendor.logo ? <img src={getImageUrl(vendor.logo)} className="w-full h-full object-cover" alt="" /> : vendor.name[0]}
                   </div>
                   <div>
                     <p className="font-bold text-[#1D293D] dark:text-white text-sm">{vendor.name}</p>
-                    <p className="text-xs text-[#626A78] dark:text-slate-400 flex items-center gap-1 mt-0.5"><FiPhone size={10} className="text-[#0E9B00]" /> {vendor.phone || 'Not provided'}</p>
+                    <p className="text-xs text-[#626A78] dark:text-[#B8CDF4] flex items-center gap-1 mt-0.5"><FiPhone size={10} className="text-[#0E9B00]" /> {vendor.phone || 'Not provided'}</p>
                   </div>
                 </div>
                 <form onSubmit={handleContactSubmit} className="space-y-4">
@@ -303,21 +276,21 @@ export default function VendorDetailPage() {
                   ].map(({ label, key, type, placeholder }) => (
                     <div key={key}>
                       <label className="block text-xs font-bold text-[#1D293D] dark:text-white mb-1.5">{label}</label>
-                      <input type={type} required placeholder={placeholder} className="w-full px-4 py-2.5 bg-[#F4F6F9] dark:bg-slate-950 border border-slate-200 dark:border-slate-800 rounded-xl text-sm focus:outline-none focus:border-[#0E9B00]"
+                      <input type={type} required placeholder={placeholder} className="w-full px-4 py-2.5 bg-[#F4F6F9] dark:bg-slate-950 border border-slate-200 dark:border-white/5 rounded-xl text-sm focus:outline-none focus:border-[#0E9B00]"
                         value={contactForm[key]} onChange={e => setContactForm({ ...contactForm, [key]: e.target.value })} />
                     </div>
                   ))}
                   <div>
                     <label className="block text-xs font-bold text-[#1D293D] dark:text-white mb-1.5">Message</label>
-                    <textarea required placeholder="I'm interested in..." rows={4} className="w-full px-4 py-3 bg-[#F4F6F9] dark:bg-slate-950 border border-slate-200 dark:border-slate-800 rounded-xl text-sm focus:outline-none focus:border-[#0E9B00] resize-none"
+                    <textarea required placeholder="I'm interested in..." rows={4} className="w-full px-4 py-3 bg-[#F4F6F9] dark:bg-slate-950 border border-slate-200 dark:border-white/5 rounded-xl text-sm focus:outline-none focus:border-[#0E9B00] resize-none"
                       value={contactForm.message} onChange={e => setContactForm({ ...contactForm, message: e.target.value })} />
                   </div>
-                  <button type="submit" className="w-full py-3.5 bg-white dark:bg-slate-900 border border-[#0E9B00] hover:bg-[#ECFCE6] text-[#0E9B00] font-bold text-sm rounded-xl transition-colors">Send Message</button>
+                  <button type="submit" className="w-full py-3.5 bg-white dark:bg-[#112240] border border-[#0E9B00] hover:bg-[#ECFCE6] text-[#0E9B00] font-bold text-sm rounded-xl transition-colors">Send Message</button>
                 </form>
               </div>
 
               {/* Vendor Info Table */}
-              <div className="bg-white dark:bg-slate-900 rounded-2xl shadow-sm border border-slate-100 dark:border-slate-800/50 p-6">
+              <div className="bg-white dark:bg-[#112240] rounded-2xl shadow-sm border border-slate-100 dark:border-white/5 p-6">
                 <h3 className="text-lg font-bold text-[#1D293D] dark:text-white mb-5">Vendor Information</h3>
                 <ul className="space-y-4">
                   {[
@@ -330,7 +303,7 @@ export default function VendorDetailPage() {
                       <FiChevronRight className="text-[#1D293D] dark:text-white shrink-0 mt-1" size={14} />
                       <div className="flex-1">
                         <span className="font-bold text-[#1D293D] dark:text-white inline-block w-[110px]">{label}</span>
-                        <span className="text-[#626A78] dark:text-slate-400 text-xs">{value}</span>
+                        <span className="text-[#626A78] dark:text-[#B8CDF4] text-xs">{value}</span>
                       </div>
                     </li>
                   ))}
@@ -342,7 +315,7 @@ export default function VendorDetailPage() {
                     </div>
                   </li>
                 </ul>
-                <div className="mt-6 pt-5 border-t border-slate-100 dark:border-slate-800/50">
+                <div className="mt-6 pt-5 border-t border-slate-100 dark:border-white/5">
                   <h4 className="font-bold text-[#1D293D] dark:text-white text-sm mb-3">Our Services</h4>
                   <div className="flex flex-wrap gap-2">
                     {(vendor.services || ['Interior Design', 'Turn-key Projects', 'Modular Kitchens', 'Home Styling', 'Space Planning']).map(service => (
@@ -355,13 +328,13 @@ export default function VendorDetailPage() {
           </div>
 
           {/* Divider */}
-          <div className="w-full h-px bg-slate-200 dark:bg-slate-800 my-10" />
+          <div className="w-full h-px bg-slate-200 dark:bg-[#112240] my-10" />
 
           {/* Featured Projects */}
           <VendorProjects vendor={vendor} featuredProjects={featuredProjects} onSelectProject={setSelectedProject} onViewAll={() => setShowAllProjects(true)} />
 
           {/* Divider */}
-          <div className="w-full h-px bg-slate-200 dark:bg-slate-800 my-10" />
+          <div className="w-full h-px bg-slate-200 dark:bg-[#112240] my-10" />
 
           {/* Customer Reviews */}
           <VendorReviews reviews={reviews} vendor={vendor} user={user} onWriteReview={() => setIsReviewModalOpen(true)} onViewAll={() => setShowAllReviews(true)} />
@@ -369,22 +342,8 @@ export default function VendorDetailPage() {
         </div>
       </div>
 
-      {/* Media Lightbox */}
-      {selectedMedia && (
-        <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/90 backdrop-blur-sm" onClick={() => setSelectedMedia(null)}>
-          <button className="absolute top-6 right-6 text-white hover:text-red-500 transition-colors" onClick={() => setSelectedMedia(null)}><FiX size={32} /></button>
-          <div className="max-w-5xl w-full max-h-[90vh] flex items-center justify-center" onClick={e => e.stopPropagation()}>
-            {selectedMedia.type === 'video' ? (
-              <video src={selectedMedia.url} controls autoPlay className="max-w-full max-h-[85vh] rounded-xl shadow-2xl bg-black" />
-            ) : (
-              <img src={selectedMedia.url} className="max-w-full max-h-[85vh] object-contain rounded-xl shadow-2xl" alt="Gallery preview" />
-            )}
-          </div>
-        </div>
-      )}
-
       {/* Project Modals */}
-      <ProjectDetailModal project={selectedProject} vendor={vendor} onClose={() => setSelectedProject(null)} onMediaSelect={setSelectedMedia} />
+      <ProjectDetailModal project={selectedProject} vendor={vendor} onClose={() => setSelectedProject(null)} />
       <AllProjectsModal show={showAllProjects} vendor={vendor} onClose={() => setShowAllProjects(false)} onSelectProject={setSelectedProject} />
       <AllReviewsModal show={showAllReviews} onClose={() => setShowAllReviews(false)} reviews={reviews} vendor={vendor} />
 
@@ -402,7 +361,7 @@ export default function VendorDetailPage() {
       {/* Quote Modal */}
       {showQuoteModal && (
         <div className="fixed inset-0 bg-black/60 backdrop-blur-sm flex items-center justify-center z-50 p-4" onClick={() => setShowQuoteModal(false)}>
-          <div className="bg-white dark:bg-slate-900 rounded-2xl p-8 w-full max-w-md shadow-2xl" onClick={e => e.stopPropagation()}>
+          <div className="bg-white dark:bg-[#112240] rounded-2xl p-8 w-full max-w-md shadow-2xl" onClick={e => e.stopPropagation()}>
             <div className="flex items-center justify-between mb-6">
               <h3 className="text-xl font-bold text-[#1D293D] dark:text-white">Request a Quote</h3>
               <button onClick={() => setShowQuoteModal(false)} className="text-slate-400 hover:text-slate-600"><FiX size={24} /></button>

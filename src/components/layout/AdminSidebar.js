@@ -70,7 +70,7 @@ export default function AdminSidebar() {
   return (
     <>
       {/* Desktop rail */}
-      <aside className="w-64 shrink-0 h-[calc(100vh-64px)] sticky top-16 overflow-y-auto bg-white dark:bg-ink-900 border-r border-ink-100 dark:border-white/10 p-4 hidden lg:block">
+      <aside className="w-64 shrink-0 h-[calc(100vh-64px)] sticky top-16 overflow-y-auto bg-white dark:bg-[#112240] border-r border-ink-100 dark:border-white/10 p-4 hidden lg:block">
         <h2 className="text-xs font-semibold text-ink-300 uppercase tracking-wider mb-3 px-3">{t('Admin Panel')}</h2>
         <nav className="space-y-1">
           {adminLinks.map(({ href, label, icon: Icon }) => (
@@ -81,7 +81,7 @@ export default function AdminSidebar() {
               className={`group flex items-center gap-3 px-3 py-2.5 rounded-lg text-sm font-medium transition ${
                 isActive(href)
                   ? 'bg-brand-50 dark:bg-brand-500/15 text-brand-600 dark:text-brand-400'
-                  : 'text-ink-600 dark:text-slate-300 hover:bg-ink-50 dark:hover:bg-white dark:bg-slate-900/5'
+                  : 'text-ink-600 dark:text-[#B8CDF4] hover:bg-ink-50 dark:hover:bg-white dark:bg-[#0D1931]'
               }`}
             >
               <span className="transition-transform duration-300 ease-[cubic-bezier(0.34,1.56,0.64,1)] group-hover:-translate-y-1">
@@ -115,7 +115,7 @@ export default function AdminSidebar() {
             className={`inline-flex shrink-0 items-center gap-1.5 rounded-full px-3 py-1.5 text-xs font-semibold transition ${
               isActive(href)
                 ? 'bg-brand-500 text-white'
-                : 'bg-ink-50 dark:bg-white dark:bg-slate-900/5 text-ink-600 dark:text-slate-300'
+                : 'bg-ink-50 dark:bg-white dark:bg-[#0D1931] text-ink-600 dark:text-[#B8CDF4]'
             }`}
           >
             <Icon size={13} /> {t(label)}

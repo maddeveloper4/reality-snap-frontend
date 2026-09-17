@@ -15,12 +15,12 @@ export default function PropertyTypesSection() {
   return (
     <div className="py-24 max-w-[1440px] mx-auto px-4 lg:px-20">
       <div className="mb-12 text-left">
-        <h2 className="text-[36px] font-extrabold text-[#0b2047] dark:text-white leading-[40px] tracking-tight">Discover Properties by Type</h2>
+        <h2 className="text-[36px] font-extrabold text-[#0b2047] dark:text-[#0D1931] dark:text-[#B8CDF4] leading-[40px] tracking-tight">Discover Properties by Type</h2>
       </div>
       
       <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-8">
         {types.map((type, i) => (
-          <Link href={`/properties?type=${type.title.replace('\n', ' ')}`} key={i} className="group relative aspect-[4/3] rounded-[24px] overflow-hidden bg-slate-100 dark:bg-white dark:bg-slate-900/5 shadow-sm hover:shadow-md transition-shadow">
+          <Link href={`/properties?type=${type.title.replace('\n', ' ')}`} key={i} className="group relative aspect-[4/3] rounded-[24px] overflow-hidden bg-slate-100 dark:bg-[#112240] shadow-sm hover:shadow-md transition-shadow">
             <ImageWithFallback src={type.image} alt={type.title.replace('\n', ' ')} className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-700 ease-in-out" />
             
             {/* Gradient overlay for text readability matching design */}

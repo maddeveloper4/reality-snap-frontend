@@ -15,14 +15,14 @@ export default function PropertyMediaGallery({ property, activeImageIndex, setAc
             <img src={property.media[activeImageIndex]?.url} className="w-full h-full object-cover" />
           )
         ) : (
-          <div className="w-full h-full bg-slate-100 dark:bg-slate-800 flex items-center justify-center text-slate-300">
+          <div className="w-full h-full bg-slate-100 dark:bg-[#112240] flex items-center justify-center text-slate-300">
             <FiHome size={64} />
           </div>
         )}
       </div>
 
       {/* Tabs */}
-      <div className="flex items-center gap-6 mb-6 px-2 border-b border-slate-200 dark:border-slate-800">
+      <div className="flex items-center gap-6 mb-6 px-2 border-b border-slate-200 dark:border-white/5">
         <div
           onClick={() => {
             setActiveMediaTab('photos');
@@ -66,7 +66,7 @@ export default function PropertyMediaGallery({ property, activeImageIndex, setAc
             {tabMedia.length > 1 && (
               <button
                 onClick={() => setActiveImageIndex(prev => (prev > 0 ? prev - 1 : property.media.length - 1))}
-                className="absolute left-0 z-10 w-8 h-8 sm:w-10 sm:h-10 -ml-2 sm:-ml-4 rounded-full bg-white dark:bg-slate-800 border border-slate-200 dark:border-slate-700 hover:bg-slate-100 flex items-center justify-center text-slate-500 shadow-md"
+                className="absolute left-0 z-10 w-8 h-8 sm:w-10 sm:h-10 -ml-2 sm:-ml-4 rounded-full bg-white dark:bg-[#112240] border border-slate-200 dark:border-white/5 hover:bg-slate-100 flex items-center justify-center text-slate-500 shadow-md"
               >
                 <FiArrowLeft size={16} />
               </button>
@@ -100,7 +100,7 @@ export default function PropertyMediaGallery({ property, activeImageIndex, setAc
             {tabMedia.length > 1 && (
               <button
                 onClick={() => setActiveImageIndex(prev => (prev < property.media.length - 1 ? prev + 1 : 0))}
-                className="absolute right-0 z-10 w-8 h-8 sm:w-10 sm:h-10 -mr-2 sm:-mr-4 rounded-full bg-white dark:bg-slate-800 border border-slate-200 dark:border-slate-700 hover:bg-slate-100 flex items-center justify-center text-slate-500 shadow-md"
+                className="absolute right-0 z-10 w-8 h-8 sm:w-10 sm:h-10 -mr-2 sm:-mr-4 rounded-full bg-white dark:bg-[#112240] border border-slate-200 dark:border-white/5 hover:bg-slate-100 flex items-center justify-center text-slate-500 shadow-md"
               >
                 <FiArrowRight size={16} />
               </button>

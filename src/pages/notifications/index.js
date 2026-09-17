@@ -64,17 +64,17 @@ export default function NotificationsPage() {
       </div>
 
       {loading ? (
-        <div className="space-y-3">{[...Array(5)].map((_, i) => <div key={i} className="h-20 bg-slate-200 dark:bg-slate-800 rounded-xl animate-pulse"></div>)}</div>
+        <div className="space-y-3">{[...Array(5)].map((_, i) => <div key={i} className="h-20 bg-slate-200 dark:bg-[#112240] rounded-xl animate-pulse"></div>)}</div>
       ) : notifications.length === 0 ? (
-        <div className="text-center py-20"><FiBell className="mx-auto text-slate-300 mb-4" size={48} /><p className="text-slate-500 dark:text-slate-400">No notifications yet</p></div>
+        <div className="text-center py-20"><FiBell className="mx-auto text-slate-300 mb-4" size={48} /><p className="text-slate-500 dark:text-[#B8CDF4]">No notifications yet</p></div>
       ) : (
         <div className="space-y-2">
           {notifications.map((notification) => (
-            <div key={notification._id} onClick={() => markAsRead(notification._id)} className={`p-4 rounded-xl border cursor-pointer transition ${notification.isRead ? 'bg-white dark:bg-slate-800 border-slate-200 dark:border-slate-700' : 'bg-brand-50 dark:bg-brand-900/10 border-brand-200 dark:border-brand-800'}`}>
+            <div key={notification._id} onClick={() => markAsRead(notification._id)} className={`p-4 rounded-xl border cursor-pointer transition ${notification.isRead ? 'bg-white dark:bg-[#112240] border-slate-200 dark:border-white/5' : 'bg-brand-50 dark:bg-brand-900/10 border-brand-200 dark:border-brand-800'}`}>
               <div className="flex items-start justify-between">
                 <div>
                   <h3 className="text-sm font-medium text-slate-900 dark:text-white">{notification.title}</h3>
-                  <p className="text-sm text-slate-500 dark:text-slate-400 mt-1">{notification.message}</p>
+                  <p className="text-sm text-slate-500 dark:text-[#B8CDF4] mt-1">{notification.message}</p>
                   <span className="text-xs text-slate-400 mt-2 block">{timeAgo(notification.createdAt)}</span>
                 </div>
                 {!notification.isRead && <div className="w-2 h-2 rounded-full bg-brand-500 mt-2"></div>}

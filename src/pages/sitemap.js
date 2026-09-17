@@ -70,12 +70,12 @@ export default function SitemapPage() {
       <div className="max-w-6xl mx-auto px-4 py-12">
         <div className="mb-10">
           <h1 className="text-3xl font-bold text-slate-900 dark:text-white mb-3">Sitemap</h1>
-          <p className="text-slate-500 dark:text-slate-400 max-w-xl">A complete directory of every section of Realto. Find exactly what you&apos;re looking for.</p>
+          <p className="text-slate-500 dark:text-[#B8CDF4] max-w-xl">A complete directory of every section of Realto. Find exactly what you&apos;re looking for.</p>
         </div>
 
         <div className="grid sm:grid-cols-2 lg:grid-cols-3 gap-6">
           {groups.map((g) => (
-            <div key={g.title} className="bg-white dark:bg-slate-800 rounded-xl border border-slate-200 dark:border-slate-700 p-6">
+            <div key={g.title} className="bg-white dark:bg-[#112240] rounded-xl border border-slate-200 dark:border-white/5 p-6">
               <div className="flex items-center gap-3 mb-4">
                 <div className="w-9 h-9 rounded-lg bg-brand-50 dark:bg-brand-900/30 text-brand-600 flex items-center justify-center">
                   <g.icon size={18} />
@@ -85,7 +85,7 @@ export default function SitemapPage() {
               <ul className="space-y-2.5">
                 {g.links.map((l) => (
                   <li key={l.href}>
-                    <Link href={l.href} className="text-sm text-slate-600 dark:text-slate-300 hover:text-brand-600 dark:hover:text-brand-400 transition">
+                    <Link href={l.href} className="text-sm text-slate-600 dark:text-[#B8CDF4] hover:text-brand-600 dark:hover:text-brand-400 transition">
                       {l.label}
                     </Link>
                   </li>

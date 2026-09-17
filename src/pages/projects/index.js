@@ -98,11 +98,11 @@ export default function ProjectsPage() {
           </p>
 
           {/* Search Bar Container */}
-          <div className="bg-white dark:bg-slate-900 rounded-2xl p-6 flex flex-col md:flex-row items-center shadow-[0_8px_30px_rgb(0,0,0,0.12)] w-full max-w-[769px] mx-auto gap-4 h-auto md:h-[102px]">
+          <div className="bg-white dark:bg-[#112240] rounded-2xl p-6 flex flex-col md:flex-row items-center shadow-[0_8px_30px_rgb(0,0,0,0.12)] w-full max-w-[769px] mx-auto gap-4 h-auto md:h-[102px]">
             
             {/* Inputs Group */}
-            <div className="flex-1 w-full h-[54px] flex items-center border border-slate-200 dark:border-slate-700 rounded-xl overflow-hidden">
-              <div className="flex-[1.5] h-full px-4 flex items-center gap-3 border-r border-slate-200 dark:border-slate-700">
+            <div className="flex-1 w-full h-[54px] flex items-center border border-slate-200 dark:border-white/5 rounded-xl overflow-hidden">
+              <div className="flex-[1.5] h-full px-4 flex items-center gap-3 border-r border-slate-200 dark:border-white/5">
                 <FiMapPin className="text-slate-400 shrink-0" size={18} />
                 <input 
                   type="text" 
@@ -124,7 +124,7 @@ export default function ProjectsPage() {
                   <option value="commercial" className="text-slate-800">Commercial</option>
                   <option value="mixed" className="text-slate-800">Mixed</option>
                 </select>
-                <div className="absolute right-4 top-1/2 -translate-y-1/2 pointer-events-none text-[#626A78] dark:text-slate-400 z-0">
+                <div className="absolute right-4 top-1/2 -translate-y-1/2 pointer-events-none text-[#626A78] dark:text-[#B8CDF4] z-0">
                   <FiChevronDown size={20} />
                 </div>
               </div>
@@ -144,15 +144,15 @@ export default function ProjectsPage() {
 
       {/* Project Grid */}
       {loading ? (
-        <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-6">{[...Array(6)].map((_, i) => <div key={i} className="h-72 bg-slate-200 dark:bg-slate-800 rounded-xl animate-pulse"></div>)}</div>
+        <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-6">{[...Array(6)].map((_, i) => <div key={i} className="h-72 bg-slate-200 dark:bg-[#112240] rounded-xl animate-pulse"></div>)}</div>
       ) : projects.length === 0 ? (
-        <div className="text-center py-20"><p className="text-slate-500 dark:text-slate-400">No projects found.</p></div>
+        <div className="text-center py-20"><p className="text-slate-500 dark:text-[#B8CDF4]">No projects found.</p></div>
       ) : (
         <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-6">
           {projects.map((project) => (
             <Link key={project._id} href={`/projects/${project._id}`} className="group flex flex-col w-full rounded-[20px] border border-[#E6E9ED] dark:border-white/10 bg-white dark:bg-[var(--card)] p-[20px] gap-[12px] shadow-[0px_2px_8px_rgba(0,0,0,0.06)] transition-all duration-300 hover:-translate-y-1.5 hover:shadow-lg">
               <div className="relative overflow-hidden rounded-[20px]">
-                <div className="block aspect-[4/3] bg-ink-50 dark:bg-slate-900/5">
+                <div className="block aspect-[4/3] bg-ink-50 dark:bg-[#0D1931]">
                   {project.media?.[0] ? (
                     <img src={project.media[0].url || project.media[0]} alt={project.name} className="w-full h-full object-cover transition-transform duration-700 ease-out group-hover:scale-110" />
                   ) : (
@@ -170,7 +170,7 @@ export default function ProjectsPage() {
                   {project.name}
                 </h3>
                 
-                <p className="mt-1 flex items-center gap-2 text-[16px] font-medium leading-snug text-[#222222] dark:text-slate-400">
+                <p className="mt-1 flex items-center gap-2 text-[16px] font-medium leading-snug text-[#222222] dark:text-[#B8CDF4]">
                   <svg width="14" height="18" viewBox="0 0 16 20" fill="none" xmlns="http://www.w3.org/2000/svg" className="shrink-0">
                     <path d="M16 8C16 12.418 8 20 8 20C8 20 0 12.418 0 8C0 5.87827 0.842855 3.84344 2.34315 2.34315C3.84344 0.842855 5.87827 0 8 0C10.1217 0 12.1566 0.842855 13.6569 2.34315C15.1571 3.84344 16 5.87827 16 8Z" fill="#0E9B00"/>
                     <path d="M8.00078 8.80039C8.31904 8.80039 8.62426 8.67396 8.84931 8.44892C9.07435 8.22388 9.20078 7.91865 9.20078 7.60039C9.20078 7.28213 9.07435 6.97691 8.84931 6.75186C8.62426 6.52682 8.31904 6.40039 8.00078 6.40039C7.68252 6.40039 7.3773 6.52682 7.15225 6.75186C6.92721 6.97691 6.80078 7.28213 6.80078 7.60039C6.80078 7.91865 6.92721 8.22388 7.15225 8.44892C7.3773 8.67396 7.68252 8.80039 8.00078 8.80039Z" fill="white" stroke="white" strokeWidth="1.25" strokeLinecap="round" strokeLinejoin="round"/>
@@ -179,7 +179,7 @@ export default function ProjectsPage() {
                 </p>
                 
                 <div className="mt-4 flex flex-col gap-1">
-                  <div className="flex justify-between items-center text-[13px] text-[#555555] dark:text-slate-400 font-medium">
+                  <div className="flex justify-between items-center text-[13px] text-[#555555] dark:text-[#B8CDF4] font-medium">
                     <span>Price</span>
                     <span>{project.createdAt ? (() => {
                       const days = Math.floor((new Date() - new Date(project.createdAt)) / (1000 * 60 * 60 * 24));
@@ -192,19 +192,19 @@ export default function ProjectsPage() {
                 </div>
                 
                 <div className="mt-4 flex gap-2">
-                  <span className="flex items-center gap-[5px] px-[14px] py-[6px] h-[33px] bg-[#ECFCE6] dark:bg-slate-800 text-[#222222] dark:text-slate-200 rounded-full text-[15px] font-semibold leading-none">
+                  <span className="flex items-center gap-[5px] px-[14px] py-[6px] h-[33px] bg-[#ECFCE6] dark:bg-[#112240] text-[#222222] dark:text-white rounded-full text-[15px] font-semibold leading-none">
                     <span className="text-black dark:text-white flex items-center">
                       <BedIcon />
                     </span>
                     <span className="ml-1">{project.features?.bedrooms || project.bedrooms || 4}</span>
                   </span>
-                  <span className="flex items-center gap-[5px] px-[14px] py-[6px] h-[33px] bg-[#ECFCE6] dark:bg-slate-800 text-[#222222] dark:text-slate-200 rounded-full text-[15px] font-semibold leading-none">
+                  <span className="flex items-center gap-[5px] px-[14px] py-[6px] h-[33px] bg-[#ECFCE6] dark:bg-[#112240] text-[#222222] dark:text-white rounded-full text-[15px] font-semibold leading-none">
                     <span className="text-black dark:text-white flex items-center">
                       <BathIcon />
                     </span>
                     <span className="ml-1">{project.features?.bathrooms || project.bathrooms || '3'}</span>
                   </span>
-                  <span className="flex items-center gap-[5px] px-[14px] py-[6px] h-[33px] bg-[#ECFCE6] dark:bg-slate-800 text-[#222222] dark:text-slate-200 rounded-full text-[15px] font-semibold leading-none">
+                  <span className="flex items-center gap-[5px] px-[14px] py-[6px] h-[33px] bg-[#ECFCE6] dark:bg-[#112240] text-[#222222] dark:text-white rounded-full text-[15px] font-semibold leading-none">
                     <span className="text-black dark:text-white flex items-center">
                       <HouseTypeIcon />
                     </span>
@@ -223,19 +223,19 @@ export default function ProjectsPage() {
           <button 
             onClick={() => setPage(Math.max(1, page - 1))}
             disabled={page === 1}
-            className="px-4 py-2 rounded-lg border border-slate-200 dark:border-slate-800 text-[#4B566B] hover:border-[#0E9B00] hover:text-[#0E9B00] disabled:opacity-50 disabled:cursor-not-allowed bg-white dark:bg-slate-900"
+            className="px-4 py-2 rounded-lg border border-slate-200 dark:border-white/5 text-[#4B566B] hover:border-[#0E9B00] hover:text-[#0E9B00] disabled:opacity-50 disabled:cursor-not-allowed bg-white dark:bg-[#112240]"
           >&lt;</button>
           {Array.from({ length: Math.max(1, Math.min(totalPages, 10)) }, (_, i) => (
             <button
               key={i}
               onClick={() => setPage(i + 1)}
-              className={`w-10 h-10 rounded-lg text-sm font-bold flex items-center justify-center ${page === i + 1 ? 'bg-[#0E9B00] text-white border-[#0E9B00]' : 'bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 text-[#4B566B] hover:border-[#0E9B00] hover:text-[#0E9B00]'}`}
+              className={`w-10 h-10 rounded-lg text-sm font-bold flex items-center justify-center ${page === i + 1 ? 'bg-[#0E9B00] text-white border-[#0E9B00]' : 'bg-white dark:bg-[#112240] border border-slate-200 dark:border-white/5 text-[#4B566B] hover:border-[#0E9B00] hover:text-[#0E9B00]'}`}
             >{i + 1}</button>
           ))}
           <button 
             onClick={() => setPage(Math.min(totalPages, page + 1))}
             disabled={page >= totalPages}
-            className="px-4 py-2 rounded-lg border border-slate-200 dark:border-slate-800 text-[#4B566B] hover:border-[#0E9B00] hover:text-[#0E9B00] disabled:opacity-50 disabled:cursor-not-allowed bg-white dark:bg-slate-900"
+            className="px-4 py-2 rounded-lg border border-slate-200 dark:border-white/5 text-[#4B566B] hover:border-[#0E9B00] hover:text-[#0E9B00] disabled:opacity-50 disabled:cursor-not-allowed bg-white dark:bg-[#112240]"
           >&gt;</button>
         </div>
       )}

@@ -15,9 +15,9 @@ export default function MapFiltersSubheader({
   handleSaveSearch
 }) {
   return (
-    <div className="bg-white dark:bg-slate-900 border-b border-slate-200 dark:border-slate-800 px-4 lg:px-6 h-[60px] flex items-center justify-center gap-2.5 w-full z-[100] relative">
+    <div className="bg-white dark:bg-[#112240] border-b border-slate-200 dark:border-white/5 px-4 lg:px-6 h-[60px] flex items-center justify-center gap-2.5 w-full z-[100] relative">
       {/* 1. Search Box (345.88px x 38px, 20px radius) */}
-      <div className="flex items-center px-4 h-[38px] border border-[#E2E8F0] dark:border-slate-700 rounded-[20px] bg-white dark:bg-slate-800 relative w-[346px] shrink-0">
+      <div className="flex items-center px-4 h-[38px] border border-[#E2E8F0] dark:border-white/5 rounded-[20px] bg-white dark:bg-[#112240] relative w-[346px] shrink-0">
         <input
           type="text"
           value={filters.search || filters.locality || ''}
@@ -32,7 +32,7 @@ export default function MapFiltersSubheader({
               <FiX size={12} strokeWidth={2.5} />
             </button>
           )}
-          <FiSearch className="text-[#1D293D] dark:text-slate-300" size={14} strokeWidth={2.5} />
+          <FiSearch className="text-[#1D293D] dark:text-[#B8CDF4]" size={14} strokeWidth={2.5} />
         </div>
       </div>
 
@@ -40,17 +40,18 @@ export default function MapFiltersSubheader({
       <div className="relative shrink-0">
         <button
           onClick={() => setActiveMapDropdown(activeMapDropdown === 'listingType' ? null : 'listingType')}
-          className={`h-[38px] px-4 border rounded-[20px] text-[13px] font-bold flex items-center transition-colors ${activeMapDropdown === 'listingType' ? 'bg-[#ECFCE6] border-[#0E9B00] text-[#0E9B00]' : 'border-[#E2E8F0] dark:border-slate-700 bg-white dark:bg-slate-800 text-[#1D293D] dark:text-white hover:bg-slate-50'}`}
+          className={`h-[38px] px-4 border rounded-[20px] text-[13px] font-bold flex items-center transition-colors ${activeMapDropdown === 'listingType' ? 'bg-[#ECFCE6] border-[#0E9B00] text-[#0E9B00]' : 'border-[#E2E8F0] dark:border-white/5 bg-white dark:bg-[#112240] text-[#1D293D] dark:text-white hover:bg-slate-50'}`}
         >
           {filters.listingType === 'rent' ? 'Rent' : filters.listingType === 'commercial' ? 'Commercial' : filters.listingType === 'pg' ? 'PG' : 'Buy'} <FiChevronDown className="ml-1.5 size-4 text-slate-400" />
         </button>
 
         {activeMapDropdown === 'listingType' && (
-          <div className="absolute top-full left-0 mt-2 w-[281px] bg-white dark:bg-slate-900 rounded-[12px] shadow-[0_15px_30px_rgba(0,0,0,0.12)] border border-slate-100 dark:border-slate-800 p-[20px] z-[500] flex flex-col gap-[26px]">
+          <div className="absolute top-full left-0 mt-2 w-[281px] bg-white dark:bg-[#112240] rounded-[12px] shadow-[0_15px_30px_rgba(0,0,0,0.12)] border border-slate-100 dark:border-white/5 p-[20px] z-[500] flex flex-col gap-[26px]">
             <div className="flex flex-col gap-[16px]">
               {[
                 { label: 'Buy', value: 'sale' },
                 { label: 'Rent', value: 'rent' },
+                { label: 'Lease', value: 'lease' },
                 { label: 'Commercial', value: 'commercial' },
                 { label: 'PG', value: 'pg' }
               ].map((lt, i) => (
@@ -73,13 +74,13 @@ export default function MapFiltersSubheader({
       <div className="relative shrink-0">
         <button
           onClick={() => setActiveMapDropdown(activeMapDropdown === 'price' ? null : 'price')}
-          className={`h-[38px] px-4 border rounded-[20px] text-[13px] font-bold flex items-center transition-colors ${activeMapDropdown === 'price' || filters.minPrice || filters.maxPrice ? 'bg-[#ECFCE6] border-[#0E9B00] text-[#0E9B00]' : 'border-[#E2E8F0] dark:border-slate-700 bg-white dark:bg-slate-800 text-[#1D293D] dark:text-white hover:bg-slate-50'}`}
+          className={`h-[38px] px-4 border rounded-[20px] text-[13px] font-bold flex items-center transition-colors ${activeMapDropdown === 'price' || filters.minPrice || filters.maxPrice ? 'bg-[#ECFCE6] border-[#0E9B00] text-[#0E9B00]' : 'border-[#E2E8F0] dark:border-white/5 bg-white dark:bg-[#112240] text-[#1D293D] dark:text-white hover:bg-slate-50'}`}
         >
           Price <FiChevronDown className="ml-1.5 size-4 text-slate-400" />
         </button>
 
         {activeMapDropdown === 'price' && (
-          <div className="absolute top-full left-0 mt-2 w-[340px] bg-white dark:bg-slate-900 rounded-xl shadow-2xl border border-slate-100 dark:border-slate-800 p-5 z-[500]">
+          <div className="absolute top-full left-0 mt-2 w-[340px] bg-white dark:bg-[#112240] rounded-xl shadow-2xl border border-slate-100 dark:border-white/5 p-5 z-[500]">
             <div className="flex justify-between items-center mb-8">
               <span className="text-[14px] font-bold text-[#1D293D]">Price</span>
               <span className="text-[15px] font-bold text-[#1D293D]">
@@ -146,13 +147,13 @@ export default function MapFiltersSubheader({
       <div className="relative shrink-0">
         <button
           onClick={() => setActiveMapDropdown(activeMapDropdown === 'beds' ? null : 'beds')}
-          className={`h-[38px] px-4 border rounded-[20px] text-[13px] font-bold flex items-center transition-colors ${activeMapDropdown === 'beds' || filters.bedrooms || filters.bathrooms ? 'bg-[#ECFCE6] border-[#0E9B00] text-[#0E9B00]' : 'border-[#E2E8F0] dark:border-slate-700 bg-white dark:bg-slate-800 text-[#1D293D] dark:text-white hover:bg-slate-50'}`}
+          className={`h-[38px] px-4 border rounded-[20px] text-[13px] font-bold flex items-center transition-colors ${activeMapDropdown === 'beds' || filters.bedrooms || filters.bathrooms ? 'bg-[#ECFCE6] border-[#0E9B00] text-[#0E9B00]' : 'border-[#E2E8F0] dark:border-white/5 bg-white dark:bg-[#112240] text-[#1D293D] dark:text-white hover:bg-slate-50'}`}
         >
           Beds & baths <FiChevronDown className="ml-1.5 size-4 text-slate-400" />
         </button>
 
         {activeMapDropdown === 'beds' && (
-          <div className="absolute top-full left-0 mt-2 w-[340px] bg-white dark:bg-slate-900 rounded-xl shadow-2xl border border-slate-100 dark:border-slate-800 p-5 z-[500]">
+          <div className="absolute top-full left-0 mt-2 w-[340px] bg-white dark:bg-[#112240] rounded-xl shadow-2xl border border-slate-100 dark:border-white/5 p-5 z-[500]">
             <div className="mb-6">
               <label className="block text-[14px] font-bold text-[#1D293D] mb-4">Bedrooms</label>
               <div className="flex items-center gap-2">
@@ -197,19 +198,20 @@ export default function MapFiltersSubheader({
       <div className="relative shrink-0">
         <button
           onClick={() => setActiveMapDropdown(activeMapDropdown === 'type' ? null : 'type')}
-          className={`h-[38px] px-4 border rounded-[20px] text-[13px] font-bold flex items-center transition-colors ${activeMapDropdown === 'type' || filters.propertyType ? 'bg-[#ECFCE6] border-[#0E9B00] text-[#0E9B00]' : 'border-[#E2E8F0] dark:border-slate-700 bg-white dark:bg-slate-800 text-[#1D293D] dark:text-white hover:bg-slate-50'}`}
+          className={`h-[38px] px-4 border rounded-[20px] text-[13px] font-bold flex items-center transition-colors ${activeMapDropdown === 'type' || filters.propertyType ? 'bg-[#ECFCE6] border-[#0E9B00] text-[#0E9B00]' : 'border-[#E2E8F0] dark:border-white/5 bg-white dark:bg-[#112240] text-[#1D293D] dark:text-white hover:bg-slate-50'}`}
         >
           Property type <FiChevronDown className="ml-1.5 size-4 text-slate-400" />
         </button>
 
         {activeMapDropdown === 'type' && (
-          <div className="absolute top-full left-0 mt-2 w-[240px] bg-white dark:bg-slate-900 rounded-xl shadow-2xl border border-slate-100 dark:border-slate-800 p-5 z-[500]">
+          <div className="absolute top-full left-0 mt-2 w-[240px] bg-white dark:bg-[#112240] rounded-xl shadow-2xl border border-slate-100 dark:border-white/5 p-5 z-[500]">
             <div className="space-y-4 mb-6">
               {[
                 { label: 'House/Villa', value: 'villa' },
                 { label: 'Apartments', value: 'apartment' },
                 { label: 'Builder Floor', value: 'builder_floor' },
-                { label: 'Farm House', value: 'farm_house' },
+                { label: 'Farm House', value: 'farmhouse' },
+                { label: 'Farm Land', value: 'farm_land' },
                 { label: 'Studio', value: 'studio' },
                 { label: 'Plot', value: 'plot' },
                 { label: 'Land', value: 'land' }
@@ -233,13 +235,13 @@ export default function MapFiltersSubheader({
       <div className="relative shrink-0">
         <button
           onClick={() => setActiveMapDropdown(activeMapDropdown === 'allFilters' ? null : 'allFilters')}
-          className={`h-[38px] px-4 border rounded-[20px] text-[13px] font-bold flex items-center gap-2 transition-colors ${activeMapDropdown === 'allFilters' || filters.possessionStatus || filters.furnishing || filters.isVerified ? 'bg-[#ECFCE6] border-[#0E9B00] text-[#0E9B00]' : 'border-[#E2E8F0] dark:border-slate-700 bg-white dark:bg-slate-800 text-[#1D293D] dark:text-white hover:bg-slate-50'}`}
+          className={`h-[38px] px-4 border rounded-[20px] text-[13px] font-bold flex items-center gap-2 transition-colors ${activeMapDropdown === 'allFilters' || filters.possessionStatus || filters.furnishing || filters.isVerified ? 'bg-[#ECFCE6] border-[#0E9B00] text-[#0E9B00]' : 'border-[#E2E8F0] dark:border-white/5 bg-white dark:bg-[#112240] text-[#1D293D] dark:text-white hover:bg-slate-50'}`}
         >
-          <FiFilter className="size-3.5 text-[#1D293D] dark:text-slate-300" /> Filters <FiChevronDown className="size-4 text-slate-400" />
+          <FiFilter className="size-3.5 text-[#1D293D] dark:text-[#B8CDF4]" /> Filters <FiChevronDown className="size-4 text-slate-400" />
         </button>
 
         {activeMapDropdown === 'allFilters' && (
-          <div className="absolute top-full right-0 mt-2 w-[595px] max-h-[80vh] overflow-y-auto bg-white dark:bg-slate-900 rounded-xl shadow-2xl border border-slate-100 dark:border-slate-800 p-5 z-[500] scrollbar-hide">
+          <div className="absolute top-full right-0 mt-2 w-[595px] max-h-[80vh] overflow-y-auto bg-white dark:bg-[#112240] rounded-xl shadow-2xl border border-slate-100 dark:border-white/5 p-5 z-[500] scrollbar-hide">
             <div className="flex flex-col gap-6">
             {/* Sale Type */}
             <div>

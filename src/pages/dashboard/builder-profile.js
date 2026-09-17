@@ -2,10 +2,12 @@ import { useEffect, useState } from 'react';
 import { useRouter } from 'next/router';
 import { useAuth } from '@/context/AuthContext';
 
-import { builderAPI } from '@/services/api';
+import { builderAPI, uploadAPI } from '@/services/api';
 import toast from 'react-hot-toast';
-import { FiPlus, FiTrash2, FiAward, FiCheckCircle, FiEdit2, FiX } from 'react-icons/fi';
+import { FiPlus, FiTrash2, FiAward, FiCheckCircle, FiEdit2, FiX, FiImage, FiUploadCloud } from 'react-icons/fi';
 import ImageCropperModal from '@/components/common/ImageCropperModal';
+import CircularProgress from '@/components/common/CircularProgress';
+import PortfolioGallery from '@/components/common/PortfolioGallery';
 
 export default function BuilderProfilePage() {
   const router = useRouter();
@@ -24,6 +26,7 @@ export default function BuilderProfilePage() {
   const [saving, setSaving] = useState(false);
   const [uploadingLogo, setUploadingLogo] = useState(false);
   const [uploadingCover, setUploadingCover] = useState(false);
+  const [completion, setCompletion] = useState(0);
 
   // Services state
   const [services, setServices] = useState([]);
@@ -31,6 +34,14 @@ export default function BuilderProfilePage() {
   const [serviceForm, setServiceForm] = useState({ name: '', description: '' });
   const [editingServiceIdx, setEditingServiceIdx] = useState(null);
   const [savingService, setSavingService] = useState(false);
+
+  // Portfolio state
+  const [showPortfolioModal, setShowPortfolioModal] = useState(false);
+  const [portfolioForm, setPortfolioForm] = useState({ title: '', description: '', completionYear: '', location: '' });
+  const [portfolioImages, setPortfolioImages] = useState([]);
+  const [uploadingPortfolioImages, setUploadingPortfolioImages] = useState(false);
+  const [savingPortfolio, setSavingPortfolio] = useState(false);
+  const [editingPortfolioId, setEditingPortfolioId] = useState(null);
 
   // Cropper State
   const [cropperState, setCropperState] = useState({
@@ -54,10 +65,17 @@ export default function BuilderProfilePage() {
   const fetchProfile = async () => {
     try {
       const res = await builderAPI.getMyProfile();
-      if (res.data.data) {
-        setBuilder(res.data.data);
-        setEditForm(res.data.data);
-        setServices(res.data.data.services || []);
+      const builderData = res.data.data;
+      if (builderData) {
+        setBuilder(builderData);
+        setEditForm(builderData);
+        setServices(builderData.services || []);
+        try {
+          const compRes = await builderAPI.getCompletion(builderData._id);
+          setCompletion(compRes.data?.data?.percentage || 0);
+        } catch (e) {
+          console.error('Failed to load completion', e);
+        }
       } else {
         router.replace('/dashboard/builder-verification');
       }
@@ -166,6 +184,67 @@ export default function BuilderProfilePage() {
     }
   };
 
+  const handlePortfolioImageUpload = async (e) => {
+    const files = Array.from(e.target.files);
+    if (!files.length) return;
+    setUploadingPortfolioImages(true);
+    try {
+      const formData = new FormData();
+      files.forEach(f => formData.append('images', f));
+      const res = await uploadAPI.uploadMultiple(formData);
+      const urls = (res.data.data || []).map(f => f.url || f);
+      setPortfolioImages(prev => [...prev, ...urls]);
+      toast.success(`${urls.length} image(s) uploaded`);
+    } catch (err) {
+      toast.error('Failed to upload images');
+    } finally {
+      setUploadingPortfolioImages(false);
+      e.target.value = '';
+    }
+  };
+
+  const handleSavePortfolioItem = async (e) => {
+    e.preventDefault();
+    if (!builder?._id || !portfolioForm.title.trim()) return;
+    setSavingPortfolio(true);
+    try {
+      const payload = {
+        title: portfolioForm.title.trim(),
+        description: portfolioForm.description.trim() || undefined,
+        completionYear: portfolioForm.completionYear ? Number(portfolioForm.completionYear) : undefined,
+        location: portfolioForm.location.trim() || undefined,
+        images: portfolioImages,
+      };
+      if (editingPortfolioId) {
+        await builderAPI.updatePortfolioItem(builder._id, editingPortfolioId, payload);
+        toast.success('Portfolio item updated!');
+      } else {
+        await builderAPI.addPortfolioItem(builder._id, payload);
+        toast.success('Portfolio item added!');
+      }
+      setShowPortfolioModal(false);
+      setPortfolioForm({ title: '', description: '', completionYear: '', location: '' });
+      setPortfolioImages([]);
+      setEditingPortfolioId(null);
+      fetchProfile();
+    } catch (err) {
+      toast.error(err.response?.data?.message || 'Failed to save portfolio item');
+    } finally {
+      setSavingPortfolio(false);
+    }
+  };
+
+  const handleDeletePortfolioItem = async (portfolioId) => {
+    if (!window.confirm('Remove this portfolio project?')) return;
+    try {
+      await builderAPI.deletePortfolioItem(builder._id, portfolioId);
+      toast.success('Portfolio item removed');
+      fetchProfile();
+    } catch (err) {
+      toast.error('Failed to remove portfolio item');
+    }
+  };
+
   const handleImageUpload = (e, type) => {
     const file = e.target.files?.[0];
     if (!file) return;
@@ -235,17 +314,17 @@ export default function BuilderProfilePage() {
     }
   };
 
-  if (authLoading || loading) return <div className="min-h-screen bg-slate-50 dark:bg-slate-800/50 flex items-center justify-center">Loading...</div>;
+  if (authLoading || loading) return <div className="min-h-screen bg-slate-50 dark:bg-[#112240]/50 flex items-center justify-center">Loading...</div>;
   if (!builder) return null;
 
   return (
-    <div className="min-h-screen bg-slate-50 dark:bg-slate-900 flex flex-col">
+    <div className="min-h-screen bg-slate-50 dark:bg-[#112240] flex flex-col">
       <div className="flex-1 max-w-7xl w-full mx-auto flex flex-col md:flex-row">
 
-        <main className="flex-1 p-6 md:p-10 border-l border-slate-200 dark:border-slate-800">
+        <main className="flex-1 p-6 md:p-10 border-l border-slate-200 dark:border-white/5">
           <div className="max-w-4xl mx-auto">
             {/* Hero Section */}
-            <div className="bg-white dark:bg-slate-800 rounded-2xl border border-slate-200 dark:border-slate-700 overflow-hidden shadow-sm mb-8">
+            <div className="bg-white dark:bg-[#112240] rounded-2xl border border-slate-200 dark:border-white/5 overflow-hidden shadow-sm mb-8">
               <div className="h-48 bg-slate-200 dark:bg-slate-700 relative">
                 {builder.coverImage ? (
                   <img src={builder.coverImage} alt="Cover" className="w-full h-full object-cover" />
@@ -253,30 +332,35 @@ export default function BuilderProfilePage() {
                   <div className="w-full h-full bg-gradient-to-r from-brand-500 to-brand-700 opacity-20"></div>
                 )}
               </div>
-              <div className="px-8 pb-8 relative z-10">
+              <div className="px-8 pb-8 relative z-10 pt-6">
                 <div className="flex justify-between items-start">
-                  <div className="flex gap-6 -mt-12 items-end">
-                    <div className="w-24 h-24 rounded-xl bg-white dark:bg-slate-800 p-1 border-4 border-white dark:border-slate-800 shadow-lg shrink-0 overflow-hidden">
-                      {builder.logo ? (
-                        <img src={builder.logo} alt="Logo" className="w-full h-full object-cover rounded-lg" />
-                      ) : (
-                        <div className="w-full h-full bg-brand-50 dark:bg-brand-900/30 text-brand-600 flex items-center justify-center rounded-lg text-2xl font-bold">
-                          {builder.name?.charAt(0)}
-                        </div>
-                      )}
+                  <div className="flex flex-col gap-4 items-start">
+                    <div className="flex gap-6 items-center">
+                      <div className="w-24 h-24 rounded-xl bg-white dark:bg-[#112240] p-1 border-4 border-slate-100 dark:border-white/5 shadow-lg shrink-0 overflow-hidden">
+                        {builder.logo ? (
+                          <img src={builder.logo} alt="Logo" className="w-full h-full object-cover rounded-lg" />
+                        ) : (
+                          <div className="w-full h-full bg-brand-50 dark:bg-brand-900/30 text-brand-600 flex items-center justify-center rounded-lg text-2xl font-bold">
+                            {builder.name?.charAt(0)}
+                          </div>
+                        )}
+                      </div>
+                      <div className="hidden md:block">
+                        <CircularProgress percentage={completion} size={64} strokeWidth={5} label="Profile Completion" />
+                      </div>
                     </div>
-                    <div className="pb-2">
-                      <h1 className="text-2xl font-extrabold text-slate-900 dark:text-white flex items-center gap-2">
+                    <div>
+                      <h1 className="text-3xl font-extrabold text-slate-900 dark:text-white flex items-center gap-2">
                         {builder.name} 
                         {builder.isVerified && <FiCheckCircle className="text-brand-500 size-5" />}
                       </h1>
-                      <p className="text-sm text-slate-500 dark:text-slate-400">{builder.city} • Est. {builder.establishedYear}</p>
+                      <p className="text-sm text-slate-500 dark:text-[#B8CDF4]">{builder.city} • Est. {builder.establishedYear}</p>
                     </div>
                   </div>
                   <div className="mt-4">
                     <button
                       onClick={() => router.push('/dashboard/builder-verification')}
-                      className="px-4 py-2 bg-slate-100 dark:bg-slate-800 hover:bg-slate-200 dark:bg-slate-700 dark:hover:bg-slate-600 text-slate-700 dark:text-slate-200 text-sm font-bold rounded-lg transition-colors"
+                      className="px-4 py-2 bg-slate-100 dark:bg-[#112240] hover:bg-slate-200 dark:bg-slate-700 dark:hover:bg-slate-600 text-slate-700 dark:text-white text-sm font-bold rounded-lg transition-colors"
                     >
                       Edit Profile
                     </button>
@@ -285,39 +369,39 @@ export default function BuilderProfilePage() {
               </div>
             </div>
             {builder.description && (
-              <div className="bg-white dark:bg-slate-800 rounded-2xl border border-slate-200 dark:border-slate-700 p-8 shadow-sm mb-8">
+              <div className="bg-white dark:bg-[#112240] rounded-2xl border border-slate-200 dark:border-white/5 p-8 shadow-sm mb-8">
                 <h3 className="text-[15px] font-bold text-slate-900 dark:text-white mb-2">About Company</h3>
-                <p className="text-slate-600 dark:text-slate-300 text-[14px] leading-relaxed whitespace-pre-wrap">{builder.description}</p>
+                <p className="text-slate-600 dark:text-[#B8CDF4] text-[14px] leading-relaxed whitespace-pre-wrap">{builder.description}</p>
               </div>
             )}
 
-            <div className="bg-white dark:bg-slate-800 rounded-2xl border border-slate-200 dark:border-slate-700 p-8 shadow-sm mb-8">
+            <div className="bg-white dark:bg-[#112240] rounded-2xl border border-slate-200 dark:border-white/5 p-8 shadow-sm mb-8">
               <div className="flex justify-between items-center mb-4">
                 <h2 className="text-xl font-bold text-slate-900 dark:text-white">Basic Information</h2>
               </div>
               <div className="grid grid-cols-2 gap-4">
                 <div>
-                  <label className="block text-sm text-slate-500 dark:text-slate-400 mb-1">Company Name</label>
+                  <label className="block text-sm text-slate-500 dark:text-[#B8CDF4] mb-1">Company Name</label>
                   <p className="font-semibold text-slate-900 dark:text-white">{builder.name}</p>
                 </div>
                 <div>
-                  <label className="block text-sm text-slate-500 dark:text-slate-400 mb-1">Established Year</label>
+                  <label className="block text-sm text-slate-500 dark:text-[#B8CDF4] mb-1">Established Year</label>
                   <p className="font-semibold text-slate-900 dark:text-white">{builder.establishedYear || '-'}</p>
                 </div>
                 <div>
-                  <label className="block text-sm text-slate-500 dark:text-slate-400 mb-1">City</label>
+                  <label className="block text-sm text-slate-500 dark:text-[#B8CDF4] mb-1">City</label>
                   <p className="font-semibold text-slate-900 dark:text-white capitalize">{builder.city || '-'}</p>
                 </div>
                 <div>
-                  <label className="block text-sm text-slate-500 dark:text-slate-400 mb-1">Contact Email</label>
+                  <label className="block text-sm text-slate-500 dark:text-[#B8CDF4] mb-1">Contact Email</label>
                   <p className="font-semibold text-slate-900 dark:text-white">{builder.contactEmail || '-'}</p>
                 </div>
                 <div>
-                  <label className="block text-sm text-slate-500 dark:text-slate-400 mb-1">Contact Phone</label>
+                  <label className="block text-sm text-slate-500 dark:text-[#B8CDF4] mb-1">Contact Phone</label>
                   <p className="font-semibold text-slate-900 dark:text-white">{builder.contactPhone || '-'}</p>
                 </div>
                 <div>
-                  <label className="block text-sm text-slate-500 dark:text-slate-400 mb-1">Website</label>
+                  <label className="block text-sm text-slate-500 dark:text-[#B8CDF4] mb-1">Website</label>
                   <p className="font-semibold text-slate-900 dark:text-white truncate">
                     {builder.website ? <a href={builder.website} target="_blank" rel="noreferrer" className="text-brand-600 hover:underline">{builder.website}</a> : '-'}
                   </p>
@@ -326,13 +410,13 @@ export default function BuilderProfilePage() {
             </div>
 
             {/* Services Section */}
-            <div className="bg-white dark:bg-slate-800 rounded-2xl border border-slate-200 dark:border-slate-700 p-8 shadow-sm mt-8">
+            <div className="bg-white dark:bg-[#112240] rounded-2xl border border-slate-200 dark:border-white/5 p-8 shadow-sm mt-8">
               <div className="flex justify-between items-center mb-6">
                 <div>
                   <h2 className="text-xl font-bold text-slate-900 dark:text-white flex items-center gap-2">
                     <FiCheckCircle className="text-brand-600" /> Our Services
                   </h2>
-                  <p className="text-sm text-slate-500 dark:text-slate-400">Services you offer, shown on your public profile</p>
+                  <p className="text-sm text-slate-500 dark:text-[#B8CDF4]">Services you offer, shown on your public profile</p>
                 </div>
               <button
                   onClick={() => { setServiceForm({ name: '' }); setEditingServiceIdx(null); setShowServiceModal(true); }}
@@ -345,12 +429,12 @@ export default function BuilderProfilePage() {
               {services.length > 0 ? (
                 <div className="grid sm:grid-cols-2 gap-4">
                   {services.map((service, idx) => (
-                    <div key={idx} className="border border-slate-200 dark:border-slate-700 rounded-xl p-5 flex flex-col justify-between group">
+                    <div key={idx} className="border border-slate-200 dark:border-white/5 rounded-xl p-5 flex flex-col justify-between group">
                       <div>
                         <h3 className="font-bold text-slate-900 dark:text-white text-sm">{service.split(' || ')[0] || service}</h3>
-                        {service.split(' || ')[1] && <p className="text-xs text-slate-500 dark:text-slate-400 mt-1 leading-relaxed">{service.split(' || ')[1]}</p>}
+                        {service.split(' || ')[1] && <p className="text-xs text-slate-500 dark:text-[#B8CDF4] mt-1 leading-relaxed">{service.split(' || ')[1]}</p>}
                       </div>
-                      <div className="mt-4 pt-3 border-t border-slate-100 dark:border-slate-800 flex justify-end gap-3">
+                      <div className="mt-4 pt-3 border-t border-slate-100 dark:border-white/5 flex justify-end gap-3">
                         <button
                           onClick={() => { setServiceForm({ name: service.split(' || ')[0] || service, description: service.split(' || ')[1] || '' }); setEditingServiceIdx(idx); setShowServiceModal(true); }}
                           className="text-brand-600 hover:text-brand-700 text-xs font-bold flex items-center gap-1 transition-colors"
@@ -368,19 +452,19 @@ export default function BuilderProfilePage() {
                   ))}
                 </div>
               ) : (
-                <div className="text-center py-8 border-2 border-dashed border-slate-200 dark:border-slate-700 rounded-xl">
-                  <p className="text-sm text-slate-500 dark:text-slate-400">No services added yet. Add services to showcase what you offer.</p>
+                <div className="text-center py-8 border-2 border-dashed border-slate-200 dark:border-white/5 rounded-xl">
+                  <p className="text-sm text-slate-500 dark:text-[#B8CDF4]">No services added yet. Add services to showcase what you offer.</p>
                 </div>
               )}
             </div>
 
-            <div className="bg-white dark:bg-slate-800 rounded-2xl border border-slate-200 dark:border-slate-700 p-8 shadow-sm">
+            <div className="bg-white dark:bg-[#112240] rounded-2xl border border-slate-200 dark:border-white/5 p-8 shadow-sm">
               <div className="flex justify-between items-center mb-6">
                 <div>
                   <h2 className="text-xl font-bold text-slate-900 dark:text-white flex items-center gap-2">
                     <FiAward className="text-brand-600" /> Awards & Accreditations
                   </h2>
-                  <p className="text-sm text-slate-500 dark:text-slate-400">Highlight your achievements on your public profile</p>
+                  <p className="text-sm text-slate-500 dark:text-[#B8CDF4]">Highlight your achievements on your public profile</p>
                 </div>
                 <button
                   onClick={() => setShowAwardModal(true)}
@@ -393,7 +477,7 @@ export default function BuilderProfilePage() {
               {builder.awards?.length > 0 ? (
                 <div className="grid sm:grid-cols-2 gap-4">
                   {builder.awards.map((award) => (
-                    <div key={award._id} className="border border-slate-200 dark:border-slate-700 rounded-xl p-5 flex flex-col justify-between">
+                    <div key={award._id} className="border border-slate-200 dark:border-white/5 rounded-xl p-5 flex flex-col justify-between">
                       <div>
                         <div className="flex justify-between items-start mb-2">
                           <h3 className="font-bold text-slate-900 dark:text-white text-sm pr-4 leading-tight">{award.title}</h3>
@@ -403,10 +487,10 @@ export default function BuilderProfilePage() {
                             <span className="text-[10px] font-bold text-yellow-700 bg-yellow-50 px-2 py-0.5 rounded shrink-0">Pending Review</span>
                           )}
                         </div>
-                        <p className="text-xs text-slate-500 dark:text-slate-400 mb-1">Issued by: <span className="font-medium text-slate-700 dark:text-slate-300">{award.issuedBy}</span></p>
-                        <p className="text-xs text-slate-500 dark:text-slate-400">Year: {award.year} • Category: <span className="capitalize">{award.category?.replace('_', ' ')}</span></p>
+                        <p className="text-xs text-slate-500 dark:text-[#B8CDF4] mb-1">Issued by: <span className="font-medium text-slate-700 dark:text-[#B8CDF4]">{award.issuedBy}</span></p>
+                        <p className="text-xs text-slate-500 dark:text-[#B8CDF4]">Year: {award.year} • Category: <span className="capitalize">{award.category?.replace('_', ' ')}</span></p>
                       </div>
-                      <div className="mt-4 pt-3 border-t border-slate-100 dark:border-slate-800 flex justify-end">
+                      <div className="mt-4 pt-3 border-t border-slate-100 dark:border-white/5 flex justify-end">
                         <button onClick={() => handleRemoveAward(award._id)} className="text-red-500 hover:text-red-700 text-xs font-bold flex items-center gap-1 transition-colors">
                           <FiTrash2 size={12} /> Remove
                         </button>
@@ -415,19 +499,19 @@ export default function BuilderProfilePage() {
                   ))}
                 </div>
               ) : (
-                <div className="text-center py-8 border-2 border-dashed border-slate-200 dark:border-slate-700 rounded-xl">
-                  <p className="text-sm text-slate-500 dark:text-slate-400">No awards added yet.</p>
+                <div className="text-center py-8 border-2 border-dashed border-slate-200 dark:border-white/5 rounded-xl">
+                  <p className="text-sm text-slate-500 dark:text-[#B8CDF4]">No awards added yet.</p>
                 </div>
               )}
             </div>
 
-            <div className="bg-white dark:bg-slate-800 rounded-2xl border border-slate-200 dark:border-slate-700 p-8 shadow-sm mt-8">
+            <div className="bg-white dark:bg-[#112240] rounded-2xl border border-slate-200 dark:border-white/5 p-8 shadow-sm mt-8">
               <div className="flex justify-between items-center mb-6">
                 <div>
                   <h2 className="text-xl font-bold text-slate-900 dark:text-white flex items-center gap-2">
                     <FiCheckCircle className="text-brand-600" /> Accreditations
                   </h2>
-                  <p className="text-sm text-slate-500 dark:text-slate-400">Add licenses, ISO certs, RERA registrations, etc.</p>
+                  <p className="text-sm text-slate-500 dark:text-[#B8CDF4]">Add licenses, ISO certs, RERA registrations, etc.</p>
                 </div>
                 <button
                   onClick={() => setShowAccreditationModal(true)}
@@ -440,7 +524,7 @@ export default function BuilderProfilePage() {
               {builder.accreditations?.length > 0 ? (
                 <div className="grid sm:grid-cols-2 gap-4">
                   {builder.accreditations.map((acc) => (
-                    <div key={acc._id} className="border border-slate-200 dark:border-slate-700 rounded-xl p-5 flex flex-col justify-between">
+                    <div key={acc._id} className="border border-slate-200 dark:border-white/5 rounded-xl p-5 flex flex-col justify-between">
                       <div>
                         <div className="flex justify-between items-start mb-2">
                           <h3 className="font-bold text-slate-900 dark:text-white text-sm pr-4 leading-tight">{acc.name}</h3>
@@ -450,10 +534,10 @@ export default function BuilderProfilePage() {
                             <span className="text-[10px] font-bold text-yellow-700 bg-yellow-50 px-2 py-0.5 rounded shrink-0">Pending Review</span>
                           )}
                         </div>
-                        <p className="text-xs text-slate-500 dark:text-slate-400 mb-1">Body: <span className="font-medium text-slate-700 dark:text-slate-300">{acc.body}</span></p>
-                        {acc.validUntil && <p className="text-xs text-slate-500 dark:text-slate-400">Valid Until: {new Date(acc.validUntil).toLocaleDateString()}</p>}
+                        <p className="text-xs text-slate-500 dark:text-[#B8CDF4] mb-1">Body: <span className="font-medium text-slate-700 dark:text-[#B8CDF4]">{acc.body}</span></p>
+                        {acc.validUntil && <p className="text-xs text-slate-500 dark:text-[#B8CDF4]">Valid Until: {new Date(acc.validUntil).toLocaleDateString()}</p>}
                       </div>
-                      <div className="mt-4 pt-3 border-t border-slate-100 dark:border-slate-800 flex justify-end">
+                      <div className="mt-4 pt-3 border-t border-slate-100 dark:border-white/5 flex justify-end">
                         <button onClick={() => handleRemoveAccreditation(acc._id)} className="text-red-500 hover:text-red-700 text-xs font-bold flex items-center gap-1 transition-colors">
                           <FiTrash2 size={12} /> Remove
                         </button>
@@ -462,8 +546,68 @@ export default function BuilderProfilePage() {
                   ))}
                 </div>
               ) : (
-                <div className="text-center py-8 border-2 border-dashed border-slate-200 dark:border-slate-700 rounded-xl">
-                  <p className="text-sm text-slate-500 dark:text-slate-400">No accreditations added yet.</p>
+                <div className="text-center py-8 border-2 border-dashed border-slate-200 dark:border-white/5 rounded-xl">
+                  <p className="text-sm text-slate-500 dark:text-[#B8CDF4]">No accreditations added yet.</p>
+                </div>
+              )}
+            </div>
+            {/* Portfolio Section */}
+            <div className="bg-white dark:bg-[#112240] rounded-2xl border border-slate-200 dark:border-white/5 p-8 shadow-sm mt-8">
+              <div className="flex justify-between items-center mb-6">
+                <div>
+                  <h2 className="text-xl font-bold text-slate-900 dark:text-white flex items-center gap-2">
+                    <FiImage className="text-brand-600" /> Portfolio
+                  </h2>
+                  <p className="text-sm text-slate-500 dark:text-[#B8CDF4]">Showcase your completed projects with images</p>
+                </div>
+                <button
+                  onClick={() => { setPortfolioForm({ title: '', description: '', completionYear: '', location: '' }); setPortfolioImages([]); setEditingPortfolioId(null); setShowPortfolioModal(true); }}
+                  className="bg-brand-50 hover:bg-brand-100 text-brand-700 px-4 py-2 rounded-xl text-sm font-bold flex items-center gap-2 transition-colors"
+                >
+                  <FiPlus /> Add Project
+                </button>
+              </div>
+
+              {builder.portfolio?.length > 0 ? (
+                <div className="grid sm:grid-cols-2 gap-6">
+                  {builder.portfolio.map((item) => (
+                    <div key={item._id} className="border border-slate-200 dark:border-white/5 rounded-xl overflow-hidden">
+                      {item.images?.length > 0 && (
+                        <div className="grid grid-cols-3 gap-1 h-32">
+                          {item.images.slice(0, 3).map((img, i) => (
+                            <img key={i} src={img} alt={item.title} className="w-full h-full object-cover" />
+                          ))}
+                        </div>
+                      )}
+                      <div className="p-4">
+                        <h3 className="font-bold text-slate-900 dark:text-white text-sm mb-1">{item.title}</h3>
+                        {item.description && <p className="text-xs text-slate-500 dark:text-[#B8CDF4] mb-2">{item.description}</p>}
+                        <div className="flex items-center gap-3 text-xs text-slate-400">
+                          {item.location && <span>📍 {item.location}</span>}
+                          {item.completionYear && <span>📅 {item.completionYear}</span>}
+                          {item.images?.length > 0 && <span>🖼 {item.images.length} photos</span>}
+                        </div>
+                        <div className="mt-3 flex justify-end gap-2">
+                          <button
+                            onClick={() => { setPortfolioForm({ title: item.title, description: item.description || '', completionYear: item.completionYear || '', location: item.location || '' }); setPortfolioImages(item.images || []); setEditingPortfolioId(item._id); setShowPortfolioModal(true); }}
+                            className="text-brand-600 hover:text-brand-700 text-xs font-bold flex items-center gap-1"
+                          >
+                            <FiEdit2 size={12} /> Edit
+                          </button>
+                          <button
+                            onClick={() => handleDeletePortfolioItem(item._id)}
+                            className="text-red-500 hover:text-red-700 text-xs font-bold flex items-center gap-1"
+                          >
+                            <FiTrash2 size={12} /> Remove
+                          </button>
+                        </div>
+                      </div>
+                    </div>
+                  ))}
+                </div>
+              ) : (
+                <div className="text-center py-8 border-2 border-dashed border-slate-200 dark:border-white/5 rounded-xl">
+                  <p className="text-sm text-slate-500 dark:text-[#B8CDF4]">No portfolio projects added yet. Showcase your best work!</p>
                 </div>
               )}
             </div>
@@ -473,9 +617,9 @@ export default function BuilderProfilePage() {
 
       {/* Edit Profile Modal */}
       {showEditModal && (
-        <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/60 backdrop-blur-sm">
-          <div className="bg-white dark:bg-slate-800 rounded-2xl w-full max-w-2xl overflow-hidden shadow-2xl flex flex-col max-h-[90vh]">
-            <div className="flex justify-between items-center p-6 border-b border-slate-100 dark:border-slate-700">
+        <div className="fixed inset-0 z-[9999] flex items-center justify-center p-4 bg-black/60 backdrop-blur-sm">
+          <div className="bg-white dark:bg-[#112240] rounded-2xl w-full max-w-2xl overflow-hidden shadow-2xl flex flex-col max-h-[90vh]">
+            <div className="flex justify-between items-center p-6 border-b border-slate-100 dark:border-white/5">
               <h3 className="font-bold text-xl text-slate-900 dark:text-white">Edit Profile</h3>
               <button onClick={() => setShowEditModal(false)} className="text-slate-400 hover:text-slate-600 dark:hover:text-slate-200 transition-colors">
                 <FiTrash2 className="hidden" /> {/* just to import icon correctly if needed */}
@@ -487,68 +631,68 @@ export default function BuilderProfilePage() {
               <div className="space-y-4">
                 <div className="grid grid-cols-2 gap-4">
                   <div>
-                    <label className="block text-sm font-medium text-slate-700 dark:text-slate-300 mb-1">Company Logo</label>
+                    <label className="block text-sm font-medium text-slate-700 dark:text-[#B8CDF4] mb-1">Company Logo</label>
                     <div className="flex items-center gap-3">
                       {typeof editForm.logo === 'string' && editForm.logo.trim() !== '' && (
                         <img 
                           src={editForm.logo} 
                           alt="Logo" 
                           onError={(e) => e.target.style.display = 'none'}
-                          className="w-12 h-12 object-contain rounded border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-900" 
+                          className="w-12 h-12 object-contain rounded border border-slate-200 dark:border-white/5 bg-white dark:bg-[#112240]" 
                         />
                       )}
-                      <input type="file" accept="image/*" onChange={(e) => handleImageUpload(e, 'logo')} disabled={uploadingLogo} className="w-full text-sm text-slate-500 dark:text-slate-400 file:mr-4 file:py-2 file:px-4 file:rounded-full file:border-0 file:text-sm file:font-semibold file:bg-brand-50 file:text-brand-700 hover:file:bg-brand-100" />
+                      <input type="file" accept="image/*" onChange={(e) => handleImageUpload(e, 'logo')} disabled={uploadingLogo} className="w-full text-sm text-slate-500 dark:text-[#B8CDF4] file:mr-4 file:py-2 file:px-4 file:rounded-full file:border-0 file:text-sm file:font-semibold file:bg-brand-50 file:text-brand-700 hover:file:bg-brand-100" />
                     </div>
                   </div>
                   <div>
-                    <label className="block text-sm font-medium text-slate-700 dark:text-slate-300 mb-1">Cover Image</label>
+                    <label className="block text-sm font-medium text-slate-700 dark:text-[#B8CDF4] mb-1">Cover Image</label>
                     <div className="flex items-center gap-3">
                       {typeof editForm.coverImage === 'string' && editForm.coverImage.trim() !== '' && (
                         <img 
                           src={editForm.coverImage} 
                           alt="Cover" 
                           onError={(e) => e.target.style.display = 'none'}
-                          className="w-16 h-12 object-cover rounded border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-900" 
+                          className="w-16 h-12 object-cover rounded border border-slate-200 dark:border-white/5 bg-white dark:bg-[#112240]" 
                         />
                       )}
-                      <input type="file" accept="image/*" onChange={(e) => handleImageUpload(e, 'coverImage')} disabled={uploadingCover} className="w-full text-sm text-slate-500 dark:text-slate-400 file:mr-4 file:py-2 file:px-4 file:rounded-full file:border-0 file:text-sm file:font-semibold file:bg-brand-50 file:text-brand-700 hover:file:bg-brand-100" />
+                      <input type="file" accept="image/*" onChange={(e) => handleImageUpload(e, 'coverImage')} disabled={uploadingCover} className="w-full text-sm text-slate-500 dark:text-[#B8CDF4] file:mr-4 file:py-2 file:px-4 file:rounded-full file:border-0 file:text-sm file:font-semibold file:bg-brand-50 file:text-brand-700 hover:file:bg-brand-100" />
                     </div>
                   </div>
                 </div>
 
                 <div className="grid grid-cols-2 gap-4">
                   <div>
-                    <label className="block text-sm font-medium text-slate-700 dark:text-slate-300 mb-1">Company Name</label>
-                    <input required type="text" value={editForm.name || ''} onChange={(e) => setEditForm({ ...editForm, name: e.target.value })} className="w-full px-4 py-2 bg-slate-50 dark:bg-slate-900 border border-slate-200 dark:border-slate-700 rounded-lg focus:outline-none focus:ring-2 focus:ring-brand-500 text-slate-900 dark:text-white" />
+                    <label className="block text-sm font-medium text-slate-700 dark:text-[#B8CDF4] mb-1">Company Name <span className="text-red-500">*</span></label>
+                    <input required minLength={2} type="text" value={editForm.name || ''} onChange={(e) => setEditForm({ ...editForm, name: e.target.value })} className="w-full px-4 py-2 bg-slate-50 dark:bg-[#112240] border border-slate-200 dark:border-white/5 rounded-lg focus:outline-none focus:ring-2 focus:ring-brand-500 text-slate-900 dark:text-white" />
                   </div>
                   <div>
-                    <label className="block text-sm font-medium text-slate-700 dark:text-slate-300 mb-1">Established Year</label>
-                    <input type="number" value={editForm.establishedYear || ''} onChange={(e) => setEditForm({ ...editForm, establishedYear: e.target.value })} className="w-full px-4 py-2 bg-slate-50 dark:bg-slate-900 border border-slate-200 dark:border-slate-700 rounded-lg focus:outline-none focus:ring-2 focus:ring-brand-500 text-slate-900 dark:text-white" />
+                    <label className="block text-sm font-medium text-slate-700 dark:text-[#B8CDF4] mb-1">Established Year</label>
+                    <input type="number" value={editForm.establishedYear || ''} onChange={(e) => setEditForm({ ...editForm, establishedYear: e.target.value })} className="w-full px-4 py-2 bg-slate-50 dark:bg-[#112240] border border-slate-200 dark:border-white/5 rounded-lg focus:outline-none focus:ring-2 focus:ring-brand-500 text-slate-900 dark:text-white" />
                   </div>
                   <div>
-                    <label className="block text-sm font-medium text-slate-700 dark:text-slate-300 mb-1">City</label>
-                    <input required type="text" value={editForm.city || ''} onChange={(e) => setEditForm({ ...editForm, city: e.target.value })} className="w-full px-4 py-2 bg-slate-50 dark:bg-slate-900 border border-slate-200 dark:border-slate-700 rounded-lg focus:outline-none focus:ring-2 focus:ring-brand-500 text-slate-900 dark:text-white" />
+                    <label className="block text-sm font-medium text-slate-700 dark:text-[#B8CDF4] mb-1">City <span className="text-red-500">*</span></label>
+                    <input required minLength={1} type="text" value={editForm.city || ''} onChange={(e) => setEditForm({ ...editForm, city: e.target.value })} className="w-full px-4 py-2 bg-slate-50 dark:bg-[#112240] border border-slate-200 dark:border-white/5 rounded-lg focus:outline-none focus:ring-2 focus:ring-brand-500 text-slate-900 dark:text-white" />
                   </div>
                   <div>
-                    <label className="block text-sm font-medium text-slate-700 dark:text-slate-300 mb-1">Website</label>
-                    <input type="url" value={editForm.website || ''} onChange={(e) => setEditForm({ ...editForm, website: e.target.value })} className="w-full px-4 py-2 bg-slate-50 dark:bg-slate-900 border border-slate-200 dark:border-slate-700 rounded-lg focus:outline-none focus:ring-2 focus:ring-brand-500 text-slate-900 dark:text-white" />
+                    <label className="block text-sm font-medium text-slate-700 dark:text-[#B8CDF4] mb-1">Website</label>
+                    <input type="url" value={editForm.website || ''} onChange={(e) => setEditForm({ ...editForm, website: e.target.value })} className="w-full px-4 py-2 bg-slate-50 dark:bg-[#112240] border border-slate-200 dark:border-white/5 rounded-lg focus:outline-none focus:ring-2 focus:ring-brand-500 text-slate-900 dark:text-white" />
                   </div>
                   <div>
-                    <label className="block text-sm font-medium text-slate-700 dark:text-slate-300 mb-1">Contact Email</label>
-                    <input type="email" value={editForm.contactEmail || ''} onChange={(e) => setEditForm({ ...editForm, contactEmail: e.target.value })} className="w-full px-4 py-2 bg-slate-50 dark:bg-slate-900 border border-slate-200 dark:border-slate-700 rounded-lg focus:outline-none focus:ring-2 focus:ring-brand-500 text-slate-900 dark:text-white" />
+                    <label className="block text-sm font-medium text-slate-700 dark:text-[#B8CDF4] mb-1">Contact Email</label>
+                    <input type="email" value={editForm.contactEmail || ''} onChange={(e) => setEditForm({ ...editForm, contactEmail: e.target.value })} className="w-full px-4 py-2 bg-slate-50 dark:bg-[#112240] border border-slate-200 dark:border-white/5 rounded-lg focus:outline-none focus:ring-2 focus:ring-brand-500 text-slate-900 dark:text-white" />
                   </div>
                   <div>
-                    <label className="block text-sm font-medium text-slate-700 dark:text-slate-300 mb-1">Contact Phone</label>
-                    <input type="tel" value={editForm.contactPhone || ''} onChange={(e) => setEditForm({ ...editForm, contactPhone: e.target.value })} className="w-full px-4 py-2 bg-slate-50 dark:bg-slate-900 border border-slate-200 dark:border-slate-700 rounded-lg focus:outline-none focus:ring-2 focus:ring-brand-500 text-slate-900 dark:text-white" />
+                    <label className="block text-sm font-medium text-slate-700 dark:text-[#B8CDF4] mb-1">Contact Phone</label>
+                    <input type="tel" value={editForm.contactPhone || ''} onChange={(e) => setEditForm({ ...editForm, contactPhone: e.target.value })} className="w-full px-4 py-2 bg-slate-50 dark:bg-[#112240] border border-slate-200 dark:border-white/5 rounded-lg focus:outline-none focus:ring-2 focus:ring-brand-500 text-slate-900 dark:text-white" />
                   </div>
                 </div>
                 <div>
-                  <label className="block text-sm font-medium text-slate-700 dark:text-slate-300 mb-1">Description</label>
-                  <textarea rows="4" value={editForm.description || ''} onChange={(e) => setEditForm({ ...editForm, description: e.target.value })} className="w-full px-4 py-2 bg-slate-50 dark:bg-slate-900 border border-slate-200 dark:border-slate-700 rounded-lg focus:outline-none focus:ring-2 focus:ring-brand-500 text-slate-900 dark:text-white" />
+                  <label className="block text-sm font-medium text-slate-700 dark:text-[#B8CDF4] mb-1">Description</label>
+                  <textarea rows="4" value={editForm.description || ''} onChange={(e) => setEditForm({ ...editForm, description: e.target.value })} className="w-full px-4 py-2 bg-slate-50 dark:bg-[#112240] border border-slate-200 dark:border-white/5 rounded-lg focus:outline-none focus:ring-2 focus:ring-brand-500 text-slate-900 dark:text-white" />
                 </div>
               </div>
-              <div className="mt-8 flex justify-end gap-3 pt-6 border-t border-slate-100 dark:border-slate-700">
-                <button type="button" onClick={() => setShowEditModal(false)} className="px-5 py-2.5 text-sm font-bold text-slate-600 dark:text-slate-300 bg-slate-100 dark:bg-slate-800 hover:bg-slate-200 dark:hover:bg-slate-700 rounded-xl transition-colors">Cancel</button>
+              <div className="mt-8 flex justify-end gap-3 pt-6 border-t border-slate-100 dark:border-white/5">
+                <button type="button" onClick={() => setShowEditModal(false)} className="px-5 py-2.5 text-sm font-bold text-slate-600 dark:text-[#B8CDF4] bg-slate-100 dark:bg-[#112240] hover:bg-slate-200 dark:hover:bg-slate-700 rounded-xl transition-colors">Cancel</button>
                 <button type="submit" disabled={saving} className="px-5 py-2.5 text-sm font-bold text-white bg-brand-600 hover:bg-brand-700 rounded-xl transition-colors disabled:opacity-50">{saving ? 'Saving...' : 'Save Profile'}</button>
               </div>
             </form>
@@ -557,19 +701,19 @@ export default function BuilderProfilePage() {
       )}
 
       {showAwardModal && (
-        <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-slate-900/50 backdrop-blur-sm">
-          <div className="bg-white dark:bg-slate-800 rounded-2xl shadow-xl w-full max-w-md overflow-hidden">
-            <div className="px-6 py-4 border-b border-slate-100 dark:border-slate-700">
+        <div className="fixed inset-0 z-[9999] flex items-center justify-center p-4 bg-slate-900/50 backdrop-blur-sm">
+          <div className="bg-white dark:bg-[#112240] rounded-2xl shadow-xl w-full max-w-md overflow-hidden">
+            <div className="px-6 py-4 border-b border-slate-100 dark:border-white/5">
               <h3 className="font-bold text-slate-900 dark:text-white text-lg">Add New Award</h3>
             </div>
 
             <form onSubmit={handleAddAward} className="p-6 space-y-4">
               <div>
-                <label className="block text-xs font-bold text-slate-700 dark:text-slate-300 mb-1.5">Award Title</label>
+                <label className="block text-xs font-bold text-slate-700 dark:text-[#B8CDF4] mb-1.5">Award Title</label>
                 <input
                   type="text"
                   required
-                  className="w-full px-4 py-2.5 bg-slate-50 dark:bg-slate-900 border border-slate-200 dark:border-slate-700 rounded-xl text-sm focus:outline-none focus:border-brand-500 dark:text-white"
+                  className="w-full px-4 py-2.5 bg-slate-50 dark:bg-[#112240] border border-slate-200 dark:border-white/5 rounded-xl text-sm focus:outline-none focus:border-brand-500 dark:text-white"
                   value={newAward.title}
                   onChange={e => setNewAward({ ...newAward, title: e.target.value })}
                   placeholder="e.g. Excellence Award"
@@ -577,11 +721,11 @@ export default function BuilderProfilePage() {
               </div>
 
               <div>
-                <label className="block text-xs font-bold text-slate-700 dark:text-slate-300 mb-1.5">Issued By</label>
+                <label className="block text-xs font-bold text-slate-700 dark:text-[#B8CDF4] mb-1.5">Issued By</label>
                 <input
                   type="text"
                   required
-                  className="w-full px-4 py-2.5 bg-slate-50 dark:bg-slate-900 border border-slate-200 dark:border-slate-700 rounded-xl text-sm focus:outline-none focus:border-brand-500 dark:text-white"
+                  className="w-full px-4 py-2.5 bg-slate-50 dark:bg-[#112240] border border-slate-200 dark:border-white/5 rounded-xl text-sm focus:outline-none focus:border-brand-500 dark:text-white"
                   value={newAward.issuedBy}
                   onChange={e => setNewAward({ ...newAward, issuedBy: e.target.value })}
                   placeholder="e.g. Industry Association"
@@ -590,21 +734,21 @@ export default function BuilderProfilePage() {
 
               <div className="flex gap-4">
                 <div className="flex-1">
-                  <label className="block text-xs font-bold text-slate-700 dark:text-slate-300 mb-1.5">Year</label>
+                  <label className="block text-xs font-bold text-slate-700 dark:text-[#B8CDF4] mb-1.5">Year</label>
                   <input
                     type="number"
                     required
                     min="1900"
                     max={new Date().getFullYear()}
-                    className="w-full px-4 py-2.5 bg-slate-50 dark:bg-slate-900 border border-slate-200 dark:border-slate-700 rounded-xl text-sm focus:outline-none focus:border-brand-500 dark:text-white"
+                    className="w-full px-4 py-2.5 bg-slate-50 dark:bg-[#112240] border border-slate-200 dark:border-white/5 rounded-xl text-sm focus:outline-none focus:border-brand-500 dark:text-white"
                     value={newAward.year}
                     onChange={e => setNewAward({ ...newAward, year: e.target.value })}
                   />
                 </div>
                 <div className="flex-1">
-                  <label className="block text-xs font-bold text-slate-700 dark:text-slate-300 mb-1.5">Category</label>
+                  <label className="block text-xs font-bold text-slate-700 dark:text-[#B8CDF4] mb-1.5">Category</label>
                   <select
-                    className="w-full px-4 py-2.5 bg-slate-50 dark:bg-slate-900 border border-slate-200 dark:border-slate-700 rounded-xl text-sm focus:outline-none focus:border-brand-500 dark:text-white"
+                    className="w-full px-4 py-2.5 bg-slate-50 dark:bg-[#112240] border border-slate-200 dark:border-white/5 rounded-xl text-sm focus:outline-none focus:border-brand-500 dark:text-white"
                     value={newAward.category}
                     onChange={e => setNewAward({ ...newAward, category: e.target.value })}
                   >
@@ -619,7 +763,7 @@ export default function BuilderProfilePage() {
               </div>
 
               <div className="pt-4 flex gap-3">
-                <button type="button" onClick={() => setShowAwardModal(false)} className="flex-1 py-3 text-slate-600 dark:text-slate-400 font-bold text-sm bg-slate-100 dark:bg-slate-700 hover:bg-slate-200 dark:hover:bg-slate-600 rounded-xl transition-colors">
+                <button type="button" onClick={() => setShowAwardModal(false)} className="flex-1 py-3 text-slate-600 dark:text-[#B8CDF4] font-bold text-sm bg-slate-100 dark:bg-slate-700 hover:bg-slate-200 dark:hover:bg-slate-600 rounded-xl transition-colors">
                   Cancel
                 </button>
                 <button type="submit" className="flex-1 py-3 bg-brand-600 text-white font-bold text-sm hover:bg-brand-700 rounded-xl transition-colors">
@@ -632,19 +776,19 @@ export default function BuilderProfilePage() {
       )}
 
       {showAccreditationModal && (
-        <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-slate-900/50 backdrop-blur-sm">
-          <div className="bg-white dark:bg-slate-800 rounded-2xl shadow-xl w-full max-w-md overflow-hidden">
-            <div className="px-6 py-4 border-b border-slate-100 dark:border-slate-700">
+        <div className="fixed inset-0 z-[9999] flex items-center justify-center p-4 bg-slate-900/50 backdrop-blur-sm">
+          <div className="bg-white dark:bg-[#112240] rounded-2xl shadow-xl w-full max-w-md overflow-hidden">
+            <div className="px-6 py-4 border-b border-slate-100 dark:border-white/5">
               <h3 className="font-bold text-slate-900 dark:text-white text-lg">Add New Accreditation</h3>
             </div>
 
             <form onSubmit={handleAddAccreditation} className="p-6 space-y-4">
               <div>
-                <label className="block text-xs font-bold text-slate-700 dark:text-slate-300 mb-1.5">Accreditation Name</label>
+                <label className="block text-xs font-bold text-slate-700 dark:text-[#B8CDF4] mb-1.5">Accreditation Name</label>
                 <input
                   type="text"
                   required
-                  className="w-full px-4 py-2.5 bg-slate-50 dark:bg-slate-900 border border-slate-200 dark:border-slate-700 rounded-xl text-sm focus:outline-none focus:border-brand-500 dark:text-white"
+                  className="w-full px-4 py-2.5 bg-slate-50 dark:bg-[#112240] border border-slate-200 dark:border-white/5 rounded-xl text-sm focus:outline-none focus:border-brand-500 dark:text-white"
                   value={newAccreditation.name}
                   onChange={e => setNewAccreditation({ ...newAccreditation, name: e.target.value })}
                   placeholder="e.g. RERA Registered Builder"
@@ -652,11 +796,11 @@ export default function BuilderProfilePage() {
               </div>
 
               <div>
-                <label className="block text-xs font-bold text-slate-700 dark:text-slate-300 mb-1.5">Issuing Body</label>
+                <label className="block text-xs font-bold text-slate-700 dark:text-[#B8CDF4] mb-1.5">Issuing Body</label>
                 <input
                   type="text"
                   required
-                  className="w-full px-4 py-2.5 bg-slate-50 dark:bg-slate-900 border border-slate-200 dark:border-slate-700 rounded-xl text-sm focus:outline-none focus:border-brand-500 dark:text-white"
+                  className="w-full px-4 py-2.5 bg-slate-50 dark:bg-[#112240] border border-slate-200 dark:border-white/5 rounded-xl text-sm focus:outline-none focus:border-brand-500 dark:text-white"
                   value={newAccreditation.body}
                   onChange={e => setNewAccreditation({ ...newAccreditation, body: e.target.value })}
                   placeholder="e.g. TS RERA Authority"
@@ -664,17 +808,17 @@ export default function BuilderProfilePage() {
               </div>
 
               <div>
-                <label className="block text-xs font-bold text-slate-700 dark:text-slate-300 mb-1.5">Valid Until (Optional)</label>
+                <label className="block text-xs font-bold text-slate-700 dark:text-[#B8CDF4] mb-1.5">Valid Until (Optional)</label>
                 <input
                   type="date"
-                  className="w-full px-4 py-2.5 bg-slate-50 dark:bg-slate-900 border border-slate-200 dark:border-slate-700 rounded-xl text-sm focus:outline-none focus:border-brand-500 dark:text-white"
+                  className="w-full px-4 py-2.5 bg-slate-50 dark:bg-[#112240] border border-slate-200 dark:border-white/5 rounded-xl text-sm focus:outline-none focus:border-brand-500 dark:text-white"
                   value={newAccreditation.validUntil}
                   onChange={e => setNewAccreditation({ ...newAccreditation, validUntil: e.target.value })}
                 />
               </div>
 
               <div className="pt-4 flex gap-3">
-                <button type="button" onClick={() => setShowAccreditationModal(false)} className="flex-1 py-3 text-slate-600 dark:text-slate-400 font-bold text-sm bg-slate-100 dark:bg-slate-700 hover:bg-slate-200 dark:hover:bg-slate-600 rounded-xl transition-colors">
+                <button type="button" onClick={() => setShowAccreditationModal(false)} className="flex-1 py-3 text-slate-600 dark:text-[#B8CDF4] font-bold text-sm bg-slate-100 dark:bg-slate-700 hover:bg-slate-200 dark:hover:bg-slate-600 rounded-xl transition-colors">
                   Cancel
                 </button>
                 <button type="submit" className="flex-1 py-3 bg-brand-600 text-white font-bold text-sm hover:bg-brand-700 rounded-xl transition-colors">
@@ -688,9 +832,9 @@ export default function BuilderProfilePage() {
 
       {/* Service Modal */}
       {showServiceModal && (
-        <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-slate-900/50 backdrop-blur-sm">
-          <div className="bg-white dark:bg-slate-800 rounded-2xl shadow-xl w-full max-w-md overflow-hidden">
-            <div className="px-6 py-4 border-b border-slate-100 dark:border-slate-700 flex justify-between items-center">
+        <div className="fixed inset-0 z-[9999] flex items-center justify-center p-4 bg-slate-900/50 backdrop-blur-sm">
+          <div className="bg-white dark:bg-[#112240] rounded-2xl shadow-xl w-full max-w-md overflow-hidden">
+            <div className="px-6 py-4 border-b border-slate-100 dark:border-white/5 flex justify-between items-center">
               <h3 className="font-bold text-slate-900 dark:text-white text-lg">{editingServiceIdx !== null ? 'Edit Service' : 'Add New Service'}</h3>
               <button onClick={() => setShowServiceModal(false)} className="text-slate-400 hover:text-slate-600">
                 <FiX size={20} />
@@ -698,33 +842,89 @@ export default function BuilderProfilePage() {
             </div>
             <form onSubmit={handleSaveService} className="p-6 space-y-4">
               <div>
-                <label className="block text-xs font-bold text-slate-700 dark:text-slate-300 mb-1.5">Service Name</label>
+                <label className="block text-xs font-bold text-slate-700 dark:text-[#B8CDF4] mb-1.5">Service Name</label>
                 <input
                   type="text"
                   required
-                  className="w-full px-4 py-2.5 bg-slate-50 dark:bg-slate-900 border border-slate-200 dark:border-slate-700 rounded-xl text-sm focus:outline-none focus:border-brand-500 dark:text-white"
+                  className="w-full px-4 py-2.5 bg-slate-50 dark:bg-[#112240] border border-slate-200 dark:border-white/5 rounded-xl text-sm focus:outline-none focus:border-brand-500 dark:text-white"
                   placeholder="e.g. Residential Projects"
                   value={serviceForm.name}
                   onChange={e => setServiceForm({ ...serviceForm, name: e.target.value })}
                 />
               </div>
               <div>
-                <label className="block text-xs font-bold text-slate-700 dark:text-slate-300 mb-1.5">Description <span className="font-normal text-slate-400">(optional)</span></label>
+                <label className="block text-xs font-bold text-slate-700 dark:text-[#B8CDF4] mb-1.5">Description <span className="font-normal text-slate-400">(optional)</span></label>
                 <textarea
                   rows={3}
-                  className="w-full px-4 py-2.5 bg-slate-50 dark:bg-slate-900 border border-slate-200 dark:border-slate-700 rounded-xl text-sm focus:outline-none focus:border-brand-500 dark:text-white resize-none"
+                  className="w-full px-4 py-2.5 bg-slate-50 dark:bg-[#112240] border border-slate-200 dark:border-white/5 rounded-xl text-sm focus:outline-none focus:border-brand-500 dark:text-white resize-none"
                   placeholder="e.g. Modern homes for family living..."
                   value={serviceForm.description}
                   onChange={e => setServiceForm({ ...serviceForm, description: e.target.value })}
                 />
               </div>
               <div className="pt-2 flex gap-3">
-                <button type="button" onClick={() => setShowServiceModal(false)} className="flex-1 py-3 text-slate-600 dark:text-slate-400 font-bold text-sm bg-slate-100 dark:bg-slate-700 hover:bg-slate-200 dark:hover:bg-slate-600 rounded-xl transition-colors">
+                <button type="button" onClick={() => setShowServiceModal(false)} className="flex-1 py-3 text-slate-600 dark:text-[#B8CDF4] font-bold text-sm bg-slate-100 dark:bg-slate-700 hover:bg-slate-200 dark:hover:bg-slate-600 rounded-xl transition-colors">
                   Cancel
                 </button>
                 <button type="submit" disabled={savingService} className="flex-1 py-3 bg-brand-600 text-white font-bold text-sm hover:bg-brand-700 rounded-xl transition-colors disabled:opacity-50">
                   {savingService ? 'Saving...' : editingServiceIdx !== null ? 'Update Service' : 'Add Service'}
                 </button>
+              </div>
+            </form>
+          </div>
+        </div>
+      )}
+
+      {/* Portfolio Add/Edit Modal */}
+      {showPortfolioModal && (
+        <div className="fixed inset-0 z-[9999] flex items-center justify-center p-4 bg-black/60 backdrop-blur-sm">
+          <div className="bg-white dark:bg-[#112240] rounded-2xl w-full max-w-lg overflow-hidden shadow-2xl flex flex-col max-h-[90vh]">
+            <div className="flex justify-between items-center p-6 border-b border-slate-100 dark:border-white/5">
+              <h3 className="font-bold text-xl text-slate-900 dark:text-white">{editingPortfolioId ? 'Edit Project' : 'Add Portfolio Project'}</h3>
+              <button onClick={() => setShowPortfolioModal(false)} className="text-slate-400 hover:text-slate-600"><FiX size={22} /></button>
+            </div>
+            <form onSubmit={handleSavePortfolioItem} className="p-6 overflow-y-auto flex-1 space-y-4">
+              <div>
+                <label className="block text-sm font-medium text-slate-700 dark:text-[#B8CDF4] mb-1">Project Title <span className="text-red-500">*</span></label>
+                <input required type="text" value={portfolioForm.title} onChange={(e) => setPortfolioForm({ ...portfolioForm, title: e.target.value })} placeholder="e.g. Prestige Lake Ridge" className="w-full px-4 py-2.5 bg-slate-50 dark:bg-[#112240] border border-slate-200 dark:border-white/5 rounded-xl focus:outline-none focus:ring-2 focus:ring-brand-500 text-slate-900 dark:text-white text-sm" />
+              </div>
+              <div>
+                <label className="block text-sm font-medium text-slate-700 dark:text-[#B8CDF4] mb-1">Description</label>
+                <textarea rows="3" value={portfolioForm.description} onChange={(e) => setPortfolioForm({ ...portfolioForm, description: e.target.value })} placeholder="Brief about the project..." className="w-full px-4 py-2.5 bg-slate-50 dark:bg-[#112240] border border-slate-200 dark:border-white/5 rounded-xl focus:outline-none focus:ring-2 focus:ring-brand-500 text-slate-900 dark:text-white text-sm resize-none" />
+              </div>
+              <div className="grid grid-cols-2 gap-4">
+                <div>
+                  <label className="block text-sm font-medium text-slate-700 dark:text-[#B8CDF4] mb-1">Location</label>
+                  <input type="text" value={portfolioForm.location} onChange={(e) => setPortfolioForm({ ...portfolioForm, location: e.target.value })} placeholder="e.g. Bangalore" className="w-full px-4 py-2.5 bg-slate-50 dark:bg-[#112240] border border-slate-200 dark:border-white/5 rounded-xl focus:outline-none focus:ring-2 focus:ring-brand-500 text-slate-900 dark:text-white text-sm" />
+                </div>
+                <div>
+                  <label className="block text-sm font-medium text-slate-700 dark:text-[#B8CDF4] mb-1">Completion Year</label>
+                  <input type="number" value={portfolioForm.completionYear} onChange={(e) => setPortfolioForm({ ...portfolioForm, completionYear: e.target.value })} placeholder="e.g. 2023" min="1990" max={new Date().getFullYear() + 5} className="w-full px-4 py-2.5 bg-slate-50 dark:bg-[#112240] border border-slate-200 dark:border-white/5 rounded-xl focus:outline-none focus:ring-2 focus:ring-brand-500 text-slate-900 dark:text-white text-sm" />
+                </div>
+              </div>
+              <div>
+                <label className="block text-sm font-medium text-slate-700 dark:text-[#B8CDF4] mb-2">Project Images</label>
+                {portfolioImages.length > 0 && (
+                  <div className="grid grid-cols-4 gap-2 mb-3">
+                    {portfolioImages.map((img, i) => (
+                      <div key={i} className="relative group aspect-square rounded-lg overflow-hidden border border-slate-200 dark:border-white/5">
+                        <img src={img} alt="" className="w-full h-full object-cover" />
+                        <button type="button" onClick={() => setPortfolioImages(prev => prev.filter((_, idx) => idx !== i))} className="absolute top-1 right-1 bg-red-500 text-white rounded-full p-0.5 opacity-0 group-hover:opacity-100 transition-opacity">
+                          <FiX size={10} />
+                        </button>
+                      </div>
+                    ))}
+                  </div>
+                )}
+                <label className="flex items-center gap-2 cursor-pointer px-4 py-2.5 border-2 border-dashed border-slate-200 dark:border-white/5 rounded-xl hover:border-brand-400 transition-colors text-sm text-slate-500 dark:text-[#B8CDF4]">
+                  <FiUploadCloud size={18} />
+                  {uploadingPortfolioImages ? 'Uploading...' : 'Upload Images (multiple)'}
+                  <input type="file" accept="image/*" multiple onChange={handlePortfolioImageUpload} disabled={uploadingPortfolioImages} className="hidden" />
+                </label>
+              </div>
+              <div className="flex justify-end gap-3 pt-4 border-t border-slate-100 dark:border-white/5">
+                <button type="button" onClick={() => setShowPortfolioModal(false)} className="px-5 py-2.5 text-sm font-bold text-slate-600 dark:text-[#B8CDF4] bg-slate-100 dark:bg-slate-700 hover:bg-slate-200 rounded-xl transition-colors">Cancel</button>
+                <button type="submit" disabled={savingPortfolio || uploadingPortfolioImages} className="px-5 py-2.5 text-sm font-bold text-white bg-brand-600 hover:bg-brand-700 rounded-xl transition-colors disabled:opacity-50">{savingPortfolio ? 'Saving...' : editingPortfolioId ? 'Update Project' : 'Add Project'}</button>
               </div>
             </form>
           </div>

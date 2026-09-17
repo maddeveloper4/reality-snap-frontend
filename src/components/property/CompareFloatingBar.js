@@ -16,12 +16,12 @@ export default function CompareFloatingBar() {
 
   return (
     <div className="fixed bottom-20 lg:bottom-4 left-1/2 -translate-x-1/2 z-[100] animate-fade-in-up">
-      <div className="bg-white dark:bg-slate-800 rounded-full shadow-2xl border border-slate-200 dark:border-slate-700 p-2 pr-4 flex items-center gap-4 text-sm font-medium">
+      <div className="bg-white dark:bg-[#112240] rounded-full shadow-2xl border border-slate-200 dark:border-white/5 p-2 pr-4 flex items-center gap-4 text-sm font-medium">
         <div className="flex -space-x-2 pl-2">
           {compareIds.map((id, index) => (
             <div
               key={id}
-              className="w-8 h-8 rounded-full bg-brand-100 dark:bg-brand-900/40 text-brand-700 dark:text-brand-300 border-2 border-white dark:border-slate-800 flex items-center justify-center relative group"
+              className="w-8 h-8 rounded-full bg-brand-100 dark:bg-brand-900/40 text-brand-700 dark:text-brand-300 border-2 border-white dark:border-white/5 flex items-center justify-center relative group"
             >
               <span className="text-xs font-bold">{index + 1}</span>
               <button
@@ -38,7 +38,7 @@ export default function CompareFloatingBar() {
           ))}
         </div>
         
-        <div className="text-slate-700 dark:text-slate-300">
+        <div className="text-slate-700 dark:text-[#B8CDF4]">
           {compareIds.length} / 3 selected
         </div>
         

@@ -4,7 +4,7 @@ import { useRouter } from 'next/router';
 import { useAuth } from '@/context/AuthContext';
 import { propertyAPI, aiAPI, paymentAPI, uploadAPI } from '@/services/api';
 import { formatPrice } from '@/utils/cn';
-import { FiDollarSign, FiPlus, FiEdit2, FiTrash2, FiEye, FiHome,  FiStar, FiZap, FiUploadCloud, FiImage, FiX } from 'react-icons/fi';
+import { FiDollarSign, FiPlus, FiEdit2, FiTrash2, FiEye, FiHome,  FiStar, FiZap, FiUploadCloud, FiImage, FiX, FiRefreshCw } from 'react-icons/fi';
 import toast from 'react-hot-toast';
  
 const loadRazorpay = () => {
@@ -44,6 +44,29 @@ export default function DashboardListings() {
     else if (user.role === 'vendor') router.replace('/dashboard/vendor-listings');
     else fetchListings();
   }, [user]);
+
+  const getProgress = (prop) => {
+    const requiredFields = [
+      prop.listingType,
+      prop.propertyType,
+      prop.title,
+      prop.description,
+      prop.price,
+      prop.size || prop.features?.areaSqFt,
+      prop.location?.locality || prop.address?.locality,
+      prop.location?.city || prop.address?.city,
+    ];
+    let count = requiredFields.filter(field => {
+      if (typeof field === 'string') return field.trim().length > 0;
+      if (typeof field === 'number') return field > 0;
+      return !!field;
+    }).length;
+    
+    if (prop.media && (prop.media.length > 0 || prop.media.images?.length > 0)) count++;
+    if (prop.location?.coordinates && (prop.location.coordinates[0] !== 0 || prop.location.coordinates[1] !== 0)) count++;
+
+    return Math.round((count / 10) * 100);
+  };
 
   const fetchListings = async () => {
     try {
@@ -107,6 +130,27 @@ export default function DashboardListings() {
       toast.error(err.response?.data?.message || 'Failed to generate virtual staging.');
     } finally {
       setIsStaging(false);
+    }
+  };
+
+  const handleRenewProperty = async (id) => {
+    try {
+      await propertyAPI.renewListing(id);
+      toast.success('Listing renewed successfully for 45 days!');
+      fetchListings();
+    } catch (err) {
+      toast.error(err.response?.data?.message || 'Failed to renew listing');
+    }
+  };
+
+  const handleRelistProperty = async (id) => {
+    if (!window.confirm('Relist creates a brand-new listing with a fresh 45-day window. The expired listing will be archived. Continue?')) return;
+    try {
+      await propertyAPI.relistProperty(id);
+      toast.success('Property relisted as a new listing with fresh 45-day validity!');
+      fetchListings();
+    } catch (err) {
+      toast.error(err.response?.data?.message || 'Failed to relist property');
     }
   };
 
@@ -176,7 +220,7 @@ export default function DashboardListings() {
           <div className="flex justify-between items-center mb-8">
             <div>
               <h1 className="text-2xl font-bold text-slate-900 dark:text-white">My Listings</h1>
-              <p className="text-slate-500 dark:text-slate-400 mt-1">Manage and optimize your property portfolio</p>
+              <p className="text-slate-500 dark:text-[#B8CDF4] mt-1">Manage and optimize your property portfolio</p>
             </div>
             <Link href="/dashboard/create-listing" className="bg-brand-600 text-white px-6 py-3 rounded-xl font-bold hover:bg-brand-700 transition flex items-center gap-2 shadow-lg shadow-brand-500/20">
               <FiPlus /> Add Property
@@ -186,14 +230,14 @@ export default function DashboardListings() {
           {loading ? (
             <div className="space-y-3">
               {[...Array(5)].map((_, i) => (
-                <div key={i} className="h-20 bg-slate-200 dark:bg-slate-800 rounded-xl animate-pulse"></div>
+                <div key={i} className="h-20 bg-slate-200 dark:bg-[#112240] rounded-xl animate-pulse"></div>
               ))}
             </div>
           ) : (
-            <div className="bg-white dark:bg-slate-800 rounded-2xl shadow-sm border border-slate-200 dark:border-slate-700 overflow-x-auto">
+            <div className="bg-white dark:bg-[#112240] rounded-2xl shadow-sm border border-slate-200 dark:border-white/5 overflow-x-auto">
               <table className="w-full text-left border-collapse min-w-[640px]">
                 <thead>
-                  <tr className="bg-slate-50 dark:bg-slate-800/50 border-b border-slate-200 dark:border-slate-700 text-xs uppercase tracking-wider text-slate-500 dark:text-slate-400 font-bold">
+                  <tr className="bg-slate-50 dark:bg-[#112240]/50 border-b border-slate-200 dark:border-white/5 text-xs uppercase tracking-wider text-slate-500 dark:text-[#B8CDF4] font-bold">
                     <th className="p-4">Property</th>
                     <th className="p-4">Status</th>
                     <th className="p-4">Views/Leads</th>
@@ -203,45 +247,95 @@ export default function DashboardListings() {
                 </thead>
                 <tbody className="divide-y divide-slate-100 dark:divide-slate-700/50">
                   {listings.map(property => (
-                    <tr key={property._id} className="hover:bg-slate-50 dark:bg-slate-800/50/50 dark:hover:bg-slate-800/50 transition">
+                    <tr key={property._id} className="hover:bg-slate-50 dark:bg-[#112240]/50/50 dark:hover:bg-slate-800/50 transition">
                       <td className="p-4">
                         <div className="flex items-center gap-4">
-                          <div className="w-16 h-16 rounded-xl bg-slate-100 dark:bg-slate-800 overflow-hidden shrink-0">
+                          <div className="w-16 h-16 rounded-xl bg-slate-100 dark:bg-[#112240] overflow-hidden shrink-0">
                             {property.media?.images?.[0] ? (
                               <img src={property.media.images[0].url} alt="" className="w-full h-full object-cover" />
                             ) : <div className="w-full h-full flex items-center justify-center text-slate-400"><FiHome /></div>}
                           </div>
                           <div>
                             <p className="font-bold text-slate-900 dark:text-white line-clamp-1">{property.title}</p>
-                            <p className="text-sm text-slate-500 dark:text-slate-400">
+                            <p className="text-sm text-slate-500 dark:text-[#B8CDF4]">
                               {[property.location?.locality, property.location?.city].filter(Boolean).join(', ') || 'Location not specified'}
                             </p>
-                            <p className="text-brand-600 dark:text-brand-400 font-bold text-sm mt-0.5">{formatPrice(property.price)}</p>
+                            <div className="flex flex-col gap-1 mt-1">
+                              <p className="text-brand-600 dark:text-brand-400 font-bold text-sm">{formatPrice(property.price)}</p>
+                              <div className="flex items-center gap-2">
+                                {(() => {
+                                  const p = getProgress(property);
+                                  // Red: ≤20% | Yellow: 21–79% | Green: ≥80%
+                                  let badgeStyle, dotColor;
+                                  if (p >= 80) {
+                                    badgeStyle = 'bg-[#ECFCE6] text-[#0E9B00] border-[#B8F0AA] dark:bg-[#0E9B00]/10 dark:border-[#0E9B00]/30 dark:text-[#4ade80]';
+                                    dotColor = '#0E9B00';
+                                  } else if (p > 20) {
+                                    badgeStyle = 'bg-[#FFFBEB] text-[#B45309] border-[#FDE68A] dark:bg-yellow-900/20 dark:border-yellow-700/40 dark:text-yellow-400';
+                                    dotColor = '#EAB308';
+                                  } else {
+                                    badgeStyle = 'bg-[#FEF2F2] text-[#DC2626] border-[#FECACA] dark:bg-red-900/20 dark:border-red-800/40 dark:text-red-400';
+                                    dotColor = '#EF4444';
+                                  }
+                                  return (
+                                    <span className={`inline-flex items-center gap-1.5 text-[10px] font-bold px-2 py-0.5 rounded-md border ${badgeStyle}`}>
+                                      <span className="w-1.5 h-1.5 rounded-full flex-shrink-0" style={{ backgroundColor: dotColor }} />
+                                      {p}% Complete
+                                    </span>
+                                  );
+                                })()}
+                                {(() => {
+                                  const expiryDate = property.expiresAt ? new Date(property.expiresAt) : new Date(new Date(property.createdAt || Date.now()).getTime() + 45 * 24 * 60 * 60 * 1000);
+                                  const isExpired = property.status === 'expired' || expiryDate < new Date();
+                                  return (
+                                    <span className={`text-[10px] font-bold ${isExpired ? 'text-red-500' : 'text-slate-400'}`}>
+                                      {isExpired ? 'Expired: ' : 'Expires: '}{expiryDate.toLocaleDateString('en-US', { month: 'short', day: 'numeric' })}
+                                    </span>
+                                  );
+                                })()}
+                              </div>
+                            </div>
                           </div>
                         </div>
                       </td>
                       <td className="p-4">
-                        <select
-                          value={property.status}
-                          onChange={(e) => handleStatusChange(property._id, e.target.value)}
-                          className={`text-xs font-bold px-3 py-1.5 rounded-full border-none focus:ring-2 focus:ring-brand-500 outline-none ${
-                            property.status === 'available' ? 'bg-green-100 text-green-700 dark:bg-green-900/30 dark:text-green-400' :
-                            property.status === 'in-auction' ? 'bg-purple-100 text-purple-700 dark:bg-purple-900/30 dark:text-purple-400' :
-                            (property.status === 'sold' || property.status === 'rented') ? 'bg-slate-100 dark:bg-slate-800 text-slate-700 dark:bg-slate-700 dark:text-slate-300' :
-                            'bg-amber-100 text-amber-700 dark:bg-amber-900/30 dark:text-amber-400'
-                          }`}
-                        >
-                          <option value="available">Available</option>
-                          <option value="pending">Pending</option>
-                          <option value="sold">Sold</option>
-                          <option value="rented">Rented</option>
-                          <option value="in-auction" disabled>In Auction</option>
-                        </select>
+                        {user?.role === 'admin' ? (
+                          <select
+                            value={property.status}
+                            onChange={(e) => handleStatusChange(property._id, e.target.value)}
+                            className={`text-xs font-bold px-3 py-1.5 rounded-full border-none focus:ring-2 focus:ring-brand-500 outline-none cursor-pointer ${
+                              property.status === 'available' ? 'bg-green-100 text-green-700 dark:bg-green-900/30 dark:text-green-400' :
+                              property.status === 'expired' ? 'bg-red-100 text-red-700 dark:bg-red-900/30 dark:text-red-400' :
+                              property.status === 'in-auction' ? 'bg-purple-100 text-purple-700 dark:bg-purple-900/30 dark:text-purple-400' :
+                              (property.status === 'sold' || property.status === 'rented') ? 'bg-slate-100 dark:bg-[#112240] text-slate-700 dark:bg-slate-700 dark:text-[#B8CDF4]' :
+                              'bg-amber-100 text-amber-700 dark:bg-amber-900/30 dark:text-amber-400'
+                            }`}
+                          >
+                            <option value="available">Available</option>
+                            <option value="pending">Pending</option>
+                            <option value="sold">Sold</option>
+                            <option value="rented">Rented</option>
+                            <option value="in-auction" disabled>In Auction</option>
+                            <option value="expired" disabled>Expired</option>
+                          </select>
+                        ) : (
+                          <span
+                            className={`inline-block text-xs font-bold px-3 py-1.5 rounded-full ${
+                              property.status === 'available' ? 'bg-green-100 text-green-700 dark:bg-green-900/30 dark:text-green-400' :
+                              property.status === 'expired' ? 'bg-red-100 text-red-700 dark:bg-red-900/30 dark:text-red-400' :
+                              property.status === 'in-auction' ? 'bg-purple-100 text-purple-700 dark:bg-purple-900/30 dark:text-purple-400' :
+                              (property.status === 'sold' || property.status === 'rented') ? 'bg-slate-100 dark:bg-[#112240] text-slate-700 dark:bg-slate-700 dark:text-[#B8CDF4]' :
+                              'bg-amber-100 text-amber-700 dark:bg-amber-900/30 dark:text-amber-400'
+                            }`}
+                          >
+                            <span className="capitalize">{property.status.replace('-', ' ')}</span>
+                          </span>
+                        )}
                       </td>
                       <td className="p-4">
                         <div className="flex flex-col gap-1">
-                          <span className="text-sm font-medium"><FiEye className="inline mr-1 text-slate-400" /> {property.stats?.views || 0}</span>
-                          <span className="text-sm font-medium"><FiStar className="inline mr-1 text-brand-400" /> {property.stats?.saves || 0}</span>
+                          <span className="text-sm font-medium"><FiEye className="inline mr-1 text-slate-400" /> {property.views || 0}</span>
+                          <span className="text-sm font-medium"><FiStar className="inline mr-1 text-brand-400" /> {property.saves || 0}</span>
                         </div>
                       </td>
                       <td className="p-4">
@@ -249,12 +343,22 @@ export default function DashboardListings() {
                           <div className="w-10 h-10 rounded-full bg-gradient-to-br from-indigo-500 to-purple-600 text-white flex items-center justify-center font-bold text-sm shadow-sm">
                             {property.aiScores?.overall || 85}
                           </div>
-                          <span className="text-xs text-slate-500 dark:text-slate-400 font-medium">Excellent</span>
+                          <span className="text-xs text-slate-500 dark:text-[#B8CDF4] font-medium">Excellent</span>
                         </div>
                       </td>
                       <td className="p-4 text-right">
-                        <div className="flex items-center justify-end gap-2">
-                          <Link href={`/properties/${property._id}`} className="p-2 text-slate-600 dark:text-slate-400 hover:bg-slate-50 dark:hover:bg-slate-800 rounded-lg tooltip-trigger" title="View Listing">
+                        <div className="flex items-center justify-end gap-1">
+                          {property.status === 'expired' && (
+                            <>
+                              <button onClick={() => handleRenewProperty(property._id)} className="p-2 rounded-lg text-green-600 hover:bg-green-50 dark:hover:bg-green-900/30 font-bold text-xs" title="Renew Listing (extend same listing 45 days)">
+                                <span className="flex items-center gap-1"><FiRefreshCw size={14} /> Renew</span>
+                              </button>
+                              <button onClick={() => handleRelistProperty(property._id)} className="p-2 rounded-lg text-blue-600 hover:bg-blue-50 dark:hover:bg-blue-900/30 font-bold text-xs" title="Relist (create fresh new listing)">
+                                <span className="flex items-center gap-1"><FiPlus size={14} /> Relist</span>
+                              </button>
+                            </>
+                          )}
+                          <Link href={`/properties/${property._id}`} className="p-2 rounded-lg text-slate-400 hover:text-brand-600 hover:bg-brand-50 dark:hover:bg-brand-900/30 transition" title="View">
                             <FiEye size={18} />
                           </Link>
                           <button onClick={() => { setStagingProperty(property); setShowStagingModal(true); }} className="p-2 text-purple-600 hover:bg-purple-50 dark:hover:bg-purple-900/20 rounded-lg tooltip-trigger" title="AI Virtual Staging">
@@ -278,7 +382,7 @@ export default function DashboardListings() {
                   ))}
                   {listings.length === 0 && (
                     <tr>
-                      <td colSpan="5" className="p-8 text-center text-slate-500 dark:text-slate-400">
+                      <td colSpan="5" className="p-8 text-center text-slate-500 dark:text-[#B8CDF4]">
                         No properties found. Add your first listing!
                       </td>
                     </tr>
@@ -293,13 +397,13 @@ export default function DashboardListings() {
       {/* Virtual Staging Modal */}
       {showStagingModal && (
         <div className="fixed inset-0 bg-slate-900/60 z-50 flex items-center justify-center p-4 backdrop-blur-sm">
-          <div className="bg-white dark:bg-slate-800 rounded-3xl w-full max-w-2xl overflow-hidden shadow-2xl">
-            <div className="flex justify-between items-center p-6 border-b border-slate-100 dark:border-slate-700 bg-gradient-to-r from-purple-50 to-indigo-50 dark:from-slate-800 dark:to-slate-800">
+          <div className="bg-white dark:bg-[#112240] rounded-3xl w-full max-w-2xl overflow-hidden shadow-2xl">
+            <div className="flex justify-between items-center p-6 border-b border-slate-100 dark:border-white/5 bg-gradient-to-r from-purple-50 to-indigo-50 dark:from-slate-800 dark:to-slate-800">
               <div>
                 <h2 className="text-xl font-bold bg-clip-text text-transparent bg-gradient-to-r from-purple-600 to-indigo-600 flex items-center gap-2">
                   <FiImage /> AI Virtual Staging
                 </h2>
-                <p className="text-sm text-slate-500 dark:text-slate-400 mt-1">Transform empty rooms into fully furnished spaces instantly.</p>
+                <p className="text-sm text-slate-500 dark:text-[#B8CDF4] mt-1">Transform empty rooms into fully furnished spaces instantly.</p>
               </div>
               <button onClick={() => { setShowStagingModal(false); setStagingResult(null); }} className="p-2 hover:bg-white dark:hover:bg-slate-700 rounded-full transition-colors"><FiX size={24} /></button>
             </div>
@@ -308,16 +412,16 @@ export default function DashboardListings() {
               {!stagingResult ? (
                 <form onSubmit={handleGenerateStaging} className="space-y-6">
                   <div>
-                    <label className="block text-sm font-bold mb-2 text-slate-700 dark:text-slate-300">Upload Empty Room Image</label>
+                    <label className="block text-sm font-bold mb-2 text-slate-700 dark:text-[#B8CDF4]">Upload Empty Room Image</label>
                     <label className="border-2 border-dashed border-slate-300 dark:border-slate-600 rounded-2xl p-8 flex flex-col items-center justify-center cursor-pointer hover:border-purple-400 hover:bg-purple-50/50 transition-colors">
                       <input type="file" accept="image/*" className="hidden" onChange={(e) => setStagingFile(e.target.files[0])} />
                       <FiUploadCloud size={48} className="text-slate-400 mb-4" />
                       {stagingFile ? (
-                        <p className="text-sm font-bold text-slate-700 dark:text-slate-200">{stagingFile.name}</p>
+                        <p className="text-sm font-bold text-slate-700 dark:text-white">{stagingFile.name}</p>
                       ) : (
                         <>
-                          <p className="text-sm font-bold text-slate-700 dark:text-slate-200">Click to upload room image</p>
-                          <p className="text-xs text-slate-500 dark:text-slate-400 mt-1">PNG, JPG up to 10MB</p>
+                          <p className="text-sm font-bold text-slate-700 dark:text-white">Click to upload room image</p>
+                          <p className="text-xs text-slate-500 dark:text-[#B8CDF4] mt-1">PNG, JPG up to 10MB</p>
                         </>
                       )}
                     </label>
@@ -329,7 +433,7 @@ export default function DashboardListings() {
                       placeholder="e.g. Spacious living room with large windows and wooden flooring"
                       value={stagingForm.roomDescription}
                       onChange={(e) => setStagingForm({...stagingForm, roomDescription: e.target.value})}
-                      className="w-full px-4 py-3 rounded-xl border border-slate-200 dark:border-slate-700 bg-white dark:bg-[var(--card)] text-slate-900 dark:text-white focus:ring-2 focus:ring-purple-500 outline-none resize-none"
+                      className="w-full px-4 py-3 rounded-xl border border-slate-200 dark:border-white/5 bg-white dark:bg-[var(--card)] text-slate-900 dark:text-white focus:ring-2 focus:ring-purple-500 outline-none resize-none"
                       rows="2"
                     ></textarea>
                   </div>
@@ -338,7 +442,7 @@ export default function DashboardListings() {
                     <label className="block text-sm font-bold mb-2">Select Style</label>
                     <div className="grid grid-cols-3 gap-3">
                       {['modern', 'minimalist', 'luxury', 'scandinavian', 'industrial', 'classic'].map(style => (
-                        <label key={style} className={`border rounded-lg p-3 text-center cursor-pointer transition-colors ${stagingForm.style === style ? 'border-purple-500 bg-purple-50 text-purple-700' : 'border-slate-200 dark:border-slate-800 hover:border-purple-300'}`}>
+                        <label key={style} className={`border rounded-lg p-3 text-center cursor-pointer transition-colors ${stagingForm.style === style ? 'border-purple-500 bg-purple-50 text-purple-700' : 'border-slate-200 dark:border-white/5 hover:border-purple-300'}`}>
                           <input type="radio" name="style" value={style} checked={stagingForm.style === style} onChange={(e) => setStagingForm({...stagingForm, style: e.target.value})} className="hidden" />
                           <span className="text-xs font-bold capitalize">{style}</span>
                         </label>
@@ -354,18 +458,18 @@ export default function DashboardListings() {
                 </form>
               ) : (
                 <div className="space-y-6">
-                  <div className="rounded-xl overflow-hidden bg-slate-100 dark:bg-slate-800 border border-slate-200 dark:border-slate-800">
+                  <div className="rounded-xl overflow-hidden bg-slate-100 dark:bg-[#112240] border border-slate-200 dark:border-white/5">
                     {stagingResult && stagingResult !== 'error' ? (
                       <img src={stagingResult} alt="AI Staged Room" className="w-full h-auto" />
                     ) : (
-                      <div className="w-full h-64 flex flex-col items-center justify-center text-slate-400 bg-slate-100 dark:bg-slate-800">
+                      <div className="w-full h-64 flex flex-col items-center justify-center text-slate-400 bg-slate-100 dark:bg-[#112240]">
                         <FiImage size={48} className="mb-4 opacity-50" />
                         <p className="font-medium text-sm">Image not available</p>
                       </div>
                     )}
                   </div>
                   <div className="flex justify-end gap-3">
-                    <button onClick={() => { setStagingResult(null); setStagingFile(null); setIsStaging(false); }} className="px-6 py-2.5 border border-slate-200 dark:border-slate-800 rounded-xl text-sm font-bold hover:bg-slate-50 dark:bg-slate-800/50">Try Another</button>
+                    <button onClick={() => { setStagingResult(null); setStagingFile(null); setIsStaging(false); }} className="px-6 py-2.5 border border-slate-200 dark:border-white/5 rounded-xl text-sm font-bold hover:bg-slate-50 dark:bg-[#112240]/50">Try Another</button>
                     <button onClick={() => { toast.success('Saved to property gallery!'); setShowStagingModal(false); }} className="px-6 py-2.5 bg-brand-600 text-white rounded-xl text-sm font-bold hover:bg-brand-700">Save to Listing</button>
                   </div>
                 </div>
@@ -378,13 +482,13 @@ export default function DashboardListings() {
       {/* Boost Listing Modal */}
       {showBoostModal && boostProperty && (
         <div className="fixed inset-0 bg-slate-900/60 z-50 flex items-center justify-center p-4 backdrop-blur-sm">
-          <div className="bg-white dark:bg-slate-800 rounded-2xl w-full max-w-md overflow-hidden shadow-2xl">
-            <div className="flex justify-between items-center p-4 border-b border-slate-100 dark:border-slate-700">
+          <div className="bg-white dark:bg-[#112240] rounded-2xl w-full max-w-md overflow-hidden shadow-2xl">
+            <div className="flex justify-between items-center p-4 border-b border-slate-100 dark:border-white/5">
               <h2 className="text-lg font-bold flex items-center gap-2"><FiZap className="text-amber-500" /> Boost Listing</h2>
               <button onClick={() => setShowBoostModal(false)} className="p-2 hover:bg-slate-100 dark:hover:bg-slate-700 rounded-full"><FiX /></button>
             </div>
             <div className="p-6">
-              <p className="text-sm text-slate-500 dark:text-slate-400 mb-1">Boosting:</p>
+              <p className="text-sm text-slate-500 dark:text-[#B8CDF4] mb-1">Boosting:</p>
               <p className="font-bold text-slate-900 dark:text-white mb-6 line-clamp-1">{boostProperty.title}</p>
               <form onSubmit={handleBoostListing} className="space-y-4">
                 <div className="space-y-3">
@@ -393,14 +497,14 @@ export default function DashboardListings() {
                     { id: 'premium', label: 'Premium', price: '₹2,499/week', desc: 'Top placement + Featured badge + Priority leads' },
                     { id: 'platinum', label: 'Platinum', price: '₹4,999/week', desc: 'All Premium + Social promotion + Dedicated manager' },
                   ].map(plan => (
-                    <label key={plan.id} className={`flex items-start gap-3 border rounded-xl p-4 cursor-pointer transition-colors ${boostPlan === plan.id ? 'border-amber-500 bg-amber-50 dark:bg-amber-900/20' : 'border-slate-200 dark:border-slate-700 hover:border-amber-300'}`}>
+                    <label key={plan.id} className={`flex items-start gap-3 border rounded-xl p-4 cursor-pointer transition-colors ${boostPlan === plan.id ? 'border-amber-500 bg-amber-50 dark:bg-amber-900/20' : 'border-slate-200 dark:border-white/5 hover:border-amber-300'}`}>
                       <input type="radio" name="plan" value={plan.id} checked={boostPlan === plan.id} onChange={() => setBoostPlan(plan.id)} className="mt-1" />
                       <div className="flex-1">
                         <div className="flex justify-between items-center">
                           <span className="font-bold text-slate-900 dark:text-white">{plan.label}</span>
                           <span className="font-bold text-amber-600">{plan.price}</span>
                         </div>
-                        <p className="text-xs text-slate-500 dark:text-slate-400 mt-0.5">{plan.desc}</p>
+                        <p className="text-xs text-slate-500 dark:text-[#B8CDF4] mt-0.5">{plan.desc}</p>
                       </div>
                     </label>
                   ))}

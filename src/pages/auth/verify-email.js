@@ -31,7 +31,7 @@ export default function VerifyEmail() {
   };
 
   return (
-    <div className="min-h-screen bg-slate-50 dark:bg-slate-800/50 flex flex-col justify-center py-12 sm:px-6 lg:px-8">
+    <div className="min-h-screen bg-slate-50 dark:bg-[#112240]/50 flex flex-col justify-center py-12 sm:px-6 lg:px-8">
       <div className="sm:mx-auto sm:w-full sm:max-w-md">
         <Link href="/" className="flex justify-center text-3xl font-bold text-brand-600">
           Realto
@@ -42,7 +42,7 @@ export default function VerifyEmail() {
       </div>
 
       <div className="mt-8 sm:mx-auto sm:w-full sm:max-w-md">
-        <div className="bg-white dark:bg-slate-900 py-8 px-4 shadow sm:rounded-lg sm:px-10 border border-slate-100 dark:border-slate-800/50 text-center">
+        <div className="bg-white dark:bg-[#112240] py-8 px-4 shadow sm:rounded-lg sm:px-10 border border-slate-100 dark:border-white/5 text-center">
           
           {status === 'loading' && (
             <div className="flex flex-col items-center">
@@ -57,7 +57,7 @@ export default function VerifyEmail() {
                 <FiCheckCircle className="h-8 w-8 text-green-600" />
               </div>
               <h3 className="text-lg font-medium text-slate-900 dark:text-white mb-2">{message}</h3>
-              <p className="text-sm text-slate-500 dark:text-slate-400 mb-6">Thank you for verifying your email address. You can now access all features of your account.</p>
+              <p className="text-sm text-slate-500 dark:text-[#B8CDF4] mb-6">Thank you for verifying your email address. You can now access all features of your account.</p>
               <Link href="/auth/login" className="w-full flex justify-center py-2 px-4 border border-transparent rounded-md shadow-sm text-sm font-medium text-white bg-brand-600 hover:bg-brand-700">
                 Continue to Login
               </Link>
@@ -70,7 +70,7 @@ export default function VerifyEmail() {
                 <FiXCircle className="h-8 w-8 text-red-600" />
               </div>
               <h3 className="text-lg font-medium text-slate-900 dark:text-white mb-2">Verification Failed</h3>
-              <p className="text-sm text-slate-500 dark:text-slate-400 mb-6">{message}</p>
+              <p className="text-sm text-slate-500 dark:text-[#B8CDF4] mb-6">{message}</p>
               <Link href="/auth/login" className="w-full flex justify-center py-2 px-4 border border-transparent rounded-md shadow-sm text-sm font-medium text-white bg-brand-600 hover:bg-brand-700 mb-3">
                 Go to Login
               </Link>
