@@ -7,6 +7,7 @@ import { getDashboardLinks } from '@/utils/dashboardNav';
 import { CITY, STATE, HYDERABAD_LOCALITIES } from '@/utils/locations';
 import { FiArrowRight, FiArrowLeft, FiBarChart2, FiUsers, FiSettings, FiList, FiDollarSign, FiPlus, FiEdit2, FiTrash2, FiEye, FiHome, FiHeart, FiPhone, FiMail, FiDownload, FiFilter, FiCheck, FiStar, FiZap, FiAward, FiLock, FiBell, FiMoreVertical, FiMapPin, FiCheckCircle, FiClock, FiSearch, FiChevronDown, FiUploadCloud, FiX } from 'react-icons/fi';
 import toast from 'react-hot-toast';
+import CompletionIndicator from '@/components/common/CompletionIndicator';
 
 /**
  * Create / edit a development. Builders only — the API derives the owning
@@ -63,6 +64,19 @@ export default function DashboardProject() {
   const [newMilestone, setNewMilestone] = useState({ title: '', date: '' });
   const [newFloorPlanName, setNewFloorPlanName] = useState('');
   const [newBankPartner, setNewBankPartner] = useState({ name: '', logo: '' });
+
+  const calculateProgress = () => {
+    const requiredFields = [
+      form.name,
+      form.description,
+      form.locality,
+      form.minPrice,
+      form.maxPrice,
+      form.totalUnits,
+    ];
+    const filled = requiredFields.filter(f => f && String(f).trim() !== '').length;
+    return Math.round((filled / requiredFields.length) * 100);
+  };
 
   useEffect(() => {
     if (authLoading) return;
