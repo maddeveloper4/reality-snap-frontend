@@ -69,18 +69,18 @@ export default function NewTicketPage() {
           <form onSubmit={handleSubmit} className="max-w-2xl space-y-6">
             <div className="grid grid-cols-2 gap-6">
               <div>
-                <label className={labelClass}>Your Name</label>
-                <input type="text" name="name" required value={form.name} onChange={handleChange} className={inputClass} placeholder="John Doe" />
+                <label className={labelClass}>Your Name <span className="text-red-500">*</span></label>
+                <input type="text" name="name" required minLength={2} value={form.name} onChange={handleChange} className={inputClass} placeholder="John Doe" />
               </div>
               <div>
-                <label className={labelClass}>Email Address</label>
+                <label className={labelClass}>Email Address <span className="text-red-500">*</span></label>
                 <input type="email" name="email" required value={form.email} onChange={handleChange} className={inputClass} placeholder="john@example.com" />
               </div>
             </div>
 
             <div>
-              <label className={labelClass}>Subject</label>
-              <input type="text" name="subject" required value={form.subject} onChange={handleChange} className={inputClass} placeholder="Brief summary of your issue" />
+              <label className={labelClass}>Subject <span className="text-red-500">*</span></label>
+              <input type="text" name="subject" required minLength={3} maxLength={200} value={form.subject} onChange={handleChange} className={inputClass} placeholder="Brief summary of your issue" />
             </div>
 
             <div className="grid grid-cols-2 gap-6">
@@ -107,8 +107,8 @@ export default function NewTicketPage() {
             </div>
 
             <div>
-              <label className={labelClass}>Message</label>
-              <textarea name="message" required rows={6} value={form.message} onChange={handleChange} className={inputClass} placeholder="Please describe your issue in detail..."></textarea>
+              <label className={labelClass}>Message <span className="text-red-500">*</span></label>
+              <textarea name="message" required minLength={10} maxLength={4000} rows={6} value={form.message} onChange={handleChange} className={inputClass} placeholder="Please describe your issue in detail..."></textarea>
             </div>
 
             <div className="flex justify-end pt-4">
