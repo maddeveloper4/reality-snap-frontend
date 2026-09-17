@@ -104,14 +104,14 @@ export default function DashboardTeam() {
           {loading ? (
             <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
               {[...Array(3)].map((_, i) => (
-                <div key={i} className="bg-white dark:bg-slate-900 h-32 rounded-xl animate-pulse"></div>
+                <div key={i} className="bg-white dark:bg-[#112240] h-32 rounded-xl animate-pulse"></div>
               ))}
             </div>
           ) : team.length === 0 ? (
-            <div className="text-center py-20 bg-white dark:bg-slate-900 rounded-xl border border-dashed border-slate-300 dark:border-slate-700">
+            <div className="text-center py-20 bg-white dark:bg-[#112240] rounded-xl border border-dashed border-slate-300 dark:border-white/5">
               <FiUsers className="mx-auto text-slate-300 dark:text-slate-700 mb-4" size={48} />
               <h3 className="text-lg font-bold text-slate-900 dark:text-white mb-2">Build Your Team</h3>
-              <p className="text-slate-500 dark:text-slate-400 max-w-sm mx-auto mb-6">
+              <p className="text-slate-500 dark:text-[#B8CDF4] max-w-sm mx-auto mb-6">
                 You haven't added any team members yet. Invite agents and assistants to help manage your properties and leads.
               </p>
               <button 
@@ -124,7 +124,7 @@ export default function DashboardTeam() {
           ) : (
             <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
               {team.map(member => (
-                <div key={member._id} className="bg-white dark:bg-slate-900 rounded-xl border border-slate-200 dark:border-slate-800 p-6 shadow-sm flex flex-col relative group">
+                <div key={member._id} className="bg-white dark:bg-[#112240] rounded-xl border border-slate-200 dark:border-white/5 p-6 shadow-sm flex flex-col relative group">
                   <div className="flex items-start justify-between mb-4">
                     <div className="flex items-center gap-4">
                       <div className="w-12 h-12 rounded-full bg-brand-100 dark:bg-brand-900/30 flex items-center justify-center border border-brand-200 dark:border-brand-800/50">
@@ -132,20 +132,20 @@ export default function DashboardTeam() {
                       </div>
                       <div>
                         <h4 className="font-bold text-slate-900 dark:text-white text-base">{member.name || member.user?.name}</h4>
-                        <p className="text-xs font-medium text-slate-500 dark:text-slate-400 capitalize">{member.role || 'Member'}</p>
+                        <p className="text-xs font-medium text-slate-500 dark:text-[#B8CDF4] capitalize">{member.role || 'Member'}</p>
                       </div>
                     </div>
                     
                     <button 
                       onClick={() => handleRemoveMember(member._id)}
-                      className="w-8 h-8 rounded-full bg-slate-50 dark:bg-slate-800 flex items-center justify-center text-slate-400 hover:text-red-500 hover:bg-red-50 dark:hover:bg-red-900/20 transition-colors opacity-0 group-hover:opacity-100"
+                      className="w-8 h-8 rounded-full bg-slate-50 dark:bg-[#112240] flex items-center justify-center text-slate-400 hover:text-red-500 hover:bg-red-50 dark:hover:bg-red-900/20 transition-colors opacity-0 group-hover:opacity-100"
                     >
                       <FiTrash2 size={14} />
                     </button>
                   </div>
                   
                   <div className="mt-2 space-y-2">
-                    <div className="flex items-center gap-2 text-sm text-slate-600 dark:text-slate-400">
+                    <div className="flex items-center gap-2 text-sm text-slate-600 dark:text-[#B8CDF4]">
                       <FiMail size={14} className="shrink-0" />
                       <span className="truncate">{member.email || member.user?.email}</span>
                     </div>
@@ -160,12 +160,12 @@ export default function DashboardTeam() {
       {/* Add Member Modal */}
       {isModalOpen && (
         <div className="fixed inset-0 z-[9999] flex items-center justify-center p-4 bg-black/60 backdrop-blur-sm">
-          <div className="bg-white dark:bg-slate-900 rounded-2xl w-full max-w-md overflow-hidden shadow-2xl border border-slate-200 dark:border-slate-800">
-            <div className="flex items-center justify-between p-6 border-b border-slate-100 dark:border-slate-800">
+          <div className="bg-white dark:bg-[#112240] rounded-2xl w-full max-w-md overflow-hidden shadow-2xl border border-slate-200 dark:border-white/5">
+            <div className="flex items-center justify-between p-6 border-b border-slate-100 dark:border-white/5">
               <h3 className="text-lg font-bold text-slate-900 dark:text-white">Add Team Member</h3>
               <button 
                 onClick={() => setIsModalOpen(false)}
-                className="w-8 h-8 rounded-full bg-slate-100 dark:bg-slate-800 flex items-center justify-center text-slate-500 hover:text-slate-900 dark:hover:text-white transition-colors"
+                className="w-8 h-8 rounded-full bg-slate-100 dark:bg-[#112240] flex items-center justify-center text-slate-500 hover:text-slate-900 dark:hover:text-white transition-colors"
               >
                 <FiX size={18} />
               </button>
@@ -174,35 +174,35 @@ export default function DashboardTeam() {
             <form onSubmit={handleAddMember} className="p-6">
               <div className="space-y-4">
                 <div>
-                  <label className="block text-sm font-bold text-slate-700 dark:text-slate-300 mb-1.5">Full Name</label>
+                  <label className="block text-sm font-bold text-slate-700 dark:text-[#B8CDF4] mb-1.5">Full Name</label>
                   <input
                     type="text"
                     required
                     value={form.name}
                     onChange={e => setForm({...form, name: e.target.value})}
-                    className="w-full px-4 py-2.5 bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 rounded-xl text-sm focus:outline-none focus:ring-2 focus:ring-brand-500"
+                    className="w-full px-4 py-2.5 bg-slate-50 dark:bg-[#112240] border border-slate-200 dark:border-white/5 rounded-xl text-sm focus:outline-none focus:ring-2 focus:ring-brand-500"
                     placeholder="Enter full name"
                   />
                 </div>
                 
                 <div>
-                  <label className="block text-sm font-bold text-slate-700 dark:text-slate-300 mb-1.5">Email Address</label>
+                  <label className="block text-sm font-bold text-slate-700 dark:text-[#B8CDF4] mb-1.5">Email Address</label>
                   <input
                     type="email"
                     required
                     value={form.email}
                     onChange={e => setForm({...form, email: e.target.value})}
-                    className="w-full px-4 py-2.5 bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 rounded-xl text-sm focus:outline-none focus:ring-2 focus:ring-brand-500"
+                    className="w-full px-4 py-2.5 bg-slate-50 dark:bg-[#112240] border border-slate-200 dark:border-white/5 rounded-xl text-sm focus:outline-none focus:ring-2 focus:ring-brand-500"
                     placeholder="member@example.com"
                   />
                 </div>
                 
                 <div>
-                  <label className="block text-sm font-bold text-slate-700 dark:text-slate-300 mb-1.5">Role</label>
+                  <label className="block text-sm font-bold text-slate-700 dark:text-[#B8CDF4] mb-1.5">Role</label>
                   <select
                     value={form.role}
                     onChange={e => setForm({...form, role: e.target.value})}
-                    className="w-full px-4 py-2.5 bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 rounded-xl text-sm focus:outline-none focus:ring-2 focus:ring-brand-500 appearance-none"
+                    className="w-full px-4 py-2.5 bg-slate-50 dark:bg-[#112240] border border-slate-200 dark:border-white/5 rounded-xl text-sm focus:outline-none focus:ring-2 focus:ring-brand-500 appearance-none"
                   >
                     <option value="associate">Associate Agent</option>
                     <option value="specialist">Property Specialist</option>

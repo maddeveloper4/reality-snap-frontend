@@ -57,23 +57,23 @@ export default function BuildersPage() {
               </p>
 
               {/* Integrated Search Bar */}
-              <form onSubmit={(e) => { e.preventDefault(); setPage(1); fetchBuilders(); }} className="bg-white dark:bg-slate-900 p-[24px] rounded-[16px] shadow-lg w-full max-w-[896px] flex flex-col md:flex-row items-center gap-4 mt-8">
+              <form onSubmit={(e) => { e.preventDefault(); setPage(1); fetchBuilders(); }} className="bg-white dark:bg-[#112240] p-[24px] rounded-[16px] shadow-lg w-full max-w-[896px] flex flex-col md:flex-row items-center gap-4 mt-8">
                 
                 {/* Inputs Container */}
-                <div className="flex-1 flex items-center border border-slate-300 dark:border-slate-700 rounded-[8px] h-[54px] w-full">
+                <div className="flex-1 flex items-center border border-slate-300 dark:border-white/5 rounded-[8px] h-[54px] w-full">
                   {/* City Dropdown */}
-                  <div className="w-[140px] h-full relative border-r border-slate-300 dark:border-slate-700 shrink-0">
+                  <div className="w-[140px] h-full relative border-r border-slate-300 dark:border-white/5 shrink-0">
                     <select
                       value={selectedCity}
                       onChange={(e) => setSelectedCity(e.target.value)}
-                      className="w-full h-full appearance-none pl-6 pr-8 bg-transparent text-[16px] text-[#4B566B] dark:text-slate-300 font-bold focus:outline-none cursor-pointer"
+                      className="w-full h-full appearance-none pl-6 pr-8 bg-transparent text-[16px] text-[#4B566B] dark:text-[#B8CDF4] font-bold focus:outline-none cursor-pointer"
                     >
-                      <option value="" className="bg-white dark:bg-slate-800 text-slate-900 dark:text-white">City</option>
-                      <option value="Hyderabad" className="bg-white dark:bg-slate-800 text-slate-900 dark:text-white">Hyderabad</option>
-                      <option value="Bengaluru" className="bg-white dark:bg-slate-800 text-slate-900 dark:text-white">Bengaluru</option>
-                      <option value="Mumbai" className="bg-white dark:bg-slate-800 text-slate-900 dark:text-white">Mumbai</option>
+                      <option value="" className="bg-white dark:bg-[#112240] text-slate-900 dark:text-white">City</option>
+                      <option value="Hyderabad" className="bg-white dark:bg-[#112240] text-slate-900 dark:text-white">Hyderabad</option>
+                      <option value="Bengaluru" className="bg-white dark:bg-[#112240] text-slate-900 dark:text-white">Bengaluru</option>
+                      <option value="Mumbai" className="bg-white dark:bg-[#112240] text-slate-900 dark:text-white">Mumbai</option>
                     </select>
-                    <FiChevronDown className="absolute right-4 top-1/2 -translate-y-1/2 text-[#4B566B] dark:text-slate-400 pointer-events-none" size={20} />
+                    <FiChevronDown className="absolute right-4 top-1/2 -translate-y-1/2 text-[#4B566B] dark:text-[#B8CDF4] pointer-events-none" size={20} />
                   </div>
 
                   {/* Search Input */}
@@ -115,7 +115,7 @@ export default function BuildersPage() {
           ) : (
             <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-8">
               {displayBuilders.map((builder) => (
-                <Link key={builder._id} href={`/builders/${builder._id}`} className="bg-white dark:bg-slate-900 rounded-[24px] border border-slate-200 dark:border-slate-800 shadow-sm hover:shadow-xl transition-shadow flex flex-col group overflow-hidden">
+                <Link key={builder._id} href={`/builders/${builder._id}`} className="bg-white dark:bg-[#112240] rounded-[24px] border border-slate-200 dark:border-white/5 shadow-sm hover:shadow-xl transition-shadow flex flex-col group overflow-hidden">
 
                   {/* Top Half: Project Image & Logo */}
                   <div className="h-[220px] relative shrink-0 w-full rounded-b-[24px] overflow-hidden z-20">
@@ -130,7 +130,7 @@ export default function BuildersPage() {
                     />
 
                     {/* Builder Logo (Inside the image) */}
-                    <div className="absolute bottom-4 left-4 w-[76px] h-[76px] bg-white dark:bg-slate-900 rounded-[16px] shadow-sm flex items-center justify-center overflow-hidden z-30">
+                    <div className="absolute bottom-4 left-4 w-[76px] h-[76px] bg-white dark:bg-[#112240] rounded-[16px] shadow-sm flex items-center justify-center overflow-hidden z-30">
                       <img src={builder.logo} alt={builder.name} className="w-full h-full object-cover" onError={(e) => { e.target.style.display = 'none'; e.target.nextSibling.style.display = 'flex' }} />
                       <span className="hidden w-full h-full items-center justify-center bg-[#F4F6F9] text-[#1D293D] font-bold text-2xl">
                         {builder.name?.[0]?.toUpperCase()}
@@ -139,11 +139,11 @@ export default function BuildersPage() {
                   </div>
 
                   {/* Bottom Half: Builder Info */}
-                  <div className="px-5 pt-6 pb-5 flex-1 flex flex-col justify-between bg-white dark:bg-slate-900 relative z-10">
+                  <div className="px-5 pt-6 pb-5 flex-1 flex flex-col justify-between bg-white dark:bg-[#112240] relative z-10">
                     <div className="flex-1 min-w-0">
                       <h3 className="text-[20px] font-bold text-[#091638] dark:text-white mb-2 truncate">{builder.name}</h3>
 
-                      <div className="flex items-center gap-2 text-[14px] text-[#091638] dark:text-slate-300 mb-4">
+                      <div className="flex items-center gap-2 text-[14px] text-[#091638] dark:text-[#B8CDF4] mb-4">
                         <FiStar className="text-[#FFB800] fill-[#FFB800]" size={18} />
                         <span className="font-bold">{builder.rating?.toFixed(1) || '0.0'}</span>
                         <span className="text-[#626A78]">({builder.reviewCount || 0} Reviews)</span>
@@ -186,19 +186,19 @@ export default function BuildersPage() {
               <button
                 onClick={() => setPage(Math.max(1, page - 1))}
                 disabled={page === 1}
-                className="px-4 py-2 rounded-lg border border-slate-200 dark:border-slate-800 text-[#4B566B] hover:border-[#0E9B00] hover:text-[#0E9B00] disabled:opacity-50 disabled:cursor-not-allowed bg-white"
+                className="px-4 py-2 rounded-lg border border-slate-200 dark:border-white/5 text-[#4B566B] hover:border-[#0E9B00] hover:text-[#0E9B00] disabled:opacity-50 disabled:cursor-not-allowed bg-white"
               >&lt;</button>
               {Array.from({ length: Math.max(1, Math.min(totalPages, 10)) }, (_, i) => (
                 <button
                   key={i}
                   onClick={() => setPage(i + 1)}
-                  className={`w-10 h-10 rounded-lg text-sm font-bold flex items-center justify-center ${page === i + 1 ? 'bg-[#0E9B00] text-white border-[#0E9B00]' : 'bg-white border border-slate-200 dark:border-slate-800 text-[#4B566B] hover:border-[#0E9B00] hover:text-[#0E9B00]'}`}
+                  className={`w-10 h-10 rounded-lg text-sm font-bold flex items-center justify-center ${page === i + 1 ? 'bg-[#0E9B00] text-white border-[#0E9B00]' : 'bg-white border border-slate-200 dark:border-white/5 text-[#4B566B] hover:border-[#0E9B00] hover:text-[#0E9B00]'}`}
                 >{i + 1}</button>
               ))}
               <button
                 onClick={() => setPage(Math.min(totalPages, page + 1))}
                 disabled={page >= totalPages}
-                className="px-4 py-2 rounded-lg border border-slate-200 dark:border-slate-800 text-[#4B566B] hover:border-[#0E9B00] hover:text-[#0E9B00] disabled:opacity-50 disabled:cursor-not-allowed bg-white"
+                className="px-4 py-2 rounded-lg border border-slate-200 dark:border-white/5 text-[#4B566B] hover:border-[#0E9B00] hover:text-[#0E9B00] disabled:opacity-50 disabled:cursor-not-allowed bg-white"
               >&gt;</button>
             </div>
           )}

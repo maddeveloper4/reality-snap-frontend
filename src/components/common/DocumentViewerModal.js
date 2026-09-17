@@ -30,34 +30,34 @@ export default function DocumentViewerModal({ documentUrl, documentName, isOpen,
       <div className="absolute inset-0" onClick={onClose} />
 
       <div 
-        className={`relative flex flex-col bg-white dark:bg-slate-900 rounded-xl overflow-hidden shadow-2xl transition-all duration-300 ${
+        className={`relative flex flex-col bg-white dark:bg-[#112240] rounded-xl overflow-hidden shadow-2xl transition-all duration-300 ${
           isFullScreen ? 'w-full h-full' : 'w-full max-w-5xl h-[85vh]'
         }`}
       >
         {/* Header */}
-        <div className="flex items-center justify-between px-6 py-4 border-b border-slate-100 dark:border-slate-800/50 bg-white dark:bg-slate-900">
-          <h3 className="font-bold text-lg text-slate-800 dark:text-slate-200 truncate pr-4">{documentName || 'Document Viewer'}</h3>
+        <div className="flex items-center justify-between px-6 py-4 border-b border-slate-100 dark:border-white/5 bg-white dark:bg-[#112240]">
+          <h3 className="font-bold text-lg text-slate-800 dark:text-white truncate pr-4">{documentName || 'Document Viewer'}</h3>
           <div className="flex items-center gap-2">
             <a 
               href={documentUrl} 
               download 
               target="_blank" 
               rel="noopener noreferrer"
-              className="p-2 text-slate-500 dark:text-slate-400 hover:text-brand-600 hover:bg-brand-50 rounded-lg transition-colors"
+              className="p-2 text-slate-500 dark:text-[#B8CDF4] hover:text-brand-600 hover:bg-brand-50 rounded-lg transition-colors"
               title="Download"
             >
               <FiDownload size={20} />
             </a>
             <button 
               onClick={() => setIsFullScreen(!isFullScreen)}
-              className="p-2 text-slate-500 dark:text-slate-400 hover:text-brand-600 hover:bg-brand-50 rounded-lg transition-colors"
+              className="p-2 text-slate-500 dark:text-[#B8CDF4] hover:text-brand-600 hover:bg-brand-50 rounded-lg transition-colors"
               title={isFullScreen ? "Exit Fullscreen" : "Fullscreen"}
             >
               {isFullScreen ? <FiMinimize size={20} /> : <FiMaximize size={20} />}
             </button>
             <button 
               onClick={onClose}
-              className="p-2 text-slate-500 dark:text-slate-400 hover:text-red-600 hover:bg-red-50 rounded-lg transition-colors ml-2"
+              className="p-2 text-slate-500 dark:text-[#B8CDF4] hover:text-red-600 hover:bg-red-50 rounded-lg transition-colors ml-2"
               title="Close"
             >
               <FiX size={24} />
@@ -66,7 +66,7 @@ export default function DocumentViewerModal({ documentUrl, documentName, isOpen,
         </div>
 
         {/* Content */}
-        <div className="flex-1 bg-slate-100 dark:bg-slate-800 relative overflow-auto flex items-center justify-center">
+        <div className="flex-1 bg-slate-100 dark:bg-[#112240] relative overflow-auto flex items-center justify-center">
           {isImage ? (
             <img 
               src={documentUrl} 

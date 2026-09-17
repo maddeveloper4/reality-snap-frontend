@@ -33,7 +33,7 @@ export default function PropertyQA({ propertyId, questions = [], onQuestionAdded
 
   return (
     <>
-      <div className="bg-white dark:bg-slate-900 rounded-[20px] p-6 shadow-[0_8px_24px_rgba(149,157,165,0.2)] dark:shadow-none dark:border dark:border-slate-800 flex flex-col gap-4 mt-6">
+      <div className="bg-white dark:bg-[#112240] rounded-[20px] p-6 shadow-[0_8px_24px_rgba(149,157,165,0.2)] dark:shadow-none dark:border dark:border-white/5 flex flex-col gap-4 mt-6">
         <div className="flex items-center justify-between">
           <h3 className="text-[22px] font-bold text-[#1D293D] dark:text-white">Questions & Answers</h3>
           {questions && questions.length > 0 && (
@@ -47,22 +47,22 @@ export default function PropertyQA({ propertyId, questions = [], onQuestionAdded
           <div className="overflow-x-auto">
             <table className="w-full text-left border-collapse">
               <thead>
-                <tr className="border-b border-slate-200 dark:border-slate-700">
-                  <th className="py-3 px-4 font-bold text-slate-700 dark:text-slate-300">Question</th>
-                  <th className="py-3 px-4 font-bold text-slate-700 dark:text-slate-300">Answer</th>
-                  <th className="py-3 px-4 font-bold text-slate-700 dark:text-slate-300 w-32">Date</th>
+                <tr className="border-b border-slate-200 dark:border-white/5">
+                  <th className="py-3 px-4 font-bold text-slate-700 dark:text-[#B8CDF4]">Question</th>
+                  <th className="py-3 px-4 font-bold text-slate-700 dark:text-[#B8CDF4]">Answer</th>
+                  <th className="py-3 px-4 font-bold text-slate-700 dark:text-[#B8CDF4] w-32">Date</th>
                 </tr>
               </thead>
               <tbody>
                 {questions.map((q, i) => (
-                  <tr key={i} className="border-b border-slate-100 dark:border-slate-800 last:border-0 hover:bg-slate-50 dark:hover:bg-slate-800/50 transition-colors">
+                  <tr key={i} className="border-b border-slate-100 dark:border-white/5 last:border-0 hover:bg-slate-50 dark:hover:bg-slate-800/50 transition-colors">
                     <td className="py-4 px-4 text-sm font-medium text-slate-900 dark:text-white align-top">
                       <div className="flex gap-2">
                         <span className="text-[#0E9B00] font-bold shrink-0">Q:</span>
                         <span>{q.question || q.title}</span>
                       </div>
                     </td>
-                    <td className="py-4 px-4 text-sm text-slate-600 dark:text-slate-400 align-top">
+                    <td className="py-4 px-4 text-sm text-slate-600 dark:text-[#B8CDF4] align-top">
                       {q.answer ? (
                         <div className="flex gap-2">
                           <span className="text-[#344186] font-bold shrink-0">A:</span>
@@ -81,7 +81,7 @@ export default function PropertyQA({ propertyId, questions = [], onQuestionAdded
             </table>
           </div>
         ) : (
-          <div className="py-12 flex flex-col items-center justify-center text-center bg-slate-50 dark:bg-slate-800/50 rounded-xl border border-slate-100 dark:border-slate-700/50 border-dashed">
+          <div className="py-12 flex flex-col items-center justify-center text-center bg-slate-50 dark:bg-[#112240]/50 rounded-xl border border-slate-100 dark:border-white/5/50 border-dashed">
             <div className="w-16 h-16 bg-[#ECFCE6] dark:bg-[#0E9B00]/10 rounded-full flex items-center justify-center mb-4">
               <FiMessageCircle size={28} className="text-[#0E9B00]" />
             </div>
@@ -101,7 +101,7 @@ export default function PropertyQA({ propertyId, questions = [], onQuestionAdded
 
       {showModal && (
         <div className="fixed inset-0 z-[9999] flex items-center justify-center p-4 bg-black/50 backdrop-blur-sm">
-          <div className="bg-white dark:bg-slate-900 rounded-[24px] w-full max-w-md p-8 relative shadow-2xl animate-fade-in-up">
+          <div className="bg-white dark:bg-[#112240] rounded-[24px] w-full max-w-md p-8 relative shadow-2xl animate-fade-in-up">
             <button onClick={() => setShowModal(false)} className="absolute top-6 right-6 text-slate-400 hover:text-[#1D293D] dark:hover:text-white transition-colors">
               <FiX size={24} />
             </button>
@@ -111,12 +111,12 @@ export default function PropertyQA({ propertyId, questions = [], onQuestionAdded
             
             <form onSubmit={handleSubmit}>
               <div className="mb-6">
-                <label className="block text-sm font-bold text-slate-700 dark:text-slate-300 mb-2">Your Question</label>
+                <label className="block text-sm font-bold text-slate-700 dark:text-[#B8CDF4] mb-2">Your Question</label>
                 <textarea 
                   value={questionText}
                   onChange={(e) => setQuestionText(e.target.value)}
                   placeholder="e.g. Is parking included in the rent?"
-                  className="w-full px-4 py-3 rounded-xl border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-800 text-slate-900 dark:text-white focus:outline-none focus:ring-2 focus:ring-[#0E9B00]"
+                  className="w-full px-4 py-3 rounded-xl border border-slate-200 dark:border-white/5 bg-white dark:bg-[#112240] text-slate-900 dark:text-white focus:outline-none focus:ring-2 focus:ring-[#0E9B00]"
                   rows="4"
                   required
                 />

@@ -44,17 +44,17 @@ export default function WriteReviewModal({ isOpen, onClose, targetType, targetId
 
   return (
     <div className="fixed inset-0 z-[9999] flex items-center justify-center p-4 bg-slate-900/60 backdrop-blur-sm">
-      <div className="bg-white dark:bg-slate-800 rounded-2xl w-full max-w-md overflow-hidden shadow-2xl animate-in fade-in zoom-in-95 duration-200">
-        <div className="flex items-center justify-between p-6 border-b border-slate-100 dark:border-slate-700">
+      <div className="bg-white dark:bg-[#112240] rounded-2xl w-full max-w-md overflow-hidden shadow-2xl animate-in fade-in zoom-in-95 duration-200">
+        <div className="flex items-center justify-between p-6 border-b border-slate-100 dark:border-white/5">
           <h2 className="text-xl font-bold text-slate-900 dark:text-white">Write a Review</h2>
-          <button onClick={onClose} className="p-2 hover:bg-slate-100 dark:hover:bg-slate-700 rounded-full text-slate-500 dark:text-slate-400 transition-colors">
+          <button onClick={onClose} className="p-2 hover:bg-slate-100 dark:hover:bg-slate-700 rounded-full text-slate-500 dark:text-[#B8CDF4] transition-colors">
             <FiX size={20} />
           </button>
         </div>
 
         <form onSubmit={handleSubmit} className="p-6">
           <div className="mb-8">
-            <label className="block text-sm font-medium text-slate-700 dark:text-slate-300 mb-3 text-center">
+            <label className="block text-sm font-medium text-slate-700 dark:text-[#B8CDF4] mb-3 text-center">
               Tap a star to rate
             </label>
             <div className="flex justify-center gap-2">
@@ -69,7 +69,7 @@ export default function WriteReviewModal({ isOpen, onClose, targetType, targetId
                 >
                   <FiStar
                     size={36}
-                    className={`${(hoverRating || rating) >= star ? 'fill-yellow-400 text-yellow-400' : 'text-slate-200 dark:text-slate-700 dark:text-slate-300'}`}
+                    className={`${(hoverRating || rating) >= star ? 'fill-yellow-400 text-yellow-400' : 'text-slate-200 dark:text-slate-700 dark:text-[#B8CDF4]'}`}
                   />
                 </button>
               ))}
@@ -77,7 +77,7 @@ export default function WriteReviewModal({ isOpen, onClose, targetType, targetId
           </div>
 
           <div className="mb-6">
-            <label htmlFor="comment" className="block text-sm font-medium text-slate-700 dark:text-slate-300 mb-2">
+            <label htmlFor="comment" className="block text-sm font-medium text-slate-700 dark:text-[#B8CDF4] mb-2">
               Share your experience (Optional)
             </label>
             <textarea
@@ -87,7 +87,7 @@ export default function WriteReviewModal({ isOpen, onClose, targetType, targetId
               value={comment}
               onChange={(e) => setComment(e.target.value)}
               placeholder="What did you like or dislike?"
-              className="w-full px-4 py-3 rounded-xl border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-900/50 text-slate-900 dark:text-white placeholder-slate-400 focus:outline-none focus:ring-2 focus:ring-[#0E9B00]/20 focus:border-[#0E9B00] resize-none transition-colors"
+              className="w-full px-4 py-3 rounded-xl border border-slate-200 dark:border-white/5 bg-slate-50 dark:bg-[#0D1931] text-slate-900 dark:text-white placeholder-slate-400 focus:outline-none focus:ring-2 focus:ring-[#0E9B00]/20 focus:border-[#0E9B00] resize-none transition-colors"
             />
           </div>
 
@@ -95,7 +95,7 @@ export default function WriteReviewModal({ isOpen, onClose, targetType, targetId
             <button
               type="button"
               onClick={onClose}
-              className="px-6 py-2.5 rounded-xl font-medium text-slate-600 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-700 transition-colors"
+              className="px-6 py-2.5 rounded-xl font-medium text-slate-600 dark:text-[#B8CDF4] hover:bg-slate-100 dark:hover:bg-slate-700 transition-colors"
             >
               Cancel
             </button>

@@ -27,7 +27,7 @@ export default function AdminProperties() {
           key: 'type',
           header: 'Type',
           render: (p) => (
-            <span className="capitalize text-ink-600 dark:text-slate-300">
+            <span className="capitalize text-ink-600 dark:text-[#B8CDF4]">
               {p.listingType || '—'} · {p.propertyType || '—'}
             </span>
           ),

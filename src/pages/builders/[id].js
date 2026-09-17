@@ -141,7 +141,7 @@ export default function BuilderDetailPage() {
       <div className="h-64 bg-slate-200 dark:bg-slate-700 rounded-xl animate-pulse mb-6" />
     </div>
   );
-  if (!builder) return <div className="text-center py-20"><p className="text-slate-500 dark:text-slate-400">Builder not found.</p></div>;
+  if (!builder) return <div className="text-center py-20"><p className="text-slate-500 dark:text-[#B8CDF4]">Builder not found.</p></div>;
 
   const avgRating = reviews.length > 0 ? (reviews.reduce((acc, curr) => acc + (curr.rating || 0), 0) / reviews.length).toFixed(1) : (builder.rating?.toFixed(1) || '0.0');
 

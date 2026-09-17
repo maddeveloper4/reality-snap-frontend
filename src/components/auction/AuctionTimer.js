@@ -34,7 +34,7 @@ export default function AuctionTimer({ startTime, endTime, status }) {
   }, [startTime, endTime, status]);
 
   if (status === 'sold' || status === 'completed') {
-    return <div className="text-center font-bold text-slate-500 dark:text-slate-400 py-4">Auction Ended</div>;
+    return <div className="text-center font-bold text-slate-500 dark:text-[#B8CDF4] py-4">Auction Ended</div>;
   }
 
   return (

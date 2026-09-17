@@ -35,7 +35,7 @@ export default function PopularBuildersSection({ builders: apiBuilders = [] }) {
       <div className="flex flex-wrap justify-center xl:justify-between gap-6">
         {builders.map((b, i) => (
           <Link key={i} href={`/builders/${b.id}`} className="block border border-slate-200 dark:border-white/5 rounded-[20px] overflow-hidden bg-white dark:bg-[#112240] hover:shadow-lg transition-all p-[20px] w-full md:w-[402px] min-h-[496px] flex flex-col">
-            <div className="h-[250px] relative bg-slate-100 dark:bg-slate-800 rounded-[12px] overflow-hidden shrink-0">
+            <div className="h-[250px] relative bg-slate-100 dark:bg-[#112240] rounded-[12px] overflow-hidden shrink-0">
               <ImageWithFallback src={b.bg} className="w-full h-full object-cover" alt="Builder Project" />
               <div className="absolute bottom-4 left-4 w-14 h-14 bg-white dark:bg-[#0D1931] rounded-[10px] shadow-sm border border-slate-100 dark:border-white/5 overflow-hidden p-2 flex items-center justify-center">
                 <ImageWithFallback src={b.logo} className="max-w-full max-h-full object-contain" alt="Logo" />

@@ -181,26 +181,26 @@ export default function DashboardSettings() {
 
   const settingsContent = (
     <>
-      <div className="bg-white dark:bg-slate-800 rounded-xl border border-slate-200 dark:border-slate-700 p-6 mb-6">
+      <div className="bg-white dark:bg-[#112240] rounded-xl border border-slate-200 dark:border-white/5 p-6 mb-6">
         <h2 className="text-lg font-semibold text-slate-900 dark:text-white mb-4 flex items-center gap-2"><FiLock /> Change Password</h2>
         <div className="space-y-3 max-w-md">
           <div>
-            <label className="block text-sm text-slate-600 dark:text-slate-400 mb-1">Current Password <span className="text-red-500">*</span></label>
-            <input type="password" value={passwordForm.currentPassword} onChange={(e) => setPasswordForm({ ...passwordForm, currentPassword: e.target.value })} required className="w-full px-3 py-2.5 rounded-lg border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-800 text-sm" />
+            <label className="block text-sm text-slate-600 dark:text-[#B8CDF4] mb-1">Current Password <span className="text-red-500">*</span></label>
+            <input type="password" value={passwordForm.currentPassword} onChange={(e) => setPasswordForm({ ...passwordForm, currentPassword: e.target.value })} required className="w-full px-3 py-2.5 rounded-lg border border-slate-200 dark:border-white/5 bg-white dark:bg-[#112240] text-sm" />
           </div>
           <div>
-            <label className="block text-sm text-slate-600 dark:text-slate-400 mb-1">New Password <span className="text-red-500">*</span></label>
-            <input type="password" value={passwordForm.newPassword} onChange={(e) => setPasswordForm({ ...passwordForm, newPassword: e.target.value })} required minLength={6} className="w-full px-3 py-2.5 rounded-lg border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-800 text-sm" />
+            <label className="block text-sm text-slate-600 dark:text-[#B8CDF4] mb-1">New Password <span className="text-red-500">*</span></label>
+            <input type="password" value={passwordForm.newPassword} onChange={(e) => setPasswordForm({ ...passwordForm, newPassword: e.target.value })} required minLength={6} className="w-full px-3 py-2.5 rounded-lg border border-slate-200 dark:border-white/5 bg-white dark:bg-[#112240] text-sm" />
           </div>
           <div>
-            <label className="block text-sm text-slate-600 dark:text-slate-400 mb-1">Confirm New Password <span className="text-red-500">*</span></label>
-            <input type="password" value={passwordForm.confirmPassword} onChange={(e) => setPasswordForm({ ...passwordForm, confirmPassword: e.target.value })} required minLength={6} className="w-full px-3 py-2.5 rounded-lg border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-800 text-sm" />
+            <label className="block text-sm text-slate-600 dark:text-[#B8CDF4] mb-1">Confirm New Password <span className="text-red-500">*</span></label>
+            <input type="password" value={passwordForm.confirmPassword} onChange={(e) => setPasswordForm({ ...passwordForm, confirmPassword: e.target.value })} required minLength={6} className="w-full px-3 py-2.5 rounded-lg border border-slate-200 dark:border-white/5 bg-white dark:bg-[#112240] text-sm" />
           </div>
           <button onClick={handlePasswordChange} disabled={loading} className="px-6 py-2.5 bg-brand-600 text-white rounded-lg text-sm font-medium hover:bg-brand-700 disabled:opacity-50">{loading ? 'Saving...' : 'Update Password'}</button>
         </div>
       </div>
 
-      <div className="bg-white dark:bg-slate-800 rounded-xl border border-slate-200 dark:border-slate-700 p-6 mb-6">
+      <div className="bg-white dark:bg-[#112240] rounded-xl border border-slate-200 dark:border-white/5 p-6 mb-6">
         <h2 className="text-lg font-semibold text-slate-900 dark:text-white mb-4 flex items-center gap-2"><FiBell className="text-brand-600" /> Notification Preferences</h2>
         {prefLoading ? (
           <div className="animate-pulse flex flex-col gap-4">
@@ -211,12 +211,12 @@ export default function DashboardSettings() {
           <div className="space-y-6 max-w-2xl">
             {/* Delivery Channels */}
             <div>
-              <h3 className="text-sm font-bold text-slate-700 dark:text-slate-300 mb-3">Delivery Channels</h3>
+              <h3 className="text-sm font-bold text-slate-700 dark:text-[#B8CDF4] mb-3">Delivery Channels</h3>
               <div className="flex flex-wrap gap-4">
                 {Object.entries(preferences.channels).filter(([key]) => key.toLowerCase() !== 'whatsapp').map(([key, value]) => (
                   <label key={key} className="flex items-center gap-2 cursor-pointer">
                     <input type="checkbox" checked={value} onChange={(e) => setPreferences({ ...preferences, channels: { ...preferences.channels, [key]: e.target.checked } })} className="rounded text-brand-600 focus:ring-brand-500 w-4 h-4" />
-                    <span className="text-sm text-slate-600 dark:text-slate-400 capitalize">{key}</span>
+                    <span className="text-sm text-slate-600 dark:text-[#B8CDF4] capitalize">{key}</span>
                   </label>
                 ))}
               </div>
@@ -224,12 +224,12 @@ export default function DashboardSettings() {
 
             {/* Notification Categories */}
             <div>
-              <h3 className="text-sm font-bold text-slate-700 dark:text-slate-300 mb-3">Alert Categories</h3>
+              <h3 className="text-sm font-bold text-slate-700 dark:text-[#B8CDF4] mb-3">Alert Categories</h3>
               <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
                 {Object.entries(preferences.categories).map(([key, value]) => (
                   <label key={key} className="flex items-center gap-2 cursor-pointer">
                     <input type="checkbox" checked={value} onChange={(e) => setPreferences({ ...preferences, categories: { ...preferences.categories, [key]: e.target.checked } })} className="rounded text-brand-600 focus:ring-brand-500 w-4 h-4" />
-                    <span className="text-sm text-slate-600 dark:text-slate-400 capitalize">{key.replace(/([A-Z])/g, ' $1').trim()}</span>
+                    <span className="text-sm text-slate-600 dark:text-[#B8CDF4] capitalize">{key.replace(/([A-Z])/g, ' $1').trim()}</span>
                   </label>
                 ))}
               </div>
@@ -237,8 +237,8 @@ export default function DashboardSettings() {
 
             {/* Frequency */}
             <div>
-              <h3 className="text-sm font-bold text-slate-700 dark:text-slate-300 mb-3">Digest Frequency</h3>
-              <select value={preferences.frequency} onChange={(e) => setPreferences({ ...preferences, frequency: e.target.value })} className="w-full sm:w-64 px-3 py-2 rounded-lg border border-slate-300 dark:border-slate-600 bg-white dark:bg-slate-900 text-sm focus:outline-none focus:border-brand-500">
+              <h3 className="text-sm font-bold text-slate-700 dark:text-[#B8CDF4] mb-3">Digest Frequency</h3>
+              <select value={preferences.frequency} onChange={(e) => setPreferences({ ...preferences, frequency: e.target.value })} className="w-full sm:w-64 px-3 py-2 rounded-lg border border-slate-300 dark:border-slate-600 bg-white dark:bg-[#112240] text-sm focus:outline-none focus:border-brand-500">
                 <option value="instant">Instant Alerts</option>
                 <option value="daily">Daily Digest</option>
                 <option value="weekly">Weekly Digest</option>
@@ -251,11 +251,11 @@ export default function DashboardSettings() {
             </div>
           </div>
         ) : (
-          <p className="text-sm text-slate-500 dark:text-slate-400">Unable to load preferences.</p>
+          <p className="text-sm text-slate-500 dark:text-[#B8CDF4]">Unable to load preferences.</p>
         )}
       </div>
 
-      <div className="bg-white dark:bg-slate-800 rounded-xl border border-slate-200 dark:border-slate-700 p-6 mb-6">
+      <div className="bg-white dark:bg-[#112240] rounded-xl border border-slate-200 dark:border-white/5 p-6 mb-6">
         <div className="flex items-center justify-between mb-4">
           <h2 className="text-lg font-semibold text-slate-900 dark:text-white flex items-center gap-2">
             <FiMapPin className="text-brand-600" /> Address Book
@@ -273,37 +273,37 @@ export default function DashboardSettings() {
         </div>
 
         {showAddressForm && (
-          <form onSubmit={handleAddAddress} className="mb-6 bg-slate-50 dark:bg-slate-900 p-4 rounded-xl border border-slate-200 dark:border-slate-700 space-y-4">
+          <form onSubmit={handleAddAddress} className="mb-6 bg-slate-50 dark:bg-[#112240] p-4 rounded-xl border border-slate-200 dark:border-white/5 space-y-4">
             <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
               <div>
-                <label className="block text-sm text-slate-600 dark:text-slate-400 mb-1">Label (e.g. Home, Office)</label>
-                <input required type="text" value={addressForm.label} onChange={(e) => setAddressForm({ ...addressForm, label: e.target.value })} className="w-full px-3 py-2 rounded-lg border border-slate-300 dark:border-slate-600 bg-white dark:bg-slate-800 text-sm" />
+                <label className="block text-sm text-slate-600 dark:text-[#B8CDF4] mb-1">Label (e.g. Home, Office)</label>
+                <input required type="text" value={addressForm.label} onChange={(e) => setAddressForm({ ...addressForm, label: e.target.value })} className="w-full px-3 py-2 rounded-lg border border-slate-300 dark:border-slate-600 bg-white dark:bg-[#112240] text-sm" />
               </div>
               <div>
-                <label className="block text-sm text-slate-600 dark:text-slate-400 mb-1">Street Address</label>
-                <input required type="text" value={addressForm.street} onChange={(e) => setAddressForm({ ...addressForm, street: e.target.value })} className="w-full px-3 py-2 rounded-lg border border-slate-300 dark:border-slate-600 bg-white dark:bg-slate-800 text-sm" />
+                <label className="block text-sm text-slate-600 dark:text-[#B8CDF4] mb-1">Street Address</label>
+                <input required type="text" value={addressForm.street} onChange={(e) => setAddressForm({ ...addressForm, street: e.target.value })} className="w-full px-3 py-2 rounded-lg border border-slate-300 dark:border-slate-600 bg-white dark:bg-[#112240] text-sm" />
               </div>
               <div>
-                <label className="block text-sm text-slate-600 dark:text-slate-400 mb-1">City</label>
-                <input required type="text" value={addressForm.city} onChange={(e) => setAddressForm({ ...addressForm, city: e.target.value })} className="w-full px-3 py-2 rounded-lg border border-slate-300 dark:border-slate-600 bg-white dark:bg-slate-800 text-sm" />
+                <label className="block text-sm text-slate-600 dark:text-[#B8CDF4] mb-1">City</label>
+                <input required type="text" value={addressForm.city} onChange={(e) => setAddressForm({ ...addressForm, city: e.target.value })} className="w-full px-3 py-2 rounded-lg border border-slate-300 dark:border-slate-600 bg-white dark:bg-[#112240] text-sm" />
               </div>
               <div>
-                <label className="block text-sm text-slate-600 dark:text-slate-400 mb-1">State / Province</label>
-                <input required type="text" value={addressForm.state} onChange={(e) => setAddressForm({ ...addressForm, state: e.target.value })} className="w-full px-3 py-2 rounded-lg border border-slate-300 dark:border-slate-600 bg-white dark:bg-slate-800 text-sm" />
+                <label className="block text-sm text-slate-600 dark:text-[#B8CDF4] mb-1">State / Province</label>
+                <input required type="text" value={addressForm.state} onChange={(e) => setAddressForm({ ...addressForm, state: e.target.value })} className="w-full px-3 py-2 rounded-lg border border-slate-300 dark:border-slate-600 bg-white dark:bg-[#112240] text-sm" />
               </div>
               <div>
-                <label className="block text-sm text-slate-600 dark:text-slate-400 mb-1">Zip / Postal Code</label>
-                <input required type="text" value={addressForm.zip} onChange={(e) => setAddressForm({ ...addressForm, zip: e.target.value })} className="w-full px-3 py-2 rounded-lg border border-slate-300 dark:border-slate-600 bg-white dark:bg-slate-800 text-sm" />
+                <label className="block text-sm text-slate-600 dark:text-[#B8CDF4] mb-1">Zip / Postal Code</label>
+                <input required type="text" value={addressForm.zip} onChange={(e) => setAddressForm({ ...addressForm, zip: e.target.value })} className="w-full px-3 py-2 rounded-lg border border-slate-300 dark:border-slate-600 bg-white dark:bg-[#112240] text-sm" />
               </div>
               <div className="flex items-center mt-6">
                 <label className="flex items-center gap-2 cursor-pointer">
                   <input type="checkbox" checked={addressForm.isDefault} onChange={(e) => setAddressForm({ ...addressForm, isDefault: e.target.checked })} className="rounded text-brand-600" />
-                  <span className="text-sm text-slate-600 dark:text-slate-400">Set as default</span>
+                  <span className="text-sm text-slate-600 dark:text-[#B8CDF4]">Set as default</span>
                 </label>
               </div>
             </div>
             <div className="flex justify-end gap-2 pt-2">
-              <button type="button" onClick={() => { setShowAddressForm(false); setEditingAddressId(null); }} className="px-4 py-2 text-sm text-slate-600 dark:text-slate-400 hover:bg-slate-200 dark:hover:bg-slate-800 rounded-lg">Cancel</button>
+              <button type="button" onClick={() => { setShowAddressForm(false); setEditingAddressId(null); }} className="px-4 py-2 text-sm text-slate-600 dark:text-[#B8CDF4] hover:bg-slate-200 dark:hover:bg-slate-800 rounded-lg">Cancel</button>
               <button type="submit" disabled={addrLoading} className="px-4 py-2 bg-brand-600 text-white rounded-lg text-sm font-medium hover:bg-brand-700 disabled:opacity-50">
                 {editingAddressId ? 'Update Address' : 'Save Address'}
               </button>
@@ -312,13 +312,13 @@ export default function DashboardSettings() {
         )}
 
         {addresses.length === 0 ? (
-          <p className="text-sm text-slate-500 dark:text-slate-400">No addresses saved yet.</p>
+          <p className="text-sm text-slate-500 dark:text-[#B8CDF4]">No addresses saved yet.</p>
         ) : (
           <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
             {addresses.map((addr) => (
-              <div key={addr._id} className="p-4 rounded-xl border border-slate-200 dark:border-slate-700 relative group">
+              <div key={addr._id} className="p-4 rounded-xl border border-slate-200 dark:border-white/5 relative group">
                 <div className="flex justify-between items-start mb-2">
-                  <h3 className="font-bold text-slate-800 dark:text-slate-200 flex items-center gap-2">
+                  <h3 className="font-bold text-slate-800 dark:text-white flex items-center gap-2">
                     {addr.label}
                     {addr.isDefault && <span className="text-[10px] bg-brand-100 text-brand-700 px-2 py-0.5 rounded-full">Default</span>}
                   </h3>
@@ -331,17 +331,17 @@ export default function DashboardSettings() {
                     </button>
                   </div>
                 </div>
-                <p className="text-sm text-slate-600 dark:text-slate-400">{addr.street}</p>
-                <p className="text-sm text-slate-600 dark:text-slate-400">{addr.city}, {addr.state} {addr.zip}</p>
+                <p className="text-sm text-slate-600 dark:text-[#B8CDF4]">{addr.street}</p>
+                <p className="text-sm text-slate-600 dark:text-[#B8CDF4]">{addr.city}, {addr.state} {addr.zip}</p>
               </div>
             ))}
           </div>
         )}
       </div>
 
-      <div className="bg-white dark:bg-slate-800 rounded-xl border border-slate-200 dark:border-slate-700 p-6 mb-6">
+      <div className="bg-white dark:bg-[#112240] rounded-xl border border-slate-200 dark:border-white/5 p-6 mb-6">
         <h2 className="text-lg font-semibold text-slate-900 dark:text-white mb-1 flex items-center gap-2"><FiPhone className="text-brand-600" /> Phone Verification</h2>
-        <p className="text-sm text-slate-500 dark:text-slate-400 mb-4">Verify your phone number to secure your account and receive important alerts.</p>
+        <p className="text-sm text-slate-500 dark:text-[#B8CDF4] mb-4">Verify your phone number to secure your account and receive important alerts.</p>
         {phoneVerified ? (
           <div className="flex items-center gap-2 text-green-600 font-medium">
             <FiCheckCircle /> Phone number verified!
@@ -356,7 +356,7 @@ export default function DashboardSettings() {
                   value={phone}
                   onChange={e => setPhone(e.target.value)}
                   disabled={otpSent}
-                  className="flex-1 px-3 py-2.5 rounded-lg border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-800 text-sm disabled:opacity-60"
+                  className="flex-1 px-3 py-2.5 rounded-lg border border-slate-200 dark:border-white/5 bg-white dark:bg-[#112240] text-sm disabled:opacity-60"
                 />
                 {!otpSent && (
                   <button type="submit" disabled={phoneLoading} className="px-4 py-2.5 bg-brand-600 text-white rounded-lg text-sm font-medium hover:bg-brand-700 disabled:opacity-50 whitespace-nowrap">
@@ -372,7 +372,7 @@ export default function DashboardSettings() {
                     maxLength={6}
                     value={otp}
                     onChange={e => setOtp(e.target.value)}
-                    className="flex-1 px-3 py-2.5 rounded-lg border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-800 text-sm tracking-widest"
+                    className="flex-1 px-3 py-2.5 rounded-lg border border-slate-200 dark:border-white/5 bg-white dark:bg-[#112240] text-sm tracking-widest"
                   />
                   <button type="submit" disabled={phoneLoading} className="px-4 py-2.5 bg-green-600 text-white rounded-lg text-sm font-medium hover:bg-green-700 disabled:opacity-50">
                     {phoneLoading ? 'Verifying...' : 'Verify'}
@@ -389,9 +389,9 @@ export default function DashboardSettings() {
         )}
       </div>
 
-      <div className="bg-white dark:bg-slate-800 rounded-xl border border-red-200 dark:border-red-800 p-6">
+      <div className="bg-white dark:bg-[#112240] rounded-xl border border-red-200 dark:border-red-800 p-6">
         <h2 className="text-lg font-semibold text-red-600 mb-2 flex items-center gap-2"><FiTrash2 /> Danger Zone</h2>
-        <p className="text-sm text-slate-500 dark:text-slate-400 mb-4">Once you delete your account, there is no going back. Please be certain.</p>
+        <p className="text-sm text-slate-500 dark:text-[#B8CDF4] mb-4">Once you delete your account, there is no going back. Please be certain.</p>
         <button
           onClick={handleDeleteAccount}
           disabled={deletingAccount}

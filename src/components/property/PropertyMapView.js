@@ -5,7 +5,7 @@ import { FiMapPin, FiX, FiChevronDown, FiCheck, FiFilter, FiSearch, FiList } fro
 const PropertyMap = dynamic(() => import('@/components/map/PropertyMap'), {
   ssr: false,
   loading: () => (
-    <div className="absolute inset-0 grid place-items-center bg-ink-50 dark:bg-ink-900 animate-pulse">
+    <div className="absolute inset-0 grid place-items-center bg-ink-50 dark:bg-[#112240] animate-pulse">
       <span className="text-sm text-ink-400">Loading map…</span>
     </div>
   ),
@@ -37,7 +37,7 @@ export default function PropertyMapView({
   changeView
 }) {
   return (
-    <div className={`${inline ? 'w-full h-full relative' : 'fixed inset-0 md:left-[80px] top-[72px]'} z-10 bg-slate-100 dark:bg-slate-800 flex`}>
+    <div className={`${inline ? 'w-full h-full relative' : 'fixed inset-0 md:left-[80px] top-[72px]'} z-10 bg-slate-100 dark:bg-[#112240] flex`}>
       {/* The Map Background */}
       <div className="absolute inset-0">
         <PropertyMap 
@@ -65,7 +65,7 @@ export default function PropertyMapView({
                 setPolygonPoints([]);
               }
             }}
-            className={`px-4 py-2.5 rounded-xl shadow-lg border text-sm font-bold transition-colors ${isDrawingMode ? 'bg-[#0E9B00] text-white border-[#0E9B00]' : 'bg-white dark:bg-slate-900 text-[#1D293D] border-slate-200 dark:border-slate-800 hover:bg-slate-50 dark:bg-slate-800/50'}`}
+            className={`px-4 py-2.5 rounded-xl shadow-lg border text-sm font-bold transition-colors ${isDrawingMode ? 'bg-[#0E9B00] text-white border-[#0E9B00]' : 'bg-white dark:bg-[#112240] text-[#1D293D] border-slate-200 dark:border-white/5 hover:bg-slate-50 dark:bg-[#112240]/50'}`}
           >
             {isDrawingMode ? 'Finish Drawing' : 'Draw Area'}
           </button>
@@ -77,7 +77,7 @@ export default function PropertyMapView({
                 setIsDrawingMode(false);
                 setTimeout(() => fetchProperties(filters, []), 0);
               }}
-              className="px-4 py-2.5 bg-white dark:bg-slate-900 text-red-600 border border-slate-200 dark:border-slate-800 rounded-xl shadow-lg hover:bg-slate-50 dark:bg-slate-800/50 text-sm font-bold"
+              className="px-4 py-2.5 bg-white dark:bg-[#112240] text-red-600 border border-slate-200 dark:border-white/5 rounded-xl shadow-lg hover:bg-slate-50 dark:bg-[#112240]/50 text-sm font-bold"
             >
               Clear Area
             </button>

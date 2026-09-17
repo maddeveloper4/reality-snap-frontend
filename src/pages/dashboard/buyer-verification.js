@@ -74,7 +74,7 @@ export default function BuyerVerificationPage() {
         <title>Buyer Verification - Realto Dashboard</title>
       </Head>
       
-      <div className="min-h-screen bg-slate-50 dark:bg-slate-800/50 flex flex-col md:flex-row">
+      <div className="min-h-screen bg-slate-50 dark:bg-[#112240]/50 flex flex-col md:flex-row">
         
         
         <main className="flex-1 p-4 md:p-8">
@@ -84,18 +84,18 @@ export default function BuyerVerificationPage() {
               <h1 className="text-2xl font-bold text-slate-900 dark:text-white mb-2 flex items-center gap-2">
                 <FiShield className="text-brand-600" /> Identity Verification
               </h1>
-              <p className="text-slate-600 dark:text-slate-400 text-sm">
+              <p className="text-slate-600 dark:text-[#B8CDF4] text-sm">
                 Verify your identity to unlock exclusive features, participate in auctions, and contact sellers directly.
               </p>
             </div>
 
-            <div className="bg-white dark:bg-slate-900 rounded-xl shadow-sm border border-slate-200 dark:border-slate-800 overflow-hidden">
+            <div className="bg-white dark:bg-[#112240] rounded-xl shadow-sm border border-slate-200 dark:border-white/5 overflow-hidden">
               
               {/* Status Banner */}
               <div className={`p-4 border-b ${
                 status === 'verified' ? 'bg-green-50 border-green-100' :
                 status === 'pending' ? 'bg-amber-50 border-amber-100' :
-                'bg-slate-50 dark:bg-slate-800/50 border-slate-200 dark:border-slate-800'
+                'bg-slate-50 dark:bg-[#112240]/50 border-slate-200 dark:border-white/5'
               }`}>
                 <div className="flex items-center gap-3">
                   {status === 'verified' ? (
@@ -103,13 +103,13 @@ export default function BuyerVerificationPage() {
                   ) : status === 'pending' ? (
                     <FiClock className="text-amber-600 w-5 h-5" />
                   ) : (
-                    <FiAlertCircle className="text-slate-500 dark:text-slate-400 w-5 h-5" />
+                    <FiAlertCircle className="text-slate-500 dark:text-[#B8CDF4] w-5 h-5" />
                   )}
                   <div>
                     <h3 className={`font-semibold ${
                       status === 'verified' ? 'text-green-800' :
                       status === 'pending' ? 'text-amber-800' :
-                      'text-slate-800 dark:text-slate-200'
+                      'text-slate-800 dark:text-white'
                     }`}>
                       {status === 'verified' ? 'Verified Account' :
                        status === 'pending' ? 'Verification Pending' :
@@ -118,7 +118,7 @@ export default function BuyerVerificationPage() {
                     <p className={`text-sm ${
                       status === 'verified' ? 'text-green-600' :
                       status === 'pending' ? 'text-amber-600' :
-                      'text-slate-500 dark:text-slate-400'
+                      'text-slate-500 dark:text-[#B8CDF4]'
                     }`}>
                       {status === 'verified' ? 'Your identity has been successfully verified.' :
                        status === 'pending' ? 'Your documents are currently under review. This usually takes 1-2 business days.' :
@@ -134,11 +134,11 @@ export default function BuyerVerificationPage() {
                     
                     <div className="grid md:grid-cols-2 gap-6">
                       <div>
-                        <label className="block text-sm font-medium text-slate-700 dark:text-slate-300 mb-2">ID Type</label>
+                        <label className="block text-sm font-medium text-slate-700 dark:text-[#B8CDF4] mb-2">ID Type</label>
                         <select 
                           value={form.idType}
                           onChange={(e) => setForm({...form, idType: e.target.value})}
-                          className="w-full px-4 py-2 rounded-lg border border-slate-300 dark:border-slate-700 focus:ring-2 focus:ring-brand-500 focus:border-brand-500 text-sm"
+                          className="w-full px-4 py-2 rounded-lg border border-slate-300 dark:border-white/5 focus:ring-2 focus:ring-brand-500 focus:border-brand-500 text-sm"
                         >
                           <option value="aadhaar">Aadhaar Card</option>
                           <option value="pan">PAN Card</option>
@@ -148,23 +148,23 @@ export default function BuyerVerificationPage() {
                       </div>
                       
                       <div>
-                        <label className="block text-sm font-medium text-slate-700 dark:text-slate-300 mb-2">ID Number</label>
+                        <label className="block text-sm font-medium text-slate-700 dark:text-[#B8CDF4] mb-2">ID Number</label>
                         <input 
                           type="text" 
                           placeholder="Enter your ID number"
                           value={form.idNumber}
                           onChange={(e) => setForm({...form, idNumber: e.target.value})}
-                          className="w-full px-4 py-2 rounded-lg border border-slate-300 dark:border-slate-700 focus:ring-2 focus:ring-brand-500 focus:border-brand-500 text-sm"
+                          className="w-full px-4 py-2 rounded-lg border border-slate-300 dark:border-white/5 focus:ring-2 focus:ring-brand-500 focus:border-brand-500 text-sm"
                         />
                       </div>
                     </div>
 
                     <div>
-                      <label className="block text-sm font-medium text-slate-700 dark:text-slate-300 mb-2">Upload ID Document (Front & Back)</label>
-                      <div className="border-2 border-dashed border-slate-300 dark:border-slate-700 rounded-xl p-8 text-center hover:bg-slate-50 dark:bg-slate-800/50 transition-colors">
+                      <label className="block text-sm font-medium text-slate-700 dark:text-[#B8CDF4] mb-2">Upload ID Document (Front & Back)</label>
+                      <div className="border-2 border-dashed border-slate-300 dark:border-white/5 rounded-xl p-8 text-center hover:bg-slate-50 dark:bg-[#112240]/50 transition-colors">
                         <FiUploadCloud className="mx-auto h-12 w-12 text-slate-400 mb-3" />
-                        <div className="text-sm text-slate-600 dark:text-slate-400">
-                          <label className="relative cursor-pointer bg-white dark:bg-slate-900 rounded-md font-medium text-brand-600 hover:text-brand-500">
+                        <div className="text-sm text-slate-600 dark:text-[#B8CDF4]">
+                          <label className="relative cursor-pointer bg-white dark:bg-[#112240] rounded-md font-medium text-brand-600 hover:text-brand-500">
                             <span>Upload a file</span>
                             <input 
                               type="file" 
@@ -175,17 +175,17 @@ export default function BuyerVerificationPage() {
                           </label>
                           {' '}or drag and drop
                         </div>
-                        <p className="text-xs text-slate-500 dark:text-slate-400 mt-1">PNG, JPG, PDF up to 5MB</p>
+                        <p className="text-xs text-slate-500 dark:text-[#B8CDF4] mt-1">PNG, JPG, PDF up to 5MB</p>
                         {form.idDocument && <p className="text-sm font-medium text-green-600 mt-2">Selected: {form.idDocument.name}</p>}
                       </div>
                     </div>
 
                     <div>
-                      <label className="block text-sm font-medium text-slate-700 dark:text-slate-300 mb-2">Upload Address Proof (Optional if same as ID)</label>
-                      <div className="border-2 border-dashed border-slate-300 dark:border-slate-700 rounded-xl p-8 text-center hover:bg-slate-50 dark:bg-slate-800/50 transition-colors">
+                      <label className="block text-sm font-medium text-slate-700 dark:text-[#B8CDF4] mb-2">Upload Address Proof (Optional if same as ID)</label>
+                      <div className="border-2 border-dashed border-slate-300 dark:border-white/5 rounded-xl p-8 text-center hover:bg-slate-50 dark:bg-[#112240]/50 transition-colors">
                         <FiUploadCloud className="mx-auto h-12 w-12 text-slate-400 mb-3" />
-                        <div className="text-sm text-slate-600 dark:text-slate-400">
-                          <label className="relative cursor-pointer bg-white dark:bg-slate-900 rounded-md font-medium text-brand-600 hover:text-brand-500">
+                        <div className="text-sm text-slate-600 dark:text-[#B8CDF4]">
+                          <label className="relative cursor-pointer bg-white dark:bg-[#112240] rounded-md font-medium text-brand-600 hover:text-brand-500">
                             <span>Upload a file</span>
                             <input 
                               type="file" 
@@ -196,13 +196,13 @@ export default function BuyerVerificationPage() {
                           </label>
                           {' '}or drag and drop
                         </div>
-                        <p className="text-xs text-slate-500 dark:text-slate-400 mt-1">Utility bill, bank statement, etc.</p>
+                        <p className="text-xs text-slate-500 dark:text-[#B8CDF4] mt-1">Utility bill, bank statement, etc.</p>
                         {form.addressProof && <p className="text-sm font-medium text-green-600 mt-2">Selected: {form.addressProof.name}</p>}
                       </div>
                     </div>
 
-                    <div className="pt-4 border-t border-slate-100 dark:border-slate-800/50 flex justify-end gap-3">
-                      <button type="button" onClick={() => router.push('/dashboard')} className="px-5 py-2.5 rounded-lg border border-slate-300 dark:border-slate-700 text-sm font-medium text-slate-700 dark:text-slate-300 hover:bg-slate-50 dark:bg-slate-800/50">
+                    <div className="pt-4 border-t border-slate-100 dark:border-white/5 flex justify-end gap-3">
+                      <button type="button" onClick={() => router.push('/dashboard')} className="px-5 py-2.5 rounded-lg border border-slate-300 dark:border-white/5 text-sm font-medium text-slate-700 dark:text-[#B8CDF4] hover:bg-slate-50 dark:bg-[#112240]/50">
                         Cancel
                       </button>
                       <button type="submit" disabled={loading} className="px-5 py-2.5 rounded-lg bg-brand-600 text-white text-sm font-medium hover:bg-brand-700 disabled:opacity-50">

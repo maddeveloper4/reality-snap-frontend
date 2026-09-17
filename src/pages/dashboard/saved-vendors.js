@@ -46,7 +46,7 @@ export default function SavedVendorsPage() {
   if (authLoading || !user) return null;
 
   return (
-    <div className="bg-white dark:bg-slate-900 min-h-screen pb-12">
+    <div className="bg-white dark:bg-[#112240] min-h-screen pb-12">
       {/* Hero Section */}
       <div className="w-full overflow-hidden">
         <img 
@@ -62,7 +62,7 @@ export default function SavedVendorsPage() {
         {loading && vendors.length === 0 ? (
           <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-6">
             {[...Array(6)].map((_, i) => (
-              <div key={i} className="bg-white dark:bg-slate-900 rounded-xl overflow-hidden animate-pulse border border-[#E6E9ED]">
+              <div key={i} className="bg-white dark:bg-[#112240] rounded-xl overflow-hidden animate-pulse border border-[#E6E9ED]">
                 <div className="h-44 bg-slate-200 dark:bg-slate-700"></div>
                 <div className="p-4 space-y-3">
                   <div className="h-4 bg-slate-200 dark:bg-slate-700 rounded w-3/4"></div>
@@ -72,10 +72,10 @@ export default function SavedVendorsPage() {
             ))}
           </div>
         ) : vendors.length === 0 ? (
-          <div className="text-center py-20 bg-[#F4F6F9] dark:bg-slate-800 rounded-xl border border-[#E6E9ED] dark:border-slate-700">
+          <div className="text-center py-20 bg-[#F4F6F9] dark:bg-[#112240] rounded-xl border border-[#E6E9ED] dark:border-white/5">
             <FiStar className="mx-auto text-slate-300 dark:text-slate-500 mb-4" size={48} />
             <h3 className="text-lg font-semibold text-[#1D293D] dark:text-white mb-2">No Saved Vendors</h3>
-            <p className="text-[#626A78] dark:text-slate-400 mb-6">You haven't saved any vendors yet.</p>
+            <p className="text-[#626A78] dark:text-[#B8CDF4] mb-6">You haven't saved any vendors yet.</p>
             <Link href="/vendors" className="px-6 py-2.5 bg-[#0E9B00] hover:bg-[#0F7715] text-white font-medium rounded-full transition-colors">
               Browse Vendors
             </Link>
@@ -83,7 +83,7 @@ export default function SavedVendorsPage() {
         ) : (
           <div className="flex flex-wrap gap-[24px] mb-10">
             {vendors.map((vendor) => (
-              <div key={vendor._id} className="w-full sm:w-[413px] bg-white dark:bg-slate-900 rounded-[20px] p-[20px] border border-[#E6E9ED] dark:border-slate-800 shadow-sm hover:shadow-lg transition-shadow flex flex-col gap-[12px] group relative shrink-0">
+              <div key={vendor._id} className="w-full sm:w-[413px] bg-white dark:bg-[#112240] rounded-[20px] p-[20px] border border-[#E6E9ED] dark:border-white/5 shadow-sm hover:shadow-lg transition-shadow flex flex-col gap-[12px] group relative shrink-0">
 
                 {/* Top Image */}
                 <div className="h-[275px] w-full bg-slate-200 dark:bg-slate-700 relative rounded-[12px] overflow-hidden shrink-0">
@@ -101,12 +101,12 @@ export default function SavedVendorsPage() {
                 </div>
 
                 {/* Bottom Info */}
-                <div className="flex-1 flex flex-col bg-white dark:bg-slate-900">
+                <div className="flex-1 flex flex-col bg-white dark:bg-[#112240]">
                   <div className="flex justify-between items-start mb-2">
                     <h3 className="text-[18px] font-bold text-[#1D293D] dark:text-white truncate pr-2">{vendor.name}</h3>
                   </div>
 
-                  <div className="flex items-center gap-1.5 text-xs text-[#626A78] dark:text-slate-400 mb-3">
+                  <div className="flex items-center gap-1.5 text-xs text-[#626A78] dark:text-[#B8CDF4] mb-3">
                     <FiStar className="text-[#FFB800] fill-[#FFB800]" size={14} />
                     <span className="font-bold text-[#1D293D] dark:text-white">{vendor.rating ? vendor.rating.toFixed(1) : '4.4'}</span>
                     <span>({vendor.reviewCount || 245} Reviews)</span>
@@ -119,7 +119,7 @@ export default function SavedVendorsPage() {
 
                   <div className="flex gap-2 text-[11px] text-[#1D293D] font-bold mb-5 min-h-[24px]">
                     {vendor.isVerified && (
-                      <span className="pl-1.5 pr-3 py-1.5 bg-[#F0FDF4] dark:bg-slate-800 rounded-full flex items-center gap-1.5">
+                      <span className="pl-1.5 pr-3 py-1.5 bg-[#F0FDF4] dark:bg-[#112240] rounded-full flex items-center gap-1.5">
                         <div className="w-[18px] h-[18px] bg-[#1D293D] dark:bg-slate-700 rounded-full flex items-center justify-center">
                           <FiCheck className="text-white w-3 h-3" strokeWidth={4} />
                         </div>
@@ -127,7 +127,7 @@ export default function SavedVendorsPage() {
                       </span>
                     )}
                     {true && (
-                      <span className="pl-1.5 pr-3 py-1.5 bg-[#F0FDF4] dark:bg-slate-800 rounded-full flex items-center gap-1.5">
+                      <span className="pl-1.5 pr-3 py-1.5 bg-[#F0FDF4] dark:bg-[#112240] rounded-full flex items-center gap-1.5">
                         <div className="w-[18px] h-[18px] bg-[#1D293D] dark:bg-slate-700 rounded-full flex items-center justify-center">
                           <FiCheck className="text-white w-3 h-3" strokeWidth={4} />
                         </div>
@@ -136,12 +136,12 @@ export default function SavedVendorsPage() {
                     )}
                   </div>
 
-                  <div className="mt-auto flex justify-between items-center pt-4 border-t border-dashed border-[#E6E9ED] dark:border-slate-800">
+                  <div className="mt-auto flex justify-between items-center pt-4 border-t border-dashed border-[#E6E9ED] dark:border-white/5">
                     <div className="flex flex-col">
                       <p className="text-[11px] text-[#626A78] font-bold">Starting</p>
                       <p className="font-bold text-[#1D293D] dark:text-white text-[16px]">{vendor.price || (vendor.pricing?.startingPrice ? `₹${vendor.pricing.startingPrice}` : '₹3 Lakhs')}</p>
                     </div>
-                    <Link href={`/vendors/${vendor._id}`} className="px-6 py-2 bg-white dark:bg-slate-900 border border-[#0E9B00] text-[#0E9B00] font-bold text-[12px] rounded-2xl hover:bg-[#ECFCE6] transition-colors">
+                    <Link href={`/vendors/${vendor._id}`} className="px-6 py-2 bg-white dark:bg-[#112240] border border-[#0E9B00] text-[#0E9B00] font-bold text-[12px] rounded-2xl hover:bg-[#ECFCE6] transition-colors">
                       View Profile
                     </Link>
                   </div>

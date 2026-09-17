@@ -15,8 +15,8 @@ export default function VendorProjects({ vendor, featuredProjects, onSelectProje
       {featuredProjects.length > 0 ? (
         <div className="grid md:grid-cols-3 gap-6">
           {featuredProjects.map((project, idx) => (
-            <div key={idx} onClick={() => onSelectProject(project)} className="bg-white dark:bg-slate-900 border border-slate-100 dark:border-slate-800/50 rounded-2xl p-3 cursor-pointer group hover:shadow-md transition-shadow">
-              <div className="h-[200px] rounded-xl relative overflow-hidden mb-4 bg-slate-100 dark:bg-slate-800">
+            <div key={idx} onClick={() => onSelectProject(project)} className="bg-white dark:bg-[#112240] border border-slate-100 dark:border-white/5 rounded-2xl p-3 cursor-pointer group hover:shadow-md transition-shadow">
+              <div className="h-[200px] rounded-xl relative overflow-hidden mb-4 bg-slate-100 dark:bg-[#112240]">
                 {project.images?.[0] ? (
                   <img src={getImageUrl(project.images[0])} alt={project.title} className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500" />
                 ) : project.videoUrls?.[0] ? (
@@ -30,7 +30,7 @@ export default function VendorProjects({ vendor, featuredProjects, onSelectProje
               </div>
               <div className="px-1 pb-1">
                 <h3 className="font-bold text-[#1D293D] dark:text-white text-[15px] mb-1.5 truncate">{project.title}</h3>
-                <p className="text-[11px] font-medium text-[#626A78] dark:text-slate-400 flex items-center gap-1.5 truncate">
+                <p className="text-[11px] font-medium text-[#626A78] dark:text-[#B8CDF4] flex items-center gap-1.5 truncate">
                   <FiMapPin className="text-[#0E9B00] shrink-0" size={12} />
                   {project.location || vendor.address?.city || 'Mega Hills, Madhapur, Hyderabad'}
                 </p>
@@ -39,8 +39,8 @@ export default function VendorProjects({ vendor, featuredProjects, onSelectProje
           ))}
         </div>
       ) : (
-        <div className="text-center py-8 bg-slate-50 dark:bg-slate-800/50 rounded-xl border border-dashed border-slate-200 dark:border-slate-800">
-          <p className="text-sm text-slate-500 dark:text-slate-400">No featured projects available.</p>
+        <div className="text-center py-8 bg-slate-50 dark:bg-[#112240]/50 rounded-xl border border-dashed border-slate-200 dark:border-white/5">
+          <p className="text-sm text-slate-500 dark:text-[#B8CDF4]">No featured projects available.</p>
         </div>
       )}
     </div>
@@ -54,26 +54,26 @@ export function ProjectDetailModal({ project, vendor, onClose }) {
   return (
     <>
       <div className="fixed inset-0 z-[9998] flex items-center justify-center p-4 bg-black/50 backdrop-blur-sm" onClick={onClose}>
-        <div className="bg-white dark:bg-slate-900 rounded-2xl w-full max-w-4xl max-h-[90vh] overflow-hidden flex flex-col shadow-2xl relative" onClick={e => e.stopPropagation()}>
-          <button className="absolute top-4 right-4 w-8 h-8 flex items-center justify-center rounded-full bg-slate-100 dark:bg-slate-800 text-slate-600 hover:bg-slate-200 z-10 transition-colors" onClick={onClose}>
+        <div className="bg-white dark:bg-[#112240] rounded-2xl w-full max-w-4xl max-h-[90vh] overflow-hidden flex flex-col shadow-2xl relative" onClick={e => e.stopPropagation()}>
+          <button className="absolute top-4 right-4 w-8 h-8 flex items-center justify-center rounded-full bg-slate-100 dark:bg-[#112240] text-slate-600 hover:bg-slate-200 z-10 transition-colors" onClick={onClose}>
             <FiX size={20} />
           </button>
-          <div className="p-6 md:p-8 border-b border-slate-100 dark:border-slate-800/50 shrink-0">
+          <div className="p-6 md:p-8 border-b border-slate-100 dark:border-white/5 shrink-0">
             <span className="px-3 py-1 bg-[#ECFCE6] text-[#0E9B00] text-xs font-bold rounded-full mb-3 inline-block capitalize">
               {vendor.category?.replace(/_/g, ' ') || 'Project'}
             </span>
             <h2 className="text-2xl font-bold text-[#1D293D] dark:text-white mb-2">{project.title}</h2>
-            {project.description && <p className="text-sm text-[#4B566B] dark:text-slate-400 leading-relaxed max-w-2xl">{project.description}</p>}
+            {project.description && <p className="text-sm text-[#4B566B] dark:text-[#B8CDF4] leading-relaxed max-w-2xl">{project.description}</p>}
             {project.virtualTourUrl && (
               <a href={project.virtualTourUrl} target="_blank" rel="noopener noreferrer" className="mt-4 inline-flex items-center gap-2 px-4 py-2 bg-brand-600 text-white text-sm font-bold rounded-lg hover:bg-brand-700 transition-colors">
                 <FiGlobe /> View Virtual 3D Tour
               </a>
             )}
           </div>
-          <div className="p-6 md:p-8 overflow-y-auto bg-slate-50 dark:bg-slate-800/50 flex-1">
+          <div className="p-6 md:p-8 overflow-y-auto bg-slate-50 dark:bg-[#112240]/50 flex-1">
             <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
               {project.images?.map((img, idx) => (
-                <div key={`img-${idx}`} className="rounded-xl overflow-hidden bg-white dark:bg-slate-900 shadow-sm border border-slate-200 cursor-pointer" onClick={() => setSelectedMedia({ type: 'image', url: getImageUrl(img) })}>
+                <div key={`img-${idx}`} className="rounded-xl overflow-hidden bg-white dark:bg-[#112240] shadow-sm border border-slate-200 cursor-pointer" onClick={() => setSelectedMedia({ type: 'image', url: getImageUrl(img) })}>
                   <img src={getImageUrl(img)} alt={`Project image ${idx + 1}`} className="w-full h-64 object-cover hover:scale-105 transition-transform" />
                 </div>
               ))}
@@ -115,20 +115,20 @@ export function AllProjectsModal({ show, vendor, onClose, onSelectProject }) {
   if (!show) return null;
   return (
     <div className="fixed inset-0 z-[9999] flex items-center justify-center p-4 bg-black/50 backdrop-blur-sm" onClick={onClose}>
-      <div className="bg-white dark:bg-slate-900 rounded-2xl w-full max-w-5xl h-[85vh] overflow-hidden flex flex-col shadow-2xl relative" onClick={e => e.stopPropagation()}>
-        <div className="p-6 border-b border-slate-100 dark:border-slate-800/50 flex items-center justify-between shrink-0 sticky top-0 bg-white dark:bg-slate-900 z-10">
+      <div className="bg-white dark:bg-[#112240] rounded-2xl w-full max-w-5xl h-[85vh] overflow-hidden flex flex-col shadow-2xl relative" onClick={e => e.stopPropagation()}>
+        <div className="p-6 border-b border-slate-100 dark:border-white/5 flex items-center justify-between shrink-0 sticky top-0 bg-white dark:bg-[#112240] z-10">
           <div>
             <h2 className="text-xl font-bold text-[#1D293D] dark:text-white">{vendor.name}'s Portfolio</h2>
-            <p className="text-xs text-slate-500 dark:text-slate-400 mt-1">{vendor.portfolio?.length || 0} projects</p>
+            <p className="text-xs text-slate-500 dark:text-[#B8CDF4] mt-1">{vendor.portfolio?.length || 0} projects</p>
           </div>
-          <button className="w-8 h-8 flex items-center justify-center rounded-full bg-slate-100 dark:bg-slate-800 text-slate-600 hover:bg-slate-200 transition-colors" onClick={onClose}>
+          <button className="w-8 h-8 flex items-center justify-center rounded-full bg-slate-100 dark:bg-[#112240] text-slate-600 hover:bg-slate-200 transition-colors" onClick={onClose}>
             <FiX size={20} />
           </button>
         </div>
-        <div className="p-6 md:p-8 overflow-y-auto bg-slate-50 dark:bg-slate-800/50 flex-1">
+        <div className="p-6 md:p-8 overflow-y-auto bg-slate-50 dark:bg-[#112240]/50 flex-1">
           <div className="grid md:grid-cols-3 gap-6">
             {vendor.portfolio?.map((project, idx) => (
-              <div key={idx} onClick={() => { onClose(); onSelectProject(project); }} className="bg-white dark:bg-slate-900 border border-slate-200 rounded-xl overflow-hidden hover:shadow-lg hover:border-[#0E9B00]/30 transition-all cursor-pointer group">
+              <div key={idx} onClick={() => { onClose(); onSelectProject(project); }} className="bg-white dark:bg-[#112240] border border-slate-200 rounded-xl overflow-hidden hover:shadow-lg hover:border-[#0E9B00]/30 transition-all cursor-pointer group">
                 <div className="h-40 bg-slate-200 relative overflow-hidden">
                   {project.images?.[0] ? (
                     <img src={getImageUrl(project.images[0])} alt={project.title} className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500" />

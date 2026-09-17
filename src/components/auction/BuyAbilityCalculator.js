@@ -62,10 +62,10 @@ export default function BuyAbilityCalculator() {
   };
 
   return (
-    <div className="bg-white dark:bg-slate-900 rounded-[32px] p-6 md:p-10 shadow-xl border border-slate-100 dark:border-slate-800">
+    <div className="bg-white dark:bg-[#112240] rounded-[32px] p-6 md:p-10 shadow-xl border border-slate-100 dark:border-white/5">
       <div className="text-center max-w-2xl mx-auto mb-10">
         <h2 className="text-3xl font-extrabold text-[#1D293D] dark:text-white mb-4">Discover Your Buy Ability</h2>
-        <p className="text-[#626A78] dark:text-slate-400">Calculate exactly how much house you can afford based on your income, debts, and savings.</p>
+        <p className="text-[#626A78] dark:text-[#B8CDF4]">Calculate exactly how much house you can afford based on your income, debts, and savings.</p>
       </div>
 
       <div className="flex flex-col lg:flex-row gap-12">
@@ -74,7 +74,7 @@ export default function BuyAbilityCalculator() {
           <div>
             <div className="flex justify-between items-end mb-2">
               <div>
-                <label className="text-sm font-bold text-[#1D293D] dark:text-slate-200">Monthly Net Income</label>
+                <label className="text-sm font-bold text-[#1D293D] dark:text-white">Monthly Net Income</label>
                 <p className="text-xs text-[#626A78] dark:text-slate-500">Take-home pay after taxes</p>
               </div>
               <span className="text-lg font-bold text-[#0E9B00]">{formatCurrency(monthlyIncome)}</span>
@@ -86,7 +86,7 @@ export default function BuyAbilityCalculator() {
           <div>
             <div className="flex justify-between items-end mb-2">
               <div>
-                <label className="text-sm font-bold text-[#1D293D] dark:text-slate-200">Monthly EMI Obligations</label>
+                <label className="text-sm font-bold text-[#1D293D] dark:text-white">Monthly EMI Obligations</label>
                 <p className="text-xs text-[#626A78] dark:text-slate-500">Current loans, car payments</p>
               </div>
               <span className="text-lg font-bold text-[#E53E3E]">{formatCurrency(monthlyEmi)}</span>
@@ -98,7 +98,7 @@ export default function BuyAbilityCalculator() {
           <div>
             <div className="flex justify-between items-end mb-2">
               <div>
-                <label className="text-sm font-bold text-[#1D293D] dark:text-slate-200">Available Savings</label>
+                <label className="text-sm font-bold text-[#1D293D] dark:text-white">Available Savings</label>
                 <p className="text-xs text-[#626A78] dark:text-slate-500">For downpayment</p>
               </div>
               <span className="text-lg font-bold text-[#0E9B00]">{formatCurrency(savings)}</span>
@@ -110,7 +110,7 @@ export default function BuyAbilityCalculator() {
           <div>
             <div className="flex justify-between items-end mb-2">
               <div>
-                <label className="text-sm font-bold text-[#1D293D] dark:text-slate-200">Credit Score (CIBIL)</label>
+                <label className="text-sm font-bold text-[#1D293D] dark:text-white">Credit Score (CIBIL)</label>
               </div>
               <span className="text-lg font-bold text-[#344186] dark:text-[#8ea2ff]">{creditScore}</span>
             </div>
@@ -120,25 +120,25 @@ export default function BuyAbilityCalculator() {
 
         {/* Results Panel */}
         <div className="w-full lg:w-5/12">
-          <div className="bg-[#F8F9FA] dark:bg-slate-800 rounded-3xl p-8 h-full flex flex-col justify-center border border-slate-200 dark:border-slate-700">
+          <div className="bg-[#F8F9FA] dark:bg-[#112240] rounded-3xl p-8 h-full flex flex-col justify-center border border-slate-200 dark:border-white/5">
             <div className="mb-8">
-              <p className="text-sm font-bold text-[#626A78] dark:text-slate-400 mb-2 uppercase tracking-wide">Max Property Budget</p>
+              <p className="text-sm font-bold text-[#626A78] dark:text-[#B8CDF4] mb-2 uppercase tracking-wide">Max Property Budget</p>
               <h3 className="text-4xl font-extrabold text-[#1D293D] dark:text-white break-words">
                 {formatCurrency(maxAffordablePrice)}
               </h3>
             </div>
 
             <div className="space-y-4 mb-8">
-              <div className="flex justify-between items-center py-3 border-b border-slate-200 dark:border-slate-700">
-                <span className="flex items-center gap-2 text-sm text-[#626A78] dark:text-slate-300 font-semibold"><FiHome className="text-brand-500"/> Eligible Loan</span>
+              <div className="flex justify-between items-center py-3 border-b border-slate-200 dark:border-white/5">
+                <span className="flex items-center gap-2 text-sm text-[#626A78] dark:text-[#B8CDF4] font-semibold"><FiHome className="text-brand-500"/> Eligible Loan</span>
                 <span className="font-bold text-[#1D293D] dark:text-white">{formatCurrency(maxLoanAmount)}</span>
               </div>
-              <div className="flex justify-between items-center py-3 border-b border-slate-200 dark:border-slate-700">
-                <span className="flex items-center gap-2 text-sm text-[#626A78] dark:text-slate-300 font-semibold"><FiDollarSign className="text-brand-500"/> Downpayment</span>
+              <div className="flex justify-between items-center py-3 border-b border-slate-200 dark:border-white/5">
+                <span className="flex items-center gap-2 text-sm text-[#626A78] dark:text-[#B8CDF4] font-semibold"><FiDollarSign className="text-brand-500"/> Downpayment</span>
                 <span className="font-bold text-[#1D293D] dark:text-white">{formatCurrency(savings)}</span>
               </div>
               <div className="flex justify-between items-center py-3 border-b border-transparent">
-                <span className="flex items-center gap-2 text-sm text-[#626A78] dark:text-slate-300 font-semibold"><FiTrendingUp className="text-brand-500"/> Est. Interest</span>
+                <span className="flex items-center gap-2 text-sm text-[#626A78] dark:text-[#B8CDF4] font-semibold"><FiTrendingUp className="text-brand-500"/> Est. Interest</span>
                 <span className="font-bold text-[#1D293D] dark:text-white">{interestRate.toFixed(2)}% p.a</span>
               </div>
             </div>

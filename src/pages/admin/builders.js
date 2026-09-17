@@ -20,7 +20,7 @@ export default function AdminBuilders() {
                 <span className="line-clamp-1">{b.name}</span>
                 {b.isVerified && <span title="Verified Builder" className="w-4 h-4 bg-blue-100 text-blue-600 rounded-full inline-flex items-center justify-center text-[10px] shrink-0">✓</span>}
               </div>
-              <div className="text-xs text-slate-500 dark:text-slate-400">
+              <div className="text-xs text-slate-500 dark:text-[#B8CDF4]">
                 Est. {b.establishedYear || '—'} • {b.city || [b.address?.city, b.address?.state].filter(Boolean).join(', ') || '—'}
               </div>
             </div>
@@ -32,7 +32,7 @@ export default function AdminBuilders() {
           render: (b) => (
             <div className="text-sm">
               <div className="text-slate-900 dark:text-white">{b.contactEmail || '—'}</div>
-              <div className="text-slate-500 dark:text-slate-400 text-xs">{b.contactPhone || '—'}</div>
+              <div className="text-slate-500 dark:text-[#B8CDF4] text-xs">{b.contactPhone || '—'}</div>
             </div>
           ),
         },
@@ -40,9 +40,9 @@ export default function AdminBuilders() {
           key: 'projects',
           header: 'Projects',
           render: (b) => (
-            <div className="text-sm text-slate-700 dark:text-slate-300">
+            <div className="text-sm text-slate-700 dark:text-[#B8CDF4]">
               <span className="font-medium text-slate-900 dark:text-white">{b.totalProjects ?? '—'}</span> Total
-              <div className="text-xs text-slate-500 dark:text-slate-400">
+              <div className="text-xs text-slate-500 dark:text-[#B8CDF4]">
                 {b.completedProjects ?? '0'} comp • {b.ongoingProjects ?? '0'} on-g
               </div>
             </div>
@@ -56,7 +56,7 @@ export default function AdminBuilders() {
               <div className="flex items-center gap-1 font-medium text-slate-900 dark:text-white">
                 ⭐ {b.rating ? Number(b.rating).toFixed(1) : '—'}
               </div>
-              <div className="text-xs text-slate-500 dark:text-slate-400 flex gap-2">
+              <div className="text-xs text-slate-500 dark:text-[#B8CDF4] flex gap-2">
                 <span>🏆 {b.awards?.length || 0}</span>
                 <span>📜 {b.accreditations?.length || 0}</span>
               </div>

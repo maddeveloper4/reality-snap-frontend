@@ -39,7 +39,7 @@ const HouseTypeIcon = () => (
 
 function Chip({ icon: Icon, children }) {
   return (
-    <span className="inline-flex items-center gap-1.5 rounded-full bg-[#ECFCE6] px-3 py-1 text-[11.5px] font-bold text-[#1D293D] dark:text-slate-200">
+    <span className="inline-flex items-center gap-1.5 rounded-full bg-[#ECFCE6] px-3 py-1 text-[11.5px] font-bold text-[#1D293D] dark:text-white">
       <Icon />
       {children}
     </span>
@@ -73,8 +73,8 @@ export default function MapPropertyCard({ property }) {
     : `A stunning ${bedrooms || 4}-bedroom, ${bathrooms || 3}-bathroom villa in a peaceful suburban neighborhood...`;
 
   return (
-    <article className="group flex flex-col w-[343.5px] h-[371.91px] rounded-[11.07px] border-[0.69px] border-[#E2E8F0] dark:border-slate-800 bg-white dark:bg-slate-900 p-[19.37px] gap-[5.05px] shadow-[0_2px_12px_rgba(0,0,0,0.04)] transition-all hover:shadow-lg justify-between shrink-0">
-      <Link href={link} className="block w-[303.37px] h-[176.44px] rounded-[6.92px] bg-slate-100 dark:bg-slate-800 relative overflow-hidden shrink-0">
+    <article className="group flex flex-col w-[343.5px] h-[371.91px] rounded-[11.07px] border-[0.69px] border-[#E2E8F0] dark:border-white/5 bg-white dark:bg-[#112240] p-[19.37px] gap-[5.05px] shadow-[0_2px_12px_rgba(0,0,0,0.04)] transition-all hover:shadow-lg justify-between shrink-0">
+      <Link href={link} className="block w-[303.37px] h-[176.44px] rounded-[6.92px] bg-slate-100 dark:bg-[#112240] relative overflow-hidden shrink-0">
         {cover ? (
           <img
             src={cover}
@@ -96,7 +96,7 @@ export default function MapPropertyCard({ property }) {
               {title || locality}
             </h3>
           </Link>
-          <p className="text-[11.5px] font-normal text-slate-400 dark:text-slate-400 line-clamp-2 leading-[150%]">
+          <p className="text-[11.5px] font-normal text-slate-400 dark:text-[#B8CDF4] line-clamp-2 leading-[150%]">
             {shortDesc}
           </p>
 

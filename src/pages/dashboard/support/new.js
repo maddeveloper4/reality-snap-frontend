@@ -49,21 +49,21 @@ export default function NewTicketPage() {
     }
   };
 
-  const inputClass = "w-full px-4 py-2.5 rounded-xl border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-800 text-slate-900 dark:text-white focus:outline-none focus:ring-2 focus:ring-brand-500/20 focus:border-brand-500 transition-colors";
-  const labelClass = "block text-sm font-medium text-slate-700 dark:text-slate-300 mb-2";
+  const inputClass = "w-full px-4 py-2.5 rounded-xl border border-slate-200 dark:border-white/5 bg-white dark:bg-[#112240] text-slate-900 dark:text-white focus:outline-none focus:ring-2 focus:ring-brand-500/20 focus:border-brand-500 transition-colors";
+  const labelClass = "block text-sm font-medium text-slate-700 dark:text-[#B8CDF4] mb-2";
 
   return (
     <div className="min-h-screen bg-slate-50 dark:bg-[var(--background)]">
       <div className="flex flex-col lg:flex-row gap-8 px-4 lg:px-8 py-8 max-w-7xl mx-auto">
 
-        <main className="flex-1 p-6 lg:p-8 bg-white dark:bg-slate-800 rounded-2xl border border-slate-200 dark:border-slate-700">
-          <button onClick={() => router.back()} className="flex items-center gap-2 text-sm text-slate-500 dark:text-slate-400 hover:text-brand-600 mb-6 transition-colors">
+        <main className="flex-1 p-6 lg:p-8 bg-white dark:bg-[#112240] rounded-2xl border border-slate-200 dark:border-white/5">
+          <button onClick={() => router.back()} className="flex items-center gap-2 text-sm text-slate-500 dark:text-[#B8CDF4] hover:text-brand-600 mb-6 transition-colors">
             <FiArrowLeft /> Back to Support
           </button>
 
           <div className="mb-8">
             <h1 className="text-2xl font-bold text-slate-900 dark:text-white">Create New Ticket</h1>
-            <p className="text-sm text-slate-500 dark:text-slate-400">We're here to help. Please provide details about your issue.</p>
+            <p className="text-sm text-slate-500 dark:text-[#B8CDF4]">We're here to help. Please provide details about your issue.</p>
           </div>
 
           <form onSubmit={handleSubmit} className="max-w-2xl space-y-6">
