@@ -43,7 +43,7 @@ export default function NewDevelopmentsSection({ properties = [] }) {
   }));
 
   return (
-    <section className="bg-white dark:bg-[#0D1931]">
+    <section className="bg-[#F2FFFA] dark:bg-[#0D1931]">
       <div className="max-w-[1440px] mx-auto px-4 lg:px-20 py-20">
         <div className="flex justify-between items-end mb-10">
           <div>
