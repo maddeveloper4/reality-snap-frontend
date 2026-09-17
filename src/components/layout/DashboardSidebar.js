@@ -21,7 +21,12 @@ export default function DashboardSidebar() {
             {user.name?.[0]?.toUpperCase()}
           </div>
           <div>
-            <div className="font-bold text-slate-900 dark:text-white">{user.name}</div>
+            <div className="flex items-center gap-2">
+              <div className="font-bold text-slate-900 dark:text-white">{user.name}</div>
+              {user.customId && (
+                <span className="text-[10px] px-1.5 py-0.5 rounded bg-brand-100 text-brand-700 font-bold">{user.customId}</span>
+              )}
+            </div>
             <div className="text-xs text-slate-500 dark:text-slate-400 capitalize">{user.role}</div>
           </div>
         </div>

@@ -313,7 +313,12 @@ export default function Navbar() {
                   {profileOpen && (
                     <div className="absolute right-0 mt-2 w-56 bg-white dark:bg-ink-900 rounded-xl shadow-lg border border-ink-100 dark:border-white/10 py-2 animate-slide-up z-50">
                       <div className="px-4 py-2 border-b border-ink-100 dark:border-white/10">
-                        <p className="text-sm font-medium text-ink-900 dark:text-white">{user.name}</p>
+                        <div className="flex items-center gap-2">
+                          <p className="text-sm font-medium text-ink-900 dark:text-white">{user.name}</p>
+                          {user.customId && (
+                            <span className="text-[10px] px-1.5 py-0.5 rounded bg-brand-100 text-brand-700 font-bold">{user.customId}</span>
+                          )}
+                        </div>
                         <p className="text-xs text-ink-400">{user.email}</p>
                       </div>
 
