@@ -51,6 +51,7 @@ export default function MapFiltersSubheader({
               {[
                 { label: 'Buy', value: 'sale' },
                 { label: 'Rent', value: 'rent' },
+                { label: 'Lease', value: 'lease' },
                 { label: 'Commercial', value: 'commercial' },
                 { label: 'PG', value: 'pg' }
               ].map((lt, i) => (
@@ -209,7 +210,8 @@ export default function MapFiltersSubheader({
                 { label: 'House/Villa', value: 'villa' },
                 { label: 'Apartments', value: 'apartment' },
                 { label: 'Builder Floor', value: 'builder_floor' },
-                { label: 'Farm House', value: 'farm_house' },
+                { label: 'Farm House', value: 'farmhouse' },
+                { label: 'Farm Land', value: 'farm_land' },
                 { label: 'Studio', value: 'studio' },
                 { label: 'Plot', value: 'plot' },
                 { label: 'Land', value: 'land' }

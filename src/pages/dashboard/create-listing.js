@@ -32,11 +32,11 @@ export default function CreateListingPage() {
   }, [user, router]);
   const [form, setForm] = useState({
     title: '', description: '', briefing: '', propertyType: 'residential', propertySubType: 'apartment',
-    listingType: 'buy', price: '', size: '', sizeUnit: 'sqft', bedrooms: '', bathrooms: '',
+    listingType: 'sell', price: '', size: '', sizeUnit: 'sqft', bedrooms: '', bathrooms: '',
     balconies: '', floor: '', totalFloors: '', facing: '', age: '', possessionStatus: 'ready_to_move',
     furnishing: 'semi_furnished', parking: { covered: 0, open: 0 }, amenities: [], highlights: [],
     address: { street: '', locality: '', city: CITY, state: STATE, pincode: '', landmark: '' },
-    location: { coordinates: [0, 0] }, rawPolygonPoints: [], media: [], reraNumber: '', virtualTourUrl: '', ownershipDocument: ''
+    location: { coordinates: [0, 0] }, rawPolygonPoints: [], media: [], reraNumber: '', virtualTourUrl: '', ownershipDocument: '', priceSheet: '', maintenanceFee: ''
   });
 
   const updateForm = (field, value) => {
@@ -187,7 +187,7 @@ export default function CreateListingPage() {
         };
       }
 
-      const validPropertyTypes = ['apartment', 'villa', 'plot', 'commercial', 'office', 'land', 'house', 'independent_house', 'penthouse', 'studio', 'shop', 'warehouse', 'residential_plot', 'commercial_plot', 'agricultural_land', 'residential', 'factory', 'industrial_plot', 'cold_storage', 'hotel_resort', 'serviced_apartment', 'builder_floor'];
+      const validPropertyTypes = ['apartment', 'villa', 'plot', 'commercial', 'office', 'land', 'house', 'independent_house', 'penthouse', 'studio', 'shop', 'warehouse', 'residential_plot', 'commercial_plot', 'agricultural_land', 'residential', 'factory', 'industrial_plot', 'cold_storage', 'hotel_resort', 'serviced_apartment', 'builder_floor', 'farmhouse', 'farm_land'];
       const resolvedPropertyType = validPropertyTypes.includes(form.propertySubType) 
         ? form.propertySubType 
         : (validPropertyTypes.includes(form.propertyType) ? form.propertyType : 'residential');
@@ -198,8 +198,10 @@ export default function CreateListingPage() {
         briefing: form.briefing,
         propertyType: resolvedPropertyType,
         propertySubType: form.propertySubType,
-        listingType: form.listingType === 'buy' ? 'sale' : form.listingType,
+        listingType: form.listingType,
         price: Number(form.price),
+        maintenanceFee: Number(form.maintenanceFee) || undefined,
+        priceSheet: form.priceSheet || undefined,
         address: {
           line1: form.address.street,
           street: form.address.street,
@@ -279,19 +281,19 @@ export default function CreateListingPage() {
             <div>
               <label className={labelClass}>Listing Type <span className="text-red-500">*</span></label>
               <div className="flex gap-2">
-                {['buy', 'rent'].map((t) => (
-                  <button key={t} onClick={() => updateForm('listingType', t)} className={`px-6 py-2 rounded-lg text-sm font-medium border ${form.listingType === t ? 'border-brand-500 bg-brand-50 dark:bg-brand-900/20 text-brand-600' : 'border-slate-200 dark:border-slate-700 text-slate-600 dark:text-slate-300'}`}>
-                    {t === 'buy' ? 'Sell' : 'Rent'}
+                {['sell', 'rent', 'lease'].map((t) => (
+                  <button key={t} onClick={() => updateForm('listingType', t)} className={`px-6 py-2 rounded-lg text-sm font-medium border capitalize ${form.listingType === t ? 'border-brand-500 bg-brand-50 dark:bg-brand-900/20 text-brand-600' : 'border-slate-200 dark:border-slate-700 text-slate-600 dark:text-slate-300'}`}>
+                    {t}
                   </button>
                 ))}
               </div>
             </div>
             <div>
               <label className={labelClass}>Property Type <span className="text-red-500">*</span></label>
-              <div className="grid grid-cols-3 gap-2">
-                {['residential', 'commercial', 'land'].map((t) => (
+              <div className="grid grid-cols-2 md:grid-cols-3 gap-2">
+                {['residential', 'commercial', 'land', 'farmhouse', 'farm_land'].map((t) => (
                   <button key={t} onClick={() => updateForm('propertyType', t)} className={`px-4 py-3 rounded-lg text-sm font-medium border capitalize ${form.propertyType === t ? 'border-brand-500 bg-brand-50 dark:bg-brand-900/20 text-brand-600' : 'border-slate-200 dark:border-slate-700 text-slate-600 dark:text-slate-300'}`}>
-                    {t}
+                    {t.replace('_', ' ')}
                   </button>
                 ))}
               </div>
@@ -431,18 +433,32 @@ export default function CreateListingPage() {
             </div>
             
             <div>
-              <label className={labelClass}>Property Boundary (Optional)</label>
-              <p className="text-xs text-slate-500 dark:text-slate-400 mb-3">Draw the boundary of your property on the map. This will automatically set your location coordinates.</p>
+              <div className="flex items-center justify-between mb-3">
+                <div>
+                  <label className={labelClass}>Property Boundary & Location (Optional)</label>
+                  <p className="text-xs text-slate-500 dark:text-slate-400">Draw the boundary of your property on the map, or use your current location.</p>
+                </div>
+                <button type="button" onClick={() => {
+                  if (navigator.geolocation) {
+                    toast.loading('Locating...', { id: 'locate' });
+                    navigator.geolocation.getCurrentPosition(
+                      (position) => {
+                        const { latitude, longitude } = position.coords;
+                        setForm(f => ({...f, location: { type: 'Point', coordinates: [longitude, latitude] }}));
+                        toast.success('Location found!', { id: 'locate' });
+                      },
+                      (error) => toast.error('Unable to retrieve location', { id: 'locate' })
+                    );
+                  } else {
+                    toast.error('Geolocation is not supported by this browser.');
+                  }
+                }} className="text-xs font-semibold px-3 py-1.5 bg-brand-50 text-brand-700 rounded hover:bg-brand-100 flex items-center gap-1"><FiMapPin size={12} /> Locate Me</button>
+              </div>
               <MapPolygonDrawer 
                 initialPoints={form.rawPolygonPoints}
                 onChange={(points) => updateForm('rawPolygonPoints', points)}
                 onPointChange={(latlng) => setForm(f => ({...f, location: { type: 'Point', coordinates: [latlng[1], latlng[0]] }}))}
               />
-            </div>
-            
-            <div className="grid grid-cols-2 gap-4 mt-4">
-              <div><label className={labelClass}>Latitude</label><input type="number" step="any" value={form.location.coordinates[1]} onChange={(e) => setForm({...form, location: { type: 'Point', coordinates: [form.location.coordinates[0], Number(e.target.value)] }})} placeholder="e.g. 17.4326" className={inputClass} /></div>
-              <div><label className={labelClass}>Longitude</label><input type="number" step="any" value={form.location.coordinates[0]} onChange={(e) => setForm({...form, location: { type: 'Point', coordinates: [Number(e.target.value), form.location.coordinates[1]] }})} placeholder="e.g. 78.3811" className={inputClass} /></div>
             </div>
             <div><label className={labelClass}>RERA Number</label><input value={form.reraNumber} onChange={(e) => updateForm('reraNumber', e.target.value)} placeholder="Optional" className={inputClass} /></div>
           </div>
@@ -551,8 +567,36 @@ export default function CreateListingPage() {
         {step === 4 && (
           <div className="space-y-4">
             <div className="grid grid-cols-2 gap-4">
-              <div><label className={labelClass}>Price (INR) <span className="text-red-500">*</span></label><input type="number" min={1} value={form.price} onChange={(e) => updateForm('price', e.target.value)} required className={inputClass} /></div>
+              <div><label className={labelClass}>{form.listingType === 'rent' ? 'Monthly Rent (INR)' : 'Price (INR)'} <span className="text-red-500">*</span></label><input type="number" min={1} value={form.price} onChange={(e) => updateForm('price', e.target.value)} required className={inputClass} /></div>
+              {form.listingType === 'rent' && (
+                <div><label className={labelClass}>Maintenance Fee (INR)</label><input type="number" min={0} value={form.maintenanceFee} onChange={(e) => updateForm('maintenanceFee', e.target.value)} className={inputClass} placeholder="Optional" /></div>
+              )}
               <div><label className={labelClass}>Size <span className="text-red-500">*</span></label><div className="flex gap-2"><input type="number" min={1} value={form.size} onChange={(e) => updateForm('size', e.target.value)} required className={inputClass} /><select value={form.sizeUnit} onChange={(e) => updateForm('sizeUnit', e.target.value)} className="px-3 py-2 rounded-lg border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-800 text-sm"><option value="sqft">sqft</option><option value="sqm">sqm</option><option value="acres">acres</option></select></div></div>
+            </div>
+            
+            <div>
+              <label className={labelClass}>Price Sheet (PDF)</label>
+              <div className="flex items-center gap-4 mt-1">
+                <button type="button" className="px-4 py-2 bg-slate-100 dark:bg-slate-800 hover:bg-slate-200 dark:hover:bg-slate-700 text-slate-700 dark:text-slate-300 font-semibold text-sm rounded-lg transition-colors cursor-pointer relative">
+                  {form.priceSheet ? 'Change Price Sheet' : 'Upload Price Sheet'}
+                  <input type="file" accept="application/pdf" className="absolute inset-0 w-full h-full opacity-0 cursor-pointer" onChange={async (e) => {
+                    const file = e.target.files?.[0];
+                    if (!file) return;
+                    const toastId = toast.loading('Uploading price sheet...');
+                    try {
+                      const formData = new FormData();
+                      formData.append('file', file);
+                      const res = await uploadAPI.documents(formData);
+                      updateForm('priceSheet', res.data.data.url);
+                      toast.success('Price sheet uploaded!', { id: toastId });
+                    } catch (err) {
+                      toast.error('Failed to upload price sheet', { id: toastId });
+                    }
+                    e.target.value = '';
+                  }} />
+                </button>
+                {form.priceSheet && <span className="text-sm text-green-600 font-medium flex items-center gap-1"><FiCheckCircle /> Uploaded</span>}
+              </div>
             </div>
             <div className="grid grid-cols-2 gap-4">
               <div><label className={labelClass}>Covered Parking</label><input type="number" value={form.parking.covered} onChange={(e) => setForm({ ...form, parking: { ...form.parking, covered: e.target.value } })} className={inputClass} /></div>

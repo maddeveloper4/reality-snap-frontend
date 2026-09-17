@@ -14,7 +14,7 @@ import ImageCropperModal from '@/components/common/ImageCropperModal';
 const steps = ['Business', 'Experience', 'Location & Contact', 'Pricing & Media', 'Review'];
 
 const emptyForm = {
-  name: '', category: 'interior_design', description: '',
+  name: '', category: 'interior_design', subcategories: [], description: '',
   yearsInOperation: '', teamSize: '', completedProjects: '', availability: true,
   address: { street: '', city: CITY, state: STATE, pincode: '' },
   contactEmail: '', contactPhone: '', whatsappNumber: '',
@@ -70,7 +70,7 @@ export default function VendorListingPage() {
         const v = listings.find((x) => x._id === id);
         if (!v) { toast.error('Listing not found'); router.replace('/dashboard/vendor-listings'); return; }
         setForm({
-          name: v.name || '', category: v.category || 'interior_design', description: v.description || '',
+          name: v.name || '', category: v.category || 'interior_design', subcategories: v.subcategories || [], description: v.description || '',
           yearsInOperation: v.yearsInOperation ?? '', teamSize: v.teamSize ?? '', completedProjects: v.completedProjects ?? '',
           availability: v.availability !== false,
           address: { street: v.address ? v.address.split(', ')[0] || '' : '', city: CITY, state: STATE, pincode: v.address ? v.address.split(', ')[1] || '' : '' },
@@ -191,6 +191,7 @@ export default function VendorListingPage() {
   const buildPayload = () => ({
     name: form.name,
     category: form.category,
+    subcategories: form.subcategories || [],
     description: form.description,
     phone: form.contactPhone,
     email: form.contactEmail,
@@ -329,6 +330,23 @@ export default function VendorListingPage() {
                         {c.name}
                       </button>
                     ))}
+                  </div>
+                </div>
+                <div>
+                  <label className={labelClass}>Subcategories (Optional)</label>
+                  <div className="flex gap-4 mt-2">
+                    <label className="flex items-center gap-2 text-sm text-slate-700 dark:text-slate-300">
+                      <input type="checkbox" checked={form.subcategories?.includes('residential')} onChange={(e) => {
+                        const subs = form.subcategories || [];
+                        updateForm('subcategories', e.target.checked ? [...subs, 'residential'] : subs.filter(s => s !== 'residential'));
+                      }} className="rounded border-slate-300 dark:border-slate-700" /> Residential
+                    </label>
+                    <label className="flex items-center gap-2 text-sm text-slate-700 dark:text-slate-300">
+                      <input type="checkbox" checked={form.subcategories?.includes('commercial')} onChange={(e) => {
+                        const subs = form.subcategories || [];
+                        updateForm('subcategories', e.target.checked ? [...subs, 'commercial'] : subs.filter(s => s !== 'commercial'));
+                      }} className="rounded border-slate-300 dark:border-slate-700" /> Commercial
+                    </label>
                   </div>
                 </div>
                 <div>

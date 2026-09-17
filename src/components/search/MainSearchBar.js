@@ -43,6 +43,8 @@ export default function MainSearchBar() {
     { value: 'commercial', label: 'Commercial' },
     { value: 'plot', label: 'Plot' },
     { value: 'land', label: 'Land' },
+    { value: 'farmhouse', label: 'Farmhouse' },
+    { value: 'farm_land', label: 'Farm Land' },
   ];
 
   useEffect(() => {
@@ -112,6 +114,8 @@ export default function MainSearchBar() {
     
     if (activeTab === 'rent') {
       query.append('listingType', 'rent');
+    } else if (activeTab === 'lease') {
+      query.append('listingType', 'lease');
     } else {
       query.append('listingType', 'sale');
     }
@@ -148,6 +152,7 @@ export default function MainSearchBar() {
     const query = new URLSearchParams();
     query.append('search', text);
     if (activeTab === 'rent') query.append('listingType', 'rent');
+    else if (activeTab === 'lease') query.append('listingType', 'lease');
     else query.append('listingType', 'sale');
     if (activeTab === 'commercial') query.append('propertyType', 'commercial');
     else if (activeTab === 'plot_land') query.append('propertyType', 'land');
@@ -170,6 +175,11 @@ export default function MainSearchBar() {
             onClick={() => { setActiveTab('rent'); setPropertyType(''); }}
             className={`px-6 py-2 text-base font-semibold rounded-full transition-colors ${activeTab === 'rent' ? 'bg-[#0E9B00] text-white shadow-sm' : 'bg-slate-100 dark:bg-slate-700 hover:bg-slate-200 dark:hover:bg-slate-600 text-slate-700 dark:text-slate-200'}`}>
             Rent
+          </button>
+          <button
+            onClick={() => { setActiveTab('lease'); setPropertyType(''); }}
+            className={`px-6 py-2 text-base font-semibold rounded-full transition-colors ${activeTab === 'lease' ? 'bg-[#0E9B00] text-white shadow-sm' : 'bg-slate-100 dark:bg-slate-700 hover:bg-slate-200 dark:hover:bg-slate-600 text-slate-700 dark:text-slate-200'}`}>
+            Lease
           </button>
           <button
             onClick={() => { setActiveTab('commercial'); setPropertyType('commercial'); }}
