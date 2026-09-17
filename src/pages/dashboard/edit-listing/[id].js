@@ -204,6 +204,23 @@ export default function EditListingPage() {
   };
 
   const handleSubmit = async () => {
+    if (!form.title || form.title.length < 5) {
+      toast.error('Title must be at least 5 characters');
+      return;
+    }
+    if (!form.description || form.description.length < 10) {
+      toast.error('Description must be at least 10 characters');
+      return;
+    }
+    if (!form.price || Number(form.price) <= 0) {
+      toast.error('Price must be greater than 0');
+      return;
+    }
+    if (!form.address.locality) {
+      toast.error('Locality is required');
+      return;
+    }
+
     setLoading(true);
     try {
       let parcelPolygon = undefined;
@@ -273,7 +290,11 @@ export default function EditListingPage() {
       toast.success('Listing updated successfully!');
       router.push(`/properties/${data.data._id}`);
     } catch (err) {
-      toast.error(err.response?.data?.message || 'Failed to create listing');
+      if (err.response?.data?.errors?.length > 0) {
+        err.response.data.errors.forEach(e => toast.error(`${e.field}: ${e.message}`));
+      } else {
+        toast.error(err.response?.data?.message || 'Failed to update listing');
+      }
     } finally {
       setLoading(false);
     }

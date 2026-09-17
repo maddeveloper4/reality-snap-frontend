@@ -45,6 +45,17 @@ export default function DashboardProjects() {
     return formatPrice(min || max || 0);
   };
 
+  const handleDelete = async (id) => {
+    if (!confirm('Are you sure you want to delete this project?')) return;
+    try {
+      await projectAPI.delete(id);
+      setProjects(projects.filter(p => p._id !== id));
+    } catch (err) {
+      console.error(err);
+      alert('Failed to delete project');
+    }
+  };
+
   return (
     <div className="max-w-7xl mx-auto px-4 py-8">
       <main className="min-w-0">
@@ -94,6 +105,20 @@ export default function DashboardProjects() {
                         <td className="px-4 py-3 text-ink-500">{p.totalUnits ?? '—'}</td>
                         <td className="px-4 py-3">
                           <div className="flex justify-end">
+                            <Link
+                              href={`/dashboard/project?id=${p._id}`}
+                              title="Edit project"
+                              className="p-2 rounded-lg text-ink-500 hover:bg-ink-100 dark:hover:bg-white dark:bg-slate-900/10 mr-1"
+                            >
+                              <FiEdit2 size={14} />
+                            </Link>
+                            <button
+                              onClick={() => handleDelete(p._id)}
+                              title="Delete project"
+                              className="p-2 rounded-lg text-red-500 hover:bg-red-50 dark:hover:bg-red-900/20 mr-1"
+                            >
+                              <FiTrash2 size={14} />
+                            </button>
                             <Link
                               href={`/projects/${p.slug || p._id}`}
                               title="View public page"

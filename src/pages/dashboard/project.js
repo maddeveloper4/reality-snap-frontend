@@ -5,7 +5,8 @@ import { useAuth } from '@/context/AuthContext';
 import { projectAPI, uploadAPI } from '@/services/api';
 import { getDashboardLinks } from '@/utils/dashboardNav';
 import { CITY, STATE, HYDERABAD_LOCALITIES } from '@/utils/locations';
-import { FiArrowRight, FiArrowLeft, FiBarChart2, FiUsers, FiSettings, FiList, FiDollarSign, FiPlus, FiEdit2, FiTrash2, FiEye, FiHome, FiHeart, FiPhone, FiMail, FiDownload, FiFilter, FiCheck, FiStar, FiZap, FiAward, FiLock, FiBell, FiMoreVertical, FiMapPin, FiCheckCircle, FiClock, FiSearch, FiChevronDown, FiUploadCloud } from 'react-icons/fi';
+import { FiArrowRight, FiArrowLeft, FiBarChart2, FiUsers, FiSettings, FiList, FiDollarSign, FiPlus, FiEdit2, FiTrash2, FiEye, FiHome, FiHeart, FiPhone, FiMail, FiDownload, FiFilter, FiCheck, FiStar, FiZap, FiAward, FiLock, FiBell, FiMoreVertical, FiMapPin, FiCheckCircle, FiClock, FiSearch, FiChevronDown, FiUploadCloud, FiX } from 'react-icons/fi';
+import toast from 'react-hot-toast';
 
 /**
  * Create / edit a development. Builders only — the API derives the owning
@@ -36,6 +37,7 @@ const emptyForm = {
   totalUnits: '',
   reraNumber: '',
   amenities: '',
+  media: [],
 };
 
 const inputClass =
@@ -91,6 +93,7 @@ export default function DashboardProject() {
           totalUnits: p.totalUnits ?? '',
           reraNumber: p.reraNumber || '',
           amenities: (p.amenities || []).join(', '),
+          media: p.media || [],
         });
         setMilestones(p.milestones || []);
         setFloorPlans(p.floorPlans || []);
@@ -121,17 +124,23 @@ export default function DashboardProject() {
     totalUnits: form.totalUnits ? Number(form.totalUnits) : undefined,
     reraNumber: form.reraNumber?.trim() || undefined,
     amenities: form.amenities.split(',').map((a) => a.trim()).filter(Boolean),
+    media: form.media,
   });
 
-  // Each step gates the next so validation errors surface here, not from the API.
-  const stepValid = () => {
-    if (step === 0) return form.name.trim() && form.description.trim();
+  const handleNext = () => {
+    if (step === 0) {
+      if (form.name.trim().length < 2) return toast.error('Name must be at least 2 characters');
+      if (form.description.trim().length < 10) return toast.error('Description must be at least 10 characters');
+    }
     if (step === 1) {
+      if (!form.locality) return toast.error('Locality is required');
       const min = Number(form.minPrice);
       const max = Number(form.maxPrice);
-      return form.locality && min > 0 && max > 0 && max >= min;
+      if (!min || min <= 0) return toast.error('Minimum price must be positive');
+      if (!max || max <= 0) return toast.error('Maximum price must be positive');
+      if (max < min) return toast.error('Upper price must be at least the lower price');
     }
-    return true;
+    setStep(s => s + 1);
   };
 
   const handleSubmit = async () => {
@@ -143,8 +152,11 @@ export default function DashboardProject() {
       else await projectAPI.create(payload);
       router.push('/dashboard/projects');
     } catch (err) {
-      console.error(err);
-      setError(err?.response?.data?.message || 'Could not save this project.');
+      if (err.response?.data?.errors?.length > 0) {
+        err.response.data.errors.forEach(e => toast.error(`${e.field || 'Validation'}: ${e.message}`));
+      } else {
+        toast.error(err.response?.data?.message || 'Failed to save project');
+      }
       setSaving(false);
     }
   };
@@ -169,15 +181,44 @@ export default function DashboardProject() {
           type: 'brochure',
           url: uploadRes.data.urls[0]
         });
-        alert('Document uploaded successfully!');
+        toast.success('Document uploaded successfully!');
       }
     } catch (err) {
       console.error('Upload failed', err);
-      alert('Upload failed: ' + (err?.response?.data?.message || err.message));
+      toast.error('Upload failed: ' + (err?.response?.data?.message || err.message));
     } finally {
       setSaving(false);
     }
   };
+
+  const handleMediaUpload = async (e) => {
+    const files = Array.from(e.target.files);
+    if (!files.length) return;
+    try {
+      setSaving(true);
+      const toastId = toast.loading('Uploading images...');
+      const formData = new FormData();
+      files.forEach(f => formData.append('images', f));
+      
+      const uploadRes = await uploadAPI.propertyImages(formData);
+      
+      if (uploadRes.data?.data) {
+        const newMedia = uploadRes.data.data.map((d, i) => ({
+          url: d.url,
+          caption: '',
+          order: form.media.length + i
+        }));
+        setForm(prev => ({ ...prev, media: [...prev.media, ...newMedia] }));
+        toast.success('Images uploaded successfully!', { id: toastId });
+      }
+    } catch (err) {
+      console.error('Upload failed', err);
+      toast.error('Image upload failed: ' + (err?.response?.data?.message || err.message));
+    } finally {
+      setSaving(false);
+    }
+  };
+
 
   const handleAddMilestone = async () => {
     if (!editId || !newMilestone.title || !newMilestone.date) return;
@@ -343,7 +384,28 @@ export default function DashboardProject() {
                   </div>
                 ) : (
                   <>
-                    <div className="p-5 bg-ink-50 dark:bg-white dark:bg-slate-900/5 rounded-xl border border-ink-100 dark:border-white/10">
+                    <div className="p-5 bg-ink-50 dark:bg-white dark:bg-slate-900/5 rounded-xl border border-ink-100 dark:border-white/10 mb-6">
+                      <h3 className="font-semibold text-ink-900 dark:text-white mb-3">Project Images</h3>
+                      <div className="mb-4">
+                        <label className="inline-flex items-center gap-2 px-4 py-2 bg-brand-500 text-white rounded-lg cursor-pointer hover:bg-brand-600">
+                          <FiUploadCloud />
+                          <span className="text-sm font-medium">Upload Images</span>
+                          <input type="file" multiple className="hidden" accept="image/*" onChange={handleMediaUpload} disabled={saving} />
+                        </label>
+                      </div>
+                      {form.media.length > 0 && (
+                        <div className="grid grid-cols-4 sm:grid-cols-5 md:grid-cols-6 gap-2">
+                          {form.media.map((item, i) => (
+                            <div key={i} className="relative rounded-lg overflow-hidden h-20 bg-slate-100 dark:bg-slate-800 group">
+                              <img src={item.url} alt="" className="w-full h-full object-cover" />
+                              <button type="button" onClick={() => setForm({ ...form, media: form.media.filter((_, j) => j !== i) })} className="absolute top-1 right-1 p-1 bg-red-500 text-white rounded-full z-10 opacity-0 group-hover:opacity-100 transition-opacity"><FiX size={12} /></button>
+                            </div>
+                          ))}
+                        </div>
+                      )}
+                    </div>
+
+                    <div className="p-5 bg-ink-50 dark:bg-white dark:bg-slate-900/5 rounded-xl border border-ink-100 dark:border-white/10 mb-6">
                       <h3 className="font-semibold text-ink-900 dark:text-white mb-3">Project Milestones</h3>
                       <div className="flex gap-2 mb-4">
                         <input type="text" placeholder="Title (e.g. Foundation Complete)" className={inputClass} value={newMilestone.title} onChange={e => setNewMilestone({...newMilestone, title: e.target.value})} />
@@ -412,9 +474,8 @@ export default function DashboardProject() {
 
               {step < STEPS.length - 1 ? (
                 <button
-                  onClick={() => setStep((s) => s + 1)}
-                  disabled={!stepValid()}
-                  className="inline-flex items-center gap-2 px-5 py-2.5 rounded-lg bg-brand-500 text-white text-sm font-semibold hover:bg-brand-600 disabled:opacity-40"
+                  onClick={handleNext}
+                  className="inline-flex items-center gap-2 px-5 py-2.5 rounded-lg bg-brand-500 text-white text-sm font-semibold hover:bg-brand-600"
                 >
                   Next <FiArrowRight size={15} />
                 </button>

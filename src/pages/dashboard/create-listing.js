@@ -20,7 +20,7 @@ const MapPolygonDrawer = dynamic(() => import('@/components/map/MapPolygonDrawer
 
 export default function CreateListingPage() {
   const router = useRouter();
-  const { user } = useAuth();
+  const { user, loading: authLoading } = useAuth();
   const [step, setStep] = useState(0);
   const [loading, setLoading] = useState(false);
   const [uploadProgress, setUploadProgress] = useState(0);
@@ -29,7 +29,7 @@ export default function CreateListingPage() {
   // Vendors manage service listings via the vendor flow, not property listings.
   useEffect(() => {
     if (user?.role === 'vendor') router.replace('/dashboard/vendor-listing');
-  }, [user]);
+  }, [user, router]);
   const [form, setForm] = useState({
     title: '', description: '', briefing: '', propertyType: 'residential', propertySubType: 'apartment',
     listingType: 'buy', price: '', size: '', sizeUnit: 'sqft', bedrooms: '', bathrooms: '',
@@ -151,6 +151,23 @@ export default function CreateListingPage() {
   };
 
   const handleSubmit = async () => {
+    if (!form.title || form.title.length < 5) {
+      toast.error('Title must be at least 5 characters');
+      return;
+    }
+    if (!form.description || form.description.length < 10) {
+      toast.error('Description must be at least 10 characters');
+      return;
+    }
+    if (!form.price || Number(form.price) <= 0) {
+      toast.error('Price must be greater than 0');
+      return;
+    }
+    if (!form.address.locality) {
+      toast.error('Locality is required');
+      return;
+    }
+
     setLoading(true);
     try {
       let parcelPolygon = undefined;
@@ -220,7 +237,11 @@ export default function CreateListingPage() {
       toast.success('Listing created successfully!');
       router.push(`/properties/${data.data._id}`);
     } catch (err) {
-      toast.error(err.response?.data?.message || 'Failed to create listing');
+      if (err.response?.data?.errors?.length > 0) {
+        err.response.data.errors.forEach(e => toast.error(`${e.field}: ${e.message}`));
+      } else {
+        toast.error(err.response?.data?.message || 'Failed to create listing');
+      }
     } finally {
       setLoading(false);
     }
