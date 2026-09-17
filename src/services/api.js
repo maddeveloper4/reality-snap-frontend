@@ -116,7 +116,7 @@ export const propertyAPI = {
   getSold: (params) => api.get('/properties/sold', { params }),
   getRented: (params) => api.get('/properties/rented', { params }),
   getInAuction: (params) => api.get('/properties/in-auction', { params }),
-  getTopBanks: () => api.get('/properties/top-banks'),
+  getTopBanks: () => api.get('/auctions/top-banks'),
   getHotspots: () => api.get('/properties/hotspots'),
   // Property-scoped Q&A shortcuts
   getQuestions: (id, params) => api.get(`/properties/${id}/questions`, { params }),
