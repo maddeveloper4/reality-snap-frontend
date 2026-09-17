@@ -26,27 +26,27 @@ export default function PropertyHero({
   ];
 
   return (
-    <div className="relative w-full">
-      <div className="absolute top-0 left-0 right-0 h-[calc(100vh-64px)] z-0 overflow-hidden">
+    <div className="relative flex flex-col justify-center w-full min-h-[calc(100vh-72px)] max-h-[800px] lg:min-h-[600px]">
+      <div className="absolute inset-0 z-0">
         <img
           src={isRent ? "https://real-estate-marketplace-uploads.s3.ap-south-1.amazonaws.com/static-assets/images/rent-hero.jpg" : "https://real-estate-marketplace-uploads.s3.ap-south-1.amazonaws.com/static-assets/images/banners/hero-bg.png"}
           alt="Hero Background"
           className="w-full h-full object-cover"
           onError={(e) => { e.target.onerror = null; e.target.src = 'https://images.unsplash.com/photo-1512917774080-9991f1c4c750?auto=format&fit=crop&w=1920&q=80'; }}
         />
-        <div className="absolute inset-0" style={{ backgroundColor: 'rgba(0, 44, 27, 0.43)' }}></div>
+        <div className="absolute inset-0 bg-slate-900/40 mix-blend-overlay"></div>
+        <div className="absolute inset-0 bg-gradient-to-b from-transparent to-slate-900/60"></div>
       </div>
 
-      <div className="relative z-10 h-[calc(50vh-32px)] flex flex-col items-center justify-end px-4 text-center pb-16">
-        <h1 suppressHydrationWarning className="text-[64px] font-bold text-white mb-4 drop-shadow-md leading-tight">
+      <div className="relative z-10 w-full max-w-[1100px] mx-auto px-4 text-white text-center flex flex-col items-center">
+        <h1 suppressHydrationWarning className="text-[40px] md:text-[64px] font-bold text-white mb-8 drop-shadow-md leading-tight">
           {heroData.title}
         </h1>
-        <p suppressHydrationWarning className="text-[17px] font-medium text-white/90 drop-shadow max-w-4xl leading-none tracking-[0px] text-center">
+        <p suppressHydrationWarning className="text-lg md:text-xl font-medium text-white/90 drop-shadow-md max-w-2xl text-center mb-10">
           {heroData.subtitle}
         </p>
-      </div>
 
-      <div className="relative z-50 pt-10">
+        <div className="w-full flex justify-center">
         <FloatingSearchBar>
           {(isFloating) => (
             <div
@@ -207,8 +207,8 @@ export default function PropertyHero({
             </div>
           )}
         </FloatingSearchBar>
+        </div>
       </div>
-      <div className="h-8"></div>
     </div>
   );
 }
