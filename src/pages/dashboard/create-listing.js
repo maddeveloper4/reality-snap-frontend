@@ -300,7 +300,7 @@ export default function CreateListingPage() {
             <div className="flex items-center justify-between mb-2">
               <h1 className="text-2xl font-bold text-slate-900 dark:text-white">Create New Listing</h1>
               <div className="scale-90 origin-right">
-                <CompletionIndicator score={calculateProgress()} />
+                <CompletionIndicator percentage={calculateProgress()} />
               </div>
             </div>
 
