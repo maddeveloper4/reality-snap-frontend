@@ -29,7 +29,7 @@ export default function PopularBuildersSection({ builders: apiBuilders = [] }) {
   return (
     <div className="py-12 max-w-[1440px] mx-auto px-4 lg:px-20 font-sans">
       <div className="mb-8">
-        <h2 className="text-[36px] font-[800] leading-[40px] text-[#0B2047] dark:text-white tracking-tight">Popular Builders</h2>
+        <h2 className="text-[36px] font-[800] leading-[40px] text-[#0B2047] dark:text-[#B8CDF4] tracking-tight">Popular Builders</h2>
       </div>
       
       <div className="flex flex-wrap justify-center xl:justify-between gap-6">

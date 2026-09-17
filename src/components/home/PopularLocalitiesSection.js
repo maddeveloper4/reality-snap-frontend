@@ -32,7 +32,7 @@ export default function PopularLocalitiesSection({ hotspots = [] }) {
     <div className="py-20 px-4 bg-[#0D1931]">
       <div className="max-w-[1440px] mx-auto px-4 lg:px-20">
         <div className="text-left mb-12">
-          <h2 className="text-[36px] font-extrabold text-white leading-[40px] tracking-tight">Properties by Area</h2>
+          <h2 className="text-[36px] font-extrabold text-[#B8CDF4] leading-[40px] tracking-tight">Properties by Area</h2>
           <p className="text-[#B8CDF4] mt-2">Find properties in your preferred areas of Hyderabad</p>
         </div>
         

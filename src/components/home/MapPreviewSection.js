@@ -36,7 +36,7 @@ export default function MapPreviewSection({ properties = [] }) {
     <div className="py-20 px-4 bg-white dark:bg-[#0D1931]">
       <div className="max-w-[1440px] mx-auto px-4 lg:px-20">
         <div className="mb-6">
-          <h2 className="text-[36px] font-extrabold text-[#0b2047] dark:text-white leading-[40px] tracking-tight mb-2">Find Home on the Maps</h2>
+          <h2 className="text-[36px] font-extrabold text-[#0b2047] dark:text-[#B8CDF4] leading-[40px] tracking-tight mb-2">Find Home on the Maps</h2>
           <p className="text-[#626A78] dark:text-[#B8CDF4] text-sm mb-4">Pan and zoom across the map to explore listings with live price pins - tap a pin to preview the home.</p>
           <Link
             href="/properties?view=map"

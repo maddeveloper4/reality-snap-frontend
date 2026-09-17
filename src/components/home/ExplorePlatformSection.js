@@ -7,7 +7,7 @@ export default function ExplorePlatformSection() {
   return (
     <div className="py-20 max-w-[1440px] mx-auto px-4 lg:px-20">
       <div className="text-center mb-12">
-        <h2 className="text-[28px] md:text-[32px] font-extrabold text-[#111827] dark:text-white mb-2">Explore Our Platform</h2>
+        <h2 className="text-[28px] md:text-[32px] font-extrabold text-[#111827] dark:text-[#B8CDF4] mb-2">Explore Our Platform</h2>
       </div>
       
       <div className="flex flex-col lg:flex-row gap-6 mb-20">

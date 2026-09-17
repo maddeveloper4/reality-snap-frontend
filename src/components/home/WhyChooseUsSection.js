@@ -7,7 +7,7 @@ export default function WhyChooseUsSection() {
       <div className="max-w-[1440px] mx-auto px-4 lg:px-20 flex flex-col lg:flex-row gap-16 items-center">
         {/* Left Side: Text and Image */}
         <div className="flex-1 w-full text-center lg:text-left">
-          <h2 className="text-[28px] md:text-[32px] font-extrabold text-white mb-6">
+          <h2 className="text-[28px] md:text-[32px] font-extrabold text-[#B8CDF4] mb-6">
             Why Choose Realto?
           </h2>
           <p className="text-[#B8CDF4] mb-10 max-w-lg mx-auto lg:mx-0 text-[15px] leading-relaxed">

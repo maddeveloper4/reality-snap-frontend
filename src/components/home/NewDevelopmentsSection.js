@@ -47,7 +47,7 @@ export default function NewDevelopmentsSection({ properties = [] }) {
       <div className="max-w-[1440px] mx-auto px-4 lg:px-20 py-20">
         <div className="flex justify-between items-end mb-10">
           <div>
-            <h2 className="text-[36px] font-extrabold text-white leading-[40px] tracking-tight">New Developments</h2>
+            <h2 className="text-[36px] font-extrabold text-[#B8CDF4] leading-[40px] tracking-tight">New Developments</h2>
             <p className="text-[#B8CDF4] mt-2 max-w-2xl">
               Fulfill your career dreams, enjoy all the achievements of the city center and luxury housing to the fullest.
             </p>

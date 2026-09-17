@@ -49,7 +49,7 @@ export default function MagazineSection({ articles: initialArticles = [] }) {
   return (
     <div className="py-20 max-w-[1440px] mx-auto px-4 lg:px-20">
       <div className="mb-10">
-        <h2 className="text-[32px] font-extrabold text-[#111827] dark:text-white mb-3">
+        <h2 className="text-[32px] font-extrabold text-[#111827] dark:text-[#B8CDF4] mb-3">
           Magazine
         </h2>
         <p className="text-[15px] text-slate-500 dark:text-[#B8CDF4] max-w-2xl leading-relaxed">
