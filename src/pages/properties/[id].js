@@ -384,7 +384,7 @@ export default function PropertyDetailPage() {
               </div>
 
               {/* Q&A Section */}
-              <PropertyQA propertyId={property._id} questions={property.qa || []} />
+              <PropertyQA propertyId={property._id} questions={property.qa || []} onQuestionAdded={fetchProperty} />
             </div>
 
             {/* Right Column (Sidebar) */}

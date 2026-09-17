@@ -249,20 +249,31 @@ export default function DashboardListings() {
                             <p className="text-sm text-slate-500 dark:text-slate-400">
                               {[property.location?.locality, property.location?.city].filter(Boolean).join(', ') || 'Location not specified'}
                             </p>
-                            <div className="flex items-center gap-3 mt-1">
+                            <div className="flex flex-col gap-1 mt-1">
                               <p className="text-brand-600 dark:text-brand-400 font-bold text-sm">{formatPrice(property.price)}</p>
-                              {(() => {
-                                const p = getProgress(property);
-                                let color = 'bg-red-50 text-red-600 border-red-200 dark:bg-red-900/20 dark:border-red-800';
-                                if (p >= 100) color = 'bg-green-50 text-green-600 border-green-200 dark:bg-green-900/20 dark:border-green-800';
-                                else if (p >= 50) color = 'bg-amber-50 text-amber-600 border-amber-200 dark:bg-amber-900/20 dark:border-amber-800';
-                                
-                                return (
-                                  <span className={`text-[10px] font-bold px-2 py-0.5 rounded-md border ${color}`}>
-                                    {p}% Complete
-                                  </span>
-                                );
-                              })()}
+                              <div className="flex items-center gap-2">
+                                {(() => {
+                                  const p = getProgress(property);
+                                  let color = 'bg-red-50 text-red-600 border-red-200 dark:bg-red-900/20 dark:border-red-800';
+                                  if (p >= 100) color = 'bg-green-50 text-green-600 border-green-200 dark:bg-green-900/20 dark:border-green-800';
+                                  else if (p >= 50) color = 'bg-amber-50 text-amber-600 border-amber-200 dark:bg-amber-900/20 dark:border-amber-800';
+                                  
+                                  return (
+                                    <span className={`text-[10px] font-bold px-2 py-0.5 rounded-md border ${color}`}>
+                                      {p}% Complete
+                                    </span>
+                                  );
+                                })()}
+                                {(() => {
+                                  const expiryDate = property.expiresAt ? new Date(property.expiresAt) : new Date(new Date(property.createdAt || Date.now()).getTime() + 45 * 24 * 60 * 60 * 1000);
+                                  const isExpired = property.status === 'expired' || expiryDate < new Date();
+                                  return (
+                                    <span className={`text-[10px] font-bold ${isExpired ? 'text-red-500' : 'text-slate-400'}`}>
+                                      {isExpired ? 'Expired: ' : 'Expires: '}{expiryDate.toLocaleDateString('en-US', { month: 'short', day: 'numeric' })}
+                                    </span>
+                                  );
+                                })()}
+                              </div>
                             </div>
                           </div>
                         </div>

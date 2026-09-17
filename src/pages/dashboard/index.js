@@ -176,7 +176,7 @@ export default function DashboardPage() {
                     <div className="flex flex-col items-end gap-1.5">
                       <span className={`px-2 py-0.5 text-xs rounded-full ${listing.status === 'active' ? 'bg-green-100 text-green-700' : listing.status === 'pending' ? 'bg-yellow-100 text-yellow-700' : 'bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-400'}`}>{listing.status}</span>
                       {(() => {
-                        const expiryDate = listing.expiresAt ? new Date(listing.expiresAt) : new Date(new Date(listing.createdAt || Date.now()).getTime() + 30 * 24 * 60 * 60 * 1000);
+                        const expiryDate = listing.expiresAt ? new Date(listing.expiresAt) : new Date(new Date(listing.createdAt || Date.now()).getTime() + 45 * 24 * 60 * 60 * 1000);
                         const isExpired = expiryDate < new Date();
                         const isExpiringSoon = !isExpired && (expiryDate.getTime() - Date.now() < 7 * 24 * 60 * 60 * 1000);
                         return (
