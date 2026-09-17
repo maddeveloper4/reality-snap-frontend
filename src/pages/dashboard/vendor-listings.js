@@ -4,7 +4,7 @@ import Link from 'next/link';
 import { useAuth } from '@/context/AuthContext';
 import { vendorAPI } from '@/services/api';
 import { VENDOR_CATEGORIES } from '@/utils/dashboardNav';
-import { FiEye, FiEdit2, FiTrash2, FiPlus, FiCalendar, FiX } from 'react-icons/fi';
+import { FiEye, FiEdit2, FiTrash2, FiPlus, FiCalendar, FiX, FiStar } from 'react-icons/fi';
 import toast from 'react-hot-toast';
 
 export default function VendorListingsPage() {
@@ -120,8 +120,8 @@ export default function VendorListingsPage() {
                     <tr className="border-b border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-900/40">
                       <th className="text-left px-4 py-3 font-medium text-slate-500 dark:text-slate-400">Business</th>
                       <th className="text-left px-4 py-3 font-medium text-slate-500 dark:text-slate-400">Category</th>
-                      <th className="text-left px-4 py-3 font-medium text-slate-500 dark:text-slate-400">Views</th>
-                      <th className="text-left px-4 py-3 font-medium text-slate-500 dark:text-slate-400">Inquiries</th>
+                      <th className="text-left px-4 py-3 font-medium text-slate-500 dark:text-slate-400">Rating</th>
+                      <th className="text-left px-4 py-3 font-medium text-slate-500 dark:text-slate-400">Reviews</th>
                       <th className="text-right px-4 py-3 font-medium text-slate-500 dark:text-slate-400">Actions</th>
                     </tr>
                   </thead>
@@ -132,8 +132,11 @@ export default function VendorListingsPage() {
                         <td className="px-4 py-3 text-slate-600 dark:text-slate-300">
                           {VENDOR_CATEGORIES.find((c) => c.id === listing.category)?.name || listing.category}
                         </td>
-                        <td className="px-4 py-3 text-slate-600 dark:text-slate-300">{listing.views || 0}</td>
-                        <td className="px-4 py-3 text-slate-600 dark:text-slate-300">{listing.inquiries || 0}</td>
+                        <td className="px-4 py-3 text-slate-600 dark:text-slate-300 flex items-center gap-1">
+                          <FiStar className="text-amber-400 fill-amber-400" size={14} /> 
+                          {listing.rating || 0}
+                        </td>
+                        <td className="px-4 py-3 text-slate-600 dark:text-slate-300">{listing.reviewCount || 0}</td>
                         <td className="px-4 py-3">
                           <div className="flex items-center justify-end gap-2">
                             <button onClick={() => handleOpenSlots(listing._id)} className="p-2 rounded-lg text-brand-600 hover:bg-brand-50 dark:hover:bg-brand-900/20" title="Manage Slots">

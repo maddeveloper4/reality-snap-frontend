@@ -8,7 +8,7 @@ import toast from 'react-hot-toast';
 export default function NewTicketPage() {
   const router = useRouter();
   const { user, loading: authLoading } = useAuth();
-  
+
   const [form, setForm] = useState({
     name: '',
     email: '',
@@ -55,12 +55,12 @@ export default function NewTicketPage() {
   return (
     <div className="min-h-screen bg-slate-50 dark:bg-[var(--background)]">
       <div className="flex flex-col lg:flex-row gap-8 px-4 lg:px-8 py-8 max-w-7xl mx-auto">
-                
+
         <main className="flex-1 p-6 lg:p-8 bg-white dark:bg-slate-800 rounded-2xl border border-slate-200 dark:border-slate-700">
           <button onClick={() => router.back()} className="flex items-center gap-2 text-sm text-slate-500 dark:text-slate-400 hover:text-brand-600 mb-6 transition-colors">
             <FiArrowLeft /> Back to Support
           </button>
-          
+
           <div className="mb-8">
             <h1 className="text-2xl font-bold text-slate-900 dark:text-white">Create New Ticket</h1>
             <p className="text-sm text-slate-500 dark:text-slate-400">We're here to help. Please provide details about your issue.</p>
