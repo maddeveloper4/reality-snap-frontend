@@ -2,10 +2,11 @@ import { useEffect, useState } from 'react';
 import { useRouter } from 'next/router';
 import { useAuth } from '@/context/AuthContext';
 
-import { builderAPI } from '@/services/api';
+import { builderAPI, uploadAPI } from '@/services/api';
 import toast from 'react-hot-toast';
-import { FiPlus, FiTrash2, FiAward, FiCheckCircle, FiEdit2, FiX } from 'react-icons/fi';
+import { FiPlus, FiTrash2, FiAward, FiCheckCircle, FiEdit2, FiX, FiImage, FiUploadCloud } from 'react-icons/fi';
 import ImageCropperModal from '@/components/common/ImageCropperModal';
+import PortfolioGallery from '@/components/common/PortfolioGallery';
 
 export default function BuilderProfilePage() {
   const router = useRouter();
@@ -31,6 +32,14 @@ export default function BuilderProfilePage() {
   const [serviceForm, setServiceForm] = useState({ name: '', description: '' });
   const [editingServiceIdx, setEditingServiceIdx] = useState(null);
   const [savingService, setSavingService] = useState(false);
+
+  // Portfolio state
+  const [showPortfolioModal, setShowPortfolioModal] = useState(false);
+  const [portfolioForm, setPortfolioForm] = useState({ title: '', description: '', completionYear: '', location: '' });
+  const [portfolioImages, setPortfolioImages] = useState([]);
+  const [uploadingPortfolioImages, setUploadingPortfolioImages] = useState(false);
+  const [savingPortfolio, setSavingPortfolio] = useState(false);
+  const [editingPortfolioId, setEditingPortfolioId] = useState(null);
 
   // Cropper State
   const [cropperState, setCropperState] = useState({
@@ -163,6 +172,67 @@ export default function BuilderProfilePage() {
       toast.success('Service removed');
     } catch (err) {
       toast.error('Failed to remove service');
+    }
+  };
+
+  const handlePortfolioImageUpload = async (e) => {
+    const files = Array.from(e.target.files);
+    if (!files.length) return;
+    setUploadingPortfolioImages(true);
+    try {
+      const formData = new FormData();
+      files.forEach(f => formData.append('images', f));
+      const res = await uploadAPI.uploadMultiple(formData);
+      const urls = (res.data.data || []).map(f => f.url || f);
+      setPortfolioImages(prev => [...prev, ...urls]);
+      toast.success(`${urls.length} image(s) uploaded`);
+    } catch (err) {
+      toast.error('Failed to upload images');
+    } finally {
+      setUploadingPortfolioImages(false);
+      e.target.value = '';
+    }
+  };
+
+  const handleSavePortfolioItem = async (e) => {
+    e.preventDefault();
+    if (!builder?._id || !portfolioForm.title.trim()) return;
+    setSavingPortfolio(true);
+    try {
+      const payload = {
+        title: portfolioForm.title.trim(),
+        description: portfolioForm.description.trim() || undefined,
+        completionYear: portfolioForm.completionYear ? Number(portfolioForm.completionYear) : undefined,
+        location: portfolioForm.location.trim() || undefined,
+        images: portfolioImages,
+      };
+      if (editingPortfolioId) {
+        await builderAPI.updatePortfolioItem(builder._id, editingPortfolioId, payload);
+        toast.success('Portfolio item updated!');
+      } else {
+        await builderAPI.addPortfolioItem(builder._id, payload);
+        toast.success('Portfolio item added!');
+      }
+      setShowPortfolioModal(false);
+      setPortfolioForm({ title: '', description: '', completionYear: '', location: '' });
+      setPortfolioImages([]);
+      setEditingPortfolioId(null);
+      fetchProfile();
+    } catch (err) {
+      toast.error(err.response?.data?.message || 'Failed to save portfolio item');
+    } finally {
+      setSavingPortfolio(false);
+    }
+  };
+
+  const handleDeletePortfolioItem = async (portfolioId) => {
+    if (!window.confirm('Remove this portfolio project?')) return;
+    try {
+      await builderAPI.deletePortfolioItem(builder._id, portfolioId);
+      toast.success('Portfolio item removed');
+      fetchProfile();
+    } catch (err) {
+      toast.error('Failed to remove portfolio item');
     }
   };
 
@@ -467,6 +537,66 @@ export default function BuilderProfilePage() {
                 </div>
               )}
             </div>
+            {/* Portfolio Section */}
+            <div className="bg-white dark:bg-slate-800 rounded-2xl border border-slate-200 dark:border-slate-700 p-8 shadow-sm mt-8">
+              <div className="flex justify-between items-center mb-6">
+                <div>
+                  <h2 className="text-xl font-bold text-slate-900 dark:text-white flex items-center gap-2">
+                    <FiImage className="text-brand-600" /> Portfolio
+                  </h2>
+                  <p className="text-sm text-slate-500 dark:text-slate-400">Showcase your completed projects with images</p>
+                </div>
+                <button
+                  onClick={() => { setPortfolioForm({ title: '', description: '', completionYear: '', location: '' }); setPortfolioImages([]); setEditingPortfolioId(null); setShowPortfolioModal(true); }}
+                  className="bg-brand-50 hover:bg-brand-100 text-brand-700 px-4 py-2 rounded-xl text-sm font-bold flex items-center gap-2 transition-colors"
+                >
+                  <FiPlus /> Add Project
+                </button>
+              </div>
+
+              {builder.portfolio?.length > 0 ? (
+                <div className="grid sm:grid-cols-2 gap-6">
+                  {builder.portfolio.map((item) => (
+                    <div key={item._id} className="border border-slate-200 dark:border-slate-700 rounded-xl overflow-hidden">
+                      {item.images?.length > 0 && (
+                        <div className="grid grid-cols-3 gap-1 h-32">
+                          {item.images.slice(0, 3).map((img, i) => (
+                            <img key={i} src={img} alt={item.title} className="w-full h-full object-cover" />
+                          ))}
+                        </div>
+                      )}
+                      <div className="p-4">
+                        <h3 className="font-bold text-slate-900 dark:text-white text-sm mb-1">{item.title}</h3>
+                        {item.description && <p className="text-xs text-slate-500 dark:text-slate-400 mb-2">{item.description}</p>}
+                        <div className="flex items-center gap-3 text-xs text-slate-400">
+                          {item.location && <span>📍 {item.location}</span>}
+                          {item.completionYear && <span>📅 {item.completionYear}</span>}
+                          {item.images?.length > 0 && <span>🖼 {item.images.length} photos</span>}
+                        </div>
+                        <div className="mt-3 flex justify-end gap-2">
+                          <button
+                            onClick={() => { setPortfolioForm({ title: item.title, description: item.description || '', completionYear: item.completionYear || '', location: item.location || '' }); setPortfolioImages(item.images || []); setEditingPortfolioId(item._id); setShowPortfolioModal(true); }}
+                            className="text-brand-600 hover:text-brand-700 text-xs font-bold flex items-center gap-1"
+                          >
+                            <FiEdit2 size={12} /> Edit
+                          </button>
+                          <button
+                            onClick={() => handleDeletePortfolioItem(item._id)}
+                            className="text-red-500 hover:text-red-700 text-xs font-bold flex items-center gap-1"
+                          >
+                            <FiTrash2 size={12} /> Remove
+                          </button>
+                        </div>
+                      </div>
+                    </div>
+                  ))}
+                </div>
+              ) : (
+                <div className="text-center py-8 border-2 border-dashed border-slate-200 dark:border-slate-700 rounded-xl">
+                  <p className="text-sm text-slate-500 dark:text-slate-400">No portfolio projects added yet. Showcase your best work!</p>
+                </div>
+              )}
+            </div>
           </div>
         </main>
       </div>
@@ -725,6 +855,62 @@ export default function BuilderProfilePage() {
                 <button type="submit" disabled={savingService} className="flex-1 py-3 bg-brand-600 text-white font-bold text-sm hover:bg-brand-700 rounded-xl transition-colors disabled:opacity-50">
                   {savingService ? 'Saving...' : editingServiceIdx !== null ? 'Update Service' : 'Add Service'}
                 </button>
+              </div>
+            </form>
+          </div>
+        </div>
+      )}
+
+      {/* Portfolio Add/Edit Modal */}
+      {showPortfolioModal && (
+        <div className="fixed inset-0 z-[9999] flex items-center justify-center p-4 bg-black/60 backdrop-blur-sm">
+          <div className="bg-white dark:bg-slate-800 rounded-2xl w-full max-w-lg overflow-hidden shadow-2xl flex flex-col max-h-[90vh]">
+            <div className="flex justify-between items-center p-6 border-b border-slate-100 dark:border-slate-700">
+              <h3 className="font-bold text-xl text-slate-900 dark:text-white">{editingPortfolioId ? 'Edit Project' : 'Add Portfolio Project'}</h3>
+              <button onClick={() => setShowPortfolioModal(false)} className="text-slate-400 hover:text-slate-600"><FiX size={22} /></button>
+            </div>
+            <form onSubmit={handleSavePortfolioItem} className="p-6 overflow-y-auto flex-1 space-y-4">
+              <div>
+                <label className="block text-sm font-medium text-slate-700 dark:text-slate-300 mb-1">Project Title <span className="text-red-500">*</span></label>
+                <input required type="text" value={portfolioForm.title} onChange={(e) => setPortfolioForm({ ...portfolioForm, title: e.target.value })} placeholder="e.g. Prestige Lake Ridge" className="w-full px-4 py-2.5 bg-slate-50 dark:bg-slate-900 border border-slate-200 dark:border-slate-700 rounded-xl focus:outline-none focus:ring-2 focus:ring-brand-500 text-slate-900 dark:text-white text-sm" />
+              </div>
+              <div>
+                <label className="block text-sm font-medium text-slate-700 dark:text-slate-300 mb-1">Description</label>
+                <textarea rows="3" value={portfolioForm.description} onChange={(e) => setPortfolioForm({ ...portfolioForm, description: e.target.value })} placeholder="Brief about the project..." className="w-full px-4 py-2.5 bg-slate-50 dark:bg-slate-900 border border-slate-200 dark:border-slate-700 rounded-xl focus:outline-none focus:ring-2 focus:ring-brand-500 text-slate-900 dark:text-white text-sm resize-none" />
+              </div>
+              <div className="grid grid-cols-2 gap-4">
+                <div>
+                  <label className="block text-sm font-medium text-slate-700 dark:text-slate-300 mb-1">Location</label>
+                  <input type="text" value={portfolioForm.location} onChange={(e) => setPortfolioForm({ ...portfolioForm, location: e.target.value })} placeholder="e.g. Bangalore" className="w-full px-4 py-2.5 bg-slate-50 dark:bg-slate-900 border border-slate-200 dark:border-slate-700 rounded-xl focus:outline-none focus:ring-2 focus:ring-brand-500 text-slate-900 dark:text-white text-sm" />
+                </div>
+                <div>
+                  <label className="block text-sm font-medium text-slate-700 dark:text-slate-300 mb-1">Completion Year</label>
+                  <input type="number" value={portfolioForm.completionYear} onChange={(e) => setPortfolioForm({ ...portfolioForm, completionYear: e.target.value })} placeholder="e.g. 2023" min="1990" max={new Date().getFullYear() + 5} className="w-full px-4 py-2.5 bg-slate-50 dark:bg-slate-900 border border-slate-200 dark:border-slate-700 rounded-xl focus:outline-none focus:ring-2 focus:ring-brand-500 text-slate-900 dark:text-white text-sm" />
+                </div>
+              </div>
+              <div>
+                <label className="block text-sm font-medium text-slate-700 dark:text-slate-300 mb-2">Project Images</label>
+                {portfolioImages.length > 0 && (
+                  <div className="grid grid-cols-4 gap-2 mb-3">
+                    {portfolioImages.map((img, i) => (
+                      <div key={i} className="relative group aspect-square rounded-lg overflow-hidden border border-slate-200 dark:border-slate-700">
+                        <img src={img} alt="" className="w-full h-full object-cover" />
+                        <button type="button" onClick={() => setPortfolioImages(prev => prev.filter((_, idx) => idx !== i))} className="absolute top-1 right-1 bg-red-500 text-white rounded-full p-0.5 opacity-0 group-hover:opacity-100 transition-opacity">
+                          <FiX size={10} />
+                        </button>
+                      </div>
+                    ))}
+                  </div>
+                )}
+                <label className="flex items-center gap-2 cursor-pointer px-4 py-2.5 border-2 border-dashed border-slate-200 dark:border-slate-700 rounded-xl hover:border-brand-400 transition-colors text-sm text-slate-500 dark:text-slate-400">
+                  <FiUploadCloud size={18} />
+                  {uploadingPortfolioImages ? 'Uploading...' : 'Upload Images (multiple)'}
+                  <input type="file" accept="image/*" multiple onChange={handlePortfolioImageUpload} disabled={uploadingPortfolioImages} className="hidden" />
+                </label>
+              </div>
+              <div className="flex justify-end gap-3 pt-4 border-t border-slate-100 dark:border-slate-700">
+                <button type="button" onClick={() => setShowPortfolioModal(false)} className="px-5 py-2.5 text-sm font-bold text-slate-600 dark:text-slate-300 bg-slate-100 dark:bg-slate-700 hover:bg-slate-200 rounded-xl transition-colors">Cancel</button>
+                <button type="submit" disabled={savingPortfolio || uploadingPortfolioImages} className="px-5 py-2.5 text-sm font-bold text-white bg-brand-600 hover:bg-brand-700 rounded-xl transition-colors disabled:opacity-50">{savingPortfolio ? 'Saving...' : editingPortfolioId ? 'Update Project' : 'Add Project'}</button>
               </div>
             </form>
           </div>
