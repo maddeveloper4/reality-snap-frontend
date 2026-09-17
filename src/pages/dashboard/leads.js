@@ -6,8 +6,6 @@ import { leadAPI, vendorInquiryAPI } from '@/services/api';
 import { timeAgo } from '@/utils/cn';
 import { FiBarChart2, FiUsers, FiSettings, FiList, FiDollarSign, FiPlus, FiEdit2, FiTrash2, FiEye, FiHome, FiHeart, FiPhone, FiMail, FiDownload, FiFilter, FiCheck, FiStar, FiZap, FiAward, FiLock, FiUnlock, FiBell, FiMoreVertical, FiMapPin, FiCheckCircle, FiClock, FiSearch, FiChevronDown, FiUploadCloud, FiMessageSquare } from 'react-icons/fi';
 import toast from 'react-hot-toast';
-import LeadsMarketplace from '@/components/dashboard/LeadsMarketplace';
-
 
 const statusColors = {
   new: 'bg-brand-100 text-brand-700',
@@ -30,7 +28,6 @@ export default function DashboardLeads() {
   const [searchTerm, setSearchTerm] = useState('');
   const [startDate, setStartDate] = useState('');
   const [endDate, setEndDate] = useState('');
-  const [activeTab, setActiveTab] = useState('pipeline');
 
   const [debouncedSearch, setDebouncedSearch] = useState('');
 
@@ -111,37 +108,7 @@ export default function DashboardLeads() {
             </button>
           </div>
 
-          {/* Tab Navigation */}
-          <div className="flex items-center gap-2 p-1 bg-slate-200/50 dark:bg-slate-800 rounded-xl max-w-fit mb-8">
-            <button
-              onClick={() => setActiveTab('pipeline')}
-              className={`px-6 py-2.5 rounded-lg text-sm font-bold transition-all ${
-                activeTab === 'pipeline' 
-                  ? 'bg-white dark:bg-slate-900 text-brand-600 dark:text-brand-400 shadow-sm' 
-                  : 'text-slate-600 dark:text-slate-400 hover:text-slate-900 dark:hover:text-white hover:bg-white/50 dark:hover:bg-slate-700/50'
-              }`}
-            >
-              My Pipeline
-            </button>
-            <button
-              onClick={() => setActiveTab('marketplace')}
-              className={`px-6 py-2.5 rounded-lg text-sm font-bold transition-all flex items-center gap-2 ${
-                activeTab === 'marketplace' 
-                  ? 'bg-white dark:bg-slate-900 text-brand-600 dark:text-brand-400 shadow-sm' 
-                  : 'text-slate-600 dark:text-slate-400 hover:text-slate-900 dark:hover:text-white hover:bg-white/50 dark:hover:bg-slate-700/50'
-              }`}
-            >
-              <FiUnlock size={14} />
-              Marketplace
-            </button>
-          </div>
-
-          {/* Content Area */}
-          {activeTab === 'marketplace' ? (
-            <LeadsMarketplace onPurchaseSuccess={fetchLeads} />
-          ) : (
-            <>
-              {/* Analytics Header (Only in Pipeline view) */}
+          {/* Analytics Header */}
           <div className="grid grid-cols-2 md:grid-cols-4 gap-4 mb-8">
             <div className="bg-white dark:bg-slate-900 p-5 rounded-xl border border-slate-200 dark:border-slate-700 shadow-sm">
               <div className="flex items-center gap-3 text-slate-500 dark:text-slate-400 mb-2">
@@ -339,8 +306,6 @@ export default function DashboardLeads() {
               </div>
             );
           })()}
-          </>
-          )}
         </main>
       </div>
     </div>
