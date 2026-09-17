@@ -9,6 +9,8 @@ import { FiArrowRight, FiArrowLeft, FiBarChart2, FiUsers, FiSettings, FiList, Fi
 import toast from 'react-hot-toast';
 import CompletionIndicator from '@/components/common/CompletionIndicator';
 
+
+
 /**
  * Create / edit a development. Builders only — the API derives the owning
  * Builder profile from the session, so this form never asks for it.
@@ -270,8 +272,8 @@ export default function DashboardProject() {
     } catch (err) { alert('Failed to add bank partner'); }
   };
 
-  if (authLoading) return;
-    if (!user) return null;
+  if (authLoading) return null;
+  if (!user) return null;
 
   return (
     <div className="min-h-screen bg-slate-50 dark:bg-[#112240] flex flex-col">
@@ -279,21 +281,17 @@ export default function DashboardProject() {
                 
         <main className="flex-1 p-6 md:p-10 border-l border-slate-200 dark:border-white/5 min-w-0">
           <div className="max-w-4xl mx-auto">
-          <h1 className="text-2xl font-bold text-ink-900 dark:text-white mb-1">
-            {editId ? 'Edit Project' : 'Create Project'}
-          </h1>
-          <p className="text-sm text-ink-400 mb-6">
-            Step {step + 1} of {STEPS.length} — {STEPS[step]}
-          </p>
-
-          <div className="flex gap-2 mb-6">
-            {STEPS.map((label, i) => (
-              <div
-                key={label}
-                className={`h-1.5 flex-1 rounded-full ${i <= step ? 'bg-brand-500' : 'bg-ink-100 dark:bg-white dark:bg-[#0D1931]'}`}
-              />
-            ))}
-          </div>
+            <div className="flex items-center justify-between mb-2">
+              <h1 className="text-2xl font-bold text-ink-900 dark:text-white">
+                {editId ? 'Edit Project' : 'Create Project'}
+              </h1>
+              <div className="scale-90 origin-right">
+                <CompletionIndicator percentage={calculateProgress()} />
+              </div>
+            </div>
+            <p className="text-sm text-ink-400 mb-6">
+              Step {step + 1} of {STEPS.length} — {STEPS[step]}
+            </p>
 
           <div className="rounded-2xl border border-ink-100 dark:border-white/10 bg-white dark:bg-[var(--card)] p-5 md:p-6">
             {step === 0 && (

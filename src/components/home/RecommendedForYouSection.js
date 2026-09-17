@@ -18,8 +18,8 @@ export default function RecommendedForYouSection({ recommendations }) {
               </div>
               <span className="text-sm font-bold text-brand-600 uppercase tracking-wider">AI Powered</span>
             </div>
-            <h2 className="text-3xl font-bold text-slate-900 dark:text-[#B8CDF4] mb-2">Recommended For You</h2>
-            <p className="text-slate-600 dark:text-[#B8CDF4] max-w-2xl">Based on your search history and preferences, our AI suggests these properties might be a perfect match.</p>
+            <h2 className="text-3xl font-bold text-slate-900 dark:text-[#0D1931] dark:text-[#B8CDF4] mb-2">Recommended For You</h2>
+            <p className="text-slate-600 dark:text-[#0D1931] dark:text-[#B8CDF4] max-w-2xl">Based on your search history and preferences, our AI suggests these properties might be a perfect match.</p>
           </div>
           <Link href="/properties" className="mt-4 md:mt-0 text-brand-600 font-bold hover:text-brand-700 flex items-center gap-1 group text-sm">
             See all matches <FiArrowRight className="group-hover:translate-x-1 transition-transform" />
