@@ -221,22 +221,35 @@ export default function DashboardListings() {
                         </div>
                       </td>
                       <td className="p-4">
-                        <select
-                          value={property.status}
-                          onChange={(e) => handleStatusChange(property._id, e.target.value)}
-                          className={`text-xs font-bold px-3 py-1.5 rounded-full border-none focus:ring-2 focus:ring-brand-500 outline-none ${
-                            property.status === 'available' ? 'bg-green-100 text-green-700 dark:bg-green-900/30 dark:text-green-400' :
-                            property.status === 'in-auction' ? 'bg-purple-100 text-purple-700 dark:bg-purple-900/30 dark:text-purple-400' :
-                            (property.status === 'sold' || property.status === 'rented') ? 'bg-slate-100 dark:bg-slate-800 text-slate-700 dark:bg-slate-700 dark:text-slate-300' :
-                            'bg-amber-100 text-amber-700 dark:bg-amber-900/30 dark:text-amber-400'
-                          }`}
-                        >
-                          <option value="available">Available</option>
-                          <option value="pending">Pending</option>
-                          <option value="sold">Sold</option>
-                          <option value="rented">Rented</option>
-                          <option value="in-auction" disabled>In Auction</option>
-                        </select>
+                        {user?.role === 'admin' ? (
+                          <select
+                            value={property.status}
+                            onChange={(e) => handleStatusChange(property._id, e.target.value)}
+                            className={`text-xs font-bold px-3 py-1.5 rounded-full border-none focus:ring-2 focus:ring-brand-500 outline-none cursor-pointer ${
+                              property.status === 'available' ? 'bg-green-100 text-green-700 dark:bg-green-900/30 dark:text-green-400' :
+                              property.status === 'in-auction' ? 'bg-purple-100 text-purple-700 dark:bg-purple-900/30 dark:text-purple-400' :
+                              (property.status === 'sold' || property.status === 'rented') ? 'bg-slate-100 dark:bg-slate-800 text-slate-700 dark:bg-slate-700 dark:text-slate-300' :
+                              'bg-amber-100 text-amber-700 dark:bg-amber-900/30 dark:text-amber-400'
+                            }`}
+                          >
+                            <option value="available">Available</option>
+                            <option value="pending">Pending</option>
+                            <option value="sold">Sold</option>
+                            <option value="rented">Rented</option>
+                            <option value="in-auction" disabled>In Auction</option>
+                          </select>
+                        ) : (
+                          <span
+                            className={`inline-block text-xs font-bold px-3 py-1.5 rounded-full ${
+                              property.status === 'available' ? 'bg-green-100 text-green-700 dark:bg-green-900/30 dark:text-green-400' :
+                              property.status === 'in-auction' ? 'bg-purple-100 text-purple-700 dark:bg-purple-900/30 dark:text-purple-400' :
+                              (property.status === 'sold' || property.status === 'rented') ? 'bg-slate-100 dark:bg-slate-800 text-slate-700 dark:bg-slate-700 dark:text-slate-300' :
+                              'bg-amber-100 text-amber-700 dark:bg-amber-900/30 dark:text-amber-400'
+                            }`}
+                          >
+                            <span className="capitalize">{property.status.replace('-', ' ')}</span>
+                          </span>
+                        )}
                       </td>
                       <td className="p-4">
                         <div className="flex flex-col gap-1">
