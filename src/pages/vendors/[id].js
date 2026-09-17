@@ -371,7 +371,7 @@ export default function VendorDetailPage() {
 
       {/* Media Lightbox */}
       {selectedMedia && (
-        <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/90 backdrop-blur-sm" onClick={() => setSelectedMedia(null)}>
+        <div className="fixed inset-0 z-[9999] flex items-center justify-center p-4 bg-black/90 backdrop-blur-sm" onClick={() => setSelectedMedia(null)}>
           <button className="absolute top-6 right-6 text-white hover:text-red-500 transition-colors" onClick={() => setSelectedMedia(null)}><FiX size={32} /></button>
           <div className="max-w-5xl w-full max-h-[90vh] flex items-center justify-center" onClick={e => e.stopPropagation()}>
             {selectedMedia.type === 'video' ? (

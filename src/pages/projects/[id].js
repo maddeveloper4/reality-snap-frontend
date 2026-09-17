@@ -412,7 +412,7 @@ export default function ProjectDetailPage() {
       </div>
 
       {showMapModal && (
-        <div className="fixed inset-0 z-[500] flex items-center justify-center bg-slate-900/80 p-4 sm:p-8 backdrop-blur-sm">
+        <div className="fixed inset-0 z-[9999] flex items-center justify-center bg-slate-900/80 p-4 sm:p-8 backdrop-blur-sm">
           <div className="bg-white dark:bg-slate-900 w-full h-full max-w-6xl rounded-2xl overflow-hidden shadow-2xl relative flex flex-col">
             <div className="flex justify-between items-center p-4 border-b border-slate-100 dark:border-slate-800/50">
               <h3 className="font-bold text-lg">Project Location</h3>
@@ -431,7 +431,7 @@ export default function ProjectDetailPage() {
       )}
 
       {showVisitModal && (
-        <div className="fixed inset-0 z-[600] flex items-center justify-center bg-slate-900/60 p-4 backdrop-blur-sm" onClick={() => setShowVisitModal(false)}>
+        <div className="fixed inset-0 z-[9999] flex items-center justify-center bg-slate-900/60 p-4 backdrop-blur-sm" onClick={() => setShowVisitModal(false)}>
           <div className="bg-white dark:bg-slate-900 rounded-2xl p-6 md:p-8 w-full max-w-md shadow-2xl" onClick={e => e.stopPropagation()}>
             <h3 className="text-xl font-bold text-[#1D293D] mb-6">Request Site Visit</h3>
             <div className="space-y-4 max-h-[60vh] overflow-y-auto px-1">

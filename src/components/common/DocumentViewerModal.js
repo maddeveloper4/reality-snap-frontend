@@ -25,7 +25,7 @@ export default function DocumentViewerModal({ documentUrl, documentName, isOpen,
   const isImage = documentUrl.match(/\.(jpeg|jpg|gif|png|webp)$/i) != null;
 
   return (
-    <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/80 backdrop-blur-sm transition-opacity">
+    <div className="fixed inset-0 z-[9999] flex items-center justify-center p-4 bg-black/80 backdrop-blur-sm transition-opacity">
       {/* Click outside to close */}
       <div className="absolute inset-0" onClick={onClose} />
 

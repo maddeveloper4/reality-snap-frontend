@@ -39,7 +39,7 @@ export default function CookieConsent() {
   if (!visible) return null;
 
   return (
-    <div className="fixed inset-x-0 bottom-0 z-[60] p-3 sm:p-4">
+    <div className="fixed inset-x-0 bottom-0 z-[9999] p-3 sm:p-4">
       <div className="max-w-4xl mx-auto bg-white dark:bg-slate-800 rounded-2xl shadow-2xl border border-slate-200 dark:border-slate-700 overflow-hidden">
         <div className="p-5 sm:p-6">
           <div className="flex items-start gap-4">

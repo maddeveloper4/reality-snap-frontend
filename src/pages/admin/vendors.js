@@ -172,7 +172,7 @@ export default function AdminVendors() {
 
       {/* View Modal */}
       {selectedKycItem && !isRejectDialogOpen && (
-        <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/50 backdrop-blur-sm">
+        <div className="fixed inset-0 z-[9999] flex items-center justify-center p-4 bg-black/50 backdrop-blur-sm">
           <div className="bg-white dark:bg-[var(--card)] rounded-2xl w-full max-w-4xl max-h-[90vh] overflow-hidden flex flex-col shadow-xl relative">
             <div className="p-6 border-b border-ink-100 dark:border-white/10 shrink-0 flex justify-between items-center">
               <h2 className="text-xl font-bold">KYC Details</h2>
@@ -252,7 +252,7 @@ export default function AdminVendors() {
 
       {/* Reject Reason Dialog */}
       {isRejectDialogOpen && (
-        <div className="fixed inset-0 z-[60] flex items-center justify-center p-4 bg-black/50 backdrop-blur-sm">
+        <div className="fixed inset-0 z-[9999] flex items-center justify-center p-4 bg-black/50 backdrop-blur-sm">
           <div className="bg-white dark:bg-[var(--card)] rounded-2xl w-full max-w-md p-6 shadow-xl relative">
             <h2 className="text-xl font-bold mb-4 text-orange-600 dark:text-orange-400">Reject KYC</h2>
             <p className="text-sm text-ink-600 dark:text-slate-300 mb-4">Please specify a reason for rejecting this KYC submission.</p>

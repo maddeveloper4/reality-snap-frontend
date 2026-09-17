@@ -133,7 +133,7 @@ export default function PropertyHero({
                     </div>
                     {showTypeDropdown && (
                       <>
-                        <div className="fixed inset-0 z-40" onClick={() => setShowTypeDropdown(false)}></div>
+                        <div className="fixed inset-0 z-[9999]" onClick={() => setShowTypeDropdown(false)}></div>
                         <div className="absolute top-full left-0 mt-2 w-48 bg-white dark:bg-slate-900 rounded-xl shadow-xl border border-slate-100 dark:border-slate-800 py-2 z-50">
                           {propertyTypes.map((type) => (
                             <div

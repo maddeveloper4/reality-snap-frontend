@@ -202,7 +202,7 @@ export default function AdminBackups() {
 
       {/* Confirmation Modal */}
       {confirmModal.show && (
-        <div className="fixed inset-0 z-[100] flex items-center justify-center p-4 bg-ink-900/50 backdrop-blur-sm">
+        <div className="fixed inset-0 z-[9999] flex items-center justify-center p-4 bg-ink-900/50 backdrop-blur-sm">
           <div className="bg-white dark:bg-ink-900 rounded-2xl p-6 max-w-md w-full shadow-2xl border border-ink-100 dark:border-ink-800">
             <div className="flex items-start gap-4">
               <div className={`p-3 rounded-full ${confirmModal.action === 'delete' ? 'bg-red-100 text-red-600 dark:bg-red-500/20' : 'bg-orange-100 text-orange-600 dark:bg-orange-500/20'}`}>

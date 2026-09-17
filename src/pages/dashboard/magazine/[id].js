@@ -450,7 +450,7 @@ export default function ArticleEditor() {
 
       {/* FULL SCREEN PREVIEW MODAL */}
       {showPreview && (
-        <div className="fixed inset-0 z-[100] bg-slate-100 dark:bg-slate-800 flex flex-col overflow-hidden">
+        <div className="fixed inset-0 z-[9999] bg-slate-100 dark:bg-slate-800 flex flex-col overflow-hidden">
           <div className="bg-white dark:bg-slate-900 border-b border-slate-200 dark:border-slate-800 px-6 py-4 flex items-center justify-between shadow-sm z-10">
             <div className="flex items-center gap-4">
               <button

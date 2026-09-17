@@ -5,7 +5,7 @@ export function BuilderReviewModal({ show, onClose, onSubmit, reviewForm, setRev
   if (!show) return null;
   const months = ['January','February','March','April','May','June','July','August','September','October','November','December'];
   return (
-    <div className="fixed inset-0 z-[200] flex items-center justify-center p-4 bg-black/50 backdrop-blur-sm">
+    <div className="fixed inset-0 z-[9999] flex items-center justify-center p-4 bg-black/50 backdrop-blur-sm">
       <div className="bg-white rounded-[24px] w-full max-w-md p-8 relative shadow-2xl">
         <button onClick={onClose} className="absolute top-6 right-6 text-slate-400 hover:text-[#1D293D]" disabled={submitting}><FiX size={24} /></button>
         <h3 className="text-2xl font-bold text-[#1D293D] mb-2">{editingId ? 'Edit Review' : 'Add a Review'}</h3>
@@ -65,7 +65,7 @@ export function BuilderReviewModal({ show, onClose, onSubmit, reviewForm, setRev
 export function BuilderQAModal({ show, onClose, onSubmit, qaForm, setQaForm, submitting }) {
   if (!show) return null;
   return (
-    <div className="fixed inset-0 z-[200] flex items-center justify-center p-4 bg-black/50 backdrop-blur-sm">
+    <div className="fixed inset-0 z-[9999] flex items-center justify-center p-4 bg-black/50 backdrop-blur-sm">
       <div className="bg-white rounded-[24px] w-full max-w-md p-8 relative shadow-2xl">
         <button onClick={onClose} className="absolute top-6 right-6 text-slate-400 hover:text-[#1D293D]"><FiX size={24} /></button>
         <h3 className="text-2xl font-bold text-[#1D293D] mb-2">Ask a Question</h3>

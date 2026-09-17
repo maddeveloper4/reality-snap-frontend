@@ -288,7 +288,7 @@ export default function AdminUsers() {
           </div>
 
           {showModal && (
-            <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/50 backdrop-blur-sm animate-fade-in">
+            <div className="fixed inset-0 z-[9999] flex items-center justify-center bg-black/50 backdrop-blur-sm animate-fade-in">
               <div className="bg-white dark:bg-slate-800 rounded-xl p-6 w-full max-w-md shadow-2xl animate-slide-up-subtle">
                 <div className="flex justify-between items-center mb-4">
                   <h2 className="text-xl font-bold text-slate-900 dark:text-white">
