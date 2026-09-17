@@ -26,7 +26,7 @@ export default function PropertyHero({
   ];
 
   return (
-    <div className="relative flex flex-col justify-center w-full min-h-[calc(100vh-72px)] max-h-[800px] lg:min-h-[600px]">
+    <div className="relative flex flex-col justify-center w-full min-h-[calc(100vh-72px)]">
       <div className="absolute inset-0 z-0">
         <img
           src={isRent ? "https://real-estate-marketplace-uploads.s3.ap-south-1.amazonaws.com/static-assets/images/rent-hero.jpg" : "https://real-estate-marketplace-uploads.s3.ap-south-1.amazonaws.com/static-assets/images/banners/hero-bg.png"}

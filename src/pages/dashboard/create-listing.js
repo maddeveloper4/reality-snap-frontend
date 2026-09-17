@@ -7,6 +7,7 @@ import { HYDERABAD_LOCALITIES, CITY, STATE } from '@/utils/locations';
 import toast from 'react-hot-toast';
 import { FiArrowLeft, FiArrowRight, FiUpload, FiX, FiLock, FiMapPin, FiCommand, FiStar, FiCheckCircle, FiShield, FiZap, FiCheck, FiUploadCloud } from 'react-icons/fi';
 import { HighlightLocationIcon, HighlightLayoutIcon, HighlightLuxuryIcon, HighlightCheckIcon, HighlightShieldIcon, HighlightZapIcon } from '@/components/property/HighlightIcons';
+import CompletionIndicator from '@/components/common/CompletionIndicator';
 
 import { formatPrice } from '@/utils/cn';
 
@@ -76,6 +77,41 @@ export default function CreateListingPage() {
       case 'FiZap': return <HighlightZapIcon {...props} />;
       default: return <HighlightCheckIcon {...props} />;
     }
+  };
+
+  const calculateProgress = () => {
+    const requiredFields = [
+      form.listingType,
+      form.propertyType,
+      form.title,
+      form.description,
+      form.price,
+      form.size,
+      form.address?.locality,
+      form.address?.city,
+    ];
+    
+    // Add media requirement if at least one media item exists
+    if (form.media && form.media.length > 0) {
+      requiredFields.push(true);
+    } else {
+      requiredFields.push(false);
+    }
+    
+    // Coordinates (location)
+    if (form.location?.coordinates && (form.location.coordinates[0] !== 0 || form.location.coordinates[1] !== 0)) {
+      requiredFields.push(true);
+    } else {
+      requiredFields.push(false);
+    }
+    
+    const filledCount = requiredFields.filter(field => {
+      if (typeof field === 'string') return field.trim().length > 0;
+      if (typeof field === 'number') return field > 0;
+      return !!field;
+    }).length;
+    
+    return Math.round((filledCount / requiredFields.length) * 100);
   };
 
   const handleFileUpload = async (files) => {
@@ -261,7 +297,12 @@ export default function CreateListingPage() {
         <main className="flex-1 p-6 lg:p-8">
           <div className="max-w-4xl mx-auto">
             <button onClick={() => router.back()} className="flex items-center gap-2 text-sm text-slate-500 dark:text-slate-400 hover:text-brand-600 mb-6"><FiArrowLeft /> Back</button>
-            <h1 className="text-2xl font-bold text-slate-900 dark:text-white mb-2">Create New Listing</h1>
+            <div className="flex items-center justify-between mb-2">
+              <h1 className="text-2xl font-bold text-slate-900 dark:text-white">Create New Listing</h1>
+              <div className="scale-90 origin-right">
+                <CompletionIndicator score={calculateProgress()} />
+              </div>
+            </div>
 
       {/* Progress */}
       <div className="flex items-center gap-2 mb-8 overflow-x-auto">
