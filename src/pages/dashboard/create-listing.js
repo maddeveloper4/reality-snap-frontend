@@ -1,8 +1,9 @@
 import { useState, useEffect } from 'react';
 import { useRouter } from 'next/router';
 import dynamic from 'next/dynamic';
+import Link from 'next/link';
 import { useAuth } from '@/context/AuthContext';
-import { propertyAPI, uploadAPI } from '@/services/api';
+import { propertyAPI, uploadAPI, paymentAPI } from '@/services/api';
 import { HYDERABAD_LOCALITIES, CITY, STATE } from '@/utils/locations';
 import toast from 'react-hot-toast';
 import { FiArrowLeft, FiArrowRight, FiUpload, FiX, FiLock, FiMapPin, FiCommand, FiStar, FiCheckCircle, FiShield, FiZap, FiCheck, FiUploadCloud } from 'react-icons/fi';
@@ -26,6 +27,36 @@ export default function CreateListingPage() {
   const [loading, setLoading] = useState(false);
   const [uploadProgress, setUploadProgress] = useState(0);
   const [isUploading, setIsUploading] = useState(false);
+  
+  // Quota state
+  const [quota, setQuota] = useState({ loaded: false, limit: 2, current: 0, plan: 'free' });
+  const [isUpgradeModalOpen, setIsUpgradeModalOpen] = useState(false);
+
+  useEffect(() => {
+    if (!user) return;
+    if (user.role === 'admin') {
+      setQuota({ loaded: true, limit: Infinity, current: 0, plan: 'admin' });
+      return;
+    }
+    const fetchQuota = async () => {
+      try {
+        const [subRes, listRes] = await Promise.all([
+          paymentAPI.getMySubscription().catch(() => null),
+          propertyAPI.getMyListings().catch(() => null)
+        ]);
+        
+        const plan = subRes?.data?.data?.plan || 'free';
+        const limits = { free: 2, silver: 10, gold: 50, platinum: Infinity };
+        const limit = limits[plan] || 2;
+        const current = listRes?.data?.results || listRes?.data?.data?.length || 0;
+        
+        setQuota({ loaded: true, limit, current, plan });
+      } catch (err) {
+        setQuota({ loaded: true, limit: 2, current: 0, plan: 'free' });
+      }
+    };
+    fetchQuota();
+  }, [user]);
 
   // Vendors manage service listings via the vendor flow, not property listings.
   useEffect(() => {
@@ -277,7 +308,9 @@ export default function CreateListingPage() {
       toast.success('Listing created successfully!');
       router.push(`/properties/${data.data._id}`);
     } catch (err) {
-      if (err.response?.data?.errors?.length > 0) {
+      if (err.response?.status === 403 && err.response?.data?.message?.toLowerCase().includes('quota')) {
+        setIsUpgradeModalOpen(true);
+      } else if (err.response?.data?.errors?.length > 0) {
         err.response.data.errors.forEach(e => toast.error(`${e.field}: ${e.message}`));
       } else {
         toast.error(err.response?.data?.message || 'Failed to create listing');
@@ -298,6 +331,20 @@ export default function CreateListingPage() {
         
         <main className="flex-1 p-6 lg:p-8">
           <div className="max-w-4xl mx-auto">
+            {/* Gatekeeper Banner */}
+            {quota.loaded && quota.limit !== Infinity && quota.current >= quota.limit && (
+              <div className="mb-8 p-4 bg-orange-50 dark:bg-orange-900/20 border border-orange-200 dark:border-orange-900/50 rounded-2xl flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4">
+                <div>
+                  <h4 className="font-bold text-orange-800 dark:text-orange-300 text-lg">Listing Quota Exceeded</h4>
+                  <p className="text-sm text-orange-700 dark:text-orange-400 mt-1">
+                    Your {quota.plan.toUpperCase()} plan allows up to {quota.limit} active listings. You currently have {quota.current} active/pending listings. Please upgrade your plan or archive old listings to continue.
+                  </p>
+                </div>
+                <Link href="/dashboard/subscription" className="shrink-0 px-5 py-2.5 bg-orange-600 text-white text-sm font-semibold rounded-xl hover:bg-orange-700 transition-colors shadow-sm">
+                  Upgrade Plan
+                </Link>
+              </div>
+            )}
             <button onClick={() => router.back()} className="flex items-center gap-2 text-sm text-slate-500 dark:text-[#B8CDF4] hover:text-brand-600 mb-6"><FiArrowLeft /> Back</button>
             <div className="flex items-center justify-between mb-2">
               <h1 className="text-2xl font-bold text-slate-900 dark:text-white">Create New Listing</h1>
@@ -698,14 +745,40 @@ export default function CreateListingPage() {
           ) : (
             <button onClick={handleSubmit} disabled={loading} className="px-8 py-2 bg-brand-600 text-white rounded-lg text-sm font-medium hover:bg-brand-700 disabled:opacity-50">
               {loading ? 'Publishing...' : 'Publish Listing'}
-            </button>
-          )}
-        </div>
-      </div>
-      
+              </button>
+            )}
           </div>
-        </main>
+        </div>
+        
+            </div>
+          </main>
+        </div>
+
+        {/* Upgrade Modal */}
+        {isUpgradeModalOpen && (
+          <div className="fixed inset-0 z-[999] flex items-center justify-center p-4 bg-black/60 backdrop-blur-sm">
+            <div className="bg-white dark:bg-[#112240] rounded-3xl w-full max-w-md p-8 border border-slate-200 dark:border-white/10 shadow-2xl relative">
+              <button onClick={() => setIsUpgradeModalOpen(false)} className="absolute top-4 right-4 p-2 rounded-full hover:bg-slate-100 dark:hover:bg-slate-800 text-slate-500 transition-colors">
+                <FiX size={20} />
+              </button>
+              <div className="w-16 h-16 bg-brand-50 dark:bg-brand-900/30 rounded-2xl flex items-center justify-center text-brand-600 mb-6 border border-brand-100 dark:border-brand-500/20">
+                <FiLock size={32} />
+              </div>
+              <h3 className="text-2xl font-bold text-slate-900 dark:text-white mb-3">Listing Quota Reached</h3>
+              <p className="text-slate-600 dark:text-[#B8CDF4] mb-8 leading-relaxed">
+                Your current subscription tier does not allow any more active listings. Upgrade to a premium plan to unlock more listing slots, featured placements, and premium CRM features.
+              </p>
+              <div className="flex gap-3">
+                <button onClick={() => setIsUpgradeModalOpen(false)} className="flex-1 py-3.5 font-semibold rounded-xl text-slate-700 dark:text-slate-300 hover:bg-slate-50 dark:hover:bg-slate-800 transition-colors">
+                  Cancel
+                </button>
+                <Link href="/dashboard/subscription" className="flex-1 py-3.5 text-center font-semibold rounded-xl bg-brand-600 text-white hover:bg-brand-700 transition-colors shadow-lg shadow-brand-500/30">
+                  View Plans
+                </Link>
+              </div>
+            </div>
+          </div>
+        )}
       </div>
-    </div>
-  );
-}
+    );
+  }
