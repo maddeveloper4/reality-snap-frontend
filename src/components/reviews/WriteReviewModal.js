@@ -83,6 +83,7 @@ export default function WriteReviewModal({ isOpen, onClose, targetType, targetId
             <textarea
               id="comment"
               rows={4}
+              maxLength={2000}
               value={comment}
               onChange={(e) => setComment(e.target.value)}
               placeholder="What did you like or dislike?"
