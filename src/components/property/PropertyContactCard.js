@@ -36,15 +36,17 @@ export default function PropertyContactCard({ property, contactForm, setContactF
 
       <form onSubmit={onSubmit} className="space-y-4">
         {[
-          { label: 'Name', key: 'name', type: 'text', placeholder: 'Your full name' },
+          { label: 'Name', key: 'name', type: 'text', placeholder: 'Your full name', minLength: 2, maxLength: 120 },
           { label: 'Email', key: 'email', type: 'email', placeholder: 'Your email' },
-          { label: 'Phone Number', key: 'phone', type: 'tel', placeholder: 'Your phone number' },
-        ].map(({ label, key, type, placeholder }) => (
+          { label: 'Phone Number', key: 'phone', type: 'tel', placeholder: 'Your phone number', minLength: 5, maxLength: 20 },
+        ].map(({ label, key, type, placeholder, minLength, maxLength }) => (
           <div key={key}>
-            <label className="block text-[11px] font-bold text-[#344186] mb-1.5">{label}</label>
+            <label className="block text-[11px] font-bold text-[#344186] mb-1.5">{label} <span className="text-red-500">*</span></label>
             <input
               type={type}
               required
+              minLength={minLength}
+              maxLength={maxLength}
               disabled={property.status !== 'available'}
               placeholder={placeholder}
               className="w-full px-4 py-3 bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-xl text-xs focus:outline-none focus:border-[#344186] disabled:opacity-60 shadow-sm"
@@ -56,8 +58,8 @@ export default function PropertyContactCard({ property, contactForm, setContactF
         <div>
           <label className="block text-[11px] font-bold text-[#344186] mb-1.5">Message</label>
           <textarea
-            required
             disabled={property.status !== 'available'}
+            maxLength={2000}
             rows={4}
             placeholder="Your message..."
             className="w-full px-4 py-3 bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-xl text-xs focus:outline-none focus:border-[#344186] disabled:opacity-60 resize-none shadow-sm"
