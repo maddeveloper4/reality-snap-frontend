@@ -497,6 +497,7 @@ export const uploadAPI = {
   uploadDocuments: (formData) => api.post('/upload/documents', formData, { headers: { 'Content-Type': 'multipart/form-data' } }),
   uploadBrochures: (formData) => api.post('/upload/brochures', formData, { headers: { 'Content-Type': 'multipart/form-data' } }),
   uploadPropertyVideos: (formData) => api.post('/upload/property-videos', formData, { headers: { 'Content-Type': 'multipart/form-data' } }),
+  uploadPriceSheet: (formData) => api.post('/upload/price-sheet', formData, { headers: { 'Content-Type': 'multipart/form-data' } }),
   getPresignedUrl: (data) => api.post('/upload/presigned-url', data),
   uploadDocumentSecure: (formData) => api.post('/upload/document-secure', formData, { headers: { 'Content-Type': 'multipart/form-data' } }),
   deleteFile: (key) => api.delete(`/upload/${key}`),

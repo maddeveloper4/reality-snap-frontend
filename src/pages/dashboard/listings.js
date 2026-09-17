@@ -143,6 +143,17 @@ export default function DashboardListings() {
     }
   };
 
+  const handleRelistProperty = async (id) => {
+    if (!window.confirm('Relist creates a brand-new listing with a fresh 45-day window. The expired listing will be archived. Continue?')) return;
+    try {
+      await propertyAPI.relistProperty(id);
+      toast.success('Property relisted as a new listing with fresh 45-day validity!');
+      fetchListings();
+    } catch (err) {
+      toast.error(err.response?.data?.message || 'Failed to relist property');
+    }
+  };
+
   const handleBoostListing = async (e) => {
     e.preventDefault();
     setBoosting(true);
@@ -329,9 +340,14 @@ export default function DashboardListings() {
                       <td className="p-4 text-right">
                         <div className="flex items-center justify-end gap-1">
                           {property.status === 'expired' && (
-                            <button onClick={() => handleRenewProperty(property._id)} className="p-2 rounded-lg text-green-600 hover:bg-green-50 dark:hover:bg-green-900/30 font-bold text-xs" title="Renew Listing">
-                              <span className="flex items-center gap-1"><FiRefreshCw size={14} /> Renew</span>
-                            </button>
+                            <>
+                              <button onClick={() => handleRenewProperty(property._id)} className="p-2 rounded-lg text-green-600 hover:bg-green-50 dark:hover:bg-green-900/30 font-bold text-xs" title="Renew Listing (extend same listing 45 days)">
+                                <span className="flex items-center gap-1"><FiRefreshCw size={14} /> Renew</span>
+                              </button>
+                              <button onClick={() => handleRelistProperty(property._id)} className="p-2 rounded-lg text-blue-600 hover:bg-blue-50 dark:hover:bg-blue-900/30 font-bold text-xs" title="Relist (create fresh new listing)">
+                                <span className="flex items-center gap-1"><FiPlus size={14} /> Relist</span>
+                              </button>
+                            </>
                           )}
                           <Link href={`/properties/${property._id}`} className="p-2 rounded-lg text-slate-400 hover:text-brand-600 hover:bg-brand-50 dark:hover:bg-brand-900/30 transition" title="View">
                             <FiEye size={18} />

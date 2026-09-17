@@ -37,7 +37,7 @@ export default function CreateListingPage() {
     balconies: '', floor: '', totalFloors: '', facing: '', age: '', possessionStatus: 'ready_to_move',
     furnishing: 'semi_furnished', parking: { covered: 0, open: 0 }, amenities: [], highlights: [],
     address: { street: '', locality: '', city: CITY, state: STATE, pincode: '', landmark: '' },
-    location: { coordinates: [0, 0] }, rawPolygonPoints: [], media: [], reraNumber: '', virtualTourUrl: '', ownershipDocument: '', priceSheet: '', maintenanceFee: ''
+    location: { coordinates: [0, 0] }, rawPolygonPoints: [], media: [], reraNumber: '', virtualTourUrl: '', ownershipDocument: '', priceSheet: '', priceSheetName: '', maintenanceFee: '', maintenancePeriod: 'monthly'
   });
 
   const updateForm = (field, value) => {
@@ -237,7 +237,9 @@ export default function CreateListingPage() {
         listingType: form.listingType,
         price: Number(form.price),
         maintenanceFee: Number(form.maintenanceFee) || undefined,
-        priceSheet: form.priceSheet || undefined,
+        maintenancePeriod: form.maintenancePeriod || undefined,
+        priceSheetUrl: form.priceSheet || undefined,
+        priceSheetName: form.priceSheetName || undefined,
         address: {
           line1: form.address.street,
           street: form.address.street,
@@ -623,12 +625,15 @@ export default function CreateListingPage() {
                   <input type="file" accept="application/pdf" className="absolute inset-0 w-full h-full opacity-0 cursor-pointer" onChange={async (e) => {
                     const file = e.target.files?.[0];
                     if (!file) return;
+                    if (file.size > 10 * 1024 * 1024) { toast.error('Price sheet must be under 10MB'); return; }
                     const toastId = toast.loading('Uploading price sheet...');
                     try {
                       const formData = new FormData();
                       formData.append('file', file);
-                      const res = await uploadAPI.documents(formData);
-                      updateForm('priceSheet', res.data.data.url);
+                      const res = await uploadAPI.uploadPriceSheet(formData);
+                      const url = res.data.data?.url || res.data.data;
+                      updateForm('priceSheet', url);
+                      updateForm('priceSheetName', file.name);
                       toast.success('Price sheet uploaded!', { id: toastId });
                     } catch (err) {
                       toast.error('Failed to upload price sheet', { id: toastId });
@@ -636,7 +641,20 @@ export default function CreateListingPage() {
                     e.target.value = '';
                   }} />
                 </button>
-                {form.priceSheet && <span className="text-sm text-green-600 font-medium flex items-center gap-1"><FiCheckCircle /> Uploaded</span>}
+                {form.priceSheet && <span className="text-sm text-green-600 font-medium flex items-center gap-1"><FiCheckCircle /> {form.priceSheetName || 'Uploaded'}</span>}
+                {form.priceSheet && <button type="button" onClick={() => { updateForm('priceSheet', ''); updateForm('priceSheetName', ''); }} className="text-xs text-red-500 hover:underline">Remove</button>}
+              </div>
+            </div>
+            <div className="grid grid-cols-2 gap-4">
+              <div><label className={labelClass}>Maintenance Fee (INR)</label><input type="number" min={0} value={form.maintenanceFee} onChange={(e) => updateForm('maintenanceFee', e.target.value)} className={inputClass} placeholder="Optional" /></div>
+              <div>
+                <label className={labelClass}>Maintenance Period</label>
+                <select value={form.maintenancePeriod} onChange={(e) => updateForm('maintenancePeriod', e.target.value)} className={inputClass}>
+                  <option value="monthly">Monthly</option>
+                  <option value="quarterly">Quarterly</option>
+                  <option value="yearly">Yearly</option>
+                  <option value="one-time">One-time</option>
+                </select>
               </div>
             </div>
             <div className="grid grid-cols-2 gap-4">
