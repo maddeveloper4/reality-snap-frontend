@@ -3,7 +3,7 @@ import MainSearchBar from '@/components/search/MainSearchBar';
 
 export default function HeroSection() {
   return (
-    <div className="relative flex flex-col justify-center w-full min-h-[350px] lg:h-[450px]">
+    <div className="relative flex flex-col justify-center w-full min-h-[721px] lg:h-[450px]">
       <div className="absolute inset-0 z-0 bg-[url('https://real-estate-marketplace-uploads.s3.ap-south-1.amazonaws.com/static-assets/images/hero-bg.jpg')] bg-cover bg-center">
         <div className="absolute inset-0 bg-slate-900/40 mix-blend-overlay"></div>
         <div className="absolute inset-0 bg-gradient-to-b from-transparent to-slate-900/60"></div>
