@@ -285,22 +285,22 @@ export default function DashboardProject() {
             {step === 0 && (
               <div className="space-y-4">
                 <div>
-                  <label className={labelClass}>Project name</label>
+                  <label className={labelClass}>Project name <span className="text-red-500">*</span></label>
                   <input value={form.name} onChange={(e) => update('name', e.target.value)} placeholder="e.g. Skyline Towers" className={inputClass} />
                 </div>
                 <div>
-                  <label className={labelClass}>Description</label>
+                  <label className={labelClass}>Description <span className="text-red-500">*</span></label>
                   <textarea value={form.description} onChange={(e) => update('description', e.target.value)} rows={5} placeholder="What makes this development stand out?" className={inputClass} />
                 </div>
                 <div className="grid sm:grid-cols-2 gap-4">
                   <div>
-                    <label className={labelClass}>Property type</label>
+                    <label className={labelClass}>Property type <span className="text-red-500">*</span></label>
                     <select value={form.propertyType} onChange={(e) => update('propertyType', e.target.value)} className={inputClass}>
                       {PROPERTY_TYPES.map((t) => <option key={t.value} value={t.value}>{t.label}</option>)}
                     </select>
                   </div>
                   <div>
-                    <label className={labelClass}>Construction status</label>
+                    <label className={labelClass}>Construction status <span className="text-red-500">*</span></label>
                     <select value={form.status} onChange={(e) => update('status', e.target.value)} className={inputClass}>
                       {STATUSES.map((s) => <option key={s.value} value={s.value}>{s.label}</option>)}
                     </select>
@@ -313,7 +313,7 @@ export default function DashboardProject() {
               <div className="space-y-4">
                 <div className="grid sm:grid-cols-2 gap-4">
                   <div>
-                    <label className={labelClass}>Locality</label>
+                    <label className={labelClass}>Locality <span className="text-red-500">*</span></label>
                     <select value={form.locality} onChange={(e) => update('locality', e.target.value)} className={inputClass}>
                       <option value="">Select a locality</option>
                       {HYDERABAD_LOCALITIES.map((l) => <option key={l} value={l}>{l}</option>)}
@@ -328,11 +328,11 @@ export default function DashboardProject() {
                 </div>
                 <div className="grid sm:grid-cols-2 gap-4">
                   <div>
-                    <label className={labelClass}>Price from (₹)</label>
+                    <label className={labelClass}>Price from (₹) <span className="text-red-500">*</span></label>
                     <input type="number" min="0" value={form.minPrice} onChange={(e) => update('minPrice', e.target.value)} placeholder="5000000" className={inputClass} />
                   </div>
                   <div>
-                    <label className={labelClass}>Price up to (₹)</label>
+                    <label className={labelClass}>Price up to (₹) <span className="text-red-500">*</span></label>
                     <input type="number" min="0" value={form.maxPrice} onChange={(e) => update('maxPrice', e.target.value)} placeholder="9000000" className={inputClass} />
                   </div>
                 </div>
