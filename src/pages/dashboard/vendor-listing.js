@@ -9,6 +9,7 @@ import { HYDERABAD_LOCALITIES, CITY, STATE } from '@/utils/locations';
 import toast from 'react-hot-toast';
 import { FiArrowLeft, FiArrowRight, FiPlus, FiX, FiLock, FiShield } from 'react-icons/fi';
 import ImageCropperModal from '@/components/common/ImageCropperModal';
+import CompletionIndicator from '@/components/common/CompletionIndicator';
 
 
 const steps = ['Business', 'Experience', 'Location & Contact', 'Pricing & Media', 'Review'];
@@ -37,6 +38,31 @@ export default function VendorListingPage() {
   });
   const [kycStatus, setKycStatus] = useState('loading');
   const [form, setForm] = useState(emptyForm);
+
+  const calculateProgress = () => {
+    const requiredFields = [
+      form.name,
+      form.category,
+      form.description,
+      form.contactPhone,
+      form.contactEmail,
+      form.address?.street,
+      form.address?.city,
+      form.address?.pincode,
+      form.pricing?.type,
+      form.pricing?.startingPrice,
+    ];
+    
+    // Add media requirement if at least one media item exists
+    if (form.logo || form.coverImage || (form.portfolio && form.portfolio.length > 0)) {
+      requiredFields.push(true);
+    } else {
+      requiredFields.push(false);
+    }
+    
+    const filled = requiredFields.filter(field => field && field.toString().trim() !== '').length;
+    return Math.round((filled / requiredFields.length) * 100);
+  };
 
   // Guard: vendors only.
   useEffect(() => {
@@ -296,7 +322,14 @@ export default function VendorListingPage() {
 
         <main className="flex-1 min-w-0">
           <div className="max-w-4xl mx-auto px-0 py-0 lg:py-0">
-            <h1 className="text-2xl font-bold text-slate-900 dark:text-white mb-2">{id ? 'Edit Vendor Listing' : 'Create Vendor Listing'}</h1>
+            <div className="flex items-center justify-between mb-2">
+              <h1 className="text-2xl font-bold text-slate-900 dark:text-white">
+                {id ? 'Edit Vendor Listing' : 'Create Vendor Listing'}
+              </h1>
+              <div className="scale-90 origin-right">
+                <CompletionIndicator percentage={calculateProgress()} />
+              </div>
+            </div>
             <p className="text-sm text-slate-500 dark:text-[#B8CDF4] mb-6">List your services so buyers and owners in Hyderabad can discover and contact you.</p>
 
             {/* Progress */}
