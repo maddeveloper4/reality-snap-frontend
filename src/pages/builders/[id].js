@@ -13,6 +13,7 @@ import { MdLocationOn } from 'react-icons/md';
 import QASection from '@/components/profile/QASection';
 
 import BuilderReviews, { BuilderReviewModal, BuilderQAModal } from '@/components/builder/BuilderReviews';
+import PortfolioGallery from '@/components/common/PortfolioGallery';
 
 export default function BuilderDetailPage() {
   const router = useRouter();
@@ -144,6 +145,20 @@ export default function BuilderDetailPage() {
 
   const avgRating = reviews.length > 0 ? (reviews.reduce((acc, curr) => acc + (curr.rating || 0), 0) / reviews.length).toFixed(1) : (builder.rating?.toFixed(1) || '0.0');
 
+  const galleryImages = [];
+  const galleryVideos = [];
+  if (projects?.length > 0) {
+    projects.forEach(project => {
+      if (project.media && Array.isArray(project.media)) {
+        project.media.forEach(m => {
+          if (m.url && !m.url.match(/\.(mp4|webm|mkv|avi)$/i)) galleryImages.push(m.url);
+          else if (m.url) galleryVideos.push(m.url);
+        });
+      }
+      if (project.videoWalkthroughUrl) galleryVideos.push(project.videoWalkthroughUrl);
+    });
+  }
+
   return (
     <>
       <Head>
@@ -219,6 +234,9 @@ export default function BuilderDetailPage() {
                   ))}
                 </div>
               </div>
+
+              {/* Gallery Section */}
+              <PortfolioGallery images={galleryImages} videos={galleryVideos} title="Project Gallery" />
 
               {/* Services */}
               <div className="mt-8">

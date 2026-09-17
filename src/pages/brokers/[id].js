@@ -6,6 +6,7 @@ import { useAuth } from '@/context/AuthContext';
 import { agentAPI, reviewAPI, qaAPI } from '@/services/api';
 import { useLanguage } from '@/context/LanguageContext';
 import QASection from '@/components/profile/QASection';
+import PortfolioGallery from '@/components/common/PortfolioGallery';
 import toast from 'react-hot-toast';
 import DatePicker from 'react-datepicker';
 import 'react-datepicker/dist/react-datepicker.css';
@@ -145,6 +146,22 @@ export default function BrokerDetailPage() {
   const agentPhone = agent.user?.phone || agent.phone;
   const agentEmail = agent.user?.email || agent.email;
 
+  const galleryImages = [];
+  const galleryVideos = [];
+  if (listings?.length > 0) {
+    listings.forEach(listing => {
+      if (listing.media && Array.isArray(listing.media)) {
+        listing.media.forEach(m => {
+          if (m.url && !m.url.match(/\.(mp4|webm|mkv|avi)$/i)) galleryImages.push(m.url);
+          else if (m.url) galleryVideos.push(m.url);
+        });
+      }
+      if (listing.videoUrl) galleryVideos.push(listing.videoUrl);
+      if (listing.videoUrls) listing.videoUrls.forEach(v => galleryVideos.push(v));
+      if (listing.virtualTourUrl) galleryVideos.push(listing.virtualTourUrl);
+    });
+  }
+
   return (
     <>
       <Head>
@@ -266,6 +283,9 @@ export default function BrokerDetailPage() {
                   </div>
                 </div>
               </div>
+
+              {/* Gallery Section */}
+              <PortfolioGallery images={galleryImages} videos={galleryVideos} title="Agent Portfolio" />
 
               {/* Areas of Expertise */}
               <div className="bg-white dark:bg-slate-900 rounded-[16px] shadow-[0px_8px_24px_rgba(149,157,165,0.2)] p-6 md:p-8">
