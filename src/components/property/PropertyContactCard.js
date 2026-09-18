@@ -13,40 +13,39 @@ export default function PropertyContactCard({ property, contactForm, setContactF
 
   return (
     <div className="bg-white dark:bg-[#14223A] rounded-[20px] shadow-[0_2px_10px_rgba(0,0,0,0.03)] border border-slate-100 dark:border-white/5 p-6 md:p-8">
-      <h3 className="text-lg font-extrabold text-[#1D293D] mb-6">Contact us</h3>
+      <h3 className="text-lg font-extrabold text-[#1D293D] dark:text-white mb-6">Contact us</h3>
 
       <div className="flex items-center gap-4 mb-8">
         <div className="w-14 h-14 bg-slate-800 rounded-full text-white flex items-center justify-center font-bold text-xl overflow-hidden shadow-sm">
           {property.owner?.profilePicture ? (
-            <img src={property.owner.profilePicture} alt="Profile" className="w-full h-full object-cover" />
+            <img src={property.owner.profilePicture} alt={property.owner?.name} className="w-full h-full object-cover" />
           ) : (
-            property.owner?.name?.[0]?.toUpperCase() || 'H'
+            property.owner?.name?.[0]?.toUpperCase() || 'U'
           )}
         </div>
         <div>
-          {property.owner?.name && <p className="font-bold text-[#1D293D] text-[15px]">{property.owner.name}</p>}
+          {property.owner?.name && <p className="font-bold text-[#1D293D] dark:text-white text-[15px]">{property.owner.name}</p>}
           {property.owner?.phone && (
-            <div className="flex items-center gap-2 mt-0.5">
+            <div className="mt-1">
               {showPhone ? (
-                <>
-                  <p className="text-[13px] text-[#344186] font-bold flex items-center gap-1.5">
-                    <FiPhone size={14} className="text-[#344186]" /> {property.owner.phone}
+                <div className="flex items-center gap-2">
+                  <p className="text-[13px] text-[#344186] dark:text-[#AAB7FF] font-bold flex items-center gap-1.5">
+                    <FiPhone size={14} className="text-[#344186] dark:text-[#AAB7FF]" /> {property.owner.phone}
                   </p>
                   <button
                     onClick={() => { navigator.clipboard.writeText(property.owner.phone); toast.success('Phone number copied!'); }}
-                    className="text-slate-400 hover:text-[#344186] transition-colors p-1"
+                    className="text-slate-400 hover:text-[#344186] dark:hover:text-[#AAB7FF] transition-colors p-1"
                     title="Copy phone number"
                   >
-                    <FiCopy size={14} />
+                    <FiCopy size={12} />
                   </button>
-                </>
+                </div>
               ) : (
                 <button
-                  type="button"
                   onClick={() => setShowPhone(true)}
-                  className="text-[13px] text-[#344186] font-bold flex items-center gap-1.5 hover:underline cursor-pointer group"
+                  className="text-[13px] text-[#344186] dark:text-[#AAB7FF] font-bold flex items-center gap-1.5 hover:underline cursor-pointer group"
                 >
-                  <FiPhone size={14} className="text-[#344186]" /> 
+                  <FiPhone size={14} className="text-[#344186] dark:text-[#AAB7FF]" /> 
                   <span>{maskPhone(property.owner.phone)}</span>
                   <span className="text-[#0E9B00] ml-1 flex items-center gap-1 text-[11px] opacity-80 group-hover:opacity-100 transition-opacity">
                     <FiEye size={12}/> View
@@ -59,37 +58,30 @@ export default function PropertyContactCard({ property, contactForm, setContactF
       </div>
 
       <form onSubmit={onSubmit} className="space-y-4">
-        {[
-          { label: 'Name', key: 'name', type: 'text', placeholder: 'Your full name', minLength: 2, maxLength: 120 },
-          { label: 'Email', key: 'email', type: 'email', placeholder: 'Your email' },
-          { label: 'Phone Number', key: 'phone', type: 'tel', placeholder: 'Your phone number', minLength: 5, maxLength: 20 },
-        ].map(({ label, key, type, placeholder, minLength, maxLength }) => (
-          <div key={key}>
-            <label className="block text-[11px] font-bold text-[#344186] mb-1.5">{label} <span className="text-red-500">*</span></label>
-            <input
-              type={type}
-              required
-              minLength={minLength}
-              maxLength={maxLength}
+        <div className="space-y-4 mb-6">
+          {Object.entries({ name: 'Name', phone: 'Phone Number', email: 'Email' }).map(([key, label]) => (
+            <div key={key}>
+              <label className="block text-[11px] font-bold text-[#344186] dark:text-[#AAB7FF] mb-1.5">{label} <span className="text-red-500">*</span></label>
+              <input
+                placeholder={`Your ${label.toLowerCase()}`}
+                className="w-full px-4 py-3 bg-white dark:bg-[#14223A] border border-slate-200 dark:border-white/5 rounded-xl text-xs text-slate-900 dark:text-white focus:outline-none focus:border-[#344186] dark:focus:border-[#AAB7FF] disabled:opacity-60 shadow-sm"
+                value={contactForm[key]}
+                onChange={e => setContactForm(prev => ({ ...prev, [key]: e.target.value }))}
+                disabled={property.status !== 'available'}
+              />
+            </div>
+          ))}
+          <div>
+            <label className="block text-[11px] font-bold text-[#344186] dark:text-[#AAB7FF] mb-1.5">Message</label>
+            <textarea
+              placeholder="Your message..."
+              className="w-full px-4 py-3 bg-white dark:bg-[#14223A] border border-slate-200 dark:border-white/5 rounded-xl text-xs text-slate-900 dark:text-white focus:outline-none focus:border-[#344186] dark:focus:border-[#AAB7FF] disabled:opacity-60 resize-none shadow-sm"
+              value={contactForm.message}
+              onChange={e => setContactForm(prev => ({ ...prev, message: e.target.value }))}
+              rows={4}
               disabled={property.status !== 'available'}
-              placeholder={placeholder}
-              className="w-full px-4 py-3 bg-white dark:bg-[#14223A] border border-slate-200 dark:border-white/5 rounded-xl text-xs focus:outline-none focus:border-[#344186] disabled:opacity-60 shadow-sm"
-              value={contactForm[key]}
-              onChange={e => setContactForm({ ...contactForm, [key]: e.target.value })}
             />
           </div>
-        ))}
-        <div>
-          <label className="block text-[11px] font-bold text-[#344186] mb-1.5">Message</label>
-          <textarea
-            disabled={property.status !== 'available'}
-            maxLength={2000}
-            rows={4}
-            placeholder="Your message..."
-            className="w-full px-4 py-3 bg-white dark:bg-[#14223A] border border-slate-200 dark:border-white/5 rounded-xl text-xs focus:outline-none focus:border-[#344186] disabled:opacity-60 resize-none shadow-sm"
-            value={contactForm.message}
-            onChange={e => setContactForm({ ...contactForm, message: e.target.value })}
-          />
         </div>
         <button
           type="submit"
