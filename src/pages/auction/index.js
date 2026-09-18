@@ -27,14 +27,14 @@ const CustomDropdown = ({ name, options, placeholder, className }) => {
         className="flex items-center gap-2 cursor-pointer h-full justify-between"
         onClick={() => setIsOpen(!isOpen)}
       >
-        <span className={`text-[14px] font-semibold whitespace-nowrap ${value ? 'text-[#0B2047]' : 'text-[#45556C]'}`}>{selectedLabel}</span>
+        <span className={`text-[14px] font-semibold whitespace-nowrap ${value ? 'text-[#0B2047] dark:text-white' : 'text-[#45556C] dark:text-[#B8CDF4]'}`}>{selectedLabel}</span>
         <svg width="10" height="6" viewBox="0 0 12 8" fill="none" stroke="#45556C" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round" className={`transition-transform shrink-0 ${isOpen ? 'rotate-180' : ''}`}><path d="M1 1.5L6 6.5L11 1.5"/></svg>
       </div>
       
       {isOpen && (
-        <div className="absolute top-[calc(100%+12px)] left-0 bg-white border border-[#E6E9ED] rounded-[8px] shadow-[0px_4px_16px_rgba(11,32,71,0.06)] py-2 min-w-[200px] z-50">
+        <div className="absolute top-[calc(100%+12px)] left-0 bg-white dark:bg-[#112240] border border-[#E6E9ED] dark:border-white/5 rounded-[8px] shadow-[0px_4px_16px_rgba(11,32,71,0.06)] py-2 min-w-[200px] z-50">
           <div 
-            className={`px-4 py-2 text-[14px] font-medium cursor-pointer transition-colors ${!value ? 'bg-[#F8F9FA] text-[#0E9B00]' : 'text-[#45556C] hover:bg-[#F8F9FA] hover:text-[#0E9B00]'}`}
+            className={`px-4 py-2 text-[14px] font-medium cursor-pointer transition-colors ${!value ? 'bg-[#F8F9FA] dark:bg-slate-800 text-[#0E9B00]' : 'text-[#45556C] dark:text-white hover:bg-[#F8F9FA] dark:hover:bg-slate-700 hover:text-[#0E9B00]'}`}
             onClick={() => { setValue(''); setIsOpen(false); }}
           >
             {placeholder}
@@ -42,7 +42,7 @@ const CustomDropdown = ({ name, options, placeholder, className }) => {
           {options.map(opt => (
             <div 
               key={opt.value}
-              className={`px-4 py-2 text-[14px] font-medium cursor-pointer transition-colors ${value === opt.value ? 'bg-[#F8F9FA] text-[#0E9B00]' : 'text-[#45556C] hover:bg-[#F8F9FA] hover:text-[#0E9B00]'}`}
+              className={`px-4 py-2 text-[14px] font-medium cursor-pointer transition-colors ${value === opt.value ? 'bg-[#F8F9FA] dark:bg-slate-800 text-[#0E9B00]' : 'text-[#45556C] dark:text-white hover:bg-[#F8F9FA] dark:hover:bg-slate-700 hover:text-[#0E9B00]'}`}
               onClick={() => {
                 setValue(opt.value);
                 setIsOpen(false);
@@ -122,11 +122,11 @@ export default function AuctionLandingPage() {
               const q = e.target.search.value;
               window.location.href = `/auction/search${q ? `?q=${encodeURIComponent(q)}` : ''}`;
             }}
-            className="w-full max-w-[987px] bg-white rounded-[16px] p-[24px] shadow-lg mt-4 flex flex-col md:flex-row items-center gap-[16px] justify-between"
+            className="w-full max-w-[987px] bg-white dark:bg-[#112240] rounded-[16px] p-[24px] shadow-lg mt-4 flex flex-col md:flex-row items-center gap-[16px] justify-between"
           >
             
             {/* Input Group (Search + Type + Price) */}
-            <div className="flex flex-1 items-center h-[54px] border border-[#D0D3D9] rounded-[8px] w-full">
+            <div className="flex flex-1 items-center h-[54px] border border-[#D0D3D9] dark:border-white/5 rounded-[8px] w-full">
               
               <div className="flex flex-1 items-center gap-[12px] px-[16px] py-[11px] h-full">
                 <svg width="18" height="18" viewBox="0 0 18 18" fill="none" xmlns="http://www.w3.org/2000/svg" className="shrink-0">
@@ -144,12 +144,12 @@ export default function AuctionLandingPage() {
                   type="text" 
                   name="search"
                   placeholder="Search by location, bank name" 
-                  className="w-full bg-transparent border-none outline-none text-[16px] font-medium text-[#45556C] placeholder-[#626A78]"
+                  className="w-full bg-transparent border-none outline-none text-[16px] font-medium text-[#45556C] dark:text-white placeholder-[#626A78] dark:placeholder-[#B8CDF4]"
                 />
               </div>
 
               {/* Divider */}
-              <div className="hidden md:block w-[1px] h-[30px] bg-[#D0D3D9]"></div>
+              <div className="hidden md:block w-[1px] h-[30px] bg-[#D0D3D9] dark:bg-white/10"></div>
 
               {/* Auction Type */}
               <div className="flex items-center px-[16px] h-full min-w-[180px]">
@@ -167,7 +167,7 @@ export default function AuctionLandingPage() {
               </div>
 
               {/* Divider */}
-              <div className="hidden md:block w-[1px] h-[30px] bg-[#D0D3D9]"></div>
+              <div className="hidden md:block w-[1px] h-[30px] bg-[#D0D3D9] dark:bg-white/10"></div>
 
               {/* Price */}
               <div className="flex items-center px-[16px] h-full min-w-[150px]">
