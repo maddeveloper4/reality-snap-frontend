@@ -254,11 +254,11 @@ export default function VendorListingPage() {
 
   const buildPayload = () => ({
     name: form.name,
-    category: form.category,
+    category: form.category || undefined,
     subcategories: form.subcategories || [],
-    description: form.description,
-    phone: form.contactPhone,
-    email: form.contactEmail,
+    description: form.description?.trim() || undefined,
+    phone: form.contactPhone?.trim() || undefined,
+    email: form.contactEmail?.trim() || undefined,
     city: CITY,
     address: [form.address.street, form.address.pincode, form.address.city, form.address.state].filter(Boolean).join(', '),
     yearsInOperation: form.yearsInOperation === '' ? undefined : Number(form.yearsInOperation),
@@ -267,7 +267,7 @@ export default function VendorListingPage() {
     availability: form.availability,
     whatsappNumber: form.whatsappNumber?.trim() || undefined,
     pricing: {
-      type: form.pricing.type,
+      type: form.pricing.type || undefined,
       startingPrice: form.pricing.startingPrice === '' ? undefined : Number(form.pricing.startingPrice),
       currency: form.pricing.currency || 'INR',
     },
