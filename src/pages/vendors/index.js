@@ -307,7 +307,7 @@ export default function VendorsPage() {
         <meta name="description" content="Connect with trusted property-related service providers in Hyderabad." />
       </Head>
 
-      <div className="bg-[#F4F6F9] min-h-screen pb-20 relative">
+      <div className="bg-[#F4F6F9] dark:bg-[#0B1120] min-h-screen pb-20 relative">
 
         {/* Hero Background (Absolutely positioned behind everything) */}
         <div className="absolute top-0 left-0 right-0 h-[calc(100vh-64px)] bg-[#183129] z-0 overflow-hidden">
