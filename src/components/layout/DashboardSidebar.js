@@ -100,9 +100,9 @@ export default function DashboardSidebar() {
               <div className="text-xs text-slate-500 dark:text-[#B4BFBA] capitalize">{user.role}</div>
             </div>
           </div>
-          {(user.role === 'vendor' || user.role === 'builder' || user.role === 'agent') && (
+          {(user.role === 'builder' || user.role === 'agent') && (
             <Link 
-              href={user.role === 'agent' ? '/dashboard/agent-profile' : user.role === 'builder' ? '/dashboard/builder-profile' : '/dashboard/settings'}
+              href={user.role === 'agent' ? '/dashboard/agent-profile' : '/dashboard/builder-profile'}
               className="flex items-center gap-3 bg-slate-50 dark:bg-[#101D33] p-3 rounded-lg border border-slate-100 dark:border-white/5 hover:bg-slate-100 dark:hover:bg-[#1A2C49] transition-colors cursor-pointer"
             >
               <div className="shrink-0">
