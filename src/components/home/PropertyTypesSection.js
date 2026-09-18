@@ -6,8 +6,8 @@ export default function PropertyTypesSection() {
   const types = [
     { title: 'Villas', count: '6,300+', image: 'https://images.unsplash.com/photo-1600596542815-ffad4c1539a9?w=800&q=80' },
     { title: 'Residential\nApartments', count: '16,000+', image: 'https://images.unsplash.com/photo-1545324418-cc1a3fa10c00?w=800&q=80' },
+    { title: 'Builder\nFloors', count: '3,200+', image: 'https://images.unsplash.com/photo-1613553507747-5f8d62ad5904?w=800&q=80' },
     { title: 'Commercial\nOffices & Shops', count: '4,000+', image: 'https://images.unsplash.com/photo-1497366216548-37526070297c?w=800&q=80' },
-    { title: 'New\nProjects', count: '600+', image: 'https://images.unsplash.com/photo-1486406146926-c627a92ad1ab?w=800&q=80' },
     { title: 'Plots / Lands', count: '16,000+', image: 'https://images.unsplash.com/photo-1500382017468-9049fed747ef?w=800&q=80' },
     { title: 'Auction\nProperties', count: '1,900+', image: 'https://images.unsplash.com/photo-1589829085413-56de8ae18c73?w=800&q=80' },
   ];
