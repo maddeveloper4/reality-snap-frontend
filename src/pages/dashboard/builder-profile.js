@@ -113,7 +113,8 @@ export default function BuilderProfilePage() {
       toast.success('Award removed');
       fetchProfile();
     } catch (err) {
-      toast.error('Failed to remove award');
+      if (err.response?.status === 404) fetchProfile();
+      else toast.error('Failed to remove award');
     }
   };
 
@@ -142,7 +143,8 @@ export default function BuilderProfilePage() {
       toast.success('Accreditation removed');
       fetchProfile();
     } catch (err) {
-      toast.error('Failed to remove accreditation');
+      if (err.response?.status === 404) fetchProfile();
+      else toast.error('Failed to remove accreditation');
     }
   };
 
@@ -242,7 +244,8 @@ export default function BuilderProfilePage() {
       toast.success('Portfolio item removed');
       fetchProfile();
     } catch (err) {
-      toast.error('Failed to remove portfolio item');
+      if (err.response?.status === 404) fetchProfile();
+      else toast.error('Failed to remove portfolio item');
     }
   };
 
