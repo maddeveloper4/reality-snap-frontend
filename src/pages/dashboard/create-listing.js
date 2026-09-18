@@ -177,6 +177,13 @@ export default function CreateListingPage() {
     setIsUploading(true);
     setUploadProgress(0);
 
+    const totalNewMedia = validImages.length + validVideos.length;
+    if (form.media.length + totalNewMedia > 20) {
+      toast.error('You can only upload up to 20 media items.');
+      setIsUploading(false);
+      return;
+    }
+
     if (validImages.length > 0) {
       const toastId = toast.loading('Uploading images...');
       try {
