@@ -84,7 +84,12 @@ export default function ProfilePage() {
             </label>
           </div>
           <div>
-            <h2 className="text-lg font-semibold text-slate-900 dark:text-white">{user.name || 'Profile Name Not Set'}</h2>
+            <h2 className="text-lg font-semibold text-slate-900 dark:text-white flex items-center gap-2">
+              {user.name || 'Profile Name Not Set'}
+              {user.customId && (
+                <span className="text-[10px] px-1.5 py-0.5 rounded bg-brand-100 text-brand-700 font-bold tracking-wider">{user.customId}</span>
+              )}
+            </h2>
             <p className="text-sm text-slate-500 dark:text-[#B8CDF4]">{user.email || 'No email provided'} | <span className="capitalize">{user.role || 'User'}</span></p>
           </div>
         </div>

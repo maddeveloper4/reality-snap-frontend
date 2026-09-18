@@ -4,7 +4,6 @@ import Link from 'next/link';
 import { auctionAPI } from '@/services/api';
 import AuctionCard from '@/components/auction/AuctionCard';
 import FloatingSearchBar from '@/components/common/FloatingSearchBar';
-import BuyAbilityCalculator from '@/components/auction/BuyAbilityCalculator';
 
 const CustomDropdown = ({ name, options, placeholder, className }) => {
   const [isOpen, setIsOpen] = useState(false);
