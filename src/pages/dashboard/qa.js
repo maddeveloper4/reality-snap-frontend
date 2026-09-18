@@ -1,7 +1,7 @@
 import { useState, useEffect } from 'react';
 import Head from 'next/head';
 import { useAuth } from '@/context/AuthContext';
-import { agentAPI, builderAPI, qaAPI } from '@/services/api';
+import { agentAPI, builderAPI, qaAPI, vendorAPI } from '@/services/api';
 import toast from 'react-hot-toast';
 import { FiMessageCircle, FiCheckCircle, FiClock, FiAlertCircle, FiSend } from 'react-icons/fi';
 import { timeAgo } from '@/utils/cn';
@@ -18,7 +18,7 @@ export default function DashboardQA() {
   const [activeFilter, setActiveFilter] = useState('unanswered');
 
   useEffect(() => {
-    if (user && (user.role === 'agent' || user.role === 'builder')) {
+    if (user && (user.role === 'agent' || user.role === 'builder' || user.role === 'vendor')) {
       fetchQAData();
     }
   }, [user]);
@@ -26,7 +26,7 @@ export default function DashboardQA() {
   const fetchQAData = async () => {
     try {
       setLoading(true);
-      const api = user.role === 'agent' ? agentAPI : builderAPI;
+      const api = user.role === 'agent' ? agentAPI : user.role === 'builder' ? builderAPI : vendorAPI;
       
       const [statsRes, questionsRes] = await Promise.all([
         api.getQAStats(user.profileId || user.id),
@@ -80,8 +80,8 @@ export default function DashboardQA() {
     );
   }
 
-  if (user?.role !== 'agent' && user?.role !== 'builder') {
-    return <div className="p-8 text-center text-slate-500">Access Denied. Only Agents and Builders can manage Q&A.</div>;
+  if (user?.role !== 'agent' && user?.role !== 'builder' && user?.role !== 'vendor') {
+    return <div className="p-8 text-center text-slate-500">Access Denied. Only Agents, Builders, and Vendors can manage Q&A.</div>;
   }
 
   const hasAnswered = (q) => q.answers && q.answers.length > 0;
