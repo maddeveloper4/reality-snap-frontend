@@ -147,16 +147,16 @@ export default function BuilderVerificationPage() {
     }
   };
 
-  if (authLoading || loading) return <div className="min-h-screen bg-slate-50 dark:bg-[#112240]/50 flex items-center justify-center">Loading...</div>;
+  if (authLoading || loading) return <div className="min-h-screen bg-slate-50 dark:bg-[#14223A]/50 flex items-center justify-center">Loading...</div>;
 
   return (
-    <div className="min-h-screen bg-slate-50 dark:bg-[#112240] flex flex-col">
+    <div className="min-h-screen bg-slate-50 dark:bg-[#14223A] flex flex-col">
       <div className="flex-1 max-w-7xl w-full mx-auto flex flex-col md:flex-row">
                 
         <main className="flex-1 p-6 md:p-10 border-l border-slate-200 dark:border-white/5">
           <div className="max-w-2xl mx-auto">
             <h1 className="text-3xl font-extrabold text-slate-900 dark:text-[#F5F7F6] mb-2">Builder Profile Setup</h1>
-            <p className="text-slate-600 dark:text-[#B8CDF4] mb-8">Set up your developer profile to list new residential and commercial projects.</p>
+            <p className="text-slate-600 dark:text-[#B4BFBA] mb-8">Set up your developer profile to list new residential and commercial projects.</p>
             
             {hasProfile && !isEditing ? (
               <div className="border border-emerald-200 bg-emerald-50 text-emerald-900 p-6 rounded-xl flex items-start justify-between gap-4">
@@ -169,39 +169,39 @@ export default function BuilderVerificationPage() {
                 </div>
                 <button 
                   onClick={() => setIsEditing(true)}
-                  className="px-4 py-2 bg-white dark:bg-[#112240] text-emerald-700 font-bold text-sm rounded-lg border border-emerald-200 hover:bg-emerald-100 transition-colors whitespace-nowrap"
+                  className="px-4 py-2 bg-white dark:bg-[#14223A] text-emerald-700 font-bold text-sm rounded-lg border border-emerald-200 hover:bg-emerald-100 transition-colors whitespace-nowrap"
                 >
                   Edit Profile
                 </button>
               </div>
             ) : (
-              <div className="bg-white dark:bg-[#112240] rounded-2xl border border-slate-200 dark:border-white/5 p-8 shadow-sm">
+              <div className="bg-white dark:bg-[#14223A] rounded-2xl border border-slate-200 dark:border-white/5 p-8 shadow-sm">
                 <div className="flex items-center gap-3 mb-6 pb-6 border-b border-slate-100 dark:border-white/5">
                   <div className="w-12 h-12 rounded-full bg-brand-50 flex items-center justify-center text-brand-600">
                     <FiBriefcase size={24} />
                   </div>
                   <div>
                     <h2 className="text-lg font-bold text-slate-900 dark:text-[#F5F7F6]">Developer Details</h2>
-                    <p className="text-sm text-slate-500 dark:text-[#B8CDF4]">Provide your company's credentials and history.</p>
+                    <p className="text-sm text-slate-500 dark:text-[#B4BFBA]">Provide your company's credentials and history.</p>
                   </div>
                 </div>
 
                 <form onSubmit={handleSubmit} className="space-y-5">
                   <div>
-                    <label className="block text-sm font-semibold text-slate-700 dark:text-[#B8CDF4] mb-1.5">Company / Builder Name</label>
+                    <label className="block text-sm font-semibold text-slate-700 dark:text-[#B4BFBA] mb-1.5">Company / Builder Name</label>
                     <input 
                       type="text" 
                       required
                       value={form.name} 
                       onChange={e => setForm({...form, name: e.target.value})} 
-                      className="w-full px-4 py-3 rounded-xl border border-slate-200 dark:border-white/5 focus:border-brand-500 focus:ring-1 focus:ring-brand-500 dark:bg-[#112240] dark:border-white/5 dark:text-[#F5F7F6]"
+                      className="w-full px-4 py-3 rounded-xl border border-slate-200 dark:border-white/5 focus:border-brand-500 focus:ring-1 focus:ring-brand-500 dark:bg-[#14223A] dark:border-white/5 dark:text-[#F5F7F6]"
                       placeholder="e.g. Prestige Group"
                     />
                   </div>
                   
                   <div className="grid grid-cols-2 gap-4">
                     <div>
-                      <label className="block text-sm font-semibold text-slate-700 dark:text-[#B8CDF4] mb-1.5">Established Year</label>
+                      <label className="block text-sm font-semibold text-slate-700 dark:text-[#B4BFBA] mb-1.5">Established Year</label>
                       <input 
                         type="number" 
                         required
@@ -209,18 +209,18 @@ export default function BuilderVerificationPage() {
                         max={new Date().getFullYear()}
                         value={form.establishedYear} 
                         onChange={e => setForm({...form, establishedYear: e.target.value})} 
-                        className="w-full px-4 py-3 rounded-xl border border-slate-200 dark:border-white/5 focus:border-brand-500 focus:ring-1 focus:ring-brand-500 dark:bg-[#112240] dark:border-white/5 dark:text-[#F5F7F6]"
+                        className="w-full px-4 py-3 rounded-xl border border-slate-200 dark:border-white/5 focus:border-brand-500 focus:ring-1 focus:ring-brand-500 dark:bg-[#14223A] dark:border-white/5 dark:text-[#F5F7F6]"
                         placeholder="e.g. 1986"
                       />
                     </div>
                     <div>
-                      <label className="block text-sm font-semibold text-slate-700 dark:text-[#B8CDF4] mb-1.5">Headquarters City</label>
+                      <label className="block text-sm font-semibold text-slate-700 dark:text-[#B4BFBA] mb-1.5">Headquarters City</label>
                       <input 
                         type="text" 
                         required
                         value={form.city} 
                         onChange={e => setForm({...form, city: e.target.value})} 
-                        className="w-full px-4 py-3 rounded-xl border border-slate-200 dark:border-white/5 focus:border-brand-500 focus:ring-1 focus:ring-brand-500 dark:bg-[#112240] dark:border-white/5 dark:text-[#F5F7F6]"
+                        className="w-full px-4 py-3 rounded-xl border border-slate-200 dark:border-white/5 focus:border-brand-500 focus:ring-1 focus:ring-brand-500 dark:bg-[#14223A] dark:border-white/5 dark:text-[#F5F7F6]"
                         placeholder="e.g. Bengaluru"
                       />
                     </div>
@@ -228,76 +228,76 @@ export default function BuilderVerificationPage() {
 
                   <div className="grid grid-cols-2 gap-4">
                     <div>
-                      <label className="block text-sm font-semibold text-slate-700 dark:text-[#B8CDF4] mb-1.5">Contact Email</label>
+                      <label className="block text-sm font-semibold text-slate-700 dark:text-[#B4BFBA] mb-1.5">Contact Email</label>
                       <input 
                         type="email" 
                         required
                         value={form.contactEmail} 
                         onChange={e => setForm({...form, contactEmail: e.target.value})} 
-                        className="w-full px-4 py-3 rounded-xl border border-slate-200 dark:border-white/5 focus:border-brand-500 focus:ring-1 focus:ring-brand-500 dark:bg-[#112240] dark:border-white/5 dark:text-[#F5F7F6]"
+                        className="w-full px-4 py-3 rounded-xl border border-slate-200 dark:border-white/5 focus:border-brand-500 focus:ring-1 focus:ring-brand-500 dark:bg-[#14223A] dark:border-white/5 dark:text-[#F5F7F6]"
                         placeholder="e.g. sales@prestige.com"
                       />
                     </div>
                     <div>
-                      <label className="block text-sm font-semibold text-slate-700 dark:text-[#B8CDF4] mb-1.5">Contact Phone</label>
+                      <label className="block text-sm font-semibold text-slate-700 dark:text-[#B4BFBA] mb-1.5">Contact Phone</label>
                       <input 
                         type="text" 
                         required
                         value={form.contactPhone} 
                         onChange={e => setForm({...form, contactPhone: e.target.value})} 
-                        className="w-full px-4 py-3 rounded-xl border border-slate-200 dark:border-white/5 focus:border-brand-500 focus:ring-1 focus:ring-brand-500 dark:bg-[#112240] dark:border-white/5 dark:text-[#F5F7F6]"
+                        className="w-full px-4 py-3 rounded-xl border border-slate-200 dark:border-white/5 focus:border-brand-500 focus:ring-1 focus:ring-brand-500 dark:bg-[#14223A] dark:border-white/5 dark:text-[#F5F7F6]"
                         placeholder="e.g. +91 9999900000"
                       />
                     </div>
                   </div>
 
                   <div>
-                    <label className="block text-sm font-semibold text-slate-700 dark:text-[#B8CDF4] mb-1.5">Website (Optional)</label>
+                    <label className="block text-sm font-semibold text-slate-700 dark:text-[#B4BFBA] mb-1.5">Website (Optional)</label>
                     <input 
                       type="url" 
                       value={form.website} 
                       onChange={e => setForm({...form, website: e.target.value})} 
-                      className="w-full px-4 py-3 rounded-xl border border-slate-200 dark:border-white/5 focus:border-brand-500 focus:ring-1 focus:ring-brand-500 dark:bg-[#112240] dark:border-white/5 dark:text-[#F5F7F6]"
+                      className="w-full px-4 py-3 rounded-xl border border-slate-200 dark:border-white/5 focus:border-brand-500 focus:ring-1 focus:ring-brand-500 dark:bg-[#14223A] dark:border-white/5 dark:text-[#F5F7F6]"
                       placeholder="e.g. https://www.prestigegroup.com"
                     />
                   </div>
 
                   <div className="grid grid-cols-3 gap-4">
                     <div>
-                      <label className="block text-sm font-semibold text-slate-700 dark:text-[#B8CDF4] mb-1.5">Total Projects</label>
+                      <label className="block text-sm font-semibold text-slate-700 dark:text-[#B4BFBA] mb-1.5">Total Projects</label>
                       <input 
                         type="number" 
                         min="0"
                         value={form.totalProjects} 
                         onChange={e => setForm({...form, totalProjects: Number(e.target.value)})} 
-                        className="w-full px-4 py-3 rounded-xl border border-slate-200 dark:border-white/5 focus:border-brand-500 focus:ring-1 focus:ring-brand-500 dark:bg-[#112240] dark:border-white/5 dark:text-[#F5F7F6]"
+                        className="w-full px-4 py-3 rounded-xl border border-slate-200 dark:border-white/5 focus:border-brand-500 focus:ring-1 focus:ring-brand-500 dark:bg-[#14223A] dark:border-white/5 dark:text-[#F5F7F6]"
                       />
                     </div>
                     <div>
-                      <label className="block text-sm font-semibold text-slate-700 dark:text-[#B8CDF4] mb-1.5">Completed</label>
+                      <label className="block text-sm font-semibold text-slate-700 dark:text-[#B4BFBA] mb-1.5">Completed</label>
                       <input 
                         type="number" 
                         min="0"
                         value={form.completedProjects} 
                         onChange={e => setForm({...form, completedProjects: Number(e.target.value)})} 
-                        className="w-full px-4 py-3 rounded-xl border border-slate-200 dark:border-white/5 focus:border-brand-500 focus:ring-1 focus:ring-brand-500 dark:bg-[#112240] dark:border-white/5 dark:text-[#F5F7F6]"
+                        className="w-full px-4 py-3 rounded-xl border border-slate-200 dark:border-white/5 focus:border-brand-500 focus:ring-1 focus:ring-brand-500 dark:bg-[#14223A] dark:border-white/5 dark:text-[#F5F7F6]"
                       />
                     </div>
                     <div>
-                      <label className="block text-sm font-semibold text-slate-700 dark:text-[#B8CDF4] mb-1.5">Ongoing</label>
+                      <label className="block text-sm font-semibold text-slate-700 dark:text-[#B4BFBA] mb-1.5">Ongoing</label>
                       <input 
                         type="number" 
                         min="0"
                         value={form.ongoingProjects} 
                         onChange={e => setForm({...form, ongoingProjects: Number(e.target.value)})} 
-                        className="w-full px-4 py-3 rounded-xl border border-slate-200 dark:border-white/5 focus:border-brand-500 focus:ring-1 focus:ring-brand-500 dark:bg-[#112240] dark:border-white/5 dark:text-[#F5F7F6]"
+                        className="w-full px-4 py-3 rounded-xl border border-slate-200 dark:border-white/5 focus:border-brand-500 focus:ring-1 focus:ring-brand-500 dark:bg-[#14223A] dark:border-white/5 dark:text-[#F5F7F6]"
                       />
                     </div>
                   </div>
 
                   <div className="grid grid-cols-2 gap-4">
                     <div>
-                      <label className="block text-sm font-semibold text-slate-700 dark:text-[#B8CDF4] mb-1.5">Company Logo</label>
+                      <label className="block text-sm font-semibold text-slate-700 dark:text-[#B4BFBA] mb-1.5">Company Logo</label>
                       <div className="flex items-center gap-4">
                         {form.logo && (
                           <div className="w-16 h-16 rounded-lg overflow-hidden border border-slate-200 dark:border-white/5 relative shrink-0">
@@ -319,7 +319,7 @@ export default function BuilderVerificationPage() {
                     </div>
 
                     <div>
-                      <label className="block text-sm font-semibold text-slate-700 dark:text-[#B8CDF4] mb-1.5">Company Banner</label>
+                      <label className="block text-sm font-semibold text-slate-700 dark:text-[#B4BFBA] mb-1.5">Company Banner</label>
                       <div className="flex items-center gap-4">
                         {form.coverImage && (
                           <div className="w-32 h-16 rounded-lg overflow-hidden border border-slate-200 dark:border-white/5 relative shrink-0">
@@ -342,12 +342,12 @@ export default function BuilderVerificationPage() {
                   </div>
 
                   <div>
-                    <label className="block text-sm font-semibold text-slate-700 dark:text-[#B8CDF4] mb-1.5">Company Description</label>
+                    <label className="block text-sm font-semibold text-slate-700 dark:text-[#B4BFBA] mb-1.5">Company Description</label>
                     <textarea 
                       required
                       value={form.description} 
                       onChange={e => setForm({...form, description: e.target.value})} 
-                      className="w-full px-4 py-3 rounded-xl border border-slate-200 dark:border-white/5 focus:border-brand-500 focus:ring-1 focus:ring-brand-500 dark:bg-[#112240] dark:border-white/5 dark:text-[#F5F7F6] min-h-[120px]"
+                      className="w-full px-4 py-3 rounded-xl border border-slate-200 dark:border-white/5 focus:border-brand-500 focus:ring-1 focus:ring-brand-500 dark:bg-[#14223A] dark:border-white/5 dark:text-[#F5F7F6] min-h-[120px]"
                       placeholder="Briefly describe your company's history, values, and types of projects..."
                     />
                   </div>
@@ -364,7 +364,7 @@ export default function BuilderVerificationPage() {
                       <button 
                         type="button" 
                         onClick={() => setIsEditing(false)}
-                        className="w-full bg-transparent text-slate-500 dark:text-[#B8CDF4] font-bold py-3.5 rounded-xl hover:bg-slate-50 dark:bg-[#112240]/50 border border-slate-200 dark:border-white/5 transition-colors"
+                        className="w-full bg-transparent text-slate-500 dark:text-[#B4BFBA] font-bold py-3.5 rounded-xl hover:bg-slate-50 dark:bg-[#14223A]/50 border border-slate-200 dark:border-white/5 transition-colors"
                       >
                         Cancel
                       </button>

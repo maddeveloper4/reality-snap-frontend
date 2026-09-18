@@ -97,7 +97,7 @@ export default function App({ Component, pageProps }) {
           </Head>
           <div className={`${inter.variable} font-sans`}>
             <Toaster position="top-right" toastOptions={{
-              className: 'dark:bg-[#112240] dark:text-[#F5F7F6]',
+              className: 'dark:bg-[#14223A] dark:text-[#F5F7F6]',
               duration: 3000,
             }}>
               {(t) => (

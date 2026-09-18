@@ -40,7 +40,7 @@ export default function BanksPage() {
   }, []);
 
   return (
-    <div className="bg-white dark:bg-[#112240] min-h-screen pb-16">
+    <div className="bg-white dark:bg-[#14223A] min-h-screen pb-16">
       <Head>
         <title>Realto - Top Banks & Institutions</title>
       </Head>
@@ -51,7 +51,7 @@ export default function BanksPage() {
             <h1 className="text-[32px] font-bold text-[#0B2047] dark:text-[#F5F7F6] leading-[1.2]">
               Top Banks & Institutions
             </h1>
-            <p className="text-[14px] font-medium text-[#626A78] dark:text-[#B8CDF4] mt-2">
+            <p className="text-[14px] font-medium text-[#626A78] dark:text-[#B4BFBA] mt-2">
               Browse auction properties listed by top financial institutions across the country.
             </p>
           </div>
@@ -69,7 +69,7 @@ export default function BanksPage() {
             {banks.map((bank, index) => (
               <div 
                 key={index}
-                className="bg-white dark:bg-[#112240] rounded-[16px] p-[20px] flex flex-col items-center justify-center shadow-[0px_4px_16px_rgba(11,32,71,0.06)] border border-[#E6E9ED] hover:shadow-xl transition-shadow gap-3 cursor-pointer"
+                className="bg-white dark:bg-[#14223A] rounded-[16px] p-[20px] flex flex-col items-center justify-center shadow-[0px_4px_16px_rgba(11,32,71,0.06)] border border-[#E6E9ED] hover:shadow-xl transition-shadow gap-3 cursor-pointer"
                 onClick={() => window.location.href = `/auction/search?bank=${encodeURIComponent(bank.bankName)}`}
               >
                 <img 
@@ -81,7 +81,7 @@ export default function BanksPage() {
                   <h3 className="text-[14px] font-bold text-[#0B2047] dark:text-[#F5F7F6] leading-[1.2]">
                     {bank.bankName}
                   </h3>
-                  <p className="text-[12px] font-medium text-[#626A78] dark:text-[#B8CDF4] mt-1">
+                  <p className="text-[12px] font-medium text-[#626A78] dark:text-[#B4BFBA] mt-1">
                     {bank.propertyCount} Properties
                   </p>
                 </div>

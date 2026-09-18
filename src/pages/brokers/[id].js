@@ -133,7 +133,7 @@ export default function BrokerDetailPage() {
   if (notFound || !agent) {
     return (
       <div className="max-w-6xl mx-auto px-4 py-20 text-center">
-        <p className="text-slate-500 dark:text-[#B8CDF4] mb-4">{t('brokers.empty')}</p>
+        <p className="text-slate-500 dark:text-[#B4BFBA] mb-4">{t('brokers.empty')}</p>
         <Link href="/brokers" className="text-brand-600 hover:underline">&larr; {t('brokers.title')}</Link>
       </div>
     );
@@ -173,7 +173,7 @@ export default function BrokerDetailPage() {
         <div className="w-full lg:pl-[32px] lg:pr-[80px] px-4 pt-6 pb-12">
 
           {/* Breadcrumb */}
-          <div className="flex items-center gap-2 text-[17px] font-semibold text-[#091638] dark:text-[#B8CDF4] mb-6">
+          <div className="flex items-center gap-2 text-[17px] font-semibold text-[#091638] dark:text-[#B4BFBA] mb-6">
             <Link href="/brokers" className="hover:text-[#0E9B00]">
               &larr;
             </Link>
@@ -254,7 +254,7 @@ export default function BrokerDetailPage() {
             <div className="flex-1 space-y-8">
 
               {/* About Section */}
-              <div className="bg-white dark:bg-[#112240] rounded-[16px] shadow-[0px_8px_24px_rgba(149,157,165,0.2)] p-6 md:p-8">
+              <div className="bg-white dark:bg-[#14223A] rounded-[16px] shadow-[0px_8px_24px_rgba(149,157,165,0.2)] p-6 md:p-8">
                 <h2 className="text-xl font-bold text-[#1D293D] mb-4">About {firstName}</h2>
                 <p className="text-sm text-[#4B566B] leading-relaxed mb-8">
                   {firstName} has over 11 years of extensive real estate experience, specializing in premium residential properties across Hyderabad. With a deep understanding of local market trends and property valuations, {firstName} is committed to providing transparent, end-to-end real estate solutions for buyers, sellers, and investors.
@@ -288,7 +288,7 @@ export default function BrokerDetailPage() {
               <PortfolioGallery images={galleryImages} videos={galleryVideos} title="Agent Portfolio" />
 
               {/* Areas of Expertise */}
-              <div className="bg-white dark:bg-[#112240] rounded-[16px] shadow-[0px_8px_24px_rgba(149,157,165,0.2)] p-6 md:p-8">
+              <div className="bg-white dark:bg-[#14223A] rounded-[16px] shadow-[0px_8px_24px_rgba(149,157,165,0.2)] p-6 md:p-8">
                 <h2 className="text-xl font-bold text-[#1D293D] mb-4">Areas of Expertise</h2>
                 <div className="flex flex-wrap gap-2 mb-8 mt-2">
                   {(agent.operatingLocalities && agent.operatingLocalities.length > 0 ? agent.operatingLocalities : ['Gachibowli', 'Kokapet', 'Madhapur', 'Financial District', 'Nallagandla', 'Manikonda']).map(skill => (
@@ -316,7 +316,7 @@ export default function BrokerDetailPage() {
               </div>
 
               {/* Q&A Section */}
-              <div className="bg-white dark:bg-[#112240] rounded-[16px] shadow-[0px_8px_24px_rgba(149,157,165,0.2)]">
+              <div className="bg-white dark:bg-[#14223A] rounded-[16px] shadow-[0px_8px_24px_rgba(149,157,165,0.2)]">
                 <QASection targetId={agent._id} targetType="agent" />
               </div>
 
@@ -327,7 +327,7 @@ export default function BrokerDetailPage() {
               <div className="sticky top-24">
 
                 {/* Contact Widget */}
-                <div className="bg-white dark:bg-[#112240] rounded-[20px] shadow-[0px_8px_24px_rgba(149,157,165,0.2)] p-6 md:p-8">
+                <div className="bg-white dark:bg-[#14223A] rounded-[20px] shadow-[0px_8px_24px_rgba(149,157,165,0.2)] p-6 md:p-8">
                   <h3 className="text-xl font-bold text-[#1D293D] mb-4">Contact us</h3>
 
                   <div className="mb-6">
@@ -349,7 +349,7 @@ export default function BrokerDetailPage() {
                         type="text"
                         required
                         placeholder="Your full name"
-                        className="w-full h-[48px] px-4 bg-white dark:bg-[#112240] border border-[#E6E9ED] rounded-[8px] text-[14px] text-[#091638] dark:text-slate-100 placeholder-[#999999] focus:outline-none focus:border-[#0E9B00]"
+                        className="w-full h-[48px] px-4 bg-white dark:bg-[#14223A] border border-[#E6E9ED] rounded-[8px] text-[14px] text-[#091638] dark:text-slate-100 placeholder-[#999999] focus:outline-none focus:border-[#0E9B00]"
                         value={contactForm.name}
                         onChange={e => setContactForm({ ...contactForm, name: e.target.value })}
                       />
@@ -360,7 +360,7 @@ export default function BrokerDetailPage() {
                         type="email"
                         required
                         placeholder="Your email"
-                        className="w-full h-[48px] px-4 bg-white dark:bg-[#112240] border border-[#E6E9ED] rounded-[8px] text-[14px] text-[#091638] dark:text-slate-100 placeholder-[#999999] focus:outline-none focus:border-[#0E9B00]"
+                        className="w-full h-[48px] px-4 bg-white dark:bg-[#14223A] border border-[#E6E9ED] rounded-[8px] text-[14px] text-[#091638] dark:text-slate-100 placeholder-[#999999] focus:outline-none focus:border-[#0E9B00]"
                         value={contactForm.email}
                         onChange={e => setContactForm({ ...contactForm, email: e.target.value })}
                       />
@@ -371,7 +371,7 @@ export default function BrokerDetailPage() {
                         type="tel"
                         required
                         placeholder="Your phone number"
-                        className="w-full h-[48px] px-4 bg-white dark:bg-[#112240] border border-[#E6E9ED] rounded-[8px] text-[14px] text-[#091638] dark:text-slate-100 placeholder-[#999999] focus:outline-none focus:border-[#0E9B00]"
+                        className="w-full h-[48px] px-4 bg-white dark:bg-[#14223A] border border-[#E6E9ED] rounded-[8px] text-[14px] text-[#091638] dark:text-slate-100 placeholder-[#999999] focus:outline-none focus:border-[#0E9B00]"
                         value={contactForm.phone}
                         onChange={e => setContactForm({ ...contactForm, phone: e.target.value })}
                       />
@@ -382,14 +382,14 @@ export default function BrokerDetailPage() {
                         required
                         placeholder="Your message"
                         rows={4}
-                        className="w-full px-4 py-3 bg-white dark:bg-[#112240] border border-[#E6E9ED] rounded-[8px] text-[14px] text-[#091638] dark:text-slate-100 placeholder-[#999999] focus:outline-none focus:border-[#0E9B00] resize-none min-h-[110px]"
+                        className="w-full px-4 py-3 bg-white dark:bg-[#14223A] border border-[#E6E9ED] rounded-[8px] text-[14px] text-[#091638] dark:text-slate-100 placeholder-[#999999] focus:outline-none focus:border-[#0E9B00] resize-none min-h-[110px]"
                         value={contactForm.message}
                         onChange={e => setContactForm({ ...contactForm, message: e.target.value })}
                       ></textarea>
                     </div>
                     <button
                       type="submit"
-                      className="w-full h-[48px] mt-2 bg-white dark:bg-[#112240] border-[2px] border-[#0E9B00] text-[#0E9B00] font-bold text-[15px] rounded-[8px] hover:bg-[#ECFCE6] transition-colors"
+                      className="w-full h-[48px] mt-2 bg-white dark:bg-[#14223A] border-[2px] border-[#0E9B00] text-[#0E9B00] font-bold text-[15px] rounded-[8px] hover:bg-[#ECFCE6] transition-colors"
                     >
                       Send Message
                     </button>
@@ -415,7 +415,7 @@ export default function BrokerDetailPage() {
               ) : (
                 <div className="grid md:grid-cols-3 gap-6">
                   {listings.slice(0, 3).map((property, idx) => (
-                    <Link key={property._id || idx} href={`/properties/${property._id}`} className="block bg-white dark:bg-[#112240] border border-[#E6E9ED] rounded-[20px] p-5 shadow-[0px_1px_2px_rgba(11,32,71,0.04),_0px_6px_20px_rgba(11,32,71,0.06)] hover:shadow-lg transition-shadow group">
+                    <Link key={property._id || idx} href={`/properties/${property._id}`} className="block bg-white dark:bg-[#14223A] border border-[#E6E9ED] rounded-[20px] p-5 shadow-[0px_1px_2px_rgba(11,32,71,0.04),_0px_6px_20px_rgba(11,32,71,0.06)] hover:shadow-lg transition-shadow group">
                       <div className="h-[275px] bg-slate-200 dark:bg-slate-700 rounded-[12px] relative overflow-hidden mb-4">
                         {property.media?.[0]?.url ? (
                           <img src={property.media[0].url} alt={property.title} className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500" />
@@ -510,7 +510,7 @@ export default function BrokerDetailPage() {
             </div >
 
             {/* Q&A */}
-            <div className="bg-white dark:bg-[#112240] rounded-[20px] shadow-[0px_1px_2px_rgba(11,32,71,0.04),_0px_6px_20px_rgba(11,32,71,0.06)] p-6 md:p-8 mb-12">
+            <div className="bg-white dark:bg-[#14223A] rounded-[20px] shadow-[0px_1px_2px_rgba(11,32,71,0.04),_0px_6px_20px_rgba(11,32,71,0.06)] p-6 md:p-8 mb-12">
               <div className="flex justify-between items-center mb-6">
                 <h2 className="text-[20px] md:text-[22px] font-bold text-[#1D293D]">
                   Questions & Answers {questions.length > 0 ? `(${String(questions.length).padStart(2, '0')})` : ''}
@@ -612,7 +612,7 @@ export default function BrokerDetailPage() {
       {/* Add Review Modal */}
       {showReviewModal && (
         <div className="fixed inset-0 z-[9999] flex items-center justify-center p-4 bg-black/50 backdrop-blur-sm" onClick={() => setShowReviewModal(false)}>
-          <div className="bg-white dark:bg-[#112240] rounded-2xl shadow-2xl w-full max-w-md p-6 relative" onClick={(e) => e.stopPropagation()}>
+          <div className="bg-white dark:bg-[#14223A] rounded-2xl shadow-2xl w-full max-w-md p-6 relative" onClick={(e) => e.stopPropagation()}>
             <button onClick={() => setShowReviewModal(false)} className="absolute top-4 right-4 text-slate-400 hover:text-slate-700 dark:hover:text-white"><FiX size={20} /></button>
             <h3 className="text-xl font-bold text-[#1D293D] dark:text-[#F5F7F6] mb-1">Write a Review</h3>
             <p className="text-sm text-slate-500 mb-6">Share your experience working with {agent?.name}</p>
@@ -631,14 +631,14 @@ export default function BrokerDetailPage() {
               {/* Title */}
               <div>
                 <label className="block text-sm font-bold text-[#1D293D] dark:text-[#F5F7F6] mb-1">Review Title</label>
-                <input type="text" placeholder="e.g. Excellent Experience" value={reviewForm.title} onChange={(e) => setReviewForm({ ...reviewForm, title: e.target.value })} className="w-full px-4 py-2.5 rounded-xl border border-slate-200 dark:border-white/5 bg-slate-50 dark:bg-[#112240] text-sm focus:outline-none focus:border-[#0E9B00]" />
+                <input type="text" placeholder="e.g. Excellent Experience" value={reviewForm.title} onChange={(e) => setReviewForm({ ...reviewForm, title: e.target.value })} className="w-full px-4 py-2.5 rounded-xl border border-slate-200 dark:border-white/5 bg-slate-50 dark:bg-[#14223A] text-sm focus:outline-none focus:border-[#0E9B00]" />
               </div>
 
               <div className="grid grid-cols-2 gap-4">
                 {/* Project */}
                 <div>
                   <label className="block text-sm font-bold text-[#1D293D] dark:text-[#F5F7F6] mb-1">Project/Service</label>
-                  <select value={reviewForm.project} onChange={(e) => setReviewForm({ ...reviewForm, project: e.target.value })} className="w-full px-4 py-2.5 rounded-xl border border-slate-200 dark:border-white/5 bg-slate-50 dark:bg-[#112240] text-sm focus:outline-none focus:border-[#0E9B00]">
+                  <select value={reviewForm.project} onChange={(e) => setReviewForm({ ...reviewForm, project: e.target.value })} className="w-full px-4 py-2.5 rounded-xl border border-slate-200 dark:border-white/5 bg-slate-50 dark:bg-[#14223A] text-sm focus:outline-none focus:border-[#0E9B00]">
                     <option value="">Select a property/project...</option>
                     {listings.map((listing) => (
                       <option key={listing._id} value={listing._id}>
@@ -657,7 +657,7 @@ export default function BrokerDetailPage() {
                     dateFormat="MM/yyyy"
                     showMonthYearPicker
                     placeholderText="mm/yyyy"
-                    className="w-full px-4 py-2.5 rounded-xl border border-slate-200 dark:border-white/5 bg-slate-50 dark:bg-[#112240] text-sm focus:outline-none focus:border-[#0E9B00]"
+                    className="w-full px-4 py-2.5 rounded-xl border border-slate-200 dark:border-white/5 bg-slate-50 dark:bg-[#14223A] text-sm focus:outline-none focus:border-[#0E9B00]"
                     wrapperClassName="w-full"
                   />
                   <FiCalendar className="absolute right-4 top-[38px] text-slate-400 pointer-events-none" size={16} />
@@ -667,7 +667,7 @@ export default function BrokerDetailPage() {
               {/* Comment */}
               <div>
                 <label className="block text-sm font-bold text-[#1D293D] dark:text-[#F5F7F6] mb-1">Your Review *</label>
-                <textarea required rows={4} placeholder="Tell others about your experience..." value={reviewForm.comment} onChange={(e) => setReviewForm({ ...reviewForm, comment: e.target.value })} className="w-full px-4 py-2.5 rounded-xl border border-slate-200 dark:border-white/5 bg-slate-50 dark:bg-[#112240] text-sm focus:outline-none focus:border-[#0E9B00] resize-none" />
+                <textarea required rows={4} placeholder="Tell others about your experience..." value={reviewForm.comment} onChange={(e) => setReviewForm({ ...reviewForm, comment: e.target.value })} className="w-full px-4 py-2.5 rounded-xl border border-slate-200 dark:border-white/5 bg-slate-50 dark:bg-[#14223A] text-sm focus:outline-none focus:border-[#0E9B00] resize-none" />
               </div>
               <button type="submit" disabled={submittingReview || !reviewForm.rating} className="w-full py-3 bg-[#0E9B00] text-white font-bold rounded-xl hover:bg-[#0F7715] transition-colors disabled:opacity-50 disabled:cursor-not-allowed">
                 {submittingReview ? 'Submitting...' : 'Submit Review'}

@@ -16,7 +16,7 @@ const MagazineFlipBook = dynamic(() => import('@/components/common/MagazineFlipB
 
 const Page = React.forwardRef((props, ref) => {
   return (
-    <div className="page bg-white dark:bg-[#112240] h-full shadow-[inset_0_0_20px_rgba(0,0,0,0.05)] border-l border-r border-slate-100 dark:border-white/5/50 overflow-hidden" ref={ref} data-density="soft">
+    <div className="page bg-white dark:bg-[#14223A] h-full shadow-[inset_0_0_20px_rgba(0,0,0,0.05)] border-l border-r border-slate-100 dark:border-white/5/50 overflow-hidden" ref={ref} data-density="soft">
       <div className="page-content px-6 md:px-12 py-6 md:py-12 h-full flex flex-col relative z-10 break-words overflow-y-auto scrollbar-hide">
         {props.children}
       </div>
@@ -213,7 +213,7 @@ export default function MagazineViewerPage() {
 
   if (loading) return (
     <div className="min-h-screen bg-[#F4F6F9] flex flex-col items-center justify-center px-4">
-       <div className="animate-pulse w-full max-w-[1000px] h-[400px] md:h-[600px] bg-white dark:bg-[#112240] rounded-lg shadow-sm"></div>
+       <div className="animate-pulse w-full max-w-[1000px] h-[400px] md:h-[600px] bg-white dark:bg-[#14223A] rounded-lg shadow-sm"></div>
     </div>
   );
 
@@ -236,7 +236,7 @@ export default function MagazineViewerPage() {
         <title>{article.title} · Realto Magazine Viewer</title>
       </Head>
 
-      <div ref={containerRef} className={`mx-auto px-4 relative transition-all ${isFullscreen ? 'w-screen h-screen max-w-none bg-[#F4F6F9] dark:bg-[#112240] pt-6 overflow-y-auto' : 'max-w-[1400px]'}`}>
+      <div ref={containerRef} className={`mx-auto px-4 relative transition-all ${isFullscreen ? 'w-screen h-screen max-w-none bg-[#F4F6F9] dark:bg-[#14223A] pt-6 overflow-y-auto' : 'max-w-[1400px]'}`}>
         
         {/* Top Header */}
         <div className="flex justify-between items-center mb-6 print:hidden">
@@ -246,7 +246,7 @@ export default function MagazineViewerPage() {
            <div className="flex gap-2">
              <button 
                onClick={toggleFullscreen} 
-               className="flex items-center gap-2 px-3 sm:px-4 py-2 bg-white dark:bg-[#112240] text-[#1D293D] dark:text-[#F5F7F6] border border-slate-200 dark:border-white/5 rounded-lg text-sm font-bold hover:bg-slate-50 dark:hover:bg-slate-700 transition-colors"
+               className="flex items-center gap-2 px-3 sm:px-4 py-2 bg-white dark:bg-[#14223A] text-[#1D293D] dark:text-[#F5F7F6] border border-slate-200 dark:border-white/5 rounded-lg text-sm font-bold hover:bg-slate-50 dark:hover:bg-slate-700 transition-colors"
                title={isFullscreen ? "Exit Full Screen" : "Full Screen"}
              >
                {isFullscreen ? <FiMinimize size={16} /> : <FiMaximize size={16} />} 
@@ -364,7 +364,7 @@ export default function MagazineViewerPage() {
                <Page>
                   <div className="h-full flex flex-col items-center justify-center text-center">
                     <h2 className="text-3xl font-serif text-[#1D293D] mb-4">The End</h2>
-                    <p className="text-slate-500 dark:text-[#B8CDF4] max-w-sm">Flip back to see the incredible 3D effect again, or download the PDF to save this magazine for offline reading.</p>
+                    <p className="text-slate-500 dark:text-[#B4BFBA] max-w-sm">Flip back to see the incredible 3D effect again, or download the PDF to save this magazine for offline reading.</p>
                   </div>
                </Page>
 
@@ -372,21 +372,21 @@ export default function MagazineViewerPage() {
                <Page>
                   <div className="h-full flex items-center justify-center p-2 sm:p-4 md:p-8">
                      {nextArticle ? (
-                       <div className="w-full h-full bg-slate-50 dark:bg-[#112240]/50 rounded-xl border border-slate-200 dark:border-white/5 overflow-hidden flex flex-col hover:shadow-lg transition-shadow">
+                       <div className="w-full h-full bg-slate-50 dark:bg-[#14223A]/50 rounded-xl border border-slate-200 dark:border-white/5 overflow-hidden flex flex-col hover:shadow-lg transition-shadow">
                           <div className="h-32 sm:h-40 md:h-48 bg-slate-200 dark:bg-slate-700 shrink-0">
                              <ImageWithFallback src={nextArticle.coverImage || nextArticle.page1Image || null} alt={nextArticle.title} className="w-full h-full object-cover" />
                           </div>
                           <div className="p-4 md:p-6 flex flex-col flex-1">
                              <span className="text-[10px] md:text-xs font-bold text-[#0E9B00] mb-1 md:mb-2 uppercase tracking-wider">Next Article</span>
                              <h3 className="text-base sm:text-lg md:text-xl font-serif font-bold text-slate-900 dark:text-[#F5F7F6] mb-2 line-clamp-2 md:line-clamp-none">{nextArticle.title}</h3>
-                             <p className="text-[10px] sm:text-xs md:text-sm text-slate-500 dark:text-[#B8CDF4] mb-2 md:mb-6 line-clamp-2 md:line-clamp-3">{nextArticle.excerpt || 'Read our next featured property story.'}</p>
+                             <p className="text-[10px] sm:text-xs md:text-sm text-slate-500 dark:text-[#B4BFBA] mb-2 md:mb-6 line-clamp-2 md:line-clamp-3">{nextArticle.excerpt || 'Read our next featured property story.'}</p>
                              <Link href={`/magazine/${nextArticle.slug || nextArticle._id}`} className="mt-auto block w-full py-2 md:py-3 bg-[#1D293D] text-white text-center rounded-lg text-sm md:text-base font-bold hover:bg-black transition-colors">
                                Read Now
                              </Link>
                           </div>
                        </div>
                      ) : (
-                       <div className="w-full h-full md:w-[80%] md:h-[80%] bg-slate-50 dark:bg-[#112240]/50 rounded-xl border-2 border-dashed border-slate-200 dark:border-white/5 flex flex-col items-center justify-center text-center p-4 md:p-6">
+                       <div className="w-full h-full md:w-[80%] md:h-[80%] bg-slate-50 dark:bg-[#14223A]/50 rounded-xl border-2 border-dashed border-slate-200 dark:border-white/5 flex flex-col items-center justify-center text-center p-4 md:p-6">
                          <span className="text-slate-400 font-serif text-lg md:text-2xl mb-2">Stay tuned...</span>
                          <span className="text-slate-400 text-xs md:text-sm">More incredible property stories are coming soon.</span>
                        </div>
@@ -397,7 +397,7 @@ export default function MagazineViewerPage() {
           </div>
 
           {/* Navigation Arrows */}
-          <button onClick={prevPage} className="absolute left-1/3 md:left-4 bottom-2 md:bottom-auto md:top-1/2 md:-translate-y-1/2 w-10 h-10 rounded-full bg-white dark:bg-[#112240] border border-slate-200 dark:border-white/5 shadow-md flex items-center justify-center text-[#1D293D] hover:text-[#0E9B00] hover:border-[#0E9B00] transition-colors z-[100] print:hidden -translate-x-1/2 md:translate-x-0">
+          <button onClick={prevPage} className="absolute left-1/3 md:left-4 bottom-2 md:bottom-auto md:top-1/2 md:-translate-y-1/2 w-10 h-10 rounded-full bg-white dark:bg-[#14223A] border border-slate-200 dark:border-white/5 shadow-md flex items-center justify-center text-[#1D293D] hover:text-[#0E9B00] hover:border-[#0E9B00] transition-colors z-[100] print:hidden -translate-x-1/2 md:translate-x-0">
              <FiChevronLeft size={20} />
           </button>
           
@@ -413,7 +413,7 @@ export default function MagazineViewerPage() {
            <div className="flex gap-2">
              <button 
                onClick={() => setZoom(z => Math.max(0.5, z - 0.2))}
-               className="w-8 h-8 rounded-full border border-slate-200 dark:border-white/5 bg-white dark:bg-[#112240] flex items-center justify-center hover:border-[#0E9B00] hover:text-[#0E9B00] transition-colors"
+               className="w-8 h-8 rounded-full border border-slate-200 dark:border-white/5 bg-white dark:bg-[#14223A] flex items-center justify-center hover:border-[#0E9B00] hover:text-[#0E9B00] transition-colors"
              >
                <FiZoomOut size={16} />
              </button>
@@ -427,7 +427,7 @@ export default function MagazineViewerPage() {
         </div>
 
         {/* Print-Only Document Layout (Used for PDF Generation) */}
-        <div id="pdf-content" className="hidden w-full max-w-4xl mx-auto py-8 bg-white dark:bg-[#112240] text-black p-10">
+        <div id="pdf-content" className="hidden w-full max-w-4xl mx-auto py-8 bg-white dark:bg-[#14223A] text-black p-10">
            <h1 className="text-4xl font-serif font-bold text-black mb-4">
              {article.title || "How to Stage Your Home for a Quick Sale"}
            </h1>

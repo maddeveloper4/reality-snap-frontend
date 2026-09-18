@@ -50,7 +50,7 @@ export default function PropertyHero({
         <FloatingSearchBar>
           {(isFloating) => (
             <div
-              className="w-full mx-auto bg-white dark:bg-[#112240] shadow-[0_8px_30px_rgba(0,0,0,0.12)] rounded-[16px]"
+              className="w-full mx-auto bg-white dark:bg-[#14223A] shadow-[0_8px_30px_rgba(0,0,0,0.12)] rounded-[16px]"
               style={{
                 maxWidth: '896px',
                 padding: isFloating ? '16px 24px' : '40px 24px 24px 24px',
@@ -134,12 +134,12 @@ export default function PropertyHero({
                     {showTypeDropdown && (
                       <>
                         <div className="fixed inset-0 z-[9999]" onClick={() => setShowTypeDropdown(false)}></div>
-                        <div className="absolute top-full left-0 mt-2 w-48 bg-white dark:bg-[#112240] rounded-xl shadow-xl border border-slate-100 dark:border-white/5 py-2 z-50">
+                        <div className="absolute top-full left-0 mt-2 w-48 bg-white dark:bg-[#14223A] rounded-xl shadow-xl border border-slate-100 dark:border-white/5 py-2 z-50">
                           {propertyTypes.map((type) => (
                             <div
                               key={type.value}
                               onClick={() => { setFilters({ ...filters, propertyType: type.value }); setShowTypeDropdown(false); }}
-                              className={`px-4 py-2 text-sm cursor-pointer hover:bg-slate-50 dark:hover:bg-slate-800 ${filters.propertyType === type.value ? 'text-[#0E9B00] font-bold bg-[#ECFCE6]' : 'text-slate-700 dark:text-[#B8CDF4]'}`}
+                              className={`px-4 py-2 text-sm cursor-pointer hover:bg-slate-50 dark:hover:bg-slate-800 ${filters.propertyType === type.value ? 'text-[#0E9B00] font-bold bg-[#ECFCE6]' : 'text-slate-700 dark:text-[#B4BFBA]'}`}
                             >
                               {type.label}
                             </div>
@@ -170,7 +170,7 @@ export default function PropertyHero({
 
                   {/* Autocomplete dropdown */}
                   {isSearchFocused && frequentSearches && (
-                    <div className="absolute top-[110%] left-0 w-full bg-white dark:bg-[#112240] rounded-xl shadow-[0_10px_40px_rgba(0,0,0,0.1)] border border-slate-100 dark:border-white/5 p-4 z-[60] flex flex-col gap-4 text-left max-h-[350px] overflow-y-auto">
+                    <div className="absolute top-[110%] left-0 w-full bg-white dark:bg-[#14223A] rounded-xl shadow-[0_10px_40px_rgba(0,0,0,0.1)] border border-slate-100 dark:border-white/5 p-4 z-[60] flex flex-col gap-4 text-left max-h-[350px] overflow-y-auto">
                       {frequentSearches.trendingLocalities?.length > 0 && (
                         <div>
                           <h4 className="text-xs font-bold text-slate-400 uppercase tracking-wider mb-2">Trending Localities</h4>

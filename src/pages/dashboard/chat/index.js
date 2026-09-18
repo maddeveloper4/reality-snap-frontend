@@ -140,10 +140,10 @@ export default function ChatInboxPage() {
   };
 
   return (
-    <div className="h-full flex flex-col lg:flex-row bg-white dark:bg-[#112240] overflow-hidden border-t border-slate-200 dark:border-white/5">
+    <div className="h-full flex flex-col lg:flex-row bg-white dark:bg-[#14223A] overflow-hidden border-t border-slate-200 dark:border-white/5">
       
         {/* Sidebar - Conversation List */}
-        <div className="w-full md:w-80 border-r border-slate-200 dark:border-white/5 flex flex-col h-full bg-slate-50 dark:bg-[#112240]/50">
+        <div className="w-full md:w-80 border-r border-slate-200 dark:border-white/5 flex flex-col h-full bg-slate-50 dark:bg-[#14223A]/50">
             <div className="p-4 border-b border-slate-200 dark:border-white/5">
               <h2 className="text-xl font-bold text-slate-900 dark:text-[#F5F7F6] flex items-center gap-2">
                 <FiMessageSquare /> Messages
@@ -169,12 +169,12 @@ export default function ChatInboxPage() {
                           activeConversation?._id === conv._id ? 'bg-brand-50 dark:bg-brand-900/10 border-l-2 border-brand-500' : 'border-l-2 border-transparent'
                         }`}
                       >
-                        <div className="w-10 h-10 rounded-full bg-slate-200 dark:bg-slate-700 flex items-center justify-center flex-shrink-0 text-slate-500 dark:text-[#B8CDF4] font-bold overflow-hidden">
+                        <div className="w-10 h-10 rounded-full bg-slate-200 dark:bg-slate-700 flex items-center justify-center flex-shrink-0 text-slate-500 dark:text-[#B4BFBA] font-bold overflow-hidden">
                           {otherUser?.avatar ? <img src={otherUser.avatar} className="w-full h-full object-cover" /> : <FiUser />}
                         </div>
                         <div className="flex-1 min-w-0">
                           <div className="flex justify-between items-baseline mb-1">
-                            <h3 className={`text-sm truncate ${isUnread ? 'font-bold text-slate-900 dark:text-[#F5F7F6]' : 'font-medium text-slate-700 dark:text-[#B8CDF4]'}`}>
+                            <h3 className={`text-sm truncate ${isUnread ? 'font-bold text-slate-900 dark:text-[#F5F7F6]' : 'font-medium text-slate-700 dark:text-[#B4BFBA]'}`}>
                               {otherUser?.name || 'Unknown User'}
                             </h3>
                             {conv.lastMessageAt && (
@@ -183,7 +183,7 @@ export default function ChatInboxPage() {
                               </span>
                             )}
                           </div>
-                          <p className={`text-xs truncate ${isUnread ? 'font-semibold text-slate-800 dark:text-[#F5F7F6]' : 'text-slate-500 dark:text-[#B8CDF4]'}`}>
+                          <p className={`text-xs truncate ${isUnread ? 'font-semibold text-slate-800 dark:text-[#F5F7F6]' : 'text-slate-500 dark:text-[#B4BFBA]'}`}>
                             {conv.lastMessage?.content || 'Started a conversation'}
                           </p>
                         </div>
@@ -195,7 +195,7 @@ export default function ChatInboxPage() {
                   })}
                 </div>
               ) : (
-                <div className="p-8 text-center text-slate-500 dark:text-[#B8CDF4]">
+                <div className="p-8 text-center text-slate-500 dark:text-[#B4BFBA]">
                   <FiMessageSquare className="mx-auto mb-3 opacity-50" size={24} />
                   <p className="text-sm">No messages yet.</p>
                 </div>
@@ -204,13 +204,13 @@ export default function ChatInboxPage() {
           </div>
 
           {/* Main Chat Area */}
-          <div className="flex-1 flex flex-col h-full bg-slate-50 dark:bg-[#112240]/50/50 dark:bg-[#0D1931] relative">
+          <div className="flex-1 flex flex-col h-full bg-slate-50 dark:bg-[#14223A]/50/50 dark:bg-[#101D33] relative">
             {activeConversation ? (
               <>
                 {/* Chat Header */}
-                <div className="p-4 bg-white dark:bg-[#112240] border-b border-slate-200 dark:border-white/5 flex items-center justify-between">
+                <div className="p-4 bg-white dark:bg-[#14223A] border-b border-slate-200 dark:border-white/5 flex items-center justify-between">
                   <div className="flex items-center gap-3">
-                    <div className="w-10 h-10 rounded-full bg-slate-200 dark:bg-slate-700 flex items-center justify-center text-slate-500 dark:text-[#B8CDF4] font-bold overflow-hidden">
+                    <div className="w-10 h-10 rounded-full bg-slate-200 dark:bg-slate-700 flex items-center justify-center text-slate-500 dark:text-[#B4BFBA] font-bold overflow-hidden">
                       {getOtherParticipant(activeConversation)?.avatar ? (
                         <img src={getOtherParticipant(activeConversation).avatar} className="w-full h-full object-cover" />
                       ) : (
@@ -228,7 +228,7 @@ export default function ChatInboxPage() {
                       )}
                     </div>
                   </div>
-                  <button className="p-2 text-slate-400 hover:text-slate-600 dark:text-[#B8CDF4] transition-colors">
+                  <button className="p-2 text-slate-400 hover:text-slate-600 dark:text-[#B4BFBA] transition-colors">
                     <FiInfo size={20} />
                   </button>
                 </div>
@@ -244,7 +244,7 @@ export default function ChatInboxPage() {
                     return (
                       <div key={msg._id || idx} className={`flex gap-3 max-w-[80%] ${isMe ? 'ml-auto flex-row-reverse' : ''}`}>
                         {showAvatar ? (
-                          <div className="w-8 h-8 rounded-full bg-slate-200 dark:bg-slate-700 flex items-center justify-center flex-shrink-0 text-slate-500 dark:text-[#B8CDF4] text-xs overflow-hidden mt-auto">
+                          <div className="w-8 h-8 rounded-full bg-slate-200 dark:bg-slate-700 flex items-center justify-center flex-shrink-0 text-slate-500 dark:text-[#B4BFBA] text-xs overflow-hidden mt-auto">
                             {msg.sender?.avatar ? <img src={msg.sender.avatar} className="w-full h-full object-cover" /> : <FiUser />}
                           </div>
                         ) : (
@@ -256,14 +256,14 @@ export default function ChatInboxPage() {
                               {msg.attachments.map((att, i) => (
                                 att.fileType?.includes('image') || att.fileName?.match(/\.(jpg|jpeg|png|webp|gif)$/i) || att.url?.match(/\.(jpg|jpeg|png|webp|gif)$/i) ? (
                                   <a key={i} href={getFileUrl(att.url)} target="_blank" rel="noreferrer" className="block rounded-xl overflow-hidden border border-slate-200 dark:border-white/5 shadow-sm relative group">
-                                    <img src={getFileUrl(att.url)} alt="Attachment" className="max-w-full h-auto max-h-48 object-contain bg-white dark:bg-[#112240]" />
+                                    <img src={getFileUrl(att.url)} alt="Attachment" className="max-w-full h-auto max-h-48 object-contain bg-white dark:bg-[#14223A]" />
                                     <div className="absolute inset-0 bg-black/40 flex items-center justify-center opacity-0 group-hover:opacity-100 transition-opacity">
                                       <FiInfo className="text-white" size={24} />
                                     </div>
                                   </a>
                                 ) : (
-                                  <a key={i} href={getFileUrl(att.url)} target="_blank" rel="noreferrer" className="flex items-center gap-2 p-3 rounded-xl bg-slate-100 dark:bg-[#112240] border border-slate-200 dark:border-white/5 hover:bg-slate-200 dark:hover:bg-slate-700 transition-colors text-sm text-brand-600 font-medium">
-                                    <FiFile className="text-slate-500 dark:text-[#B8CDF4] shrink-0" size={18} />
+                                  <a key={i} href={getFileUrl(att.url)} target="_blank" rel="noreferrer" className="flex items-center gap-2 p-3 rounded-xl bg-slate-100 dark:bg-[#14223A] border border-slate-200 dark:border-white/5 hover:bg-slate-200 dark:hover:bg-slate-700 transition-colors text-sm text-brand-600 font-medium">
+                                    <FiFile className="text-slate-500 dark:text-[#B4BFBA] shrink-0" size={18} />
                                     <span className="truncate max-w-[200px]">{att.fileName || 'Download File'}</span>
                                   </a>
                                 )
@@ -274,7 +274,7 @@ export default function ChatInboxPage() {
                             <div className={`px-4 py-2.5 rounded-2xl text-sm whitespace-pre-wrap ${
                               isMe 
                                 ? 'bg-brand-600 text-white rounded-br-sm shadow-sm' 
-                                : 'bg-white dark:bg-[#112240] border border-slate-200 dark:border-white/5 text-slate-800 dark:text-[#F5F7F6] rounded-bl-sm shadow-sm'
+                                : 'bg-white dark:bg-[#14223A] border border-slate-200 dark:border-white/5 text-slate-800 dark:text-[#F5F7F6] rounded-bl-sm shadow-sm'
                             }`}>
                               {msg.content}
                             </div>
@@ -291,7 +291,7 @@ export default function ChatInboxPage() {
 
                 {/* Attachment Preview Area */}
                 {attachment && (
-                  <div className="px-4 py-3 bg-slate-50 dark:bg-[#112240]/50 border-t border-slate-200 dark:border-white/5 flex items-center justify-between gap-3">
+                  <div className="px-4 py-3 bg-slate-50 dark:bg-[#14223A]/50 border-t border-slate-200 dark:border-white/5 flex items-center justify-between gap-3">
                     <div className="flex items-center gap-2 px-3 py-1.5 bg-white dark:bg-slate-700 rounded-lg border border-slate-200 dark:border-slate-600 text-sm font-medium text-slate-700 dark:text-[#F5F7F6] shadow-sm relative overflow-hidden">
                       {sending && uploadProgress > 0 && (
                         <div className="absolute left-0 top-0 bottom-0 bg-brand-100 dark:bg-brand-900/30 transition-all duration-300 -z-10" style={{ width: `${uploadProgress}%` }}></div>
@@ -310,7 +310,7 @@ export default function ChatInboxPage() {
                 )}
 
                 {/* Input Area */}
-                <div className="p-4 bg-white dark:bg-[#112240] border-t border-slate-200 dark:border-white/5 relative">
+                <div className="p-4 bg-white dark:bg-[#14223A] border-t border-slate-200 dark:border-white/5 relative">
                   {sending && uploadProgress > 0 && (
                     <div className="absolute top-0 left-0 h-1 bg-brand-500 transition-all duration-300 z-10" style={{ width: `${uploadProgress}%` }}></div>
                   )}
@@ -338,7 +338,7 @@ export default function ChatInboxPage() {
                       value={newMessage}
                       onChange={(e) => setNewMessage(e.target.value)}
                       placeholder={attachment ? "Add a caption..." : "Type a message..."}
-                      className="flex-1 px-4 py-2.5 rounded-full border border-slate-200 dark:border-white/5 bg-slate-50 dark:bg-[#0D1931] text-slate-900 dark:text-[#F5F7F6] focus:outline-none focus:ring-2 focus:ring-brand-500/20 focus:border-brand-500 transition-colors text-sm"
+                      className="flex-1 px-4 py-2.5 rounded-full border border-slate-200 dark:border-white/5 bg-slate-50 dark:bg-[#101D33] text-slate-900 dark:text-[#F5F7F6] focus:outline-none focus:ring-2 focus:ring-brand-500/20 focus:border-brand-500 transition-colors text-sm"
                     />
                     <button
                       type="submit"
@@ -356,7 +356,7 @@ export default function ChatInboxPage() {
               </>
             ) : (
               <div className="flex-1 flex flex-col items-center justify-center text-slate-400 p-8 text-center h-full">
-                <div className="w-16 h-16 rounded-full bg-slate-100 dark:bg-[#112240] flex items-center justify-center mb-4">
+                <div className="w-16 h-16 rounded-full bg-slate-100 dark:bg-[#14223A] flex items-center justify-center mb-4">
                   <FiMessageSquare size={28} />
                 </div>
                 <h3 className="text-lg font-medium text-slate-900 dark:text-[#F5F7F6] mb-2">Your Messages</h3>

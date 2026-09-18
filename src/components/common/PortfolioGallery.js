@@ -9,7 +9,7 @@ export default function PortfolioGallery({ images = [], videos = [], title = "Po
 
   return (
     <>
-      <div className="bg-white dark:bg-[#112240] rounded-[20px] shadow-[0_2px_10px_rgba(0,0,0,0.03)] border border-slate-100 dark:border-white/5 p-8">
+      <div className="bg-white dark:bg-[#14223A] rounded-[20px] shadow-[0_2px_10px_rgba(0,0,0,0.03)] border border-slate-100 dark:border-white/5 p-8">
         <h2 className="text-lg font-bold text-[#1D293D] dark:text-white mb-4">{title}</h2>
         {images.length > 0 || videos.length > 0 ? (
           <div className="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-4 mb-6">
@@ -39,8 +39,8 @@ export default function PortfolioGallery({ images = [], videos = [], title = "Po
             ))}
           </div>
         ) : (
-          <div className="text-center py-8 bg-slate-50 dark:bg-[#112240]/50 rounded-xl mb-6">
-            <p className="text-sm text-slate-500 dark:text-[#B8CDF4]">No media in portfolio yet.</p>
+          <div className="text-center py-8 bg-slate-50 dark:bg-[#14223A]/50 rounded-xl mb-6">
+            <p className="text-sm text-slate-500 dark:text-[#B4BFBA]">No media in portfolio yet.</p>
           </div>
         )}
       </div>

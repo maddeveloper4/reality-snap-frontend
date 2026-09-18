@@ -7,7 +7,7 @@ export default function ImageWithFallback({
   className,
   fallbackIcon: FallbackIcon = FiImage,
   fallbackIconSize = 24,
-  fallbackClassName = "bg-slate-100 dark:bg-[#112240] text-slate-400 flex flex-col items-center justify-center",
+  fallbackClassName = "bg-slate-100 dark:bg-[#14223A] text-slate-400 flex flex-col items-center justify-center",
   ...props 
 }) {
   const [imgSrc, setImgSrc] = useState(src);

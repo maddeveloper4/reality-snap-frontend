@@ -34,7 +34,7 @@ export default function MobileTabBar() {
               <Link
                 href={href}
                 className={`flex flex-col items-center justify-center gap-1 py-2.5 text-[10px] font-medium transition-colors ${
-                  active ? 'text-brand-600 dark:text-brand-400' : 'text-ink-400 dark:text-[#B8CDF4]'
+                  active ? 'text-brand-600 dark:text-brand-400' : 'text-ink-400 dark:text-[#B4BFBA]'
                 }`}
               >
                 <Icon size={19} />

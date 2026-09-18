@@ -71,7 +71,7 @@ export default function DashboardAuctions() {
           {loading ? (
             <div className="space-y-3">
               {[...Array(5)].map((_, i) => (
-                <div key={i} className="h-20 bg-slate-200 dark:bg-[#112240] rounded-xl animate-pulse"></div>
+                <div key={i} className="h-20 bg-slate-200 dark:bg-[#14223A] rounded-xl animate-pulse"></div>
               ))}
             </div>
           ) : auctions.length === 0 ? (
@@ -83,16 +83,16 @@ export default function DashboardAuctions() {
               onAction={() => router.push(user.role !== 'buyer' ? '/dashboard/listings' : '/auction')}
             />
           ) : (
-            <div className="bg-white dark:bg-[#112240] rounded-xl border border-slate-200 dark:border-white/5 overflow-hidden">
+            <div className="bg-white dark:bg-[#14223A] rounded-xl border border-slate-200 dark:border-white/5 overflow-hidden">
               <div className="overflow-x-auto">
                 <table className="w-full text-sm">
                   <thead>
-                    <tr className="border-b border-slate-200 dark:border-white/5 bg-slate-50 dark:bg-[#112240]">
-                      <th className="text-left px-4 py-3 text-slate-500 dark:text-[#B8CDF4] font-medium">Auction</th>
-                      <th className="text-left px-4 py-3 text-slate-500 dark:text-[#B8CDF4] font-medium">Reserve Price</th>
-                      <th className="text-left px-4 py-3 text-slate-500 dark:text-[#B8CDF4] font-medium">Current Bid</th>
-                      <th className="text-left px-4 py-3 text-slate-500 dark:text-[#B8CDF4] font-medium">Status</th>
-                      <th className="text-right px-4 py-3 text-slate-500 dark:text-[#B8CDF4] font-medium">Actions</th>
+                    <tr className="border-b border-slate-200 dark:border-white/5 bg-slate-50 dark:bg-[#14223A]">
+                      <th className="text-left px-4 py-3 text-slate-500 dark:text-[#B4BFBA] font-medium">Auction</th>
+                      <th className="text-left px-4 py-3 text-slate-500 dark:text-[#B4BFBA] font-medium">Reserve Price</th>
+                      <th className="text-left px-4 py-3 text-slate-500 dark:text-[#B4BFBA] font-medium">Current Bid</th>
+                      <th className="text-left px-4 py-3 text-slate-500 dark:text-[#B4BFBA] font-medium">Status</th>
+                      <th className="text-right px-4 py-3 text-slate-500 dark:text-[#B4BFBA] font-medium">Actions</th>
                     </tr>
                   </thead>
                   <tbody>
@@ -100,7 +100,7 @@ export default function DashboardAuctions() {
                       <tr key={auction._id} className="border-b border-slate-100 dark:border-white/5/50 hover:bg-slate-50 dark:hover:bg-slate-700/30">
                         <td className="px-4 py-4 min-w-[250px]">
                           <div className="font-bold text-slate-900 dark:text-[#F5F7F6] line-clamp-1">{auction.title}</div>
-                          <div className="text-xs text-slate-500 dark:text-[#B8CDF4] line-clamp-1">{auction.property?.title || 'Unknown Property'}</div>
+                          <div className="text-xs text-slate-500 dark:text-[#B4BFBA] line-clamp-1">{auction.property?.title || 'Unknown Property'}</div>
                         </td>
                         <td className="px-4 py-4 font-medium text-slate-900 dark:text-[#F5F7F6]">
                           {auction.reservePrice ? formatPrice(auction.reservePrice) : 'N/A'}
@@ -113,14 +113,14 @@ export default function DashboardAuctions() {
                             auction.status === 'active' || auction.status === 'live' ? 'bg-green-100 text-green-700' :
                             auction.status === 'upcoming' ? 'bg-blue-100 text-blue-700' :
                             auction.status === 'completed' ? 'bg-purple-100 text-purple-700' :
-                            'bg-slate-100 dark:bg-[#112240] text-slate-700 dark:text-[#B8CDF4]'
+                            'bg-slate-100 dark:bg-[#14223A] text-slate-700 dark:text-[#B4BFBA]'
                           }`}>
                             {auction.status.toUpperCase()}
                           </span>
                         </td>
                         <td className="px-4 py-4">
                           <div className="flex items-center justify-end gap-1">
-                            <Link href={`/auction/${auction._id}`} className="p-2 hover:bg-slate-100 dark:hover:bg-slate-700 rounded-lg text-slate-600 dark:text-[#B8CDF4]" title="View Auction Page">
+                            <Link href={`/auction/${auction._id}`} className="p-2 hover:bg-slate-100 dark:hover:bg-slate-700 rounded-lg text-slate-600 dark:text-[#B4BFBA]" title="View Auction Page">
                               <FiEye size={16} />
                             </Link>
                             {user?.role !== 'buyer' && (

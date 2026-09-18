@@ -83,7 +83,7 @@ export default function LocationPickerMap({ coordinates, onLocationChange }) {
       <button
         type="button"
         onClick={locateMe}
-        className="absolute top-4 right-4 bg-white dark:bg-[#112240] hover:bg-slate-50 dark:hover:bg-[#112240]/80 text-slate-700 dark:text-white px-4 py-2.5 rounded-full shadow-md border border-slate-200 dark:border-white/5 transition-all z-10 flex items-center gap-2 font-bold text-sm"
+        className="absolute top-4 right-4 bg-white dark:bg-[#14223A] hover:bg-slate-50 dark:hover:bg-[#112240]/80 text-slate-700 dark:text-white px-4 py-2.5 rounded-full shadow-md border border-slate-200 dark:border-white/5 transition-all z-10 flex items-center gap-2 font-bold text-sm"
       >
         <FiCrosshair size={18} className="text-[#0E9B00]" />
         <span className="hidden sm:inline">Locate Me</span>

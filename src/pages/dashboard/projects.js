@@ -65,7 +65,7 @@ export default function DashboardProjects() {
             {loading ? (
               <div className="p-4 space-y-3">
                 {[...Array(4)].map((_, i) => (
-                  <div key={i} className="h-12 rounded-lg bg-ink-50 dark:bg-white dark:bg-[#0D1931] animate-pulse" />
+                  <div key={i} className="h-12 rounded-lg bg-ink-50 dark:bg-white dark:bg-[#101D33] animate-pulse" />
                 ))}
               </div>
             ) : projects.length === 0 ? (
@@ -79,7 +79,7 @@ export default function DashboardProjects() {
               <div className="overflow-x-auto">
                 <table className="w-full text-sm">
                   <thead>
-                    <tr className="border-b border-ink-100 dark:border-white/10 bg-ink-50/70 dark:bg-white dark:bg-[#0D1931]">
+                    <tr className="border-b border-ink-100 dark:border-white/10 bg-ink-50/70 dark:bg-white dark:bg-[#101D33]">
                       <th className="text-left px-4 py-3 font-medium text-ink-400">Project</th>
                       <th className="text-left px-4 py-3 font-medium text-ink-400">Status</th>
                       <th className="text-left px-4 py-3 font-medium text-ink-400">Price</th>
@@ -89,7 +89,7 @@ export default function DashboardProjects() {
                   </thead>
                   <tbody>
                     {projects.map((p) => (
-                      <tr key={p._id} className="border-b border-ink-100/70 dark:border-white/5 hover:bg-ink-50/60 dark:hover:bg-white dark:bg-[#0D1931]">
+                      <tr key={p._id} className="border-b border-ink-100/70 dark:border-white/5 hover:bg-ink-50/60 dark:hover:bg-white dark:bg-[#101D33]">
                         <td className="px-4 py-3">
                           <div className="font-medium text-ink-900 dark:text-[#F5F7F6] line-clamp-1">{p.name}</div>
                           <div className="text-xs text-ink-400">
@@ -97,7 +97,7 @@ export default function DashboardProjects() {
                           </div>
                         </td>
                         <td className="px-4 py-3">
-                          <span className="inline-block rounded-full bg-ink-100 dark:bg-white dark:bg-[#0D1931] px-2.5 py-1 text-[11px] font-semibold capitalize text-ink-600 dark:text-[#B8CDF4]">
+                          <span className="inline-block rounded-full bg-ink-100 dark:bg-white dark:bg-[#101D33] px-2.5 py-1 text-[11px] font-semibold capitalize text-ink-600 dark:text-[#B4BFBA]">
                             {String(p.constructionStatus || p.status || 'unknown').replace(/_/g, ' ')}
                           </span>
                         </td>
@@ -108,7 +108,7 @@ export default function DashboardProjects() {
                             <Link
                               href={`/dashboard/project?id=${p._id}`}
                               title="Edit project"
-                              className="p-2 rounded-lg text-ink-500 hover:bg-ink-100 dark:hover:bg-white dark:bg-[#0D1931] mr-1"
+                              className="p-2 rounded-lg text-ink-500 hover:bg-ink-100 dark:hover:bg-white dark:bg-[#101D33] mr-1"
                             >
                               <FiEdit2 size={14} />
                             </Link>
@@ -122,7 +122,7 @@ export default function DashboardProjects() {
                             <Link
                               href={`/projects/${p.slug || p._id}`}
                               title="View public page"
-                              className="p-2 rounded-lg text-ink-500 hover:bg-ink-100 dark:hover:bg-white dark:bg-[#0D1931]"
+                              className="p-2 rounded-lg text-ink-500 hover:bg-ink-100 dark:hover:bg-white dark:bg-[#101D33]"
                             >
                               <FiExternalLink size={14} />
                             </Link>

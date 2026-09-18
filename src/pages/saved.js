@@ -105,7 +105,7 @@ export default function SavedPage() {
   const sortOptionsList = ['Recently Added', 'Price (Low to High)', 'Price (High to Low)', 'Most Viewed'];
 
   return (
-    <div className="bg-white dark:bg-[#112240] min-h-screen pb-12">
+    <div className="bg-white dark:bg-[#14223A] min-h-screen pb-12">
       {/* Hero Section */}
       <div className="w-full overflow-hidden">
         <img
@@ -125,7 +125,7 @@ export default function SavedPage() {
                 onClick={() => setActiveTab(tab.name)}
                 className={`px-6 py-2.5 rounded-full text-base font-semibold transition-colors ${activeTab === tab.name
                     ? 'bg-[#0E9B00] text-white shadow-sm'
-                    : 'bg-[#F4F6F9] dark:bg-[#112240] text-[#4B566B] hover:bg-slate-200 dark:hover:bg-slate-700'
+                    : 'bg-[#F4F6F9] dark:bg-[#14223A] text-[#4B566B] hover:bg-slate-200 dark:hover:bg-slate-700'
                   }`}
               >
                 {tab.name} {tab.count !== undefined ? `(${tab.count})` : ''}
@@ -137,18 +137,18 @@ export default function SavedPage() {
             <span className="text-base font-medium text-[#4B566B]">Sort by:</span>
             <button
               onClick={() => setIsSortOpen(!isSortOpen)}
-              className="flex items-center justify-between gap-2 bg-[#F4F6F9] dark:bg-[#112240] px-4 py-2.5 rounded-xl text-base text-[#626A78] font-semibold min-w-[180px]"
+              className="flex items-center justify-between gap-2 bg-[#F4F6F9] dark:bg-[#14223A] px-4 py-2.5 rounded-xl text-base text-[#626A78] font-semibold min-w-[180px]"
             >
               {sortOption} <FiChevronDown />
             </button>
 
             {isSortOpen && (
-              <div className="absolute right-0 top-full mt-2 w-[200px] bg-white dark:bg-[#112240] rounded-xl shadow-[0_4px_20px_rgba(0,0,0,0.08)] border border-slate-100 dark:border-white/5 overflow-hidden py-2 z-30">
+              <div className="absolute right-0 top-full mt-2 w-[200px] bg-white dark:bg-[#14223A] rounded-xl shadow-[0_4px_20px_rgba(0,0,0,0.08)] border border-slate-100 dark:border-white/5 overflow-hidden py-2 z-30">
                 {['Recently Added', 'Oldest Added', 'Alphabetical (A-Z)'].map(option => (
                   <button
                     key={option}
                     onClick={() => { setSortOption(option); setIsSortOpen(false); }}
-                    className={`w-full text-left px-5 py-2 text-sm hover:bg-slate-50 dark:bg-[#112240]/50 transition-colors ${sortOption === option ? 'font-bold text-[#1D293D]' : 'font-medium text-[#1D293D]'}`}
+                    className={`w-full text-left px-5 py-2 text-sm hover:bg-slate-50 dark:bg-[#14223A]/50 transition-colors ${sortOption === option ? 'font-bold text-[#1D293D]' : 'font-medium text-[#1D293D]'}`}
                   >
                     {option}
                   </button>
@@ -172,7 +172,7 @@ export default function SavedPage() {
               value={searchQuery}
               onChange={(e) => setSearchQuery(e.target.value)}
               onKeyDown={(e) => e.key === 'Enter' && setDebouncedSearch(searchQuery)}
-              className="block w-full pl-10 pr-3 py-2 border border-slate-200 dark:border-white/5 rounded-lg leading-5 bg-white dark:bg-[#112240] placeholder-slate-400 focus:outline-none focus:ring-1 focus:ring-brand-500 focus:border-brand-500 sm:text-sm transition-colors"
+              className="block w-full pl-10 pr-3 py-2 border border-slate-200 dark:border-white/5 rounded-lg leading-5 bg-white dark:bg-[#14223A] placeholder-slate-400 focus:outline-none focus:ring-1 focus:ring-brand-500 focus:border-brand-500 sm:text-sm transition-colors"
             />
           </div>
           <button 
@@ -183,12 +183,12 @@ export default function SavedPage() {
           </button>
         </div> */}
 
-        <h2 className="text-[18px] font-semibold text-[#4B566B] dark:text-[#B8CDF4] tracking-[-0.72px] mb-4">{stats.total || properties.length} Saved Properties</h2>
+        <h2 className="text-[18px] font-semibold text-[#4B566B] dark:text-[#B4BFBA] tracking-[-0.72px] mb-4">{stats.total || properties.length} Saved Properties</h2>
 
         {loading && properties.length === 0 ? (
           <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-6">
             {[...Array(6)].map((_, i) => (
-              <div key={i} className="bg-white dark:bg-[#112240] rounded-xl overflow-hidden animate-pulse border border-[#E6E9ED]">
+              <div key={i} className="bg-white dark:bg-[#14223A] rounded-xl overflow-hidden animate-pulse border border-[#E6E9ED]">
                 <div className="h-56 bg-slate-200 dark:bg-slate-700"></div>
                 <div className="p-4 space-y-3">
                   <div className="h-4 bg-slate-200 dark:bg-slate-700 rounded w-3/4"></div>
@@ -198,24 +198,24 @@ export default function SavedPage() {
             ))}
           </div>
         ) : properties.length === 0 ? (
-          <div className="text-center py-20 bg-white dark:bg-[#112240] rounded-xl shadow-sm border border-[#E6E9ED]">
+          <div className="text-center py-20 bg-white dark:bg-[#14223A] rounded-xl shadow-sm border border-[#E6E9ED]">
             <div className="w-16 h-16 rounded-full bg-brand-50 text-brand-600 flex items-center justify-center mx-auto mb-4">
               <FiHeart size={28} />
             </div>
             <h3 className="text-lg font-medium text-[#1D293D]">No saved properties yet</h3>
-            <p className="text-slate-500 dark:text-[#B8CDF4] mt-1 mb-6">Tap the heart on any listing to save it here for later.</p>
+            <p className="text-slate-500 dark:text-[#B4BFBA] mt-1 mb-6">Tap the heart on any listing to save it here for later.</p>
             <Link href="/properties?listingType=sale" className="inline-block px-6 py-3 bg-[#0E9B00] text-white rounded-lg font-medium hover:bg-[#0F7715] transition">Browse Properties</Link>
           </div>
         ) : (
           <>
             <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-6">
               {properties.map((property) => (
-                <Link href={`/properties/${property._id}`} key={property._id} className="block bg-white dark:bg-[#112240] rounded-[20px] overflow-hidden border border-[#E6E9ED] hover:shadow-lg transition-all duration-300">
+                <Link href={`/properties/${property._id}`} key={property._id} className="block bg-white dark:bg-[#14223A] rounded-[20px] overflow-hidden border border-[#E6E9ED] hover:shadow-lg transition-all duration-300">
                   <div className="relative h-56">
                     {property.media?.[0] ? (
                       <img src={property.media[0].url} alt={property.title} className="w-full h-full object-cover" />
                     ) : (
-                      <div className="flex items-center justify-center h-full bg-slate-100 dark:bg-[#112240] text-slate-400"><FiHome size={32} /></div>
+                      <div className="flex items-center justify-center h-full bg-slate-100 dark:bg-[#14223A] text-slate-400"><FiHome size={32} /></div>
                     )}
                     <div className="absolute top-[16px] left-[16px]">
                       <span className="w-[60px] h-[33px] px-[14px] py-[6px] bg-[#ECFCE6] text-[#1D293D] text-[12px] font-bold rounded-[28px] shadow-sm flex items-center justify-center">RERA</span>
@@ -232,7 +232,7 @@ export default function SavedPage() {
 
                   <div className="p-[20px] flex flex-col gap-[12px]">
                     <h3 className="text-[20px] font-semibold text-[#000000] dark:text-[#F5F7F6] leading-[1.5] truncate">{property.title}</h3>
-                    <div className="flex items-center gap-1.5 text-[16px] font-semibold text-[#222222] dark:text-[#B8CDF4] leading-[1.5]">
+                    <div className="flex items-center gap-1.5 text-[16px] font-semibold text-[#222222] dark:text-[#B4BFBA] leading-[1.5]">
                       <svg width="16" height="20" viewBox="0 0 16 20" fill="none" xmlns="http://www.w3.org/2000/svg" className="w-[14px] h-auto shrink-0">
                         <path d="M16 8C16 12.418 8 20 8 20C8 20 0 12.418 0 8C0 5.87827 0.842855 3.84344 2.34315 2.34315C3.84344 0.842855 5.87827 0 8 0C10.1217 0 12.1566 0.842855 13.6569 2.34315C15.1571 3.84344 16 5.87827 16 8Z" fill="#0E9B00"/>
                         <path d="M8.00078 8.80039C8.31904 8.80039 8.62426 8.67396 8.84931 8.44892C9.07435 8.22388 9.20078 7.91865 9.20078 7.60039C9.20078 7.28213 9.07435 6.97691 8.84931 6.75186C8.62426 6.52682 8.31904 6.40039 8.00078 6.40039C7.68252 6.40039 7.3773 6.52682 7.15225 6.75186C6.92721 6.97691 6.80078 7.28213 6.80078 7.60039C6.80078 7.91865 6.92721 8.22388 7.15225 8.44892C7.3773 8.67396 7.68252 8.80039 8.00078 8.80039Z" fill="white" stroke="white" strokeWidth="1.25" strokeLinecap="round" strokeLinejoin="round"/>
@@ -242,7 +242,7 @@ export default function SavedPage() {
 
                     <div className="flex gap-2">
                       {typeof property.bedrooms === 'number' ? (
-                        <span className="flex items-center gap-[5px] px-[14px] py-[6px] h-[33px] bg-[#ECFCE6] dark:bg-[#112240] text-[#222222] dark:text-[#F5F7F6] rounded-full text-[15px] font-semibold leading-none">
+                        <span className="flex items-center gap-[5px] px-[14px] py-[6px] h-[33px] bg-[#ECFCE6] dark:bg-[#14223A] text-[#222222] dark:text-[#F5F7F6] rounded-full text-[15px] font-semibold leading-none">
                           <span className="text-black dark:text-[#F5F7F6] flex items-center">
                             <svg width="20" height="20" viewBox="0 0 20 20" fill="none" xmlns="http://www.w3.org/2000/svg" className="w-[12px] h-auto shrink-0">
                               <path d="M5.83398 5.46516V7.24849C6.36668 7.39357 6.91606 7.46837 7.46815 7.47099C8.042 7.47415 8.61362 7.3993 9.16732 7.24849V5.46516C8.07129 5.20627 6.93001 5.20627 5.83398 5.46516ZM10.834 7.24849V5.46516C11.9299 5.20562 13.0714 5.20562 14.1673 5.46516V7.24849C13.6136 7.3993 13.042 7.47415 12.4682 7.47099C11.9161 7.46837 11.3667 7.39357 10.834 7.24849Z" fill="currentColor"/>
@@ -253,7 +253,7 @@ export default function SavedPage() {
                         </span>
                       ) : null}
                       {typeof property.bathrooms === 'number' ? (
-                        <span className="flex items-center gap-[5px] px-[14px] py-[6px] h-[33px] bg-[#ECFCE6] dark:bg-[#112240] text-[#222222] dark:text-[#F5F7F6] rounded-full text-[15px] font-semibold leading-none">
+                        <span className="flex items-center gap-[5px] px-[14px] py-[6px] h-[33px] bg-[#ECFCE6] dark:bg-[#14223A] text-[#222222] dark:text-[#F5F7F6] rounded-full text-[15px] font-semibold leading-none">
                           <span className="text-black dark:text-[#F5F7F6] flex items-center">
                             <svg width="20" height="19" viewBox="0 0 20 19" fill="none" xmlns="http://www.w3.org/2000/svg" className="w-[12px] h-auto shrink-0">
                               <path d="M14.04 6.66667C14.3758 7.13917 14.5783 7.71167 14.5817 8.33333H17.1208C17.0753 8.45369 17.039 8.5774 17.0125 8.70333L16.0067 14.3117C15.9233 14.71 15.515 15 15.0367 15H4.96333C4.485 15 4.0775 14.71 3.99833 14.335L2.9825 8.67917C2.95725 8.56161 2.92355 8.44604 2.88167 8.33333H9.22417C9.655 8.36417 10 8.7125 10 9.15333V10.8333H13.3333V8.33333C13.3333 7.89131 13.1577 7.46738 12.8452 7.15482C12.5326 6.84226 12.1087 6.66667 11.6667 6.66667H7.5V2.7375C7.5 2.07667 7.98083 1.66667 8.75417 1.66667C9.5225 1.66667 10 2.07667 10 2.7375V3.3275H11.6667V2.7375C11.6667 1.15 10.4417 0 8.75417 0C7.0625 0 5.83333 1.15083 5.83333 2.7375V6.66667H0V8.33333H0.381667C0.86 8.33333 1.2675 8.62333 1.34667 8.99833L2.3625 14.6533C2.50917 15.3533 2.965 15.9333 3.57583 16.2892L2.76083 18.3333H4.555L5.22 16.6667H14.7808L15.445 18.3333H17.2392L16.4233 16.2883C17.035 15.93 17.4925 15.3442 17.6425 14.63L18.6483 9.0225C18.7325 8.6225 19.14 8.33333 19.6183 8.33333H20V6.66667H14.04Z" fill="currentColor"/>
@@ -262,7 +262,7 @@ export default function SavedPage() {
                           <span className="ml-1">{property.bathrooms}</span>
                         </span>
                       ) : null}
-                      <span className={`flex items-center gap-[5px] px-[14px] py-[6px] h-[33px] rounded-full text-[15px] font-semibold leading-none bg-[#ECFCE6] dark:bg-[#112240] text-[#222222] dark:text-[#F5F7F6]`}>
+                      <span className={`flex items-center gap-[5px] px-[14px] py-[6px] h-[33px] rounded-full text-[15px] font-semibold leading-none bg-[#ECFCE6] dark:bg-[#14223A] text-[#222222] dark:text-[#F5F7F6]`}>
                         <span className="flex items-center text-black dark:text-[#F5F7F6]">
                           <svg width="20" height="20" viewBox="0 0 20 20" fill="none" xmlns="http://www.w3.org/2000/svg" className="w-[12px] h-auto shrink-0">
                             <path d="M1.66666 18.3335H18.3333" stroke="currentColor" strokeWidth="1.5" strokeMiterlimit="10" strokeLinecap="round" strokeLinejoin="round"/>
@@ -279,7 +279,7 @@ export default function SavedPage() {
 
                     <div className="flex items-end justify-between">
                       <div>
-                        <p className="text-xs text-slate-500 dark:text-[#B8CDF4] mb-0.5">Price</p>
+                        <p className="text-xs text-slate-500 dark:text-[#B4BFBA] mb-0.5">Price</p>
                         <p className="text-lg font-bold text-[#1D293D] dark:text-[#F5F7F6]">{formatPrice(property.price)}</p>
                       </div>
                       <span className="text-xs text-slate-400 font-medium">{timeAgo(property.createdAt)}</span>
@@ -294,7 +294,7 @@ export default function SavedPage() {
                 <button
                   onClick={loadMore}
                   disabled={loading}
-                  className="px-8 py-3 bg-white dark:bg-[#112240] border border-slate-200 dark:border-white/5 text-[#1D293D] dark:text-[#F5F7F6] rounded-full font-medium hover:bg-slate-50 dark:hover:bg-[#112240]/50 transition-colors shadow-sm disabled:opacity-50"
+                  className="px-8 py-3 bg-white dark:bg-[#14223A] border border-slate-200 dark:border-white/5 text-[#1D293D] dark:text-[#F5F7F6] rounded-full font-medium hover:bg-slate-50 dark:hover:bg-[#112240]/50 transition-colors shadow-sm disabled:opacity-50"
                 >
                   {loading ? 'Loading...' : 'Load More Saved Properties'}
                 </button>

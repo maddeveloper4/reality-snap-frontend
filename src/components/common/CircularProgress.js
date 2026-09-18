@@ -69,7 +69,7 @@ export default function CircularProgress({
       </div>
       
       {showLabel && (
-        <span className="mt-2 text-xs font-medium text-slate-500 dark:text-[#B8CDF4] uppercase tracking-wider">
+        <span className="mt-2 text-xs font-medium text-slate-500 dark:text-[#B4BFBA] uppercase tracking-wider">
           {label}
         </span>
       )}

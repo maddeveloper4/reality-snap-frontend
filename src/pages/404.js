@@ -21,7 +21,7 @@ export default function NotFoundPage() {
         </div>
         <p className="text-6xl md:text-7xl font-bold text-brand-600 tracking-tight">404</p>
         <h1 className="text-2xl font-bold text-slate-900 dark:text-[#F5F7F6] mt-4 mb-3">This page has moved out</h1>
-        <p className="text-slate-500 dark:text-[#B8CDF4] max-w-md mx-auto mb-8">
+        <p className="text-slate-500 dark:text-[#B4BFBA] max-w-md mx-auto mb-8">
           The page you&apos;re looking for doesn&apos;t exist or may have been relocated. Let&apos;s help you find your way home.
         </p>
 
@@ -38,7 +38,7 @@ export default function NotFoundPage() {
           <p className="text-sm text-slate-400 mb-3">Or jump to a popular section</p>
           <div className="flex flex-wrap gap-2 justify-center">
             {quickLinks.map((l) => (
-              <Link key={l.href} href={l.href} className="px-4 py-1.5 text-sm rounded-full bg-slate-100 dark:bg-[#112240] text-slate-600 dark:text-[#B8CDF4] hover:bg-brand-50 hover:text-brand-600 dark:hover:bg-brand-900/20 transition">
+              <Link key={l.href} href={l.href} className="px-4 py-1.5 text-sm rounded-full bg-slate-100 dark:bg-[#14223A] text-slate-600 dark:text-[#B4BFBA] hover:bg-brand-50 hover:text-brand-600 dark:hover:bg-brand-900/20 transition">
                 {l.label}
               </Link>
             ))}

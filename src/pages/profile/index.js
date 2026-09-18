@@ -24,7 +24,7 @@ export default function ProfilePage() {
     if (!authLoading && !user) router.push('/auth/login');
   }, [user, authLoading, router]);
 
-  if (authLoading) return <div className="p-8 text-center text-slate-500 dark:text-[#B8CDF4]">Loading profile...</div>;
+  if (authLoading) return <div className="p-8 text-center text-slate-500 dark:text-[#B4BFBA]">Loading profile...</div>;
   if (!user) return null;
 
   const handleSave = async () => {
@@ -79,7 +79,7 @@ export default function ProfilePage() {
     <div className="max-w-3xl mx-auto px-4 py-8">
       <h1 className="text-2xl font-bold text-slate-900 dark:text-[#F5F7F6] mb-6">My Profile</h1>
 
-      <div className="bg-white dark:bg-[#112240] rounded-xl border border-slate-200 dark:border-white/5 p-6 mb-6">
+      <div className="bg-white dark:bg-[#14223A] rounded-xl border border-slate-200 dark:border-white/5 p-6 mb-6">
         <div className="flex items-center gap-4 mb-6">
           <div className="relative w-16 h-16 rounded-full bg-brand-600 text-white flex items-center justify-center text-2xl font-bold overflow-hidden group">
             {form.avatar ? (
@@ -99,14 +99,14 @@ export default function ProfilePage() {
                 <span className="text-[10px] px-1.5 py-0.5 rounded bg-brand-100 text-brand-700 font-bold tracking-wider">{displayId}</span>
               )}
             </h2>
-            <p className="text-sm text-slate-500 dark:text-[#B8CDF4]">{user.email || 'No email provided'} | <span className="capitalize">{user.role || 'User'}</span></p>
+            <p className="text-sm text-slate-500 dark:text-[#B4BFBA]">{user.email || 'No email provided'} | <span className="capitalize">{user.role || 'User'}</span></p>
           </div>
         </div>
 
         <div className="space-y-4">
           {displayId && (
             <div>
-              <label className="block text-sm font-medium text-slate-700 dark:text-[#B8CDF4] mb-1">Account ID</label>
+              <label className="block text-sm font-medium text-slate-700 dark:text-[#B4BFBA] mb-1">Account ID</label>
               <div className="relative">
                 <input value={displayId} readOnly className="w-full px-3 py-2.5 rounded-lg border border-slate-200 dark:border-white/5 bg-slate-50 dark:bg-[#0B1727] text-sm text-slate-500 font-mono focus:outline-none cursor-default pr-10" />
                 <button type="button" onClick={handleCopyId} className="absolute right-2 top-1/2 -translate-y-1/2 p-1.5 text-slate-400 hover:text-brand-600 dark:hover:text-brand-400 transition-colors" title="Copy Account ID">
@@ -115,26 +115,26 @@ export default function ProfilePage() {
               </div>
             </div>
           )}
-          <div><label className="block text-sm font-medium text-slate-700 dark:text-[#B8CDF4] mb-1">Full Name</label><input value={form.name} onChange={(e) => setForm({ ...form, name: e.target.value })} className="w-full px-3 py-2.5 rounded-lg border border-slate-200 dark:border-white/5 bg-white dark:bg-[#112240] text-sm" /></div>
-          <div><label className="block text-sm font-medium text-slate-700 dark:text-[#B8CDF4] mb-1">Phone</label><input value={form.phone} onChange={(e) => setForm({ ...form, phone: e.target.value })} className="w-full px-3 py-2.5 rounded-lg border border-slate-200 dark:border-white/5 bg-white dark:bg-[#112240] text-sm" /></div>
+          <div><label className="block text-sm font-medium text-slate-700 dark:text-[#B4BFBA] mb-1">Full Name</label><input value={form.name} onChange={(e) => setForm({ ...form, name: e.target.value })} className="w-full px-3 py-2.5 rounded-lg border border-slate-200 dark:border-white/5 bg-white dark:bg-[#14223A] text-sm" /></div>
+          <div><label className="block text-sm font-medium text-slate-700 dark:text-[#B4BFBA] mb-1">Phone</label><input value={form.phone} onChange={(e) => setForm({ ...form, phone: e.target.value })} className="w-full px-3 py-2.5 rounded-lg border border-slate-200 dark:border-white/5 bg-white dark:bg-[#14223A] text-sm" /></div>
         </div>
       </div>
 
       {/* Preferences */}
-      <div className="bg-white dark:bg-[#112240] rounded-xl border border-slate-200 dark:border-white/5 p-6 mb-6">
+      <div className="bg-white dark:bg-[#14223A] rounded-xl border border-slate-200 dark:border-white/5 p-6 mb-6">
         <h3 className="font-semibold text-slate-900 dark:text-[#F5F7F6] mb-4 flex items-center gap-2"><FiGlobe /> Preferences</h3>
         <div className="grid md:grid-cols-2 gap-4">
-          <div><label className="block text-sm text-slate-600 dark:text-[#B8CDF4] mb-1">Language</label><select value={prefs.language} onChange={(e) => setPrefs({ ...prefs, language: e.target.value })} className="w-full px-3 py-2 rounded-lg border border-slate-200 dark:border-white/5 bg-white dark:bg-[#112240] text-sm"><option value="en">English</option><option value="te">Telugu</option></select></div>
-          <div><label className="block text-sm text-slate-600 dark:text-[#B8CDF4] mb-1">Theme</label><select value={prefs.theme} onChange={(e) => setPrefs({ ...prefs, theme: e.target.value })} className="w-full px-3 py-2 rounded-lg border border-slate-200 dark:border-white/5 bg-white dark:bg-[#112240] text-sm"><option value="system">System</option><option value="light">Light</option><option value="dark">Dark</option></select></div>
+          <div><label className="block text-sm text-slate-600 dark:text-[#B4BFBA] mb-1">Language</label><select value={prefs.language} onChange={(e) => setPrefs({ ...prefs, language: e.target.value })} className="w-full px-3 py-2 rounded-lg border border-slate-200 dark:border-white/5 bg-white dark:bg-[#14223A] text-sm"><option value="en">English</option><option value="te">Telugu</option></select></div>
+          <div><label className="block text-sm text-slate-600 dark:text-[#B4BFBA] mb-1">Theme</label><select value={prefs.theme} onChange={(e) => setPrefs({ ...prefs, theme: e.target.value })} className="w-full px-3 py-2 rounded-lg border border-slate-200 dark:border-white/5 bg-white dark:bg-[#14223A] text-sm"><option value="system">System</option><option value="light">Light</option><option value="dark">Dark</option></select></div>
         </div>
       </div>
 
       {/* Notifications */}
-      <div className="bg-white dark:bg-[#112240] rounded-xl border border-slate-200 dark:border-white/5 p-6 mb-6">
+      <div className="bg-white dark:bg-[#14223A] rounded-xl border border-slate-200 dark:border-white/5 p-6 mb-6">
         <h3 className="font-semibold text-slate-900 dark:text-[#F5F7F6] mb-4 flex items-center gap-2"><FiShield /> Notification Preferences</h3>
         <div className="space-y-3">
             <label className="flex items-center justify-between">
-              <span className="text-sm text-slate-700 dark:text-[#B8CDF4]">Enable Notifications</span>
+              <span className="text-sm text-slate-700 dark:text-[#B4BFBA]">Enable Notifications</span>
               <input type="checkbox" checked={!!prefs.notifications} onChange={(e) => setPrefs({ ...prefs, notifications: e.target.checked })} className="rounded" />
             </label>
         </div>

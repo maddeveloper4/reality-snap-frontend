@@ -269,9 +269,9 @@ export default function VendorListingPage() {
     }
   };
 
-  const inputClass = "w-full px-3 py-2.5 rounded-lg border border-slate-200 dark:border-white/5 bg-white dark:bg-[#112240] text-slate-900 dark:text-[#F5F7F6] text-sm focus:ring-2 focus:ring-brand-500 outline-none";
-  const labelClass = "block text-sm font-medium text-slate-700 dark:text-[#B8CDF4] mb-1";
-  const lockedClass = "w-full px-3 py-2.5 rounded-lg border border-slate-200 dark:border-white/5 bg-slate-50 dark:bg-[#0D1931] text-slate-500 dark:text-[#B8CDF4] text-sm flex items-center gap-2 cursor-not-allowed";
+  const inputClass = "w-full px-3 py-2.5 rounded-lg border border-slate-200 dark:border-white/5 bg-white dark:bg-[#14223A] text-slate-900 dark:text-[#F5F7F6] text-sm focus:ring-2 focus:ring-brand-500 outline-none";
+  const labelClass = "block text-sm font-medium text-slate-700 dark:text-[#B4BFBA] mb-1";
+  const lockedClass = "w-full px-3 py-2.5 rounded-lg border border-slate-200 dark:border-white/5 bg-slate-50 dark:bg-[#101D33] text-slate-500 dark:text-[#B4BFBA] text-sm flex items-center gap-2 cursor-not-allowed";
 
   if (authLoading || !user || user.role !== 'vendor') return null;
 
@@ -281,15 +281,15 @@ export default function VendorListingPage() {
         <div className="flex flex-col lg:flex-row gap-8 px-4 lg:px-8 py-8 max-w-7xl mx-auto">
           
           <main className="flex-1 min-w-0">
-            <div className="max-w-3xl mx-auto bg-white dark:bg-[#112240] rounded-xl border border-slate-200 dark:border-white/5 p-8">
+            <div className="max-w-3xl mx-auto bg-white dark:bg-[#14223A] rounded-xl border border-slate-200 dark:border-white/5 p-8">
               <h1 className="text-2xl font-bold text-slate-900 dark:text-[#F5F7F6] mb-3">Vendor KYC Required</h1>
-              <p className="text-slate-600 dark:text-[#B8CDF4] mb-6">
+              <p className="text-slate-600 dark:text-[#B4BFBA] mb-6">
                 You need an approved verification record before creating vendor listings.
               </p>
               <div className="rounded-lg border border-amber-200 bg-amber-50 dark:border-amber-900/40 dark:bg-amber-900/20 p-4 text-sm text-amber-900 dark:text-amber-100 mb-6">
                 Current status: <span className="font-semibold capitalize">{kycStatus}</span>
               </div>
-              <p className="text-sm text-slate-500 dark:text-[#B8CDF4]">
+              <p className="text-sm text-slate-500 dark:text-[#B4BFBA]">
                 Submit your verification documents from the verification flow, then return here once approved.
               </p>
               <div className="mt-6 flex flex-wrap gap-3">
@@ -303,7 +303,7 @@ export default function VendorListingPage() {
                 <button
                   type="button"
                   onClick={() => router.push('/dashboard')}
-                  className="inline-flex items-center gap-2 rounded-full border border-ink-200 px-5 py-3 text-sm font-semibold text-ink-700 transition hover:bg-slate-50 dark:border-white/10 dark:text-[#F5F7F6] dark:hover:bg-white dark:bg-[#0D1931]"
+                  className="inline-flex items-center gap-2 rounded-full border border-ink-200 px-5 py-3 text-sm font-semibold text-ink-700 transition hover:bg-slate-50 dark:border-white/10 dark:text-[#F5F7F6] dark:hover:bg-white dark:bg-[#101D33]"
                 >
                   <FiArrowLeft size={16} /> Back to Dashboard
                 </button>
@@ -330,13 +330,13 @@ export default function VendorListingPage() {
                 <CompletionIndicator percentage={calculateProgress()} />
               </div>
             </div>
-            <p className="text-sm text-slate-500 dark:text-[#B8CDF4] mb-6">List your services so buyers and owners in Hyderabad can discover and contact you.</p>
+            <p className="text-sm text-slate-500 dark:text-[#B4BFBA] mb-6">List your services so buyers and owners in Hyderabad can discover and contact you.</p>
 
             {/* Progress */}
             <div className="flex items-center gap-2 mb-8 overflow-x-auto">
               {steps.map((s, i) => (
                 <div key={s} className="flex items-center gap-2">
-                  <button onClick={() => setStep(i)} className={`px-3 py-1.5 rounded-full text-xs font-medium whitespace-nowrap ${i === step ? 'bg-brand-600 text-white' : i < step ? 'bg-green-100 text-green-700' : 'bg-slate-100 dark:bg-[#112240] text-slate-500 dark:text-[#B8CDF4]'}`}>
+                  <button onClick={() => setStep(i)} className={`px-3 py-1.5 rounded-full text-xs font-medium whitespace-nowrap ${i === step ? 'bg-brand-600 text-white' : i < step ? 'bg-green-100 text-green-700' : 'bg-slate-100 dark:bg-[#14223A] text-slate-500 dark:text-[#B4BFBA]'}`}>
                     {i + 1}. {s}
                   </button>
                   {i < steps.length - 1 && <div className="w-6 h-px bg-slate-300 dark:bg-slate-700"></div>}
@@ -344,7 +344,7 @@ export default function VendorListingPage() {
               ))}
             </div>
 
-            <div className="bg-white dark:bg-[#112240] rounded-xl border border-slate-200 dark:border-white/5 p-6">
+            <div className="bg-white dark:bg-[#14223A] rounded-xl border border-slate-200 dark:border-white/5 p-6">
               {hydrating ? (
                 <div className="space-y-3">{[...Array(4)].map((_, i) => <div key={i} className="h-10 bg-slate-100 dark:bg-slate-700/50 rounded-lg animate-pulse"></div>)}</div>
               ) : (
@@ -359,7 +359,7 @@ export default function VendorListingPage() {
                   <label className={labelClass}>Category <span className="text-red-500">*</span></label>
                   <div className="grid grid-cols-2 md:grid-cols-3 gap-2">
                     {VENDOR_CATEGORIES.map((c) => (
-                      <button key={c.id} type="button" onClick={() => updateForm('category', c.id)} className={`px-4 py-3 rounded-lg text-sm font-medium border ${form.category === c.id ? 'border-brand-500 bg-brand-50 dark:bg-brand-900/20 text-brand-600' : 'border-slate-200 dark:border-white/5 text-slate-600 dark:text-[#B8CDF4]'}`}>
+                      <button key={c.id} type="button" onClick={() => updateForm('category', c.id)} className={`px-4 py-3 rounded-lg text-sm font-medium border ${form.category === c.id ? 'border-brand-500 bg-brand-50 dark:bg-brand-900/20 text-brand-600' : 'border-slate-200 dark:border-white/5 text-slate-600 dark:text-[#B4BFBA]'}`}>
                         {c.name}
                       </button>
                     ))}
@@ -368,13 +368,13 @@ export default function VendorListingPage() {
                 <div>
                   <label className={labelClass}>Subcategories (Optional)</label>
                   <div className="flex gap-4 mt-2">
-                    <label className="flex items-center gap-2 text-sm text-slate-700 dark:text-[#B8CDF4]">
+                    <label className="flex items-center gap-2 text-sm text-slate-700 dark:text-[#B4BFBA]">
                       <input type="checkbox" checked={form.subcategories?.includes('residential')} onChange={(e) => {
                         const subs = form.subcategories || [];
                         updateForm('subcategories', e.target.checked ? [...subs, 'residential'] : subs.filter(s => s !== 'residential'));
                       }} className="rounded border-slate-300 dark:border-white/5" /> Residential
                     </label>
-                    <label className="flex items-center gap-2 text-sm text-slate-700 dark:text-[#B8CDF4]">
+                    <label className="flex items-center gap-2 text-sm text-slate-700 dark:text-[#B4BFBA]">
                       <input type="checkbox" checked={form.subcategories?.includes('commercial')} onChange={(e) => {
                         const subs = form.subcategories || [];
                         updateForm('subcategories', e.target.checked ? [...subs, 'commercial'] : subs.filter(s => s !== 'commercial'));
@@ -397,7 +397,7 @@ export default function VendorListingPage() {
                   <div><label className={labelClass}>Completed Projects</label><input type="number" min="0" value={form.completedProjects} onChange={(e) => updateForm('completedProjects', e.target.value)} className={inputClass} /></div>
                 </div>
 
-                <label className="flex items-center gap-3 text-sm text-slate-700 dark:text-[#B8CDF4] cursor-pointer">
+                <label className="flex items-center gap-3 text-sm text-slate-700 dark:text-[#B4BFBA] cursor-pointer">
                   <input type="checkbox" checked={form.availability} onChange={(e) => updateForm('availability', e.target.checked)} className="rounded border-slate-300 dark:border-white/5" />
                   Currently available for new projects
                 </label>
@@ -473,7 +473,7 @@ export default function VendorListingPage() {
                   ) : (
                     <div className="space-y-3">
                       {form.portfolio.map((p, i) => (
-                        <div key={i} className="relative grid grid-cols-2 gap-3 p-4 rounded-xl border border-slate-200 dark:border-white/5 bg-slate-50 dark:bg-[#112240]/50">
+                        <div key={i} className="relative grid grid-cols-2 gap-3 p-4 rounded-xl border border-slate-200 dark:border-white/5 bg-slate-50 dark:bg-[#14223A]/50">
                           <input value={p.title} onChange={(e) => updatePortfolioItem(i, 'title', e.target.value)} placeholder="Project title" className={inputClass} />
                           <input value={p.description} onChange={(e) => updatePortfolioItem(i, 'description', e.target.value)} placeholder="Short description" className={inputClass} />
                           <div className="col-span-2">
@@ -482,7 +482,7 @@ export default function VendorListingPage() {
                           
                           <div className="col-span-2 grid grid-cols-2 gap-4 mt-2">
                             {/* Images Upload */}
-                            <div className="bg-white dark:bg-[#112240] p-3 rounded-lg border border-slate-200 dark:border-white/5">
+                            <div className="bg-white dark:bg-[#14223A] p-3 rounded-lg border border-slate-200 dark:border-white/5">
                               <div className="flex justify-between items-center mb-2">
                                 <label className="text-xs font-semibold block">Images ({p.images?.length || 0})</label>
                               </div>
@@ -490,7 +490,7 @@ export default function VendorListingPage() {
                               {p.images && p.images.length > 0 && (
                                 <div className="grid grid-cols-4 gap-2 mb-3">
                                   {p.images.map((imgUrl, imgIdx) => (
-                                    <div key={imgIdx} className="relative group aspect-square rounded-md overflow-hidden bg-slate-100 dark:bg-[#112240] border border-slate-200 dark:border-white/5">
+                                    <div key={imgIdx} className="relative group aspect-square rounded-md overflow-hidden bg-slate-100 dark:bg-[#14223A] border border-slate-200 dark:border-white/5">
                                       <img src={getImageUrl(imgUrl)} className="w-full h-full object-cover" alt="Portfolio upload" />
                                       <button 
                                         type="button"
@@ -514,7 +514,7 @@ export default function VendorListingPage() {
                             </div>
                             
                             {/* Videos Upload */}
-                            <div className="bg-white dark:bg-[#112240] p-3 rounded-lg border border-slate-200 dark:border-white/5">
+                            <div className="bg-white dark:bg-[#14223A] p-3 rounded-lg border border-slate-200 dark:border-white/5">
                               <div className="flex justify-between items-center mb-2">
                                 <label className="text-xs font-semibold block">Videos ({p.videoUrls?.length || 0})</label>
                               </div>
@@ -564,14 +564,14 @@ export default function VendorListingPage() {
                     <div className="space-y-4">
                 <h3 className="font-semibold text-slate-900 dark:text-[#F5F7F6]">Review Your Listing</h3>
                 <div className="grid grid-cols-2 gap-4 text-sm">
-                  <div><span className="text-slate-500 dark:text-[#B8CDF4]">Company:</span> <span className="font-medium text-slate-900 dark:text-[#F5F7F6]">{form.name || '—'}</span></div>
-                  <div><span className="text-slate-500 dark:text-[#B8CDF4]">Category:</span> <span className="font-medium capitalize">{form.category?.replace(/_/g, ' ')}</span></div>
-                  <div><span className="text-slate-500 dark:text-[#B8CDF4]">Experience:</span> <span className="font-medium">{form.yearsInOperation ? `${form.yearsInOperation} yrs` : '—'}</span></div>
-                  <div><span className="text-slate-500 dark:text-[#B8CDF4]">Team Size:</span> <span className="font-medium">{form.teamSize || '—'}</span></div>
+                  <div><span className="text-slate-500 dark:text-[#B4BFBA]">Company:</span> <span className="font-medium text-slate-900 dark:text-[#F5F7F6]">{form.name || '—'}</span></div>
+                  <div><span className="text-slate-500 dark:text-[#B4BFBA]">Category:</span> <span className="font-medium capitalize">{form.category?.replace(/_/g, ' ')}</span></div>
+                  <div><span className="text-slate-500 dark:text-[#B4BFBA]">Experience:</span> <span className="font-medium">{form.yearsInOperation ? `${form.yearsInOperation} yrs` : '—'}</span></div>
+                  <div><span className="text-slate-500 dark:text-[#B4BFBA]">Team Size:</span> <span className="font-medium">{form.teamSize || '—'}</span></div>
 
-                  <div><span className="text-slate-500 dark:text-[#B8CDF4]">Pricing:</span> <span className="font-medium">{form.pricing.startingPrice ? `₹${Number(form.pricing.startingPrice).toLocaleString('en-IN')} / ${form.pricing.type.replace(/_/g, ' ')}` : '—'}</span></div>
-                  <div><span className="text-slate-500 dark:text-[#B8CDF4]">Contact:</span> <span className="font-medium">{form.contactPhone || form.contactEmail || '—'}</span></div>
-                  <div><span className="text-slate-500 dark:text-[#B8CDF4]">Projects:</span> <span className="font-medium">{form.portfolio.filter((p) => p.title || p.image).length} project(s)</span></div>
+                  <div><span className="text-slate-500 dark:text-[#B4BFBA]">Pricing:</span> <span className="font-medium">{form.pricing.startingPrice ? `₹${Number(form.pricing.startingPrice).toLocaleString('en-IN')} / ${form.pricing.type.replace(/_/g, ' ')}` : '—'}</span></div>
+                  <div><span className="text-slate-500 dark:text-[#B4BFBA]">Contact:</span> <span className="font-medium">{form.contactPhone || form.contactEmail || '—'}</span></div>
+                  <div><span className="text-slate-500 dark:text-[#B4BFBA]">Projects:</span> <span className="font-medium">{form.portfolio.filter((p) => p.title || p.image).length} project(s)</span></div>
                 </div>
                 <p className="text-xs text-slate-400 pt-2 border-t border-slate-100 dark:border-white/5">New listings are submitted for review and go live once approved.</p>
               </div>
@@ -579,7 +579,7 @@ export default function VendorListingPage() {
 
                   {/* Navigation */}
                   <div className="flex justify-between mt-8 pt-6 border-t border-slate-100 dark:border-white/5">
-                    <button onClick={() => setStep(Math.max(0, step - 1))} disabled={step === 0} className="flex items-center gap-2 px-4 py-2 border border-slate-200 dark:border-white/5 rounded-lg text-sm font-medium text-slate-600 dark:text-[#B8CDF4] disabled:opacity-50">
+                    <button onClick={() => setStep(Math.max(0, step - 1))} disabled={step === 0} className="flex items-center gap-2 px-4 py-2 border border-slate-200 dark:border-white/5 rounded-lg text-sm font-medium text-slate-600 dark:text-[#B4BFBA] disabled:opacity-50">
                       <FiArrowLeft size={16} /> Previous
                     </button>
                     {step < steps.length - 1 ? (

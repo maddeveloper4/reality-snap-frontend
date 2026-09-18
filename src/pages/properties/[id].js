@@ -80,7 +80,7 @@ const DescCompassIcon = ({ className }) => (
 
 const PropertyMap = dynamic(() => import('@/components/map/PropertyMap'), {
   ssr: false,
-  loading: () => <div className="h-full w-full bg-slate-100 dark:bg-[#112240] animate-pulse" />,
+  loading: () => <div className="h-full w-full bg-slate-100 dark:bg-[#14223A] animate-pulse" />,
 });
 
 export default function PropertyDetailPage() {
@@ -198,7 +198,7 @@ export default function PropertyDetailPage() {
     </div>
   );
 
-  if (!property) return <div className="text-center py-32"><h2 className="text-xl font-bold text-slate-500 dark:text-[#B8CDF4]">Property not found</h2></div>;
+  if (!property) return <div className="text-center py-32"><h2 className="text-xl font-bold text-slate-500 dark:text-[#B4BFBA]">Property not found</h2></div>;
 
   const isLand = property.propertyType === 'land' || property.propertyType === 'plot';
   const mapCenter = property.location?.coordinates
@@ -216,7 +216,7 @@ export default function PropertyDetailPage() {
           {/* Header */}
           <div className="mb-6 flex flex-col md:flex-row justify-between items-start md:items-center">
             <div>
-              <button onClick={() => router.back()} className="flex items-center gap-2 text-sm font-bold text-[#1D293D] dark:text-[#B8CDF4] hover:text-[#0E9B00] dark:hover:text-[#0E9B00] transition-colors mb-4">
+              <button onClick={() => router.back()} className="flex items-center gap-2 text-sm font-bold text-[#1D293D] dark:text-[#B4BFBA] hover:text-[#0E9B00] dark:hover:text-[#0E9B00] transition-colors mb-4">
                 <FiArrowLeft size={16} /> Back
               </button>
               <h1 className="text-[41.5px] font-bold  text-[#1D293D] dark:text-[#F5F7F6] flex items-center gap-2">
@@ -239,7 +239,7 @@ export default function PropertyDetailPage() {
             {/* Left Column */}
             <div className="lg:col-span-2 space-y-8">
               {/* Description & Quick Specs */}
-              <div className="bg-white dark:bg-[#112240] rounded-[20px] p-6 shadow-[0_2px_10px_rgba(0,0,0,0.03)] border border-slate-100 dark:border-white/5">
+              <div className="bg-white dark:bg-[#14223A] rounded-[20px] p-6 shadow-[0_2px_10px_rgba(0,0,0,0.03)] border border-slate-100 dark:border-white/5">
                 <h2 className="text-xl font-bold text-[#1D293D] mb-4">Description</h2>
                 {property.description && (
                   <div className="text-sm text-[#626A78] leading-relaxed mb-6 space-y-4">
@@ -253,25 +253,25 @@ export default function PropertyDetailPage() {
                   <div className="flex items-stretch overflow-x-auto scrollbar-hide border-t border-slate-200 dark:border-white/5 pt-5 pb-2 -mb-2 divide-x divide-slate-200 dark:divide-slate-700">
                     {property.features?.bedrooms && (
                       <div className="flex-1 flex items-center gap-2 sm:gap-2.5 px-3 sm:px-4 shrink-0 first:pl-0">
-                        <DescBedIcon className="text-[#1D293D] dark:text-[#B8CDF4] shrink-0 w-[18px] h-[18px]" />
+                        <DescBedIcon className="text-[#1D293D] dark:text-[#B4BFBA] shrink-0 w-[18px] h-[18px]" />
                         <span className="font-extrabold text-[#1D293D] dark:text-[#F5F7F6] text-[14px] sm:text-[15px] whitespace-nowrap">{property.features.bedrooms}</span>
                       </div>
                     )}
                     {property.features?.bathrooms && (
                       <div className="flex-1 flex items-center gap-2 sm:gap-2.5 px-3 sm:px-4 shrink-0">
-                        <DescBathIcon className="text-[#1D293D] dark:text-[#B8CDF4] shrink-0 w-[18px] h-[18px]" />
+                        <DescBathIcon className="text-[#1D293D] dark:text-[#B4BFBA] shrink-0 w-[18px] h-[18px]" />
                         <span className="font-extrabold text-[#1D293D] dark:text-[#F5F7F6] text-[14px] sm:text-[15px] whitespace-nowrap">{property.features.bathrooms}</span>
                       </div>
                     )}
                     {property.features?.areaSqFt && (
                       <div className="flex-1 flex items-center gap-2 sm:gap-2.5 px-3 sm:px-4 shrink-0">
-                        <DescAreaIcon className="text-[#1D293D] dark:text-[#B8CDF4] shrink-0 w-[18px] h-[18px]" />
+                        <DescAreaIcon className="text-[#1D293D] dark:text-[#B4BFBA] shrink-0 w-[18px] h-[18px]" />
                         <span className="font-extrabold text-[#1D293D] dark:text-[#F5F7F6] text-[14px] sm:text-[15px] whitespace-nowrap">{formatArea(property.features.areaSqFt, property.sizeUnit || 'Sq.ft')}</span>
                       </div>
                     )}
                     {property.features?.facing && (
                       <div className="flex-1 flex items-center gap-2 sm:gap-2.5 px-3 sm:px-4 shrink-0 last:pr-0">
-                        <DescCompassIcon className="text-[#1D293D] dark:text-[#B8CDF4] shrink-0 w-[18px] h-[18px]" />
+                        <DescCompassIcon className="text-[#1D293D] dark:text-[#B4BFBA] shrink-0 w-[18px] h-[18px]" />
                         <span className="font-extrabold text-[#1D293D] dark:text-[#F5F7F6] text-[14px] sm:text-[15px] capitalize whitespace-nowrap">{property.features.facing.replace(/_/g, ' ')}</span>
                       </div>
                     )}
@@ -282,7 +282,7 @@ export default function PropertyDetailPage() {
               {/* Price & Call CTA */}
               <div className="bg-[#F6FCF6] dark:bg-[#0E9B00]/10 rounded-[20px] px-6 py-5 flex items-center justify-between shadow-[0_4px_20px_rgba(0,0,0,0.05)] border border-[#0E9B00]/10">
                 <div>
-                  <p className="text-[11px] font-bold text-[#626A78] dark:text-[#B8CDF4] mb-0.5">Price:</p>
+                  <p className="text-[11px] font-bold text-[#626A78] dark:text-[#B4BFBA] mb-0.5">Price:</p>
                   <p className="text-[22px] font-extrabold text-[#1D293D] dark:text-[#F5F7F6] leading-tight">{formatPrice(property.price)}</p>
                 </div>
                 {user?.role !== 'vendor' && user?.role !== 'admin' && (
@@ -310,7 +310,7 @@ export default function PropertyDetailPage() {
                           </div>
                           <div className="flex-1 pt-0.5">
                             <h4 className="text-[16px] font-bold text-[#1D293D] dark:text-[#F5F7F6] mb-1.5">{h.title}</h4>
-                            <p className="text-[14px] text-[#626A78] dark:text-[#B8CDF4] leading-[1.6]">{h.description}</p>
+                            <p className="text-[14px] text-[#626A78] dark:text-[#B4BFBA] leading-[1.6]">{h.description}</p>
                           </div>
                         </div>
                       ))}
@@ -322,7 +322,7 @@ export default function PropertyDetailPage() {
                       {property.highlights && property.highlights.length > 0 && (
                         <hr className="border-slate-200 dark:border-white/5 my-8" />
                       )}
-                      <div className="text-[14.5px] text-[#626A78] dark:text-[#B8CDF4] leading-relaxed space-y-4">
+                      <div className="text-[14.5px] text-[#626A78] dark:text-[#B4BFBA] leading-relaxed space-y-4">
                         {property.briefing.split('\n\n').map((paragraph, index) => (
                           <p key={index}>{paragraph}</p>
                         ))}
@@ -333,7 +333,7 @@ export default function PropertyDetailPage() {
               )}
 
               {/* Specifications Table */}
-              <div className="bg-white dark:bg-[#112240] rounded-[20px] pt-[24px] px-[20px] pb-[24px] shadow-[0_8px_24px_rgba(149,157,165,0.2)] dark:shadow-none dark:border dark:border-white/5 flex flex-col gap-[16px]">
+              <div className="bg-white dark:bg-[#14223A] rounded-[20px] pt-[24px] px-[20px] pb-[24px] shadow-[0_8px_24px_rgba(149,157,165,0.2)] dark:shadow-none dark:border dark:border-white/5 flex flex-col gap-[16px]">
                 <h3 className="text-[22px] font-bold text-[#1D293D] dark:text-[#F5F7F6]">Specifications</h3>
                 <div className="flex flex-col">
                   {[
@@ -353,7 +353,7 @@ export default function PropertyDetailPage() {
                     { label: 'RERA ID', value: property.reraNumber },
                   ].filter(({ value }) => value != null).map(({ label, value }) => (
                     <div key={label} className="flex items-center py-4 border-b border-slate-200 dark:border-white/5">
-                      <span className="flex-1 text-[14px] text-[#1D293D] dark:text-[#B8CDF4]">{label}</span>
+                      <span className="flex-1 text-[14px] text-[#1D293D] dark:text-[#B4BFBA]">{label}</span>
                       <span className="flex-1 text-[14px] font-bold text-[#1D293D] dark:text-[#F5F7F6] capitalize">{value}</span>
                     </div>
                   ))}
@@ -368,8 +368,8 @@ export default function PropertyDetailPage() {
                     {[property.address.street, property.address.locality, property.address.city, property.address.state, property.address.pincode].filter(Boolean).join(', ')}
                   </p>
                 )}
-                <div className="bg-white dark:bg-[#112240] rounded-2xl overflow-hidden shadow-sm border border-slate-100 dark:border-white/5 p-2 relative">
-                  <div className="h-64 rounded-xl overflow-hidden bg-slate-100 dark:bg-[#112240] relative z-0 pointer-events-none">
+                <div className="bg-white dark:bg-[#14223A] rounded-2xl overflow-hidden shadow-sm border border-slate-100 dark:border-white/5 p-2 relative">
+                  <div className="h-64 rounded-xl overflow-hidden bg-slate-100 dark:bg-[#14223A] relative z-0 pointer-events-none">
                     <PropertyMap properties={[{ ...property, coords: mapCenter }]} center={mapCenter} zoom={16} interactive={false} />
                   </div>
                   <div className="mt-4">
@@ -404,7 +404,7 @@ export default function PropertyDetailPage() {
               <button
                 onClick={handleDownloadBrochure}
                 disabled={downloadingBrochure}
-                className="w-full flex items-center justify-center gap-2 py-3.5 bg-white dark:bg-[#112240] border-2 border-[#0E9B00] text-[#0E9B00] font-bold text-sm rounded-xl hover:bg-[#ECFCE6] transition-colors disabled:opacity-60"
+                className="w-full flex items-center justify-center gap-2 py-3.5 bg-white dark:bg-[#14223A] border-2 border-[#0E9B00] text-[#0E9B00] font-bold text-sm rounded-xl hover:bg-[#ECFCE6] transition-colors disabled:opacity-60"
               >
                 {downloadingBrochure ? (
                   <><span className="w-4 h-4 border-2 border-[#0E9B00]/30 border-t-[#0E9B00] rounded-full animate-spin" /> Downloading...</>
@@ -420,10 +420,10 @@ export default function PropertyDetailPage() {
       {/* Full Screen Map Modal */}
       {showMapModal && (
         <div className="fixed inset-0 z-[9999] flex items-center justify-center bg-slate-900/80 p-4 sm:p-8 backdrop-blur-sm">
-          <div className="bg-white dark:bg-[#112240] w-full h-full max-w-6xl rounded-2xl overflow-hidden shadow-2xl relative flex flex-col">
+          <div className="bg-white dark:bg-[#14223A] w-full h-full max-w-6xl rounded-2xl overflow-hidden shadow-2xl relative flex flex-col">
             <div className="flex justify-between items-center p-4 border-b border-slate-100 dark:border-white/5">
               <h3 className="font-bold text-lg">Location Map</h3>
-              <button onClick={() => setShowMapModal(false)} className="p-2 hover:bg-slate-100 dark:bg-[#112240] rounded-full transition-colors">
+              <button onClick={() => setShowMapModal(false)} className="p-2 hover:bg-slate-100 dark:bg-[#14223A] rounded-full transition-colors">
                 <FiX size={24} />
               </button>
             </div>
@@ -436,7 +436,7 @@ export default function PropertyDetailPage() {
 
       {/* Similar Properties */}
       {similarProperties.length > 0 && (
-        <section className="bg-white dark:bg-[#112240] py-20 border-t border-slate-100 dark:border-white/5">
+        <section className="bg-white dark:bg-[#14223A] py-20 border-t border-slate-100 dark:border-white/5">
           <div className="pl-6 pr-6">
             <h2 className="text-3xl font-bold text-[#344186] text-center mb-12">You might be interested in</h2>
             <div className="grid md:grid-cols-3 gap-6">

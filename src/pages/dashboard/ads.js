@@ -34,14 +34,14 @@ export default function DashboardAds() {
               </button>
             </div>
             
-            <div className="bg-white dark:bg-[#112240] rounded-xl border border-slate-200 dark:border-white/5 p-6">
+            <div className="bg-white dark:bg-[#14223A] rounded-xl border border-slate-200 dark:border-white/5 p-6">
               {loading ? (
                 <p>Loading campaigns...</p>
               ) : ads.length === 0 ? (
                 <div className="text-center py-10">
                   <FiTrendingUp className="mx-auto text-4xl text-slate-300 mb-3" />
                   <h3 className="text-lg font-medium text-slate-900 dark:text-[#F5F7F6]">No campaigns yet</h3>
-                  <p className="text-slate-500 dark:text-[#B8CDF4] mt-1">Boost your properties and projects with targeted ads.</p>
+                  <p className="text-slate-500 dark:text-[#B4BFBA] mt-1">Boost your properties and projects with targeted ads.</p>
                 </div>
               ) : (
                 <div className="space-y-4">
@@ -49,7 +49,7 @@ export default function DashboardAds() {
                     <div key={ad._id} className="flex items-center justify-between p-4 border border-slate-100 dark:border-white/5 rounded-lg">
                       <div>
                         <h4 className="font-semibold">{ad.name}</h4>
-                        <p className="text-sm text-slate-500 dark:text-[#B8CDF4]">Budget: ₹{ad.budget} • Status: {ad.status}</p>
+                        <p className="text-sm text-slate-500 dark:text-[#B4BFBA]">Budget: ₹{ad.budget} • Status: {ad.status}</p>
                       </div>
                       <button className="p-2 text-brand-600 bg-brand-50 rounded hover:bg-brand-100">
                         <FiBarChart2 />

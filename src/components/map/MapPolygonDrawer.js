@@ -103,7 +103,7 @@ export default function MapPolygonDrawer({
         <button 
           type="button"
           onClick={handleLocate}
-          className="flex items-center gap-1.5 px-3 py-1.5 bg-white dark:bg-[#112240] text-slate-700 dark:text-white rounded-lg shadow-md hover:bg-slate-50 dark:hover:bg-slate-800 text-sm font-medium border border-slate-200 dark:border-white/5"
+          className="flex items-center gap-1.5 px-3 py-1.5 bg-white dark:bg-[#14223A] text-slate-700 dark:text-white rounded-lg shadow-md hover:bg-slate-50 dark:hover:bg-slate-800 text-sm font-medium border border-slate-200 dark:border-white/5"
           title="Find my location"
         >
           <FiNavigation size={14} /> Locate Me
@@ -111,7 +111,7 @@ export default function MapPolygonDrawer({
         <button 
           type="button"
           onClick={handleClear}
-          className="flex items-center gap-1.5 px-3 py-1.5 bg-white dark:bg-[#112240] text-red-600 rounded-lg shadow-md hover:bg-slate-50 dark:hover:bg-slate-800/50 text-sm font-medium border border-slate-200 dark:border-white/5"
+          className="flex items-center gap-1.5 px-3 py-1.5 bg-white dark:bg-[#14223A] text-red-600 rounded-lg shadow-md hover:bg-slate-50 dark:hover:bg-slate-800/50 text-sm font-medium border border-slate-200 dark:border-white/5"
         >
           <FiTrash2 size={14} /> Clear
         </button>
@@ -126,7 +126,7 @@ export default function MapPolygonDrawer({
         )}
       </div>
 
-      <div className="absolute top-4 left-4 z-[400] bg-white dark:bg-[#0D1931] backdrop-blur-sm px-3 py-1.5 rounded-lg shadow-sm text-sm font-medium text-slate-700 dark:text-[#B8CDF4] pointer-events-none">
+      <div className="absolute top-4 left-4 z-[400] bg-white dark:bg-[#101D33] backdrop-blur-sm px-3 py-1.5 rounded-lg shadow-sm text-sm font-medium text-slate-700 dark:text-[#B4BFBA] pointer-events-none">
         {isDrawing 
           ? (points.length === 0 ? "Click on map to start drawing property boundary" : "Click to add corner points") 
           : "Boundary finalized"}

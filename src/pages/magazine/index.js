@@ -63,7 +63,7 @@ export default function MagazinePage() {
   };
 
   return (
-    <div className="bg-white dark:bg-[#112240] min-h-screen pb-20 relative w-full">
+    <div className="bg-white dark:bg-[#14223A] min-h-screen pb-20 relative w-full">
       <Head>
         <title>Magazine · Realto</title>
       </Head>
@@ -93,7 +93,7 @@ export default function MagazinePage() {
 
         {/* Integrated Tabs & Search Widget (Sticky) */}
         <div className="w-full flex justify-center px-4 lg:px-8 xl:px-12 sticky top-[80px] z-50">
-          <div className="w-full max-w-4xl bg-white dark:bg-[#112240] rounded-2xl shadow-[0_8px_30px_rgba(0,0,0,0.12)] p-4 md:p-6">
+          <div className="w-full max-w-4xl bg-white dark:bg-[#14223A] rounded-2xl shadow-[0_8px_30px_rgba(0,0,0,0.12)] p-4 md:p-6">
             <div className="flex items-center overflow-x-auto gap-3 mb-6 pb-2 [&::-webkit-scrollbar]:hidden [-ms-overflow-style:none] [scrollbar-width:none]">
             {categories.map((cat) => (
               <button
@@ -101,7 +101,7 @@ export default function MagazinePage() {
                 onClick={() => setActiveCategory(cat.id)}
                 className={`px-6 py-2 rounded-full text-sm font-bold whitespace-nowrap shrink-0 transition-colors ${activeCategory === cat.id
                     ? 'bg-[#0E9B00] text-white shadow-sm'
-                    : 'bg-slate-100 dark:bg-[#112240] border border-transparent text-[#4B566B] dark:text-[#B8CDF4] hover:bg-slate-200 dark:hover:bg-slate-800'
+                    : 'bg-slate-100 dark:bg-[#14223A] border border-transparent text-[#4B566B] dark:text-[#B4BFBA] hover:bg-slate-200 dark:hover:bg-slate-800'
                   }`}
               >
                 {cat.name}
@@ -110,7 +110,7 @@ export default function MagazinePage() {
           </div>
 
           <form onSubmit={handleSearch} className="flex flex-col md:flex-row gap-4 relative z-20">
-            <div className="flex-1 flex items-center px-4 border border-slate-200 dark:border-white/5 rounded-xl bg-white dark:bg-[#112240] relative">
+            <div className="flex-1 flex items-center px-4 border border-slate-200 dark:border-white/5 rounded-xl bg-white dark:bg-[#14223A] relative">
               <FiSearch className="text-slate-400 absolute left-4" />
               <input
                 type="text"
@@ -147,7 +147,7 @@ export default function MagazinePage() {
             <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-8 mb-20">
               {articles.length > 0 ? articles.map((article) => (
                 <Link key={article._id} href={`/magazine/${article.slug || article._id}`} className="group block">
-                  <div className="h-56 rounded-2xl overflow-hidden mb-5 bg-slate-100 dark:bg-[#112240]">
+                  <div className="h-56 rounded-2xl overflow-hidden mb-5 bg-slate-100 dark:bg-[#14223A]">
                     {article.coverImage ? (
                       <img src={article.coverImage} alt={article.title} className="w-full h-full object-cover group-hover:scale-105 transition duration-500" />
                     ) : (
@@ -155,10 +155,10 @@ export default function MagazinePage() {
                     )}
                   </div>
                   <h3 className="font-bold text-lg text-[#1D293D] dark:text-[#F5F7F6] mb-2 leading-tight group-hover:text-[#0E9B00] transition-colors">{article.title}</h3>
-                  <p className="text-sm text-[#626A78] dark:text-[#B8CDF4] line-clamp-2">{article.excerpt}</p>
+                  <p className="text-sm text-[#626A78] dark:text-[#B4BFBA] line-clamp-2">{article.excerpt}</p>
                 </Link>
               )) : (
-                <div className="col-span-full text-center py-12 text-[#626A78] dark:text-[#B8CDF4]">No articles found in this category.</div>
+                <div className="col-span-full text-center py-12 text-[#626A78] dark:text-[#B4BFBA]">No articles found in this category.</div>
               )}
             </div>
           )}

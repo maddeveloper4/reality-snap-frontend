@@ -165,31 +165,31 @@ export default function AgentProfilePage() {
     }
   };
 
-  if (authLoading || loading) return <div className="min-h-screen bg-slate-50 dark:bg-[#112240]/50 flex items-center justify-center">Loading...</div>;
+  if (authLoading || loading) return <div className="min-h-screen bg-slate-50 dark:bg-[#14223A]/50 flex items-center justify-center">Loading...</div>;
   if (!agent) return null;
 
   return (
-    <div className="min-h-screen bg-slate-50 dark:bg-[#112240] flex flex-col">
+    <div className="min-h-screen bg-slate-50 dark:bg-[#14223A] flex flex-col">
       
       <div className="flex-1 max-w-7xl w-full mx-auto flex flex-col md:flex-row">
                 
         <main className="flex-1 p-6 md:p-10 border-l border-slate-200 dark:border-white/5">
           <div className="max-w-4xl mx-auto">
             {agent.coverImage && (
-              <div className="w-full h-48 md:h-64 rounded-2xl bg-slate-200 dark:bg-[#112240] mb-6 overflow-hidden relative">
+              <div className="w-full h-48 md:h-64 rounded-2xl bg-slate-200 dark:bg-[#14223A] mb-6 overflow-hidden relative">
                 <img src={agent.coverImage} alt="Cover" className="w-full h-full object-cover" />
               </div>
             )}
             <div className="flex items-center justify-between gap-6 mb-8 flex-wrap">
               <div className="flex items-center gap-6">
                 {agent.logo && (
-                  <div className="w-20 h-20 bg-white dark:bg-[#112240] rounded-xl border border-slate-200 dark:border-white/5 shadow-sm p-2 flex shrink-0 items-center justify-center overflow-hidden">
+                  <div className="w-20 h-20 bg-white dark:bg-[#14223A] rounded-xl border border-slate-200 dark:border-white/5 shadow-sm p-2 flex shrink-0 items-center justify-center overflow-hidden">
                     <img src={agent.logo} alt="Logo" className="w-full h-full object-contain" />
                   </div>
                 )}
                 <div>
                   <h1 className="text-3xl font-extrabold text-slate-900 dark:text-[#F5F7F6] mb-2">Agent Profile</h1>
-                  <p className="text-slate-600 dark:text-[#B8CDF4]">Manage your agency details and team members.</p>
+                  <p className="text-slate-600 dark:text-[#B4BFBA]">Manage your agency details and team members.</p>
                 </div>
               </div>
               
@@ -198,7 +198,7 @@ export default function AgentProfilePage() {
               </div>
             </div>
             
-            <div className="bg-white dark:bg-[#112240] rounded-2xl border border-slate-200 dark:border-white/5 p-8 shadow-sm mb-8">
+            <div className="bg-white dark:bg-[#14223A] rounded-2xl border border-slate-200 dark:border-white/5 p-8 shadow-sm mb-8">
               <div className="flex justify-between items-center mb-4">
                 <h2 className="text-xl font-bold text-slate-900 dark:text-[#F5F7F6]">Agency Information</h2>
                 <button 
@@ -210,31 +210,31 @@ export default function AgentProfilePage() {
               </div>
               <div className="grid grid-cols-2 md:grid-cols-4 gap-4">
                 <div>
-                  <label className="block text-xs text-slate-500 dark:text-[#B8CDF4] mb-1">Agency Name</label>
+                  <label className="block text-xs text-slate-500 dark:text-[#B4BFBA] mb-1">Agency Name</label>
                   <p className="font-semibold text-slate-900 dark:text-[#F5F7F6]">{agent.agencyName}</p>
                 </div>
                 <div>
-                  <label className="block text-xs text-slate-500 dark:text-[#B8CDF4] mb-1">License No.</label>
+                  <label className="block text-xs text-slate-500 dark:text-[#B4BFBA] mb-1">License No.</label>
                   <p className="font-semibold text-slate-900 dark:text-[#F5F7F6]">{agent.licenseNumber}</p>
                 </div>
                 <div>
-                  <label className="block text-xs text-slate-500 dark:text-[#B8CDF4] mb-1">City</label>
+                  <label className="block text-xs text-slate-500 dark:text-[#B4BFBA] mb-1">City</label>
                   <p className="font-semibold text-slate-900 dark:text-[#F5F7F6]">{agent.city || 'N/A'}</p>
                 </div>
                 <div>
-                  <label className="block text-xs text-slate-500 dark:text-[#B8CDF4] mb-1">Experience</label>
+                  <label className="block text-xs text-slate-500 dark:text-[#B4BFBA] mb-1">Experience</label>
                   <p className="font-semibold text-slate-900 dark:text-[#F5F7F6]">{agent.experienceYears} Years</p>
                 </div>
               </div>
             </div>
 
-            <div className="bg-white dark:bg-[#112240] rounded-2xl border border-slate-200 dark:border-white/5 p-8 shadow-sm">
+            <div className="bg-white dark:bg-[#14223A] rounded-2xl border border-slate-200 dark:border-white/5 p-8 shadow-sm">
               <div className="flex justify-between items-center mb-6">
                 <div>
                   <h2 className="text-xl font-bold text-slate-900 dark:text-[#F5F7F6] flex items-center gap-2">
                     <FiUsers className="text-brand-600" /> Team Members
                   </h2>
-                  <p className="text-sm text-slate-500 dark:text-[#B8CDF4]">Add agents that work under your agency</p>
+                  <p className="text-sm text-slate-500 dark:text-[#B4BFBA]">Add agents that work under your agency</p>
                 </div>
                 <button 
                   onClick={handleAddMember}
@@ -256,40 +256,40 @@ export default function AgentProfilePage() {
                     
                     <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
                       <div>
-                        <label className="block text-xs font-bold text-slate-700 dark:text-[#B8CDF4] mb-1.5">Name</label>
+                        <label className="block text-xs font-bold text-slate-700 dark:text-[#B4BFBA] mb-1.5">Name</label>
                         <input 
                           type="text" 
-                          className="w-full px-3 py-2 bg-slate-50 dark:bg-[#112240] border border-slate-200 dark:border-white/5 rounded-lg text-sm focus:outline-none focus:border-brand-500 dark:text-[#F5F7F6]"
+                          className="w-full px-3 py-2 bg-slate-50 dark:bg-[#14223A] border border-slate-200 dark:border-white/5 rounded-lg text-sm focus:outline-none focus:border-brand-500 dark:text-[#F5F7F6]"
                           value={member.name}
                           onChange={e => handleUpdateMember(idx, 'name', e.target.value)}
                           placeholder="Full Name"
                         />
                       </div>
                       <div>
-                        <label className="block text-xs font-bold text-slate-700 dark:text-[#B8CDF4] mb-1.5">Designation</label>
+                        <label className="block text-xs font-bold text-slate-700 dark:text-[#B4BFBA] mb-1.5">Designation</label>
                         <input 
                           type="text" 
-                          className="w-full px-3 py-2 bg-slate-50 dark:bg-[#112240] border border-slate-200 dark:border-white/5 rounded-lg text-sm focus:outline-none focus:border-brand-500 dark:text-[#F5F7F6]"
+                          className="w-full px-3 py-2 bg-slate-50 dark:bg-[#14223A] border border-slate-200 dark:border-white/5 rounded-lg text-sm focus:outline-none focus:border-brand-500 dark:text-[#F5F7F6]"
                           value={member.designation}
                           onChange={e => handleUpdateMember(idx, 'designation', e.target.value)}
                           placeholder="e.g. Senior Broker"
                         />
                       </div>
                       <div>
-                        <label className="block text-xs font-bold text-slate-700 dark:text-[#B8CDF4] mb-1.5">Email</label>
+                        <label className="block text-xs font-bold text-slate-700 dark:text-[#B4BFBA] mb-1.5">Email</label>
                         <input 
                           type="email" 
-                          className="w-full px-3 py-2 bg-slate-50 dark:bg-[#112240] border border-slate-200 dark:border-white/5 rounded-lg text-sm focus:outline-none focus:border-brand-500 dark:text-[#F5F7F6]"
+                          className="w-full px-3 py-2 bg-slate-50 dark:bg-[#14223A] border border-slate-200 dark:border-white/5 rounded-lg text-sm focus:outline-none focus:border-brand-500 dark:text-[#F5F7F6]"
                           value={member.email}
                           onChange={e => handleUpdateMember(idx, 'email', e.target.value)}
                           placeholder="Email Address"
                         />
                       </div>
                       <div>
-                        <label className="block text-xs font-bold text-slate-700 dark:text-[#B8CDF4] mb-1.5">Phone</label>
+                        <label className="block text-xs font-bold text-slate-700 dark:text-[#B4BFBA] mb-1.5">Phone</label>
                         <input 
                           type="text" 
-                          className="w-full px-3 py-2 bg-slate-50 dark:bg-[#112240] border border-slate-200 dark:border-white/5 rounded-lg text-sm focus:outline-none focus:border-brand-500 dark:text-[#F5F7F6]"
+                          className="w-full px-3 py-2 bg-slate-50 dark:bg-[#14223A] border border-slate-200 dark:border-white/5 rounded-lg text-sm focus:outline-none focus:border-brand-500 dark:text-[#F5F7F6]"
                           value={member.phone}
                           onChange={e => handleUpdateMember(idx, 'phone', e.target.value)}
                           placeholder="Phone Number"
@@ -301,7 +301,7 @@ export default function AgentProfilePage() {
                 
                 {teamMembers.length === 0 && (
                   <div className="text-center py-8 border-2 border-dashed border-slate-200 dark:border-white/5 rounded-xl">
-                    <p className="text-sm text-slate-500 dark:text-[#B8CDF4]">No team members added yet.</p>
+                    <p className="text-sm text-slate-500 dark:text-[#B4BFBA]">No team members added yet.</p>
                   </div>
                 )}
               </div>
@@ -325,7 +325,7 @@ export default function AgentProfilePage() {
       {/* Edit Agency Info Modal */}
       {showEditModal && (
         <div className="fixed inset-0 z-[9999] flex items-center justify-center p-4 bg-black/60 backdrop-blur-sm">
-          <div className="bg-white dark:bg-[#112240] rounded-2xl w-full max-w-2xl overflow-hidden shadow-2xl flex flex-col max-h-[90vh]">
+          <div className="bg-white dark:bg-[#14223A] rounded-2xl w-full max-w-2xl overflow-hidden shadow-2xl flex flex-col max-h-[90vh]">
             <div className="flex justify-between items-center p-6 border-b border-slate-100 dark:border-white/5">
               <h3 className="font-bold text-xl text-slate-900 dark:text-[#F5F7F6]">Edit Agency Info</h3>
               <button onClick={() => setShowEditModal(false)} className="text-slate-400 hover:text-slate-600 dark:hover:text-slate-200 transition-colors">
@@ -340,13 +340,13 @@ export default function AgentProfilePage() {
                   {/* Image Uploads */}
                   <div className="grid grid-cols-2 gap-6">
                     <div>
-                      <label className="block text-sm font-medium text-slate-700 dark:text-[#B8CDF4] mb-1">Agency Logo</label>
+                      <label className="block text-sm font-medium text-slate-700 dark:text-[#B4BFBA] mb-1">Agency Logo</label>
                       <div className="flex items-center gap-3">
                         {typeof editForm.logo === 'string' && editForm.logo.trim() !== '' && (
                           <img 
                             src={editForm.logo} 
                             alt="Logo" 
-                            className="w-16 h-16 object-contain rounded border border-slate-200 dark:border-white/5 bg-white dark:bg-[#112240] p-1"
+                            className="w-16 h-16 object-contain rounded border border-slate-200 dark:border-white/5 bg-white dark:bg-[#14223A] p-1"
                             onError={(e) => { e.target.style.display='none'; e.target.nextSibling.style.display='flex' }}
                           />
                         )}
@@ -357,13 +357,13 @@ export default function AgentProfilePage() {
                       </div>
                     </div>
                     <div>
-                      <label className="block text-sm font-medium text-slate-700 dark:text-[#B8CDF4] mb-1">Cover Image</label>
+                      <label className="block text-sm font-medium text-slate-700 dark:text-[#B4BFBA] mb-1">Cover Image</label>
                       <div className="flex items-center gap-3">
                         {typeof editForm.coverImage === 'string' && editForm.coverImage.trim() !== '' && (
                           <img 
                             src={editForm.coverImage} 
                             alt="Cover" 
-                            className="w-24 h-16 object-cover rounded border border-slate-200 dark:border-white/5 bg-white dark:bg-[#112240]"
+                            className="w-24 h-16 object-cover rounded border border-slate-200 dark:border-white/5 bg-white dark:bg-[#14223A]"
                             onError={(e) => { e.target.style.display='none'; e.target.nextSibling.style.display='flex' }}
                           />
                         )}
@@ -377,28 +377,28 @@ export default function AgentProfilePage() {
 
                 <div className="grid grid-cols-2 gap-4">
                   <div>
-                    <label className="block text-sm font-medium text-slate-700 dark:text-[#B8CDF4] mb-1">Agency Name</label>
-                    <input required type="text" value={editForm.agencyName || ''} onChange={(e) => setEditForm({...editForm, agencyName: e.target.value})} className="w-full px-4 py-2 bg-slate-50 dark:bg-[#112240] border border-slate-200 dark:border-white/5 rounded-lg focus:outline-none focus:ring-2 focus:ring-brand-500 text-slate-900 dark:text-[#F5F7F6]" />
+                    <label className="block text-sm font-medium text-slate-700 dark:text-[#B4BFBA] mb-1">Agency Name</label>
+                    <input required type="text" value={editForm.agencyName || ''} onChange={(e) => setEditForm({...editForm, agencyName: e.target.value})} className="w-full px-4 py-2 bg-slate-50 dark:bg-[#14223A] border border-slate-200 dark:border-white/5 rounded-lg focus:outline-none focus:ring-2 focus:ring-brand-500 text-slate-900 dark:text-[#F5F7F6]" />
                   </div>
                   <div>
-                    <label className="block text-sm font-medium text-slate-700 dark:text-[#B8CDF4] mb-1">License Number</label>
-                    <input type="text" value={editForm.licenseNumber || ''} onChange={(e) => setEditForm({...editForm, licenseNumber: e.target.value})} className="w-full px-4 py-2 bg-slate-50 dark:bg-[#112240] border border-slate-200 dark:border-white/5 rounded-lg focus:outline-none focus:ring-2 focus:ring-brand-500 text-slate-900 dark:text-[#F5F7F6]" />
+                    <label className="block text-sm font-medium text-slate-700 dark:text-[#B4BFBA] mb-1">License Number</label>
+                    <input type="text" value={editForm.licenseNumber || ''} onChange={(e) => setEditForm({...editForm, licenseNumber: e.target.value})} className="w-full px-4 py-2 bg-slate-50 dark:bg-[#14223A] border border-slate-200 dark:border-white/5 rounded-lg focus:outline-none focus:ring-2 focus:ring-brand-500 text-slate-900 dark:text-[#F5F7F6]" />
                   </div>
                 </div>
                 
                 <div>
-                  <label className="block text-sm font-medium text-slate-700 dark:text-[#B8CDF4] mb-1">Description</label>
-                  <textarea rows="3" value={editForm.description || ''} onChange={(e) => setEditForm({...editForm, description: e.target.value})} className="w-full px-4 py-2 bg-slate-50 dark:bg-[#112240] border border-slate-200 dark:border-white/5 rounded-lg focus:outline-none focus:ring-2 focus:ring-brand-500 text-slate-900 dark:text-[#F5F7F6]" />
+                  <label className="block text-sm font-medium text-slate-700 dark:text-[#B4BFBA] mb-1">Description</label>
+                  <textarea rows="3" value={editForm.description || ''} onChange={(e) => setEditForm({...editForm, description: e.target.value})} className="w-full px-4 py-2 bg-slate-50 dark:bg-[#14223A] border border-slate-200 dark:border-white/5 rounded-lg focus:outline-none focus:ring-2 focus:ring-brand-500 text-slate-900 dark:text-[#F5F7F6]" />
                 </div>
                 
                 <div className="grid grid-cols-2 gap-4">
                   <div>
-                    <label className="block text-sm font-medium text-slate-700 dark:text-[#B8CDF4] mb-1">Service Areas (comma separated)</label>
-                    <input type="text" value={Array.isArray(editForm.serviceAreas) ? editForm.serviceAreas.join(', ') : editForm.serviceAreas || ''} onChange={(e) => setEditForm({...editForm, serviceAreas: e.target.value})} placeholder="e.g. Kondapur, Gachibowli" className="w-full px-4 py-2 bg-slate-50 dark:bg-[#112240] border border-slate-200 dark:border-white/5 rounded-lg focus:outline-none focus:ring-2 focus:ring-brand-500 text-slate-900 dark:text-[#F5F7F6]" />
+                    <label className="block text-sm font-medium text-slate-700 dark:text-[#B4BFBA] mb-1">Service Areas (comma separated)</label>
+                    <input type="text" value={Array.isArray(editForm.serviceAreas) ? editForm.serviceAreas.join(', ') : editForm.serviceAreas || ''} onChange={(e) => setEditForm({...editForm, serviceAreas: e.target.value})} placeholder="e.g. Kondapur, Gachibowli" className="w-full px-4 py-2 bg-slate-50 dark:bg-[#14223A] border border-slate-200 dark:border-white/5 rounded-lg focus:outline-none focus:ring-2 focus:ring-brand-500 text-slate-900 dark:text-[#F5F7F6]" />
                   </div>
                   <div>
-                    <label className="block text-sm font-medium text-slate-700 dark:text-[#B8CDF4] mb-1">Languages (comma separated)</label>
-                    <input type="text" value={Array.isArray(editForm.languages) ? editForm.languages.join(', ') : editForm.languages || ''} onChange={(e) => setEditForm({...editForm, languages: e.target.value})} placeholder="e.g. English, Telugu, Hindi" className="w-full px-4 py-2 bg-slate-50 dark:bg-[#112240] border border-slate-200 dark:border-white/5 rounded-lg focus:outline-none focus:ring-2 focus:ring-brand-500 text-slate-900 dark:text-[#F5F7F6]" />
+                    <label className="block text-sm font-medium text-slate-700 dark:text-[#B4BFBA] mb-1">Languages (comma separated)</label>
+                    <input type="text" value={Array.isArray(editForm.languages) ? editForm.languages.join(', ') : editForm.languages || ''} onChange={(e) => setEditForm({...editForm, languages: e.target.value})} placeholder="e.g. English, Telugu, Hindi" className="w-full px-4 py-2 bg-slate-50 dark:bg-[#14223A] border border-slate-200 dark:border-white/5 rounded-lg focus:outline-none focus:ring-2 focus:ring-brand-500 text-slate-900 dark:text-[#F5F7F6]" />
                   </div>
                 </div>
 
@@ -406,19 +406,19 @@ export default function AgentProfilePage() {
                   <h4 className="text-sm font-bold text-slate-900 dark:text-[#F5F7F6] mb-3">Social Links</h4>
                   <div className="grid grid-cols-2 gap-4">
                     <div>
-                      <label className="block text-xs font-medium text-slate-700 dark:text-[#B8CDF4] mb-1">LinkedIn</label>
-                      <input type="url" value={editForm.socialLinks?.linkedin || ''} onChange={(e) => setEditForm({...editForm, socialLinks: {...editForm.socialLinks, linkedin: e.target.value}})} className="w-full px-4 py-2 bg-slate-50 dark:bg-[#112240] border border-slate-200 dark:border-white/5 rounded-lg text-sm text-slate-900 dark:text-[#F5F7F6]" />
+                      <label className="block text-xs font-medium text-slate-700 dark:text-[#B4BFBA] mb-1">LinkedIn</label>
+                      <input type="url" value={editForm.socialLinks?.linkedin || ''} onChange={(e) => setEditForm({...editForm, socialLinks: {...editForm.socialLinks, linkedin: e.target.value}})} className="w-full px-4 py-2 bg-slate-50 dark:bg-[#14223A] border border-slate-200 dark:border-white/5 rounded-lg text-sm text-slate-900 dark:text-[#F5F7F6]" />
                     </div>
                     <div>
-                      <label className="block text-xs font-medium text-slate-700 dark:text-[#B8CDF4] mb-1">Facebook</label>
-                      <input type="url" value={editForm.socialLinks?.facebook || ''} onChange={(e) => setEditForm({...editForm, socialLinks: {...editForm.socialLinks, facebook: e.target.value}})} className="w-full px-4 py-2 bg-slate-50 dark:bg-[#112240] border border-slate-200 dark:border-white/5 rounded-lg text-sm text-slate-900 dark:text-[#F5F7F6]" />
+                      <label className="block text-xs font-medium text-slate-700 dark:text-[#B4BFBA] mb-1">Facebook</label>
+                      <input type="url" value={editForm.socialLinks?.facebook || ''} onChange={(e) => setEditForm({...editForm, socialLinks: {...editForm.socialLinks, facebook: e.target.value}})} className="w-full px-4 py-2 bg-slate-50 dark:bg-[#14223A] border border-slate-200 dark:border-white/5 rounded-lg text-sm text-slate-900 dark:text-[#F5F7F6]" />
                     </div>
                   </div>
                 </div>
               </div>
               </div>
-              <div className="p-6 border-t border-slate-100 dark:border-white/5 bg-slate-50 dark:bg-[#112240]/50 flex justify-end gap-3">
-                <button type="button" onClick={() => setShowEditModal(false)} className="px-5 py-2.5 text-sm font-bold text-slate-600 dark:text-[#B8CDF4] bg-white dark:bg-[#112240] hover:bg-slate-100 dark:hover:bg-slate-700 border border-slate-200 dark:border-white/5 rounded-xl transition-colors">Cancel</button>
+              <div className="p-6 border-t border-slate-100 dark:border-white/5 bg-slate-50 dark:bg-[#14223A]/50 flex justify-end gap-3">
+                <button type="button" onClick={() => setShowEditModal(false)} className="px-5 py-2.5 text-sm font-bold text-slate-600 dark:text-[#B4BFBA] bg-white dark:bg-[#14223A] hover:bg-slate-100 dark:hover:bg-slate-700 border border-slate-200 dark:border-white/5 rounded-xl transition-colors">Cancel</button>
                 <button type="submit" disabled={saving} className="px-5 py-2.5 text-sm font-bold text-white bg-brand-600 hover:bg-brand-700 rounded-xl transition-colors disabled:opacity-50">{saving ? 'Saving...' : 'Save Agency Info'}</button>
               </div>
             </form>

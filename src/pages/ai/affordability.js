@@ -22,7 +22,7 @@ function Slider({ icon: Icon, label, value, onChange, min, max, step, format }) 
   return (
     <div>
       <div className="flex items-center justify-between mb-2">
-        <label className="flex items-center gap-2 text-sm font-medium text-slate-700 dark:text-[#B8CDF4]">
+        <label className="flex items-center gap-2 text-sm font-medium text-slate-700 dark:text-[#B4BFBA]">
           <Icon size={16} className="text-brand-600" /> {label}
         </label>
         <span className="text-sm font-semibold text-slate-900 dark:text-[#F5F7F6] tabular-nums">{format(value)}</span>
@@ -55,12 +55,12 @@ export default function AffordabilityPage() {
       <div className="max-w-5xl mx-auto px-4 py-10">
         <div className="mb-8">
           <h1 className="text-3xl font-bold text-slate-900 dark:text-[#F5F7F6] mb-2">Home Affordability Calculator</h1>
-          <p className="text-slate-500 dark:text-[#B8CDF4]">See how much property you can comfortably afford based on your income, savings, and existing obligations.</p>
+          <p className="text-slate-500 dark:text-[#B4BFBA]">See how much property you can comfortably afford based on your income, savings, and existing obligations.</p>
         </div>
 
         <div className="grid lg:grid-cols-5 gap-6">
           {/* Controls */}
-          <div className="lg:col-span-3 bg-white dark:bg-[#112240] rounded-2xl border border-slate-200 dark:border-white/5 p-6 md:p-8 space-y-8">
+          <div className="lg:col-span-3 bg-white dark:bg-[#14223A] rounded-2xl border border-slate-200 dark:border-white/5 p-6 md:p-8 space-y-8">
             <Slider icon={FiDollarSign} label="Monthly Income" value={income} onChange={setIncome} min={20000} max={1000000} step={5000} format={inr} />
             <Slider icon={FiCreditCard} label="Existing EMIs / Obligations" value={existingEMI} onChange={setExistingEMI} min={0} max={300000} step={1000} format={inr} />
             <Slider icon={FiTrendingUp} label="Savings for Down Payment" value={savings} onChange={setSavings} min={0} max={20000000} step={50000} format={formatPrice} />

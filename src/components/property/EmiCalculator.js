@@ -33,7 +33,7 @@ export default function EmiCalculator({ defaultPropertyPrice = 10000000 }) {
   };
 
   return (
-    <div className="bg-white dark:bg-[#112240] rounded-[32px] p-6 shadow-xl border border-slate-100 dark:border-white/5">
+    <div className="bg-white dark:bg-[#14223A] rounded-[32px] p-6 shadow-xl border border-slate-100 dark:border-white/5">
       <h3 className="text-xl font-bold text-[#1D293D] dark:text-[#F5F7F6] mb-6 flex items-center gap-2">
         <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" className="text-[#0E9B00]">
           <line x1="12" y1="1" x2="12" y2="23"></line>
@@ -48,7 +48,7 @@ export default function EmiCalculator({ defaultPropertyPrice = 10000000 }) {
           {/* Loan Amount */}
           <div>
             <div className="flex justify-between items-center mb-2">
-              <label className="text-sm font-semibold text-slate-700 dark:text-[#B8CDF4]">Loan Amount</label>
+              <label className="text-sm font-semibold text-slate-700 dark:text-[#B4BFBA]">Loan Amount</label>
               <span className="text-sm font-bold text-[#0E9B00]">{formatCurrency(loanAmount)}</span>
             </div>
             <input
@@ -65,7 +65,7 @@ export default function EmiCalculator({ defaultPropertyPrice = 10000000 }) {
           {/* Interest Rate */}
           <div>
             <div className="flex justify-between items-center mb-2">
-              <label className="text-sm font-semibold text-slate-700 dark:text-[#B8CDF4]">Interest Rate (% p.a)</label>
+              <label className="text-sm font-semibold text-slate-700 dark:text-[#B4BFBA]">Interest Rate (% p.a)</label>
               <span className="text-sm font-bold text-[#0E9B00]">{interestRate}%</span>
             </div>
             <input
@@ -82,7 +82,7 @@ export default function EmiCalculator({ defaultPropertyPrice = 10000000 }) {
           {/* Tenure */}
           <div>
             <div className="flex justify-between items-center mb-2">
-              <label className="text-sm font-semibold text-slate-700 dark:text-[#B8CDF4]">Tenure (Years)</label>
+              <label className="text-sm font-semibold text-slate-700 dark:text-[#B4BFBA]">Tenure (Years)</label>
               <span className="text-sm font-bold text-[#0E9B00]">{tenureYears} Yrs</span>
             </div>
             <input
@@ -99,7 +99,7 @@ export default function EmiCalculator({ defaultPropertyPrice = 10000000 }) {
           {/* Monthly Income */}
           <div>
             <div className="flex justify-between items-center mb-2">
-              <label className="text-sm font-semibold text-slate-700 dark:text-[#B8CDF4]">Monthly Net Income</label>
+              <label className="text-sm font-semibold text-slate-700 dark:text-[#B4BFBA]">Monthly Net Income</label>
               <span className="text-sm font-bold text-[#0E9B00]">{formatCurrency(monthlyIncome)}</span>
             </div>
             <input
@@ -115,26 +115,26 @@ export default function EmiCalculator({ defaultPropertyPrice = 10000000 }) {
         </div>
 
         {/* Results */}
-        <div className="bg-[#F4F6F9] dark:bg-[#112240]/50 p-6 rounded-2xl flex flex-col justify-center border border-slate-200 dark:border-white/5">
+        <div className="bg-[#F4F6F9] dark:bg-[#14223A]/50 p-6 rounded-2xl flex flex-col justify-center border border-slate-200 dark:border-white/5">
           
           <div className="text-center mb-8">
-            <p className="text-sm text-slate-500 dark:text-[#B8CDF4] font-medium mb-1">Your Monthly EMI</p>
+            <p className="text-sm text-slate-500 dark:text-[#B4BFBA] font-medium mb-1">Your Monthly EMI</p>
             <h4 className="text-4xl font-extrabold text-[#1D293D] dark:text-[#F5F7F6]">{formatCurrency(emi)}</h4>
           </div>
 
           <div className="space-y-4">
             <div className="flex justify-between text-sm">
-              <span className="text-slate-600 dark:text-[#B8CDF4]">Total Interest</span>
+              <span className="text-slate-600 dark:text-[#B4BFBA]">Total Interest</span>
               <span className="font-semibold">{formatCurrency((emi * tenureYears * 12) - loanAmount)}</span>
             </div>
             <div className="flex justify-between text-sm">
-              <span className="text-slate-600 dark:text-[#B8CDF4]">Total Amount Payable</span>
+              <span className="text-slate-600 dark:text-[#B4BFBA]">Total Amount Payable</span>
               <span className="font-semibold">{formatCurrency(emi * tenureYears * 12)}</span>
             </div>
             
             <div className="border-t border-slate-200 dark:border-white/5 my-4"></div>
 
-            <div className="bg-white dark:bg-[#112240] rounded-xl p-4 shadow-sm border border-slate-100 dark:border-white/5">
+            <div className="bg-white dark:bg-[#14223A] rounded-xl p-4 shadow-sm border border-slate-100 dark:border-white/5">
               <div className="flex items-start gap-3">
                 {isAffordable ? (
                   <div className="w-10 h-10 rounded-full bg-green-100 dark:bg-green-900/30 flex items-center justify-center shrink-0">
@@ -149,8 +149,8 @@ export default function EmiCalculator({ defaultPropertyPrice = 10000000 }) {
                   <h5 className={`font-semibold text-sm ${isAffordable ? 'text-[#0E9B00]' : 'text-amber-600 dark:text-amber-500'}`}>
                     {isAffordable ? 'Highly Affordable (FOIR passed)' : 'Stretches your budget'}
                   </h5>
-                  <p className="text-xs text-slate-500 dark:text-[#B8CDF4] mt-1 leading-relaxed">
-                    Based on the 50% FOIR (Fixed Obligation to Income Ratio) rule, your maximum healthy EMI is <strong className="text-slate-700 dark:text-[#B8CDF4]">{formatCurrency(foirLimit)}</strong>.
+                  <p className="text-xs text-slate-500 dark:text-[#B4BFBA] mt-1 leading-relaxed">
+                    Based on the 50% FOIR (Fixed Obligation to Income Ratio) rule, your maximum healthy EMI is <strong className="text-slate-700 dark:text-[#B4BFBA]">{formatCurrency(foirLimit)}</strong>.
                   </p>
                 </div>
               </div>

@@ -105,11 +105,11 @@ export default function LoginPage() {
           </Link>
 
           <h2 className="text-2xl font-bold text-slate-900 dark:text-[#F5F7F6] mb-2">Sign In</h2>
-          <p className="text-slate-500 dark:text-[#B8CDF4] mb-6">Enter your credentials to access your account</p>
+          <p className="text-slate-500 dark:text-[#B4BFBA] mb-6">Enter your credentials to access your account</p>
 
           <form onSubmit={handleEmailLogin} className="space-y-4">
             <div>
-              <label className="block text-sm font-medium text-slate-700 dark:text-[#B8CDF4] mb-1">Email or Role ID <span className="text-red-500">*</span></label>
+              <label className="block text-sm font-medium text-slate-700 dark:text-[#B4BFBA] mb-1">Email or Role ID <span className="text-red-500">*</span></label>
               <div className="relative">
                 <FiMail className="absolute left-3 top-1/2 -translate-y-1/2 text-slate-400" />
                 <input type="text" value={email} onChange={(e) => setEmail(e.target.value)} required placeholder="your@email.com or ID" className="w-full pl-10 pr-4 py-3 rounded-xl border border-slate-200 dark:border-white/5 bg-white dark:bg-[var(--card)] text-slate-900 dark:text-[#F5F7F6] focus:ring-2 focus:ring-brand-500 outline-none" />
@@ -117,18 +117,18 @@ export default function LoginPage() {
             </div>
 
             <div>
-              <label className="block text-sm font-medium text-slate-700 dark:text-[#B8CDF4] mb-1">Password <span className="text-red-500">*</span></label>
+              <label className="block text-sm font-medium text-slate-700 dark:text-[#B4BFBA] mb-1">Password <span className="text-red-500">*</span></label>
               <div className="relative">
                 <FiLock className="absolute left-3 top-1/2 -translate-y-1/2 text-slate-400" />
                 <input type={showPassword ? 'text' : 'password'} value={password} onChange={(e) => setPassword(e.target.value)} required placeholder="Your password" className="w-full pl-10 pr-12 py-3 rounded-xl border border-slate-200 dark:border-white/5 bg-white dark:bg-[var(--card)] text-slate-900 dark:text-[#F5F7F6] focus:ring-2 focus:ring-brand-500 outline-none" />
-                <button type="button" onClick={() => setShowPassword(!showPassword)} className="absolute right-3 top-1/2 -translate-y-1/2 text-slate-400 hover:text-slate-600 dark:text-[#B8CDF4]">
+                <button type="button" onClick={() => setShowPassword(!showPassword)} className="absolute right-3 top-1/2 -translate-y-1/2 text-slate-400 hover:text-slate-600 dark:text-[#B4BFBA]">
                   {showPassword ? <FiEyeOff size={18} /> : <FiEye size={18} />}
                 </button>
               </div>
             </div>
 
             <div className="flex justify-between items-center">
-              <label className="flex items-center gap-2 text-sm text-slate-600 dark:text-[#B8CDF4]">
+              <label className="flex items-center gap-2 text-sm text-slate-600 dark:text-[#B4BFBA]">
                 <input type="checkbox" className="rounded border-slate-300 dark:border-white/5" /> Remember me
               </label>
               <Link href="/auth/forgot-password" className="text-sm text-brand-600 hover:underline">Forgot password?</Link>
@@ -140,7 +140,7 @@ export default function LoginPage() {
           </form>
 
 
-          <p className="text-center text-sm text-slate-500 dark:text-[#B8CDF4] mt-6 mb-6">
+          <p className="text-center text-sm text-slate-500 dark:text-[#B4BFBA] mt-6 mb-6">
             Don&apos;t have an account? <Link href="/auth/register" className="text-brand-600 font-medium hover:underline">Sign Up</Link>
           </p>
 
@@ -159,9 +159,9 @@ export default function LoginPage() {
           </div>
 
           <div className="mt-8 max-w-4xl mx-auto">
-            <p className="text-center text-sm text-slate-500 dark:text-[#B8CDF4] mb-6">Quick Demo Login</p>
-            <div className="bg-slate-50 dark:bg-[#112240]/50 p-6 rounded-xl border border-slate-100 dark:border-white/5">
-              <p className="text-sm font-semibold text-slate-700 dark:text-[#B8CDF4] mb-4 flex items-center justify-between">
+            <p className="text-center text-sm text-slate-500 dark:text-[#B4BFBA] mb-6">Quick Demo Login</p>
+            <div className="bg-slate-50 dark:bg-[#14223A]/50 p-6 rounded-xl border border-slate-100 dark:border-white/5">
+              <p className="text-sm font-semibold text-slate-700 dark:text-[#B4BFBA] mb-4 flex items-center justify-between">
                 <span>Ready to Use (Seeded)</span>
                 <span className="text-[10px] bg-green-100 text-green-700 px-2 py-0.5 rounded-full">Works Now</span>
               </p>

@@ -15,7 +15,7 @@ import {
 
 const PropertyMap = dynamic(() => import('@/components/map/PropertyMap'), {
   ssr: false,
-  loading: () => <div className="h-full w-full bg-slate-100 dark:bg-[#112240] animate-pulse"></div>,
+  loading: () => <div className="h-full w-full bg-slate-100 dark:bg-[#14223A] animate-pulse"></div>,
 });
 
 export default function ProjectDetailPage() {
@@ -125,7 +125,7 @@ export default function ProjectDetailPage() {
     </div>
   );
 
-  if (!project) return <div className="text-center py-32"><h2 className="text-xl font-bold text-slate-500 dark:text-[#B8CDF4]">Project not found</h2></div>;
+  if (!project) return <div className="text-center py-32"><h2 className="text-xl font-bold text-slate-500 dark:text-[#B4BFBA]">Project not found</h2></div>;
 
   return (
     <>
@@ -144,7 +144,7 @@ export default function ProjectDetailPage() {
               </button>
               <div className="flex items-center gap-3 mb-2">
                 <span className={`px-3 py-1 text-xs rounded-full font-bold uppercase tracking-wider ${project.status === 'ready_to_move' || project.status === 'completed' ? 'bg-[#ECFCE6] text-[#0E9B00]' : project.status === 'under_construction' || project.status === 'ongoing' ? 'bg-blue-100 text-blue-700' : 'bg-amber-100 text-amber-700'}`}>{project.status.replace(/_/g, ' ')}</span>
-                {project.reraNumber && <span className="px-3 py-1 text-xs rounded-full bg-slate-200 dark:bg-slate-700 text-slate-700 dark:text-[#B8CDF4] font-bold flex items-center gap-1"><FiShield size={12} /> RERA: {project.reraNumber}</span>}
+                {project.reraNumber && <span className="px-3 py-1 text-xs rounded-full bg-slate-200 dark:bg-slate-700 text-slate-700 dark:text-[#B4BFBA] font-bold flex items-center gap-1"><FiShield size={12} /> RERA: {project.reraNumber}</span>}
               </div>
               <h1 className="text-3xl font-bold text-[#1D293D] mb-1">{project.name}</h1>
               {project.builder && <p className="text-sm font-medium text-[#626A78]">by {project.builder.name}</p>}
@@ -175,7 +175,7 @@ export default function ProjectDetailPage() {
                 {project.media.length > 1 && (
                   <button 
                     onClick={() => setActiveImageIndex(prev => (prev > 0 ? prev - 1 : project.media.length - 1))}
-                    className="w-10 h-10 shrink-0 rounded-full bg-[#E9ECEF] hover:bg-slate-300 flex items-center justify-center text-slate-500 dark:text-[#B8CDF4] transition-colors">
+                    className="w-10 h-10 shrink-0 rounded-full bg-[#E9ECEF] hover:bg-slate-300 flex items-center justify-center text-slate-500 dark:text-[#B4BFBA] transition-colors">
                     <FiArrowLeft size={18} />
                   </button>
                 )}
@@ -206,7 +206,7 @@ export default function ProjectDetailPage() {
             <div className="lg:col-span-2 space-y-8">
               
               {/* Description */}
-              <div className="bg-white dark:bg-[#112240] rounded-[20px] p-6 shadow-[0_2px_10px_rgba(0,0,0,0.03)] border border-slate-100 dark:border-white/5/50">
+              <div className="bg-white dark:bg-[#14223A] rounded-[20px] p-6 shadow-[0_2px_10px_rgba(0,0,0,0.03)] border border-slate-100 dark:border-white/5/50">
                 <h2 className="text-xl font-bold text-[#1D293D] mb-4">About Project</h2>
                 <p className="text-[15px] text-[#626A78] leading-relaxed whitespace-pre-line mb-8">
                   {project.description}
@@ -238,7 +238,7 @@ export default function ProjectDetailPage() {
 
               {/* Configurations */}
               {project.configurations?.length > 0 && (
-                <div className="bg-white dark:bg-[#112240] rounded-[20px] p-6 md:p-8 shadow-[0_2px_10px_rgba(0,0,0,0.03)] border border-slate-100 dark:border-white/5/50">
+                <div className="bg-white dark:bg-[#14223A] rounded-[20px] p-6 md:p-8 shadow-[0_2px_10px_rgba(0,0,0,0.03)] border border-slate-100 dark:border-white/5/50">
                   <h3 className="text-lg font-extrabold text-[#1D293D] mb-6">Configurations & Pricing</h3>
                   <div className="overflow-x-auto">
                     <table className="w-full text-sm">
@@ -252,12 +252,12 @@ export default function ProjectDetailPage() {
                       </thead>
                       <tbody className="divide-y divide-slate-100">
                         {project.configurations.map((cfg, i) => (
-                          <tr key={i} className="hover:bg-slate-50 dark:bg-[#112240]/50 transition-colors">
+                          <tr key={i} className="hover:bg-slate-50 dark:bg-[#14223A]/50 transition-colors">
                             <td className="py-4 font-extrabold text-[#1D293D]">{cfg.type}</td>
                             <td className="py-4 font-medium text-[#626A78]">{cfg.carpet} sq ft</td>
                             <td className="py-4 font-extrabold text-[#0E9B00]">{formatPrice(cfg.price)}</td>
                             <td className="py-4">
-                              <span className="px-2 py-1 text-[10px] font-bold rounded-md bg-slate-100 dark:bg-[#112240] text-slate-600 dark:text-[#B8CDF4]">
+                              <span className="px-2 py-1 text-[10px] font-bold rounded-md bg-slate-100 dark:bg-[#14223A] text-slate-600 dark:text-[#B4BFBA]">
                                 {cfg.available}/{cfg.units} Available
                               </span>
                             </td>
@@ -270,15 +270,15 @@ export default function ProjectDetailPage() {
               )}
 
               {/* Location & Map */}
-              <div className="bg-white dark:bg-[#112240] rounded-[20px] p-6 shadow-[0_2px_10px_rgba(0,0,0,0.03)] border border-slate-100 dark:border-white/5/50">
+              <div className="bg-white dark:bg-[#14223A] rounded-[20px] p-6 shadow-[0_2px_10px_rgba(0,0,0,0.03)] border border-slate-100 dark:border-white/5/50">
                 <h3 className="text-lg font-extrabold text-[#1D293D] mb-4">Location</h3>
                 {project.address && (
                   <p className="text-sm text-[#626A78] leading-relaxed mb-6 flex items-center gap-2">
                     <FiMapPin className="text-[#0E9B00]" /> {[project.address.locality, project.address.city, project.address.state].filter(Boolean).join(', ')}
                   </p>
                 )}
-                <div className="bg-white dark:bg-[#112240] rounded-2xl overflow-hidden shadow-sm border border-slate-100 dark:border-white/5 p-2 relative">
-                  <div className="h-64 rounded-xl overflow-hidden bg-slate-100 dark:bg-[#112240] relative z-0 pointer-events-none">
+                <div className="bg-white dark:bg-[#14223A] rounded-2xl overflow-hidden shadow-sm border border-slate-100 dark:border-white/5 p-2 relative">
+                  <div className="h-64 rounded-xl overflow-hidden bg-slate-100 dark:bg-[#14223A] relative z-0 pointer-events-none">
                     <PropertyMap
                       properties={[{ ...project, coords: project.location?.coordinates ? { lng: project.location.coordinates[0], lat: project.location.coordinates[1] } : { lat: 17.3850, lng: 78.4867 } }]}
                       center={project.location?.coordinates ? { lng: project.location.coordinates[0], lat: project.location.coordinates[1] } : { lat: 17.3850, lng: 78.4867 }}
@@ -295,7 +295,7 @@ export default function ProjectDetailPage() {
               </div>
 
               {/* AI Report */}
-              <div className="bg-white dark:bg-[#112240] rounded-[20px] shadow-[0_2px_10px_rgba(0,0,0,0.03)] border border-slate-100 dark:border-white/5/50 p-6 md:p-8 relative overflow-hidden">
+              <div className="bg-white dark:bg-[#14223A] rounded-[20px] shadow-[0_2px_10px_rgba(0,0,0,0.03)] border border-slate-100 dark:border-white/5/50 p-6 md:p-8 relative overflow-hidden">
                 <div className="absolute top-0 right-0 w-48 h-48 bg-[#0E9B00] opacity-5 rounded-full blur-3xl -mr-10 -mt-10 z-0"></div>
                 <h3 className="text-lg font-extrabold text-[#1D293D] mb-6 flex items-center gap-2 relative z-10"><FiStar className="text-[#0E9B00]" /> AI Insights</h3>
                 
@@ -353,7 +353,7 @@ export default function ProjectDetailPage() {
             {/* Right Column (Sidebar) */}
             <div className="space-y-6 sticky top-24 self-start">
               
-              <div className="bg-white dark:bg-[#112240] rounded-[20px] shadow-[0_2px_10px_rgba(0,0,0,0.03)] border border-slate-100 dark:border-white/5/50 p-6 md:p-8">
+              <div className="bg-white dark:bg-[#14223A] rounded-[20px] shadow-[0_2px_10px_rgba(0,0,0,0.03)] border border-slate-100 dark:border-white/5/50 p-6 md:p-8">
                 {project.configurations?.length > 0 && (
                   <div className="mb-6 pb-6 border-b border-slate-100 dark:border-white/5">
                     <p className="text-[11px] font-bold text-[#626A78] uppercase mb-1">Starting from</p>
@@ -369,7 +369,7 @@ export default function ProjectDetailPage() {
                     Request Site Visit
                   </button>
                   {project.builder?.contactInfo?.phone && (
-                    <a href={`tel:${project.builder.contactInfo.phone}`} className="w-full bg-white dark:bg-[#112240] border border-slate-200 dark:border-white/5 text-[#1D293D] font-bold rounded-xl py-3.5 flex items-center justify-center gap-2 hover:bg-slate-50 dark:bg-[#112240]/50 transition-colors">
+                    <a href={`tel:${project.builder.contactInfo.phone}`} className="w-full bg-white dark:bg-[#14223A] border border-slate-200 dark:border-white/5 text-[#1D293D] font-bold rounded-xl py-3.5 flex items-center justify-center gap-2 hover:bg-slate-50 dark:bg-[#14223A]/50 transition-colors">
                       <FiPhone size={16} /> Contact Builder
                     </a>
                   )}
@@ -378,7 +378,7 @@ export default function ProjectDetailPage() {
                   <button
                     onClick={handleDownloadBrochure}
                     disabled={downloadingBrochure}
-                    className="w-full flex items-center justify-center gap-2 py-3.5 bg-white dark:bg-[#112240] border-2 border-[#0E9B00] text-[#0E9B00] font-bold text-sm rounded-xl hover:bg-[#ECFCE6] transition-colors disabled:opacity-60 mt-3"
+                    className="w-full flex items-center justify-center gap-2 py-3.5 bg-white dark:bg-[#14223A] border-2 border-[#0E9B00] text-[#0E9B00] font-bold text-sm rounded-xl hover:bg-[#ECFCE6] transition-colors disabled:opacity-60 mt-3"
                   >
                     {downloadingBrochure ? (
                       <><span className="w-4 h-4 border-2 border-[#0E9B00]/30 border-t-[#0E9B00] rounded-full animate-spin" /> Downloading...</>
@@ -390,13 +390,13 @@ export default function ProjectDetailPage() {
               </div>
 
               {project.timeline?.length > 0 && (
-                <div className="bg-white dark:bg-[#112240] rounded-[20px] shadow-[0_2px_10px_rgba(0,0,0,0.03)] border border-slate-100 dark:border-white/5/50 p-6">
+                <div className="bg-white dark:bg-[#14223A] rounded-[20px] shadow-[0_2px_10px_rgba(0,0,0,0.03)] border border-slate-100 dark:border-white/5/50 p-6">
                   <h3 className="text-[15px] font-extrabold text-[#1D293D] mb-6 flex items-center gap-2"><FiClock /> Timeline</h3>
                   <div className="space-y-0 relative before:absolute before:inset-0 before:ml-2 before:-translate-x-px md:before:mx-auto md:before:translate-x-0 before:h-full before:w-0.5 before:bg-gradient-to-b before:from-transparent before:via-slate-200 before:to-transparent">
                     {project.timeline.map((item, i) => (
                       <div key={i} className="relative flex items-center justify-between md:justify-normal md:odd:flex-row-reverse group is-active py-3">
                         <div className={`flex items-center justify-center w-4 h-4 rounded-full border-2 border-white shadow shrink-0 md:order-1 md:group-odd:-translate-x-1/2 md:group-even:translate-x-1/2 ${item.status === 'completed' ? 'bg-[#0E9B00]' : item.status === 'ongoing' ? 'bg-amber-400' : 'bg-slate-300'}`}></div>
-                        <div className="w-[calc(100%-2.5rem)] md:w-[calc(50%-1.5rem)] ml-4 md:ml-0 p-3 rounded-xl bg-slate-50 dark:bg-[#112240]/50 border border-slate-100 dark:border-white/5 shadow-sm">
+                        <div className="w-[calc(100%-2.5rem)] md:w-[calc(50%-1.5rem)] ml-4 md:ml-0 p-3 rounded-xl bg-slate-50 dark:bg-[#14223A]/50 border border-slate-100 dark:border-white/5 shadow-sm">
                           <p className="text-[13px] font-bold text-[#1D293D]">{item.milestone}</p>
                           <p className="text-[11px] text-[#626A78] font-medium mt-1">{new Date(item.date).toLocaleDateString('en-IN', {month: 'short', year:'numeric'})}</p>
                         </div>
@@ -413,10 +413,10 @@ export default function ProjectDetailPage() {
 
       {showMapModal && (
         <div className="fixed inset-0 z-[9999] flex items-center justify-center bg-slate-900/80 p-4 sm:p-8 backdrop-blur-sm">
-          <div className="bg-white dark:bg-[#112240] w-full h-full max-w-6xl rounded-2xl overflow-hidden shadow-2xl relative flex flex-col">
+          <div className="bg-white dark:bg-[#14223A] w-full h-full max-w-6xl rounded-2xl overflow-hidden shadow-2xl relative flex flex-col">
             <div className="flex justify-between items-center p-4 border-b border-slate-100 dark:border-white/5">
               <h3 className="font-bold text-lg">Project Location</h3>
-              <button onClick={() => setShowMapModal(false)} className="p-2 hover:bg-slate-100 dark:bg-[#112240] rounded-full transition-colors"><FiX size={24} /></button>
+              <button onClick={() => setShowMapModal(false)} className="p-2 hover:bg-slate-100 dark:bg-[#14223A] rounded-full transition-colors"><FiX size={24} /></button>
             </div>
             <div className="flex-1 relative z-0">
               <PropertyMap
@@ -432,38 +432,38 @@ export default function ProjectDetailPage() {
 
       {showVisitModal && (
         <div className="fixed inset-0 z-[9999] flex items-center justify-center bg-slate-900/60 p-4 backdrop-blur-sm" onClick={() => setShowVisitModal(false)}>
-          <div className="bg-white dark:bg-[#112240] rounded-2xl p-6 md:p-8 w-full max-w-md shadow-2xl" onClick={e => e.stopPropagation()}>
+          <div className="bg-white dark:bg-[#14223A] rounded-2xl p-6 md:p-8 w-full max-w-md shadow-2xl" onClick={e => e.stopPropagation()}>
             <h3 className="text-xl font-bold text-[#1D293D] mb-6">Request Site Visit</h3>
             <div className="space-y-4 max-h-[60vh] overflow-y-auto px-1">
               <div>
                 <label className="block text-[11px] font-bold text-[#626A78] uppercase mb-1.5">Name</label>
-                <input type="text" value={visitForm.name} onChange={(e) => setVisitForm({ ...visitForm, name: e.target.value })} className="w-full px-4 py-3 rounded-xl border border-slate-200 dark:border-white/5 bg-slate-50 dark:bg-[#112240]/50 text-sm focus:bg-white dark:bg-[#112240] focus:outline-none focus:border-[#0E9B00] font-medium" placeholder="Your Name" />
+                <input type="text" value={visitForm.name} onChange={(e) => setVisitForm({ ...visitForm, name: e.target.value })} className="w-full px-4 py-3 rounded-xl border border-slate-200 dark:border-white/5 bg-slate-50 dark:bg-[#14223A]/50 text-sm focus:bg-white dark:bg-[#14223A] focus:outline-none focus:border-[#0E9B00] font-medium" placeholder="Your Name" />
               </div>
               <div>
                 <label className="block text-[11px] font-bold text-[#626A78] uppercase mb-1.5">Email</label>
-                <input type="email" value={visitForm.email} onChange={(e) => setVisitForm({ ...visitForm, email: e.target.value })} className="w-full px-4 py-3 rounded-xl border border-slate-200 dark:border-white/5 bg-slate-50 dark:bg-[#112240]/50 text-sm focus:bg-white dark:bg-[#112240] focus:outline-none focus:border-[#0E9B00] font-medium" placeholder="your@email.com" />
+                <input type="email" value={visitForm.email} onChange={(e) => setVisitForm({ ...visitForm, email: e.target.value })} className="w-full px-4 py-3 rounded-xl border border-slate-200 dark:border-white/5 bg-slate-50 dark:bg-[#14223A]/50 text-sm focus:bg-white dark:bg-[#14223A] focus:outline-none focus:border-[#0E9B00] font-medium" placeholder="your@email.com" />
               </div>
               <div>
                 <label className="block text-[11px] font-bold text-[#626A78] uppercase mb-1.5">Phone</label>
-                <input type="tel" value={visitForm.phone} onChange={(e) => setVisitForm({ ...visitForm, phone: e.target.value })} className="w-full px-4 py-3 rounded-xl border border-slate-200 dark:border-white/5 bg-slate-50 dark:bg-[#112240]/50 text-sm focus:bg-white dark:bg-[#112240] focus:outline-none focus:border-[#0E9B00] font-medium" placeholder="Phone Number" />
+                <input type="tel" value={visitForm.phone} onChange={(e) => setVisitForm({ ...visitForm, phone: e.target.value })} className="w-full px-4 py-3 rounded-xl border border-slate-200 dark:border-white/5 bg-slate-50 dark:bg-[#14223A]/50 text-sm focus:bg-white dark:bg-[#14223A] focus:outline-none focus:border-[#0E9B00] font-medium" placeholder="Phone Number" />
               </div>
               <div>
                 <label className="block text-[11px] font-bold text-[#626A78] uppercase mb-1.5">Preferred Date</label>
-                <input type="date" value={visitForm.preferredDate} onChange={(e) => setVisitForm({ ...visitForm, preferredDate: e.target.value })} className="w-full px-4 py-3 rounded-xl border border-slate-200 dark:border-white/5 bg-slate-50 dark:bg-[#112240]/50 text-sm focus:bg-white dark:bg-[#112240] focus:outline-none focus:border-[#0E9B00] font-medium" />
+                <input type="date" value={visitForm.preferredDate} onChange={(e) => setVisitForm({ ...visitForm, preferredDate: e.target.value })} className="w-full px-4 py-3 rounded-xl border border-slate-200 dark:border-white/5 bg-slate-50 dark:bg-[#14223A]/50 text-sm focus:bg-white dark:bg-[#14223A] focus:outline-none focus:border-[#0E9B00] font-medium" />
               </div>
               <div>
                 <label className="block text-[11px] font-bold text-[#626A78] uppercase mb-1.5">Preferred Time</label>
-                <select value={visitForm.preferredTimeSlot} onChange={(e) => setVisitForm({ ...visitForm, preferredTimeSlot: e.target.value })} className="w-full px-4 py-3 rounded-xl border border-slate-200 dark:border-white/5 bg-slate-50 dark:bg-[#112240]/50 text-sm focus:bg-white dark:bg-[#112240] focus:outline-none focus:border-[#0E9B00] font-medium">
+                <select value={visitForm.preferredTimeSlot} onChange={(e) => setVisitForm({ ...visitForm, preferredTimeSlot: e.target.value })} className="w-full px-4 py-3 rounded-xl border border-slate-200 dark:border-white/5 bg-slate-50 dark:bg-[#14223A]/50 text-sm focus:bg-white dark:bg-[#14223A] focus:outline-none focus:border-[#0E9B00] font-medium">
                   <option value="">Select time</option><option value="9:00 AM">9:00 AM</option><option value="10:00 AM">10:00 AM</option><option value="11:00 AM">11:00 AM</option><option value="12:00 PM">12:00 PM</option><option value="2:00 PM">2:00 PM</option><option value="3:00 PM">3:00 PM</option><option value="4:00 PM">4:00 PM</option>
                 </select>
               </div>
               <div>
                 <label className="block text-[11px] font-bold text-[#626A78] uppercase mb-1.5">Notes (Optional)</label>
-                <textarea value={visitForm.notes} onChange={(e) => setVisitForm({ ...visitForm, notes: e.target.value })} placeholder="Any specific requirements..." rows={3} className="w-full px-4 py-3 rounded-xl border border-slate-200 dark:border-white/5 bg-slate-50 dark:bg-[#112240]/50 text-sm focus:bg-white dark:bg-[#112240] focus:outline-none focus:border-[#0E9B00] resize-none font-medium" />
+                <textarea value={visitForm.notes} onChange={(e) => setVisitForm({ ...visitForm, notes: e.target.value })} placeholder="Any specific requirements..." rows={3} className="w-full px-4 py-3 rounded-xl border border-slate-200 dark:border-white/5 bg-slate-50 dark:bg-[#14223A]/50 text-sm focus:bg-white dark:bg-[#14223A] focus:outline-none focus:border-[#0E9B00] resize-none font-medium" />
               </div>
             </div>
             <div className="flex gap-3 mt-8">
-              <button onClick={() => setShowVisitModal(false)} className="flex-1 py-3.5 bg-slate-100 dark:bg-[#112240] text-[#626A78] rounded-xl font-bold hover:bg-slate-200 dark:bg-slate-700 transition-colors">Cancel</button>
+              <button onClick={() => setShowVisitModal(false)} className="flex-1 py-3.5 bg-slate-100 dark:bg-[#14223A] text-[#626A78] rounded-xl font-bold hover:bg-slate-200 dark:bg-slate-700 transition-colors">Cancel</button>
               <button onClick={handleSiteVisit} className="flex-1 py-3.5 bg-[#0E9B00] text-white rounded-xl font-bold hover:bg-[#0F7715] transition-colors shadow-md">Submit Request</button>
             </div>
           </div>

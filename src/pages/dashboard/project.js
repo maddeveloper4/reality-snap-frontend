@@ -44,10 +44,10 @@ const emptyForm = {
 };
 
 const inputClass =
-  'w-full px-3 py-2.5 rounded-lg border border-ink-200 dark:border-white/15 bg-white dark:bg-[#112240] text-sm outline-none focus:ring-2 focus:ring-brand-500';
-const labelClass = 'block text-sm font-medium text-ink-700 dark:text-[#B8CDF4] mb-1.5';
+  'w-full px-3 py-2.5 rounded-lg border border-ink-200 dark:border-white/15 bg-white dark:bg-[#14223A] text-sm outline-none focus:ring-2 focus:ring-brand-500';
+const labelClass = 'block text-sm font-medium text-ink-700 dark:text-[#B4BFBA] mb-1.5';
 const lockedClass =
-  'w-full px-3 py-2.5 rounded-lg border border-ink-200 dark:border-white/15 bg-ink-50 dark:bg-white dark:bg-[#0D1931] text-sm text-ink-400 flex items-center gap-2 cursor-not-allowed';
+  'w-full px-3 py-2.5 rounded-lg border border-ink-200 dark:border-white/15 bg-ink-50 dark:bg-white dark:bg-[#101D33] text-sm text-ink-400 flex items-center gap-2 cursor-not-allowed';
 
 export default function DashboardProject() {
   const { user, loading: authLoading } = useAuth();
@@ -276,7 +276,7 @@ export default function DashboardProject() {
   if (!user) return null;
 
   return (
-    <div className="min-h-screen bg-slate-50 dark:bg-[#112240] flex flex-col">
+    <div className="min-h-screen bg-slate-50 dark:bg-[#14223A] flex flex-col">
       <div className="flex-1 max-w-7xl w-full mx-auto flex flex-col md:flex-row">
                 
         <main className="flex-1 p-6 md:p-10 border-l border-slate-200 dark:border-white/5 min-w-0">
@@ -374,7 +374,7 @@ export default function DashboardProject() {
                   <div className="pt-4 border-t border-ink-100 dark:border-white/10">
                     <label className={labelClass}>Upload Project Document (Brochure / Plans)</label>
                     <div className="mt-2">
-                      <label className="inline-flex items-center gap-2 px-4 py-2 bg-ink-50 dark:bg-[#112240] border border-ink-200 dark:border-white/5 rounded-lg cursor-pointer hover:bg-ink-100">
+                      <label className="inline-flex items-center gap-2 px-4 py-2 bg-ink-50 dark:bg-[#14223A] border border-ink-200 dark:border-white/5 rounded-lg cursor-pointer hover:bg-ink-100">
                         <FiUploadCloud />
                         <span className="text-sm font-medium">Select File</span>
                         <input type="file" className="hidden" accept=".pdf,.png,.jpg,.jpeg" onChange={handleDocumentUpload} disabled={saving} />
@@ -389,14 +389,14 @@ export default function DashboardProject() {
             {step === 3 && (
               <div className="space-y-6">
                 {!editId ? (
-                  <div className="p-8 text-center text-ink-500 bg-ink-50 dark:bg-white dark:bg-[#0D1931] rounded-xl border border-ink-100 dark:border-white/10">
+                  <div className="p-8 text-center text-ink-500 bg-ink-50 dark:bg-white dark:bg-[#101D33] rounded-xl border border-ink-100 dark:border-white/10">
                     <FiLock className="mx-auto mb-3" size={32} />
                     <p className="font-medium">Save Project First</p>
                     <p className="text-sm mt-1">Advanced assets (Milestones, Floor Plans, Bank Partners) can only be added to an existing, saved project.</p>
                   </div>
                 ) : (
                   <>
-                    <div className="p-5 bg-ink-50 dark:bg-white dark:bg-[#0D1931] rounded-xl border border-ink-100 dark:border-white/10 mb-6">
+                    <div className="p-5 bg-ink-50 dark:bg-white dark:bg-[#101D33] rounded-xl border border-ink-100 dark:border-white/10 mb-6">
                       <h3 className="font-semibold text-ink-900 dark:text-[#F5F7F6] mb-3">Project Images</h3>
                       <div className="mb-4">
                         <label className="inline-flex items-center gap-2 px-4 py-2 bg-brand-500 text-white rounded-lg cursor-pointer hover:bg-brand-600">
@@ -408,7 +408,7 @@ export default function DashboardProject() {
                       {form.media.length > 0 && (
                         <div className="grid grid-cols-4 sm:grid-cols-5 md:grid-cols-6 gap-2">
                           {form.media.map((item, i) => (
-                            <div key={i} className="relative rounded-lg overflow-hidden h-20 bg-slate-100 dark:bg-[#112240] group">
+                            <div key={i} className="relative rounded-lg overflow-hidden h-20 bg-slate-100 dark:bg-[#14223A] group">
                               <img src={item.url} alt="" className="w-full h-full object-cover" />
                               <button type="button" onClick={() => setForm({ ...form, media: form.media.filter((_, j) => j !== i) })} className="absolute top-1 right-1 p-1 bg-red-500 text-white rounded-full z-10 opacity-0 group-hover:opacity-100 transition-opacity"><FiX size={12} /></button>
                             </div>
@@ -417,7 +417,7 @@ export default function DashboardProject() {
                       )}
                     </div>
 
-                    <div className="p-5 bg-ink-50 dark:bg-white dark:bg-[#0D1931] rounded-xl border border-ink-100 dark:border-white/10 mb-6">
+                    <div className="p-5 bg-ink-50 dark:bg-white dark:bg-[#101D33] rounded-xl border border-ink-100 dark:border-white/10 mb-6">
                       <h3 className="font-semibold text-ink-900 dark:text-[#F5F7F6] mb-3">Project Milestones</h3>
                       <div className="flex gap-2 mb-4">
                         <input type="text" placeholder="Title (e.g. Foundation Complete)" className={inputClass} value={newMilestone.title} onChange={e => setNewMilestone({...newMilestone, title: e.target.value})} />
@@ -427,7 +427,7 @@ export default function DashboardProject() {
                       <div className="space-y-2">
                         {milestones.length === 0 && <p className="text-xs text-ink-400">No milestones yet.</p>}
                         {milestones.map((m, idx) => (
-                          <div key={idx} className="flex justify-between p-2 bg-white dark:bg-[#112240] rounded border border-ink-100 dark:border-white/5 text-sm">
+                          <div key={idx} className="flex justify-between p-2 bg-white dark:bg-[#14223A] rounded border border-ink-100 dark:border-white/5 text-sm">
                             <span>{m.title}</span>
                             <span className="text-ink-400">{new Date(m.date).toLocaleDateString()}</span>
                           </div>
@@ -435,7 +435,7 @@ export default function DashboardProject() {
                       </div>
                     </div>
 
-                    <div className="p-5 bg-ink-50 dark:bg-white dark:bg-[#0D1931] rounded-xl border border-ink-100 dark:border-white/10">
+                    <div className="p-5 bg-ink-50 dark:bg-white dark:bg-[#101D33] rounded-xl border border-ink-100 dark:border-white/10">
                       <h3 className="font-semibold text-ink-900 dark:text-[#F5F7F6] mb-3">Floor Plans</h3>
                       <div className="flex gap-2 mb-4">
                         <input type="text" placeholder="Plan Name (e.g. 2BHK Layout)" className={inputClass} value={newFloorPlanName} onChange={e => setNewFloorPlanName(e.target.value)} />
@@ -446,7 +446,7 @@ export default function DashboardProject() {
                       </div>
                       <div className="grid grid-cols-2 gap-2">
                         {floorPlans.map((fp, idx) => (
-                          <div key={idx} className="p-2 bg-white dark:bg-[#112240] rounded border border-ink-100 dark:border-white/5 text-sm flex justify-between items-center">
+                          <div key={idx} className="p-2 bg-white dark:bg-[#14223A] rounded border border-ink-100 dark:border-white/5 text-sm flex justify-between items-center">
                             <span>{fp.name}</span>
                             <a href={fp.image} target="_blank" className="text-brand-500 text-xs">View</a>
                           </div>
@@ -454,7 +454,7 @@ export default function DashboardProject() {
                       </div>
                     </div>
 
-                    <div className="p-5 bg-ink-50 dark:bg-white dark:bg-[#0D1931] rounded-xl border border-ink-100 dark:border-white/10">
+                    <div className="p-5 bg-ink-50 dark:bg-white dark:bg-[#101D33] rounded-xl border border-ink-100 dark:border-white/10">
                       <h3 className="font-semibold text-ink-900 dark:text-[#F5F7F6] mb-3">Bank Partners</h3>
                       <div className="flex gap-2 mb-4">
                         <input type="text" placeholder="Bank Name (e.g. HDFC)" className={inputClass} value={newBankPartner.name} onChange={e => setNewBankPartner({...newBankPartner, name: e.target.value})} />
@@ -462,7 +462,7 @@ export default function DashboardProject() {
                       </div>
                       <div className="flex flex-wrap gap-2">
                         {bankPartners.map((bp, idx) => (
-                          <span key={idx} className="px-3 py-1 bg-white dark:bg-[#112240] rounded-full border border-ink-100 dark:border-white/5 text-xs font-medium">
+                          <span key={idx} className="px-3 py-1 bg-white dark:bg-[#14223A] rounded-full border border-ink-100 dark:border-white/5 text-xs font-medium">
                             {bp.name}
                           </span>
                         ))}
@@ -479,7 +479,7 @@ export default function DashboardProject() {
               <button
                 onClick={() => setStep((s) => Math.max(s - 1, 0))}
                 disabled={step === 0}
-                className="inline-flex items-center gap-2 px-4 py-2.5 rounded-lg border border-ink-200 dark:border-white/15 text-sm font-medium text-ink-600 dark:text-[#B8CDF4] disabled:opacity-40"
+                className="inline-flex items-center gap-2 px-4 py-2.5 rounded-lg border border-ink-200 dark:border-white/15 text-sm font-medium text-ink-600 dark:text-[#B4BFBA] disabled:opacity-40"
               >
                 <FiArrowLeft size={15} /> Back
               </button>

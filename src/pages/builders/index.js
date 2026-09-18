@@ -59,7 +59,7 @@ export default function BuildersPage() {
 
               {/* Integrated Search Bar */}
               <FloatingSearchBar>
-              <form onSubmit={(e) => { e.preventDefault(); setPage(1); fetchBuilders(); }} className="bg-white dark:bg-[#112240] p-[24px] rounded-[16px] shadow-lg w-full max-w-[896px] flex flex-col md:flex-row items-center gap-4 mt-8">
+              <form onSubmit={(e) => { e.preventDefault(); setPage(1); fetchBuilders(); }} className="bg-white dark:bg-[#14223A] p-[24px] rounded-[16px] shadow-lg w-full max-w-[896px] flex flex-col md:flex-row items-center gap-4 mt-8">
                 
                 {/* Inputs Container */}
                 <div className="flex-1 flex items-center border border-slate-300 dark:border-white/5 rounded-[8px] h-[54px] w-full">
@@ -68,14 +68,14 @@ export default function BuildersPage() {
                     <select
                       value={selectedCity}
                       onChange={(e) => setSelectedCity(e.target.value)}
-                      className="w-full h-full appearance-none pl-6 pr-8 bg-transparent text-[16px] text-[#4B566B] dark:text-[#B8CDF4] font-bold focus:outline-none cursor-pointer"
+                      className="w-full h-full appearance-none pl-6 pr-8 bg-transparent text-[16px] text-[#4B566B] dark:text-[#B4BFBA] font-bold focus:outline-none cursor-pointer"
                     >
-                      <option value="" className="bg-white dark:bg-[#112240] text-slate-900 dark:text-[#F5F7F6]">City</option>
-                      <option value="Hyderabad" className="bg-white dark:bg-[#112240] text-slate-900 dark:text-[#F5F7F6]">Hyderabad</option>
-                      <option value="Bengaluru" className="bg-white dark:bg-[#112240] text-slate-900 dark:text-[#F5F7F6]">Bengaluru</option>
-                      <option value="Mumbai" className="bg-white dark:bg-[#112240] text-slate-900 dark:text-[#F5F7F6]">Mumbai</option>
+                      <option value="" className="bg-white dark:bg-[#14223A] text-slate-900 dark:text-[#F5F7F6]">City</option>
+                      <option value="Hyderabad" className="bg-white dark:bg-[#14223A] text-slate-900 dark:text-[#F5F7F6]">Hyderabad</option>
+                      <option value="Bengaluru" className="bg-white dark:bg-[#14223A] text-slate-900 dark:text-[#F5F7F6]">Bengaluru</option>
+                      <option value="Mumbai" className="bg-white dark:bg-[#14223A] text-slate-900 dark:text-[#F5F7F6]">Mumbai</option>
                     </select>
-                    <FiChevronDown className="absolute right-4 top-1/2 -translate-y-1/2 text-[#4B566B] dark:text-[#B8CDF4] pointer-events-none" size={20} />
+                    <FiChevronDown className="absolute right-4 top-1/2 -translate-y-1/2 text-[#4B566B] dark:text-[#B4BFBA] pointer-events-none" size={20} />
                   </div>
 
                   {/* Search Input */}
@@ -118,7 +118,7 @@ export default function BuildersPage() {
           ) : (
             <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-8">
               {displayBuilders.map((builder) => (
-                <Link key={builder._id} href={`/builders/${builder._id}`} className="bg-white dark:bg-[#112240] rounded-[24px] border border-slate-200 dark:border-white/5 shadow-sm hover:shadow-xl transition-shadow flex flex-col group overflow-hidden">
+                <Link key={builder._id} href={`/builders/${builder._id}`} className="bg-white dark:bg-[#14223A] rounded-[24px] border border-slate-200 dark:border-white/5 shadow-sm hover:shadow-xl transition-shadow flex flex-col group overflow-hidden">
 
                   {/* Top Half: Project Image & Logo */}
                   <div className="h-[220px] relative shrink-0 w-full rounded-b-[24px] overflow-hidden z-20">
@@ -133,7 +133,7 @@ export default function BuildersPage() {
                     />
 
                     {/* Builder Logo (Inside the image) */}
-                    <div className="absolute bottom-4 left-4 w-[76px] h-[76px] bg-white dark:bg-[#112240] rounded-[16px] shadow-sm flex items-center justify-center overflow-hidden z-30">
+                    <div className="absolute bottom-4 left-4 w-[76px] h-[76px] bg-white dark:bg-[#14223A] rounded-[16px] shadow-sm flex items-center justify-center overflow-hidden z-30">
                       <img src={builder.logo} alt={builder.name} className="w-full h-full object-cover" onError={(e) => { e.target.style.display = 'none'; e.target.nextSibling.style.display = 'flex' }} />
                       <span className="hidden w-full h-full items-center justify-center bg-[#F4F6F9] text-[#1D293D] font-bold text-2xl">
                         {builder.name?.[0]?.toUpperCase()}
@@ -142,11 +142,11 @@ export default function BuildersPage() {
                   </div>
 
                   {/* Bottom Half: Builder Info */}
-                  <div className="px-5 pt-6 pb-5 flex-1 flex flex-col justify-between bg-white dark:bg-[#112240] relative z-10">
+                  <div className="px-5 pt-6 pb-5 flex-1 flex flex-col justify-between bg-white dark:bg-[#14223A] relative z-10">
                     <div className="flex-1 min-w-0">
                       <h3 className="text-[20px] font-bold text-[#091638] dark:text-[#F5F7F6] mb-2 truncate">{builder.name}</h3>
 
-                      <div className="flex items-center gap-2 text-[14px] text-[#091638] dark:text-[#B8CDF4] mb-4">
+                      <div className="flex items-center gap-2 text-[14px] text-[#091638] dark:text-[#B4BFBA] mb-4">
                         <FiStar className="text-[#FFB800] fill-[#FFB800]" size={18} />
                         <span className="font-bold">{builder.rating?.toFixed(1) || '0.0'}</span>
                         <span className="text-[#626A78]">({builder.reviewCount || 0} Reviews)</span>

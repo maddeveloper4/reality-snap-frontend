@@ -183,7 +183,7 @@ export default function AdminUsers() {
                   }
                 }} 
                 placeholder="Search by name or email..." 
-                className="w-full pl-10 pr-10 py-2.5 rounded-lg border border-slate-200 dark:border-white/5 bg-white dark:bg-[#112240] text-sm focus:outline-none focus:border-brand-500" 
+                className="w-full pl-10 pr-10 py-2.5 rounded-lg border border-slate-200 dark:border-white/5 bg-white dark:bg-[#14223A] text-sm focus:outline-none focus:border-brand-500" 
               />
               {search && (
                 <button 
@@ -195,19 +195,19 @@ export default function AdminUsers() {
                 </button>
               )}
             </form>
-            <select value={roleFilter} onChange={(e) => { setRoleFilter(e.target.value); setPage(1); }} className="px-4 py-2.5 rounded-lg border border-slate-200 dark:border-white/5 bg-white dark:bg-[#112240] text-sm">
+            <select value={roleFilter} onChange={(e) => { setRoleFilter(e.target.value); setPage(1); }} className="px-4 py-2.5 rounded-lg border border-slate-200 dark:border-white/5 bg-white dark:bg-[#14223A] text-sm">
               <option value="">All Roles</option><option value="buyer">Buyer</option><option value="agent">Agent</option><option value="owner">Owner</option><option value="vendor">Vendor</option><option value="builder">Builder</option><option value="admin">Admin</option>
             </select>
           </div>
 
-          <div className="bg-white dark:bg-[#112240] rounded-xl border border-slate-200 dark:border-white/5 overflow-x-auto">
+          <div className="bg-white dark:bg-[#14223A] rounded-xl border border-slate-200 dark:border-white/5 overflow-x-auto">
             <table className="w-full text-sm min-w-[640px]">
-              <thead><tr className="border-b border-slate-200 dark:border-white/5 bg-slate-50 dark:bg-[#112240]">
-                <th className="text-left px-4 py-3 text-slate-500 dark:text-[#B8CDF4] font-medium">User</th>
-                <th className="text-left px-4 py-3 text-slate-500 dark:text-[#B8CDF4] font-medium">Role</th>
-                <th className="text-left px-4 py-3 text-slate-500 dark:text-[#B8CDF4] font-medium">Status</th>
-                <th className="text-left px-4 py-3 text-slate-500 dark:text-[#B8CDF4] font-medium">Joined</th>
-                <th className="text-right px-4 py-3 text-slate-500 dark:text-[#B8CDF4] font-medium">Actions</th>
+              <thead><tr className="border-b border-slate-200 dark:border-white/5 bg-slate-50 dark:bg-[#14223A]">
+                <th className="text-left px-4 py-3 text-slate-500 dark:text-[#B4BFBA] font-medium">User</th>
+                <th className="text-left px-4 py-3 text-slate-500 dark:text-[#B4BFBA] font-medium">Role</th>
+                <th className="text-left px-4 py-3 text-slate-500 dark:text-[#B4BFBA] font-medium">Status</th>
+                <th className="text-left px-4 py-3 text-slate-500 dark:text-[#B4BFBA] font-medium">Joined</th>
+                <th className="text-right px-4 py-3 text-slate-500 dark:text-[#B4BFBA] font-medium">Actions</th>
               </tr></thead>
               <tbody>
                 {loading ? (
@@ -232,17 +232,17 @@ export default function AdminUsers() {
                   </tr>
                 ) : (
                   users.map((u) => (
-                    <tr key={u._id} className="border-b border-slate-100 dark:border-white/5/50 hover:bg-slate-50 dark:bg-[#112240]/50/50 dark:hover:bg-slate-800/50 transition-colors">
+                    <tr key={u._id} className="border-b border-slate-100 dark:border-white/5/50 hover:bg-slate-50 dark:bg-[#14223A]/50/50 dark:hover:bg-slate-800/50 transition-colors">
                       <td className="px-4 py-3">
                         <div className="flex items-center gap-2">
                           <div className="font-medium text-slate-900 dark:text-[#F5F7F6]">{u.name}</div>
                           {u.isVerified && <FiCheckCircle className="text-brand-500" size={14} title="Verified" />}
                         </div>
-                        <div className="text-xs text-slate-500 dark:text-[#B8CDF4]">{u.email}</div>
+                        <div className="text-xs text-slate-500 dark:text-[#B4BFBA]">{u.email}</div>
                       </td>
                       <td className="px-4 py-3">
                         <div className="flex flex-col gap-2">
-                          <select value={u.role} onChange={(e) => updateRole(u._id, e.target.value)} className="px-2 py-1 text-xs rounded border border-slate-200 dark:border-white/5 bg-white dark:bg-[#112240] capitalize w-full">
+                          <select value={u.role} onChange={(e) => updateRole(u._id, e.target.value)} className="px-2 py-1 text-xs rounded border border-slate-200 dark:border-white/5 bg-white dark:bg-[#14223A] capitalize w-full">
                             {['buyer', 'agent', 'owner', 'vendor', 'builder', 'admin'].map(r => <option key={r} value={r}>{r}</option>)}
                           </select>
                           {u.role === 'admin' && (
@@ -260,12 +260,12 @@ export default function AdminUsers() {
                       <td className="px-4 py-3">
                         <span className={`px-2 py-0.5 text-xs rounded-full font-medium ${u.isActive !== false ? 'bg-green-100 text-green-700' : 'bg-red-100 text-red-700'}`}>{u.isActive !== false ? 'Active' : 'Suspended'}</span>
                       </td>
-                      <td className="px-4 py-3 text-slate-500 dark:text-[#B8CDF4] text-xs">{timeAgo(u.createdAt)}</td>
+                      <td className="px-4 py-3 text-slate-500 dark:text-[#B4BFBA] text-xs">{timeAgo(u.createdAt)}</td>
                       <td className="px-4 py-3 text-right space-x-2">
                         <button onClick={() => toggleVerify(u._id, u.isVerified)} className={`px-3 py-1 text-xs rounded-lg font-medium ${u.isVerified ? 'bg-amber-50 text-amber-600 hover:bg-amber-100' : 'bg-brand-50 text-brand-600 hover:bg-brand-100'}`}>
                           {u.isVerified ? 'Unverify' : 'Verify'}
                         </button>
-                        <button onClick={() => openModal(u)} className="px-3 py-1 text-xs rounded-lg font-medium bg-slate-100 dark:bg-[#112240] text-slate-600 dark:text-[#B8CDF4] hover:bg-slate-200 dark:bg-slate-700">
+                        <button onClick={() => openModal(u)} className="px-3 py-1 text-xs rounded-lg font-medium bg-slate-100 dark:bg-[#14223A] text-slate-600 dark:text-[#B4BFBA] hover:bg-slate-200 dark:bg-slate-700">
                           Edit
                         </button>
                         <button onClick={() => toggleStatus(u._id, u.isActive !== false && !u.isBanned)} className={`px-3 py-1 text-xs rounded-lg font-medium ${u.isActive !== false && !u.isBanned ? 'bg-red-50 text-red-600 hover:bg-red-100' : 'bg-green-50 text-green-600 hover:bg-green-100'}`}>
@@ -280,7 +280,7 @@ export default function AdminUsers() {
           </div>
 
           <div className="flex items-center justify-between mt-4">
-            <p className="text-sm text-slate-500 dark:text-[#B8CDF4]">{total} total users</p>
+            <p className="text-sm text-slate-500 dark:text-[#B4BFBA]">{total} total users</p>
             <div className="flex gap-2">
               <button onClick={() => setPage(p => Math.max(1, p - 1))} disabled={page === 1} className="px-3 py-1.5 text-sm border border-slate-200 dark:border-white/5 rounded-lg disabled:opacity-50">Previous</button>
               <button onClick={() => setPage(p => p + 1)} disabled={users.length < 20} className="px-3 py-1.5 text-sm border border-slate-200 dark:border-white/5 rounded-lg disabled:opacity-50">Next</button>
@@ -289,7 +289,7 @@ export default function AdminUsers() {
 
           {showModal && (
             <div className="fixed inset-0 z-[9999] flex items-center justify-center bg-black/50 backdrop-blur-sm animate-fade-in">
-              <div className="bg-white dark:bg-[#112240] rounded-xl p-6 w-full max-w-md shadow-2xl animate-slide-up-subtle">
+              <div className="bg-white dark:bg-[#14223A] rounded-xl p-6 w-full max-w-md shadow-2xl animate-slide-up-subtle">
                 <div className="flex justify-between items-center mb-4">
                   <h2 className="text-xl font-bold text-slate-900 dark:text-[#F5F7F6]">
                     {editingUser ? 'Edit User' : 'Add New User'}
@@ -300,23 +300,23 @@ export default function AdminUsers() {
                 </div>
                 <form onSubmit={handleSaveUser} className="space-y-4">
                   <div>
-                    <label className="block text-sm font-medium text-slate-700 dark:text-[#B8CDF4] mb-1">Name</label>
-                    <input required value={userForm.name} onChange={e => setUserForm({...userForm, name: e.target.value})} className="w-full px-3 py-2 rounded-lg border border-slate-200 dark:border-white/5 bg-white dark:bg-[#112240] text-sm focus:outline-none focus:border-brand-500" />
+                    <label className="block text-sm font-medium text-slate-700 dark:text-[#B4BFBA] mb-1">Name</label>
+                    <input required value={userForm.name} onChange={e => setUserForm({...userForm, name: e.target.value})} className="w-full px-3 py-2 rounded-lg border border-slate-200 dark:border-white/5 bg-white dark:bg-[#14223A] text-sm focus:outline-none focus:border-brand-500" />
                   </div>
                   <div>
-                    <label className="block text-sm font-medium text-slate-700 dark:text-[#B8CDF4] mb-1">Email</label>
-                    <input required type="email" value={userForm.email} onChange={e => setUserForm({...userForm, email: e.target.value})} className="w-full px-3 py-2 rounded-lg border border-slate-200 dark:border-white/5 bg-white dark:bg-[#112240] text-sm focus:outline-none focus:border-brand-500" />
+                    <label className="block text-sm font-medium text-slate-700 dark:text-[#B4BFBA] mb-1">Email</label>
+                    <input required type="email" value={userForm.email} onChange={e => setUserForm({...userForm, email: e.target.value})} className="w-full px-3 py-2 rounded-lg border border-slate-200 dark:border-white/5 bg-white dark:bg-[#14223A] text-sm focus:outline-none focus:border-brand-500" />
                   </div>
                   {!editingUser && (
                     <div>
-                      <label className="block text-sm font-medium text-slate-700 dark:text-[#B8CDF4] mb-1">Password</label>
-                      <input required type="password" value={userForm.password} onChange={e => setUserForm({...userForm, password: e.target.value})} className="w-full px-3 py-2 rounded-lg border border-slate-200 dark:border-white/5 bg-white dark:bg-[#112240] text-sm focus:outline-none focus:border-brand-500" />
+                      <label className="block text-sm font-medium text-slate-700 dark:text-[#B4BFBA] mb-1">Password</label>
+                      <input required type="password" value={userForm.password} onChange={e => setUserForm({...userForm, password: e.target.value})} className="w-full px-3 py-2 rounded-lg border border-slate-200 dark:border-white/5 bg-white dark:bg-[#14223A] text-sm focus:outline-none focus:border-brand-500" />
                     </div>
                   )}
                   <div>
-                    <label className="block text-sm font-medium text-slate-700 dark:text-[#B8CDF4] mb-1">Role</label>
+                    <label className="block text-sm font-medium text-slate-700 dark:text-[#B4BFBA] mb-1">Role</label>
                     <div className="space-y-2">
-                      <select value={userForm.role} onChange={e => setUserForm({...userForm, role: e.target.value})} className="w-full px-3 py-2 rounded-lg border border-slate-200 dark:border-white/5 bg-white dark:bg-[#112240] text-sm focus:outline-none focus:border-brand-500 capitalize">
+                      <select value={userForm.role} onChange={e => setUserForm({...userForm, role: e.target.value})} className="w-full px-3 py-2 rounded-lg border border-slate-200 dark:border-white/5 bg-white dark:bg-[#14223A] text-sm focus:outline-none focus:border-brand-500 capitalize">
                         {['buyer', 'agent', 'owner', 'vendor', 'builder', 'admin'].map(r => <option key={r} value={r}>{r}</option>)}
                       </select>
                       {userForm.role === 'admin' && (

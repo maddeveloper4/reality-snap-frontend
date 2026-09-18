@@ -9,14 +9,14 @@ export default function ForSaleDropdown() {
     <div className="relative w-[150px]">
       <button 
         onClick={() => setIsOpen(!isOpen)}
-        className="w-full px-4 py-2 bg-white dark:bg-[#112240] border border-slate-200 dark:border-white/5 rounded-lg text-xs font-bold text-[#1D293D] flex items-center justify-between shadow-sm focus:outline-none focus:border-[#0E9B00]"
+        className="w-full px-4 py-2 bg-white dark:bg-[#14223A] border border-slate-200 dark:border-white/5 rounded-lg text-xs font-bold text-[#1D293D] flex items-center justify-between shadow-sm focus:outline-none focus:border-[#0E9B00]"
       >
         {selected}
         <FiChevronDown className={`text-slate-400 transition-transform ${isOpen ? 'rotate-180' : ''}`} />
       </button>
 
       {isOpen && (
-        <div className="absolute top-full right-0 mt-2 w-[220px] bg-white dark:bg-[#112240] rounded-xl shadow-[0_10px_40px_-10px_rgba(0,0,0,0.15)] border border-slate-100 dark:border-white/5 p-4 z-50">
+        <div className="absolute top-full right-0 mt-2 w-[220px] bg-white dark:bg-[#14223A] rounded-xl shadow-[0_10px_40px_-10px_rgba(0,0,0,0.15)] border border-slate-100 dark:border-white/5 p-4 z-50">
           <div className="space-y-3 mb-4">
             <label className="flex items-center gap-3 cursor-pointer group">
               <div className="relative flex items-center justify-center">

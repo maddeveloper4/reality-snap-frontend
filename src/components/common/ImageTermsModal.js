@@ -7,13 +7,13 @@ export default function ImageTermsModal({ isOpen, onClose }) {
   return (
     <div className="fixed inset-0 z-[9999] flex items-center justify-center p-4 sm:p-6">
       <div className="absolute inset-0 bg-slate-900/60 backdrop-blur-sm" onClick={onClose}></div>
-      <div className="bg-white dark:bg-[#0D1931] w-full max-w-2xl rounded-2xl shadow-2xl overflow-hidden relative z-10 flex flex-col max-h-full">
+      <div className="bg-white dark:bg-[#101D33] w-full max-w-2xl rounded-2xl shadow-2xl overflow-hidden relative z-10 flex flex-col max-h-full">
         
         {/* Header removed as requested */}
 
         {/* Content */}
         <div className="p-6 overflow-y-auto custom-scrollbar flex-1">
-          <div className="prose prose-sm dark:prose-invert max-w-none text-slate-600 dark:text-[#B8CDF4]">
+          <div className="prose prose-sm dark:prose-invert max-w-none text-slate-600 dark:text-[#B4BFBA]">
             <h4 className="text-slate-800 dark:text-white font-bold mb-4">Reasons for Photo Rejection</h4>
             
             <ul className="space-y-4 list-disc pl-5">
@@ -50,7 +50,7 @@ export default function ImageTermsModal({ isOpen, onClose }) {
         </div>
 
         {/* Footer */}
-        <div className="p-5 border-t border-slate-200 dark:border-white/10 bg-slate-50 dark:bg-[#112240] flex justify-end">
+        <div className="p-5 border-t border-slate-200 dark:border-white/10 bg-slate-50 dark:bg-[#14223A] flex justify-end">
           <button 
             onClick={onClose}
             className="px-6 py-2.5 bg-brand-600 hover:bg-brand-700 text-white font-bold rounded-xl transition-colors shadow-lg shadow-brand-500/20"

@@ -155,26 +155,26 @@ export default function PricingPage() {
       </Head>
       <Navbar />
       
-      <main className="min-h-screen bg-slate-50 dark:bg-[#112240]/50 pt-24 pb-20">
+      <main className="min-h-screen bg-slate-50 dark:bg-[#14223A]/50 pt-24 pb-20">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           
           <div className="text-center max-w-3xl mx-auto mb-16">
             <h1 className="text-4xl md:text-5xl font-bold text-slate-900 dark:text-[#F5F7F6] mb-6">
               Simple, transparent pricing
             </h1>
-            <p className="text-xl text-slate-600 dark:text-[#B8CDF4] mb-8">
+            <p className="text-xl text-slate-600 dark:text-[#B4BFBA] mb-8">
               Choose the perfect plan to accelerate your property search journey.
             </p>
             
             <div className="flex items-center justify-center gap-4">
-              <span className={`text-sm font-medium ${billingCycle === 'monthly' ? 'text-slate-900 dark:text-[#F5F7F6]' : 'text-slate-500 dark:text-[#B8CDF4]'}`}>Monthly</span>
+              <span className={`text-sm font-medium ${billingCycle === 'monthly' ? 'text-slate-900 dark:text-[#F5F7F6]' : 'text-slate-500 dark:text-[#B4BFBA]'}`}>Monthly</span>
               <button 
                 onClick={() => setBillingCycle(billingCycle === 'monthly' ? 'yearly' : 'monthly')}
                 className="relative inline-flex h-6 w-11 items-center rounded-full bg-brand-600 transition-colors focus:outline-none"
               >
-                <span className={`inline-block h-4 w-4 transform rounded-full bg-white dark:bg-[#112240] transition-transform ${billingCycle === 'yearly' ? 'translate-x-6' : 'translate-x-1'}`} />
+                <span className={`inline-block h-4 w-4 transform rounded-full bg-white dark:bg-[#14223A] transition-transform ${billingCycle === 'yearly' ? 'translate-x-6' : 'translate-x-1'}`} />
               </button>
-              <span className={`text-sm font-medium ${billingCycle === 'yearly' ? 'text-slate-900 dark:text-[#F5F7F6]' : 'text-slate-500 dark:text-[#B8CDF4]'}`}>
+              <span className={`text-sm font-medium ${billingCycle === 'yearly' ? 'text-slate-900 dark:text-[#F5F7F6]' : 'text-slate-500 dark:text-[#B4BFBA]'}`}>
                 Annually <span className="ml-1.5 inline-flex items-center rounded-full bg-green-100 px-2 py-0.5 text-xs font-medium text-green-800">Save 20%</span>
               </span>
             </div>
@@ -189,7 +189,7 @@ export default function PricingPage() {
                 className="flex-1 px-4 py-2 text-sm border border-slate-300 dark:border-white/5 rounded-lg focus:ring-brand-500 focus:border-brand-500 shadow-sm disabled:opacity-60"
               />
               {couponResult ? (
-                <button onClick={clearCoupon} className="px-3 py-2 rounded-lg bg-slate-100 dark:bg-[#112240] text-slate-600 dark:text-[#B8CDF4] hover:bg-slate-200 dark:bg-slate-700 transition text-sm">
+                <button onClick={clearCoupon} className="px-3 py-2 rounded-lg bg-slate-100 dark:bg-[#14223A] text-slate-600 dark:text-[#B4BFBA] hover:bg-slate-200 dark:bg-slate-700 transition text-sm">
                   <FiX size={16} />
                 </button>
               ) : (
@@ -219,7 +219,7 @@ export default function PricingPage() {
               {plans.map((plan) => (
                 <div 
                   key={plan.id || plan._id}
-                  className={`relative flex flex-col rounded-2xl bg-white dark:bg-[#112240] p-8 shadow-sm border ${plan.popular ? 'border-brand-500 shadow-md ring-1 ring-brand-500' : 'border-slate-200 dark:border-white/5'}`}
+                  className={`relative flex flex-col rounded-2xl bg-white dark:bg-[#14223A] p-8 shadow-sm border ${plan.popular ? 'border-brand-500 shadow-md ring-1 ring-brand-500' : 'border-slate-200 dark:border-white/5'}`}
                 >
                   {plan.popular && (
                     <div className="absolute -top-4 left-0 right-0 mx-auto w-32 rounded-full bg-brand-500 px-3 py-1 text-center text-sm font-medium text-white flex items-center justify-center gap-1">
@@ -229,21 +229,21 @@ export default function PricingPage() {
                   
                   <div className="mb-8">
                     <h3 className="text-xl font-bold text-slate-900 dark:text-[#F5F7F6] mb-2">{plan.name}</h3>
-                    <p className="text-slate-500 dark:text-[#B8CDF4] text-sm h-10">{plan.description}</p>
+                    <p className="text-slate-500 dark:text-[#B4BFBA] text-sm h-10">{plan.description}</p>
                   </div>
                   
                   <div className="mb-8 flex items-baseline text-slate-900 dark:text-[#F5F7F6]">
                     <span className="text-5xl font-extrabold tracking-tight">
                       ₹{billingCycle === 'monthly' ? plan.monthlyPrice : plan.annualPrice}
                     </span>
-                    <span className="text-slate-500 dark:text-[#B8CDF4] ml-1 font-medium">/{billingCycle === 'monthly' ? 'mo' : 'yr'}</span>
+                    <span className="text-slate-500 dark:text-[#B4BFBA] ml-1 font-medium">/{billingCycle === 'monthly' ? 'mo' : 'yr'}</span>
                   </div>
                   
                   <ul className="mb-8 space-y-4 flex-1">
                     {(Array.isArray(plan.features) ? plan.features : []).map((feature, i) => (
                       <li key={i} className="flex items-start">
                         <FiCheck className="h-5 w-5 text-brand-500 shrink-0 mr-3" />
-                        <span className="text-sm text-slate-700 dark:text-[#B8CDF4]">{feature}</span>
+                        <span className="text-sm text-slate-700 dark:text-[#B4BFBA]">{feature}</span>
                       </li>
                     ))}
                   </ul>
@@ -254,7 +254,7 @@ export default function PricingPage() {
                     className={`mt-auto w-full rounded-lg px-4 py-3 text-center text-sm font-bold transition-colors disabled:opacity-50 ${
                       plan.popular 
                         ? 'bg-brand-600 text-white hover:bg-brand-700' 
-                        : 'bg-slate-100 dark:bg-[#112240] text-slate-900 dark:text-[#F5F7F6] hover:bg-slate-200 dark:bg-slate-700'
+                        : 'bg-slate-100 dark:bg-[#14223A] text-slate-900 dark:text-[#F5F7F6] hover:bg-slate-200 dark:bg-slate-700'
                     }`}
                   >
                     {isProcessing ? 'Processing...' : (plan.monthlyPrice === 0 ? 'Get Started' : 'Subscribe Now')}

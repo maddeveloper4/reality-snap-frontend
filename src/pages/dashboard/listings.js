@@ -220,7 +220,7 @@ export default function DashboardListings() {
           <div className="flex justify-between items-center mb-8">
             <div>
               <h1 className="text-2xl font-bold text-slate-900 dark:text-[#F5F7F6]">My Listings</h1>
-              <p className="text-slate-500 dark:text-[#B8CDF4] mt-1">Manage and optimize your property portfolio</p>
+              <p className="text-slate-500 dark:text-[#B4BFBA] mt-1">Manage and optimize your property portfolio</p>
             </div>
             <Link href="/dashboard/create-listing" className="bg-brand-600 text-white px-6 py-3 rounded-xl font-bold hover:bg-brand-700 transition flex items-center gap-2 shadow-lg shadow-brand-500/20">
               <FiPlus /> Add Property
@@ -230,14 +230,14 @@ export default function DashboardListings() {
           {loading ? (
             <div className="space-y-3">
               {[...Array(5)].map((_, i) => (
-                <div key={i} className="h-20 bg-slate-200 dark:bg-[#112240] rounded-xl animate-pulse"></div>
+                <div key={i} className="h-20 bg-slate-200 dark:bg-[#14223A] rounded-xl animate-pulse"></div>
               ))}
             </div>
           ) : (
-            <div className="bg-white dark:bg-[#112240] rounded-2xl shadow-sm border border-slate-200 dark:border-white/5 overflow-x-auto">
+            <div className="bg-white dark:bg-[#14223A] rounded-2xl shadow-sm border border-slate-200 dark:border-white/5 overflow-x-auto">
               <table className="w-full text-left border-collapse min-w-[640px]">
                 <thead>
-                  <tr className="bg-slate-50 dark:bg-[#112240]/50 border-b border-slate-200 dark:border-white/5 text-xs uppercase tracking-wider text-slate-500 dark:text-[#B8CDF4] font-bold">
+                  <tr className="bg-slate-50 dark:bg-[#14223A]/50 border-b border-slate-200 dark:border-white/5 text-xs uppercase tracking-wider text-slate-500 dark:text-[#B4BFBA] font-bold">
                     <th className="p-4">Property</th>
                     <th className="p-4">Status</th>
                     <th className="p-4">Views/Leads</th>
@@ -247,17 +247,17 @@ export default function DashboardListings() {
                 </thead>
                 <tbody className="divide-y divide-slate-100 dark:divide-slate-700/50">
                   {listings.map(property => (
-                    <tr key={property._id} className="hover:bg-slate-50 dark:bg-[#112240]/50/50 dark:hover:bg-slate-800/50 transition">
+                    <tr key={property._id} className="hover:bg-slate-50 dark:bg-[#14223A]/50/50 dark:hover:bg-slate-800/50 transition">
                       <td className="p-4">
                         <div className="flex items-center gap-4">
-                          <div className="w-16 h-16 rounded-xl bg-slate-100 dark:bg-[#112240] overflow-hidden shrink-0">
+                          <div className="w-16 h-16 rounded-xl bg-slate-100 dark:bg-[#14223A] overflow-hidden shrink-0">
                             {property.media?.images?.[0] ? (
                               <img src={property.media.images[0].url} alt="" className="w-full h-full object-cover" />
                             ) : <div className="w-full h-full flex items-center justify-center text-slate-400"><FiHome /></div>}
                           </div>
                           <div>
                             <p className="font-bold text-slate-900 dark:text-[#F5F7F6] line-clamp-1">{property.title}</p>
-                            <p className="text-sm text-slate-500 dark:text-[#B8CDF4]">
+                            <p className="text-sm text-slate-500 dark:text-[#B4BFBA]">
                               {[property.location?.locality, property.location?.city].filter(Boolean).join(', ') || 'Location not specified'}
                             </p>
                             <div className="flex flex-col gap-1 mt-1">
@@ -307,7 +307,7 @@ export default function DashboardListings() {
                               property.status === 'available' ? 'bg-green-100 text-green-700 dark:bg-green-900/30 dark:text-green-400' :
                               property.status === 'expired' ? 'bg-red-100 text-red-700 dark:bg-red-900/30 dark:text-red-400' :
                               property.status === 'in-auction' ? 'bg-purple-100 text-purple-700 dark:bg-purple-900/30 dark:text-purple-400' :
-                              (property.status === 'sold' || property.status === 'rented') ? 'bg-slate-100 dark:bg-[#112240] text-slate-700 dark:bg-slate-700 dark:text-[#B8CDF4]' :
+                              (property.status === 'sold' || property.status === 'rented') ? 'bg-slate-100 dark:bg-[#14223A] text-slate-700 dark:bg-slate-700 dark:text-[#B4BFBA]' :
                               'bg-amber-100 text-amber-700 dark:bg-amber-900/30 dark:text-amber-400'
                             }`}
                           >
@@ -324,7 +324,7 @@ export default function DashboardListings() {
                               property.status === 'available' ? 'bg-green-100 text-green-700 dark:bg-green-900/30 dark:text-green-400' :
                               property.status === 'expired' ? 'bg-red-100 text-red-700 dark:bg-red-900/30 dark:text-red-400' :
                               property.status === 'in-auction' ? 'bg-purple-100 text-purple-700 dark:bg-purple-900/30 dark:text-purple-400' :
-                              (property.status === 'sold' || property.status === 'rented') ? 'bg-slate-100 dark:bg-[#112240] text-slate-700 dark:bg-slate-700 dark:text-[#B8CDF4]' :
+                              (property.status === 'sold' || property.status === 'rented') ? 'bg-slate-100 dark:bg-[#14223A] text-slate-700 dark:bg-slate-700 dark:text-[#B4BFBA]' :
                               'bg-amber-100 text-amber-700 dark:bg-amber-900/30 dark:text-amber-400'
                             }`}
                           >
@@ -343,7 +343,7 @@ export default function DashboardListings() {
                           <div className="w-10 h-10 rounded-full bg-gradient-to-br from-indigo-500 to-purple-600 text-white flex items-center justify-center font-bold text-sm shadow-sm">
                             {property.aiScores?.overall || 85}
                           </div>
-                          <span className="text-xs text-slate-500 dark:text-[#B8CDF4] font-medium">Excellent</span>
+                          <span className="text-xs text-slate-500 dark:text-[#B4BFBA] font-medium">Excellent</span>
                         </div>
                       </td>
                       <td className="p-4 text-right">
@@ -382,7 +382,7 @@ export default function DashboardListings() {
                   ))}
                   {listings.length === 0 && (
                     <tr>
-                      <td colSpan="5" className="p-8 text-center text-slate-500 dark:text-[#B8CDF4]">
+                      <td colSpan="5" className="p-8 text-center text-slate-500 dark:text-[#B4BFBA]">
                         No properties found. Add your first listing!
                       </td>
                     </tr>
@@ -397,13 +397,13 @@ export default function DashboardListings() {
       {/* Virtual Staging Modal */}
       {showStagingModal && (
         <div className="fixed inset-0 bg-slate-900/60 z-50 flex items-center justify-center p-4 backdrop-blur-sm">
-          <div className="bg-white dark:bg-[#112240] rounded-3xl w-full max-w-2xl overflow-hidden shadow-2xl">
+          <div className="bg-white dark:bg-[#14223A] rounded-3xl w-full max-w-2xl overflow-hidden shadow-2xl">
             <div className="flex justify-between items-center p-6 border-b border-slate-100 dark:border-white/5 bg-gradient-to-r from-purple-50 to-indigo-50 dark:from-slate-800 dark:to-slate-800">
               <div>
                 <h2 className="text-xl font-bold bg-clip-text text-transparent bg-gradient-to-r from-purple-600 to-indigo-600 flex items-center gap-2">
                   <FiImage /> AI Virtual Staging
                 </h2>
-                <p className="text-sm text-slate-500 dark:text-[#B8CDF4] mt-1">Transform empty rooms into fully furnished spaces instantly.</p>
+                <p className="text-sm text-slate-500 dark:text-[#B4BFBA] mt-1">Transform empty rooms into fully furnished spaces instantly.</p>
               </div>
               <button onClick={() => { setShowStagingModal(false); setStagingResult(null); }} className="p-2 hover:bg-white dark:hover:bg-slate-700 rounded-full transition-colors"><FiX size={24} /></button>
             </div>
@@ -412,7 +412,7 @@ export default function DashboardListings() {
               {!stagingResult ? (
                 <form onSubmit={handleGenerateStaging} className="space-y-6">
                   <div>
-                    <label className="block text-sm font-bold mb-2 text-slate-700 dark:text-[#B8CDF4]">Upload Empty Room Image</label>
+                    <label className="block text-sm font-bold mb-2 text-slate-700 dark:text-[#B4BFBA]">Upload Empty Room Image</label>
                     <label className="border-2 border-dashed border-slate-300 dark:border-slate-600 rounded-2xl p-8 flex flex-col items-center justify-center cursor-pointer hover:border-purple-400 hover:bg-purple-50/50 transition-colors">
                       <input type="file" accept="image/*" className="hidden" onChange={(e) => setStagingFile(e.target.files[0])} />
                       <FiUploadCloud size={48} className="text-slate-400 mb-4" />
@@ -421,7 +421,7 @@ export default function DashboardListings() {
                       ) : (
                         <>
                           <p className="text-sm font-bold text-slate-700 dark:text-[#F5F7F6]">Click to upload room image</p>
-                          <p className="text-xs text-slate-500 dark:text-[#B8CDF4] mt-1">PNG, JPG up to 10MB</p>
+                          <p className="text-xs text-slate-500 dark:text-[#B4BFBA] mt-1">PNG, JPG up to 10MB</p>
                         </>
                       )}
                     </label>
@@ -458,18 +458,18 @@ export default function DashboardListings() {
                 </form>
               ) : (
                 <div className="space-y-6">
-                  <div className="rounded-xl overflow-hidden bg-slate-100 dark:bg-[#112240] border border-slate-200 dark:border-white/5">
+                  <div className="rounded-xl overflow-hidden bg-slate-100 dark:bg-[#14223A] border border-slate-200 dark:border-white/5">
                     {stagingResult && stagingResult !== 'error' ? (
                       <img src={stagingResult} alt="AI Staged Room" className="w-full h-auto" />
                     ) : (
-                      <div className="w-full h-64 flex flex-col items-center justify-center text-slate-400 bg-slate-100 dark:bg-[#112240]">
+                      <div className="w-full h-64 flex flex-col items-center justify-center text-slate-400 bg-slate-100 dark:bg-[#14223A]">
                         <FiImage size={48} className="mb-4 opacity-50" />
                         <p className="font-medium text-sm">Image not available</p>
                       </div>
                     )}
                   </div>
                   <div className="flex justify-end gap-3">
-                    <button onClick={() => { setStagingResult(null); setStagingFile(null); setIsStaging(false); }} className="px-6 py-2.5 border border-slate-200 dark:border-white/5 rounded-xl text-sm font-bold hover:bg-slate-50 dark:bg-[#112240]/50">Try Another</button>
+                    <button onClick={() => { setStagingResult(null); setStagingFile(null); setIsStaging(false); }} className="px-6 py-2.5 border border-slate-200 dark:border-white/5 rounded-xl text-sm font-bold hover:bg-slate-50 dark:bg-[#14223A]/50">Try Another</button>
                     <button onClick={() => { toast.success('Saved to property gallery!'); setShowStagingModal(false); }} className="px-6 py-2.5 bg-brand-600 text-white rounded-xl text-sm font-bold hover:bg-brand-700">Save to Listing</button>
                   </div>
                 </div>
@@ -482,13 +482,13 @@ export default function DashboardListings() {
       {/* Boost Listing Modal */}
       {showBoostModal && boostProperty && (
         <div className="fixed inset-0 bg-slate-900/60 z-50 flex items-center justify-center p-4 backdrop-blur-sm">
-          <div className="bg-white dark:bg-[#112240] rounded-2xl w-full max-w-md overflow-hidden shadow-2xl">
+          <div className="bg-white dark:bg-[#14223A] rounded-2xl w-full max-w-md overflow-hidden shadow-2xl">
             <div className="flex justify-between items-center p-4 border-b border-slate-100 dark:border-white/5">
               <h2 className="text-lg font-bold flex items-center gap-2"><FiZap className="text-amber-500" /> Boost Listing</h2>
               <button onClick={() => setShowBoostModal(false)} className="p-2 hover:bg-slate-100 dark:hover:bg-slate-700 rounded-full"><FiX /></button>
             </div>
             <div className="p-6">
-              <p className="text-sm text-slate-500 dark:text-[#B8CDF4] mb-1">Boosting:</p>
+              <p className="text-sm text-slate-500 dark:text-[#B4BFBA] mb-1">Boosting:</p>
               <p className="font-bold text-slate-900 dark:text-[#F5F7F6] mb-6 line-clamp-1">{boostProperty.title}</p>
               <form onSubmit={handleBoostListing} className="space-y-4">
                 <div className="space-y-3">
@@ -504,7 +504,7 @@ export default function DashboardListings() {
                           <span className="font-bold text-slate-900 dark:text-[#F5F7F6]">{plan.label}</span>
                           <span className="font-bold text-amber-600">{plan.price}</span>
                         </div>
-                        <p className="text-xs text-slate-500 dark:text-[#B8CDF4] mt-0.5">{plan.desc}</p>
+                        <p className="text-xs text-slate-500 dark:text-[#B4BFBA] mt-0.5">{plan.desc}</p>
                       </div>
                     </label>
                   ))}

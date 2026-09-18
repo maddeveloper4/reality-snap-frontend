@@ -28,7 +28,7 @@ export default function AdminLeads() {
           key: 'property',
           header: 'Inquiry Target',
           render: (lead) => (
-            <div className="text-ink-600 dark:text-[#B8CDF4] max-w-xs">
+            <div className="text-ink-600 dark:text-[#B4BFBA] max-w-xs">
               <span className="inline-block px-2 py-0.5 bg-slate-100 dark:bg-slate-700 text-xs rounded mb-1 capitalize">
                 {lead.property ? 'Property' : 'General'}
               </span>
@@ -40,7 +40,7 @@ export default function AdminLeads() {
           key: 'assigned',
           header: 'Assigned To',
           render: (lead) => (
-            <div className="text-ink-600 dark:text-[#B8CDF4]">
+            <div className="text-ink-600 dark:text-[#B4BFBA]">
               <div>{lead.assignedTo?.name || 'Unassigned'}</div>
             </div>
           ),

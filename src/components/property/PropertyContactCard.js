@@ -12,7 +12,7 @@ export default function PropertyContactCard({ property, contactForm, setContactF
   };
 
   return (
-    <div className="bg-white dark:bg-[#112240] rounded-[20px] shadow-[0_2px_10px_rgba(0,0,0,0.03)] border border-slate-100 dark:border-white/5 p-6 md:p-8">
+    <div className="bg-white dark:bg-[#14223A] rounded-[20px] shadow-[0_2px_10px_rgba(0,0,0,0.03)] border border-slate-100 dark:border-white/5 p-6 md:p-8">
       <h3 className="text-lg font-extrabold text-[#1D293D] mb-6">Contact us</h3>
 
       <div className="flex items-center gap-4 mb-8">
@@ -73,7 +73,7 @@ export default function PropertyContactCard({ property, contactForm, setContactF
               maxLength={maxLength}
               disabled={property.status !== 'available'}
               placeholder={placeholder}
-              className="w-full px-4 py-3 bg-white dark:bg-[#112240] border border-slate-200 dark:border-white/5 rounded-xl text-xs focus:outline-none focus:border-[#344186] disabled:opacity-60 shadow-sm"
+              className="w-full px-4 py-3 bg-white dark:bg-[#14223A] border border-slate-200 dark:border-white/5 rounded-xl text-xs focus:outline-none focus:border-[#344186] disabled:opacity-60 shadow-sm"
               value={contactForm[key]}
               onChange={e => setContactForm({ ...contactForm, [key]: e.target.value })}
             />
@@ -86,7 +86,7 @@ export default function PropertyContactCard({ property, contactForm, setContactF
             maxLength={2000}
             rows={4}
             placeholder="Your message..."
-            className="w-full px-4 py-3 bg-white dark:bg-[#112240] border border-slate-200 dark:border-white/5 rounded-xl text-xs focus:outline-none focus:border-[#344186] disabled:opacity-60 resize-none shadow-sm"
+            className="w-full px-4 py-3 bg-white dark:bg-[#14223A] border border-slate-200 dark:border-white/5 rounded-xl text-xs focus:outline-none focus:border-[#344186] disabled:opacity-60 resize-none shadow-sm"
             value={contactForm.message}
             onChange={e => setContactForm({ ...contactForm, message: e.target.value })}
           />

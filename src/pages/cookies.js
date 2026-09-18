@@ -67,15 +67,15 @@ export default function CookiesPage() {
       <Head><title>Cookie Policy · Realto</title></Head>
       <div className="max-w-3xl mx-auto px-4 py-12">
         <h1 className="text-3xl font-bold text-slate-900 dark:text-[#F5F7F6] mb-2">Cookie Policy</h1>
-        <p className="text-sm text-slate-500 dark:text-[#B8CDF4] mb-10">Last updated: {LAST_UPDATED}</p>
+        <p className="text-sm text-slate-500 dark:text-[#B4BFBA] mb-10">Last updated: {LAST_UPDATED}</p>
 
         {/* Cookie categories */}
         <div className="grid sm:grid-cols-2 gap-4 mb-12">
           {cookieTypes.map((c) => (
-            <div key={c.name} className="bg-white dark:bg-[#112240] rounded-xl border border-slate-200 dark:border-white/5 p-5">
+            <div key={c.name} className="bg-white dark:bg-[#14223A] rounded-xl border border-slate-200 dark:border-white/5 p-5">
               <h3 className="font-semibold text-slate-900 dark:text-[#F5F7F6] mb-2">{c.name}</h3>
-              <p className="text-sm text-slate-500 dark:text-[#B8CDF4] leading-relaxed mb-3">{c.desc}</p>
-              <p className="text-xs text-slate-400"><span className="font-medium text-slate-500 dark:text-[#B8CDF4]">Examples:</span> {c.examples}</p>
+              <p className="text-sm text-slate-500 dark:text-[#B4BFBA] leading-relaxed mb-3">{c.desc}</p>
+              <p className="text-xs text-slate-400"><span className="font-medium text-slate-500 dark:text-[#B4BFBA]">Examples:</span> {c.examples}</p>
             </div>
           ))}
         </div>
@@ -85,13 +85,13 @@ export default function CookiesPage() {
             <section key={s.title}>
               <h2 className="text-lg font-semibold text-slate-900 dark:text-[#F5F7F6] mb-3">{s.title}</h2>
               {s.body.map((p, i) => (
-                <p key={i} className="text-sm text-slate-600 dark:text-[#B8CDF4] leading-relaxed mb-3">{p}</p>
+                <p key={i} className="text-sm text-slate-600 dark:text-[#B4BFBA] leading-relaxed mb-3">{p}</p>
               ))}
             </section>
           ))}
         </div>
 
-        <div className="mt-12 pt-6 border-t border-slate-200 dark:border-white/5 text-sm text-slate-500 dark:text-[#B8CDF4]">
+        <div className="mt-12 pt-6 border-t border-slate-200 dark:border-white/5 text-sm text-slate-500 dark:text-[#B4BFBA]">
           See also our <Link href="/privacy" className="text-brand-600 hover:underline">Privacy Policy</Link> and <Link href="/terms" className="text-brand-600 hover:underline">Terms of Service</Link>.
         </div>
       </div>

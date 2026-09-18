@@ -40,16 +40,16 @@ export default function DashboardSidebar() {
                   <span className="text-[10px] px-1.5 py-0.5 rounded bg-brand-100 text-brand-700 font-bold">{user.customId}</span>
                 )}
               </div>
-              <div className="text-xs text-slate-500 dark:text-[#B8CDF4] capitalize">{user.role}</div>
+              <div className="text-xs text-slate-500 dark:text-[#B4BFBA] capitalize">{user.role}</div>
             </div>
           </div>
           {(user.role === 'vendor' || user.role === 'builder' || user.role === 'agent') && (
-            <div className="flex items-center gap-3 bg-slate-50 dark:bg-[#0D1931] p-3 rounded-lg border border-slate-100 dark:border-white/5">
+            <div className="flex items-center gap-3 bg-slate-50 dark:bg-[#101D33] p-3 rounded-lg border border-slate-100 dark:border-white/5">
               <div className="shrink-0">
                 <CompletionIndicator percentage={completionPercent} size={40} strokeWidth={4} />
               </div>
               <div className="flex-1 min-w-0">
-                <div className="text-xs font-semibold text-slate-700 dark:text-[#B8CDF4]">Profile Completion</div>
+                <div className="text-xs font-semibold text-slate-700 dark:text-[#B4BFBA]">Profile Completion</div>
                 <div className="text-[10px] text-slate-500 truncate">Complete to get more leads.</div>
               </div>
             </div>
@@ -63,7 +63,7 @@ export default function DashboardSidebar() {
               className={`flex items-center gap-3 px-4 py-3 rounded-xl text-sm font-semibold transition-all duration-200 ${
                 router.pathname === href 
                   ? 'bg-brand-50 dark:bg-brand-500/10 text-brand-600 dark:text-brand-400' 
-                  : 'text-slate-600 dark:text-[#B8CDF4] hover:bg-slate-50 dark:hover:bg-slate-800/50 hover:text-slate-900 dark:hover:text-white'
+                  : 'text-slate-600 dark:text-[#B4BFBA] hover:bg-slate-50 dark:hover:bg-slate-800/50 hover:text-slate-900 dark:hover:text-white'
               }`}
             >
               <Icon size={18} className={router.pathname === href ? 'text-brand-600 dark:text-brand-400' : 'text-slate-400'} /> {t(label)}

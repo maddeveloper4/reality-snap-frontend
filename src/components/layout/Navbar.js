@@ -143,7 +143,7 @@ export default function Navbar() {
                 if (link.key === 'nav.explore') {
                   return (
                     <div key={link.key} className="group relative">
-                      <button className="px-3 py-2 text-sm font-medium text-ink-500 dark:text-[#B8CDF4] hover:text-brand-600 dark:hover:text-brand-400 rounded-lg hover:bg-sand-50 dark:hover:bg-slate-800 transition-colors inline-flex items-center gap-1">
+                      <button className="px-3 py-2 text-sm font-medium text-ink-500 dark:text-[#B4BFBA] hover:text-brand-600 dark:hover:text-brand-400 rounded-lg hover:bg-sand-50 dark:hover:bg-slate-800 transition-colors inline-flex items-center gap-1">
                         {link.label || t(link.key)}
                         <FiChevronDown size={14} className="group-hover:rotate-180 transition-transform duration-200" />
                       </button>
@@ -169,7 +169,7 @@ export default function Navbar() {
 
 
                 return (
-                  <Link key={link.href} href={link.href} className="px-3 py-2 text-sm font-medium text-ink-500 dark:text-[#B8CDF4] hover:text-brand-600 dark:hover:text-brand-400 rounded-lg hover:bg-sand-50 dark:hover:bg-slate-800 transition-colors">
+                  <Link key={link.href} href={link.href} className="px-3 py-2 text-sm font-medium text-ink-500 dark:text-[#B4BFBA] hover:text-brand-600 dark:hover:text-brand-400 rounded-lg hover:bg-sand-50 dark:hover:bg-slate-800 transition-colors">
                     {link.label || t(link.key)}
                   </Link>
                 );
@@ -287,7 +287,7 @@ export default function Navbar() {
                         setLang(code);
                         setLangOpen(false);
                       }}
-                      className={`w-full text-left px-4 py-2 text-sm hover:bg-sand-50 dark:hover:bg-slate-800 ${lang === code ? 'text-brand-600 font-semibold' : 'text-ink-600 dark:text-[#B8CDF4]'}`}
+                      className={`w-full text-left px-4 py-2 text-sm hover:bg-sand-50 dark:hover:bg-slate-800 ${lang === code ? 'text-brand-600 font-semibold' : 'text-ink-600 dark:text-[#B4BFBA]'}`}
                     >
                       {label}
                     </button>
@@ -348,7 +348,7 @@ export default function Navbar() {
                 </div>
             ) : (
               <div className="hidden sm:flex items-center gap-1.5">
-                <Link href="/auth/login" className="px-3 py-2 text-sm font-medium text-ink-500 dark:text-[#B8CDF4] hover:text-brand-600 transition-colors">{t('nav.login')}</Link>
+                <Link href="/auth/login" className="px-3 py-2 text-sm font-medium text-ink-500 dark:text-[#B4BFBA] hover:text-brand-600 transition-colors">{t('nav.login')}</Link>
                 <Link href="/auth/register" className="px-5 py-2 text-sm font-semibold bg-brand-500 text-white rounded-full hover:bg-brand-600 transition shadow-sm">{t('nav.register')}</Link>
               </div>
             )}
@@ -362,7 +362,7 @@ export default function Navbar() {
             if (link.key === 'nav.explore') {
               return (
                 <div key={link.key} className="block">
-                  <div className="block px-3 py-2 text-sm font-medium text-ink-500 dark:text-[#B8CDF4]">
+                  <div className="block px-3 py-2 text-sm font-medium text-ink-500 dark:text-[#B4BFBA]">
                     {link.label || t(link.key)}
                   </div>
                   <div className="pl-6 py-1 space-y-1">
@@ -372,7 +372,7 @@ export default function Navbar() {
                       { label: 'Auction', href: '/auction' },
                       { label: 'Magazine', href: '/magazine' }
                     ].map(item => (
-                      <Link key={item.label} href={item.href} onClick={() => setMobileOpen(false)} className="block px-3 py-1.5 text-xs font-medium text-ink-500 dark:text-[#B8CDF4] hover:text-brand-600 dark:hover:text-brand-400 hover:bg-sand-50 dark:hover:bg-slate-800 rounded-lg transition-colors">
+                      <Link key={item.label} href={item.href} onClick={() => setMobileOpen(false)} className="block px-3 py-1.5 text-xs font-medium text-ink-500 dark:text-[#B4BFBA] hover:text-brand-600 dark:hover:text-brand-400 hover:bg-sand-50 dark:hover:bg-slate-800 rounded-lg transition-colors">
                         {item.label}
                       </Link>
                     ))}
@@ -384,7 +384,7 @@ export default function Navbar() {
 
 
             return (
-              <Link key={link.href} href={link.href} className="block px-3 py-2 text-sm font-medium text-ink-500 dark:text-[#B8CDF4] hover:bg-sand-50 dark:hover:bg-slate-800 rounded-lg" onClick={() => setMobileOpen(false)}>
+              <Link key={link.href} href={link.href} className="block px-3 py-2 text-sm font-medium text-ink-500 dark:text-[#B4BFBA] hover:bg-sand-50 dark:hover:bg-slate-800 rounded-lg" onClick={() => setMobileOpen(false)}>
                 {link.label || t(link.key)}
               </Link>
             );

@@ -26,7 +26,7 @@ export default function AdminProjects() {
           key: 'builder',
           header: 'Builder',
           render: (p) => (
-            <span className="text-ink-600 dark:text-[#B8CDF4]">
+            <span className="text-ink-600 dark:text-[#B4BFBA]">
               {p.builder?.name || p.builderName || '—'}
             </span>
           ),

@@ -9,7 +9,7 @@ import React from 'react';
 export default function AnalyticsCard({ title, value }) {
   return (
     <div className="bg-white dark:bg-ink-800 rounded-xl shadow-sm p-5 border border-ink-100 dark:border-white/10 hover:shadow-md transition-shadow">
-      <h2 className="text-sm font-medium text-ink-600 dark:text-[#B8CDF4] mb-1">{title}</h2>
+      <h2 className="text-sm font-medium text-ink-600 dark:text-[#B4BFBA] mb-1">{title}</h2>
       <p className="text-2xl font-bold text-ink-900 dark:text-white">{value}</p>
     </div>
   );

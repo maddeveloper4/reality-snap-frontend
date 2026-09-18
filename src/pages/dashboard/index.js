@@ -103,7 +103,7 @@ export default function DashboardPage() {
           {/* Stats */}
           <div className="grid grid-cols-2 md:grid-cols-4 gap-4">
             {statCards.map(({ label, subtext, value, icon: Icon, color }) => (
-              <div key={label} className="bg-white dark:bg-[#112240] rounded-xl border border-slate-200 dark:border-white/5 p-4 hover:border-brand-300 transition-colors">
+              <div key={label} className="bg-white dark:bg-[#14223A] rounded-xl border border-slate-200 dark:border-white/5 p-4 hover:border-brand-300 transition-colors">
                 <div className={`w-10 h-10 rounded-lg ${color} dark:bg-opacity-20 flex items-center justify-center mb-3`}><Icon size={20} /></div>
                 <div className="text-2xl font-bold text-slate-900 dark:text-[#F5F7F6]">{value}</div>
                 <div className="text-sm font-medium text-slate-800 dark:text-[#F5F7F6] mt-1">{label}</div>
@@ -113,7 +113,7 @@ export default function DashboardPage() {
           </div>
 
           {/* Analytics Chart */}
-          <div className="bg-white dark:bg-[#112240] rounded-xl border border-slate-200 dark:border-white/5 p-6">
+          <div className="bg-white dark:bg-[#14223A] rounded-xl border border-slate-200 dark:border-white/5 p-6">
             <h2 className="text-lg font-semibold text-slate-900 dark:text-[#F5F7F6] mb-6">Views & Leads (Last 30 Days)</h2>
             <div className="h-64 w-full">
               <ResponsiveContainer width="100%" height="100%">
@@ -133,13 +133,13 @@ export default function DashboardPage() {
           </div>
 
           {/* Recent Listings */}
-          <div className="bg-white dark:bg-[#112240] rounded-xl border border-slate-200 dark:border-white/5 p-6">
+          <div className="bg-white dark:bg-[#14223A] rounded-xl border border-slate-200 dark:border-white/5 p-6">
             <div className="flex items-center justify-between mb-4">
               <h2 className="text-lg font-semibold text-slate-900 dark:text-[#F5F7F6]">Recent Listings</h2>
               <Link href={listingsHref} className="text-sm text-brand-600 hover:underline">View All</Link>
             </div>
             {listings.length === 0 ? (
-              <p className="text-slate-500 dark:text-[#B8CDF4] text-sm py-8 text-center">No listings yet. {isVendor ? 'Create your first vendor listing!' : 'Create your first listing!'}</p>
+              <p className="text-slate-500 dark:text-[#B4BFBA] text-sm py-8 text-center">No listings yet. {isVendor ? 'Create your first vendor listing!' : 'Create your first listing!'}</p>
             ) : isVendor ? (
               <div className="space-y-3">
                 {listings.map((listing) => (
@@ -150,11 +150,11 @@ export default function DashboardPage() {
                       </div>
                       <div>
                         <Link href={`/vendors/${listing._id}`} className="text-sm font-medium text-slate-900 dark:text-[#F5F7F6] hover:text-brand-600">{listing.name}</Link>
-                        <div className="text-xs text-slate-500 dark:text-[#B8CDF4] capitalize">{(VENDOR_CATEGORIES.find((c) => c.id === listing.category)?.name || listing.category)} | {listing.views || 0} views</div>
+                        <div className="text-xs text-slate-500 dark:text-[#B4BFBA] capitalize">{(VENDOR_CATEGORIES.find((c) => c.id === listing.category)?.name || listing.category)} | {listing.views || 0} views</div>
                       </div>
                     </div>
                     <div className="flex items-center gap-2">
-                      <span className={`px-2 py-1 text-xs rounded-full ${listing.status === 'active' || listing.status === 'available' ? 'bg-green-100 text-green-700 dark:bg-green-900/30 dark:text-green-400' : listing.status === 'pending' ? 'bg-yellow-100 text-yellow-700 dark:bg-yellow-900/30 dark:text-yellow-400' : 'bg-slate-100 dark:bg-[#112240] text-slate-600 dark:text-[#B8CDF4]'}`}>{listing.status}</span>
+                      <span className={`px-2 py-1 text-xs rounded-full ${listing.status === 'active' || listing.status === 'available' ? 'bg-green-100 text-green-700 dark:bg-green-900/30 dark:text-green-400' : listing.status === 'pending' ? 'bg-yellow-100 text-yellow-700 dark:bg-yellow-900/30 dark:text-yellow-400' : 'bg-slate-100 dark:bg-[#14223A] text-slate-600 dark:text-[#B4BFBA]'}`}>{listing.status}</span>
                       <Link href={`/dashboard/vendor-listing?id=${listing._id}`} className="p-1.5 hover:bg-slate-100 dark:hover:bg-slate-700 rounded-lg text-slate-400 hover:text-brand-600" title="View / Edit"><FiEye size={14} /></Link>
                     </div>
                   </div>
@@ -170,11 +170,11 @@ export default function DashboardPage() {
                       </div>
                       <div>
                         <Link href={`/properties/${listing._id}`} className="text-sm font-medium text-slate-900 dark:text-[#F5F7F6] hover:text-brand-600">{listing.title}</Link>
-                        <div className="text-xs text-slate-500 dark:text-[#B8CDF4]">{formatPrice(listing.price)} | {listing.views || 0} views</div>
+                        <div className="text-xs text-slate-500 dark:text-[#B4BFBA]">{formatPrice(listing.price)} | {listing.views || 0} views</div>
                       </div>
                     </div>
                     <div className="flex flex-col items-end gap-1.5">
-                      <span className={`px-2 py-0.5 text-xs rounded-full ${listing.status === 'active' || listing.status === 'available' ? 'bg-green-100 text-green-700 dark:bg-green-900/30 dark:text-green-400' : listing.status === 'pending' ? 'bg-yellow-100 text-yellow-700 dark:bg-yellow-900/30 dark:text-yellow-400' : 'bg-slate-100 dark:bg-[#112240] text-slate-600 dark:text-[#B8CDF4]'}`}>{listing.status}</span>
+                      <span className={`px-2 py-0.5 text-xs rounded-full ${listing.status === 'active' || listing.status === 'available' ? 'bg-green-100 text-green-700 dark:bg-green-900/30 dark:text-green-400' : listing.status === 'pending' ? 'bg-yellow-100 text-yellow-700 dark:bg-yellow-900/30 dark:text-yellow-400' : 'bg-slate-100 dark:bg-[#14223A] text-slate-600 dark:text-[#B4BFBA]'}`}>{listing.status}</span>
                       {(() => {
                         const expiryDate = listing.expiresAt ? new Date(listing.expiresAt) : new Date(new Date(listing.createdAt || Date.now()).getTime() + 45 * 24 * 60 * 60 * 1000);
                         return (
@@ -193,20 +193,20 @@ export default function DashboardPage() {
 
           {/* Recent Leads */}
           {!isVendor && (
-            <div className="bg-white dark:bg-[#112240] rounded-xl border border-slate-200 dark:border-white/5 p-6">
+            <div className="bg-white dark:bg-[#14223A] rounded-xl border border-slate-200 dark:border-white/5 p-6">
               <div className="flex items-center justify-between mb-4">
                 <h2 className="text-lg font-semibold text-slate-900 dark:text-[#F5F7F6]">Recent Leads</h2>
                 <Link href="/dashboard/leads" className="text-sm text-brand-600 hover:underline">View All</Link>
               </div>
               {leads.length === 0 ? (
-                <p className="text-slate-500 dark:text-[#B8CDF4] text-sm py-8 text-center">No leads yet.</p>
+                <p className="text-slate-500 dark:text-[#B4BFBA] text-sm py-8 text-center">No leads yet.</p>
               ) : (
                 <div className="space-y-3">
                   {leads.map((lead) => (
                     <div key={lead._id} className="flex items-center justify-between p-3 rounded-lg hover:bg-slate-50 dark:hover:bg-slate-700/50">
                       <div>
                         <div className="text-sm font-medium text-slate-900 dark:text-[#F5F7F6]">{lead.name || lead.buyer?.name || 'Unknown Lead'}</div>
-                        {lead.email && <div className="text-xs text-slate-600 dark:text-[#B8CDF4]">{lead.email}</div>}
+                        {lead.email && <div className="text-xs text-slate-600 dark:text-[#B4BFBA]">{lead.email}</div>}
                         <div className="text-xs text-slate-400 dark:text-slate-500 mt-0.5">{lead.type ? `${lead.type.replace(/_/g, ' ')} | ` : ''}{timeAgo(lead.createdAt)}</div>
                       </div>
                       <span className={`px-2 py-1 text-xs rounded-full ${lead.status === 'new' ? 'bg-brand-100 text-brand-700' : lead.status === 'contacted' ? 'bg-yellow-100 text-yellow-700' : 'bg-green-100 text-green-700'}`}>{lead.status}</span>

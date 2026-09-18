@@ -43,7 +43,7 @@ export default function BrokersPage() {
         <meta name="description" content="Connect with verified agents who can help you buy, sell or rent property." />
       </Head>
 
-      <div className="bg-[#F4F6F9] dark:bg-[#0B1120] min-h-screen pb-20">
+      <div className="bg-[#F4F6F9] dark:bg-[#0B162B] min-h-screen pb-20">
 
         {/* Hero Section */}
         <div className="relative w-full h-[calc(100vh-60px)] lg:h-[calc(100vh-80px)] overflow-hidden flex flex-col items-center justify-center pt-8">
@@ -57,14 +57,14 @@ export default function BrokersPage() {
             <p className="text-lg text-white/90 drop-shadow mb-8">Connect with verified agents who can help you buy, rent or sell perfect property.</p>
 
             {(!user || user.role === 'user') && (
-              <Link href="/auth/register" className="px-6 py-2.5 bg-transparent border-2 border-white text-white font-bold rounded-full hover:bg-white dark:bg-[#112240] hover:text-slate-900 dark:text-[#F5F7F6] transition-colors mb-12">
+              <Link href="/auth/register" className="px-6 py-2.5 bg-transparent border-2 border-white text-white font-bold rounded-full hover:bg-white dark:bg-[#14223A] hover:text-slate-900 dark:text-[#F5F7F6] transition-colors mb-12">
                 Become an Agent
               </Link>
             )}
 
             {/* Integrated Search Bar */}
             <FloatingSearchBar>
-              <form onSubmit={onSubmit} className="bg-white dark:bg-[#112240] p-2 rounded-xl shadow-2xl w-full max-w-4xl flex flex-col md:flex-row items-center divide-y md:divide-y-0 md:divide-x divide-slate-200 mt-4">
+              <form onSubmit={onSubmit} className="bg-white dark:bg-[#14223A] p-2 rounded-xl shadow-2xl w-full max-w-4xl flex flex-col md:flex-row items-center divide-y md:divide-y-0 md:divide-x divide-slate-200 mt-4">
                 <div className="flex-1 w-full flex items-center px-4 relative">
                   <FiMapPin className="text-slate-400 absolute left-4" />
                   <input
@@ -75,7 +75,7 @@ export default function BrokersPage() {
                     className="w-full bg-transparent text-sm focus:outline-none pl-8 pr-10 py-3 text-[#1D293D] placeholder-slate-400"
                   />
                   {search && (
-                    <button type="button" onClick={() => setSearch('')} className="absolute right-4 text-slate-400 hover:text-slate-600 dark:text-[#B8CDF4] focus:outline-none flex items-center justify-center p-1">
+                    <button type="button" onClick={() => setSearch('')} className="absolute right-4 text-slate-400 hover:text-slate-600 dark:text-[#B4BFBA] focus:outline-none flex items-center justify-center p-1">
                       <FiX size={16} />
                     </button>
                   )}
@@ -83,18 +83,18 @@ export default function BrokersPage() {
 
                 <div className="w-full md:w-56 relative px-2">
                   <select className="w-full appearance-none pl-4 pr-10 py-3 bg-transparent text-sm text-[#1D293D] dark:text-[#F5F7F6] focus:outline-none cursor-pointer">
-                    <option value="" className="bg-white dark:bg-[#112240] text-slate-900 dark:text-[#F5F7F6]">Property Type</option>
-                    <option value="residential" className="bg-white dark:bg-[#112240] text-slate-900 dark:text-[#F5F7F6]">Residential</option>
-                    <option value="commercial" className="bg-white dark:bg-[#112240] text-slate-900 dark:text-[#F5F7F6]">Commercial</option>
+                    <option value="" className="bg-white dark:bg-[#14223A] text-slate-900 dark:text-[#F5F7F6]">Property Type</option>
+                    <option value="residential" className="bg-white dark:bg-[#14223A] text-slate-900 dark:text-[#F5F7F6]">Residential</option>
+                    <option value="commercial" className="bg-white dark:bg-[#14223A] text-slate-900 dark:text-[#F5F7F6]">Commercial</option>
                   </select>
                   <FiChevronDown className="absolute right-4 top-1/2 -translate-y-1/2 text-slate-400 pointer-events-none" />
                 </div>
 
                 <div className="w-full md:w-48 relative px-2">
                   <select className="w-full appearance-none pl-4 pr-10 py-3 bg-transparent text-sm text-[#1D293D] dark:text-[#F5F7F6] focus:outline-none cursor-pointer">
-                    <option value="" className="bg-white dark:bg-[#112240] text-slate-900 dark:text-[#F5F7F6]">Price</option>
-                    <option value="0-50L" className="bg-white dark:bg-[#112240] text-slate-900 dark:text-[#F5F7F6]">Under 50L</option>
-                    <option value="50L-1Cr" className="bg-white dark:bg-[#112240] text-slate-900 dark:text-[#F5F7F6]">50L - 1Cr</option>
+                    <option value="" className="bg-white dark:bg-[#14223A] text-slate-900 dark:text-[#F5F7F6]">Price</option>
+                    <option value="0-50L" className="bg-white dark:bg-[#14223A] text-slate-900 dark:text-[#F5F7F6]">Under 50L</option>
+                    <option value="50L-1Cr" className="bg-white dark:bg-[#14223A] text-slate-900 dark:text-[#F5F7F6]">50L - 1Cr</option>
                   </select>
                   <FiChevronDown className="absolute right-4 top-1/2 -translate-y-1/2 text-slate-400 pointer-events-none" />
                 </div>
@@ -115,19 +115,19 @@ export default function BrokersPage() {
 
           {/* Top Info Cards */}
           <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
-            <div className="bg-white dark:bg-[#112240] rounded-[20px] shadow-[0px_2px_8px_rgba(11,32,71,0.04)] border border-slate-100 dark:border-white/5 p-6 flex flex-col items-center text-center justify-center">
+            <div className="bg-white dark:bg-[#14223A] rounded-[20px] shadow-[0px_2px_8px_rgba(11,32,71,0.04)] border border-slate-100 dark:border-white/5 p-6 flex flex-col items-center text-center justify-center">
               <div className="w-12 h-12 rounded-full bg-[#ECFCE6] text-[#0E9B00] flex items-center justify-center mb-3">
                 <FiHome size={22} />
               </div>
               <p className="font-bold text-[14px] text-[#1D293D] dark:text-[#F5F7F6] leading-snug">Looking to sell?<br />Get a free appraisal</p>
             </div>
-            <div className="bg-white dark:bg-[#112240] rounded-[20px] shadow-[0px_2px_8px_rgba(11,32,71,0.04)] border border-slate-100 dark:border-white/5 p-6 flex flex-col items-center text-center justify-center">
+            <div className="bg-white dark:bg-[#14223A] rounded-[20px] shadow-[0px_2px_8px_rgba(11,32,71,0.04)] border border-slate-100 dark:border-white/5 p-6 flex flex-col items-center text-center justify-center">
               <div className="w-12 h-12 rounded-full bg-[#ECFCE6] text-[#0E9B00] flex items-center justify-center mb-3">
                 <FiTrendingUp size={22} />
               </div>
               <p className="font-bold text-[14px] text-[#1D293D] dark:text-[#F5F7F6] leading-snug">Follow your property<br />to understand its value</p>
             </div>
-            <div className="bg-white dark:bg-[#112240] rounded-[20px] shadow-[0px_2px_8px_rgba(11,32,71,0.04)] border border-slate-100 dark:border-white/5 p-6 flex flex-col items-center text-center justify-center">
+            <div className="bg-white dark:bg-[#14223A] rounded-[20px] shadow-[0px_2px_8px_rgba(11,32,71,0.04)] border border-slate-100 dark:border-white/5 p-6 flex flex-col items-center text-center justify-center">
               <div className="w-12 h-12 rounded-full bg-[#ECFCE6] text-[#0E9B00] flex items-center justify-center mb-3">
                 <TbGavel size={22} />
               </div>
@@ -142,14 +142,14 @@ export default function BrokersPage() {
               {[...Array(8)].map((_, i) => <div key={i} className="h-80 bg-slate-200 dark:bg-slate-700 rounded-2xl animate-pulse"></div>)}
             </div>
           ) : brokers.length === 0 ? (
-            <div className="text-center py-20 bg-white dark:bg-[#112240] rounded-2xl border border-slate-100 dark:border-white/5 shadow-sm">
+            <div className="text-center py-20 bg-white dark:bg-[#14223A] rounded-2xl border border-slate-100 dark:border-white/5 shadow-sm">
               <p className="text-lg font-bold text-[#1D293D] mb-2">No agents found</p>
               <p className="text-sm text-[#626A78]">Try adjusting your search filters or try a different location.</p>
             </div>
           ) : (
             <div className="flex flex-wrap gap-[20px]">
               {brokers.map((agent) => (
-                <Link key={agent._id} href={`/brokers/${agent._id}`} className="w-[290px] shrink-0 bg-white dark:bg-[#112240] rounded-[20px] border border-[#E6E9ED] dark:border-white/5 overflow-hidden hover:shadow-lg transition-shadow group flex flex-col">
+                <Link key={agent._id} href={`/brokers/${agent._id}`} className="w-[290px] shrink-0 bg-white dark:bg-[#14223A] rounded-[20px] border border-[#E6E9ED] dark:border-white/5 overflow-hidden hover:shadow-lg transition-shadow group flex flex-col">
                   {/* Photo with padding */}
                   <div className="p-[12px] pb-0">
                     <div className="h-44 bg-slate-200 dark:bg-slate-700 relative overflow-hidden rounded-[12px] shrink-0">
@@ -166,16 +166,16 @@ export default function BrokersPage() {
                   {/* Info Bottom Half */}
                   <div className="p-4 flex flex-col gap-[4px]">
                     <h3 className="font-bold text-[#1D293D] dark:text-[#F5F7F6] text-[18px] truncate">{agent.user?.name || 'Agent'}</h3>
-                    <div className="flex items-center gap-1.5 text-[14px] text-[#626A78] dark:text-[#B8CDF4]">
+                    <div className="flex items-center gap-1.5 text-[14px] text-[#626A78] dark:text-[#B4BFBA]">
                       <FiStar className="text-[#FEB823] fill-[#FEB823]" size={14} />
                       <span className="font-bold text-[16px] text-[#1D293D] dark:text-[#F5F7F6]">
                         {(agent.reviewCount || 0) > 0 ? agent.rating?.toFixed(1) || '0.0' : '0.0'}
                       </span>
                       <span>({agent.reviewCount || 0} Reviews)</span>
                     </div>
-                    <p className="text-[14px] text-[#222222] dark:text-[#B8CDF4] font-medium truncate">{agent.city || 'Hyderabad'}, {agent.state || 'Telangana'}</p>
-                    <p className="text-[12px] text-[#626A78] dark:text-[#B8CDF4] truncate">Specialization: {agent.specialization || 'Residential Sales'}</p>
-                    <p className="text-[12px] text-[#626A78] dark:text-[#B8CDF4] truncate">Deals Closed: {agent.dealsClosed || '320'}+</p>
+                    <p className="text-[14px] text-[#222222] dark:text-[#B4BFBA] font-medium truncate">{agent.city || 'Hyderabad'}, {agent.state || 'Telangana'}</p>
+                    <p className="text-[12px] text-[#626A78] dark:text-[#B4BFBA] truncate">Specialization: {agent.specialization || 'Residential Sales'}</p>
+                    <p className="text-[12px] text-[#626A78] dark:text-[#B4BFBA] truncate">Deals Closed: {agent.dealsClosed || '320'}+</p>
                   </div>
                 </Link>
               ))}

@@ -48,22 +48,22 @@ export default function CookieConsent() {
             </div>
             <div className="flex-1 min-w-0">
               <h3 className="font-semibold text-slate-900 dark:text-[#F5F7F6]">{t('cookie.title')}</h3>
-              <p className="text-sm text-slate-500 dark:text-[#B8CDF4] mt-1">
+              <p className="text-sm text-slate-500 dark:text-[#B4BFBA] mt-1">
                 {t('cookie.body')}{' '}
                 <Link href="/" className="text-brand-600 hover:underline">{t('cookie.privacyPolicy')}</Link>
               </p>
 
               {showPrefs && (
                 <div className="mt-4 space-y-2">
-                  <label className="flex items-center justify-between gap-3 px-3 py-2.5 rounded-lg bg-slate-50 dark:bg-[#0D1931] cursor-not-allowed">
+                  <label className="flex items-center justify-between gap-3 px-3 py-2.5 rounded-lg bg-slate-50 dark:bg-[#101D33] cursor-not-allowed">
                     <span className="text-sm font-medium text-slate-700 dark:text-[#F5F7F6]">{t('cookie.necessary')}</span>
                     <span className="text-xs text-slate-400">{t('cookie.necessaryNote')}</span>
                   </label>
-                  <label className="flex items-center justify-between gap-3 px-3 py-2.5 rounded-lg bg-slate-50 dark:bg-[#0D1931] cursor-pointer">
+                  <label className="flex items-center justify-between gap-3 px-3 py-2.5 rounded-lg bg-slate-50 dark:bg-[#101D33] cursor-pointer">
                     <span className="text-sm font-medium text-slate-700 dark:text-[#F5F7F6]">{t('cookie.analytics')}</span>
                     <input type="checkbox" checked={prefs.analytics} onChange={(e) => setPrefs({ ...prefs, analytics: e.target.checked })} className="w-4 h-4 accent-brand-600" />
                   </label>
-                  <label className="flex items-center justify-between gap-3 px-3 py-2.5 rounded-lg bg-slate-50 dark:bg-[#0D1931] cursor-pointer">
+                  <label className="flex items-center justify-between gap-3 px-3 py-2.5 rounded-lg bg-slate-50 dark:bg-[#101D33] cursor-pointer">
                     <span className="text-sm font-medium text-slate-700 dark:text-[#F5F7F6]">{t('cookie.marketing')}</span>
                     <input type="checkbox" checked={prefs.marketing} onChange={(e) => setPrefs({ ...prefs, marketing: e.target.checked })} className="w-4 h-4 accent-brand-600" />
                   </label>

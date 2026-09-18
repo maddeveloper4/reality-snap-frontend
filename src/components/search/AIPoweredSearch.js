@@ -15,7 +15,7 @@ export default function AIPoweredSearch({ onClick }) {
         AI-Powered Search
       </h3>
       
-      <p className="text-sm text-slate-500 dark:text-[#B8CDF4] leading-relaxed">
+      <p className="text-sm text-slate-500 dark:text-[#B4BFBA] leading-relaxed">
         Smart recommendations based on your preferences and browsing patterns.
       </p>
     </button>

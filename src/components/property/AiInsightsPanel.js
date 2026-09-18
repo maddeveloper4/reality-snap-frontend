@@ -5,7 +5,7 @@ export default function AiInsightsPanel({ investmentScore, growthPrediction, leg
   if (!investmentScore && !growthPrediction && !legalAnalysis && !vastuAnalysis) return null;
 
   return (
-    <div className="bg-white dark:bg-[#112240] rounded-[20px] p-6 md:p-8 shadow-[0_2px_10px_rgba(0,0,0,0.03)] border border-slate-100 dark:border-white/5 mt-8">
+    <div className="bg-white dark:bg-[#14223A] rounded-[20px] p-6 md:p-8 shadow-[0_2px_10px_rgba(0,0,0,0.03)] border border-slate-100 dark:border-white/5 mt-8">
       <div className="flex items-center gap-3 mb-6">
         <div className="w-10 h-10 rounded-full bg-indigo-100 dark:bg-indigo-900/30 flex items-center justify-center text-indigo-600 dark:text-indigo-400">
           <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><path d="M12 2v20M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6" /></svg>
@@ -19,7 +19,7 @@ export default function AiInsightsPanel({ investmentScore, growthPrediction, leg
       <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
         {/* Investment Score */}
         {investmentScore && (
-          <div className="p-5 rounded-2xl bg-slate-50 dark:bg-[#112240]/50 border border-slate-100 dark:border-white/5">
+          <div className="p-5 rounded-2xl bg-slate-50 dark:bg-[#14223A]/50 border border-slate-100 dark:border-white/5">
             <div className="flex justify-between items-start mb-3">
               <div className="flex items-center gap-2 text-indigo-600 dark:text-indigo-400">
                 <FiPieChart size={18} />
@@ -29,7 +29,7 @@ export default function AiInsightsPanel({ investmentScore, growthPrediction, leg
                 {investmentScore.score}/100
               </div>
             </div>
-            <p className="text-sm text-slate-600 dark:text-[#B8CDF4] leading-relaxed">
+            <p className="text-sm text-slate-600 dark:text-[#B4BFBA] leading-relaxed">
               {investmentScore.summary}
             </p>
             <p className="text-xs font-semibold text-slate-500 mt-3 uppercase tracking-wider">
@@ -40,7 +40,7 @@ export default function AiInsightsPanel({ investmentScore, growthPrediction, leg
 
         {/* Growth Prediction */}
         {growthPrediction && (
-          <div className="p-5 rounded-2xl bg-slate-50 dark:bg-[#112240]/50 border border-slate-100 dark:border-white/5">
+          <div className="p-5 rounded-2xl bg-slate-50 dark:bg-[#14223A]/50 border border-slate-100 dark:border-white/5">
             <div className="flex justify-between items-start mb-3">
               <div className="flex items-center gap-2 text-emerald-600 dark:text-emerald-400">
                 <FiTrendingUp size={18} />
@@ -65,7 +65,7 @@ export default function AiInsightsPanel({ investmentScore, growthPrediction, leg
 
         {/* Legal Analysis */}
         {legalAnalysis && (
-          <div className="p-5 rounded-2xl bg-slate-50 dark:bg-[#112240]/50 border border-slate-100 dark:border-white/5">
+          <div className="p-5 rounded-2xl bg-slate-50 dark:bg-[#14223A]/50 border border-slate-100 dark:border-white/5">
             <div className="flex justify-between items-start mb-3">
               <div className="flex items-center gap-2 text-blue-600 dark:text-blue-400">
                 <FiShield size={18} />
@@ -78,7 +78,7 @@ export default function AiInsightsPanel({ investmentScore, growthPrediction, leg
                 </div>
               ) : null}
             </div>
-            <p className="text-sm text-slate-600 dark:text-[#B8CDF4] leading-relaxed mb-3">
+            <p className="text-sm text-slate-600 dark:text-[#B4BFBA] leading-relaxed mb-3">
               {legalAnalysis.riskLevel} - Initial title deed and encumbrance scan completed.
             </p>
             {legalAnalysis.issues?.length > 0 && (
@@ -93,7 +93,7 @@ export default function AiInsightsPanel({ investmentScore, growthPrediction, leg
 
         {/* Vastu Analysis */}
         {vastuAnalysis && (
-          <div className="p-5 rounded-2xl bg-slate-50 dark:bg-[#112240]/50 border border-slate-100 dark:border-white/5">
+          <div className="p-5 rounded-2xl bg-slate-50 dark:bg-[#14223A]/50 border border-slate-100 dark:border-white/5">
             <div className="flex justify-between items-start mb-3">
               <div className="flex items-center gap-2 text-orange-600 dark:text-orange-400">
                 <FiCompass size={18} />
@@ -103,13 +103,13 @@ export default function AiInsightsPanel({ investmentScore, growthPrediction, leg
                 {vastuAnalysis.vastuScore}/100
               </div>
             </div>
-            <p className="text-sm text-slate-600 dark:text-[#B8CDF4] leading-relaxed mb-2">
+            <p className="text-sm text-slate-600 dark:text-[#B4BFBA] leading-relaxed mb-2">
               <strong>Primary Facing:</strong> {vastuAnalysis.primaryFacing} - {vastuAnalysis.complianceStatus}
             </p>
             {vastuAnalysis.remedies?.length > 0 && (
               <div className="mt-3 border-t border-orange-100 dark:border-orange-900/30 pt-3">
-                <p className="text-xs font-bold text-slate-700 dark:text-[#B8CDF4] mb-1">Suggested Remedies:</p>
-                <ul className="text-xs text-slate-600 dark:text-[#B8CDF4] space-y-1 list-disc pl-4">
+                <p className="text-xs font-bold text-slate-700 dark:text-[#B4BFBA] mb-1">Suggested Remedies:</p>
+                <ul className="text-xs text-slate-600 dark:text-[#B4BFBA] space-y-1 list-disc pl-4">
                   {vastuAnalysis.remedies.map((remedy, idx) => (
                     <li key={idx}>{remedy}</li>
                   ))}

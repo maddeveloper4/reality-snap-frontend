@@ -157,7 +157,7 @@ const CustomTilesIcon = () => (
 );
 
 const categories = [
-  { id: '', name: 'All', icon: <CustomHomeIcon />, iconColor: 'text-[#0E9B00] dark:text-[#10B981]', bg: 'bg-[#F4FDF4] dark:bg-[#10B981]/10' },
+  { id: '', name: 'All', icon: <CustomHomeIcon />, iconColor: 'text-[#0E9B00] dark:text-[#0E9B00]', bg: 'bg-[#F4FDF4] dark:bg-[#0E9B00]/10' },
   { id: 'home_vastu', name: 'Home Vastu', icon: <CustomVastuIcon />, iconColor: 'text-blue-500 dark:text-blue-400', bg: 'bg-blue-50 dark:bg-blue-500/10' },
   { id: 'property_management', name: 'Property Management', icon: <CustomManagementIcon />, iconColor: 'text-purple-500 dark:text-purple-400', bg: 'bg-purple-50 dark:bg-purple-500/10' },
   { id: 'interiors', name: 'Interiors', icon: <CustomInteriorsIcon />, iconColor: 'text-teal-500 dark:text-teal-400', bg: 'bg-teal-50 dark:bg-teal-500/10' },
@@ -302,7 +302,7 @@ export default function VendorsPage() {
         <meta name="description" content="Connect with trusted property-related service providers in Hyderabad." />
       </Head>
 
-      <div className="bg-[#F4F6F9] dark:bg-[#0B1120] min-h-screen pb-20 relative">
+      <div className="bg-[#F4F6F9] dark:bg-[#0B162B] min-h-screen pb-20 relative">
 
         {/* Hero Background (Absolutely positioned behind everything) */}
         <div className="absolute top-0 left-0 right-0 h-[calc(100vh-64px)] bg-[#183129] z-0 overflow-hidden">
@@ -323,10 +323,10 @@ export default function VendorsPage() {
 
           {/* Sticky Search Bar */}
           <div className="w-[95%] max-w-[1000px] mx-auto sticky top-[120px] z-50">
-            <form onSubmit={(e) => { e.preventDefault(); fetchVendors(); setIsRatingOpen(false); }} className="w-full flex flex-col md:flex-row gap-6 items-center bg-white dark:bg-[#112240] p-6 rounded-[16px] shadow-sm">
+            <form onSubmit={(e) => { e.preventDefault(); fetchVendors(); setIsRatingOpen(false); }} className="w-full flex flex-col md:flex-row gap-6 items-center bg-white dark:bg-[#14223A] p-6 rounded-[16px] shadow-sm">
               
               {/* Inputs Container */}
-              <div className="flex-1 flex flex-col md:flex-row w-full bg-white dark:bg-[#112240] border border-[#E6E9ED] dark:border-white/5 rounded-[12px] divide-y md:divide-y-0 md:divide-x divide-[#E6E9ED] dark:divide-slate-800 shadow-sm">
+              <div className="flex-1 flex flex-col md:flex-row w-full bg-white dark:bg-[#14223A] border border-[#E6E9ED] dark:border-white/5 rounded-[12px] divide-y md:divide-y-0 md:divide-x divide-[#E6E9ED] dark:divide-slate-800 shadow-sm">
                 
                 {/* Search Location */}
                 <div className="flex-1 flex items-center px-4 relative h-[52px]">
@@ -346,19 +346,19 @@ export default function VendorsPage() {
                     className="w-full h-full flex items-center justify-between px-5 cursor-pointer"
                     onClick={() => setIsRatingOpen(!isRatingOpen)}
                   >
-                    <span className="text-sm font-bold text-[#4B566B] dark:text-[#B8CDF4]">
+                    <span className="text-sm font-bold text-[#4B566B] dark:text-[#B4BFBA]">
                       {rating ? `${rating} Stars & Up` : 'Rating'}
                     </span>
-                    <FiChevronDown className="text-[#4B566B] dark:text-[#B8CDF4]" />
+                    <FiChevronDown className="text-[#4B566B] dark:text-[#B4BFBA]" />
                   </div>
 
                   {isRatingOpen && (
-                    <div className="absolute top-full left-0 mt-2 w-full bg-white dark:bg-[#112240] border border-[#E6E9ED] dark:border-white/5 shadow-xl rounded-[12px] py-2 z-50">
-                      <div className="px-4 py-2 hover:bg-slate-50 dark:bg-[#112240]/50 cursor-pointer flex items-center justify-between" onClick={() => { setRating(''); setIsRatingOpen(false); }}>
+                    <div className="absolute top-full left-0 mt-2 w-full bg-white dark:bg-[#14223A] border border-[#E6E9ED] dark:border-white/5 shadow-xl rounded-[12px] py-2 z-50">
+                      <div className="px-4 py-2 hover:bg-slate-50 dark:bg-[#14223A]/50 cursor-pointer flex items-center justify-between" onClick={() => { setRating(''); setIsRatingOpen(false); }}>
                         <span className="text-sm font-bold text-[#1D293D] dark:text-[#F5F7F6]">All Ratings</span>
                       </div>
                       {[5, 4, 3, 2, 1].map(num => (
-                        <div key={num} className="px-4 py-2 hover:bg-slate-50 dark:bg-[#112240]/50 cursor-pointer flex items-center gap-2" onClick={() => { setRating(num.toString()); setIsRatingOpen(false); }}>
+                        <div key={num} className="px-4 py-2 hover:bg-slate-50 dark:bg-[#14223A]/50 cursor-pointer flex items-center gap-2" onClick={() => { setRating(num.toString()); setIsRatingOpen(false); }}>
                           <span className="text-sm font-bold text-[#1D293D] dark:text-[#F5F7F6]">{num}</span>
                           <div className="flex gap-0.5">
                             {[...Array(5)].map((_, i) => (
@@ -377,14 +377,14 @@ export default function VendorsPage() {
                     className="w-full h-full pl-5 pr-5 flex items-center justify-between cursor-pointer"
                     onClick={() => setIsSearchSpecOpen(!isSearchSpecOpen)}
                   >
-                    <span className={`text-sm font-bold ${searchSpec ? 'text-[#1D293D] dark:text-[#F5F7F6]' : 'text-[#4B566B] dark:text-[#B8CDF4]'}`}>
+                    <span className={`text-sm font-bold ${searchSpec ? 'text-[#1D293D] dark:text-[#F5F7F6]' : 'text-[#4B566B] dark:text-[#B4BFBA]'}`}>
                       {searchSpec || 'Specialization'}
                     </span>
                     <FiChevronDown className="text-[#4B566B]" size={16} />
                   </div>
 
                   {isSearchSpecOpen && (
-                    <div className="absolute top-full left-0 right-0 mt-2 bg-white dark:bg-[#112240] border border-[#E6E9ED] rounded-[12px] py-2 z-50 shadow-xl">
+                    <div className="absolute top-full left-0 right-0 mt-2 bg-white dark:bg-[#14223A] border border-[#E6E9ED] rounded-[12px] py-2 z-50 shadow-xl">
                       {['Residential Interiors', 'Commercial Spaces', 'Turnkey Projects'].map((spec) => (
                         <div
                           key={spec}
@@ -400,7 +400,7 @@ export default function VendorsPage() {
               </div>
 
               {/* Search Button */}
-              <button type="submit" className="w-full md:w-[120px] h-[52px] bg-white dark:bg-[#112240] border border-[#0E9B00] text-[#0E9B00] font-bold text-sm rounded-[12px] hover:bg-[#ECFCE6] transition-colors flex items-center justify-center gap-2 shrink-0 shadow-sm">
+              <button type="submit" className="w-full md:w-[120px] h-[52px] bg-white dark:bg-[#14223A] border border-[#0E9B00] text-[#0E9B00] font-bold text-sm rounded-[12px] hover:bg-[#ECFCE6] transition-colors flex items-center justify-center gap-2 shrink-0 shadow-sm">
                 <FiSearch size={16} /> Search
               </button>
             </form>
@@ -409,7 +409,7 @@ export default function VendorsPage() {
           {/* Spacer to complete hero height */}
           <div className="h-[calc(50vh-120px)]"></div>
 
-          <div className="w-full bg-[#F4F6F9] dark:bg-[#0B1120] relative z-10 pt-8">
+          <div className="w-full bg-[#F4F6F9] dark:bg-[#0B162B] relative z-10 pt-8">
             <div className="max-w-[1248px] mx-auto px-4 w-full">
 
               {/* Categories Grid */}
@@ -419,14 +419,14 @@ export default function VendorsPage() {
                     <button
                       key={cat.id || 'all'}
                       onClick={() => setSelectedCategory(cat.id)}
-                      className={`flex flex-col items-center justify-center text-center transition-all bg-white dark:bg-[#152747] rounded-[20px] p-4 h-[143px] ${i < 5 ? 'w-[calc(20%-19.2px)]' : 'w-[calc(25%-18px)]'} ${selectedCategory === cat.id ? 'border border-[#0E9B00] shadow-[0_8px_24px_0_rgba(149,157,165,0.2)] dark:shadow-none' : 'border border-slate-100 dark:border-white/10 hover:border-slate-300 dark:hover:border-white/20 shadow-[0_8px_24px_0_rgba(149,157,165,0.2)] dark:shadow-none'}`}
+                      className={`flex flex-col items-center justify-center text-center transition-all bg-white dark:bg-[#192A45] rounded-[20px] p-4 h-[143px] ${i < 5 ? 'w-[calc(20%-19.2px)]' : 'w-[calc(25%-18px)]'} ${selectedCategory === cat.id ? 'border border-[#0E9B00] shadow-[0_8px_24px_0_rgba(149,157,165,0.2)] dark:shadow-none' : 'border border-slate-100 dark:border-white/10 hover:border-slate-300 dark:hover:border-white/20 shadow-[0_8px_24px_0_rgba(149,157,165,0.2)] dark:shadow-none'}`}
                     >
                       <div className={`w-20 h-20 rounded-full flex items-center justify-center mb-3 transition-colors shrink-0 ${cat.bg}`}>
                         <div className={cat.iconColor}>
                           {cat.icon}
                         </div>
                       </div>
-                      <span className={`text-[14px] font-bold px-1 leading-tight ${selectedCategory === cat.id ? 'text-[#0E9B00] dark:text-[#10B981]' : 'text-[#626A78] dark:text-[#B8CDF4]'}`}>{cat.name}</span>
+                      <span className={`text-[14px] font-bold px-1 leading-tight ${selectedCategory === cat.id ? 'text-[#0E9B00] dark:text-[#0E9B00]' : 'text-[#626A78] dark:text-[#B4BFBA]'}`}>{cat.name}</span>
                     </button>
                   ))}
                 </div>
@@ -435,7 +435,7 @@ export default function VendorsPage() {
               <div className="flex flex-col lg:flex-row gap-8">
 
                 {/* Sidebar Filters */}
-                <div className="w-full lg:w-[280px] shrink-0 bg-white dark:bg-[#112240] rounded-[16px] shadow-[2px_0px_11px_0px_rgba(0,0,0,0.14)] border border-[#E6E9ED] dark:border-white/5 p-[20px] self-start">
+                <div className="w-full lg:w-[280px] shrink-0 bg-white dark:bg-[#14223A] rounded-[16px] shadow-[2px_0px_11px_0px_rgba(0,0,0,0.14)] border border-[#E6E9ED] dark:border-white/5 p-[20px] self-start">
                   <div className="flex items-center justify-between mb-6 border-b border-slate-200 dark:border-white/5 pb-4">
                     <h2 className="text-lg font-bold text-[#1D293D] dark:text-[#F5F7F6]">Filters</h2>
                     <button
@@ -466,7 +466,7 @@ export default function VendorsPage() {
                             <span
                               key={sub}
                               onClick={() => setSelectedSubcategories(prev => isSelected ? prev.filter(s => s !== sub) : [...prev, sub])}
-                              className={`px-3 py-1.5 rounded-full text-[10px] font-bold cursor-pointer transition-colors ${isSelected ? 'bg-[#0E9B00] text-white border border-[#0E9B00]' : 'bg-[#F8F9FA] dark:bg-[#112240] text-[#4B566B] dark:text-[#B8CDF4] border border-[#E6E9ED] dark:border-white/5 hover:border-[#0E9B00]'}`}
+                              className={`px-3 py-1.5 rounded-full text-[10px] font-bold cursor-pointer transition-colors ${isSelected ? 'bg-[#0E9B00] text-white border border-[#0E9B00]' : 'bg-[#F8F9FA] dark:bg-[#14223A] text-[#4B566B] dark:text-[#B4BFBA] border border-[#E6E9ED] dark:border-white/5 hover:border-[#0E9B00]'}`}
                             >
                               {sub}
                             </span>
@@ -485,7 +485,7 @@ export default function VendorsPage() {
                           placeholder="Search location"
                           value={locationSearch}
                           onChange={(e) => setLocationSearch(e.target.value)}
-                          className="w-full pl-8 py-2 bg-white dark:bg-[#112240] border border-[#E6E9ED] dark:border-white/5 rounded-lg text-xs font-medium text-[#1D293D] dark:text-[#F5F7F6] placeholder-[#626A78] focus:outline-none focus:border-[#0E9B00]"
+                          className="w-full pl-8 py-2 bg-white dark:bg-[#14223A] border border-[#E6E9ED] dark:border-white/5 rounded-lg text-xs font-medium text-[#1D293D] dark:text-[#F5F7F6] placeholder-[#626A78] focus:outline-none focus:border-[#0E9B00]"
                         />
                       </div>
                       <div className="flex flex-wrap gap-2">
@@ -497,7 +497,7 @@ export default function VendorsPage() {
                               <button
                                 key={loc}
                                 onClick={() => setSelectedLocations(prev => isSelected ? prev.filter(l => l !== loc) : [...prev, loc])}
-                                className={`flex items-center gap-1.5 px-3 py-1.5 rounded-full text-[10px] font-bold transition-colors ${isSelected ? 'bg-[#2B3C9B] text-white border border-[#2B3C9B]' : 'bg-[#F8F9FA] dark:bg-[#112240] text-[#4B566B] dark:text-[#B8CDF4] border border-[#E6E9ED] dark:border-white/5 hover:border-[#2B3C9B]'}`}
+                                className={`flex items-center gap-1.5 px-3 py-1.5 rounded-full text-[10px] font-bold transition-colors ${isSelected ? 'bg-[#2B3C9B] text-white border border-[#2B3C9B]' : 'bg-[#F8F9FA] dark:bg-[#14223A] text-[#4B566B] dark:text-[#B4BFBA] border border-[#E6E9ED] dark:border-white/5 hover:border-[#2B3C9B]'}`}
                               >
                                 {loc} {isSelected ? <FiCheckCircle size={10} /> : <span className="text-slate-400 font-normal">+</span>}
                               </button>
@@ -516,7 +516,7 @@ export default function VendorsPage() {
                             <span
                               key={spec}
                               onClick={() => setSelectedSpecializations(prev => isSelected ? prev.filter(s => s !== spec) : [...prev, spec])}
-                              className={`px-3 py-1.5 rounded-full text-[10px] font-bold cursor-pointer transition-colors ${isSelected ? 'bg-[#2B3C9B] text-white border border-[#2B3C9B]' : 'bg-[#F8F9FA] dark:bg-[#112240] text-[#4B566B] dark:text-[#B8CDF4] border border-[#E6E9ED] dark:border-white/5 hover:border-[#2B3C9B]'}`}
+                              className={`px-3 py-1.5 rounded-full text-[10px] font-bold cursor-pointer transition-colors ${isSelected ? 'bg-[#2B3C9B] text-white border border-[#2B3C9B]' : 'bg-[#F8F9FA] dark:bg-[#14223A] text-[#4B566B] dark:text-[#B4BFBA] border border-[#E6E9ED] dark:border-white/5 hover:border-[#2B3C9B]'}`}
                             >
                               {spec}
                             </span>
@@ -535,7 +535,7 @@ export default function VendorsPage() {
                             <button
                               key={stars}
                               onClick={() => setRating(isSelected ? '' : stars.toString())}
-                              className={`flex items-center gap-1.5 px-4 py-2.5 rounded-[12px] text-[13px] font-bold transition-colors ${isSelected ? 'bg-[#2B3C9B] text-white' : 'bg-[#F4F5F8] dark:bg-[#112240] text-[#1D293D] dark:text-[#F5F7F6] hover:bg-[#EAECEF]'}`}
+                              className={`flex items-center gap-1.5 px-4 py-2.5 rounded-[12px] text-[13px] font-bold transition-colors ${isSelected ? 'bg-[#2B3C9B] text-white' : 'bg-[#F4F5F8] dark:bg-[#14223A] text-[#1D293D] dark:text-[#F5F7F6] hover:bg-[#EAECEF]'}`}
                             >
                               <span>{stars}</span>
                               <div className="flex gap-0.5 text-[#0E9B00]">
@@ -551,7 +551,7 @@ export default function VendorsPage() {
                     <div>
                       <div className="flex justify-between items-center mb-4">
                         <h3 className="text-[13px] font-bold text-[#1D293D] dark:text-[#F5F7F6]">Price Range</h3>
-                        <span className="text-[11px] font-bold text-[#4B566B] dark:text-[#B8CDF4]">
+                        <span className="text-[11px] font-bold text-[#4B566B] dark:text-[#B4BFBA]">
                           {minPrice >= 10000000 ? `₹${(minPrice / 10000000).toFixed(1)} Cr` : minPrice >= 100000 ? `₹${(minPrice / 100000).toFixed(1)} L` : minPrice > 0 ? `₹${(minPrice / 1000).toFixed(0)} K` : '₹0'} - {maxPrice >= 10000000 ? `₹${(maxPrice / 10000000).toFixed(1)} Cr` : maxPrice >= 100000 ? `₹${(maxPrice / 100000).toFixed(1)} L` : `₹${(maxPrice / 1000).toFixed(0)} K`}
                         </span>
                       </div>
@@ -600,7 +600,7 @@ export default function VendorsPage() {
                             max="50000000"
                             value={minPrice}
                             onChange={(e) => setMinPrice(Math.min(Number(e.target.value), maxPrice))}
-                            className="w-full pl-6 pr-2 py-2 bg-[#F8F9FA] dark:bg-[#112240] border border-[#E6E9ED] dark:border-white/5 rounded-lg text-[11px] font-bold text-[#1D293D] dark:text-[#F5F7F6] focus:outline-none focus:border-[#2B3C9B]"
+                            className="w-full pl-6 pr-2 py-2 bg-[#F8F9FA] dark:bg-[#14223A] border border-[#E6E9ED] dark:border-white/5 rounded-lg text-[11px] font-bold text-[#1D293D] dark:text-[#F5F7F6] focus:outline-none focus:border-[#2B3C9B]"
                             placeholder="Min"
                           />
                         </div>
@@ -613,7 +613,7 @@ export default function VendorsPage() {
                             max="50000000"
                             value={maxPrice}
                             onChange={(e) => setMaxPrice(Math.max(Number(e.target.value), minPrice))}
-                            className="w-full pl-6 pr-2 py-2 bg-[#F8F9FA] dark:bg-[#112240] border border-[#E6E9ED] dark:border-white/5 rounded-lg text-[11px] font-bold text-[#1D293D] dark:text-[#F5F7F6] focus:outline-none focus:border-[#2B3C9B]"
+                            className="w-full pl-6 pr-2 py-2 bg-[#F8F9FA] dark:bg-[#14223A] border border-[#E6E9ED] dark:border-white/5 rounded-lg text-[11px] font-bold text-[#1D293D] dark:text-[#F5F7F6] focus:outline-none focus:border-[#2B3C9B]"
                             placeholder="Max"
                           />
                         </div>
@@ -629,10 +629,10 @@ export default function VendorsPage() {
                     <p className="text-[14px] font-bold text-[#626A78]">{total} {total === 1 ? 'result' : 'results'}</p>
                     <div className="flex items-center gap-3">
                       <span className="text-[14px] text-[#626A78]">Sort by:</span>
-                      <div className="relative border border-[#E6E9ED] rounded-[8px] bg-white dark:bg-[#112240]">
+                      <div className="relative border border-[#E6E9ED] rounded-[8px] bg-white dark:bg-[#14223A]">
                         <select className="appearance-none bg-transparent pl-4 pr-10 py-2 text-[14px] font-bold text-[#1D293D] dark:text-[#F5F7F6] focus:outline-none cursor-pointer w-full min-w-[140px]">
-                          <option className="bg-white dark:bg-[#112240] text-slate-900 dark:text-[#F5F7F6]">Recommended</option>
-                          <option className="bg-white dark:bg-[#112240] text-slate-900 dark:text-[#F5F7F6]">Highest Rated</option>
+                          <option className="bg-white dark:bg-[#14223A] text-slate-900 dark:text-[#F5F7F6]">Recommended</option>
+                          <option className="bg-white dark:bg-[#14223A] text-slate-900 dark:text-[#F5F7F6]">Highest Rated</option>
                         </select>
                         <FiChevronDown className="absolute right-3 top-1/2 -translate-y-1/2 text-[#1D293D] dark:text-[#F5F7F6] pointer-events-none" />
                       </div>
@@ -647,7 +647,7 @@ export default function VendorsPage() {
                     <>
                       <div className="flex flex-wrap gap-[24px] mb-10">
                         {displayVendors.map((vendor) => (
-                          <div key={vendor._id} className="w-full sm:w-[413px] bg-white dark:bg-[#112240] rounded-[20px] p-[20px] border border-[#E6E9ED] dark:border-white/5 shadow-[0px_6px_20px_rgba(11,32,71,0.08)] hover:shadow-lg transition-shadow flex flex-col gap-[12px] group relative shrink-0">
+                          <div key={vendor._id} className="w-full sm:w-[413px] bg-white dark:bg-[#14223A] rounded-[20px] p-[20px] border border-[#E6E9ED] dark:border-white/5 shadow-[0px_6px_20px_rgba(11,32,71,0.08)] hover:shadow-lg transition-shadow flex flex-col gap-[12px] group relative shrink-0">
 
                             {/* Top Image */}
                             <div className="h-[275px] w-full bg-slate-200 dark:bg-slate-700 relative rounded-[12px] overflow-hidden shrink-0">
@@ -669,12 +669,12 @@ export default function VendorsPage() {
                             </div>
 
                             {/* Bottom Info */}
-                            <div className="flex-1 flex flex-col bg-white dark:bg-[#112240]">
+                            <div className="flex-1 flex flex-col bg-white dark:bg-[#14223A]">
                               <div className="flex justify-between items-start mb-2">
                                 <h3 className="text-[18px] font-bold text-[#1D293D] dark:text-[#F5F7F6] truncate pr-2">{vendor.name}</h3>
                               </div>
 
-                              <div className="flex items-center gap-1.5 text-xs text-[#626A78] dark:text-[#B8CDF4] mb-3">
+                              <div className="flex items-center gap-1.5 text-xs text-[#626A78] dark:text-[#B4BFBA] mb-3">
                                 <FiStar className="text-[#FFB800] fill-[#FFB800]" size={14} />
                                 <span className="font-bold text-[#1D293D] dark:text-[#F5F7F6]">{vendor.rating ? vendor.rating.toFixed(1) : '4.4'}</span>
                                 <span>({vendor.reviewCount || 245} Reviews)</span>
@@ -709,10 +709,10 @@ export default function VendorsPage() {
 
                               <div className="mt-auto flex justify-between items-center pt-4 border-t border-dashed border-[#E6E9ED] dark:border-white/5">
                                 <div className="flex flex-col">
-                                  <p className="text-[11px] text-[#626A78] dark:text-[#B8CDF4] font-bold">Starting</p>
+                                  <p className="text-[11px] text-[#626A78] dark:text-[#B4BFBA] font-bold">Starting</p>
                                   <p className="font-bold text-[#1D293D] dark:text-[#F5F7F6] text-[16px]">{vendor.price || (vendor.pricing?.startingPrice ? `₹${vendor.pricing.startingPrice}` : '₹3 Lakhs')}</p>
                                 </div>
-                                <Link href={`/vendors/${vendor._id}`} className="px-6 py-2 bg-white dark:bg-[#112240] border border-[#0E9B00] text-[#0E9B00] font-bold text-[12px] rounded-2xl hover:bg-[#ECFCE6] transition-colors">
+                                <Link href={`/vendors/${vendor._id}`} className="px-6 py-2 bg-white dark:bg-[#14223A] border border-[#0E9B00] text-[#0E9B00] font-bold text-[12px] rounded-2xl hover:bg-[#ECFCE6] transition-colors">
                                   View Profile
                                 </Link>
                               </div>

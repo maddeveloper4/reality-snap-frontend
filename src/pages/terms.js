@@ -104,20 +104,20 @@ export default function TermsPage() {
       <Head><title>Terms of Service · Realto</title></Head>
       <div className="max-w-3xl mx-auto px-4 py-12">
         <h1 className="text-3xl font-bold text-slate-900 dark:text-[#F5F7F6] mb-2">Terms of Service</h1>
-        <p className="text-sm text-slate-500 dark:text-[#B8CDF4] mb-10">Last updated: {LAST_UPDATED}</p>
+        <p className="text-sm text-slate-500 dark:text-[#B4BFBA] mb-10">Last updated: {LAST_UPDATED}</p>
 
         <div className="space-y-8">
           {sections.map((s) => (
             <section key={s.title}>
               <h2 className="text-lg font-semibold text-slate-900 dark:text-[#F5F7F6] mb-3">{s.title}</h2>
               {s.body.map((p, i) => (
-                <p key={i} className="text-sm text-slate-600 dark:text-[#B8CDF4] leading-relaxed mb-3">{p}</p>
+                <p key={i} className="text-sm text-slate-600 dark:text-[#B4BFBA] leading-relaxed mb-3">{p}</p>
               ))}
             </section>
           ))}
         </div>
 
-        <div className="mt-12 pt-6 border-t border-slate-200 dark:border-white/5 text-sm text-slate-500 dark:text-[#B8CDF4]">
+        <div className="mt-12 pt-6 border-t border-slate-200 dark:border-white/5 text-sm text-slate-500 dark:text-[#B4BFBA]">
           See also our <Link href="/privacy" className="text-brand-600 hover:underline">Privacy Policy</Link> and <Link href="/cookies" className="text-brand-600 hover:underline">Cookie Policy</Link>.
         </div>
       </div>

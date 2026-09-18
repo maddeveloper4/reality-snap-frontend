@@ -73,8 +73,8 @@ export default function MapPropertyCard({ property }) {
     : `A stunning ${bedrooms || 4}-bedroom, ${bathrooms || 3}-bathroom villa in a peaceful suburban neighborhood...`;
 
   return (
-    <article className="group flex flex-col w-[343.5px] h-[371.91px] rounded-[11.07px] border-[0.69px] border-[#E2E8F0] dark:border-white/5 bg-white dark:bg-[#112240] p-[19.37px] gap-[5.05px] shadow-[0_2px_12px_rgba(0,0,0,0.04)] transition-all hover:shadow-lg justify-between shrink-0">
-      <Link href={link} className="block w-[303.37px] h-[176.44px] rounded-[6.92px] bg-slate-100 dark:bg-[#112240] relative overflow-hidden shrink-0">
+    <article className="group flex flex-col w-[343.5px] h-[371.91px] rounded-[11.07px] border-[0.69px] border-[#E2E8F0] dark:border-white/5 bg-white dark:bg-[#14223A] p-[19.37px] gap-[5.05px] shadow-[0_2px_12px_rgba(0,0,0,0.04)] transition-all hover:shadow-lg justify-between shrink-0">
+      <Link href={link} className="block w-[303.37px] h-[176.44px] rounded-[6.92px] bg-slate-100 dark:bg-[#14223A] relative overflow-hidden shrink-0">
         {cover ? (
           <img
             src={cover}
@@ -96,7 +96,7 @@ export default function MapPropertyCard({ property }) {
               {title || locality}
             </h3>
           </Link>
-          <p className="text-[11.5px] font-normal text-slate-400 dark:text-[#B8CDF4] line-clamp-2 leading-[150%]">
+          <p className="text-[11.5px] font-normal text-slate-400 dark:text-[#B4BFBA] line-clamp-2 leading-[150%]">
             {shortDesc}
           </p>
 
