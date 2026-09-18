@@ -295,9 +295,9 @@ export default function ProjectDetailPage() {
               </div>
 
               {/* AI Report */}
-              <div className="bg-white dark:bg-[#14223A] rounded-[20px] shadow-[0_2px_10px_rgba(0,0,0,0.03)] border border-slate-100 dark:border-white/5/50 p-6 md:p-8 relative overflow-hidden">
+              <div className="bg-white dark:bg-[#14223A] rounded-[20px] shadow-[0_2px_10px_rgba(0,0,0,0.03)] border border-slate-100 dark:border-white/5 p-6 md:p-8 relative overflow-hidden">
                 <div className="absolute top-0 right-0 w-48 h-48 bg-[#0E9B00] opacity-5 rounded-full blur-3xl -mr-10 -mt-10 z-0"></div>
-                <h3 className="text-lg font-extrabold text-[#1D293D] mb-6 flex items-center gap-2 relative z-10"><FiStar className="text-[#0E9B00]" /> AI Insights</h3>
+                <h3 className="text-lg font-extrabold text-[#1D293D] dark:text-[var(--rt-text-primary)] mb-6 flex items-center gap-2 relative z-10"><FiStar className="text-[#0E9B00]" /> AI Insights</h3>
                 
                 {reportLoading ? (
                   <div className="animate-pulse space-y-3 relative z-10">
@@ -308,35 +308,35 @@ export default function ProjectDetailPage() {
                   <div className="relative z-10">
                     <div className="flex items-end gap-3 mb-6">
                       <div className="text-5xl font-extrabold text-[#0E9B00]">{aiReport.overallScore}<span className="text-2xl text-slate-400">/10</span></div>
-                      <div className="text-[#626A78] mb-1 font-bold text-sm">Investment Score</div>
+                      <div className="text-[#626A78] dark:text-[var(--rt-text-secondary)] mb-1 font-bold text-sm">Investment Score</div>
                     </div>
-                    <p className="text-[15px] text-[#4B566B] mb-8 leading-relaxed italic border-l-4 border-[#0E9B00]/30 pl-5 py-1">"{aiReport.aiSummary}"</p>
+                    <p className="text-[15px] text-[#4B566B] dark:text-[var(--rt-text-secondary)] mb-8 leading-relaxed italic border-l-4 border-[#0E9B00]/30 pl-5 py-1">"{aiReport.aiSummary}"</p>
                     
                     <div className="grid grid-cols-2 md:grid-cols-4 gap-4 text-center mb-8">
-                      <div className="bg-[#F8F9FA] p-4 rounded-xl border border-slate-200 dark:border-white/5">
-                        <p className="text-[10px] uppercase font-bold text-[#626A78] mb-1.5 tracking-wider">Infrastructure</p>
-                        <p className="text-xl font-extrabold text-[#344186]">{aiReport.infrastructureRating}/10</p>
+                      <div className="bg-[#F8F9FA] dark:bg-[var(--rt-bg-input)] p-4 rounded-xl border border-slate-200 dark:border-white/5">
+                        <p className="text-[10px] uppercase font-bold text-[#626A78] dark:text-[var(--rt-text-tertiary)] mb-1.5 tracking-wider">Infrastructure</p>
+                        <p className="text-xl font-extrabold text-[#344186] dark:text-[var(--rt-text-primary)]">{aiReport.infrastructureRating}/10</p>
                       </div>
-                      <div className="bg-[#F8F9FA] p-4 rounded-xl border border-slate-200 dark:border-white/5">
-                        <p className="text-[10px] uppercase font-bold text-[#626A78] mb-1.5 tracking-wider">Connectivity</p>
+                      <div className="bg-[#F8F9FA] dark:bg-[var(--rt-bg-input)] p-4 rounded-xl border border-slate-200 dark:border-white/5">
+                        <p className="text-[10px] uppercase font-bold text-[#626A78] dark:text-[var(--rt-text-tertiary)] mb-1.5 tracking-wider">Connectivity</p>
                         <p className="text-xl font-extrabold text-[#0E9B00]">{aiReport.connectivityScore}/10</p>
                       </div>
-                      <div className="bg-[#F8F9FA] p-4 rounded-xl border border-slate-200 dark:border-white/5">
-                        <p className="text-[10px] uppercase font-bold text-[#626A78] mb-1.5 tracking-wider">Legal</p>
-                        <p className="text-xl font-extrabold text-[#344186]">{aiReport.legalComplianceScore}/10</p>
+                      <div className="bg-[#F8F9FA] dark:bg-[var(--rt-bg-input)] p-4 rounded-xl border border-slate-200 dark:border-white/5">
+                        <p className="text-[10px] uppercase font-bold text-[#626A78] dark:text-[var(--rt-text-tertiary)] mb-1.5 tracking-wider">Legal</p>
+                        <p className="text-xl font-extrabold text-[#344186] dark:text-[var(--rt-text-primary)]">{aiReport.legalComplianceScore}/10</p>
                       </div>
-                      <div className="bg-[#F8F9FA] p-4 rounded-xl border border-slate-200 dark:border-white/5 flex flex-col justify-center">
-                        <p className="text-[10px] uppercase font-bold text-[#626A78] mb-1.5 tracking-wider">Growth</p>
+                      <div className="bg-[#F8F9FA] dark:bg-[var(--rt-bg-input)] p-4 rounded-xl border border-slate-200 dark:border-white/5 flex flex-col justify-center">
+                        <p className="text-[10px] uppercase font-bold text-[#626A78] dark:text-[var(--rt-text-tertiary)] mb-1.5 tracking-wider">Growth</p>
                         <p className="text-sm font-extrabold text-amber-600 leading-tight line-clamp-2" title={aiReport.growthProspects}>{aiReport.growthProspects?.split(' ')[0] || 'High'}</p>
                       </div>
                     </div>
                     
                     {aiReport.highlights && aiReport.highlights.length > 0 && (
-                      <div className="bg-[#ECFCE6]/40 rounded-xl p-5 border border-[#ECFCE6]">
+                      <div className="bg-[#ECFCE6]/40 dark:bg-[var(--rt-green-surface)] rounded-xl p-5 border border-[#ECFCE6] dark:border-white/5">
                         <h4 className="text-[11px] font-bold text-[#0E9B00] uppercase tracking-wider mb-3">Key Highlights</h4>
                         <ul className="space-y-2.5">
                           {aiReport.highlights.map((h, i) => (
-                            <li key={i} className="text-[14px] text-[#1D293D] flex items-start gap-3 font-medium">
+                            <li key={i} className="text-[14px] text-[#1D293D] dark:text-[var(--rt-text-primary)] flex items-start gap-3 font-medium">
                               <span className="text-[#0E9B00] mt-1 shrink-0"><FiCheckCircle size={14} /></span>
                               <span>{h}</span>
                             </li>
