@@ -34,10 +34,10 @@ export default function PopularBuildersSection({ builders: apiBuilders = [] }) {
       
       <div className="flex flex-wrap justify-center xl:justify-between gap-6">
         {builders.map((b, i) => (
-          <Link key={i} href={`/builders/${b.id}`} className="block border border-slate-200 dark:border-white/5 rounded-[20px] overflow-hidden bg-white dark:bg-[#112240] hover:shadow-lg transition-all p-[20px] w-full md:w-[402px] min-h-[496px] flex flex-col">
-            <div className="h-[250px] relative bg-slate-100 dark:bg-[#112240] rounded-[12px] overflow-hidden shrink-0">
+          <Link key={i} href={`/builders/${b.id}`} className="block border border-slate-200 dark:border-white/5 rounded-[20px] overflow-hidden bg-white dark:bg-[#14223A] hover:shadow-lg transition-all p-[20px] w-full md:w-[402px] min-h-[496px] flex flex-col">
+            <div className="h-[250px] relative bg-slate-100 dark:bg-[#14223A] rounded-[12px] overflow-hidden shrink-0">
               <ImageWithFallback src={b.bg} className="w-full h-full object-cover" alt="Builder Project" />
-              <div className="absolute bottom-4 left-4 w-14 h-14 bg-white dark:bg-[#0D1931] rounded-[10px] shadow-sm border border-slate-100 dark:border-white/5 overflow-hidden p-2 flex items-center justify-center">
+              <div className="absolute bottom-4 left-4 w-14 h-14 bg-white dark:bg-[#101D33] rounded-[10px] shadow-sm border border-slate-100 dark:border-white/5 overflow-hidden p-2 flex items-center justify-center">
                 <ImageWithFallback src={b.logo} className="max-w-full max-h-full object-contain" alt="Logo" />
               </div>
             </div>
@@ -56,18 +56,18 @@ export default function PopularBuildersSection({ builders: apiBuilders = [] }) {
               </div>
               
               <div className="flex items-center gap-4 mt-5">
-                <div className="flex items-center gap-2 bg-[#F0FDF4] dark:bg-[#0D1931] border border-transparent dark:border-white/10 px-3 py-1.5 rounded-full">
+                <div className="flex items-center gap-2 bg-[#F0FDF4] dark:bg-[#101D33] border border-transparent dark:border-white/10 px-3 py-1.5 rounded-full">
                   <FaCheckCircle className="text-[#222222] dark:text-[#0D1931] dark:text-[#F5F7F6]" size={16} />
                   <span className="text-[14px] font-[500] leading-[21px] text-[#222222] dark:text-[#0D1931] dark:text-[#F5F7F6]">Projects: {b.projects}</span>
                 </div>
-                <div className="flex items-center gap-2 bg-[#F0FDF4] dark:bg-[#0D1931] border border-transparent dark:border-white/10 px-3 py-1.5 rounded-full">
+                <div className="flex items-center gap-2 bg-[#F0FDF4] dark:bg-[#101D33] border border-transparent dark:border-white/10 px-3 py-1.5 rounded-full">
                   <FaCheckCircle className="text-[#222222] dark:text-[#0D1931] dark:text-[#F5F7F6]" size={16} />
                   <span className="text-[14px] font-[500] leading-[21px] text-[#222222] dark:text-[#0D1931] dark:text-[#F5F7F6]">Ongoing: {b.ongoing}</span>
                 </div>
               </div>
               
               <div className="mt-auto pt-6">
-                <span className="inline-block bg-[#F0FDF4] dark:bg-[#0D1931] border border-transparent dark:border-[#0E9B00]/30 text-[#00A651] dark:text-[#4ade80] px-4 py-2 rounded-[10px] text-[14px] font-[600]">
+                <span className="inline-block bg-[#F0FDF4] dark:bg-[#101D33] border border-transparent dark:border-[#0E9B00]/30 text-[#00A651] dark:text-[#4ade80] px-4 py-2 rounded-[10px] text-[14px] font-[600]">
                   RERA Registered
                 </span>
               </div>

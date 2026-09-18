@@ -66,7 +66,7 @@ export default function MagazineSection({ articles: initialArticles = [] }) {
             className={`px-5 py-2 rounded-full text-xs font-bold whitespace-nowrap transition-colors ${
               activeCategory === cat.id 
                 ? 'bg-[#0E9B00] text-white font-[700] shadow-[0px_4px_10px_0px_rgba(14,155,0,0.3)]'
-                : 'bg-slate-50 dark:bg-[#112240] text-slate-500 dark:text-[#0D1931] dark:text-[#F5F7F6] hover:bg-slate-100 dark:hover:bg-white dark:bg-[#112240]/80'
+                : 'bg-slate-50 dark:bg-[#14223A] text-slate-500 dark:text-[#0D1931] dark:text-[#F5F7F6] hover:bg-slate-100 dark:hover:bg-white dark:bg-[#14223A]/80'
             }`}
           >
             {cat.name}
@@ -80,7 +80,7 @@ export default function MagazineSection({ articles: initialArticles = [] }) {
           <div className="grid grid-cols-1 md:grid-cols-3 gap-8">
             {articles.slice(currentPage * 3, (currentPage + 1) * 3).map((art, i) => (
               <Link href={`/magazine/${art.slug || art._id || i}`} key={i} className="group block">
-                <div className="w-full h-[240px] relative overflow-hidden rounded-[30px] bg-slate-100 dark:bg-[#112240] mb-5 shadow-[10px_10px_30px_0px_rgba(0,0,0,0.2)]">
+                <div className="w-full h-[240px] relative overflow-hidden rounded-[30px] bg-slate-100 dark:bg-[#14223A] mb-5 shadow-[10px_10px_30px_0px_rgba(0,0,0,0.2)]">
                    <ImageWithFallback 
                      src={art.image || art.coverImage || 'https://images.unsplash.com/photo-1560518883-ce09059eeffa?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80'} 
                      alt={art.title} 
@@ -114,7 +114,7 @@ export default function MagazineSection({ articles: initialArticles = [] }) {
           )}
         </>
       ) : (
-        <div className="bg-slate-50 dark:bg-[#112240] rounded-2xl p-10 text-center border border-slate-100 dark:border-white/5">
+        <div className="bg-slate-50 dark:bg-[#14223A] rounded-2xl p-10 text-center border border-slate-100 dark:border-white/5">
           <p className="text-slate-500 dark:text-[#0D1931] dark:text-[#F5F7F6] text-lg">
             {activeCategory 
               ? `No ${categories.find(c => c.id === activeCategory)?.name.toLowerCase()} available at the moment. Check back soon!`
