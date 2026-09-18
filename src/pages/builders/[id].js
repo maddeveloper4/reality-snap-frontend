@@ -166,7 +166,7 @@ export default function BuilderDetailPage() {
         <meta name="description" content={`View projects and reviews for ${builder.name} on Realto.`} />
       </Head>
 
-      <div className="bg-[#FFFFFF] min-h-screen pb-16">
+      <div className="bg-[#FFFFFF] dark:bg-[var(--rt-bg-page)] min-h-screen pb-16">
         <div className="w-full mx-auto px-4 lg:pl-[32px] lg:pr-[80px] pt-6">
 
           {/* Breadcrumb */}
@@ -196,7 +196,7 @@ export default function BuilderDetailPage() {
             <div>
               <div className="flex items-center gap-4 mb-2">
                 <h1 className="text-[32px] font-bold text-[#1D293D] dark:text-[var(--rt-text-primary)]">{builder.name}</h1>
-                {builder.isVerified && <span className="flex items-center gap-1.5 px-3 py-1 bg-[#ECFCE6] text-[#0E9B00] rounded-full text-xs font-bold"><FiCheckCircle size={14} /> Verified</span>}
+                {builder.isVerified && <span className="flex items-center gap-1.5 px-3 py-1 bg-[#ECFCE6] dark:bg-[var(--rt-green-surface)] text-[#0E9B00] rounded-full text-xs font-bold"><FiCheckCircle size={14} /> Verified</span>}
               </div>
               <p className="text-[15px] font-bold text-[#1D293D] dark:text-[var(--rt-text-primary)] flex items-center gap-1.5 mt-2">
                 <MdLocationOn className="text-[#0E9B00]" size={20} /> {builder.city || 'Location not specified'}
@@ -225,7 +225,7 @@ export default function BuilderDetailPage() {
                     { icon: <FiCheckCircle size={20} />, value: builder.totalProjects || 0, label: 'Total Projects' },
                   ].map(({ icon, value, label }, i) => (
                     <div key={i} className="flex items-center gap-3 w-[30%]" style={{ justifyContent: i === 1 ? 'center' : i === 2 ? 'flex-end' : 'flex-start' }}>
-                      <div className="w-10 h-10 rounded-full bg-[#ECFCE6] text-[#0E9B00] flex items-center justify-center shrink-0">{icon}</div>
+                      <div className="w-10 h-10 rounded-full bg-[#ECFCE6] dark:bg-[var(--rt-green-surface)] text-[#0E9B00] flex items-center justify-center shrink-0">{icon}</div>
                       <div>
                         <p className="text-[15px] font-bold text-[#1D293D] dark:text-[var(--rt-text-primary)]">{value}</p>
                         <p className="text-[12px] text-[#626A78] dark:text-[var(--rt-text-secondary)]">{label}</p>
@@ -246,7 +246,7 @@ export default function BuilderDetailPage() {
                     const [name, description] = (typeof service === 'string' ? service : service.name + (service.description ? ' || ' + service.description : '')).split(' || ');
                     return (
                       <div key={idx} className="bg-white rounded-[20px] px-6 py-10 border border-[#E9ECEF] flex flex-col items-center text-center shadow-sm h-[260px]">
-                        <div className="w-[72px] h-[72px] rounded-full bg-[#ECFCE6] text-[#0E9B00] flex items-center justify-center mb-6 shrink-0"><FiCheckCircle size={34} strokeWidth={2} /></div>
+                        <div className="w-[72px] h-[72px] rounded-full bg-[#ECFCE6] dark:bg-[var(--rt-green-surface)] text-[#0E9B00] flex items-center justify-center mb-6 shrink-0"><FiCheckCircle size={34} strokeWidth={2} /></div>
                         <h3 className="text-[15px] font-bold text-[#1D293D] dark:text-[var(--rt-text-primary)] mb-2 leading-snug">{name}</h3>
                         {description && <p className="text-[13px] text-[#626A78] dark:text-[var(--rt-text-secondary)] leading-relaxed mt-1">{description}</p>}
                       </div>
@@ -297,7 +297,7 @@ export default function BuilderDetailPage() {
                     <textarea required placeholder="Your message" rows={4} className="w-full px-4 py-2.5 bg-white border border-[#D9D9D9] rounded-[8px] text-[14px] text-[#1D293D] dark:text-[var(--rt-text-primary)] focus:outline-none focus:border-[#0E9B00] resize-none"
                       value={contactForm.message} onChange={e => setContactForm({ ...contactForm, message: e.target.value })} />
                   </div>
-                  <button type="submit" className="w-full py-3 bg-white border-2 border-[#0E9B00] hover:bg-[#ECFCE6] text-[#0E9B00] font-bold rounded-[8px] transition-colors mt-2 text-[15px]">Send Message</button>
+                  <button type="submit" className="w-full py-3 bg-white border-2 border-[#0E9B00] hover:bg-[#ECFCE6] dark:bg-[var(--rt-green-surface)] text-[#0E9B00] font-bold rounded-[8px] transition-colors mt-2 text-[15px]">Send Message</button>
                 </form>
               </div>
 

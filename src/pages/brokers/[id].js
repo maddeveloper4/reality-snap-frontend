@@ -205,8 +205,8 @@ export default function BrokerDetailPage() {
                 <div>
                   <div className="flex flex-col md:flex-row items-center md:items-start justify-between gap-4">
                     <div>
-                      <div className="inline-flex items-center gap-1.5 px-3 py-1.5 bg-white rounded-full text-[13px] font-semibold text-[#1D293D] dark:text-[var(--rt-text-primary)] mb-4">
-                        <FiCheckCircle className="text-[#0E9B00] fill-white" size={16} /> Verified
+                      <div className="inline-flex items-center gap-1.5 px-3 py-1.5 bg-[#ECFCE6] dark:bg-[var(--rt-green-surface)] rounded-full text-[13px] font-semibold text-[#0E9B00] border border-transparent dark:border-white/5 dark:text-[var(--rt-text-primary)] mb-4">
+                        <FiCheckCircle className="text-[#0E9B00] fill-[#ECFCE6] dark:fill-[var(--rt-green-surface)]" size={16} /> Verified
                       </div>
                       <h1 className="text-3xl md:text-[32px] font-bold text-white mb-1.5">{agentName}</h1>
                       <p className="text-white/80 text-[15px] mb-4">{agent.role || 'Residential Sales Consultant'}</p>
@@ -262,23 +262,23 @@ export default function BrokerDetailPage() {
 
                 <div className="flex flex-col gap-y-3 text-[13px] md:text-[14px] mt-6">
                   <div className="flex items-center gap-2">
-                    <FiCheckCircle className="text-[#0E9B00] bg-[#ECFCE6] rounded-full" size={20} />
+                    <FiCheckCircle className="text-[#0E9B00] bg-[#ECFCE6] dark:bg-[var(--rt-green-surface)] rounded-full" size={20} />
                     <div><span className="text-[#091638] dark:text-[var(--rt-text-primary)] font-bold">Specialization:</span> <span className="text-[#626A78] dark:text-[var(--rt-text-secondary)] ml-2 font-medium">Residential Sales</span></div>
                   </div>
                   <div className="flex items-center gap-2">
-                    <FiCheckCircle className="text-[#0E9B00] bg-[#ECFCE6] rounded-full" size={20} />
+                    <FiCheckCircle className="text-[#0E9B00] bg-[#ECFCE6] dark:bg-[var(--rt-green-surface)] rounded-full" size={20} />
                     <div><span className="text-[#091638] dark:text-[var(--rt-text-primary)] font-bold">Property Types:</span> <span className="text-[#626A78] dark:text-[var(--rt-text-secondary)] ml-2 font-medium">Apartment, Villa, Plot</span></div>
                   </div>
                   <div className="flex items-center gap-2">
-                    <FiCheckCircle className="text-[#0E9B00] bg-[#ECFCE6] rounded-full" size={20} />
+                    <FiCheckCircle className="text-[#0E9B00] bg-[#ECFCE6] dark:bg-[var(--rt-green-surface)] rounded-full" size={20} />
                     <div><span className="text-[#091638] dark:text-[var(--rt-text-primary)] font-bold">Languages:</span> <span className="text-[#626A78] dark:text-[var(--rt-text-secondary)] ml-2 font-medium">English, Hindi, Telugu</span></div>
                   </div>
                   <div className="flex items-center gap-2">
-                    <FiCheckCircle className="text-[#0E9B00] bg-[#ECFCE6] rounded-full" size={20} />
+                    <FiCheckCircle className="text-[#0E9B00] bg-[#ECFCE6] dark:bg-[var(--rt-green-surface)] rounded-full" size={20} />
                     <div><span className="text-[#091638] dark:text-[var(--rt-text-primary)] font-bold">RERA ID:</span> <span className="text-[#626A78] dark:text-[var(--rt-text-secondary)] ml-2 font-medium">TS/AG/2021/1258</span></div>
                   </div>
                   <div className="flex items-center gap-2">
-                    <FiCheckCircle className="text-[#0E9B00] bg-[#ECFCE6] rounded-full" size={20} />
+                    <FiCheckCircle className="text-[#0E9B00] bg-[#ECFCE6] dark:bg-[var(--rt-green-surface)] rounded-full" size={20} />
                     <div><span className="text-[#091638] dark:text-[var(--rt-text-primary)] font-bold">Member Since:</span> <span className="text-[#626A78] dark:text-[var(--rt-text-secondary)] ml-2 font-medium">Jan 2021</span></div>
                   </div>
                 </div>
@@ -292,7 +292,7 @@ export default function BrokerDetailPage() {
                 <h2 className="text-xl font-bold text-[#1D293D] dark:text-[var(--rt-text-primary)] mb-4">Areas of Expertise</h2>
                 <div className="flex flex-wrap gap-2 mb-8 mt-2">
                   {(agent.operatingLocalities && agent.operatingLocalities.length > 0 ? agent.operatingLocalities : ['Gachibowli', 'Kokapet', 'Madhapur', 'Financial District', 'Nallagandla', 'Manikonda']).map(skill => (
-                    <span key={skill} className="px-4 py-1 bg-[#ECFCE6] border border-[#BDE8B3] text-[#222222] dark:text-[var(--rt-text-secondary)] text-[13px] font-medium rounded-full">
+                    <span key={skill} className="px-4 py-1 bg-[#ECFCE6] dark:bg-[var(--rt-green-surface)] border border-[#BDE8B3] text-[#222222] dark:text-[var(--rt-text-secondary)] text-[13px] font-medium rounded-full">
                       {skill}
                     </span>
                   ))}
@@ -389,7 +389,7 @@ export default function BrokerDetailPage() {
                     </div>
                     <button
                       type="submit"
-                      className="w-full h-[48px] mt-2 bg-white dark:bg-[#14223A] border-[2px] border-[#0E9B00] text-[#0E9B00] font-bold text-[15px] rounded-[8px] hover:bg-[#ECFCE6] transition-colors"
+                      className="w-full h-[48px] mt-2 bg-white dark:bg-[#14223A] border-[2px] border-[#0E9B00] text-[#0E9B00] font-bold text-[15px] rounded-[8px] hover:bg-[#ECFCE6] dark:bg-[var(--rt-green-surface)] transition-colors"
                     >
                       Send Message
                     </button>
@@ -422,7 +422,7 @@ export default function BrokerDetailPage() {
                         ) : (
                           <div className="w-full h-full flex items-center justify-center text-slate-400 text-xs">No image</div>
                         )}
-                        <span className="absolute top-4 left-4 px-[14px] py-[6px] bg-[#ECFCE6] text-[#222222] dark:text-[var(--rt-text-secondary)] text-[14px] font-semibold rounded-[28px] shadow-sm capitalize">
+                        <span className="absolute top-4 left-4 px-[14px] py-[6px] bg-[#ECFCE6] dark:bg-[var(--rt-green-surface)] text-[#222222] dark:text-[var(--rt-text-secondary)] text-[14px] font-semibold rounded-[28px] shadow-sm capitalize">
                           {property.status || 'Residential'}
                         </span>
                       </div>
