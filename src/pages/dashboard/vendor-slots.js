@@ -77,7 +77,7 @@ export default function VendorSlotsDashboard() {
 
   if (authLoading || loading) {
     return (
-      <div className="min-h-screen bg-slate-50 dark:bg-slate-950 flex items-center justify-center">
+      <div className="min-h-screen bg-slate-50 dark:bg-[var(--rt-bg-page)] flex items-center justify-center">
         <FiLoader className="animate-spin text-brand-600" size={32} />
       </div>
     );
@@ -159,7 +159,7 @@ export default function VendorSlotsDashboard() {
                 <label className="block text-xs font-bold text-slate-900 dark:text-[#F5F7F6] mb-1.5">Date</label>
                 <input 
                   type="date" required
-                  className="w-full px-4 py-2.5 bg-slate-50 dark:bg-slate-950 border border-slate-200 dark:border-white/5 rounded-xl text-sm focus:outline-none focus:border-brand-500"
+                  className="w-full px-4 py-2.5 bg-slate-50 dark:bg-[var(--rt-bg-page)] border border-slate-200 dark:border-white/5 rounded-xl text-sm focus:outline-none focus:border-brand-500"
                   value={newSlot.date} onChange={e => setNewSlot({...newSlot, date: e.target.value})}
                   min={new Date().toISOString().split('T')[0]}
                 />
@@ -168,7 +168,7 @@ export default function VendorSlotsDashboard() {
                 <label className="block text-xs font-bold text-slate-900 dark:text-[#F5F7F6] mb-1.5">Time Slot (e.g. 10:00 AM - 11:00 AM)</label>
                 <input 
                   type="text" required placeholder="10:00 AM - 11:00 AM"
-                  className="w-full px-4 py-2.5 bg-slate-50 dark:bg-slate-950 border border-slate-200 dark:border-white/5 rounded-xl text-sm focus:outline-none focus:border-brand-500"
+                  className="w-full px-4 py-2.5 bg-slate-50 dark:bg-[var(--rt-bg-page)] border border-slate-200 dark:border-white/5 rounded-xl text-sm focus:outline-none focus:border-brand-500"
                   value={newSlot.timeSlot} onChange={e => setNewSlot({...newSlot, timeSlot: e.target.value})}
                 />
               </div>

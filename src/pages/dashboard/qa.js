@@ -180,7 +180,7 @@ export default function DashboardQA() {
             </div>
           ) : (
             filteredQuestions.map(q => (
-              <div key={q._id} className="p-6 hover:bg-slate-50 transition-colors">
+              <div key={q._id} className="p-6 hover:bg-slate-50 transition-colors dark:bg-[var(--rt-bg-page)]">
                 <div className="flex flex-col md:flex-row md:items-start justify-between gap-4 mb-4">
                   <div>
                     <div className="flex items-center gap-2 mb-2">

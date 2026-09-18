@@ -122,7 +122,7 @@ export default function AdminAuditLogs() {
                     </tr>
                   ) : (
                     logs.map((log) => (
-                      <tr key={log._id} className="hover:bg-slate-50 dark:hover:bg-slate-700/20">
+                      <tr key={log._id} className="hover:bg-slate-50 dark:hover:bg-slate-700/20 dark:bg-[var(--rt-bg-page)]">
                         <td className="px-4 py-3 text-slate-500 dark:text-[#B4BFBA] whitespace-nowrap">
                           {new Date(log.createdAt).toLocaleString()}
                         </td>

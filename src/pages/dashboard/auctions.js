@@ -97,7 +97,7 @@ export default function DashboardAuctions() {
                   </thead>
                   <tbody>
                     {auctions.map((auction) => (
-                      <tr key={auction._id} className="border-b border-slate-100 dark:border-white/5/50 hover:bg-slate-50 dark:hover:bg-slate-700/30">
+                      <tr key={auction._id} className="border-b border-slate-100 dark:border-white/5/50 hover:bg-slate-50 dark:hover:bg-slate-700/30 dark:bg-[var(--rt-bg-page)]">
                         <td className="px-4 py-4 min-w-[250px]">
                           <div className="font-bold text-slate-900 dark:text-[#F5F7F6] line-clamp-1">{auction.title}</div>
                           <div className="text-xs text-slate-500 dark:text-[#B4BFBA] line-clamp-1">{auction.property?.title || 'Unknown Property'}</div>

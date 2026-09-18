@@ -169,7 +169,7 @@ export default function BrokerDetailPage() {
         <meta name="description" content={`${agentName} — verified real estate ${agent.role || 'Agent'} on Realto.`} />
       </Head>
 
-      <div className="bg-[#F4F6F9] min-h-screen pb-16 flex relative">
+      <div className="bg-[#F4F6F9] min-h-screen pb-16 flex relative dark:bg-[var(--rt-bg-page)]">
         <div className="w-full lg:pl-[32px] lg:pr-[80px] px-4 pt-6 pb-12">
 
           {/* Breadcrumb */}

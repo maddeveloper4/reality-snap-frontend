@@ -29,7 +29,7 @@ export default function NotFoundPage() {
           <Link href="/" className="flex items-center gap-2 px-6 py-3 bg-brand-600 text-white rounded-lg font-medium hover:bg-brand-700 transition">
             <FiHome size={16} /> Back to Home
           </Link>
-          <Link href="/properties?listingType=sale" className="flex items-center gap-2 px-6 py-3 border border-slate-200 dark:border-white/5 text-slate-700 dark:text-[#F5F7F6] rounded-lg font-medium hover:bg-slate-50 dark:hover:bg-slate-800 transition">
+          <Link href="/properties?listingType=sale" className="flex items-center gap-2 px-6 py-3 border border-slate-200 dark:border-white/5 text-slate-700 dark:text-[#F5F7F6] rounded-lg font-medium hover:bg-slate-50 dark:hover:bg-slate-800 transition dark:bg-[var(--rt-bg-page)]">
             <FiSearch size={16} /> Browse Properties
           </Link>
         </div>

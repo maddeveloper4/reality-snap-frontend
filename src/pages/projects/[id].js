@@ -133,7 +133,7 @@ export default function ProjectDetailPage() {
         <title>{project.name} · Realto</title>
       </Head>
 
-      <div className="bg-white dark:bg-slate-950 min-h-screen pb-20">
+      <div className="bg-white dark:bg-[var(--rt-bg-page)] min-h-screen pb-20">
         <div className="w-full px-6 pt-8">
           
           {/* Header */}

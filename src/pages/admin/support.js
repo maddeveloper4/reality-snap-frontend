@@ -193,7 +193,7 @@ export default function AdminSupportPage() {
                 </tr>
               ) : (
                 filteredTickets.map((ticket) => (
-                  <tr key={ticket._id} className="hover:bg-slate-50 dark:hover:bg-slate-700/30 transition-colors">
+                  <tr key={ticket._id} className="hover:bg-slate-50 dark:hover:bg-slate-700/30 transition-colors dark:bg-[var(--rt-bg-page)]">
                     <td className="px-6 py-4">
                       <div className="font-medium text-slate-900 dark:text-[#F5F7F6]">{ticket.name}</div>
                       <div className="text-xs text-slate-500 dark:text-[#B4BFBA]">{ticket.email}</div>

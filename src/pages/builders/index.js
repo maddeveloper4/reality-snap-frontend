@@ -41,7 +41,7 @@ export default function BuildersPage() {
         <title>Builder Directory · Realto</title>
         <meta name="description" content="Research verified builder profiles with completed, ongoing, and upcoming projects." />
       </Head>
-      <div className="bg-white dark:bg-slate-950 min-h-screen pb-20">
+      <div className="bg-white dark:bg-[var(--rt-bg-page)] min-h-screen pb-20">
 
         <div className="w-full">
           {/* Hero Section */}
@@ -135,7 +135,7 @@ export default function BuildersPage() {
                     {/* Builder Logo (Inside the image) */}
                     <div className="absolute bottom-4 left-4 w-[76px] h-[76px] bg-white dark:bg-[#14223A] rounded-[16px] shadow-sm flex items-center justify-center overflow-hidden z-30">
                       <img src={builder.logo} alt={builder.name} className="w-full h-full object-cover" onError={(e) => { e.target.style.display = 'none'; e.target.nextSibling.style.display = 'flex' }} />
-                      <span className="hidden w-full h-full items-center justify-center bg-[#F4F6F9] text-[#1D293D] font-bold text-2xl">
+                      <span className="hidden w-full h-full items-center justify-center bg-[#F4F6F9] text-[#1D293D] font-bold text-2xl dark:bg-[var(--rt-bg-page)]">
                         {builder.name?.[0]?.toUpperCase()}
                       </span>
                     </div>

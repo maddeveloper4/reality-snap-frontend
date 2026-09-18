@@ -146,7 +146,7 @@ export default function VendorDetailPage() {
     <>
       <Head><title>{vendor.name} · Realto</title></Head>
 
-      <div className="bg-[#F4F6F9] dark:bg-slate-950 min-h-screen pb-16">
+      <div className="bg-[#F4F6F9] dark:bg-[var(--rt-bg-page)] min-h-screen pb-16">
         <div className="max-w-[1200px] mx-auto px-4 pt-6">
 
           {/* Breadcrumb */}
@@ -259,7 +259,7 @@ export default function VendorDetailPage() {
               {/* Contact Widget */}
               <div className="bg-white dark:bg-[#14223A] rounded-2xl shadow-lg border border-slate-100 dark:border-white/5 p-6">
                 <h3 className="text-lg font-bold text-[#1D293D] dark:text-[#F5F7F6] mb-4">Contact Us</h3>
-                <div className="flex items-center gap-4 p-4 bg-[#F4F6F9] dark:bg-slate-950 rounded-xl mb-6">
+                <div className="flex items-center gap-4 p-4 bg-[#F4F6F9] dark:bg-[var(--rt-bg-page)] rounded-xl mb-6">
                   <div className="w-12 h-12 bg-white dark:bg-[#14223A] rounded-full shadow-sm border border-slate-100 flex items-center justify-center text-[#1D293D] font-bold text-xl overflow-hidden">
                     {vendor.logo ? <img src={getImageUrl(vendor.logo)} className="w-full h-full object-cover" alt="" /> : vendor.name[0]}
                   </div>
@@ -276,13 +276,13 @@ export default function VendorDetailPage() {
                   ].map(({ label, key, type, placeholder }) => (
                     <div key={key}>
                       <label className="block text-xs font-bold text-[#1D293D] dark:text-[#F5F7F6] mb-1.5">{label}</label>
-                      <input type={type} required placeholder={placeholder} className="w-full px-4 py-2.5 bg-[#F4F6F9] dark:bg-slate-950 border border-slate-200 dark:border-white/5 rounded-xl text-sm focus:outline-none focus:border-[#0E9B00]"
+                      <input type={type} required placeholder={placeholder} className="w-full px-4 py-2.5 bg-[#F4F6F9] dark:bg-[var(--rt-bg-page)] border border-slate-200 dark:border-white/5 rounded-xl text-sm focus:outline-none focus:border-[#0E9B00]"
                         value={contactForm[key]} onChange={e => setContactForm({ ...contactForm, [key]: e.target.value })} />
                     </div>
                   ))}
                   <div>
                     <label className="block text-xs font-bold text-[#1D293D] dark:text-[#F5F7F6] mb-1.5">Message</label>
-                    <textarea required placeholder="I'm interested in..." rows={4} className="w-full px-4 py-3 bg-[#F4F6F9] dark:bg-slate-950 border border-slate-200 dark:border-white/5 rounded-xl text-sm focus:outline-none focus:border-[#0E9B00] resize-none"
+                    <textarea required placeholder="I'm interested in..." rows={4} className="w-full px-4 py-3 bg-[#F4F6F9] dark:bg-[var(--rt-bg-page)] border border-slate-200 dark:border-white/5 rounded-xl text-sm focus:outline-none focus:border-[#0E9B00] resize-none"
                       value={contactForm.message} onChange={e => setContactForm({ ...contactForm, message: e.target.value })} />
                   </div>
                   <button type="submit" className="w-full py-3.5 bg-white dark:bg-[#14223A] border border-[#0E9B00] hover:bg-[#ECFCE6] text-[#0E9B00] font-bold text-sm rounded-xl transition-colors">Send Message</button>

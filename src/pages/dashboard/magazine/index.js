@@ -87,7 +87,7 @@ export default function MagazineCMS() {
                       </tr>
                     ) : (
                       articles.map(article => (
-                        <tr key={article._id} className="hover:bg-slate-50 dark:hover:bg-slate-800/50 transition-colors">
+                        <tr key={article._id} className="hover:bg-slate-50 dark:hover:bg-slate-800/50 transition-colors dark:bg-[var(--rt-bg-page)]">
                           <td className="p-4">
                             <p className="font-bold text-slate-900 dark:text-[#F5F7F6] text-sm line-clamp-1">{article.title}</p>
                             <p className="text-xs text-slate-500 dark:text-[#B4BFBA] mt-1">{new Date(article.createdAt).toLocaleDateString()}</p>

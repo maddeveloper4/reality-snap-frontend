@@ -106,7 +106,7 @@ export default function AdminNewsletter() {
                     </tr>
                   ) : (
                     subscribers.map((sub, idx) => (
-                      <tr key={idx} className="hover:bg-slate-50 dark:hover:bg-slate-700/20">
+                      <tr key={idx} className="hover:bg-slate-50 dark:hover:bg-slate-700/20 dark:bg-[var(--rt-bg-page)]">
                         <td className="px-4 py-3 font-medium text-slate-900 dark:text-[#F5F7F6]">
                           {sub.email}
                         </td>

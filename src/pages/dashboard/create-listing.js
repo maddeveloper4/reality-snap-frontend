@@ -794,7 +794,7 @@ export default function CreateListingPage() {
                 Your current subscription tier does not allow any more active listings. Upgrade to a premium plan to unlock more listing slots, featured placements, and premium CRM features.
               </p>
               <div className="flex gap-3">
-                <button onClick={() => setIsUpgradeModalOpen(false)} className="flex-1 py-3.5 font-semibold rounded-xl text-slate-700 dark:text-slate-300 hover:bg-slate-50 dark:hover:bg-slate-800 transition-colors">
+                <button onClick={() => setIsUpgradeModalOpen(false)} className="flex-1 py-3.5 font-semibold rounded-xl text-slate-700 dark:text-slate-300 hover:bg-slate-50 dark:hover:bg-slate-800 transition-colors dark:bg-[var(--rt-bg-page)]">
                   Cancel
                 </button>
                 <Link href="/dashboard/subscription" className="flex-1 py-3.5 text-center font-semibold rounded-xl bg-brand-600 text-white hover:bg-brand-700 transition-colors shadow-lg shadow-brand-500/30">

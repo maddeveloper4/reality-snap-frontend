@@ -342,7 +342,7 @@ export default function DashboardSubscription() {
                 ></textarea>
               </div>
               <div className="flex justify-end gap-3">
-                <button type="button" onClick={() => setRefundId(null)} className="px-4 py-2 border rounded-lg hover:bg-slate-50 dark:hover:bg-slate-700 text-sm">Cancel</button>
+                <button type="button" onClick={() => setRefundId(null)} className="px-4 py-2 border rounded-lg hover:bg-slate-50 dark:hover:bg-slate-700 text-sm dark:bg-[var(--rt-bg-page)]">Cancel</button>
                 <button type="submit" className="px-4 py-2 bg-brand-600 text-white rounded-lg hover:bg-brand-700 text-sm">Submit Request</button>
               </div>
             </form>

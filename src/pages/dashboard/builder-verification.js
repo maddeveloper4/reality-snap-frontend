@@ -311,7 +311,7 @@ export default function BuilderVerificationPage() {
                             </button>
                           </div>
                         )}
-                        <label className="px-4 py-2 border border-slate-200 dark:border-white/5 rounded-lg text-sm font-semibold cursor-pointer hover:bg-slate-50 dark:hover:bg-slate-800 transition-colors shrink-0">
+                        <label className="px-4 py-2 border border-slate-200 dark:border-white/5 rounded-lg text-sm font-semibold cursor-pointer hover:bg-slate-50 dark:hover:bg-slate-800 transition-colors shrink-0 dark:bg-[var(--rt-bg-page)]">
                           {uploadingLogo ? 'Uploading...' : form.logo ? 'Change Logo' : 'Upload Logo'}
                           <input type="file" className="hidden" accept="image/*" onChange={handleLogoUpload} disabled={uploadingLogo} />
                         </label>
@@ -333,7 +333,7 @@ export default function BuilderVerificationPage() {
                             </button>
                           </div>
                         )}
-                        <label className="px-4 py-2 border border-slate-200 dark:border-white/5 rounded-lg text-sm font-semibold cursor-pointer hover:bg-slate-50 dark:hover:bg-slate-800 transition-colors shrink-0">
+                        <label className="px-4 py-2 border border-slate-200 dark:border-white/5 rounded-lg text-sm font-semibold cursor-pointer hover:bg-slate-50 dark:hover:bg-slate-800 transition-colors shrink-0 dark:bg-[var(--rt-bg-page)]">
                           {uploadingCover ? 'Uploading...' : form.coverImage ? 'Change Banner' : 'Upload Banner'}
                           <input type="file" className="hidden" accept="image/*" onChange={handleCoverUpload} disabled={uploadingCover} />
                         </label>

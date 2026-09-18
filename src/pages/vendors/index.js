@@ -388,7 +388,7 @@ export default function VendorsPage() {
                       {['Residential Interiors', 'Commercial Spaces', 'Turnkey Projects'].map((spec) => (
                         <div
                           key={spec}
-                          className="px-5 py-3 hover:bg-slate-50 dark:hover:bg-slate-800 cursor-pointer text-sm font-bold text-[#1D293D] dark:text-[#F5F7F6]"
+                          className="px-5 py-3 hover:bg-slate-50 dark:hover:bg-slate-800 cursor-pointer text-sm font-bold text-[#1D293D] dark:text-[#F5F7F6] dark:bg-[var(--rt-bg-page)]"
                           onClick={() => { setSearchSpec(spec); setIsSearchSpecOpen(false); }}
                         >
                           {spec}

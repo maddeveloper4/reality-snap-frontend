@@ -109,7 +109,7 @@ export default function AdminSettings() {
             <p className="text-sm text-slate-500 dark:text-[#B4BFBA] mb-4">Export platform data as CSV files.</p>
             <div className="flex flex-wrap gap-3">
               {['users', 'properties', 'leads', 'subscriptions', 'payments'].map((type) => (
-                <button key={type} onClick={() => handleExport(type)} className="px-4 py-2.5 border border-slate-200 dark:border-white/5 rounded-lg text-sm font-medium hover:bg-slate-50 dark:hover:bg-slate-700 flex items-center gap-2 capitalize"><FiDownload size={14} /> {type}</button>
+                <button key={type} onClick={() => handleExport(type)} className="px-4 py-2.5 border border-slate-200 dark:border-white/5 rounded-lg text-sm font-medium hover:bg-slate-50 dark:hover:bg-slate-700 flex items-center gap-2 capitalize dark:bg-[var(--rt-bg-page)]"><FiDownload size={14} /> {type}</button>
               ))}
             </div>
           </div>

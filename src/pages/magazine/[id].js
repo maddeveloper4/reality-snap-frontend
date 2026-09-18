@@ -212,7 +212,7 @@ export default function MagazineViewerPage() {
   };
 
   if (loading) return (
-    <div className="min-h-screen bg-[#F4F6F9] flex flex-col items-center justify-center px-4">
+    <div className="min-h-screen bg-[#F4F6F9] flex flex-col items-center justify-center px-4 dark:bg-[var(--rt-bg-page)]">
        <div className="animate-pulse w-full max-w-[1000px] h-[400px] md:h-[600px] bg-white dark:bg-[#14223A] rounded-lg shadow-sm"></div>
     </div>
   );
@@ -231,7 +231,7 @@ export default function MagazineViewerPage() {
   };
 
   return (
-    <div className="bg-[#F4F6F9] min-h-[calc(100vh-80px)] pt-6 pb-20 overflow-x-hidden">
+    <div className="bg-[#F4F6F9] min-h-[calc(100vh-80px)] pt-6 pb-20 overflow-x-hidden dark:bg-[var(--rt-bg-page)]">
       <Head>
         <title>{article.title} · Realto Magazine Viewer</title>
       </Head>

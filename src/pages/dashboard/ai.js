@@ -116,7 +116,7 @@ export default function DashboardAI() {
                         {filteredProperties.map(p => (
                           <div 
                             key={p._id || p.id}
-                            className="px-4 py-2.5 hover:bg-slate-50 dark:hover:bg-slate-700 cursor-pointer border-b border-slate-100 dark:border-white/5/50 last:border-0"
+                            className="px-4 py-2.5 hover:bg-slate-50 dark:hover:bg-slate-700 cursor-pointer border-b border-slate-100 dark:border-white/5/50 last:border-0 dark:bg-[var(--rt-bg-page)]"
                             onClick={() => handleSelectProperty(p)}
                           >
                             <div className="font-medium text-slate-900 dark:text-[#F5F7F6]">{p.title}</div>

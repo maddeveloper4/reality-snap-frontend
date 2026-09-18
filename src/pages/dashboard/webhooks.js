@@ -120,7 +120,7 @@ export default function DashboardWebhooks() {
         ) : (
           <div className="divide-y divide-slate-200 dark:divide-slate-700">
             {webhooks.map(w => (
-              <div key={w._id} className="p-6 flex flex-col md:flex-row items-start md:items-center justify-between gap-4 hover:bg-slate-50 dark:hover:bg-slate-800/50 transition-colors">
+              <div key={w._id} className="p-6 flex flex-col md:flex-row items-start md:items-center justify-between gap-4 hover:bg-slate-50 dark:hover:bg-slate-800/50 transition-colors dark:bg-[var(--rt-bg-page)]">
                 <div className="flex-1 min-w-0">
                   <div className="flex items-center gap-3 mb-1">
                     <span className="font-bold text-slate-900 dark:text-[#F5F7F6] capitalize text-lg">{w.provider} Integration</span>

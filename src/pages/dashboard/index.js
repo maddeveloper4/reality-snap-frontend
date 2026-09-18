@@ -143,7 +143,7 @@ export default function DashboardPage() {
             ) : isVendor ? (
               <div className="space-y-3">
                 {listings.map((listing) => (
-                  <div key={listing._id} className="flex items-center justify-between p-3 rounded-lg hover:bg-slate-50 dark:hover:bg-slate-700/50">
+                  <div key={listing._id} className="flex items-center justify-between p-3 rounded-lg hover:bg-slate-50 dark:hover:bg-slate-700/50 dark:bg-[var(--rt-bg-page)]">
                     <div className="flex items-center gap-3">
                       <div className="w-12 h-12 rounded-lg bg-brand-100 dark:bg-brand-900/30 text-brand-600 flex items-center justify-center overflow-hidden">
                         {listing.logo ? <img src={listing.logo} alt="" className="w-full h-full object-cover" /> : <FiBriefcase size={18} />}
@@ -163,7 +163,7 @@ export default function DashboardPage() {
             ) : (
               <div className="space-y-3">
                 {listings.map((listing) => (
-                  <div key={listing._id} className="flex items-center justify-between p-3 rounded-lg hover:bg-slate-50 dark:hover:bg-slate-700/50">
+                  <div key={listing._id} className="flex items-center justify-between p-3 rounded-lg hover:bg-slate-50 dark:hover:bg-slate-700/50 dark:bg-[var(--rt-bg-page)]">
                     <div className="flex items-center gap-3">
                       <div className="w-16 h-12 rounded-lg bg-slate-200 dark:bg-slate-700 overflow-hidden">
                         {listing.media?.[0] && <img src={listing.media[0].url} alt="" className="w-full h-full object-cover" />}
@@ -203,7 +203,7 @@ export default function DashboardPage() {
               ) : (
                 <div className="space-y-3">
                   {leads.map((lead) => (
-                    <div key={lead._id} className="flex items-center justify-between p-3 rounded-lg hover:bg-slate-50 dark:hover:bg-slate-700/50">
+                    <div key={lead._id} className="flex items-center justify-between p-3 rounded-lg hover:bg-slate-50 dark:hover:bg-slate-700/50 dark:bg-[var(--rt-bg-page)]">
                       <div>
                         <div className="text-sm font-medium text-slate-900 dark:text-[#F5F7F6]">{lead.name || lead.buyer?.name || 'Unknown Lead'}</div>
                         {lead.email && <div className="text-xs text-slate-600 dark:text-[#B4BFBA]">{lead.email}</div>}

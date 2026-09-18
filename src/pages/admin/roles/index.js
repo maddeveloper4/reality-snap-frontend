@@ -89,7 +89,7 @@ export default function AdminRolesPage() {
                     </tr>
                   ) : (
                     roles.map((role) => (
-                      <tr key={role._id} className="hover:bg-slate-50 dark:hover:bg-slate-700/30 transition-colors">
+                      <tr key={role._id} className="hover:bg-slate-50 dark:hover:bg-slate-700/30 transition-colors dark:bg-[var(--rt-bg-page)]">
                         <td className="px-6 py-4">
                           <div className="font-bold text-slate-900 dark:text-[#F5F7F6]">{role.name}</div>
                           <div className="text-xs text-slate-400 font-mono mt-0.5">{role.slug}</div>

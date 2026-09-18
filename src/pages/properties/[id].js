@@ -211,7 +211,7 @@ export default function PropertyDetailPage() {
         <title>{`${property.title} · Realto`}</title>
       </Head>
 
-      <div className="bg-white dark:bg-slate-950 min-h-screen pb-20">
+      <div className="bg-white dark:bg-[var(--rt-bg-page)] min-h-screen pb-20">
         <div className="w-full px-6 pt-8">
           {/* Header */}
           <div className="mb-6 flex flex-col md:flex-row justify-between items-start md:items-center">
