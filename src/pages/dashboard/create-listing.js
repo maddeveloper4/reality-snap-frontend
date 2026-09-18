@@ -269,6 +269,8 @@ export default function CreateListingPage() {
         propertySubType: form.propertySubType,
         listingType: form.listingType,
         price: Number(form.price),
+        deposit: Number(form.deposit) || undefined,
+        operatingExpense: Number(form.operatingExpense) || undefined,
         maintenanceFee: Number(form.maintenanceFee) || undefined,
         maintenancePeriod: form.maintenancePeriod || undefined,
         priceSheetUrl: form.priceSheet || undefined,
@@ -383,7 +385,7 @@ export default function CreateListingPage() {
             <div>
               <label className={labelClass}>Property Type <span className="text-red-500">*</span></label>
               <div className="grid grid-cols-2 md:grid-cols-3 gap-2">
-                {['residential', 'commercial', 'land', 'farmhouse', 'farm_land'].map((t) => (
+                {['residential', 'commercial', 'land', 'plot', 'farmhouse', 'farm_land'].map((t) => (
                   <button key={t} onClick={() => updateForm('propertyType', t)} className={`px-4 py-3 rounded-lg text-sm font-medium border capitalize ${form.propertyType === t ? 'border-brand-500 bg-brand-50 dark:bg-brand-900/20 text-brand-600' : 'border-slate-200 dark:border-white/5 text-slate-600 dark:text-[#B8CDF4]'}`}>
                     {t.replace('_', ' ')}
                   </button>
@@ -428,6 +430,7 @@ export default function CreateListingPage() {
               <div><label className={labelClass}>Furnishing</label><select value={form.furnishing} onChange={(e) => updateForm('furnishing', e.target.value)} className={inputClass}><option value="unfurnished">Unfurnished</option><option value="semi_furnished">Semi Furnished</option><option value="fully_furnished">Fully Furnished</option><option value="furnished">Furnished</option></select></div>
               <div><label className={labelClass}>Age</label><select value={form.age} onChange={(e) => updateForm('age', e.target.value)} className={inputClass}><option value="">Select</option><option value="under_construction">Under Construction</option><option value="less_than_1">Less than 1 year</option><option value="1_to_3">1-3 years</option><option value="3_to_5">3-5 years</option><option value="5_to_10">5-10 years</option><option value="more_than_10">10+ years</option></select></div>
             </div>
+            {!(form.propertyType === 'land' || form.propertyType === 'plot') && (
             <div>
               <label className={labelClass}>Amenities</label>
               <div className="flex flex-wrap gap-2 mb-3">
@@ -454,6 +457,7 @@ export default function CreateListingPage() {
                 }}
               />
             </div>
+            )}
 
             <div>
               <div className="flex items-center justify-between mb-2">
@@ -669,8 +673,12 @@ export default function CreateListingPage() {
             <div className="grid grid-cols-2 gap-4">
               <div><label className={labelClass}>{form.listingType === 'rent' ? 'Monthly Rent (INR)' : 'Price (INR)'} <span className="text-red-500">*</span></label><input type="number" min={1} value={form.price} onChange={(e) => updateForm('price', e.target.value)} required className={inputClass} /></div>
               {form.listingType === 'rent' && (
-                <div><label className={labelClass}>Maintenance Fee (INR)</label><input type="number" min={0} value={form.maintenanceFee} onChange={(e) => updateForm('maintenanceFee', e.target.value)} className={inputClass} placeholder="Optional" /></div>
+                <>
+                  <div><label className={labelClass}>Deposit (INR)</label><input type="number" min={0} value={form.deposit} onChange={(e) => updateForm('deposit', e.target.value)} className={inputClass} placeholder="Optional" /></div>
+                  <div><label className={labelClass}>Maintenance Fee (INR)</label><input type="number" min={0} value={form.maintenanceFee} onChange={(e) => updateForm('maintenanceFee', e.target.value)} className={inputClass} placeholder="Optional" /></div>
+                </>
               )}
+              <div><label className={labelClass}>Operating Expense (INR)</label><input type="number" min={0} value={form.operatingExpense} onChange={(e) => updateForm('operatingExpense', e.target.value)} className={inputClass} placeholder="Optional" /></div>
               <div><label className={labelClass}>Size <span className="text-red-500">*</span></label><div className="flex gap-2"><input type="number" min={1} value={form.size} onChange={(e) => updateForm('size', e.target.value)} required className={inputClass} /><select value={form.sizeUnit} onChange={(e) => updateForm('sizeUnit', e.target.value)} className="px-3 py-2 rounded-lg border border-slate-200 dark:border-white/5 bg-white dark:bg-[#112240] text-sm"><option value="sqft">sqft</option><option value="sqm">sqm</option><option value="acres">acres</option></select></div></div>
             </div>
             

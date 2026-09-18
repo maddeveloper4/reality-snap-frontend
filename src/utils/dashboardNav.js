@@ -90,7 +90,7 @@ export const VENDOR_CATEGORIES = [
   { id: 'home_loans', name: 'Home Loans' },
   { id: 'cleaning', name: 'Cleaning' },
   { id: 'packers_movers', name: 'Packers & Movers' },
-  { id: 'general_maintenance', name: 'General Maintenance' },
+  { id: 'home_essentials', name: 'Home Essentials' },
   { id: 'home_vastu', name: 'Home Vastu' },
   { id: 'property_management', name: 'Property Management' },
   { id: 'interiors', name: 'Interiors' },

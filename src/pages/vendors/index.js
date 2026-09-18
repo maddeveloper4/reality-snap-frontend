@@ -157,15 +157,15 @@ const CustomTilesIcon = () => (
 );
 
 const categories = [
-  { id: '', name: 'All', icon: <CustomHomeIcon />, iconColor: 'text-[#0E9B00]', bg: 'bg-[#F4FDF4]' },
-  { id: 'home_vastu', name: 'Home Vastu', icon: <CustomVastuIcon />, iconColor: 'text-blue-500', bg: 'bg-blue-50' },
-  { id: 'property_management', name: 'Property Management', icon: <CustomManagementIcon />, iconColor: 'text-purple-500', bg: 'bg-purple-50' },
-  { id: 'interiors', name: 'Interiors', icon: <CustomInteriorsIcon />, iconColor: 'text-teal-500', bg: 'bg-teal-50' },
-  { id: 'legal_analysis', name: 'Legal Analysis', icon: <CustomLegalIcon />, iconColor: 'text-slate-600', bg: 'bg-slate-100' },
-  { id: 'furniture', name: 'Furniture', icon: <CustomFurnitureIcon />, iconColor: 'text-rose-500', bg: 'bg-rose-50' },
-  { id: 'electrical', name: 'Electrical', icon: <CustomElectricalIcon />, iconColor: 'text-yellow-600', bg: 'bg-yellow-50' },
-  { id: 'decor', name: 'Decor', icon: <CustomDecorIcon />, iconColor: 'text-indigo-500', bg: 'bg-indigo-50' },
-  { id: 'flooring_tiles', name: 'Flooring & Tiles', icon: <CustomTilesIcon />, iconColor: 'text-emerald-500', bg: 'bg-emerald-50' },
+  { id: '', name: 'All', icon: <CustomHomeIcon />, iconColor: 'text-[#0E9B00] dark:text-[#10B981]', bg: 'bg-[#F4FDF4] dark:bg-[#10B981]/10' },
+  { id: 'home_vastu', name: 'Home Vastu', icon: <CustomVastuIcon />, iconColor: 'text-blue-500 dark:text-blue-400', bg: 'bg-blue-50 dark:bg-blue-500/10' },
+  { id: 'property_management', name: 'Property Management', icon: <CustomManagementIcon />, iconColor: 'text-purple-500 dark:text-purple-400', bg: 'bg-purple-50 dark:bg-purple-500/10' },
+  { id: 'interiors', name: 'Interiors', icon: <CustomInteriorsIcon />, iconColor: 'text-teal-500 dark:text-teal-400', bg: 'bg-teal-50 dark:bg-teal-500/10' },
+  { id: 'legal_analysis', name: 'Legal Analysis', icon: <CustomLegalIcon />, iconColor: 'text-slate-600 dark:text-slate-300', bg: 'bg-slate-100 dark:bg-slate-500/20' },
+  { id: 'furniture', name: 'Furniture', icon: <CustomFurnitureIcon />, iconColor: 'text-rose-500 dark:text-rose-400', bg: 'bg-rose-50 dark:bg-rose-500/10' },
+  { id: 'electrical', name: 'Electrical', icon: <CustomElectricalIcon />, iconColor: 'text-yellow-600 dark:text-yellow-400', bg: 'bg-yellow-50 dark:bg-yellow-500/10' },
+  { id: 'decor', name: 'Decor', icon: <CustomDecorIcon />, iconColor: 'text-indigo-500 dark:text-indigo-400', bg: 'bg-indigo-50 dark:bg-indigo-500/10' },
+  { id: 'flooring_tiles', name: 'Flooring & Tiles', icon: <CustomTilesIcon />, iconColor: 'text-emerald-500 dark:text-emerald-400', bg: 'bg-emerald-50 dark:bg-emerald-500/10' },
 ];
 
 export default function VendorsPage() {
@@ -419,14 +419,14 @@ export default function VendorsPage() {
                     <button
                       key={cat.id || 'all'}
                       onClick={() => setSelectedCategory(cat.id)}
-                      className={`flex flex-col items-center justify-center text-center transition-all bg-white dark:bg-[#112240] rounded-[20px] p-4 h-[143px] ${i < 5 ? 'w-[calc(20%-19.2px)]' : 'w-[calc(25%-18px)]'} ${selectedCategory === cat.id ? 'border border-[#0E9B00] shadow-[0_8px_24px_0_rgba(149,157,165,0.2)]' : 'border border-slate-100 dark:border-white/5 hover:border-slate-300 dark:border-white/5 shadow-[0_8px_24px_0_rgba(149,157,165,0.2)]'}`}
+                      className={`flex flex-col items-center justify-center text-center transition-all bg-white dark:bg-[#152747] rounded-[20px] p-4 h-[143px] ${i < 5 ? 'w-[calc(20%-19.2px)]' : 'w-[calc(25%-18px)]'} ${selectedCategory === cat.id ? 'border border-[#0E9B00] shadow-[0_8px_24px_0_rgba(149,157,165,0.2)] dark:shadow-none' : 'border border-slate-100 dark:border-white/10 hover:border-slate-300 dark:hover:border-white/20 shadow-[0_8px_24px_0_rgba(149,157,165,0.2)] dark:shadow-none'}`}
                     >
                       <div className={`w-20 h-20 rounded-full flex items-center justify-center mb-3 transition-colors shrink-0 ${cat.bg}`}>
                         <div className={cat.iconColor}>
                           {cat.icon}
                         </div>
                       </div>
-                      <span className={`text-[14px] font-bold px-1 leading-tight ${selectedCategory === cat.id ? 'text-[#0E9B00]' : 'text-[#626A78]'}`}>{cat.name}</span>
+                      <span className={`text-[14px] font-bold px-1 leading-tight ${selectedCategory === cat.id ? 'text-[#0E9B00] dark:text-[#10B981]' : 'text-[#626A78] dark:text-[#B8CDF4]'}`}>{cat.name}</span>
                     </button>
                   ))}
                 </div>
