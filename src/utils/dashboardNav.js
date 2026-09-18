@@ -91,6 +91,14 @@ export const VENDOR_CATEGORIES = [
   { id: 'cleaning', name: 'Cleaning' },
   { id: 'packers_movers', name: 'Packers & Movers' },
   { id: 'general_maintenance', name: 'General Maintenance' },
+  { id: 'home_vastu', name: 'Home Vastu' },
+  { id: 'property_management', name: 'Property Management' },
+  { id: 'interiors', name: 'Interiors' },
+  { id: 'legal_analysis', name: 'Legal Analysis' },
+  { id: 'furniture', name: 'Furniture' },
+  { id: 'electrical', name: 'Electrical' },
+  { id: 'decor', name: 'Decor' },
+  { id: 'flooring_tiles', name: 'Flooring & Tiles' },
 ];
 
 export const VENDOR_PRICING_TYPES = [
