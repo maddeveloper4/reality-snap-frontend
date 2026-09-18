@@ -198,6 +198,38 @@
   }
 }
 
+/* ============================================================
+   DARK MODE LEGACY TAILWIND OVERRIDE BRIDGE
+   Maps all legacy dark:bg-slate-* classes to our colour tokens
+   so every component automatically gets the right colour
+   without needing file-by-file edits.
+   ============================================================ */
+.dark {
+  /* Input-level backgrounds (slate-800, slate-900) → Input Background #101D33 */
+  --tw-bg-slate-800: var(--rt-bg-input);
+  --tw-bg-slate-900: var(--rt-bg-page);
+
+  /* Skeleton / placeholder shimmer (slate-700) → Section Background #0E1A30 */
+  --tw-bg-slate-700: var(--rt-bg-section);
+}
+
+/* Force Tailwind slate dark backgrounds to use our tokens in dark mode.
+   Using :where() to keep specificity low so component overrides still win. */
+.dark :where(.dark\:bg-slate-800) { background-color: var(--rt-bg-input) !important; }
+.dark :where(.dark\:bg-slate-700) { background-color: var(--rt-bg-section) !important; }
+.dark :where(.dark\:bg-slate-900) { background-color: var(--rt-bg-page) !important; }
+.dark :where(.dark\:bg-\[#112240\]) { background-color: var(--rt-bg-card) !important; }
+.dark :where(.dark\:bg-\[#0D1931\]) { background-color: var(--rt-bg-input) !important; }
+
+/* Borders */
+.dark :where(.dark\:border-slate-700) { border-color: var(--rt-border) !important; }
+.dark :where(.dark\:border-slate-800) { border-color: var(--rt-border-strong) !important; }
+
+/* Text */
+.dark :where(.dark\:text-slate-400) { color: var(--rt-text-secondary) !important; }
+.dark :where(.dark\:text-slate-200) { color: var(--rt-text-primary) !important; }
+.dark :where(.dark\:text-slate-300) { color: var(--rt-text-secondary) !important; }
+
 .gradient-primary {
   background: linear-gradient(135deg, #0ea800 0%, #1b7b10 100%);
 }
