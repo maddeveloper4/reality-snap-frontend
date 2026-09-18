@@ -28,6 +28,7 @@ export default function DashboardLeads() {
   const [searchTerm, setSearchTerm] = useState('');
   const [startDate, setStartDate] = useState('');
   const [endDate, setEndDate] = useState('');
+  const [draggedLeadId, setDraggedLeadId] = useState(null);
 
   const [debouncedSearch, setDebouncedSearch] = useState('');
 
@@ -222,7 +223,18 @@ export default function DashboardLeads() {
                   });
                   
                   return (
-                    <div key={col.id} className="flex flex-col min-w-[280px] w-full md:w-[280px] snap-center">
+                    <div 
+                      key={col.id} 
+                      className="flex flex-col min-w-[280px] w-full md:w-[280px] snap-center"
+                      onDragOver={(e) => e.preventDefault()}
+                      onDrop={(e) => {
+                        e.preventDefault();
+                        if (draggedLeadId) {
+                          handleStatusUpdate(draggedLeadId, col.id);
+                          setDraggedLeadId(null);
+                        }
+                      }}
+                    >
                       {/* Column Header */}
                       <div className={`px-4 py-3 rounded-lg border-t-2 shadow-sm mb-4 flex items-center justify-between ${col.color}`}>
                         <h3 className="font-bold text-sm uppercase tracking-wider">{col.label}</h3>
@@ -232,7 +244,13 @@ export default function DashboardLeads() {
                       {/* Column Cards */}
                       <div className="flex-1 space-y-3">
                         {colLeads.map(lead => (
-                          <div key={lead._id} className="bg-white dark:bg-[#112240] rounded-xl border border-slate-200 dark:border-white/5 p-4 shadow-sm hover:shadow-md transition-shadow group">
+                          <div 
+                            key={lead._id} 
+                            draggable
+                            onDragStart={() => setDraggedLeadId(lead._id)}
+                            onDragEnd={() => setDraggedLeadId(null)}
+                            className={`bg-white dark:bg-[#112240] rounded-xl border p-4 shadow-sm hover:shadow-md transition-shadow group cursor-grab active:cursor-grabbing ${draggedLeadId === lead._id ? 'opacity-50 border-brand-500' : 'border-slate-200 dark:border-white/5'}`}
+                          >
                             <div className="flex justify-between items-start mb-2">
                               <h4 className="font-bold text-slate-900 dark:text-white text-sm">{lead.name}</h4>
                               <span className="text-[10px] font-bold text-slate-400 bg-slate-100 dark:bg-[#112240] px-2 py-1 rounded-full uppercase tracking-wide">
