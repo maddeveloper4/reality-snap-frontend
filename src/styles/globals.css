@@ -75,7 +75,13 @@
   --font-serif: "Inter", ui-sans-serif, system-ui, -apple-system, "Segoe UI", sans-serif;
 }
 
+/* ============================================================
+   REALTO SEMANTIC TOKEN SYSTEM — from docs/color-system.md
+   Use var(--rt-*) everywhere instead of hardcoded hex values.
+   Light ↔ Dark switching is automatic via .dark class.
+   ============================================================ */
 :root {
+  /* ── Legacy compat (still used in a few places) ── */
   --primary: #0e9a00;
   --primary-dark: #0b7d00;
   --primary-light: #35bd20;
@@ -84,30 +90,87 @@
   --success: #0e9a00;
   --warning: #ffc350;
   --danger: #ff5328;
-  --background: #ffffff;
-  --foreground: #3c475b;
-  --card: #ffffff;
-  --card-foreground: #3c475b;
-  --muted: #fafbfc;
-  --muted-foreground: #626a78;
-  --border: #e6e9ed;
+
+  /* ── Backgrounds ── */
+  --rt-bg-page:     #ffffff;    /* Page canvas */
+  --rt-bg-section:  #f8fafc;    /* Secondary sections */
+  --rt-bg-card:     #ffffff;    /* Cards, modals */
+  --rt-bg-elevated: #f1f5f9;    /* Dropdowns, popovers */
+  --rt-bg-input:    #f8fafc;    /* Inputs, selects */
+
+  /* ── Borders ── */
+  --rt-border:        #e6e9ed;  /* Default card/input outlines */
+  --rt-border-strong: #cbd5e1;  /* Emphasised borders */
+  --rt-divider:       #e2e8f0;  /* Section dividers */
+
+  /* ── Text ── */
+  --rt-text-primary:   #0D1931; /* Headings, labels, numbers */
+  --rt-text-secondary: #4b566b; /* Descriptions, body copy */
+  --rt-text-tertiary:  #626a78; /* Placeholders, meta */
+  --rt-text-disabled:  #a9afba; /* Disabled only */
+
+  /* ── Brand green ── */
+  --rt-green:         #0E9B00;  /* Primary CTA / brand */
+  --rt-green-active:  #0FB500;  /* Hover / active / highlight */
+  --rt-green-surface: #ebfbe6;  /* Tag / chip backgrounds */
+
+  /* ── Status ── */
+  --rt-error:   #EF4444;
+  --rt-warning: #F5A623;
+
+  /* ── Legacy var() aliases for existing code ── */
+  --background:      var(--rt-bg-page);
+  --foreground:      var(--rt-text-primary);
+  --card:            var(--rt-bg-card);
+  --card-foreground: var(--rt-text-primary);
+  --muted:           var(--rt-bg-section);
+  --muted-foreground:var(--rt-text-tertiary);
+  --border:          var(--rt-border);
 }
 
 .dark {
-  --background: #0B162B;      /* Page Background */
-  --foreground: #F5F7F6;      /* Primary Text */
-  --card: #14223A;            /* Card / Surface */
-  --card-foreground: #F5F7F6; /* Primary Text */
-  --muted: #0E1A30;           /* Section Background */
-  --muted-foreground: #B4BFBA; /* Secondary Text */
-  --border: #30415A;          /* Default Border / Stroke */
+  /* ── Backgrounds ── */
+  --rt-bg-page:     #0B162B;    /* Page Background */
+  --rt-bg-section:  #0E1A30;    /* Section Background */
+  --rt-bg-card:     #14223A;    /* Card / Surface */
+  --rt-bg-elevated: #192A45;    /* Dropdowns, popovers */
+  --rt-bg-input:    #101D33;    /* Input fields */
+
+  /* ── Borders ── */
+  --rt-border:        #30415A;  /* Default Border / Stroke */
+  --rt-border-strong: #40536D;  /* Strong Border / Stroke */
+  --rt-divider:       #23344D;  /* Divider */
+
+  /* ── Text ── */
+  --rt-text-primary:   #F5F7F6; /* Primary Text */
+  --rt-text-secondary: #B4BFBA; /* Secondary Text */
+  --rt-text-tertiary:  #87938E; /* Tertiary / Metadata */
+  --rt-text-disabled:  #5F6A65; /* Disabled Text */
+
+  /* ── Brand green (same in both modes) ── */
+  --rt-green:         #0E9B00;
+  --rt-green-active:  #0FB500;
+  --rt-green-surface: #0A2A07;
+
+  /* ── Status (same in both modes) ── */
+  --rt-error:   #EF4444;
+  --rt-warning: #F5A623;
+
+  /* ── Legacy aliases auto-update via cascade ── */
+  --background:      var(--rt-bg-page);
+  --foreground:      var(--rt-text-primary);
+  --card:            var(--rt-bg-card);
+  --card-foreground: var(--rt-text-primary);
+  --muted:           var(--rt-bg-section);
+  --muted-foreground:var(--rt-text-secondary);
+  --border:          var(--rt-border);
 }
 
 @layer base {
   body {
     margin: 0;
-    background-color: var(--background);
-    color: var(--foreground);
+    background-color: var(--rt-bg-page);
+    color: var(--rt-text-primary);
     font-family: "Inter", ui-sans-serif, system-ui, -apple-system, "Segoe UI", sans-serif !important;
     -webkit-font-smoothing: antialiased;
     text-rendering: optimizeLegibility;
@@ -118,10 +181,21 @@
     font-family: "Inter", ui-sans-serif, system-ui, -apple-system, "Segoe UI", sans-serif !important;
     font-weight: 700 !important;
     letter-spacing: -0.02em;
-    color: var(--secondary);
+    color: var(--rt-text-primary);
   }
 
-  .dark h1, .dark h2, .dark h3, .dark h4 { color: #F5F7F6; }
+  /* Inputs & selects use the rt-bg-input token automatically */
+  input:not([type="checkbox"]):not([type="radio"]):not([type="range"]):not([type="submit"]):not([type="button"]):not([type="file"]),
+  textarea,
+  select {
+    background-color: var(--rt-bg-input);
+    color: var(--rt-text-primary);
+    border-color: var(--rt-border);
+  }
+
+  input::placeholder, textarea::placeholder {
+    color: var(--rt-text-tertiary);
+  }
 }
 
 .gradient-primary {

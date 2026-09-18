@@ -4,7 +4,7 @@ import ImageWithFallback from '@/components/common/ImageWithFallback';
 export default function WhyChooseUsSection() {
   return (
     <div className="py-24 px-4 bg-white dark:bg-[#0B162B]">
-      <div className="max-w-[1440px] mx-auto px-4 lg:px-20 flex flex-col lg:flex-row gap-16 items-center">
+      <div className="max-w-[1440px] mx-auto px-4 lg:px-20 flex flex-c+ol lg:flex-row gap-16 items-center">
         {/* Left Side: Text and Image */}
         <div className="flex-1 w-full text-center lg:text-left">
           <h2 className="text-[28px] md:text-[32px] font-extrabold text-[#0D1931] dark:text-[#F5F7F6] mb-6">
