@@ -30,7 +30,27 @@ export default function DashboardQA() {
   const fetchQAData = async () => {
     try {
       setLoading(true);
-      const targetId = user.profileId || user.id;
+      
+      let targetId = user._id;
+
+      if (user.role === 'builder') {
+        const { data } = await builderAPI.getMyProfile();
+        targetId = data.data?._id;
+      } else if (user.role === 'vendor') {
+        const { data } = await vendorAPI.getMyProfile();
+        targetId = data.data?._id;
+      } else if (user.role === 'agent') {
+        const { data } = await agentAPI.getAll({ user: user._id });
+        if (data.data && data.data.length > 0) {
+          targetId = data.data[0]._id;
+        }
+      }
+
+      if (!targetId) {
+         setLoading(false);
+         return;
+      }
+
       const [statsRes, questionsRes] = await Promise.all([
         qaAPI.getStats(user.role, targetId),
         qaAPI.getQuestions({ targetType: user.role, targetId })
