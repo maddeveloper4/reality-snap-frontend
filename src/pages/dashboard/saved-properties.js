@@ -184,7 +184,7 @@ export default function SavedPage() {
           </button>
         </div> */}
 
-         <h2 className="text-xl font-semibold text-[#1D293D] mb-4">{stats.total || properties.length} Saved Properties</h2>
+         <h2 className="text-xl font-semibold text-[#1D293D] dark:text-[#B8CDF4] mb-4">{stats.total || properties.length} Saved Properties</h2>
 
         {loading && properties.length === 0 ? (
           <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-6">
