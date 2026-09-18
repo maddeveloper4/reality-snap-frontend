@@ -279,7 +279,7 @@ export default function Navbar() {
                 <span className="text-xs font-semibold">{langLabels[lang] || 'EN'}</span>
               </button>
               {langOpen && (
-                <div className="absolute right-0 mt-2 w-32 bg-white dark:bg-[#14223A] rounded-xl shadow-lg border border-ink-100 dark:border-white/10 py-1 animate-slide-up z-50">
+                <div className="absolute right-0 mt-2 w-32 bg-white dark:bg-[#192A45] rounded-xl shadow-lg border border-ink-100 dark:border-white/10 py-1 animate-slide-up z-50">
                   {Object.entries(langLabels).map(([code, label]) => (
                     <button
                       key={code}
@@ -312,7 +312,7 @@ export default function Navbar() {
                     <FiChevronDown size={14} className="text-ink-300 hidden sm:block" />
                   </button>
                   {profileOpen && (
-                    <div className="absolute right-0 mt-2 w-56 bg-white dark:bg-[#14223A] rounded-xl shadow-lg border border-ink-100 dark:border-white/10 py-2 animate-slide-up z-50">
+                    <div className="absolute right-0 mt-2 w-56 bg-white dark:bg-[#192A45] rounded-xl shadow-lg border border-ink-100 dark:border-white/10 py-2 animate-slide-up z-50">
                       <div className="px-4 py-2 border-b border-ink-100 dark:border-white/10">
                         <div className="flex items-center gap-2">
                           <p className="text-sm font-medium text-ink-900 dark:text-[#F5F7F6]">{user.name}</p>
