@@ -5,7 +5,7 @@ export default function AIPoweredSearch({ onClick }) {
   return (
     <button 
       onClick={onClick}
-      className="group w-full max-w-sm bg-white dark:bg-[#112240] rounded-xl shadow-sm hover:shadow-md border border-slate-100 dark:border-white/5 hover:border-[#0E9B00]/30 p-5 flex flex-col items-start text-left transition-all duration-300"
+      className="group w-full max-w-sm bg-white dark:bg-[#14223A] rounded-xl shadow-sm hover:shadow-md border border-slate-100 dark:border-white/5 hover:border-[#0E9B00]/30 p-5 flex flex-col items-start text-left transition-all duration-300"
     >
       <div className="w-10 h-10 rounded-full bg-[#ECFCE6] flex items-center justify-center mb-4 group-hover:scale-110 transition-transform duration-300">
         <FiZap className="text-[#0E9B00]" size={20} />

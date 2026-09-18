@@ -6,7 +6,7 @@ export default function RecommendedForYouSection({ recommendations }) {
   if (!recommendations || recommendations.length === 0) return null;
 
   return (
-    <section className="py-16 bg-gradient-to-b from-brand-50 to-white relative overflow-hidden">
+    <section className="py-16 relative overflow-hidden" style={{ background: 'var(--rt-bg-section)' }}>
       <div className="absolute -top-40 -right-40 w-80 h-80 bg-brand-200/40 rounded-full blur-3xl z-0 pointer-events-none"></div>
       
       <div className="max-w-[1440px] mx-auto px-4 lg:px-20 relative z-10">
@@ -18,8 +18,8 @@ export default function RecommendedForYouSection({ recommendations }) {
               </div>
               <span className="text-sm font-bold text-brand-600 uppercase tracking-wider">AI Powered</span>
             </div>
-            <h2 className="text-3xl font-bold text-slate-900 dark:text-[#F5F7F6] mb-2">Recommended For You</h2>
-            <p className="text-slate-600 dark:text-[#F5F7F6] max-w-2xl">Based on your search history and preferences, our AI suggests these properties might be a perfect match.</p>
+            <h2 className="text-3xl font-bold mb-2" style={{ color: 'var(--rt-text-primary)' }}>Recommended For You</h2>
+            <p className="max-w-2xl" style={{ color: 'var(--rt-text-secondary)' }}>Based on your search history and preferences, our AI suggests these properties might be a perfect match.</p>
           </div>
           <Link href="/properties" className="mt-4 md:mt-0 text-brand-600 font-bold hover:text-brand-700 flex items-center gap-1 group text-sm">
             See all matches <FiArrowRight className="group-hover:translate-x-1 transition-transform" />

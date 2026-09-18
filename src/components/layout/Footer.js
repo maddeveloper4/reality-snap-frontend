@@ -8,7 +8,7 @@ import { useLanguage } from '@/context/LanguageContext';
 export default function Footer() {
   const { t } = useLanguage();
   return (
-    <footer className="bg-[#EFFEFF] dark:bg-[#112240] border-t border-slate-200 dark:border-white/5 text-[#4B566B] dark:text-[#B8CDF4]">
+    <footer className="bg-[#EFFEFF] dark:bg-[#14223A] border-t border-slate-200 dark:border-white/5 text-[#4B566B] dark:text-[#B8CDF4]">
       <div className="max-w-7xl mx-auto px-4 py-12">
         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-12 gap-8 lg:gap-12">
             

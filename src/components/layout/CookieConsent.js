@@ -40,7 +40,7 @@ export default function CookieConsent() {
 
   return (
     <div className="fixed inset-x-0 bottom-0 z-[9999] p-3 sm:p-4">
-      <div className="max-w-4xl mx-auto bg-white dark:bg-[#112240] rounded-2xl shadow-2xl border border-slate-200 dark:border-white/5 overflow-hidden">
+      <div className="max-w-4xl mx-auto bg-white dark:bg-[#14223A] rounded-2xl shadow-2xl border border-slate-200 dark:border-white/5 overflow-hidden">
         <div className="p-5 sm:p-6">
           <div className="flex items-start gap-4">
             <div className="hidden sm:flex w-10 h-10 shrink-0 rounded-xl bg-brand-50 dark:bg-brand-900/30 items-center justify-center">

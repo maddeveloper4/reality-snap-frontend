@@ -149,7 +149,7 @@ export default function Navbar() {
                       </button>
 
                       <div className="absolute top-full left-0 pt-4 opacity-0 invisible group-hover:opacity-100 group-hover:visible transition-all duration-200 z-50 w-48">
-                        <div className="bg-white dark:bg-[#192A45] rounded-2xl shadow-xl border border-ink-100 dark:border-[#30415A] p-3 flex flex-col gap-1">
+                        <div className="bg-[var(--rt-bg-card)] dark:bg-[#192A45] rounded-2xl shadow-xl border border-ink-100 dark:border-[#30415A] p-3 flex flex-col gap-1">
                           {[
                             { label: 'Sell Property', href: '/dashboard/create-listing' },
                             { label: 'Projects', href: '/projects' },
@@ -279,7 +279,7 @@ export default function Navbar() {
                 <span className="text-xs font-semibold">{langLabels[lang] || 'EN'}</span>
               </button>
               {langOpen && (
-                <div className="absolute right-0 mt-2 w-32 bg-white dark:bg-[#112240] rounded-xl shadow-lg border border-ink-100 dark:border-white/10 py-1 animate-slide-up z-50">
+                <div className="absolute right-0 mt-2 w-32 bg-white dark:bg-[#14223A] rounded-xl shadow-lg border border-ink-100 dark:border-white/10 py-1 animate-slide-up z-50">
                   {Object.entries(langLabels).map(([code, label]) => (
                     <button
                       key={code}
@@ -312,7 +312,7 @@ export default function Navbar() {
                     <FiChevronDown size={14} className="text-ink-300 hidden sm:block" />
                   </button>
                   {profileOpen && (
-                    <div className="absolute right-0 mt-2 w-56 bg-white dark:bg-[#112240] rounded-xl shadow-lg border border-ink-100 dark:border-white/10 py-2 animate-slide-up z-50">
+                    <div className="absolute right-0 mt-2 w-56 bg-white dark:bg-[#14223A] rounded-xl shadow-lg border border-ink-100 dark:border-white/10 py-2 animate-slide-up z-50">
                       <div className="px-4 py-2 border-b border-ink-100 dark:border-white/10">
                         <div className="flex items-center gap-2">
                           <p className="text-sm font-medium text-ink-900 dark:text-[#F5F7F6]">{user.name}</p>
@@ -357,7 +357,7 @@ export default function Navbar() {
       </div>
 
       {mobileOpen && (
-        <div className="lg:hidden border-t border-[var(--border)] bg-white dark:bg-[#112240] px-4 py-3 space-y-1">
+        <div className="lg:hidden border-t border-[var(--border)] bg-white dark:bg-[#14223A] px-4 py-3 space-y-1">
           {getNavLinks(user).map((link) => {
             if (link.key === 'nav.explore') {
               return (

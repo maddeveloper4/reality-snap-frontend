@@ -69,7 +69,7 @@ export default function MapPreviewSection({ properties = [] }) {
                 <Link
                   href={`/properties/${prop.slug || prop._id}`}
                   key={i}
-                  className="bg-white dark:bg-[#14223A] rounded-2xl border border-[#e6e9ed] dark:border-white/5 hover:shadow-lg transition-all group overflow-hidden flex flex-row flex-1 p-4 gap-4"
+                  className="bg-[var(--rt-bg-card)] dark:bg-[#14223A] rounded-2xl border border-[#e6e9ed] dark:border-white/5 hover:shadow-lg transition-all group overflow-hidden flex flex-row flex-1 p-4 gap-4"
                 >
                   {/* Left Side: Photo & Price overlay */}
                   <div className="w-[140px] h-full overflow-hidden bg-slate-100 dark:bg-[#14223A]/50 flex-shrink-0 rounded-[12px]">
