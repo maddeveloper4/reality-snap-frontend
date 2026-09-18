@@ -51,12 +51,26 @@ export default function AgentProfilePage() {
         setAgent(agentData);
         setEditForm(agentData);
         setTeamMembers(agentData.teamMembers || []);
-        try {
-          const compRes = await agentAPI.getCompletion(agentData._id);
-          setCompletion(compRes.data?.data?.percentage || 0);
-        } catch (e) {
-          console.error('Failed to load completion', e);
-        }
+        
+        // Calculate completion locally (10 fields)
+        const fields = [
+          agentData.agencyName,
+          agentData.licenseNumber,
+          agentData.description,
+          agentData.serviceAreas?.length > 0 ? true : false,
+          agentData.languages?.length > 0 ? true : false,
+          agentData.socialLinks?.linkedin,
+          agentData.socialLinks?.facebook,
+          agentData.logo,
+          agentData.coverImage,
+          agentData.teamMembers?.length > 0 ? true : false
+        ];
+        const filled = fields.filter(f => {
+          if (typeof f === 'string') return f.trim().length > 0;
+          return !!f;
+        }).length;
+        setCompletion(Math.round((filled / 10) * 100));
+        
       } else {
         router.replace('/dashboard/agent-verification');
       }
@@ -377,7 +391,7 @@ export default function AgentProfilePage() {
 
                 <div className="grid grid-cols-2 gap-4">
                   <div>
-                    <label className="block text-sm font-medium text-slate-700 dark:text-[#B4BFBA] mb-1">Agency Name</label>
+                    <label className="block text-sm font-medium text-slate-700 dark:text-[#B4BFBA] mb-1">Agency Name <span className="text-red-500">*</span></label>
                     <input required type="text" value={editForm.agencyName || ''} onChange={(e) => setEditForm({...editForm, agencyName: e.target.value})} className="w-full px-4 py-2 bg-slate-50 dark:bg-[#14223A] border border-slate-200 dark:border-white/5 rounded-lg focus:outline-none focus:ring-2 focus:ring-brand-500 text-slate-900 dark:text-[#F5F7F6]" />
                   </div>
                   <div>
