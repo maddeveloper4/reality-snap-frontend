@@ -24,7 +24,7 @@ export default function MapFiltersSubheader({
           onChange={(e) => setFilters({ ...filters, search: e.target.value, locality: '' })}
           onKeyDown={(e) => { if (e.key === 'Enter') handleFilter(); }}
           placeholder="Santa Monica CA"
-          className="w-full bg-transparent text-[13px] font-semibold text-[#1D293D] dark:text-white focus:outline-none placeholder-slate-400 pr-12"
+          className="w-full bg-transparent text-[13px] font-semibold text-[#1D293D] dark:text-white dark:text-white focus:outline-none placeholder-slate-400 pr-12"
         />
         <div className="absolute right-3 flex items-center gap-2">
           {(filters.search || filters.locality) && (
@@ -32,7 +32,7 @@ export default function MapFiltersSubheader({
               <FiX size={12} strokeWidth={2.5} />
             </button>
           )}
-          <FiSearch className="text-[#1D293D] dark:text-[#B8CDF4]" size={14} strokeWidth={2.5} />
+          <FiSearch className="text-[#1D293D] dark:text-white dark:text-[#B8CDF4]" size={14} strokeWidth={2.5} />
         </div>
       </div>
 
@@ -40,7 +40,7 @@ export default function MapFiltersSubheader({
       <div className="relative shrink-0">
         <button
           onClick={() => setActiveMapDropdown(activeMapDropdown === 'listingType' ? null : 'listingType')}
-          className={`h-[38px] px-4 border rounded-[20px] text-[13px] font-bold flex items-center transition-colors ${activeMapDropdown === 'listingType' ? 'bg-[#ECFCE6] border-[#0E9B00] text-[#0E9B00]' : 'border-[#E2E8F0] dark:border-white/5 bg-white dark:bg-[#112240] text-[#1D293D] dark:text-white hover:bg-slate-50'}`}
+          className={`h-[38px] px-4 border rounded-[20px] text-[13px] font-bold flex items-center transition-colors ${activeMapDropdown === 'listingType' ? 'bg-[#ECFCE6] border-[#0E9B00] text-[#0E9B00]' : 'border-[#E2E8F0] dark:border-white/5 bg-white dark:bg-[#112240] text-[#1D293D] dark:text-white dark:text-white hover:bg-slate-50'}`}
         >
           {filters.listingType === 'rent' ? 'Rent' : filters.listingType === 'commercial' ? 'Commercial' : filters.listingType === 'pg' ? 'PG' : 'Buy'} <FiChevronDown className="ml-1.5 size-4 text-slate-400" />
         </button>
@@ -59,7 +59,7 @@ export default function MapFiltersSubheader({
                   <div className={`w-[18px] h-[18px] rounded-full flex items-center justify-center transition-colors border-[2px] ${filters.listingType === lt.value ? 'border-[#0E9B00]' : 'border-slate-300'}`}>
                     {filters.listingType === lt.value && <div className="w-[10px] h-[10px] rounded-full bg-[#0E9B00]"></div>}
                   </div>
-                  <span className="text-[14px] text-[#1D293D] dark:text-white font-medium">{lt.label}</span>
+                  <span className="text-[14px] text-[#1D293D] dark:text-white dark:text-white font-medium">{lt.label}</span>
                 </label>
               ))}
             </div>
@@ -74,7 +74,7 @@ export default function MapFiltersSubheader({
       <div className="relative shrink-0">
         <button
           onClick={() => setActiveMapDropdown(activeMapDropdown === 'price' ? null : 'price')}
-          className={`h-[38px] px-4 border rounded-[20px] text-[13px] font-bold flex items-center transition-colors ${activeMapDropdown === 'price' || filters.minPrice || filters.maxPrice ? 'bg-[#ECFCE6] border-[#0E9B00] text-[#0E9B00]' : 'border-[#E2E8F0] dark:border-white/5 bg-white dark:bg-[#112240] text-[#1D293D] dark:text-white hover:bg-slate-50'}`}
+          className={`h-[38px] px-4 border rounded-[20px] text-[13px] font-bold flex items-center transition-colors ${activeMapDropdown === 'price' || filters.minPrice || filters.maxPrice ? 'bg-[#ECFCE6] border-[#0E9B00] text-[#0E9B00]' : 'border-[#E2E8F0] dark:border-white/5 bg-white dark:bg-[#112240] text-[#1D293D] dark:text-white dark:text-white hover:bg-slate-50'}`}
         >
           Price <FiChevronDown className="ml-1.5 size-4 text-slate-400" />
         </button>
@@ -82,8 +82,8 @@ export default function MapFiltersSubheader({
         {activeMapDropdown === 'price' && (
           <div className="absolute top-full left-0 mt-2 w-[340px] bg-white dark:bg-[#112240] rounded-xl shadow-2xl border border-slate-100 dark:border-white/5 p-5 z-[500]">
             <div className="flex justify-between items-center mb-8">
-              <span className="text-[14px] font-bold text-[#1D293D]">Price</span>
-              <span className="text-[15px] font-bold text-[#1D293D]">
+              <span className="text-[14px] font-bold text-[#1D293D] dark:text-white">Price</span>
+              <span className="text-[15px] font-bold text-[#1D293D] dark:text-white">
                 ₹{(Number(filters.minPrice || 0) / 100000).toFixed(1)} L - {Number(filters.maxPrice || 150000000) >= 150000000 ? '₹15.0 Cr+' : `₹${(Number(filters.maxPrice) / 10000000).toFixed(1)} Cr`}
               </span>
             </div>
@@ -147,7 +147,7 @@ export default function MapFiltersSubheader({
       <div className="relative shrink-0">
         <button
           onClick={() => setActiveMapDropdown(activeMapDropdown === 'beds' ? null : 'beds')}
-          className={`h-[38px] px-4 border rounded-[20px] text-[13px] font-bold flex items-center transition-colors ${activeMapDropdown === 'beds' || filters.bedrooms || filters.bathrooms ? 'bg-[#ECFCE6] border-[#0E9B00] text-[#0E9B00]' : 'border-[#E2E8F0] dark:border-white/5 bg-white dark:bg-[#112240] text-[#1D293D] dark:text-white hover:bg-slate-50'}`}
+          className={`h-[38px] px-4 border rounded-[20px] text-[13px] font-bold flex items-center transition-colors ${activeMapDropdown === 'beds' || filters.bedrooms || filters.bathrooms ? 'bg-[#ECFCE6] border-[#0E9B00] text-[#0E9B00]' : 'border-[#E2E8F0] dark:border-white/5 bg-white dark:bg-[#112240] text-[#1D293D] dark:text-white dark:text-white hover:bg-slate-50'}`}
         >
           Beds & baths <FiChevronDown className="ml-1.5 size-4 text-slate-400" />
         </button>
@@ -155,13 +155,13 @@ export default function MapFiltersSubheader({
         {activeMapDropdown === 'beds' && (
           <div className="absolute top-full left-0 mt-2 w-[340px] bg-white dark:bg-[#112240] rounded-xl shadow-2xl border border-slate-100 dark:border-white/5 p-5 z-[500]">
             <div className="mb-6">
-              <label className="block text-[14px] font-bold text-[#1D293D] mb-4">Bedrooms</label>
+              <label className="block text-[14px] font-bold text-[#1D293D] dark:text-white mb-4">Bedrooms</label>
               <div className="flex items-center gap-2">
                 {['1', '2', '3', '4', '5+'].map(b => (
                   <button 
                     key={b} 
                     onClick={() => setFilters({ ...filters, bedrooms: filters.bedrooms === b ? '' : b })}
-                    className={`flex-1 py-2 px-1 rounded-2xl text-[12px] font-bold flex justify-center items-center gap-1.5 transition-colors ${filters.bedrooms === b ? 'bg-[#2E3C8A] text-white' : 'bg-[#F3F4F6] text-[#1D293D] hover:bg-[#e5e7eb]'}`}
+                    className={`flex-1 py-2 px-1 rounded-2xl text-[12px] font-bold flex justify-center items-center gap-1.5 transition-colors ${filters.bedrooms === b ? 'bg-[#2E3C8A] text-white' : 'bg-[#F3F4F6] text-[#1D293D] dark:text-white hover:bg-[#e5e7eb]'}`}
                   >
                     {b}
                     <div className={`w-3.5 h-3.5 rounded-full flex items-center justify-center ${filters.bedrooms === b ? 'bg-white text-[#2E3C8A]' : 'bg-[#D1D5DB] text-slate-500'}`}>
@@ -173,13 +173,13 @@ export default function MapFiltersSubheader({
             </div>
 
             <div className="mb-8">
-              <label className="block text-[14px] font-bold text-[#1D293D] mb-4">Bathrooms</label>
+              <label className="block text-[14px] font-bold text-[#1D293D] dark:text-white mb-4">Bathrooms</label>
               <div className="flex items-center gap-2">
                 {['1', '2', '3', '4', '5+'].map(b => (
                   <button 
                     key={b} 
                     onClick={() => setFilters({ ...filters, bathrooms: filters.bathrooms === b ? '' : b })}
-                    className={`flex-1 py-2 px-1 rounded-2xl text-[12px] font-bold flex justify-center items-center gap-1.5 transition-colors ${filters.bathrooms === b ? 'bg-[#2E3C8A] text-white' : 'bg-[#F3F4F6] text-[#1D293D] hover:bg-[#e5e7eb]'}`}
+                    className={`flex-1 py-2 px-1 rounded-2xl text-[12px] font-bold flex justify-center items-center gap-1.5 transition-colors ${filters.bathrooms === b ? 'bg-[#2E3C8A] text-white' : 'bg-[#F3F4F6] text-[#1D293D] dark:text-white hover:bg-[#e5e7eb]'}`}
                   >
                     {b}
                     <div className={`w-3.5 h-3.5 rounded-full flex items-center justify-center ${filters.bathrooms === b ? 'bg-white text-[#2E3C8A]' : 'bg-[#D1D5DB] text-slate-500'}`}>
@@ -198,7 +198,7 @@ export default function MapFiltersSubheader({
       <div className="relative shrink-0">
         <button
           onClick={() => setActiveMapDropdown(activeMapDropdown === 'type' ? null : 'type')}
-          className={`h-[38px] px-4 border rounded-[20px] text-[13px] font-bold flex items-center transition-colors ${activeMapDropdown === 'type' || filters.propertyType ? 'bg-[#ECFCE6] border-[#0E9B00] text-[#0E9B00]' : 'border-[#E2E8F0] dark:border-white/5 bg-white dark:bg-[#112240] text-[#1D293D] dark:text-white hover:bg-slate-50'}`}
+          className={`h-[38px] px-4 border rounded-[20px] text-[13px] font-bold flex items-center transition-colors ${activeMapDropdown === 'type' || filters.propertyType ? 'bg-[#ECFCE6] border-[#0E9B00] text-[#0E9B00]' : 'border-[#E2E8F0] dark:border-white/5 bg-white dark:bg-[#112240] text-[#1D293D] dark:text-white dark:text-white hover:bg-slate-50'}`}
         >
           Property type <FiChevronDown className="ml-1.5 size-4 text-slate-400" />
         </button>
@@ -222,7 +222,7 @@ export default function MapFiltersSubheader({
                   <div className={`w-5 h-5 rounded-full flex items-center justify-center transition-colors ${isChecked ? 'text-[#0E9B00] bg-[#ECFCE6]' : 'bg-[#D1D5DB] text-slate-600'}`}>
                     {isChecked ? <FiCheck strokeWidth={3} className="size-3.5" /> : <span className="text-sm font-bold leading-none mb-[1px]">+</span>}
                   </div>
-                  <span className="text-[14px] text-[#1D293D] font-bold">{pt.label}</span>
+                  <span className="text-[14px] text-[#1D293D] dark:text-white font-bold">{pt.label}</span>
                 </label>
               )})}
             </div>
@@ -235,9 +235,9 @@ export default function MapFiltersSubheader({
       <div className="relative shrink-0">
         <button
           onClick={() => setActiveMapDropdown(activeMapDropdown === 'allFilters' ? null : 'allFilters')}
-          className={`h-[38px] px-4 border rounded-[20px] text-[13px] font-bold flex items-center gap-2 transition-colors ${activeMapDropdown === 'allFilters' || filters.possessionStatus || filters.furnishing || filters.isVerified ? 'bg-[#ECFCE6] border-[#0E9B00] text-[#0E9B00]' : 'border-[#E2E8F0] dark:border-white/5 bg-white dark:bg-[#112240] text-[#1D293D] dark:text-white hover:bg-slate-50'}`}
+          className={`h-[38px] px-4 border rounded-[20px] text-[13px] font-bold flex items-center gap-2 transition-colors ${activeMapDropdown === 'allFilters' || filters.possessionStatus || filters.furnishing || filters.isVerified ? 'bg-[#ECFCE6] border-[#0E9B00] text-[#0E9B00]' : 'border-[#E2E8F0] dark:border-white/5 bg-white dark:bg-[#112240] text-[#1D293D] dark:text-white dark:text-white hover:bg-slate-50'}`}
         >
-          <FiFilter className="size-3.5 text-[#1D293D] dark:text-[#B8CDF4]" /> Filters <FiChevronDown className="size-4 text-slate-400" />
+          <FiFilter className="size-3.5 text-[#1D293D] dark:text-white dark:text-[#B8CDF4]" /> Filters <FiChevronDown className="size-4 text-slate-400" />
         </button>
 
         {activeMapDropdown === 'allFilters' && (
@@ -245,13 +245,13 @@ export default function MapFiltersSubheader({
             <div className="flex flex-col gap-6">
             {/* Sale Type */}
             <div>
-              <label className="block text-[13px] font-bold text-[#1D293D] mb-3">Sale Type</label>
+              <label className="block text-[13px] font-bold text-[#1D293D] dark:text-white mb-3">Sale Type</label>
               <div className="flex flex-wrap gap-2">
                 {['New Properties', 'Resale Properties'].map(st => (
                   <button
                     key={st}
                     onClick={() => setFilters({ ...filters, saleType: filters.saleType === st ? '' : st })}
-                    className={`py-1.5 px-4 rounded-full text-[12px] font-bold transition-colors ${filters.saleType === st ? 'bg-[#2E3C8A] text-white' : 'bg-white border border-[#E2E8F0] text-[#1D293D] hover:bg-slate-50'}`}
+                    className={`py-1.5 px-4 rounded-full text-[12px] font-bold transition-colors ${filters.saleType === st ? 'bg-[#2E3C8A] text-white' : 'bg-white border border-[#E2E8F0] text-[#1D293D] dark:text-white hover:bg-slate-50'}`}
                   >
                     {st}
                   </button>
@@ -261,13 +261,13 @@ export default function MapFiltersSubheader({
 
             {/* Possession */}
             <div>
-              <label className="block text-[13px] font-bold text-[#1D293D] mb-3">Possession</label>
+              <label className="block text-[13px] font-bold text-[#1D293D] dark:text-white mb-3">Possession</label>
               <div className="flex flex-wrap gap-2">
                 {['Under Construction', 'Ready to move', 'In 1 year', 'In 3 years'].map(pos => (
                   <button
                     key={pos}
                     onClick={() => setFilters({ ...filters, possessionStatus: filters.possessionStatus === pos ? '' : pos })}
-                    className={`py-1.5 px-4 rounded-full text-[12px] font-bold transition-colors ${filters.possessionStatus === pos ? 'bg-[#2E3C8A] text-white' : 'bg-white border border-[#E2E8F0] text-[#1D293D] hover:bg-slate-50'}`}
+                    className={`py-1.5 px-4 rounded-full text-[12px] font-bold transition-colors ${filters.possessionStatus === pos ? 'bg-[#2E3C8A] text-white' : 'bg-white border border-[#E2E8F0] text-[#1D293D] dark:text-white hover:bg-slate-50'}`}
                   >
                     {pos}
                   </button>
@@ -277,13 +277,13 @@ export default function MapFiltersSubheader({
 
             {/* BHK Type */}
             <div>
-              <label className="block text-[13px] font-bold text-[#1D293D] mb-3">BHK Type</label>
+              <label className="block text-[13px] font-bold text-[#1D293D] dark:text-white mb-3">BHK Type</label>
               <div className="flex flex-wrap gap-2">
                 {['1 RK', '1 BHK', '2 BHK', '3 BHK', '3+ BHK'].map(bhk => (
                   <button
                     key={bhk}
                     onClick={() => setFilters({ ...filters, bhkType: filters.bhkType === bhk ? '' : bhk })}
-                    className={`py-1.5 px-3 rounded-full text-[12px] font-bold flex items-center gap-1.5 transition-colors ${filters.bhkType === bhk ? 'bg-[#2E3C8A] text-white' : 'bg-white border border-[#E2E8F0] text-[#1D293D] hover:bg-slate-50'}`}
+                    className={`py-1.5 px-3 rounded-full text-[12px] font-bold flex items-center gap-1.5 transition-colors ${filters.bhkType === bhk ? 'bg-[#2E3C8A] text-white' : 'bg-white border border-[#E2E8F0] text-[#1D293D] dark:text-white hover:bg-slate-50'}`}
                   >
                     {bhk}
                     <div className={`w-3.5 h-3.5 rounded-full flex items-center justify-center ${filters.bhkType === bhk ? 'bg-white text-[#2E3C8A]' : 'bg-[#D1D5DB] text-slate-500'}`}>
@@ -296,13 +296,13 @@ export default function MapFiltersSubheader({
 
             {/* Property Age */}
             <div>
-              <label className="block text-[13px] font-bold text-[#1D293D] mb-3">Property Age</label>
+              <label className="block text-[13px] font-bold text-[#1D293D] dark:text-white mb-3">Property Age</label>
               <div className="flex flex-wrap gap-2">
                 {['Less than 1 year', 'Less than 3 years', 'Less than 5 years', 'Less than 10 years', 'More than 10 years'].map(age => (
                   <button
                     key={age}
                     onClick={() => setFilters({ ...filters, propertyAge: filters.propertyAge === age ? '' : age })}
-                    className={`py-1.5 px-4 rounded-full text-[12px] font-bold transition-colors ${filters.propertyAge === age ? 'bg-[#2E3C8A] text-white' : 'bg-white border border-[#E2E8F0] text-[#1D293D] hover:bg-slate-50'}`}
+                    className={`py-1.5 px-4 rounded-full text-[12px] font-bold transition-colors ${filters.propertyAge === age ? 'bg-[#2E3C8A] text-white' : 'bg-white border border-[#E2E8F0] text-[#1D293D] dark:text-white hover:bg-slate-50'}`}
                   >
                     {age}
                   </button>
@@ -313,9 +313,9 @@ export default function MapFiltersSubheader({
             {/* Square feet */}
             <div className="border border-[#1E2B5B] rounded-[8px] p-4 relative">
               <div className="flex justify-between items-center mb-4">
-                <span className="text-[13px] font-bold text-[#1D293D]">Square feet</span>
+                <span className="text-[13px] font-bold text-[#1D293D] dark:text-white">Square feet</span>
                 <div className="flex items-center gap-1">
-                  <span className="text-[13px] font-bold text-[#1D293D]">0 - 4500</span>
+                  <span className="text-[13px] font-bold text-[#1D293D] dark:text-white">0 - 4500</span>
                   <span className="text-[12px] font-bold text-[#1E2B5B] flex items-center cursor-pointer">sqft <FiChevronDown className="ml-0.5" /></span>
                 </div>
               </div>
@@ -334,9 +334,9 @@ export default function MapFiltersSubheader({
             {/* Built-up Area */}
             <div>
                <div className="flex justify-between items-center mb-4">
-                <span className="text-[13px] font-bold text-[#1D293D]">Built-up Area</span>
+                <span className="text-[13px] font-bold text-[#1D293D] dark:text-white">Built-up Area</span>
                 <div className="flex items-center gap-1">
-                  <span className="text-[13px] font-bold text-[#1D293D]">600 - 3160</span>
+                  <span className="text-[13px] font-bold text-[#1D293D] dark:text-white">600 - 3160</span>
                   <span className="text-[12px] font-bold text-[#1E2B5B] flex items-center cursor-pointer">sqft <FiChevronDown className="ml-0.5" /></span>
                 </div>
               </div>
@@ -354,7 +354,7 @@ export default function MapFiltersSubheader({
 
             {/* Amenities */}
             <div>
-              <label className="block text-[13px] font-bold text-[#1D293D] mb-3">Amenities</label>
+              <label className="block text-[13px] font-bold text-[#1D293D] dark:text-white mb-3">Amenities</label>
               <div className="flex flex-wrap gap-2">
                 {['Parking', 'Lift', 'Gas Pipeline', 'Gym', 'Gated Community', 'Swimming Pool', 'Security'].map(amn => (
                   <button
@@ -366,7 +366,7 @@ export default function MapFiltersSubheader({
                         amenities: amns.includes(amn) ? amns.filter(a => a !== amn) : [...amns, amn] 
                       });
                     }}
-                    className={`py-1.5 px-3 rounded-full text-[12px] font-bold flex items-center gap-1.5 transition-colors ${(filters.amenities || []).includes(amn) ? 'bg-[#2E3C8A] text-white' : 'bg-white border border-[#E2E8F0] text-[#1D293D] hover:bg-slate-50'}`}
+                    className={`py-1.5 px-3 rounded-full text-[12px] font-bold flex items-center gap-1.5 transition-colors ${(filters.amenities || []).includes(amn) ? 'bg-[#2E3C8A] text-white' : 'bg-white border border-[#E2E8F0] text-[#1D293D] dark:text-white hover:bg-slate-50'}`}
                   >
                     {amn}
                     <div className={`w-3.5 h-3.5 rounded-full flex items-center justify-center ${(filters.amenities || []).includes(amn) ? 'bg-white text-[#2E3C8A]' : 'bg-[#D1D5DB] text-slate-500'}`}>
@@ -379,13 +379,13 @@ export default function MapFiltersSubheader({
 
             {/* Furnishing Status */}
             <div>
-              <label className="block text-[13px] font-bold text-[#1D293D] mb-3">Furnishing Status</label>
+              <label className="block text-[13px] font-bold text-[#1D293D] dark:text-white mb-3">Furnishing Status</label>
               <div className="flex flex-wrap gap-2">
                 {['Furnished', 'Unfurnished', 'Semi-furnished'].map(furn => (
                   <button
                     key={furn}
                     onClick={() => setFilters({ ...filters, furnishingStatus: filters.furnishingStatus === furn ? '' : furn })}
-                    className={`py-1.5 px-3 rounded-full text-[12px] font-bold flex items-center gap-1.5 transition-colors ${filters.furnishingStatus === furn ? 'bg-[#2E3C8A] text-white' : 'bg-white border border-[#E2E8F0] text-[#1D293D] hover:bg-slate-50'}`}
+                    className={`py-1.5 px-3 rounded-full text-[12px] font-bold flex items-center gap-1.5 transition-colors ${filters.furnishingStatus === furn ? 'bg-[#2E3C8A] text-white' : 'bg-white border border-[#E2E8F0] text-[#1D293D] dark:text-white hover:bg-slate-50'}`}
                   >
                     {furn}
                     <div className={`w-3.5 h-3.5 rounded-full flex items-center justify-center ${filters.furnishingStatus === furn ? 'bg-white text-[#2E3C8A]' : 'bg-[#D1D5DB] text-slate-500'}`}>
@@ -398,13 +398,13 @@ export default function MapFiltersSubheader({
 
             {/* Listed By */}
             <div>
-              <label className="block text-[13px] font-bold text-[#1D293D] mb-3">Listed By</label>
+              <label className="block text-[13px] font-bold text-[#1D293D] dark:text-white mb-3">Listed By</label>
               <div className="flex flex-wrap gap-2">
                 {['Dealer', 'Owner', 'Builder', 'Agent'].map(lb => (
                   <button
                     key={lb}
                     onClick={() => setFilters({ ...filters, listedBy: filters.listedBy === lb ? '' : lb })}
-                    className={`py-1.5 px-3 rounded-full text-[12px] font-bold flex items-center gap-1.5 transition-colors ${filters.listedBy === lb ? 'bg-[#2E3C8A] text-white' : 'bg-white border border-[#E2E8F0] text-[#1D293D] hover:bg-slate-50'}`}
+                    className={`py-1.5 px-3 rounded-full text-[12px] font-bold flex items-center gap-1.5 transition-colors ${filters.listedBy === lb ? 'bg-[#2E3C8A] text-white' : 'bg-white border border-[#E2E8F0] text-[#1D293D] dark:text-white hover:bg-slate-50'}`}
                   >
                     {lb}
                     <div className={`w-3.5 h-3.5 rounded-full flex items-center justify-center ${filters.listedBy === lb ? 'bg-white text-[#2E3C8A]' : 'bg-[#D1D5DB] text-slate-500'}`}>
@@ -421,7 +421,7 @@ export default function MapFiltersSubheader({
                 <div className={`w-4 h-4 rounded flex items-center justify-center transition-colors ${filters.reraApproved ? 'bg-[#0E9B00] border-[#0E9B00]' : 'border border-slate-300'}`}>
                   {filters.reraApproved && <FiCheck size={12} strokeWidth={4} className="text-white" />}
                 </div>
-                <span className="text-[13px] font-bold text-[#1D293D]">RERA Approved only</span>
+                <span className="text-[13px] font-bold text-[#1D293D] dark:text-white">RERA Approved only</span>
                 <input type="checkbox" className="hidden" checked={filters.reraApproved || false} onChange={(e) => setFilters({ ...filters, reraApproved: e.target.checked })} />
               </label>
             </div>
