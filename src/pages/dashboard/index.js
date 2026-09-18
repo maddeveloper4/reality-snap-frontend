@@ -207,8 +207,9 @@ export default function DashboardPage() {
                   {leads.map((lead) => (
                     <div key={lead._id} className="flex items-center justify-between p-3 rounded-lg hover:bg-slate-50 dark:hover:bg-slate-700/50">
                       <div>
-                        <div className="text-sm font-medium text-slate-900 dark:text-white">{lead.buyer?.name}</div>
-                        <div className="text-xs text-slate-500 dark:text-[#B8CDF4]">{lead.type?.replace(/_/g, ' ')} | {timeAgo(lead.createdAt)}</div>
+                        <div className="text-sm font-medium text-slate-900 dark:text-white">{lead.name || lead.buyer?.name || 'Unknown Lead'}</div>
+                        {lead.email && <div className="text-xs text-slate-600 dark:text-[#B8CDF4]">{lead.email}</div>}
+                        <div className="text-xs text-slate-400 dark:text-slate-500 mt-0.5">{lead.type ? `${lead.type.replace(/_/g, ' ')} | ` : ''}{timeAgo(lead.createdAt)}</div>
                       </div>
                       <span className={`px-2 py-1 text-xs rounded-full ${lead.status === 'new' ? 'bg-brand-100 text-brand-700' : lead.status === 'contacted' ? 'bg-yellow-100 text-yellow-700' : 'bg-green-100 text-green-700'}`}>{lead.status}</span>
                     </div>
