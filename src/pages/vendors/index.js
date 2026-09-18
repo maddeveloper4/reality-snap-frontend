@@ -341,7 +341,7 @@ export default function VendorsPage() {
                     value={search}
                     onChange={(e) => setSearch(e.target.value)}
                     placeholder="Search by location"
-                    className="w-full pl-8 py-0 h-full bg-transparent text-sm focus:outline-none text-[#1D293D] placeholder-[#626A78] font-medium"
+                    className="w-full pl-8 py-0 h-full bg-transparent text-sm focus:outline-none text-[#1D293D] dark:text-white placeholder-[#626A78] font-medium"
                   />
                 </div>
 
@@ -351,20 +351,20 @@ export default function VendorsPage() {
                     className="w-full h-full flex items-center justify-between px-5 cursor-pointer"
                     onClick={() => setIsRatingOpen(!isRatingOpen)}
                   >
-                    <span className="text-sm font-bold text-[#4B566B]">
+                    <span className="text-sm font-bold text-[#4B566B] dark:text-[#B8CDF4]">
                       {rating ? `${rating} Stars & Up` : 'Rating'}
                     </span>
-                    <FiChevronDown className="text-[#4B566B]" />
+                    <FiChevronDown className="text-[#4B566B] dark:text-[#B8CDF4]" />
                   </div>
 
                   {isRatingOpen && (
                     <div className="absolute top-full left-0 mt-2 w-full bg-white dark:bg-[#112240] border border-[#E6E9ED] dark:border-white/5 shadow-xl rounded-[12px] py-2 z-50">
                       <div className="px-4 py-2 hover:bg-slate-50 dark:bg-[#112240]/50 cursor-pointer flex items-center justify-between" onClick={() => { setRating(''); setIsRatingOpen(false); }}>
-                        <span className="text-sm font-bold text-[#1D293D]">All Ratings</span>
+                        <span className="text-sm font-bold text-[#1D293D] dark:text-white">All Ratings</span>
                       </div>
                       {[5, 4, 3, 2, 1].map(num => (
                         <div key={num} className="px-4 py-2 hover:bg-slate-50 dark:bg-[#112240]/50 cursor-pointer flex items-center gap-2" onClick={() => { setRating(num.toString()); setIsRatingOpen(false); }}>
-                          <span className="text-sm font-bold text-[#1D293D]">{num}</span>
+                          <span className="text-sm font-bold text-[#1D293D] dark:text-white">{num}</span>
                           <div className="flex gap-0.5">
                             {[...Array(5)].map((_, i) => (
                               <FiStar key={i} size={14} className={i < num ? "fill-[#0E9B00] text-[#0E9B00]" : "fill-slate-200 text-slate-200"} />
@@ -414,7 +414,7 @@ export default function VendorsPage() {
           {/* Spacer to complete hero height */}
           <div className="h-[calc(50vh-120px)]"></div>
 
-          <div className="w-full bg-[#F4F6F9] relative z-10 pt-8">
+          <div className="w-full bg-[#F4F6F9] dark:bg-[#0B1120] relative z-10 pt-8">
             <div className="max-w-[1248px] mx-auto px-4 w-full">
 
               {/* Categories Grid */}
@@ -676,16 +676,16 @@ export default function VendorsPage() {
                             {/* Bottom Info */}
                             <div className="flex-1 flex flex-col bg-white dark:bg-[#112240]">
                               <div className="flex justify-between items-start mb-2">
-                                <h3 className="text-[18px] font-bold text-[#1D293D] truncate pr-2">{vendor.name}</h3>
+                                <h3 className="text-[18px] font-bold text-[#1D293D] dark:text-white truncate pr-2">{vendor.name}</h3>
                               </div>
 
                               <div className="flex items-center gap-1.5 text-xs text-[#626A78] mb-3">
                                 <FiStar className="text-[#FFB800] fill-[#FFB800]" size={14} />
-                                <span className="font-bold text-[#1D293D]">{vendor.rating ? vendor.rating.toFixed(1) : '4.4'}</span>
+                                <span className="font-bold text-[#1D293D] dark:text-white">{vendor.rating ? vendor.rating.toFixed(1) : '4.4'}</span>
                                 <span>({vendor.reviewCount || 245} Reviews)</span>
                               </div>
 
-                              <div className="flex items-center gap-1.5 text-[13px] font-bold text-[#1D293D] mb-4 truncate">
+                              <div className="flex items-center gap-1.5 text-[13px] font-bold text-[#1D293D] dark:text-white mb-4 truncate">
                                 <svg className="shrink-0" width="16" height="20" viewBox="0 0 16 20" fill="none" xmlns="http://www.w3.org/2000/svg">
                                   <path d="M16 8C16 12.418 8 20 8 20C8 20 0 12.418 0 8C0 5.87827 0.842855 3.84344 2.34315 2.34315C3.84344 0.842855 5.87827 0 8 0C10.1217 0 12.1566 0.842855 13.6569 2.34315C15.1571 3.84344 16 5.87827 16 8Z" fill="#0E9B00"/>
                                   <path d="M8.00078 8.80039C8.31904 8.80039 8.62426 8.67396 8.84931 8.44892C9.07435 8.22388 9.20078 7.91865 9.20078 7.60039C9.20078 7.28213 9.07435 6.97691 8.84931 6.75186C8.62426 6.52682 8.31904 6.40039 8.00078 6.40039C7.68252 6.40039 7.3773 6.52682 7.15225 6.75186C6.92721 6.97691 6.80078 7.28213 6.80078 7.60039C6.80078 7.91865 6.92721 8.22388 7.15225 8.44892C7.3773 8.67396 7.68252 8.80039 8.00078 8.80039Z" fill="white" stroke="white" strokeWidth="1.25" strokeLinecap="round" strokeLinejoin="round"/>
@@ -715,7 +715,7 @@ export default function VendorsPage() {
                               <div className="mt-auto flex justify-between items-center pt-4 border-t border-dashed border-[#E6E9ED] dark:border-white/5">
                                 <div className="flex flex-col">
                                   <p className="text-[11px] text-[#626A78] font-bold">Starting</p>
-                                  <p className="font-bold text-[#1D293D] text-[16px]">{vendor.price || (vendor.pricing?.startingPrice ? `₹${vendor.pricing.startingPrice}` : '₹3 Lakhs')}</p>
+                                  <p className="font-bold text-[#1D293D] dark:text-white text-[16px]">{vendor.price || (vendor.pricing?.startingPrice ? `₹${vendor.pricing.startingPrice}` : '₹3 Lakhs')}</p>
                                 </div>
                                 <Link href={`/vendors/${vendor._id}`} className="px-6 py-2 bg-white dark:bg-[#112240] border border-[#0E9B00] text-[#0E9B00] font-bold text-[12px] rounded-2xl hover:bg-[#ECFCE6] transition-colors">
                                   View Profile

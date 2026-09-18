@@ -119,19 +119,19 @@ export default function BrokersPage() {
               <div className="w-12 h-12 rounded-full bg-[#ECFCE6] text-[#0E9B00] flex items-center justify-center mb-3">
                 <FiHome size={22} />
               </div>
-              <p className="font-bold text-[14px] text-[#1D293D] leading-snug">Looking to sell?<br />Get a free appraisal</p>
+              <p className="font-bold text-[14px] text-[#1D293D] dark:text-white leading-snug">Looking to sell?<br />Get a free appraisal</p>
             </div>
             <div className="bg-white dark:bg-[#112240] rounded-[20px] shadow-[0px_2px_8px_rgba(11,32,71,0.04)] border border-slate-100 dark:border-white/5 p-6 flex flex-col items-center text-center justify-center">
               <div className="w-12 h-12 rounded-full bg-[#ECFCE6] text-[#0E9B00] flex items-center justify-center mb-3">
                 <FiTrendingUp size={22} />
               </div>
-              <p className="font-bold text-[14px] text-[#1D293D] leading-snug">Follow your property<br />to understand its value</p>
+              <p className="font-bold text-[14px] text-[#1D293D] dark:text-white leading-snug">Follow your property<br />to understand its value</p>
             </div>
             <div className="bg-white dark:bg-[#112240] rounded-[20px] shadow-[0px_2px_8px_rgba(11,32,71,0.04)] border border-slate-100 dark:border-white/5 p-6 flex flex-col items-center text-center justify-center">
               <div className="w-12 h-12 rounded-full bg-[#ECFCE6] text-[#0E9B00] flex items-center justify-center mb-3">
                 <TbGavel size={22} />
               </div>
-              <p className="font-bold text-[14px] text-[#1D293D] leading-snug">See recently sold<br />properties in your area</p>
+              <p className="font-bold text-[14px] text-[#1D293D] dark:text-white leading-snug">See recently sold<br />properties in your area</p>
             </div>
           </div>
 
