@@ -166,6 +166,8 @@ export default function AgentProfilePage() {
       const payload = {
         agencyName: editForm.agencyName,
         licenseNumber: editForm.licenseNumber,
+        city: editForm.city,
+        experienceYears: Number(editForm.experienceYears) || 0,
         description: editForm.description,
         serviceAreas: Array.isArray(editForm.serviceAreas) ? editForm.serviceAreas : editForm.serviceAreas?.split(',').map(s => s.trim()) || [],
         languages: Array.isArray(editForm.languages) ? editForm.languages : editForm.languages?.split(',').map(s => s.trim()) || [],
@@ -230,20 +232,24 @@ export default function AgentProfilePage() {
               <div className="grid grid-cols-2 md:grid-cols-4 gap-4">
                 <div>
                   <label className="block text-xs text-slate-500 dark:text-[#B4BFBA] mb-1">Agency Name</label>
-                  <p className="font-semibold text-slate-900 dark:text-[#F5F7F6]">{agent.agencyName}</p>
+                  <p className="font-semibold text-slate-900 dark:text-[#F5F7F6]">{agent.agencyName || 'N/A'}</p>
                 </div>
                 <div>
                   <label className="block text-xs text-slate-500 dark:text-[#B4BFBA] mb-1">License No.</label>
-                  <p className="font-semibold text-slate-900 dark:text-[#F5F7F6]">{agent.licenseNumber}</p>
+                  <p className="font-semibold text-slate-900 dark:text-[#F5F7F6]">{agent.licenseNumber || 'N/A'}</p>
                 </div>
-                <div>
-                  <label className="block text-xs text-slate-500 dark:text-[#B4BFBA] mb-1">City</label>
-                  <p className="font-semibold text-slate-900 dark:text-[#F5F7F6]">{agent.city || 'N/A'}</p>
-                </div>
-                <div>
-                  <label className="block text-xs text-slate-500 dark:text-[#B4BFBA] mb-1">Experience</label>
-                  <p className="font-semibold text-slate-900 dark:text-[#F5F7F6]">{agent.experienceYears} Years</p>
-                </div>
+                {agent.city && (
+                  <div>
+                    <label className="block text-xs text-slate-500 dark:text-[#B4BFBA] mb-1">City</label>
+                    <p className="font-semibold text-slate-900 dark:text-[#F5F7F6]">{agent.city}</p>
+                  </div>
+                )}
+                {(agent.experienceYears !== undefined && agent.experienceYears !== null) && (
+                  <div>
+                    <label className="block text-xs text-slate-500 dark:text-[#B4BFBA] mb-1">Experience</label>
+                    <p className="font-semibold text-slate-900 dark:text-[#F5F7F6]">{agent.experienceYears} Years</p>
+                  </div>
+                )}
               </div>
             </div>
 
@@ -402,6 +408,17 @@ export default function AgentProfilePage() {
                   <div>
                     <label className="block text-sm font-medium text-slate-700 dark:text-[#B4BFBA] mb-1">License Number</label>
                     <input type="text" value={editForm.licenseNumber || ''} onChange={(e) => setEditForm({...editForm, licenseNumber: e.target.value})} className="w-full px-4 py-2 bg-slate-50 dark:bg-[#14223A] border border-slate-200 dark:border-white/5 rounded-lg focus:outline-none focus:ring-2 focus:ring-brand-500 text-slate-900 dark:text-[#F5F7F6]" />
+                  </div>
+                </div>
+                
+                <div className="grid grid-cols-2 gap-4">
+                  <div>
+                    <label className="block text-sm font-medium text-slate-700 dark:text-[#B4BFBA] mb-1">City <span className="text-red-500">*</span></label>
+                    <input required type="text" value={editForm.city || ''} onChange={(e) => setEditForm({...editForm, city: e.target.value})} className="w-full px-4 py-2 bg-slate-50 dark:bg-[#14223A] border border-slate-200 dark:border-white/5 rounded-lg focus:outline-none focus:ring-2 focus:ring-brand-500 text-slate-900 dark:text-[#F5F7F6]" placeholder="e.g. Hyderabad" />
+                  </div>
+                  <div>
+                    <label className="block text-sm font-medium text-slate-700 dark:text-[#B4BFBA] mb-1">Experience (Years)</label>
+                    <input type="number" min="0" value={editForm.experienceYears || ''} onChange={(e) => setEditForm({...editForm, experienceYears: e.target.value})} className="w-full px-4 py-2 bg-slate-50 dark:bg-[#14223A] border border-slate-200 dark:border-white/5 rounded-lg focus:outline-none focus:ring-2 focus:ring-brand-500 text-slate-900 dark:text-[#F5F7F6]" placeholder="e.g. 5" />
                   </div>
                 </div>
                 
