@@ -8,10 +8,10 @@ export default function FinalCTASection() {
       <div className="absolute inset-0 bg-[#002C1B]/50"></div>
 
       <div className="max-w-3xl mx-auto text-center relative z-10">
-        <h2 className="text-[32px] md:text-[40px] font-bold text-[#0D1931] dark:text-[#F5F7F6] mb-4 leading-tight">
+        <h2 className="text-[32px] md:text-[40px] font-bold text-[#F5F7F6] mb-4 leading-tight">
           Ready to Find Your Perfect Property?
         </h2>
-        <p className="text-[17px] text-white/90 mb-10">
+        <p className="text-[17px] text-[#B4BFBA] mb-10">
           Join thousands of buyers and sellers on Hyderabad's smartest real estate platform.
         </p>
 
