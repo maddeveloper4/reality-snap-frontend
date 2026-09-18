@@ -30,7 +30,27 @@ export default function DashboardQA() {
   const fetchQAData = async () => {
     try {
       setLoading(true);
-      const targetId = user.profileId || user.id;
+      
+      let targetId = user._id;
+
+      if (user.role === 'builder') {
+        const { data } = await builderAPI.getMyProfile();
+        targetId = data.data?._id;
+      } else if (user.role === 'vendor') {
+        const { data } = await vendorAPI.getMyProfile();
+        targetId = data.data?._id;
+      } else if (user.role === 'agent') {
+        const { data } = await agentAPI.getAll({ user: user._id });
+        if (data.data && data.data.length > 0) {
+          targetId = data.data[0]._id;
+        }
+      }
+
+      if (!targetId) {
+         setLoading(false);
+         return;
+      }
+
       const [statsRes, questionsRes] = await Promise.all([
         qaAPI.getStats(user.role, targetId),
         qaAPI.getQuestions({ targetType: user.role, targetId })
@@ -183,10 +203,17 @@ export default function DashboardQA() {
               <div key={q._id} className="p-6 hover:bg-slate-50 transition-colors dark:bg-[var(--rt-bg-page)]">
                 <div className="flex flex-col md:flex-row md:items-start justify-between gap-4 mb-4">
                   <div>
-                    <div className="flex items-center gap-2 mb-2">
-                      <span className="font-bold text-[#1D293D] text-[14px]">{q.author?.name || 'User'}</span>
+                    <div className="flex items-center gap-2 mb-3">
+                      {q.asker?.avatar ? (
+                        <img src={q.asker.avatar} alt="avatar" className="w-6 h-6 rounded-full object-cover" />
+                      ) : (
+                        <div className="w-6 h-6 rounded-full bg-slate-200 text-slate-500 flex items-center justify-center text-[10px] font-bold">
+                          {(q.asker?.name?.[0] || 'U').toUpperCase()}
+                        </div>
+                      )}
+                      <span className="font-bold text-[#1D293D] text-[14px]">{q.asker?.name || 'User'}</span>
                       <span className="text-[12px] text-[#626A78]">• {timeAgo(q.createdAt)}</span>
-                      {!hasAnswered(q) && <span className="flex items-center gap-1 text-[10px] font-bold px-2 py-0.5 rounded bg-orange-100 text-orange-700"><FiAlertCircle size={10} /> Action Needed</span>}
+                      {!hasAnswered(q) && <span className="flex items-center gap-1 text-[10px] font-bold px-2 py-0.5 rounded bg-orange-100 text-orange-700 ml-2"><FiAlertCircle size={10} /> Action Needed</span>}
                     </div>
                     <h3 className="text-[16px] font-semibold text-[#091638]">{q.title}</h3>
                   </div>

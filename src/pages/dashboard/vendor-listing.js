@@ -15,11 +15,11 @@ import CompletionIndicator from '@/components/common/CompletionIndicator';
 const steps = ['Business', 'Experience', 'Location & Contact', 'Pricing & Media', 'Review'];
 
 const emptyForm = {
-  name: '', category: 'interior_design', subcategories: [], description: '',
+  name: '', category: '', subcategories: [], description: '',
   yearsInOperation: '', teamSize: '', completedProjects: '', availability: true,
   address: { street: '', city: CITY, state: STATE, pincode: '' },
   contactEmail: '', contactPhone: '', whatsappNumber: '',
-  pricing: { type: 'per_project', startingPrice: '', currency: 'INR' },
+  pricing: { type: '', startingPrice: '', currency: 'INR' },
   logo: '', coverImage: '', portfolio: [],
 };
 
@@ -29,6 +29,7 @@ export default function VendorListingPage() {
   const { user, loading: authLoading } = useAuth();
   const [step, setStep] = useState(0);
   const [loading, setLoading] = useState(false);
+  const [isDraft, setIsDraft] = useState(false);
   const [hydrating, setHydrating] = useState(false);
   const [cropperState, setCropperState] = useState({
     isOpen: false,
@@ -38,30 +39,66 @@ export default function VendorListingPage() {
   });
   const [kycStatus, setKycStatus] = useState('loading');
   const [form, setForm] = useState(emptyForm);
-
   const calculateProgress = () => {
-    const requiredFields = [
-      form.name,
-      form.category,
-      form.description,
-      form.contactPhone,
-      form.contactEmail,
-      form.address?.street,
-      form.address?.city,
-      form.address?.pincode,
-      form.pricing?.type,
-      form.pricing?.startingPrice,
-    ];
-    
-    // Add media requirement if at least one media item exists
-    if (form.logo || form.coverImage || (form.portfolio && form.portfolio.length > 0)) {
-      requiredFields.push(true);
-    } else {
-      requiredFields.push(false);
+    let totalProgress = 0;
+    // Calculate up to step 3 (first 4 steps). Review doesn't add to progress.
+    for (let i = 0; i < 4; i++) {
+      const status = getStepStatus(i);
+      if (status === 'complete') {
+        totalProgress += 25;
+      } else if (status === 'partial') {
+        totalProgress += 12.5;
+      }
     }
+    return Math.round(totalProgress);
+  };
+
+  const getStepStatus = (index) => {
+    if (index > step) return 'upcoming';
     
-    const filled = requiredFields.filter(field => field && field.toString().trim() !== '').length;
-    return Math.round((filled / requiredFields.length) * 100);
+    let reqFields = [];
+    let optFields = [];
+    if (index === 0) {
+      reqFields = [form.name, form.category];
+      optFields = [form.subcategories?.length > 0 ? true : false, form.description];
+    } else if (index === 1) {
+      reqFields = [];
+      optFields = [form.yearsInOperation, form.teamSize, form.completedProjects];
+    } else if (index === 2) {
+      reqFields = [form.address?.city, form.contactPhone, form.contactEmail];
+      optFields = [form.address?.street, form.address?.pincode, form.whatsappNumber];
+    } else if (index === 3) {
+      reqFields = [form.pricing?.type, form.pricing?.startingPrice];
+      optFields = [form.logo, form.coverImage, form.portfolio?.length > 0 ? true : false];
+    } else if (index === 4) {
+      return 'complete';
+    }
+
+    const isReqComplete = reqFields.every(f => {
+      if (typeof f === 'string') return f.trim().length > 0;
+      if (typeof f === 'number') return f > 0;
+      if (typeof f === 'boolean') return f;
+      return !!f;
+    });
+
+    const isAnyFilled = [...reqFields, ...optFields].some(f => {
+      if (typeof f === 'string') return f.trim().length > 0;
+      if (typeof f === 'number') return f > 0;
+      if (typeof f === 'boolean') return f;
+      return !!f;
+    });
+
+    // If there are no required fields, and something is filled, it's complete
+    if (reqFields.length === 0 && isAnyFilled) return 'complete';
+    // If no required fields and nothing filled, it's skipped if we moved past it
+    if (reqFields.length === 0 && !isAnyFilled && index < step) return 'skipped';
+    // If no required fields and nothing filled, and it's current step, it's partial/upcoming
+    if (reqFields.length === 0 && !isAnyFilled && index === step) return 'upcoming';
+
+    if (isReqComplete) return 'complete';
+    if (isAnyFilled) return 'partial';
+    if (index < step) return 'skipped';
+    return 'upcoming';
   };
 
   // Guard: vendors only.
@@ -95,6 +132,7 @@ export default function VendorListingPage() {
 
         const v = listings.find((x) => x._id === id);
         if (!v) { toast.error('Listing not found'); router.replace('/dashboard/vendor-listings'); return; }
+        setIsDraft(v.status === 'draft');
         setForm({
           name: v.name || '', category: v.category || 'interior_design', subcategories: v.subcategories || [], description: v.description || '',
           yearsInOperation: v.yearsInOperation ?? '', teamSize: v.teamSize ?? '', completedProjects: v.completedProjects ?? '',
@@ -216,11 +254,11 @@ export default function VendorListingPage() {
 
   const buildPayload = () => ({
     name: form.name,
-    category: form.category,
+    category: form.category || undefined,
     subcategories: form.subcategories || [],
-    description: form.description,
-    phone: form.contactPhone,
-    email: form.contactEmail,
+    description: form.description?.trim() || undefined,
+    phone: form.contactPhone?.trim() || undefined,
+    email: form.contactEmail?.trim() || undefined,
     city: CITY,
     address: [form.address.street, form.address.pincode, form.address.city, form.address.state].filter(Boolean).join(', '),
     yearsInOperation: form.yearsInOperation === '' ? undefined : Number(form.yearsInOperation),
@@ -229,7 +267,7 @@ export default function VendorListingPage() {
     availability: form.availability,
     whatsappNumber: form.whatsappNumber?.trim() || undefined,
     pricing: {
-      type: form.pricing.type,
+      type: form.pricing.type || undefined,
       startingPrice: form.pricing.startingPrice === '' ? undefined : Number(form.pricing.startingPrice),
       currency: form.pricing.currency || 'INR',
     },
@@ -246,6 +284,33 @@ export default function VendorListingPage() {
       })),
   });
 
+  const handleSaveDraft = async () => {
+    if (!form.name.trim()) {
+      toast.error('Company name is required to save draft');
+      setStep(0);
+      return;
+    }
+    setLoading(true);
+    try {
+      const payload = buildPayload();
+      if (id && isDraft) {
+        await vendorAPI.updateDraft(id, payload);
+        toast.success('Draft updated successfully!');
+      } else if (id && !isDraft) {
+        await vendorAPI.update(id, payload);
+        toast.success('Listing updated successfully!');
+      } else {
+        await vendorAPI.saveDraft(payload);
+        toast.success('Draft saved successfully!');
+      }
+      router.push('/dashboard/vendor-listings');
+    } catch (err) {
+      toast.error(err.response?.data?.message || 'Failed to save draft');
+    } finally {
+      setLoading(false);
+    }
+  };
+
   const handleSubmit = async () => {
     if (!form.name.trim()) { toast.error('Company name is required'); setStep(0); return; }
     if (!form.description.trim()) { toast.error('Description is required'); setStep(0); return; }
@@ -254,7 +319,10 @@ export default function VendorListingPage() {
     setLoading(true);
     try {
       const payload = buildPayload();
-      if (id) {
+      if (id && isDraft) {
+        await vendorAPI.publishDraft(id, payload);
+        toast.success('Draft published successfully!');
+      } else if (id) {
         await vendorAPI.update(id, payload);
         toast.success('Listing updated successfully!');
       } else {
@@ -334,15 +402,30 @@ export default function VendorListingPage() {
 
             {/* Progress */}
             <div className="flex items-center gap-2 mb-8 overflow-x-auto">
-              {steps.map((s, i) => (
-                <div key={s} className="flex items-center gap-2">
-                  <button onClick={() => setStep(i)} className={`px-3 py-1.5 rounded-full text-xs font-medium whitespace-nowrap ${i === step ? 'bg-brand-600 text-white' : i < step ? 'bg-green-100 text-green-700' : 'bg-slate-100 dark:bg-[#14223A] text-slate-500 dark:text-[#B4BFBA]'}`}>
-                    {i + 1}. {s}
-                  </button>
-                  {i < steps.length - 1 && <div className="w-6 h-px bg-slate-300 dark:bg-slate-700"></div>}
-                </div>
-              ))}
+          {steps.map((s, i) => {
+            const status = getStepStatus(i);
+            let colorClass = 'bg-slate-100 dark:bg-[#14223A] text-slate-500 dark:text-[#B4BFBA] border border-transparent';
+            
+            if (i === step) {
+              colorClass = 'bg-brand-600 text-white border border-brand-600';
+            } else if (status === 'complete') {
+              colorClass = 'bg-green-100 text-green-700 border border-green-500';
+            } else if (status === 'partial') {
+              colorClass = 'bg-yellow-100 text-yellow-700 border border-yellow-500';
+            } else if (status === 'skipped') {
+              colorClass = 'bg-red-50 text-red-700 border border-red-500';
+            }
+  
+            return (
+            <div key={s} className="flex items-center gap-2">
+              <button onClick={() => setStep(i)} className={`px-4 py-1.5 rounded-full text-xs font-medium whitespace-nowrap transition-colors ${colorClass}`}>
+                {i + 1}. {s}
+              </button>
+              {i < steps.length - 1 && <div className="w-6 h-px bg-slate-300 dark:bg-slate-700"></div>}
             </div>
+            );
+          })}
+        </div>
 
             <div className="bg-white dark:bg-[#14223A] rounded-xl border border-slate-200 dark:border-white/5 p-6">
               {hydrating ? (
@@ -432,6 +515,7 @@ export default function VendorListingPage() {
                   <div>
                     <label className={labelClass}>Pricing Type</label>
                     <select value={form.pricing.type} onChange={(e) => updateForm('pricing.type', e.target.value)} className={inputClass}>
+                      <option value="" disabled>Select Pricing</option>
                       {VENDOR_PRICING_TYPES.map((p) => <option key={p.id} value={p.id}>{p.name}</option>)}
                     </select>
                   </div>
@@ -578,19 +662,26 @@ export default function VendorListingPage() {
             )}
 
                   {/* Navigation */}
-                  <div className="flex justify-between mt-8 pt-6 border-t border-slate-100 dark:border-white/5">
+                  <div className="flex justify-between items-center mt-8 pt-6 border-t border-slate-100 dark:border-white/5">
                     <button onClick={() => setStep(Math.max(0, step - 1))} disabled={step === 0} className="flex items-center gap-2 px-4 py-2 border border-slate-200 dark:border-white/5 rounded-lg text-sm font-medium text-slate-600 dark:text-[#B4BFBA] disabled:opacity-50">
                       <FiArrowLeft size={16} /> Previous
                     </button>
-                    {step < steps.length - 1 ? (
-                      <button onClick={() => setStep(step + 1)} className="flex items-center gap-2 px-6 py-2 bg-brand-600 text-white rounded-lg text-sm font-medium hover:bg-brand-700">
-                        Next <FiArrowRight size={16} />
-                      </button>
-                    ) : (
-                      <button onClick={handleSubmit} disabled={loading} className="px-8 py-2 bg-brand-600 text-white rounded-lg text-sm font-medium hover:bg-brand-700 disabled:opacity-50">
-                        {loading ? 'Saving...' : id ? 'Save Changes' : 'Publish Listing'}
-                      </button>
-                    )}
+                    <div className="flex items-center gap-3">
+                      {(!id || isDraft) && (
+                        <button onClick={handleSaveDraft} disabled={loading} className="px-5 py-2 border border-slate-300 dark:border-white/10 rounded-lg text-sm font-medium text-slate-700 dark:text-[#F5F7F6] hover:bg-slate-50 dark:hover:bg-[#101D33] disabled:opacity-50">
+                          {loading ? 'Saving...' : (id ? 'Update Draft' : 'Save as Draft')}
+                        </button>
+                      )}
+                      {step < steps.length - 1 ? (
+                        <button onClick={() => setStep(step + 1)} className="flex items-center gap-2 px-6 py-2 bg-brand-600 text-white rounded-lg text-sm font-medium hover:bg-brand-700">
+                          Next <FiArrowRight size={16} />
+                        </button>
+                      ) : (
+                        <button onClick={handleSubmit} disabled={loading} className="px-8 py-2 bg-brand-600 text-white rounded-lg text-sm font-medium hover:bg-brand-700 disabled:opacity-50">
+                          {loading ? 'Saving...' : (id && !isDraft ? 'Save Changes' : 'Publish Listing')}
+                        </button>
+                      )}
+                    </div>
                   </div>
                 </>
               )}

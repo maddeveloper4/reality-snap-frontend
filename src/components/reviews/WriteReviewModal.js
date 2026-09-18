@@ -1,6 +1,6 @@
-import { useState } from 'react';
+import { useState, useEffect } from 'react';
 import { FiX, FiStar } from 'react-icons/fi';
-import { reviewAPI } from '@/services/api';
+import { reviewAPI, projectAPI, agentAPI, propertyAPI, vendorAPI } from '@/services/api';
 import toast from 'react-hot-toast';
 import { useAuth } from '@/context/AuthContext';
 
@@ -10,6 +10,42 @@ export default function WriteReviewModal({ isOpen, onClose, targetType, targetId
   const [hoverRating, setHoverRating] = useState(0);
   const [comment, setComment] = useState('');
   const [loading, setLoading] = useState(false);
+  const [projectsList, setProjectsList] = useState([]);
+  const [selectedProject, setSelectedProject] = useState('');
+
+  useEffect(() => {
+    if (!isOpen) return;
+    
+    const fetchContextData = async () => {
+      try {
+        let list = [];
+        if (targetType === 'builder') {
+          const res = await projectAPI.getAll({ builder: targetId });
+          list = (res.data?.data || []).map(p => p.title);
+        } else if (targetType === 'agent') {
+          const agentRes = await agentAPI.getOne(targetId);
+          const ownerId = agentRes.data?.data?.user?._id || agentRes.data?.data?.user;
+          if (ownerId) {
+            const propRes = await propertyAPI.getAll({ owner: ownerId });
+            list = (propRes.data?.data || []).map(p => p.title);
+          }
+          const portfolio = agentRes.data?.data?.portfolio || [];
+          list = [...list, ...portfolio.map(p => p.title)];
+        } else if (targetType === 'vendor') {
+          const venRes = await vendorAPI.getOne(targetId);
+          const portfolio = venRes.data?.data?.portfolio || [];
+          list = portfolio.map(p => p.title);
+        }
+        
+        list = [...new Set(list.filter(Boolean))];
+        setProjectsList(list);
+      } catch (err) {
+        console.error('Failed to fetch context projects for review modal', err);
+      }
+    };
+    
+    fetchContextData();
+  }, [isOpen, targetType, targetId]);
 
   if (!isOpen) return null;
 
@@ -30,7 +66,8 @@ export default function WriteReviewModal({ isOpen, onClose, targetType, targetId
         targetType,
         targetId,
         rating,
-        comment
+        comment,
+        project: selectedProject || undefined
       });
       toast.success('Review submitted successfully!');
       if (onSuccess) onSuccess();
@@ -75,6 +112,26 @@ export default function WriteReviewModal({ isOpen, onClose, targetType, targetId
               ))}
             </div>
           </div>
+          
+          {projectsList.length > 0 && (
+            <div className="mb-6">
+              <label htmlFor="project" className="block text-sm font-medium text-slate-700 dark:text-[#B4BFBA] mb-2 text-center">
+                Which project or property is this regarding? (Optional)
+              </label>
+              <select
+                id="project"
+                value={selectedProject}
+                onChange={(e) => setSelectedProject(e.target.value)}
+                className="w-full px-4 py-3 rounded-xl border border-slate-200 dark:border-white/5 bg-slate-50 dark:bg-[#101D33] text-slate-900 dark:text-white focus:outline-none focus:ring-2 focus:ring-[#0E9B00]/20 focus:border-[#0E9B00] transition-colors appearance-none"
+              >
+                <option value="">Select an option...</option>
+                {projectsList.map((proj, idx) => (
+                  <option key={idx} value={proj}>{proj}</option>
+                ))}
+                <option value="Other">Other</option>
+              </select>
+            </div>
+          )}
 
           <div className="mb-6">
             <label htmlFor="comment" className="block text-sm font-medium text-slate-700 dark:text-[#B4BFBA] mb-2">

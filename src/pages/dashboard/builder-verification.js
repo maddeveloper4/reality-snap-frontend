@@ -140,6 +140,7 @@ export default function BuilderVerificationPage() {
         setHasProfile(true);
         toast.success('Builder profile submitted successfully!');
       }
+      window.dispatchEvent(new Event('builderProfileUpdated'));
     } catch (err) {
       toast.error(err?.response?.data?.message || 'Failed to submit profile');
     } finally {
@@ -188,7 +189,7 @@ export default function BuilderVerificationPage() {
 
                 <form onSubmit={handleSubmit} className="space-y-5">
                   <div>
-                    <label className="block text-sm font-semibold text-slate-700 dark:text-[#B4BFBA] mb-1.5">Company / Builder Name</label>
+                    <label className="block text-sm font-semibold text-slate-700 dark:text-[#B4BFBA] mb-1.5">Company / Builder Name <span className="text-red-500">*</span></label>
                     <input 
                       type="text" 
                       required
@@ -201,7 +202,7 @@ export default function BuilderVerificationPage() {
                   
                   <div className="grid grid-cols-2 gap-4">
                     <div>
-                      <label className="block text-sm font-semibold text-slate-700 dark:text-[#B4BFBA] mb-1.5">Established Year</label>
+                      <label className="block text-sm font-semibold text-slate-700 dark:text-[#B4BFBA] mb-1.5">Established Year <span className="text-red-500">*</span></label>
                       <input 
                         type="number" 
                         required
@@ -214,7 +215,7 @@ export default function BuilderVerificationPage() {
                       />
                     </div>
                     <div>
-                      <label className="block text-sm font-semibold text-slate-700 dark:text-[#B4BFBA] mb-1.5">Headquarters City</label>
+                      <label className="block text-sm font-semibold text-slate-700 dark:text-[#B4BFBA] mb-1.5">Headquarters City <span className="text-red-500">*</span></label>
                       <input 
                         type="text" 
                         required
@@ -228,7 +229,7 @@ export default function BuilderVerificationPage() {
 
                   <div className="grid grid-cols-2 gap-4">
                     <div>
-                      <label className="block text-sm font-semibold text-slate-700 dark:text-[#B4BFBA] mb-1.5">Contact Email</label>
+                      <label className="block text-sm font-semibold text-slate-700 dark:text-[#B4BFBA] mb-1.5">Contact Email <span className="text-red-500">*</span></label>
                       <input 
                         type="email" 
                         required
@@ -239,7 +240,7 @@ export default function BuilderVerificationPage() {
                       />
                     </div>
                     <div>
-                      <label className="block text-sm font-semibold text-slate-700 dark:text-[#B4BFBA] mb-1.5">Contact Phone</label>
+                      <label className="block text-sm font-semibold text-slate-700 dark:text-[#B4BFBA] mb-1.5">Contact Phone <span className="text-red-500">*</span></label>
                       <input 
                         type="text" 
                         required
@@ -264,7 +265,7 @@ export default function BuilderVerificationPage() {
 
                   <div className="grid grid-cols-3 gap-4">
                     <div>
-                      <label className="block text-sm font-semibold text-slate-700 dark:text-[#B4BFBA] mb-1.5">Total Projects</label>
+                      <label className="block text-sm font-semibold text-slate-700 dark:text-[#B4BFBA] mb-1.5">Total Projects <span className="text-red-500">*</span></label>
                       <input 
                         type="number" 
                         min="0"
@@ -274,7 +275,7 @@ export default function BuilderVerificationPage() {
                       />
                     </div>
                     <div>
-                      <label className="block text-sm font-semibold text-slate-700 dark:text-[#B4BFBA] mb-1.5">Completed</label>
+                      <label className="block text-sm font-semibold text-slate-700 dark:text-[#B4BFBA] mb-1.5">Completed <span className="text-red-500">*</span></label>
                       <input 
                         type="number" 
                         min="0"
@@ -284,7 +285,7 @@ export default function BuilderVerificationPage() {
                       />
                     </div>
                     <div>
-                      <label className="block text-sm font-semibold text-slate-700 dark:text-[#B4BFBA] mb-1.5">Ongoing</label>
+                      <label className="block text-sm font-semibold text-slate-700 dark:text-[#B4BFBA] mb-1.5">Ongoing <span className="text-red-500">*</span></label>
                       <input 
                         type="number" 
                         min="0"

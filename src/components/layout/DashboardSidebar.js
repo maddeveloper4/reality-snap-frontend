@@ -1,9 +1,11 @@
+import { useEffect, useState } from 'react';
 import Link from 'next/link';
 import { useRouter } from 'next/router';
 import { useAuth } from '@/context/AuthContext';
 import { useLanguage } from '@/context/LanguageContext';
 import { getDashboardLinks } from '@/utils/dashboardNav';
-import CompletionIndicator from '@/components/common/CompletionIndicator';
+import CircularProgress from '@/components/common/CircularProgress';
+import { agentAPI, builderAPI } from '@/services/api';
 
 export default function DashboardSidebar() {
   const { user } = useAuth();
@@ -14,10 +16,65 @@ export default function DashboardSidebar() {
 
   const sidebarLinks = getDashboardLinks(user.role);
 
+  const [fetchedCompletion, setFetchedCompletion] = useState(null);
+
+  useEffect(() => {
+    const fetchCompletionData = async () => {
+      try {
+        if (user?.role === 'agent') {
+          const res = await agentAPI.getAll({ user: user._id || user.id });
+          const agents = res.data?.data || [];
+          const agentData = agents.find(a => (a.user?._id || a.user) === (user._id || user.id)) || agents[0];
+          if (agentData) {
+            const fields = [
+              agentData.agencyName,
+              agentData.licenseNumber,
+              agentData.city,
+              (agentData.experienceYears !== undefined && agentData.experienceYears !== null) ? true : false,
+              agentData.description,
+              agentData.serviceAreas?.length > 0 ? true : false,
+              agentData.languages?.length > 0 ? true : false,
+              agentData.socialLinks?.linkedin,
+              agentData.socialLinks?.facebook,
+              agentData.logo,
+              agentData.coverImage,
+              agentData.teamMembers?.length > 0 ? true : false
+            ];
+            const filled = fields.filter(f => {
+              if (typeof f === 'string') return f.trim().length > 0;
+              return !!f;
+            }).length;
+            setFetchedCompletion(Math.round((filled / 12) * 100));
+          }
+        } else if (user?.role === 'builder') {
+          const res = await builderAPI.getMyProfile();
+          if (res.data?.data?._id) {
+            const compRes = await builderAPI.getCompletion(res.data.data._id);
+            setFetchedCompletion(compRes.data?.data?.percentage || 0);
+          }
+        }
+      } catch (err) {
+        console.error('Failed to fetch profile completion', err);
+      }
+    };
+
+    fetchCompletionData();
+    
+    window.addEventListener('agentProfileUpdated', fetchCompletionData);
+    window.addEventListener('builderProfileUpdated', fetchCompletionData);
+    return () => {
+      window.removeEventListener('agentProfileUpdated', fetchCompletionData);
+      window.removeEventListener('builderProfileUpdated', fetchCompletionData);
+    };
+  }, [user]);
+
   const calculateProfileCompletion = (u) => {
+    if (u.role === 'agent' || u.role === 'builder') {
+      return fetchedCompletion !== null ? fetchedCompletion : 0;
+    }
     if (!u) return 0;
     const fields = ['name', 'email', 'phone'];
-    if (u.role === 'vendor' || u.role === 'agent' || u.role === 'builder') {
+    if (u.role === 'vendor') {
       fields.push('companyName', 'description', 'address');
     }
     const completed = fields.filter(f => u[f]).length;
@@ -43,16 +100,19 @@ export default function DashboardSidebar() {
               <div className="text-xs text-slate-500 dark:text-[#B4BFBA] capitalize">{user.role}</div>
             </div>
           </div>
-          {(user.role === 'vendor' || user.role === 'builder' || user.role === 'agent') && (
-            <div className="flex items-center gap-3 bg-slate-50 dark:bg-[#101D33] p-3 rounded-lg border border-slate-100 dark:border-white/5">
+          {(user.role === 'builder' || user.role === 'agent') && (
+            <Link 
+              href={user.role === 'agent' ? '/dashboard/agent-profile' : '/dashboard/builder-profile'}
+              className="flex items-center gap-3 bg-slate-50 dark:bg-[#101D33] p-3 rounded-lg border border-slate-100 dark:border-white/5 hover:bg-slate-100 dark:hover:bg-[#1A2C49] transition-colors cursor-pointer"
+            >
               <div className="shrink-0">
-                <CompletionIndicator percentage={completionPercent} size={40} strokeWidth={4} />
+                <CircularProgress percentage={completionPercent} size={40} strokeWidth={4} showLabel={false} />
               </div>
               <div className="flex-1 min-w-0">
                 <div className="text-xs font-semibold text-slate-700 dark:text-[#B4BFBA]">Profile Completion</div>
                 <div className="text-[10px] text-slate-500 truncate">Complete to get more leads.</div>
               </div>
-            </div>
+            </Link>
           )}
         </div>
         <nav className="flex flex-col gap-1.5 px-3">

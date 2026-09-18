@@ -240,7 +240,7 @@ export default function DashboardListings() {
                   <tr className="bg-slate-50 dark:bg-[#14223A]/50 border-b border-slate-200 dark:border-white/5 text-xs uppercase tracking-wider text-slate-500 dark:text-[#B4BFBA] font-bold">
                     <th className="p-4">Property</th>
                     <th className="p-4">Status</th>
-                    <th className="p-4">Views/Leads</th>
+                    <th className="p-4">Views & Saves</th>
                     <th className="p-4">AI Score</th>
                     <th className="p-4 text-right">Actions</th>
                   </tr>

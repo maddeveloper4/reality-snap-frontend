@@ -88,7 +88,7 @@ export default function DashboardReviews() {
     if (!replyText.trim()) return;
     try {
       setSubmittingReply(true);
-      await reviewAPI.reply(reviewId, { content: replyText });
+      await reviewAPI.reply(reviewId, { message: replyText });
       toast.success('Reply posted successfully!');
       setReplyText('');
       setReplyingTo(null);
@@ -153,22 +153,70 @@ export default function DashboardReviews() {
                 reviews.map(review => (
                   <div key={review._id} className="bg-white dark:bg-[#14223A] rounded-2xl border border-slate-200 dark:border-white/5 p-6 shadow-sm flex flex-col md:flex-row gap-6">
                     <div className="flex-1">
-                      <div className="flex items-center gap-2 mb-3">
-                        <div className="flex items-center">
-                          {[1, 2, 3, 4, 5].map((star) => (
-                            <FiStar 
-                              key={star} 
-                              className={`w-5 h-5 ${star <= review.rating ? 'fill-amber-400 text-amber-400' : 'fill-slate-100 text-slate-200 dark:fill-slate-700 dark:text-slate-700 dark:text-[#B4BFBA]'}`} 
-                            />
-                          ))}
+                      <div className="flex items-start justify-between mb-4">
+                        <div className="flex items-center gap-3">
+                          <div className="w-10 h-10 rounded-full bg-brand-100 text-brand-600 flex items-center justify-center font-bold text-lg overflow-hidden shrink-0">
+                            {review.user?.avatar ? (
+                              <img src={review.user.avatar} alt="avatar" className="w-full h-full object-cover" />
+                            ) : (
+                              (review.user?.name?.[0] || review.reviewerName?.[0] || 'G').toUpperCase()
+                            )}
+                          </div>
+                          <div>
+                            <div className="font-bold text-slate-900 dark:text-[#F5F7F6] text-sm flex items-center gap-2">
+                              {review.user?.name || review.reviewerName || 'Guest User'}
+                              {review.isVerifiedBuyer && (
+                                <span className="bg-brand-50 text-brand-600 border border-brand-100 px-1.5 py-0.5 rounded text-[10px] font-bold uppercase">Verified Buyer</span>
+                              )}
+                            </div>
+                            <div className="flex items-center gap-2 mt-1">
+                              <div className="flex items-center">
+                                {[1, 2, 3, 4, 5].map((star) => (
+                                  <FiStar 
+                                    key={star} 
+                                    className={`w-3.5 h-3.5 ${star <= review.rating ? 'fill-amber-400 text-amber-400' : 'fill-slate-100 text-slate-200 dark:fill-slate-700 dark:text-slate-700'}`} 
+                                  />
+                                ))}
+                              </div>
+                              <span className="text-xs font-medium text-slate-400">
+                                {new Date(review.createdAt).toLocaleDateString()}
+                              </span>
+                            </div>
+                          </div>
                         </div>
-                        <span className="text-xs font-bold text-slate-500 dark:text-[#B4BFBA] bg-slate-100 dark:bg-slate-700 px-2 py-1 rounded-md ml-2">
-                          {new Date(review.createdAt).toLocaleDateString()}
-                        </span>
+                        
+                        {!isBusiness && review.targetType && (
+                           <div className="text-right">
+                             <span className="text-[10px] font-bold text-slate-400 uppercase tracking-wider block mb-1">Reviewed</span>
+                             <span className="text-xs font-semibold text-brand-600 bg-brand-50 px-2 py-1 rounded-md capitalize">
+                               {review.targetType}
+                             </span>
+                           </div>
+                        )}
                       </div>
                       
                       <h3 className="font-bold text-lg text-slate-900 dark:text-[#F5F7F6] mb-2">{review.title}</h3>
                       <p className="text-slate-600 dark:text-[#B4BFBA] text-sm leading-relaxed mb-4">{review.comment}</p>
+                      
+                      {/* Extra Meta Info from Backend */}
+                      {(review.project || review.completedDate) && (
+                        <div className="flex flex-wrap gap-4 mb-4 bg-slate-50 dark:bg-[#101D33] p-3 rounded-xl border border-slate-100 dark:border-white/5">
+                          {review.project && (
+                            <div>
+                              <span className="text-[10px] font-bold text-slate-400 uppercase tracking-wider block mb-0.5">Project / Context</span>
+                              <span className="text-xs font-semibold text-slate-700 dark:text-[#F5F7F6] capitalize">{review.project}</span>
+                            </div>
+                          )}
+                          {review.completedDate && (
+                            <div>
+                              <span className="text-[10px] font-bold text-slate-400 uppercase tracking-wider block mb-0.5">Completion Date</span>
+                              <span className="text-xs font-semibold text-slate-700 dark:text-[#F5F7F6]">
+                                {new Date(review.completedDate).toLocaleDateString(undefined, { year: 'numeric', month: 'short' })}
+                              </span>
+                            </div>
+                          )}
+                        </div>
+                      )}
                       
                       <div className="flex flex-wrap gap-2 mb-4">
                         {review.pros?.map((pro, i) => (
@@ -183,19 +231,25 @@ export default function DashboardReviews() {
                         ))}
                       </div>
 
-                       {/* Business Reply Section */}
-                      {isBusiness && (
+                       {/* Reply Section (Visible to everyone if exists, but only businesses can create) */}
+                      {(review.reply || isBusiness) && (
                         <div className="mt-4 pt-4 border-t border-slate-100 dark:border-white/5">
                           {review.reply ? (
                             <div className="bg-[#ECFCE6]/40 rounded-xl p-4 border border-[#0E9B00]/10">
                               <div className="flex items-center gap-2 mb-2">
-                                <FiCornerDownRight size={14} className="text-[#0E9B00]" />
-                                <span className="text-[12px] font-bold text-[#0E9B00] uppercase tracking-wide">Your Reply</span>
-                                {review.reply.createdAt && <span className="text-[11px] text-slate-400 ml-auto">{new Date(review.reply.createdAt).toLocaleDateString()}</span>}
+                                {review.reply.repliedBy?.avatar ? (
+                                  <img src={review.reply.repliedBy.avatar} alt="avatar" className="w-5 h-5 rounded-full object-cover border border-[#0E9B00]/20" />
+                                ) : (
+                                  <FiCornerDownRight size={14} className="text-[#0E9B00]" />
+                                )}
+                                <span className="text-[12px] font-bold text-[#0E9B00] uppercase tracking-wide">
+                                  {isBusiness ? 'Your Reply' : `Reply from ${review.reply.repliedBy?.name || 'Business'}`}
+                                </span>
+                                {review.reply.repliedAt && <span className="text-[11px] font-medium text-slate-400 ml-auto">{new Date(review.reply.repliedAt).toLocaleDateString()}</span>}
                               </div>
-                              <p className="text-[13px] text-slate-600 dark:text-[#B4BFBA] leading-relaxed">{review.reply.content}</p>
+                              <p className="text-[13px] text-slate-600 dark:text-[#B4BFBA] leading-relaxed">{review.reply.message}</p>
                             </div>
-                          ) : replyingTo === review._id ? (
+                          ) : isBusiness && replyingTo === review._id ? (
                             <form onSubmit={(e) => handleReply(e, review._id)} className="mt-1">
                               <textarea
                                 autoFocus
@@ -224,14 +278,14 @@ export default function DashboardReviews() {
                                 </button>
                               </div>
                             </form>
-                          ) : (
+                          ) : isBusiness && !review.reply ? (
                             <button
                               onClick={() => { setReplyingTo(review._id); setReplyText(''); }}
                               className="flex items-center gap-2 text-[13px] font-bold text-[#0E9B00] hover:underline transition-colors"
                             >
                               <FiMessageSquare size={14} /> Reply to this review
                             </button>
-                          )}
+                          ) : null}
                         </div>
                       )}
 

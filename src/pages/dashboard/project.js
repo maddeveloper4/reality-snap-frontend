@@ -32,8 +32,8 @@ const STEPS = ['Basics', 'Location & Pricing', 'Details', 'Advanced Assets'];
 const emptyForm = {
   name: '',
   description: '',
-  propertyType: 'residential',
-  status: 'under_construction',
+  propertyType: '',
+  status: '',
   locality: '',
   minPrice: '',
   maxPrice: '',
@@ -68,16 +68,59 @@ export default function DashboardProject() {
   const [newBankPartner, setNewBankPartner] = useState({ name: '', logo: '' });
 
   const calculateProgress = () => {
-    const requiredFields = [
-      form.name,
-      form.description,
-      form.locality,
-      form.minPrice,
-      form.maxPrice,
-      form.totalUnits,
-    ];
-    const filled = requiredFields.filter(f => f && String(f).trim() !== '').length;
-    return Math.round((filled / requiredFields.length) * 100);
+    let totalProgress = 0;
+    // Calculate up to step 2 (first 3 steps). Step 3 is advanced assets (doesn't add to completion %)
+    for (let i = 0; i < 3; i++) {
+      const status = getStepStatus(i);
+      if (status === 'complete') {
+        totalProgress += 33.33;
+      } else if (status === 'partial') {
+        totalProgress += 16.66;
+      }
+    }
+    return Math.min(100, Math.round(totalProgress));
+  };
+
+  const getStepStatus = (index) => {
+    if (index > step) return 'upcoming';
+    
+    let reqFields = [];
+    let optFields = [];
+    if (index === 0) {
+      reqFields = [form.name, form.description];
+      optFields = [form.category, form.projectType];
+    } else if (index === 1) {
+      reqFields = [form.locality, form.minPrice, form.maxPrice];
+      optFields = [];
+    } else if (index === 2) {
+      reqFields = [];
+      optFields = [form.totalUnits, form.reraNumber, form.possessionStatus];
+    } else if (index === 3) {
+      return 'complete';
+    }
+
+    const isReqComplete = reqFields.every(f => {
+      if (typeof f === 'string') return f.trim().length > 0;
+      if (typeof f === 'number') return f > 0;
+      if (typeof f === 'boolean') return f;
+      return !!f;
+    });
+
+    const isAnyFilled = [...reqFields, ...optFields].some(f => {
+      if (typeof f === 'string') return f.trim().length > 0;
+      if (typeof f === 'number') return f > 0;
+      if (typeof f === 'boolean') return f;
+      return !!f;
+    });
+
+    if (reqFields.length === 0 && isAnyFilled) return 'complete';
+    if (reqFields.length === 0 && !isAnyFilled && index < step) return 'skipped';
+    if (reqFields.length === 0 && !isAnyFilled && index === step) return 'upcoming';
+
+    if (isReqComplete) return 'complete';
+    if (isAnyFilled) return 'partial';
+    if (index < step) return 'skipped';
+    return 'upcoming';
   };
 
   useEffect(() => {
@@ -101,8 +144,8 @@ export default function DashboardProject() {
         setForm({
           name: p.name || '',
           description: p.description || '',
-          propertyType: p.propertyType || 'residential',
-          status: p.status || 'under_construction',
+          propertyType: p.propertyType || '',
+          status: p.status || '',
           locality: p.address?.locality || '',
           minPrice: p.priceRange?.min ?? '',
           maxPrice: p.priceRange?.max ?? '',
@@ -308,12 +351,14 @@ export default function DashboardProject() {
                   <div>
                     <label className={labelClass}>Property type <span className="text-red-500">*</span></label>
                     <select value={form.propertyType} onChange={(e) => update('propertyType', e.target.value)} className={inputClass}>
+                      <option value="" disabled hidden>Select an option...</option>
                       {PROPERTY_TYPES.map((t) => <option key={t.value} value={t.value}>{t.label}</option>)}
                     </select>
                   </div>
                   <div>
                     <label className={labelClass}>Construction status <span className="text-red-500">*</span></label>
                     <select value={form.status} onChange={(e) => update('status', e.target.value)} className={inputClass}>
+                      <option value="" disabled hidden>Select an option...</option>
                       {STATUSES.map((s) => <option key={s.value} value={s.value}>{s.label}</option>)}
                     </select>
                   </div>

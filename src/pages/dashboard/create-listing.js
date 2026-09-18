@@ -33,6 +33,9 @@ export default function CreateListingPage() {
   const [quota, setQuota] = useState({ loaded: false, limit: 2, current: 0, plan: 'free' });
   const [isUpgradeModalOpen, setIsUpgradeModalOpen] = useState(false);
   const [isTermsOpen, setIsTermsOpen] = useState(false);
+  const { id } = router.query;
+  const [isDraft, setIsDraft] = useState(false);
+  const [hydrating, setHydrating] = useState(false);
 
   useEffect(() => {
     if (!user) return;
@@ -65,13 +68,82 @@ export default function CreateListingPage() {
     if (user?.role === 'vendor') router.replace('/dashboard/vendor-listing');
   }, [user, router]);
   const [form, setForm] = useState({
-    title: '', description: '', briefing: '', propertyType: 'residential', propertySubType: 'apartment',
-    listingType: 'sell', price: '', size: '', sizeUnit: 'sqft', bedrooms: '', bathrooms: '',
-    balconies: '', floor: '', totalFloors: '', facing: '', age: '', possessionStatus: 'ready_to_move',
-    furnishing: 'semi_furnished', parking: { covered: 0, open: 0 }, amenities: [], highlights: [],
+    title: '', description: '', briefing: '', propertyType: '', propertySubType: '',
+    listingType: '', price: '', size: '', sizeUnit: '', bedrooms: '', bathrooms: '',
+    balconies: '', floor: '', totalFloors: '', facing: '', age: '', possessionStatus: '',
+    furnishing: '', parking: { covered: 0, open: 0 }, amenities: [], highlights: [],
     address: { street: '', locality: '', city: CITY, state: STATE, pincode: '', landmark: '' },
-    location: { coordinates: [0, 0] }, rawPolygonPoints: [], media: [], reraNumber: '', virtualTourUrl: '', ownershipDocument: '', priceSheet: '', priceSheetName: '', maintenanceFee: '', maintenancePeriod: 'monthly'
+    location: { coordinates: [0, 0] }, rawPolygonPoints: [], media: [], reraNumber: '', virtualTourUrl: '', ownershipDocument: '', priceSheet: '', priceSheetName: '', maintenanceFee: '', maintenancePeriod: ''
   });
+
+  useEffect(() => {
+    if (authLoading || !user) return;
+    if (!id) {
+      setHydrating(false);
+      return;
+    }
+    setHydrating(true);
+    propertyAPI.getMyListings()
+      .then(({ data }) => {
+        const listings = data.results || data.data || [];
+        const property = listings.find(x => x._id === id);
+        if (!property) {
+          toast.error('Listing not found');
+          router.replace('/dashboard/listings');
+          return;
+        }
+        setIsDraft(property.status === 'draft');
+        setForm(f => ({
+          ...f,
+          title: property.title || '',
+          description: property.description || '',
+          briefing: property.briefing || '',
+          propertyType: property.propertyType || '',
+          propertySubType: property.propertySubType || '',
+          listingType: property.listingType || '',
+          price: property.price || '',
+          deposit: property.deposit || '',
+          operatingExpense: property.operatingExpense || '',
+          maintenanceFee: property.maintenanceFee || '',
+          maintenancePeriod: property.maintenancePeriod || '',
+          priceSheet: property.priceSheetUrl || '',
+          priceSheetName: property.priceSheetName || '',
+          size: property.features?.areaSqFt || '',
+          sizeUnit: 'sqft',
+          bedrooms: property.features?.bedrooms || '',
+          bathrooms: property.features?.bathrooms || '',
+          balconies: property.features?.balconies || '',
+          floor: property.features?.floor || property.features?.floorNumber || '',
+          totalFloors: property.features?.totalFloors || '',
+          facing: property.features?.facing || '',
+          age: property.features?.age || '',
+          possessionStatus: property.features?.possessionStatus || '',
+          furnishing: property.features?.furnishing?.replace(/-/g, '_') || '',
+          parking: {
+            covered: property.features?.parking || 0,
+            open: 0
+          },
+          amenities: property.amenities || [],
+          highlights: property.highlights || [],
+          address: {
+            street: property.address?.street || property.address?.line1 || '',
+            locality: property.address?.locality || '',
+            city: property.address?.city || CITY,
+            state: property.address?.state || STATE,
+            pincode: property.address?.pincode || '',
+            landmark: property.address?.landmark || ''
+          },
+          location: property.location || { coordinates: [0, 0] },
+          rawPolygonPoints: property.parcelPolygon?.coordinates?.[0]?.map(c => [c[1], c[0]]) || [],
+          media: property.media || [],
+          reraNumber: property.reraNumber || '',
+          virtualTourUrl: property.virtualTourUrl || '',
+          ownershipDocument: property.ownershipDocument || ''
+        }));
+      })
+      .catch(() => toast.error('Failed to load listing'))
+      .finally(() => setHydrating(false));
+  }, [id, user, authLoading, router]);
 
   const updateForm = (field, value) => {
     if (field.includes('.')) {
@@ -113,38 +185,61 @@ export default function CreateListingPage() {
   };
 
   const calculateProgress = () => {
-    const requiredFields = [
-      form.listingType,
-      form.propertyType,
-      form.title,
-      form.description,
-      form.price,
-      form.size,
-      form.address?.locality,
-      form.address?.city,
-    ];
-    
-    // Add media requirement if at least one media item exists
-    if (form.media && form.media.length > 0) {
-      requiredFields.push(true);
-    } else {
-      requiredFields.push(false);
+    let totalProgress = 0;
+    // We only calculate up to step 4 (the first 5 steps). The 6th step (Review) doesn't add to progress.
+    for (let i = 0; i < 5; i++) {
+      const status = getStepStatus(i);
+      if (status === 'complete') {
+        totalProgress += 20;
+      } else if (status === 'partial') {
+        totalProgress += 10;
+      }
     }
+    return totalProgress;
+  };
+
+  const getStepStatus = (index) => {
+    if (index > step) return 'upcoming';
     
-    // Coordinates (location)
-    if (form.location?.coordinates && (form.location.coordinates[0] !== 0 || form.location.coordinates[1] !== 0)) {
-      requiredFields.push(true);
-    } else {
-      requiredFields.push(false);
+    let reqFields = [];
+    let optFields = [];
+    if (index === 0) {
+      reqFields = [form.listingType, form.propertyType];
+      optFields = [form.propertySubType];
+    } else if (index === 1) {
+      reqFields = [form.title, form.description, form.size, form.sizeUnit];
+      optFields = [form.bedrooms, form.bathrooms, form.facing, form.age, form.furnishing];
+    } else if (index === 2) {
+      reqFields = [form.address?.locality, form.address?.city];
+      optFields = [form.address?.street, form.address?.pincode, (form.location?.coordinates?.[0] !== 0 || form.location?.coordinates?.[1] !== 0) ? true : false];
+    } else if (index === 3) {
+      reqFields = [form.media && form.media.length > 0 ? true : false];
+      optFields = [form.virtualTourUrl];
+    } else if (index === 4) {
+      reqFields = [form.price];
+      optFields = [form.possessionStatus, form.maintenanceFee];
+    } else if (index === 5) {
+      return 'complete';
     }
-    
-    const filledCount = requiredFields.filter(field => {
-      if (typeof field === 'string') return field.trim().length > 0;
-      if (typeof field === 'number') return field > 0;
-      return !!field;
-    }).length;
-    
-    return Math.round((filledCount / requiredFields.length) * 100);
+
+    const isReqComplete = reqFields.length > 0 && reqFields.every(f => {
+      if (typeof f === 'string') return f.trim().length > 0;
+      if (typeof f === 'number') return f > 0;
+      if (typeof f === 'boolean') return f;
+      return !!f;
+    });
+
+    const isAnyFilled = [...reqFields, ...optFields].some(f => {
+      if (typeof f === 'string') return f.trim().length > 0;
+      if (typeof f === 'number') return f > 0;
+      if (typeof f === 'boolean') return f;
+      return !!f;
+    });
+
+    if (isReqComplete) return 'complete';
+    if (isAnyFilled) return 'partial';
+    if (index < step) return 'skipped';
+    return 'upcoming';
   };
 
   const handleFileUpload = async (files) => {
@@ -226,6 +321,93 @@ export default function CreateListingPage() {
     setIsUploading(false);
   };
 
+  const buildPayload = () => {
+    let parcelPolygon = undefined;
+    if (form.rawPolygonPoints && form.rawPolygonPoints.length >= 3) {
+      const ring = form.rawPolygonPoints.map(p => [p[1], p[0]]);
+      if (ring[0][0] !== ring[ring.length - 1][0] || ring[0][1] !== ring[ring.length - 1][1]) {
+        ring.push([...ring[0]]);
+      }
+      parcelPolygon = { type: 'Polygon', coordinates: [ring] };
+    }
+    const validPropertyTypes = ['apartment', 'villa', 'plot', 'commercial', 'office', 'land', 'house', 'independent_house', 'penthouse', 'studio', 'shop', 'warehouse', 'residential_plot', 'commercial_plot', 'agricultural_land', 'residential', 'factory', 'industrial_plot', 'cold_storage', 'hotel_resort', 'serviced_apartment', 'builder_floor', 'farmhouse', 'farm_land'];
+    const resolvedPropertyType = validPropertyTypes.includes(form.propertySubType) ? form.propertySubType : (validPropertyTypes.includes(form.propertyType) ? form.propertyType : 'residential');
+    
+    return {
+      title: form.title || undefined,
+      description: form.description || undefined,
+      briefing: form.briefing || undefined,
+      propertyType: resolvedPropertyType || undefined,
+      propertySubType: form.propertySubType || undefined,
+      listingType: form.listingType || undefined,
+      price: form.price ? Number(form.price) : undefined,
+      deposit: Number(form.deposit) || undefined,
+      operatingExpense: Number(form.operatingExpense) || undefined,
+      maintenanceFee: Number(form.maintenanceFee) || undefined,
+      maintenancePeriod: form.maintenancePeriod || undefined,
+      priceSheetUrl: form.priceSheet || undefined,
+      priceSheetName: form.priceSheetName || undefined,
+      address: {
+        line1: form.address.street || undefined,
+        street: form.address.street || undefined,
+        landmark: form.address.landmark || undefined,
+        locality: form.address.locality || undefined,
+        city: form.address.city || undefined,
+        state: form.address.state || undefined,
+        pincode: form.address.pincode || undefined
+      },
+      location: form.location,
+      parcelPolygon,
+      media: form.media,
+      ownershipDocument: form.ownershipDocument || undefined,
+      virtualTourUrl: form.virtualTourUrl || undefined,
+      amenities: form.amenities,
+      highlights: form.highlights,
+      reraNumber: form.reraNumber || undefined,
+      features: {
+        bedrooms: Number(form.bedrooms) || 0,
+        bathrooms: Number(form.bathrooms) || 0,
+        balconies: Number(form.balconies) || 0,
+        floor: Number(form.floor) || undefined,
+        floorNumber: Number(form.floor) || undefined,
+        totalFloors: form.totalFloors ? Number(form.totalFloors) : undefined,
+        areaSqFt: Number(form.size) || 0,
+        furnishing: form.furnishing ? form.furnishing.replace(/_/g, '-') : undefined,
+        parking: (Number(form.parking.covered) || 0) + (Number(form.parking.open) || 0),
+        facing: form.facing || undefined,
+        age: form.age || undefined,
+        possessionStatus: form.possessionStatus || undefined,
+      }
+    };
+  };
+
+  const handleSaveDraft = async () => {
+    if (!form.title || form.title.length < 5) {
+      toast.error('Title must be at least 5 characters to save draft');
+      setStep(1); // Usually title is on Details step (index 1)
+      return;
+    }
+    setLoading(true);
+    try {
+      const payload = buildPayload();
+      if (id && isDraft) {
+        await propertyAPI.updateDraft(id, payload);
+        toast.success('Draft updated successfully!');
+      } else if (id && !isDraft) {
+        await propertyAPI.update(id, payload);
+        toast.success('Listing updated successfully!');
+      } else {
+        await propertyAPI.saveDraft(payload);
+        toast.success('Draft saved successfully!');
+      }
+      router.push('/dashboard/listings');
+    } catch (err) {
+      toast.error(err.response?.data?.message || 'Failed to save draft');
+    } finally {
+      setLoading(false);
+    }
+  };
+
   const handleSubmit = async () => {
     if (!form.title || form.title.length < 5) {
       toast.error('Title must be at least 5 characters');
@@ -246,90 +428,30 @@ export default function CreateListingPage() {
 
     setLoading(true);
     try {
-      let parcelPolygon = undefined;
-      
-      if (form.rawPolygonPoints && form.rawPolygonPoints.length >= 3) {
-        // Convert Leaflet [lat, lng] to MongoDB GeoJSON [lng, lat]
-        const ring = form.rawPolygonPoints.map(p => [p[1], p[0]]);
-        
-        // Ensure polygon is closed (first point matches last point)
-        if (ring[0][0] !== ring[ring.length - 1][0] || ring[0][1] !== ring[ring.length - 1][1]) {
-          ring.push([...ring[0]]);
-        }
-        
-        parcelPolygon = {
-          type: 'Polygon',
-          coordinates: [ring]
-        };
+      const payload = buildPayload();
+
+      if (id && isDraft) {
+        await propertyAPI.publishDraft(id, payload);
+        toast.success('Listing published successfully!');
+        router.push(`/properties/${id}`);
+      } else {
+        const { data } = await propertyAPI.create(payload);
+        toast.success('Listing created successfully!');
+        router.push(`/properties/${data.data._id}`);
       }
-
-      const validPropertyTypes = ['apartment', 'villa', 'plot', 'commercial', 'office', 'land', 'house', 'independent_house', 'penthouse', 'studio', 'shop', 'warehouse', 'residential_plot', 'commercial_plot', 'agricultural_land', 'residential', 'factory', 'industrial_plot', 'cold_storage', 'hotel_resort', 'serviced_apartment', 'builder_floor', 'farmhouse', 'farm_land'];
-      const resolvedPropertyType = validPropertyTypes.includes(form.propertySubType) 
-        ? form.propertySubType 
-        : (validPropertyTypes.includes(form.propertyType) ? form.propertyType : 'residential');
-
-      const payload = {
-        title: form.title,
-        description: form.description,
-        briefing: form.briefing,
-        propertyType: resolvedPropertyType,
-        propertySubType: form.propertySubType,
-        listingType: form.listingType,
-        price: Number(form.price),
-        deposit: Number(form.deposit) || undefined,
-        operatingExpense: Number(form.operatingExpense) || undefined,
-        maintenanceFee: Number(form.maintenanceFee) || undefined,
-        maintenancePeriod: form.maintenancePeriod || undefined,
-        priceSheetUrl: form.priceSheet || undefined,
-        priceSheetName: form.priceSheetName || undefined,
-        address: {
-          line1: form.address.street,
-          street: form.address.street,
-          landmark: form.address.landmark,
-          locality: form.address.locality,
-          city: form.address.city,
-          state: form.address.state,
-          pincode: form.address.pincode
-        },
-        location: form.location,
-        parcelPolygon,
-        media: form.media,
-        ownershipDocument: form.ownershipDocument || undefined,
-        virtualTourUrl: form.virtualTourUrl || undefined,
-        amenities: form.amenities,
-        highlights: form.highlights,
-        reraNumber: form.reraNumber,
-        features: {
-          bedrooms: Number(form.bedrooms) || 0,
-          bathrooms: Number(form.bathrooms) || 0,
-          balconies: Number(form.balconies) || 0,
-          floor: Number(form.floor) || undefined,
-          floorNumber: Number(form.floor) || undefined,
-          totalFloors: form.totalFloors ? Number(form.totalFloors) : undefined,
-          areaSqFt: Number(form.size) || 0,
-          furnishing: form.furnishing ? form.furnishing.replace(/_/g, '-') : undefined,
-          parking: (Number(form.parking.covered) || 0) + (Number(form.parking.open) || 0),
-          facing: form.facing || undefined,
-          age: form.age || undefined,
-          possessionStatus: form.possessionStatus || undefined,
-        }
-      };
-
-      const { data } = await propertyAPI.create(payload);
-      toast.success('Listing created successfully!');
-      router.push(`/properties/${data.data._id}`);
     } catch (err) {
       if (err.response?.status === 403 && err.response?.data?.message?.toLowerCase().includes('quota')) {
         setIsUpgradeModalOpen(true);
       } else if (err.response?.data?.errors?.length > 0) {
         err.response.data.errors.forEach(e => toast.error(`${e.field}: ${e.message}`));
       } else {
-        toast.error(err.response?.data?.message || 'Failed to create listing');
+        toast.error(err.response?.data?.message || 'Failed to publish listing');
       }
     } finally {
       setLoading(false);
     }
   };
+
 
   const inputClass = "w-full px-3 py-2.5 rounded-lg border border-slate-200 dark:border-white/5 bg-white dark:bg-[#14223A] text-slate-900 dark:text-[#F5F7F6] text-sm focus:ring-2 focus:ring-brand-500 outline-none";
   const labelClass = "block text-sm font-medium text-slate-700 dark:text-[#B4BFBA] mb-1";
@@ -366,14 +488,29 @@ export default function CreateListingPage() {
 
       {/* Progress */}
       <div className="flex items-center gap-2 mb-8 overflow-x-auto">
-        {steps.map((s, i) => (
+        {steps.map((s, i) => {
+          const status = getStepStatus(i);
+          let colorClass = 'bg-slate-100 dark:bg-[#14223A] text-slate-500 dark:text-[#B4BFBA] border border-transparent';
+          
+          if (i === step) {
+            colorClass = 'bg-brand-600 text-white border border-brand-600';
+          } else if (status === 'complete') {
+            colorClass = 'bg-green-100 text-green-700 border border-green-500';
+          } else if (status === 'partial') {
+            colorClass = 'bg-yellow-100 text-yellow-700 border border-yellow-500';
+          } else if (status === 'skipped') {
+            colorClass = 'bg-red-50 text-red-700 border border-red-500';
+          }
+
+          return (
           <div key={s} className="flex items-center gap-2">
-            <button onClick={() => setStep(i)} className={`px-3 py-1.5 rounded-full text-xs font-medium whitespace-nowrap ${i === step ? 'bg-brand-600 text-white' : i < step ? 'bg-green-100 text-green-700' : 'bg-slate-100 dark:bg-[#14223A] text-slate-500 dark:text-[#B4BFBA]'}`}>
+            <button onClick={() => setStep(i)} className={`px-4 py-1.5 rounded-full text-xs font-medium whitespace-nowrap transition-colors ${colorClass}`}>
               {i + 1}. {s}
             </button>
             {i < steps.length - 1 && <div className="w-6 h-px bg-slate-300 dark:bg-slate-700"></div>}
           </div>
-        ))}
+          );
+        })}
       </div>
 
       <div className="bg-white dark:bg-[#14223A] rounded-xl border border-slate-200 dark:border-white/5 p-6">
@@ -402,6 +539,7 @@ export default function CreateListingPage() {
             <div>
               <label className={labelClass}>Sub Type</label>
               <select value={form.propertySubType} onChange={(e) => updateForm('propertySubType', e.target.value)} className={inputClass}>
+                <option value="" disabled>Select Sub Type</option>
                 <option value="apartment">Apartment</option><option value="villa">Villa</option><option value="independent_house">Independent House</option>
                 <option value="penthouse">Penthouse</option><option value="studio">Studio</option><option value="office">Office</option>
                 <option value="shop">Shop</option><option value="warehouse">Warehouse</option><option value="residential_plot">Residential Plot</option>
@@ -433,9 +571,9 @@ export default function CreateListingPage() {
               <div><label className={labelClass}>Floor</label><input type="number" value={form.floor} onChange={(e) => updateForm('floor', e.target.value)} className={inputClass} /></div>
             </div>
             <div className="grid grid-cols-2 md:grid-cols-3 gap-4">
-              <div><label className={labelClass}>Facing</label><select value={form.facing} onChange={(e) => updateForm('facing', e.target.value)} className={inputClass}><option value="">Select</option><option value="north">North</option><option value="south">South</option><option value="east">East</option><option value="west">West</option><option value="north_east">North East</option><option value="north_west">North West</option><option value="south_east">South East</option><option value="south_west">South West</option></select></div>
-              <div><label className={labelClass}>Furnishing</label><select value={form.furnishing} onChange={(e) => updateForm('furnishing', e.target.value)} className={inputClass}><option value="unfurnished">Unfurnished</option><option value="semi_furnished">Semi Furnished</option><option value="fully_furnished">Fully Furnished</option><option value="furnished">Furnished</option></select></div>
-              <div><label className={labelClass}>Age</label><select value={form.age} onChange={(e) => updateForm('age', e.target.value)} className={inputClass}><option value="">Select</option><option value="under_construction">Under Construction</option><option value="less_than_1">Less than 1 year</option><option value="1_to_3">1-3 years</option><option value="3_to_5">3-5 years</option><option value="5_to_10">5-10 years</option><option value="more_than_10">10+ years</option></select></div>
+              <div><label className={labelClass}>Facing</label><select value={form.facing} onChange={(e) => updateForm('facing', e.target.value)} className={inputClass}><option value="" disabled>Select Facing</option><option value="north">North</option><option value="south">South</option><option value="east">East</option><option value="west">West</option><option value="north_east">North East</option><option value="north_west">North West</option><option value="south_east">South East</option><option value="south_west">South West</option></select></div>
+              <div><label className={labelClass}>Furnishing</label><select value={form.furnishing} onChange={(e) => updateForm('furnishing', e.target.value)} className={inputClass}><option value="" disabled>Select Furnishing</option><option value="unfurnished">Unfurnished</option><option value="semi_furnished">Semi Furnished</option><option value="fully_furnished">Fully Furnished</option><option value="furnished">Furnished</option></select></div>
+              <div><label className={labelClass}>Age</label><select value={form.age} onChange={(e) => updateForm('age', e.target.value)} className={inputClass}><option value="" disabled>Select Age</option><option value="under_construction">Under Construction</option><option value="less_than_1">Less than 1 year</option><option value="1_to_3">1-3 years</option><option value="3_to_5">3-5 years</option><option value="5_to_10">5-10 years</option><option value="more_than_10">10+ years</option></select></div>
             </div>
             {!(form.propertyType === 'land' || form.propertyType === 'plot') && (
             <div>
@@ -686,7 +824,7 @@ export default function CreateListingPage() {
                 </>
               )}
               <div><label className={labelClass}>Operating Expense (INR)</label><input type="number" min={0} value={form.operatingExpense} onChange={(e) => updateForm('operatingExpense', e.target.value)} className={inputClass} placeholder="Optional" /></div>
-              <div><label className={labelClass}>Size <span className="text-red-500">*</span></label><div className="flex gap-2"><input type="number" min={1} value={form.size} onChange={(e) => updateForm('size', e.target.value)} required className={inputClass} /><select value={form.sizeUnit} onChange={(e) => updateForm('sizeUnit', e.target.value)} className="px-3 py-2 rounded-lg border border-slate-200 dark:border-white/5 bg-white dark:bg-[#14223A] text-sm"><option value="sqft">sqft</option><option value="sqm">sqm</option><option value="acres">acres</option></select></div></div>
+              <div><label className={labelClass}>Size <span className="text-red-500">*</span></label><div className="flex gap-2"><input type="number" min={1} value={form.size} onChange={(e) => updateForm('size', e.target.value)} required className={inputClass} /><select value={form.sizeUnit} onChange={(e) => updateForm('sizeUnit', e.target.value)} className="px-3 py-2 rounded-lg border border-slate-200 dark:border-white/5 bg-white dark:bg-[#14223A] text-sm"><option value="" disabled>Unit</option><option value="sqft">sqft</option><option value="sqm">sqm</option><option value="acres">acres</option></select></div></div>
             </div>
             
             <div>
@@ -722,6 +860,7 @@ export default function CreateListingPage() {
               <div>
                 <label className={labelClass}>Maintenance Period</label>
                 <select value={form.maintenancePeriod} onChange={(e) => updateForm('maintenancePeriod', e.target.value)} className={inputClass}>
+                  <option value="" disabled>Select Period</option>
                   <option value="monthly">Monthly</option>
                   <option value="quarterly">Quarterly</option>
                   <option value="yearly">Yearly</option>
@@ -733,7 +872,7 @@ export default function CreateListingPage() {
               <div><label className={labelClass}>Covered Parking</label><input type="number" value={form.parking.covered} onChange={(e) => setForm({ ...form, parking: { ...form.parking, covered: e.target.value } })} className={inputClass} /></div>
               <div><label className={labelClass}>Open Parking</label><input type="number" value={form.parking.open} onChange={(e) => setForm({ ...form, parking: { ...form.parking, open: e.target.value } })} className={inputClass} /></div>
             </div>
-            <div><label className={labelClass}>Possession Status</label><select value={form.possessionStatus} onChange={(e) => updateForm('possessionStatus', e.target.value)} className={inputClass}><option value="ready_to_move">Ready to Move</option><option value="under_construction">Under Construction</option><option value="upcoming">Upcoming</option></select></div>
+            <div><label className={labelClass}>Possession Status</label><select value={form.possessionStatus} onChange={(e) => updateForm('possessionStatus', e.target.value)} className={inputClass}><option value="" disabled>Select Status</option><option value="ready_to_move">Ready to Move</option><option value="under_construction">Under Construction</option><option value="upcoming">Upcoming</option></select></div>
           </div>
         )}
 
@@ -763,17 +902,24 @@ export default function CreateListingPage() {
           <button onClick={() => setStep(Math.max(0, step - 1))} disabled={step === 0} className="flex items-center gap-2 px-4 py-2 border border-slate-200 dark:border-white/5 rounded-lg text-sm font-medium text-slate-600 dark:text-[#B4BFBA] disabled:opacity-50">
             <FiArrowLeft size={16} /> Previous
           </button>
-          {step < steps.length - 1 ? (
-            <button onClick={() => setStep(step + 1)} className="flex items-center gap-2 px-6 py-2 bg-brand-600 text-white rounded-lg text-sm font-medium hover:bg-brand-700">
-              Next <FiArrowRight size={16} />
-            </button>
-          ) : (
-            <button onClick={handleSubmit} disabled={loading} className="px-8 py-2 bg-brand-600 text-white rounded-lg text-sm font-medium hover:bg-brand-700 disabled:opacity-50">
-              {loading ? 'Publishing...' : 'Publish Listing'}
+          <div className="flex gap-3">
+            {(!id || isDraft) && (
+              <button onClick={handleSaveDraft} disabled={loading} className="px-6 py-2 border border-slate-200 dark:border-white/5 text-slate-700 dark:text-[#B4BFBA] rounded-lg text-sm font-medium hover:bg-slate-50 dark:hover:bg-slate-800 disabled:opacity-50 transition-colors">
+                {loading ? 'Saving...' : (id && isDraft ? 'Update Draft' : 'Save as Draft')}
+              </button>
+            )}
+            {step < steps.length - 1 ? (
+              <button onClick={() => setStep(step + 1)} className="flex items-center gap-2 px-6 py-2 bg-brand-600 text-white rounded-lg text-sm font-medium hover:bg-brand-700">
+                Next <FiArrowRight size={16} />
+              </button>
+            ) : (
+              <button onClick={handleSubmit} disabled={loading} className="px-8 py-2 bg-brand-600 text-white rounded-lg text-sm font-medium hover:bg-brand-700 disabled:opacity-50 shadow-md">
+                {loading ? 'Publishing...' : (id && isDraft ? 'Publish Now' : 'Publish Listing')}
               </button>
             )}
           </div>
         </div>
+      </div>
         
             </div>
           </main>

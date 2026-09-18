@@ -122,6 +122,7 @@ export default function VendorListingsPage() {
                       <th className="text-left px-4 py-3 font-medium text-slate-500 dark:text-[#B4BFBA]">Category</th>
                       <th className="text-left px-4 py-3 font-medium text-slate-500 dark:text-[#B4BFBA]">Rating</th>
                       <th className="text-left px-4 py-3 font-medium text-slate-500 dark:text-[#B4BFBA]">Reviews</th>
+                      <th className="text-left px-4 py-3 font-medium text-slate-500 dark:text-[#B4BFBA]">Status</th>
                       <th className="text-right px-4 py-3 font-medium text-slate-500 dark:text-[#B4BFBA]">Actions</th>
                     </tr>
                   </thead>
@@ -137,6 +138,13 @@ export default function VendorListingsPage() {
                           {listing.rating || 0}
                         </td>
                         <td className="px-4 py-3 text-slate-600 dark:text-[#B4BFBA]">{listing.reviewCount || 0}</td>
+                        <td className="px-4 py-3">
+                          {listing.status === 'draft' ? (
+                            <span className="inline-flex items-center rounded-md bg-yellow-50 px-2 py-1 text-xs font-medium text-yellow-800 ring-1 ring-inset ring-yellow-600/20">Draft</span>
+                          ) : (
+                            <span className="inline-flex items-center rounded-md bg-green-50 px-2 py-1 text-xs font-medium text-green-700 ring-1 ring-inset ring-green-600/20">Active</span>
+                          )}
+                        </td>
                         <td className="px-4 py-3">
                           <div className="flex items-center justify-end gap-2">
                             <button onClick={() => handleOpenSlots(listing._id)} className="p-2 rounded-lg text-brand-600 hover:bg-brand-50 dark:hover:bg-brand-900/20" title="Manage Slots">

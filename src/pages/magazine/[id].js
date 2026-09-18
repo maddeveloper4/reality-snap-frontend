@@ -12,6 +12,7 @@ import toast from 'react-hot-toast';
 import ReactMarkdown from 'react-markdown';
 import remarkGfm from 'remark-gfm';
 import rehypeRaw from 'rehype-raw';
+import LikeButton from '@/components/common/LikeButton';
 
 const MagazineFlipBook = dynamic(() => import('@/components/common/MagazineFlipBook'), { ssr: false });
 
@@ -244,7 +245,13 @@ export default function MagazineViewerPage() {
            <button onClick={() => router.back()} className="flex items-center gap-2 text-sm font-bold text-[#1D293D] dark:text-[#F5F7F6] hover:text-[#0E9B00] transition-colors">
              <FiArrowLeft size={16} /> Back
            </button>
-           <div className="flex gap-2">
+           <div className="flex gap-2 items-center">
+             <LikeButton 
+               targetType="magazine" 
+               targetId={article._id || article.id} 
+               initialCount={article.likes || 0} 
+               variant="heart"
+             />
              <button 
                onClick={toggleFullscreen} 
                className="flex items-center gap-2 px-3 sm:px-4 py-2 bg-white dark:bg-[#14223A] text-[#1D293D] dark:text-[#F5F7F6] dark:text-[#F5F7F6] border border-slate-200 dark:border-white/5 rounded-lg text-sm font-bold hover:bg-slate-50 dark:hover:bg-slate-700 transition-colors"
