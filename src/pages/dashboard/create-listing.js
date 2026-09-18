@@ -65,12 +65,12 @@ export default function CreateListingPage() {
     if (user?.role === 'vendor') router.replace('/dashboard/vendor-listing');
   }, [user, router]);
   const [form, setForm] = useState({
-    title: '', description: '', briefing: '', propertyType: 'residential', propertySubType: 'apartment',
-    listingType: 'sell', price: '', size: '', sizeUnit: 'sqft', bedrooms: '', bathrooms: '',
-    balconies: '', floor: '', totalFloors: '', facing: '', age: '', possessionStatus: 'ready_to_move',
-    furnishing: 'semi_furnished', parking: { covered: 0, open: 0 }, amenities: [], highlights: [],
+    title: '', description: '', briefing: '', propertyType: '', propertySubType: '',
+    listingType: '', price: '', size: '', sizeUnit: '', bedrooms: '', bathrooms: '',
+    balconies: '', floor: '', totalFloors: '', facing: '', age: '', possessionStatus: '',
+    furnishing: '', parking: { covered: 0, open: 0 }, amenities: [], highlights: [],
     address: { street: '', locality: '', city: CITY, state: STATE, pincode: '', landmark: '' },
-    location: { coordinates: [0, 0] }, rawPolygonPoints: [], media: [], reraNumber: '', virtualTourUrl: '', ownershipDocument: '', priceSheet: '', priceSheetName: '', maintenanceFee: '', maintenancePeriod: 'monthly'
+    location: { coordinates: [0, 0] }, rawPolygonPoints: [], media: [], reraNumber: '', virtualTourUrl: '', ownershipDocument: '', priceSheet: '', priceSheetName: '', maintenanceFee: '', maintenancePeriod: ''
   });
 
   const updateForm = (field, value) => {
@@ -402,6 +402,7 @@ export default function CreateListingPage() {
             <div>
               <label className={labelClass}>Sub Type</label>
               <select value={form.propertySubType} onChange={(e) => updateForm('propertySubType', e.target.value)} className={inputClass}>
+                <option value="" disabled>Select Sub Type</option>
                 <option value="apartment">Apartment</option><option value="villa">Villa</option><option value="independent_house">Independent House</option>
                 <option value="penthouse">Penthouse</option><option value="studio">Studio</option><option value="office">Office</option>
                 <option value="shop">Shop</option><option value="warehouse">Warehouse</option><option value="residential_plot">Residential Plot</option>
@@ -433,9 +434,9 @@ export default function CreateListingPage() {
               <div><label className={labelClass}>Floor</label><input type="number" value={form.floor} onChange={(e) => updateForm('floor', e.target.value)} className={inputClass} /></div>
             </div>
             <div className="grid grid-cols-2 md:grid-cols-3 gap-4">
-              <div><label className={labelClass}>Facing</label><select value={form.facing} onChange={(e) => updateForm('facing', e.target.value)} className={inputClass}><option value="">Select</option><option value="north">North</option><option value="south">South</option><option value="east">East</option><option value="west">West</option><option value="north_east">North East</option><option value="north_west">North West</option><option value="south_east">South East</option><option value="south_west">South West</option></select></div>
-              <div><label className={labelClass}>Furnishing</label><select value={form.furnishing} onChange={(e) => updateForm('furnishing', e.target.value)} className={inputClass}><option value="unfurnished">Unfurnished</option><option value="semi_furnished">Semi Furnished</option><option value="fully_furnished">Fully Furnished</option><option value="furnished">Furnished</option></select></div>
-              <div><label className={labelClass}>Age</label><select value={form.age} onChange={(e) => updateForm('age', e.target.value)} className={inputClass}><option value="">Select</option><option value="under_construction">Under Construction</option><option value="less_than_1">Less than 1 year</option><option value="1_to_3">1-3 years</option><option value="3_to_5">3-5 years</option><option value="5_to_10">5-10 years</option><option value="more_than_10">10+ years</option></select></div>
+              <div><label className={labelClass}>Facing</label><select value={form.facing} onChange={(e) => updateForm('facing', e.target.value)} className={inputClass}><option value="" disabled>Select Facing</option><option value="north">North</option><option value="south">South</option><option value="east">East</option><option value="west">West</option><option value="north_east">North East</option><option value="north_west">North West</option><option value="south_east">South East</option><option value="south_west">South West</option></select></div>
+              <div><label className={labelClass}>Furnishing</label><select value={form.furnishing} onChange={(e) => updateForm('furnishing', e.target.value)} className={inputClass}><option value="" disabled>Select Furnishing</option><option value="unfurnished">Unfurnished</option><option value="semi_furnished">Semi Furnished</option><option value="fully_furnished">Fully Furnished</option><option value="furnished">Furnished</option></select></div>
+              <div><label className={labelClass}>Age</label><select value={form.age} onChange={(e) => updateForm('age', e.target.value)} className={inputClass}><option value="" disabled>Select Age</option><option value="under_construction">Under Construction</option><option value="less_than_1">Less than 1 year</option><option value="1_to_3">1-3 years</option><option value="3_to_5">3-5 years</option><option value="5_to_10">5-10 years</option><option value="more_than_10">10+ years</option></select></div>
             </div>
             {!(form.propertyType === 'land' || form.propertyType === 'plot') && (
             <div>
@@ -686,7 +687,7 @@ export default function CreateListingPage() {
                 </>
               )}
               <div><label className={labelClass}>Operating Expense (INR)</label><input type="number" min={0} value={form.operatingExpense} onChange={(e) => updateForm('operatingExpense', e.target.value)} className={inputClass} placeholder="Optional" /></div>
-              <div><label className={labelClass}>Size <span className="text-red-500">*</span></label><div className="flex gap-2"><input type="number" min={1} value={form.size} onChange={(e) => updateForm('size', e.target.value)} required className={inputClass} /><select value={form.sizeUnit} onChange={(e) => updateForm('sizeUnit', e.target.value)} className="px-3 py-2 rounded-lg border border-slate-200 dark:border-white/5 bg-white dark:bg-[#14223A] text-sm"><option value="sqft">sqft</option><option value="sqm">sqm</option><option value="acres">acres</option></select></div></div>
+              <div><label className={labelClass}>Size <span className="text-red-500">*</span></label><div className="flex gap-2"><input type="number" min={1} value={form.size} onChange={(e) => updateForm('size', e.target.value)} required className={inputClass} /><select value={form.sizeUnit} onChange={(e) => updateForm('sizeUnit', e.target.value)} className="px-3 py-2 rounded-lg border border-slate-200 dark:border-white/5 bg-white dark:bg-[#14223A] text-sm"><option value="" disabled>Unit</option><option value="sqft">sqft</option><option value="sqm">sqm</option><option value="acres">acres</option></select></div></div>
             </div>
             
             <div>
@@ -722,6 +723,7 @@ export default function CreateListingPage() {
               <div>
                 <label className={labelClass}>Maintenance Period</label>
                 <select value={form.maintenancePeriod} onChange={(e) => updateForm('maintenancePeriod', e.target.value)} className={inputClass}>
+                  <option value="" disabled>Select Period</option>
                   <option value="monthly">Monthly</option>
                   <option value="quarterly">Quarterly</option>
                   <option value="yearly">Yearly</option>
@@ -733,7 +735,7 @@ export default function CreateListingPage() {
               <div><label className={labelClass}>Covered Parking</label><input type="number" value={form.parking.covered} onChange={(e) => setForm({ ...form, parking: { ...form.parking, covered: e.target.value } })} className={inputClass} /></div>
               <div><label className={labelClass}>Open Parking</label><input type="number" value={form.parking.open} onChange={(e) => setForm({ ...form, parking: { ...form.parking, open: e.target.value } })} className={inputClass} /></div>
             </div>
-            <div><label className={labelClass}>Possession Status</label><select value={form.possessionStatus} onChange={(e) => updateForm('possessionStatus', e.target.value)} className={inputClass}><option value="ready_to_move">Ready to Move</option><option value="under_construction">Under Construction</option><option value="upcoming">Upcoming</option></select></div>
+            <div><label className={labelClass}>Possession Status</label><select value={form.possessionStatus} onChange={(e) => updateForm('possessionStatus', e.target.value)} className={inputClass}><option value="" disabled>Select Status</option><option value="ready_to_move">Ready to Move</option><option value="under_construction">Under Construction</option><option value="upcoming">Upcoming</option></select></div>
           </div>
         )}
 
