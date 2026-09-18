@@ -117,7 +117,7 @@ export default function SavedVendorsPage() {
                     {vendor.address?.city || 'Hyderabad'}
                   </div>
 
-                  <div className="flex gap-2 text-[11px] text-[#1D293D] font-bold mb-5 min-h-[24px]">
+                  <div className="flex gap-2 text-[11px] text-[#1D293D] dark:text-white font-bold mb-5 min-h-[24px]">
                     {vendor.isVerified && (
                       <span className="pl-1.5 pr-3 py-1.5 bg-[#F0FDF4] dark:bg-[#112240] rounded-full flex items-center gap-1.5">
                         <div className="w-[18px] h-[18px] bg-[#1D293D] dark:bg-slate-700 rounded-full flex items-center justify-center">
