@@ -1,4 +1,3 @@
-import React from 'react';
 import Link from 'next/link';
 import dynamic from 'next/dynamic';
 import { FiMapPin } from 'react-icons/fi';
