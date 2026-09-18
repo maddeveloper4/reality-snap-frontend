@@ -128,7 +128,7 @@ export default function Navbar() {
   };
 
   return (
-    <nav className="sticky top-0 z-[999] bg-[var(--background)]/85 dark:bg-[#112240]/50 backdrop-blur-md border-b border-[var(--border)]">
+    <nav className="sticky top-0 z-[999] bg-[var(--background)]/85 dark:bg-[#0B162B]/90 backdrop-blur-md border-b border-[var(--border)] dark:border-[#30415A]">
       <div className="w-full max-w-[1440px] mx-auto px-4 lg:px-20">
         {/* 3-column grid keeps the logo centred (draft) while nav sits left and actions right */}
         <div className="flex items-center justify-between lg:grid lg:grid-cols-[1fr_auto_1fr] h-[72px] gap-3">
@@ -148,14 +148,14 @@ export default function Navbar() {
                       </button>
 
                       <div className="absolute top-full left-0 pt-4 opacity-0 invisible group-hover:opacity-100 group-hover:visible transition-all duration-200 z-50 w-48">
-                        <div className="bg-white dark:bg-[#112240] rounded-2xl shadow-xl border border-ink-100 dark:border-white/10 p-3 flex flex-col gap-1">
+                        <div className="bg-white dark:bg-[#192A45] rounded-2xl shadow-xl border border-ink-100 dark:border-[#30415A] p-3 flex flex-col gap-1">
                           {[
                             { label: 'Sell Property', href: '/dashboard/create-listing' },
                             { label: 'Projects', href: '/projects' },
                             { label: 'Auction', href: '/auction' },
                             { label: 'Magazine', href: '/magazine' }
                           ].map(item => (
-                            <Link key={item.label} href={item.href} className="px-3 py-2 text-sm font-medium text-ink-600 dark:text-[#B8CDF4] hover:text-brand-600 dark:hover:text-brand-400 hover:bg-sand-50 dark:hover:bg-brand-900/20 rounded-lg transition-colors">
+                            <Link key={item.label} href={item.href} className="px-3 py-2 text-sm font-medium text-ink-600 dark:text-[#B4BFBA] hover:text-brand-600 dark:hover:text-[#0FB500] hover:bg-sand-50 dark:hover:bg-[#14223A] rounded-lg transition-colors">
                               {item.label}
                             </Link>
                           ))}
@@ -219,7 +219,7 @@ export default function Navbar() {
                   )}
                 </button>
                 {notificationsOpen && (
-                  <div className="absolute right-0 mt-2 w-80 bg-white dark:bg-[#112240] rounded-xl shadow-lg border border-ink-100 dark:border-white/10 py-2 animate-slide-up z-50">
+                  <div className="absolute right-0 mt-2 w-80 bg-white dark:bg-[#192A45] rounded-xl shadow-lg border border-ink-100 dark:border-[#30415A] py-2 animate-slide-up z-50">
                     <div className="px-4 py-3 border-b border-ink-100 dark:border-white/10 flex justify-between items-center">
                       <h3 className="text-sm font-bold text-ink-900 dark:text-white">Notifications</h3>
                       <div className="flex gap-3">
@@ -246,8 +246,8 @@ export default function Navbar() {
                                 {notif.type === 'message' ? <FiMessageSquare size={14} /> : notif.type === 'auction' ? <FiTrendingUp size={14} /> : <FiBell size={14} />}
                               </div>
                               <div>
-                                <p className={`text-sm ${!notif.isRead ? 'font-semibold text-ink-900 dark:text-white' : 'text-ink-700 dark:text-[#B8CDF4]'}`}>{notif.title}</p>
-                                <p className="text-xs text-ink-500 dark:text-[#B8CDF4] mt-0.5 line-clamp-2">{notif.message}</p>
+                                <p className={`text-sm ${!notif.isRead ? 'font-semibold text-ink-900 dark:text-[#F5F7F6]' : 'text-ink-700 dark:text-[#B4BFBA]'}`}>{notif.title}</p>
+                                <p className="text-xs text-ink-500 dark:text-[#87938E] mt-0.5 line-clamp-2">{notif.message}</p>
                                 <p className="text-[10px] text-ink-400 mt-1">{new Date(notif.createdAt).toLocaleDateString()}</p>
                               </div>
                             </div>

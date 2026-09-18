@@ -94,13 +94,13 @@
 }
 
 .dark {
-  --background: #0a1a33;
-  --foreground: #eef1f6;
-  --card: #11233f;
-  --card-foreground: #eef1f6;
-  --muted: #11233f;
-  --muted-foreground: #a9afba;
-  --border: #24344f;
+  --background: #0B162B;      /* Page Background */
+  --foreground: #F5F7F6;      /* Primary Text */
+  --card: #14223A;            /* Card / Surface */
+  --card-foreground: #F5F7F6; /* Primary Text */
+  --muted: #0E1A30;           /* Section Background */
+  --muted-foreground: #B4BFBA; /* Secondary Text */
+  --border: #30415A;          /* Default Border / Stroke */
 }
 
 @layer base {
@@ -121,7 +121,7 @@
     color: var(--secondary);
   }
 
-  .dark h1, .dark h2, .dark h3, .dark h4 { color: #ffffff; }
+  .dark h1, .dark h2, .dark h3, .dark h4 { color: #F5F7F6; }
 }
 
 .gradient-primary {
