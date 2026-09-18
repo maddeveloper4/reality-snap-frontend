@@ -7,6 +7,7 @@ import { HYDERABAD_LOCALITIES, CITY, STATE } from '@/utils/locations';
 import toast from 'react-hot-toast';
 import { FiArrowLeft, FiArrowRight, FiUpload, FiX, FiLock, FiMapPin, FiCommand, FiStar, FiCheckCircle, FiShield, FiZap, FiCheck, FiUploadCloud } from 'react-icons/fi';
 import { HighlightLocationIcon, HighlightLayoutIcon, HighlightLuxuryIcon, HighlightCheckIcon, HighlightShieldIcon, HighlightZapIcon } from '@/components/property/HighlightIcons';
+import ImageTermsModal from '@/components/common/ImageTermsModal';
 
 import { formatPrice } from '@/utils/cn';
 
@@ -25,6 +26,7 @@ export default function EditListingPage() {
   const [loading, setLoading] = useState(false);
   const [uploadProgress, setUploadProgress] = useState(0);
   const [isUploading, setIsUploading] = useState(false);
+  const [isTermsOpen, setIsTermsOpen] = useState(false);
 
   // Vendors manage service listings via the vendor flow, not property listings.
   useEffect(() => {
@@ -511,9 +513,16 @@ export default function EditListingPage() {
             <div className="border-2 border-dashed border-slate-300 dark:border-slate-600 rounded-xl p-8 text-center">
               <FiUpload className="mx-auto text-slate-400 mb-3" size={32} />
               <p className="text-sm font-medium text-slate-700 dark:text-[#B8CDF4] mb-1">Upload Property Media</p>
-              <p className="text-xs text-slate-500 dark:text-[#B8CDF4] mb-6">JPEG, PNG, WebP (Max 10MB) • MP4 (Max 100MB)<br />Images with watermarks will be rejected</p>
+              <p className="text-xs text-slate-500 dark:text-[#B8CDF4] mb-2">Up to 20 photos and video shorts (up to 30 seconds)<br />JPEG, PNG, WebP (Max 10MB) • MP4 (Max 100MB)</p>
+              <button 
+                type="button" 
+                onClick={() => setIsTermsOpen(true)}
+                className="text-xs text-brand-600 hover:text-brand-700 font-semibold mb-6 underline underline-offset-2"
+              >
+                View Image Guidelines & Terms
+              </button>
               
-              <div className="relative inline-block">
+              <div className="relative inline-block block">
                 <button type="button" disabled={isUploading} className="px-6 py-2.5 bg-brand-50 hover:bg-brand-100 border border-brand-200 text-brand-700 font-semibold text-sm rounded-lg transition-colors cursor-pointer disabled:opacity-50 disabled:cursor-not-allowed">
                   {isUploading ? 'Uploading...' : 'Choose Files'}
                 </button>
@@ -660,8 +669,9 @@ export default function EditListingPage() {
       
           </div>
         </main>
-        )}
       </div>
+      
+      <ImageTermsModal isOpen={isTermsOpen} onClose={() => setIsTermsOpen(false)} />
     </div>
   );
 }
