@@ -328,8 +328,8 @@ export default function BuilderProfilePage() {
         <main className="flex-1 p-6 md:p-10 border-l border-slate-200 dark:border-white/5">
           <div className="max-w-4xl mx-auto">
             {/* Hero Section */}
-            <div className="bg-white dark:bg-[#14223A] rounded-2xl border border-slate-200 dark:border-white/5 overflow-hidden shadow-sm mb-8">
-              <div className="h-48 bg-slate-200 dark:bg-slate-700 relative">
+            <div className="bg-white dark:bg-[#14223A] rounded-2xl border border-slate-200 dark:border-white/5 shadow-sm mb-8">
+              <div className="h-48 bg-slate-200 dark:bg-slate-700 relative rounded-t-2xl overflow-hidden">
                 {builder.coverImage ? (
                   <img src={builder.coverImage} alt="Cover" className="w-full h-full object-cover" />
                 ) : (
