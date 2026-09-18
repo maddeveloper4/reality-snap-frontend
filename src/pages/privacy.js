@@ -7,8 +7,8 @@ const sections = [
   {
     title: '1. Introduction',
     body: [
-      'Reality Snap ("we", "us", "our") is committed to protecting your privacy. This Privacy Policy explains how we collect, use, disclose, and safeguard your information when you use our Platform.',
-      'By using Reality Snap, you consent to the practices described in this policy.',
+      'Realto ("we", "us", "our") is committed to protecting your privacy. This Privacy Policy explains how we collect, use, disclose, and safeguard your information when you use our Platform.',
+      'By using Realto, you consent to the practices described in this policy.',
     ],
   },
   {
@@ -34,7 +34,7 @@ const sections = [
     body: [
       'With other users when you choose to make an enquiry, post a listing, or contact an agent — limited contact details may be shared to facilitate the interaction.',
       'With trusted service providers (payment processors, cloud hosting, communication tools) who process data on our behalf under confidentiality obligations.',
-      'When required by law, regulation, legal process, or to protect the rights, property, or safety of Reality Snap and its users.',
+      'When required by law, regulation, legal process, or to protect the rights, property, or safety of Realto and its users.',
       'We do not sell your personal information to third parties.',
     ],
   },
@@ -86,23 +86,23 @@ const sections = [
 export default function PrivacyPage() {
   return (
     <>
-      <Head><title>Privacy Policy · Reality Snap</title></Head>
+      <Head><title>Privacy Policy · Realto</title></Head>
       <div className="max-w-3xl mx-auto px-4 py-12">
-        <h1 className="text-3xl font-bold text-slate-900 dark:text-white mb-2">Privacy Policy</h1>
-        <p className="text-sm text-slate-500 dark:text-slate-400 mb-10">Last updated: {LAST_UPDATED}</p>
+        <h1 className="text-3xl font-bold text-slate-900 dark:text-[#F5F7F6] mb-2">Privacy Policy</h1>
+        <p className="text-sm text-slate-500 dark:text-[#B4BFBA] mb-10">Last updated: {LAST_UPDATED}</p>
 
         <div className="space-y-8">
           {sections.map((s) => (
             <section key={s.title}>
-              <h2 className="text-lg font-semibold text-slate-900 dark:text-white mb-3">{s.title}</h2>
+              <h2 className="text-lg font-semibold text-slate-900 dark:text-[#F5F7F6] mb-3">{s.title}</h2>
               {s.body.map((p, i) => (
-                <p key={i} className="text-sm text-slate-600 dark:text-slate-300 leading-relaxed mb-3">{p}</p>
+                <p key={i} className="text-sm text-slate-600 dark:text-[#B4BFBA] leading-relaxed mb-3">{p}</p>
               ))}
             </section>
           ))}
         </div>
 
-        <div className="mt-12 pt-6 border-t border-slate-200 dark:border-slate-700 text-sm text-slate-500 dark:text-slate-400">
+        <div className="mt-12 pt-6 border-t border-slate-200 dark:border-white/5 text-sm text-slate-500 dark:text-[#B4BFBA]">
           See also our <Link href="/terms" className="text-brand-600 hover:underline">Terms of Service</Link> and <Link href="/cookies" className="text-brand-600 hover:underline">Cookie Policy</Link>.
         </div>
       </div>

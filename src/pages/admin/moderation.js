@@ -56,34 +56,34 @@ export default function AdminModeration() {
 
         <main className="flex-1 p-6">
           <div className="flex items-center justify-between mb-6">
-            <h1 className="text-2xl font-bold text-slate-900 dark:text-white">Moderation Queue</h1>
+            <h1 className="text-2xl font-bold text-slate-900 dark:text-[#F5F7F6]">Moderation Queue</h1>
             {properties.length > 0 && (
               <button onClick={handleBulkApprove} className="px-4 py-2.5 bg-brand-600 text-white rounded-lg text-sm font-medium hover:bg-brand-700">Approve All ({properties.length})</button>
             )}
           </div>
 
           {loading ? (
-            <div className="space-y-3">{[...Array(5)].map((_, i) => <div key={i} className="h-32 bg-slate-200 dark:bg-slate-800 rounded-xl animate-pulse"></div>)}</div>
+            <div className="space-y-3">{[...Array(5)].map((_, i) => <div key={i} className="h-32 bg-slate-200 dark:bg-[#14223A] rounded-xl animate-pulse"></div>)}</div>
           ) : properties.length === 0 ? (
-            <div className="text-center py-20 bg-white dark:bg-slate-800 rounded-xl border border-slate-200 dark:border-slate-700">
+            <div className="text-center py-20 bg-white dark:bg-[#14223A] rounded-xl border border-slate-200 dark:border-white/5">
               <FiCheckCircle className="mx-auto text-green-400 mb-4" size={48} />
-              <p className="text-slate-500 dark:text-slate-400">All clear! No pending properties to review.</p>
+              <p className="text-slate-500 dark:text-[#B4BFBA]">All clear! No pending properties to review.</p>
             </div>
           ) : (
             <div className="space-y-4">
               {properties.map((property) => (
-                <div key={property._id} className="bg-white dark:bg-slate-800 rounded-xl border border-slate-200 dark:border-slate-700 p-6">
+                <div key={property._id} className="bg-white dark:bg-[#14223A] rounded-xl border border-slate-200 dark:border-white/5 p-6">
                   <div className="flex items-start gap-4">
                     <div className="w-24 h-24 rounded-lg bg-slate-200 dark:bg-slate-700 flex-shrink-0 overflow-hidden">
                       {property.media?.[0] && <img src={property.media[0].url} alt="" className="w-full h-full object-cover" />}
                     </div>
                     <div className="flex-1">
                       <div className="flex items-center gap-2 mb-1">
-                        <h3 className="font-semibold text-slate-900 dark:text-white">{property.title}</h3>
+                        <h3 className="font-semibold text-slate-900 dark:text-[#F5F7F6]">{property.title}</h3>
                         <span className="px-2 py-0.5 text-xs rounded-full bg-amber-100 text-amber-700">Pending</span>
                       </div>
-                      <p className="text-sm text-slate-500 dark:text-slate-400">{property.address?.locality}, {property.address?.city} | {property.propertyType} | {formatPrice(property.price)}</p>
-                      <p className="text-sm text-slate-500 dark:text-slate-400 mt-1">Listed by: {property.owner?.name} ({property.owner?.email}) | {timeAgo(property.createdAt)}</p>
+                      <p className="text-sm text-slate-500 dark:text-[#B4BFBA]">{property.address?.locality}, {property.address?.city} | {property.propertyType} | {formatPrice(property.price)}</p>
+                      <p className="text-sm text-slate-500 dark:text-[#B4BFBA] mt-1">Listed by: {property.owner?.name} ({property.owner?.email}) | {timeAgo(property.createdAt)}</p>
                       {property.reraNumber && <p className="text-xs text-green-600 mt-1 flex items-center gap-1"><FiShield size={10} /> RERA: {property.reraNumber}</p>}
                     </div>
                     <div className="flex gap-2 flex-shrink-0">
@@ -101,11 +101,11 @@ export default function AdminModeration() {
 
       {rejectId && (
         <div className="fixed inset-0 bg-black/50 flex items-center justify-center z-50 p-4" onClick={() => setRejectId(null)}>
-          <div className="bg-white dark:bg-slate-800 rounded-xl p-6 w-full max-w-md" onClick={(e) => e.stopPropagation()}>
-            <h3 className="text-lg font-semibold text-slate-900 dark:text-white mb-4 flex items-center gap-2"><FiAlertTriangle className="text-red-500" /> Reject Property</h3>
-            <textarea value={rejectReason} onChange={(e) => setRejectReason(e.target.value)} placeholder="Reason for rejection..." rows={3} className="w-full px-3 py-2 rounded-lg border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-800 text-sm" />
+          <div className="bg-white dark:bg-[#14223A] rounded-xl p-6 w-full max-w-md" onClick={(e) => e.stopPropagation()}>
+            <h3 className="text-lg font-semibold text-slate-900 dark:text-[#F5F7F6] mb-4 flex items-center gap-2"><FiAlertTriangle className="text-red-500" /> Reject Property</h3>
+            <textarea value={rejectReason} onChange={(e) => setRejectReason(e.target.value)} placeholder="Reason for rejection..." rows={3} className="w-full px-3 py-2 rounded-lg border border-slate-200 dark:border-white/5 bg-white dark:bg-[#14223A] text-sm" />
             <div className="flex gap-3 mt-4">
-              <button onClick={() => setRejectId(null)} className="flex-1 py-2.5 border border-slate-200 dark:border-slate-700 rounded-lg text-sm font-medium">Cancel</button>
+              <button onClick={() => setRejectId(null)} className="flex-1 py-2.5 border border-slate-200 dark:border-white/5 rounded-lg text-sm font-medium">Cancel</button>
               <button onClick={() => handleModerate(rejectId, 'reject', rejectReason)} className="flex-1 py-2.5 bg-red-600 text-white rounded-lg text-sm font-medium hover:bg-red-700">Reject</button>
             </div>
           </div>

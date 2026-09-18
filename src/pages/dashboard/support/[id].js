@@ -79,8 +79,8 @@ export default function TicketDetailPage() {
       case 'open': return 'bg-amber-100 text-amber-700';
       case 'in_progress': return 'bg-blue-100 text-blue-700';
       case 'resolved': return 'bg-green-100 text-green-700';
-      case 'closed': return 'bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-300';
-      default: return 'bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-300';
+      case 'closed': return 'bg-slate-100 dark:bg-[#14223A] text-slate-700 dark:text-[#B4BFBA]';
+      default: return 'bg-slate-100 dark:bg-[#14223A] text-slate-700 dark:text-[#B4BFBA]';
     }
   };
 
@@ -89,7 +89,7 @@ export default function TicketDetailPage() {
       <div className="min-h-screen bg-slate-50 dark:bg-[var(--background)]">
         <div className="flex flex-col lg:flex-row gap-8 px-4 lg:px-8 py-8 max-w-7xl mx-auto">
           
-          <main className="flex-1 p-6 lg:p-8 bg-white dark:bg-slate-800 rounded-2xl border border-slate-200 dark:border-slate-700">
+          <main className="flex-1 p-6 lg:p-8 bg-white dark:bg-[#14223A] rounded-2xl border border-slate-200 dark:border-white/5">
             <div className="h-8 w-48 bg-slate-100 dark:bg-slate-700 rounded animate-pulse mb-8"></div>
             <div className="space-y-4">
               <div className="h-32 bg-slate-100 dark:bg-slate-700 rounded-xl animate-pulse"></div>
@@ -110,16 +110,16 @@ export default function TicketDetailPage() {
       <div className="flex flex-col lg:flex-row gap-8 px-4 lg:px-8 py-8 max-w-7xl mx-auto">
         
         
-        <main className="flex-1 bg-white dark:bg-slate-800 rounded-2xl border border-slate-200 dark:border-slate-700 flex flex-col h-[calc(100vh-4rem)]">
+        <main className="flex-1 bg-white dark:bg-[#14223A] rounded-2xl border border-slate-200 dark:border-white/5 flex flex-col h-[calc(100vh-4rem)]">
           {/* Header */}
-          <div className="p-6 border-b border-slate-200 dark:border-slate-700">
-            <button onClick={() => router.back()} className="flex items-center gap-2 text-sm text-slate-500 dark:text-slate-400 hover:text-brand-600 mb-4 transition-colors">
+          <div className="p-6 border-b border-slate-200 dark:border-white/5">
+            <button onClick={() => router.back()} className="flex items-center gap-2 text-sm text-slate-500 dark:text-[#B4BFBA] hover:text-brand-600 mb-4 transition-colors">
               <FiArrowLeft /> Back to Tickets
             </button>
             <div className="flex justify-between items-start">
               <div>
-                <h1 className="text-2xl font-bold text-slate-900 dark:text-white mb-2">{ticket.subject}</h1>
-                <div className="flex items-center gap-4 text-sm text-slate-500 dark:text-slate-400 flex-wrap">
+                <h1 className="text-2xl font-bold text-slate-900 dark:text-[#F5F7F6] mb-2">{ticket.subject}</h1>
+                <div className="flex items-center gap-4 text-sm text-slate-500 dark:text-[#B4BFBA] flex-wrap">
                   <span className="flex items-center gap-1"><FiMessageSquare size={14} /> Ticket #{ticket.ticketId || ticket._id.slice(-6).toUpperCase()}</span>
                   <span className="flex items-center gap-1"><FiClock size={14} /> {new Date(ticket.createdAt).toLocaleString()}</span>
                   {ticket.slaDueAt && !isClosed && (
@@ -153,15 +153,15 @@ export default function TicketDetailPage() {
           </div>
 
           {/* Conversation History */}
-          <div className="flex-1 overflow-y-auto p-6 space-y-6 bg-slate-50 dark:bg-slate-800/50/50 dark:bg-slate-900/20">
+          <div className="flex-1 overflow-y-auto p-6 space-y-6 bg-slate-50 dark:bg-[#14223A]/50/50 dark:bg-[#101D33]">
             {/* Original Message */}
             <div className="flex flex-col gap-1 max-w-[85%]">
-              <div className="flex items-center gap-2 text-sm text-slate-500 dark:text-slate-400 mb-1">
-                <span className="font-medium text-slate-700 dark:text-slate-300">You</span>
+              <div className="flex items-center gap-2 text-sm text-slate-500 dark:text-[#B4BFBA] mb-1">
+                <span className="font-medium text-slate-700 dark:text-[#B4BFBA]">You</span>
                 <span>•</span>
                 <span>{new Date(ticket.createdAt).toLocaleString()}</span>
               </div>
-              <div className="bg-white dark:bg-slate-800 p-4 rounded-2xl rounded-tl-sm border border-slate-200 dark:border-slate-700 text-slate-700 dark:text-slate-300 shadow-sm whitespace-pre-wrap">
+              <div className="bg-white dark:bg-[#14223A] p-4 rounded-2xl rounded-tl-sm border border-slate-200 dark:border-white/5 text-slate-700 dark:text-[#B4BFBA] shadow-sm whitespace-pre-wrap">
                 {ticket.message}
               </div>
             </div>
@@ -171,15 +171,15 @@ export default function TicketDetailPage() {
               const isSupport = r.senderType === 'admin';
               return (
                 <div key={i} className={`flex flex-col gap-1 max-w-[85%] ${isSupport ? 'ml-auto items-end' : ''}`}>
-                  <div className="flex items-center gap-2 text-sm text-slate-500 dark:text-slate-400 mb-1">
-                    <span className="font-medium text-slate-700 dark:text-slate-300">{isSupport ? 'Support Team' : 'You'}</span>
+                  <div className="flex items-center gap-2 text-sm text-slate-500 dark:text-[#B4BFBA] mb-1">
+                    <span className="font-medium text-slate-700 dark:text-[#B4BFBA]">{isSupport ? 'Support Team' : 'You'}</span>
                     <span>•</span>
                     <span>{new Date(r.createdAt).toLocaleString()}</span>
                   </div>
                   <div className={`p-4 rounded-2xl shadow-sm whitespace-pre-wrap ${
                     isSupport 
                       ? 'bg-brand-600 text-white rounded-tr-sm' 
-                      : 'bg-white dark:bg-slate-800 border border-slate-200 dark:border-slate-700 text-slate-700 dark:text-slate-300 rounded-tl-sm'
+                      : 'bg-white dark:bg-[#14223A] border border-slate-200 dark:border-white/5 text-slate-700 dark:text-[#B4BFBA] rounded-tl-sm'
                   }`}>
                     {r.message}
                     {r.attachment && (
@@ -194,9 +194,9 @@ export default function TicketDetailPage() {
           </div>
 
           {/* Reply Box */}
-          <div className="p-6 border-t border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-800 rounded-b-2xl">
+          <div className="p-6 border-t border-slate-200 dark:border-white/5 bg-white dark:bg-[#14223A] rounded-b-2xl">
             {isClosed ? (
-              <div className="text-center p-4 bg-slate-50 dark:bg-slate-900 rounded-xl text-slate-500 dark:text-slate-400 text-sm border border-slate-200 dark:border-slate-700">
+              <div className="text-center p-4 bg-slate-50 dark:bg-[#14223A] rounded-xl text-slate-500 dark:text-[#B4BFBA] text-sm border border-slate-200 dark:border-white/5">
                 This ticket has been marked as {ticket.status.replace(/_/g, ' ')}. Please create a new ticket if you need further assistance.
               </div>
             ) : (
@@ -206,11 +206,11 @@ export default function TicketDetailPage() {
                   value={reply}
                   onChange={(e) => setReply(e.target.value)}
                   placeholder="Type your reply here..."
-                  className="w-full px-4 py-3 rounded-xl border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-900/50 text-slate-900 dark:text-white placeholder-slate-400 focus:outline-none focus:ring-2 focus:ring-brand-500/20 focus:border-brand-500 resize-none transition-colors"
+                  className="w-full px-4 py-3 rounded-xl border border-slate-200 dark:border-white/5 bg-slate-50 dark:bg-[#101D33] text-slate-900 dark:text-[#F5F7F6] placeholder-slate-400 focus:outline-none focus:ring-2 focus:ring-brand-500/20 focus:border-brand-500 resize-none transition-colors"
                 />
                 <div className="flex items-center justify-between mt-2">
                   <div className="flex items-center gap-2">
-                    <label className="cursor-pointer flex items-center gap-2 text-sm text-slate-500 dark:text-slate-400 hover:text-brand-600 transition-colors">
+                    <label className="cursor-pointer flex items-center gap-2 text-sm text-slate-500 dark:text-[#B4BFBA] hover:text-brand-600 transition-colors">
                       <input 
                         type="file" 
                         className="hidden" 

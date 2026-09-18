@@ -1,6 +1,6 @@
 
 import Link from 'next/link';
-import { FiCheckCircle } from 'react-icons/fi';
+import { FaCheckCircle } from 'react-icons/fa';
 import ImageWithFallback from '@/components/common/ImageWithFallback';
 
 export default function PopularBuildersSection({ builders: apiBuilders = [] }) {
@@ -27,45 +27,49 @@ export default function PopularBuildersSection({ builders: apiBuilders = [] }) {
   });
 
   return (
-    <div className="py-20 px-4 max-w-7xl mx-auto">
-      <div className="text-center mb-12">
-        <h2 className="text-3xl font-bold text-slate-900 dark:text-white">Popular Builders</h2>
-        <p className="text-slate-500 dark:text-slate-400 mt-2">Partnering with the finest real estate developers</p>
+    <div className="py-12 max-w-[1440px] mx-auto px-4 lg:px-20 font-sans">
+      <div className="mb-8">
+        <h2 className="text-[36px] font-[800] leading-[40px] tracking-tight" style={{ color: 'var(--rt-text-primary)' }}>Popular Builders</h2>
       </div>
       
-      <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
+      <div className="flex flex-wrap justify-center xl:justify-between gap-6">
         {builders.map((b, i) => (
-          <Link key={i} href={`/builders/${b.id}`} className="block border border-slate-200 dark:border-white/10 rounded-2xl overflow-hidden bg-white dark:bg-ink-900 hover:shadow-xl transition-all">
-            <div className="h-40 relative bg-slate-100 dark:bg-white dark:bg-slate-900/5">
+          <Link key={i} href={`/builders/${b.id}`} className="block border border-slate-200 dark:border-white/5 rounded-[20px] overflow-hidden bg-white dark:bg-[#14223A] hover:shadow-lg transition-all p-[20px] w-full md:w-[402px] min-h-[496px] flex flex-col">
+            <div className="h-[250px] relative bg-slate-100 dark:bg-[#14223A] rounded-[12px] overflow-hidden shrink-0">
               <ImageWithFallback src={b.bg} className="w-full h-full object-cover" alt="Builder Project" />
-              <div className="absolute -bottom-8 left-6 w-16 h-16 bg-white dark:bg-ink-900 rounded-xl shadow border border-slate-100 dark:border-white/5 overflow-hidden p-1">
-                <ImageWithFallback src={b.logo} className="w-full h-full object-cover rounded-lg" alt="Logo" />
+              <div className="absolute bottom-4 left-4 w-14 h-14 bg-white dark:bg-[#101D33] rounded-[10px] shadow-sm border border-slate-100 dark:border-white/5 overflow-hidden p-2 flex items-center justify-center">
+                <ImageWithFallback src={b.logo} className="max-w-full max-h-full object-contain" alt="Logo" />
               </div>
             </div>
-            <div className="pt-10 p-6">
-              <h3 className="font-bold text-slate-900 dark:text-white text-lg flex items-center gap-2">
-                {b.name} <FiCheckCircle className="text-brand-500 w-4 h-4" />
+            
+            <div className="pt-5 pb-2 flex-grow flex flex-col">
+              <h3 className="text-[20px] font-[600] leading-[30px]" style={{ color: 'var(--rt-text-primary)' }}>
+                {b.name}
               </h3>
-              <p className="text-sm text-slate-500 dark:text-slate-400 mb-4">{b.location}</p>
               
-              <div className="flex justify-between text-sm mb-4">
-                <div>
-                  <p className="text-slate-500 dark:text-slate-400">Projects</p>
-                  <p className="font-bold text-slate-900 dark:text-white">{b.projects}</p>
+              <div className="flex items-center gap-2 mt-2 text-[16px] font-[500]" style={{ color: 'var(--rt-text-secondary)' }}>
+                <svg width="16" height="20" viewBox="0 0 16 20" fill="none" xmlns="http://www.w3.org/2000/svg">
+                  <path d="M16 8C16 12.418 8 20 8 20C8 20 0 12.418 0 8C0 5.87827 0.842855 3.84344 2.34315 2.34315C3.84344 0.842855 5.87827 0 8 0C10.1217 0 12.1566 0.842855 13.6569 2.34315C15.1571 3.84344 16 5.87827 16 8Z" fill="#0E9B00"/>
+                  <circle cx="8" cy="8" r="3.5" fill="white" />
+                </svg>
+                <span>{b.location}</span>
+              </div>
+              
+              <div className="flex items-center gap-4 mt-5">
+                <div className="flex items-center gap-2 bg-[#F0FDF4] dark:bg-[#101D33] border border-transparent dark:border-white/10 px-3 py-1.5 rounded-full">
+                  <FaCheckCircle className="text-[#222222] dark:text-[#F5F7F6]" size={16} />
+                  <span className="text-[14px] font-[500] leading-[21px] text-[#222222] dark:text-[#F5F7F6]">Projects: {b.projects}</span>
                 </div>
-                <div>
-                  <p className="text-slate-500 dark:text-slate-400">Ongoing</p>
-                  <p className="font-bold text-slate-900 dark:text-white">{b.ongoing}</p>
-                </div>
-                <div>
-                  <p className="text-slate-500 dark:text-slate-400">Starting</p>
-                  <p className="font-bold text-brand-600">{b.price}</p>
+                <div className="flex items-center gap-2 bg-[#F0FDF4] dark:bg-[#101D33] border border-transparent dark:border-white/10 px-3 py-1.5 rounded-full">
+                  <FaCheckCircle className="text-[#222222] dark:text-[#F5F7F6]" size={16} />
+                  <span className="text-[14px] font-[500] leading-[21px] text-[#222222] dark:text-[#F5F7F6]">Ongoing: {b.ongoing}</span>
                 </div>
               </div>
               
-              <div className="flex justify-between items-center text-xs text-slate-500 dark:text-slate-400 border-t border-slate-100 dark:border-white/5 pt-4">
-                <span className="bg-slate-100 dark:bg-white dark:bg-slate-900/5 px-2 py-1 rounded">RERA Registered</span>
-                <span>3 days ago</span>
+              <div className="mt-auto pt-6">
+                <span className="inline-block bg-[#F0FDF4] dark:bg-[#101D33] border border-transparent dark:border-[#0E9B00]/30 text-[#00A651] dark:text-[#4ade80] px-4 py-2 rounded-[10px] text-[14px] font-[600]">
+                  RERA Registered
+                </span>
               </div>
             </div>
           </Link>

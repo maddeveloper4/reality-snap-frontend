@@ -63,20 +63,20 @@ export default function QASection({ targetId, targetType }) {
 
   if (loading) {
     return (
-      <div className="bg-white rounded-[16px] p-8 border border-[#E9ECEF] shadow-[0_2px_10px_-4px_rgba(0,0,0,0.1)]">
+      <div className="bg-white dark:bg-[var(--rt-bg-card)] rounded-[16px] p-8 border border-[#E9ECEF] dark:border-[var(--rt-border)] shadow-[0_2px_10px_-4px_rgba(0,0,0,0.1)]">
         <div className="animate-pulse space-y-4">
-          <div className="h-6 bg-slate-200 rounded w-1/4 mb-6"></div>
-          <div className="h-20 bg-slate-200 rounded-xl"></div>
-          <div className="h-20 bg-slate-200 rounded-xl"></div>
+          <div className="h-6 bg-slate-200 dark:bg-slate-700 rounded w-1/4 mb-6"></div>
+          <div className="h-20 bg-slate-200 dark:bg-slate-700 rounded-xl"></div>
+          <div className="h-20 bg-slate-200 dark:bg-slate-700 rounded-xl"></div>
         </div>
       </div>
     );
   }
 
   return (
-    <div className="bg-white rounded-[16px] p-6 lg:p-8 shadow-[0_2px_10px_-4px_rgba(0,0,0,0.1)]">
+    <div className="bg-white dark:bg-[var(--rt-bg-card)] rounded-[16px] p-6 lg:p-8 shadow-[0_2px_10px_-4px_rgba(0,0,0,0.1)]">
       <div className="flex flex-col sm:flex-row sm:items-center justify-between mb-6 gap-4">
-        <h2 className="text-[18px] font-bold text-[#1D293D]">
+        <h2 className="text-[18px] font-bold text-[#1D293D] dark:text-[var(--rt-text-primary)]">
           Questions & Answers ({questions.length < 10 ? `0${questions.length}` : questions.length})
         </h2>
         
@@ -91,14 +91,14 @@ export default function QASection({ targetId, targetType }) {
       </div>
 
       {isAsking && (
-        <form onSubmit={handleAskQuestion} className="mb-8 bg-slate-50 p-5 rounded-xl border border-slate-200">
-          <label className="block text-[13px] font-bold text-[#091638] mb-2">Your Question</label>
+        <form onSubmit={handleAskQuestion} className="mb-8 bg-slate-50 dark:bg-[var(--rt-bg-input)] p-5 rounded-xl border border-slate-200 dark:border-[var(--rt-border)]">
+          <label className="block text-[13px] font-bold text-[#091638] dark:text-[var(--rt-text-primary)] mb-2">Your Question</label>
           <textarea 
             required
             autoFocus
             rows={2} 
             placeholder="What would you like to know?" 
-            className="w-full px-4 py-3 bg-white border border-[#D9D9D9] rounded-[8px] text-[14px] text-[#1D293D] focus:outline-none focus:border-[#0E9B00] resize-none mb-4"
+            className="w-full px-4 py-3 bg-white dark:bg-[var(--rt-bg-page)] border border-[#D9D9D9] dark:border-[var(--rt-border-strong)] rounded-[8px] text-[14px] text-[#1D293D] dark:text-[var(--rt-text-primary)] focus:outline-none focus:border-[#0E9B00] resize-none mb-4"
             value={newQuestion}
             onChange={(e) => setNewQuestion(e.target.value)}
           />
@@ -106,7 +106,7 @@ export default function QASection({ targetId, targetType }) {
             <button 
               type="button" 
               onClick={() => setIsAsking(false)}
-              className="px-4 py-2 text-slate-500 hover:text-slate-700 text-[14px] font-semibold transition-colors"
+              className="px-4 py-2 text-slate-500 hover:text-slate-700 dark:text-[var(--rt-text-secondary)] dark:hover:text-[var(--rt-text-primary)] text-[14px] font-semibold transition-colors"
             >
               Cancel
             </button>
@@ -122,7 +122,7 @@ export default function QASection({ targetId, targetType }) {
       )}
 
       {questions.length === 0 ? (
-        <div className="text-center py-8 text-[#626A78] text-[14px]">
+        <div className="text-center py-8 text-[#626A78] dark:text-[var(--rt-text-secondary)] text-[14px]">
           No questions yet. Be the first to ask!
         </div>
       ) : (
@@ -130,11 +130,11 @@ export default function QASection({ targetId, targetType }) {
           {questions.map((q, index) => {
             const firstAnswer = q.answers && q.answers.length > 0 ? q.answers[0].content : "Waiting for an answer...";
             return (
-              <div key={q._id} className="py-5 border-b border-[#E9ECEF] last:border-0 last:pb-0 first:pt-0">
-                <h4 className="text-[15px] font-bold text-[#1D293D] mb-2">
+              <div key={q._id} className="py-5 border-b border-[#E9ECEF] dark:border-[var(--rt-divider)] last:border-0 last:pb-0 first:pt-0">
+                <h4 className="text-[15px] font-bold text-[#1D293D] dark:text-[var(--rt-text-primary)] mb-2">
                   Q{index + 1}. {q.title}
                 </h4>
-                <p className="text-[14px] text-[#626A78] leading-relaxed">
+                <p className="text-[14px] text-[#626A78] dark:text-[var(--rt-text-secondary)] leading-relaxed">
                   {firstAnswer}
                 </p>
               </div>

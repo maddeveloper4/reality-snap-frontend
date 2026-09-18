@@ -3,8 +3,7 @@ import Head from 'next/head';
 import Link from 'next/link';
 import { auctionAPI } from '@/services/api';
 import AuctionCard from '@/components/auction/AuctionCard';
-
-import BuyAbilityCalculator from '@/components/auction/BuyAbilityCalculator';
+import FloatingSearchBar from '@/components/common/FloatingSearchBar';
 
 const CustomDropdown = ({ name, options, placeholder, className }) => {
   const [isOpen, setIsOpen] = useState(false);
@@ -27,14 +26,14 @@ const CustomDropdown = ({ name, options, placeholder, className }) => {
         className="flex items-center gap-2 cursor-pointer h-full justify-between"
         onClick={() => setIsOpen(!isOpen)}
       >
-        <span className={`text-[14px] font-semibold whitespace-nowrap ${value ? 'text-[#0B2047]' : 'text-[#45556C]'}`}>{selectedLabel}</span>
+        <span className={`text-[14px] font-semibold whitespace-nowrap ${value ? 'text-[#0B2047] dark:text-[#F5F7F6]' : 'text-[#45556C] dark:text-[#B4BFBA]'}`}>{selectedLabel}</span>
         <svg width="10" height="6" viewBox="0 0 12 8" fill="none" stroke="#45556C" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round" className={`transition-transform shrink-0 ${isOpen ? 'rotate-180' : ''}`}><path d="M1 1.5L6 6.5L11 1.5"/></svg>
       </div>
       
       {isOpen && (
-        <div className="absolute top-[calc(100%+12px)] left-0 bg-white border border-[#E6E9ED] rounded-[8px] shadow-[0px_4px_16px_rgba(11,32,71,0.06)] py-2 min-w-[200px] z-50">
+        <div className="absolute top-[calc(100%+12px)] left-0 bg-white dark:bg-[#14223A] border border-[#E6E9ED] dark:border-white/5 rounded-[8px] shadow-[0px_4px_16px_rgba(11,32,71,0.06)] py-2 min-w-[200px] z-50">
           <div 
-            className={`px-4 py-2 text-[14px] font-medium cursor-pointer transition-colors ${!value ? 'bg-[#F8F9FA] text-[#0E9B00]' : 'text-[#45556C] hover:bg-[#F8F9FA] hover:text-[#0E9B00]'}`}
+            className={`px-4 py-2 text-[14px] font-medium cursor-pointer transition-colors ${!value ? 'bg-[#F8F9FA] dark:bg-slate-800 text-[#0E9B00]' : 'text-[#45556C] dark:text-[#F5F7F6] hover:bg-[#F8F9FA] dark:hover:bg-slate-700 hover:text-[#0E9B00]'}`}
             onClick={() => { setValue(''); setIsOpen(false); }}
           >
             {placeholder}
@@ -42,7 +41,7 @@ const CustomDropdown = ({ name, options, placeholder, className }) => {
           {options.map(opt => (
             <div 
               key={opt.value}
-              className={`px-4 py-2 text-[14px] font-medium cursor-pointer transition-colors ${value === opt.value ? 'bg-[#F8F9FA] text-[#0E9B00]' : 'text-[#45556C] hover:bg-[#F8F9FA] hover:text-[#0E9B00]'}`}
+              className={`px-4 py-2 text-[14px] font-medium cursor-pointer transition-colors ${value === opt.value ? 'bg-[#F8F9FA] dark:bg-slate-800 text-[#0E9B00]' : 'text-[#45556C] dark:text-[#F5F7F6] hover:bg-[#F8F9FA] dark:hover:bg-slate-700 hover:text-[#0E9B00]'}`}
               onClick={() => {
                 setValue(opt.value);
                 setIsOpen(false);
@@ -91,9 +90,9 @@ export default function AuctionLandingPage() {
 
 
   return (
-    <div className="bg-white dark:bg-slate-900 min-h-screen">
+    <div className="bg-white dark:bg-[#14223A] min-h-screen">
       <Head>
-        <title>Reality Snap - Bank & DRT Auctions</title>
+        <title>Realto - Bank & DRT Auctions</title>
       </Head>
 
       {/* Hero Section */}
@@ -106,7 +105,7 @@ export default function AuctionLandingPage() {
         <div className="flex flex-col items-center gap-[32px] w-full max-w-[1280px]">
           
           <div className="flex flex-col items-center gap-[12px] w-full max-w-[823px]">
-            <h1 className="text-[40px] md:text-[64px] font-bold text-white text-center leading-[1.2] tracking-[1px] drop-shadow-[0px_4px_4px_rgba(0,0,0,0.25)]">
+            <h1 className="text-[40px] md:text-[64px] font-bold text-white text-center leading-none tracking-[1px]" style={{ textShadow: '0px 4px 4px rgba(0, 0, 0, 0.25)' }}>
               Find Great Properties at Best Prices
             </h1>
             <p className="text-[17px] font-medium text-white text-center leading-[1.2]">
@@ -115,90 +114,90 @@ export default function AuctionLandingPage() {
           </div>
 
           {/* Advanced Search Bar */}
+          <FloatingSearchBar>
           <form 
             onSubmit={(e) => {
               e.preventDefault();
               const q = e.target.search.value;
               window.location.href = `/auction/search${q ? `?q=${encodeURIComponent(q)}` : ''}`;
             }}
-            className="w-full max-w-[1000px] bg-white rounded-[16px] p-[12px] shadow-lg mt-4 flex flex-col md:flex-row items-center gap-[24px]"
+            className="w-full max-w-[987px] bg-white dark:bg-[#14223A] rounded-[16px] p-[24px] shadow-lg mt-4 flex flex-col md:flex-row items-center gap-[16px] justify-between"
           >
             
-            {/* Input Group (City + Search) */}
-            <div className="flex flex-1 items-center h-[48px] border border-[#D0D3D9] rounded-[8px] w-full">
-              <div className="hidden md:flex items-center px-[16px] h-full border-r border-[#D0D3D9]">
-                <CustomDropdown 
-                  name="city" 
-                  placeholder="City" 
-                  options={[
-                    { value: 'hyderabad', label: 'Hyderabad' },
-                    { value: 'mumbai', label: 'Mumbai' },
-                    { value: 'bangalore', label: 'Bangalore' },
-                    { value: 'delhi', label: 'Delhi' },
-                    { value: 'chennai', label: 'Chennai' },
-                    { value: 'kolkata', label: 'Kolkata' },
-                    { value: 'pune', label: 'Pune' },
-                  ]}
-                  className="h-full pr-1"
-                />
-              </div>
-              <div className="flex flex-1 items-center gap-[8px] px-[16px] h-full">
-                <svg width="16" height="16" viewBox="0 0 18 18" fill="none" stroke="#626A78" strokeWidth="1.5" strokeLinecap="round"><circle cx="8" cy="8" r="6"/><path d="M12.5 12.5L16 16"/></svg>
+            {/* Input Group (Search + Type + Price) */}
+            <div className="flex flex-1 items-center h-[54px] border border-[#D0D3D9] dark:border-white/5 rounded-[8px] w-full">
+              
+              <div className="flex flex-1 items-center gap-[12px] px-[16px] py-[11px] h-full">
+                <svg width="18" height="18" viewBox="0 0 18 18" fill="none" xmlns="http://www.w3.org/2000/svg" className="shrink-0">
+                  <g clipPath="url(#clip0_2867_13910)">
+                    <path d="M15.75 7.5C15.75 12.75 9 17.25 9 17.25C9 17.25 2.25 12.75 2.25 7.5C2.25 5.70979 2.96116 3.9929 4.22703 2.72703C5.4929 1.46116 7.20979 0.75 9 0.75C10.7902 0.75 12.5071 1.46116 13.773 2.72703C15.0388 3.9929 15.75 5.70979 15.75 7.5Z" stroke="#626A78" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round"/>
+                    <path d="M9 9.75C10.2426 9.75 11.25 8.74264 11.25 7.5C11.25 6.25736 10.2426 5.25 9 5.25C7.75736 5.25 6.75 6.25736 6.75 7.5C6.75 8.74264 7.75736 9.75 9 9.75Z" stroke="#626A78" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round"/>
+                  </g>
+                  <defs>
+                    <clipPath id="clip0_2867_13910">
+                      <rect width="18" height="18" fill="white"/>
+                    </clipPath>
+                  </defs>
+                </svg>
                 <input 
                   type="text" 
                   name="search"
                   placeholder="Search by location, bank name" 
-                  className="w-full bg-transparent border-none outline-none text-[14px] font-medium text-[#45556C] placeholder-[#626A78]"
+                  className="w-full bg-transparent border-none outline-none text-[16px] font-medium text-[#45556C] dark:text-[#F5F7F6] placeholder-[#626A78] dark:placeholder-[#B8CDF4]"
+                />
+              </div>
+
+              {/* Divider */}
+              <div className="hidden md:block w-[1px] h-[30px] bg-[#D0D3D9] dark:bg-white/10"></div>
+
+              {/* Auction Type */}
+              <div className="flex items-center px-[16px] h-full min-w-[180px]">
+                <CustomDropdown 
+                  name="type" 
+                  placeholder="Auction type" 
+                  options={[
+                    { value: 'bank', label: 'Bank Auction' },
+                    { value: 'drt', label: 'DRT Auction' },
+                    { value: 'private', label: 'Private Auction' },
+                    { value: 'government', label: 'Government Auction' }
+                  ]}
+                  className="h-full w-full"
+                />
+              </div>
+
+              {/* Divider */}
+              <div className="hidden md:block w-[1px] h-[30px] bg-[#D0D3D9] dark:bg-white/10"></div>
+
+              {/* Price */}
+              <div className="flex items-center px-[16px] h-full min-w-[150px]">
+                <CustomDropdown 
+                  name="price" 
+                  placeholder="Price" 
+                  options={[
+                    { value: '0-50', label: 'Under ₹50 Lakhs' },
+                    { value: '50-100', label: '₹50 Lakhs - ₹1 Cr' },
+                    { value: '100-300', label: '₹1 Cr - ₹3 Cr' },
+                    { value: '300-500', label: '₹3 Cr - ₹5 Cr' },
+                    { value: '500+', label: 'Above ₹5 Cr' }
+                  ]}
+                  className="h-full w-full"
                 />
               </div>
             </div>
 
-            {/* Auction Type */}
-            <div className="flex items-center px-2 h-[48px]">
-              <CustomDropdown 
-                name="type" 
-                placeholder="Auction type" 
-                options={[
-                  { value: 'bank', label: 'Bank Auction' },
-                  { value: 'drt', label: 'DRT Auction' },
-                  { value: 'private', label: 'Private Auction' },
-                  { value: 'government', label: 'Government Auction' }
-                ]}
-                className="h-full"
-              />
-            </div>
-
-            {/* Divider */}
-            <div className="hidden md:block w-[1px] h-[24px] bg-[#D0D3D9]"></div>
-
-            {/* Price */}
-            <div className="flex items-center px-2 h-[48px]">
-              <CustomDropdown 
-                name="price" 
-                placeholder="Price" 
-                options={[
-                  { value: '0-50', label: 'Under ₹50 Lakhs' },
-                  { value: '50-100', label: '₹50 Lakhs - ₹1 Cr' },
-                  { value: '100-300', label: '₹1 Cr - ₹3 Cr' },
-                  { value: '300-500', label: '₹3 Cr - ₹5 Cr' },
-                  { value: '500+', label: 'Above ₹5 Cr' }
-                ]}
-                className="h-full"
-              />
-            </div>
-
             {/* Search Button */}
-            <button type="submit" className="flex items-center justify-center gap-[8px] h-[48px] px-[24px] border border-[#0E9B00] rounded-[8px] hover:bg-[#0E9B00] group transition-colors whitespace-nowrap w-full md:w-auto">
-              <svg width="16" height="16" viewBox="0 0 18 18" fill="none" className="text-[#0E9B00] group-hover:text-white transition-colors" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round"><circle cx="8" cy="8" r="6"/><path d="M12.5 12.5L16 16"/></svg>
-              <span className="text-[14px] font-semibold text-[#0E9B00] group-hover:text-white transition-colors">Search</span>
+            <button type="submit" className="flex items-center justify-center gap-[8px] h-[54px] px-[32px] border border-[#0E9B00] rounded-[8px] bg-white text-[#0E9B00] hover:bg-[#ECFCE6] font-semibold text-[16px] transition-colors whitespace-nowrap w-full md:w-auto shrink-0">
+              <svg width="20" height="20" viewBox="0 0 18 18" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round"><circle cx="8" cy="8" r="6"/><path d="M12.5 12.5L16 16"/></svg>
+              Search
             </button>
             
           </form>
+          </FloatingSearchBar>
 
         </div>
       </div>
 
-      <div className="w-full px-4 lg:pl-0 lg:pr-[80px] py-16">
+      <div className="w-full px-4 lg:px-[80px] py-16">
 
         {/* Buy Ability Calculator */}
         {/* <section className="mb-20">
@@ -208,13 +207,13 @@ export default function AuctionLandingPage() {
         {/* Live & Upcoming Auctions */}
         <section className="mb-20">
           <div className="flex flex-col md:flex-row justify-between items-start md:items-end mb-8 gap-4">
-            <h2 className="text-[32px] font-bold text-[#0B2047] dark:text-white leading-[1.2]">Live & Upcoming Auctions</h2>
+            <h2 className="text-[32px] font-bold text-[#0B2047] dark:text-[#F5F7F6] leading-[1.2]">Live & Upcoming Auctions</h2>
             <Link href="/auction/search?status=upcoming" className="text-[14px] font-semibold text-[#0E9B00] hover:underline">View all</Link>
           </div>
           {loading ? (
-            <div className="h-64 flex items-center justify-center text-slate-500 dark:text-slate-400">Loading auctions...</div>
+            <div className="h-64 flex items-center justify-center text-slate-500 dark:text-[#B4BFBA]">Loading auctions...</div>
           ) : upcomingAuctions.length === 0 ? (
-            <div className="bg-[#F8F9FA] dark:bg-slate-800/50 rounded-[12px] py-[40px] text-center text-[14px] font-medium text-[#626A78] dark:text-slate-400">No upcoming auctions found at the moment.</div>
+            <div className="bg-[#F8F9FA] dark:bg-[#14223A]/50 rounded-[12px] py-[40px] text-center text-[14px] font-medium text-[#626A78] dark:text-[#B4BFBA]">No upcoming auctions found at the moment.</div>
           ) : (
             <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-[24px]">
               {upcomingAuctions.slice(0, 3).map(auction => (
@@ -227,49 +226,49 @@ export default function AuctionLandingPage() {
         {/* Top Banks & Institutions */}
         <section className="mb-20">
           <div className="flex justify-between items-end mb-8">
-            <h2 className="text-[32px] font-bold text-[#0B2047] dark:text-white leading-[1.2]">Top Banks & Institutions</h2>
+            <h2 className="text-[32px] font-bold text-[#0B2047] dark:text-[#F5F7F6] leading-[1.2]">Top Banks & Institutions</h2>
             <Link href="/banks" className="text-[14px] font-semibold text-[#0E9B00] hover:underline">View all</Link>
           </div>
           
           <div className="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-5 gap-[24px]">
             {/* Bank Card 1 */}
-            <div className="bg-white dark:bg-slate-900 rounded-[16px] p-[20px] flex flex-col items-center justify-center shadow-[0px_4px_16px_rgba(11,32,71,0.06)] border border-[#E6E9ED] hover:shadow-xl transition-shadow gap-3 cursor-pointer">
+            <div className="bg-white dark:bg-[#14223A] rounded-[16px] p-[20px] flex flex-col items-center justify-center shadow-[0px_4px_16px_rgba(11,32,71,0.06)] border border-[#E6E9ED] hover:shadow-xl transition-shadow gap-3 cursor-pointer">
               <img src="/images/banks/sbi-logo.png" alt="State Bank of India" className="w-[60px] h-[60px] object-contain rounded-full border border-[#E6E9ED] p-1 bg-white" />
               <div className="text-center">
-                <h3 className="text-[14px] font-bold text-[#0B2047] dark:text-white leading-[1.2]">State Bank of India</h3>
-                <p className="text-[12px] font-medium text-[#626A78] dark:text-slate-400 mt-1">48 Properties</p>
+                <h3 className="text-[14px] font-bold text-[#0B2047] dark:text-[#F5F7F6] leading-[1.2]">State Bank of India</h3>
+                <p className="text-[12px] font-medium text-[#626A78] dark:text-[#B4BFBA] mt-1">48 Properties</p>
               </div>
             </div>
             {/* Bank Card 2 */}
-            <div className="bg-white dark:bg-slate-900 rounded-[16px] p-[20px] flex flex-col items-center justify-center shadow-[0px_4px_16px_rgba(11,32,71,0.06)] border border-[#E6E9ED] hover:shadow-xl transition-shadow gap-3 cursor-pointer">
+            <div className="bg-white dark:bg-[#14223A] rounded-[16px] p-[20px] flex flex-col items-center justify-center shadow-[0px_4px_16px_rgba(11,32,71,0.06)] border border-[#E6E9ED] hover:shadow-xl transition-shadow gap-3 cursor-pointer">
               <img src="https://www.google.com/s2/favicons?sz=128&domain=bankofbaroda.in" alt="Bank of Baroda" className="w-[60px] h-[60px] object-contain rounded-full border border-[#E6E9ED] p-1 bg-white" />
               <div className="text-center">
-                <h3 className="text-[14px] font-bold text-[#0B2047] dark:text-white leading-[1.2]">Bank of Baroda</h3>
-                <p className="text-[12px] font-medium text-[#626A78] dark:text-slate-400 mt-1">36 Properties</p>
+                <h3 className="text-[14px] font-bold text-[#0B2047] dark:text-[#F5F7F6] leading-[1.2]">Bank of Baroda</h3>
+                <p className="text-[12px] font-medium text-[#626A78] dark:text-[#B4BFBA] mt-1">36 Properties</p>
               </div>
             </div>
             {/* Bank Card 3 */}
-            <div className="bg-white dark:bg-slate-900 rounded-[16px] p-[20px] flex flex-col items-center justify-center shadow-[0px_4px_16px_rgba(11,32,71,0.06)] border border-[#E6E9ED] hover:shadow-xl transition-shadow gap-3 cursor-pointer">
+            <div className="bg-white dark:bg-[#14223A] rounded-[16px] p-[20px] flex flex-col items-center justify-center shadow-[0px_4px_16px_rgba(11,32,71,0.06)] border border-[#E6E9ED] hover:shadow-xl transition-shadow gap-3 cursor-pointer">
               <img src="https://www.google.com/s2/favicons?sz=128&domain=canarabank.com" alt="Canara Bank" className="w-[60px] h-[60px] object-contain rounded-full border border-[#E6E9ED] p-1 bg-white" />
               <div className="text-center">
-                <h3 className="text-[14px] font-bold text-[#0B2047] dark:text-white leading-[1.2]">Canara Bank</h3>
-                <p className="text-[12px] font-medium text-[#626A78] dark:text-slate-400 mt-1">28 Properties</p>
+                <h3 className="text-[14px] font-bold text-[#0B2047] dark:text-[#F5F7F6] leading-[1.2]">Canara Bank</h3>
+                <p className="text-[12px] font-medium text-[#626A78] dark:text-[#B4BFBA] mt-1">28 Properties</p>
               </div>
             </div>
             {/* Bank Card 4 */}
-            <div className="bg-white dark:bg-slate-900 rounded-[16px] p-[20px] flex flex-col items-center justify-center shadow-[0px_4px_16px_rgba(11,32,71,0.06)] border border-[#E6E9ED] hover:shadow-xl transition-shadow gap-3 cursor-pointer">
+            <div className="bg-white dark:bg-[#14223A] rounded-[16px] p-[20px] flex flex-col items-center justify-center shadow-[0px_4px_16px_rgba(11,32,71,0.06)] border border-[#E6E9ED] hover:shadow-xl transition-shadow gap-3 cursor-pointer">
               <img src="https://www.google.com/s2/favicons?sz=128&domain=axisbank.com" alt="Axis Bank" className="w-[60px] h-[60px] object-contain rounded-full border border-[#E6E9ED] p-1 bg-white" />
               <div className="text-center">
-                <h3 className="text-[14px] font-bold text-[#0B2047] dark:text-white leading-[1.2]">Axis Bank</h3>
-                <p className="text-[12px] font-medium text-[#626A78] dark:text-slate-400 mt-1">24 Properties</p>
+                <h3 className="text-[14px] font-bold text-[#0B2047] dark:text-[#F5F7F6] leading-[1.2]">Axis Bank</h3>
+                <p className="text-[12px] font-medium text-[#626A78] dark:text-[#B4BFBA] mt-1">24 Properties</p>
               </div>
             </div>
             {/* Bank Card 5 */}
-            <div className="bg-white dark:bg-slate-900 rounded-[16px] p-[20px] flex flex-col items-center justify-center shadow-[0px_4px_16px_rgba(11,32,71,0.06)] border border-[#E6E9ED] hover:shadow-xl transition-shadow gap-3 cursor-pointer">
+            <div className="bg-white dark:bg-[#14223A] rounded-[16px] p-[20px] flex flex-col items-center justify-center shadow-[0px_4px_16px_rgba(11,32,71,0.06)] border border-[#E6E9ED] hover:shadow-xl transition-shadow gap-3 cursor-pointer">
               <img src="https://www.google.com/s2/favicons?sz=128&domain=icicibank.com" alt="ICICI Bank" className="w-[60px] h-[60px] object-contain rounded-full border border-[#E6E9ED] p-1 bg-white" />
               <div className="text-center">
-                <h3 className="text-[14px] font-bold text-[#0B2047] dark:text-white leading-[1.2]">ICICI Bank</h3>
-                <p className="text-[12px] font-medium text-[#626A78] dark:text-slate-400 mt-1">22 Properties</p>
+                <h3 className="text-[14px] font-bold text-[#0B2047] dark:text-[#F5F7F6] leading-[1.2]">ICICI Bank</h3>
+                <p className="text-[12px] font-medium text-[#626A78] dark:text-[#B4BFBA] mt-1">22 Properties</p>
               </div>
             </div>
           </div>
@@ -278,13 +277,13 @@ export default function AuctionLandingPage() {
         {/* Newly Added Auctions */}
         <section className="mb-20">
           <div className="flex justify-between items-end mb-8">
-            <h2 className="text-[32px] font-bold text-[#0B2047] dark:text-white leading-[1.2]">Newly Added Auctions</h2>
+            <h2 className="text-[32px] font-bold text-[#0B2047] dark:text-[#F5F7F6] leading-[1.2]">Newly Added Auctions</h2>
             <Link href="/auction/search?sort=recent" className="text-[14px] font-semibold text-[#0E9B00] hover:underline">View all</Link>
           </div>
           {loading ? (
-            <div className="h-64 flex items-center justify-center text-slate-500 dark:text-slate-400">Loading auctions...</div>
+            <div className="h-64 flex items-center justify-center text-slate-500 dark:text-[#B4BFBA]">Loading auctions...</div>
           ) : newlyAdded.length === 0 ? (
-            <div className="bg-[#F8F9FA] dark:bg-slate-800/50 rounded-[12px] py-[40px] text-center text-[14px] font-medium text-[#626A78] dark:text-slate-400">No recent auctions found.</div>
+            <div className="bg-[#F8F9FA] dark:bg-[#14223A]/50 rounded-[12px] py-[40px] text-center text-[14px] font-medium text-[#626A78] dark:text-[#B4BFBA]">No recent auctions found.</div>
           ) : (
             <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-[24px]">
               {newlyAdded.slice(0, 4).map(auction => (
@@ -297,13 +296,13 @@ export default function AuctionLandingPage() {
         {/* Sold Auctions */}
         <section className="mb-20">
           <div className="flex justify-between items-end mb-8">
-            <h2 className="text-[32px] font-bold text-[#0B2047] dark:text-white leading-[1.2]">Sold Auctions</h2>
+            <h2 className="text-[32px] font-bold text-[#0B2047] dark:text-[#F5F7F6] leading-[1.2]">Sold Auctions</h2>
             <Link href="/auction/search?status=sold" className="text-[14px] font-semibold text-[#0E9B00] hover:underline">View all</Link>
           </div>
           {loading ? (
-            <div className="h-64 flex items-center justify-center text-slate-500 dark:text-slate-400">Loading auctions...</div>
+            <div className="h-64 flex items-center justify-center text-slate-500 dark:text-[#B4BFBA]">Loading auctions...</div>
           ) : soldAuctions.length === 0 ? (
-            <div className="bg-[#F8F9FA] dark:bg-slate-800/50 rounded-[12px] py-[40px] text-center text-[14px] font-medium text-[#626A78] dark:text-slate-400">No sold auctions found.</div>
+            <div className="bg-[#F8F9FA] dark:bg-[#14223A]/50 rounded-[12px] py-[40px] text-center text-[14px] font-medium text-[#626A78] dark:text-[#B4BFBA]">No sold auctions found.</div>
           ) : (
             <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-[24px]">
               {soldAuctions.slice(0, 4).map(auction => (

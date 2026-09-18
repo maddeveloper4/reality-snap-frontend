@@ -34,46 +34,46 @@ export default function AdminAnalytics() {
         <AdminSidebar />
 
         <main className="flex-1 p-6">
-          <h1 className="text-2xl font-bold text-slate-900 dark:text-white mb-6">Platform Analytics</h1>
+          <h1 className="text-2xl font-bold text-slate-900 dark:text-[#F5F7F6] mb-6">Platform Analytics</h1>
 
           {loading ? (
-            <div className="grid sm:grid-cols-2 lg:grid-cols-4 gap-4">{[...Array(4)].map((_, i) => <div key={i} className="h-28 bg-slate-200 dark:bg-slate-800 rounded-xl animate-pulse"></div>)}</div>
+            <div className="grid sm:grid-cols-2 lg:grid-cols-4 gap-4">{[...Array(4)].map((_, i) => <div key={i} className="h-28 bg-slate-200 dark:bg-[#14223A] rounded-xl animate-pulse"></div>)}</div>
           ) : (
             <div className="space-y-6">
               <div className="grid sm:grid-cols-2 lg:grid-cols-4 gap-4">
-                <div className="bg-white dark:bg-slate-800 rounded-xl border border-slate-200 dark:border-slate-700 p-5">
+                <div className="bg-white dark:bg-[#14223A] rounded-xl border border-slate-200 dark:border-white/5 p-5">
                   <FiUsers className="text-brand-500 mb-2" size={20} />
-                  <p className="text-2xl font-bold text-slate-900 dark:text-white">{analytics?.dau || 0}</p>
-                  <p className="text-xs text-slate-500 dark:text-slate-400">Daily Active Users</p>
+                  <p className="text-2xl font-bold text-slate-900 dark:text-[#F5F7F6]">{analytics?.dau || 0}</p>
+                  <p className="text-xs text-slate-500 dark:text-[#B4BFBA]">Daily Active Users</p>
                 </div>
-                <div className="bg-white dark:bg-slate-800 rounded-xl border border-slate-200 dark:border-slate-700 p-5">
+                <div className="bg-white dark:bg-[#14223A] rounded-xl border border-slate-200 dark:border-white/5 p-5">
                   <FiActivity className="text-ink-500 mb-2" size={20} />
-                  <p className="text-2xl font-bold text-slate-900 dark:text-white">{analytics?.mau || 0}</p>
-                  <p className="text-xs text-slate-500 dark:text-slate-400">Monthly Active Users</p>
+                  <p className="text-2xl font-bold text-slate-900 dark:text-[#F5F7F6]">{analytics?.mau || 0}</p>
+                  <p className="text-xs text-slate-500 dark:text-[#B4BFBA]">Monthly Active Users</p>
                 </div>
-                <div className="bg-white dark:bg-slate-800 rounded-xl border border-slate-200 dark:border-slate-700 p-5">
+                <div className="bg-white dark:bg-[#14223A] rounded-xl border border-slate-200 dark:border-white/5 p-5">
                   <FiSearch className="text-orange-500 mb-2" size={20} />
-                  <p className="text-2xl font-bold text-slate-900 dark:text-white">{analytics?.totalSearches || 0}</p>
-                  <p className="text-xs text-slate-500 dark:text-slate-400">Total Searches</p>
+                  <p className="text-2xl font-bold text-slate-900 dark:text-[#F5F7F6]">{analytics?.totalSearches || 0}</p>
+                  <p className="text-xs text-slate-500 dark:text-[#B4BFBA]">Total Searches</p>
                 </div>
-                <div className="bg-white dark:bg-slate-800 rounded-xl border border-slate-200 dark:border-slate-700 p-5">
+                <div className="bg-white dark:bg-[#14223A] rounded-xl border border-slate-200 dark:border-white/5 p-5">
                   <FiTrendingUp className="text-gold-500 mb-2" size={20} />
-                  <p className="text-2xl font-bold text-slate-900 dark:text-white">{analytics?.conversionRate || '0%'}</p>
-                  <p className="text-xs text-slate-500 dark:text-slate-400">Lead Conversion Rate</p>
+                  <p className="text-2xl font-bold text-slate-900 dark:text-[#F5F7F6]">{analytics?.conversionRate || '0%'}</p>
+                  <p className="text-xs text-slate-500 dark:text-[#B4BFBA]">Lead Conversion Rate</p>
                 </div>
               </div>
 
               {analytics?.topLocalities?.length > 0 && (
-                <div className="bg-white dark:bg-slate-800 rounded-xl border border-slate-200 dark:border-slate-700 p-6">
-                  <h2 className="text-lg font-semibold text-slate-900 dark:text-white mb-4 flex items-center gap-2"><FiMapPin /> Top Localities</h2>
+                <div className="bg-white dark:bg-[#14223A] rounded-xl border border-slate-200 dark:border-white/5 p-6">
+                  <h2 className="text-lg font-semibold text-slate-900 dark:text-[#F5F7F6] mb-4 flex items-center gap-2"><FiMapPin /> Top Localities</h2>
                   <div className="space-y-3">
                     {analytics.topLocalities.map((loc, i) => (
                       <div key={i} className="flex items-center gap-4">
                         <span className="text-sm font-medium text-slate-400 w-6">{i + 1}.</span>
                         <div className="flex-1">
                           <div className="flex items-center justify-between mb-1">
-                            <span className="text-sm font-medium text-slate-900 dark:text-white">{loc.name || loc._id}</span>
-                            <span className="text-sm text-slate-500 dark:text-slate-400">{loc.count} properties</span>
+                            <span className="text-sm font-medium text-slate-900 dark:text-[#F5F7F6]">{loc.name || loc._id}</span>
+                            <span className="text-sm text-slate-500 dark:text-[#B4BFBA]">{loc.count} properties</span>
                           </div>
                           <div className="w-full bg-slate-100 dark:bg-slate-700 rounded-full h-2">
                             <div className="bg-brand-500 h-2 rounded-full" style={{ width: `${Math.min(100, (loc.count / (analytics.topLocalities[0]?.count || 1)) * 100)}%` }}></div>
@@ -87,13 +87,13 @@ export default function AdminAnalytics() {
 
               <div className="grid lg:grid-cols-2 gap-6">
                 {analytics?.searchTrends?.length > 0 && (
-                  <div className="bg-white dark:bg-slate-800 rounded-xl border border-slate-200 dark:border-slate-700 p-6">
-                    <h2 className="text-lg font-semibold text-slate-900 dark:text-white mb-4 flex items-center gap-2"><FiSearch /> Search Trends</h2>
+                  <div className="bg-white dark:bg-[#14223A] rounded-xl border border-slate-200 dark:border-white/5 p-6">
+                    <h2 className="text-lg font-semibold text-slate-900 dark:text-[#F5F7F6] mb-4 flex items-center gap-2"><FiSearch /> Search Trends</h2>
                     <div className="space-y-2">
                       {analytics.searchTrends.map((trend, i) => (
                         <div key={i} className="flex items-center justify-between p-2 bg-slate-50 dark:bg-slate-700/50 rounded-lg">
-                          <span className="text-sm text-slate-700 dark:text-slate-300">{trend.term || trend._id}</span>
-                          <span className="text-sm font-medium text-slate-900 dark:text-white">{trend.count}</span>
+                          <span className="text-sm text-slate-700 dark:text-[#B4BFBA]">{trend.term || trend._id}</span>
+                          <span className="text-sm font-medium text-slate-900 dark:text-[#F5F7F6]">{trend.count}</span>
                         </div>
                       ))}
                     </div>
@@ -101,13 +101,13 @@ export default function AdminAnalytics() {
                 )}
 
                 {analytics?.leadFunnel && (
-                  <div className="bg-white dark:bg-slate-800 rounded-xl border border-slate-200 dark:border-slate-700 p-6">
-                    <h2 className="text-lg font-semibold text-slate-900 dark:text-white mb-4">Lead Funnel</h2>
+                  <div className="bg-white dark:bg-[#14223A] rounded-xl border border-slate-200 dark:border-white/5 p-6">
+                    <h2 className="text-lg font-semibold text-slate-900 dark:text-[#F5F7F6] mb-4">Lead Funnel</h2>
                     <div className="space-y-3">
                       {Object.entries(analytics.leadFunnel).map(([stage, count]) => (
                         <div key={stage} className="flex items-center justify-between p-3 bg-slate-50 dark:bg-slate-700/50 rounded-lg">
-                          <span className="text-sm capitalize text-slate-700 dark:text-slate-300">{stage.replace(/_/g, ' ')}</span>
-                          <span className="text-sm font-bold text-slate-900 dark:text-white">{count}</span>
+                          <span className="text-sm capitalize text-slate-700 dark:text-[#B4BFBA]">{stage.replace(/_/g, ' ')}</span>
+                          <span className="text-sm font-bold text-slate-900 dark:text-[#F5F7F6]">{count}</span>
                         </div>
                       ))}
                     </div>
@@ -115,15 +115,15 @@ export default function AdminAnalytics() {
                 )}
 
                 {analytics?.userGrowth?.length > 0 && (
-                  <div className="bg-white dark:bg-slate-800 rounded-xl border border-slate-200 dark:border-slate-700 p-6 lg:col-span-2">
-                    <h2 className="text-lg font-semibold text-slate-900 dark:text-white mb-4">User Growth</h2>
+                  <div className="bg-white dark:bg-[#14223A] rounded-xl border border-slate-200 dark:border-white/5 p-6 lg:col-span-2">
+                    <h2 className="text-lg font-semibold text-slate-900 dark:text-[#F5F7F6] mb-4">User Growth</h2>
                     <div className="grid grid-cols-7 gap-2">
                       {analytics.userGrowth.map((point, i) => (
                         <div key={i} className="text-center">
                           <div className="bg-brand-100 dark:bg-brand-900/30 rounded-lg p-3 mb-1">
                             <div className="text-sm font-bold text-brand-600">{point.count}</div>
                           </div>
-                          <div className="text-xs text-slate-500 dark:text-slate-400">{point.label || point._id}</div>
+                          <div className="text-xs text-slate-500 dark:text-[#B4BFBA]">{point.label || point._id}</div>
                         </div>
                       ))}
                     </div>

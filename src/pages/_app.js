@@ -88,7 +88,7 @@ export default function App({ Component, pageProps }) {
         <AuthProvider>
           <FCMInitializer />
           <Head>
-            <title>Reality Snap - Find Your Dream Property in Hyderabad</title>
+            <title>Realto - Find Your Dream Property in Hyderabad</title>
             <meta name="description" content="Hyderabad's comprehensive real estate marketplace. Buy, sell, rent properties. Explore new projects, vendors, and AI-powered investment insights." />
             <meta name="viewport" content="width=device-width, initial-scale=1" />
             <meta name="theme-color" content="#0e9a00" />
@@ -97,7 +97,7 @@ export default function App({ Component, pageProps }) {
           </Head>
           <div className={`${inter.variable} font-sans`}>
             <Toaster position="top-right" toastOptions={{
-              className: 'dark:bg-slate-800 dark:text-white',
+              className: 'dark:bg-[#14223A] dark:text-[#F5F7F6]',
               duration: 3000,
             }}>
               {(t) => (
@@ -138,7 +138,7 @@ export default function App({ Component, pageProps }) {
                     <>
                       <SideRail />
                       {/* Placeholder to prevent layout shift since SideRail is fixed */}
-                      <div className="hidden lg:block w-20 shrink-0"></div>
+                      <div className="hidden lg:block w-[78px] shrink-0"></div>
                     </>
                   )}
                   {mounted && isDashboard && <DashboardSidebar />}
@@ -149,7 +149,7 @@ export default function App({ Component, pageProps }) {
                     </main>
                   </div>
                 </div>
-                {!isCustomLayout && !isDashboard && !isMapView && router.pathname !== '/profile' && <Footer />}
+                {!isCustomLayout && !isDashboard && router.pathname !== '/properties' && router.pathname !== '/profile' && <Footer />}
               </div>
             )}
             {!isCustomLayout && <MobileTabBar />}

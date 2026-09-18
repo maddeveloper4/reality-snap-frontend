@@ -8,7 +8,7 @@ import toast from 'react-hot-toast';
 export default function NewTicketPage() {
   const router = useRouter();
   const { user, loading: authLoading } = useAuth();
-  
+
   const [form, setForm] = useState({
     name: '',
     email: '',
@@ -49,38 +49,38 @@ export default function NewTicketPage() {
     }
   };
 
-  const inputClass = "w-full px-4 py-2.5 rounded-xl border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-800 text-slate-900 dark:text-white focus:outline-none focus:ring-2 focus:ring-brand-500/20 focus:border-brand-500 transition-colors";
-  const labelClass = "block text-sm font-medium text-slate-700 dark:text-slate-300 mb-2";
+  const inputClass = "w-full px-4 py-2.5 rounded-xl border border-slate-200 dark:border-white/5 bg-white dark:bg-[#14223A] text-slate-900 dark:text-[#F5F7F6] focus:outline-none focus:ring-2 focus:ring-brand-500/20 focus:border-brand-500 transition-colors";
+  const labelClass = "block text-sm font-medium text-slate-700 dark:text-[#B4BFBA] mb-2";
 
   return (
     <div className="min-h-screen bg-slate-50 dark:bg-[var(--background)]">
       <div className="flex flex-col lg:flex-row gap-8 px-4 lg:px-8 py-8 max-w-7xl mx-auto">
-                
-        <main className="flex-1 p-6 lg:p-8 bg-white dark:bg-slate-800 rounded-2xl border border-slate-200 dark:border-slate-700">
-          <button onClick={() => router.back()} className="flex items-center gap-2 text-sm text-slate-500 dark:text-slate-400 hover:text-brand-600 mb-6 transition-colors">
+
+        <main className="flex-1 p-6 lg:p-8 bg-white dark:bg-[#14223A] rounded-2xl border border-slate-200 dark:border-white/5">
+          <button onClick={() => router.back()} className="flex items-center gap-2 text-sm text-slate-500 dark:text-[#B4BFBA] hover:text-brand-600 mb-6 transition-colors">
             <FiArrowLeft /> Back to Support
           </button>
-          
+
           <div className="mb-8">
-            <h1 className="text-2xl font-bold text-slate-900 dark:text-white">Create New Ticket</h1>
-            <p className="text-sm text-slate-500 dark:text-slate-400">We're here to help. Please provide details about your issue.</p>
+            <h1 className="text-2xl font-bold text-slate-900 dark:text-[#F5F7F6]">Create New Ticket</h1>
+            <p className="text-sm text-slate-500 dark:text-[#B4BFBA]">We're here to help. Please provide details about your issue.</p>
           </div>
 
           <form onSubmit={handleSubmit} className="max-w-2xl space-y-6">
             <div className="grid grid-cols-2 gap-6">
               <div>
-                <label className={labelClass}>Your Name</label>
-                <input type="text" name="name" required value={form.name} onChange={handleChange} className={inputClass} placeholder="John Doe" />
+                <label className={labelClass}>Your Name <span className="text-red-500">*</span></label>
+                <input type="text" name="name" required minLength={2} value={form.name} onChange={handleChange} className={inputClass} placeholder="John Doe" />
               </div>
               <div>
-                <label className={labelClass}>Email Address</label>
+                <label className={labelClass}>Email Address <span className="text-red-500">*</span></label>
                 <input type="email" name="email" required value={form.email} onChange={handleChange} className={inputClass} placeholder="john@example.com" />
               </div>
             </div>
 
             <div>
-              <label className={labelClass}>Subject</label>
-              <input type="text" name="subject" required value={form.subject} onChange={handleChange} className={inputClass} placeholder="Brief summary of your issue" />
+              <label className={labelClass}>Subject <span className="text-red-500">*</span></label>
+              <input type="text" name="subject" required minLength={3} maxLength={200} value={form.subject} onChange={handleChange} className={inputClass} placeholder="Brief summary of your issue" />
             </div>
 
             <div className="grid grid-cols-2 gap-6">
@@ -107,8 +107,8 @@ export default function NewTicketPage() {
             </div>
 
             <div>
-              <label className={labelClass}>Message</label>
-              <textarea name="message" required rows={6} value={form.message} onChange={handleChange} className={inputClass} placeholder="Please describe your issue in detail..."></textarea>
+              <label className={labelClass}>Message <span className="text-red-500">*</span></label>
+              <textarea name="message" required minLength={10} maxLength={4000} rows={6} value={form.message} onChange={handleChange} className={inputClass} placeholder="Please describe your issue in detail..."></textarea>
             </div>
 
             <div className="flex justify-end pt-4">

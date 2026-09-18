@@ -15,7 +15,7 @@ export default function AdminProjects() {
           header: 'Project',
           render: (p) => (
             <div className="min-w-[220px]">
-              <div className="font-medium text-ink-900 dark:text-white line-clamp-1">{p.name || p.title}</div>
+              <div className="font-medium text-ink-900 dark:text-[#F5F7F6] line-clamp-1">{p.name || p.title}</div>
               <div className="text-xs text-ink-400">
                 {[p.address?.locality, p.address?.city].filter(Boolean).join(', ') || '—'}
               </div>
@@ -26,7 +26,7 @@ export default function AdminProjects() {
           key: 'builder',
           header: 'Builder',
           render: (p) => (
-            <span className="text-ink-600 dark:text-slate-300">
+            <span className="text-ink-600 dark:text-[#B4BFBA]">
               {p.builder?.name || p.builderName || '—'}
             </span>
           ),

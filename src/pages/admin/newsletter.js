@@ -57,31 +57,31 @@ export default function AdminNewsletter() {
         <main className="flex-1 p-6">
           <div className="flex flex-col md:flex-row justify-between items-start md:items-center gap-4 mb-6">
             <div>
-              <h1 className="text-2xl font-bold text-slate-900 dark:text-white flex items-center gap-2">
+              <h1 className="text-2xl font-bold text-slate-900 dark:text-[#F5F7F6] flex items-center gap-2">
                 <FiMail className="text-brand-600" /> Newsletter Subscribers
               </h1>
-              <p className="text-sm text-slate-500 dark:text-slate-400">Manage your mailing list</p>
+              <p className="text-sm text-slate-500 dark:text-[#B4BFBA]">Manage your mailing list</p>
             </div>
             <button 
               onClick={handleExport}
               disabled={exporting}
-              className="px-4 py-2 bg-slate-900 text-white dark:bg-white dark:text-slate-900 dark:text-white rounded-lg text-sm font-bold flex items-center gap-2 hover:bg-slate-800 disabled:opacity-70 transition-colors"
+              className="px-4 py-2 bg-slate-900 text-white dark:bg-white dark:text-slate-900 dark:text-[#F5F7F6] rounded-lg text-sm font-bold flex items-center gap-2 hover:bg-slate-800 disabled:opacity-70 transition-colors"
             >
               <FiDownload /> {exporting ? 'Exporting...' : 'Export CSV'}
             </button>
           </div>
 
-          <div className="bg-white dark:bg-slate-800 rounded-xl border border-slate-200 dark:border-slate-700 overflow-hidden">
+          <div className="bg-white dark:bg-[#14223A] rounded-xl border border-slate-200 dark:border-white/5 overflow-hidden">
             
-            <div className="p-4 border-b border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-900 flex items-center justify-between">
-              <div className="flex items-center gap-2 text-slate-700 dark:text-slate-300 font-medium text-sm">
+            <div className="p-4 border-b border-slate-200 dark:border-white/5 bg-slate-50 dark:bg-[#14223A] flex items-center justify-between">
+              <div className="flex items-center gap-2 text-slate-700 dark:text-[#B4BFBA] font-medium text-sm">
                 <FiUsers /> Total Subscribers: {subscribers.length}
               </div>
             </div>
 
             <div className="overflow-x-auto">
               <table className="w-full text-sm text-left">
-                <thead className="bg-slate-50 dark:bg-slate-800/50 text-slate-500 dark:text-slate-400 font-medium border-b border-slate-200 dark:border-slate-700">
+                <thead className="bg-slate-50 dark:bg-[#14223A]/50 text-slate-500 dark:text-[#B4BFBA] font-medium border-b border-slate-200 dark:border-white/5">
                   <tr>
                     <th className="px-4 py-3">Email Address</th>
                     <th className="px-4 py-3">Status</th>
@@ -93,21 +93,21 @@ export default function AdminNewsletter() {
                 <tbody className="divide-y divide-slate-100 dark:divide-slate-700/50">
                   {loading ? (
                     <tr>
-                      <td colSpan="3" className="px-4 py-8 text-center text-slate-500 dark:text-slate-400">
+                      <td colSpan="3" className="px-4 py-8 text-center text-slate-500 dark:text-[#B4BFBA]">
                         <div className="flex justify-center mb-2"><FiActivity className="animate-pulse" size={24} /></div>
                         Loading subscribers...
                       </td>
                     </tr>
                   ) : subscribers.length === 0 ? (
                     <tr>
-                      <td colSpan="3" className="px-4 py-8 text-center text-slate-500 dark:text-slate-400">
+                      <td colSpan="3" className="px-4 py-8 text-center text-slate-500 dark:text-[#B4BFBA]">
                         No subscribers found on the mailing list.
                       </td>
                     </tr>
                   ) : (
                     subscribers.map((sub, idx) => (
-                      <tr key={idx} className="hover:bg-slate-50 dark:hover:bg-slate-700/20">
-                        <td className="px-4 py-3 font-medium text-slate-900 dark:text-white">
+                      <tr key={idx} className="hover:bg-slate-50 dark:hover:bg-slate-700/20 dark:bg-[var(--rt-bg-page)]">
+                        <td className="px-4 py-3 font-medium text-slate-900 dark:text-[#F5F7F6]">
                           {sub.email}
                         </td>
                         <td className="px-4 py-3">
@@ -123,7 +123,7 @@ export default function AdminNewsletter() {
                           <div className="flex flex-wrap gap-1">
                             {sub.preferences && sub.preferences.length > 0 ? (
                               sub.preferences.map((pref, i) => (
-                                <span key={i} className="px-2 py-0.5 bg-slate-100 dark:bg-slate-700 text-slate-600 dark:text-slate-300 rounded text-xs capitalize">
+                                <span key={i} className="px-2 py-0.5 bg-slate-100 dark:bg-slate-700 text-slate-600 dark:text-[#B4BFBA] rounded text-xs capitalize">
                                   {pref.replace(/_/g, ' ')}
                                 </span>
                               ))
@@ -132,10 +132,10 @@ export default function AdminNewsletter() {
                             )}
                           </div>
                         </td>
-                        <td className="px-4 py-3 text-slate-500 dark:text-slate-400 whitespace-nowrap">
+                        <td className="px-4 py-3 text-slate-500 dark:text-[#B4BFBA] whitespace-nowrap">
                           {sub.subscribedAt ? new Date(sub.subscribedAt).toLocaleString() : (sub.createdAt ? new Date(sub.createdAt).toLocaleString() : 'Unknown')}
                         </td>
-                        <td className="px-4 py-3 text-slate-500 dark:text-slate-400 whitespace-nowrap">
+                        <td className="px-4 py-3 text-slate-500 dark:text-[#B4BFBA] whitespace-nowrap">
                           {sub.unsubscribedAt ? new Date(sub.unsubscribedAt).toLocaleString() : '—'}
                         </td>
                       </tr>

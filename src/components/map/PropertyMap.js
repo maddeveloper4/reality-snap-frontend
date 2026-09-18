@@ -194,7 +194,7 @@ export default function PropertyMap({ properties = [], center, zoom, isDrawingMo
                 { enableHighAccuracy: true, timeout: 10000, maximumAge: 0 }
               );
             }}
-            className="bg-white dark:bg-slate-900 px-3 py-2 rounded-lg shadow-[0_4px_12px_rgba(0,0,0,0.1)] border border-slate-200 dark:border-slate-800 text-slate-700 dark:text-slate-300 hover:bg-slate-50 dark:bg-slate-800/50 flex items-center gap-2 font-medium text-sm transition-colors w-fit"
+            className="bg-white dark:bg-[#14223A] px-3 py-2 rounded-lg shadow-[0_4px_12px_rgba(0,0,0,0.1)] border border-slate-200 dark:border-white/5 text-slate-700 dark:text-[#B4BFBA] hover:bg-slate-50 dark:bg-[#14223A]/50 flex items-center gap-2 font-medium text-sm transition-colors w-fit"
             title="Find my location"
           >
             <FiNavigation size={16} /> Locate Me
@@ -209,7 +209,7 @@ export default function PropertyMap({ properties = [], center, zoom, isDrawingMo
               else if (mapMode === 'minimal') setMapMode('satellite');
               else setMapMode('default');
             }}
-            className="bg-white dark:bg-slate-900 px-3 py-2 rounded-lg shadow-[0_4px_12px_rgba(0,0,0,0.1)] border border-slate-200 dark:border-slate-800 text-slate-700 dark:text-slate-300 hover:bg-slate-50 dark:bg-slate-800/50 flex items-center gap-2 font-medium text-sm transition-colors w-fit"
+            className="bg-white dark:bg-[#14223A] px-3 py-2 rounded-lg shadow-[0_4px_12px_rgba(0,0,0,0.1)] border border-slate-200 dark:border-white/5 text-slate-700 dark:text-[#B4BFBA] hover:bg-slate-50 dark:bg-[#14223A]/50 flex items-center gap-2 font-medium text-sm transition-colors w-fit"
           >
             <FiMap size={16} /> 
             {mapMode === 'default' ? 'Minimal View' : mapMode === 'minimal' ? 'Satellite View' : 'Default Map'}
@@ -246,6 +246,38 @@ export default function PropertyMap({ properties = [], center, zoom, isDrawingMo
             <div className="w-5 h-5 bg-blue-500 border-2 border-white rounded-full shadow-[0_0_10px_rgba(59,130,246,0.8)] animate-[pulse_2s_ease-in-out_infinite]"></div>
           </Marker>
         )}
+        {/* Draw Polygons from parcelPolygon */}
+        {(Array.isArray(properties) ? properties : []).map((property, idx) => {
+          if (!property.parcelPolygon || !property.parcelPolygon.coordinates) return null;
+          
+          const geojson = {
+            type: 'Feature',
+            geometry: property.parcelPolygon,
+            properties: { id: property._id }
+          };
+
+          return (
+            <Source key={`source-poly-${property._id || idx}`} id={`polygon-${property._id || idx}`} type="geojson" data={geojson}>
+              <Layer
+                id={`polygon-fill-${property._id || idx}`}
+                type="fill"
+                paint={{
+                  'fill-color': '#0E9B00',
+                  'fill-opacity': 0.15
+                }}
+              />
+              <Layer
+                id={`polygon-outline-${property._id || idx}`}
+                type="line"
+                paint={{
+                  'line-color': '#0E9B00',
+                  'line-width': 2,
+                  'line-dasharray': [2, 2]
+                }}
+              />
+            </Source>
+          );
+        })}
 
         {/* Draw Markers */}
         {(Array.isArray(properties) ? properties : []).map(property => {
@@ -295,7 +327,7 @@ export default function PropertyMap({ properties = [], center, zoom, isDrawingMo
             closeOnClick={true}
             className="property-popup"
           >
-            <div className="w-64 overflow-hidden rounded-xl bg-white dark:bg-slate-900 shadow-xl border border-slate-100 dark:border-slate-800 p-0">
+            <div className="w-64 overflow-hidden rounded-xl bg-white dark:bg-[#14223A] shadow-xl border border-slate-100 dark:border-white/5 p-0">
               <Link href={`/properties/${popupInfo.slug || popupInfo._id}`} className="block">
                 {(popupInfo.media?.[0] || popupInfo.images?.[0]) && (
                   <div className="h-36 w-full bg-slate-200 dark:bg-slate-700 relative">
@@ -307,33 +339,33 @@ export default function PropertyMap({ properties = [], center, zoom, isDrawingMo
                   <h4 className="font-bold text-sm text-[#1D293D] dark:text-white truncate mb-1">{popupInfo.title || popupInfo.locality}</h4>
                   
                   {popupInfo.description && (
-                    <p className="text-[11px] text-[#626A78] dark:text-slate-400 line-clamp-2 mb-3">
+                    <p className="text-[11px] text-[#626A78] dark:text-[#B4BFBA] line-clamp-2 mb-3">
                       {popupInfo.description.substring(0, 80)}...
                     </p>
                   )}
                   
                   <div className="mb-3">
-                    <span className="text-[10px] text-[#626A78] dark:text-slate-400 font-bold block mb-0.5">Price</span>
+                    <span className="text-[10px] text-[#626A78] dark:text-[#B4BFBA] font-bold block mb-0.5">Price</span>
                     <div className="font-bold text-[#1D293D] dark:text-white text-base leading-none">
                       {popupInfo.price >= 10000000 ? `₹${(popupInfo.price/10000000).toFixed(2)} Cr` : popupInfo.price >= 100000 ? `₹${(popupInfo.price/100000).toFixed(2)} L` : `₹${popupInfo.price}`}
                     </div>
                   </div>
                   
-                  <div className="flex flex-wrap gap-1.5 pt-3 border-t border-slate-100 dark:border-slate-800/50">
+                  <div className="flex flex-wrap gap-1.5 pt-3 border-t border-slate-100 dark:border-white/5">
                     {(popupInfo.features?.bedrooms || popupInfo.bedrooms) && (
-                      <span className="inline-flex items-center gap-1 px-2 py-1 rounded-full bg-[#ECFCE6] dark:bg-slate-800 text-[9px] font-bold text-[#1D293D] dark:text-slate-300">
+                      <span className="inline-flex items-center gap-1 px-2 py-1 rounded-full bg-[#ECFCE6] dark:bg-[#14223A] text-[9px] font-bold text-[#1D293D] dark:text-[#B4BFBA]">
                         <svg stroke="currentColor" fill="none" strokeWidth="2" viewBox="0 0 24 24" strokeLinecap="round" strokeLinejoin="round" height="12" width="12" xmlns="http://www.w3.org/2000/svg"><path d="M2 4v16"></path><path d="M2 8h18a2 2 0 0 1 2 2v10"></path><path d="M2 17h20"></path><path d="M6 8v9"></path></svg>
                         {(popupInfo.features?.bedrooms || popupInfo.bedrooms)}-Bedroom
                       </span>
                     )}
                     {(popupInfo.features?.bathrooms || popupInfo.bathrooms) && (
-                      <span className="inline-flex items-center gap-1 px-2 py-1 rounded-full bg-[#ECFCE6] dark:bg-slate-800 text-[9px] font-bold text-[#1D293D] dark:text-slate-300">
+                      <span className="inline-flex items-center gap-1 px-2 py-1 rounded-full bg-[#ECFCE6] dark:bg-[#14223A] text-[9px] font-bold text-[#1D293D] dark:text-[#B4BFBA]">
                         <svg stroke="currentColor" fill="none" strokeWidth="2" viewBox="0 0 24 24" strokeLinecap="round" strokeLinejoin="round" height="12" width="12" xmlns="http://www.w3.org/2000/svg"><path d="M9 6 6.5 3.5a1.5 1.5 0 0 0-1-.5C4.683 3 4 3.683 4 4.5V17a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-5"></path><line x1="10" y1="5" x2="8" y2="7"></line><line x1="2" y1="12" x2="22" y2="12"></line><line x1="7" y1="19" x2="7" y2="21"></line><line x1="17" y1="19" x2="17" y2="21"></line></svg>
                         {(popupInfo.features?.bathrooms || popupInfo.bathrooms)}-Bathroom
                       </span>
                     )}
                     {(popupInfo.propertyType || popupInfo.type) && (
-                      <span className="inline-flex items-center gap-1 px-2 py-1 rounded-full bg-[#ECFCE6] dark:bg-slate-800 text-[9px] font-bold text-[#1D293D] dark:text-slate-300 capitalize">
+                      <span className="inline-flex items-center gap-1 px-2 py-1 rounded-full bg-[#ECFCE6] dark:bg-[#14223A] text-[9px] font-bold text-[#1D293D] dark:text-[#B4BFBA] capitalize">
                         <svg stroke="currentColor" fill="none" strokeWidth="2" viewBox="0 0 24 24" strokeLinecap="round" strokeLinejoin="round" height="12" width="12" xmlns="http://www.w3.org/2000/svg"><rect x="4" y="2" width="16" height="20" rx="2" ry="2"></rect><path d="M9 22v-4h6v4"></path><path d="M8 6h.01"></path><path d="M16 6h.01"></path><path d="M12 6h.01"></path><path d="M12 10h.01"></path><path d="M12 14h.01"></path><path d="M16 10h.01"></path><path d="M16 14h.01"></path><path d="M8 10h.01"></path><path d="M8 14h.01"></path></svg>
                         {(popupInfo.propertyType || popupInfo.type || '').replace('_', ' ')}
                       </span>

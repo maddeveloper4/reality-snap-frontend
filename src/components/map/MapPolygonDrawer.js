@@ -97,13 +97,13 @@ export default function MapPolygonDrawer({
   };
 
   return (
-    <div className="w-full relative border border-slate-200 dark:border-slate-700 rounded-xl overflow-hidden shadow-sm" style={{ height: '400px' }}>
+    <div className="w-full relative border border-slate-200 dark:border-white/5 rounded-xl overflow-hidden shadow-sm" style={{ height: '400px' }}>
       {/* Control overlay */}
       <div className="absolute top-4 right-4 z-[400] flex gap-2">
         <button 
           type="button"
           onClick={handleLocate}
-          className="flex items-center gap-1.5 px-3 py-1.5 bg-white dark:bg-slate-900 text-slate-700 dark:text-slate-200 rounded-lg shadow-md hover:bg-slate-50 dark:hover:bg-slate-800 text-sm font-medium border border-slate-200 dark:border-slate-700"
+          className="flex items-center gap-1.5 px-3 py-1.5 bg-white dark:bg-[#14223A] text-slate-700 dark:text-white rounded-lg shadow-md hover:bg-slate-50 dark:hover:bg-slate-800 text-sm font-medium border border-slate-200 dark:border-white/5"
           title="Find my location"
         >
           <FiNavigation size={14} /> Locate Me
@@ -111,7 +111,7 @@ export default function MapPolygonDrawer({
         <button 
           type="button"
           onClick={handleClear}
-          className="flex items-center gap-1.5 px-3 py-1.5 bg-white dark:bg-slate-900 text-red-600 rounded-lg shadow-md hover:bg-slate-50 dark:hover:bg-slate-800/50 text-sm font-medium border border-slate-200 dark:border-slate-700"
+          className="flex items-center gap-1.5 px-3 py-1.5 bg-white dark:bg-[#14223A] text-red-600 rounded-lg shadow-md hover:bg-slate-50 dark:hover:bg-slate-800/50 text-sm font-medium border border-slate-200 dark:border-white/5"
         >
           <FiTrash2 size={14} /> Clear
         </button>
@@ -126,7 +126,7 @@ export default function MapPolygonDrawer({
         )}
       </div>
 
-      <div className="absolute top-4 left-4 z-[400] bg-white dark:bg-slate-900/90 backdrop-blur-sm px-3 py-1.5 rounded-lg shadow-sm text-sm font-medium text-slate-700 dark:text-slate-300 pointer-events-none">
+      <div className="absolute top-4 left-4 z-[400] bg-white dark:bg-[#101D33] backdrop-blur-sm px-3 py-1.5 rounded-lg shadow-sm text-sm font-medium text-slate-700 dark:text-[#B4BFBA] pointer-events-none">
         {isDrawing 
           ? (points.length === 0 ? "Click on map to start drawing property boundary" : "Click to add corner points") 
           : "Boundary finalized"}

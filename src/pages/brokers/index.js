@@ -1,4 +1,4 @@
-import { useState, useEffect } from 'react';
+import { useState, useEffect, useCallback } from 'react';
 import Link from 'next/link';
 import Head from 'next/head';
 import { agentAPI } from '@/services/api';
@@ -20,10 +20,7 @@ export default function BrokersPage() {
   const [page, setPage] = useState(1);
   const [totalPages, setTotalPages] = useState(1);
 
-  useEffect(() => { setPage(1); }, [search]);
-  useEffect(() => { fetchBrokers(); }, [search, page]);
-
-  const fetchBrokers = async () => {
+  const fetchBrokers = useCallback(async () => {
     setLoading(true);
     try {
       const params = { city: CITY, page, limit: 12 };
@@ -32,18 +29,21 @@ export default function BrokersPage() {
       setBrokers(data.data || []);
       setTotalPages(data.meta?.totalPages || 1);
     } catch (err) { console.error(err); } finally { setLoading(false); }
-  };
+  }, [search, page]);
+
+  useEffect(() => { setPage(1); }, [search]);
+  useEffect(() => { fetchBrokers(); }, [fetchBrokers]);
 
   const onSubmit = (e) => { e.preventDefault(); setPage(1); fetchBrokers(); };
 
   return (
     <>
       <Head>
-        <title>Find Expert Agents · Reality Snap</title>
+        <title>Find Expert Agents · Realto</title>
         <meta name="description" content="Connect with verified agents who can help you buy, sell or rent property." />
       </Head>
 
-      <div className="bg-[#F4F6F9] min-h-screen pb-20">
+      <div className="bg-[#F4F6F9] dark:bg-[#0B162B] min-h-screen pb-20">
 
         {/* Hero Section */}
         <div className="relative w-full h-[calc(100vh-60px)] lg:h-[calc(100vh-80px)] overflow-hidden flex flex-col items-center justify-center pt-8">
@@ -57,14 +57,14 @@ export default function BrokersPage() {
             <p className="text-lg text-white/90 drop-shadow mb-8">Connect with verified agents who can help you buy, rent or sell perfect property.</p>
 
             {(!user || user.role === 'user') && (
-              <Link href="/auth/register" className="px-6 py-2.5 bg-transparent border-2 border-white text-white font-bold rounded-full hover:bg-white dark:bg-slate-900 hover:text-slate-900 dark:text-white transition-colors mb-12">
+              <Link href="/auth/register" className="px-6 py-2.5 bg-transparent border-2 border-white text-white font-bold rounded-full hover:bg-white dark:bg-[#14223A] hover:text-slate-900 dark:text-[#F5F7F6] transition-colors mb-12">
                 Become an Agent
               </Link>
             )}
 
             {/* Integrated Search Bar */}
             <FloatingSearchBar>
-              <form onSubmit={onSubmit} className="bg-white dark:bg-slate-900 p-2 rounded-xl shadow-2xl w-full max-w-4xl flex flex-col md:flex-row items-center divide-y md:divide-y-0 md:divide-x divide-slate-200 mt-4">
+              <form onSubmit={onSubmit} className="bg-white dark:bg-[#14223A] p-2 rounded-xl shadow-2xl w-full max-w-4xl flex flex-col md:flex-row items-center divide-y md:divide-y-0 md:divide-x divide-slate-200 mt-4">
                 <div className="flex-1 w-full flex items-center px-4 relative">
                   <FiMapPin className="text-slate-400 absolute left-4" />
                   <input
@@ -75,26 +75,26 @@ export default function BrokersPage() {
                     className="w-full bg-transparent text-sm focus:outline-none pl-8 pr-10 py-3 text-[#1D293D] placeholder-slate-400"
                   />
                   {search && (
-                    <button type="button" onClick={() => setSearch('')} className="absolute right-4 text-slate-400 hover:text-slate-600 dark:text-slate-400 focus:outline-none flex items-center justify-center p-1">
+                    <button type="button" onClick={() => setSearch('')} className="absolute right-4 text-slate-400 hover:text-slate-600 dark:text-[#B4BFBA] focus:outline-none flex items-center justify-center p-1">
                       <FiX size={16} />
                     </button>
                   )}
                 </div>
 
                 <div className="w-full md:w-56 relative px-2">
-                  <select className="w-full appearance-none pl-4 pr-10 py-3 bg-transparent text-sm text-[#1D293D] dark:text-white focus:outline-none cursor-pointer">
-                    <option value="" className="bg-white dark:bg-slate-800 text-slate-900 dark:text-white">Property Type</option>
-                    <option value="residential" className="bg-white dark:bg-slate-800 text-slate-900 dark:text-white">Residential</option>
-                    <option value="commercial" className="bg-white dark:bg-slate-800 text-slate-900 dark:text-white">Commercial</option>
+                  <select className="w-full appearance-none pl-4 pr-10 py-3 bg-transparent text-sm text-[#1D293D] dark:text-[#F5F7F6] focus:outline-none cursor-pointer">
+                    <option value="" className="bg-white dark:bg-[#14223A] text-slate-900 dark:text-[#F5F7F6]">Property Type</option>
+                    <option value="residential" className="bg-white dark:bg-[#14223A] text-slate-900 dark:text-[#F5F7F6]">Residential</option>
+                    <option value="commercial" className="bg-white dark:bg-[#14223A] text-slate-900 dark:text-[#F5F7F6]">Commercial</option>
                   </select>
                   <FiChevronDown className="absolute right-4 top-1/2 -translate-y-1/2 text-slate-400 pointer-events-none" />
                 </div>
 
                 <div className="w-full md:w-48 relative px-2">
-                  <select className="w-full appearance-none pl-4 pr-10 py-3 bg-transparent text-sm text-[#1D293D] dark:text-white focus:outline-none cursor-pointer">
-                    <option value="" className="bg-white dark:bg-slate-800 text-slate-900 dark:text-white">Price</option>
-                    <option value="0-50L" className="bg-white dark:bg-slate-800 text-slate-900 dark:text-white">Under 50L</option>
-                    <option value="50L-1Cr" className="bg-white dark:bg-slate-800 text-slate-900 dark:text-white">50L - 1Cr</option>
+                  <select className="w-full appearance-none pl-4 pr-10 py-3 bg-transparent text-sm text-[#1D293D] dark:text-[#F5F7F6] focus:outline-none cursor-pointer">
+                    <option value="" className="bg-white dark:bg-[#14223A] text-slate-900 dark:text-[#F5F7F6]">Price</option>
+                    <option value="0-50L" className="bg-white dark:bg-[#14223A] text-slate-900 dark:text-[#F5F7F6]">Under 50L</option>
+                    <option value="50L-1Cr" className="bg-white dark:bg-[#14223A] text-slate-900 dark:text-[#F5F7F6]">50L - 1Cr</option>
                   </select>
                   <FiChevronDown className="absolute right-4 top-1/2 -translate-y-1/2 text-slate-400 pointer-events-none" />
                 </div>
@@ -111,73 +111,71 @@ export default function BrokersPage() {
         </div>
 
         {/* All Agents Grid */}
-        <div className="w-full px-4 lg:pr-[80px] mt-8 mb-12">
-          
+        <div className="w-full px-[80px] pb-[70px] mt-8 flex flex-col gap-[50px]">
+
           {/* Top Info Cards */}
-          <div className="grid grid-cols-1 md:grid-cols-3 gap-4 mb-10">
-            <div className="bg-white dark:bg-slate-900 rounded-[20px] shadow-[0px_2px_8px_rgba(11,32,71,0.04)] border border-slate-100 dark:border-slate-800 p-6 flex flex-col items-center text-center justify-center">
+          <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
+            <div className="bg-white dark:bg-[#14223A] rounded-[20px] shadow-[0px_2px_8px_rgba(11,32,71,0.04)] border border-slate-100 dark:border-white/5 p-6 flex flex-col items-center text-center justify-center">
               <div className="w-12 h-12 rounded-full bg-[#ECFCE6] text-[#0E9B00] flex items-center justify-center mb-3">
                 <FiHome size={22} />
               </div>
-              <p className="font-bold text-[14px] text-[#1D293D] leading-snug">Looking to sell?<br/>Get a free appraisal</p>
+              <p className="font-bold text-[14px] text-[#1D293D] dark:text-[#F5F7F6] leading-snug">Looking to sell?<br />Get a free appraisal</p>
             </div>
-            <div className="bg-white dark:bg-slate-900 rounded-[20px] shadow-[0px_2px_8px_rgba(11,32,71,0.04)] border border-slate-100 dark:border-slate-800 p-6 flex flex-col items-center text-center justify-center">
+            <div className="bg-white dark:bg-[#14223A] rounded-[20px] shadow-[0px_2px_8px_rgba(11,32,71,0.04)] border border-slate-100 dark:border-white/5 p-6 flex flex-col items-center text-center justify-center">
               <div className="w-12 h-12 rounded-full bg-[#ECFCE6] text-[#0E9B00] flex items-center justify-center mb-3">
                 <FiTrendingUp size={22} />
               </div>
-              <p className="font-bold text-[14px] text-[#1D293D] leading-snug">Follow your property<br/>to understand its value</p>
+              <p className="font-bold text-[14px] text-[#1D293D] dark:text-[#F5F7F6] leading-snug">Follow your property<br />to understand its value</p>
             </div>
-            <div className="bg-white dark:bg-slate-900 rounded-[20px] shadow-[0px_2px_8px_rgba(11,32,71,0.04)] border border-slate-100 dark:border-slate-800 p-6 flex flex-col items-center text-center justify-center">
+            <div className="bg-white dark:bg-[#14223A] rounded-[20px] shadow-[0px_2px_8px_rgba(11,32,71,0.04)] border border-slate-100 dark:border-white/5 p-6 flex flex-col items-center text-center justify-center">
               <div className="w-12 h-12 rounded-full bg-[#ECFCE6] text-[#0E9B00] flex items-center justify-center mb-3">
                 <TbGavel size={22} />
               </div>
-              <p className="font-bold text-[14px] text-[#1D293D] leading-snug">See recently sold<br/>properties in your area</p>
+              <p className="font-bold text-[14px] text-[#1D293D] dark:text-[#F5F7F6] leading-snug">See recently sold<br />properties in your area</p>
             </div>
           </div>
 
-          <h2 className="text-[22px] font-bold text-[#1D293D] mb-6">All Agents</h2>
+          <h2 className="text-[32px] font-bold text-[#1D293D] dark:text-[#F5F7F6] mb-6">All Agents</h2>
 
           {loading ? (
             <div className="grid sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-6">
               {[...Array(8)].map((_, i) => <div key={i} className="h-80 bg-slate-200 dark:bg-slate-700 rounded-2xl animate-pulse"></div>)}
             </div>
           ) : brokers.length === 0 ? (
-            <div className="text-center py-20 bg-white dark:bg-slate-900 rounded-2xl border border-slate-100 dark:border-slate-800/50 shadow-sm">
+            <div className="text-center py-20 bg-white dark:bg-[#14223A] rounded-2xl border border-slate-100 dark:border-white/5 shadow-sm">
               <p className="text-lg font-bold text-[#1D293D] mb-2">No agents found</p>
               <p className="text-sm text-[#626A78]">Try adjusting your search filters or try a different location.</p>
             </div>
           ) : (
-            <div className="grid sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-4">
+            <div className="flex flex-wrap gap-[20px]">
               {brokers.map((agent) => (
-                <Link key={agent._id} href={`/brokers/${agent._id}`} className="bg-white dark:bg-slate-900 rounded-[16px] border border-[#E6E9ED] dark:border-slate-800 overflow-hidden hover:shadow-lg transition-shadow group flex flex-col">
-                  {/* Photo Top Half */}
-                  <div className="h-44 bg-slate-200 dark:bg-slate-700 relative overflow-hidden shrink-0">
-                    {agent.user?.avatar ? (
-                      <img src={agent.user.avatar} alt={agent.user?.name || 'Agent'} className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500" onError={(e) => { e.target.onerror = null; e.target.src = 'https://via.placeholder.com/300'; }} />
-                    ) : (
-                      <div className="w-full h-full flex items-center justify-center bg-[#1D293D] text-white text-4xl font-bold">
-                        {agent.user?.name?.[0]?.toUpperCase() || 'A'}
-                      </div>
-                    )}
+                <Link key={agent._id} href={`/brokers/${agent._id}`} className="w-[290px] shrink-0 bg-white dark:bg-[#14223A] rounded-[20px] border border-[#E6E9ED] dark:border-white/5 overflow-hidden hover:shadow-lg transition-shadow group flex flex-col">
+                  {/* Photo with padding */}
+                  <div className="p-[12px] pb-0">
+                    <div className="h-44 bg-slate-200 dark:bg-slate-700 relative overflow-hidden rounded-[12px] shrink-0">
+                      {agent.user?.avatar ? (
+                        <img src={agent.user.avatar} alt={agent.user?.name || 'Agent'} className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500" onError={(e) => { e.target.onerror = null; e.target.src = 'https://via.placeholder.com/300'; }} />
+                      ) : (
+                        <div className="w-full h-full flex items-center justify-center bg-[#1D293D] text-white text-4xl font-bold">
+                          {agent.user?.name?.[0]?.toUpperCase() || 'A'}
+                        </div>
+                      )}
+                    </div>
                   </div>
- 
+
                   {/* Info Bottom Half */}
-                  <div className="p-4 flex-1 flex flex-col justify-between">
-                    <div>
-                      <h3 className="font-bold text-[#1D293D] text-[15px] mb-1 truncate">{agent.user?.name || 'Agent'}</h3>
-                      <div className="flex items-center gap-1.5 text-[12px] text-[#626A78] mb-2.5">
-                        <FiStar className="text-[#FEB823] fill-[#FEB823]" size={14} />
-                        <span className="font-bold text-[#1D293D]">
-                          {(agent.reviewCount || 0) > 0 ? agent.rating?.toFixed(1) || '0.0' : '0.0'}
-                        </span>
-                        <span>({agent.reviewCount || 0} Reviews)</span>
-                      </div>
-                      <p className="text-[12px] text-[#1D293D] font-medium mb-0.5 truncate">{agent.city || 'Hyderabad'}, {agent.state || 'Telangana'}</p>
-                      <p className="text-[12px] text-[#626A78] truncate">Specialization: {agent.specialization || 'Residential Sales'}</p>
+                  <div className="p-4 flex flex-col gap-[4px]">
+                    <h3 className="font-bold text-[#1D293D] dark:text-[#F5F7F6] text-[18px] truncate">{agent.user?.name || 'Agent'}</h3>
+                    <div className="flex items-center gap-1.5 text-[14px] text-[#626A78] dark:text-[#B4BFBA]">
+                      <FiStar className="text-[#FEB823] fill-[#FEB823]" size={14} />
+                      <span className="font-bold text-[16px] text-[#1D293D] dark:text-[#F5F7F6]">
+                        {(agent.reviewCount || 0) > 0 ? agent.rating?.toFixed(1) || '0.0' : '0.0'}
+                      </span>
+                      <span>({agent.reviewCount || 0} Reviews)</span>
                     </div>
-                    <div className="mt-2.5 pt-2 border-t border-slate-100 dark:border-slate-800/50">
-                      <p className="text-[12px] font-bold text-[#1D293D]">Deals Closed: {agent.dealsClosed || '150+'}</p>
-                    </div>
+                    <p className="text-[14px] text-[#222222] dark:text-[#B4BFBA] font-medium truncate">{agent.city || 'Hyderabad'}, {agent.state || 'Telangana'}</p>
+                    <p className="text-[12px] text-[#626A78] dark:text-[#B4BFBA] truncate">Specialization: {agent.specialization || 'Residential Sales'}</p>
+                    <p className="text-[12px] text-[#626A78] dark:text-[#B4BFBA] truncate">Deals Closed: {agent.dealsClosed || '320'}+</p>
                   </div>
                 </Link>
               ))}
@@ -187,22 +185,22 @@ export default function BrokersPage() {
           {/* Real Pagination Controls */}
           {!loading && totalPages > 1 && (
             <div className="flex justify-center items-center gap-2 mt-12 mb-8">
-              <button 
+              <button
                 onClick={() => setPage(Math.max(1, page - 1))}
                 disabled={page === 1}
-                className="px-4 py-2 rounded-lg border border-slate-200 dark:border-slate-800 text-[#4B566B] hover:border-[#0E9B00] hover:text-[#0E9B00] disabled:opacity-50 disabled:cursor-not-allowed bg-white"
+                className="px-4 py-2 rounded-lg border border-slate-200 dark:border-white/5 text-[#4B566B] hover:border-[#0E9B00] hover:text-[#0E9B00] disabled:opacity-50 disabled:cursor-not-allowed bg-white"
               >&lt;</button>
               {Array.from({ length: Math.max(1, Math.min(totalPages, 10)) }, (_, i) => (
                 <button
                   key={i}
                   onClick={() => setPage(i + 1)}
-                  className={`w-10 h-10 rounded-lg text-sm font-bold flex items-center justify-center ${page === i + 1 ? 'bg-[#0E9B00] text-white border-[#0E9B00]' : 'bg-white border border-slate-200 dark:border-slate-800 text-[#4B566B] hover:border-[#0E9B00] hover:text-[#0E9B00]'}`}
+                  className={`w-10 h-10 rounded-lg text-sm font-bold flex items-center justify-center ${page === i + 1 ? 'bg-[#0E9B00] text-white border-[#0E9B00]' : 'bg-white border border-slate-200 dark:border-white/5 text-[#4B566B] hover:border-[#0E9B00] hover:text-[#0E9B00]'}`}
                 >{i + 1}</button>
               ))}
-              <button 
+              <button
                 onClick={() => setPage(Math.min(totalPages, page + 1))}
                 disabled={page >= totalPages}
-                className="px-4 py-2 rounded-lg border border-slate-200 dark:border-slate-800 text-[#4B566B] hover:border-[#0E9B00] hover:text-[#0E9B00] disabled:opacity-50 disabled:cursor-not-allowed bg-white"
+                className="px-4 py-2 rounded-lg border border-slate-200 dark:border-white/5 text-[#4B566B] hover:border-[#0E9B00] hover:text-[#0E9B00] disabled:opacity-50 disabled:cursor-not-allowed bg-white"
               >&gt;</button>
             </div>
           )}

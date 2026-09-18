@@ -1,6 +1,6 @@
 # User Roles & Responsibilities
 
-Reality Snap uses a robust Role-Based Access Control (RBAC) system to tailor the platform experience for different types of users. Below is a comprehensive breakdown of all the primary roles available in the system and their respective capabilities and responsibilities.
+Realto uses a robust Role-Based Access Control (RBAC) system to tailor the platform experience for different types of users. Below is a comprehensive breakdown of all the primary roles available in the system and their respective capabilities and responsibilities.
 
 ## 1. Buyer
 The standard user account for individuals looking to purchase or rent properties. This is the default role assigned upon registration unless otherwise specified.
@@ -91,7 +91,7 @@ Service providers related to real estate (e.g., Interior Designers, Movers, Lega
     *   Track and manage leads through a vendor-specific dashboard.
 
 ## 6. Admin
-Top-level platform administrators responsible for overseeing, securing, and managing the entire Reality Snap ecosystem.
+Top-level platform administrators responsible for overseeing, securing, and managing the entire Realto ecosystem.
 
 ### Responsibilities & Capabilities:
 *   **User & Access Management:** 

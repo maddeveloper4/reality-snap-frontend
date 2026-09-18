@@ -105,39 +105,39 @@ export default function DashboardReviews() {
     ? (reviews.reduce((acc, curr) => acc + curr.rating, 0) / reviews.length).toFixed(1) 
     : 0;
 
-  if (authLoading || loading) return <div className="min-h-screen bg-slate-50 dark:bg-slate-800/50 flex items-center justify-center">Loading...</div>;
+  if (authLoading || loading) return <div className="min-h-screen bg-slate-50 dark:bg-[#14223A]/50 flex items-center justify-center">Loading...</div>;
 
   return (
-    <div className="min-h-screen bg-slate-50 dark:bg-slate-900 flex flex-col">
+    <div className="min-h-screen bg-slate-50 dark:bg-[#14223A] flex flex-col">
       <div className="flex-1 max-w-7xl w-full mx-auto flex flex-col md:flex-row">
                 
-        <main className="flex-1 p-6 md:p-10 border-l border-slate-200 dark:border-slate-800">
+        <main className="flex-1 p-6 md:p-10 border-l border-slate-200 dark:border-white/5">
           <div className="max-w-5xl mx-auto">
             <div className="mb-8">
-              <h1 className="text-3xl font-extrabold text-slate-900 dark:text-white mb-2">{pageTitle}</h1>
-              <p className="text-slate-600 dark:text-slate-400">
-                {isBusiness ? 'Manage and monitor the feedback left by your customers.' : 'Manage all the reviews you have written on Reality Snap.'}
+              <h1 className="text-3xl font-extrabold text-slate-900 dark:text-[#F5F7F6] mb-2">{pageTitle}</h1>
+              <p className="text-slate-600 dark:text-[#B4BFBA]">
+                {isBusiness ? 'Manage and monitor the feedback left by your customers.' : 'Manage all the reviews you have written on Realto.'}
               </p>
             </div>
             
             {isBusiness && (
               <div className="grid grid-cols-1 sm:grid-cols-2 gap-6 mb-8">
-                <div className="bg-white dark:bg-slate-800 rounded-2xl p-6 border border-slate-200 dark:border-slate-700 shadow-sm flex items-center gap-4">
+                <div className="bg-white dark:bg-[#14223A] rounded-2xl p-6 border border-slate-200 dark:border-white/5 shadow-sm flex items-center gap-4">
                   <div className="w-14 h-14 rounded-full bg-brand-50 flex items-center justify-center text-brand-600">
                     <FiStar size={24} className="fill-brand-600" />
                   </div>
                   <div>
-                    <p className="text-xs font-bold text-slate-500 dark:text-slate-400 uppercase tracking-wider">Average Rating</p>
-                    <p className="text-2xl font-black text-slate-900 dark:text-white">{averageRating} <span className="text-sm font-medium text-slate-500 dark:text-slate-400">/ 5.0</span></p>
+                    <p className="text-xs font-bold text-slate-500 dark:text-[#B4BFBA] uppercase tracking-wider">Average Rating</p>
+                    <p className="text-2xl font-black text-slate-900 dark:text-[#F5F7F6]">{averageRating} <span className="text-sm font-medium text-slate-500 dark:text-[#B4BFBA]">/ 5.0</span></p>
                   </div>
                 </div>
-                <div className="bg-white dark:bg-slate-800 rounded-2xl p-6 border border-slate-200 dark:border-slate-700 shadow-sm flex items-center gap-4">
+                <div className="bg-white dark:bg-[#14223A] rounded-2xl p-6 border border-slate-200 dark:border-white/5 shadow-sm flex items-center gap-4">
                   <div className="w-14 h-14 rounded-full bg-blue-50 flex items-center justify-center text-blue-600">
                     <FiStar size={24} />
                   </div>
                   <div>
-                    <p className="text-xs font-bold text-slate-500 dark:text-slate-400 uppercase tracking-wider">Total Reviews</p>
-                    <p className="text-2xl font-black text-slate-900 dark:text-white">{reviews.length}</p>
+                    <p className="text-xs font-bold text-slate-500 dark:text-[#B4BFBA] uppercase tracking-wider">Total Reviews</p>
+                    <p className="text-2xl font-black text-slate-900 dark:text-[#F5F7F6]">{reviews.length}</p>
                   </div>
                 </div>
               </div>
@@ -145,30 +145,30 @@ export default function DashboardReviews() {
 
             <div className="space-y-4">
               {reviews.length === 0 ? (
-                <div className="bg-white dark:bg-slate-800 rounded-2xl border border-slate-200 dark:border-slate-700 p-10 text-center shadow-sm">
+                <div className="bg-white dark:bg-[#14223A] rounded-2xl border border-slate-200 dark:border-white/5 p-10 text-center shadow-sm">
                   <FiAlertCircle size={40} className="mx-auto text-slate-300 mb-4" />
-                  <p className="text-slate-500 dark:text-slate-400 font-medium">No reviews found.</p>
+                  <p className="text-slate-500 dark:text-[#B4BFBA] font-medium">No reviews found.</p>
                 </div>
               ) : (
                 reviews.map(review => (
-                  <div key={review._id} className="bg-white dark:bg-slate-800 rounded-2xl border border-slate-200 dark:border-slate-700 p-6 shadow-sm flex flex-col md:flex-row gap-6">
+                  <div key={review._id} className="bg-white dark:bg-[#14223A] rounded-2xl border border-slate-200 dark:border-white/5 p-6 shadow-sm flex flex-col md:flex-row gap-6">
                     <div className="flex-1">
                       <div className="flex items-center gap-2 mb-3">
                         <div className="flex items-center">
                           {[1, 2, 3, 4, 5].map((star) => (
                             <FiStar 
                               key={star} 
-                              className={`w-5 h-5 ${star <= review.rating ? 'fill-amber-400 text-amber-400' : 'fill-slate-100 text-slate-200 dark:fill-slate-700 dark:text-slate-700 dark:text-slate-300'}`} 
+                              className={`w-5 h-5 ${star <= review.rating ? 'fill-amber-400 text-amber-400' : 'fill-slate-100 text-slate-200 dark:fill-slate-700 dark:text-slate-700 dark:text-[#B4BFBA]'}`} 
                             />
                           ))}
                         </div>
-                        <span className="text-xs font-bold text-slate-500 dark:text-slate-400 bg-slate-100 dark:bg-slate-700 px-2 py-1 rounded-md ml-2">
+                        <span className="text-xs font-bold text-slate-500 dark:text-[#B4BFBA] bg-slate-100 dark:bg-slate-700 px-2 py-1 rounded-md ml-2">
                           {new Date(review.createdAt).toLocaleDateString()}
                         </span>
                       </div>
                       
-                      <h3 className="font-bold text-lg text-slate-900 dark:text-white mb-2">{review.title}</h3>
-                      <p className="text-slate-600 dark:text-slate-400 text-sm leading-relaxed mb-4">{review.comment}</p>
+                      <h3 className="font-bold text-lg text-slate-900 dark:text-[#F5F7F6] mb-2">{review.title}</h3>
+                      <p className="text-slate-600 dark:text-[#B4BFBA] text-sm leading-relaxed mb-4">{review.comment}</p>
                       
                       <div className="flex flex-wrap gap-2 mb-4">
                         {review.pros?.map((pro, i) => (
@@ -185,7 +185,7 @@ export default function DashboardReviews() {
 
                        {/* Business Reply Section */}
                       {isBusiness && (
-                        <div className="mt-4 pt-4 border-t border-slate-100 dark:border-slate-700">
+                        <div className="mt-4 pt-4 border-t border-slate-100 dark:border-white/5">
                           {review.reply ? (
                             <div className="bg-[#ECFCE6]/40 rounded-xl p-4 border border-[#0E9B00]/10">
                               <div className="flex items-center gap-2 mb-2">
@@ -193,7 +193,7 @@ export default function DashboardReviews() {
                                 <span className="text-[12px] font-bold text-[#0E9B00] uppercase tracking-wide">Your Reply</span>
                                 {review.reply.createdAt && <span className="text-[11px] text-slate-400 ml-auto">{new Date(review.reply.createdAt).toLocaleDateString()}</span>}
                               </div>
-                              <p className="text-[13px] text-slate-600 dark:text-slate-400 leading-relaxed">{review.reply.content}</p>
+                              <p className="text-[13px] text-slate-600 dark:text-[#B4BFBA] leading-relaxed">{review.reply.content}</p>
                             </div>
                           ) : replyingTo === review._id ? (
                             <form onSubmit={(e) => handleReply(e, review._id)} className="mt-1">
@@ -202,7 +202,7 @@ export default function DashboardReviews() {
                                 required
                                 rows={2}
                                 placeholder="Write a professional reply to this review..."
-                                className="w-full px-4 py-3 bg-white dark:bg-slate-900 border border-[#D9D9D9] dark:border-slate-600 rounded-xl text-[13px] text-[#1D293D] dark:text-white focus:outline-none focus:border-[#0E9B00] resize-none mb-3"
+                                className="w-full px-4 py-3 bg-white dark:bg-[#14223A] border border-[#D9D9D9] dark:border-slate-600 rounded-xl text-[13px] text-[#1D293D] dark:text-[#F5F7F6] focus:outline-none focus:border-[#0E9B00] resize-none mb-3"
                                 value={replyText}
                                 onChange={(e) => setReplyText(e.target.value)}
                               />
@@ -240,7 +240,7 @@ export default function DashboardReviews() {
                         <div className="flex md:flex-col gap-2 shrink-0 md:border-l md:border-slate-100 dark:md:border-slate-700 md:pl-6">
                           <button 
                             onClick={() => setEditReviewModal({ isOpen: true, review })}
-                            className="flex items-center justify-center gap-2 px-4 py-2 bg-slate-50 dark:bg-slate-800/50 hover:bg-slate-100 dark:bg-slate-700 dark:hover:bg-slate-600 text-slate-700 dark:text-slate-300 rounded-xl text-sm font-bold transition-colors w-full"
+                            className="flex items-center justify-center gap-2 px-4 py-2 bg-slate-50 dark:bg-[#14223A]/50 hover:bg-slate-100 dark:bg-slate-700 dark:hover:bg-slate-600 text-slate-700 dark:text-[#B4BFBA] rounded-xl text-sm font-bold transition-colors w-full"
                           >
                             <FiEdit2 size={16} /> Edit
                           </button>

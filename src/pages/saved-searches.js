@@ -102,31 +102,31 @@ export default function SavedSearchesPage() {
   return (
     <div className="max-w-4xl mx-auto px-4 py-8">
       <div className="mb-6">
-        <h1 className="text-2xl font-bold text-slate-900 dark:text-white">Saved Searches</h1>
-        <p className="text-slate-500 dark:text-slate-400 text-sm mt-1">Get alerted when new properties match your criteria.</p>
+        <h1 className="text-2xl font-bold text-slate-900 dark:text-[#F5F7F6]">Saved Searches</h1>
+        <p className="text-slate-500 dark:text-[#B4BFBA] text-sm mt-1">Get alerted when new properties match your criteria.</p>
       </div>
 
       {loading ? (
         <div className="space-y-3">
-          {[...Array(3)].map((_, i) => <div key={i} className="h-28 bg-slate-100 dark:bg-slate-800 rounded-xl animate-pulse" />)}
+          {[...Array(3)].map((_, i) => <div key={i} className="h-28 bg-slate-100 dark:bg-[#14223A] rounded-xl animate-pulse" />)}
         </div>
       ) : searches.length === 0 ? (
         <div className="text-center py-20">
           <div className="w-16 h-16 rounded-full bg-brand-50 dark:bg-brand-900/30 text-brand-600 flex items-center justify-center mx-auto mb-4">
             <FiSearch size={28} />
           </div>
-          <h3 className="text-lg font-medium text-slate-700 dark:text-slate-300">No saved searches</h3>
-          <p className="text-slate-500 dark:text-slate-400 mt-1 mb-6">Save a search to get notified when matching properties are listed.</p>
+          <h3 className="text-lg font-medium text-slate-700 dark:text-[#B4BFBA]">No saved searches</h3>
+          <p className="text-slate-500 dark:text-[#B4BFBA] mt-1 mb-6">Save a search to get notified when matching properties are listed.</p>
           <Link href="/properties?listingType=sale" className="inline-block px-6 py-3 bg-brand-600 text-white rounded-lg font-medium hover:bg-brand-700 transition">Start Searching</Link>
         </div>
       ) : (
         <div className="space-y-4">
           {searches.map((s) => (
-            <div key={s._id} className="bg-white dark:bg-slate-800 rounded-xl border border-slate-200 dark:border-slate-700 p-5">
+            <div key={s._id} className="bg-white dark:bg-[#14223A] rounded-xl border border-slate-200 dark:border-white/5 p-5">
               <div className="flex items-start justify-between gap-4">
                 <div className="min-w-0">
-                  <h3 className="font-semibold text-slate-900 dark:text-white truncate">{s.name}</h3>
-                  <p className="text-sm text-slate-500 dark:text-slate-400 mt-0.5 capitalize">{summarize(s.filters)}</p>
+                  <h3 className="font-semibold text-slate-900 dark:text-[#F5F7F6] truncate">{s.name}</h3>
+                  <p className="text-sm text-slate-500 dark:text-[#B4BFBA] mt-0.5 capitalize">{summarize(s.filters)}</p>
                   <div className="flex flex-wrap items-center gap-x-4 gap-y-1 mt-2 text-xs text-slate-400">
                     {typeof s.matchCount === 'number' && <span className="text-brand-600 font-medium">{s.matchCount} matches</span>}
                     {s.createdAt && <span>Saved {timeAgo(s.createdAt)}</span>}
@@ -137,11 +137,11 @@ export default function SavedSearchesPage() {
                 </button>
               </div>
 
-              <div className="flex flex-wrap items-center justify-between gap-3 mt-4 pt-4 border-t border-slate-100 dark:border-slate-700">
+              <div className="flex flex-wrap items-center justify-between gap-3 mt-4 pt-4 border-t border-slate-100 dark:border-white/5">
                 <div className="flex items-center gap-3">
                   <button
                     onClick={() => toggleAlert(s)}
-                    className={`flex items-center gap-2 px-3 py-1.5 rounded-lg text-sm font-medium transition ${s.alertEnabled ? 'bg-brand-50 dark:bg-brand-900/20 text-brand-600' : 'bg-slate-100 dark:bg-slate-700 text-slate-500 dark:text-slate-400'}`}
+                    className={`flex items-center gap-2 px-3 py-1.5 rounded-lg text-sm font-medium transition ${s.alertEnabled ? 'bg-brand-50 dark:bg-brand-900/20 text-brand-600' : 'bg-slate-100 dark:bg-slate-700 text-slate-500 dark:text-[#B4BFBA]'}`}
                   >
                     {s.alertEnabled ? <FiBell size={14} /> : <FiBellOff size={14} />}
                     {s.alertEnabled ? 'Alerts on' : 'Alerts off'}
@@ -150,7 +150,7 @@ export default function SavedSearchesPage() {
                     value={s.alertFrequency || 'daily'}
                     onChange={(e) => changeFrequency(s, e.target.value)}
                     disabled={!s.alertEnabled}
-                    className="px-3 py-1.5 rounded-lg border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-800 text-sm text-slate-700 dark:text-slate-300 disabled:opacity-50"
+                    className="px-3 py-1.5 rounded-lg border border-slate-200 dark:border-white/5 bg-white dark:bg-[#14223A] text-sm text-slate-700 dark:text-[#B4BFBA] disabled:opacity-50"
                   >
                     {FREQUENCIES.map((f) => <option key={f.value} value={f.value}>{f.label}</option>)}
                   </select>

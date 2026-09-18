@@ -1,4 +1,4 @@
-import { FiBarChart2, FiPlus, FiList, FiUsers, FiCreditCard, FiSettings, FiMessageSquare, FiHelpCircle, FiGlobe, FiDollarSign, FiBriefcase, FiShield, FiFileText, FiStar, FiCpu, FiTrendingUp } from 'react-icons/fi';
+import { FiBarChart2, FiPlus, FiList, FiUsers, FiCreditCard, FiSettings, FiMessageSquare, FiHelpCircle, FiGlobe, FiDollarSign, FiBriefcase, FiShield, FiFileText, FiStar, FiCpu, FiTrendingUp, FiHeart } from 'react-icons/fi';
 
 /**
  * Role-aware dashboard sidebar links.
@@ -18,7 +18,7 @@ export function getDashboardLinks(role) {
       { href: '/dashboard/project', label: 'Create Project', icon: FiPlus },
       { href: '/dashboard/projects', label: 'My Projects', icon: FiList },
       { href: '/dashboard/leads', label: 'Leads & Inquiries', icon: FiUsers },
-      { href: '/dashboard/chat', label: 'Messages', icon: FiMessageSquare },
+      // { href: '/dashboard/chat', label: 'Messages', icon: FiMessageSquare },
       { href: '/dashboard/reviews', label: 'Customer Reviews', icon: FiStar },
       { href: '/dashboard/qa', label: 'Q&A', icon: FiHelpCircle },
       { href: '/dashboard/ai', label: 'AI Analytics', icon: FiCpu },
@@ -35,7 +35,7 @@ export function getDashboardLinks(role) {
       { href: '/dashboard/vendor-listing', label: 'Create Listing', icon: FiPlus },
       { href: '/dashboard/vendor-listings', label: 'My Listings', icon: FiList },
       { href: '/dashboard/leads', label: 'Leads & Inquiries', icon: FiUsers },
-      { href: '/dashboard/chat', label: 'Messages', icon: FiMessageSquare },
+      // { href: '/dashboard/chat', label: 'Messages', icon: FiMessageSquare },
       { href: '/dashboard/reviews', label: 'Customer Reviews', icon: FiStar },
       { href: '/dashboard/qa', label: 'Q&A', icon: FiHelpCircle },
       { href: '/dashboard/vendor-verification', label: 'Verification', icon: FiShield },
@@ -49,9 +49,10 @@ export function getDashboardLinks(role) {
     return [
       { href: '/dashboard', label: 'Overview', icon: FiBarChart2 },
       { href: '/dashboard/leads', label: 'My Leads & Inquiries', icon: FiUsers },
-      { href: '/dashboard/chat', label: 'Messages', icon: FiMessageSquare },
+      // { href: '/dashboard/chat', label: 'Messages', icon: FiMessageSquare },
       { href: '/dashboard/reviews', label: 'My Reviews', icon: FiStar },
-      { href: '/dashboard/saved-properties', label: 'Saved Properties', icon: FiList },
+      { href: '/dashboard/saved-properties', label: 'Saved Properties', icon: FiHeart },
+      { href: '/dashboard/saved-vendors', label: 'Saved Vendors', icon: FiStar },
       { href: '/dashboard/saved-searches', label: 'Saved Searches', icon: FiList },
       { href: '/dashboard/auctions', label: 'My Registered Auctions', icon: FiDollarSign },
       { href: '/dashboard/won-auctions', label: 'Won Auctions', icon: FiTrendingUp },
@@ -70,9 +71,9 @@ export function getDashboardLinks(role) {
     { href: '/dashboard/listings', label: 'My Listings', icon: FiList },
     { href: '/dashboard/auctions', label: 'My Auctions', icon: FiDollarSign },
     { href: '/dashboard/leads', label: 'Leads & Inquiries', icon: FiUsers },
-    { href: '/dashboard/chat', label: 'Messages', icon: FiMessageSquare },
+    // { href: '/dashboard/chat', label: 'Messages', icon: FiMessageSquare },
     { href: '/dashboard/reviews', label: 'My Reviews', icon: FiStar },
-    { href: '/dashboard/qa', label: 'Q&A', icon: FiHelpCircle },
+    ...(role === 'agent' ? [{ href: '/dashboard/qa', label: 'Q&A', icon: FiHelpCircle }] : []),
     { href: '/dashboard/ai', label: 'AI Analytics', icon: FiCpu },
     ...(role === 'agent' ? [{ href: '/dashboard/agent-profile', label: 'Agent Profile', icon: FiShield }] : []),
     { href: '/dashboard/subscription', label: 'Subscription', icon: FiCreditCard },
@@ -89,7 +90,15 @@ export const VENDOR_CATEGORIES = [
   { id: 'home_loans', name: 'Home Loans' },
   { id: 'cleaning', name: 'Cleaning' },
   { id: 'packers_movers', name: 'Packers & Movers' },
-  { id: 'general_maintenance', name: 'General Maintenance' },
+  { id: 'home_essentials', name: 'Home Essentials' },
+  { id: 'home_vastu', name: 'Home Vastu' },
+  { id: 'property_management', name: 'Property Management' },
+  { id: 'interiors', name: 'Interiors' },
+  { id: 'legal_analysis', name: 'Legal Analysis' },
+  { id: 'furniture', name: 'Furniture' },
+  { id: 'electrical', name: 'Electrical' },
+  { id: 'decor', name: 'Decor' },
+  { id: 'flooring_tiles', name: 'Flooring & Tiles' },
 ];
 
 export const VENDOR_PRICING_TYPES = [

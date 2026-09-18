@@ -1,7 +1,7 @@
 import { useState, useEffect } from 'react';
 import Head from 'next/head';
 import { useAuth } from '@/context/AuthContext';
-import { agentAPI, builderAPI, qaAPI } from '@/services/api';
+import { agentAPI, builderAPI, qaAPI, vendorAPI } from '@/services/api';
 import toast from 'react-hot-toast';
 import { FiMessageCircle, FiCheckCircle, FiClock, FiAlertCircle, FiSend } from 'react-icons/fi';
 import { timeAgo } from '@/utils/cn';
@@ -18,19 +18,22 @@ export default function DashboardQA() {
   const [activeFilter, setActiveFilter] = useState('unanswered');
 
   useEffect(() => {
-    if (user && (user.role === 'agent' || user.role === 'builder')) {
-      fetchQAData();
+    if (user) {
+      if (['agent', 'builder', 'vendor', 'owner'].includes(user.role)) {
+        fetchQAData();
+      } else {
+        setLoading(false);
+      }
     }
   }, [user]);
 
   const fetchQAData = async () => {
     try {
       setLoading(true);
-      const api = user.role === 'agent' ? agentAPI : builderAPI;
-      
+      const targetId = user.profileId || user.id;
       const [statsRes, questionsRes] = await Promise.all([
-        api.getQAStats(user.profileId || user.id),
-        api.getQuestions(user.profileId || user.id)
+        qaAPI.getStats(user.role, targetId),
+        qaAPI.getQuestions({ targetType: user.role, targetId })
       ]);
       
       setStats(statsRes.data.data);
@@ -80,8 +83,8 @@ export default function DashboardQA() {
     );
   }
 
-  if (user?.role !== 'agent' && user?.role !== 'builder') {
-    return <div className="p-8 text-center text-slate-500">Access Denied. Only Agents and Builders can manage Q&A.</div>;
+  if (user?.role !== 'agent' && user?.role !== 'builder' && user?.role !== 'vendor') {
+    return <div className="p-8 text-center text-slate-500">Access Denied. Only Agents, Builders, and Vendors can manage Q&A.</div>;
   }
 
   const hasAnswered = (q) => q.answers && q.answers.length > 0;
@@ -177,7 +180,7 @@ export default function DashboardQA() {
             </div>
           ) : (
             filteredQuestions.map(q => (
-              <div key={q._id} className="p-6 hover:bg-slate-50 transition-colors">
+              <div key={q._id} className="p-6 hover:bg-slate-50 transition-colors dark:bg-[var(--rt-bg-page)]">
                 <div className="flex flex-col md:flex-row md:items-start justify-between gap-4 mb-4">
                   <div>
                     <div className="flex items-center gap-2 mb-2">

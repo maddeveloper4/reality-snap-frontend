@@ -45,16 +45,16 @@ export default function ImageCropperModal({
   if (!isOpen || !imageSrc) return null;
 
   return (
-    <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-slate-900/50 backdrop-blur-sm">
-      <div className="bg-white dark:bg-slate-800 rounded-2xl shadow-xl w-full max-w-lg overflow-hidden flex flex-col">
-        <div className="flex justify-between items-center p-4 border-b border-slate-200 dark:border-slate-700">
+    <div className="fixed inset-0 z-[9999] flex items-center justify-center p-4 bg-slate-900/50 backdrop-blur-sm">
+      <div className="bg-white dark:bg-[#14223A] rounded-2xl shadow-xl w-full max-w-lg overflow-hidden flex flex-col">
+        <div className="flex justify-between items-center p-4 border-b border-slate-200 dark:border-white/5">
           <h3 className="text-lg font-bold text-slate-900 dark:text-white">Crop Image</h3>
           <button onClick={onClose} className="p-2 text-slate-400 hover:text-slate-600 dark:hover:text-slate-300 rounded-full transition-colors">
             <FiX size={20} />
           </button>
         </div>
 
-        <div className="relative w-full h-80 bg-slate-100 dark:bg-slate-900">
+        <div className="relative w-full h-80 bg-slate-100 dark:bg-[#14223A]">
           <Cropper
             image={imageSrc}
             crop={crop}
@@ -68,7 +68,7 @@ export default function ImageCropperModal({
 
         <div className="p-4 space-y-4">
           <div>
-            <label className="block text-sm font-medium text-slate-700 dark:text-slate-300 mb-2">
+            <label className="block text-sm font-medium text-slate-700 dark:text-[#B4BFBA] mb-2">
               Zoom
             </label>
             <input
@@ -87,7 +87,7 @@ export default function ImageCropperModal({
             <button
               onClick={onClose}
               disabled={isProcessing}
-              className="px-4 py-2 text-sm font-semibold text-slate-700 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-700 rounded-xl transition-colors"
+              className="px-4 py-2 text-sm font-semibold text-slate-700 dark:text-[#B4BFBA] hover:bg-slate-100 dark:hover:bg-slate-700 rounded-xl transition-colors"
             >
               Cancel
             </button>

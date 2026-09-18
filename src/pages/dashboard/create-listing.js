@@ -1,11 +1,15 @@
 import { useState, useEffect } from 'react';
 import { useRouter } from 'next/router';
 import dynamic from 'next/dynamic';
+import Link from 'next/link';
 import { useAuth } from '@/context/AuthContext';
-import { propertyAPI, uploadAPI } from '@/services/api';
+import { propertyAPI, uploadAPI, paymentAPI } from '@/services/api';
 import { HYDERABAD_LOCALITIES, CITY, STATE } from '@/utils/locations';
 import toast from 'react-hot-toast';
-import { FiArrowLeft, FiArrowRight, FiUpload, FiX, FiLock } from 'react-icons/fi';
+import { FiArrowLeft, FiArrowRight, FiUpload, FiX, FiLock, FiMapPin, FiCommand, FiStar, FiCheckCircle, FiShield, FiZap, FiCheck, FiUploadCloud } from 'react-icons/fi';
+import { HighlightLocationIcon, HighlightLayoutIcon, HighlightLuxuryIcon, HighlightCheckIcon, HighlightShieldIcon, HighlightZapIcon } from '@/components/property/HighlightIcons';
+import CompletionIndicator from '@/components/common/CompletionIndicator';
+import ImageTermsModal from '@/components/common/ImageTermsModal';
 
 import { formatPrice } from '@/utils/cn';
 
@@ -14,28 +18,59 @@ const amenitiesList = ['Gym', 'Swimming Pool', 'Parking', 'Security', 'Power Bac
 
 const MapPolygonDrawer = dynamic(() => import('@/components/map/MapPolygonDrawer'), {
   ssr: false,
-  loading: () => <div className="w-full h-[400px] bg-slate-100 dark:bg-slate-800 animate-pulse rounded-xl flex items-center justify-center">Loading map...</div>
+  loading: () => <div className="w-full h-[400px] bg-slate-100 dark:bg-[#14223A] animate-pulse rounded-xl flex items-center justify-center">Loading map...</div>
 });
 
 export default function CreateListingPage() {
   const router = useRouter();
-  const { user } = useAuth();
+  const { user, loading: authLoading } = useAuth();
   const [step, setStep] = useState(0);
   const [loading, setLoading] = useState(false);
   const [uploadProgress, setUploadProgress] = useState(0);
   const [isUploading, setIsUploading] = useState(false);
+  
+  // Quota state
+  const [quota, setQuota] = useState({ loaded: false, limit: 2, current: 0, plan: 'free' });
+  const [isUpgradeModalOpen, setIsUpgradeModalOpen] = useState(false);
+  const [isTermsOpen, setIsTermsOpen] = useState(false);
+
+  useEffect(() => {
+    if (!user) return;
+    if (user.role === 'admin') {
+      setQuota({ loaded: true, limit: Infinity, current: 0, plan: 'admin' });
+      return;
+    }
+    const fetchQuota = async () => {
+      try {
+        const [subRes, listRes] = await Promise.all([
+          paymentAPI.getMySubscription().catch(() => null),
+          propertyAPI.getMyListings().catch(() => null)
+        ]);
+        
+        const plan = subRes?.data?.data?.plan || 'free';
+        const limits = { free: 2, silver: 10, gold: 50, platinum: Infinity };
+        const limit = limits[plan] || 2;
+        const current = listRes?.data?.results || listRes?.data?.data?.length || 0;
+        
+        setQuota({ loaded: true, limit, current, plan });
+      } catch (err) {
+        setQuota({ loaded: true, limit: 2, current: 0, plan: 'free' });
+      }
+    };
+    fetchQuota();
+  }, [user]);
 
   // Vendors manage service listings via the vendor flow, not property listings.
   useEffect(() => {
     if (user?.role === 'vendor') router.replace('/dashboard/vendor-listing');
-  }, [user]);
+  }, [user, router]);
   const [form, setForm] = useState({
-    title: '', description: '', propertyType: 'residential', propertySubType: 'apartment',
-    listingType: 'buy', price: '', size: '', sizeUnit: 'sqft', bedrooms: '', bathrooms: '',
+    title: '', description: '', briefing: '', propertyType: 'residential', propertySubType: 'apartment',
+    listingType: 'sell', price: '', size: '', sizeUnit: 'sqft', bedrooms: '', bathrooms: '',
     balconies: '', floor: '', totalFloors: '', facing: '', age: '', possessionStatus: 'ready_to_move',
-    furnishing: 'semi_furnished', parking: { covered: 0, open: 0 }, amenities: [],
+    furnishing: 'semi_furnished', parking: { covered: 0, open: 0 }, amenities: [], highlights: [],
     address: { street: '', locality: '', city: CITY, state: STATE, pincode: '', landmark: '' },
-    location: { coordinates: [0, 0] }, rawPolygonPoints: [], media: [], reraNumber: '', virtualTourUrl: '', ownershipDocument: ''
+    location: { coordinates: [0, 0] }, rawPolygonPoints: [], media: [], reraNumber: '', virtualTourUrl: '', ownershipDocument: '', priceSheet: '', priceSheetName: '', maintenanceFee: '', maintenancePeriod: 'monthly'
   });
 
   const updateForm = (field, value) => {
@@ -50,6 +85,66 @@ export default function CreateListingPage() {
   const toggleAmenity = (amenity) => {
     const amenities = form.amenities.includes(amenity) ? form.amenities.filter((a) => a !== amenity) : [...form.amenities, amenity];
     setForm({ ...form, amenities });
+  };
+
+  const addHighlight = () => setForm({ ...form, highlights: [...(form.highlights || []), { icon: 'FiMapPin', title: '', description: '' }] });
+  const updateHighlight = (index, field, value) => {
+    const newHighlights = [...(form.highlights || [])];
+    newHighlights[index] = { ...newHighlights[index], [field]: value };
+    setForm({ ...form, highlights: newHighlights });
+  };
+  const removeHighlight = (index) => {
+    const newHighlights = [...(form.highlights || [])];
+    newHighlights.splice(index, 1);
+    setForm({ ...form, highlights: newHighlights });
+  };
+
+  const getHighlightIcon = (iconName) => {
+    const props = { className: "w-full h-full" };
+    switch(iconName) {
+      case 'FiMapPin': return <HighlightLocationIcon {...props} />;
+      case 'FiCommand': return <HighlightLayoutIcon {...props} />;
+      case 'FiStar': return <HighlightLuxuryIcon {...props} />;
+      case 'FiCheckCircle': return <HighlightCheckIcon {...props} />;
+      case 'FiShield': return <HighlightShieldIcon {...props} />;
+      case 'FiZap': return <HighlightZapIcon {...props} />;
+      default: return <HighlightCheckIcon {...props} />;
+    }
+  };
+
+  const calculateProgress = () => {
+    const requiredFields = [
+      form.listingType,
+      form.propertyType,
+      form.title,
+      form.description,
+      form.price,
+      form.size,
+      form.address?.locality,
+      form.address?.city,
+    ];
+    
+    // Add media requirement if at least one media item exists
+    if (form.media && form.media.length > 0) {
+      requiredFields.push(true);
+    } else {
+      requiredFields.push(false);
+    }
+    
+    // Coordinates (location)
+    if (form.location?.coordinates && (form.location.coordinates[0] !== 0 || form.location.coordinates[1] !== 0)) {
+      requiredFields.push(true);
+    } else {
+      requiredFields.push(false);
+    }
+    
+    const filledCount = requiredFields.filter(field => {
+      if (typeof field === 'string') return field.trim().length > 0;
+      if (typeof field === 'number') return field > 0;
+      return !!field;
+    }).length;
+    
+    return Math.round((filledCount / requiredFields.length) * 100);
   };
 
   const handleFileUpload = async (files) => {
@@ -81,6 +176,13 @@ export default function CreateListingPage() {
     
     setIsUploading(true);
     setUploadProgress(0);
+
+    const totalNewMedia = validImages.length + validVideos.length;
+    if (form.media.length + totalNewMedia > 20) {
+      toast.error('You can only upload up to 20 media items.');
+      setIsUploading(false);
+      return;
+    }
 
     if (validImages.length > 0) {
       const toastId = toast.loading('Uploading images...');
@@ -125,6 +227,23 @@ export default function CreateListingPage() {
   };
 
   const handleSubmit = async () => {
+    if (!form.title || form.title.length < 5) {
+      toast.error('Title must be at least 5 characters');
+      return;
+    }
+    if (!form.description || form.description.length < 10) {
+      toast.error('Description must be at least 10 characters');
+      return;
+    }
+    if (!form.price || Number(form.price) <= 0) {
+      toast.error('Price must be greater than 0');
+      return;
+    }
+    if (!form.address.locality) {
+      toast.error('Locality is required');
+      return;
+    }
+
     setLoading(true);
     try {
       let parcelPolygon = undefined;
@@ -144,14 +263,25 @@ export default function CreateListingPage() {
         };
       }
 
+      const validPropertyTypes = ['apartment', 'villa', 'plot', 'commercial', 'office', 'land', 'house', 'independent_house', 'penthouse', 'studio', 'shop', 'warehouse', 'residential_plot', 'commercial_plot', 'agricultural_land', 'residential', 'factory', 'industrial_plot', 'cold_storage', 'hotel_resort', 'serviced_apartment', 'builder_floor', 'farmhouse', 'farm_land'];
+      const resolvedPropertyType = validPropertyTypes.includes(form.propertySubType) 
+        ? form.propertySubType 
+        : (validPropertyTypes.includes(form.propertyType) ? form.propertyType : 'residential');
+
       const payload = {
         title: form.title,
         description: form.description,
-        // Backend now natively supports all sub-types as valid propertyType values
-        propertyType: form.propertySubType || form.propertyType,
+        briefing: form.briefing,
+        propertyType: resolvedPropertyType,
         propertySubType: form.propertySubType,
-        listingType: form.listingType === 'buy' ? 'sale' : form.listingType,
+        listingType: form.listingType,
         price: Number(form.price),
+        deposit: Number(form.deposit) || undefined,
+        operatingExpense: Number(form.operatingExpense) || undefined,
+        maintenanceFee: Number(form.maintenanceFee) || undefined,
+        maintenancePeriod: form.maintenancePeriod || undefined,
+        priceSheetUrl: form.priceSheet || undefined,
+        priceSheetName: form.priceSheetName || undefined,
         address: {
           line1: form.address.street,
           street: form.address.street,
@@ -167,6 +297,7 @@ export default function CreateListingPage() {
         ownershipDocument: form.ownershipDocument || undefined,
         virtualTourUrl: form.virtualTourUrl || undefined,
         amenities: form.amenities,
+        highlights: form.highlights,
         reraNumber: form.reraNumber,
         features: {
           bedrooms: Number(form.bedrooms) || 0,
@@ -176,8 +307,7 @@ export default function CreateListingPage() {
           floorNumber: Number(form.floor) || undefined,
           totalFloors: form.totalFloors ? Number(form.totalFloors) : undefined,
           areaSqFt: Number(form.size) || 0,
-          // Backend now accepts 'furnished' directly (no underscore replacement needed)
-          furnishing: form.furnishing === 'semi_furnished' ? 'semi-furnished' : form.furnishing,
+          furnishing: form.furnishing ? form.furnishing.replace(/_/g, '-') : undefined,
           parking: (Number(form.parking.covered) || 0) + (Number(form.parking.open) || 0),
           facing: form.facing || undefined,
           age: form.age || undefined,
@@ -189,15 +319,21 @@ export default function CreateListingPage() {
       toast.success('Listing created successfully!');
       router.push(`/properties/${data.data._id}`);
     } catch (err) {
-      toast.error(err.response?.data?.message || 'Failed to create listing');
+      if (err.response?.status === 403 && err.response?.data?.message?.toLowerCase().includes('quota')) {
+        setIsUpgradeModalOpen(true);
+      } else if (err.response?.data?.errors?.length > 0) {
+        err.response.data.errors.forEach(e => toast.error(`${e.field}: ${e.message}`));
+      } else {
+        toast.error(err.response?.data?.message || 'Failed to create listing');
+      }
     } finally {
       setLoading(false);
     }
   };
 
-  const inputClass = "w-full px-3 py-2.5 rounded-lg border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-800 text-slate-900 dark:text-white text-sm focus:ring-2 focus:ring-brand-500 outline-none";
-  const labelClass = "block text-sm font-medium text-slate-700 dark:text-slate-300 mb-1";
-  const lockedClass = "w-full px-3 py-2.5 rounded-lg border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-900/40 text-slate-500 dark:text-slate-400 text-sm flex items-center gap-2 cursor-not-allowed";
+  const inputClass = "w-full px-3 py-2.5 rounded-lg border border-slate-200 dark:border-white/5 bg-white dark:bg-[#14223A] text-slate-900 dark:text-[#F5F7F6] text-sm focus:ring-2 focus:ring-brand-500 outline-none";
+  const labelClass = "block text-sm font-medium text-slate-700 dark:text-[#B4BFBA] mb-1";
+  const lockedClass = "w-full px-3 py-2.5 rounded-lg border border-slate-200 dark:border-white/5 bg-slate-50 dark:bg-[#101D33] text-slate-500 dark:text-[#B4BFBA] text-sm flex items-center gap-2 cursor-not-allowed";
 
   return (
     <div className="min-h-screen bg-slate-50 dark:bg-[var(--background)]">
@@ -206,14 +342,33 @@ export default function CreateListingPage() {
         
         <main className="flex-1 p-6 lg:p-8">
           <div className="max-w-4xl mx-auto">
-            <button onClick={() => router.back()} className="flex items-center gap-2 text-sm text-slate-500 dark:text-slate-400 hover:text-brand-600 mb-6"><FiArrowLeft /> Back</button>
-            <h1 className="text-2xl font-bold text-slate-900 dark:text-white mb-2">Create New Listing</h1>
+            {/* Gatekeeper Banner */}
+            {quota.loaded && quota.limit !== Infinity && quota.current >= quota.limit && (
+              <div className="mb-8 p-4 bg-orange-50 dark:bg-orange-900/20 border border-orange-200 dark:border-orange-900/50 rounded-2xl flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4">
+                <div>
+                  <h4 className="font-bold text-orange-800 dark:text-orange-300 text-lg">Listing Quota Exceeded</h4>
+                  <p className="text-sm text-orange-700 dark:text-orange-400 mt-1">
+                    Your {quota.plan.toUpperCase()} plan allows up to {quota.limit} active listings. You currently have {quota.current} active/pending listings. Please upgrade your plan or archive old listings to continue.
+                  </p>
+                </div>
+                <Link href="/dashboard/subscription" className="shrink-0 px-5 py-2.5 bg-orange-600 text-white text-sm font-semibold rounded-xl hover:bg-orange-700 transition-colors shadow-sm">
+                  Upgrade Plan
+                </Link>
+              </div>
+            )}
+            <button onClick={() => router.back()} className="flex items-center gap-2 text-sm text-slate-500 dark:text-[#B4BFBA] hover:text-brand-600 mb-6"><FiArrowLeft /> Back</button>
+            <div className="flex items-center justify-between mb-2">
+              <h1 className="text-2xl font-bold text-slate-900 dark:text-[#F5F7F6]">Create New Listing</h1>
+              <div className="scale-90 origin-right">
+                <CompletionIndicator percentage={calculateProgress()} />
+              </div>
+            </div>
 
       {/* Progress */}
       <div className="flex items-center gap-2 mb-8 overflow-x-auto">
         {steps.map((s, i) => (
           <div key={s} className="flex items-center gap-2">
-            <button onClick={() => setStep(i)} className={`px-3 py-1.5 rounded-full text-xs font-medium whitespace-nowrap ${i === step ? 'bg-brand-600 text-white' : i < step ? 'bg-green-100 text-green-700' : 'bg-slate-100 dark:bg-slate-800 text-slate-500 dark:text-slate-400'}`}>
+            <button onClick={() => setStep(i)} className={`px-3 py-1.5 rounded-full text-xs font-medium whitespace-nowrap ${i === step ? 'bg-brand-600 text-white' : i < step ? 'bg-green-100 text-green-700' : 'bg-slate-100 dark:bg-[#14223A] text-slate-500 dark:text-[#B4BFBA]'}`}>
               {i + 1}. {s}
             </button>
             {i < steps.length - 1 && <div className="w-6 h-px bg-slate-300 dark:bg-slate-700"></div>}
@@ -221,25 +376,25 @@ export default function CreateListingPage() {
         ))}
       </div>
 
-      <div className="bg-white dark:bg-slate-800 rounded-xl border border-slate-200 dark:border-slate-700 p-6">
+      <div className="bg-white dark:bg-[#14223A] rounded-xl border border-slate-200 dark:border-white/5 p-6">
         {step === 0 && (
           <div className="space-y-4">
             <div>
               <label className={labelClass}>Listing Type <span className="text-red-500">*</span></label>
               <div className="flex gap-2">
-                {['buy', 'rent'].map((t) => (
-                  <button key={t} onClick={() => updateForm('listingType', t)} className={`px-6 py-2 rounded-lg text-sm font-medium border ${form.listingType === t ? 'border-brand-500 bg-brand-50 dark:bg-brand-900/20 text-brand-600' : 'border-slate-200 dark:border-slate-700 text-slate-600 dark:text-slate-300'}`}>
-                    {t === 'buy' ? 'Sell' : 'Rent'}
+                {['sell', 'rent', 'lease'].map((t) => (
+                  <button key={t} onClick={() => updateForm('listingType', t)} className={`px-6 py-2 rounded-lg text-sm font-medium border capitalize ${form.listingType === t ? 'border-brand-500 bg-brand-50 dark:bg-brand-900/20 text-brand-600' : 'border-slate-200 dark:border-white/5 text-slate-600 dark:text-[#B4BFBA]'}`}>
+                    {t}
                   </button>
                 ))}
               </div>
             </div>
             <div>
               <label className={labelClass}>Property Type <span className="text-red-500">*</span></label>
-              <div className="grid grid-cols-3 gap-2">
-                {['residential', 'commercial', 'land'].map((t) => (
-                  <button key={t} onClick={() => updateForm('propertyType', t)} className={`px-4 py-3 rounded-lg text-sm font-medium border capitalize ${form.propertyType === t ? 'border-brand-500 bg-brand-50 dark:bg-brand-900/20 text-brand-600' : 'border-slate-200 dark:border-slate-700 text-slate-600 dark:text-slate-300'}`}>
-                    {t}
+              <div className="grid grid-cols-2 md:grid-cols-3 gap-2">
+                {['residential', 'commercial', 'land', 'plot', 'farmhouse', 'farm_land'].map((t) => (
+                  <button key={t} onClick={() => updateForm('propertyType', t)} className={`px-4 py-3 rounded-lg text-sm font-medium border capitalize ${form.propertyType === t ? 'border-brand-500 bg-brand-50 dark:bg-brand-900/20 text-brand-600' : 'border-slate-200 dark:border-white/5 text-slate-600 dark:text-[#B4BFBA]'}`}>
+                    {t.replace('_', ' ')}
                   </button>
                 ))}
               </div>
@@ -251,6 +406,11 @@ export default function CreateListingPage() {
                 <option value="penthouse">Penthouse</option><option value="studio">Studio</option><option value="office">Office</option>
                 <option value="shop">Shop</option><option value="warehouse">Warehouse</option><option value="residential_plot">Residential Plot</option>
                 <option value="commercial_plot">Commercial Plot</option><option value="agricultural_land">Agricultural Land</option>
+                <option value="plot">Plot</option><option value="commercial">Commercial</option><option value="land">Land</option>
+                <option value="house">House</option><option value="residential">Residential</option><option value="factory">Factory</option>
+                <option value="industrial_plot">Industrial Plot</option><option value="cold_storage">Cold Storage</option>
+                <option value="hotel_resort">Hotel / Resort</option><option value="serviced_apartment">Serviced Apartment</option>
+                <option value="builder_floor">Builder Floor</option>
               </select>
             </div>
           </div>
@@ -260,11 +420,11 @@ export default function CreateListingPage() {
           <div className="space-y-4">
             <div>
               <label className={labelClass}>Title <span className="text-red-500">*</span></label>
-              <input value={form.title} onChange={(e) => updateForm('title', e.target.value)} placeholder="e.g. Spacious 3 BHK Apartment in Jubilee Hills" className={inputClass} />
+              <input value={form.title} onChange={(e) => updateForm('title', e.target.value)} required minLength={5} placeholder="e.g. Spacious 3 BHK Apartment in Jubilee Hills" className={inputClass} />
             </div>
             <div>
               <label className={labelClass}>Description <span className="text-red-500">*</span></label>
-              <textarea value={form.description} onChange={(e) => updateForm('description', e.target.value)} rows={4} placeholder="Describe the property in detail..." className={inputClass} />
+              <textarea value={form.description} onChange={(e) => updateForm('description', e.target.value)} required minLength={10} rows={4} placeholder="Describe the property in detail..." className={inputClass} />
             </div>
             <div className="grid grid-cols-2 md:grid-cols-4 gap-4">
               <div><label className={labelClass}>Bedrooms</label><input type="number" value={form.bedrooms} onChange={(e) => updateForm('bedrooms', e.target.value)} className={inputClass} /></div>
@@ -274,14 +434,15 @@ export default function CreateListingPage() {
             </div>
             <div className="grid grid-cols-2 md:grid-cols-3 gap-4">
               <div><label className={labelClass}>Facing</label><select value={form.facing} onChange={(e) => updateForm('facing', e.target.value)} className={inputClass}><option value="">Select</option><option value="north">North</option><option value="south">South</option><option value="east">East</option><option value="west">West</option><option value="north_east">North East</option><option value="north_west">North West</option><option value="south_east">South East</option><option value="south_west">South West</option></select></div>
-              <div><label className={labelClass}>Furnishing</label><select value={form.furnishing} onChange={(e) => updateForm('furnishing', e.target.value)} className={inputClass}><option value="furnished">Furnished</option><option value="semi_furnished">Semi Furnished</option><option value="unfurnished">Unfurnished</option></select></div>
+              <div><label className={labelClass}>Furnishing</label><select value={form.furnishing} onChange={(e) => updateForm('furnishing', e.target.value)} className={inputClass}><option value="unfurnished">Unfurnished</option><option value="semi_furnished">Semi Furnished</option><option value="fully_furnished">Fully Furnished</option><option value="furnished">Furnished</option></select></div>
               <div><label className={labelClass}>Age</label><select value={form.age} onChange={(e) => updateForm('age', e.target.value)} className={inputClass}><option value="">Select</option><option value="under_construction">Under Construction</option><option value="less_than_1">Less than 1 year</option><option value="1_to_3">1-3 years</option><option value="3_to_5">3-5 years</option><option value="5_to_10">5-10 years</option><option value="more_than_10">10+ years</option></select></div>
             </div>
+            {!(form.propertyType === 'land' || form.propertyType === 'plot') && (
             <div>
               <label className={labelClass}>Amenities</label>
               <div className="flex flex-wrap gap-2 mb-3">
                 {amenitiesList.map((a) => (
-                  <button key={a} type="button" onClick={() => toggleAmenity(a)} className={`px-3 py-1.5 rounded-full text-xs font-medium border transition ${form.amenities.includes(a) ? 'border-brand-500 bg-brand-50 dark:bg-brand-900/20 text-brand-600' : 'border-slate-200 dark:border-slate-700 text-slate-500 dark:text-slate-400'}`}>{a}</button>
+                  <button key={a} type="button" onClick={() => toggleAmenity(a)} className={`px-3 py-1.5 rounded-full text-xs font-medium border transition ${form.amenities.includes(a) ? 'border-brand-500 bg-brand-50 dark:bg-brand-900/20 text-brand-600' : 'border-slate-200 dark:border-white/5 text-slate-500 dark:text-[#B4BFBA]'}`}>{a}</button>
                 ))}
                 {form.amenities.filter(a => !amenitiesList.includes(a)).map(a => (
                   <button key={a} type="button" onClick={() => toggleAmenity(a)} className={`px-3 py-1.5 rounded-full text-xs font-medium border transition border-brand-500 bg-brand-50 dark:bg-brand-900/20 text-brand-600`}>{a} <span className="ml-1 text-[10px]">✕</span></button>
@@ -303,6 +464,53 @@ export default function CreateListingPage() {
                 }}
               />
             </div>
+            )}
+
+            <div>
+              <div className="flex items-center justify-between mb-2">
+                <label className={labelClass}>Property Highlights (Optional)</label>
+                <button type="button" onClick={addHighlight} className="text-xs font-semibold text-brand-600 hover:text-brand-700">+ Add Highlight</button>
+              </div>
+              <p className="text-xs text-slate-500 dark:text-[#B4BFBA] mb-3">Add key highlights like "Prime Location" or "Luxury Interior" to stand out.</p>
+              
+              <div className="space-y-3">
+                {(form.highlights || []).map((highlight, index) => (
+                  <div key={index} className="p-4 border border-slate-200 dark:border-white/5 rounded-lg space-y-3 relative">
+                    <button type="button" onClick={() => removeHighlight(index)} className="absolute top-3 right-3 text-red-500 hover:text-red-600 text-xs font-medium">Remove</button>
+                    <div className="grid grid-cols-1 md:grid-cols-3 gap-3">
+                      <div>
+                        <label className="text-xs font-medium text-slate-700 dark:text-[#B4BFBA] mb-1 block">Icon</label>
+                        <div className="flex gap-2 items-center">
+                          <div className="w-10 h-10 shrink-0 flex items-center justify-center">
+                            {getHighlightIcon(highlight.icon)}
+                          </div>
+                          <select value={highlight.icon} onChange={(e) => updateHighlight(index, 'icon', e.target.value)} className="flex-1 rounded-lg border border-slate-200 dark:border-white/5 bg-transparent px-3 py-2 text-sm outline-none focus:border-brand-500 min-w-0">
+                            <option value="FiMapPin">Location (Map Pin)</option>
+                            <option value="FiCommand">Layout (Command)</option>
+                            <option value="FiStar">Luxury (Star)</option>
+                            <option value="FiCheckCircle">Verified (Check)</option>
+                            <option value="FiShield">Secure (Shield)</option>
+                            <option value="FiZap">Quick (Zap)</option>
+                          </select>
+                        </div>
+                      </div>
+                      <div className="md:col-span-2">
+                        <label className="text-xs font-medium text-slate-700 dark:text-[#B4BFBA] mb-1 block">Title</label>
+                        <input value={highlight.title} onChange={(e) => updateHighlight(index, 'title', e.target.value)} placeholder="e.g. Prime Location" className="w-full rounded-lg border border-slate-200 dark:border-white/5 bg-transparent px-3 py-2 text-sm outline-none focus:border-brand-500" />
+                      </div>
+                    </div>
+                    <div>
+                      <label className="text-xs font-medium text-slate-700 dark:text-[#B4BFBA] mb-1 block">Brief Description</label>
+                      <textarea value={highlight.description} onChange={(e) => updateHighlight(index, 'description', e.target.value)} rows={2} placeholder="e.g. Located in a peaceful premium neighborhood..." className="w-full rounded-lg border border-slate-200 dark:border-white/5 bg-transparent px-3 py-2 text-sm outline-none focus:border-brand-500" />
+                    </div>
+                  </div>
+                ))}
+              </div>
+            </div>
+            <div>
+              <label className={labelClass}>Property Briefing (Optional)</label>
+              <textarea value={form.briefing} onChange={(e) => updateForm('briefing', e.target.value)} rows={5} placeholder="Add detailed briefing or additional paragraphs here..." className={inputClass} />
+            </div>
           </div>
         )}
 
@@ -311,16 +519,16 @@ export default function CreateListingPage() {
             <div className="grid grid-cols-2 gap-4">
               <div><label className={labelClass}>Street</label><input value={form.address.street} onChange={(e) => updateForm('address.street', e.target.value)} className={inputClass} /></div>
               <div>
-                <label className={labelClass}>Locality *</label>
-                <input list="hyd-localities" value={form.address.locality} onChange={(e) => updateForm('address.locality', e.target.value)} required placeholder="e.g. Gachibowli" className={inputClass} />
+                <label className={labelClass}>Locality <span className="text-red-500">*</span></label>
+                <input list="hyd-localities" value={form.address.locality} onChange={(e) => updateForm('address.locality', e.target.value)} required minLength={1} placeholder="e.g. Gachibowli" className={inputClass} />
                 <datalist id="hyd-localities">{HYDERABAD_LOCALITIES.map((loc) => <option key={loc} value={loc} />)}</datalist>
               </div>
               <div>
-                <label className={labelClass}>City *</label>
+                <label className={labelClass}>City <span className="text-red-500">*</span></label>
                 <div className={lockedClass} title="This marketplace operates in Hyderabad only"><FiLock size={13} /> {CITY}</div>
               </div>
               <div>
-                <label className={labelClass}>State *</label>
+                <label className={labelClass}>State <span className="text-red-500">*</span></label>
                 <div className={lockedClass}><FiLock size={13} /> {STATE}</div>
               </div>
               <div><label className={labelClass}>Pincode</label><input value={form.address.pincode} onChange={(e) => updateForm('address.pincode', e.target.value)} className={inputClass} /></div>
@@ -328,18 +536,32 @@ export default function CreateListingPage() {
             </div>
             
             <div>
-              <label className={labelClass}>Property Boundary (Optional)</label>
-              <p className="text-xs text-slate-500 dark:text-slate-400 mb-3">Draw the boundary of your property on the map. This will automatically set your location coordinates.</p>
+              <div className="flex items-center justify-between mb-3">
+                <div>
+                  <label className={labelClass}>Property Boundary & Location (Optional)</label>
+                  <p className="text-xs text-slate-500 dark:text-[#B4BFBA]">Draw the boundary of your property on the map, or use your current location.</p>
+                </div>
+                <button type="button" onClick={() => {
+                  if (navigator.geolocation) {
+                    toast.loading('Locating...', { id: 'locate' });
+                    navigator.geolocation.getCurrentPosition(
+                      (position) => {
+                        const { latitude, longitude } = position.coords;
+                        setForm(f => ({...f, location: { type: 'Point', coordinates: [longitude, latitude] }}));
+                        toast.success('Location found!', { id: 'locate' });
+                      },
+                      (error) => toast.error('Unable to retrieve location', { id: 'locate' })
+                    );
+                  } else {
+                    toast.error('Geolocation is not supported by this browser.');
+                  }
+                }} className="text-xs font-semibold px-3 py-1.5 bg-brand-50 text-brand-700 rounded hover:bg-brand-100 flex items-center gap-1"><FiMapPin size={12} /> Locate Me</button>
+              </div>
               <MapPolygonDrawer 
                 initialPoints={form.rawPolygonPoints}
                 onChange={(points) => updateForm('rawPolygonPoints', points)}
                 onPointChange={(latlng) => setForm(f => ({...f, location: { type: 'Point', coordinates: [latlng[1], latlng[0]] }}))}
               />
-            </div>
-            
-            <div className="grid grid-cols-2 gap-4 mt-4">
-              <div><label className={labelClass}>Latitude</label><input type="number" step="any" value={form.location.coordinates[1]} onChange={(e) => setForm({...form, location: { type: 'Point', coordinates: [form.location.coordinates[0], Number(e.target.value)] }})} placeholder="e.g. 17.4326" className={inputClass} /></div>
-              <div><label className={labelClass}>Longitude</label><input type="number" step="any" value={form.location.coordinates[0]} onChange={(e) => setForm({...form, location: { type: 'Point', coordinates: [Number(e.target.value), form.location.coordinates[1]] }})} placeholder="e.g. 78.3811" className={inputClass} /></div>
             </div>
             <div><label className={labelClass}>RERA Number</label><input value={form.reraNumber} onChange={(e) => updateForm('reraNumber', e.target.value)} placeholder="Optional" className={inputClass} /></div>
           </div>
@@ -349,10 +571,10 @@ export default function CreateListingPage() {
           <div className="space-y-4">
             <div className="border-2 border-dashed border-slate-300 dark:border-slate-600 rounded-xl p-8 text-center">
               <FiUpload className="mx-auto text-slate-400 mb-3" size={32} />
-              <p className="text-sm font-medium text-slate-700 dark:text-slate-300 mb-1">Upload Property Media</p>
-              <p className="text-xs text-slate-500 dark:text-slate-400 mb-6">JPEG, PNG, WebP (Max 10MB) • MP4 (Max 100MB)<br />Images with watermarks will be rejected</p>
+              <p className="text-sm font-medium text-slate-700 dark:text-[#B4BFBA] mb-1">Upload Property Media</p>
+              <p className="text-xs text-slate-500 dark:text-[#B4BFBA] mb-2">Up to 20 photos and video shorts (up to 30 seconds)<br />JPEG, PNG, WebP (Max 10MB) • MP4 (Max 100MB)</p>
               
-              <div className="relative inline-block">
+              <div className="relative inline-block mb-3">
                 <button type="button" disabled={isUploading} className="px-6 py-2.5 bg-brand-50 hover:bg-brand-100 border border-brand-200 text-brand-700 font-semibold text-sm rounded-lg transition-colors cursor-pointer disabled:opacity-50 disabled:cursor-not-allowed">
                   {isUploading ? 'Uploading...' : 'Choose Files'}
                 </button>
@@ -363,16 +585,24 @@ export default function CreateListingPage() {
                   }
                 }} />
               </div>
+
+              <button 
+                type="button" 
+                onClick={() => setIsTermsOpen(true)}
+                className="text-xs text-brand-600 hover:text-brand-700 font-semibold mb-6 underline underline-offset-2 block mx-auto"
+              >
+                View Image Guidelines & Terms
+              </button>
               
               {isUploading && (
                 <div className="mt-6 max-w-sm mx-auto">
-                  <div className="flex justify-between text-xs font-bold text-slate-600 dark:text-slate-400 mb-1.5">
+                  <div className="flex justify-between text-xs font-bold text-slate-600 dark:text-[#B4BFBA] mb-1.5">
                     <span>{uploadProgress === 100 ? 'Processing media...' : 'Uploading files...'}</span>
                     <span className="text-brand-600">{uploadProgress}%</span>
                   </div>
-                  <div className="w-full bg-slate-100 dark:bg-slate-800 rounded-full h-2.5 overflow-hidden border border-slate-200 dark:border-slate-800/50">
+                  <div className="w-full bg-slate-100 dark:bg-[#14223A] rounded-full h-2.5 overflow-hidden border border-slate-200 dark:border-white/5">
                     <div className="bg-brand-600 h-full transition-all duration-300 ease-out relative" style={{ width: `${uploadProgress}%` }}>
-                      <div className="absolute inset-0 bg-white dark:bg-slate-900/20 animate-pulse"></div>
+                      <div className="absolute inset-0 bg-white dark:bg-[#101D33] animate-pulse"></div>
                     </div>
                   </div>
                 </div>
@@ -381,11 +611,11 @@ export default function CreateListingPage() {
 
             <div className="border-2 border-dashed border-slate-300 dark:border-slate-600 rounded-xl p-8 text-center mt-6">
               <FiUpload className="mx-auto text-slate-400 mb-3" size={32} />
-              <p className="text-sm font-medium text-slate-700 dark:text-slate-300 mb-1">Upload Ownership Document (Optional)</p>
-              <p className="text-xs text-slate-500 dark:text-slate-400 mb-6">Sale Deed, EC, or Property Tax Receipt (PDF/Image)</p>
+              <p className="text-sm font-medium text-slate-700 dark:text-[#B4BFBA] mb-1">Upload Ownership Document (Optional)</p>
+              <p className="text-xs text-slate-500 dark:text-[#B4BFBA] mb-6">Sale Deed, EC, or Property Tax Receipt (PDF/Image)</p>
               
               <div className="relative inline-block">
-                <button type="button" className="px-6 py-2.5 bg-slate-100 dark:bg-slate-800 hover:bg-slate-200 dark:hover:bg-slate-700 text-slate-700 dark:text-slate-300 font-semibold text-sm rounded-lg transition-colors cursor-pointer">
+                <button type="button" className="px-6 py-2.5 bg-slate-100 dark:bg-[#14223A] hover:bg-slate-200 dark:hover:bg-slate-700 text-slate-700 dark:text-[#B4BFBA] font-semibold text-sm rounded-lg transition-colors cursor-pointer">
                   {form.ownershipDocument ? 'Document Uploaded (Click to Change)' : 'Choose Document'}
                 </button>
                 <input type="file" accept="image/*,application/pdf" className="absolute inset-0 w-full h-full opacity-0 cursor-pointer" onChange={async (e) => {
@@ -421,7 +651,7 @@ export default function CreateListingPage() {
             {form.media.length > 0 && (
               <div className="grid grid-cols-4 gap-2">
                 {form.media.map((item, i) => (
-                  <div key={i} className="relative rounded-lg overflow-hidden h-24 bg-slate-100 dark:bg-slate-800 group">
+                  <div key={i} className="relative rounded-lg overflow-hidden h-24 bg-slate-100 dark:bg-[#14223A] group">
                     {item.type === 'video' || item.url.match(/\.(mp4|webm)$/i) ? (
                       <video src={item.url} className="w-full h-full object-cover" muted />
                     ) : (
@@ -448,8 +678,56 @@ export default function CreateListingPage() {
         {step === 4 && (
           <div className="space-y-4">
             <div className="grid grid-cols-2 gap-4">
-              <div><label className={labelClass}>Price (INR) *</label><input type="number" value={form.price} onChange={(e) => updateForm('price', e.target.value)} required className={inputClass} /></div>
-              <div><label className={labelClass}>Size *</label><div className="flex gap-2"><input type="number" value={form.size} onChange={(e) => updateForm('size', e.target.value)} required className={inputClass} /><select value={form.sizeUnit} onChange={(e) => updateForm('sizeUnit', e.target.value)} className="px-3 py-2 rounded-lg border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-800 text-sm"><option value="sqft">sqft</option><option value="sqm">sqm</option><option value="acres">acres</option></select></div></div>
+              <div><label className={labelClass}>{form.listingType === 'rent' ? 'Monthly Rent (INR)' : 'Price (INR)'} <span className="text-red-500">*</span></label><input type="number" min={1} value={form.price} onChange={(e) => updateForm('price', e.target.value)} required className={inputClass} /></div>
+              {form.listingType === 'rent' && (
+                <>
+                  <div><label className={labelClass}>Deposit (INR)</label><input type="number" min={0} value={form.deposit} onChange={(e) => updateForm('deposit', e.target.value)} className={inputClass} placeholder="Optional" /></div>
+                  <div><label className={labelClass}>Maintenance Fee (INR)</label><input type="number" min={0} value={form.maintenanceFee} onChange={(e) => updateForm('maintenanceFee', e.target.value)} className={inputClass} placeholder="Optional" /></div>
+                </>
+              )}
+              <div><label className={labelClass}>Operating Expense (INR)</label><input type="number" min={0} value={form.operatingExpense} onChange={(e) => updateForm('operatingExpense', e.target.value)} className={inputClass} placeholder="Optional" /></div>
+              <div><label className={labelClass}>Size <span className="text-red-500">*</span></label><div className="flex gap-2"><input type="number" min={1} value={form.size} onChange={(e) => updateForm('size', e.target.value)} required className={inputClass} /><select value={form.sizeUnit} onChange={(e) => updateForm('sizeUnit', e.target.value)} className="px-3 py-2 rounded-lg border border-slate-200 dark:border-white/5 bg-white dark:bg-[#14223A] text-sm"><option value="sqft">sqft</option><option value="sqm">sqm</option><option value="acres">acres</option></select></div></div>
+            </div>
+            
+            <div>
+              <label className={labelClass}>Price Sheet (PDF)</label>
+              <div className="flex items-center gap-4 mt-1">
+                <button type="button" className="px-4 py-2 bg-slate-100 dark:bg-[#14223A] hover:bg-slate-200 dark:hover:bg-slate-700 text-slate-700 dark:text-[#B4BFBA] font-semibold text-sm rounded-lg transition-colors cursor-pointer relative">
+                  {form.priceSheet ? 'Change Price Sheet' : 'Upload Price Sheet'}
+                  <input type="file" accept="application/pdf" className="absolute inset-0 w-full h-full opacity-0 cursor-pointer" onChange={async (e) => {
+                    const file = e.target.files?.[0];
+                    if (!file) return;
+                    if (file.size > 10 * 1024 * 1024) { toast.error('Price sheet must be under 10MB'); return; }
+                    const toastId = toast.loading('Uploading price sheet...');
+                    try {
+                      const formData = new FormData();
+                      formData.append('file', file);
+                      const res = await uploadAPI.uploadPriceSheet(formData);
+                      const url = res.data.data?.url || res.data.data;
+                      updateForm('priceSheet', url);
+                      updateForm('priceSheetName', file.name);
+                      toast.success('Price sheet uploaded!', { id: toastId });
+                    } catch (err) {
+                      toast.error('Failed to upload price sheet', { id: toastId });
+                    }
+                    e.target.value = '';
+                  }} />
+                </button>
+                {form.priceSheet && <span className="text-sm text-green-600 font-medium flex items-center gap-1"><FiCheckCircle /> {form.priceSheetName || 'Uploaded'}</span>}
+                {form.priceSheet && <button type="button" onClick={() => { updateForm('priceSheet', ''); updateForm('priceSheetName', ''); }} className="text-xs text-red-500 hover:underline">Remove</button>}
+              </div>
+            </div>
+            <div className="grid grid-cols-2 gap-4">
+              <div><label className={labelClass}>Maintenance Fee (INR)</label><input type="number" min={0} value={form.maintenanceFee} onChange={(e) => updateForm('maintenanceFee', e.target.value)} className={inputClass} placeholder="Optional" /></div>
+              <div>
+                <label className={labelClass}>Maintenance Period</label>
+                <select value={form.maintenancePeriod} onChange={(e) => updateForm('maintenancePeriod', e.target.value)} className={inputClass}>
+                  <option value="monthly">Monthly</option>
+                  <option value="quarterly">Quarterly</option>
+                  <option value="yearly">Yearly</option>
+                  <option value="one-time">One-time</option>
+                </select>
+              </div>
             </div>
             <div className="grid grid-cols-2 gap-4">
               <div><label className={labelClass}>Covered Parking</label><input type="number" value={form.parking.covered} onChange={(e) => setForm({ ...form, parking: { ...form.parking, covered: e.target.value } })} className={inputClass} /></div>
@@ -461,28 +739,28 @@ export default function CreateListingPage() {
 
         {step === 5 && (
           <div className="space-y-4">
-            <h3 className="font-semibold text-slate-900 dark:text-white">Review Your Listing</h3>
+            <h3 className="font-semibold text-slate-900 dark:text-[#F5F7F6]">Review Your Listing</h3>
             <div className="grid grid-cols-2 gap-4 text-sm">
-              <div><span className="text-slate-500 dark:text-slate-400">Title:</span> <span className="font-medium text-slate-900 dark:text-white">{form.title}</span></div>
-              <div><span className="text-slate-500 dark:text-slate-400">Type:</span> <span className="font-medium capitalize">{form.propertyType} - {form.propertySubType}</span></div>
-              <div><span className="text-slate-500 dark:text-slate-400">Price:</span> <span className="font-medium">{formatPrice(Number(form.price))}</span></div>
-              <div><span className="text-slate-500 dark:text-slate-400">Size:</span> <span className="font-medium">{form.size} {form.sizeUnit}</span></div>
-              <div><span className="text-slate-500 dark:text-slate-400">Location:</span> <span className="font-medium">{form.address.locality}, {form.address.city}</span></div>
-              <div><span className="text-slate-500 dark:text-slate-400">Bedrooms:</span> <span className="font-medium">{form.bedrooms} BHK</span></div>
+              <div><span className="text-slate-500 dark:text-[#B4BFBA]">Title:</span> <span className="font-medium text-slate-900 dark:text-[#F5F7F6]">{form.title}</span></div>
+              <div><span className="text-slate-500 dark:text-[#B4BFBA]">Type:</span> <span className="font-medium capitalize">{form.propertyType} - {form.propertySubType}</span></div>
+              <div><span className="text-slate-500 dark:text-[#B4BFBA]">Price:</span> <span className="font-medium">{formatPrice(Number(form.price))}</span></div>
+              <div><span className="text-slate-500 dark:text-[#B4BFBA]">Size:</span> <span className="font-medium">{form.size} {form.sizeUnit}</span></div>
+              <div><span className="text-slate-500 dark:text-[#B4BFBA]">Location:</span> <span className="font-medium">{form.address.locality}, {form.address.city}</span></div>
+              <div><span className="text-slate-500 dark:text-[#B4BFBA]">Bedrooms:</span> <span className="font-medium">{form.bedrooms} BHK</span></div>
               <div>
-                <span className="text-slate-500 dark:text-slate-400">Media:</span>{' '}
+                <span className="text-slate-500 dark:text-[#B4BFBA]">Media:</span>{' '}
                 <span className="font-medium">
                   {form.media.filter(m => m.type !== 'video' && !m.url.match(/\.(mp4|webm)$/i)).length} images, {form.media.filter(m => m.type === 'video' || m.url.match(/\.(mp4|webm)$/i)).length} videos
                 </span>
               </div>
-              <div><span className="text-slate-500 dark:text-slate-400">Amenities:</span> <span className="font-medium">{form.amenities.length} selected</span></div>
+              <div><span className="text-slate-500 dark:text-[#B4BFBA]">Amenities:</span> <span className="font-medium">{form.amenities.length} selected</span></div>
             </div>
           </div>
         )}
 
         {/* Navigation */}
-        <div className="flex justify-between mt-8 pt-6 border-t border-slate-100 dark:border-slate-700">
-          <button onClick={() => setStep(Math.max(0, step - 1))} disabled={step === 0} className="flex items-center gap-2 px-4 py-2 border border-slate-200 dark:border-slate-700 rounded-lg text-sm font-medium text-slate-600 dark:text-slate-300 disabled:opacity-50">
+        <div className="flex justify-between mt-8 pt-6 border-t border-slate-100 dark:border-white/5">
+          <button onClick={() => setStep(Math.max(0, step - 1))} disabled={step === 0} className="flex items-center gap-2 px-4 py-2 border border-slate-200 dark:border-white/5 rounded-lg text-sm font-medium text-slate-600 dark:text-[#B4BFBA] disabled:opacity-50">
             <FiArrowLeft size={16} /> Previous
           </button>
           {step < steps.length - 1 ? (
@@ -492,14 +770,42 @@ export default function CreateListingPage() {
           ) : (
             <button onClick={handleSubmit} disabled={loading} className="px-8 py-2 bg-brand-600 text-white rounded-lg text-sm font-medium hover:bg-brand-700 disabled:opacity-50">
               {loading ? 'Publishing...' : 'Publish Listing'}
-            </button>
-          )}
-        </div>
-      </div>
-      
+              </button>
+            )}
           </div>
-        </main>
+        </div>
+        
+            </div>
+          </main>
+        </div>
+
+        {/* Upgrade Modal */}
+        {isUpgradeModalOpen && (
+          <div className="fixed inset-0 z-[999] flex items-center justify-center p-4 bg-black/60 backdrop-blur-sm">
+            <div className="bg-white dark:bg-[#14223A] rounded-3xl w-full max-w-md p-8 border border-slate-200 dark:border-white/10 shadow-2xl relative">
+              <button onClick={() => setIsUpgradeModalOpen(false)} className="absolute top-4 right-4 p-2 rounded-full hover:bg-slate-100 dark:hover:bg-slate-800 text-slate-500 transition-colors">
+                <FiX size={20} />
+              </button>
+              <div className="w-16 h-16 bg-brand-50 dark:bg-brand-900/30 rounded-2xl flex items-center justify-center text-brand-600 mb-6 border border-brand-100 dark:border-brand-500/20">
+                <FiLock size={32} />
+              </div>
+              <h3 className="text-2xl font-bold text-slate-900 dark:text-[#F5F7F6] mb-3">Listing Quota Reached</h3>
+              <p className="text-slate-600 dark:text-[#B4BFBA] mb-8 leading-relaxed">
+                Your current subscription tier does not allow any more active listings. Upgrade to a premium plan to unlock more listing slots, featured placements, and premium CRM features.
+              </p>
+              <div className="flex gap-3">
+                <button onClick={() => setIsUpgradeModalOpen(false)} className="flex-1 py-3.5 font-semibold rounded-xl text-slate-700 dark:text-slate-300 hover:bg-slate-50 dark:hover:bg-slate-800 transition-colors dark:bg-[var(--rt-bg-page)]">
+                  Cancel
+                </button>
+                <Link href="/dashboard/subscription" className="flex-1 py-3.5 text-center font-semibold rounded-xl bg-brand-600 text-white hover:bg-brand-700 transition-colors shadow-lg shadow-brand-500/30">
+                  View Plans
+                </Link>
+              </div>
+            </div>
+          </div>
+        )}
+
+        <ImageTermsModal isOpen={isTermsOpen} onClose={() => setIsTermsOpen(false)} />
       </div>
-    </div>
   );
 }

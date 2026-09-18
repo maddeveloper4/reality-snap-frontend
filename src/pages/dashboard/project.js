@@ -5,7 +5,11 @@ import { useAuth } from '@/context/AuthContext';
 import { projectAPI, uploadAPI } from '@/services/api';
 import { getDashboardLinks } from '@/utils/dashboardNav';
 import { CITY, STATE, HYDERABAD_LOCALITIES } from '@/utils/locations';
-import { FiArrowRight, FiArrowLeft, FiBarChart2, FiUsers, FiSettings, FiList, FiDollarSign, FiPlus, FiEdit2, FiTrash2, FiEye, FiHome, FiHeart, FiPhone, FiMail, FiDownload, FiFilter, FiCheck, FiStar, FiZap, FiAward, FiLock, FiBell, FiMoreVertical, FiMapPin, FiCheckCircle, FiClock, FiSearch, FiChevronDown, FiUploadCloud } from 'react-icons/fi';
+import { FiArrowRight, FiArrowLeft, FiBarChart2, FiUsers, FiSettings, FiList, FiDollarSign, FiPlus, FiEdit2, FiTrash2, FiEye, FiHome, FiHeart, FiPhone, FiMail, FiDownload, FiFilter, FiCheck, FiStar, FiZap, FiAward, FiLock, FiBell, FiMoreVertical, FiMapPin, FiCheckCircle, FiClock, FiSearch, FiChevronDown, FiUploadCloud, FiX } from 'react-icons/fi';
+import toast from 'react-hot-toast';
+import CompletionIndicator from '@/components/common/CompletionIndicator';
+
+
 
 /**
  * Create / edit a development. Builders only — the API derives the owning
@@ -36,13 +40,14 @@ const emptyForm = {
   totalUnits: '',
   reraNumber: '',
   amenities: '',
+  media: [],
 };
 
 const inputClass =
-  'w-full px-3 py-2.5 rounded-lg border border-ink-200 dark:border-white/15 bg-white dark:bg-slate-800 text-sm outline-none focus:ring-2 focus:ring-brand-500';
-const labelClass = 'block text-sm font-medium text-ink-700 dark:text-slate-300 mb-1.5';
+  'w-full px-3 py-2.5 rounded-lg border border-ink-200 dark:border-white/15 bg-white dark:bg-[#14223A] text-sm outline-none focus:ring-2 focus:ring-brand-500';
+const labelClass = 'block text-sm font-medium text-ink-700 dark:text-[#B4BFBA] mb-1.5';
 const lockedClass =
-  'w-full px-3 py-2.5 rounded-lg border border-ink-200 dark:border-white/15 bg-ink-50 dark:bg-white dark:bg-slate-900/5 text-sm text-ink-400 flex items-center gap-2 cursor-not-allowed';
+  'w-full px-3 py-2.5 rounded-lg border border-ink-200 dark:border-white/15 bg-ink-50 dark:bg-white dark:bg-[#101D33] text-sm text-ink-400 flex items-center gap-2 cursor-not-allowed';
 
 export default function DashboardProject() {
   const { user, loading: authLoading } = useAuth();
@@ -61,6 +66,19 @@ export default function DashboardProject() {
   const [newMilestone, setNewMilestone] = useState({ title: '', date: '' });
   const [newFloorPlanName, setNewFloorPlanName] = useState('');
   const [newBankPartner, setNewBankPartner] = useState({ name: '', logo: '' });
+
+  const calculateProgress = () => {
+    const requiredFields = [
+      form.name,
+      form.description,
+      form.locality,
+      form.minPrice,
+      form.maxPrice,
+      form.totalUnits,
+    ];
+    const filled = requiredFields.filter(f => f && String(f).trim() !== '').length;
+    return Math.round((filled / requiredFields.length) * 100);
+  };
 
   useEffect(() => {
     if (authLoading) return;
@@ -91,6 +109,7 @@ export default function DashboardProject() {
           totalUnits: p.totalUnits ?? '',
           reraNumber: p.reraNumber || '',
           amenities: (p.amenities || []).join(', '),
+          media: p.media || [],
         });
         setMilestones(p.milestones || []);
         setFloorPlans(p.floorPlans || []);
@@ -121,17 +140,23 @@ export default function DashboardProject() {
     totalUnits: form.totalUnits ? Number(form.totalUnits) : undefined,
     reraNumber: form.reraNumber?.trim() || undefined,
     amenities: form.amenities.split(',').map((a) => a.trim()).filter(Boolean),
+    media: form.media,
   });
 
-  // Each step gates the next so validation errors surface here, not from the API.
-  const stepValid = () => {
-    if (step === 0) return form.name.trim() && form.description.trim();
+  const handleNext = () => {
+    if (step === 0) {
+      if (form.name.trim().length < 2) return toast.error('Name must be at least 2 characters');
+      if (form.description.trim().length < 10) return toast.error('Description must be at least 10 characters');
+    }
     if (step === 1) {
+      if (!form.locality) return toast.error('Locality is required');
       const min = Number(form.minPrice);
       const max = Number(form.maxPrice);
-      return form.locality && min > 0 && max > 0 && max >= min;
+      if (!min || min <= 0) return toast.error('Minimum price must be positive');
+      if (!max || max <= 0) return toast.error('Maximum price must be positive');
+      if (max < min) return toast.error('Upper price must be at least the lower price');
     }
-    return true;
+    setStep(s => s + 1);
   };
 
   const handleSubmit = async () => {
@@ -143,8 +168,11 @@ export default function DashboardProject() {
       else await projectAPI.create(payload);
       router.push('/dashboard/projects');
     } catch (err) {
-      console.error(err);
-      setError(err?.response?.data?.message || 'Could not save this project.');
+      if (err.response?.data?.errors?.length > 0) {
+        err.response.data.errors.forEach(e => toast.error(`${e.field || 'Validation'}: ${e.message}`));
+      } else {
+        toast.error(err.response?.data?.message || 'Failed to save project');
+      }
       setSaving(false);
     }
   };
@@ -169,15 +197,44 @@ export default function DashboardProject() {
           type: 'brochure',
           url: uploadRes.data.urls[0]
         });
-        alert('Document uploaded successfully!');
+        toast.success('Document uploaded successfully!');
       }
     } catch (err) {
       console.error('Upload failed', err);
-      alert('Upload failed: ' + (err?.response?.data?.message || err.message));
+      toast.error('Upload failed: ' + (err?.response?.data?.message || err.message));
     } finally {
       setSaving(false);
     }
   };
+
+  const handleMediaUpload = async (e) => {
+    const files = Array.from(e.target.files);
+    if (!files.length) return;
+    try {
+      setSaving(true);
+      const toastId = toast.loading('Uploading images...');
+      const formData = new FormData();
+      files.forEach(f => formData.append('images', f));
+      
+      const uploadRes = await uploadAPI.propertyImages(formData);
+      
+      if (uploadRes.data?.data) {
+        const newMedia = uploadRes.data.data.map((d, i) => ({
+          url: d.url,
+          caption: '',
+          order: form.media.length + i
+        }));
+        setForm(prev => ({ ...prev, media: [...prev.media, ...newMedia] }));
+        toast.success('Images uploaded successfully!', { id: toastId });
+      }
+    } catch (err) {
+      console.error('Upload failed', err);
+      toast.error('Image upload failed: ' + (err?.response?.data?.message || err.message));
+    } finally {
+      setSaving(false);
+    }
+  };
+
 
   const handleAddMilestone = async () => {
     if (!editId || !newMilestone.title || !newMilestone.date) return;
@@ -215,51 +272,47 @@ export default function DashboardProject() {
     } catch (err) { alert('Failed to add bank partner'); }
   };
 
-  if (authLoading) return;
-    if (!user) return null;
+  if (authLoading) return null;
+  if (!user) return null;
 
   return (
-    <div className="min-h-screen bg-slate-50 dark:bg-slate-900 flex flex-col">
+    <div className="min-h-screen bg-slate-50 dark:bg-[#14223A] flex flex-col">
       <div className="flex-1 max-w-7xl w-full mx-auto flex flex-col md:flex-row">
                 
-        <main className="flex-1 p-6 md:p-10 border-l border-slate-200 dark:border-slate-800 min-w-0">
+        <main className="flex-1 p-6 md:p-10 border-l border-slate-200 dark:border-white/5 min-w-0">
           <div className="max-w-4xl mx-auto">
-          <h1 className="text-2xl font-bold text-ink-900 dark:text-white mb-1">
-            {editId ? 'Edit Project' : 'Create Project'}
-          </h1>
-          <p className="text-sm text-ink-400 mb-6">
-            Step {step + 1} of {STEPS.length} — {STEPS[step]}
-          </p>
-
-          <div className="flex gap-2 mb-6">
-            {STEPS.map((label, i) => (
-              <div
-                key={label}
-                className={`h-1.5 flex-1 rounded-full ${i <= step ? 'bg-brand-500' : 'bg-ink-100 dark:bg-white dark:bg-slate-900/10'}`}
-              />
-            ))}
-          </div>
+            <div className="flex items-center justify-between mb-2">
+              <h1 className="text-2xl font-bold text-ink-900 dark:text-[#F5F7F6]">
+                {editId ? 'Edit Project' : 'Create Project'}
+              </h1>
+              <div className="scale-90 origin-right">
+                <CompletionIndicator percentage={calculateProgress()} />
+              </div>
+            </div>
+            <p className="text-sm text-ink-400 mb-6">
+              Step {step + 1} of {STEPS.length} — {STEPS[step]}
+            </p>
 
           <div className="rounded-2xl border border-ink-100 dark:border-white/10 bg-white dark:bg-[var(--card)] p-5 md:p-6">
             {step === 0 && (
               <div className="space-y-4">
                 <div>
-                  <label className={labelClass}>Project name</label>
+                  <label className={labelClass}>Project name <span className="text-red-500">*</span></label>
                   <input value={form.name} onChange={(e) => update('name', e.target.value)} placeholder="e.g. Skyline Towers" className={inputClass} />
                 </div>
                 <div>
-                  <label className={labelClass}>Description</label>
+                  <label className={labelClass}>Description <span className="text-red-500">*</span></label>
                   <textarea value={form.description} onChange={(e) => update('description', e.target.value)} rows={5} placeholder="What makes this development stand out?" className={inputClass} />
                 </div>
                 <div className="grid sm:grid-cols-2 gap-4">
                   <div>
-                    <label className={labelClass}>Property type</label>
+                    <label className={labelClass}>Property type <span className="text-red-500">*</span></label>
                     <select value={form.propertyType} onChange={(e) => update('propertyType', e.target.value)} className={inputClass}>
                       {PROPERTY_TYPES.map((t) => <option key={t.value} value={t.value}>{t.label}</option>)}
                     </select>
                   </div>
                   <div>
-                    <label className={labelClass}>Construction status</label>
+                    <label className={labelClass}>Construction status <span className="text-red-500">*</span></label>
                     <select value={form.status} onChange={(e) => update('status', e.target.value)} className={inputClass}>
                       {STATUSES.map((s) => <option key={s.value} value={s.value}>{s.label}</option>)}
                     </select>
@@ -272,7 +325,7 @@ export default function DashboardProject() {
               <div className="space-y-4">
                 <div className="grid sm:grid-cols-2 gap-4">
                   <div>
-                    <label className={labelClass}>Locality</label>
+                    <label className={labelClass}>Locality <span className="text-red-500">*</span></label>
                     <select value={form.locality} onChange={(e) => update('locality', e.target.value)} className={inputClass}>
                       <option value="">Select a locality</option>
                       {HYDERABAD_LOCALITIES.map((l) => <option key={l} value={l}>{l}</option>)}
@@ -287,11 +340,11 @@ export default function DashboardProject() {
                 </div>
                 <div className="grid sm:grid-cols-2 gap-4">
                   <div>
-                    <label className={labelClass}>Price from (₹)</label>
+                    <label className={labelClass}>Price from (₹) <span className="text-red-500">*</span></label>
                     <input type="number" min="0" value={form.minPrice} onChange={(e) => update('minPrice', e.target.value)} placeholder="5000000" className={inputClass} />
                   </div>
                   <div>
-                    <label className={labelClass}>Price up to (₹)</label>
+                    <label className={labelClass}>Price up to (₹) <span className="text-red-500">*</span></label>
                     <input type="number" min="0" value={form.maxPrice} onChange={(e) => update('maxPrice', e.target.value)} placeholder="9000000" className={inputClass} />
                   </div>
                 </div>
@@ -321,7 +374,7 @@ export default function DashboardProject() {
                   <div className="pt-4 border-t border-ink-100 dark:border-white/10">
                     <label className={labelClass}>Upload Project Document (Brochure / Plans)</label>
                     <div className="mt-2">
-                      <label className="inline-flex items-center gap-2 px-4 py-2 bg-ink-50 dark:bg-slate-800 border border-ink-200 dark:border-slate-700 rounded-lg cursor-pointer hover:bg-ink-100">
+                      <label className="inline-flex items-center gap-2 px-4 py-2 bg-ink-50 dark:bg-[#14223A] border border-ink-200 dark:border-white/5 rounded-lg cursor-pointer hover:bg-ink-100">
                         <FiUploadCloud />
                         <span className="text-sm font-medium">Select File</span>
                         <input type="file" className="hidden" accept=".pdf,.png,.jpg,.jpeg" onChange={handleDocumentUpload} disabled={saving} />
@@ -336,15 +389,36 @@ export default function DashboardProject() {
             {step === 3 && (
               <div className="space-y-6">
                 {!editId ? (
-                  <div className="p-8 text-center text-ink-500 bg-ink-50 dark:bg-white dark:bg-slate-900/5 rounded-xl border border-ink-100 dark:border-white/10">
+                  <div className="p-8 text-center text-ink-500 bg-ink-50 dark:bg-white dark:bg-[#101D33] rounded-xl border border-ink-100 dark:border-white/10">
                     <FiLock className="mx-auto mb-3" size={32} />
                     <p className="font-medium">Save Project First</p>
                     <p className="text-sm mt-1">Advanced assets (Milestones, Floor Plans, Bank Partners) can only be added to an existing, saved project.</p>
                   </div>
                 ) : (
                   <>
-                    <div className="p-5 bg-ink-50 dark:bg-white dark:bg-slate-900/5 rounded-xl border border-ink-100 dark:border-white/10">
-                      <h3 className="font-semibold text-ink-900 dark:text-white mb-3">Project Milestones</h3>
+                    <div className="p-5 bg-ink-50 dark:bg-white dark:bg-[#101D33] rounded-xl border border-ink-100 dark:border-white/10 mb-6">
+                      <h3 className="font-semibold text-ink-900 dark:text-[#F5F7F6] mb-3">Project Images</h3>
+                      <div className="mb-4">
+                        <label className="inline-flex items-center gap-2 px-4 py-2 bg-brand-500 text-white rounded-lg cursor-pointer hover:bg-brand-600">
+                          <FiUploadCloud />
+                          <span className="text-sm font-medium">Upload Images</span>
+                          <input type="file" multiple className="hidden" accept="image/*" onChange={handleMediaUpload} disabled={saving} />
+                        </label>
+                      </div>
+                      {form.media.length > 0 && (
+                        <div className="grid grid-cols-4 sm:grid-cols-5 md:grid-cols-6 gap-2">
+                          {form.media.map((item, i) => (
+                            <div key={i} className="relative rounded-lg overflow-hidden h-20 bg-slate-100 dark:bg-[#14223A] group">
+                              <img src={item.url} alt="" className="w-full h-full object-cover" />
+                              <button type="button" onClick={() => setForm({ ...form, media: form.media.filter((_, j) => j !== i) })} className="absolute top-1 right-1 p-1 bg-red-500 text-white rounded-full z-10 opacity-0 group-hover:opacity-100 transition-opacity"><FiX size={12} /></button>
+                            </div>
+                          ))}
+                        </div>
+                      )}
+                    </div>
+
+                    <div className="p-5 bg-ink-50 dark:bg-white dark:bg-[#101D33] rounded-xl border border-ink-100 dark:border-white/10 mb-6">
+                      <h3 className="font-semibold text-ink-900 dark:text-[#F5F7F6] mb-3">Project Milestones</h3>
                       <div className="flex gap-2 mb-4">
                         <input type="text" placeholder="Title (e.g. Foundation Complete)" className={inputClass} value={newMilestone.title} onChange={e => setNewMilestone({...newMilestone, title: e.target.value})} />
                         <input type="date" className={inputClass} value={newMilestone.date} onChange={e => setNewMilestone({...newMilestone, date: e.target.value})} />
@@ -353,7 +427,7 @@ export default function DashboardProject() {
                       <div className="space-y-2">
                         {milestones.length === 0 && <p className="text-xs text-ink-400">No milestones yet.</p>}
                         {milestones.map((m, idx) => (
-                          <div key={idx} className="flex justify-between p-2 bg-white dark:bg-slate-800 rounded border border-ink-100 dark:border-slate-700 text-sm">
+                          <div key={idx} className="flex justify-between p-2 bg-white dark:bg-[#14223A] rounded border border-ink-100 dark:border-white/5 text-sm">
                             <span>{m.title}</span>
                             <span className="text-ink-400">{new Date(m.date).toLocaleDateString()}</span>
                           </div>
@@ -361,8 +435,8 @@ export default function DashboardProject() {
                       </div>
                     </div>
 
-                    <div className="p-5 bg-ink-50 dark:bg-white dark:bg-slate-900/5 rounded-xl border border-ink-100 dark:border-white/10">
-                      <h3 className="font-semibold text-ink-900 dark:text-white mb-3">Floor Plans</h3>
+                    <div className="p-5 bg-ink-50 dark:bg-white dark:bg-[#101D33] rounded-xl border border-ink-100 dark:border-white/10">
+                      <h3 className="font-semibold text-ink-900 dark:text-[#F5F7F6] mb-3">Floor Plans</h3>
                       <div className="flex gap-2 mb-4">
                         <input type="text" placeholder="Plan Name (e.g. 2BHK Layout)" className={inputClass} value={newFloorPlanName} onChange={e => setNewFloorPlanName(e.target.value)} />
                         <label className="px-4 py-2 bg-brand-500 text-white rounded-lg whitespace-nowrap cursor-pointer hover:bg-brand-600">
@@ -372,7 +446,7 @@ export default function DashboardProject() {
                       </div>
                       <div className="grid grid-cols-2 gap-2">
                         {floorPlans.map((fp, idx) => (
-                          <div key={idx} className="p-2 bg-white dark:bg-slate-800 rounded border border-ink-100 dark:border-slate-700 text-sm flex justify-between items-center">
+                          <div key={idx} className="p-2 bg-white dark:bg-[#14223A] rounded border border-ink-100 dark:border-white/5 text-sm flex justify-between items-center">
                             <span>{fp.name}</span>
                             <a href={fp.image} target="_blank" className="text-brand-500 text-xs">View</a>
                           </div>
@@ -380,15 +454,15 @@ export default function DashboardProject() {
                       </div>
                     </div>
 
-                    <div className="p-5 bg-ink-50 dark:bg-white dark:bg-slate-900/5 rounded-xl border border-ink-100 dark:border-white/10">
-                      <h3 className="font-semibold text-ink-900 dark:text-white mb-3">Bank Partners</h3>
+                    <div className="p-5 bg-ink-50 dark:bg-white dark:bg-[#101D33] rounded-xl border border-ink-100 dark:border-white/10">
+                      <h3 className="font-semibold text-ink-900 dark:text-[#F5F7F6] mb-3">Bank Partners</h3>
                       <div className="flex gap-2 mb-4">
                         <input type="text" placeholder="Bank Name (e.g. HDFC)" className={inputClass} value={newBankPartner.name} onChange={e => setNewBankPartner({...newBankPartner, name: e.target.value})} />
                         <button onClick={handleAddBankPartner} className="px-4 py-2 bg-brand-500 text-white rounded-lg whitespace-nowrap">Add</button>
                       </div>
                       <div className="flex flex-wrap gap-2">
                         {bankPartners.map((bp, idx) => (
-                          <span key={idx} className="px-3 py-1 bg-white dark:bg-slate-800 rounded-full border border-ink-100 dark:border-slate-700 text-xs font-medium">
+                          <span key={idx} className="px-3 py-1 bg-white dark:bg-[#14223A] rounded-full border border-ink-100 dark:border-white/5 text-xs font-medium">
                             {bp.name}
                           </span>
                         ))}
@@ -405,16 +479,15 @@ export default function DashboardProject() {
               <button
                 onClick={() => setStep((s) => Math.max(s - 1, 0))}
                 disabled={step === 0}
-                className="inline-flex items-center gap-2 px-4 py-2.5 rounded-lg border border-ink-200 dark:border-white/15 text-sm font-medium text-ink-600 dark:text-slate-300 disabled:opacity-40"
+                className="inline-flex items-center gap-2 px-4 py-2.5 rounded-lg border border-ink-200 dark:border-white/15 text-sm font-medium text-ink-600 dark:text-[#B4BFBA] disabled:opacity-40"
               >
                 <FiArrowLeft size={15} /> Back
               </button>
 
               {step < STEPS.length - 1 ? (
                 <button
-                  onClick={() => setStep((s) => s + 1)}
-                  disabled={!stepValid()}
-                  className="inline-flex items-center gap-2 px-5 py-2.5 rounded-lg bg-brand-500 text-white text-sm font-semibold hover:bg-brand-600 disabled:opacity-40"
+                  onClick={handleNext}
+                  className="inline-flex items-center gap-2 px-5 py-2.5 rounded-lg bg-brand-500 text-white text-sm font-semibold hover:bg-brand-600"
                 >
                   Next <FiArrowRight size={15} />
                 </button>

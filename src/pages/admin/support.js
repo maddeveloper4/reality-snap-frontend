@@ -61,8 +61,8 @@ export default function AdminSupportPage() {
       case 'open': return 'bg-amber-100 text-amber-700';
       case 'in_progress': return 'bg-blue-100 text-blue-700';
       case 'resolved': return 'bg-green-100 text-green-700';
-      case 'closed': return 'bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-300';
-      default: return 'bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-300';
+      case 'closed': return 'bg-slate-100 dark:bg-[#14223A] text-slate-700 dark:text-[#B4BFBA]';
+      default: return 'bg-slate-100 dark:bg-[#14223A] text-slate-700 dark:text-[#B4BFBA]';
     }
   };
 
@@ -115,8 +115,8 @@ export default function AdminSupportPage() {
         <main className="flex-1 p-6">
           <div className="mb-8 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
         <div>
-          <h1 className="text-2xl font-bold text-slate-900 dark:text-white mb-1">Support Tickets</h1>
-          <p className="text-sm text-slate-500 dark:text-slate-400">Manage and respond to user inquiries.</p>
+          <h1 className="text-2xl font-bold text-slate-900 dark:text-[#F5F7F6] mb-1">Support Tickets</h1>
+          <p className="text-sm text-slate-500 dark:text-[#B4BFBA]">Manage and respond to user inquiries.</p>
         </div>
         
         <div className="flex items-center gap-3">
@@ -127,7 +127,7 @@ export default function AdminSupportPage() {
               placeholder="Search tickets..." 
               value={searchQuery}
               onChange={(e) => setSearchQuery(e.target.value)}
-              className="pl-9 pr-4 py-2 border border-slate-200 dark:border-slate-700 rounded-lg text-sm bg-white dark:bg-slate-800 focus:outline-none focus:ring-2 focus:ring-brand-500" 
+              className="pl-9 pr-4 py-2 border border-slate-200 dark:border-white/5 rounded-lg text-sm bg-white dark:bg-[#14223A] focus:outline-none focus:ring-2 focus:ring-brand-500" 
             />
           </div>
           <div className="relative flex items-center">
@@ -135,7 +135,7 @@ export default function AdminSupportPage() {
             <select 
               value={statusFilter} 
               onChange={(e) => setStatusFilter(e.target.value)}
-              className="pl-9 pr-8 py-2 border border-slate-200 dark:border-slate-700 rounded-lg text-sm bg-white dark:bg-slate-800 focus:outline-none cursor-pointer appearance-none"
+              className="pl-9 pr-8 py-2 border border-slate-200 dark:border-white/5 rounded-lg text-sm bg-white dark:bg-[#14223A] focus:outline-none cursor-pointer appearance-none"
             >
               <option value="">All Statuses</option>
               <option value="open">Open</option>
@@ -147,32 +147,32 @@ export default function AdminSupportPage() {
         </div>
       </div>
 
-      <div className="flex gap-6 mb-4 border-b border-slate-200 dark:border-slate-700">
+      <div className="flex gap-6 mb-4 border-b border-slate-200 dark:border-white/5">
         <button 
           onClick={() => setActiveTab('all')} 
-          className={`pb-3 font-medium text-sm border-b-2 transition-colors ${activeTab === 'all' ? 'border-brand-600 text-brand-600' : 'border-transparent text-slate-500 dark:text-slate-400 hover:text-slate-700 dark:hover:text-slate-300'}`}
+          className={`pb-3 font-medium text-sm border-b-2 transition-colors ${activeTab === 'all' ? 'border-brand-600 text-brand-600' : 'border-transparent text-slate-500 dark:text-[#B4BFBA] hover:text-slate-700 dark:hover:text-slate-300'}`}
         >
           All Tickets
         </button>
         <button 
           onClick={() => setActiveTab('sla')} 
-          className={`pb-3 font-medium text-sm border-b-2 transition-colors flex items-center gap-2 ${activeTab === 'sla' ? 'border-red-600 text-red-600' : 'border-transparent text-slate-500 dark:text-slate-400 hover:text-slate-700 dark:hover:text-slate-300'}`}
+          className={`pb-3 font-medium text-sm border-b-2 transition-colors flex items-center gap-2 ${activeTab === 'sla' ? 'border-red-600 text-red-600' : 'border-transparent text-slate-500 dark:text-[#B4BFBA] hover:text-slate-700 dark:hover:text-slate-300'}`}
         >
           <FiAlertTriangle /> SLA Breached
         </button>
       </div>
 
-      <div className="bg-white dark:bg-slate-800 rounded-2xl border border-slate-200 dark:border-slate-700 overflow-hidden">
+      <div className="bg-white dark:bg-[#14223A] rounded-2xl border border-slate-200 dark:border-white/5 overflow-hidden">
         <div className="overflow-x-auto">
           <table className="w-full text-left text-sm">
-            <thead className="bg-slate-50 dark:bg-slate-900 border-b border-slate-200 dark:border-slate-700">
+            <thead className="bg-slate-50 dark:bg-[#14223A] border-b border-slate-200 dark:border-white/5">
               <tr>
-                <th className="px-6 py-4 font-medium text-slate-600 dark:text-slate-400">User</th>
-                <th className="px-6 py-4 font-medium text-slate-600 dark:text-slate-400">Subject</th>
-                <th className="px-6 py-4 font-medium text-slate-600 dark:text-slate-400">Category</th>
-                <th className="px-6 py-4 font-medium text-slate-600 dark:text-slate-400">Status</th>
-                <th className="px-6 py-4 font-medium text-slate-600 dark:text-slate-400">Updated</th>
-                <th className="px-6 py-4 font-medium text-slate-600 dark:text-slate-400 text-right">Actions</th>
+                <th className="px-6 py-4 font-medium text-slate-600 dark:text-[#B4BFBA]">User</th>
+                <th className="px-6 py-4 font-medium text-slate-600 dark:text-[#B4BFBA]">Subject</th>
+                <th className="px-6 py-4 font-medium text-slate-600 dark:text-[#B4BFBA]">Category</th>
+                <th className="px-6 py-4 font-medium text-slate-600 dark:text-[#B4BFBA]">Status</th>
+                <th className="px-6 py-4 font-medium text-slate-600 dark:text-[#B4BFBA]">Updated</th>
+                <th className="px-6 py-4 font-medium text-slate-600 dark:text-[#B4BFBA] text-right">Actions</th>
               </tr>
             </thead>
             <tbody className="divide-y divide-slate-100 dark:divide-slate-700/50">
@@ -186,22 +186,22 @@ export default function AdminSupportPage() {
                 </tr>
               ) : filteredTickets.length === 0 ? (
                 <tr>
-                  <td colSpan="6" className="p-16 text-center text-slate-500 dark:text-slate-400">
+                  <td colSpan="6" className="p-16 text-center text-slate-500 dark:text-[#B4BFBA]">
                     <FiMessageSquare className="mx-auto mb-3 text-slate-300" size={32} />
                     <p>No tickets found matching your criteria.</p>
                   </td>
                 </tr>
               ) : (
                 filteredTickets.map((ticket) => (
-                  <tr key={ticket._id} className="hover:bg-slate-50 dark:hover:bg-slate-700/30 transition-colors">
+                  <tr key={ticket._id} className="hover:bg-slate-50 dark:hover:bg-slate-700/30 transition-colors dark:bg-[var(--rt-bg-page)]">
                     <td className="px-6 py-4">
-                      <div className="font-medium text-slate-900 dark:text-white">{ticket.name}</div>
-                      <div className="text-xs text-slate-500 dark:text-slate-400">{ticket.email}</div>
+                      <div className="font-medium text-slate-900 dark:text-[#F5F7F6]">{ticket.name}</div>
+                      <div className="text-xs text-slate-500 dark:text-[#B4BFBA]">{ticket.email}</div>
                     </td>
                     <td className="px-6 py-4">
-                      <div className="font-medium text-slate-900 dark:text-white truncate max-w-xs">{ticket.subject}</div>
+                      <div className="font-medium text-slate-900 dark:text-[#F5F7F6] truncate max-w-xs">{ticket.subject}</div>
                     </td>
-                    <td className="px-6 py-4 text-slate-600 dark:text-slate-300 capitalize">
+                    <td className="px-6 py-4 text-slate-600 dark:text-[#B4BFBA] capitalize">
                       {ticket.category?.replace(/_/g, ' ')}
                     </td>
                     <td className="px-6 py-4">
@@ -216,7 +216,7 @@ export default function AdminSupportPage() {
                         <option value="closed">Closed</option>
                       </select>
                     </td>
-                    <td className="px-6 py-4 text-slate-500 dark:text-slate-400 text-xs whitespace-nowrap">
+                    <td className="px-6 py-4 text-slate-500 dark:text-[#B4BFBA] text-xs whitespace-nowrap">
                       <div>{new Date(ticket.updatedAt).toLocaleDateString()}</div>
                       {ticket.isEscalated && (
                          <div className="text-red-600 font-bold mt-1 flex items-center gap-1">
@@ -248,7 +248,7 @@ export default function AdminSupportPage() {
             <button
               onClick={() => setPage(Math.max(1, page - 1))}
               disabled={page <= 1}
-              className="w-9 h-9 flex items-center justify-center rounded-lg border border-slate-200 dark:border-slate-700 text-slate-500 dark:text-slate-400 hover:bg-slate-100 dark:hover:bg-slate-800 disabled:opacity-40 disabled:cursor-not-allowed transition-colors"
+              className="w-9 h-9 flex items-center justify-center rounded-lg border border-slate-200 dark:border-white/5 text-slate-500 dark:text-[#B4BFBA] hover:bg-slate-100 dark:hover:bg-slate-800 disabled:opacity-40 disabled:cursor-not-allowed transition-colors"
             >
               <FiChevronLeft size={16} />
             </button>
@@ -259,7 +259,7 @@ export default function AdminSupportPage() {
                 className={`w-9 h-9 flex items-center justify-center rounded-lg text-sm font-semibold transition-colors ${
                   page === i + 1
                     ? 'bg-brand-600 text-white'
-                    : 'border border-slate-200 dark:border-slate-700 text-slate-600 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-800'
+                    : 'border border-slate-200 dark:border-white/5 text-slate-600 dark:text-[#B4BFBA] hover:bg-slate-100 dark:hover:bg-slate-800'
                 }`}
               >
                 {i + 1}
@@ -268,7 +268,7 @@ export default function AdminSupportPage() {
             <button
               onClick={() => setPage(Math.min(totalPages, page + 1))}
               disabled={page >= totalPages}
-              className="w-9 h-9 flex items-center justify-center rounded-lg border border-slate-200 dark:border-slate-700 text-slate-500 dark:text-slate-400 hover:bg-slate-100 dark:hover:bg-slate-800 disabled:opacity-40 disabled:cursor-not-allowed transition-colors"
+              className="w-9 h-9 flex items-center justify-center rounded-lg border border-slate-200 dark:border-white/5 text-slate-500 dark:text-[#B4BFBA] hover:bg-slate-100 dark:hover:bg-slate-800 disabled:opacity-40 disabled:cursor-not-allowed transition-colors"
             >
               <FiChevronRight size={16} />
             </button>
@@ -279,21 +279,21 @@ export default function AdminSupportPage() {
 
       {/* Ticket Modal */}
       {selectedTicket && (
-        <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-slate-900/50 backdrop-blur-sm">
-          <div className="bg-white dark:bg-slate-800 rounded-2xl shadow-xl w-full max-w-3xl flex flex-col max-h-[90vh]">
+        <div className="fixed inset-0 z-[9999] flex items-center justify-center p-4 bg-slate-900/50 backdrop-blur-sm">
+          <div className="bg-white dark:bg-[#14223A] rounded-2xl shadow-xl w-full max-w-3xl flex flex-col max-h-[90vh]">
             
             {/* Header */}
-            <div className="flex items-center justify-between p-6 border-b border-slate-200 dark:border-slate-700">
+            <div className="flex items-center justify-between p-6 border-b border-slate-200 dark:border-white/5">
               <div>
-                <h2 className="text-xl font-bold text-slate-900 dark:text-white mb-1">{selectedTicket.subject}</h2>
-                <div className="flex items-center gap-3 text-sm text-slate-500 dark:text-slate-400">
+                <h2 className="text-xl font-bold text-slate-900 dark:text-[#F5F7F6] mb-1">{selectedTicket.subject}</h2>
+                <div className="flex items-center gap-3 text-sm text-slate-500 dark:text-[#B4BFBA]">
                   <span>#{selectedTicket._id.slice(-6).toUpperCase()}</span>
                   <span className={`px-2 py-0.5 rounded-full text-xs font-medium capitalize ${getStatusColor(selectedTicket.status)}`}>
                     {selectedTicket.status.replace('_', ' ')}
                   </span>
                 </div>
               </div>
-              <button onClick={() => setSelectedTicket(null)} className="p-2 text-slate-400 hover:bg-slate-100 dark:bg-slate-800 rounded-lg transition-colors">
+              <button onClick={() => setSelectedTicket(null)} className="p-2 text-slate-400 hover:bg-slate-100 dark:bg-[#14223A] rounded-lg transition-colors">
                 <FiX size={24} />
               </button>
             </div>
@@ -305,15 +305,15 @@ export default function AdminSupportPage() {
                   <div className="w-8 h-8 rounded-full bg-slate-200 dark:bg-slate-700 flex items-center justify-center"><FiUser /></div>
                   <div>
                     <div className="text-sm font-bold">{selectedTicket.name || 'User'}</div>
-                    <div className="text-xs text-slate-500 dark:text-slate-400">{new Date(selectedTicket.createdAt).toLocaleString()}</div>
+                    <div className="text-xs text-slate-500 dark:text-[#B4BFBA]">{new Date(selectedTicket.createdAt).toLocaleString()}</div>
                   </div>
                 </div>
-                <p className="text-slate-700 dark:text-slate-300 text-sm whitespace-pre-wrap">{selectedTicket.message}</p>
+                <p className="text-slate-700 dark:text-[#B4BFBA] text-sm whitespace-pre-wrap">{selectedTicket.message}</p>
               </div>
 
               {selectedTicket.responses?.map((msg, i) => (
                 <div key={i} className={`flex flex-col ${msg.senderType === 'admin' ? 'items-end' : 'items-start'}`}>
-                  <div className={`max-w-[80%] rounded-2xl p-4 ${msg.senderType === 'admin' ? 'bg-brand-600 text-white rounded-br-sm' : 'bg-slate-100 dark:bg-slate-700 text-slate-900 dark:text-white rounded-bl-sm'}`}>
+                  <div className={`max-w-[80%] rounded-2xl p-4 ${msg.senderType === 'admin' ? 'bg-brand-600 text-white rounded-br-sm' : 'bg-slate-100 dark:bg-slate-700 text-slate-900 dark:text-[#F5F7F6] rounded-bl-sm'}`}>
                     <div className="text-xs opacity-70 mb-1 font-medium">{msg.senderType === 'admin' ? 'Support Team' : (msg.senderName || selectedTicket.name || 'User')}</div>
                     <p className="text-sm whitespace-pre-wrap">{msg.message}</p>
                   </div>
@@ -324,14 +324,14 @@ export default function AdminSupportPage() {
 
             {/* Reply Form */}
             {(selectedTicket.status !== 'closed' && selectedTicket.status !== 'resolved') ? (
-              <form onSubmit={handleReply} className="p-6 border-t border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-900 rounded-b-2xl">
+              <form onSubmit={handleReply} className="p-6 border-t border-slate-200 dark:border-white/5 bg-slate-50 dark:bg-[#14223A] rounded-b-2xl">
                 <div className="flex items-end gap-4">
                   <div className="flex-1">
                     <textarea 
                       value={reply}
                       onChange={(e) => setReply(e.target.value)}
                       placeholder="Type your reply to the user..."
-                      className="w-full bg-white dark:bg-slate-800 border border-slate-200 dark:border-slate-700 rounded-xl px-4 py-3 text-sm focus:outline-none focus:ring-2 focus:ring-brand-500 resize-none h-24"
+                      className="w-full bg-white dark:bg-[#14223A] border border-slate-200 dark:border-white/5 rounded-xl px-4 py-3 text-sm focus:outline-none focus:ring-2 focus:ring-brand-500 resize-none h-24"
                     />
                   </div>
                   <button 
@@ -344,7 +344,7 @@ export default function AdminSupportPage() {
                 </div>
               </form>
             ) : (
-              <div className="p-6 border-t border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-900 rounded-b-2xl text-center text-slate-500 dark:text-slate-400 text-sm">
+              <div className="p-6 border-t border-slate-200 dark:border-white/5 bg-slate-50 dark:bg-[#14223A] rounded-b-2xl text-center text-slate-500 dark:text-[#B4BFBA] text-sm">
                 This ticket is {selectedTicket.status} and cannot receive new replies.
               </div>
             )}

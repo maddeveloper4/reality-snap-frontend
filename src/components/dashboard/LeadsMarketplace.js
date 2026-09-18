@@ -51,17 +51,17 @@ export default function LeadsMarketplace({ onPurchaseSuccess }) {
     return (
       <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
         {[...Array(6)].map((_, i) => (
-          <div key={i} className="bg-white dark:bg-slate-900 rounded-xl border border-slate-200 dark:border-slate-800 p-5 h-48 animate-pulse">
+          <div key={i} className="bg-white dark:bg-[#14223A] rounded-xl border border-slate-200 dark:border-white/5 p-5 h-48 animate-pulse">
             <div className="flex gap-4 mb-4">
-              <div className="w-12 h-12 bg-slate-200 dark:bg-slate-800 rounded-full"></div>
+              <div className="w-12 h-12 bg-slate-200 dark:bg-[#14223A] rounded-full"></div>
               <div className="flex-1 space-y-2 py-1">
-                <div className="h-4 bg-slate-200 dark:bg-slate-800 rounded w-3/4"></div>
-                <div className="h-3 bg-slate-200 dark:bg-slate-800 rounded w-1/2"></div>
+                <div className="h-4 bg-slate-200 dark:bg-[#14223A] rounded w-3/4"></div>
+                <div className="h-3 bg-slate-200 dark:bg-[#14223A] rounded w-1/2"></div>
               </div>
             </div>
             <div className="space-y-3">
-              <div className="h-3 bg-slate-200 dark:bg-slate-800 rounded w-full"></div>
-              <div className="h-3 bg-slate-200 dark:bg-slate-800 rounded w-5/6"></div>
+              <div className="h-3 bg-slate-200 dark:bg-[#14223A] rounded w-full"></div>
+              <div className="h-3 bg-slate-200 dark:bg-[#14223A] rounded w-5/6"></div>
             </div>
           </div>
         ))}
@@ -71,10 +71,10 @@ export default function LeadsMarketplace({ onPurchaseSuccess }) {
 
   if (leads.length === 0) {
     return (
-      <div className="text-center py-20 bg-white dark:bg-slate-900 rounded-xl border border-dashed border-slate-300 dark:border-slate-700">
+      <div className="text-center py-20 bg-white dark:bg-[#14223A] rounded-xl border border-dashed border-slate-300 dark:border-white/5">
         <FiUnlock className="mx-auto text-brand-300 dark:text-brand-900 mb-4" size={48} />
         <h3 className="text-lg font-bold text-slate-900 dark:text-white mb-2">Marketplace is Empty</h3>
-        <p className="text-slate-500 dark:text-slate-400 max-w-sm mx-auto">
+        <p className="text-slate-500 dark:text-[#B4BFBA] max-w-sm mx-auto">
           There are currently no new leads available in the marketplace. Check back later!
         </p>
       </div>
@@ -84,7 +84,7 @@ export default function LeadsMarketplace({ onPurchaseSuccess }) {
   return (
     <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
       {leads.map((lead) => (
-        <div key={lead._id} className="bg-white dark:bg-slate-900 rounded-[16px] border border-slate-200 dark:border-slate-800 p-6 shadow-sm hover:shadow-md transition-shadow flex flex-col h-full relative overflow-hidden group">
+        <div key={lead._id} className="bg-white dark:bg-[#14223A] rounded-[16px] border border-slate-200 dark:border-white/5 p-6 shadow-sm hover:shadow-md transition-shadow flex flex-col h-full relative overflow-hidden group">
           {/* Top accent line */}
           <div className="absolute top-0 left-0 right-0 h-1 bg-gradient-to-r from-brand-500 to-blue-500 opacity-50 group-hover:opacity-100 transition-opacity"></div>
           
@@ -95,7 +95,7 @@ export default function LeadsMarketplace({ onPurchaseSuccess }) {
               </div>
               <div>
                 <h4 className="font-bold text-slate-900 dark:text-white text-sm">Verified Buyer</h4>
-                <p className="text-[11px] text-slate-500 dark:text-slate-400 font-medium">Added {timeAgo(lead.createdAt)}</p>
+                <p className="text-[11px] text-slate-500 dark:text-[#B4BFBA] font-medium">Added {timeAgo(lead.createdAt)}</p>
               </div>
             </div>
             
@@ -108,13 +108,13 @@ export default function LeadsMarketplace({ onPurchaseSuccess }) {
 
           {/* Anonymized Details */}
           <div className="space-y-4 flex-1">
-            <div className="bg-slate-50 dark:bg-slate-800/50 p-4 rounded-xl border border-slate-100 dark:border-slate-800 space-y-3">
+            <div className="bg-slate-50 dark:bg-[#14223A]/50 p-4 rounded-xl border border-slate-100 dark:border-white/5 space-y-3">
               {lead.propertyType && (
                 <div className="flex items-start gap-3">
                   <FiHome className="text-slate-400 mt-0.5" size={14} />
                   <div>
                     <p className="text-[10px] uppercase font-bold text-slate-400 tracking-wider">Looking for</p>
-                    <p className="text-sm font-semibold text-slate-700 dark:text-slate-300 capitalize">{lead.propertyType}</p>
+                    <p className="text-sm font-semibold text-slate-700 dark:text-[#B4BFBA] capitalize">{lead.propertyType}</p>
                   </div>
                 </div>
               )}
@@ -124,7 +124,7 @@ export default function LeadsMarketplace({ onPurchaseSuccess }) {
                   <FiMapPin className="text-slate-400 mt-0.5" size={14} />
                   <div>
                     <p className="text-[10px] uppercase font-bold text-slate-400 tracking-wider">Location</p>
-                    <p className="text-sm font-semibold text-slate-700 dark:text-slate-300">{lead.location}</p>
+                    <p className="text-sm font-semibold text-slate-700 dark:text-[#B4BFBA]">{lead.location}</p>
                   </div>
                 </div>
               )}
@@ -134,7 +134,7 @@ export default function LeadsMarketplace({ onPurchaseSuccess }) {
                   <FiDollarSign className="text-slate-400 mt-0.5" size={14} />
                   <div>
                     <p className="text-[10px] uppercase font-bold text-slate-400 tracking-wider">Budget</p>
-                    <p className="text-sm font-semibold text-slate-700 dark:text-slate-300">{lead.budget}</p>
+                    <p className="text-sm font-semibold text-slate-700 dark:text-[#B4BFBA]">{lead.budget}</p>
                   </div>
                 </div>
               )}
@@ -144,7 +144,7 @@ export default function LeadsMarketplace({ onPurchaseSuccess }) {
                   <FiCheckCircle className="text-slate-400 mt-0.5" size={14} />
                   <div>
                     <p className="text-[10px] uppercase font-bold text-slate-400 tracking-wider">Requirement</p>
-                    <p className="text-sm font-medium text-slate-600 dark:text-slate-400 line-clamp-2 leading-relaxed">{lead.message}</p>
+                    <p className="text-sm font-medium text-slate-600 dark:text-[#B4BFBA] line-clamp-2 leading-relaxed">{lead.message}</p>
                   </div>
                 </div>
               )}

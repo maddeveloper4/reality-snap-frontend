@@ -34,32 +34,26 @@ export default function AuctionTimer({ startTime, endTime, status }) {
   }, [startTime, endTime, status]);
 
   if (status === 'sold' || status === 'completed') {
-    return <div className="text-center font-bold text-slate-500 dark:text-slate-400 py-4">Auction Ended</div>;
+    return <div className="text-center font-bold text-slate-500 dark:text-[#B4BFBA] py-4">Auction Ended</div>;
   }
 
   return (
-    <div>
-      <p className="text-xs text-slate-500 dark:text-slate-400 font-bold mb-2 uppercase tracking-wider">{status === 'upcoming' ? 'Time until auction' : 'Time remaining'}</p>
-      <div className="flex justify-between items-center bg-brand-50 rounded-xl p-3 border border-brand-100">
-        <div className="text-center flex-1">
-          <p className="text-xl font-bold text-brand-600">{String(timeLeft.days).padStart(2, '0')}</p>
-          <p className="text-[10px] uppercase font-bold text-brand-600/70 mt-1">Days</p>
-        </div>
-        <div className="w-px h-8 bg-brand-200"></div>
-        <div className="text-center flex-1">
-          <p className="text-xl font-bold text-brand-600">{String(timeLeft.hours).padStart(2, '0')}</p>
-          <p className="text-[10px] uppercase font-bold text-brand-600/70 mt-1">Hours</p>
-        </div>
-        <div className="w-px h-8 bg-brand-200"></div>
-        <div className="text-center flex-1">
-          <p className="text-xl font-bold text-brand-600">{String(timeLeft.mins).padStart(2, '0')}</p>
-          <p className="text-[10px] uppercase font-bold text-brand-600/70 mt-1">Mins</p>
-        </div>
-        <div className="w-px h-8 bg-brand-200"></div>
-        <div className="text-center flex-1">
-          <p className="text-xl font-bold text-slate-400">{String(timeLeft.secs).padStart(2, '0')}</p>
-          <p className="text-[10px] uppercase font-bold text-slate-400 mt-1">Secs</p>
-        </div>
+    <div className="flex justify-between items-center w-full gap-3">
+      <div className="flex-1 flex flex-col items-center justify-center py-[12px] rounded-[12px] border border-[#E2E8F0] shadow-[0px_2px_8px_rgba(0,0,0,0.04)] bg-white">
+        <span className="text-[22px] font-bold text-[#FF3B30] leading-none mb-1">{String(timeLeft.days).padStart(2, '0')}</span>
+        <span className="text-[14px] font-semibold text-[#1D293D]">Days</span>
+      </div>
+      <div className="flex-1 flex flex-col items-center justify-center py-[12px] rounded-[12px] border border-[#E2E8F0] shadow-[0px_2px_8px_rgba(0,0,0,0.04)] bg-white">
+        <span className="text-[22px] font-bold text-[#FF3B30] leading-none mb-1">{String(timeLeft.hours).padStart(2, '0')}</span>
+        <span className="text-[14px] font-semibold text-[#1D293D]">Hours</span>
+      </div>
+      <div className="flex-1 flex flex-col items-center justify-center py-[12px] rounded-[12px] border border-[#E2E8F0] shadow-[0px_2px_8px_rgba(0,0,0,0.04)] bg-white">
+        <span className="text-[22px] font-bold text-[#FF3B30] leading-none mb-1">{String(timeLeft.mins).padStart(2, '0')}</span>
+        <span className="text-[14px] font-semibold text-[#1D293D]">Min</span>
+      </div>
+      <div className="flex-1 flex flex-col items-center justify-center py-[12px] rounded-[12px] border border-[#E2E8F0] shadow-[0px_2px_8px_rgba(0,0,0,0.04)] bg-white">
+        <span className="text-[22px] font-bold text-[#FF3B30] leading-none mb-1">{String(timeLeft.secs).padStart(2, '0')}</span>
+        <span className="text-[14px] font-semibold text-[#1D293D]">Sec</span>
       </div>
     </div>
   );

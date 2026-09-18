@@ -143,55 +143,55 @@ export default function AdminRoleEditor() {
         
         <main className="flex-1 p-6 lg:p-8 max-w-5xl mx-auto w-full">
           <div className="mb-6 flex items-center gap-4">
-            <Link href="/admin/roles" className="w-10 h-10 rounded-full bg-white dark:bg-slate-800 border border-slate-200 dark:border-slate-700 flex items-center justify-center text-slate-500 dark:text-slate-400 hover:text-brand-600 hover:border-brand-200 transition-colors">
+            <Link href="/admin/roles" className="w-10 h-10 rounded-full bg-white dark:bg-[#14223A] border border-slate-200 dark:border-white/5 flex items-center justify-center text-slate-500 dark:text-[#B4BFBA] hover:text-brand-600 hover:border-brand-200 transition-colors">
               <FiArrowLeft />
             </Link>
             <div>
-              <h1 className="text-2xl font-bold text-slate-900 dark:text-white flex items-center gap-2">
+              <h1 className="text-2xl font-bold text-slate-900 dark:text-[#F5F7F6] flex items-center gap-2">
                 <FiShield className="text-brand-600" /> {isNew ? 'Create New Role' : 'Edit Role'}
               </h1>
-              <p className="text-sm text-slate-500 dark:text-slate-400">{isNew ? 'Define a new RBAC role and its permissions.' : 'Modify role details and access capabilities.'}</p>
+              <p className="text-sm text-slate-500 dark:text-[#B4BFBA]">{isNew ? 'Define a new RBAC role and its permissions.' : 'Modify role details and access capabilities.'}</p>
             </div>
           </div>
 
           <form onSubmit={handleSubmit} className="space-y-6">
             
             {/* General Info */}
-            <div className="bg-white dark:bg-slate-800 rounded-2xl border border-slate-200 dark:border-slate-700 p-6 shadow-sm">
-              <h3 className="text-lg font-bold text-slate-900 dark:text-white mb-4">Role Information</h3>
+            <div className="bg-white dark:bg-[#14223A] rounded-2xl border border-slate-200 dark:border-white/5 p-6 shadow-sm">
+              <h3 className="text-lg font-bold text-slate-900 dark:text-[#F5F7F6] mb-4">Role Information</h3>
               <div className="grid md:grid-cols-2 gap-6">
                 <div>
-                  <label className="block text-sm font-medium text-slate-700 dark:text-slate-300 mb-1">Role Name</label>
+                  <label className="block text-sm font-medium text-slate-700 dark:text-[#B4BFBA] mb-1">Role Name</label>
                   <input
                     type="text"
                     required
                     disabled={formData.isSystem}
                     value={formData.name}
                     onChange={(e) => setFormData({...formData, name: e.target.value, slug: e.target.value.toLowerCase().replace(/[^a-z0-9]+/g, '-')})}
-                    className="w-full px-4 py-2.5 rounded-xl border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-900 focus:outline-none focus:border-brand-500 disabled:bg-slate-50 dark:bg-slate-800/50 disabled:text-slate-500 dark:text-slate-400"
+                    className="w-full px-4 py-2.5 rounded-xl border border-slate-200 dark:border-white/5 bg-white dark:bg-[#14223A] focus:outline-none focus:border-brand-500 disabled:bg-slate-50 dark:bg-[#14223A]/50 disabled:text-slate-500 dark:text-[#B4BFBA]"
                     placeholder="e.g. Content Moderator"
                   />
                 </div>
                 <div>
-                  <label className="block text-sm font-medium text-slate-700 dark:text-slate-300 mb-1">Slug Identifier</label>
+                  <label className="block text-sm font-medium text-slate-700 dark:text-[#B4BFBA] mb-1">Slug Identifier</label>
                   <input
                     type="text"
                     required
                     disabled={formData.isSystem || !isNew}
                     value={formData.slug}
                     onChange={(e) => setFormData({...formData, slug: e.target.value.toLowerCase().replace(/[^a-z0-9-]+/g, '')})}
-                    className="w-full px-4 py-2.5 rounded-xl border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-900/50 text-slate-500 dark:text-slate-400 focus:outline-none disabled:cursor-not-allowed"
+                    className="w-full px-4 py-2.5 rounded-xl border border-slate-200 dark:border-white/5 bg-slate-50 dark:bg-[#101D33] text-slate-500 dark:text-[#B4BFBA] focus:outline-none disabled:cursor-not-allowed"
                     placeholder="e.g. content-moderator"
                   />
                 </div>
                 <div className="md:col-span-2">
-                  <label className="block text-sm font-medium text-slate-700 dark:text-slate-300 mb-1">Description</label>
+                  <label className="block text-sm font-medium text-slate-700 dark:text-[#B4BFBA] mb-1">Description</label>
                   <input
                     type="text"
                     disabled={formData.isSystem}
                     value={formData.description}
                     onChange={(e) => setFormData({...formData, description: e.target.value})}
-                    className="w-full px-4 py-2.5 rounded-xl border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-900 focus:outline-none focus:border-brand-500 disabled:bg-slate-50 dark:bg-slate-800/50 disabled:text-slate-500 dark:text-slate-400"
+                    className="w-full px-4 py-2.5 rounded-xl border border-slate-200 dark:border-white/5 bg-white dark:bg-[#14223A] focus:outline-none focus:border-brand-500 disabled:bg-slate-50 dark:bg-[#14223A]/50 disabled:text-slate-500 dark:text-[#B4BFBA]"
                     placeholder="Brief description of what users with this role can do..."
                   />
                 </div>
@@ -199,14 +199,14 @@ export default function AdminRoleEditor() {
             </div>
 
             {/* Permissions Matrix */}
-            <div className="bg-white dark:bg-slate-800 rounded-2xl border border-slate-200 dark:border-slate-700 overflow-hidden shadow-sm">
-              <div className="p-6 border-b border-slate-200 dark:border-slate-700 flex justify-between items-center">
+            <div className="bg-white dark:bg-[#14223A] rounded-2xl border border-slate-200 dark:border-white/5 overflow-hidden shadow-sm">
+              <div className="p-6 border-b border-slate-200 dark:border-white/5 flex justify-between items-center">
                 <div>
-                  <h3 className="text-lg font-bold text-slate-900 dark:text-white">Permissions Matrix</h3>
-                  <p className="text-sm text-slate-500 dark:text-slate-400 mt-1">Toggle the capabilities this role should possess across different platform modules.</p>
+                  <h3 className="text-lg font-bold text-slate-900 dark:text-[#F5F7F6]">Permissions Matrix</h3>
+                  <p className="text-sm text-slate-500 dark:text-[#B4BFBA] mt-1">Toggle the capabilities this role should possess across different platform modules.</p>
                 </div>
                 {!formData.isSystem && (
-                  <button type="button" onClick={handleGlobalSelectAll} className="px-4 py-2 bg-slate-100 dark:bg-slate-700 text-slate-700 dark:text-slate-200 rounded-lg text-sm font-medium hover:bg-slate-200 dark:hover:bg-slate-600 transition">
+                  <button type="button" onClick={handleGlobalSelectAll} className="px-4 py-2 bg-slate-100 dark:bg-slate-700 text-slate-700 dark:text-[#F5F7F6] rounded-lg text-sm font-medium hover:bg-slate-200 dark:hover:bg-slate-600 transition">
                     Toggle All Permissions
                   </button>
                 )}
@@ -214,9 +214,9 @@ export default function AdminRoleEditor() {
               <div className="p-6">
                 <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
                   {Object.entries(formData.permissions).map(([moduleName, actions]) => (
-                    <div key={moduleName} className="border border-slate-200 dark:border-slate-700 rounded-xl p-4 bg-slate-50 dark:bg-slate-900/50">
-                      <div className="flex justify-between items-center mb-4 border-b border-slate-200 dark:border-slate-700 pb-2">
-                        <h4 className="font-bold text-slate-800 dark:text-slate-200 capitalize">{moduleName.replace(/([A-Z])/g, ' $1').trim()}</h4>
+                    <div key={moduleName} className="border border-slate-200 dark:border-white/5 rounded-xl p-4 bg-slate-50 dark:bg-[#101D33]">
+                      <div className="flex justify-between items-center mb-4 border-b border-slate-200 dark:border-white/5 pb-2">
+                        <h4 className="font-bold text-slate-800 dark:text-[#F5F7F6] capitalize">{moduleName.replace(/([A-Z])/g, ' $1').trim()}</h4>
                         {!formData.isSystem && (
                           <button 
                             type="button" 
@@ -235,9 +235,9 @@ export default function AdminRoleEditor() {
                               disabled={formData.isSystem}
                               checked={isEnabled}
                               onChange={() => handleTogglePermission(moduleName, action)}
-                              className="w-4 h-4 rounded border-slate-300 dark:border-slate-700 text-brand-600 focus:ring-brand-500 disabled:cursor-not-allowed"
+                              className="w-4 h-4 rounded border-slate-300 dark:border-white/5 text-brand-600 focus:ring-brand-500 disabled:cursor-not-allowed"
                             />
-                            <span className="capitalize text-slate-600 dark:text-slate-400">{action.replace(/([A-Z])/g, ' $1').trim()}</span>
+                            <span className="capitalize text-slate-600 dark:text-[#B4BFBA]">{action.replace(/([A-Z])/g, ' $1').trim()}</span>
                           </label>
                         ))}
                       </div>
@@ -251,7 +251,7 @@ export default function AdminRoleEditor() {
             <div className="flex justify-end gap-4">
               <Link
                 href="/admin/roles"
-                className="px-6 py-2.5 rounded-xl font-medium text-slate-600 dark:text-slate-400 hover:bg-slate-100 dark:bg-slate-800 transition-colors"
+                className="px-6 py-2.5 rounded-xl font-medium text-slate-600 dark:text-[#B4BFBA] hover:bg-slate-100 dark:bg-[#14223A] transition-colors"
               >
                 Cancel
               </Link>

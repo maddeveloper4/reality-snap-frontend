@@ -6,7 +6,7 @@ import { MdPool, MdOutlineBalcony, MdOutlineStorefront } from 'react-icons/md';
 export default function PropertyAmenities({ amenities }) {
   if (!amenities?.length) return null;
   return (
-    <div className="bg-white dark:bg-slate-900 rounded-[20px] shadow-[0_2px_10px_rgba(0,0,0,0.03)] border border-slate-100 dark:border-slate-800/50 p-6 md:p-8 mt-6">
+    <div className="bg-white dark:bg-[#14223A] rounded-[20px] shadow-[0_2px_10px_rgba(0,0,0,0.03)] border border-slate-100 dark:border-white/5 p-6 md:p-8 mt-6">
       <h3 className="text-lg font-extrabold text-[#1D293D] mb-6">Key Amenities</h3>
       <ul className="space-y-5">
         {amenities.slice(0, 6).map((amenity, i) => {

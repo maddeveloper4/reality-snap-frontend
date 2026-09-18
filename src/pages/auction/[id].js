@@ -31,7 +31,7 @@ const loadRazorpay = () =>
 
 const PropertyMap = dynamic(() => import('@/components/map/PropertyMap'), {
   ssr: false,
-  loading: () => <div className="h-full w-full bg-slate-100 dark:bg-slate-800 animate-pulse" />,
+  loading: () => <div className="h-full w-full bg-slate-100 dark:bg-[#14223A] animate-pulse" />,
 });
 
 export default function AuctionDetailPage() {
@@ -114,7 +114,7 @@ export default function AuctionDetailPage() {
         key: process.env.NEXT_PUBLIC_RAZORPAY_KEY,
         amount: Math.round(emdAmount * 100),
         currency: 'INR',
-        name: 'Reality Snap',
+        name: 'Realto',
         description: `EMD for Auction ${auction.auctionId || auction._id}`,
         handler: async (response) => {
           try {
@@ -154,7 +154,7 @@ export default function AuctionDetailPage() {
         key: process.env.NEXT_PUBLIC_RAZORPAY_KEY,
         amount: Math.round(remainingBalance * 100),
         currency: 'INR',
-        name: 'Reality Snap',
+        name: 'Realto',
         description: `Escrow Settlement for Auction ${auction.auctionId || auction._id}`,
         handler: async (response) => {
           try {
@@ -216,7 +216,7 @@ export default function AuctionDetailPage() {
     }
   };
 
-  if (loading) return <div className="min-h-screen pt-32 flex items-center justify-center text-slate-500 dark:text-slate-400 font-bold text-xl">Loading auction details...</div>;
+  if (loading) return <div className="min-h-screen pt-32 flex items-center justify-center text-slate-500 dark:text-[#B4BFBA] font-bold text-xl">Loading auction details...</div>;
   if (!auction) return <div className="min-h-screen pt-32 flex items-center justify-center text-red-500 font-bold text-xl">Auction not found!</div>;
 
   const title = auction.property?.title || 'Auction Property';
@@ -228,7 +228,7 @@ export default function AuctionDetailPage() {
   return (
     <div className="bg-white min-h-screen pb-20 relative flex flex-col items-center">
       <Head>
-        <title>{title} | Reality Snap Auctions</title>
+        <title>{title} | Realto Auctions</title>
       </Head>
 
       {/* Left Sidebar */}

@@ -97,7 +97,7 @@ export default function AdminBackups() {
   return (
     <div className="min-h-screen bg-slate-50 dark:bg-ink-950 flex flex-col">
       <Head>
-        <title>Database Backups - Admin | Reality Snap</title>
+        <title>Database Backups - Admin | Realto</title>
       </Head>
       
       <Navbar />
@@ -108,7 +108,7 @@ export default function AdminBackups() {
         <main className="flex-1 p-4 md:p-8 overflow-y-auto">
           <div className="flex flex-col md:flex-row justify-between items-start md:items-center mb-8 gap-4">
             <div>
-              <h1 className="text-2xl font-bold text-ink-900 dark:text-white flex items-center gap-2">
+              <h1 className="text-2xl font-bold text-ink-900 dark:text-[#F5F7F6] flex items-center gap-2">
                 <FiHardDrive className="text-brand-600" /> Database Backups
               </h1>
               <p className="text-ink-500 dark:text-ink-400 text-sm mt-1">
@@ -134,7 +134,7 @@ export default function AdminBackups() {
             </div>
           </div>
 
-          <div className="bg-white dark:bg-ink-900 rounded-2xl shadow-sm border border-ink-200 dark:border-ink-800 overflow-hidden">
+          <div className="bg-white dark:bg-[#14223A] rounded-2xl shadow-sm border border-ink-200 dark:border-ink-800 overflow-hidden">
             <div className="overflow-x-auto">
               <table className="w-full text-left text-sm text-ink-600 dark:text-ink-300">
                 <thead className="bg-ink-50 dark:bg-ink-800/50 text-ink-800 dark:text-ink-200 uppercase text-xs">
@@ -153,7 +153,7 @@ export default function AdminBackups() {
                   ) : (
                     backups.map((backup) => (
                       <tr key={backup.filename} className="hover:bg-ink-50 dark:hover:bg-ink-800/30 transition">
-                        <td className="px-6 py-4 font-medium text-ink-900 dark:text-white flex items-center gap-2">
+                        <td className="px-6 py-4 font-medium text-ink-900 dark:text-[#F5F7F6] flex items-center gap-2">
                           <FiHardDrive className="text-brand-500 shrink-0" />
                           <span className="truncate max-w-[200px] md:max-w-[400px]">{backup.filename}</span>
                         </td>
@@ -202,14 +202,14 @@ export default function AdminBackups() {
 
       {/* Confirmation Modal */}
       {confirmModal.show && (
-        <div className="fixed inset-0 z-[100] flex items-center justify-center p-4 bg-ink-900/50 backdrop-blur-sm">
-          <div className="bg-white dark:bg-ink-900 rounded-2xl p-6 max-w-md w-full shadow-2xl border border-ink-100 dark:border-ink-800">
+        <div className="fixed inset-0 z-[9999] flex items-center justify-center p-4 bg-ink-900/50 backdrop-blur-sm">
+          <div className="bg-white dark:bg-[#14223A] rounded-2xl p-6 max-w-md w-full shadow-2xl border border-ink-100 dark:border-ink-800">
             <div className="flex items-start gap-4">
               <div className={`p-3 rounded-full ${confirmModal.action === 'delete' ? 'bg-red-100 text-red-600 dark:bg-red-500/20' : 'bg-orange-100 text-orange-600 dark:bg-orange-500/20'}`}>
                 {confirmModal.action === 'delete' ? <FiTrash2 size={24} /> : <FiAlertCircle size={24} />}
               </div>
               <div>
-                <h3 className="text-lg font-bold text-ink-900 dark:text-white mb-2 capitalize">
+                <h3 className="text-lg font-bold text-ink-900 dark:text-[#F5F7F6] mb-2 capitalize">
                   {confirmModal.action} Backup
                 </h3>
                 <p className="text-ink-600 dark:text-ink-400 text-sm leading-relaxed mb-6">

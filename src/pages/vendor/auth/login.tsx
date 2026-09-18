@@ -52,7 +52,7 @@ export default function VendorLogin() {
   return (
     <>
       <Head>
-        <title>Vendor Portal | Reality Snap</title>
+        <title>Vendor Portal | Realto</title>
       </Head>
       <div className="min-h-screen flex bg-white dark:bg-slate-900 font-sans overflow-hidden">
         
@@ -70,7 +70,7 @@ export default function VendorLogin() {
                 <div className="w-10 h-10 bg-[#0E9B00] rounded-xl flex items-center justify-center">
                   <span className="text-white text-xl">R</span>
                 </div>
-                Reality Snap
+                Realto
               </Link>
             </div>
             
@@ -103,7 +103,7 @@ export default function VendorLogin() {
             <div className="w-8 h-8 bg-[#0E9B00] rounded-lg flex items-center justify-center">
               <span className="text-white text-sm">R</span>
             </div>
-            Reality Snap
+            Realto
           </Link>
 
           <div className="w-full max-w-md">
@@ -125,18 +125,18 @@ export default function VendorLogin() {
 
               <div className="space-y-5">
                 <div>
-                  <label className="block text-sm font-bold text-[#1D293D] mb-2">Email Address</label>
+                  <label className="block text-sm font-bold text-[#1D293D] mb-2">Email Address or Role ID</label>
                   <div className="relative group">
                     <div className="absolute inset-y-0 left-0 pl-4 flex items-center pointer-events-none text-[#626A78] group-focus-within:text-[#0E9B00] transition-colors">
                       <FiMail size={18} />
                     </div>
                     <input
                       name="email"
-                      type="email"
+                      type="text"
                       required
                       value={form.email}
                       onChange={handleChange}
-                      placeholder="Enter your email"
+                      placeholder="Enter your email or ID"
                       className="w-full pl-12 pr-4 py-3.5 bg-[#F4F6F9] border-2 border-transparent focus:border-[#0E9B00]/30 focus:bg-white dark:bg-slate-900 rounded-xl text-sm font-medium text-[#1D293D] outline-none transition-all placeholder:text-[#94A3B8]"
                     />
                   </div>

@@ -72,13 +72,13 @@ export default function SavedSearchesPage() {
 
   return (
     <>
-      <Head><title>Saved Searches · Reality Snap Dashboard</title></Head>
+      <Head><title>Saved Searches · Realto Dashboard</title></Head>
       <div className="p-8">
         <div className="max-w-6xl mx-auto">
           <div className="mb-8 flex items-center justify-between">
                 <div>
-                  <h1 className="text-3xl font-bold text-slate-900 dark:text-white">Saved Searches</h1>
-                  <p className="text-slate-500 dark:text-slate-400 mt-1">Manage your saved map filters and alerts</p>
+                  <h1 className="text-3xl font-bold text-slate-900 dark:text-[#F5F7F6]">Saved Searches</h1>
+                  <p className="text-slate-500 dark:text-[#B4BFBA] mt-1">Manage your saved map filters and alerts</p>
                 </div>
                 <Link href="/properties" className="px-4 py-2 bg-brand-600 hover:bg-brand-700 text-white font-medium rounded-lg transition-colors flex items-center gap-2 text-sm">
                   <FiSearch /> New Search
@@ -87,15 +87,15 @@ export default function SavedSearchesPage() {
 
               {loading ? (
                 <div className="animate-pulse space-y-4">
-                  {[1, 2, 3].map(i => <div key={i} className="h-24 bg-slate-200 dark:bg-slate-800 rounded-xl w-full"></div>)}
+                  {[1, 2, 3].map(i => <div key={i} className="h-24 bg-slate-200 dark:bg-[#14223A] rounded-xl w-full"></div>)}
                 </div>
               ) : searches.length === 0 ? (
-                <div className="bg-white dark:bg-slate-800 rounded-2xl border border-slate-200 dark:border-slate-700 p-12 text-center">
+                <div className="bg-white dark:bg-[#14223A] rounded-2xl border border-slate-200 dark:border-white/5 p-12 text-center">
                   <div className="w-16 h-16 bg-brand-50 dark:bg-brand-900/20 text-brand-600 rounded-full flex items-center justify-center mx-auto mb-4">
                     <FiSearch size={28} />
                   </div>
-                  <h3 className="text-xl font-bold text-slate-900 dark:text-white mb-2">No saved searches</h3>
-                  <p className="text-slate-500 dark:text-slate-400 mb-6 max-w-sm mx-auto">
+                  <h3 className="text-xl font-bold text-slate-900 dark:text-[#F5F7F6] mb-2">No saved searches</h3>
+                  <p className="text-slate-500 dark:text-[#B4BFBA] mb-6 max-w-sm mx-auto">
                     You haven&apos;t saved any map filters yet. Save your favorite criteria to get alerts for new properties.
                   </p>
                   <Link href="/properties" className="inline-flex items-center gap-2 px-6 py-3 bg-brand-600 text-white rounded-xl font-medium hover:bg-brand-700 transition">
@@ -105,25 +105,25 @@ export default function SavedSearchesPage() {
               ) : (
                 <div className="grid gap-4">
                   {searches.map(search => (
-                    <div key={search._id} className="bg-white dark:bg-slate-800 rounded-xl border border-slate-200 dark:border-slate-700 p-6 flex flex-col md:flex-row md:items-center justify-between gap-6 hover:border-brand-300 dark:hover:border-brand-700 transition-colors">
+                    <div key={search._id} className="bg-white dark:bg-[#14223A] rounded-xl border border-slate-200 dark:border-white/5 p-6 flex flex-col md:flex-row md:items-center justify-between gap-6 hover:border-brand-300 dark:hover:border-brand-700 transition-colors">
                       <div className="flex-1">
                         <div className="flex items-start justify-between mb-2">
-                          <h3 className="font-bold text-lg text-slate-900 dark:text-white line-clamp-1">{search.title || 'Saved Search'}</h3>
+                          <h3 className="font-bold text-lg text-slate-900 dark:text-[#F5F7F6] line-clamp-1">{search.title || 'Saved Search'}</h3>
                           <span className="text-xs font-medium text-slate-400 whitespace-nowrap md:hidden">{timeAgo(search.createdAt)}</span>
                         </div>
-                        <p className="text-sm text-slate-600 dark:text-slate-300 mb-4">{formatFilters(search.filters)}</p>
+                        <p className="text-sm text-slate-600 dark:text-[#B4BFBA] mb-4">{formatFilters(search.filters)}</p>
                         <div className="flex items-center gap-2 text-xs">
-                          <span className={`inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full font-medium ${search.alertEnabled ? 'bg-green-100 text-green-700 dark:bg-green-900/30 dark:text-green-400' : 'bg-slate-100 text-slate-600 dark:bg-slate-700 dark:text-slate-300'}`}>
+                          <span className={`inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full font-medium ${search.alertEnabled ? 'bg-green-100 text-green-700 dark:bg-green-900/30 dark:text-green-400' : 'bg-slate-100 text-slate-600 dark:bg-slate-700 dark:text-[#B4BFBA]'}`}>
                             <FiBell size={12} />
                             {search.alertEnabled ? `Alerts On (${search.alertFrequency})` : 'Alerts Off'}
                           </span>
-                          <span className="text-slate-400 hidden md:inline-block pl-2 border-l border-slate-200 dark:border-slate-700">
+                          <span className="text-slate-400 hidden md:inline-block pl-2 border-l border-slate-200 dark:border-white/5">
                             Saved {timeAgo(search.createdAt)}
                           </span>
                         </div>
                       </div>
                       
-                      <div className="flex items-center gap-3 md:pl-6 md:border-l border-slate-200 dark:border-slate-700 w-full md:w-auto justify-end">
+                      <div className="flex items-center gap-3 md:pl-6 md:border-l border-slate-200 dark:border-white/5 w-full md:w-auto justify-end">
                         <button onClick={() => handleDelete(search._id)} className="p-2 text-slate-400 hover:text-red-500 hover:bg-red-50 dark:hover:bg-red-900/20 rounded-lg transition-colors" title="Delete search">
                           <FiTrash2 size={18} />
                         </button>

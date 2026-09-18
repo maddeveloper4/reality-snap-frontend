@@ -148,7 +148,7 @@ export default function FloatingChatWidget() {
       
       {/* Chat Drawer */}
       <div 
-        className={`bg-white dark:bg-slate-800 rounded-2xl shadow-2xl border border-slate-200 dark:border-slate-700 w-[calc(100vw-2rem)] sm:w-96 mb-4 overflow-hidden flex flex-col transition-all duration-300 pointer-events-auto origin-bottom-right
+        className={`bg-white dark:bg-[#14223A] rounded-2xl shadow-2xl border border-slate-200 dark:border-white/5 w-[calc(100vw-2rem)] sm:w-96 mb-4 overflow-hidden flex flex-col transition-all duration-300 pointer-events-auto origin-bottom-right
           ${isOpen ? 'scale-100 opacity-100 h-[500px]' : 'scale-0 opacity-0 h-0'}
         `}
       >
@@ -164,25 +164,25 @@ export default function FloatingChatWidget() {
             {activeConversation && (
               <button
                 onClick={() => setActiveConversation(null)}
-                className="flex items-center gap-1 px-2 py-1 hover:bg-white dark:bg-slate-900/20 rounded-lg text-sm font-medium transition-colors"
+                className="flex items-center gap-1 px-2 py-1 hover:bg-white/20 dark:hover:bg-slate-900/20 rounded-lg text-sm font-medium transition-colors"
                 aria-label="Back to conversations"
               >
                 <FiArrowLeft size={16} />
                 <span>Back</span>
               </button>
             )}
-            <button onClick={() => setIsOpen(false)} className="p-1 hover:bg-white dark:bg-slate-900/20 rounded">
+            <button onClick={() => setIsOpen(false)} className="p-1 hover:bg-white/20 dark:hover:bg-slate-900/20 rounded transition-colors">
               <FiX size={18} />
             </button>
           </div>
         </div>
 
         {/* Body */}
-        <div className="flex-1 overflow-y-auto bg-slate-50 dark:bg-slate-900/50 p-4">
+        <div className="flex-1 overflow-y-auto bg-slate-50 dark:bg-[#101D33] p-4">
           {!activeConversation ? (
             <div className="flex flex-col h-full">
               {conversations.length === 0 ? (
-                <div className="flex-1 flex flex-col items-center justify-center text-slate-500 dark:text-slate-400 text-center">
+                <div className="flex-1 flex flex-col items-center justify-center text-slate-500 dark:text-[#B4BFBA] text-center">
                   <FiMessageSquare size={32} className="mb-2 opacity-50" />
                   <p className="text-sm">No recent messages</p>
                 </div>
@@ -192,16 +192,23 @@ export default function FloatingChatWidget() {
                     <button 
                       key={conv._id}
                       onClick={() => setActiveConversation(conv)}
-                      className="w-full text-left p-3 bg-white dark:bg-slate-800 rounded-xl border border-slate-100 dark:border-slate-700 hover:shadow-md transition-shadow flex items-center gap-3"
+                      className="w-full text-left p-3 bg-white dark:bg-[#14223A] rounded-xl border border-slate-100 dark:border-white/5 hover:shadow-md transition-shadow flex items-center gap-3"
                     >
                       <div className="w-10 h-10 rounded-full bg-brand-100 text-brand-600 flex items-center justify-center flex-shrink-0">
                         <FiUser />
                       </div>
                       <div className="flex-1 overflow-hidden">
-                        <div className="font-bold text-sm truncate dark:text-white">
-                          {conv.type === 'support' ? 'Support Team' : 'Property Inquiry'}
-                        </div>
-                        <div className="text-xs text-slate-500 dark:text-slate-400 truncate">
+                        {(() => {
+                          const otherParticipant = conv.participants?.find(p => p._id !== user._id) || conv.participants?.[0];
+                          const isSupport = otherParticipant?.role === 'admin';
+                          const title = isSupport ? 'Support Team' : (conv.property?.title || otherParticipant?.name || 'Conversation');
+                          return (
+                            <div className="font-bold text-sm truncate dark:text-white">
+                              {title}
+                            </div>
+                          );
+                        })()}
+                        <div className="text-xs text-slate-500 dark:text-[#B4BFBA] truncate">
                           {conv.lastMessage?.content || 'Started a conversation'}
                         </div>
                       </div>
@@ -219,20 +226,27 @@ export default function FloatingChatWidget() {
             </div>
           ) : (
             <div className="flex flex-col space-y-4">
-              {messages.map((msg, i) => {
-                const senderId = typeof msg.sender === 'object' ? msg.sender?._id : msg.sender;
-                const isMe = senderId === user._id;
-                return (
-                  <div key={msg._id || i} className={`flex flex-col ${isMe ? 'items-end' : 'items-start'}`}>
-                    <div className={`max-w-[85%] rounded-2xl p-3 text-sm ${isMe ? 'bg-brand-600 text-white rounded-br-sm' : 'bg-white dark:bg-slate-700 border border-slate-100 dark:border-slate-600 text-slate-900 dark:text-white rounded-bl-sm shadow-sm'}`}>
-                      {msg.content}
+              {messages.length === 0 ? (
+                <div className="flex-1 flex flex-col items-center justify-center text-slate-500 dark:text-[#B4BFBA] py-10">
+                  <FiMessageSquare size={32} className="mb-2 opacity-50" />
+                  <p className="text-sm">No messages yet. Send a message to start the conversation!</p>
+                </div>
+              ) : (
+                messages.map((msg, i) => {
+                  const senderId = typeof msg.sender === 'object' ? msg.sender?._id : msg.sender;
+                  const isMe = senderId === user._id;
+                  return (
+                    <div key={msg._id || i} className={`flex flex-col ${isMe ? 'items-end' : 'items-start'}`}>
+                      <div className={`max-w-[85%] rounded-2xl p-3 text-sm ${isMe ? 'bg-brand-600 text-white rounded-br-sm' : 'bg-white dark:bg-slate-700 border border-slate-100 dark:border-slate-600 text-slate-900 dark:text-white rounded-bl-sm shadow-sm'}`}>
+                        {msg.content}
+                      </div>
+                      <span className="text-[10px] text-slate-400 mt-1">
+                        {new Date(msg.createdAt).toLocaleTimeString([], {hour: '2-digit', minute:'2-digit'})}
+                      </span>
                     </div>
-                    <span className="text-[10px] text-slate-400 mt-1">
-                      {new Date(msg.createdAt).toLocaleTimeString([], {hour: '2-digit', minute:'2-digit'})}
-                    </span>
-                  </div>
-                )
-              })}
+                  )
+                })
+              )}
               <div ref={messagesEndRef} />
             </div>
           )}
@@ -240,13 +254,13 @@ export default function FloatingChatWidget() {
 
         {/* Input */}
         {activeConversation && (
-          <form onSubmit={handleSendMessage} className="p-3 bg-white dark:bg-slate-800 border-t border-slate-100 dark:border-slate-700 flex gap-2">
+          <form onSubmit={handleSendMessage} className="p-3 bg-white dark:bg-[#14223A] border-t border-slate-100 dark:border-white/5 flex gap-2">
             <input 
               type="text"
               value={newMessage}
               onChange={(e) => setNewMessage(e.target.value)}
               placeholder="Type a message..."
-              className="flex-1 bg-slate-50 dark:bg-slate-900 border border-slate-200 dark:border-slate-700 rounded-full px-4 py-2 text-sm focus:outline-none focus:border-brand-500"
+              className="flex-1 bg-slate-50 dark:bg-[#14223A] border border-slate-200 dark:border-white/5 rounded-full px-4 py-2 text-sm focus:outline-none focus:border-brand-500"
             />
             <button 
               type="submit"

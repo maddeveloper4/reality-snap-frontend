@@ -3,6 +3,7 @@ import { useRouter } from 'next/router';
 import { useAuth } from '@/context/AuthContext';
 import { useLanguage } from '@/context/LanguageContext';
 import { getDashboardLinks } from '@/utils/dashboardNav';
+import CompletionIndicator from '@/components/common/CompletionIndicator';
 
 export default function DashboardSidebar() {
   const { user } = useAuth();
@@ -13,17 +14,46 @@ export default function DashboardSidebar() {
 
   const sidebarLinks = getDashboardLinks(user.role);
 
+  const calculateProfileCompletion = (u) => {
+    if (!u) return 0;
+    const fields = ['name', 'email', 'phone'];
+    if (u.role === 'vendor' || u.role === 'agent' || u.role === 'builder') {
+      fields.push('companyName', 'description', 'address');
+    }
+    const completed = fields.filter(f => u[f]).length;
+    return Math.round((completed / fields.length) * 100);
+  };
+  const completionPercent = calculateProfileCompletion(user);
+
   return (
     <aside className="w-64 flex-shrink-0 hidden lg:block ml-0 lg:ml-6 mt-6 lg:mt-0">
-      <div className="bg-white dark:bg-slate-800 rounded-xl border border-slate-200 dark:border-slate-700 py-6 sticky top-24 max-h-[calc(100vh-8rem)] overflow-y-auto custom-scrollbar">
-        <div className="flex items-center gap-3 px-6 mb-6 pb-6 border-b border-slate-100 dark:border-slate-700">
-          <div className="w-12 h-12 rounded-full bg-brand-600 text-white flex items-center justify-center font-bold text-lg">
-            {user.name?.[0]?.toUpperCase()}
+      <div className="bg-[var(--rt-bg-card)] dark:bg-[#14223A] rounded-xl border border-slate-200 dark:border-white/5 py-6 sticky top-24 max-h-[calc(100vh-8rem)] overflow-y-auto custom-scrollbar">
+        <div className="flex flex-col gap-4 px-6 mb-6 pb-6 border-b border-slate-100 dark:border-white/5">
+          <div className="flex items-center gap-3">
+            <div className="w-12 h-12 rounded-full bg-brand-600 text-white flex items-center justify-center font-bold text-lg shrink-0">
+              {user.name?.[0]?.toUpperCase()}
+            </div>
+            <div className="min-w-0">
+              <div className="flex items-center gap-2">
+                <div className="font-bold text-slate-900 dark:text-[#F5F7F6] truncate">{user.name}</div>
+                {user.customId && (
+                  <span className="text-[10px] px-1.5 py-0.5 rounded bg-brand-100 text-brand-700 font-bold">{user.customId}</span>
+                )}
+              </div>
+              <div className="text-xs text-slate-500 dark:text-[#B4BFBA] capitalize">{user.role}</div>
+            </div>
           </div>
-          <div>
-            <div className="font-bold text-slate-900 dark:text-white">{user.name}</div>
-            <div className="text-xs text-slate-500 dark:text-slate-400 capitalize">{user.role}</div>
-          </div>
+          {(user.role === 'vendor' || user.role === 'builder' || user.role === 'agent') && (
+            <div className="flex items-center gap-3 bg-slate-50 dark:bg-[#101D33] p-3 rounded-lg border border-slate-100 dark:border-white/5">
+              <div className="shrink-0">
+                <CompletionIndicator percentage={completionPercent} size={40} strokeWidth={4} />
+              </div>
+              <div className="flex-1 min-w-0">
+                <div className="text-xs font-semibold text-slate-700 dark:text-[#B4BFBA]">Profile Completion</div>
+                <div className="text-[10px] text-slate-500 truncate">Complete to get more leads.</div>
+              </div>
+            </div>
+          )}
         </div>
         <nav className="flex flex-col gap-1.5 px-3">
           {sidebarLinks.map(({ href, label, icon: Icon }) => (
@@ -33,7 +63,7 @@ export default function DashboardSidebar() {
               className={`flex items-center gap-3 px-4 py-3 rounded-xl text-sm font-semibold transition-all duration-200 ${
                 router.pathname === href 
                   ? 'bg-brand-50 dark:bg-brand-500/10 text-brand-600 dark:text-brand-400' 
-                  : 'text-slate-600 dark:text-slate-400 hover:bg-slate-50 dark:hover:bg-slate-800/50 hover:text-slate-900 dark:hover:text-white'
+                  : 'text-slate-600 dark:text-[#B4BFBA] hover:bg-slate-50 dark:hover:bg-slate-800/50 hover:text-slate-900 dark:hover:text-white'
               }`}
             >
               <Icon size={18} className={router.pathname === href ? 'text-brand-600 dark:text-brand-400' : 'text-slate-400'} /> {t(label)}

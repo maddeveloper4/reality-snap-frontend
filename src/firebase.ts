@@ -8,9 +8,9 @@ import { getMessaging, type Messaging } from "firebase/messaging";
 // These are safe to expose client-side (they are not secret keys).
 const firebaseConfig = {
   apiKey: process.env.NEXT_PUBLIC_FIREBASE_API_KEY ?? "AIzaSyDUDWG4l5Mn7udIhWFiQ5IomwfRsKODd6w",
-  authDomain: process.env.NEXT_PUBLIC_FIREBASE_AUTH_DOMAIN ?? "reality-snap-95b8a.firebaseapp.com",
-  projectId: process.env.NEXT_PUBLIC_FIREBASE_PROJECT_ID ?? "reality-snap-95b8a",
-  storageBucket: process.env.NEXT_PUBLIC_FIREBASE_STORAGE_BUCKET ?? "reality-snap-95b8a.firebasestorage.app",
+  authDomain: process.env.NEXT_PUBLIC_FIREBASE_AUTH_DOMAIN ?? "realto-95b8a.firebaseapp.com",
+  projectId: process.env.NEXT_PUBLIC_FIREBASE_PROJECT_ID ?? "realto-95b8a",
+  storageBucket: process.env.NEXT_PUBLIC_FIREBASE_STORAGE_BUCKET ?? "realto-95b8a.firebasestorage.app",
   messagingSenderId: process.env.NEXT_PUBLIC_FIREBASE_MESSAGING_SENDER_ID ?? "630031368208",
   appId: process.env.NEXT_PUBLIC_FIREBASE_APP_ID ?? "1:630031368208:web:5ba73cc23b016007ab0a95",
   measurementId: process.env.NEXT_PUBLIC_FIREBASE_MEASUREMENT_ID ?? "G-2Y6X35MRYZ",

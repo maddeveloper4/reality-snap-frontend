@@ -40,18 +40,18 @@ export default function BanksPage() {
   }, []);
 
   return (
-    <div className="bg-white dark:bg-slate-900 min-h-screen pb-16">
+    <div className="bg-white dark:bg-[#14223A] min-h-screen pb-16">
       <Head>
-        <title>Reality Snap - Top Banks & Institutions</title>
+        <title>Realto - Top Banks & Institutions</title>
       </Head>
 
       <div className="w-full px-4 lg:pl-0 lg:pr-[80px] pt-12">
         <div className="mb-8 flex items-center justify-between">
           <div>
-            <h1 className="text-[32px] font-bold text-[#0B2047] dark:text-white leading-[1.2]">
+            <h1 className="text-[32px] font-bold text-[#0B2047] dark:text-[#F5F7F6] leading-[1.2]">
               Top Banks & Institutions
             </h1>
-            <p className="text-[14px] font-medium text-[#626A78] dark:text-slate-400 mt-2">
+            <p className="text-[14px] font-medium text-[#626A78] dark:text-[#B4BFBA] mt-2">
               Browse auction properties listed by top financial institutions across the country.
             </p>
           </div>
@@ -69,7 +69,7 @@ export default function BanksPage() {
             {banks.map((bank, index) => (
               <div 
                 key={index}
-                className="bg-white dark:bg-slate-900 rounded-[16px] p-[20px] flex flex-col items-center justify-center shadow-[0px_4px_16px_rgba(11,32,71,0.06)] border border-[#E6E9ED] hover:shadow-xl transition-shadow gap-3 cursor-pointer"
+                className="bg-white dark:bg-[#14223A] rounded-[16px] p-[20px] flex flex-col items-center justify-center shadow-[0px_4px_16px_rgba(11,32,71,0.06)] border border-[#E6E9ED] hover:shadow-xl transition-shadow gap-3 cursor-pointer"
                 onClick={() => window.location.href = `/auction/search?bank=${encodeURIComponent(bank.bankName)}`}
               >
                 <img 
@@ -78,10 +78,10 @@ export default function BanksPage() {
                   className="w-[60px] h-[60px] object-contain rounded-full border border-[#E6E9ED] p-1 bg-white" 
                 />
                 <div className="text-center">
-                  <h3 className="text-[14px] font-bold text-[#0B2047] dark:text-white leading-[1.2]">
+                  <h3 className="text-[14px] font-bold text-[#0B2047] dark:text-[#F5F7F6] leading-[1.2]">
                     {bank.bankName}
                   </h3>
-                  <p className="text-[12px] font-medium text-[#626A78] dark:text-slate-400 mt-1">
+                  <p className="text-[12px] font-medium text-[#626A78] dark:text-[#B4BFBA] mt-1">
                     {bank.propertyCount} Properties
                   </p>
                 </div>

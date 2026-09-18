@@ -94,7 +94,7 @@ export default function DashboardPage() {
         {/* Main Content */}
         <main className="flex-1 space-y-6">
           <div className="flex items-center justify-between">
-            <h1 className="text-2xl font-bold text-slate-900 dark:text-white">Dashboard</h1>
+            <h1 className="text-2xl font-bold text-slate-900 dark:text-[#F5F7F6]">Dashboard</h1>
             <Link href={newListingHref} className="flex items-center gap-2 px-4 py-2 bg-brand-600 text-white rounded-lg text-sm font-medium hover:bg-brand-700">
               <FiPlus size={16} /> New Listing
             </Link>
@@ -103,18 +103,18 @@ export default function DashboardPage() {
           {/* Stats */}
           <div className="grid grid-cols-2 md:grid-cols-4 gap-4">
             {statCards.map(({ label, subtext, value, icon: Icon, color }) => (
-              <div key={label} className="bg-white dark:bg-slate-800 rounded-xl border border-slate-200 dark:border-slate-700 p-4 hover:border-brand-300 transition-colors">
+              <div key={label} className="bg-white dark:bg-[#14223A] rounded-xl border border-slate-200 dark:border-white/5 p-4 hover:border-brand-300 transition-colors">
                 <div className={`w-10 h-10 rounded-lg ${color} dark:bg-opacity-20 flex items-center justify-center mb-3`}><Icon size={20} /></div>
-                <div className="text-2xl font-bold text-slate-900 dark:text-white">{value}</div>
-                <div className="text-sm font-medium text-slate-800 dark:text-slate-200 mt-1">{label}</div>
+                <div className="text-2xl font-bold text-slate-900 dark:text-[#F5F7F6]">{value}</div>
+                <div className="text-sm font-medium text-slate-800 dark:text-[#F5F7F6] mt-1">{label}</div>
                 {subtext && <div className="text-xs text-slate-400 mt-0.5">{subtext}</div>}
               </div>
             ))}
           </div>
 
           {/* Analytics Chart */}
-          <div className="bg-white dark:bg-slate-800 rounded-xl border border-slate-200 dark:border-slate-700 p-6">
-            <h2 className="text-lg font-semibold text-slate-900 dark:text-white mb-6">Views & Leads (Last 30 Days)</h2>
+          <div className="bg-white dark:bg-[#14223A] rounded-xl border border-slate-200 dark:border-white/5 p-6">
+            <h2 className="text-lg font-semibold text-slate-900 dark:text-[#F5F7F6] mb-6">Views & Leads (Last 30 Days)</h2>
             <div className="h-64 w-full">
               <ResponsiveContainer width="100%" height="100%">
                 <LineChart data={chartData} margin={{ top: 5, right: 20, bottom: 5, left: 0 }}>
@@ -133,28 +133,28 @@ export default function DashboardPage() {
           </div>
 
           {/* Recent Listings */}
-          <div className="bg-white dark:bg-slate-800 rounded-xl border border-slate-200 dark:border-slate-700 p-6">
+          <div className="bg-white dark:bg-[#14223A] rounded-xl border border-slate-200 dark:border-white/5 p-6">
             <div className="flex items-center justify-between mb-4">
-              <h2 className="text-lg font-semibold text-slate-900 dark:text-white">Recent Listings</h2>
+              <h2 className="text-lg font-semibold text-slate-900 dark:text-[#F5F7F6]">Recent Listings</h2>
               <Link href={listingsHref} className="text-sm text-brand-600 hover:underline">View All</Link>
             </div>
             {listings.length === 0 ? (
-              <p className="text-slate-500 dark:text-slate-400 text-sm py-8 text-center">No listings yet. {isVendor ? 'Create your first vendor listing!' : 'Create your first listing!'}</p>
+              <p className="text-slate-500 dark:text-[#B4BFBA] text-sm py-8 text-center">No listings yet. {isVendor ? 'Create your first vendor listing!' : 'Create your first listing!'}</p>
             ) : isVendor ? (
               <div className="space-y-3">
                 {listings.map((listing) => (
-                  <div key={listing._id} className="flex items-center justify-between p-3 rounded-lg hover:bg-slate-50 dark:hover:bg-slate-700/50">
+                  <div key={listing._id} className="flex items-center justify-between p-3 rounded-lg hover:bg-slate-50 dark:hover:bg-slate-700/50 dark:bg-[var(--rt-bg-page)]">
                     <div className="flex items-center gap-3">
                       <div className="w-12 h-12 rounded-lg bg-brand-100 dark:bg-brand-900/30 text-brand-600 flex items-center justify-center overflow-hidden">
                         {listing.logo ? <img src={listing.logo} alt="" className="w-full h-full object-cover" /> : <FiBriefcase size={18} />}
                       </div>
                       <div>
-                        <Link href={`/vendors/${listing._id}`} className="text-sm font-medium text-slate-900 dark:text-white hover:text-brand-600">{listing.name}</Link>
-                        <div className="text-xs text-slate-500 dark:text-slate-400 capitalize">{(VENDOR_CATEGORIES.find((c) => c.id === listing.category)?.name || listing.category)} | {listing.views || 0} views</div>
+                        <Link href={`/vendors/${listing._id}`} className="text-sm font-medium text-slate-900 dark:text-[#F5F7F6] hover:text-brand-600">{listing.name}</Link>
+                        <div className="text-xs text-slate-500 dark:text-[#B4BFBA] capitalize">{(VENDOR_CATEGORIES.find((c) => c.id === listing.category)?.name || listing.category)} | {listing.views || 0} views</div>
                       </div>
                     </div>
                     <div className="flex items-center gap-2">
-                      <span className={`px-2 py-1 text-xs rounded-full ${listing.status === 'active' ? 'bg-green-100 text-green-700' : listing.status === 'pending' ? 'bg-yellow-100 text-yellow-700' : 'bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-400'}`}>{listing.status}</span>
+                      <span className={`px-2 py-1 text-xs rounded-full ${listing.status === 'active' || listing.status === 'available' ? 'bg-green-100 text-green-700 dark:bg-green-900/30 dark:text-green-400' : listing.status === 'pending' ? 'bg-yellow-100 text-yellow-700 dark:bg-yellow-900/30 dark:text-yellow-400' : 'bg-slate-100 dark:bg-[#14223A] text-slate-600 dark:text-[#B4BFBA]'}`}>{listing.status}</span>
                       <Link href={`/dashboard/vendor-listing?id=${listing._id}`} className="p-1.5 hover:bg-slate-100 dark:hover:bg-slate-700 rounded-lg text-slate-400 hover:text-brand-600" title="View / Edit"><FiEye size={14} /></Link>
                     </div>
                   </div>
@@ -163,24 +163,22 @@ export default function DashboardPage() {
             ) : (
               <div className="space-y-3">
                 {listings.map((listing) => (
-                  <div key={listing._id} className="flex items-center justify-between p-3 rounded-lg hover:bg-slate-50 dark:hover:bg-slate-700/50">
+                  <div key={listing._id} className="flex items-center justify-between p-3 rounded-lg hover:bg-slate-50 dark:hover:bg-slate-700/50 dark:bg-[var(--rt-bg-page)]">
                     <div className="flex items-center gap-3">
                       <div className="w-16 h-12 rounded-lg bg-slate-200 dark:bg-slate-700 overflow-hidden">
                         {listing.media?.[0] && <img src={listing.media[0].url} alt="" className="w-full h-full object-cover" />}
                       </div>
                       <div>
-                        <Link href={`/properties/${listing._id}`} className="text-sm font-medium text-slate-900 dark:text-white hover:text-brand-600">{listing.title}</Link>
-                        <div className="text-xs text-slate-500 dark:text-slate-400">{formatPrice(listing.price)} | {listing.views || 0} views</div>
+                        <Link href={`/properties/${listing._id}`} className="text-sm font-medium text-slate-900 dark:text-[#F5F7F6] hover:text-brand-600">{listing.title}</Link>
+                        <div className="text-xs text-slate-500 dark:text-[#B4BFBA]">{formatPrice(listing.price)} | {listing.views || 0} views</div>
                       </div>
                     </div>
                     <div className="flex flex-col items-end gap-1.5">
-                      <span className={`px-2 py-0.5 text-xs rounded-full ${listing.status === 'active' ? 'bg-green-100 text-green-700' : listing.status === 'pending' ? 'bg-yellow-100 text-yellow-700' : 'bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-400'}`}>{listing.status}</span>
+                      <span className={`px-2 py-0.5 text-xs rounded-full ${listing.status === 'active' || listing.status === 'available' ? 'bg-green-100 text-green-700 dark:bg-green-900/30 dark:text-green-400' : listing.status === 'pending' ? 'bg-yellow-100 text-yellow-700 dark:bg-yellow-900/30 dark:text-yellow-400' : 'bg-slate-100 dark:bg-[#14223A] text-slate-600 dark:text-[#B4BFBA]'}`}>{listing.status}</span>
                       {(() => {
-                        const expiryDate = listing.expiresAt ? new Date(listing.expiresAt) : new Date(new Date(listing.createdAt || Date.now()).getTime() + 30 * 24 * 60 * 60 * 1000);
-                        const isExpired = expiryDate < new Date();
-                        const isExpiringSoon = !isExpired && (expiryDate.getTime() - Date.now() < 7 * 24 * 60 * 60 * 1000);
+                        const expiryDate = listing.expiresAt ? new Date(listing.expiresAt) : new Date(new Date(listing.createdAt || Date.now()).getTime() + 45 * 24 * 60 * 60 * 1000);
                         return (
-                          <div className={`flex items-center gap-1 text-[11px] font-medium ${isExpired ? 'text-red-500' : isExpiringSoon ? 'text-orange-500' : 'text-slate-400'}`}>
+                          <div className={`flex items-center gap-1 text-[11px] font-medium text-red-500`}>
                             <FiClock size={12} />
                             Expires: {expiryDate.toLocaleDateString('en-US', { month: 'short', day: 'numeric', year: 'numeric' })}
                           </div>
@@ -195,20 +193,21 @@ export default function DashboardPage() {
 
           {/* Recent Leads */}
           {!isVendor && (
-            <div className="bg-white dark:bg-slate-800 rounded-xl border border-slate-200 dark:border-slate-700 p-6">
+            <div className="bg-white dark:bg-[#14223A] rounded-xl border border-slate-200 dark:border-white/5 p-6">
               <div className="flex items-center justify-between mb-4">
-                <h2 className="text-lg font-semibold text-slate-900 dark:text-white">Recent Leads</h2>
+                <h2 className="text-lg font-semibold text-slate-900 dark:text-[#F5F7F6]">Recent Leads</h2>
                 <Link href="/dashboard/leads" className="text-sm text-brand-600 hover:underline">View All</Link>
               </div>
               {leads.length === 0 ? (
-                <p className="text-slate-500 dark:text-slate-400 text-sm py-8 text-center">No leads yet.</p>
+                <p className="text-slate-500 dark:text-[#B4BFBA] text-sm py-8 text-center">No leads yet.</p>
               ) : (
                 <div className="space-y-3">
                   {leads.map((lead) => (
-                    <div key={lead._id} className="flex items-center justify-between p-3 rounded-lg hover:bg-slate-50 dark:hover:bg-slate-700/50">
+                    <div key={lead._id} className="flex items-center justify-between p-3 rounded-lg hover:bg-slate-50 dark:hover:bg-slate-700/50 dark:bg-[var(--rt-bg-page)]">
                       <div>
-                        <div className="text-sm font-medium text-slate-900 dark:text-white">{lead.buyer?.name}</div>
-                        <div className="text-xs text-slate-500 dark:text-slate-400">{lead.type?.replace(/_/g, ' ')} | {timeAgo(lead.createdAt)}</div>
+                        <div className="text-sm font-medium text-slate-900 dark:text-[#F5F7F6]">{lead.name || lead.buyer?.name || 'Unknown Lead'}</div>
+                        {lead.email && <div className="text-xs text-slate-600 dark:text-[#B4BFBA]">{lead.email}</div>}
+                        <div className="text-xs text-slate-400 dark:text-slate-500 mt-0.5">{lead.type ? `${lead.type.replace(/_/g, ' ')} | ` : ''}{timeAgo(lead.createdAt)}</div>
                       </div>
                       <span className={`px-2 py-1 text-xs rounded-full ${lead.status === 'new' ? 'bg-brand-100 text-brand-700' : lead.status === 'contacted' ? 'bg-yellow-100 text-yellow-700' : 'bg-green-100 text-green-700'}`}>{lead.status}</span>
                     </div>

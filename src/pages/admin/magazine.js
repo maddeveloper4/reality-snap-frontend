@@ -57,7 +57,7 @@ export default function AdminMagazine() {
 
         <main className="flex-1 p-6 lg:p-8">
           <div className="flex flex-col sm:flex-row justify-between items-start sm:items-center gap-4 mb-8">
-            <h1 className="text-2xl font-bold text-slate-900 dark:text-white">Magazine CMS</h1>
+            <h1 className="text-2xl font-bold text-slate-900 dark:text-[#F5F7F6]">Magazine CMS</h1>
             <Link
               href="/dashboard/magazine/create"
               className="flex items-center gap-2 bg-brand-600 hover:bg-brand-700 text-white px-4 py-2.5 rounded-lg text-sm font-medium transition-colors"
@@ -67,10 +67,10 @@ export default function AdminMagazine() {
             </Link>
           </div>
 
-          <div className="bg-white dark:bg-slate-800 rounded-xl border border-slate-200 dark:border-slate-700 overflow-hidden shadow-sm">
+          <div className="bg-white dark:bg-[#14223A] rounded-xl border border-slate-200 dark:border-white/5 overflow-hidden shadow-sm">
             <table className="w-full text-left">
               <thead>
-                <tr className="bg-slate-50 dark:bg-slate-800/50 border-b border-slate-200 dark:border-slate-700 text-xs font-semibold text-slate-500 dark:text-slate-400 uppercase tracking-wider">
+                <tr className="bg-slate-50 dark:bg-[#14223A]/50 border-b border-slate-200 dark:border-white/5 text-xs font-semibold text-slate-500 dark:text-[#B4BFBA] uppercase tracking-wider">
                   <th className="px-4 py-3">Title</th>
                   <th className="px-4 py-3">Category</th>
                   <th className="px-4 py-3">Status</th>
@@ -81,17 +81,17 @@ export default function AdminMagazine() {
               </thead>
               <tbody className="divide-y divide-slate-100 dark:divide-slate-700/50 text-sm">
                 {articles.map((article) => (
-                  <tr key={article._id} className="hover:bg-slate-50 dark:bg-slate-800/50/50 dark:hover:bg-slate-800/50 transition-colors">
+                  <tr key={article._id} className="hover:bg-slate-50 dark:bg-[#14223A]/50/50 dark:hover:bg-slate-800/50 transition-colors">
                     <td className="px-4 py-3">
-                      <p className="font-medium text-slate-900 dark:text-white truncate max-w-xs">{article.title}</p>
+                      <p className="font-medium text-slate-900 dark:text-[#F5F7F6] truncate max-w-xs">{article.title}</p>
                       {article.isFeatured && <span className="text-[10px] uppercase text-amber-500 font-bold">Featured</span>}
                     </td>
-                    <td className="px-4 py-3 capitalize text-slate-600 dark:text-slate-300">{article.category?.replace(/_/g, ' ')}</td>
+                    <td className="px-4 py-3 capitalize text-slate-600 dark:text-[#B4BFBA]">{article.category?.replace(/_/g, ' ')}</td>
                     <td className="px-4 py-3">
-                      <span className={`px-2 py-0.5 text-xs rounded-full font-medium ${article.status === 'published' ? 'bg-green-100 text-green-700' : 'bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-300'}`}>{article.status}</span>
+                      <span className={`px-2 py-0.5 text-xs rounded-full font-medium ${article.status === 'published' ? 'bg-green-100 text-green-700' : 'bg-slate-100 dark:bg-[#14223A] text-slate-700 dark:text-[#B4BFBA]'}`}>{article.status}</span>
                     </td>
-                    <td className="px-4 py-3 text-slate-600 dark:text-slate-300">{article.views || 0}</td>
-                    <td className="px-4 py-3 text-slate-500 dark:text-slate-400 text-xs">{timeAgo(article.createdAt)}</td>
+                    <td className="px-4 py-3 text-slate-600 dark:text-[#B4BFBA]">{article.views || 0}</td>
+                    <td className="px-4 py-3 text-slate-500 dark:text-[#B4BFBA] text-xs">{timeAgo(article.createdAt)}</td>
                     <td className="px-4 py-3 text-right">
                       <div className="flex items-center justify-end gap-1">
                         <Link href={`/magazine/${article._id}`} className="p-2 hover:bg-slate-100 dark:hover:bg-slate-700 rounded-lg"><FiEye size={14} /></Link>
@@ -103,7 +103,7 @@ export default function AdminMagazine() {
                 ))}
               </tbody>
             </table>
-            {articles.length === 0 && !loading && <p className="text-center py-8 text-sm text-slate-500 dark:text-slate-400">No articles yet.</p>}
+            {articles.length === 0 && !loading && <p className="text-center py-8 text-sm text-slate-500 dark:text-[#B4BFBA]">No articles yet.</p>}
           </div>
         </main>
       </div>

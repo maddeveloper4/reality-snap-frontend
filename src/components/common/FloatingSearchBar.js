@@ -43,8 +43,8 @@ export default function FloatingSearchBar({ children }) {
         className={`
           transition-all duration-300 w-full flex pointer-events-none
           ${isFloating
-            ? 'fixed z-[100] left-0 lg:left-[80px] right-0 top-[60px] lg:top-[80px] px-4 lg:pr-[80px] py-3 justify-center'
-            : 'relative justify-center'
+            ? 'fixed z-[100] left-0 lg:left-[80px] right-0 top-[72px] lg:top-[88px] px-4 lg:pr-[80px] py-3 justify-center'
+            : 'relative justify-center px-4'
           }
         `}
       >

@@ -4,7 +4,7 @@ import Link from 'next/link';
 import { useAuth } from '@/context/AuthContext';
 import { vendorAPI } from '@/services/api';
 import { VENDOR_CATEGORIES } from '@/utils/dashboardNav';
-import { FiEye, FiEdit2, FiTrash2, FiPlus, FiCalendar, FiX } from 'react-icons/fi';
+import { FiEye, FiEdit2, FiTrash2, FiPlus, FiCalendar, FiX, FiStar } from 'react-icons/fi';
 import toast from 'react-hot-toast';
 
 export default function VendorListingsPage() {
@@ -96,53 +96,56 @@ export default function VendorListingsPage() {
         <main className="flex-1 min-w-0">
           <div className="flex items-center justify-between mb-8">
             <div>
-              <h1 className="text-2xl font-bold text-slate-900 dark:text-white">My Listings</h1>
-              <p className="text-sm text-slate-500 dark:text-slate-400">Manage your vendor service listings.</p>
+              <h1 className="text-2xl font-bold text-slate-900 dark:text-[#F5F7F6]">My Listings</h1>
+              <p className="text-sm text-slate-500 dark:text-[#B4BFBA]">Manage your vendor service listings.</p>
             </div>
             <Link href="/dashboard/vendor-listing" className="inline-flex items-center gap-2 rounded-lg bg-brand-600 px-4 py-2.5 text-sm font-semibold text-white hover:bg-brand-700">
               <FiPlus size={16} /> Create Listing
             </Link>
           </div>
 
-          <div className="rounded-2xl border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-800 overflow-hidden">
+          <div className="rounded-2xl border border-slate-200 dark:border-white/5 bg-white dark:bg-[#14223A] overflow-hidden">
             {loading ? (
-              <div className="p-6 text-sm text-slate-500 dark:text-slate-400">Loading listings...</div>
+              <div className="p-6 text-sm text-slate-500 dark:text-[#B4BFBA]">Loading listings...</div>
             ) : error ? (
               <div className="p-6 text-sm text-orange-600">{error}</div>
             ) : listings.length === 0 ? (
-              <div className="p-10 text-center text-slate-500 dark:text-slate-400">
+              <div className="p-10 text-center text-slate-500 dark:text-[#B4BFBA]">
                 No listings yet. Create your first vendor listing!
               </div>
             ) : (
               <div className="overflow-x-auto">
                 <table className="w-full text-sm">
                   <thead>
-                    <tr className="border-b border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-900/40">
-                      <th className="text-left px-4 py-3 font-medium text-slate-500 dark:text-slate-400">Business</th>
-                      <th className="text-left px-4 py-3 font-medium text-slate-500 dark:text-slate-400">Category</th>
-                      <th className="text-left px-4 py-3 font-medium text-slate-500 dark:text-slate-400">Views</th>
-                      <th className="text-left px-4 py-3 font-medium text-slate-500 dark:text-slate-400">Inquiries</th>
-                      <th className="text-right px-4 py-3 font-medium text-slate-500 dark:text-slate-400">Actions</th>
+                    <tr className="border-b border-slate-200 dark:border-white/5 bg-slate-50 dark:bg-[#101D33]">
+                      <th className="text-left px-4 py-3 font-medium text-slate-500 dark:text-[#B4BFBA]">Business</th>
+                      <th className="text-left px-4 py-3 font-medium text-slate-500 dark:text-[#B4BFBA]">Category</th>
+                      <th className="text-left px-4 py-3 font-medium text-slate-500 dark:text-[#B4BFBA]">Rating</th>
+                      <th className="text-left px-4 py-3 font-medium text-slate-500 dark:text-[#B4BFBA]">Reviews</th>
+                      <th className="text-right px-4 py-3 font-medium text-slate-500 dark:text-[#B4BFBA]">Actions</th>
                     </tr>
                   </thead>
                   <tbody>
                     {listings.map((listing) => (
-                      <tr key={listing._id} className="border-b border-slate-100 dark:border-slate-700/60">
-                        <td className="px-4 py-3 font-medium text-slate-900 dark:text-white">{listing.name}</td>
-                        <td className="px-4 py-3 text-slate-600 dark:text-slate-300">
+                      <tr key={listing._id} className="border-b border-slate-100 dark:border-white/5/60">
+                        <td className="px-4 py-3 font-medium text-slate-900 dark:text-[#F5F7F6]">{listing.name}</td>
+                        <td className="px-4 py-3 text-slate-600 dark:text-[#B4BFBA]">
                           {VENDOR_CATEGORIES.find((c) => c.id === listing.category)?.name || listing.category}
                         </td>
-                        <td className="px-4 py-3 text-slate-600 dark:text-slate-300">{listing.views || 0}</td>
-                        <td className="px-4 py-3 text-slate-600 dark:text-slate-300">{listing.inquiries || 0}</td>
+                        <td className="px-4 py-3 text-slate-600 dark:text-[#B4BFBA] flex items-center gap-1">
+                          <FiStar className="text-amber-400 fill-amber-400" size={14} /> 
+                          {listing.rating || 0}
+                        </td>
+                        <td className="px-4 py-3 text-slate-600 dark:text-[#B4BFBA]">{listing.reviewCount || 0}</td>
                         <td className="px-4 py-3">
                           <div className="flex items-center justify-end gap-2">
                             <button onClick={() => handleOpenSlots(listing._id)} className="p-2 rounded-lg text-brand-600 hover:bg-brand-50 dark:hover:bg-brand-900/20" title="Manage Slots">
                               <FiCalendar size={14} />
                             </button>
-                            <Link href={`/vendors/${listing._id}`} target="_blank" rel="noopener noreferrer" className="p-2 rounded-lg text-slate-500 dark:text-slate-400 hover:bg-slate-100 dark:hover:bg-white dark:bg-slate-900/10" title="View public listing">
+                            <Link href={`/vendors/${listing._id}`} target="_blank" rel="noopener noreferrer" className="p-2 rounded-lg text-slate-500 dark:text-[#B4BFBA] hover:bg-slate-100 dark:hover:bg-white dark:bg-[#101D33]" title="View public listing">
                               <FiEye size={14} />
                             </Link>
-                            <Link href={`/dashboard/vendor-listing?id=${listing._id}`} className="p-2 rounded-lg text-slate-500 dark:text-slate-400 hover:bg-slate-100 dark:hover:bg-white dark:bg-slate-900/10" title="Edit">
+                            <Link href={`/dashboard/vendor-listing?id=${listing._id}`} className="p-2 rounded-lg text-slate-500 dark:text-[#B4BFBA] hover:bg-slate-100 dark:hover:bg-white dark:bg-[#101D33]" title="Edit">
                               <FiEdit2 size={14} />
                             </Link>
                             <button className="p-2 rounded-lg text-red-500 hover:bg-red-50 dark:hover:bg-red-500/10" title="Delete" disabled>
@@ -162,10 +165,10 @@ export default function VendorListingsPage() {
 
       {showSlotModal && (
         <div className="fixed inset-0 bg-black/60 backdrop-blur-sm flex items-center justify-center z-50 p-4" onClick={() => setShowSlotModal(false)}>
-          <div className="bg-white dark:bg-slate-900 rounded-2xl p-8 w-full max-w-lg shadow-2xl transform transition-all" onClick={(e) => e.stopPropagation()}>
+          <div className="bg-white dark:bg-[#14223A] rounded-2xl p-8 w-full max-w-lg shadow-2xl transform transition-all" onClick={(e) => e.stopPropagation()}>
             <div className="flex items-center justify-between mb-6">
               <h3 className="text-xl font-bold text-[#1D293D]">Manage Consultation Slots</h3>
-              <button onClick={() => setShowSlotModal(false)} className="text-slate-400 hover:text-slate-600 dark:text-slate-400"><FiX size={24} /></button>
+              <button onClick={() => setShowSlotModal(false)} className="text-slate-400 hover:text-slate-600 dark:text-[#B4BFBA]"><FiX size={24} /></button>
             </div>
             
             <form onSubmit={handleAddSlot} className="flex gap-2 mb-6">
@@ -175,18 +178,18 @@ export default function VendorListingsPage() {
             </form>
 
             <div>
-              <h4 className="text-sm font-bold mb-3 text-slate-700 dark:text-slate-300">Existing Slots</h4>
+              <h4 className="text-sm font-bold mb-3 text-slate-700 dark:text-[#B4BFBA]">Existing Slots</h4>
               {slotsLoading ? (
-                <p className="text-sm text-slate-500 dark:text-slate-400">Loading...</p>
+                <p className="text-sm text-slate-500 dark:text-[#B4BFBA]">Loading...</p>
               ) : slots.length === 0 ? (
-                <p className="text-sm text-slate-500 dark:text-slate-400 bg-slate-50 dark:bg-slate-800/50 p-4 rounded-lg text-center">No slots available</p>
+                <p className="text-sm text-slate-500 dark:text-[#B4BFBA] bg-slate-50 dark:bg-[#14223A]/50 p-4 rounded-lg text-center">No slots available</p>
               ) : (
                 <div className="space-y-2 max-h-[300px] overflow-y-auto">
                   {slots.map(s => (
                     <div key={s._id} className="flex justify-between items-center p-3 border rounded-xl">
                       <div>
                         <div className="text-sm font-bold">{new Date(s.date).toLocaleDateString()}</div>
-                        <div className="text-xs text-slate-500 dark:text-slate-400">{s.timeSlot}</div>
+                        <div className="text-xs text-slate-500 dark:text-[#B4BFBA]">{s.timeSlot}</div>
                       </div>
                       <div className="flex items-center gap-3">
                         <span className={`text-xs px-2 py-1 rounded-full ${s.isBooked ? 'bg-red-50 text-red-600' : 'bg-green-50 text-green-600'}`}>

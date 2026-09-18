@@ -41,17 +41,17 @@ export default function AdminReviews() {
   };
 
   return (
-    <div className="min-h-screen bg-slate-50 dark:bg-slate-900 p-6 md:p-10">
+    <div className="min-h-screen bg-slate-50 dark:bg-[#14223A] p-6 md:p-10">
       <div className="max-w-6xl mx-auto">
         <div className="flex flex-col md:flex-row md:items-center justify-between mb-8 gap-4">
           <div>
-            <h1 className="text-2xl font-bold text-ink-900 dark:text-white">Review Moderation</h1>
+            <h1 className="text-2xl font-bold text-ink-900 dark:text-[#F5F7F6]">Review Moderation</h1>
             <p className="text-sm text-ink-400">Manage and moderate user reviews across the platform.</p>
           </div>
           <select 
             value={targetType}
             onChange={(e) => setTargetType(e.target.value)}
-            className="px-4 py-2 border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-800 rounded-lg outline-none focus:ring-2 focus:ring-brand-500"
+            className="px-4 py-2 border border-slate-200 dark:border-white/5 bg-white dark:bg-[#14223A] rounded-lg outline-none focus:ring-2 focus:ring-brand-500"
           >
             <option value="">All Types</option>
             <option value="property">Properties</option>
@@ -60,46 +60,46 @@ export default function AdminReviews() {
           </select>
         </div>
 
-        <div className="bg-white dark:bg-slate-800 rounded-xl border border-slate-200 dark:border-slate-700 overflow-hidden">
+        <div className="bg-white dark:bg-[#14223A] rounded-xl border border-slate-200 dark:border-white/5 overflow-hidden">
           {loading ? (
-            <div className="p-10 text-center text-slate-500 dark:text-slate-400">Loading reviews...</div>
+            <div className="p-10 text-center text-slate-500 dark:text-[#B4BFBA]">Loading reviews...</div>
           ) : reviews.length === 0 ? (
-            <div className="p-10 text-center text-slate-500 dark:text-slate-400">
+            <div className="p-10 text-center text-slate-500 dark:text-[#B4BFBA]">
               <FiMessageSquare className="mx-auto text-4xl mb-3 opacity-30" />
               <p>No reviews found.</p>
             </div>
           ) : (
             <div className="overflow-x-auto">
               <table className="w-full text-sm text-left">
-                <thead className="bg-slate-50 dark:bg-slate-900/50 border-b border-slate-200 dark:border-slate-700">
+                <thead className="bg-slate-50 dark:bg-[#101D33] border-b border-slate-200 dark:border-white/5">
                   <tr>
-                    <th className="px-6 py-4 font-medium text-slate-500 dark:text-slate-400">Author</th>
-                    <th className="px-6 py-4 font-medium text-slate-500 dark:text-slate-400">Rating</th>
-                    <th className="px-6 py-4 font-medium text-slate-500 dark:text-slate-400">Review</th>
-                    <th className="px-6 py-4 font-medium text-slate-500 dark:text-slate-400">Target</th>
-                    <th className="px-6 py-4 font-medium text-slate-500 dark:text-slate-400 text-right">Actions</th>
+                    <th className="px-6 py-4 font-medium text-slate-500 dark:text-[#B4BFBA]">Author</th>
+                    <th className="px-6 py-4 font-medium text-slate-500 dark:text-[#B4BFBA]">Rating</th>
+                    <th className="px-6 py-4 font-medium text-slate-500 dark:text-[#B4BFBA]">Review</th>
+                    <th className="px-6 py-4 font-medium text-slate-500 dark:text-[#B4BFBA]">Target</th>
+                    <th className="px-6 py-4 font-medium text-slate-500 dark:text-[#B4BFBA] text-right">Actions</th>
                   </tr>
                 </thead>
                 <tbody className="divide-y divide-slate-100 dark:divide-slate-700/50">
                   {reviews.map((r) => (
-                    <tr key={r._id} className="hover:bg-slate-50 dark:bg-slate-800/50/50 dark:hover:bg-slate-800/50">
+                    <tr key={r._id} className="hover:bg-slate-50 dark:bg-[#14223A]/50/50 dark:hover:bg-slate-800/50">
                       <td className="px-6 py-4">
-                        <div className="font-medium text-slate-900 dark:text-white">{r.user?.name || 'Anonymous'}</div>
-                        <div className="text-xs text-slate-500 dark:text-slate-400">{r.user?.email || ''}</div>
+                        <div className="font-medium text-slate-900 dark:text-[#F5F7F6]">{r.user?.name || 'Anonymous'}</div>
+                        <div className="text-xs text-slate-500 dark:text-[#B4BFBA]">{r.user?.email || ''}</div>
                       </td>
                       <td className="px-6 py-4">
                         <div className="flex items-center text-brand-500">
                           <FiStar className="fill-current mr-1" />
-                          <span className="font-medium text-slate-900 dark:text-white">{r.rating}</span>
+                          <span className="font-medium text-slate-900 dark:text-[#F5F7F6]">{r.rating}</span>
                         </div>
                       </td>
                       <td className="px-6 py-4 max-w-xs">
-                        <p className="text-slate-900 dark:text-white font-medium truncate">{r.title}</p>
-                        <p className="text-slate-500 dark:text-slate-400 text-xs line-clamp-2 mt-0.5">{r.content}</p>
+                        <p className="text-slate-900 dark:text-[#F5F7F6] font-medium truncate">{r.title}</p>
+                        <p className="text-slate-500 dark:text-[#B4BFBA] text-xs line-clamp-2 mt-0.5">{r.content}</p>
                         <div className="text-xs text-slate-400 mt-1">{formatDistanceToNow(new Date(r.createdAt), { addSuffix: true })}</div>
                       </td>
                       <td className="px-6 py-4">
-                        <span className="inline-block px-2 py-1 bg-slate-100 dark:bg-slate-700 text-slate-600 dark:text-slate-300 rounded text-xs capitalize">
+                        <span className="inline-block px-2 py-1 bg-slate-100 dark:bg-slate-700 text-slate-600 dark:text-[#B4BFBA] rounded text-xs capitalize">
                           {r.targetType}
                         </span>
                       </td>
@@ -120,7 +120,7 @@ export default function AdminReviews() {
           )}
           
           {totalPages > 1 && (
-            <div className="p-4 border-t border-slate-200 dark:border-slate-700 flex justify-center gap-2">
+            <div className="p-4 border-t border-slate-200 dark:border-white/5 flex justify-center gap-2">
               <button 
                 disabled={page === 1}
                 onClick={() => fetchReviews(page - 1)}
@@ -128,7 +128,7 @@ export default function AdminReviews() {
               >
                 Prev
               </button>
-              <span className="px-3 py-1 text-sm text-slate-600 dark:text-slate-300">
+              <span className="px-3 py-1 text-sm text-slate-600 dark:text-[#B4BFBA]">
                 Page {page} of {totalPages}
               </span>
               <button 

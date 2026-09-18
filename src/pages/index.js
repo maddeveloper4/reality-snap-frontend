@@ -73,7 +73,7 @@ export default function LandingPage() {
   return (
     <div className="bg-[var(--background)] min-h-screen">
       <Head>
-        <title>Reality Snap - Find Your Dream Property</title>
+        <title>Realto - Find Your Dream Property</title>
       </Head>
       
       <HeroSection />

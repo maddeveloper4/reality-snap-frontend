@@ -8,26 +8,26 @@ import { useLanguage } from '@/context/LanguageContext';
 export default function Footer() {
   const { t } = useLanguage();
   return (
-    <footer className="bg-[#F4F6F9] dark:bg-slate-900 border-t border-slate-200 dark:border-slate-800 text-[#4B566B] dark:text-slate-400">
+    <footer className="bg-[#EFFEFF] dark:bg-[#14223A] border-t border-slate-200 dark:border-white/5 text-[#4B566B] dark:text-[#B4BFBA]">
       <div className="max-w-7xl mx-auto px-4 py-12">
         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-12 gap-8 lg:gap-12">
             
           {/* Column 1: Brand & Description */}
           <div className="lg:col-span-4">
-            <Link href="/" className="inline-flex mb-6" aria-label="Reality Snap home">
-              <Logo size={32} textClassName="text-[#1D293D] dark:text-white" accentClassName="text-[#0E9B00]" />
+            <Link href="/" className="inline-flex mb-6" aria-label="Realto home">
+              <Logo height={32} />
             </Link>
-            <p className="text-sm text-[#626A78] dark:text-slate-400 mb-4 max-w-sm leading-relaxed">
+            <p className="text-sm text-[#626A78] dark:text-[#B4BFBA] mb-4 max-w-sm leading-relaxed">
               {t('footer.desc')}
             </p>
-            <p className="text-sm text-[#626A78] dark:text-slate-400 max-w-sm leading-relaxed">
+            <p className="text-sm text-[#626A78] dark:text-[#B4BFBA] max-w-sm leading-relaxed">
               {t('footer.desc2')}
             </p>
           </div>
 
           {/* Column 2: Explore */}
           <div className="lg:col-span-2">
-            <h3 className="font-semibold text-[#1D293D] dark:text-white mb-6">{t('footer.explore')}</h3>
+            <h3 className="font-semibold text-[#1D293D] dark:text-[#F5F7F6] mb-6">{t('footer.explore')}</h3>
             <ul className="space-y-3 text-sm">
               <li><Link href="/properties?listingType=sale" className="hover:text-[#0E9B00] transition-colors">{t('footer.buyProperty')}</Link></li>
               <li><Link href="/properties?listingType=rent" className="hover:text-[#0E9B00] transition-colors">{t('footer.rentProperty')}</Link></li>
@@ -43,7 +43,7 @@ export default function Footer() {
 
           {/* Column 3: Tools */}
           <div className="lg:col-span-2">
-            <h3 className="font-semibold text-[#1D293D] dark:text-white mb-6">{t('footer.tools')}</h3>
+            <h3 className="font-semibold text-[#1D293D] dark:text-[#F5F7F6] mb-6">{t('footer.tools')}</h3>
             <ul className="space-y-3 text-sm">
               <li><Link href="/ai/emi-calculator" className="hover:text-[#0E9B00] transition-colors">{t('footer.emiCalculator')}</Link></li>
               <li><Link href="/compare" className="hover:text-[#0E9B00] transition-colors">{t('footer.compare')}</Link></li>
@@ -58,7 +58,7 @@ export default function Footer() {
           <div className="lg:col-span-4">
             <div className="grid grid-cols-2 gap-6 mb-6">
               <div>
-                <h3 className="font-semibold text-[#1D293D] dark:text-white mb-4">{t('footer.company')}</h3>
+                <h3 className="font-semibold text-[#1D293D] dark:text-[#F5F7F6] mb-4">{t('footer.company')}</h3>
                 <ul className="space-y-3 text-sm">
                   <li><Link href="/about" className="hover:text-[#0E9B00] transition-colors">{t('footer.about')}</Link></li>
                   <li><Link href="/careers" className="hover:text-[#0E9B00] transition-colors">{t('footer.careers')}</Link></li>
@@ -67,7 +67,7 @@ export default function Footer() {
                 </ul>
               </div>
               <div>
-                <h3 className="font-semibold text-[#1D293D] dark:text-white mb-4">{t('footer.legal')}</h3>
+                <h3 className="font-semibold text-[#1D293D] dark:text-[#F5F7F6] mb-4">{t('footer.legal')}</h3>
                 <ul className="space-y-3 text-sm">
                   <li><Link href="/privacy" className="hover:text-[#0E9B00] transition-colors">{t('footer.privacy')}</Link></li>
                   <li><Link href="/terms" className="hover:text-[#0E9B00] transition-colors">{t('footer.terms')}</Link></li>
@@ -77,7 +77,7 @@ export default function Footer() {
               </div>
             </div>
 
-            <div className="space-y-3 text-sm text-[#626A78] dark:text-slate-400">
+            <div className="space-y-3 text-sm text-[#626A78] dark:text-[#B4BFBA]">
               <div className="flex items-start gap-3">
                 <FiMapPin size={16} className="mt-0.5 shrink-0" /> 
                 <span>{t('footer.location')}</span>
@@ -91,7 +91,7 @@ export default function Footer() {
                 <span>+91 9550100002</span>
               </a>
             </div>
-            <div className="flex gap-4 mt-6 text-[#626A78] dark:text-slate-400">
+            <div className="flex gap-4 mt-6 text-[#626A78] dark:text-[#B4BFBA]">
               <a href="#" aria-label="Facebook" className="hover:text-[#0E9B00] transition-colors"><FaFacebook size={18} /></a>
               <a href="#" aria-label="Twitter" className="hover:text-[#0E9B00] transition-colors"><FaTwitter size={18} /></a>
               <a href="#" aria-label="Instagram" className="hover:text-[#0E9B00] transition-colors"><FaInstagram size={18} /></a>
@@ -103,9 +103,8 @@ export default function Footer() {
         </div>
 
         {/* Bottom Row */}
-        <div className="border-t border-slate-200 dark:border-slate-800 mt-12 pt-6 flex flex-col sm:flex-row items-center justify-between gap-4">
-          <p className="text-sm text-[#626A78] dark:text-slate-400">&copy; {new Date().getFullYear()} Reality Snap. {t('footer.rights')}</p>
-          <p className="text-xs text-[#626A78] dark:text-slate-400">{t('footer.madeWith')}</p>
+        <div className="border-t border-slate-200 dark:border-white/5 mt-12 pt-6 flex flex-col sm:flex-row items-center justify-between gap-4">
+          <p className="text-sm text-[#626A78] dark:text-[#B4BFBA]">&copy; {new Date().getFullYear()} Realto. {t('footer.rights')}</p>
         </div>
       </div>
     </footer>

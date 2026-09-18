@@ -20,7 +20,7 @@ const loadRazorpay = () => {
 
 const planIcons = { free: FiStar, silver: FiZap, gold: FiAward, platinum: FiAward };
 const planColors = {
-  free: { icon: 'text-slate-500 dark:text-slate-400', border: 'border-slate-500' },
+  free: { icon: 'text-slate-500 dark:text-[#B4BFBA]', border: 'border-slate-500' },
   silver: { icon: 'text-ink-500', border: 'border-ink-500' },
   gold: { icon: 'text-gold-500', border: 'border-gold-500' },
   platinum: { icon: 'text-brand-500', border: 'border-brand-500' },
@@ -74,7 +74,7 @@ export default function DashboardSubscription() {
         key: order.keyId || process.env.NEXT_PUBLIC_RAZORPAY_KEY_ID,
         amount: (order.amount || 0) * 100, // Amount in paise
         currency: order.currency || 'INR',
-        name: 'Reality Snap',
+        name: 'Realto',
         description: `Subscription to ${plan} Plan`,
         order_id: order.orderId || order.id,
         handler: async (response) => {
@@ -152,7 +152,7 @@ export default function DashboardSubscription() {
       doc.setFontSize(14);
       doc.text('Seller Details:', 20, 80);
       doc.setFontSize(11);
-      doc.text(invoice.sellerDetails?.companyName || 'Reality Snap', 20, 88);
+      doc.text(invoice.sellerDetails?.companyName || 'Realto', 20, 88);
       doc.text(`GSTIN: ${invoice.sellerDetails?.gstin || 'N/A'}`, 20, 96);
       const addressLines = doc.splitTextToSize(invoice.sellerDetails?.registeredAddress || '', 80);
       doc.text(addressLines, 20, 104);
@@ -213,18 +213,18 @@ export default function DashboardSubscription() {
       <div className="flex flex-col lg:flex-row gap-8 px-4 lg:px-8 py-8 max-w-7xl mx-auto">
         
         <main className="flex-1 p-6">
-          <h1 className="text-2xl font-bold text-slate-900 dark:text-white mb-6">Subscription</h1>
+          <h1 className="text-2xl font-bold text-slate-900 dark:text-[#F5F7F6] mb-6">Subscription</h1>
 
           {subscription && (
-            <div className="bg-white dark:bg-slate-800 rounded-xl border border-slate-200 dark:border-slate-700 p-6 mb-6">
+            <div className="bg-white dark:bg-[#14223A] rounded-xl border border-slate-200 dark:border-white/5 p-6 mb-6">
               <div className="flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4">
                 <div>
-                  <p className="text-sm text-slate-500 dark:text-slate-400">Current Plan</p>
-                  <h2 className="text-xl font-bold text-slate-900 dark:text-white capitalize">{subscription.plan} Plan</h2>
-                  {subscription.endDate && <p className="text-sm text-slate-500 dark:text-slate-400 mt-1">Valid until {new Date(subscription.endDate).toLocaleDateString('en-IN')}</p>}
+                  <p className="text-sm text-slate-500 dark:text-[#B4BFBA]">Current Plan</p>
+                  <h2 className="text-xl font-bold text-slate-900 dark:text-[#F5F7F6] capitalize">{subscription.plan} Plan</h2>
+                  {subscription.endDate && <p className="text-sm text-slate-500 dark:text-[#B4BFBA] mt-1">Valid until {new Date(subscription.endDate).toLocaleDateString('en-IN')}</p>}
                 </div>
                 <div className="flex flex-col items-end gap-2">
-                  <span className={`px-3 py-1 text-xs rounded-full font-medium ${subscription.status === 'active' ? 'bg-green-100 text-green-700' : 'bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-300'}`}>{subscription.status}</span>
+                  <span className={`px-3 py-1 text-xs rounded-full font-medium ${subscription.status === 'active' ? 'bg-green-100 text-green-700' : 'bg-slate-100 dark:bg-[#14223A] text-slate-700 dark:text-[#B4BFBA]'}`}>{subscription.status}</span>
                   {subscription.status === 'active' && (
                     <button onClick={handleCancelSubscription} className="text-xs text-red-600 hover:text-red-700 font-medium px-3 py-1 hover:bg-red-50 rounded-full transition-colors">
                       Cancel Subscription
@@ -235,7 +235,7 @@ export default function DashboardSubscription() {
               {subscription.features && (
                 <div className="mt-4 grid sm:grid-cols-2 gap-2">
                   {Object.entries(subscription.features).map(([key, val]) => (
-                    <div key={key} className="flex items-center gap-2 text-sm text-slate-600 dark:text-slate-300">
+                    <div key={key} className="flex items-center gap-2 text-sm text-slate-600 dark:text-[#B4BFBA]">
                       <FiCheck className="text-green-500" size={14} />
                       <span className="capitalize">{key.replace(/([A-Z])/g, ' $1')}: {typeof val === 'boolean' ? (val ? 'Yes' : 'No') : val}</span>
                     </div>
@@ -245,19 +245,19 @@ export default function DashboardSubscription() {
             </div>
           )}
 
-          <h2 className="text-lg font-semibold text-slate-900 dark:text-white mb-4">Available Plans</h2>
+          <h2 className="text-lg font-semibold text-slate-900 dark:text-[#F5F7F6] mb-4">Available Plans</h2>
           <div className="grid sm:grid-cols-2 lg:grid-cols-4 gap-4 mb-8">
             {plans.map((plan) => {
               const Icon = planIcons[plan.name] || FiStar;
-              const color = planColors[plan.name] || { icon: 'text-slate-500 dark:text-slate-400', border: 'border-slate-500' };
+              const color = planColors[plan.name] || { icon: 'text-slate-500 dark:text-[#B4BFBA]', border: 'border-slate-500' };
               return (
-                <div key={plan.name} className={`bg-white dark:bg-slate-800 rounded-xl border-2 ${subscription?.plan === plan.name ? color.border : 'border-slate-200 dark:border-slate-700'} p-6`}>
+                <div key={plan.name} className={`bg-white dark:bg-[#14223A] rounded-xl border-2 ${subscription?.plan === plan.name ? color.border : 'border-slate-200 dark:border-white/5'} p-6`}>
                   <Icon className={`${color.icon} mb-3`} size={24} />
-                  <h3 className="text-lg font-bold text-slate-900 dark:text-white capitalize">{plan.name}</h3>
-                  <p className="text-2xl font-bold text-slate-900 dark:text-white mt-1">{plan.price === 0 ? 'Free' : `${formatPrice(plan.price)}/mo`}</p>
+                  <h3 className="text-lg font-bold text-slate-900 dark:text-[#F5F7F6] capitalize">{plan.name}</h3>
+                  <p className="text-2xl font-bold text-slate-900 dark:text-[#F5F7F6] mt-1">{plan.price === 0 ? 'Free' : `${formatPrice(plan.price)}/mo`}</p>
                   <ul className="mt-4 space-y-2 text-sm">
                     {plan.features && Object.entries(plan.features).slice(0, 5).map(([key, val]) => (
-                      <li key={key} className="flex items-center gap-2 text-slate-600 dark:text-slate-300">
+                      <li key={key} className="flex items-center gap-2 text-slate-600 dark:text-[#B4BFBA]">
                         <FiCheck className="text-green-500 flex-shrink-0" size={12} />
                         <span className="capitalize">{key.replace(/([A-Z])/g, ' $1')}: {typeof val === 'boolean' ? (val ? 'Yes' : 'No') : val}</span>
                       </li>
@@ -277,27 +277,27 @@ export default function DashboardSubscription() {
           </div>
 
           {history.length > 0 && (
-            <div className="bg-white dark:bg-slate-800 rounded-xl border border-slate-200 dark:border-slate-700 p-6">
-              <h2 className="text-lg font-semibold text-slate-900 dark:text-white mb-4">Payment History</h2>
+            <div className="bg-white dark:bg-[#14223A] rounded-xl border border-slate-200 dark:border-white/5 p-6">
+              <h2 className="text-lg font-semibold text-slate-900 dark:text-[#F5F7F6] mb-4">Payment History</h2>
               <table className="w-full text-sm">
-                <thead><tr className="border-b border-slate-200 dark:border-slate-700">
-                  <th className="text-left py-2 text-slate-500 dark:text-slate-400 font-medium">Date</th>
-                  <th className="text-left py-2 text-slate-500 dark:text-slate-400 font-medium">Details</th>
-                  <th className="text-left py-2 text-slate-500 dark:text-slate-400 font-medium">Amount</th>
-                  <th className="text-left py-2 text-slate-500 dark:text-slate-400 font-medium">Status</th>
-                  <th className="text-right py-2 text-slate-500 dark:text-slate-400 font-medium">Action</th>
+                <thead><tr className="border-b border-slate-200 dark:border-white/5">
+                  <th className="text-left py-2 text-slate-500 dark:text-[#B4BFBA] font-medium">Date</th>
+                  <th className="text-left py-2 text-slate-500 dark:text-[#B4BFBA] font-medium">Details</th>
+                  <th className="text-left py-2 text-slate-500 dark:text-[#B4BFBA] font-medium">Amount</th>
+                  <th className="text-left py-2 text-slate-500 dark:text-[#B4BFBA] font-medium">Status</th>
+                  <th className="text-right py-2 text-slate-500 dark:text-[#B4BFBA] font-medium">Action</th>
                 </tr></thead>
                 <tbody>
                   {history.map((h) => (
-                    <tr key={h._id} className="border-b border-slate-100 dark:border-slate-700/50">
-                      <td className="py-3 text-slate-600 dark:text-slate-300">{new Date(h.createdAt).toLocaleDateString('en-IN')}</td>
+                    <tr key={h._id} className="border-b border-slate-100 dark:border-white/5/50">
+                      <td className="py-3 text-slate-600 dark:text-[#B4BFBA]">{new Date(h.createdAt).toLocaleDateString('en-IN')}</td>
                       <td className="py-3">
-                        <div className="text-slate-900 dark:text-white capitalize">{h.purpose?.replace(/_/g, ' ') || 'Subscription'}</div>
-                        {h.invoiceNumber && <div className="text-xs text-slate-500 dark:text-slate-400 font-mono mt-0.5">{h.invoiceNumber}</div>}
+                        <div className="text-slate-900 dark:text-[#F5F7F6] capitalize">{h.purpose?.replace(/_/g, ' ') || 'Subscription'}</div>
+                        {h.invoiceNumber && <div className="text-xs text-slate-500 dark:text-[#B4BFBA] font-mono mt-0.5">{h.invoiceNumber}</div>}
                       </td>
-                      <td className="py-3 font-medium text-slate-900 dark:text-white">{formatPrice(h.amount)}</td>
+                      <td className="py-3 font-medium text-slate-900 dark:text-[#F5F7F6]">{formatPrice(h.amount)}</td>
                       <td className="py-3">
-                        <span className={`px-2 py-0.5 text-xs rounded-full ${(h.status === 'captured' || h.status === 'success') ? 'bg-green-100 text-green-700' : h.status === 'refund_requested' ? 'bg-amber-100 text-amber-700' : 'bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-300'}`}>
+                        <span className={`px-2 py-0.5 text-xs rounded-full ${(h.status === 'captured' || h.status === 'success') ? 'bg-green-100 text-green-700' : h.status === 'refund_requested' ? 'bg-amber-100 text-amber-700' : 'bg-slate-100 dark:bg-[#14223A] text-slate-700 dark:text-[#B4BFBA]'}`}>
                           {h.status}
                         </span>
                       </td>
@@ -309,7 +309,7 @@ export default function DashboardSubscription() {
                             </button>
                           )}
                           {(h.status === 'captured' || h.status === 'success' || h.status === 'refund_requested' || h.status === 'refunded') && (
-                            <button onClick={() => downloadInvoice(h._id)} className="text-slate-500 dark:text-slate-400 hover:text-brand-600 transition-colors" title="Download Invoice">
+                            <button onClick={() => downloadInvoice(h._id)} className="text-slate-500 dark:text-[#B4BFBA] hover:text-brand-600 transition-colors" title="Download Invoice">
                               <FiDownload size={16} />
                             </button>
                           )}
@@ -326,23 +326,23 @@ export default function DashboardSubscription() {
 
       {refundId && (
         <div className="fixed inset-0 bg-slate-900/50 z-50 flex items-center justify-center p-4 backdrop-blur-sm">
-          <div className="bg-white dark:bg-slate-800 rounded-xl p-6 w-full max-w-md shadow-2xl">
-            <h3 className="text-lg font-bold text-slate-900 dark:text-white mb-4">Request Refund</h3>
-            <p className="text-sm text-slate-500 dark:text-slate-400 mb-4">Are you sure you want to request a refund for this subscription payment?</p>
+          <div className="bg-white dark:bg-[#14223A] rounded-xl p-6 w-full max-w-md shadow-2xl">
+            <h3 className="text-lg font-bold text-slate-900 dark:text-[#F5F7F6] mb-4">Request Refund</h3>
+            <p className="text-sm text-slate-500 dark:text-[#B4BFBA] mb-4">Are you sure you want to request a refund for this subscription payment?</p>
             <form onSubmit={handleRefund}>
               <div className="mb-4">
                 <label className="block text-sm font-medium mb-1">Reason for Refund</label>
                 <textarea
                   required
                   rows="3"
-                  className="w-full px-3 py-2 border rounded-lg dark:bg-slate-900 dark:border-slate-700 focus:outline-none focus:border-brand-500 text-sm"
+                  className="w-full px-3 py-2 border rounded-lg dark:bg-[#14223A] dark:border-white/5 focus:outline-none focus:border-brand-500 text-sm"
                   placeholder="Tell us why you are requesting a refund..."
                   value={refundReason}
                   onChange={e => setRefundReason(e.target.value)}
                 ></textarea>
               </div>
               <div className="flex justify-end gap-3">
-                <button type="button" onClick={() => setRefundId(null)} className="px-4 py-2 border rounded-lg hover:bg-slate-50 dark:hover:bg-slate-700 text-sm">Cancel</button>
+                <button type="button" onClick={() => setRefundId(null)} className="px-4 py-2 border rounded-lg hover:bg-slate-50 dark:hover:bg-slate-700 text-sm dark:bg-[var(--rt-bg-page)]">Cancel</button>
                 <button type="submit" className="px-4 py-2 bg-brand-600 text-white rounded-lg hover:bg-brand-700 text-sm">Submit Request</button>
               </div>
             </form>

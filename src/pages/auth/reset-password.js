@@ -32,25 +32,25 @@ export default function ResetPassword() {
   };
 
   return (
-    <div className="min-h-screen bg-slate-50 dark:bg-slate-800/50 flex flex-col justify-center py-12 sm:px-6 lg:px-8">
+    <div className="min-h-screen bg-slate-50 dark:bg-[#14223A]/50 flex flex-col justify-center py-12 sm:px-6 lg:px-8">
       <div className="sm:mx-auto sm:w-full sm:max-w-md">
         <Link href="/" className="flex justify-center text-3xl font-bold text-brand-600">
-          Reality Snap
+          Realto
         </Link>
-        <h2 className="mt-6 text-center text-3xl font-extrabold text-slate-900 dark:text-white">
+        <h2 className="mt-6 text-center text-3xl font-extrabold text-slate-900 dark:text-[#F5F7F6]">
           Reset your password
         </h2>
       </div>
 
       <div className="mt-8 sm:mx-auto sm:w-full sm:max-w-md">
-        <div className="bg-white dark:bg-slate-900 py-8 px-4 shadow sm:rounded-lg sm:px-10 border border-slate-100 dark:border-slate-800/50">
+        <div className="bg-white dark:bg-[#14223A] py-8 px-4 shadow sm:rounded-lg sm:px-10 border border-slate-100 dark:border-white/5">
           {success ? (
             <div className="text-center">
               <div className="mx-auto flex items-center justify-center h-12 w-12 rounded-full bg-green-100 mb-4">
                 <FiLock className="h-6 w-6 text-green-600" />
               </div>
-              <h3 className="text-lg font-medium text-slate-900 dark:text-white mb-2">Password Reset Successful</h3>
-              <p className="text-sm text-slate-500 dark:text-slate-400 mb-6">Your password has been reset successfully. You can now log in with your new password.</p>
+              <h3 className="text-lg font-medium text-slate-900 dark:text-[#F5F7F6] mb-2">Password Reset Successful</h3>
+              <p className="text-sm text-slate-500 dark:text-[#B4BFBA] mb-6">Your password has been reset successfully. You can now log in with your new password.</p>
               <Link href="/auth/login" className="w-full flex justify-center py-2 px-4 border border-transparent rounded-md shadow-sm text-sm font-medium text-white bg-brand-600 hover:bg-brand-700">
                 Go to Login
               </Link>
@@ -58,27 +58,27 @@ export default function ResetPassword() {
           ) : (
             <form className="space-y-6" onSubmit={handleSubmit}>
               <div>
-                <label className="block text-sm font-medium text-slate-700 dark:text-slate-300">New Password</label>
+                <label className="block text-sm font-medium text-slate-700 dark:text-[#B4BFBA]">New Password</label>
                 <div className="mt-1">
                   <input
                     type="password"
                     required
                     value={password}
                     onChange={(e) => setPassword(e.target.value)}
-                    className="appearance-none block w-full px-3 py-2 border border-slate-300 dark:border-slate-700 rounded-md shadow-sm placeholder-slate-400 focus:outline-none focus:ring-brand-500 focus:border-brand-500 sm:text-sm"
+                    className="appearance-none block w-full px-3 py-2 border border-slate-300 dark:border-white/5 rounded-md shadow-sm placeholder-slate-400 focus:outline-none focus:ring-brand-500 focus:border-brand-500 sm:text-sm"
                   />
                 </div>
               </div>
 
               <div>
-                <label className="block text-sm font-medium text-slate-700 dark:text-slate-300">Confirm New Password</label>
+                <label className="block text-sm font-medium text-slate-700 dark:text-[#B4BFBA]">Confirm New Password</label>
                 <div className="mt-1">
                   <input
                     type="password"
                     required
                     value={confirmPassword}
                     onChange={(e) => setConfirmPassword(e.target.value)}
-                    className="appearance-none block w-full px-3 py-2 border border-slate-300 dark:border-slate-700 rounded-md shadow-sm placeholder-slate-400 focus:outline-none focus:ring-brand-500 focus:border-brand-500 sm:text-sm"
+                    className="appearance-none block w-full px-3 py-2 border border-slate-300 dark:border-white/5 rounded-md shadow-sm placeholder-slate-400 focus:outline-none focus:ring-brand-500 focus:border-brand-500 sm:text-sm"
                   />
                 </div>
               </div>

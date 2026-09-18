@@ -31,15 +31,15 @@ export default function ContactPage() {
     toast.success('Opening your email app to send the message…');
   };
 
-  const inputClass = 'w-full px-3 py-2.5 rounded-lg border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-800 text-sm text-slate-900 dark:text-white focus:ring-2 focus:ring-brand-500 outline-none';
+  const inputClass = 'w-full px-3 py-2.5 rounded-lg border border-slate-200 dark:border-white/5 bg-white dark:bg-[#14223A] text-sm text-slate-900 dark:text-[#F5F7F6] focus:ring-2 focus:ring-brand-500 outline-none';
 
   return (
     <>
-      <Head><title>Contact Us · Reality Snap</title></Head>
+      <Head><title>Contact Us · Realto</title></Head>
       <div className="max-w-6xl mx-auto px-4 py-8">
         <div className="text-center mb-10">
-          <h1 className="text-3xl font-bold text-slate-900 dark:text-white mb-3">Get in Touch</h1>
-          <p className="text-slate-500 dark:text-slate-400 max-w-xl mx-auto">Have a question about a listing, your account, or partnering with us? We&apos;d love to hear from you.</p>
+          <h1 className="text-3xl font-bold text-slate-900 dark:text-[#F5F7F6] mb-3">Get in Touch</h1>
+          <p className="text-slate-500 dark:text-[#B4BFBA] max-w-xl mx-auto">Have a question about a listing, your account, or partnering with us? We&apos;d love to hear from you.</p>
         </div>
 
         <div className="grid lg:grid-cols-3 gap-6 mb-10">
@@ -49,41 +49,41 @@ export default function ContactPage() {
                 <div className="w-11 h-11 rounded-xl bg-brand-50 dark:bg-brand-900/30 text-brand-600 flex items-center justify-center mb-3">
                   <c.icon size={20} />
                 </div>
-                <h3 className="font-semibold text-slate-900 dark:text-white mb-1">{c.title}</h3>
-                {c.lines.map((l) => <p key={l} className="text-sm text-slate-500 dark:text-slate-400">{l}</p>)}
+                <h3 className="font-semibold text-slate-900 dark:text-[#F5F7F6] mb-1">{c.title}</h3>
+                {c.lines.map((l) => <p key={l} className="text-sm text-slate-500 dark:text-[#B4BFBA]">{l}</p>)}
               </>
             );
             return c.href ? (
-              <a key={c.title} href={c.href} className="bg-white dark:bg-slate-800 rounded-xl border border-slate-200 dark:border-slate-700 p-5 hover:shadow-md hover:border-brand-300 transition block">{inner}</a>
+              <a key={c.title} href={c.href} className="bg-white dark:bg-[#14223A] rounded-xl border border-slate-200 dark:border-white/5 p-5 hover:shadow-md hover:border-brand-300 transition block">{inner}</a>
             ) : (
-              <div key={c.title} className="bg-white dark:bg-slate-800 rounded-xl border border-slate-200 dark:border-slate-700 p-5">{inner}</div>
+              <div key={c.title} className="bg-white dark:bg-[#14223A] rounded-xl border border-slate-200 dark:border-white/5 p-5">{inner}</div>
             );
           })}
         </div>
 
-        <div className="max-w-2xl mx-auto bg-white dark:bg-slate-800 rounded-2xl border border-slate-200 dark:border-slate-700 p-6 md:p-8">
-          <h2 className="text-xl font-bold text-slate-900 dark:text-white mb-6">Send us a message</h2>
+        <div className="max-w-2xl mx-auto bg-white dark:bg-[#14223A] rounded-2xl border border-slate-200 dark:border-white/5 p-6 md:p-8">
+          <h2 className="text-xl font-bold text-slate-900 dark:text-[#F5F7F6] mb-6">Send us a message</h2>
           <form onSubmit={handleSubmit} className="space-y-4">
             <div className="grid sm:grid-cols-2 gap-4">
               <div>
-                <label className="block text-sm font-medium text-slate-700 dark:text-slate-300 mb-1">Name *</label>
+                <label className="block text-sm font-medium text-slate-700 dark:text-[#B4BFBA] mb-1">Name *</label>
                 <input value={form.name} onChange={(e) => update('name', e.target.value)} placeholder="Your full name" className={inputClass} />
               </div>
               <div>
-                <label className="block text-sm font-medium text-slate-700 dark:text-slate-300 mb-1">Email *</label>
+                <label className="block text-sm font-medium text-slate-700 dark:text-[#B4BFBA] mb-1">Email *</label>
                 <input type="email" value={form.email} onChange={(e) => update('email', e.target.value)} placeholder="you@email.com" className={inputClass} />
               </div>
               <div>
-                <label className="block text-sm font-medium text-slate-700 dark:text-slate-300 mb-1">Phone</label>
+                <label className="block text-sm font-medium text-slate-700 dark:text-[#B4BFBA] mb-1">Phone</label>
                 <input type="tel" value={form.phone} onChange={(e) => update('phone', e.target.value)} placeholder="+91 ..." className={inputClass} />
               </div>
               <div>
-                <label className="block text-sm font-medium text-slate-700 dark:text-slate-300 mb-1">Subject</label>
+                <label className="block text-sm font-medium text-slate-700 dark:text-[#B4BFBA] mb-1">Subject</label>
                 <input value={form.subject} onChange={(e) => update('subject', e.target.value)} placeholder="How can we help?" className={inputClass} />
               </div>
             </div>
             <div>
-              <label className="block text-sm font-medium text-slate-700 dark:text-slate-300 mb-1">Message *</label>
+              <label className="block text-sm font-medium text-slate-700 dark:text-[#B4BFBA] mb-1">Message *</label>
               <textarea value={form.message} onChange={(e) => update('message', e.target.value)} rows={5} placeholder="Tell us a bit more…" className={inputClass} />
             </div>
             <button type="submit" className="flex items-center justify-center gap-2 w-full py-3 bg-brand-600 text-white rounded-lg font-medium hover:bg-brand-700 transition">

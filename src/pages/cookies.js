@@ -31,7 +31,7 @@ const sections = [
     title: 'What Are Cookies?',
     body: [
       'Cookies are small text files placed on your device when you visit a website. They are widely used to make websites work efficiently, remember your preferences, and provide information to site owners.',
-      'Reality Snap uses cookies and similar technologies (such as local storage) to deliver and improve our services.',
+      'Realto uses cookies and similar technologies (such as local storage) to deliver and improve our services.',
     ],
   },
   {
@@ -64,18 +64,18 @@ const sections = [
 export default function CookiesPage() {
   return (
     <>
-      <Head><title>Cookie Policy · Reality Snap</title></Head>
+      <Head><title>Cookie Policy · Realto</title></Head>
       <div className="max-w-3xl mx-auto px-4 py-12">
-        <h1 className="text-3xl font-bold text-slate-900 dark:text-white mb-2">Cookie Policy</h1>
-        <p className="text-sm text-slate-500 dark:text-slate-400 mb-10">Last updated: {LAST_UPDATED}</p>
+        <h1 className="text-3xl font-bold text-slate-900 dark:text-[#F5F7F6] mb-2">Cookie Policy</h1>
+        <p className="text-sm text-slate-500 dark:text-[#B4BFBA] mb-10">Last updated: {LAST_UPDATED}</p>
 
         {/* Cookie categories */}
         <div className="grid sm:grid-cols-2 gap-4 mb-12">
           {cookieTypes.map((c) => (
-            <div key={c.name} className="bg-white dark:bg-slate-800 rounded-xl border border-slate-200 dark:border-slate-700 p-5">
-              <h3 className="font-semibold text-slate-900 dark:text-white mb-2">{c.name}</h3>
-              <p className="text-sm text-slate-500 dark:text-slate-400 leading-relaxed mb-3">{c.desc}</p>
-              <p className="text-xs text-slate-400"><span className="font-medium text-slate-500 dark:text-slate-400">Examples:</span> {c.examples}</p>
+            <div key={c.name} className="bg-white dark:bg-[#14223A] rounded-xl border border-slate-200 dark:border-white/5 p-5">
+              <h3 className="font-semibold text-slate-900 dark:text-[#F5F7F6] mb-2">{c.name}</h3>
+              <p className="text-sm text-slate-500 dark:text-[#B4BFBA] leading-relaxed mb-3">{c.desc}</p>
+              <p className="text-xs text-slate-400"><span className="font-medium text-slate-500 dark:text-[#B4BFBA]">Examples:</span> {c.examples}</p>
             </div>
           ))}
         </div>
@@ -83,15 +83,15 @@ export default function CookiesPage() {
         <div className="space-y-8">
           {sections.map((s) => (
             <section key={s.title}>
-              <h2 className="text-lg font-semibold text-slate-900 dark:text-white mb-3">{s.title}</h2>
+              <h2 className="text-lg font-semibold text-slate-900 dark:text-[#F5F7F6] mb-3">{s.title}</h2>
               {s.body.map((p, i) => (
-                <p key={i} className="text-sm text-slate-600 dark:text-slate-300 leading-relaxed mb-3">{p}</p>
+                <p key={i} className="text-sm text-slate-600 dark:text-[#B4BFBA] leading-relaxed mb-3">{p}</p>
               ))}
             </section>
           ))}
         </div>
 
-        <div className="mt-12 pt-6 border-t border-slate-200 dark:border-slate-700 text-sm text-slate-500 dark:text-slate-400">
+        <div className="mt-12 pt-6 border-t border-slate-200 dark:border-white/5 text-sm text-slate-500 dark:text-[#B4BFBA]">
           See also our <Link href="/privacy" className="text-brand-600 hover:underline">Privacy Policy</Link> and <Link href="/terms" className="text-brand-600 hover:underline">Terms of Service</Link>.
         </div>
       </div>

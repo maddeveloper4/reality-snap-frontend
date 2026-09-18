@@ -59,28 +59,28 @@ export default function AdminAuditLogs() {
         <main className="flex-1 p-6">
           <div className="flex flex-col md:flex-row justify-between items-start md:items-center gap-4 mb-6">
             <div>
-              <h1 className="text-2xl font-bold text-slate-900 dark:text-white flex items-center gap-2">
+              <h1 className="text-2xl font-bold text-slate-900 dark:text-[#F5F7F6] flex items-center gap-2">
                 <FiServer className="text-brand-600" /> System Audit Logs
               </h1>
-              <p className="text-sm text-slate-500 dark:text-slate-400">Track and monitor all administrative actions</p>
+              <p className="text-sm text-slate-500 dark:text-[#B4BFBA]">Track and monitor all administrative actions</p>
             </div>
             <button 
               onClick={handleExport}
               disabled={exporting}
-              className="px-4 py-2 bg-slate-900 text-white dark:bg-white dark:text-slate-900 dark:text-white rounded-lg text-sm font-bold flex items-center gap-2 hover:bg-slate-800 disabled:opacity-70 transition-colors"
+              className="px-4 py-2 bg-slate-900 text-white dark:bg-white dark:text-slate-900 dark:text-[#F5F7F6] rounded-lg text-sm font-bold flex items-center gap-2 hover:bg-slate-800 disabled:opacity-70 transition-colors"
             >
               <FiDownload /> {exporting ? 'Exporting...' : 'Export Logs'}
             </button>
           </div>
 
-          <div className="bg-white dark:bg-slate-800 rounded-xl border border-slate-200 dark:border-slate-700 overflow-hidden">
+          <div className="bg-white dark:bg-[#14223A] rounded-xl border border-slate-200 dark:border-white/5 overflow-hidden">
             
             {/* Filters */}
-            <div className="p-4 border-b border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-900 flex gap-4">
+            <div className="p-4 border-b border-slate-200 dark:border-white/5 bg-slate-50 dark:bg-[#14223A] flex gap-4">
               <div className="relative flex-1 max-w-xs">
                 <FiFilter className="absolute left-3 top-1/2 -translate-y-1/2 text-slate-400" />
                 <select 
-                  className="w-full pl-9 pr-3 py-2 bg-white dark:bg-slate-800 border border-slate-200 dark:border-slate-700 rounded-lg text-sm"
+                  className="w-full pl-9 pr-3 py-2 bg-white dark:bg-[#14223A] border border-slate-200 dark:border-white/5 rounded-lg text-sm"
                   value={filter.action}
                   onChange={(e) => setFilter({...filter, action: e.target.value})}
                 >
@@ -91,13 +91,13 @@ export default function AdminAuditLogs() {
                   <option value="moderate">Moderate</option>
                 </select>
               </div>
-              <button onClick={fetchLogs} className="px-4 py-2 bg-slate-200 dark:bg-slate-700 text-slate-700 dark:text-slate-200 text-sm rounded-lg hover:bg-slate-300 transition-colors">Apply Filter</button>
+              <button onClick={fetchLogs} className="px-4 py-2 bg-slate-200 dark:bg-slate-700 text-slate-700 dark:text-[#F5F7F6] text-sm rounded-lg hover:bg-slate-300 transition-colors">Apply Filter</button>
             </div>
 
             {/* Table */}
             <div className="overflow-x-auto">
               <table className="w-full text-sm text-left">
-                <thead className="bg-slate-50 dark:bg-slate-800/50 text-slate-500 dark:text-slate-400 font-medium border-b border-slate-200 dark:border-slate-700">
+                <thead className="bg-slate-50 dark:bg-[#14223A]/50 text-slate-500 dark:text-[#B4BFBA] font-medium border-b border-slate-200 dark:border-white/5">
                   <tr>
                     <th className="px-4 py-3">Timestamp</th>
                     <th className="px-4 py-3">Admin User</th>
@@ -109,24 +109,24 @@ export default function AdminAuditLogs() {
                 <tbody className="divide-y divide-slate-100 dark:divide-slate-700/50">
                   {loading ? (
                     <tr>
-                      <td colSpan="5" className="px-4 py-8 text-center text-slate-500 dark:text-slate-400">
+                      <td colSpan="5" className="px-4 py-8 text-center text-slate-500 dark:text-[#B4BFBA]">
                         <div className="flex justify-center mb-2"><FiActivity className="animate-pulse" size={24} /></div>
                         Loading logs...
                       </td>
                     </tr>
                   ) : logs.length === 0 ? (
                     <tr>
-                      <td colSpan="5" className="px-4 py-8 text-center text-slate-500 dark:text-slate-400">
+                      <td colSpan="5" className="px-4 py-8 text-center text-slate-500 dark:text-[#B4BFBA]">
                         No logs found matching your criteria.
                       </td>
                     </tr>
                   ) : (
                     logs.map((log) => (
-                      <tr key={log._id} className="hover:bg-slate-50 dark:hover:bg-slate-700/20">
-                        <td className="px-4 py-3 text-slate-500 dark:text-slate-400 whitespace-nowrap">
+                      <tr key={log._id} className="hover:bg-slate-50 dark:hover:bg-slate-700/20 dark:bg-[var(--rt-bg-page)]">
+                        <td className="px-4 py-3 text-slate-500 dark:text-[#B4BFBA] whitespace-nowrap">
                           {new Date(log.createdAt).toLocaleString()}
                         </td>
-                        <td className="px-4 py-3 font-medium text-slate-900 dark:text-white">
+                        <td className="px-4 py-3 font-medium text-slate-900 dark:text-[#F5F7F6]">
                           {log.admin?.name || 'System'}
                         </td>
                         <td className="px-4 py-3">
@@ -138,10 +138,10 @@ export default function AdminAuditLogs() {
                             {log.action}
                           </span>
                         </td>
-                        <td className="px-4 py-3 text-slate-700 dark:text-slate-300">
+                        <td className="px-4 py-3 text-slate-700 dark:text-[#B4BFBA]">
                           {log.targetModel} ({log.targetId})
                         </td>
-                        <td className="px-4 py-3 text-slate-500 dark:text-slate-400 truncate max-w-[200px]" title={JSON.stringify(log.details)}>
+                        <td className="px-4 py-3 text-slate-500 dark:text-[#B4BFBA] truncate max-w-[200px]" title={JSON.stringify(log.details)}>
                           {JSON.stringify(log.details)}
                         </td>
                       </tr>

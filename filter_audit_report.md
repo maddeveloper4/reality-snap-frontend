@@ -1,4 +1,4 @@
-# Reality Snap: Filter & Enum Audit Report
+# Realto: Filter & Enum Audit Report
 
 **Date:** August 24, 2026
 **Scope:** Review of frontend filtering mechanisms and API query parameter wiring.

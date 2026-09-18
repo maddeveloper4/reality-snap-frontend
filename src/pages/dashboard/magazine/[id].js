@@ -13,7 +13,7 @@ const MagazineFlipBook = dynamic(() => import('@/components/common/MagazineFlipB
 
 const Page = forwardRef((props, ref) => {
   return (
-    <div className="page bg-white dark:bg-slate-900 h-full shadow-[inset_0_0_20px_rgba(0,0,0,0.05)] border-l border-r border-slate-100 dark:border-slate-800/50/50 overflow-hidden" ref={ref} data-density="soft">
+    <div className="page bg-white dark:bg-[#14223A] h-full shadow-[inset_0_0_20px_rgba(0,0,0,0.05)] border-l border-r border-slate-100 dark:border-white/5/50 overflow-hidden" ref={ref} data-density="soft">
       <div className="page-content px-8 py-10 h-full flex flex-col relative z-10">
         {props.children}
       </div>
@@ -237,21 +237,21 @@ export default function ArticleEditor() {
     setForm(prev => ({ ...prev, locationTags: prev.locationTags.filter(t => t !== tag) }));
   };
 
-  if (authLoading || loading) return <div className="min-h-screen bg-slate-50 dark:bg-slate-800/50 flex items-center justify-center">Loading...</div>;
+  if (authLoading || loading) return <div className="min-h-screen bg-slate-50 dark:bg-[#14223A]/50 flex items-center justify-center">Loading...</div>;
 
   return (
-    <div className="min-h-screen bg-slate-50 dark:bg-slate-900 flex flex-col">
+    <div className="min-h-screen bg-slate-50 dark:bg-[#14223A] flex flex-col">
       <div className="flex-1 max-w-7xl w-full mx-auto flex flex-col md:flex-row">
 
-        <main className="flex-1 p-6 md:p-10 border-l border-slate-200 dark:border-slate-800">
+        <main className="flex-1 p-6 md:p-10 border-l border-slate-200 dark:border-white/5">
           <div className="max-w-4xl mx-auto">
             <div className="flex justify-between items-center mb-8">
               <div className="flex items-center gap-4">
-                <Link href="/dashboard/magazine" className="p-2 bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-lg text-slate-500 dark:text-slate-400 hover:text-brand-600 transition-colors">
+                <Link href="/dashboard/magazine" className="p-2 bg-white dark:bg-[#14223A] border border-slate-200 dark:border-white/5 rounded-lg text-slate-500 dark:text-[#B4BFBA] hover:text-brand-600 transition-colors">
                   <FiArrowLeft />
                 </Link>
                 <div>
-                  <h1 className="text-2xl font-bold text-slate-900 dark:text-white">
+                  <h1 className="text-2xl font-bold text-slate-900 dark:text-[#F5F7F6]">
                     {isEdit ? 'Edit Article' : 'Create New Article'}
                   </h1>
                 </div>
@@ -259,7 +259,7 @@ export default function ArticleEditor() {
               <div className="flex items-center gap-3">
                 <button
                   onClick={() => setShowPreview(true)}
-                  className="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 hover:bg-slate-50 dark:bg-slate-800/50 text-slate-700 dark:text-slate-300 px-6 py-2.5 rounded-xl text-sm font-bold flex items-center gap-2 transition-colors"
+                  className="bg-white dark:bg-[#14223A] border border-slate-200 dark:border-white/5 hover:bg-slate-50 dark:bg-[#14223A]/50 text-slate-700 dark:text-[#B4BFBA] px-6 py-2.5 rounded-xl text-sm font-bold flex items-center gap-2 transition-colors"
                 >
                   <FiEye /> Preview
                 </button>
@@ -288,30 +288,30 @@ export default function ArticleEditor() {
             <div className="flex flex-col md:flex-row gap-6">
               {/* Main Editor Content */}
               <div className="flex-1 space-y-6">
-                <div className="bg-white dark:bg-slate-800 rounded-2xl border border-slate-200 dark:border-slate-700 p-6 shadow-sm">
-                  <label className="block text-xs font-bold text-slate-700 dark:text-slate-300 mb-2">Article Title *</label>
+                <div className="bg-white dark:bg-[#14223A] rounded-2xl border border-slate-200 dark:border-white/5 p-6 shadow-sm">
+                  <label className="block text-xs font-bold text-slate-700 dark:text-[#B4BFBA] mb-2">Article Title *</label>
                   <input
                     type="text"
                     required
-                    className="w-full px-4 py-3 bg-slate-50 dark:bg-slate-900 border border-slate-200 dark:border-slate-700 rounded-xl font-bold text-lg focus:outline-none focus:border-brand-500 dark:text-white mb-4"
+                    className="w-full px-4 py-3 bg-slate-50 dark:bg-[#14223A] border border-slate-200 dark:border-white/5 rounded-xl font-bold text-lg focus:outline-none focus:border-brand-500 dark:text-[#F5F7F6] mb-4"
                     value={form.title}
                     onChange={handleTitleChange}
                     placeholder="Enter an engaging title..."
                   />
 
-                  <label className="block text-xs font-bold text-slate-700 dark:text-slate-300 mb-2">Summary / Excerpt</label>
+                  <label className="block text-xs font-bold text-slate-700 dark:text-[#B4BFBA] mb-2">Summary / Excerpt</label>
                   <textarea
                     rows={2}
-                    className="w-full px-4 py-3 bg-slate-50 dark:bg-slate-900 border border-slate-200 dark:border-slate-700 rounded-xl text-sm focus:outline-none focus:border-brand-500 dark:text-white resize-none"
+                    className="w-full px-4 py-3 bg-slate-50 dark:bg-[#14223A] border border-slate-200 dark:border-white/5 rounded-xl text-sm focus:outline-none focus:border-brand-500 dark:text-[#F5F7F6] resize-none"
                     value={form.summary}
                     onChange={e => setForm({ ...form, summary: e.target.value })}
                     placeholder="A brief 1-2 sentence summary for the listings page..."
                   />
                 </div>
 
-                <div className="bg-white dark:bg-slate-800 rounded-2xl border border-slate-200 dark:border-slate-700 p-6 shadow-sm">
+                <div className="bg-white dark:bg-[#14223A] rounded-2xl border border-slate-200 dark:border-white/5 p-6 shadow-sm">
                   <div className="flex justify-between items-center mb-2">
-                    <label className="block text-xs font-bold text-slate-700 dark:text-slate-300">Article Content *</label>
+                    <label className="block text-xs font-bold text-slate-700 dark:text-[#B4BFBA]">Article Content *</label>
                     <label className="text-xs font-bold text-brand-600 hover:text-brand-700 cursor-pointer flex items-center gap-1 bg-brand-50 px-3 py-1.5 rounded-lg border border-brand-100">
                       <FiImage /> <span>{uploadingImage ? 'Uploading...' : 'Insert Image'}</span>
                       <input type="file" className="hidden" accept="image/*" onChange={handleContentImageUpload} disabled={uploadingImage} />
@@ -324,7 +324,7 @@ export default function ArticleEditor() {
                     ref={contentRef}
                     rows={15}
                     required
-                    className="w-full px-4 py-4 bg-slate-50 dark:bg-slate-900 border border-slate-200 dark:border-slate-700 rounded-xl text-sm focus:outline-none focus:border-brand-500 dark:text-white font-mono"
+                    className="w-full px-4 py-4 bg-slate-50 dark:bg-[#14223A] border border-slate-200 dark:border-white/5 rounded-xl text-sm focus:outline-none focus:border-brand-500 dark:text-[#F5F7F6] font-mono"
                     value={form.content}
                     onChange={e => setForm({ ...form, content: e.target.value })}
                     placeholder="<h1>Your Header</h1><p>Start writing your article here...</p>"
@@ -334,12 +334,12 @@ export default function ArticleEditor() {
 
               {/* Sidebar Settings */}
               <div className="w-full md:w-80 space-y-6">
-                <div className="bg-white dark:bg-slate-800 rounded-2xl border border-slate-200 dark:border-slate-700 p-6 shadow-sm">
-                  <h3 className="font-bold text-slate-900 dark:text-white mb-4">Publishing Options</h3>
+                <div className="bg-white dark:bg-[#14223A] rounded-2xl border border-slate-200 dark:border-white/5 p-6 shadow-sm">
+                  <h3 className="font-bold text-slate-900 dark:text-[#F5F7F6] mb-4">Publishing Options</h3>
 
-                  <label className="block text-xs font-bold text-slate-700 dark:text-slate-300 mb-1.5">Status</label>
+                  <label className="block text-xs font-bold text-slate-700 dark:text-[#B4BFBA] mb-1.5">Status</label>
                   <select
-                    className="w-full px-4 py-2.5 bg-slate-50 dark:bg-slate-900 border border-slate-200 dark:border-slate-700 rounded-xl text-sm focus:outline-none focus:border-brand-500 dark:text-white mb-4"
+                    className="w-full px-4 py-2.5 bg-slate-50 dark:bg-[#14223A] border border-slate-200 dark:border-white/5 rounded-xl text-sm focus:outline-none focus:border-brand-500 dark:text-[#F5F7F6] mb-4"
                     value={form.status}
                     onChange={e => setForm({ ...form, status: e.target.value })}
                   >
@@ -348,9 +348,9 @@ export default function ArticleEditor() {
                     <option value="archived">Archived</option>
                   </select>
 
-                  <label className="block text-xs font-bold text-slate-700 dark:text-slate-300 mb-1.5">Category</label>
+                  <label className="block text-xs font-bold text-slate-700 dark:text-[#B4BFBA] mb-1.5">Category</label>
                   <select
-                    className="w-full px-4 py-2.5 bg-slate-50 dark:bg-slate-900 border border-slate-200 dark:border-slate-700 rounded-xl text-sm focus:outline-none focus:border-brand-500 dark:text-white mb-4"
+                    className="w-full px-4 py-2.5 bg-slate-50 dark:bg-[#14223A] border border-slate-200 dark:border-white/5 rounded-xl text-sm focus:outline-none focus:border-brand-500 dark:text-[#F5F7F6] mb-4"
                     value={form.category}
                     onChange={e => setForm({ ...form, category: e.target.value })}
                   >
@@ -368,31 +368,31 @@ export default function ArticleEditor() {
                       checked={form.featured}
                       onChange={e => setForm({ ...form, featured: e.target.checked })}
                     />
-                    <span className="text-sm font-bold text-slate-700 dark:text-slate-300">Feature this article</span>
+                    <span className="text-sm font-bold text-slate-700 dark:text-[#B4BFBA]">Feature this article</span>
                   </label>
                 </div>
 
-                <div className="bg-white dark:bg-slate-800 rounded-2xl border border-slate-200 dark:border-slate-700 p-6 shadow-sm">
-                  <h3 className="font-bold text-slate-900 dark:text-white mb-4">Metadata</h3>
+                <div className="bg-white dark:bg-[#14223A] rounded-2xl border border-slate-200 dark:border-white/5 p-6 shadow-sm">
+                  <h3 className="font-bold text-slate-900 dark:text-[#F5F7F6] mb-4">Metadata</h3>
 
-                  <label className="block text-xs font-bold text-slate-700 dark:text-slate-300 mb-1.5">URL Slug</label>
+                  <label className="block text-xs font-bold text-slate-700 dark:text-[#B4BFBA] mb-1.5">URL Slug</label>
                   <input
                     type="text"
-                    className="w-full px-4 py-2 bg-slate-50 dark:bg-slate-900 border border-slate-200 dark:border-slate-700 rounded-lg text-sm focus:outline-none focus:border-brand-500 dark:text-white mb-4"
+                    className="w-full px-4 py-2 bg-slate-50 dark:bg-[#14223A] border border-slate-200 dark:border-white/5 rounded-lg text-sm focus:outline-none focus:border-brand-500 dark:text-[#F5F7F6] mb-4"
                     value={form.slug}
                     onChange={e => setForm({ ...form, slug: e.target.value })}
                   />
 
-                  <label className="block text-xs font-bold text-slate-700 dark:text-slate-300 mb-1.5">Author Name</label>
+                  <label className="block text-xs font-bold text-slate-700 dark:text-[#B4BFBA] mb-1.5">Author Name</label>
                   <input
                     type="text"
-                    className="w-full px-4 py-2 bg-slate-50 dark:bg-slate-900 border border-slate-200 dark:border-slate-700 rounded-lg text-sm focus:outline-none focus:border-brand-500 dark:text-white mb-4"
+                    className="w-full px-4 py-2 bg-slate-50 dark:bg-[#14223A] border border-slate-200 dark:border-white/5 rounded-lg text-sm focus:outline-none focus:border-brand-500 dark:text-[#F5F7F6] mb-4"
                     value={form.authorName}
                     onChange={e => setForm({ ...form, authorName: e.target.value })}
                   />
 
-                  <label className="block text-xs font-bold text-slate-700 dark:text-slate-300 mb-2">Cover Image</label>
-                  <div className="border-2 border-dashed border-slate-200 dark:border-slate-700 rounded-xl p-4 text-center">
+                  <label className="block text-xs font-bold text-slate-700 dark:text-[#B4BFBA] mb-2">Cover Image</label>
+                  <div className="border-2 border-dashed border-slate-200 dark:border-white/5 rounded-xl p-4 text-center">
                     {form.thumbnail ? (
                       <div className="relative rounded-lg overflow-hidden h-32 mb-2">
                         <img src={form.thumbnail.url || form.thumbnail} alt="Cover" className="w-full h-full object-cover" />
@@ -406,7 +406,7 @@ export default function ArticleEditor() {
                     ) : (
                       <div className="py-4">
                         <FiImage className="mx-auto h-8 w-8 text-slate-400 mb-2" />
-                        <span className="text-xs text-slate-500 dark:text-slate-400 block mb-2">{uploadingImage ? 'Uploading...' : 'No cover image'}</span>
+                        <span className="text-xs text-slate-500 dark:text-[#B4BFBA] block mb-2">{uploadingImage ? 'Uploading...' : 'No cover image'}</span>
                         <label className="text-xs font-bold text-brand-600 hover:text-brand-700 cursor-pointer">
                           <span>Upload Image</span>
                           <input type="file" className="hidden" accept="image/*" onChange={(e) => handleImageUpload(e, 'thumbnail')} disabled={uploadingImage} />
@@ -417,8 +417,8 @@ export default function ArticleEditor() {
                 </div>
 
                 {/* Location Tags */}
-                <div className="bg-white dark:bg-slate-800 rounded-2xl border border-slate-200 dark:border-slate-700 p-6 shadow-sm">
-                  <h3 className="font-bold text-slate-900 dark:text-white mb-1 flex items-center gap-2"><FiGlobe size={14} /> Location Tags</h3>
+                <div className="bg-white dark:bg-[#14223A] rounded-2xl border border-slate-200 dark:border-white/5 p-6 shadow-sm">
+                  <h3 className="font-bold text-slate-900 dark:text-[#F5F7F6] mb-1 flex items-center gap-2"><FiGlobe size={14} /> Location Tags</h3>
                   <p className="text-xs text-slate-500 mb-3">Tag specific localities (press Enter or comma to add)</p>
                   
                   {form.locationTags.length > 0 && (
@@ -435,7 +435,7 @@ export default function ArticleEditor() {
                   <input
                     type="text"
                     placeholder="e.g. Gachibowli, Kokapet"
-                    className="w-full px-3 py-2 bg-slate-50 dark:bg-slate-900 border border-slate-200 dark:border-slate-700 rounded-lg text-sm focus:outline-none focus:border-[#0E9B00] dark:text-white"
+                    className="w-full px-3 py-2 bg-slate-50 dark:bg-[#14223A] border border-slate-200 dark:border-white/5 rounded-lg text-sm focus:outline-none focus:border-[#0E9B00] dark:text-[#F5F7F6]"
                     value={form.locationTagInput}
                     onChange={e => setForm({ ...form, locationTagInput: e.target.value })}
                     onKeyDown={handleAddLocationTag}
@@ -450,33 +450,33 @@ export default function ArticleEditor() {
 
       {/* FULL SCREEN PREVIEW MODAL */}
       {showPreview && (
-        <div className="fixed inset-0 z-[100] bg-slate-100 dark:bg-slate-800 flex flex-col overflow-hidden">
-          <div className="bg-white dark:bg-slate-900 border-b border-slate-200 dark:border-slate-800 px-6 py-4 flex items-center justify-between shadow-sm z-10">
+        <div className="fixed inset-0 z-[9999] bg-slate-100 dark:bg-[#14223A] flex flex-col overflow-hidden">
+          <div className="bg-white dark:bg-[#14223A] border-b border-slate-200 dark:border-white/5 px-6 py-4 flex items-center justify-between shadow-sm z-10">
             <div className="flex items-center gap-4">
               <button
                 onClick={() => setShowPreview(false)}
-                className="flex items-center gap-2 text-slate-500 dark:text-slate-400 hover:text-slate-800 dark:text-slate-200 transition-colors"
+                className="flex items-center gap-2 text-slate-500 dark:text-[#B4BFBA] hover:text-slate-800 dark:text-[#F5F7F6] transition-colors"
               >
                 <FiArrowLeft size={20} />
                 <span className="font-medium">Back to Editor</span>
               </button>
               <div className="h-6 w-px bg-slate-200 dark:bg-slate-700"></div>
-              <h2 className="text-xl font-bold text-slate-800 dark:text-slate-200">Magazine Preview</h2>
+              <h2 className="text-xl font-bold text-slate-800 dark:text-[#F5F7F6]">Magazine Preview</h2>
             </div>
 
             <div className="flex items-center gap-4">
               <div className="flex items-center gap-2">
                 <button
                   onClick={() => setPreviewZoom(z => Math.max(0.5, z - 0.2))}
-                  className="w-8 h-8 rounded-full border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 flex items-center justify-center hover:border-brand-500 hover:text-brand-500 transition-colors"
+                  className="w-8 h-8 rounded-full border border-slate-200 dark:border-white/5 bg-white dark:bg-[#14223A] flex items-center justify-center hover:border-brand-500 hover:text-brand-500 transition-colors"
                   title="Zoom Out"
                 >
                   -
                 </button>
-                <span className="text-sm font-medium text-slate-600 dark:text-slate-400 min-w-[3ch] text-center">{Math.round(previewZoom * 100)}%</span>
+                <span className="text-sm font-medium text-slate-600 dark:text-[#B4BFBA] min-w-[3ch] text-center">{Math.round(previewZoom * 100)}%</span>
                 <button
                   onClick={() => setPreviewZoom(z => Math.min(2.5, z + 0.2))}
-                  className="w-8 h-8 rounded-full border border-slate-200 dark:border-slate-800 bg-brand-50 text-brand-600 flex items-center justify-center hover:bg-brand-500 hover:text-white transition-colors"
+                  className="w-8 h-8 rounded-full border border-slate-200 dark:border-white/5 bg-brand-50 text-brand-600 flex items-center justify-center hover:bg-brand-500 hover:text-white transition-colors"
                   title="Zoom In"
                 >
                   +
@@ -485,7 +485,7 @@ export default function ArticleEditor() {
 
               <button
                 onClick={() => setShowPreview(false)}
-                className="p-2 hover:bg-slate-100 dark:bg-slate-800 rounded-full text-slate-500 dark:text-slate-400 transition-colors ml-2"
+                className="p-2 hover:bg-slate-100 dark:bg-[#14223A] rounded-full text-slate-500 dark:text-[#B4BFBA] transition-colors ml-2"
                 title="Close Preview"
               >
                 <FiX size={24} />
@@ -498,13 +498,13 @@ export default function ArticleEditor() {
             {/* Navigation Arrows */}
             <button
               onClick={() => bookRef.current?.pageFlip()?.flipPrev()}
-              className="absolute left-8 top-1/2 -translate-y-1/2 z-50 w-12 h-12 bg-white dark:bg-slate-900/80 backdrop-blur-md rounded-full shadow-lg border border-slate-200 dark:border-slate-800 flex items-center justify-center text-slate-700 dark:text-slate-300 hover:bg-brand-500 hover:text-white hover:border-brand-500 transition-all hover:scale-110"
+              className="absolute left-8 top-1/2 -translate-y-1/2 z-50 w-12 h-12 bg-white dark:bg-[#101D33] backdrop-blur-md rounded-full shadow-lg border border-slate-200 dark:border-white/5 flex items-center justify-center text-slate-700 dark:text-[#B4BFBA] hover:bg-brand-500 hover:text-white hover:border-brand-500 transition-all hover:scale-110"
             >
               <svg stroke="currentColor" fill="none" strokeWidth="2" viewBox="0 0 24 24" strokeLinecap="round" strokeLinejoin="round" height="24" width="24" xmlns="http://www.w3.org/2000/svg"><polyline points="15 18 9 12 15 6"></polyline></svg>
             </button>
             <button
               onClick={() => bookRef.current?.pageFlip()?.flipNext()}
-              className="absolute right-8 top-1/2 -translate-y-1/2 z-50 w-12 h-12 bg-white dark:bg-slate-900/80 backdrop-blur-md rounded-full shadow-lg border border-slate-200 dark:border-slate-800 flex items-center justify-center text-slate-700 dark:text-slate-300 hover:bg-brand-500 hover:text-white hover:border-brand-500 transition-all hover:scale-110"
+              className="absolute right-8 top-1/2 -translate-y-1/2 z-50 w-12 h-12 bg-white dark:bg-[#101D33] backdrop-blur-md rounded-full shadow-lg border border-slate-200 dark:border-white/5 flex items-center justify-center text-slate-700 dark:text-[#B4BFBA] hover:bg-brand-500 hover:text-white hover:border-brand-500 transition-all hover:scale-110"
             >
               <svg stroke="currentColor" fill="none" strokeWidth="2" viewBox="0 0 24 24" strokeLinecap="round" strokeLinejoin="round" height="24" width="24" xmlns="http://www.w3.org/2000/svg"><polyline points="9 18 15 12 9 6"></polyline></svg>
             </button>
@@ -574,7 +574,7 @@ export default function ArticleEditor() {
                     maxShadowOpacity={0.3}
                     showCover={true}
                     mobileScrollSupport={true}
-                    className="magazine-flipbook bg-white dark:bg-slate-900"
+                    className="magazine-flipbook bg-white dark:bg-[#14223A]"
                     usePortrait={true}
                     flipBookRef={bookRef}
                   >
@@ -630,7 +630,7 @@ export default function ArticleEditor() {
                     <Page>
                       <div className="h-full flex flex-col items-center justify-center text-center">
                         <h2 className="text-3xl font-serif text-[#1D293D] mb-4">The End</h2>
-                        <p className="text-slate-500 dark:text-slate-400 max-w-sm">Flip back to see the incredible 3D effect again!</p>
+                        <p className="text-slate-500 dark:text-[#B4BFBA] max-w-sm">Flip back to see the incredible 3D effect again!</p>
                       </div>
                     </Page>
                   </MagazineFlipBook>
