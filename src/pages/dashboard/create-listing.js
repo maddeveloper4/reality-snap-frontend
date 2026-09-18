@@ -338,17 +338,79 @@ export default function CreateListingPage() {
         }
       };
 
-      const { data } = await propertyAPI.create(payload);
-      toast.success('Listing created successfully!');
-      router.push(`/properties/${data.data._id}`);
+      if (id && isDraft) {
+        await propertyAPI.publishDraft(id, payload);
+        toast.success('Listing published successfully!');
+        router.push(`/properties/${id}`);
+      } else {
+        const { data } = await propertyAPI.create(payload);
+        toast.success('Listing created successfully!');
+        router.push(`/properties/${data.data._id}`);
+      }
     } catch (err) {
       if (err.response?.status === 403 && err.response?.data?.message?.toLowerCase().includes('quota')) {
         setIsUpgradeModalOpen(true);
       } else if (err.response?.data?.errors?.length > 0) {
         err.response.data.errors.forEach(e => toast.error(`${e.field}: ${e.message}`));
       } else {
-        toast.error(err.response?.data?.message || 'Failed to create listing');
+        toast.error(err.response?.data?.message || 'Failed to publish listing');
       }
+    } finally {
+      setLoading(false);
+    }
+  };
+
+  const handleSaveDraft = async () => {
+    if (!form.title || form.title.length < 3) {
+      toast.error('Title must be at least 3 characters to save as draft');
+      return;
+    }
+    
+    setLoading(true);
+    try {
+      let parcelPolygon = undefined;
+      if (form.rawPolygonPoints && form.rawPolygonPoints.length >= 3) {
+        const ring = form.rawPolygonPoints.map(p => [p[1], p[0]]);
+        if (ring[0][0] !== ring[ring.length - 1][0] || ring[0][1] !== ring[ring.length - 1][1]) {
+          ring.push([...ring[0]]);
+        }
+        parcelPolygon = { type: 'Polygon', coordinates: [ring] };
+      }
+
+      const payload = {
+        title: form.title, description: form.description || undefined, briefing: form.briefing || undefined,
+        propertyType: form.propertyType || undefined, propertySubType: form.propertySubType || undefined,
+        listingType: form.listingType || undefined, price: Number(form.price) || undefined,
+        deposit: Number(form.deposit) || undefined, operatingExpense: Number(form.operatingExpense) || undefined,
+        maintenanceFee: Number(form.maintenanceFee) || undefined, maintenancePeriod: form.maintenancePeriod || undefined,
+        priceSheetUrl: form.priceSheet || undefined, priceSheetName: form.priceSheetName || undefined,
+        address: {
+          line1: form.address.street || undefined, street: form.address.street || undefined,
+          landmark: form.address.landmark || undefined, locality: form.address.locality || undefined,
+          city: form.address.city || undefined, state: form.address.state || undefined, pincode: form.address.pincode || undefined
+        },
+        location: form.location, parcelPolygon, media: form.media, ownershipDocument: form.ownershipDocument || undefined,
+        virtualTourUrl: form.virtualTourUrl || undefined, amenities: form.amenities, highlights: form.highlights,
+        reraNumber: form.reraNumber,
+        features: {
+          bedrooms: Number(form.bedrooms) || 0, bathrooms: Number(form.bathrooms) || 0, balconies: Number(form.balconies) || 0,
+          floor: Number(form.floor) || undefined, floorNumber: Number(form.floor) || undefined, totalFloors: form.totalFloors ? Number(form.totalFloors) : undefined,
+          areaSqFt: Number(form.size) || 0, furnishing: form.furnishing ? form.furnishing.replace(/_/g, '-') : undefined,
+          parking: (Number(form.parking.covered) || 0) + (Number(form.parking.open) || 0), facing: form.facing || undefined,
+          age: form.age || undefined, possessionStatus: form.possessionStatus || undefined,
+        }
+      };
+
+      if (id && isDraft) {
+        await propertyAPI.updateDraft(id, payload);
+        toast.success('Draft updated successfully!');
+      } else {
+        const { data } = await propertyAPI.saveDraft(payload);
+        toast.success('Draft saved successfully!');
+        router.replace(`/dashboard/create-listing?id=${data.data._id}`);
+      }
+    } catch (err) {
+      toast.error(err.response?.data?.message || 'Failed to save draft');
     } finally {
       setLoading(false);
     }
@@ -806,12 +868,17 @@ export default function CreateListingPage() {
               Next <FiArrowRight size={16} />
             </button>
           ) : (
-            <button onClick={handleSubmit} disabled={loading} className="px-8 py-2 bg-brand-600 text-white rounded-lg text-sm font-medium hover:bg-brand-700 disabled:opacity-50">
-              {loading ? 'Publishing...' : 'Publish Listing'}
+            <div className="flex gap-3">
+              <button onClick={handleSaveDraft} disabled={loading} className="px-6 py-2 border border-slate-200 dark:border-white/5 text-slate-700 dark:text-[#B4BFBA] rounded-lg text-sm font-medium hover:bg-slate-50 dark:hover:bg-slate-800 disabled:opacity-50 transition-colors">
+                {loading ? 'Saving...' : (id && isDraft ? 'Update Draft' : 'Save as Draft')}
               </button>
-            )}
-          </div>
+              <button onClick={handleSubmit} disabled={loading} className="px-8 py-2 bg-brand-600 text-white rounded-lg text-sm font-medium hover:bg-brand-700 disabled:opacity-50 shadow-md">
+                {loading ? 'Publishing...' : (id && isDraft ? 'Publish Now' : 'Publish Listing')}
+              </button>
+            </div>
+          )}
         </div>
+      </div>
         
             </div>
           </main>
