@@ -45,7 +45,7 @@ export default function HotspotsPage() {
       <div className="flex flex-col h-[calc(100vh)] pt-16">
         <div className="bg-white dark:bg-[#112240] border-b border-slate-200 dark:border-white/5 px-6 py-4 flex flex-col sm:flex-row justify-between items-start sm:items-center gap-4">
           <div>
-            <h1 className="text-2xl font-bold text-slate-900 dark:text-white flex items-center gap-2">
+            <h1 className="text-2xl font-bold text-slate-900 dark:text-[#F5F7F6] flex items-center gap-2">
               <FiMap className="text-brand-500" /> Market Heatmap
             </h1>
             <p className="text-sm text-slate-500 dark:text-[#B8CDF4] mt-1">Discover high-demand localities based on buyer activity and listings.</p>

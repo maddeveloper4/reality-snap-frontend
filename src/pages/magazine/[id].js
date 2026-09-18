@@ -246,7 +246,7 @@ export default function MagazineViewerPage() {
            <div className="flex gap-2">
              <button 
                onClick={toggleFullscreen} 
-               className="flex items-center gap-2 px-3 sm:px-4 py-2 bg-white dark:bg-[#112240] text-[#1D293D] dark:text-white border border-slate-200 dark:border-white/5 rounded-lg text-sm font-bold hover:bg-slate-50 dark:hover:bg-slate-700 transition-colors"
+               className="flex items-center gap-2 px-3 sm:px-4 py-2 bg-white dark:bg-[#112240] text-[#1D293D] dark:text-[#F5F7F6] border border-slate-200 dark:border-white/5 rounded-lg text-sm font-bold hover:bg-slate-50 dark:hover:bg-slate-700 transition-colors"
                title={isFullscreen ? "Exit Full Screen" : "Full Screen"}
              >
                {isFullscreen ? <FiMinimize size={16} /> : <FiMaximize size={16} />} 
@@ -378,7 +378,7 @@ export default function MagazineViewerPage() {
                           </div>
                           <div className="p-4 md:p-6 flex flex-col flex-1">
                              <span className="text-[10px] md:text-xs font-bold text-[#0E9B00] mb-1 md:mb-2 uppercase tracking-wider">Next Article</span>
-                             <h3 className="text-base sm:text-lg md:text-xl font-serif font-bold text-slate-900 dark:text-white mb-2 line-clamp-2 md:line-clamp-none">{nextArticle.title}</h3>
+                             <h3 className="text-base sm:text-lg md:text-xl font-serif font-bold text-slate-900 dark:text-[#F5F7F6] mb-2 line-clamp-2 md:line-clamp-none">{nextArticle.title}</h3>
                              <p className="text-[10px] sm:text-xs md:text-sm text-slate-500 dark:text-[#B8CDF4] mb-2 md:mb-6 line-clamp-2 md:line-clamp-3">{nextArticle.excerpt || 'Read our next featured property story.'}</p>
                              <Link href={`/magazine/${nextArticle.slug || nextArticle._id}`} className="mt-auto block w-full py-2 md:py-3 bg-[#1D293D] text-white text-center rounded-lg text-sm md:text-base font-bold hover:bg-black transition-colors">
                                Read Now

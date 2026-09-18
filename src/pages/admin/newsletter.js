@@ -57,7 +57,7 @@ export default function AdminNewsletter() {
         <main className="flex-1 p-6">
           <div className="flex flex-col md:flex-row justify-between items-start md:items-center gap-4 mb-6">
             <div>
-              <h1 className="text-2xl font-bold text-slate-900 dark:text-white flex items-center gap-2">
+              <h1 className="text-2xl font-bold text-slate-900 dark:text-[#F5F7F6] flex items-center gap-2">
                 <FiMail className="text-brand-600" /> Newsletter Subscribers
               </h1>
               <p className="text-sm text-slate-500 dark:text-[#B8CDF4]">Manage your mailing list</p>
@@ -65,7 +65,7 @@ export default function AdminNewsletter() {
             <button 
               onClick={handleExport}
               disabled={exporting}
-              className="px-4 py-2 bg-slate-900 text-white dark:bg-white dark:text-slate-900 dark:text-white rounded-lg text-sm font-bold flex items-center gap-2 hover:bg-slate-800 disabled:opacity-70 transition-colors"
+              className="px-4 py-2 bg-slate-900 text-white dark:bg-white dark:text-slate-900 dark:text-[#F5F7F6] rounded-lg text-sm font-bold flex items-center gap-2 hover:bg-slate-800 disabled:opacity-70 transition-colors"
             >
               <FiDownload /> {exporting ? 'Exporting...' : 'Export CSV'}
             </button>
@@ -107,7 +107,7 @@ export default function AdminNewsletter() {
                   ) : (
                     subscribers.map((sub, idx) => (
                       <tr key={idx} className="hover:bg-slate-50 dark:hover:bg-slate-700/20">
-                        <td className="px-4 py-3 font-medium text-slate-900 dark:text-white">
+                        <td className="px-4 py-3 font-medium text-slate-900 dark:text-[#F5F7F6]">
                           {sub.email}
                         </td>
                         <td className="px-4 py-3">

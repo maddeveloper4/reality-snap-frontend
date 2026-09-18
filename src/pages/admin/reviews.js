@@ -45,7 +45,7 @@ export default function AdminReviews() {
       <div className="max-w-6xl mx-auto">
         <div className="flex flex-col md:flex-row md:items-center justify-between mb-8 gap-4">
           <div>
-            <h1 className="text-2xl font-bold text-ink-900 dark:text-white">Review Moderation</h1>
+            <h1 className="text-2xl font-bold text-ink-900 dark:text-[#F5F7F6]">Review Moderation</h1>
             <p className="text-sm text-ink-400">Manage and moderate user reviews across the platform.</p>
           </div>
           <select 
@@ -84,17 +84,17 @@ export default function AdminReviews() {
                   {reviews.map((r) => (
                     <tr key={r._id} className="hover:bg-slate-50 dark:bg-[#112240]/50/50 dark:hover:bg-slate-800/50">
                       <td className="px-6 py-4">
-                        <div className="font-medium text-slate-900 dark:text-white">{r.user?.name || 'Anonymous'}</div>
+                        <div className="font-medium text-slate-900 dark:text-[#F5F7F6]">{r.user?.name || 'Anonymous'}</div>
                         <div className="text-xs text-slate-500 dark:text-[#B8CDF4]">{r.user?.email || ''}</div>
                       </td>
                       <td className="px-6 py-4">
                         <div className="flex items-center text-brand-500">
                           <FiStar className="fill-current mr-1" />
-                          <span className="font-medium text-slate-900 dark:text-white">{r.rating}</span>
+                          <span className="font-medium text-slate-900 dark:text-[#F5F7F6]">{r.rating}</span>
                         </div>
                       </td>
                       <td className="px-6 py-4 max-w-xs">
-                        <p className="text-slate-900 dark:text-white font-medium truncate">{r.title}</p>
+                        <p className="text-slate-900 dark:text-[#F5F7F6] font-medium truncate">{r.title}</p>
                         <p className="text-slate-500 dark:text-[#B8CDF4] text-xs line-clamp-2 mt-0.5">{r.content}</p>
                         <div className="text-xs text-slate-400 mt-1">{formatDistanceToNow(new Date(r.createdAt), { addSuffix: true })}</div>
                       </td>

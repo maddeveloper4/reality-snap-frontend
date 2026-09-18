@@ -48,7 +48,7 @@ export default function AdminDashboard() {
 
         {/* Main Content */}
         <main className="flex-1 p-6">
-          <h1 className="text-2xl font-bold text-slate-900 dark:text-white mb-6">Admin Dashboard</h1>
+          <h1 className="text-2xl font-bold text-slate-900 dark:text-[#F5F7F6] mb-6">Admin Dashboard</h1>
 
           {/* Stats Grid */}
           <div className="grid grid-cols-2 md:grid-cols-4 gap-4 mb-8">
@@ -64,7 +64,7 @@ export default function AdminDashboard() {
             ].map(({ label, value, icon: Icon, color }) => (
               <div key={label} className="bg-white dark:bg-[#112240] rounded-xl border border-slate-200 dark:border-white/5 p-4">
                 <div className={`w-10 h-10 rounded-lg ${color} dark:bg-opacity-20 flex items-center justify-center mb-3`}><Icon size={20} /></div>
-                <div className="text-xl font-bold text-slate-900 dark:text-white">{value ?? '-'}</div>
+                <div className="text-xl font-bold text-slate-900 dark:text-[#F5F7F6]">{value ?? '-'}</div>
                 <div className="text-xs text-slate-500 dark:text-[#B8CDF4]">{label}</div>
               </div>
             ))}
@@ -73,7 +73,7 @@ export default function AdminDashboard() {
           {/* Moderation Queue */}
           <div className="bg-white dark:bg-[#112240] rounded-xl border border-slate-200 dark:border-white/5 p-6 mb-6">
             <div className="flex items-center justify-between mb-4">
-              <h2 className="text-lg font-semibold text-slate-900 dark:text-white flex items-center gap-2"><FiShield /> Moderation Queue</h2>
+              <h2 className="text-lg font-semibold text-slate-900 dark:text-[#F5F7F6] flex items-center gap-2"><FiShield /> Moderation Queue</h2>
               <Link href="/admin/moderation" className="text-sm text-brand-600 hover:underline">View All</Link>
             </div>
             {moderationQueue.length === 0 ? (
@@ -83,7 +83,7 @@ export default function AdminDashboard() {
                 {moderationQueue.map((property) => (
                   <div key={property._id} className="flex items-center justify-between p-3 bg-slate-50 dark:bg-slate-700/50 rounded-lg">
                     <div>
-                      <div className="text-sm font-medium text-slate-900 dark:text-white">{property.title}</div>
+                      <div className="text-sm font-medium text-slate-900 dark:text-[#F5F7F6]">{property.title}</div>
                       <div className="text-xs text-slate-500 dark:text-[#B8CDF4]">by {property.owner?.name} | {property.address?.city}</div>
                     </div>
                     <div className="flex gap-2">
@@ -101,17 +101,17 @@ export default function AdminDashboard() {
           <div className="grid md:grid-cols-3 gap-4">
             <Link href="/admin/users" className="bg-white dark:bg-[#112240] rounded-xl border border-slate-200 dark:border-white/5 p-6 hover:shadow-md transition">
               <FiUsers className="text-brand-600 mb-3" size={24} />
-              <h3 className="font-semibold text-slate-900 dark:text-white">Manage Users</h3>
+              <h3 className="font-semibold text-slate-900 dark:text-[#F5F7F6]">Manage Users</h3>
               <p className="text-sm text-slate-500 dark:text-[#B8CDF4] mt-1">Search, activate, suspend, or manage user accounts and roles</p>
             </Link>
             <Link href="/admin/revenue" className="bg-white dark:bg-[#112240] rounded-xl border border-slate-200 dark:border-white/5 p-6 hover:shadow-md transition">
               <FiDollarSign className="text-gold-600 mb-3" size={24} />
-              <h3 className="font-semibold text-slate-900 dark:text-white">Revenue Reports</h3>
+              <h3 className="font-semibold text-slate-900 dark:text-[#F5F7F6]">Revenue Reports</h3>
               <p className="text-sm text-slate-500 dark:text-[#B8CDF4] mt-1">View MRR, subscription analytics, and financial reporting</p>
             </Link>
             <Link href="/admin/analytics" className="bg-white dark:bg-[#112240] rounded-xl border border-slate-200 dark:border-white/5 p-6 hover:shadow-md transition">
               <FiBarChart2 className="text-ink-600 mb-3" size={24} />
-              <h3 className="font-semibold text-slate-900 dark:text-white">Platform Analytics</h3>
+              <h3 className="font-semibold text-slate-900 dark:text-[#F5F7F6]">Platform Analytics</h3>
               <p className="text-sm text-slate-500 dark:text-[#B8CDF4] mt-1">DAU/MAU, top localities, lead funnels, and search trends</p>
             </Link>
           </div>

@@ -51,7 +51,7 @@ export default function SupportDashboard() {
         <main className="flex-1 p-6 lg:p-8 bg-white dark:bg-[#112240] rounded-2xl border border-slate-200 dark:border-white/5">
           <div className="flex justify-between items-center mb-8">
             <div>
-              <h1 className="text-2xl font-bold text-slate-900 dark:text-white">Help & Support</h1>
+              <h1 className="text-2xl font-bold text-slate-900 dark:text-[#F5F7F6]">Help & Support</h1>
               <p className="text-sm text-slate-500 dark:text-[#B8CDF4]">Manage your support tickets and inquiries.</p>
             </div>
             <Link href="/dashboard/support/new" className="flex items-center gap-2 px-4 py-2 bg-brand-600 text-white rounded-lg text-sm font-medium hover:bg-brand-700 transition-colors">
@@ -73,7 +73,7 @@ export default function SupportDashboard() {
                         {ticket.status === 'resolved' || ticket.status === 'closed' ? <FiCheckCircle size={20} /> : <FiMessageSquare size={20} />}
                       </div>
                       <div>
-                        <h3 className="font-bold text-slate-900 dark:text-white mb-1">{ticket.subject}</h3>
+                        <h3 className="font-bold text-slate-900 dark:text-[#F5F7F6] mb-1">{ticket.subject}</h3>
                         <div className="flex items-center gap-3 text-xs text-slate-500 dark:text-[#B8CDF4]">
                           <span className="capitalize bg-slate-100 dark:bg-slate-700 px-2 py-0.5 rounded text-slate-600 dark:text-[#B8CDF4]">
                             {ticket.category?.replace(/_/g, ' ')}
@@ -94,7 +94,7 @@ export default function SupportDashboard() {
               <div className="w-16 h-16 bg-white dark:bg-[#112240] rounded-full flex items-center justify-center mx-auto mb-4 shadow-sm">
                 <FiMessageSquare className="text-slate-400" size={24} />
               </div>
-              <h3 className="text-lg font-bold text-slate-900 dark:text-white mb-2">No support tickets</h3>
+              <h3 className="text-lg font-bold text-slate-900 dark:text-[#F5F7F6] mb-2">No support tickets</h3>
               <p className="text-slate-500 dark:text-[#B8CDF4] text-sm mb-6 max-w-md mx-auto">You haven't opened any support tickets yet. Need help with a listing or your account?</p>
               <Link href="/dashboard/support/new" className="px-6 py-2.5 bg-brand-600 text-white rounded-lg text-sm font-medium hover:bg-brand-700 transition-colors">
                 Create a Ticket

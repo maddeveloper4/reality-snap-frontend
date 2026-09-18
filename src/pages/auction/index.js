@@ -26,14 +26,14 @@ const CustomDropdown = ({ name, options, placeholder, className }) => {
         className="flex items-center gap-2 cursor-pointer h-full justify-between"
         onClick={() => setIsOpen(!isOpen)}
       >
-        <span className={`text-[14px] font-semibold whitespace-nowrap ${value ? 'text-[#0B2047] dark:text-white' : 'text-[#45556C] dark:text-[#B8CDF4]'}`}>{selectedLabel}</span>
+        <span className={`text-[14px] font-semibold whitespace-nowrap ${value ? 'text-[#0B2047] dark:text-[#F5F7F6]' : 'text-[#45556C] dark:text-[#B8CDF4]'}`}>{selectedLabel}</span>
         <svg width="10" height="6" viewBox="0 0 12 8" fill="none" stroke="#45556C" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round" className={`transition-transform shrink-0 ${isOpen ? 'rotate-180' : ''}`}><path d="M1 1.5L6 6.5L11 1.5"/></svg>
       </div>
       
       {isOpen && (
         <div className="absolute top-[calc(100%+12px)] left-0 bg-white dark:bg-[#112240] border border-[#E6E9ED] dark:border-white/5 rounded-[8px] shadow-[0px_4px_16px_rgba(11,32,71,0.06)] py-2 min-w-[200px] z-50">
           <div 
-            className={`px-4 py-2 text-[14px] font-medium cursor-pointer transition-colors ${!value ? 'bg-[#F8F9FA] dark:bg-slate-800 text-[#0E9B00]' : 'text-[#45556C] dark:text-white hover:bg-[#F8F9FA] dark:hover:bg-slate-700 hover:text-[#0E9B00]'}`}
+            className={`px-4 py-2 text-[14px] font-medium cursor-pointer transition-colors ${!value ? 'bg-[#F8F9FA] dark:bg-slate-800 text-[#0E9B00]' : 'text-[#45556C] dark:text-[#F5F7F6] hover:bg-[#F8F9FA] dark:hover:bg-slate-700 hover:text-[#0E9B00]'}`}
             onClick={() => { setValue(''); setIsOpen(false); }}
           >
             {placeholder}
@@ -41,7 +41,7 @@ const CustomDropdown = ({ name, options, placeholder, className }) => {
           {options.map(opt => (
             <div 
               key={opt.value}
-              className={`px-4 py-2 text-[14px] font-medium cursor-pointer transition-colors ${value === opt.value ? 'bg-[#F8F9FA] dark:bg-slate-800 text-[#0E9B00]' : 'text-[#45556C] dark:text-white hover:bg-[#F8F9FA] dark:hover:bg-slate-700 hover:text-[#0E9B00]'}`}
+              className={`px-4 py-2 text-[14px] font-medium cursor-pointer transition-colors ${value === opt.value ? 'bg-[#F8F9FA] dark:bg-slate-800 text-[#0E9B00]' : 'text-[#45556C] dark:text-[#F5F7F6] hover:bg-[#F8F9FA] dark:hover:bg-slate-700 hover:text-[#0E9B00]'}`}
               onClick={() => {
                 setValue(opt.value);
                 setIsOpen(false);
@@ -143,7 +143,7 @@ export default function AuctionLandingPage() {
                   type="text" 
                   name="search"
                   placeholder="Search by location, bank name" 
-                  className="w-full bg-transparent border-none outline-none text-[16px] font-medium text-[#45556C] dark:text-white placeholder-[#626A78] dark:placeholder-[#B8CDF4]"
+                  className="w-full bg-transparent border-none outline-none text-[16px] font-medium text-[#45556C] dark:text-[#F5F7F6] placeholder-[#626A78] dark:placeholder-[#B8CDF4]"
                 />
               </div>
 
@@ -207,7 +207,7 @@ export default function AuctionLandingPage() {
         {/* Live & Upcoming Auctions */}
         <section className="mb-20">
           <div className="flex flex-col md:flex-row justify-between items-start md:items-end mb-8 gap-4">
-            <h2 className="text-[32px] font-bold text-[#0B2047] dark:text-white leading-[1.2]">Live & Upcoming Auctions</h2>
+            <h2 className="text-[32px] font-bold text-[#0B2047] dark:text-[#F5F7F6] leading-[1.2]">Live & Upcoming Auctions</h2>
             <Link href="/auction/search?status=upcoming" className="text-[14px] font-semibold text-[#0E9B00] hover:underline">View all</Link>
           </div>
           {loading ? (
@@ -226,7 +226,7 @@ export default function AuctionLandingPage() {
         {/* Top Banks & Institutions */}
         <section className="mb-20">
           <div className="flex justify-between items-end mb-8">
-            <h2 className="text-[32px] font-bold text-[#0B2047] dark:text-white leading-[1.2]">Top Banks & Institutions</h2>
+            <h2 className="text-[32px] font-bold text-[#0B2047] dark:text-[#F5F7F6] leading-[1.2]">Top Banks & Institutions</h2>
             <Link href="/banks" className="text-[14px] font-semibold text-[#0E9B00] hover:underline">View all</Link>
           </div>
           
@@ -235,7 +235,7 @@ export default function AuctionLandingPage() {
             <div className="bg-white dark:bg-[#112240] rounded-[16px] p-[20px] flex flex-col items-center justify-center shadow-[0px_4px_16px_rgba(11,32,71,0.06)] border border-[#E6E9ED] hover:shadow-xl transition-shadow gap-3 cursor-pointer">
               <img src="/images/banks/sbi-logo.png" alt="State Bank of India" className="w-[60px] h-[60px] object-contain rounded-full border border-[#E6E9ED] p-1 bg-white" />
               <div className="text-center">
-                <h3 className="text-[14px] font-bold text-[#0B2047] dark:text-white leading-[1.2]">State Bank of India</h3>
+                <h3 className="text-[14px] font-bold text-[#0B2047] dark:text-[#F5F7F6] leading-[1.2]">State Bank of India</h3>
                 <p className="text-[12px] font-medium text-[#626A78] dark:text-[#B8CDF4] mt-1">48 Properties</p>
               </div>
             </div>
@@ -243,7 +243,7 @@ export default function AuctionLandingPage() {
             <div className="bg-white dark:bg-[#112240] rounded-[16px] p-[20px] flex flex-col items-center justify-center shadow-[0px_4px_16px_rgba(11,32,71,0.06)] border border-[#E6E9ED] hover:shadow-xl transition-shadow gap-3 cursor-pointer">
               <img src="https://www.google.com/s2/favicons?sz=128&domain=bankofbaroda.in" alt="Bank of Baroda" className="w-[60px] h-[60px] object-contain rounded-full border border-[#E6E9ED] p-1 bg-white" />
               <div className="text-center">
-                <h3 className="text-[14px] font-bold text-[#0B2047] dark:text-white leading-[1.2]">Bank of Baroda</h3>
+                <h3 className="text-[14px] font-bold text-[#0B2047] dark:text-[#F5F7F6] leading-[1.2]">Bank of Baroda</h3>
                 <p className="text-[12px] font-medium text-[#626A78] dark:text-[#B8CDF4] mt-1">36 Properties</p>
               </div>
             </div>
@@ -251,7 +251,7 @@ export default function AuctionLandingPage() {
             <div className="bg-white dark:bg-[#112240] rounded-[16px] p-[20px] flex flex-col items-center justify-center shadow-[0px_4px_16px_rgba(11,32,71,0.06)] border border-[#E6E9ED] hover:shadow-xl transition-shadow gap-3 cursor-pointer">
               <img src="https://www.google.com/s2/favicons?sz=128&domain=canarabank.com" alt="Canara Bank" className="w-[60px] h-[60px] object-contain rounded-full border border-[#E6E9ED] p-1 bg-white" />
               <div className="text-center">
-                <h3 className="text-[14px] font-bold text-[#0B2047] dark:text-white leading-[1.2]">Canara Bank</h3>
+                <h3 className="text-[14px] font-bold text-[#0B2047] dark:text-[#F5F7F6] leading-[1.2]">Canara Bank</h3>
                 <p className="text-[12px] font-medium text-[#626A78] dark:text-[#B8CDF4] mt-1">28 Properties</p>
               </div>
             </div>
@@ -259,7 +259,7 @@ export default function AuctionLandingPage() {
             <div className="bg-white dark:bg-[#112240] rounded-[16px] p-[20px] flex flex-col items-center justify-center shadow-[0px_4px_16px_rgba(11,32,71,0.06)] border border-[#E6E9ED] hover:shadow-xl transition-shadow gap-3 cursor-pointer">
               <img src="https://www.google.com/s2/favicons?sz=128&domain=axisbank.com" alt="Axis Bank" className="w-[60px] h-[60px] object-contain rounded-full border border-[#E6E9ED] p-1 bg-white" />
               <div className="text-center">
-                <h3 className="text-[14px] font-bold text-[#0B2047] dark:text-white leading-[1.2]">Axis Bank</h3>
+                <h3 className="text-[14px] font-bold text-[#0B2047] dark:text-[#F5F7F6] leading-[1.2]">Axis Bank</h3>
                 <p className="text-[12px] font-medium text-[#626A78] dark:text-[#B8CDF4] mt-1">24 Properties</p>
               </div>
             </div>
@@ -267,7 +267,7 @@ export default function AuctionLandingPage() {
             <div className="bg-white dark:bg-[#112240] rounded-[16px] p-[20px] flex flex-col items-center justify-center shadow-[0px_4px_16px_rgba(11,32,71,0.06)] border border-[#E6E9ED] hover:shadow-xl transition-shadow gap-3 cursor-pointer">
               <img src="https://www.google.com/s2/favicons?sz=128&domain=icicibank.com" alt="ICICI Bank" className="w-[60px] h-[60px] object-contain rounded-full border border-[#E6E9ED] p-1 bg-white" />
               <div className="text-center">
-                <h3 className="text-[14px] font-bold text-[#0B2047] dark:text-white leading-[1.2]">ICICI Bank</h3>
+                <h3 className="text-[14px] font-bold text-[#0B2047] dark:text-[#F5F7F6] leading-[1.2]">ICICI Bank</h3>
                 <p className="text-[12px] font-medium text-[#626A78] dark:text-[#B8CDF4] mt-1">22 Properties</p>
               </div>
             </div>
@@ -277,7 +277,7 @@ export default function AuctionLandingPage() {
         {/* Newly Added Auctions */}
         <section className="mb-20">
           <div className="flex justify-between items-end mb-8">
-            <h2 className="text-[32px] font-bold text-[#0B2047] dark:text-white leading-[1.2]">Newly Added Auctions</h2>
+            <h2 className="text-[32px] font-bold text-[#0B2047] dark:text-[#F5F7F6] leading-[1.2]">Newly Added Auctions</h2>
             <Link href="/auction/search?sort=recent" className="text-[14px] font-semibold text-[#0E9B00] hover:underline">View all</Link>
           </div>
           {loading ? (
@@ -296,7 +296,7 @@ export default function AuctionLandingPage() {
         {/* Sold Auctions */}
         <section className="mb-20">
           <div className="flex justify-between items-end mb-8">
-            <h2 className="text-[32px] font-bold text-[#0B2047] dark:text-white leading-[1.2]">Sold Auctions</h2>
+            <h2 className="text-[32px] font-bold text-[#0B2047] dark:text-[#F5F7F6] leading-[1.2]">Sold Auctions</h2>
             <Link href="/auction/search?status=sold" className="text-[14px] font-semibold text-[#0E9B00] hover:underline">View all</Link>
           </div>
           {loading ? (

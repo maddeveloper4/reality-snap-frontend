@@ -31,14 +31,14 @@ export default function ContactPage() {
     toast.success('Opening your email app to send the message…');
   };
 
-  const inputClass = 'w-full px-3 py-2.5 rounded-lg border border-slate-200 dark:border-white/5 bg-white dark:bg-[#112240] text-sm text-slate-900 dark:text-white focus:ring-2 focus:ring-brand-500 outline-none';
+  const inputClass = 'w-full px-3 py-2.5 rounded-lg border border-slate-200 dark:border-white/5 bg-white dark:bg-[#112240] text-sm text-slate-900 dark:text-[#F5F7F6] focus:ring-2 focus:ring-brand-500 outline-none';
 
   return (
     <>
       <Head><title>Contact Us · Realto</title></Head>
       <div className="max-w-6xl mx-auto px-4 py-8">
         <div className="text-center mb-10">
-          <h1 className="text-3xl font-bold text-slate-900 dark:text-white mb-3">Get in Touch</h1>
+          <h1 className="text-3xl font-bold text-slate-900 dark:text-[#F5F7F6] mb-3">Get in Touch</h1>
           <p className="text-slate-500 dark:text-[#B8CDF4] max-w-xl mx-auto">Have a question about a listing, your account, or partnering with us? We&apos;d love to hear from you.</p>
         </div>
 
@@ -49,7 +49,7 @@ export default function ContactPage() {
                 <div className="w-11 h-11 rounded-xl bg-brand-50 dark:bg-brand-900/30 text-brand-600 flex items-center justify-center mb-3">
                   <c.icon size={20} />
                 </div>
-                <h3 className="font-semibold text-slate-900 dark:text-white mb-1">{c.title}</h3>
+                <h3 className="font-semibold text-slate-900 dark:text-[#F5F7F6] mb-1">{c.title}</h3>
                 {c.lines.map((l) => <p key={l} className="text-sm text-slate-500 dark:text-[#B8CDF4]">{l}</p>)}
               </>
             );
@@ -62,7 +62,7 @@ export default function ContactPage() {
         </div>
 
         <div className="max-w-2xl mx-auto bg-white dark:bg-[#112240] rounded-2xl border border-slate-200 dark:border-white/5 p-6 md:p-8">
-          <h2 className="text-xl font-bold text-slate-900 dark:text-white mb-6">Send us a message</h2>
+          <h2 className="text-xl font-bold text-slate-900 dark:text-[#F5F7F6] mb-6">Send us a message</h2>
           <form onSubmit={handleSubmit} className="space-y-4">
             <div className="grid sm:grid-cols-2 gap-4">
               <div>

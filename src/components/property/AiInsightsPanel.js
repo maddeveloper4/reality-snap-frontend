@@ -11,7 +11,7 @@ export default function AiInsightsPanel({ investmentScore, growthPrediction, leg
           <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><path d="M12 2v20M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6" /></svg>
         </div>
         <div>
-          <h3 className="text-xl font-extrabold text-[#1D293D] dark:text-white">AI Property Insights</h3>
+          <h3 className="text-xl font-extrabold text-[#1D293D] dark:text-[#F5F7F6]">AI Property Insights</h3>
           <p className="text-xs text-slate-500 font-medium">Powered by Realto AI Models</p>
         </div>
       </div>
@@ -53,11 +53,11 @@ export default function AiInsightsPanel({ investmentScore, growthPrediction, leg
             <div className="grid grid-cols-2 gap-4 mt-4">
               <div>
                 <p className="text-xs text-slate-500 mb-1">1-Year Est.</p>
-                <p className="font-bold text-lg text-[#1D293D] dark:text-white">{growthPrediction.nextYear}</p>
+                <p className="font-bold text-lg text-[#1D293D] dark:text-[#F5F7F6]">{growthPrediction.nextYear}</p>
               </div>
               <div>
                 <p className="text-xs text-slate-500 mb-1">5-Year Est.</p>
-                <p className="font-bold text-lg text-[#1D293D] dark:text-white">{growthPrediction.fiveYears}</p>
+                <p className="font-bold text-lg text-[#1D293D] dark:text-[#F5F7F6]">{growthPrediction.fiveYears}</p>
               </div>
             </div>
           </div>

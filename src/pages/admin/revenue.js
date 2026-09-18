@@ -38,7 +38,7 @@ export default function AdminRevenue() {
 
         <main className="flex-1 p-6">
           <div className="flex items-center justify-between mb-6">
-            <h1 className="text-2xl font-bold text-slate-900 dark:text-white">Revenue</h1>
+            <h1 className="text-2xl font-bold text-slate-900 dark:text-[#F5F7F6]">Revenue</h1>
             <div className="flex gap-2">
               {['daily', 'weekly', 'monthly'].map((p) => (
                 <button key={p} onClick={() => setPeriod(p)} className={`px-3 py-1.5 rounded-lg text-xs font-medium transition ${period === p ? 'bg-brand-600 text-white' : 'bg-slate-100 dark:bg-[#112240] text-slate-600 dark:text-[#B8CDF4]'}`}>{p.charAt(0).toUpperCase() + p.slice(1)}</button>
@@ -53,7 +53,7 @@ export default function AdminRevenue() {
               <div className="grid sm:grid-cols-4 gap-4 mb-6">
                 <div className="bg-white dark:bg-[#112240] rounded-xl border border-slate-200 dark:border-white/5 p-5">
                   <p className="text-sm text-slate-500 dark:text-[#B8CDF4] mb-1">Total Revenue</p>
-                  <p className="text-2xl font-bold text-slate-900 dark:text-white">{formatPrice(revenue?.financials?.totalRevenue || 0)}</p>
+                  <p className="text-2xl font-bold text-slate-900 dark:text-[#F5F7F6]">{formatPrice(revenue?.financials?.totalRevenue || 0)}</p>
                 </div>
                 <div className="bg-white dark:bg-[#112240] rounded-xl border border-slate-200 dark:border-white/5 p-5">
                   <p className="text-sm text-slate-500 dark:text-[#B8CDF4] mb-1">MRR</p>
@@ -61,21 +61,21 @@ export default function AdminRevenue() {
                 </div>
                 <div className="bg-white dark:bg-[#112240] rounded-xl border border-slate-200 dark:border-white/5 p-5">
                   <p className="text-sm text-slate-500 dark:text-[#B8CDF4] mb-1">ARR</p>
-                  <p className="text-2xl font-bold text-slate-900 dark:text-white">{formatPrice(revenue?.financials?.arr || 0)}</p>
+                  <p className="text-2xl font-bold text-slate-900 dark:text-[#F5F7F6]">{formatPrice(revenue?.financials?.arr || 0)}</p>
                 </div>
                 <div className="bg-white dark:bg-[#112240] rounded-xl border border-slate-200 dark:border-white/5 p-5">
                   <p className="text-sm text-slate-500 dark:text-[#B8CDF4] mb-1">Successful Transactions</p>
-                  <p className="text-2xl font-bold text-slate-900 dark:text-white">{revenue?.financials?.totalSuccessfulTransactions || 0}</p>
+                  <p className="text-2xl font-bold text-slate-900 dark:text-[#F5F7F6]">{revenue?.financials?.totalSuccessfulTransactions || 0}</p>
                 </div>
               </div>
 
               {revenue?.activeSubscribers && (
                 <div className="bg-white dark:bg-[#112240] rounded-xl border border-slate-200 dark:border-white/5 p-6 mb-6">
-                  <h2 className="text-lg font-semibold text-slate-900 dark:text-white mb-4">Active Subscribers by Plan</h2>
+                  <h2 className="text-lg font-semibold text-slate-900 dark:text-[#F5F7F6] mb-4">Active Subscribers by Plan</h2>
                   <div className="grid grid-cols-2 sm:grid-cols-4 gap-4">
                     {Object.entries(revenue.activeSubscribers).map(([plan, count]) => (
                       <div key={plan} className="text-center p-3 bg-slate-50 dark:bg-slate-700/50 rounded-lg">
-                        <p className="text-2xl font-bold text-slate-900 dark:text-white">{count}</p>
+                        <p className="text-2xl font-bold text-slate-900 dark:text-[#F5F7F6]">{count}</p>
                         <p className="text-xs text-slate-500 dark:text-[#B8CDF4] capitalize mt-1">{plan}</p>
                       </div>
                     ))}
@@ -85,7 +85,7 @@ export default function AdminRevenue() {
 
               {revenue?.financials && (
                 <div className="bg-white dark:bg-[#112240] rounded-xl border border-slate-200 dark:border-white/5 p-6 mb-6">
-                  <h2 className="text-lg font-semibold text-slate-900 dark:text-white mb-4">Financial Summary</h2>
+                  <h2 className="text-lg font-semibold text-slate-900 dark:text-[#F5F7F6] mb-4">Financial Summary</h2>
                   <div className="space-y-3">
                     {[
                       { label: 'Total Discount Given', value: formatPrice(revenue.financials.totalDiscountGiven || 0) },
@@ -93,8 +93,8 @@ export default function AdminRevenue() {
                       { label: 'Total Transactions', value: revenue.financials.totalTransactions || 0 },
                     ].map((item, i) => (
                       <div key={i} className="flex items-center justify-between p-3 bg-slate-50 dark:bg-slate-700/50 rounded-lg">
-                        <p className="text-sm font-medium text-slate-900 dark:text-white">{item.label}</p>
-                        <p className="font-semibold text-slate-900 dark:text-white">{item.value}</p>
+                        <p className="text-sm font-medium text-slate-900 dark:text-[#F5F7F6]">{item.label}</p>
+                        <p className="font-semibold text-slate-900 dark:text-[#F5F7F6]">{item.value}</p>
                       </div>
                     ))}
                   </div>
@@ -103,7 +103,7 @@ export default function AdminRevenue() {
 
               {revenue?.recentPayments?.length > 0 && (
                 <div className="bg-white dark:bg-[#112240] rounded-xl border border-slate-200 dark:border-white/5 p-6">
-                  <h2 className="text-lg font-semibold text-slate-900 dark:text-white mb-4">Recent Payments</h2>
+                  <h2 className="text-lg font-semibold text-slate-900 dark:text-[#F5F7F6] mb-4">Recent Payments</h2>
                   <table className="w-full text-sm">
                     <thead><tr className="border-b border-slate-200 dark:border-white/5">
                       <th className="text-left py-2 text-slate-500 dark:text-[#B8CDF4] font-medium">User</th>
@@ -114,7 +114,7 @@ export default function AdminRevenue() {
                     <tbody>
                       {revenue.recentPayments.map((p, i) => (
                         <tr key={i} className="border-b border-slate-100 dark:border-white/5/50">
-                          <td className="py-2 text-slate-900 dark:text-white">{p.user?.name || 'N/A'}</td>
+                          <td className="py-2 text-slate-900 dark:text-[#F5F7F6]">{p.user?.name || 'N/A'}</td>
                           <td className="py-2 capitalize text-slate-600 dark:text-[#B8CDF4]">{p.plan}</td>
                           <td className="py-2 font-medium">{formatPrice(p.amount)}</td>
                           <td className="py-2 text-slate-500 dark:text-[#B8CDF4]">{new Date(p.createdAt).toLocaleDateString('en-IN')}</td>

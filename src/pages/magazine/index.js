@@ -117,7 +117,7 @@ export default function MagazinePage() {
                 value={searchQuery}
                 onChange={(e) => setSearchQuery(e.target.value)}
                 placeholder="Search articles, guides, market reports..."
-                className="w-full pl-8 py-3 bg-transparent text-sm focus:outline-none text-[#1D293D] dark:text-white dark:placeholder-[#B8CDF4]"
+                className="w-full pl-8 py-3 bg-transparent text-sm focus:outline-none text-[#1D293D] dark:text-[#F5F7F6] dark:placeholder-[#B8CDF4]"
               />
             </div>
             <button type="submit" className="w-full md:w-[140px] py-3 bg-[#0E9B00] text-white font-bold rounded-xl hover:bg-[#0F7715] transition-colors shrink-0">
@@ -154,7 +154,7 @@ export default function MagazinePage() {
                       <div className="w-full h-full bg-slate-200 dark:bg-slate-700"></div>
                     )}
                   </div>
-                  <h3 className="font-bold text-lg text-[#1D293D] dark:text-white mb-2 leading-tight group-hover:text-[#0E9B00] transition-colors">{article.title}</h3>
+                  <h3 className="font-bold text-lg text-[#1D293D] dark:text-[#F5F7F6] mb-2 leading-tight group-hover:text-[#0E9B00] transition-colors">{article.title}</h3>
                   <p className="text-sm text-[#626A78] dark:text-[#B8CDF4] line-clamp-2">{article.excerpt}</p>
                 </Link>
               )) : (
@@ -168,7 +168,7 @@ export default function MagazinePage() {
           {/* Buyer Guides Section */}
           {activeCategory !== 'buying_guide' && (
             <div className="mt-12 mb-20">
-              <h2 className="text-2xl font-bold text-[#1D293D] dark:text-white mb-6">Buyer Guides</h2>
+              <h2 className="text-2xl font-bold text-[#1D293D] dark:text-[#F5F7F6] mb-6">Buyer Guides</h2>
               {buyerGuidesLoading ? (
                 <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-6">
                   {[...Array(3)].map((_, i) => (

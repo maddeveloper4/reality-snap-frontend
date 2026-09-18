@@ -145,7 +145,7 @@ export default function ChatInboxPage() {
         {/* Sidebar - Conversation List */}
         <div className="w-full md:w-80 border-r border-slate-200 dark:border-white/5 flex flex-col h-full bg-slate-50 dark:bg-[#112240]/50">
             <div className="p-4 border-b border-slate-200 dark:border-white/5">
-              <h2 className="text-xl font-bold text-slate-900 dark:text-white flex items-center gap-2">
+              <h2 className="text-xl font-bold text-slate-900 dark:text-[#F5F7F6] flex items-center gap-2">
                 <FiMessageSquare /> Messages
               </h2>
             </div>
@@ -174,7 +174,7 @@ export default function ChatInboxPage() {
                         </div>
                         <div className="flex-1 min-w-0">
                           <div className="flex justify-between items-baseline mb-1">
-                            <h3 className={`text-sm truncate ${isUnread ? 'font-bold text-slate-900 dark:text-white' : 'font-medium text-slate-700 dark:text-[#B8CDF4]'}`}>
+                            <h3 className={`text-sm truncate ${isUnread ? 'font-bold text-slate-900 dark:text-[#F5F7F6]' : 'font-medium text-slate-700 dark:text-[#B8CDF4]'}`}>
                               {otherUser?.name || 'Unknown User'}
                             </h3>
                             {conv.lastMessageAt && (
@@ -183,7 +183,7 @@ export default function ChatInboxPage() {
                               </span>
                             )}
                           </div>
-                          <p className={`text-xs truncate ${isUnread ? 'font-semibold text-slate-800 dark:text-white' : 'text-slate-500 dark:text-[#B8CDF4]'}`}>
+                          <p className={`text-xs truncate ${isUnread ? 'font-semibold text-slate-800 dark:text-[#F5F7F6]' : 'text-slate-500 dark:text-[#B8CDF4]'}`}>
                             {conv.lastMessage?.content || 'Started a conversation'}
                           </p>
                         </div>
@@ -218,7 +218,7 @@ export default function ChatInboxPage() {
                       )}
                     </div>
                     <div>
-                      <h3 className="font-bold text-slate-900 dark:text-white">
+                      <h3 className="font-bold text-slate-900 dark:text-[#F5F7F6]">
                         {getOtherParticipant(activeConversation)?.name || 'Unknown User'}
                       </h3>
                       {activeConversation.relatedProperty && (
@@ -274,7 +274,7 @@ export default function ChatInboxPage() {
                             <div className={`px-4 py-2.5 rounded-2xl text-sm whitespace-pre-wrap ${
                               isMe 
                                 ? 'bg-brand-600 text-white rounded-br-sm shadow-sm' 
-                                : 'bg-white dark:bg-[#112240] border border-slate-200 dark:border-white/5 text-slate-800 dark:text-white rounded-bl-sm shadow-sm'
+                                : 'bg-white dark:bg-[#112240] border border-slate-200 dark:border-white/5 text-slate-800 dark:text-[#F5F7F6] rounded-bl-sm shadow-sm'
                             }`}>
                               {msg.content}
                             </div>
@@ -292,7 +292,7 @@ export default function ChatInboxPage() {
                 {/* Attachment Preview Area */}
                 {attachment && (
                   <div className="px-4 py-3 bg-slate-50 dark:bg-[#112240]/50 border-t border-slate-200 dark:border-white/5 flex items-center justify-between gap-3">
-                    <div className="flex items-center gap-2 px-3 py-1.5 bg-white dark:bg-slate-700 rounded-lg border border-slate-200 dark:border-slate-600 text-sm font-medium text-slate-700 dark:text-white shadow-sm relative overflow-hidden">
+                    <div className="flex items-center gap-2 px-3 py-1.5 bg-white dark:bg-slate-700 rounded-lg border border-slate-200 dark:border-slate-600 text-sm font-medium text-slate-700 dark:text-[#F5F7F6] shadow-sm relative overflow-hidden">
                       {sending && uploadProgress > 0 && (
                         <div className="absolute left-0 top-0 bottom-0 bg-brand-100 dark:bg-brand-900/30 transition-all duration-300 -z-10" style={{ width: `${uploadProgress}%` }}></div>
                       )}
@@ -338,7 +338,7 @@ export default function ChatInboxPage() {
                       value={newMessage}
                       onChange={(e) => setNewMessage(e.target.value)}
                       placeholder={attachment ? "Add a caption..." : "Type a message..."}
-                      className="flex-1 px-4 py-2.5 rounded-full border border-slate-200 dark:border-white/5 bg-slate-50 dark:bg-[#0D1931] text-slate-900 dark:text-white focus:outline-none focus:ring-2 focus:ring-brand-500/20 focus:border-brand-500 transition-colors text-sm"
+                      className="flex-1 px-4 py-2.5 rounded-full border border-slate-200 dark:border-white/5 bg-slate-50 dark:bg-[#0D1931] text-slate-900 dark:text-[#F5F7F6] focus:outline-none focus:ring-2 focus:ring-brand-500/20 focus:border-brand-500 transition-colors text-sm"
                     />
                     <button
                       type="submit"
@@ -359,7 +359,7 @@ export default function ChatInboxPage() {
                 <div className="w-16 h-16 rounded-full bg-slate-100 dark:bg-[#112240] flex items-center justify-center mb-4">
                   <FiMessageSquare size={28} />
                 </div>
-                <h3 className="text-lg font-medium text-slate-900 dark:text-white mb-2">Your Messages</h3>
+                <h3 className="text-lg font-medium text-slate-900 dark:text-[#F5F7F6] mb-2">Your Messages</h3>
                 <p className="text-sm max-w-sm">Select a conversation from the left to start chatting, or contact an agent from a property listing.</p>
               </div>
             )}

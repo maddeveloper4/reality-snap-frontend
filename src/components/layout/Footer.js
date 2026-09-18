@@ -15,7 +15,7 @@ export default function Footer() {
           {/* Column 1: Brand & Description */}
           <div className="lg:col-span-4">
             <Link href="/" className="inline-flex mb-6" aria-label="Realto home">
-              <Logo size={32} textClassName="text-[#1D293D] dark:text-white" accentClassName="text-[#0E9B00]" />
+              <Logo size={32} textClassName="text-[#1D293D] dark:text-[#F5F7F6]" accentClassName="text-[#0E9B00]" />
             </Link>
             <p className="text-sm text-[#626A78] dark:text-[#B8CDF4] mb-4 max-w-sm leading-relaxed">
               {t('footer.desc')}
@@ -27,7 +27,7 @@ export default function Footer() {
 
           {/* Column 2: Explore */}
           <div className="lg:col-span-2">
-            <h3 className="font-semibold text-[#1D293D] dark:text-white mb-6">{t('footer.explore')}</h3>
+            <h3 className="font-semibold text-[#1D293D] dark:text-[#F5F7F6] mb-6">{t('footer.explore')}</h3>
             <ul className="space-y-3 text-sm">
               <li><Link href="/properties?listingType=sale" className="hover:text-[#0E9B00] transition-colors">{t('footer.buyProperty')}</Link></li>
               <li><Link href="/properties?listingType=rent" className="hover:text-[#0E9B00] transition-colors">{t('footer.rentProperty')}</Link></li>
@@ -43,7 +43,7 @@ export default function Footer() {
 
           {/* Column 3: Tools */}
           <div className="lg:col-span-2">
-            <h3 className="font-semibold text-[#1D293D] dark:text-white mb-6">{t('footer.tools')}</h3>
+            <h3 className="font-semibold text-[#1D293D] dark:text-[#F5F7F6] mb-6">{t('footer.tools')}</h3>
             <ul className="space-y-3 text-sm">
               <li><Link href="/ai/emi-calculator" className="hover:text-[#0E9B00] transition-colors">{t('footer.emiCalculator')}</Link></li>
               <li><Link href="/compare" className="hover:text-[#0E9B00] transition-colors">{t('footer.compare')}</Link></li>
@@ -58,7 +58,7 @@ export default function Footer() {
           <div className="lg:col-span-4">
             <div className="grid grid-cols-2 gap-6 mb-6">
               <div>
-                <h3 className="font-semibold text-[#1D293D] dark:text-white mb-4">{t('footer.company')}</h3>
+                <h3 className="font-semibold text-[#1D293D] dark:text-[#F5F7F6] mb-4">{t('footer.company')}</h3>
                 <ul className="space-y-3 text-sm">
                   <li><Link href="/about" className="hover:text-[#0E9B00] transition-colors">{t('footer.about')}</Link></li>
                   <li><Link href="/careers" className="hover:text-[#0E9B00] transition-colors">{t('footer.careers')}</Link></li>
@@ -67,7 +67,7 @@ export default function Footer() {
                 </ul>
               </div>
               <div>
-                <h3 className="font-semibold text-[#1D293D] dark:text-white mb-4">{t('footer.legal')}</h3>
+                <h3 className="font-semibold text-[#1D293D] dark:text-[#F5F7F6] mb-4">{t('footer.legal')}</h3>
                 <ul className="space-y-3 text-sm">
                   <li><Link href="/privacy" className="hover:text-[#0E9B00] transition-colors">{t('footer.privacy')}</Link></li>
                   <li><Link href="/terms" className="hover:text-[#0E9B00] transition-colors">{t('footer.terms')}</Link></li>

@@ -92,7 +92,7 @@ export default function DashboardTeam() {
         
         <main className="flex-1 p-0">
           <div className="flex items-center justify-between mb-8">
-            <h1 className="text-2xl font-bold text-slate-900 dark:text-white">Team Management</h1>
+            <h1 className="text-2xl font-bold text-slate-900 dark:text-[#F5F7F6]">Team Management</h1>
             <button 
               onClick={() => setIsModalOpen(true)}
               className="flex items-center gap-2 px-5 py-2.5 bg-brand-600 hover:bg-brand-700 text-white rounded-lg text-sm font-medium transition-colors shadow-sm"
@@ -110,7 +110,7 @@ export default function DashboardTeam() {
           ) : team.length === 0 ? (
             <div className="text-center py-20 bg-white dark:bg-[#112240] rounded-xl border border-dashed border-slate-300 dark:border-white/5">
               <FiUsers className="mx-auto text-slate-300 dark:text-slate-700 mb-4" size={48} />
-              <h3 className="text-lg font-bold text-slate-900 dark:text-white mb-2">Build Your Team</h3>
+              <h3 className="text-lg font-bold text-slate-900 dark:text-[#F5F7F6] mb-2">Build Your Team</h3>
               <p className="text-slate-500 dark:text-[#B8CDF4] max-w-sm mx-auto mb-6">
                 You haven't added any team members yet. Invite agents and assistants to help manage your properties and leads.
               </p>
@@ -131,7 +131,7 @@ export default function DashboardTeam() {
                         <FiUser className="text-brand-600 dark:text-brand-400" size={20} />
                       </div>
                       <div>
-                        <h4 className="font-bold text-slate-900 dark:text-white text-base">{member.name || member.user?.name}</h4>
+                        <h4 className="font-bold text-slate-900 dark:text-[#F5F7F6] text-base">{member.name || member.user?.name}</h4>
                         <p className="text-xs font-medium text-slate-500 dark:text-[#B8CDF4] capitalize">{member.role || 'Member'}</p>
                       </div>
                     </div>
@@ -162,7 +162,7 @@ export default function DashboardTeam() {
         <div className="fixed inset-0 z-[9999] flex items-center justify-center p-4 bg-black/60 backdrop-blur-sm">
           <div className="bg-white dark:bg-[#112240] rounded-2xl w-full max-w-md overflow-hidden shadow-2xl border border-slate-200 dark:border-white/5">
             <div className="flex items-center justify-between p-6 border-b border-slate-100 dark:border-white/5">
-              <h3 className="text-lg font-bold text-slate-900 dark:text-white">Add Team Member</h3>
+              <h3 className="text-lg font-bold text-slate-900 dark:text-[#F5F7F6]">Add Team Member</h3>
               <button 
                 onClick={() => setIsModalOpen(false)}
                 className="w-8 h-8 rounded-full bg-slate-100 dark:bg-[#112240] flex items-center justify-center text-slate-500 hover:text-slate-900 dark:hover:text-white transition-colors"

@@ -88,13 +88,13 @@ export default function PrivacyPage() {
     <>
       <Head><title>Privacy Policy · Realto</title></Head>
       <div className="max-w-3xl mx-auto px-4 py-12">
-        <h1 className="text-3xl font-bold text-slate-900 dark:text-white mb-2">Privacy Policy</h1>
+        <h1 className="text-3xl font-bold text-slate-900 dark:text-[#F5F7F6] mb-2">Privacy Policy</h1>
         <p className="text-sm text-slate-500 dark:text-[#B8CDF4] mb-10">Last updated: {LAST_UPDATED}</p>
 
         <div className="space-y-8">
           {sections.map((s) => (
             <section key={s.title}>
-              <h2 className="text-lg font-semibold text-slate-900 dark:text-white mb-3">{s.title}</h2>
+              <h2 className="text-lg font-semibold text-slate-900 dark:text-[#F5F7F6] mb-3">{s.title}</h2>
               {s.body.map((p, i) => (
                 <p key={i} className="text-sm text-slate-600 dark:text-[#B8CDF4] leading-relaxed mb-3">{p}</p>
               ))}

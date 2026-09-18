@@ -38,11 +38,11 @@ export default function AuctionSearchPage() {
       </Head>
       
       <div className="max-w-7xl mx-auto px-4">
-        <button onClick={() => router.back()} className="text-sm text-slate-500 dark:text-[#B8CDF4] hover:text-slate-800 dark:text-white mb-6 flex items-center gap-2 font-medium transition-colors">
+        <button onClick={() => router.back()} className="text-sm text-slate-500 dark:text-[#B8CDF4] hover:text-slate-800 dark:text-[#F5F7F6] mb-6 flex items-center gap-2 font-medium transition-colors">
           <FiChevronLeft /> Back
         </button>
 
-        <h1 className="text-2xl font-bold text-slate-900 dark:text-white mb-8">Auction Search Results</h1>
+        <h1 className="text-2xl font-bold text-slate-900 dark:text-[#F5F7F6] mb-8">Auction Search Results</h1>
         
         {loading ? (
           <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-[24px]">
@@ -53,7 +53,7 @@ export default function AuctionSearchPage() {
             <div className="w-20 h-20 bg-brand-50 dark:bg-brand-900/20 text-brand-500 rounded-full flex items-center justify-center mx-auto mb-6">
               <FiSearch size={32} />
             </div>
-            <h2 className="text-2xl font-bold text-slate-900 dark:text-white mb-4">No Auctions Found</h2>
+            <h2 className="text-2xl font-bold text-slate-900 dark:text-[#F5F7F6] mb-4">No Auctions Found</h2>
             <p className="text-slate-600 dark:text-[#B8CDF4] mb-8 leading-relaxed">
               We couldn't find any auctions matching your search criteria. Please try adjusting your filters.
             </p>

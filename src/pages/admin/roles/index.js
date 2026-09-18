@@ -47,7 +47,7 @@ export default function AdminRolesPage() {
         <main className="flex-1 p-6 lg:p-8">
           <div className="flex justify-between items-center mb-8">
             <div>
-              <h1 className="text-2xl font-bold text-slate-900 dark:text-white flex items-center gap-2">
+              <h1 className="text-2xl font-bold text-slate-900 dark:text-[#F5F7F6] flex items-center gap-2">
                 <FiShield className="text-brand-600" /> Admin Roles & Permissions
               </h1>
               <p className="text-sm text-slate-500 dark:text-[#B8CDF4] mt-1">Manage RBAC roles and their specific module permissions.</p>
@@ -91,7 +91,7 @@ export default function AdminRolesPage() {
                     roles.map((role) => (
                       <tr key={role._id} className="hover:bg-slate-50 dark:hover:bg-slate-700/30 transition-colors">
                         <td className="px-6 py-4">
-                          <div className="font-bold text-slate-900 dark:text-white">{role.name}</div>
+                          <div className="font-bold text-slate-900 dark:text-[#F5F7F6]">{role.name}</div>
                           <div className="text-xs text-slate-400 font-mono mt-0.5">{role.slug}</div>
                         </td>
                         <td className="px-6 py-4 text-slate-600 dark:text-[#B8CDF4]">

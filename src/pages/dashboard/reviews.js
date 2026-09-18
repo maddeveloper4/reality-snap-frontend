@@ -114,7 +114,7 @@ export default function DashboardReviews() {
         <main className="flex-1 p-6 md:p-10 border-l border-slate-200 dark:border-white/5">
           <div className="max-w-5xl mx-auto">
             <div className="mb-8">
-              <h1 className="text-3xl font-extrabold text-slate-900 dark:text-white mb-2">{pageTitle}</h1>
+              <h1 className="text-3xl font-extrabold text-slate-900 dark:text-[#F5F7F6] mb-2">{pageTitle}</h1>
               <p className="text-slate-600 dark:text-[#B8CDF4]">
                 {isBusiness ? 'Manage and monitor the feedback left by your customers.' : 'Manage all the reviews you have written on Realto.'}
               </p>
@@ -128,7 +128,7 @@ export default function DashboardReviews() {
                   </div>
                   <div>
                     <p className="text-xs font-bold text-slate-500 dark:text-[#B8CDF4] uppercase tracking-wider">Average Rating</p>
-                    <p className="text-2xl font-black text-slate-900 dark:text-white">{averageRating} <span className="text-sm font-medium text-slate-500 dark:text-[#B8CDF4]">/ 5.0</span></p>
+                    <p className="text-2xl font-black text-slate-900 dark:text-[#F5F7F6]">{averageRating} <span className="text-sm font-medium text-slate-500 dark:text-[#B8CDF4]">/ 5.0</span></p>
                   </div>
                 </div>
                 <div className="bg-white dark:bg-[#112240] rounded-2xl p-6 border border-slate-200 dark:border-white/5 shadow-sm flex items-center gap-4">
@@ -137,7 +137,7 @@ export default function DashboardReviews() {
                   </div>
                   <div>
                     <p className="text-xs font-bold text-slate-500 dark:text-[#B8CDF4] uppercase tracking-wider">Total Reviews</p>
-                    <p className="text-2xl font-black text-slate-900 dark:text-white">{reviews.length}</p>
+                    <p className="text-2xl font-black text-slate-900 dark:text-[#F5F7F6]">{reviews.length}</p>
                   </div>
                 </div>
               </div>
@@ -167,7 +167,7 @@ export default function DashboardReviews() {
                         </span>
                       </div>
                       
-                      <h3 className="font-bold text-lg text-slate-900 dark:text-white mb-2">{review.title}</h3>
+                      <h3 className="font-bold text-lg text-slate-900 dark:text-[#F5F7F6] mb-2">{review.title}</h3>
                       <p className="text-slate-600 dark:text-[#B8CDF4] text-sm leading-relaxed mb-4">{review.comment}</p>
                       
                       <div className="flex flex-wrap gap-2 mb-4">
@@ -202,7 +202,7 @@ export default function DashboardReviews() {
                                 required
                                 rows={2}
                                 placeholder="Write a professional reply to this review..."
-                                className="w-full px-4 py-3 bg-white dark:bg-[#112240] border border-[#D9D9D9] dark:border-slate-600 rounded-xl text-[13px] text-[#1D293D] dark:text-white focus:outline-none focus:border-[#0E9B00] resize-none mb-3"
+                                className="w-full px-4 py-3 bg-white dark:bg-[#112240] border border-[#D9D9D9] dark:border-slate-600 rounded-xl text-[13px] text-[#1D293D] dark:text-[#F5F7F6] focus:outline-none focus:border-[#0E9B00] resize-none mb-3"
                                 value={replyText}
                                 onChange={(e) => setReplyText(e.target.value)}
                               />

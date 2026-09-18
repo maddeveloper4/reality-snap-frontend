@@ -57,7 +57,7 @@ export default function AdminMagazine() {
 
         <main className="flex-1 p-6 lg:p-8">
           <div className="flex flex-col sm:flex-row justify-between items-start sm:items-center gap-4 mb-8">
-            <h1 className="text-2xl font-bold text-slate-900 dark:text-white">Magazine CMS</h1>
+            <h1 className="text-2xl font-bold text-slate-900 dark:text-[#F5F7F6]">Magazine CMS</h1>
             <Link
               href="/dashboard/magazine/create"
               className="flex items-center gap-2 bg-brand-600 hover:bg-brand-700 text-white px-4 py-2.5 rounded-lg text-sm font-medium transition-colors"
@@ -83,7 +83,7 @@ export default function AdminMagazine() {
                 {articles.map((article) => (
                   <tr key={article._id} className="hover:bg-slate-50 dark:bg-[#112240]/50/50 dark:hover:bg-slate-800/50 transition-colors">
                     <td className="px-4 py-3">
-                      <p className="font-medium text-slate-900 dark:text-white truncate max-w-xs">{article.title}</p>
+                      <p className="font-medium text-slate-900 dark:text-[#F5F7F6] truncate max-w-xs">{article.title}</p>
                       {article.isFeatured && <span className="text-[10px] uppercase text-amber-500 font-bold">Featured</span>}
                     </td>
                     <td className="px-4 py-3 capitalize text-slate-600 dark:text-[#B8CDF4]">{article.category?.replace(/_/g, ' ')}</td>

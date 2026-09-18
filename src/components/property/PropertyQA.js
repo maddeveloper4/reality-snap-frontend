@@ -35,7 +35,7 @@ export default function PropertyQA({ propertyId, questions = [], onQuestionAdded
     <>
       <div className="bg-white dark:bg-[#112240] rounded-[20px] p-6 shadow-[0_8px_24px_rgba(149,157,165,0.2)] dark:shadow-none dark:border dark:border-white/5 flex flex-col gap-4 mt-6">
         <div className="flex items-center justify-between">
-          <h3 className="text-[22px] font-bold text-[#1D293D] dark:text-white">Questions & Answers</h3>
+          <h3 className="text-[22px] font-bold text-[#1D293D] dark:text-[#F5F7F6]">Questions & Answers</h3>
           {questions && questions.length > 0 && (
             <button className="text-sm font-bold text-[#0E9B00] hover:text-[#0c8a00] transition-colors" onClick={() => setShowModal(true)}>
               Ask a Question
@@ -56,7 +56,7 @@ export default function PropertyQA({ propertyId, questions = [], onQuestionAdded
               <tbody>
                 {questions.map((q, i) => (
                   <tr key={i} className="border-b border-slate-100 dark:border-white/5 last:border-0 hover:bg-slate-50 dark:hover:bg-slate-800/50 transition-colors">
-                    <td className="py-4 px-4 text-sm font-medium text-slate-900 dark:text-white align-top">
+                    <td className="py-4 px-4 text-sm font-medium text-slate-900 dark:text-[#F5F7F6] align-top">
                       <div className="flex gap-2">
                         <span className="text-[#0E9B00] font-bold shrink-0">Q:</span>
                         <span>{q.question || q.title}</span>
@@ -85,7 +85,7 @@ export default function PropertyQA({ propertyId, questions = [], onQuestionAdded
             <div className="w-16 h-16 bg-[#ECFCE6] dark:bg-[#0E9B00]/10 rounded-full flex items-center justify-center mb-4">
               <FiMessageCircle size={28} className="text-[#0E9B00]" />
             </div>
-            <h4 className="text-lg font-bold text-slate-900 dark:text-white mb-2">No Questions Yet</h4>
+            <h4 className="text-lg font-bold text-slate-900 dark:text-[#F5F7F6] mb-2">No Questions Yet</h4>
             <p className="text-sm text-slate-500 max-w-sm mb-6">
               Have a question about this property? Be the first to ask the owner for more details.
             </p>
@@ -106,7 +106,7 @@ export default function PropertyQA({ propertyId, questions = [], onQuestionAdded
               <FiX size={24} />
             </button>
             
-            <h3 className="text-2xl font-bold text-[#1D293D] dark:text-white mb-2">Ask a Question</h3>
+            <h3 className="text-2xl font-bold text-[#1D293D] dark:text-[#F5F7F6] mb-2">Ask a Question</h3>
             <p className="text-slate-500 mb-6 text-sm">Have a question about this property? Ask below and the owner will respond.</p>
             
             <form onSubmit={handleSubmit}>
@@ -116,7 +116,7 @@ export default function PropertyQA({ propertyId, questions = [], onQuestionAdded
                   value={questionText}
                   onChange={(e) => setQuestionText(e.target.value)}
                   placeholder="e.g. Is parking included in the rent?"
-                  className="w-full px-4 py-3 rounded-xl border border-slate-200 dark:border-white/5 bg-white dark:bg-[#112240] text-slate-900 dark:text-white focus:outline-none focus:ring-2 focus:ring-[#0E9B00]"
+                  className="w-full px-4 py-3 rounded-xl border border-slate-200 dark:border-white/5 bg-white dark:bg-[#112240] text-slate-900 dark:text-[#F5F7F6] focus:outline-none focus:ring-2 focus:ring-[#0E9B00]"
                   rows="4"
                   required
                 />

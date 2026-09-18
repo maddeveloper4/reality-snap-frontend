@@ -34,7 +34,7 @@ export default function EmiCalculator({ defaultPropertyPrice = 10000000 }) {
 
   return (
     <div className="bg-white dark:bg-[#112240] rounded-[32px] p-6 shadow-xl border border-slate-100 dark:border-white/5">
-      <h3 className="text-xl font-bold text-[#1D293D] dark:text-white mb-6 flex items-center gap-2">
+      <h3 className="text-xl font-bold text-[#1D293D] dark:text-[#F5F7F6] mb-6 flex items-center gap-2">
         <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" className="text-[#0E9B00]">
           <line x1="12" y1="1" x2="12" y2="23"></line>
           <path d="M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6"></path>
@@ -119,7 +119,7 @@ export default function EmiCalculator({ defaultPropertyPrice = 10000000 }) {
           
           <div className="text-center mb-8">
             <p className="text-sm text-slate-500 dark:text-[#B8CDF4] font-medium mb-1">Your Monthly EMI</p>
-            <h4 className="text-4xl font-extrabold text-[#1D293D] dark:text-white">{formatCurrency(emi)}</h4>
+            <h4 className="text-4xl font-extrabold text-[#1D293D] dark:text-[#F5F7F6]">{formatCurrency(emi)}</h4>
           </div>
 
           <div className="space-y-4">

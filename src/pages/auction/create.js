@@ -78,7 +78,7 @@ export default function CreateAuctionPage() {
 
       <div className="max-w-3xl mx-auto px-4">
         <div className="bg-white dark:bg-[#112240] rounded-3xl p-8 shadow-sm border border-slate-200 dark:border-white/5">
-          <h1 className="text-3xl font-bold text-slate-900 dark:text-white mb-2">Create New Auction</h1>
+          <h1 className="text-3xl font-bold text-slate-900 dark:text-[#F5F7F6] mb-2">Create New Auction</h1>
           <p className="text-slate-500 dark:text-[#B8CDF4] mb-8">Post a new bank or DRT auction property.</p>
 
           {error && <div className="bg-red-50 text-red-600 p-4 rounded-xl mb-6 font-medium">{error}</div>}
@@ -86,7 +86,7 @@ export default function CreateAuctionPage() {
           <form onSubmit={handleSubmit} className="space-y-6">
             
             <div className="space-y-4">
-              <h2 className="text-xl font-bold text-slate-900 dark:text-white border-b border-slate-100 dark:border-white/5 pb-2">Basic Info</h2>
+              <h2 className="text-xl font-bold text-slate-900 dark:text-[#F5F7F6] border-b border-slate-100 dark:border-white/5 pb-2">Basic Info</h2>
               
               <div>
                 <label className="block text-sm font-bold text-slate-700 dark:text-[#B8CDF4] mb-1">Property ID *</label>
@@ -114,7 +114,7 @@ export default function CreateAuctionPage() {
             </div>
 
             <div className="space-y-4 pt-4">
-              <h2 className="text-xl font-bold text-slate-900 dark:text-white border-b border-slate-100 dark:border-white/5 pb-2">Pricing & Timing</h2>
+              <h2 className="text-xl font-bold text-slate-900 dark:text-[#F5F7F6] border-b border-slate-100 dark:border-white/5 pb-2">Pricing & Timing</h2>
               
               <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
                 <div>
@@ -144,7 +144,7 @@ export default function CreateAuctionPage() {
             </div>
 
             <div className="space-y-4 pt-4">
-              <h2 className="text-xl font-bold text-slate-900 dark:text-white border-b border-slate-100 dark:border-white/5 pb-2">Bank Details</h2>
+              <h2 className="text-xl font-bold text-slate-900 dark:text-[#F5F7F6] border-b border-slate-100 dark:border-white/5 pb-2">Bank Details</h2>
               
               <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
                 <div>

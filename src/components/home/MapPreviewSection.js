@@ -88,7 +88,7 @@ export default function MapPreviewSection({ properties = [] }) {
 
                   {/* Details */}
                   <div className="flex-1 flex flex-col py-1 min-w-0">
-                    <h4 className="font-[800] text-[#0A1F46] dark:text-white text-[16px] leading-relaxed pb-1 truncate shrink-0">{prop.title}</h4>
+                    <h4 className="font-[800] text-[#0A1F46] dark:text-[#F5F7F6] text-[16px] leading-relaxed pb-1 truncate shrink-0">{prop.title}</h4>
                     <p className="text-[12px] text-[#A9AFBA] dark:text-[#0D1931] dark:text-[#B8CDF4] line-clamp-2 leading-snug mb-2 font-[400] shrink-0">{prop.description || `An elegant ${bedrooms || 3}-bedroom, ${bathrooms || 2.5}-bathroom ${(prop.propertyType || 'townhouse').toLowerCase().replace('_', ' ')} in a gated community...`}</p>
                     <p className="font-[800] text-[#1b4b82] dark:text-[#3b82f6] text-[18px] mb-1.5 shrink-0">{price}</p>
                     
@@ -97,7 +97,7 @@ export default function MapPreviewSection({ properties = [] }) {
                         <path d="M16 8C16 12.418 8 20 8 20C8 20 0 12.418 0 8C0 5.87827 0.842855 3.84344 2.34315 2.34315C3.84344 0.842855 5.87827 0 8 0C10.1217 0 12.1566 0.842855 13.6569 2.34315C15.1571 3.84344 16 5.87827 16 8Z" fill="#0E9B00"/>
                         <circle cx="8" cy="8" r="3.5" fill="white" />
                       </svg>
-                      <p className="text-[12px] text-[#0A1F46] dark:text-white truncate font-[700]">{locality}</p>
+                      <p className="text-[12px] text-[#0A1F46] dark:text-[#F5F7F6] truncate font-[700]">{locality}</p>
                     </div>
 
                     <div className="flex gap-2 mt-auto">
@@ -108,7 +108,7 @@ export default function MapPreviewSection({ properties = [] }) {
                         <BathIcon className="text-[#222222] dark:text-[#0D1931] dark:text-[#B8CDF4]" /> {bathrooms || 2}
                       </span>
                       <span className="flex items-center gap-[3px] bg-[#ECFCE6] dark:bg-[#0D1931] border border-transparent dark:border-white/10 px-[10.5px] py-[4.5px] rounded-[21px] text-[11px] font-[700] text-[#0A1F46] dark:text-[#0D1931] dark:text-[#B8CDF4] h-[25px] whitespace-nowrap capitalize">
-                        <HouseIcon className="text-[#222222] dark:text-white" /> {(prop.propertyType || 'Apartment').replace('_', ' ')}
+                        <HouseIcon className="text-[#222222] dark:text-[#F5F7F6]" /> {(prop.propertyType || 'Apartment').replace('_', ' ')}
                       </span>
                     </div>
                   </div>

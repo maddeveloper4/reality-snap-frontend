@@ -74,10 +74,10 @@ export default function RegisterPage() {
       <div className="flex-1 flex items-center justify-center p-8">
         <div className="w-full max-w-md">
           <Link href="/" className="lg:hidden inline-flex mb-8" aria-label="Realto home">
-            <Logo size={36} textClassName="text-slate-900 dark:text-white" accentClassName="text-brand-500" />
+            <Logo size={36} textClassName="text-slate-900 dark:text-[#F5F7F6]" accentClassName="text-brand-500" />
           </Link>
 
-          <h2 className="text-2xl font-bold text-slate-900 dark:text-white mb-2">Create Account</h2>
+          <h2 className="text-2xl font-bold text-slate-900 dark:text-[#F5F7F6] mb-2">Create Account</h2>
           <p className="text-slate-500 dark:text-[#B8CDF4] mb-6">Fill in your details to get started</p>
 
           <div className="mb-6">
@@ -97,28 +97,28 @@ export default function RegisterPage() {
               <label className="block text-sm font-medium text-slate-700 dark:text-[#B8CDF4] mb-1">Full Name <span className="text-red-500">*</span></label>
               <div className="relative">
                 <FiUser className="absolute left-3 top-1/2 -translate-y-1/2 text-slate-400" />
-                <input name="name" minLength={2} value={formData.name} onChange={handleChange} required placeholder="Full Name" className="w-full pl-10 pr-4 py-3 rounded-xl border border-slate-200 dark:border-white/5 bg-white dark:bg-[var(--card)] text-slate-900 dark:text-white focus:ring-2 focus:ring-brand-500 outline-none" />
+                <input name="name" minLength={2} value={formData.name} onChange={handleChange} required placeholder="Full Name" className="w-full pl-10 pr-4 py-3 rounded-xl border border-slate-200 dark:border-white/5 bg-white dark:bg-[var(--card)] text-slate-900 dark:text-[#F5F7F6] focus:ring-2 focus:ring-brand-500 outline-none" />
               </div>
             </div>
             <div>
               <label className="block text-sm font-medium text-slate-700 dark:text-[#B8CDF4] mb-1">Email Address <span className="text-red-500">*</span></label>
               <div className="relative">
                 <FiMail className="absolute left-3 top-1/2 -translate-y-1/2 text-slate-400" />
-                <input name="email" type="email" value={formData.email} onChange={handleChange} required placeholder="Email Address" className="w-full pl-10 pr-4 py-3 rounded-xl border border-slate-200 dark:border-white/5 bg-white dark:bg-[var(--card)] text-slate-900 dark:text-white focus:ring-2 focus:ring-brand-500 outline-none" />
+                <input name="email" type="email" value={formData.email} onChange={handleChange} required placeholder="Email Address" className="w-full pl-10 pr-4 py-3 rounded-xl border border-slate-200 dark:border-white/5 bg-white dark:bg-[var(--card)] text-slate-900 dark:text-[#F5F7F6] focus:ring-2 focus:ring-brand-500 outline-none" />
               </div>
             </div>
             <div>
               <label className="block text-sm font-medium text-slate-700 dark:text-[#B8CDF4] mb-1">Phone Number</label>
               <div className="relative">
                 <FiPhone className="absolute left-3 top-1/2 -translate-y-1/2 text-slate-400" />
-                <input name="phone" type="tel" value={formData.phone} onChange={handleChange} placeholder="Phone Number" className="w-full pl-10 pr-4 py-3 rounded-xl border border-slate-200 dark:border-white/5 bg-white dark:bg-[var(--card)] text-slate-900 dark:text-white focus:ring-2 focus:ring-brand-500 outline-none" />
+                <input name="phone" type="tel" value={formData.phone} onChange={handleChange} placeholder="Phone Number" className="w-full pl-10 pr-4 py-3 rounded-xl border border-slate-200 dark:border-white/5 bg-white dark:bg-[var(--card)] text-slate-900 dark:text-[#F5F7F6] focus:ring-2 focus:ring-brand-500 outline-none" />
               </div>
             </div>
             <div>
               <label className="block text-sm font-medium text-slate-700 dark:text-[#B8CDF4] mb-1">Password <span className="text-red-500">*</span></label>
               <div className="relative">
                 <FiLock className="absolute left-3 top-1/2 -translate-y-1/2 text-slate-400" />
-                <input name="password" type={showPassword ? 'text' : 'password'} value={formData.password} onChange={handleChange} required minLength={6} placeholder="Password (min 6 characters)" className="w-full pl-10 pr-12 py-3 rounded-xl border border-slate-200 dark:border-white/5 bg-white dark:bg-[var(--card)] text-slate-900 dark:text-white focus:ring-2 focus:ring-brand-500 outline-none" />
+                <input name="password" type={showPassword ? 'text' : 'password'} value={formData.password} onChange={handleChange} required minLength={6} placeholder="Password (min 6 characters)" className="w-full pl-10 pr-12 py-3 rounded-xl border border-slate-200 dark:border-white/5 bg-white dark:bg-[var(--card)] text-slate-900 dark:text-[#F5F7F6] focus:ring-2 focus:ring-brand-500 outline-none" />
                 <button type="button" onClick={() => setShowPassword(!showPassword)} className="absolute right-3 top-1/2 -translate-y-1/2 text-slate-400">
                   {showPassword ? <FiEyeOff size={18} /> : <FiEye size={18} />}
                 </button>

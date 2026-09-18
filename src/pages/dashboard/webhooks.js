@@ -72,7 +72,7 @@ export default function DashboardWebhooks() {
     <div className="bg-white dark:bg-[#112240] rounded-xl border border-slate-200 dark:border-white/5 overflow-hidden shadow-sm">
       <div className="p-6 border-b border-slate-200 dark:border-white/5 flex flex-col sm:flex-row justify-between items-start sm:items-center gap-4">
         <div>
-          <h2 className="text-lg font-semibold text-slate-900 dark:text-white flex items-center gap-2"><FiGlobe className="text-brand-600" /> Webhook Integrations</h2>
+          <h2 className="text-lg font-semibold text-slate-900 dark:text-[#F5F7F6] flex items-center gap-2"><FiGlobe className="text-brand-600" /> Webhook Integrations</h2>
           <p className="text-sm text-slate-500 dark:text-[#B8CDF4] mt-1">Stream lead data in real-time to your CRM (Zapier, HubSpot, Salesforce).</p>
         </div>
         <button onClick={() => setFormOpen(!formOpen)} className="flex items-center gap-2 px-4 py-2 bg-brand-600 text-white rounded-lg text-sm font-medium hover:bg-brand-700 transition-colors">
@@ -123,7 +123,7 @@ export default function DashboardWebhooks() {
               <div key={w._id} className="p-6 flex flex-col md:flex-row items-start md:items-center justify-between gap-4 hover:bg-slate-50 dark:hover:bg-slate-800/50 transition-colors">
                 <div className="flex-1 min-w-0">
                   <div className="flex items-center gap-3 mb-1">
-                    <span className="font-bold text-slate-900 dark:text-white capitalize text-lg">{w.provider} Integration</span>
+                    <span className="font-bold text-slate-900 dark:text-[#F5F7F6] capitalize text-lg">{w.provider} Integration</span>
                     {w.isActive && <span className="inline-flex items-center gap-1 text-[10px] font-bold uppercase tracking-wider text-green-700 bg-green-100 dark:bg-green-900/30 dark:text-green-400 px-2.5 py-1 rounded-full"><FiCheckCircle size={10}/> Active</span>}
                   </div>
                   <p className="text-sm text-slate-500 dark:text-[#B8CDF4] truncate max-w-xl font-mono bg-slate-100 dark:bg-[#112240] px-2 py-1 rounded inline-block mt-1" title={w.targetUrl}>{w.targetUrl}</p>
@@ -153,7 +153,7 @@ export default function DashboardWebhooks() {
       <div className={`flex flex-col lg:flex-row ${isAdmin ? '' : 'gap-8 px-4 lg:px-8 py-8 max-w-7xl mx-auto h-[calc(100vh-2rem)]'}`}>
         {isAdmin ? <AdminSidebar /> : null}
         <main className={`flex-1 ${isAdmin ? 'p-6 max-w-5xl mx-auto w-full' : 'max-w-5xl overflow-y-auto pr-2 pb-20'}`}>
-          <h1 className="text-2xl font-bold text-slate-900 dark:text-white mb-6">Integrations & Webhooks</h1>
+          <h1 className="text-2xl font-bold text-slate-900 dark:text-[#F5F7F6] mb-6">Integrations & Webhooks</h1>
           {webhooksContent}
         </main>
       </div>

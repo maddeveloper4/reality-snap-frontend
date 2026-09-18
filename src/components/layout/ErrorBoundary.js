@@ -23,7 +23,7 @@ class ErrorBoundary extends React.Component {
             <div className="w-16 h-16 bg-red-100 dark:bg-red-900/30 text-red-600 dark:text-red-500 rounded-full flex items-center justify-center mx-auto mb-6">
               <FiAlertTriangle size={32} />
             </div>
-            <h2 className="text-2xl font-bold text-slate-900 dark:text-white mb-2">Something went wrong</h2>
+            <h2 className="text-2xl font-bold text-slate-900 dark:text-[#F5F7F6] mb-2">Something went wrong</h2>
             <p className="text-slate-500 dark:text-[#B8CDF4] mb-8">
               We've encountered an unexpected error displaying this section. Please try refreshing the page.
             </p>

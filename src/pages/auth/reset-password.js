@@ -37,7 +37,7 @@ export default function ResetPassword() {
         <Link href="/" className="flex justify-center text-3xl font-bold text-brand-600">
           Realto
         </Link>
-        <h2 className="mt-6 text-center text-3xl font-extrabold text-slate-900 dark:text-white">
+        <h2 className="mt-6 text-center text-3xl font-extrabold text-slate-900 dark:text-[#F5F7F6]">
           Reset your password
         </h2>
       </div>
@@ -49,7 +49,7 @@ export default function ResetPassword() {
               <div className="mx-auto flex items-center justify-center h-12 w-12 rounded-full bg-green-100 mb-4">
                 <FiLock className="h-6 w-6 text-green-600" />
               </div>
-              <h3 className="text-lg font-medium text-slate-900 dark:text-white mb-2">Password Reset Successful</h3>
+              <h3 className="text-lg font-medium text-slate-900 dark:text-[#F5F7F6] mb-2">Password Reset Successful</h3>
               <p className="text-sm text-slate-500 dark:text-[#B8CDF4] mb-6">Your password has been reset successfully. You can now log in with your new password.</p>
               <Link href="/auth/login" className="w-full flex justify-center py-2 px-4 border border-transparent rounded-md shadow-sm text-sm font-medium text-white bg-brand-600 hover:bg-brand-700">
                 Go to Login

@@ -111,7 +111,7 @@ export default function ProjectsPage() {
                   placeholder="Search by location..." 
                   value={filters.q} 
                   onChange={(e) => setFilters({ ...filters, q: e.target.value })} 
-                  className="w-full outline-none text-[15px] font-medium text-[#1D293D] dark:text-white bg-transparent placeholder-slate-400"
+                  className="w-full outline-none text-[15px] font-medium text-[#1D293D] dark:text-[#F5F7F6] bg-transparent placeholder-slate-400"
                 />
               </div>
               
@@ -119,7 +119,7 @@ export default function ProjectsPage() {
                 <select 
                   value={filters.projectType} 
                   onChange={(e) => setFilters({ ...filters, projectType: e.target.value })} 
-                  className="w-full outline-none text-[16px] font-semibold text-[#626A78] dark:text-white bg-transparent cursor-pointer appearance-none pr-8 relative z-10"
+                  className="w-full outline-none text-[16px] font-semibold text-[#626A78] dark:text-[#F5F7F6] bg-transparent cursor-pointer appearance-none pr-8 relative z-10"
                 >
                   <option value="" className="text-slate-800">Property type</option>
                   <option value="residential" className="text-slate-800">Residential</option>
@@ -169,7 +169,7 @@ export default function ProjectsPage() {
               </div>
 
               <div className="flex flex-col mt-2">
-                <h3 className="line-clamp-1 text-[20px] font-semibold leading-[30px] text-[#222222] dark:text-white transition group-hover:text-[#0E9B00]">
+                <h3 className="line-clamp-1 text-[20px] font-semibold leading-[30px] text-[#222222] dark:text-[#F5F7F6] transition group-hover:text-[#0E9B00]">
                   {project.name}
                 </h3>
                 
@@ -189,26 +189,26 @@ export default function ProjectsPage() {
                       return days > 0 ? `${days} days ago` : 'Today';
                     })() : '5 days ago'}</span>
                   </div>
-                  <p className="text-[20px] font-bold text-[#1D293D] dark:text-white">
+                  <p className="text-[20px] font-bold text-[#1D293D] dark:text-[#F5F7F6]">
                     {project.priceRange?.min ? `${formatPrice(project.priceRange.min)} - ${formatPrice(project.priceRange.max)}` : formatPrice(project.price || 0)}
                   </p>
                 </div>
                 
                 <div className="mt-4 flex gap-2">
-                  <span className="flex items-center gap-[5px] px-[14px] py-[6px] h-[33px] bg-[#ECFCE6] dark:bg-[#112240] text-[#222222] dark:text-white rounded-full text-[15px] font-semibold leading-none">
-                    <span className="text-black dark:text-white flex items-center">
+                  <span className="flex items-center gap-[5px] px-[14px] py-[6px] h-[33px] bg-[#ECFCE6] dark:bg-[#112240] text-[#222222] dark:text-[#F5F7F6] rounded-full text-[15px] font-semibold leading-none">
+                    <span className="text-black dark:text-[#F5F7F6] flex items-center">
                       <BedIcon />
                     </span>
                     <span className="ml-1">{project.features?.bedrooms || project.bedrooms || 4}</span>
                   </span>
-                  <span className="flex items-center gap-[5px] px-[14px] py-[6px] h-[33px] bg-[#ECFCE6] dark:bg-[#112240] text-[#222222] dark:text-white rounded-full text-[15px] font-semibold leading-none">
-                    <span className="text-black dark:text-white flex items-center">
+                  <span className="flex items-center gap-[5px] px-[14px] py-[6px] h-[33px] bg-[#ECFCE6] dark:bg-[#112240] text-[#222222] dark:text-[#F5F7F6] rounded-full text-[15px] font-semibold leading-none">
+                    <span className="text-black dark:text-[#F5F7F6] flex items-center">
                       <BathIcon />
                     </span>
                     <span className="ml-1">{project.features?.bathrooms || project.bathrooms || '3'}</span>
                   </span>
-                  <span className="flex items-center gap-[5px] px-[14px] py-[6px] h-[33px] bg-[#ECFCE6] dark:bg-[#112240] text-[#222222] dark:text-white rounded-full text-[15px] font-semibold leading-none">
-                    <span className="text-black dark:text-white flex items-center">
+                  <span className="flex items-center gap-[5px] px-[14px] py-[6px] h-[33px] bg-[#ECFCE6] dark:bg-[#112240] text-[#222222] dark:text-[#F5F7F6] rounded-full text-[15px] font-semibold leading-none">
+                    <span className="text-black dark:text-[#F5F7F6] flex items-center">
                       <HouseTypeIcon />
                     </span>
                     <span className="ml-1 capitalize">{project.projectType || 'Villa'}</span>

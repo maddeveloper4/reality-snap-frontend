@@ -92,7 +92,7 @@ export default function VendorSlotsDashboard() {
       <div className="min-h-screen bg-slate-50 dark:bg-[var(--background)] p-4 lg:p-8 max-w-[1400px] mx-auto">
         <div className="flex flex-col md:flex-row md:items-center justify-between mb-8 gap-4">
           <div>
-            <h1 className="text-2xl font-bold text-slate-900 dark:text-white">Consultation Slots</h1>
+            <h1 className="text-2xl font-bold text-slate-900 dark:text-[#F5F7F6]">Consultation Slots</h1>
             <p className="text-sm text-slate-500 dark:text-[#B8CDF4] mt-1">Manage your availability for clients to book consultations.</p>
           </div>
           
@@ -119,7 +119,7 @@ export default function VendorSlotsDashboard() {
                 </div>
                 
                 <div className="space-y-3">
-                  <div className="flex items-center gap-2 text-slate-900 dark:text-white font-bold">
+                  <div className="flex items-center gap-2 text-slate-900 dark:text-[#F5F7F6] font-bold">
                     <FiCalendar className="text-brand-500" />
                     <span>{new Date(slot.date).toLocaleDateString(undefined, { weekday: 'short', month: 'short', day: 'numeric', year: 'numeric' })}</span>
                   </div>
@@ -148,7 +148,7 @@ export default function VendorSlotsDashboard() {
         <div className="fixed inset-0 z-[9999] flex items-center justify-center p-4 bg-black/50 backdrop-blur-sm">
           <div className="bg-white dark:bg-[#112240] rounded-2xl shadow-xl w-full max-w-md overflow-hidden">
             <div className="px-6 py-4 border-b border-slate-100 dark:border-white/5 flex justify-between items-center">
-              <h3 className="font-bold text-slate-900 dark:text-white text-lg">Add New Slot</h3>
+              <h3 className="font-bold text-slate-900 dark:text-[#F5F7F6] text-lg">Add New Slot</h3>
               <button onClick={() => setShowAddModal(false)} className="text-slate-400 hover:text-slate-600 dark:text-[#B8CDF4]">
                 &times;
               </button>
@@ -156,7 +156,7 @@ export default function VendorSlotsDashboard() {
             
             <form onSubmit={handleAddSlot} className="p-6 space-y-4">
               <div>
-                <label className="block text-xs font-bold text-slate-900 dark:text-white mb-1.5">Date</label>
+                <label className="block text-xs font-bold text-slate-900 dark:text-[#F5F7F6] mb-1.5">Date</label>
                 <input 
                   type="date" required
                   className="w-full px-4 py-2.5 bg-slate-50 dark:bg-slate-950 border border-slate-200 dark:border-white/5 rounded-xl text-sm focus:outline-none focus:border-brand-500"
@@ -165,7 +165,7 @@ export default function VendorSlotsDashboard() {
                 />
               </div>
               <div>
-                <label className="block text-xs font-bold text-slate-900 dark:text-white mb-1.5">Time Slot (e.g. 10:00 AM - 11:00 AM)</label>
+                <label className="block text-xs font-bold text-slate-900 dark:text-[#F5F7F6] mb-1.5">Time Slot (e.g. 10:00 AM - 11:00 AM)</label>
                 <input 
                   type="text" required placeholder="10:00 AM - 11:00 AM"
                   className="w-full px-4 py-2.5 bg-slate-50 dark:bg-slate-950 border border-slate-200 dark:border-white/5 rounded-xl text-sm focus:outline-none focus:border-brand-500"

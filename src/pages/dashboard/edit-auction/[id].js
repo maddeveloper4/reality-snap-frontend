@@ -164,7 +164,7 @@ export default function EditAuctionPage() {
           <div className="max-w-3xl mx-auto">
 
             <div className="mb-8">
-              <h1 className="text-2xl font-bold text-slate-900 dark:text-white mb-2">Edit Auction</h1>
+              <h1 className="text-2xl font-bold text-slate-900 dark:text-[#F5F7F6] mb-2">Edit Auction</h1>
               <p className="text-slate-600 dark:text-[#B8CDF4] text-sm">
                 Update the reserve price, dates, status, or documents for your property auction.
               </p>
@@ -206,7 +206,7 @@ export default function EditAuctionPage() {
                     <select
                       value={form.status}
                       onChange={(e) => setForm({ ...form, status: e.target.value })}
-                      className="w-full px-4 py-2.5 rounded-lg border border-slate-300 dark:border-slate-600 bg-white dark:bg-[#112240] text-slate-900 dark:text-white focus:ring-2 focus:ring-brand-500 disabled:opacity-50"
+                      className="w-full px-4 py-2.5 rounded-lg border border-slate-300 dark:border-slate-600 bg-white dark:bg-[#112240] text-slate-900 dark:text-[#F5F7F6] focus:ring-2 focus:ring-brand-500 disabled:opacity-50"
                     >
                       <option value="pending">Pending</option>
                       <option value="approved">Approved</option>
@@ -225,7 +225,7 @@ export default function EditAuctionPage() {
                     maxLength={100}
                     value={form.auctionId}
                     onChange={(e) => setForm({ ...form, auctionId: e.target.value })}
-                    className="w-full px-4 py-2.5 rounded-lg border border-slate-300 dark:border-slate-600 bg-white dark:bg-[#112240] text-slate-900 dark:text-white focus:ring-2 focus:ring-brand-500"
+                    className="w-full px-4 py-2.5 rounded-lg border border-slate-300 dark:border-slate-600 bg-white dark:bg-[#112240] text-slate-900 dark:text-[#F5F7F6] focus:ring-2 focus:ring-brand-500"
                     placeholder="E.g., AUC-2026-001"
                   />
                   <p className="text-xs text-slate-500 mt-1">Leave blank to use the system-generated ID.</p>
@@ -300,14 +300,14 @@ export default function EditAuctionPage() {
                 </div>
 
                 <div className="pt-6 border-t border-slate-100 dark:border-white/5">
-                  <h3 className="text-lg font-bold text-slate-900 dark:text-white mb-4">Manage Documents</h3>
+                  <h3 className="text-lg font-bold text-slate-900 dark:text-[#F5F7F6] mb-4">Manage Documents</h3>
 
                   {existingDocuments.length > 0 ? (
                     <div className="space-y-3 mb-6">
                       {existingDocuments.map((doc, idx) => (
                         <div key={doc._id || idx} className="flex items-center justify-between p-3 bg-slate-50 dark:bg-[#112240]/50 border border-slate-200 dark:border-white/5 rounded-lg">
                           <div>
-                            <p className="font-bold text-sm text-slate-800 dark:text-white">{doc.name}</p>
+                            <p className="font-bold text-sm text-slate-800 dark:text-[#F5F7F6]">{doc.name}</p>
                             <p className="text-xs text-slate-500 dark:text-[#B8CDF4] capitalize">{doc.category?.replace('_', ' ')}</p>
                           </div>
                           <div className="flex gap-2">
@@ -322,7 +322,7 @@ export default function EditAuctionPage() {
                   )}
 
                   <div className="bg-slate-50 dark:bg-[#112240]/50 p-4 rounded-xl border border-slate-200 dark:border-white/5">
-                    <h4 className="text-sm font-bold text-slate-800 dark:text-white mb-3">Add New Document</h4>
+                    <h4 className="text-sm font-bold text-slate-800 dark:text-[#F5F7F6] mb-3">Add New Document</h4>
                     <div className="flex flex-col md:flex-row gap-3">
                       <div className="flex-1">
                         <select

@@ -43,7 +43,7 @@ export default function PopularBuildersSection({ builders: apiBuilders = [] }) {
             </div>
             
             <div className="pt-5 pb-2 flex-grow flex flex-col">
-              <h3 className="text-[20px] font-[600] leading-[30px] text-[#000000] dark:text-white">
+              <h3 className="text-[20px] font-[600] leading-[30px] text-[#000000] dark:text-[#F5F7F6]">
                 {b.name}
               </h3>
               

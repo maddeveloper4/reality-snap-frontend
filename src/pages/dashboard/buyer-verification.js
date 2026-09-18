@@ -81,7 +81,7 @@ export default function BuyerVerificationPage() {
           <div className="max-w-3xl mx-auto">
             
             <div className="mb-8">
-              <h1 className="text-2xl font-bold text-slate-900 dark:text-white mb-2 flex items-center gap-2">
+              <h1 className="text-2xl font-bold text-slate-900 dark:text-[#F5F7F6] mb-2 flex items-center gap-2">
                 <FiShield className="text-brand-600" /> Identity Verification
               </h1>
               <p className="text-slate-600 dark:text-[#B8CDF4] text-sm">
@@ -109,7 +109,7 @@ export default function BuyerVerificationPage() {
                     <h3 className={`font-semibold ${
                       status === 'verified' ? 'text-green-800' :
                       status === 'pending' ? 'text-amber-800' :
-                      'text-slate-800 dark:text-white'
+                      'text-slate-800 dark:text-[#F5F7F6]'
                     }`}>
                       {status === 'verified' ? 'Verified Account' :
                        status === 'pending' ? 'Verification Pending' :

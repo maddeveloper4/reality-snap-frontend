@@ -42,7 +42,7 @@ export default function WonAuctionsPage() {
   return (
     <div className="min-h-screen bg-slate-50 dark:bg-[var(--background)] p-4 lg:p-8 max-w-[1400px] mx-auto">
       <div className="mb-8">
-        <h1 className="text-2xl font-bold text-slate-900 dark:text-white">Won Auctions</h1>
+        <h1 className="text-2xl font-bold text-slate-900 dark:text-[#F5F7F6]">Won Auctions</h1>
         <p className="text-slate-500 dark:text-[#B8CDF4]">Manage the properties you have successfully won at auction.</p>
       </div>
 
@@ -75,7 +75,7 @@ export default function WonAuctionsPage() {
                 </div>
               </div>
               <div className="p-5">
-                <h3 className="font-bold text-lg text-slate-900 dark:text-white mb-2 line-clamp-1">{auction.property?.title}</h3>
+                <h3 className="font-bold text-lg text-slate-900 dark:text-[#F5F7F6] mb-2 line-clamp-1">{auction.property?.title}</h3>
                 <p className="text-sm text-slate-500 dark:text-[#B8CDF4] mb-4 line-clamp-1">{auction.property?.location}</p>
                 <div className="flex justify-between items-center bg-slate-50 dark:bg-[#0D1931] p-3 rounded-xl mb-4">
                   <div>

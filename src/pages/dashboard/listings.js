@@ -219,7 +219,7 @@ export default function DashboardListings() {
                 <main className="flex-1 p-6 overflow-x-hidden">
           <div className="flex justify-between items-center mb-8">
             <div>
-              <h1 className="text-2xl font-bold text-slate-900 dark:text-white">My Listings</h1>
+              <h1 className="text-2xl font-bold text-slate-900 dark:text-[#F5F7F6]">My Listings</h1>
               <p className="text-slate-500 dark:text-[#B8CDF4] mt-1">Manage and optimize your property portfolio</p>
             </div>
             <Link href="/dashboard/create-listing" className="bg-brand-600 text-white px-6 py-3 rounded-xl font-bold hover:bg-brand-700 transition flex items-center gap-2 shadow-lg shadow-brand-500/20">
@@ -256,7 +256,7 @@ export default function DashboardListings() {
                             ) : <div className="w-full h-full flex items-center justify-center text-slate-400"><FiHome /></div>}
                           </div>
                           <div>
-                            <p className="font-bold text-slate-900 dark:text-white line-clamp-1">{property.title}</p>
+                            <p className="font-bold text-slate-900 dark:text-[#F5F7F6] line-clamp-1">{property.title}</p>
                             <p className="text-sm text-slate-500 dark:text-[#B8CDF4]">
                               {[property.location?.locality, property.location?.city].filter(Boolean).join(', ') || 'Location not specified'}
                             </p>
@@ -417,10 +417,10 @@ export default function DashboardListings() {
                       <input type="file" accept="image/*" className="hidden" onChange={(e) => setStagingFile(e.target.files[0])} />
                       <FiUploadCloud size={48} className="text-slate-400 mb-4" />
                       {stagingFile ? (
-                        <p className="text-sm font-bold text-slate-700 dark:text-white">{stagingFile.name}</p>
+                        <p className="text-sm font-bold text-slate-700 dark:text-[#F5F7F6]">{stagingFile.name}</p>
                       ) : (
                         <>
-                          <p className="text-sm font-bold text-slate-700 dark:text-white">Click to upload room image</p>
+                          <p className="text-sm font-bold text-slate-700 dark:text-[#F5F7F6]">Click to upload room image</p>
                           <p className="text-xs text-slate-500 dark:text-[#B8CDF4] mt-1">PNG, JPG up to 10MB</p>
                         </>
                       )}
@@ -433,7 +433,7 @@ export default function DashboardListings() {
                       placeholder="e.g. Spacious living room with large windows and wooden flooring"
                       value={stagingForm.roomDescription}
                       onChange={(e) => setStagingForm({...stagingForm, roomDescription: e.target.value})}
-                      className="w-full px-4 py-3 rounded-xl border border-slate-200 dark:border-white/5 bg-white dark:bg-[var(--card)] text-slate-900 dark:text-white focus:ring-2 focus:ring-purple-500 outline-none resize-none"
+                      className="w-full px-4 py-3 rounded-xl border border-slate-200 dark:border-white/5 bg-white dark:bg-[var(--card)] text-slate-900 dark:text-[#F5F7F6] focus:ring-2 focus:ring-purple-500 outline-none resize-none"
                       rows="2"
                     ></textarea>
                   </div>
@@ -489,7 +489,7 @@ export default function DashboardListings() {
             </div>
             <div className="p-6">
               <p className="text-sm text-slate-500 dark:text-[#B8CDF4] mb-1">Boosting:</p>
-              <p className="font-bold text-slate-900 dark:text-white mb-6 line-clamp-1">{boostProperty.title}</p>
+              <p className="font-bold text-slate-900 dark:text-[#F5F7F6] mb-6 line-clamp-1">{boostProperty.title}</p>
               <form onSubmit={handleBoostListing} className="space-y-4">
                 <div className="space-y-3">
                   {[
@@ -501,7 +501,7 @@ export default function DashboardListings() {
                       <input type="radio" name="plan" value={plan.id} checked={boostPlan === plan.id} onChange={() => setBoostPlan(plan.id)} className="mt-1" />
                       <div className="flex-1">
                         <div className="flex justify-between items-center">
-                          <span className="font-bold text-slate-900 dark:text-white">{plan.label}</span>
+                          <span className="font-bold text-slate-900 dark:text-[#F5F7F6]">{plan.label}</span>
                           <span className="font-bold text-amber-600">{plan.price}</span>
                         </div>
                         <p className="text-xs text-slate-500 dark:text-[#B8CDF4] mt-0.5">{plan.desc}</p>

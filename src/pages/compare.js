@@ -102,7 +102,7 @@ export default function ComparePage() {
     <div className="max-w-6xl mx-auto px-4 py-8">
       <div className="flex items-center gap-2 mb-1">
         <FiGitMerge className="text-brand-600" />
-        <h1 className="text-2xl font-bold text-slate-900 dark:text-white">Property Comparison</h1>
+        <h1 className="text-2xl font-bold text-slate-900 dark:text-[#F5F7F6]">Property Comparison</h1>
       </div>
       <p className="text-slate-500 dark:text-[#B8CDF4] text-sm mb-6">Select up to 3 properties to compare side by side.</p>
 
@@ -136,7 +136,7 @@ export default function ComparePage() {
                     {active && <span className="absolute top-1.5 right-1.5 w-5 h-5 rounded-full bg-brand-500 text-white flex items-center justify-center"><FiCheck size={12} /></span>}
                   </div>
                   <div className="p-2">
-                    <p className="text-xs font-medium text-slate-900 dark:text-white line-clamp-1">{p.title}</p>
+                    <p className="text-xs font-medium text-slate-900 dark:text-[#F5F7F6] line-clamp-1">{p.title}</p>
                     <p className="text-xs text-brand-600 font-semibold mt-0.5">{formatPrice(p.price)}</p>
                   </div>
                 </button>
@@ -161,7 +161,7 @@ export default function ComparePage() {
                             <div className="h-24 rounded-lg bg-slate-200 dark:bg-slate-700 overflow-hidden mb-2">
                               {p.media?.[0] ? <img src={p.media[0].url} alt="" className="w-full h-full object-cover" /> : <div className="flex items-center justify-center h-full text-slate-400"><FiHome size={20} /></div>}
                             </div>
-                            <p className="font-semibold text-slate-900 dark:text-white line-clamp-2 hover:text-brand-600">{p.title}</p>
+                            <p className="font-semibold text-slate-900 dark:text-[#F5F7F6] line-clamp-2 hover:text-brand-600">{p.title}</p>
                           </Link>
                         </div>
                       </th>
@@ -173,7 +173,7 @@ export default function ComparePage() {
                     <tr key={row.label} className={i % 2 ? 'bg-slate-50 dark:bg-[#112240]/50' : ''}>
                       <td className="px-4 py-3 text-slate-500 dark:text-[#B8CDF4] font-medium">{row.label}</td>
                       {columns.map((p) => (
-                        <td key={p._id} className="px-4 py-3 text-slate-700 dark:text-white">{row.render(p)}</td>
+                        <td key={p._id} className="px-4 py-3 text-slate-700 dark:text-[#F5F7F6]">{row.render(p)}</td>
                       ))}
                     </tr>
                   ))}

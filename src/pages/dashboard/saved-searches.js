@@ -77,7 +77,7 @@ export default function SavedSearchesPage() {
         <div className="max-w-6xl mx-auto">
           <div className="mb-8 flex items-center justify-between">
                 <div>
-                  <h1 className="text-3xl font-bold text-slate-900 dark:text-white">Saved Searches</h1>
+                  <h1 className="text-3xl font-bold text-slate-900 dark:text-[#F5F7F6]">Saved Searches</h1>
                   <p className="text-slate-500 dark:text-[#B8CDF4] mt-1">Manage your saved map filters and alerts</p>
                 </div>
                 <Link href="/properties" className="px-4 py-2 bg-brand-600 hover:bg-brand-700 text-white font-medium rounded-lg transition-colors flex items-center gap-2 text-sm">
@@ -94,7 +94,7 @@ export default function SavedSearchesPage() {
                   <div className="w-16 h-16 bg-brand-50 dark:bg-brand-900/20 text-brand-600 rounded-full flex items-center justify-center mx-auto mb-4">
                     <FiSearch size={28} />
                   </div>
-                  <h3 className="text-xl font-bold text-slate-900 dark:text-white mb-2">No saved searches</h3>
+                  <h3 className="text-xl font-bold text-slate-900 dark:text-[#F5F7F6] mb-2">No saved searches</h3>
                   <p className="text-slate-500 dark:text-[#B8CDF4] mb-6 max-w-sm mx-auto">
                     You haven&apos;t saved any map filters yet. Save your favorite criteria to get alerts for new properties.
                   </p>
@@ -108,7 +108,7 @@ export default function SavedSearchesPage() {
                     <div key={search._id} className="bg-white dark:bg-[#112240] rounded-xl border border-slate-200 dark:border-white/5 p-6 flex flex-col md:flex-row md:items-center justify-between gap-6 hover:border-brand-300 dark:hover:border-brand-700 transition-colors">
                       <div className="flex-1">
                         <div className="flex items-start justify-between mb-2">
-                          <h3 className="font-bold text-lg text-slate-900 dark:text-white line-clamp-1">{search.title || 'Saved Search'}</h3>
+                          <h3 className="font-bold text-lg text-slate-900 dark:text-[#F5F7F6] line-clamp-1">{search.title || 'Saved Search'}</h3>
                           <span className="text-xs font-medium text-slate-400 whitespace-nowrap md:hidden">{timeAgo(search.createdAt)}</span>
                         </div>
                         <p className="text-sm text-slate-600 dark:text-[#B8CDF4] mb-4">{formatFilters(search.filters)}</p>

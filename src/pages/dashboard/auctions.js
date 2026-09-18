@@ -65,7 +65,7 @@ export default function DashboardAuctions() {
         
         <main className="flex-1 p-6">
           <div className="flex items-center justify-between mb-6">
-            <h1 className="text-2xl font-bold text-slate-900 dark:text-white">My Auctions</h1>
+            <h1 className="text-2xl font-bold text-slate-900 dark:text-[#F5F7F6]">My Auctions</h1>
           </div>
 
           {loading ? (
@@ -99,10 +99,10 @@ export default function DashboardAuctions() {
                     {auctions.map((auction) => (
                       <tr key={auction._id} className="border-b border-slate-100 dark:border-white/5/50 hover:bg-slate-50 dark:hover:bg-slate-700/30">
                         <td className="px-4 py-4 min-w-[250px]">
-                          <div className="font-bold text-slate-900 dark:text-white line-clamp-1">{auction.title}</div>
+                          <div className="font-bold text-slate-900 dark:text-[#F5F7F6] line-clamp-1">{auction.title}</div>
                           <div className="text-xs text-slate-500 dark:text-[#B8CDF4] line-clamp-1">{auction.property?.title || 'Unknown Property'}</div>
                         </td>
-                        <td className="px-4 py-4 font-medium text-slate-900 dark:text-white">
+                        <td className="px-4 py-4 font-medium text-slate-900 dark:text-[#F5F7F6]">
                           {auction.reservePrice ? formatPrice(auction.reservePrice) : 'N/A'}
                         </td>
                         <td className="px-4 py-4 font-bold text-brand-600">

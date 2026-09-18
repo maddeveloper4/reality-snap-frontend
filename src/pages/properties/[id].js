@@ -219,7 +219,7 @@ export default function PropertyDetailPage() {
               <button onClick={() => router.back()} className="flex items-center gap-2 text-sm font-bold text-[#1D293D] dark:text-[#B8CDF4] hover:text-[#0E9B00] dark:hover:text-[#0E9B00] transition-colors mb-4">
                 <FiArrowLeft size={16} /> Back
               </button>
-              <h1 className="text-[41.5px] font-bold  text-[#1D293D] dark:text-white flex items-center gap-2">
+              <h1 className="text-[41.5px] font-bold  text-[#1D293D] dark:text-[#F5F7F6] flex items-center gap-2">
                 {property.title}
               </h1>
             </div>
@@ -254,25 +254,25 @@ export default function PropertyDetailPage() {
                     {property.features?.bedrooms && (
                       <div className="flex-1 flex items-center gap-2 sm:gap-2.5 px-3 sm:px-4 shrink-0 first:pl-0">
                         <DescBedIcon className="text-[#1D293D] dark:text-[#B8CDF4] shrink-0 w-[18px] h-[18px]" />
-                        <span className="font-extrabold text-[#1D293D] dark:text-white text-[14px] sm:text-[15px] whitespace-nowrap">{property.features.bedrooms}</span>
+                        <span className="font-extrabold text-[#1D293D] dark:text-[#F5F7F6] text-[14px] sm:text-[15px] whitespace-nowrap">{property.features.bedrooms}</span>
                       </div>
                     )}
                     {property.features?.bathrooms && (
                       <div className="flex-1 flex items-center gap-2 sm:gap-2.5 px-3 sm:px-4 shrink-0">
                         <DescBathIcon className="text-[#1D293D] dark:text-[#B8CDF4] shrink-0 w-[18px] h-[18px]" />
-                        <span className="font-extrabold text-[#1D293D] dark:text-white text-[14px] sm:text-[15px] whitespace-nowrap">{property.features.bathrooms}</span>
+                        <span className="font-extrabold text-[#1D293D] dark:text-[#F5F7F6] text-[14px] sm:text-[15px] whitespace-nowrap">{property.features.bathrooms}</span>
                       </div>
                     )}
                     {property.features?.areaSqFt && (
                       <div className="flex-1 flex items-center gap-2 sm:gap-2.5 px-3 sm:px-4 shrink-0">
                         <DescAreaIcon className="text-[#1D293D] dark:text-[#B8CDF4] shrink-0 w-[18px] h-[18px]" />
-                        <span className="font-extrabold text-[#1D293D] dark:text-white text-[14px] sm:text-[15px] whitespace-nowrap">{formatArea(property.features.areaSqFt, property.sizeUnit || 'Sq.ft')}</span>
+                        <span className="font-extrabold text-[#1D293D] dark:text-[#F5F7F6] text-[14px] sm:text-[15px] whitespace-nowrap">{formatArea(property.features.areaSqFt, property.sizeUnit || 'Sq.ft')}</span>
                       </div>
                     )}
                     {property.features?.facing && (
                       <div className="flex-1 flex items-center gap-2 sm:gap-2.5 px-3 sm:px-4 shrink-0 last:pr-0">
                         <DescCompassIcon className="text-[#1D293D] dark:text-[#B8CDF4] shrink-0 w-[18px] h-[18px]" />
-                        <span className="font-extrabold text-[#1D293D] dark:text-white text-[14px] sm:text-[15px] capitalize whitespace-nowrap">{property.features.facing.replace(/_/g, ' ')}</span>
+                        <span className="font-extrabold text-[#1D293D] dark:text-[#F5F7F6] text-[14px] sm:text-[15px] capitalize whitespace-nowrap">{property.features.facing.replace(/_/g, ' ')}</span>
                       </div>
                     )}
                   </div>
@@ -283,7 +283,7 @@ export default function PropertyDetailPage() {
               <div className="bg-[#F6FCF6] dark:bg-[#0E9B00]/10 rounded-[20px] px-6 py-5 flex items-center justify-between shadow-[0_4px_20px_rgba(0,0,0,0.05)] border border-[#0E9B00]/10">
                 <div>
                   <p className="text-[11px] font-bold text-[#626A78] dark:text-[#B8CDF4] mb-0.5">Price:</p>
-                  <p className="text-[22px] font-extrabold text-[#1D293D] dark:text-white leading-tight">{formatPrice(property.price)}</p>
+                  <p className="text-[22px] font-extrabold text-[#1D293D] dark:text-[#F5F7F6] leading-tight">{formatPrice(property.price)}</p>
                 </div>
                 {user?.role !== 'vendor' && user?.role !== 'admin' && (
                   property.owner?.phone ? (
@@ -309,7 +309,7 @@ export default function PropertyDetailPage() {
                             {getHighlightIcon(h.icon)}
                           </div>
                           <div className="flex-1 pt-0.5">
-                            <h4 className="text-[16px] font-bold text-[#1D293D] dark:text-white mb-1.5">{h.title}</h4>
+                            <h4 className="text-[16px] font-bold text-[#1D293D] dark:text-[#F5F7F6] mb-1.5">{h.title}</h4>
                             <p className="text-[14px] text-[#626A78] dark:text-[#B8CDF4] leading-[1.6]">{h.description}</p>
                           </div>
                         </div>
@@ -334,7 +334,7 @@ export default function PropertyDetailPage() {
 
               {/* Specifications Table */}
               <div className="bg-white dark:bg-[#112240] rounded-[20px] pt-[24px] px-[20px] pb-[24px] shadow-[0_8px_24px_rgba(149,157,165,0.2)] dark:shadow-none dark:border dark:border-white/5 flex flex-col gap-[16px]">
-                <h3 className="text-[22px] font-bold text-[#1D293D] dark:text-white">Specifications</h3>
+                <h3 className="text-[22px] font-bold text-[#1D293D] dark:text-[#F5F7F6]">Specifications</h3>
                 <div className="flex flex-col">
                   {[
                     { label: 'Bedrooms', value: property.features?.bedrooms ? `${property.features.bedrooms} BHK` : null },
@@ -354,7 +354,7 @@ export default function PropertyDetailPage() {
                   ].filter(({ value }) => value != null).map(({ label, value }) => (
                     <div key={label} className="flex items-center py-4 border-b border-slate-200 dark:border-white/5">
                       <span className="flex-1 text-[14px] text-[#1D293D] dark:text-[#B8CDF4]">{label}</span>
-                      <span className="flex-1 text-[14px] font-bold text-[#1D293D] dark:text-white capitalize">{value}</span>
+                      <span className="flex-1 text-[14px] font-bold text-[#1D293D] dark:text-[#F5F7F6] capitalize">{value}</span>
                     </div>
                   ))}
                 </div>

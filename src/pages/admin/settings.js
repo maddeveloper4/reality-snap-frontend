@@ -79,10 +79,10 @@ export default function AdminSettings() {
         <AdminSidebar />
 
         <main className="flex-1 p-6 max-w-4xl">
-          <h1 className="text-2xl font-bold text-slate-900 dark:text-white mb-6">Platform Settings</h1>
+          <h1 className="text-2xl font-bold text-slate-900 dark:text-[#F5F7F6] mb-6">Platform Settings</h1>
 
           <div className="bg-white dark:bg-[#112240] rounded-xl border border-slate-200 dark:border-white/5 p-6 mb-6">
-            <h2 className="text-lg font-semibold text-slate-900 dark:text-white mb-4 flex items-center gap-2"><FiGlobe /> SEO Settings</h2>
+            <h2 className="text-lg font-semibold text-slate-900 dark:text-[#F5F7F6] mb-4 flex items-center gap-2"><FiGlobe /> SEO Settings</h2>
             <div className="space-y-3 max-w-lg">
               <select value={seoForm.page} onChange={(e) => setSeoForm({ ...seoForm, page: e.target.value })} className="w-full px-3 py-2.5 rounded-lg border border-slate-200 dark:border-white/5 bg-white dark:bg-[#112240] text-sm">
                 <option value="homepage">Homepage</option><option value="properties">Properties</option><option value="projects">Projects</option><option value="vendors">Vendors</option><option value="magazine">Magazine</option><option value="auctions">Auctions</option>
@@ -95,7 +95,7 @@ export default function AdminSettings() {
           </div>
 
           <div className="bg-white dark:bg-[#112240] rounded-xl border border-slate-200 dark:border-white/5 p-6 mb-6">
-            <h2 className="text-lg font-semibold text-slate-900 dark:text-white mb-4 flex items-center gap-2"><FiImage /> Homepage Banners</h2>
+            <h2 className="text-lg font-semibold text-slate-900 dark:text-[#F5F7F6] mb-4 flex items-center gap-2"><FiImage /> Homepage Banners</h2>
             <div className="space-y-3 max-w-lg">
               <input value={bannerForm.title} onChange={(e) => setBannerForm({ ...bannerForm, title: e.target.value })} placeholder="Banner Title" className="w-full px-3 py-2.5 rounded-lg border border-slate-200 dark:border-white/5 bg-white dark:bg-[#112240] text-sm" />
               <input value={bannerForm.subtitle} onChange={(e) => setBannerForm({ ...bannerForm, subtitle: e.target.value })} placeholder="Subtitle" className="w-full px-3 py-2.5 rounded-lg border border-slate-200 dark:border-white/5 bg-white dark:bg-[#112240] text-sm" />
@@ -105,7 +105,7 @@ export default function AdminSettings() {
           </div>
 
           <div className="bg-white dark:bg-[#112240] rounded-xl border border-slate-200 dark:border-white/5 p-6">
-            <h2 className="text-lg font-semibold text-slate-900 dark:text-white mb-4 flex items-center gap-2"><FiDownload /> Data Export</h2>
+            <h2 className="text-lg font-semibold text-slate-900 dark:text-[#F5F7F6] mb-4 flex items-center gap-2"><FiDownload /> Data Export</h2>
             <p className="text-sm text-slate-500 dark:text-[#B8CDF4] mb-4">Export platform data as CSV files.</p>
             <div className="flex flex-wrap gap-3">
               {['users', 'properties', 'leads', 'subscriptions', 'payments'].map((type) => (

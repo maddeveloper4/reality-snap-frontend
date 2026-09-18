@@ -102,7 +102,7 @@ export default function SavedSearchesPage() {
   return (
     <div className="max-w-4xl mx-auto px-4 py-8">
       <div className="mb-6">
-        <h1 className="text-2xl font-bold text-slate-900 dark:text-white">Saved Searches</h1>
+        <h1 className="text-2xl font-bold text-slate-900 dark:text-[#F5F7F6]">Saved Searches</h1>
         <p className="text-slate-500 dark:text-[#B8CDF4] text-sm mt-1">Get alerted when new properties match your criteria.</p>
       </div>
 
@@ -125,7 +125,7 @@ export default function SavedSearchesPage() {
             <div key={s._id} className="bg-white dark:bg-[#112240] rounded-xl border border-slate-200 dark:border-white/5 p-5">
               <div className="flex items-start justify-between gap-4">
                 <div className="min-w-0">
-                  <h3 className="font-semibold text-slate-900 dark:text-white truncate">{s.name}</h3>
+                  <h3 className="font-semibold text-slate-900 dark:text-[#F5F7F6] truncate">{s.name}</h3>
                   <p className="text-sm text-slate-500 dark:text-[#B8CDF4] mt-0.5 capitalize">{summarize(s.filters)}</p>
                   <div className="flex flex-wrap items-center gap-x-4 gap-y-1 mt-2 text-xs text-slate-400">
                     {typeof s.matchCount === 'number' && <span className="text-brand-600 font-medium">{s.matchCount} matches</span>}

@@ -103,7 +103,7 @@ export default function DashboardLeads() {
         
         <main className="flex-1 p-0">
           <div className="flex flex-col sm:flex-row sm:items-center justify-between mb-8 gap-4">
-            <h1 className="text-2xl font-bold text-slate-900 dark:text-white">Lead Management</h1>
+            <h1 className="text-2xl font-bold text-slate-900 dark:text-[#F5F7F6]">Lead Management</h1>
             <button onClick={handleExport} className="flex items-center justify-center gap-2 px-4 py-2.5 border border-slate-200 dark:border-white/5 bg-white dark:bg-[#112240] rounded-lg text-sm font-medium hover:bg-slate-50 dark:hover:bg-slate-800 transition-colors shadow-sm w-full sm:w-auto">
               <FiDownload size={16} /> Export CSV
             </button>
@@ -116,7 +116,7 @@ export default function DashboardLeads() {
                 <FiUsers size={18} />
                 <span className="text-xs font-bold uppercase tracking-wider">Total Leads</span>
               </div>
-              <p className="text-3xl font-extrabold text-slate-900 dark:text-white">{leads.length}</p>
+              <p className="text-3xl font-extrabold text-slate-900 dark:text-[#F5F7F6]">{leads.length}</p>
             </div>
             <div className="bg-brand-50 dark:bg-brand-900/20 p-5 rounded-xl border border-brand-100 dark:border-brand-800/30 shadow-sm">
               <div className="flex items-center gap-3 text-brand-600 dark:text-brand-400 mb-2">
@@ -252,7 +252,7 @@ export default function DashboardLeads() {
                             className={`bg-white dark:bg-[#112240] rounded-xl border p-4 shadow-sm hover:shadow-md transition-shadow group cursor-grab active:cursor-grabbing ${draggedLeadId === lead._id ? 'opacity-50 border-brand-500' : 'border-slate-200 dark:border-white/5'}`}
                           >
                             <div className="flex justify-between items-start mb-2">
-                              <h4 className="font-bold text-slate-900 dark:text-white text-sm">{lead.name}</h4>
+                              <h4 className="font-bold text-slate-900 dark:text-[#F5F7F6] text-sm">{lead.name}</h4>
                               <span className="text-[10px] font-bold text-slate-400 bg-slate-100 dark:bg-[#112240] px-2 py-1 rounded-full uppercase tracking-wide">
                                 {timeAgo(lead.createdAt)}
                               </span>

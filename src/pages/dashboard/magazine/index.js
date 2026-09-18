@@ -56,7 +56,7 @@ export default function MagazineCMS() {
           <div className="max-w-5xl mx-auto">
             <div className="flex justify-between items-end mb-8">
               <div>
-                <h1 className="text-3xl font-extrabold text-slate-900 dark:text-white mb-2">Magazine CMS</h1>
+                <h1 className="text-3xl font-extrabold text-slate-900 dark:text-[#F5F7F6] mb-2">Magazine CMS</h1>
                 <p className="text-slate-600 dark:text-[#B8CDF4]">Manage articles, news, and market reports.</p>
               </div>
               <Link 
@@ -89,7 +89,7 @@ export default function MagazineCMS() {
                       articles.map(article => (
                         <tr key={article._id} className="hover:bg-slate-50 dark:hover:bg-slate-800/50 transition-colors">
                           <td className="p-4">
-                            <p className="font-bold text-slate-900 dark:text-white text-sm line-clamp-1">{article.title}</p>
+                            <p className="font-bold text-slate-900 dark:text-[#F5F7F6] text-sm line-clamp-1">{article.title}</p>
                             <p className="text-xs text-slate-500 dark:text-[#B8CDF4] mt-1">{new Date(article.createdAt).toLocaleDateString()}</p>
                           </td>
                           <td className="p-4">

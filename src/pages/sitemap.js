@@ -69,7 +69,7 @@ export default function SitemapPage() {
       <Head><title>Sitemap · Realto</title></Head>
       <div className="max-w-6xl mx-auto px-4 py-12">
         <div className="mb-10">
-          <h1 className="text-3xl font-bold text-slate-900 dark:text-white mb-3">Sitemap</h1>
+          <h1 className="text-3xl font-bold text-slate-900 dark:text-[#F5F7F6] mb-3">Sitemap</h1>
           <p className="text-slate-500 dark:text-[#B8CDF4] max-w-xl">A complete directory of every section of Realto. Find exactly what you&apos;re looking for.</p>
         </div>
 
@@ -80,7 +80,7 @@ export default function SitemapPage() {
                 <div className="w-9 h-9 rounded-lg bg-brand-50 dark:bg-brand-900/30 text-brand-600 flex items-center justify-center">
                   <g.icon size={18} />
                 </div>
-                <h2 className="font-semibold text-slate-900 dark:text-white">{g.title}</h2>
+                <h2 className="font-semibold text-slate-900 dark:text-[#F5F7F6]">{g.title}</h2>
               </div>
               <ul className="space-y-2.5">
                 {g.links.map((l) => (

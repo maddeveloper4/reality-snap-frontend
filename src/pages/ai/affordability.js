@@ -25,7 +25,7 @@ function Slider({ icon: Icon, label, value, onChange, min, max, step, format }) 
         <label className="flex items-center gap-2 text-sm font-medium text-slate-700 dark:text-[#B8CDF4]">
           <Icon size={16} className="text-brand-600" /> {label}
         </label>
-        <span className="text-sm font-semibold text-slate-900 dark:text-white tabular-nums">{format(value)}</span>
+        <span className="text-sm font-semibold text-slate-900 dark:text-[#F5F7F6] tabular-nums">{format(value)}</span>
       </div>
       <input
         type="range" min={min} max={max} step={step} value={value}
@@ -54,7 +54,7 @@ export default function AffordabilityPage() {
       <Head><title>Affordability Calculator · Realto</title></Head>
       <div className="max-w-5xl mx-auto px-4 py-10">
         <div className="mb-8">
-          <h1 className="text-3xl font-bold text-slate-900 dark:text-white mb-2">Home Affordability Calculator</h1>
+          <h1 className="text-3xl font-bold text-slate-900 dark:text-[#F5F7F6] mb-2">Home Affordability Calculator</h1>
           <p className="text-slate-500 dark:text-[#B8CDF4]">See how much property you can comfortably afford based on your income, savings, and existing obligations.</p>
         </div>
 

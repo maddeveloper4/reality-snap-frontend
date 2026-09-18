@@ -70,10 +70,10 @@ export default function BuildersPage() {
                       onChange={(e) => setSelectedCity(e.target.value)}
                       className="w-full h-full appearance-none pl-6 pr-8 bg-transparent text-[16px] text-[#4B566B] dark:text-[#B8CDF4] font-bold focus:outline-none cursor-pointer"
                     >
-                      <option value="" className="bg-white dark:bg-[#112240] text-slate-900 dark:text-white">City</option>
-                      <option value="Hyderabad" className="bg-white dark:bg-[#112240] text-slate-900 dark:text-white">Hyderabad</option>
-                      <option value="Bengaluru" className="bg-white dark:bg-[#112240] text-slate-900 dark:text-white">Bengaluru</option>
-                      <option value="Mumbai" className="bg-white dark:bg-[#112240] text-slate-900 dark:text-white">Mumbai</option>
+                      <option value="" className="bg-white dark:bg-[#112240] text-slate-900 dark:text-[#F5F7F6]">City</option>
+                      <option value="Hyderabad" className="bg-white dark:bg-[#112240] text-slate-900 dark:text-[#F5F7F6]">Hyderabad</option>
+                      <option value="Bengaluru" className="bg-white dark:bg-[#112240] text-slate-900 dark:text-[#F5F7F6]">Bengaluru</option>
+                      <option value="Mumbai" className="bg-white dark:bg-[#112240] text-slate-900 dark:text-[#F5F7F6]">Mumbai</option>
                     </select>
                     <FiChevronDown className="absolute right-4 top-1/2 -translate-y-1/2 text-[#4B566B] dark:text-[#B8CDF4] pointer-events-none" size={20} />
                   </div>
@@ -86,7 +86,7 @@ export default function BuildersPage() {
                       value={search}
                       onChange={(e) => setSearch(e.target.value)}
                       placeholder="Search by locality, landmark or project..."
-                      className="w-full h-full bg-transparent text-[16px] focus:outline-none text-[#1D293D] dark:text-white placeholder-[#999999]"
+                      className="w-full h-full bg-transparent text-[16px] focus:outline-none text-[#1D293D] dark:text-[#F5F7F6] placeholder-[#999999]"
                     />
                     {search && (
                       <button type="button" onClick={() => setSearch('')} className="absolute right-4 text-slate-400 hover:text-slate-600 focus:outline-none">
@@ -109,7 +109,7 @@ export default function BuildersPage() {
 
         {/* Top Builders Grid */}
         <div className="w-full pl-4 md:pl-6 pr-4 md:pr-24 lg:pr-28 mt-12">
-          <h2 className="text-[22px] font-bold text-[#091638] dark:text-white mb-6">Top Builders</h2>
+          <h2 className="text-[22px] font-bold text-[#091638] dark:text-[#F5F7F6] mb-6">Top Builders</h2>
 
           {loading ? (
             <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-8">
@@ -144,7 +144,7 @@ export default function BuildersPage() {
                   {/* Bottom Half: Builder Info */}
                   <div className="px-5 pt-6 pb-5 flex-1 flex flex-col justify-between bg-white dark:bg-[#112240] relative z-10">
                     <div className="flex-1 min-w-0">
-                      <h3 className="text-[20px] font-bold text-[#091638] dark:text-white mb-2 truncate">{builder.name}</h3>
+                      <h3 className="text-[20px] font-bold text-[#091638] dark:text-[#F5F7F6] mb-2 truncate">{builder.name}</h3>
 
                       <div className="flex items-center gap-2 text-[14px] text-[#091638] dark:text-[#B8CDF4] mb-4">
                         <FiStar className="text-[#FFB800] fill-[#FFB800]" size={18} />
@@ -152,7 +152,7 @@ export default function BuildersPage() {
                         <span className="text-[#626A78]">({builder.reviewCount || 0} Reviews)</span>
                       </div>
 
-                      <div className="flex items-center gap-2 text-[15px] text-[#091638] dark:text-white font-semibold mb-5 truncate">
+                      <div className="flex items-center gap-2 text-[15px] text-[#091638] dark:text-[#F5F7F6] font-semibold mb-5 truncate">
                         <MdLocationOn className="text-[#0E9B00] shrink-0" size={20} />
                         {builder.city || 'Location not specified'}
                       </div>

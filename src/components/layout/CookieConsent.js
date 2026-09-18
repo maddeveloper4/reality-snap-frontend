@@ -47,7 +47,7 @@ export default function CookieConsent() {
               <FiShield className="text-brand-600" size={20} />
             </div>
             <div className="flex-1 min-w-0">
-              <h3 className="font-semibold text-slate-900 dark:text-white">{t('cookie.title')}</h3>
+              <h3 className="font-semibold text-slate-900 dark:text-[#F5F7F6]">{t('cookie.title')}</h3>
               <p className="text-sm text-slate-500 dark:text-[#B8CDF4] mt-1">
                 {t('cookie.body')}{' '}
                 <Link href="/" className="text-brand-600 hover:underline">{t('cookie.privacyPolicy')}</Link>
@@ -56,15 +56,15 @@ export default function CookieConsent() {
               {showPrefs && (
                 <div className="mt-4 space-y-2">
                   <label className="flex items-center justify-between gap-3 px-3 py-2.5 rounded-lg bg-slate-50 dark:bg-[#0D1931] cursor-not-allowed">
-                    <span className="text-sm font-medium text-slate-700 dark:text-white">{t('cookie.necessary')}</span>
+                    <span className="text-sm font-medium text-slate-700 dark:text-[#F5F7F6]">{t('cookie.necessary')}</span>
                     <span className="text-xs text-slate-400">{t('cookie.necessaryNote')}</span>
                   </label>
                   <label className="flex items-center justify-between gap-3 px-3 py-2.5 rounded-lg bg-slate-50 dark:bg-[#0D1931] cursor-pointer">
-                    <span className="text-sm font-medium text-slate-700 dark:text-white">{t('cookie.analytics')}</span>
+                    <span className="text-sm font-medium text-slate-700 dark:text-[#F5F7F6]">{t('cookie.analytics')}</span>
                     <input type="checkbox" checked={prefs.analytics} onChange={(e) => setPrefs({ ...prefs, analytics: e.target.checked })} className="w-4 h-4 accent-brand-600" />
                   </label>
                   <label className="flex items-center justify-between gap-3 px-3 py-2.5 rounded-lg bg-slate-50 dark:bg-[#0D1931] cursor-pointer">
-                    <span className="text-sm font-medium text-slate-700 dark:text-white">{t('cookie.marketing')}</span>
+                    <span className="text-sm font-medium text-slate-700 dark:text-[#F5F7F6]">{t('cookie.marketing')}</span>
                     <input type="checkbox" checked={prefs.marketing} onChange={(e) => setPrefs({ ...prefs, marketing: e.target.checked })} className="w-4 h-4 accent-brand-600" />
                   </label>
                 </div>
@@ -72,7 +72,7 @@ export default function CookieConsent() {
 
               <div className="flex flex-wrap items-center gap-2 mt-4">
                 <button onClick={acceptAll} className="px-5 py-2.5 bg-brand-600 text-white rounded-lg text-sm font-medium hover:bg-brand-700 transition">{t('cookie.acceptAll')}</button>
-                <button onClick={rejectAll} className="px-5 py-2.5 border border-slate-200 dark:border-slate-600 text-slate-700 dark:text-white rounded-lg text-sm font-medium hover:bg-slate-50 dark:hover:bg-slate-700 transition">{t('cookie.rejectAll')}</button>
+                <button onClick={rejectAll} className="px-5 py-2.5 border border-slate-200 dark:border-slate-600 text-slate-700 dark:text-[#F5F7F6] rounded-lg text-sm font-medium hover:bg-slate-50 dark:hover:bg-slate-700 transition">{t('cookie.rejectAll')}</button>
                 {showPrefs ? (
                   <button onClick={savePrefs} className="px-5 py-2.5 text-brand-600 rounded-lg text-sm font-medium hover:bg-brand-50 dark:hover:bg-brand-900/20 transition">{t('cookie.savePrefs')}</button>
                 ) : (

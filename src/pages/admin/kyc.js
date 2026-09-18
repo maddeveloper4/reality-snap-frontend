@@ -70,7 +70,7 @@ export default function AdminKYC() {
         
         <main className="flex-1 p-6">
           <div className="mb-6">
-            <h1 className="text-2xl font-bold text-slate-900 dark:text-white">KYC Verification</h1>
+            <h1 className="text-2xl font-bold text-slate-900 dark:text-[#F5F7F6]">KYC Verification</h1>
             <p className="text-sm text-slate-500 dark:text-[#B8CDF4]">Review and verify vendor and agent documents</p>
           </div>
 
@@ -92,7 +92,7 @@ export default function AdminKYC() {
                 <div key={item._id} className="bg-white dark:bg-[#112240] rounded-xl border border-slate-200 dark:border-white/5 p-6 flex flex-col md:flex-row md:items-start justify-between gap-6">
                   <div>
                     <div className="flex items-center gap-2 mb-2">
-                      <h3 className="font-bold text-slate-900 dark:text-white">{item.user?.name || 'Unknown User'}</h3>
+                      <h3 className="font-bold text-slate-900 dark:text-[#F5F7F6]">{item.user?.name || 'Unknown User'}</h3>
                       <span className="px-2 py-0.5 text-[10px] rounded-full bg-slate-100 dark:bg-slate-700 font-bold uppercase tracking-wider">{item.user?.role || 'User'}</span>
                     </div>
                     <p className="text-sm text-slate-500 dark:text-[#B8CDF4] mb-4">{item.user?.email} | {item.user?.phone}</p>
@@ -128,7 +128,7 @@ export default function AdminKYC() {
       {rejectId && (
         <div className="fixed inset-0 bg-slate-900/50 z-50 flex items-center justify-center p-4 backdrop-blur-sm">
           <div className="bg-white dark:bg-[#112240] rounded-xl p-6 w-full max-w-md shadow-2xl">
-            <h3 className="text-lg font-bold text-slate-900 dark:text-white mb-4 flex items-center gap-2">
+            <h3 className="text-lg font-bold text-slate-900 dark:text-[#F5F7F6] mb-4 flex items-center gap-2">
               <FiAlertTriangle className="text-red-500" /> Reject KYC Submission
             </h3>
             <form onSubmit={handleReject}>

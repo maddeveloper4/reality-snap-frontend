@@ -39,7 +39,7 @@ const HouseTypeIcon = () => (
 
 function Chip({ icon: Icon, children }) {
   return (
-    <span className="inline-flex items-center gap-1.5 rounded-full bg-[#ECFCE6] px-3 py-1 text-[11.5px] font-bold text-[#1D293D] dark:text-white">
+    <span className="inline-flex items-center gap-1.5 rounded-full bg-[#ECFCE6] px-3 py-1 text-[11.5px] font-bold text-[#1D293D] dark:text-[#F5F7F6]">
       <Icon />
       {children}
     </span>
@@ -92,7 +92,7 @@ export default function MapPropertyCard({ property }) {
       <div className="flex flex-col flex-1 justify-between min-h-0 pt-1">
         <div className="flex flex-col gap-[5.05px]">
           <Link href={link}>
-            <h3 className="text-[13.84px] font-semibold text-[#000000] dark:text-white leading-[150%] line-clamp-1 hover:text-[#0E9B00] transition-colors font-['Inter']">
+            <h3 className="text-[13.84px] font-semibold text-[#000000] dark:text-[#F5F7F6] leading-[150%] line-clamp-1 hover:text-[#0E9B00] transition-colors font-['Inter']">
               {title || locality}
             </h3>
           </Link>
@@ -123,7 +123,7 @@ export default function MapPropertyCard({ property }) {
         <div className="flex justify-between items-center w-[303.37px] h-[34.37px] gap-[27.68px]">
           <div>
             <span className="text-[10.5px] text-slate-400 font-semibold block leading-none mb-1">Price</span>
-            <p className="text-[15px] font-bold text-[#000000] dark:text-white leading-none">
+            <p className="text-[15px] font-bold text-[#000000] dark:text-[#F5F7F6] leading-none">
               {price >= 10000000 ? `₹${(price/10000000).toFixed(2)} Cr` : price >= 100000 ? `₹${(price/100000).toFixed(2)} L` : `$${(price || 550000).toLocaleString('en-US')}`}
             </p>
           </div>

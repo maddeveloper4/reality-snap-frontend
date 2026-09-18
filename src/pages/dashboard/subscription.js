@@ -213,14 +213,14 @@ export default function DashboardSubscription() {
       <div className="flex flex-col lg:flex-row gap-8 px-4 lg:px-8 py-8 max-w-7xl mx-auto">
         
         <main className="flex-1 p-6">
-          <h1 className="text-2xl font-bold text-slate-900 dark:text-white mb-6">Subscription</h1>
+          <h1 className="text-2xl font-bold text-slate-900 dark:text-[#F5F7F6] mb-6">Subscription</h1>
 
           {subscription && (
             <div className="bg-white dark:bg-[#112240] rounded-xl border border-slate-200 dark:border-white/5 p-6 mb-6">
               <div className="flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4">
                 <div>
                   <p className="text-sm text-slate-500 dark:text-[#B8CDF4]">Current Plan</p>
-                  <h2 className="text-xl font-bold text-slate-900 dark:text-white capitalize">{subscription.plan} Plan</h2>
+                  <h2 className="text-xl font-bold text-slate-900 dark:text-[#F5F7F6] capitalize">{subscription.plan} Plan</h2>
                   {subscription.endDate && <p className="text-sm text-slate-500 dark:text-[#B8CDF4] mt-1">Valid until {new Date(subscription.endDate).toLocaleDateString('en-IN')}</p>}
                 </div>
                 <div className="flex flex-col items-end gap-2">
@@ -245,7 +245,7 @@ export default function DashboardSubscription() {
             </div>
           )}
 
-          <h2 className="text-lg font-semibold text-slate-900 dark:text-white mb-4">Available Plans</h2>
+          <h2 className="text-lg font-semibold text-slate-900 dark:text-[#F5F7F6] mb-4">Available Plans</h2>
           <div className="grid sm:grid-cols-2 lg:grid-cols-4 gap-4 mb-8">
             {plans.map((plan) => {
               const Icon = planIcons[plan.name] || FiStar;
@@ -253,8 +253,8 @@ export default function DashboardSubscription() {
               return (
                 <div key={plan.name} className={`bg-white dark:bg-[#112240] rounded-xl border-2 ${subscription?.plan === plan.name ? color.border : 'border-slate-200 dark:border-white/5'} p-6`}>
                   <Icon className={`${color.icon} mb-3`} size={24} />
-                  <h3 className="text-lg font-bold text-slate-900 dark:text-white capitalize">{plan.name}</h3>
-                  <p className="text-2xl font-bold text-slate-900 dark:text-white mt-1">{plan.price === 0 ? 'Free' : `${formatPrice(plan.price)}/mo`}</p>
+                  <h3 className="text-lg font-bold text-slate-900 dark:text-[#F5F7F6] capitalize">{plan.name}</h3>
+                  <p className="text-2xl font-bold text-slate-900 dark:text-[#F5F7F6] mt-1">{plan.price === 0 ? 'Free' : `${formatPrice(plan.price)}/mo`}</p>
                   <ul className="mt-4 space-y-2 text-sm">
                     {plan.features && Object.entries(plan.features).slice(0, 5).map(([key, val]) => (
                       <li key={key} className="flex items-center gap-2 text-slate-600 dark:text-[#B8CDF4]">
@@ -278,7 +278,7 @@ export default function DashboardSubscription() {
 
           {history.length > 0 && (
             <div className="bg-white dark:bg-[#112240] rounded-xl border border-slate-200 dark:border-white/5 p-6">
-              <h2 className="text-lg font-semibold text-slate-900 dark:text-white mb-4">Payment History</h2>
+              <h2 className="text-lg font-semibold text-slate-900 dark:text-[#F5F7F6] mb-4">Payment History</h2>
               <table className="w-full text-sm">
                 <thead><tr className="border-b border-slate-200 dark:border-white/5">
                   <th className="text-left py-2 text-slate-500 dark:text-[#B8CDF4] font-medium">Date</th>
@@ -292,10 +292,10 @@ export default function DashboardSubscription() {
                     <tr key={h._id} className="border-b border-slate-100 dark:border-white/5/50">
                       <td className="py-3 text-slate-600 dark:text-[#B8CDF4]">{new Date(h.createdAt).toLocaleDateString('en-IN')}</td>
                       <td className="py-3">
-                        <div className="text-slate-900 dark:text-white capitalize">{h.purpose?.replace(/_/g, ' ') || 'Subscription'}</div>
+                        <div className="text-slate-900 dark:text-[#F5F7F6] capitalize">{h.purpose?.replace(/_/g, ' ') || 'Subscription'}</div>
                         {h.invoiceNumber && <div className="text-xs text-slate-500 dark:text-[#B8CDF4] font-mono mt-0.5">{h.invoiceNumber}</div>}
                       </td>
-                      <td className="py-3 font-medium text-slate-900 dark:text-white">{formatPrice(h.amount)}</td>
+                      <td className="py-3 font-medium text-slate-900 dark:text-[#F5F7F6]">{formatPrice(h.amount)}</td>
                       <td className="py-3">
                         <span className={`px-2 py-0.5 text-xs rounded-full ${(h.status === 'captured' || h.status === 'success') ? 'bg-green-100 text-green-700' : h.status === 'refund_requested' ? 'bg-amber-100 text-amber-700' : 'bg-slate-100 dark:bg-[#112240] text-slate-700 dark:text-[#B8CDF4]'}`}>
                           {h.status}
@@ -327,7 +327,7 @@ export default function DashboardSubscription() {
       {refundId && (
         <div className="fixed inset-0 bg-slate-900/50 z-50 flex items-center justify-center p-4 backdrop-blur-sm">
           <div className="bg-white dark:bg-[#112240] rounded-xl p-6 w-full max-w-md shadow-2xl">
-            <h3 className="text-lg font-bold text-slate-900 dark:text-white mb-4">Request Refund</h3>
+            <h3 className="text-lg font-bold text-slate-900 dark:text-[#F5F7F6] mb-4">Request Refund</h3>
             <p className="text-sm text-slate-500 dark:text-[#B8CDF4] mb-4">Are you sure you want to request a refund for this subscription payment?</p>
             <form onSubmit={handleRefund}>
               <div className="mb-4">

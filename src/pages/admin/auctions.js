@@ -46,7 +46,7 @@ export default function AdminAuctions() {
 
         <main className="flex-1 p-6">
           <div className="flex items-center justify-between mb-6">
-            <h1 className="text-2xl font-bold text-slate-900 dark:text-white">Auction Management</h1>
+            <h1 className="text-2xl font-bold text-slate-900 dark:text-[#F5F7F6]">Auction Management</h1>
             <Link href="/dashboard/create-auction" className="flex items-center gap-2 px-4 py-2.5 bg-brand-600 text-white rounded-lg text-sm font-medium hover:bg-brand-700">
               <FiPlus size={16} /> Create Auction
             </Link>
@@ -66,7 +66,7 @@ export default function AdminAuctions() {
                 {auctions.map((auction) => (
                   <tr key={auction._id} className="border-b border-slate-100 dark:border-white/5/50">
                     <td className="px-4 py-3">
-                      <div className="font-medium text-slate-900 dark:text-white line-clamp-1">{auction.title}</div>
+                      <div className="font-medium text-slate-900 dark:text-[#F5F7F6] line-clamp-1">{auction.title}</div>
                       <div className="text-xs text-slate-500 dark:text-[#B8CDF4]">{auction.address?.city}</div>
                     </td>
                     <td className="px-4 py-3 capitalize text-slate-600 dark:text-[#B8CDF4]">{auction.auctionType}</td>

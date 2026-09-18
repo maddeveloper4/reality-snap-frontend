@@ -56,7 +56,7 @@ export default function NotificationsPage() {
   return (
     <div className="max-w-3xl mx-auto px-4 py-8">
       <div className="flex items-center justify-between mb-6">
-        <h1 className="text-2xl font-bold text-slate-900 dark:text-white">Notifications</h1>
+        <h1 className="text-2xl font-bold text-slate-900 dark:text-[#F5F7F6]">Notifications</h1>
         <div className="flex gap-4">
           <button onClick={markAllRead} className="flex items-center gap-2 text-sm text-brand-600 hover:underline"><FiCheckCircle size={16} /> Mark all as read</button>
           <button onClick={clearAll} className="flex items-center gap-2 text-sm text-red-500 hover:underline"><FiTrash2 size={16} /> Clear all</button>
@@ -73,7 +73,7 @@ export default function NotificationsPage() {
             <div key={notification._id} onClick={() => markAsRead(notification._id)} className={`p-4 rounded-xl border cursor-pointer transition ${notification.isRead ? 'bg-white dark:bg-[#112240] border-slate-200 dark:border-white/5' : 'bg-brand-50 dark:bg-brand-900/10 border-brand-200 dark:border-brand-800'}`}>
               <div className="flex items-start justify-between">
                 <div>
-                  <h3 className="text-sm font-medium text-slate-900 dark:text-white">{notification.title}</h3>
+                  <h3 className="text-sm font-medium text-slate-900 dark:text-[#F5F7F6]">{notification.title}</h3>
                   <p className="text-sm text-slate-500 dark:text-[#B8CDF4] mt-1">{notification.message}</p>
                   <span className="text-xs text-slate-400 mt-2 block">{timeAgo(notification.createdAt)}</span>
                 </div>

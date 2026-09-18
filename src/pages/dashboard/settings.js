@@ -182,7 +182,7 @@ export default function DashboardSettings() {
   const settingsContent = (
     <>
       <div className="bg-white dark:bg-[#112240] rounded-xl border border-slate-200 dark:border-white/5 p-6 mb-6">
-        <h2 className="text-lg font-semibold text-slate-900 dark:text-white mb-4 flex items-center gap-2"><FiLock /> Change Password</h2>
+        <h2 className="text-lg font-semibold text-slate-900 dark:text-[#F5F7F6] mb-4 flex items-center gap-2"><FiLock /> Change Password</h2>
         <div className="space-y-3 max-w-md">
           <div>
             <label className="block text-sm text-slate-600 dark:text-[#B8CDF4] mb-1">Current Password <span className="text-red-500">*</span></label>
@@ -201,7 +201,7 @@ export default function DashboardSettings() {
       </div>
 
       <div className="bg-white dark:bg-[#112240] rounded-xl border border-slate-200 dark:border-white/5 p-6 mb-6">
-        <h2 className="text-lg font-semibold text-slate-900 dark:text-white mb-4 flex items-center gap-2"><FiBell className="text-brand-600" /> Notification Preferences</h2>
+        <h2 className="text-lg font-semibold text-slate-900 dark:text-[#F5F7F6] mb-4 flex items-center gap-2"><FiBell className="text-brand-600" /> Notification Preferences</h2>
         {prefLoading ? (
           <div className="animate-pulse flex flex-col gap-4">
             <div className="h-6 bg-slate-200 dark:bg-slate-700 rounded w-1/4"></div>
@@ -257,7 +257,7 @@ export default function DashboardSettings() {
 
       <div className="bg-white dark:bg-[#112240] rounded-xl border border-slate-200 dark:border-white/5 p-6 mb-6">
         <div className="flex items-center justify-between mb-4">
-          <h2 className="text-lg font-semibold text-slate-900 dark:text-white flex items-center gap-2">
+          <h2 className="text-lg font-semibold text-slate-900 dark:text-[#F5F7F6] flex items-center gap-2">
             <FiMapPin className="text-brand-600" /> Address Book
           </h2>
           <button
@@ -318,7 +318,7 @@ export default function DashboardSettings() {
             {addresses.map((addr) => (
               <div key={addr._id} className="p-4 rounded-xl border border-slate-200 dark:border-white/5 relative group">
                 <div className="flex justify-between items-start mb-2">
-                  <h3 className="font-bold text-slate-800 dark:text-white flex items-center gap-2">
+                  <h3 className="font-bold text-slate-800 dark:text-[#F5F7F6] flex items-center gap-2">
                     {addr.label}
                     {addr.isDefault && <span className="text-[10px] bg-brand-100 text-brand-700 px-2 py-0.5 rounded-full">Default</span>}
                   </h3>
@@ -340,7 +340,7 @@ export default function DashboardSettings() {
       </div>
 
       <div className="bg-white dark:bg-[#112240] rounded-xl border border-slate-200 dark:border-white/5 p-6 mb-6">
-        <h2 className="text-lg font-semibold text-slate-900 dark:text-white mb-1 flex items-center gap-2"><FiPhone className="text-brand-600" /> Phone Verification</h2>
+        <h2 className="text-lg font-semibold text-slate-900 dark:text-[#F5F7F6] mb-1 flex items-center gap-2"><FiPhone className="text-brand-600" /> Phone Verification</h2>
         <p className="text-sm text-slate-500 dark:text-[#B8CDF4] mb-4">Verify your phone number to secure your account and receive important alerts.</p>
         {phoneVerified ? (
           <div className="flex items-center gap-2 text-green-600 font-medium">
@@ -414,7 +414,7 @@ export default function DashboardSettings() {
       <div className="flex flex-col lg:flex-row gap-8 px-4 lg:px-8 py-8 max-w-7xl mx-auto">
 
         <main className="flex-1 max-w-3xl">
-          <h1 className="text-2xl font-bold text-slate-900 dark:text-white mb-6">Settings</h1>
+          <h1 className="text-2xl font-bold text-slate-900 dark:text-[#F5F7F6] mb-6">Settings</h1>
           {settingsContent}
         </main>
       </div>

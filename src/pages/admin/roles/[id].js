@@ -147,7 +147,7 @@ export default function AdminRoleEditor() {
               <FiArrowLeft />
             </Link>
             <div>
-              <h1 className="text-2xl font-bold text-slate-900 dark:text-white flex items-center gap-2">
+              <h1 className="text-2xl font-bold text-slate-900 dark:text-[#F5F7F6] flex items-center gap-2">
                 <FiShield className="text-brand-600" /> {isNew ? 'Create New Role' : 'Edit Role'}
               </h1>
               <p className="text-sm text-slate-500 dark:text-[#B8CDF4]">{isNew ? 'Define a new RBAC role and its permissions.' : 'Modify role details and access capabilities.'}</p>
@@ -158,7 +158,7 @@ export default function AdminRoleEditor() {
             
             {/* General Info */}
             <div className="bg-white dark:bg-[#112240] rounded-2xl border border-slate-200 dark:border-white/5 p-6 shadow-sm">
-              <h3 className="text-lg font-bold text-slate-900 dark:text-white mb-4">Role Information</h3>
+              <h3 className="text-lg font-bold text-slate-900 dark:text-[#F5F7F6] mb-4">Role Information</h3>
               <div className="grid md:grid-cols-2 gap-6">
                 <div>
                   <label className="block text-sm font-medium text-slate-700 dark:text-[#B8CDF4] mb-1">Role Name</label>
@@ -202,11 +202,11 @@ export default function AdminRoleEditor() {
             <div className="bg-white dark:bg-[#112240] rounded-2xl border border-slate-200 dark:border-white/5 overflow-hidden shadow-sm">
               <div className="p-6 border-b border-slate-200 dark:border-white/5 flex justify-between items-center">
                 <div>
-                  <h3 className="text-lg font-bold text-slate-900 dark:text-white">Permissions Matrix</h3>
+                  <h3 className="text-lg font-bold text-slate-900 dark:text-[#F5F7F6]">Permissions Matrix</h3>
                   <p className="text-sm text-slate-500 dark:text-[#B8CDF4] mt-1">Toggle the capabilities this role should possess across different platform modules.</p>
                 </div>
                 {!formData.isSystem && (
-                  <button type="button" onClick={handleGlobalSelectAll} className="px-4 py-2 bg-slate-100 dark:bg-slate-700 text-slate-700 dark:text-white rounded-lg text-sm font-medium hover:bg-slate-200 dark:hover:bg-slate-600 transition">
+                  <button type="button" onClick={handleGlobalSelectAll} className="px-4 py-2 bg-slate-100 dark:bg-slate-700 text-slate-700 dark:text-[#F5F7F6] rounded-lg text-sm font-medium hover:bg-slate-200 dark:hover:bg-slate-600 transition">
                     Toggle All Permissions
                   </button>
                 )}
@@ -216,7 +216,7 @@ export default function AdminRoleEditor() {
                   {Object.entries(formData.permissions).map(([moduleName, actions]) => (
                     <div key={moduleName} className="border border-slate-200 dark:border-white/5 rounded-xl p-4 bg-slate-50 dark:bg-[#0D1931]">
                       <div className="flex justify-between items-center mb-4 border-b border-slate-200 dark:border-white/5 pb-2">
-                        <h4 className="font-bold text-slate-800 dark:text-white capitalize">{moduleName.replace(/([A-Z])/g, ' $1').trim()}</h4>
+                        <h4 className="font-bold text-slate-800 dark:text-[#F5F7F6] capitalize">{moduleName.replace(/([A-Z])/g, ' $1').trim()}</h4>
                         {!formData.isSystem && (
                           <button 
                             type="button" 

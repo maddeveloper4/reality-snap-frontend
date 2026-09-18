@@ -164,7 +164,7 @@ export default function AdminUsers() {
 
         <main className="flex-1 p-6 overflow-y-auto relative">
           <div className="flex items-center justify-between mb-6">
-            <h1 className="text-2xl font-bold text-slate-900 dark:text-white">User Management</h1>
+            <h1 className="text-2xl font-bold text-slate-900 dark:text-[#F5F7F6]">User Management</h1>
             <button onClick={() => openModal()} className="px-4 py-2 bg-brand-600 text-white rounded-lg text-sm font-medium hover:bg-brand-700 transition">
               + Add New User
             </button>
@@ -235,7 +235,7 @@ export default function AdminUsers() {
                     <tr key={u._id} className="border-b border-slate-100 dark:border-white/5/50 hover:bg-slate-50 dark:bg-[#112240]/50/50 dark:hover:bg-slate-800/50 transition-colors">
                       <td className="px-4 py-3">
                         <div className="flex items-center gap-2">
-                          <div className="font-medium text-slate-900 dark:text-white">{u.name}</div>
+                          <div className="font-medium text-slate-900 dark:text-[#F5F7F6]">{u.name}</div>
                           {u.isVerified && <FiCheckCircle className="text-brand-500" size={14} title="Verified" />}
                         </div>
                         <div className="text-xs text-slate-500 dark:text-[#B8CDF4]">{u.email}</div>
@@ -291,7 +291,7 @@ export default function AdminUsers() {
             <div className="fixed inset-0 z-[9999] flex items-center justify-center bg-black/50 backdrop-blur-sm animate-fade-in">
               <div className="bg-white dark:bg-[#112240] rounded-xl p-6 w-full max-w-md shadow-2xl animate-slide-up-subtle">
                 <div className="flex justify-between items-center mb-4">
-                  <h2 className="text-xl font-bold text-slate-900 dark:text-white">
+                  <h2 className="text-xl font-bold text-slate-900 dark:text-[#F5F7F6]">
                     {editingUser ? 'Edit User' : 'Add New User'}
                   </h2>
                   <button onClick={() => setShowModal(false)} className="text-slate-400 hover:text-slate-600 dark:hover:text-slate-200">

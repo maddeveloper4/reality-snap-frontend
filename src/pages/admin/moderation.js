@@ -56,7 +56,7 @@ export default function AdminModeration() {
 
         <main className="flex-1 p-6">
           <div className="flex items-center justify-between mb-6">
-            <h1 className="text-2xl font-bold text-slate-900 dark:text-white">Moderation Queue</h1>
+            <h1 className="text-2xl font-bold text-slate-900 dark:text-[#F5F7F6]">Moderation Queue</h1>
             {properties.length > 0 && (
               <button onClick={handleBulkApprove} className="px-4 py-2.5 bg-brand-600 text-white rounded-lg text-sm font-medium hover:bg-brand-700">Approve All ({properties.length})</button>
             )}
@@ -79,7 +79,7 @@ export default function AdminModeration() {
                     </div>
                     <div className="flex-1">
                       <div className="flex items-center gap-2 mb-1">
-                        <h3 className="font-semibold text-slate-900 dark:text-white">{property.title}</h3>
+                        <h3 className="font-semibold text-slate-900 dark:text-[#F5F7F6]">{property.title}</h3>
                         <span className="px-2 py-0.5 text-xs rounded-full bg-amber-100 text-amber-700">Pending</span>
                       </div>
                       <p className="text-sm text-slate-500 dark:text-[#B8CDF4]">{property.address?.locality}, {property.address?.city} | {property.propertyType} | {formatPrice(property.price)}</p>
@@ -102,7 +102,7 @@ export default function AdminModeration() {
       {rejectId && (
         <div className="fixed inset-0 bg-black/50 flex items-center justify-center z-50 p-4" onClick={() => setRejectId(null)}>
           <div className="bg-white dark:bg-[#112240] rounded-xl p-6 w-full max-w-md" onClick={(e) => e.stopPropagation()}>
-            <h3 className="text-lg font-semibold text-slate-900 dark:text-white mb-4 flex items-center gap-2"><FiAlertTriangle className="text-red-500" /> Reject Property</h3>
+            <h3 className="text-lg font-semibold text-slate-900 dark:text-[#F5F7F6] mb-4 flex items-center gap-2"><FiAlertTriangle className="text-red-500" /> Reject Property</h3>
             <textarea value={rejectReason} onChange={(e) => setRejectReason(e.target.value)} placeholder="Reason for rejection..." rows={3} className="w-full px-3 py-2 rounded-lg border border-slate-200 dark:border-white/5 bg-white dark:bg-[#112240] text-sm" />
             <div className="flex gap-3 mt-4">
               <button onClick={() => setRejectId(null)} className="flex-1 py-2.5 border border-slate-200 dark:border-white/5 rounded-lg text-sm font-medium">Cancel</button>

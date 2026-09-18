@@ -172,21 +172,21 @@ export default function VendorDetailPage() {
           <div className="flex flex-col md:flex-row md:items-start justify-between gap-4 mb-8">
             <div>
               <div className="flex items-center gap-3 mb-2">
-                <h1 className="text-[28px] md:text-3xl font-bold text-[#1D293D] dark:text-white">{vendor.name}</h1>
+                <h1 className="text-[28px] md:text-3xl font-bold text-[#1D293D] dark:text-[#F5F7F6]">{vendor.name}</h1>
                 {vendor.isVerified && (
                   <span className="flex items-center gap-1.5 px-3 py-1 bg-[#ECFCE6] text-[#0E9B00] rounded-full text-[11px] font-bold border border-[#0E9B00]/10">
                     <FiCheckCircle size={14} /> Verified
                   </span>
                 )}
               </div>
-              <p className="text-[13px] text-[#1D293D] dark:text-white font-bold flex items-center gap-1.5">
+              <p className="text-[13px] text-[#1D293D] dark:text-[#F5F7F6] font-bold flex items-center gap-1.5">
                 <FiMapPin className="text-[#0E9B00]" size={16} /> {vendor.address?.city || 'Mega Hills, Madhapur, Hyderabad'}
               </p>
             </div>
             <div className="flex items-center gap-4 md:pt-1">
               <div className="flex items-center gap-2">
                 <FiStar className="text-[#FF9900] fill-[#FF9900]" size={20} />
-                <span className="text-lg font-bold text-[#1D293D] dark:text-white">{vendor.rating?.toFixed(1) || '4.4'}</span>
+                <span className="text-lg font-bold text-[#1D293D] dark:text-[#F5F7F6]">{vendor.rating?.toFixed(1) || '4.4'}</span>
                 <span className="text-sm font-medium text-[#626A78] dark:text-[#B8CDF4]">({vendor.reviewCount || 245} Reviews)</span>
               </div>
               <button 
@@ -208,7 +208,7 @@ export default function VendorDetailPage() {
               <div className="bg-white dark:bg-[#112240] rounded-[20px] shadow-[0_2px_10px_rgba(0,0,0,0.03)] border border-slate-100 dark:border-white/5 p-6 flex items-center justify-between gap-4">
                 <div>
                   <p className="text-[11px] font-bold text-[#626A78] dark:text-[#B8CDF4] mb-1">Starting from:</p>
-                  <p className="text-[22px] font-extrabold text-[#1D293D] dark:text-white leading-tight">
+                  <p className="text-[22px] font-extrabold text-[#1D293D] dark:text-[#F5F7F6] leading-tight">
                     ₹{(() => {
                       const p = vendor.pricing?.startingPrice || vendor.price;
                       if (!p) return '3 Lakhs';
@@ -229,7 +229,7 @@ export default function VendorDetailPage() {
 
               {/* About Section */}
               <div className="bg-white dark:bg-[#112240] rounded-[20px] shadow-[0_2px_10px_rgba(0,0,0,0.03)] border border-slate-100 dark:border-white/5 p-8">
-                <h2 className="text-lg font-bold text-[#1D293D] dark:text-white mb-3">About</h2>
+                <h2 className="text-lg font-bold text-[#1D293D] dark:text-[#F5F7F6] mb-3">About</h2>
                 <p className="text-[13px] text-[#4B566B] dark:text-[#B8CDF4] leading-relaxed mb-6">
                   {vendor.description || vendor.about || 'Modern Living Interiors is a premier interior design studio based in Hyderabad, specializing in creating beautiful, functional, and timeless spaces.'}
                 </p>
@@ -242,7 +242,7 @@ export default function VendorDetailPage() {
                     <div key={i} className="flex-1 flex items-center gap-3 px-4 shrink-0 first:pl-0 last:pr-0">
                       <div className="w-10 h-10 rounded-full bg-[#ECFCE6] border border-[#0E9B00]/10 text-[#0E9B00] flex items-center justify-center shrink-0">{icon}</div>
                       <div>
-                        <p className="text-[14px] font-extrabold text-[#1D293D] dark:text-white whitespace-nowrap">{value}</p>
+                        <p className="text-[14px] font-extrabold text-[#1D293D] dark:text-[#F5F7F6] whitespace-nowrap">{value}</p>
                         <p className="text-[11px] text-[#626A78] dark:text-[#B8CDF4] whitespace-nowrap">{label}</p>
                       </div>
                     </div>
@@ -258,13 +258,13 @@ export default function VendorDetailPage() {
             <div className="w-full lg:w-[350px] space-y-6 sticky top-24 h-fit">
               {/* Contact Widget */}
               <div className="bg-white dark:bg-[#112240] rounded-2xl shadow-lg border border-slate-100 dark:border-white/5 p-6">
-                <h3 className="text-lg font-bold text-[#1D293D] dark:text-white mb-4">Contact Us</h3>
+                <h3 className="text-lg font-bold text-[#1D293D] dark:text-[#F5F7F6] mb-4">Contact Us</h3>
                 <div className="flex items-center gap-4 p-4 bg-[#F4F6F9] dark:bg-slate-950 rounded-xl mb-6">
                   <div className="w-12 h-12 bg-white dark:bg-[#112240] rounded-full shadow-sm border border-slate-100 flex items-center justify-center text-[#1D293D] font-bold text-xl overflow-hidden">
                     {vendor.logo ? <img src={getImageUrl(vendor.logo)} className="w-full h-full object-cover" alt="" /> : vendor.name[0]}
                   </div>
                   <div>
-                    <p className="font-bold text-[#1D293D] dark:text-white text-sm">{vendor.name}</p>
+                    <p className="font-bold text-[#1D293D] dark:text-[#F5F7F6] text-sm">{vendor.name}</p>
                     <p className="text-xs text-[#626A78] dark:text-[#B8CDF4] flex items-center gap-1 mt-0.5"><FiPhone size={10} className="text-[#0E9B00]" /> {vendor.phone || 'Not provided'}</p>
                   </div>
                 </div>
@@ -275,13 +275,13 @@ export default function VendorDetailPage() {
                     { label: 'Phone Number', key: 'phone', type: 'tel', placeholder: 'Your phone number' },
                   ].map(({ label, key, type, placeholder }) => (
                     <div key={key}>
-                      <label className="block text-xs font-bold text-[#1D293D] dark:text-white mb-1.5">{label}</label>
+                      <label className="block text-xs font-bold text-[#1D293D] dark:text-[#F5F7F6] mb-1.5">{label}</label>
                       <input type={type} required placeholder={placeholder} className="w-full px-4 py-2.5 bg-[#F4F6F9] dark:bg-slate-950 border border-slate-200 dark:border-white/5 rounded-xl text-sm focus:outline-none focus:border-[#0E9B00]"
                         value={contactForm[key]} onChange={e => setContactForm({ ...contactForm, [key]: e.target.value })} />
                     </div>
                   ))}
                   <div>
-                    <label className="block text-xs font-bold text-[#1D293D] dark:text-white mb-1.5">Message</label>
+                    <label className="block text-xs font-bold text-[#1D293D] dark:text-[#F5F7F6] mb-1.5">Message</label>
                     <textarea required placeholder="I'm interested in..." rows={4} className="w-full px-4 py-3 bg-[#F4F6F9] dark:bg-slate-950 border border-slate-200 dark:border-white/5 rounded-xl text-sm focus:outline-none focus:border-[#0E9B00] resize-none"
                       value={contactForm.message} onChange={e => setContactForm({ ...contactForm, message: e.target.value })} />
                   </div>
@@ -291,7 +291,7 @@ export default function VendorDetailPage() {
 
               {/* Vendor Info Table */}
               <div className="bg-white dark:bg-[#112240] rounded-2xl shadow-sm border border-slate-100 dark:border-white/5 p-6">
-                <h3 className="text-lg font-bold text-[#1D293D] dark:text-white mb-5">Vendor Information</h3>
+                <h3 className="text-lg font-bold text-[#1D293D] dark:text-[#F5F7F6] mb-5">Vendor Information</h3>
                 <ul className="space-y-4">
                   {[
                     { label: 'Category:', value: vendor.category?.replace(/_/g, ' ') || 'Interiors' },
@@ -300,23 +300,23 @@ export default function VendorDetailPage() {
                     { label: 'Working Hours:', value: typeof vendor.workingHours === 'object' && vendor.workingHours ? `${vendor.workingHours.start || '9:00 AM'} - ${vendor.workingHours.end || '7:00 PM'}` : (vendor.workingHours || 'Mon - Sat: 9:00 AM - 7:00 PM') },
                   ].map(({ label, value }) => (
                     <li key={label} className="flex gap-2 text-sm">
-                      <FiChevronRight className="text-[#1D293D] dark:text-white shrink-0 mt-1" size={14} />
+                      <FiChevronRight className="text-[#1D293D] dark:text-[#F5F7F6] shrink-0 mt-1" size={14} />
                       <div className="flex-1">
-                        <span className="font-bold text-[#1D293D] dark:text-white inline-block w-[110px]">{label}</span>
+                        <span className="font-bold text-[#1D293D] dark:text-[#F5F7F6] inline-block w-[110px]">{label}</span>
                         <span className="text-[#626A78] dark:text-[#B8CDF4] text-xs">{value}</span>
                       </div>
                     </li>
                   ))}
                   <li className="flex gap-2 text-sm">
-                    <FiChevronRight className="text-[#1D293D] dark:text-white shrink-0 mt-1" size={14} />
+                    <FiChevronRight className="text-[#1D293D] dark:text-[#F5F7F6] shrink-0 mt-1" size={14} />
                     <div className="flex-1 flex items-center overflow-hidden">
-                      <span className="font-bold text-[#1D293D] dark:text-white inline-block w-[110px] shrink-0">Email:</span>
+                      <span className="font-bold text-[#1D293D] dark:text-[#F5F7F6] inline-block w-[110px] shrink-0">Email:</span>
                       <a href={`mailto:${vendor.email || 'hello@modernlivinginteriors.com'}`} className="text-[#0E9B00] font-medium text-xs hover:underline truncate">{vendor.email || 'hello@modernlivinginteriors.com'}</a>
                     </div>
                   </li>
                 </ul>
                 <div className="mt-6 pt-5 border-t border-slate-100 dark:border-white/5">
-                  <h4 className="font-bold text-[#1D293D] dark:text-white text-sm mb-3">Our Services</h4>
+                  <h4 className="font-bold text-[#1D293D] dark:text-[#F5F7F6] text-sm mb-3">Our Services</h4>
                   <div className="flex flex-wrap gap-2">
                     {(vendor.services || ['Interior Design', 'Turn-key Projects', 'Modular Kitchens', 'Home Styling', 'Space Planning']).map(service => (
                       <span key={service} className="px-3 py-1.5 bg-[#ECFCE6] dark:bg-[#0E9B00]/10 border border-[#0E9B00]/20 text-[#0E9B00] text-[10px] font-bold rounded-full">{service}</span>
@@ -363,7 +363,7 @@ export default function VendorDetailPage() {
         <div className="fixed inset-0 bg-black/60 backdrop-blur-sm flex items-center justify-center z-50 p-4" onClick={() => setShowQuoteModal(false)}>
           <div className="bg-white dark:bg-[#112240] rounded-2xl p-8 w-full max-w-md shadow-2xl" onClick={e => e.stopPropagation()}>
             <div className="flex items-center justify-between mb-6">
-              <h3 className="text-xl font-bold text-[#1D293D] dark:text-white">Request a Quote</h3>
+              <h3 className="text-xl font-bold text-[#1D293D] dark:text-[#F5F7F6]">Request a Quote</h3>
               <button onClick={() => setShowQuoteModal(false)} className="text-slate-400 hover:text-slate-600"><FiX size={24} /></button>
             </div>
             <div className="space-y-4">
@@ -373,12 +373,12 @@ export default function VendorDetailPage() {
                 { label: 'Phone Number', key: 'phone', type: 'tel', placeholder: '+91 98765 43210' },
               ].map(({ label, key, type, placeholder }) => (
                 <div key={key}>
-                  <label className="block text-xs font-semibold text-[#1D293D] dark:text-white mb-1.5">{label}</label>
+                  <label className="block text-xs font-semibold text-[#1D293D] dark:text-[#F5F7F6] mb-1.5">{label}</label>
                   <input type={type} value={quoteForm[key]} onChange={e => setQuoteForm({ ...quoteForm, [key]: e.target.value })} className="w-full px-4 py-2.5 rounded-xl border border-slate-200 text-sm focus:outline-none focus:border-[#0E9B00]" placeholder={placeholder} />
                 </div>
               ))}
               <div>
-                <label className="block text-xs font-semibold text-[#1D293D] dark:text-white mb-1.5">Message / Requirements</label>
+                <label className="block text-xs font-semibold text-[#1D293D] dark:text-[#F5F7F6] mb-1.5">Message / Requirements</label>
                 <textarea value={quoteForm.message} onChange={e => setQuoteForm({ ...quoteForm, message: e.target.value })} rows={3} className="w-full px-4 py-2.5 rounded-xl border border-slate-200 text-sm focus:outline-none focus:border-[#0E9B00] resize-none" placeholder="Describe your requirements..." />
               </div>
             </div>

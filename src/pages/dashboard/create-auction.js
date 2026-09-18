@@ -108,7 +108,7 @@ export default function CreateAuctionPage() {
           <div className="max-w-3xl mx-auto">
             
             <div className="mb-8">
-              <h1 className="text-2xl font-bold text-slate-900 dark:text-white mb-2">Create New Auction</h1>
+              <h1 className="text-2xl font-bold text-slate-900 dark:text-[#F5F7F6] mb-2">Create New Auction</h1>
               <p className="text-slate-600 dark:text-[#B8CDF4] text-sm">
                 List your property for auction to find the best buyers quickly.
               </p>
@@ -168,7 +168,7 @@ export default function CreateAuctionPage() {
                     maxLength={100}
                     value={form.auctionId}
                     onChange={(e) => setForm({ ...form, auctionId: e.target.value })}
-                    className="w-full px-4 py-2.5 rounded-lg border border-slate-300 dark:border-slate-600 bg-white dark:bg-[#112240] text-slate-900 dark:text-white focus:ring-2 focus:ring-brand-500"
+                    className="w-full px-4 py-2.5 rounded-lg border border-slate-300 dark:border-slate-600 bg-white dark:bg-[#112240] text-slate-900 dark:text-[#F5F7F6] focus:ring-2 focus:ring-brand-500"
                     placeholder="E.g., AUC-2026-001"
                   />
                   <p className="text-xs text-slate-500 mt-1">Leave blank to auto-generate.</p>

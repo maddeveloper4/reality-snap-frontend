@@ -48,7 +48,7 @@ export default function BanksPage() {
       <div className="w-full px-4 lg:pl-0 lg:pr-[80px] pt-12">
         <div className="mb-8 flex items-center justify-between">
           <div>
-            <h1 className="text-[32px] font-bold text-[#0B2047] dark:text-white leading-[1.2]">
+            <h1 className="text-[32px] font-bold text-[#0B2047] dark:text-[#F5F7F6] leading-[1.2]">
               Top Banks & Institutions
             </h1>
             <p className="text-[14px] font-medium text-[#626A78] dark:text-[#B8CDF4] mt-2">
@@ -78,7 +78,7 @@ export default function BanksPage() {
                   className="w-[60px] h-[60px] object-contain rounded-full border border-[#E6E9ED] p-1 bg-white" 
                 />
                 <div className="text-center">
-                  <h3 className="text-[14px] font-bold text-[#0B2047] dark:text-white leading-[1.2]">
+                  <h3 className="text-[14px] font-bold text-[#0B2047] dark:text-[#F5F7F6] leading-[1.2]">
                     {bank.bankName}
                   </h3>
                   <p className="text-[12px] font-medium text-[#626A78] dark:text-[#B8CDF4] mt-1">

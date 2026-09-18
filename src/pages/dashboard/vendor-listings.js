@@ -96,7 +96,7 @@ export default function VendorListingsPage() {
         <main className="flex-1 min-w-0">
           <div className="flex items-center justify-between mb-8">
             <div>
-              <h1 className="text-2xl font-bold text-slate-900 dark:text-white">My Listings</h1>
+              <h1 className="text-2xl font-bold text-slate-900 dark:text-[#F5F7F6]">My Listings</h1>
               <p className="text-sm text-slate-500 dark:text-[#B8CDF4]">Manage your vendor service listings.</p>
             </div>
             <Link href="/dashboard/vendor-listing" className="inline-flex items-center gap-2 rounded-lg bg-brand-600 px-4 py-2.5 text-sm font-semibold text-white hover:bg-brand-700">
@@ -128,7 +128,7 @@ export default function VendorListingsPage() {
                   <tbody>
                     {listings.map((listing) => (
                       <tr key={listing._id} className="border-b border-slate-100 dark:border-white/5/60">
-                        <td className="px-4 py-3 font-medium text-slate-900 dark:text-white">{listing.name}</td>
+                        <td className="px-4 py-3 font-medium text-slate-900 dark:text-[#F5F7F6]">{listing.name}</td>
                         <td className="px-4 py-3 text-slate-600 dark:text-[#B8CDF4]">
                           {VENDOR_CATEGORIES.find((c) => c.id === listing.category)?.name || listing.category}
                         </td>

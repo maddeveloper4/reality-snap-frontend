@@ -347,7 +347,7 @@ export default function BuilderProfilePage() {
                       </div>
                     </div>
                     <div>
-                      <h1 className="text-3xl font-extrabold text-slate-900 dark:text-white flex items-center gap-2">
+                      <h1 className="text-3xl font-extrabold text-slate-900 dark:text-[#F5F7F6] flex items-center gap-2">
                         {builder.name} 
                         {builder.isVerified && <FiCheckCircle className="text-brand-500 size-5" />}
                       </h1>
@@ -357,7 +357,7 @@ export default function BuilderProfilePage() {
                   <div className="mt-4 flex flex-col items-end gap-6">
                     <button
                       onClick={() => router.push('/dashboard/builder-verification')}
-                      className="px-4 py-2 bg-slate-100 dark:bg-[#112240] hover:bg-slate-200 dark:bg-slate-700 dark:hover:bg-slate-600 text-slate-700 dark:text-white text-sm font-bold rounded-lg transition-colors"
+                      className="px-4 py-2 bg-slate-100 dark:bg-[#112240] hover:bg-slate-200 dark:bg-slate-700 dark:hover:bg-slate-600 text-slate-700 dark:text-[#F5F7F6] text-sm font-bold rounded-lg transition-colors"
                     >
                       Edit Profile
                     </button>
@@ -370,39 +370,39 @@ export default function BuilderProfilePage() {
             </div>
             {builder.description && (
               <div className="bg-white dark:bg-[#112240] rounded-2xl border border-slate-200 dark:border-white/5 p-8 shadow-sm mb-8">
-                <h3 className="text-[15px] font-bold text-slate-900 dark:text-white mb-2">About Company</h3>
+                <h3 className="text-[15px] font-bold text-slate-900 dark:text-[#F5F7F6] mb-2">About Company</h3>
                 <p className="text-slate-600 dark:text-[#B8CDF4] text-[14px] leading-relaxed whitespace-pre-wrap">{builder.description}</p>
               </div>
             )}
 
             <div className="bg-white dark:bg-[#112240] rounded-2xl border border-slate-200 dark:border-white/5 p-8 shadow-sm mb-8">
               <div className="flex justify-between items-center mb-4">
-                <h2 className="text-xl font-bold text-slate-900 dark:text-white">Basic Information</h2>
+                <h2 className="text-xl font-bold text-slate-900 dark:text-[#F5F7F6]">Basic Information</h2>
               </div>
               <div className="grid grid-cols-2 gap-4">
                 <div>
                   <label className="block text-sm text-slate-500 dark:text-[#B8CDF4] mb-1">Company Name</label>
-                  <p className="font-semibold text-slate-900 dark:text-white">{builder.name}</p>
+                  <p className="font-semibold text-slate-900 dark:text-[#F5F7F6]">{builder.name}</p>
                 </div>
                 <div>
                   <label className="block text-sm text-slate-500 dark:text-[#B8CDF4] mb-1">Established Year</label>
-                  <p className="font-semibold text-slate-900 dark:text-white">{builder.establishedYear || '-'}</p>
+                  <p className="font-semibold text-slate-900 dark:text-[#F5F7F6]">{builder.establishedYear || '-'}</p>
                 </div>
                 <div>
                   <label className="block text-sm text-slate-500 dark:text-[#B8CDF4] mb-1">City</label>
-                  <p className="font-semibold text-slate-900 dark:text-white capitalize">{builder.city || '-'}</p>
+                  <p className="font-semibold text-slate-900 dark:text-[#F5F7F6] capitalize">{builder.city || '-'}</p>
                 </div>
                 <div>
                   <label className="block text-sm text-slate-500 dark:text-[#B8CDF4] mb-1">Contact Email</label>
-                  <p className="font-semibold text-slate-900 dark:text-white">{builder.contactEmail || '-'}</p>
+                  <p className="font-semibold text-slate-900 dark:text-[#F5F7F6]">{builder.contactEmail || '-'}</p>
                 </div>
                 <div>
                   <label className="block text-sm text-slate-500 dark:text-[#B8CDF4] mb-1">Contact Phone</label>
-                  <p className="font-semibold text-slate-900 dark:text-white">{builder.contactPhone || '-'}</p>
+                  <p className="font-semibold text-slate-900 dark:text-[#F5F7F6]">{builder.contactPhone || '-'}</p>
                 </div>
                 <div>
                   <label className="block text-sm text-slate-500 dark:text-[#B8CDF4] mb-1">Website</label>
-                  <p className="font-semibold text-slate-900 dark:text-white truncate">
+                  <p className="font-semibold text-slate-900 dark:text-[#F5F7F6] truncate">
                     {builder.website ? <a href={builder.website} target="_blank" rel="noreferrer" className="text-brand-600 hover:underline">{builder.website}</a> : '-'}
                   </p>
                 </div>
@@ -413,7 +413,7 @@ export default function BuilderProfilePage() {
             <div className="bg-white dark:bg-[#112240] rounded-2xl border border-slate-200 dark:border-white/5 p-8 shadow-sm mt-8">
               <div className="flex justify-between items-center mb-6">
                 <div>
-                  <h2 className="text-xl font-bold text-slate-900 dark:text-white flex items-center gap-2">
+                  <h2 className="text-xl font-bold text-slate-900 dark:text-[#F5F7F6] flex items-center gap-2">
                     <FiCheckCircle className="text-brand-600" /> Our Services
                   </h2>
                   <p className="text-sm text-slate-500 dark:text-[#B8CDF4]">Services you offer, shown on your public profile</p>
@@ -431,7 +431,7 @@ export default function BuilderProfilePage() {
                   {services.map((service, idx) => (
                     <div key={idx} className="border border-slate-200 dark:border-white/5 rounded-xl p-5 flex flex-col justify-between group">
                       <div>
-                        <h3 className="font-bold text-slate-900 dark:text-white text-sm">{service.split(' || ')[0] || service}</h3>
+                        <h3 className="font-bold text-slate-900 dark:text-[#F5F7F6] text-sm">{service.split(' || ')[0] || service}</h3>
                         {service.split(' || ')[1] && <p className="text-xs text-slate-500 dark:text-[#B8CDF4] mt-1 leading-relaxed">{service.split(' || ')[1]}</p>}
                       </div>
                       <div className="mt-4 pt-3 border-t border-slate-100 dark:border-white/5 flex justify-end gap-3">
@@ -461,7 +461,7 @@ export default function BuilderProfilePage() {
             <div className="bg-white dark:bg-[#112240] rounded-2xl border border-slate-200 dark:border-white/5 p-8 shadow-sm">
               <div className="flex justify-between items-center mb-6">
                 <div>
-                  <h2 className="text-xl font-bold text-slate-900 dark:text-white flex items-center gap-2">
+                  <h2 className="text-xl font-bold text-slate-900 dark:text-[#F5F7F6] flex items-center gap-2">
                     <FiAward className="text-brand-600" /> Awards & Accreditations
                   </h2>
                   <p className="text-sm text-slate-500 dark:text-[#B8CDF4]">Highlight your achievements on your public profile</p>
@@ -480,7 +480,7 @@ export default function BuilderProfilePage() {
                     <div key={award._id} className="border border-slate-200 dark:border-white/5 rounded-xl p-5 flex flex-col justify-between">
                       <div>
                         <div className="flex justify-between items-start mb-2">
-                          <h3 className="font-bold text-slate-900 dark:text-white text-sm pr-4 leading-tight">{award.title}</h3>
+                          <h3 className="font-bold text-slate-900 dark:text-[#F5F7F6] text-sm pr-4 leading-tight">{award.title}</h3>
                           {award.isVerified ? (
                             <span className="flex items-center text-[10px] font-bold text-emerald-700 bg-emerald-50 px-2 py-0.5 rounded shrink-0"><FiCheckCircle className="mr-1 size-3" /> Verified</span>
                           ) : (
@@ -508,7 +508,7 @@ export default function BuilderProfilePage() {
             <div className="bg-white dark:bg-[#112240] rounded-2xl border border-slate-200 dark:border-white/5 p-8 shadow-sm mt-8">
               <div className="flex justify-between items-center mb-6">
                 <div>
-                  <h2 className="text-xl font-bold text-slate-900 dark:text-white flex items-center gap-2">
+                  <h2 className="text-xl font-bold text-slate-900 dark:text-[#F5F7F6] flex items-center gap-2">
                     <FiCheckCircle className="text-brand-600" /> Accreditations
                   </h2>
                   <p className="text-sm text-slate-500 dark:text-[#B8CDF4]">Add licenses, ISO certs, RERA registrations, etc.</p>
@@ -527,7 +527,7 @@ export default function BuilderProfilePage() {
                     <div key={acc._id} className="border border-slate-200 dark:border-white/5 rounded-xl p-5 flex flex-col justify-between">
                       <div>
                         <div className="flex justify-between items-start mb-2">
-                          <h3 className="font-bold text-slate-900 dark:text-white text-sm pr-4 leading-tight">{acc.name}</h3>
+                          <h3 className="font-bold text-slate-900 dark:text-[#F5F7F6] text-sm pr-4 leading-tight">{acc.name}</h3>
                           {acc.isVerified ? (
                             <span className="flex items-center text-[10px] font-bold text-emerald-700 bg-emerald-50 px-2 py-0.5 rounded shrink-0"><FiCheckCircle className="mr-1 size-3" /> Verified</span>
                           ) : (
@@ -555,7 +555,7 @@ export default function BuilderProfilePage() {
             <div className="bg-white dark:bg-[#112240] rounded-2xl border border-slate-200 dark:border-white/5 p-8 shadow-sm mt-8">
               <div className="flex justify-between items-center mb-6">
                 <div>
-                  <h2 className="text-xl font-bold text-slate-900 dark:text-white flex items-center gap-2">
+                  <h2 className="text-xl font-bold text-slate-900 dark:text-[#F5F7F6] flex items-center gap-2">
                     <FiImage className="text-brand-600" /> Portfolio
                   </h2>
                   <p className="text-sm text-slate-500 dark:text-[#B8CDF4]">Showcase your completed projects with images</p>
@@ -587,7 +587,7 @@ export default function BuilderProfilePage() {
                         </div>
                       )}
                       <div className="p-5 flex flex-col flex-1">
-                        <h3 className="font-bold text-slate-900 dark:text-white text-lg mb-1.5 leading-snug">{item.title}</h3>
+                        <h3 className="font-bold text-slate-900 dark:text-[#F5F7F6] text-lg mb-1.5 leading-snug">{item.title}</h3>
                         {item.description && <p className="text-sm text-slate-500 dark:text-[#B8CDF4] mb-4 line-clamp-2 leading-relaxed">{item.description}</p>}
                         
                         <div className="mt-auto pt-4 border-t border-slate-100 dark:border-white/5 flex items-center justify-between">
@@ -631,7 +631,7 @@ export default function BuilderProfilePage() {
         <div className="fixed inset-0 z-[9999] flex items-center justify-center p-4 bg-black/60 backdrop-blur-sm">
           <div className="bg-white dark:bg-[#112240] rounded-2xl w-full max-w-2xl overflow-hidden shadow-2xl flex flex-col max-h-[90vh]">
             <div className="flex justify-between items-center p-6 border-b border-slate-100 dark:border-white/5">
-              <h3 className="font-bold text-xl text-slate-900 dark:text-white">Edit Profile</h3>
+              <h3 className="font-bold text-xl text-slate-900 dark:text-[#F5F7F6]">Edit Profile</h3>
               <button onClick={() => setShowEditModal(false)} className="text-slate-400 hover:text-slate-600 dark:hover:text-slate-200 transition-colors">
                 <FiTrash2 className="hidden" /> {/* just to import icon correctly if needed */}
                 <svg className="w-6 h-6" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M6 18L18 6M6 6l12 12" /></svg>
@@ -674,32 +674,32 @@ export default function BuilderProfilePage() {
                 <div className="grid grid-cols-2 gap-4">
                   <div>
                     <label className="block text-sm font-medium text-slate-700 dark:text-[#B8CDF4] mb-1">Company Name <span className="text-red-500">*</span></label>
-                    <input required minLength={2} type="text" value={editForm.name || ''} onChange={(e) => setEditForm({ ...editForm, name: e.target.value })} className="w-full px-4 py-2 bg-slate-50 dark:bg-[#112240] border border-slate-200 dark:border-white/5 rounded-lg focus:outline-none focus:ring-2 focus:ring-brand-500 text-slate-900 dark:text-white" />
+                    <input required minLength={2} type="text" value={editForm.name || ''} onChange={(e) => setEditForm({ ...editForm, name: e.target.value })} className="w-full px-4 py-2 bg-slate-50 dark:bg-[#112240] border border-slate-200 dark:border-white/5 rounded-lg focus:outline-none focus:ring-2 focus:ring-brand-500 text-slate-900 dark:text-[#F5F7F6]" />
                   </div>
                   <div>
                     <label className="block text-sm font-medium text-slate-700 dark:text-[#B8CDF4] mb-1">Established Year</label>
-                    <input type="number" value={editForm.establishedYear || ''} onChange={(e) => setEditForm({ ...editForm, establishedYear: e.target.value })} className="w-full px-4 py-2 bg-slate-50 dark:bg-[#112240] border border-slate-200 dark:border-white/5 rounded-lg focus:outline-none focus:ring-2 focus:ring-brand-500 text-slate-900 dark:text-white" />
+                    <input type="number" value={editForm.establishedYear || ''} onChange={(e) => setEditForm({ ...editForm, establishedYear: e.target.value })} className="w-full px-4 py-2 bg-slate-50 dark:bg-[#112240] border border-slate-200 dark:border-white/5 rounded-lg focus:outline-none focus:ring-2 focus:ring-brand-500 text-slate-900 dark:text-[#F5F7F6]" />
                   </div>
                   <div>
                     <label className="block text-sm font-medium text-slate-700 dark:text-[#B8CDF4] mb-1">City <span className="text-red-500">*</span></label>
-                    <input required minLength={1} type="text" value={editForm.city || ''} onChange={(e) => setEditForm({ ...editForm, city: e.target.value })} className="w-full px-4 py-2 bg-slate-50 dark:bg-[#112240] border border-slate-200 dark:border-white/5 rounded-lg focus:outline-none focus:ring-2 focus:ring-brand-500 text-slate-900 dark:text-white" />
+                    <input required minLength={1} type="text" value={editForm.city || ''} onChange={(e) => setEditForm({ ...editForm, city: e.target.value })} className="w-full px-4 py-2 bg-slate-50 dark:bg-[#112240] border border-slate-200 dark:border-white/5 rounded-lg focus:outline-none focus:ring-2 focus:ring-brand-500 text-slate-900 dark:text-[#F5F7F6]" />
                   </div>
                   <div>
                     <label className="block text-sm font-medium text-slate-700 dark:text-[#B8CDF4] mb-1">Website</label>
-                    <input type="url" value={editForm.website || ''} onChange={(e) => setEditForm({ ...editForm, website: e.target.value })} className="w-full px-4 py-2 bg-slate-50 dark:bg-[#112240] border border-slate-200 dark:border-white/5 rounded-lg focus:outline-none focus:ring-2 focus:ring-brand-500 text-slate-900 dark:text-white" />
+                    <input type="url" value={editForm.website || ''} onChange={(e) => setEditForm({ ...editForm, website: e.target.value })} className="w-full px-4 py-2 bg-slate-50 dark:bg-[#112240] border border-slate-200 dark:border-white/5 rounded-lg focus:outline-none focus:ring-2 focus:ring-brand-500 text-slate-900 dark:text-[#F5F7F6]" />
                   </div>
                   <div>
                     <label className="block text-sm font-medium text-slate-700 dark:text-[#B8CDF4] mb-1">Contact Email</label>
-                    <input type="email" value={editForm.contactEmail || ''} onChange={(e) => setEditForm({ ...editForm, contactEmail: e.target.value })} className="w-full px-4 py-2 bg-slate-50 dark:bg-[#112240] border border-slate-200 dark:border-white/5 rounded-lg focus:outline-none focus:ring-2 focus:ring-brand-500 text-slate-900 dark:text-white" />
+                    <input type="email" value={editForm.contactEmail || ''} onChange={(e) => setEditForm({ ...editForm, contactEmail: e.target.value })} className="w-full px-4 py-2 bg-slate-50 dark:bg-[#112240] border border-slate-200 dark:border-white/5 rounded-lg focus:outline-none focus:ring-2 focus:ring-brand-500 text-slate-900 dark:text-[#F5F7F6]" />
                   </div>
                   <div>
                     <label className="block text-sm font-medium text-slate-700 dark:text-[#B8CDF4] mb-1">Contact Phone</label>
-                    <input type="tel" value={editForm.contactPhone || ''} onChange={(e) => setEditForm({ ...editForm, contactPhone: e.target.value })} className="w-full px-4 py-2 bg-slate-50 dark:bg-[#112240] border border-slate-200 dark:border-white/5 rounded-lg focus:outline-none focus:ring-2 focus:ring-brand-500 text-slate-900 dark:text-white" />
+                    <input type="tel" value={editForm.contactPhone || ''} onChange={(e) => setEditForm({ ...editForm, contactPhone: e.target.value })} className="w-full px-4 py-2 bg-slate-50 dark:bg-[#112240] border border-slate-200 dark:border-white/5 rounded-lg focus:outline-none focus:ring-2 focus:ring-brand-500 text-slate-900 dark:text-[#F5F7F6]" />
                   </div>
                 </div>
                 <div>
                   <label className="block text-sm font-medium text-slate-700 dark:text-[#B8CDF4] mb-1">Description</label>
-                  <textarea rows="4" value={editForm.description || ''} onChange={(e) => setEditForm({ ...editForm, description: e.target.value })} className="w-full px-4 py-2 bg-slate-50 dark:bg-[#112240] border border-slate-200 dark:border-white/5 rounded-lg focus:outline-none focus:ring-2 focus:ring-brand-500 text-slate-900 dark:text-white" />
+                  <textarea rows="4" value={editForm.description || ''} onChange={(e) => setEditForm({ ...editForm, description: e.target.value })} className="w-full px-4 py-2 bg-slate-50 dark:bg-[#112240] border border-slate-200 dark:border-white/5 rounded-lg focus:outline-none focus:ring-2 focus:ring-brand-500 text-slate-900 dark:text-[#F5F7F6]" />
                 </div>
               </div>
               <div className="mt-8 flex justify-end gap-3 pt-6 border-t border-slate-100 dark:border-white/5">
@@ -715,7 +715,7 @@ export default function BuilderProfilePage() {
         <div className="fixed inset-0 z-[9999] flex items-center justify-center p-4 bg-slate-900/50 backdrop-blur-sm">
           <div className="bg-white dark:bg-[#112240] rounded-2xl shadow-xl w-full max-w-md overflow-hidden">
             <div className="px-6 py-4 border-b border-slate-100 dark:border-white/5">
-              <h3 className="font-bold text-slate-900 dark:text-white text-lg">Add New Award</h3>
+              <h3 className="font-bold text-slate-900 dark:text-[#F5F7F6] text-lg">Add New Award</h3>
             </div>
 
             <form onSubmit={handleAddAward} className="p-6 space-y-4">
@@ -724,7 +724,7 @@ export default function BuilderProfilePage() {
                 <input
                   type="text"
                   required
-                  className="w-full px-4 py-2.5 bg-slate-50 dark:bg-[#112240] border border-slate-200 dark:border-white/5 rounded-xl text-sm focus:outline-none focus:border-brand-500 dark:text-white"
+                  className="w-full px-4 py-2.5 bg-slate-50 dark:bg-[#112240] border border-slate-200 dark:border-white/5 rounded-xl text-sm focus:outline-none focus:border-brand-500 dark:text-[#F5F7F6]"
                   value={newAward.title}
                   onChange={e => setNewAward({ ...newAward, title: e.target.value })}
                   placeholder="e.g. Excellence Award"
@@ -736,7 +736,7 @@ export default function BuilderProfilePage() {
                 <input
                   type="text"
                   required
-                  className="w-full px-4 py-2.5 bg-slate-50 dark:bg-[#112240] border border-slate-200 dark:border-white/5 rounded-xl text-sm focus:outline-none focus:border-brand-500 dark:text-white"
+                  className="w-full px-4 py-2.5 bg-slate-50 dark:bg-[#112240] border border-slate-200 dark:border-white/5 rounded-xl text-sm focus:outline-none focus:border-brand-500 dark:text-[#F5F7F6]"
                   value={newAward.issuedBy}
                   onChange={e => setNewAward({ ...newAward, issuedBy: e.target.value })}
                   placeholder="e.g. Industry Association"
@@ -751,7 +751,7 @@ export default function BuilderProfilePage() {
                     required
                     min="1900"
                     max={new Date().getFullYear()}
-                    className="w-full px-4 py-2.5 bg-slate-50 dark:bg-[#112240] border border-slate-200 dark:border-white/5 rounded-xl text-sm focus:outline-none focus:border-brand-500 dark:text-white"
+                    className="w-full px-4 py-2.5 bg-slate-50 dark:bg-[#112240] border border-slate-200 dark:border-white/5 rounded-xl text-sm focus:outline-none focus:border-brand-500 dark:text-[#F5F7F6]"
                     value={newAward.year}
                     onChange={e => setNewAward({ ...newAward, year: e.target.value })}
                   />
@@ -759,7 +759,7 @@ export default function BuilderProfilePage() {
                 <div className="flex-1">
                   <label className="block text-xs font-bold text-slate-700 dark:text-[#B8CDF4] mb-1.5">Category</label>
                   <select
-                    className="w-full px-4 py-2.5 bg-slate-50 dark:bg-[#112240] border border-slate-200 dark:border-white/5 rounded-xl text-sm focus:outline-none focus:border-brand-500 dark:text-white"
+                    className="w-full px-4 py-2.5 bg-slate-50 dark:bg-[#112240] border border-slate-200 dark:border-white/5 rounded-xl text-sm focus:outline-none focus:border-brand-500 dark:text-[#F5F7F6]"
                     value={newAward.category}
                     onChange={e => setNewAward({ ...newAward, category: e.target.value })}
                   >
@@ -790,7 +790,7 @@ export default function BuilderProfilePage() {
         <div className="fixed inset-0 z-[9999] flex items-center justify-center p-4 bg-slate-900/50 backdrop-blur-sm">
           <div className="bg-white dark:bg-[#112240] rounded-2xl shadow-xl w-full max-w-md overflow-hidden">
             <div className="px-6 py-4 border-b border-slate-100 dark:border-white/5">
-              <h3 className="font-bold text-slate-900 dark:text-white text-lg">Add New Accreditation</h3>
+              <h3 className="font-bold text-slate-900 dark:text-[#F5F7F6] text-lg">Add New Accreditation</h3>
             </div>
 
             <form onSubmit={handleAddAccreditation} className="p-6 space-y-4">
@@ -799,7 +799,7 @@ export default function BuilderProfilePage() {
                 <input
                   type="text"
                   required
-                  className="w-full px-4 py-2.5 bg-slate-50 dark:bg-[#112240] border border-slate-200 dark:border-white/5 rounded-xl text-sm focus:outline-none focus:border-brand-500 dark:text-white"
+                  className="w-full px-4 py-2.5 bg-slate-50 dark:bg-[#112240] border border-slate-200 dark:border-white/5 rounded-xl text-sm focus:outline-none focus:border-brand-500 dark:text-[#F5F7F6]"
                   value={newAccreditation.name}
                   onChange={e => setNewAccreditation({ ...newAccreditation, name: e.target.value })}
                   placeholder="e.g. RERA Registered Builder"
@@ -811,7 +811,7 @@ export default function BuilderProfilePage() {
                 <input
                   type="text"
                   required
-                  className="w-full px-4 py-2.5 bg-slate-50 dark:bg-[#112240] border border-slate-200 dark:border-white/5 rounded-xl text-sm focus:outline-none focus:border-brand-500 dark:text-white"
+                  className="w-full px-4 py-2.5 bg-slate-50 dark:bg-[#112240] border border-slate-200 dark:border-white/5 rounded-xl text-sm focus:outline-none focus:border-brand-500 dark:text-[#F5F7F6]"
                   value={newAccreditation.body}
                   onChange={e => setNewAccreditation({ ...newAccreditation, body: e.target.value })}
                   placeholder="e.g. TS RERA Authority"
@@ -822,7 +822,7 @@ export default function BuilderProfilePage() {
                 <label className="block text-xs font-bold text-slate-700 dark:text-[#B8CDF4] mb-1.5">Valid Until (Optional)</label>
                 <input
                   type="date"
-                  className="w-full px-4 py-2.5 bg-slate-50 dark:bg-[#112240] border border-slate-200 dark:border-white/5 rounded-xl text-sm focus:outline-none focus:border-brand-500 dark:text-white"
+                  className="w-full px-4 py-2.5 bg-slate-50 dark:bg-[#112240] border border-slate-200 dark:border-white/5 rounded-xl text-sm focus:outline-none focus:border-brand-500 dark:text-[#F5F7F6]"
                   value={newAccreditation.validUntil}
                   onChange={e => setNewAccreditation({ ...newAccreditation, validUntil: e.target.value })}
                 />
@@ -846,7 +846,7 @@ export default function BuilderProfilePage() {
         <div className="fixed inset-0 z-[9999] flex items-center justify-center p-4 bg-slate-900/50 backdrop-blur-sm">
           <div className="bg-white dark:bg-[#112240] rounded-2xl shadow-xl w-full max-w-md overflow-hidden">
             <div className="px-6 py-4 border-b border-slate-100 dark:border-white/5 flex justify-between items-center">
-              <h3 className="font-bold text-slate-900 dark:text-white text-lg">{editingServiceIdx !== null ? 'Edit Service' : 'Add New Service'}</h3>
+              <h3 className="font-bold text-slate-900 dark:text-[#F5F7F6] text-lg">{editingServiceIdx !== null ? 'Edit Service' : 'Add New Service'}</h3>
               <button onClick={() => setShowServiceModal(false)} className="text-slate-400 hover:text-slate-600">
                 <FiX size={20} />
               </button>
@@ -857,7 +857,7 @@ export default function BuilderProfilePage() {
                 <input
                   type="text"
                   required
-                  className="w-full px-4 py-2.5 bg-slate-50 dark:bg-[#112240] border border-slate-200 dark:border-white/5 rounded-xl text-sm focus:outline-none focus:border-brand-500 dark:text-white"
+                  className="w-full px-4 py-2.5 bg-slate-50 dark:bg-[#112240] border border-slate-200 dark:border-white/5 rounded-xl text-sm focus:outline-none focus:border-brand-500 dark:text-[#F5F7F6]"
                   placeholder="e.g. Residential Projects"
                   value={serviceForm.name}
                   onChange={e => setServiceForm({ ...serviceForm, name: e.target.value })}
@@ -867,7 +867,7 @@ export default function BuilderProfilePage() {
                 <label className="block text-xs font-bold text-slate-700 dark:text-[#B8CDF4] mb-1.5">Description <span className="font-normal text-slate-400">(optional)</span></label>
                 <textarea
                   rows={3}
-                  className="w-full px-4 py-2.5 bg-slate-50 dark:bg-[#112240] border border-slate-200 dark:border-white/5 rounded-xl text-sm focus:outline-none focus:border-brand-500 dark:text-white resize-none"
+                  className="w-full px-4 py-2.5 bg-slate-50 dark:bg-[#112240] border border-slate-200 dark:border-white/5 rounded-xl text-sm focus:outline-none focus:border-brand-500 dark:text-[#F5F7F6] resize-none"
                   placeholder="e.g. Modern homes for family living..."
                   value={serviceForm.description}
                   onChange={e => setServiceForm({ ...serviceForm, description: e.target.value })}
@@ -891,26 +891,26 @@ export default function BuilderProfilePage() {
         <div className="fixed inset-0 z-[9999] flex items-center justify-center p-4 bg-black/60 backdrop-blur-sm">
           <div className="bg-white dark:bg-[#112240] rounded-2xl w-full max-w-lg overflow-hidden shadow-2xl flex flex-col max-h-[90vh]">
             <div className="flex justify-between items-center p-6 border-b border-slate-100 dark:border-white/5">
-              <h3 className="font-bold text-xl text-slate-900 dark:text-white">{editingPortfolioId ? 'Edit Project' : 'Add Portfolio Project'}</h3>
+              <h3 className="font-bold text-xl text-slate-900 dark:text-[#F5F7F6]">{editingPortfolioId ? 'Edit Project' : 'Add Portfolio Project'}</h3>
               <button onClick={() => setShowPortfolioModal(false)} className="text-slate-400 hover:text-slate-600"><FiX size={22} /></button>
             </div>
             <form onSubmit={handleSavePortfolioItem} className="p-6 overflow-y-auto flex-1 space-y-4">
               <div>
                 <label className="block text-sm font-medium text-slate-700 dark:text-[#B8CDF4] mb-1">Project Title <span className="text-red-500">*</span></label>
-                <input required type="text" value={portfolioForm.title} onChange={(e) => setPortfolioForm({ ...portfolioForm, title: e.target.value })} placeholder="e.g. Prestige Lake Ridge" className="w-full px-4 py-2.5 bg-slate-50 dark:bg-[#112240] border border-slate-200 dark:border-white/5 rounded-xl focus:outline-none focus:ring-2 focus:ring-brand-500 text-slate-900 dark:text-white text-sm" />
+                <input required type="text" value={portfolioForm.title} onChange={(e) => setPortfolioForm({ ...portfolioForm, title: e.target.value })} placeholder="e.g. Prestige Lake Ridge" className="w-full px-4 py-2.5 bg-slate-50 dark:bg-[#112240] border border-slate-200 dark:border-white/5 rounded-xl focus:outline-none focus:ring-2 focus:ring-brand-500 text-slate-900 dark:text-[#F5F7F6] text-sm" />
               </div>
               <div>
                 <label className="block text-sm font-medium text-slate-700 dark:text-[#B8CDF4] mb-1">Description</label>
-                <textarea rows="3" value={portfolioForm.description} onChange={(e) => setPortfolioForm({ ...portfolioForm, description: e.target.value })} placeholder="Brief about the project..." className="w-full px-4 py-2.5 bg-slate-50 dark:bg-[#112240] border border-slate-200 dark:border-white/5 rounded-xl focus:outline-none focus:ring-2 focus:ring-brand-500 text-slate-900 dark:text-white text-sm resize-none" />
+                <textarea rows="3" value={portfolioForm.description} onChange={(e) => setPortfolioForm({ ...portfolioForm, description: e.target.value })} placeholder="Brief about the project..." className="w-full px-4 py-2.5 bg-slate-50 dark:bg-[#112240] border border-slate-200 dark:border-white/5 rounded-xl focus:outline-none focus:ring-2 focus:ring-brand-500 text-slate-900 dark:text-[#F5F7F6] text-sm resize-none" />
               </div>
               <div className="grid grid-cols-2 gap-4">
                 <div>
                   <label className="block text-sm font-medium text-slate-700 dark:text-[#B8CDF4] mb-1">Location</label>
-                  <input type="text" value={portfolioForm.location} onChange={(e) => setPortfolioForm({ ...portfolioForm, location: e.target.value })} placeholder="e.g. Bangalore" className="w-full px-4 py-2.5 bg-slate-50 dark:bg-[#112240] border border-slate-200 dark:border-white/5 rounded-xl focus:outline-none focus:ring-2 focus:ring-brand-500 text-slate-900 dark:text-white text-sm" />
+                  <input type="text" value={portfolioForm.location} onChange={(e) => setPortfolioForm({ ...portfolioForm, location: e.target.value })} placeholder="e.g. Bangalore" className="w-full px-4 py-2.5 bg-slate-50 dark:bg-[#112240] border border-slate-200 dark:border-white/5 rounded-xl focus:outline-none focus:ring-2 focus:ring-brand-500 text-slate-900 dark:text-[#F5F7F6] text-sm" />
                 </div>
                 <div>
                   <label className="block text-sm font-medium text-slate-700 dark:text-[#B8CDF4] mb-1">Completion Year</label>
-                  <input type="number" value={portfolioForm.completionYear} onChange={(e) => setPortfolioForm({ ...portfolioForm, completionYear: e.target.value })} placeholder="e.g. 2023" min="1990" max={new Date().getFullYear() + 5} className="w-full px-4 py-2.5 bg-slate-50 dark:bg-[#112240] border border-slate-200 dark:border-white/5 rounded-xl focus:outline-none focus:ring-2 focus:ring-brand-500 text-slate-900 dark:text-white text-sm" />
+                  <input type="number" value={portfolioForm.completionYear} onChange={(e) => setPortfolioForm({ ...portfolioForm, completionYear: e.target.value })} placeholder="e.g. 2023" min="1990" max={new Date().getFullYear() + 5} className="w-full px-4 py-2.5 bg-slate-50 dark:bg-[#112240] border border-slate-200 dark:border-white/5 rounded-xl focus:outline-none focus:ring-2 focus:ring-brand-500 text-slate-900 dark:text-[#F5F7F6] text-sm" />
                 </div>
               </div>
               <div>

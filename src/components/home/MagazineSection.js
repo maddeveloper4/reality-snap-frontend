@@ -87,7 +87,7 @@ export default function MagazineSection({ articles: initialArticles = [] }) {
                      className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-700" 
                    />
                 </div>
-                <h3 className="text-[28px] font-[500] text-[#0B2047] dark:text-white mb-3 group-hover:text-brand-600 transition-colors leading-[1] line-clamp-2">
+                <h3 className="text-[28px] font-[500] text-[#0B2047] dark:text-[#F5F7F6] mb-3 group-hover:text-brand-600 transition-colors leading-[1] line-clamp-2">
                   {art.title}
                 </h3>
                 <p className="text-[#626A78] dark:text-[#0D1931] dark:text-[#B8CDF4] text-[14px] font-[400] leading-[22.75px] line-clamp-2">

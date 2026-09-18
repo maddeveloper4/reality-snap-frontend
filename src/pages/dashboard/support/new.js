@@ -49,7 +49,7 @@ export default function NewTicketPage() {
     }
   };
 
-  const inputClass = "w-full px-4 py-2.5 rounded-xl border border-slate-200 dark:border-white/5 bg-white dark:bg-[#112240] text-slate-900 dark:text-white focus:outline-none focus:ring-2 focus:ring-brand-500/20 focus:border-brand-500 transition-colors";
+  const inputClass = "w-full px-4 py-2.5 rounded-xl border border-slate-200 dark:border-white/5 bg-white dark:bg-[#112240] text-slate-900 dark:text-[#F5F7F6] focus:outline-none focus:ring-2 focus:ring-brand-500/20 focus:border-brand-500 transition-colors";
   const labelClass = "block text-sm font-medium text-slate-700 dark:text-[#B8CDF4] mb-2";
 
   return (
@@ -62,7 +62,7 @@ export default function NewTicketPage() {
           </button>
 
           <div className="mb-8">
-            <h1 className="text-2xl font-bold text-slate-900 dark:text-white">Create New Ticket</h1>
+            <h1 className="text-2xl font-bold text-slate-900 dark:text-[#F5F7F6]">Create New Ticket</h1>
             <p className="text-sm text-slate-500 dark:text-[#B8CDF4]">We're here to help. Please provide details about your issue.</p>
           </div>
 

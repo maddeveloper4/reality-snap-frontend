@@ -251,7 +251,7 @@ export default function ArticleEditor() {
                   <FiArrowLeft />
                 </Link>
                 <div>
-                  <h1 className="text-2xl font-bold text-slate-900 dark:text-white">
+                  <h1 className="text-2xl font-bold text-slate-900 dark:text-[#F5F7F6]">
                     {isEdit ? 'Edit Article' : 'Create New Article'}
                   </h1>
                 </div>
@@ -293,7 +293,7 @@ export default function ArticleEditor() {
                   <input
                     type="text"
                     required
-                    className="w-full px-4 py-3 bg-slate-50 dark:bg-[#112240] border border-slate-200 dark:border-white/5 rounded-xl font-bold text-lg focus:outline-none focus:border-brand-500 dark:text-white mb-4"
+                    className="w-full px-4 py-3 bg-slate-50 dark:bg-[#112240] border border-slate-200 dark:border-white/5 rounded-xl font-bold text-lg focus:outline-none focus:border-brand-500 dark:text-[#F5F7F6] mb-4"
                     value={form.title}
                     onChange={handleTitleChange}
                     placeholder="Enter an engaging title..."
@@ -302,7 +302,7 @@ export default function ArticleEditor() {
                   <label className="block text-xs font-bold text-slate-700 dark:text-[#B8CDF4] mb-2">Summary / Excerpt</label>
                   <textarea
                     rows={2}
-                    className="w-full px-4 py-3 bg-slate-50 dark:bg-[#112240] border border-slate-200 dark:border-white/5 rounded-xl text-sm focus:outline-none focus:border-brand-500 dark:text-white resize-none"
+                    className="w-full px-4 py-3 bg-slate-50 dark:bg-[#112240] border border-slate-200 dark:border-white/5 rounded-xl text-sm focus:outline-none focus:border-brand-500 dark:text-[#F5F7F6] resize-none"
                     value={form.summary}
                     onChange={e => setForm({ ...form, summary: e.target.value })}
                     placeholder="A brief 1-2 sentence summary for the listings page..."
@@ -324,7 +324,7 @@ export default function ArticleEditor() {
                     ref={contentRef}
                     rows={15}
                     required
-                    className="w-full px-4 py-4 bg-slate-50 dark:bg-[#112240] border border-slate-200 dark:border-white/5 rounded-xl text-sm focus:outline-none focus:border-brand-500 dark:text-white font-mono"
+                    className="w-full px-4 py-4 bg-slate-50 dark:bg-[#112240] border border-slate-200 dark:border-white/5 rounded-xl text-sm focus:outline-none focus:border-brand-500 dark:text-[#F5F7F6] font-mono"
                     value={form.content}
                     onChange={e => setForm({ ...form, content: e.target.value })}
                     placeholder="<h1>Your Header</h1><p>Start writing your article here...</p>"
@@ -335,11 +335,11 @@ export default function ArticleEditor() {
               {/* Sidebar Settings */}
               <div className="w-full md:w-80 space-y-6">
                 <div className="bg-white dark:bg-[#112240] rounded-2xl border border-slate-200 dark:border-white/5 p-6 shadow-sm">
-                  <h3 className="font-bold text-slate-900 dark:text-white mb-4">Publishing Options</h3>
+                  <h3 className="font-bold text-slate-900 dark:text-[#F5F7F6] mb-4">Publishing Options</h3>
 
                   <label className="block text-xs font-bold text-slate-700 dark:text-[#B8CDF4] mb-1.5">Status</label>
                   <select
-                    className="w-full px-4 py-2.5 bg-slate-50 dark:bg-[#112240] border border-slate-200 dark:border-white/5 rounded-xl text-sm focus:outline-none focus:border-brand-500 dark:text-white mb-4"
+                    className="w-full px-4 py-2.5 bg-slate-50 dark:bg-[#112240] border border-slate-200 dark:border-white/5 rounded-xl text-sm focus:outline-none focus:border-brand-500 dark:text-[#F5F7F6] mb-4"
                     value={form.status}
                     onChange={e => setForm({ ...form, status: e.target.value })}
                   >
@@ -350,7 +350,7 @@ export default function ArticleEditor() {
 
                   <label className="block text-xs font-bold text-slate-700 dark:text-[#B8CDF4] mb-1.5">Category</label>
                   <select
-                    className="w-full px-4 py-2.5 bg-slate-50 dark:bg-[#112240] border border-slate-200 dark:border-white/5 rounded-xl text-sm focus:outline-none focus:border-brand-500 dark:text-white mb-4"
+                    className="w-full px-4 py-2.5 bg-slate-50 dark:bg-[#112240] border border-slate-200 dark:border-white/5 rounded-xl text-sm focus:outline-none focus:border-brand-500 dark:text-[#F5F7F6] mb-4"
                     value={form.category}
                     onChange={e => setForm({ ...form, category: e.target.value })}
                   >
@@ -373,12 +373,12 @@ export default function ArticleEditor() {
                 </div>
 
                 <div className="bg-white dark:bg-[#112240] rounded-2xl border border-slate-200 dark:border-white/5 p-6 shadow-sm">
-                  <h3 className="font-bold text-slate-900 dark:text-white mb-4">Metadata</h3>
+                  <h3 className="font-bold text-slate-900 dark:text-[#F5F7F6] mb-4">Metadata</h3>
 
                   <label className="block text-xs font-bold text-slate-700 dark:text-[#B8CDF4] mb-1.5">URL Slug</label>
                   <input
                     type="text"
-                    className="w-full px-4 py-2 bg-slate-50 dark:bg-[#112240] border border-slate-200 dark:border-white/5 rounded-lg text-sm focus:outline-none focus:border-brand-500 dark:text-white mb-4"
+                    className="w-full px-4 py-2 bg-slate-50 dark:bg-[#112240] border border-slate-200 dark:border-white/5 rounded-lg text-sm focus:outline-none focus:border-brand-500 dark:text-[#F5F7F6] mb-4"
                     value={form.slug}
                     onChange={e => setForm({ ...form, slug: e.target.value })}
                   />
@@ -386,7 +386,7 @@ export default function ArticleEditor() {
                   <label className="block text-xs font-bold text-slate-700 dark:text-[#B8CDF4] mb-1.5">Author Name</label>
                   <input
                     type="text"
-                    className="w-full px-4 py-2 bg-slate-50 dark:bg-[#112240] border border-slate-200 dark:border-white/5 rounded-lg text-sm focus:outline-none focus:border-brand-500 dark:text-white mb-4"
+                    className="w-full px-4 py-2 bg-slate-50 dark:bg-[#112240] border border-slate-200 dark:border-white/5 rounded-lg text-sm focus:outline-none focus:border-brand-500 dark:text-[#F5F7F6] mb-4"
                     value={form.authorName}
                     onChange={e => setForm({ ...form, authorName: e.target.value })}
                   />
@@ -418,7 +418,7 @@ export default function ArticleEditor() {
 
                 {/* Location Tags */}
                 <div className="bg-white dark:bg-[#112240] rounded-2xl border border-slate-200 dark:border-white/5 p-6 shadow-sm">
-                  <h3 className="font-bold text-slate-900 dark:text-white mb-1 flex items-center gap-2"><FiGlobe size={14} /> Location Tags</h3>
+                  <h3 className="font-bold text-slate-900 dark:text-[#F5F7F6] mb-1 flex items-center gap-2"><FiGlobe size={14} /> Location Tags</h3>
                   <p className="text-xs text-slate-500 mb-3">Tag specific localities (press Enter or comma to add)</p>
                   
                   {form.locationTags.length > 0 && (
@@ -435,7 +435,7 @@ export default function ArticleEditor() {
                   <input
                     type="text"
                     placeholder="e.g. Gachibowli, Kokapet"
-                    className="w-full px-3 py-2 bg-slate-50 dark:bg-[#112240] border border-slate-200 dark:border-white/5 rounded-lg text-sm focus:outline-none focus:border-[#0E9B00] dark:text-white"
+                    className="w-full px-3 py-2 bg-slate-50 dark:bg-[#112240] border border-slate-200 dark:border-white/5 rounded-lg text-sm focus:outline-none focus:border-[#0E9B00] dark:text-[#F5F7F6]"
                     value={form.locationTagInput}
                     onChange={e => setForm({ ...form, locationTagInput: e.target.value })}
                     onKeyDown={handleAddLocationTag}
@@ -455,13 +455,13 @@ export default function ArticleEditor() {
             <div className="flex items-center gap-4">
               <button
                 onClick={() => setShowPreview(false)}
-                className="flex items-center gap-2 text-slate-500 dark:text-[#B8CDF4] hover:text-slate-800 dark:text-white transition-colors"
+                className="flex items-center gap-2 text-slate-500 dark:text-[#B8CDF4] hover:text-slate-800 dark:text-[#F5F7F6] transition-colors"
               >
                 <FiArrowLeft size={20} />
                 <span className="font-medium">Back to Editor</span>
               </button>
               <div className="h-6 w-px bg-slate-200 dark:bg-slate-700"></div>
-              <h2 className="text-xl font-bold text-slate-800 dark:text-white">Magazine Preview</h2>
+              <h2 className="text-xl font-bold text-slate-800 dark:text-[#F5F7F6]">Magazine Preview</h2>
             </div>
 
             <div className="flex items-center gap-4">

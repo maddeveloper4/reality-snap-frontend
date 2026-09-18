@@ -101,10 +101,10 @@ export default function LoginPage() {
       <div className="flex-1 flex items-center justify-center p-8 overflow-y-auto">
         <div className="w-full max-w-md">
           <Link href="/" className="lg:hidden inline-flex mb-8" aria-label="Realto home">
-            <Logo size={36} textClassName="text-slate-900 dark:text-white" accentClassName="text-brand-500" />
+            <Logo size={36} textClassName="text-slate-900 dark:text-[#F5F7F6]" accentClassName="text-brand-500" />
           </Link>
 
-          <h2 className="text-2xl font-bold text-slate-900 dark:text-white mb-2">Sign In</h2>
+          <h2 className="text-2xl font-bold text-slate-900 dark:text-[#F5F7F6] mb-2">Sign In</h2>
           <p className="text-slate-500 dark:text-[#B8CDF4] mb-6">Enter your credentials to access your account</p>
 
           <form onSubmit={handleEmailLogin} className="space-y-4">
@@ -112,7 +112,7 @@ export default function LoginPage() {
               <label className="block text-sm font-medium text-slate-700 dark:text-[#B8CDF4] mb-1">Email or Role ID <span className="text-red-500">*</span></label>
               <div className="relative">
                 <FiMail className="absolute left-3 top-1/2 -translate-y-1/2 text-slate-400" />
-                <input type="text" value={email} onChange={(e) => setEmail(e.target.value)} required placeholder="your@email.com or ID" className="w-full pl-10 pr-4 py-3 rounded-xl border border-slate-200 dark:border-white/5 bg-white dark:bg-[var(--card)] text-slate-900 dark:text-white focus:ring-2 focus:ring-brand-500 outline-none" />
+                <input type="text" value={email} onChange={(e) => setEmail(e.target.value)} required placeholder="your@email.com or ID" className="w-full pl-10 pr-4 py-3 rounded-xl border border-slate-200 dark:border-white/5 bg-white dark:bg-[var(--card)] text-slate-900 dark:text-[#F5F7F6] focus:ring-2 focus:ring-brand-500 outline-none" />
               </div>
             </div>
 
@@ -120,7 +120,7 @@ export default function LoginPage() {
               <label className="block text-sm font-medium text-slate-700 dark:text-[#B8CDF4] mb-1">Password <span className="text-red-500">*</span></label>
               <div className="relative">
                 <FiLock className="absolute left-3 top-1/2 -translate-y-1/2 text-slate-400" />
-                <input type={showPassword ? 'text' : 'password'} value={password} onChange={(e) => setPassword(e.target.value)} required placeholder="Your password" className="w-full pl-10 pr-12 py-3 rounded-xl border border-slate-200 dark:border-white/5 bg-white dark:bg-[var(--card)] text-slate-900 dark:text-white focus:ring-2 focus:ring-brand-500 outline-none" />
+                <input type={showPassword ? 'text' : 'password'} value={password} onChange={(e) => setPassword(e.target.value)} required placeholder="Your password" className="w-full pl-10 pr-12 py-3 rounded-xl border border-slate-200 dark:border-white/5 bg-white dark:bg-[var(--card)] text-slate-900 dark:text-[#F5F7F6] focus:ring-2 focus:ring-brand-500 outline-none" />
                 <button type="button" onClick={() => setShowPassword(!showPassword)} className="absolute right-3 top-1/2 -translate-y-1/2 text-slate-400 hover:text-slate-600 dark:text-[#B8CDF4]">
                   {showPassword ? <FiEyeOff size={18} /> : <FiEye size={18} />}
                 </button>

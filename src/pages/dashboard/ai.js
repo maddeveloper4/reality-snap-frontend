@@ -83,7 +83,7 @@ export default function DashboardAI() {
       <div className="max-w-7xl mx-auto px-4 py-8">
         <main className="min-w-0">
           <div className="mb-6">
-              <h1 className="text-2xl font-bold text-ink-900 dark:text-white flex items-center gap-2">
+              <h1 className="text-2xl font-bold text-ink-900 dark:text-[#F5F7F6] flex items-center gap-2">
                 <FiCpu className="text-brand-600" /> AI Property Analytics
               </h1>
               <p className="text-slate-500 dark:text-[#B8CDF4] mt-1">Get instant valuations, growth predictions, and investment scores.</p>
@@ -119,7 +119,7 @@ export default function DashboardAI() {
                             className="px-4 py-2.5 hover:bg-slate-50 dark:hover:bg-slate-700 cursor-pointer border-b border-slate-100 dark:border-white/5/50 last:border-0"
                             onClick={() => handleSelectProperty(p)}
                           >
-                            <div className="font-medium text-slate-900 dark:text-white">{p.title}</div>
+                            <div className="font-medium text-slate-900 dark:text-[#F5F7F6]">{p.title}</div>
                             <div className="text-xs text-slate-500 dark:text-[#B8CDF4]">{p.address?.city || p.city || 'Location unavailable'} • ID: {p._id || p.id}</div>
                           </div>
                         ))}
@@ -163,23 +163,23 @@ export default function DashboardAI() {
                       <div className="grid grid-cols-2 gap-3 mt-auto">
                         <div className="bg-slate-50 dark:bg-slate-700/50 p-3 rounded-lg border border-slate-100 dark:border-slate-600/50">
                           <div className="text-xs text-slate-500 dark:text-[#B8CDF4] uppercase tracking-wider mb-1 font-medium">Rental Yield</div>
-                          <div className="font-semibold text-slate-900 dark:text-white">{analysis.investment.rentalYield}/10</div>
+                          <div className="font-semibold text-slate-900 dark:text-[#F5F7F6]">{analysis.investment.rentalYield}/10</div>
                         </div>
                         <div className="bg-slate-50 dark:bg-slate-700/50 p-3 rounded-lg border border-slate-100 dark:border-slate-600/50">
                           <div className="text-xs text-slate-500 dark:text-[#B8CDF4] uppercase tracking-wider mb-1 font-medium">Appreciation</div>
-                          <div className="font-semibold text-slate-900 dark:text-white">{analysis.investment.capitalAppreciation}/10</div>
+                          <div className="font-semibold text-slate-900 dark:text-[#F5F7F6]">{analysis.investment.capitalAppreciation}/10</div>
                         </div>
                         <div className="bg-slate-50 dark:bg-slate-700/50 p-3 rounded-lg border border-slate-100 dark:border-slate-600/50">
                           <div className="text-xs text-slate-500 dark:text-[#B8CDF4] uppercase tracking-wider mb-1 font-medium">Proximity</div>
-                          <div className="font-semibold text-slate-900 dark:text-white">{analysis.investment.proximityScore}/10</div>
+                          <div className="font-semibold text-slate-900 dark:text-[#F5F7F6]">{analysis.investment.proximityScore}/10</div>
                         </div>
                         <div className="bg-slate-50 dark:bg-slate-700/50 p-3 rounded-lg border border-slate-100 dark:border-slate-600/50">
                           <div className="text-xs text-slate-500 dark:text-[#B8CDF4] uppercase tracking-wider mb-1 font-medium">Infrastructure</div>
-                          <div className="font-semibold text-slate-900 dark:text-white">{analysis.investment.infrastructureScore}/10</div>
+                          <div className="font-semibold text-slate-900 dark:text-[#F5F7F6]">{analysis.investment.infrastructureScore}/10</div>
                         </div>
                         <div className="bg-slate-50 dark:bg-slate-700/50 p-3 rounded-lg border border-slate-100 dark:border-slate-600/50 col-span-2">
                           <div className="text-xs text-slate-500 dark:text-[#B8CDF4] uppercase tracking-wider mb-1 font-medium">Demand & Supply</div>
-                          <div className="font-semibold text-slate-900 dark:text-white">{analysis.investment.demandSupplyScore}/10</div>
+                          <div className="font-semibold text-slate-900 dark:text-[#F5F7F6]">{analysis.investment.demandSupplyScore}/10</div>
                         </div>
                       </div>
                     </div>
@@ -198,17 +198,17 @@ export default function DashboardAI() {
                       <div className="grid grid-cols-3 gap-3 mb-6">
                         <div className="bg-blue-50 dark:bg-blue-900/20 p-4 rounded-xl border border-blue-100 dark:border-blue-800/50 text-center">
                           <div className="text-sm text-blue-600 dark:text-blue-400 font-semibold mb-1">1 Year</div>
-                          <div className="text-2xl font-bold text-slate-900 dark:text-white mb-1">+{analysis.growth.oneYear?.percentage}%</div>
+                          <div className="text-2xl font-bold text-slate-900 dark:text-[#F5F7F6] mb-1">+{analysis.growth.oneYear?.percentage}%</div>
                           <div className="text-[10px] text-slate-500 dark:text-[#B8CDF4] uppercase tracking-wider">{(analysis.growth.oneYear?.confidence * 100).toFixed(0)}% conf</div>
                         </div>
                         <div className="bg-blue-50 dark:bg-blue-900/20 p-4 rounded-xl border border-blue-100 dark:border-blue-800/50 text-center">
                           <div className="text-sm text-blue-600 dark:text-blue-400 font-semibold mb-1">3 Years</div>
-                          <div className="text-2xl font-bold text-slate-900 dark:text-white mb-1">+{analysis.growth.threeYear?.percentage}%</div>
+                          <div className="text-2xl font-bold text-slate-900 dark:text-[#F5F7F6] mb-1">+{analysis.growth.threeYear?.percentage}%</div>
                           <div className="text-[10px] text-slate-500 dark:text-[#B8CDF4] uppercase tracking-wider">{(analysis.growth.threeYear?.confidence * 100).toFixed(0)}% conf</div>
                         </div>
                         <div className="bg-blue-50 dark:bg-blue-900/20 p-4 rounded-xl border border-blue-100 dark:border-blue-800/50 text-center">
                           <div className="text-sm text-blue-600 dark:text-blue-400 font-semibold mb-1">5 Years</div>
-                          <div className="text-2xl font-bold text-slate-900 dark:text-white mb-1">+{analysis.growth.fiveYear?.percentage}%</div>
+                          <div className="text-2xl font-bold text-slate-900 dark:text-[#F5F7F6] mb-1">+{analysis.growth.fiveYear?.percentage}%</div>
                           <div className="text-[10px] text-slate-500 dark:text-[#B8CDF4] uppercase tracking-wider">{(analysis.growth.fiveYear?.confidence * 100).toFixed(0)}% conf</div>
                         </div>
                       </div>

@@ -282,7 +282,7 @@ export default function DashboardProject() {
         <main className="flex-1 p-6 md:p-10 border-l border-slate-200 dark:border-white/5 min-w-0">
           <div className="max-w-4xl mx-auto">
             <div className="flex items-center justify-between mb-2">
-              <h1 className="text-2xl font-bold text-ink-900 dark:text-white">
+              <h1 className="text-2xl font-bold text-ink-900 dark:text-[#F5F7F6]">
                 {editId ? 'Edit Project' : 'Create Project'}
               </h1>
               <div className="scale-90 origin-right">
@@ -397,7 +397,7 @@ export default function DashboardProject() {
                 ) : (
                   <>
                     <div className="p-5 bg-ink-50 dark:bg-white dark:bg-[#0D1931] rounded-xl border border-ink-100 dark:border-white/10 mb-6">
-                      <h3 className="font-semibold text-ink-900 dark:text-white mb-3">Project Images</h3>
+                      <h3 className="font-semibold text-ink-900 dark:text-[#F5F7F6] mb-3">Project Images</h3>
                       <div className="mb-4">
                         <label className="inline-flex items-center gap-2 px-4 py-2 bg-brand-500 text-white rounded-lg cursor-pointer hover:bg-brand-600">
                           <FiUploadCloud />
@@ -418,7 +418,7 @@ export default function DashboardProject() {
                     </div>
 
                     <div className="p-5 bg-ink-50 dark:bg-white dark:bg-[#0D1931] rounded-xl border border-ink-100 dark:border-white/10 mb-6">
-                      <h3 className="font-semibold text-ink-900 dark:text-white mb-3">Project Milestones</h3>
+                      <h3 className="font-semibold text-ink-900 dark:text-[#F5F7F6] mb-3">Project Milestones</h3>
                       <div className="flex gap-2 mb-4">
                         <input type="text" placeholder="Title (e.g. Foundation Complete)" className={inputClass} value={newMilestone.title} onChange={e => setNewMilestone({...newMilestone, title: e.target.value})} />
                         <input type="date" className={inputClass} value={newMilestone.date} onChange={e => setNewMilestone({...newMilestone, date: e.target.value})} />
@@ -436,7 +436,7 @@ export default function DashboardProject() {
                     </div>
 
                     <div className="p-5 bg-ink-50 dark:bg-white dark:bg-[#0D1931] rounded-xl border border-ink-100 dark:border-white/10">
-                      <h3 className="font-semibold text-ink-900 dark:text-white mb-3">Floor Plans</h3>
+                      <h3 className="font-semibold text-ink-900 dark:text-[#F5F7F6] mb-3">Floor Plans</h3>
                       <div className="flex gap-2 mb-4">
                         <input type="text" placeholder="Plan Name (e.g. 2BHK Layout)" className={inputClass} value={newFloorPlanName} onChange={e => setNewFloorPlanName(e.target.value)} />
                         <label className="px-4 py-2 bg-brand-500 text-white rounded-lg whitespace-nowrap cursor-pointer hover:bg-brand-600">
@@ -455,7 +455,7 @@ export default function DashboardProject() {
                     </div>
 
                     <div className="p-5 bg-ink-50 dark:bg-white dark:bg-[#0D1931] rounded-xl border border-ink-100 dark:border-white/10">
-                      <h3 className="font-semibold text-ink-900 dark:text-white mb-3">Bank Partners</h3>
+                      <h3 className="font-semibold text-ink-900 dark:text-[#F5F7F6] mb-3">Bank Partners</h3>
                       <div className="flex gap-2 mb-4">
                         <input type="text" placeholder="Bank Name (e.g. HDFC)" className={inputClass} value={newBankPartner.name} onChange={e => setNewBankPartner({...newBankPartner, name: e.target.value})} />
                         <button onClick={handleAddBankPartner} className="px-4 py-2 bg-brand-500 text-white rounded-lg whitespace-nowrap">Add</button>

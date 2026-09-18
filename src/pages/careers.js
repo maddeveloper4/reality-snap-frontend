@@ -35,21 +35,21 @@ export default function CareersPage() {
         </div>
 
         {/* Why join */}
-        <h2 className="text-2xl font-bold text-slate-900 dark:text-white mb-6 text-center">Why Join Us</h2>
+        <h2 className="text-2xl font-bold text-slate-900 dark:text-[#F5F7F6] mb-6 text-center">Why Join Us</h2>
         <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-6 mb-16">
           {perks.map((p) => (
             <div key={p.title} className="bg-white dark:bg-[#112240] rounded-xl border border-slate-200 dark:border-white/5 p-6">
               <div className="w-12 h-12 rounded-xl bg-brand-50 dark:bg-brand-900/30 text-brand-600 flex items-center justify-center mb-4">
                 <p.icon size={22} />
               </div>
-              <h3 className="font-semibold text-slate-900 dark:text-white mb-2">{p.title}</h3>
+              <h3 className="font-semibold text-slate-900 dark:text-[#F5F7F6] mb-2">{p.title}</h3>
               <p className="text-sm text-slate-500 dark:text-[#B8CDF4] leading-relaxed">{p.desc}</p>
             </div>
           ))}
         </div>
 
         {/* Open roles */}
-        <h2 className="text-2xl font-bold text-slate-900 dark:text-white mb-6 text-center">Open Positions</h2>
+        <h2 className="text-2xl font-bold text-slate-900 dark:text-[#F5F7F6] mb-6 text-center">Open Positions</h2>
         <div className="max-w-3xl mx-auto space-y-3 mb-12">
           {openings.map((o) => {
             const subject = encodeURIComponent(`Application: ${o.role}`);
@@ -61,7 +61,7 @@ export default function CareersPage() {
                 className="flex items-center justify-between gap-4 bg-white dark:bg-[#112240] rounded-xl border border-slate-200 dark:border-white/5 p-5 hover:shadow-md hover:border-brand-300 transition group"
               >
                 <div>
-                  <h3 className="font-semibold text-slate-900 dark:text-white">{o.role}</h3>
+                  <h3 className="font-semibold text-slate-900 dark:text-[#F5F7F6]">{o.role}</h3>
                   <div className="flex flex-wrap items-center gap-x-4 gap-y-1 mt-1.5 text-xs text-slate-500 dark:text-[#B8CDF4]">
                     <span>{o.team}</span>
                     <span className="flex items-center gap-1"><FiClock size={12} /> {o.type}</span>
@@ -78,7 +78,7 @@ export default function CareersPage() {
 
         {/* CTA */}
         <div className="bg-slate-50 dark:bg-[#112240]/50 rounded-2xl p-8 md:p-12 text-center border border-slate-200 dark:border-white/5">
-          <h2 className="text-2xl font-bold text-slate-900 dark:text-white mb-3">Don&apos;t see your role?</h2>
+          <h2 className="text-2xl font-bold text-slate-900 dark:text-[#F5F7F6] mb-3">Don&apos;t see your role?</h2>
           <p className="text-slate-500 dark:text-[#B8CDF4] mb-6 max-w-xl mx-auto">We&apos;re always looking for talented people. Send us your resume and tell us how you&apos;d like to contribute.</p>
           <a href={`mailto:${CAREERS_EMAIL}?subject=${encodeURIComponent('General Application')}`} className="inline-block px-6 py-3 bg-brand-600 text-white rounded-lg font-medium hover:bg-brand-700 transition">
             Get in Touch

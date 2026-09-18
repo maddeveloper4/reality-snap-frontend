@@ -34,7 +34,7 @@ export default function AdminAnalytics() {
         <AdminSidebar />
 
         <main className="flex-1 p-6">
-          <h1 className="text-2xl font-bold text-slate-900 dark:text-white mb-6">Platform Analytics</h1>
+          <h1 className="text-2xl font-bold text-slate-900 dark:text-[#F5F7F6] mb-6">Platform Analytics</h1>
 
           {loading ? (
             <div className="grid sm:grid-cols-2 lg:grid-cols-4 gap-4">{[...Array(4)].map((_, i) => <div key={i} className="h-28 bg-slate-200 dark:bg-[#112240] rounded-xl animate-pulse"></div>)}</div>
@@ -43,36 +43,36 @@ export default function AdminAnalytics() {
               <div className="grid sm:grid-cols-2 lg:grid-cols-4 gap-4">
                 <div className="bg-white dark:bg-[#112240] rounded-xl border border-slate-200 dark:border-white/5 p-5">
                   <FiUsers className="text-brand-500 mb-2" size={20} />
-                  <p className="text-2xl font-bold text-slate-900 dark:text-white">{analytics?.dau || 0}</p>
+                  <p className="text-2xl font-bold text-slate-900 dark:text-[#F5F7F6]">{analytics?.dau || 0}</p>
                   <p className="text-xs text-slate-500 dark:text-[#B8CDF4]">Daily Active Users</p>
                 </div>
                 <div className="bg-white dark:bg-[#112240] rounded-xl border border-slate-200 dark:border-white/5 p-5">
                   <FiActivity className="text-ink-500 mb-2" size={20} />
-                  <p className="text-2xl font-bold text-slate-900 dark:text-white">{analytics?.mau || 0}</p>
+                  <p className="text-2xl font-bold text-slate-900 dark:text-[#F5F7F6]">{analytics?.mau || 0}</p>
                   <p className="text-xs text-slate-500 dark:text-[#B8CDF4]">Monthly Active Users</p>
                 </div>
                 <div className="bg-white dark:bg-[#112240] rounded-xl border border-slate-200 dark:border-white/5 p-5">
                   <FiSearch className="text-orange-500 mb-2" size={20} />
-                  <p className="text-2xl font-bold text-slate-900 dark:text-white">{analytics?.totalSearches || 0}</p>
+                  <p className="text-2xl font-bold text-slate-900 dark:text-[#F5F7F6]">{analytics?.totalSearches || 0}</p>
                   <p className="text-xs text-slate-500 dark:text-[#B8CDF4]">Total Searches</p>
                 </div>
                 <div className="bg-white dark:bg-[#112240] rounded-xl border border-slate-200 dark:border-white/5 p-5">
                   <FiTrendingUp className="text-gold-500 mb-2" size={20} />
-                  <p className="text-2xl font-bold text-slate-900 dark:text-white">{analytics?.conversionRate || '0%'}</p>
+                  <p className="text-2xl font-bold text-slate-900 dark:text-[#F5F7F6]">{analytics?.conversionRate || '0%'}</p>
                   <p className="text-xs text-slate-500 dark:text-[#B8CDF4]">Lead Conversion Rate</p>
                 </div>
               </div>
 
               {analytics?.topLocalities?.length > 0 && (
                 <div className="bg-white dark:bg-[#112240] rounded-xl border border-slate-200 dark:border-white/5 p-6">
-                  <h2 className="text-lg font-semibold text-slate-900 dark:text-white mb-4 flex items-center gap-2"><FiMapPin /> Top Localities</h2>
+                  <h2 className="text-lg font-semibold text-slate-900 dark:text-[#F5F7F6] mb-4 flex items-center gap-2"><FiMapPin /> Top Localities</h2>
                   <div className="space-y-3">
                     {analytics.topLocalities.map((loc, i) => (
                       <div key={i} className="flex items-center gap-4">
                         <span className="text-sm font-medium text-slate-400 w-6">{i + 1}.</span>
                         <div className="flex-1">
                           <div className="flex items-center justify-between mb-1">
-                            <span className="text-sm font-medium text-slate-900 dark:text-white">{loc.name || loc._id}</span>
+                            <span className="text-sm font-medium text-slate-900 dark:text-[#F5F7F6]">{loc.name || loc._id}</span>
                             <span className="text-sm text-slate-500 dark:text-[#B8CDF4]">{loc.count} properties</span>
                           </div>
                           <div className="w-full bg-slate-100 dark:bg-slate-700 rounded-full h-2">
@@ -88,12 +88,12 @@ export default function AdminAnalytics() {
               <div className="grid lg:grid-cols-2 gap-6">
                 {analytics?.searchTrends?.length > 0 && (
                   <div className="bg-white dark:bg-[#112240] rounded-xl border border-slate-200 dark:border-white/5 p-6">
-                    <h2 className="text-lg font-semibold text-slate-900 dark:text-white mb-4 flex items-center gap-2"><FiSearch /> Search Trends</h2>
+                    <h2 className="text-lg font-semibold text-slate-900 dark:text-[#F5F7F6] mb-4 flex items-center gap-2"><FiSearch /> Search Trends</h2>
                     <div className="space-y-2">
                       {analytics.searchTrends.map((trend, i) => (
                         <div key={i} className="flex items-center justify-between p-2 bg-slate-50 dark:bg-slate-700/50 rounded-lg">
                           <span className="text-sm text-slate-700 dark:text-[#B8CDF4]">{trend.term || trend._id}</span>
-                          <span className="text-sm font-medium text-slate-900 dark:text-white">{trend.count}</span>
+                          <span className="text-sm font-medium text-slate-900 dark:text-[#F5F7F6]">{trend.count}</span>
                         </div>
                       ))}
                     </div>
@@ -102,12 +102,12 @@ export default function AdminAnalytics() {
 
                 {analytics?.leadFunnel && (
                   <div className="bg-white dark:bg-[#112240] rounded-xl border border-slate-200 dark:border-white/5 p-6">
-                    <h2 className="text-lg font-semibold text-slate-900 dark:text-white mb-4">Lead Funnel</h2>
+                    <h2 className="text-lg font-semibold text-slate-900 dark:text-[#F5F7F6] mb-4">Lead Funnel</h2>
                     <div className="space-y-3">
                       {Object.entries(analytics.leadFunnel).map(([stage, count]) => (
                         <div key={stage} className="flex items-center justify-between p-3 bg-slate-50 dark:bg-slate-700/50 rounded-lg">
                           <span className="text-sm capitalize text-slate-700 dark:text-[#B8CDF4]">{stage.replace(/_/g, ' ')}</span>
-                          <span className="text-sm font-bold text-slate-900 dark:text-white">{count}</span>
+                          <span className="text-sm font-bold text-slate-900 dark:text-[#F5F7F6]">{count}</span>
                         </div>
                       ))}
                     </div>
@@ -116,7 +116,7 @@ export default function AdminAnalytics() {
 
                 {analytics?.userGrowth?.length > 0 && (
                   <div className="bg-white dark:bg-[#112240] rounded-xl border border-slate-200 dark:border-white/5 p-6 lg:col-span-2">
-                    <h2 className="text-lg font-semibold text-slate-900 dark:text-white mb-4">User Growth</h2>
+                    <h2 className="text-lg font-semibold text-slate-900 dark:text-[#F5F7F6] mb-4">User Growth</h2>
                     <div className="grid grid-cols-7 gap-2">
                       {analytics.userGrowth.map((point, i) => (
                         <div key={i} className="text-center">

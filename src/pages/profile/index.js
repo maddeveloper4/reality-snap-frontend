@@ -77,7 +77,7 @@ export default function ProfilePage() {
 
   return (
     <div className="max-w-3xl mx-auto px-4 py-8">
-      <h1 className="text-2xl font-bold text-slate-900 dark:text-white mb-6">My Profile</h1>
+      <h1 className="text-2xl font-bold text-slate-900 dark:text-[#F5F7F6] mb-6">My Profile</h1>
 
       <div className="bg-white dark:bg-[#112240] rounded-xl border border-slate-200 dark:border-white/5 p-6 mb-6">
         <div className="flex items-center gap-4 mb-6">
@@ -93,7 +93,7 @@ export default function ProfilePage() {
             </label>
           </div>
           <div>
-            <h2 className="text-lg font-semibold text-slate-900 dark:text-white flex items-center gap-2">
+            <h2 className="text-lg font-semibold text-slate-900 dark:text-[#F5F7F6] flex items-center gap-2">
               {user.name || 'Profile Name Not Set'}
               {displayId && (
                 <span className="text-[10px] px-1.5 py-0.5 rounded bg-brand-100 text-brand-700 font-bold tracking-wider">{displayId}</span>
@@ -122,7 +122,7 @@ export default function ProfilePage() {
 
       {/* Preferences */}
       <div className="bg-white dark:bg-[#112240] rounded-xl border border-slate-200 dark:border-white/5 p-6 mb-6">
-        <h3 className="font-semibold text-slate-900 dark:text-white mb-4 flex items-center gap-2"><FiGlobe /> Preferences</h3>
+        <h3 className="font-semibold text-slate-900 dark:text-[#F5F7F6] mb-4 flex items-center gap-2"><FiGlobe /> Preferences</h3>
         <div className="grid md:grid-cols-2 gap-4">
           <div><label className="block text-sm text-slate-600 dark:text-[#B8CDF4] mb-1">Language</label><select value={prefs.language} onChange={(e) => setPrefs({ ...prefs, language: e.target.value })} className="w-full px-3 py-2 rounded-lg border border-slate-200 dark:border-white/5 bg-white dark:bg-[#112240] text-sm"><option value="en">English</option><option value="te">Telugu</option></select></div>
           <div><label className="block text-sm text-slate-600 dark:text-[#B8CDF4] mb-1">Theme</label><select value={prefs.theme} onChange={(e) => setPrefs({ ...prefs, theme: e.target.value })} className="w-full px-3 py-2 rounded-lg border border-slate-200 dark:border-white/5 bg-white dark:bg-[#112240] text-sm"><option value="system">System</option><option value="light">Light</option><option value="dark">Dark</option></select></div>
@@ -131,7 +131,7 @@ export default function ProfilePage() {
 
       {/* Notifications */}
       <div className="bg-white dark:bg-[#112240] rounded-xl border border-slate-200 dark:border-white/5 p-6 mb-6">
-        <h3 className="font-semibold text-slate-900 dark:text-white mb-4 flex items-center gap-2"><FiShield /> Notification Preferences</h3>
+        <h3 className="font-semibold text-slate-900 dark:text-[#F5F7F6] mb-4 flex items-center gap-2"><FiShield /> Notification Preferences</h3>
         <div className="space-y-3">
             <label className="flex items-center justify-between">
               <span className="text-sm text-slate-700 dark:text-[#B8CDF4]">Enable Notifications</span>

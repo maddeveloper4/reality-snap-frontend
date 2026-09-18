@@ -188,7 +188,7 @@ export default function AgentProfilePage() {
                   </div>
                 )}
                 <div>
-                  <h1 className="text-3xl font-extrabold text-slate-900 dark:text-white mb-2">Agent Profile</h1>
+                  <h1 className="text-3xl font-extrabold text-slate-900 dark:text-[#F5F7F6] mb-2">Agent Profile</h1>
                   <p className="text-slate-600 dark:text-[#B8CDF4]">Manage your agency details and team members.</p>
                 </div>
               </div>
@@ -200,7 +200,7 @@ export default function AgentProfilePage() {
             
             <div className="bg-white dark:bg-[#112240] rounded-2xl border border-slate-200 dark:border-white/5 p-8 shadow-sm mb-8">
               <div className="flex justify-between items-center mb-4">
-                <h2 className="text-xl font-bold text-slate-900 dark:text-white">Agency Information</h2>
+                <h2 className="text-xl font-bold text-slate-900 dark:text-[#F5F7F6]">Agency Information</h2>
                 <button 
                   onClick={() => setShowEditModal(true)}
                   className="text-sm font-bold text-brand-600 hover:text-brand-700"
@@ -211,19 +211,19 @@ export default function AgentProfilePage() {
               <div className="grid grid-cols-2 md:grid-cols-4 gap-4">
                 <div>
                   <label className="block text-xs text-slate-500 dark:text-[#B8CDF4] mb-1">Agency Name</label>
-                  <p className="font-semibold text-slate-900 dark:text-white">{agent.agencyName}</p>
+                  <p className="font-semibold text-slate-900 dark:text-[#F5F7F6]">{agent.agencyName}</p>
                 </div>
                 <div>
                   <label className="block text-xs text-slate-500 dark:text-[#B8CDF4] mb-1">License No.</label>
-                  <p className="font-semibold text-slate-900 dark:text-white">{agent.licenseNumber}</p>
+                  <p className="font-semibold text-slate-900 dark:text-[#F5F7F6]">{agent.licenseNumber}</p>
                 </div>
                 <div>
                   <label className="block text-xs text-slate-500 dark:text-[#B8CDF4] mb-1">City</label>
-                  <p className="font-semibold text-slate-900 dark:text-white">{agent.city || 'N/A'}</p>
+                  <p className="font-semibold text-slate-900 dark:text-[#F5F7F6]">{agent.city || 'N/A'}</p>
                 </div>
                 <div>
                   <label className="block text-xs text-slate-500 dark:text-[#B8CDF4] mb-1">Experience</label>
-                  <p className="font-semibold text-slate-900 dark:text-white">{agent.experienceYears} Years</p>
+                  <p className="font-semibold text-slate-900 dark:text-[#F5F7F6]">{agent.experienceYears} Years</p>
                 </div>
               </div>
             </div>
@@ -231,7 +231,7 @@ export default function AgentProfilePage() {
             <div className="bg-white dark:bg-[#112240] rounded-2xl border border-slate-200 dark:border-white/5 p-8 shadow-sm">
               <div className="flex justify-between items-center mb-6">
                 <div>
-                  <h2 className="text-xl font-bold text-slate-900 dark:text-white flex items-center gap-2">
+                  <h2 className="text-xl font-bold text-slate-900 dark:text-[#F5F7F6] flex items-center gap-2">
                     <FiUsers className="text-brand-600" /> Team Members
                   </h2>
                   <p className="text-sm text-slate-500 dark:text-[#B8CDF4]">Add agents that work under your agency</p>
@@ -259,7 +259,7 @@ export default function AgentProfilePage() {
                         <label className="block text-xs font-bold text-slate-700 dark:text-[#B8CDF4] mb-1.5">Name</label>
                         <input 
                           type="text" 
-                          className="w-full px-3 py-2 bg-slate-50 dark:bg-[#112240] border border-slate-200 dark:border-white/5 rounded-lg text-sm focus:outline-none focus:border-brand-500 dark:text-white"
+                          className="w-full px-3 py-2 bg-slate-50 dark:bg-[#112240] border border-slate-200 dark:border-white/5 rounded-lg text-sm focus:outline-none focus:border-brand-500 dark:text-[#F5F7F6]"
                           value={member.name}
                           onChange={e => handleUpdateMember(idx, 'name', e.target.value)}
                           placeholder="Full Name"
@@ -269,7 +269,7 @@ export default function AgentProfilePage() {
                         <label className="block text-xs font-bold text-slate-700 dark:text-[#B8CDF4] mb-1.5">Designation</label>
                         <input 
                           type="text" 
-                          className="w-full px-3 py-2 bg-slate-50 dark:bg-[#112240] border border-slate-200 dark:border-white/5 rounded-lg text-sm focus:outline-none focus:border-brand-500 dark:text-white"
+                          className="w-full px-3 py-2 bg-slate-50 dark:bg-[#112240] border border-slate-200 dark:border-white/5 rounded-lg text-sm focus:outline-none focus:border-brand-500 dark:text-[#F5F7F6]"
                           value={member.designation}
                           onChange={e => handleUpdateMember(idx, 'designation', e.target.value)}
                           placeholder="e.g. Senior Broker"
@@ -279,7 +279,7 @@ export default function AgentProfilePage() {
                         <label className="block text-xs font-bold text-slate-700 dark:text-[#B8CDF4] mb-1.5">Email</label>
                         <input 
                           type="email" 
-                          className="w-full px-3 py-2 bg-slate-50 dark:bg-[#112240] border border-slate-200 dark:border-white/5 rounded-lg text-sm focus:outline-none focus:border-brand-500 dark:text-white"
+                          className="w-full px-3 py-2 bg-slate-50 dark:bg-[#112240] border border-slate-200 dark:border-white/5 rounded-lg text-sm focus:outline-none focus:border-brand-500 dark:text-[#F5F7F6]"
                           value={member.email}
                           onChange={e => handleUpdateMember(idx, 'email', e.target.value)}
                           placeholder="Email Address"
@@ -289,7 +289,7 @@ export default function AgentProfilePage() {
                         <label className="block text-xs font-bold text-slate-700 dark:text-[#B8CDF4] mb-1.5">Phone</label>
                         <input 
                           type="text" 
-                          className="w-full px-3 py-2 bg-slate-50 dark:bg-[#112240] border border-slate-200 dark:border-white/5 rounded-lg text-sm focus:outline-none focus:border-brand-500 dark:text-white"
+                          className="w-full px-3 py-2 bg-slate-50 dark:bg-[#112240] border border-slate-200 dark:border-white/5 rounded-lg text-sm focus:outline-none focus:border-brand-500 dark:text-[#F5F7F6]"
                           value={member.phone}
                           onChange={e => handleUpdateMember(idx, 'phone', e.target.value)}
                           placeholder="Phone Number"
@@ -327,7 +327,7 @@ export default function AgentProfilePage() {
         <div className="fixed inset-0 z-[9999] flex items-center justify-center p-4 bg-black/60 backdrop-blur-sm">
           <div className="bg-white dark:bg-[#112240] rounded-2xl w-full max-w-2xl overflow-hidden shadow-2xl flex flex-col max-h-[90vh]">
             <div className="flex justify-between items-center p-6 border-b border-slate-100 dark:border-white/5">
-              <h3 className="font-bold text-xl text-slate-900 dark:text-white">Edit Agency Info</h3>
+              <h3 className="font-bold text-xl text-slate-900 dark:text-[#F5F7F6]">Edit Agency Info</h3>
               <button onClick={() => setShowEditModal(false)} className="text-slate-400 hover:text-slate-600 dark:hover:text-slate-200 transition-colors">
                 <svg className="w-6 h-6" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M6 18L18 6M6 6l12 12" /></svg>
               </button>
@@ -378,40 +378,40 @@ export default function AgentProfilePage() {
                 <div className="grid grid-cols-2 gap-4">
                   <div>
                     <label className="block text-sm font-medium text-slate-700 dark:text-[#B8CDF4] mb-1">Agency Name</label>
-                    <input required type="text" value={editForm.agencyName || ''} onChange={(e) => setEditForm({...editForm, agencyName: e.target.value})} className="w-full px-4 py-2 bg-slate-50 dark:bg-[#112240] border border-slate-200 dark:border-white/5 rounded-lg focus:outline-none focus:ring-2 focus:ring-brand-500 text-slate-900 dark:text-white" />
+                    <input required type="text" value={editForm.agencyName || ''} onChange={(e) => setEditForm({...editForm, agencyName: e.target.value})} className="w-full px-4 py-2 bg-slate-50 dark:bg-[#112240] border border-slate-200 dark:border-white/5 rounded-lg focus:outline-none focus:ring-2 focus:ring-brand-500 text-slate-900 dark:text-[#F5F7F6]" />
                   </div>
                   <div>
                     <label className="block text-sm font-medium text-slate-700 dark:text-[#B8CDF4] mb-1">License Number</label>
-                    <input type="text" value={editForm.licenseNumber || ''} onChange={(e) => setEditForm({...editForm, licenseNumber: e.target.value})} className="w-full px-4 py-2 bg-slate-50 dark:bg-[#112240] border border-slate-200 dark:border-white/5 rounded-lg focus:outline-none focus:ring-2 focus:ring-brand-500 text-slate-900 dark:text-white" />
+                    <input type="text" value={editForm.licenseNumber || ''} onChange={(e) => setEditForm({...editForm, licenseNumber: e.target.value})} className="w-full px-4 py-2 bg-slate-50 dark:bg-[#112240] border border-slate-200 dark:border-white/5 rounded-lg focus:outline-none focus:ring-2 focus:ring-brand-500 text-slate-900 dark:text-[#F5F7F6]" />
                   </div>
                 </div>
                 
                 <div>
                   <label className="block text-sm font-medium text-slate-700 dark:text-[#B8CDF4] mb-1">Description</label>
-                  <textarea rows="3" value={editForm.description || ''} onChange={(e) => setEditForm({...editForm, description: e.target.value})} className="w-full px-4 py-2 bg-slate-50 dark:bg-[#112240] border border-slate-200 dark:border-white/5 rounded-lg focus:outline-none focus:ring-2 focus:ring-brand-500 text-slate-900 dark:text-white" />
+                  <textarea rows="3" value={editForm.description || ''} onChange={(e) => setEditForm({...editForm, description: e.target.value})} className="w-full px-4 py-2 bg-slate-50 dark:bg-[#112240] border border-slate-200 dark:border-white/5 rounded-lg focus:outline-none focus:ring-2 focus:ring-brand-500 text-slate-900 dark:text-[#F5F7F6]" />
                 </div>
                 
                 <div className="grid grid-cols-2 gap-4">
                   <div>
                     <label className="block text-sm font-medium text-slate-700 dark:text-[#B8CDF4] mb-1">Service Areas (comma separated)</label>
-                    <input type="text" value={Array.isArray(editForm.serviceAreas) ? editForm.serviceAreas.join(', ') : editForm.serviceAreas || ''} onChange={(e) => setEditForm({...editForm, serviceAreas: e.target.value})} placeholder="e.g. Kondapur, Gachibowli" className="w-full px-4 py-2 bg-slate-50 dark:bg-[#112240] border border-slate-200 dark:border-white/5 rounded-lg focus:outline-none focus:ring-2 focus:ring-brand-500 text-slate-900 dark:text-white" />
+                    <input type="text" value={Array.isArray(editForm.serviceAreas) ? editForm.serviceAreas.join(', ') : editForm.serviceAreas || ''} onChange={(e) => setEditForm({...editForm, serviceAreas: e.target.value})} placeholder="e.g. Kondapur, Gachibowli" className="w-full px-4 py-2 bg-slate-50 dark:bg-[#112240] border border-slate-200 dark:border-white/5 rounded-lg focus:outline-none focus:ring-2 focus:ring-brand-500 text-slate-900 dark:text-[#F5F7F6]" />
                   </div>
                   <div>
                     <label className="block text-sm font-medium text-slate-700 dark:text-[#B8CDF4] mb-1">Languages (comma separated)</label>
-                    <input type="text" value={Array.isArray(editForm.languages) ? editForm.languages.join(', ') : editForm.languages || ''} onChange={(e) => setEditForm({...editForm, languages: e.target.value})} placeholder="e.g. English, Telugu, Hindi" className="w-full px-4 py-2 bg-slate-50 dark:bg-[#112240] border border-slate-200 dark:border-white/5 rounded-lg focus:outline-none focus:ring-2 focus:ring-brand-500 text-slate-900 dark:text-white" />
+                    <input type="text" value={Array.isArray(editForm.languages) ? editForm.languages.join(', ') : editForm.languages || ''} onChange={(e) => setEditForm({...editForm, languages: e.target.value})} placeholder="e.g. English, Telugu, Hindi" className="w-full px-4 py-2 bg-slate-50 dark:bg-[#112240] border border-slate-200 dark:border-white/5 rounded-lg focus:outline-none focus:ring-2 focus:ring-brand-500 text-slate-900 dark:text-[#F5F7F6]" />
                   </div>
                 </div>
 
                 <div className="pt-4 border-t border-slate-100 dark:border-white/5">
-                  <h4 className="text-sm font-bold text-slate-900 dark:text-white mb-3">Social Links</h4>
+                  <h4 className="text-sm font-bold text-slate-900 dark:text-[#F5F7F6] mb-3">Social Links</h4>
                   <div className="grid grid-cols-2 gap-4">
                     <div>
                       <label className="block text-xs font-medium text-slate-700 dark:text-[#B8CDF4] mb-1">LinkedIn</label>
-                      <input type="url" value={editForm.socialLinks?.linkedin || ''} onChange={(e) => setEditForm({...editForm, socialLinks: {...editForm.socialLinks, linkedin: e.target.value}})} className="w-full px-4 py-2 bg-slate-50 dark:bg-[#112240] border border-slate-200 dark:border-white/5 rounded-lg text-sm text-slate-900 dark:text-white" />
+                      <input type="url" value={editForm.socialLinks?.linkedin || ''} onChange={(e) => setEditForm({...editForm, socialLinks: {...editForm.socialLinks, linkedin: e.target.value}})} className="w-full px-4 py-2 bg-slate-50 dark:bg-[#112240] border border-slate-200 dark:border-white/5 rounded-lg text-sm text-slate-900 dark:text-[#F5F7F6]" />
                     </div>
                     <div>
                       <label className="block text-xs font-medium text-slate-700 dark:text-[#B8CDF4] mb-1">Facebook</label>
-                      <input type="url" value={editForm.socialLinks?.facebook || ''} onChange={(e) => setEditForm({...editForm, socialLinks: {...editForm.socialLinks, facebook: e.target.value}})} className="w-full px-4 py-2 bg-slate-50 dark:bg-[#112240] border border-slate-200 dark:border-white/5 rounded-lg text-sm text-slate-900 dark:text-white" />
+                      <input type="url" value={editForm.socialLinks?.facebook || ''} onChange={(e) => setEditForm({...editForm, socialLinks: {...editForm.socialLinks, facebook: e.target.value}})} className="w-full px-4 py-2 bg-slate-50 dark:bg-[#112240] border border-slate-200 dark:border-white/5 rounded-lg text-sm text-slate-900 dark:text-[#F5F7F6]" />
                     </div>
                   </div>
                 </div>

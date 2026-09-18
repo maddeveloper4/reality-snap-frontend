@@ -23,7 +23,7 @@ export default function PropertyFiltersPanel({ filters, setFilters, handleFilter
     <div className="bg-white dark:bg-[#112240] rounded-2xl shadow-[0_4px_24px_rgba(0,0,0,0.07)] border border-slate-200 dark:border-white/5 overflow-hidden">
       {/* Header */}
       <div className="flex items-center justify-between px-5 py-4 border-b border-slate-100 dark:border-white/5">
-        <h3 className="text-[15px] font-extrabold text-[#1D293D] dark:text-white">Filters</h3>
+        <h3 className="text-[15px] font-extrabold text-[#1D293D] dark:text-[#F5F7F6]">Filters</h3>
         <button onClick={clearAll} className="text-[12px] font-bold text-[#0E9B00] hover:underline">Clear All</button>
       </div>
 
@@ -39,7 +39,7 @@ export default function PropertyFiltersPanel({ filters, setFilters, handleFilter
               onChange={(e) => setFilters({ ...filters, isVerified: e.target.checked ? 'true' : '' })}
               className="w-4 h-4 rounded text-[#0E9B00] focus:ring-[#0E9B00] border-slate-300"
             />
-            <span className="text-[13px] font-medium text-[#1D293D] dark:text-white">Verified Only</span>
+            <span className="text-[13px] font-medium text-[#1D293D] dark:text-[#F5F7F6]">Verified Only</span>
           </label>
         </div>
 

@@ -41,13 +41,13 @@ export default function AdminSubscriptions() {
         <AdminSidebar />
 
         <main className="flex-1 p-6">
-          <h1 className="text-2xl font-bold text-slate-900 dark:text-white mb-6">Subscriptions</h1>
+          <h1 className="text-2xl font-bold text-slate-900 dark:text-[#F5F7F6] mb-6">Subscriptions</h1>
 
           <div className="grid sm:grid-cols-4 gap-4 mb-6">
             {['free', 'silver', 'gold', 'platinum'].map((plan) => (
               <div key={plan} className="bg-white dark:bg-[#112240] rounded-xl border border-slate-200 dark:border-white/5 p-5">
                 <p className="text-sm text-slate-500 dark:text-[#B8CDF4] capitalize">{plan}</p>
-                <p className="text-2xl font-bold text-slate-900 dark:text-white">{planCounts[plan] || 0}</p>
+                <p className="text-2xl font-bold text-slate-900 dark:text-[#F5F7F6]">{planCounts[plan] || 0}</p>
               </div>
             ))}
           </div>
@@ -71,10 +71,10 @@ export default function AdminSubscriptions() {
                   return (
                   <tr key={sub._id} className="border-b border-slate-100 dark:border-white/5/50">
                     <td className="px-4 py-3">
-                      <div className="font-medium text-slate-900 dark:text-white">{sub.user?.name || 'N/A'}</div>
+                      <div className="font-medium text-slate-900 dark:text-[#F5F7F6]">{sub.user?.name || 'N/A'}</div>
                       <div className="text-xs text-slate-500 dark:text-[#B8CDF4]">{sub.user?.email || 'N/A'}</div>
                     </td>
-                    <td className="px-4 py-3 capitalize font-medium text-slate-900 dark:text-white">{subPlan}</td>
+                    <td className="px-4 py-3 capitalize font-medium text-slate-900 dark:text-[#F5F7F6]">{subPlan}</td>
                     <td className="px-4 py-3">
                       <span className={`px-2 py-0.5 text-xs rounded-full font-medium ${subStatus === 'active' ? 'bg-green-100 text-green-700' : subStatus === 'expired' ? 'bg-red-100 text-red-700' : 'bg-slate-100 dark:bg-[#112240] text-slate-700 dark:text-[#B8CDF4]'}`}>{subStatus}</span>
                     </td>

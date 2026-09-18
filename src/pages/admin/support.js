@@ -115,7 +115,7 @@ export default function AdminSupportPage() {
         <main className="flex-1 p-6">
           <div className="mb-8 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
         <div>
-          <h1 className="text-2xl font-bold text-slate-900 dark:text-white mb-1">Support Tickets</h1>
+          <h1 className="text-2xl font-bold text-slate-900 dark:text-[#F5F7F6] mb-1">Support Tickets</h1>
           <p className="text-sm text-slate-500 dark:text-[#B8CDF4]">Manage and respond to user inquiries.</p>
         </div>
         
@@ -195,11 +195,11 @@ export default function AdminSupportPage() {
                 filteredTickets.map((ticket) => (
                   <tr key={ticket._id} className="hover:bg-slate-50 dark:hover:bg-slate-700/30 transition-colors">
                     <td className="px-6 py-4">
-                      <div className="font-medium text-slate-900 dark:text-white">{ticket.name}</div>
+                      <div className="font-medium text-slate-900 dark:text-[#F5F7F6]">{ticket.name}</div>
                       <div className="text-xs text-slate-500 dark:text-[#B8CDF4]">{ticket.email}</div>
                     </td>
                     <td className="px-6 py-4">
-                      <div className="font-medium text-slate-900 dark:text-white truncate max-w-xs">{ticket.subject}</div>
+                      <div className="font-medium text-slate-900 dark:text-[#F5F7F6] truncate max-w-xs">{ticket.subject}</div>
                     </td>
                     <td className="px-6 py-4 text-slate-600 dark:text-[#B8CDF4] capitalize">
                       {ticket.category?.replace(/_/g, ' ')}
@@ -285,7 +285,7 @@ export default function AdminSupportPage() {
             {/* Header */}
             <div className="flex items-center justify-between p-6 border-b border-slate-200 dark:border-white/5">
               <div>
-                <h2 className="text-xl font-bold text-slate-900 dark:text-white mb-1">{selectedTicket.subject}</h2>
+                <h2 className="text-xl font-bold text-slate-900 dark:text-[#F5F7F6] mb-1">{selectedTicket.subject}</h2>
                 <div className="flex items-center gap-3 text-sm text-slate-500 dark:text-[#B8CDF4]">
                   <span>#{selectedTicket._id.slice(-6).toUpperCase()}</span>
                   <span className={`px-2 py-0.5 rounded-full text-xs font-medium capitalize ${getStatusColor(selectedTicket.status)}`}>
@@ -313,7 +313,7 @@ export default function AdminSupportPage() {
 
               {selectedTicket.responses?.map((msg, i) => (
                 <div key={i} className={`flex flex-col ${msg.senderType === 'admin' ? 'items-end' : 'items-start'}`}>
-                  <div className={`max-w-[80%] rounded-2xl p-4 ${msg.senderType === 'admin' ? 'bg-brand-600 text-white rounded-br-sm' : 'bg-slate-100 dark:bg-slate-700 text-slate-900 dark:text-white rounded-bl-sm'}`}>
+                  <div className={`max-w-[80%] rounded-2xl p-4 ${msg.senderType === 'admin' ? 'bg-brand-600 text-white rounded-br-sm' : 'bg-slate-100 dark:bg-slate-700 text-slate-900 dark:text-[#F5F7F6] rounded-bl-sm'}`}>
                     <div className="text-xs opacity-70 mb-1 font-medium">{msg.senderType === 'admin' ? 'Support Team' : (msg.senderName || selectedTicket.name || 'User')}</div>
                     <p className="text-sm whitespace-pre-wrap">{msg.message}</p>
                   </div>

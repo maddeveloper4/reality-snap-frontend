@@ -16,7 +16,7 @@ export default function AdminLeads() {
           header: 'Lead Details',
           render: (lead) => (
             <div className="min-w-[200px]">
-              <div className="font-medium text-ink-900 dark:text-white">{lead.name}</div>
+              <div className="font-medium text-ink-900 dark:text-[#F5F7F6]">{lead.name}</div>
               <div className="flex items-center gap-3 mt-1 text-xs text-ink-500">
                 <span className="flex items-center gap-1"><FiMail /> {lead.email || '—'}</span>
                 <span className="flex items-center gap-1"><FiPhone /> {lead.phone || '—'}</span>

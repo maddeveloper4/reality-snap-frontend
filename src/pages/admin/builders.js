@@ -16,7 +16,7 @@ export default function AdminBuilders() {
           header: 'Builder Info',
           render: (b) => (
             <div className="min-w-[200px]">
-              <div className="font-bold text-slate-900 dark:text-white flex items-center gap-1.5">
+              <div className="font-bold text-slate-900 dark:text-[#F5F7F6] flex items-center gap-1.5">
                 <span className="line-clamp-1">{b.name}</span>
                 {b.isVerified && <span title="Verified Builder" className="w-4 h-4 bg-blue-100 text-blue-600 rounded-full inline-flex items-center justify-center text-[10px] shrink-0">✓</span>}
               </div>
@@ -31,7 +31,7 @@ export default function AdminBuilders() {
           header: 'Contact',
           render: (b) => (
             <div className="text-sm">
-              <div className="text-slate-900 dark:text-white">{b.contactEmail || '—'}</div>
+              <div className="text-slate-900 dark:text-[#F5F7F6]">{b.contactEmail || '—'}</div>
               <div className="text-slate-500 dark:text-[#B8CDF4] text-xs">{b.contactPhone || '—'}</div>
             </div>
           ),
@@ -41,7 +41,7 @@ export default function AdminBuilders() {
           header: 'Projects',
           render: (b) => (
             <div className="text-sm text-slate-700 dark:text-[#B8CDF4]">
-              <span className="font-medium text-slate-900 dark:text-white">{b.totalProjects ?? '—'}</span> Total
+              <span className="font-medium text-slate-900 dark:text-[#F5F7F6]">{b.totalProjects ?? '—'}</span> Total
               <div className="text-xs text-slate-500 dark:text-[#B8CDF4]">
                 {b.completedProjects ?? '0'} comp • {b.ongoingProjects ?? '0'} on-g
               </div>
@@ -53,7 +53,7 @@ export default function AdminBuilders() {
           header: 'Reputation',
           render: (b) => (
             <div className="text-sm">
-              <div className="flex items-center gap-1 font-medium text-slate-900 dark:text-white">
+              <div className="flex items-center gap-1 font-medium text-slate-900 dark:text-[#F5F7F6]">
                 ⭐ {b.rating ? Number(b.rating).toFixed(1) : '—'}
               </div>
               <div className="text-xs text-slate-500 dark:text-[#B8CDF4] flex gap-2">

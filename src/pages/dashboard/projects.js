@@ -59,7 +59,7 @@ export default function DashboardProjects() {
   return (
     <div className="max-w-7xl mx-auto px-4 py-8">
       <main className="min-w-0">
-          <h1 className="text-2xl font-bold text-ink-900 dark:text-white mb-6">My Projects</h1>
+          <h1 className="text-2xl font-bold text-ink-900 dark:text-[#F5F7F6] mb-6">My Projects</h1>
 
           <div className="rounded-2xl border border-ink-100 dark:border-white/10 bg-white dark:bg-[var(--card)] overflow-hidden">
             {loading ? (
@@ -91,7 +91,7 @@ export default function DashboardProjects() {
                     {projects.map((p) => (
                       <tr key={p._id} className="border-b border-ink-100/70 dark:border-white/5 hover:bg-ink-50/60 dark:hover:bg-white dark:bg-[#0D1931]">
                         <td className="px-4 py-3">
-                          <div className="font-medium text-ink-900 dark:text-white line-clamp-1">{p.name}</div>
+                          <div className="font-medium text-ink-900 dark:text-[#F5F7F6] line-clamp-1">{p.name}</div>
                           <div className="text-xs text-ink-400">
                             {[p.address?.locality, p.address?.city].filter(Boolean).join(', ') || '—'}
                           </div>
@@ -101,7 +101,7 @@ export default function DashboardProjects() {
                             {String(p.constructionStatus || p.status || 'unknown').replace(/_/g, ' ')}
                           </span>
                         </td>
-                        <td className="px-4 py-3 font-medium text-ink-900 dark:text-white">{priceRange(p)}</td>
+                        <td className="px-4 py-3 font-medium text-ink-900 dark:text-[#F5F7F6]">{priceRange(p)}</td>
                         <td className="px-4 py-3 text-ink-500">{p.totalUnits ?? '—'}</td>
                         <td className="px-4 py-3">
                           <div className="flex justify-end">

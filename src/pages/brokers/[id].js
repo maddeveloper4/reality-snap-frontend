@@ -344,7 +344,7 @@ export default function BrokerDetailPage() {
 
                   <form onSubmit={handleContactSubmit} className="space-y-4">
                     <div>
-                      <label className="block text-[14px] font-bold text-[#091638] dark:text-white mb-1.5">Name</label>
+                      <label className="block text-[14px] font-bold text-[#091638] dark:text-[#F5F7F6] mb-1.5">Name</label>
                       <input
                         type="text"
                         required
@@ -355,7 +355,7 @@ export default function BrokerDetailPage() {
                       />
                     </div>
                     <div>
-                      <label className="block text-[14px] font-bold text-[#091638] dark:text-white mb-1.5">Email</label>
+                      <label className="block text-[14px] font-bold text-[#091638] dark:text-[#F5F7F6] mb-1.5">Email</label>
                       <input
                         type="email"
                         required
@@ -366,7 +366,7 @@ export default function BrokerDetailPage() {
                       />
                     </div>
                     <div>
-                      <label className="block text-[14px] font-bold text-[#091638] dark:text-white mb-1.5">Phone Number</label>
+                      <label className="block text-[14px] font-bold text-[#091638] dark:text-[#F5F7F6] mb-1.5">Phone Number</label>
                       <input
                         type="tel"
                         required
@@ -377,7 +377,7 @@ export default function BrokerDetailPage() {
                       />
                     </div>
                     <div>
-                      <label className="block text-[14px] font-bold text-[#091638] dark:text-white mb-1.5">Message</label>
+                      <label className="block text-[14px] font-bold text-[#091638] dark:text-[#F5F7F6] mb-1.5">Message</label>
                       <textarea
                         required
                         placeholder="Your message"
@@ -614,12 +614,12 @@ export default function BrokerDetailPage() {
         <div className="fixed inset-0 z-[9999] flex items-center justify-center p-4 bg-black/50 backdrop-blur-sm" onClick={() => setShowReviewModal(false)}>
           <div className="bg-white dark:bg-[#112240] rounded-2xl shadow-2xl w-full max-w-md p-6 relative" onClick={(e) => e.stopPropagation()}>
             <button onClick={() => setShowReviewModal(false)} className="absolute top-4 right-4 text-slate-400 hover:text-slate-700 dark:hover:text-white"><FiX size={20} /></button>
-            <h3 className="text-xl font-bold text-[#1D293D] dark:text-white mb-1">Write a Review</h3>
+            <h3 className="text-xl font-bold text-[#1D293D] dark:text-[#F5F7F6] mb-1">Write a Review</h3>
             <p className="text-sm text-slate-500 mb-6">Share your experience working with {agent?.name}</p>
 
             <form onSubmit={submitReview} className="space-y-4">
               <div>
-                <label className="block text-sm font-bold text-[#1D293D] dark:text-white mb-2">Your Rating *</label>
+                <label className="block text-sm font-bold text-[#1D293D] dark:text-[#F5F7F6] mb-2">Your Rating *</label>
                 <div className="flex gap-1">
                   {[1,2,3,4,5].map((star) => (
                     <button key={star} type="button" onMouseEnter={() => setHoverRating(star)} onMouseLeave={() => setHoverRating(0)} onClick={() => setReviewForm({ ...reviewForm, rating: star })}>
@@ -630,14 +630,14 @@ export default function BrokerDetailPage() {
               </div>
               {/* Title */}
               <div>
-                <label className="block text-sm font-bold text-[#1D293D] dark:text-white mb-1">Review Title</label>
+                <label className="block text-sm font-bold text-[#1D293D] dark:text-[#F5F7F6] mb-1">Review Title</label>
                 <input type="text" placeholder="e.g. Excellent Experience" value={reviewForm.title} onChange={(e) => setReviewForm({ ...reviewForm, title: e.target.value })} className="w-full px-4 py-2.5 rounded-xl border border-slate-200 dark:border-white/5 bg-slate-50 dark:bg-[#112240] text-sm focus:outline-none focus:border-[#0E9B00]" />
               </div>
 
               <div className="grid grid-cols-2 gap-4">
                 {/* Project */}
                 <div>
-                  <label className="block text-sm font-bold text-[#1D293D] dark:text-white mb-1">Project/Service</label>
+                  <label className="block text-sm font-bold text-[#1D293D] dark:text-[#F5F7F6] mb-1">Project/Service</label>
                   <select value={reviewForm.project} onChange={(e) => setReviewForm({ ...reviewForm, project: e.target.value })} className="w-full px-4 py-2.5 rounded-xl border border-slate-200 dark:border-white/5 bg-slate-50 dark:bg-[#112240] text-sm focus:outline-none focus:border-[#0E9B00]">
                     <option value="">Select a property/project...</option>
                     {listings.map((listing) => (
@@ -650,7 +650,7 @@ export default function BrokerDetailPage() {
                 </div>
                 {/* Date */}
                 <div className="relative">
-                  <label className="block text-sm font-bold text-[#1D293D] dark:text-white mb-1">Completion Date</label>
+                  <label className="block text-sm font-bold text-[#1D293D] dark:text-[#F5F7F6] mb-1">Completion Date</label>
                   <DatePicker
                     selected={reviewForm.completedDate}
                     onChange={(date) => setReviewForm({ ...reviewForm, completedDate: date })}
@@ -666,7 +666,7 @@ export default function BrokerDetailPage() {
 
               {/* Comment */}
               <div>
-                <label className="block text-sm font-bold text-[#1D293D] dark:text-white mb-1">Your Review *</label>
+                <label className="block text-sm font-bold text-[#1D293D] dark:text-[#F5F7F6] mb-1">Your Review *</label>
                 <textarea required rows={4} placeholder="Tell others about your experience..." value={reviewForm.comment} onChange={(e) => setReviewForm({ ...reviewForm, comment: e.target.value })} className="w-full px-4 py-2.5 rounded-xl border border-slate-200 dark:border-white/5 bg-slate-50 dark:bg-[#112240] text-sm focus:outline-none focus:border-[#0E9B00] resize-none" />
               </div>
               <button type="submit" disabled={submittingReview || !reviewForm.rating} className="w-full py-3 bg-[#0E9B00] text-white font-bold rounded-xl hover:bg-[#0F7715] transition-colors disabled:opacity-50 disabled:cursor-not-allowed">

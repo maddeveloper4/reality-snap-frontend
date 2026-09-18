@@ -155,7 +155,7 @@ export default function BuilderVerificationPage() {
                 
         <main className="flex-1 p-6 md:p-10 border-l border-slate-200 dark:border-white/5">
           <div className="max-w-2xl mx-auto">
-            <h1 className="text-3xl font-extrabold text-slate-900 dark:text-white mb-2">Builder Profile Setup</h1>
+            <h1 className="text-3xl font-extrabold text-slate-900 dark:text-[#F5F7F6] mb-2">Builder Profile Setup</h1>
             <p className="text-slate-600 dark:text-[#B8CDF4] mb-8">Set up your developer profile to list new residential and commercial projects.</p>
             
             {hasProfile && !isEditing ? (
@@ -181,7 +181,7 @@ export default function BuilderVerificationPage() {
                     <FiBriefcase size={24} />
                   </div>
                   <div>
-                    <h2 className="text-lg font-bold text-slate-900 dark:text-white">Developer Details</h2>
+                    <h2 className="text-lg font-bold text-slate-900 dark:text-[#F5F7F6]">Developer Details</h2>
                     <p className="text-sm text-slate-500 dark:text-[#B8CDF4]">Provide your company's credentials and history.</p>
                   </div>
                 </div>
@@ -194,7 +194,7 @@ export default function BuilderVerificationPage() {
                       required
                       value={form.name} 
                       onChange={e => setForm({...form, name: e.target.value})} 
-                      className="w-full px-4 py-3 rounded-xl border border-slate-200 dark:border-white/5 focus:border-brand-500 focus:ring-1 focus:ring-brand-500 dark:bg-[#112240] dark:border-white/5 dark:text-white"
+                      className="w-full px-4 py-3 rounded-xl border border-slate-200 dark:border-white/5 focus:border-brand-500 focus:ring-1 focus:ring-brand-500 dark:bg-[#112240] dark:border-white/5 dark:text-[#F5F7F6]"
                       placeholder="e.g. Prestige Group"
                     />
                   </div>
@@ -209,7 +209,7 @@ export default function BuilderVerificationPage() {
                         max={new Date().getFullYear()}
                         value={form.establishedYear} 
                         onChange={e => setForm({...form, establishedYear: e.target.value})} 
-                        className="w-full px-4 py-3 rounded-xl border border-slate-200 dark:border-white/5 focus:border-brand-500 focus:ring-1 focus:ring-brand-500 dark:bg-[#112240] dark:border-white/5 dark:text-white"
+                        className="w-full px-4 py-3 rounded-xl border border-slate-200 dark:border-white/5 focus:border-brand-500 focus:ring-1 focus:ring-brand-500 dark:bg-[#112240] dark:border-white/5 dark:text-[#F5F7F6]"
                         placeholder="e.g. 1986"
                       />
                     </div>
@@ -220,7 +220,7 @@ export default function BuilderVerificationPage() {
                         required
                         value={form.city} 
                         onChange={e => setForm({...form, city: e.target.value})} 
-                        className="w-full px-4 py-3 rounded-xl border border-slate-200 dark:border-white/5 focus:border-brand-500 focus:ring-1 focus:ring-brand-500 dark:bg-[#112240] dark:border-white/5 dark:text-white"
+                        className="w-full px-4 py-3 rounded-xl border border-slate-200 dark:border-white/5 focus:border-brand-500 focus:ring-1 focus:ring-brand-500 dark:bg-[#112240] dark:border-white/5 dark:text-[#F5F7F6]"
                         placeholder="e.g. Bengaluru"
                       />
                     </div>
@@ -234,7 +234,7 @@ export default function BuilderVerificationPage() {
                         required
                         value={form.contactEmail} 
                         onChange={e => setForm({...form, contactEmail: e.target.value})} 
-                        className="w-full px-4 py-3 rounded-xl border border-slate-200 dark:border-white/5 focus:border-brand-500 focus:ring-1 focus:ring-brand-500 dark:bg-[#112240] dark:border-white/5 dark:text-white"
+                        className="w-full px-4 py-3 rounded-xl border border-slate-200 dark:border-white/5 focus:border-brand-500 focus:ring-1 focus:ring-brand-500 dark:bg-[#112240] dark:border-white/5 dark:text-[#F5F7F6]"
                         placeholder="e.g. sales@prestige.com"
                       />
                     </div>
@@ -245,7 +245,7 @@ export default function BuilderVerificationPage() {
                         required
                         value={form.contactPhone} 
                         onChange={e => setForm({...form, contactPhone: e.target.value})} 
-                        className="w-full px-4 py-3 rounded-xl border border-slate-200 dark:border-white/5 focus:border-brand-500 focus:ring-1 focus:ring-brand-500 dark:bg-[#112240] dark:border-white/5 dark:text-white"
+                        className="w-full px-4 py-3 rounded-xl border border-slate-200 dark:border-white/5 focus:border-brand-500 focus:ring-1 focus:ring-brand-500 dark:bg-[#112240] dark:border-white/5 dark:text-[#F5F7F6]"
                         placeholder="e.g. +91 9999900000"
                       />
                     </div>
@@ -257,7 +257,7 @@ export default function BuilderVerificationPage() {
                       type="url" 
                       value={form.website} 
                       onChange={e => setForm({...form, website: e.target.value})} 
-                      className="w-full px-4 py-3 rounded-xl border border-slate-200 dark:border-white/5 focus:border-brand-500 focus:ring-1 focus:ring-brand-500 dark:bg-[#112240] dark:border-white/5 dark:text-white"
+                      className="w-full px-4 py-3 rounded-xl border border-slate-200 dark:border-white/5 focus:border-brand-500 focus:ring-1 focus:ring-brand-500 dark:bg-[#112240] dark:border-white/5 dark:text-[#F5F7F6]"
                       placeholder="e.g. https://www.prestigegroup.com"
                     />
                   </div>
@@ -270,7 +270,7 @@ export default function BuilderVerificationPage() {
                         min="0"
                         value={form.totalProjects} 
                         onChange={e => setForm({...form, totalProjects: Number(e.target.value)})} 
-                        className="w-full px-4 py-3 rounded-xl border border-slate-200 dark:border-white/5 focus:border-brand-500 focus:ring-1 focus:ring-brand-500 dark:bg-[#112240] dark:border-white/5 dark:text-white"
+                        className="w-full px-4 py-3 rounded-xl border border-slate-200 dark:border-white/5 focus:border-brand-500 focus:ring-1 focus:ring-brand-500 dark:bg-[#112240] dark:border-white/5 dark:text-[#F5F7F6]"
                       />
                     </div>
                     <div>
@@ -280,7 +280,7 @@ export default function BuilderVerificationPage() {
                         min="0"
                         value={form.completedProjects} 
                         onChange={e => setForm({...form, completedProjects: Number(e.target.value)})} 
-                        className="w-full px-4 py-3 rounded-xl border border-slate-200 dark:border-white/5 focus:border-brand-500 focus:ring-1 focus:ring-brand-500 dark:bg-[#112240] dark:border-white/5 dark:text-white"
+                        className="w-full px-4 py-3 rounded-xl border border-slate-200 dark:border-white/5 focus:border-brand-500 focus:ring-1 focus:ring-brand-500 dark:bg-[#112240] dark:border-white/5 dark:text-[#F5F7F6]"
                       />
                     </div>
                     <div>
@@ -290,7 +290,7 @@ export default function BuilderVerificationPage() {
                         min="0"
                         value={form.ongoingProjects} 
                         onChange={e => setForm({...form, ongoingProjects: Number(e.target.value)})} 
-                        className="w-full px-4 py-3 rounded-xl border border-slate-200 dark:border-white/5 focus:border-brand-500 focus:ring-1 focus:ring-brand-500 dark:bg-[#112240] dark:border-white/5 dark:text-white"
+                        className="w-full px-4 py-3 rounded-xl border border-slate-200 dark:border-white/5 focus:border-brand-500 focus:ring-1 focus:ring-brand-500 dark:bg-[#112240] dark:border-white/5 dark:text-[#F5F7F6]"
                       />
                     </div>
                   </div>
@@ -347,7 +347,7 @@ export default function BuilderVerificationPage() {
                       required
                       value={form.description} 
                       onChange={e => setForm({...form, description: e.target.value})} 
-                      className="w-full px-4 py-3 rounded-xl border border-slate-200 dark:border-white/5 focus:border-brand-500 focus:ring-1 focus:ring-brand-500 dark:bg-[#112240] dark:border-white/5 dark:text-white min-h-[120px]"
+                      className="w-full px-4 py-3 rounded-xl border border-slate-200 dark:border-white/5 focus:border-brand-500 focus:ring-1 focus:ring-brand-500 dark:bg-[#112240] dark:border-white/5 dark:text-[#F5F7F6] min-h-[120px]"
                       placeholder="Briefly describe your company's history, values, and types of projects..."
                     />
                   </div>

@@ -71,7 +71,7 @@ export default function NewDevelopmentsSection({ properties = [] }) {
                  <ImageWithFallback src={p.image} alt={p.title} className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500" />
                  <div className="absolute top-3 left-3 bg-white dark:bg-[#112240] px-2.5 py-1 rounded-full flex items-center gap-1 shadow-sm">
                    <span className="w-2 h-2 rounded-full bg-green-500"></span>
-                   <span className="text-[10px] font-extrabold text-slate-800 dark:text-white tracking-wide">RERA</span>
+                   <span className="text-[10px] font-extrabold text-slate-800 dark:text-[#F5F7F6] tracking-wide">RERA</span>
                  </div>
                  <div 
                    onClick={(e) => {
@@ -85,18 +85,18 @@ export default function NewDevelopmentsSection({ properties = [] }) {
                  </div>
               </div>
               <div className="pt-5 flex-1 flex flex-col min-w-0">
-                <h3 className="font-[800] text-[#0A1F46] dark:text-white text-[17px] mb-1.5 truncate">{p.title}</h3>
+                <h3 className="font-[800] text-[#0A1F46] dark:text-[#F5F7F6] text-[17px] mb-1.5 truncate">{p.title}</h3>
                 <p className="text-[12px] text-[#A9AFBA] dark:text-[#0D1931] dark:text-[#B8CDF4] mb-4 line-clamp-2 leading-snug font-[400]">A stunning {p.beds}-bedroom, {p.baths}-bathroom {(p.type || 'property').toLowerCase().replace(/_/g, ' ')} in a peaceful suburban neighborhood...</p>
                 
                 <div className="flex gap-2 mb-5">
                   <span className="flex items-center gap-[3px] bg-white dark:bg-[#0D1931] border border-white/10 px-[10.5px] py-[4.5px] rounded-[21px] text-[11px] font-[700] text-[#0D1931] dark:text-[#B8CDF4] h-[25px] whitespace-nowrap">
-                    <BedIcon className="text-[#222222] dark:text-white" /> {p.beds}
+                    <BedIcon className="text-[#222222] dark:text-[#F5F7F6]" /> {p.beds}
                   </span>
                   <span className="flex items-center gap-[3px] bg-white dark:bg-[#0D1931] border border-white/10 px-[10.5px] py-[4.5px] rounded-[21px] text-[11px] font-[700] text-[#0D1931] dark:text-[#B8CDF4] h-[25px] whitespace-nowrap">
-                    <BathIcon className="text-[#222222] dark:text-white" /> {p.baths}
+                    <BathIcon className="text-[#222222] dark:text-[#F5F7F6]" /> {p.baths}
                   </span>
                   <span className="flex items-center gap-[3px] bg-[#ECFCE6] dark:bg-[#112240] px-[10.5px] py-[4.5px] rounded-[21px] text-[11px] font-[700] text-[#0A1F46] dark:text-[#0D1931] dark:text-[#B8CDF4] h-[25px] whitespace-nowrap capitalize">
-                    <HouseIcon className="text-[#222222] dark:text-white" /> {p.type.replace(/_/g, ' ')}
+                    <HouseIcon className="text-[#222222] dark:text-[#F5F7F6]" /> {p.type.replace(/_/g, ' ')}
                   </span>
                 </div>
                 

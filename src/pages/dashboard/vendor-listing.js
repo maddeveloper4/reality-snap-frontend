@@ -269,7 +269,7 @@ export default function VendorListingPage() {
     }
   };
 
-  const inputClass = "w-full px-3 py-2.5 rounded-lg border border-slate-200 dark:border-white/5 bg-white dark:bg-[#112240] text-slate-900 dark:text-white text-sm focus:ring-2 focus:ring-brand-500 outline-none";
+  const inputClass = "w-full px-3 py-2.5 rounded-lg border border-slate-200 dark:border-white/5 bg-white dark:bg-[#112240] text-slate-900 dark:text-[#F5F7F6] text-sm focus:ring-2 focus:ring-brand-500 outline-none";
   const labelClass = "block text-sm font-medium text-slate-700 dark:text-[#B8CDF4] mb-1";
   const lockedClass = "w-full px-3 py-2.5 rounded-lg border border-slate-200 dark:border-white/5 bg-slate-50 dark:bg-[#0D1931] text-slate-500 dark:text-[#B8CDF4] text-sm flex items-center gap-2 cursor-not-allowed";
 
@@ -282,7 +282,7 @@ export default function VendorListingPage() {
           
           <main className="flex-1 min-w-0">
             <div className="max-w-3xl mx-auto bg-white dark:bg-[#112240] rounded-xl border border-slate-200 dark:border-white/5 p-8">
-              <h1 className="text-2xl font-bold text-slate-900 dark:text-white mb-3">Vendor KYC Required</h1>
+              <h1 className="text-2xl font-bold text-slate-900 dark:text-[#F5F7F6] mb-3">Vendor KYC Required</h1>
               <p className="text-slate-600 dark:text-[#B8CDF4] mb-6">
                 You need an approved verification record before creating vendor listings.
               </p>
@@ -303,7 +303,7 @@ export default function VendorListingPage() {
                 <button
                   type="button"
                   onClick={() => router.push('/dashboard')}
-                  className="inline-flex items-center gap-2 rounded-full border border-ink-200 px-5 py-3 text-sm font-semibold text-ink-700 transition hover:bg-slate-50 dark:border-white/10 dark:text-white dark:hover:bg-white dark:bg-[#0D1931]"
+                  className="inline-flex items-center gap-2 rounded-full border border-ink-200 px-5 py-3 text-sm font-semibold text-ink-700 transition hover:bg-slate-50 dark:border-white/10 dark:text-[#F5F7F6] dark:hover:bg-white dark:bg-[#0D1931]"
                 >
                   <FiArrowLeft size={16} /> Back to Dashboard
                 </button>
@@ -323,7 +323,7 @@ export default function VendorListingPage() {
         <main className="flex-1 min-w-0">
           <div className="max-w-4xl mx-auto px-0 py-0 lg:py-0">
             <div className="flex items-center justify-between mb-2">
-              <h1 className="text-2xl font-bold text-slate-900 dark:text-white">
+              <h1 className="text-2xl font-bold text-slate-900 dark:text-[#F5F7F6]">
                 {id ? 'Edit Vendor Listing' : 'Create Vendor Listing'}
               </h1>
               <div className="scale-90 origin-right">
@@ -562,9 +562,9 @@ export default function VendorListingPage() {
 
                   {step === 4 && (
                     <div className="space-y-4">
-                <h3 className="font-semibold text-slate-900 dark:text-white">Review Your Listing</h3>
+                <h3 className="font-semibold text-slate-900 dark:text-[#F5F7F6]">Review Your Listing</h3>
                 <div className="grid grid-cols-2 gap-4 text-sm">
-                  <div><span className="text-slate-500 dark:text-[#B8CDF4]">Company:</span> <span className="font-medium text-slate-900 dark:text-white">{form.name || '—'}</span></div>
+                  <div><span className="text-slate-500 dark:text-[#B8CDF4]">Company:</span> <span className="font-medium text-slate-900 dark:text-[#F5F7F6]">{form.name || '—'}</span></div>
                   <div><span className="text-slate-500 dark:text-[#B8CDF4]">Category:</span> <span className="font-medium capitalize">{form.category?.replace(/_/g, ' ')}</span></div>
                   <div><span className="text-slate-500 dark:text-[#B8CDF4]">Experience:</span> <span className="font-medium">{form.yearsInOperation ? `${form.yearsInOperation} yrs` : '—'}</span></div>
                   <div><span className="text-slate-500 dark:text-[#B8CDF4]">Team Size:</span> <span className="font-medium">{form.teamSize || '—'}</span></div>

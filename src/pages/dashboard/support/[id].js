@@ -118,7 +118,7 @@ export default function TicketDetailPage() {
             </button>
             <div className="flex justify-between items-start">
               <div>
-                <h1 className="text-2xl font-bold text-slate-900 dark:text-white mb-2">{ticket.subject}</h1>
+                <h1 className="text-2xl font-bold text-slate-900 dark:text-[#F5F7F6] mb-2">{ticket.subject}</h1>
                 <div className="flex items-center gap-4 text-sm text-slate-500 dark:text-[#B8CDF4] flex-wrap">
                   <span className="flex items-center gap-1"><FiMessageSquare size={14} /> Ticket #{ticket.ticketId || ticket._id.slice(-6).toUpperCase()}</span>
                   <span className="flex items-center gap-1"><FiClock size={14} /> {new Date(ticket.createdAt).toLocaleString()}</span>
@@ -206,7 +206,7 @@ export default function TicketDetailPage() {
                   value={reply}
                   onChange={(e) => setReply(e.target.value)}
                   placeholder="Type your reply here..."
-                  className="w-full px-4 py-3 rounded-xl border border-slate-200 dark:border-white/5 bg-slate-50 dark:bg-[#0D1931] text-slate-900 dark:text-white placeholder-slate-400 focus:outline-none focus:ring-2 focus:ring-brand-500/20 focus:border-brand-500 resize-none transition-colors"
+                  className="w-full px-4 py-3 rounded-xl border border-slate-200 dark:border-white/5 bg-slate-50 dark:bg-[#0D1931] text-slate-900 dark:text-[#F5F7F6] placeholder-slate-400 focus:outline-none focus:ring-2 focus:ring-brand-500/20 focus:border-brand-500 resize-none transition-colors"
                 />
                 <div className="flex items-center justify-between mt-2">
                   <div className="flex items-center gap-2">

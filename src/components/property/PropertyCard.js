@@ -224,7 +224,7 @@ export default function PropertyCard({
 
       <div className="flex flex-1 flex-col px-1 pt-3.5">
         <Link href={link}>
-          <h3 className="line-clamp-2 text-[20px] font-semibold leading-[30px] text-[#222222] dark:text-white transition group-hover:text-brand-600">
+          <h3 className="line-clamp-2 text-[20px] font-semibold leading-[30px] text-[#222222] dark:text-[#F5F7F6] transition group-hover:text-brand-600">
             {title}
           </h3>
         </Link>
@@ -266,7 +266,7 @@ export default function PropertyCard({
         <div className="mt-4 flex items-end justify-between gap-3 pt-1">
           <div>
             <p className="text-[11px] text-ink-400 dark:text-[#B8CDF4]">Price</p>
-            <p className="text-lg font-bold text-ink-900 dark:text-white">
+            <p className="text-lg font-bold text-ink-900 dark:text-[#F5F7F6]">
               {formatPrice(price)}{property.listingType === 'rent' ? <span className="text-[11px] font-normal text-slate-500 dark:text-[#B8CDF4]">/mo</span> : ''}
             </p>
           </div>

@@ -159,7 +159,7 @@ export default function PricingPage() {
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           
           <div className="text-center max-w-3xl mx-auto mb-16">
-            <h1 className="text-4xl md:text-5xl font-bold text-slate-900 dark:text-white mb-6">
+            <h1 className="text-4xl md:text-5xl font-bold text-slate-900 dark:text-[#F5F7F6] mb-6">
               Simple, transparent pricing
             </h1>
             <p className="text-xl text-slate-600 dark:text-[#B8CDF4] mb-8">
@@ -167,14 +167,14 @@ export default function PricingPage() {
             </p>
             
             <div className="flex items-center justify-center gap-4">
-              <span className={`text-sm font-medium ${billingCycle === 'monthly' ? 'text-slate-900 dark:text-white' : 'text-slate-500 dark:text-[#B8CDF4]'}`}>Monthly</span>
+              <span className={`text-sm font-medium ${billingCycle === 'monthly' ? 'text-slate-900 dark:text-[#F5F7F6]' : 'text-slate-500 dark:text-[#B8CDF4]'}`}>Monthly</span>
               <button 
                 onClick={() => setBillingCycle(billingCycle === 'monthly' ? 'yearly' : 'monthly')}
                 className="relative inline-flex h-6 w-11 items-center rounded-full bg-brand-600 transition-colors focus:outline-none"
               >
                 <span className={`inline-block h-4 w-4 transform rounded-full bg-white dark:bg-[#112240] transition-transform ${billingCycle === 'yearly' ? 'translate-x-6' : 'translate-x-1'}`} />
               </button>
-              <span className={`text-sm font-medium ${billingCycle === 'yearly' ? 'text-slate-900 dark:text-white' : 'text-slate-500 dark:text-[#B8CDF4]'}`}>
+              <span className={`text-sm font-medium ${billingCycle === 'yearly' ? 'text-slate-900 dark:text-[#F5F7F6]' : 'text-slate-500 dark:text-[#B8CDF4]'}`}>
                 Annually <span className="ml-1.5 inline-flex items-center rounded-full bg-green-100 px-2 py-0.5 text-xs font-medium text-green-800">Save 20%</span>
               </span>
             </div>
@@ -228,11 +228,11 @@ export default function PricingPage() {
                   )}
                   
                   <div className="mb-8">
-                    <h3 className="text-xl font-bold text-slate-900 dark:text-white mb-2">{plan.name}</h3>
+                    <h3 className="text-xl font-bold text-slate-900 dark:text-[#F5F7F6] mb-2">{plan.name}</h3>
                     <p className="text-slate-500 dark:text-[#B8CDF4] text-sm h-10">{plan.description}</p>
                   </div>
                   
-                  <div className="mb-8 flex items-baseline text-slate-900 dark:text-white">
+                  <div className="mb-8 flex items-baseline text-slate-900 dark:text-[#F5F7F6]">
                     <span className="text-5xl font-extrabold tracking-tight">
                       ₹{billingCycle === 'monthly' ? plan.monthlyPrice : plan.annualPrice}
                     </span>
@@ -254,7 +254,7 @@ export default function PricingPage() {
                     className={`mt-auto w-full rounded-lg px-4 py-3 text-center text-sm font-bold transition-colors disabled:opacity-50 ${
                       plan.popular 
                         ? 'bg-brand-600 text-white hover:bg-brand-700' 
-                        : 'bg-slate-100 dark:bg-[#112240] text-slate-900 dark:text-white hover:bg-slate-200 dark:bg-slate-700'
+                        : 'bg-slate-100 dark:bg-[#112240] text-slate-900 dark:text-[#F5F7F6] hover:bg-slate-200 dark:bg-slate-700'
                     }`}
                   >
                     {isProcessing ? 'Processing...' : (plan.monthlyPrice === 0 ? 'Get Started' : 'Subscribe Now')}

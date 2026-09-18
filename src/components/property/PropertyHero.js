@@ -66,19 +66,19 @@ export default function PropertyHero({
                   <>
                     <button
                       onClick={() => handleTabClick({ listingType: 'rent', propertyType: '', possessionStatus: '' })}
-                      className={`px-5 py-2 text-sm font-bold rounded-full transition-colors ${isRent && !filters.propertyType && !filters.possessionStatus ? 'bg-[#0E9B00] text-white shadow-sm' : 'bg-slate-100 dark:bg-slate-700 hover:bg-slate-200 text-slate-700 dark:text-white'}`}
+                      className={`px-5 py-2 text-sm font-bold rounded-full transition-colors ${isRent && !filters.propertyType && !filters.possessionStatus ? 'bg-[#0E9B00] text-white shadow-sm' : 'bg-slate-100 dark:bg-slate-700 hover:bg-slate-200 text-slate-700 dark:text-[#F5F7F6]'}`}
                     >
                       Rent
                     </button>
                     <button
                       onClick={() => handleTabClick({ propertyType: 'commercial', possessionStatus: '' })}
-                      className={`px-5 py-2 text-sm font-bold rounded-full transition-colors ${filters.propertyType === 'commercial' ? 'bg-[#0E9B00] text-white shadow-sm' : 'bg-slate-100 dark:bg-slate-700 hover:bg-slate-200 text-slate-700 dark:text-white'}`}
+                      className={`px-5 py-2 text-sm font-bold rounded-full transition-colors ${filters.propertyType === 'commercial' ? 'bg-[#0E9B00] text-white shadow-sm' : 'bg-slate-100 dark:bg-slate-700 hover:bg-slate-200 text-slate-700 dark:text-[#F5F7F6]'}`}
                     >
                       Commercial
                     </button>
                     <button
                       onClick={() => handleTabClick({ propertyType: '', possessionStatus: 'ready_to_move' })}
-                      className={`px-5 py-2 text-sm font-bold rounded-full transition-colors ${filters.possessionStatus === 'ready_to_move' ? 'bg-[#0E9B00] text-white shadow-sm' : 'bg-slate-100 dark:bg-slate-700 hover:bg-slate-200 text-slate-700 dark:text-white'}`}
+                      className={`px-5 py-2 text-sm font-bold rounded-full transition-colors ${filters.possessionStatus === 'ready_to_move' ? 'bg-[#0E9B00] text-white shadow-sm' : 'bg-slate-100 dark:bg-slate-700 hover:bg-slate-200 text-slate-700 dark:text-[#F5F7F6]'}`}
                     >
                       New Homes
                     </button>
@@ -88,25 +88,25 @@ export default function PropertyHero({
                   <>
                     <button
                       onClick={() => handleTabClick({ listingType: 'sale', propertyType: '', possessionStatus: '' })}
-                      className={`px-5 py-2 text-sm font-bold rounded-full transition-colors ${!isRent && !filters.propertyType && !filters.possessionStatus ? 'bg-[#0E9B00] text-white shadow-sm' : 'bg-slate-100 dark:bg-slate-700 hover:bg-slate-200 text-slate-700 dark:text-white'}`}
+                      className={`px-5 py-2 text-sm font-bold rounded-full transition-colors ${!isRent && !filters.propertyType && !filters.possessionStatus ? 'bg-[#0E9B00] text-white shadow-sm' : 'bg-slate-100 dark:bg-slate-700 hover:bg-slate-200 text-slate-700 dark:text-[#F5F7F6]'}`}
                     >
                       Buy
                     </button>
                     <button
                       onClick={() => handleTabClick({ propertyType: 'commercial', possessionStatus: '' })}
-                      className={`px-5 py-2 text-sm font-bold rounded-full transition-colors ${filters.propertyType === 'commercial' ? 'bg-[#0E9B00] text-white shadow-sm' : 'bg-slate-100 dark:bg-slate-700 hover:bg-slate-200 text-slate-700 dark:text-white'}`}
+                      className={`px-5 py-2 text-sm font-bold rounded-full transition-colors ${filters.propertyType === 'commercial' ? 'bg-[#0E9B00] text-white shadow-sm' : 'bg-slate-100 dark:bg-slate-700 hover:bg-slate-200 text-slate-700 dark:text-[#F5F7F6]'}`}
                     >
                       Commercial
                     </button>
                     <button
                       onClick={() => handleTabClick({ propertyType: '', possessionStatus: 'ready_to_move' })}
-                      className={`px-5 py-2 text-sm font-bold rounded-full transition-colors ${filters.possessionStatus === 'ready_to_move' ? 'bg-[#0E9B00] text-white shadow-sm' : 'bg-slate-100 dark:bg-slate-700 hover:bg-slate-200 text-slate-700 dark:text-white'}`}
+                      className={`px-5 py-2 text-sm font-bold rounded-full transition-colors ${filters.possessionStatus === 'ready_to_move' ? 'bg-[#0E9B00] text-white shadow-sm' : 'bg-slate-100 dark:bg-slate-700 hover:bg-slate-200 text-slate-700 dark:text-[#F5F7F6]'}`}
                     >
                       New Homes
                     </button>
                     <button
                       onClick={() => handleTabClick({ propertyType: 'plot', possessionStatus: '' })}
-                      className={`px-5 py-2 text-sm font-bold rounded-full transition-colors ${filters.propertyType === 'plot' || filters.propertyType === 'land' ? 'bg-[#0E9B00] text-white shadow-sm' : 'bg-slate-100 dark:bg-slate-700 hover:bg-slate-200 text-slate-700 dark:text-white'}`}
+                      className={`px-5 py-2 text-sm font-bold rounded-full transition-colors ${filters.propertyType === 'plot' || filters.propertyType === 'land' ? 'bg-[#0E9B00] text-white shadow-sm' : 'bg-slate-100 dark:bg-slate-700 hover:bg-slate-200 text-slate-700 dark:text-[#F5F7F6]'}`}
                     >
                       Plot/Land
                     </button>
@@ -122,7 +122,7 @@ export default function PropertyHero({
                   <div className="relative h-full">
                     <div
                       onClick={() => setShowTypeDropdown(!showTypeDropdown)}
-                      className="flex items-center gap-2 pl-[44px] pr-4 h-full border-r border-slate-300 dark:border-white/5 text-[14px] font-bold text-[#1D293D] dark:text-white shrink-0 cursor-pointer hover:bg-slate-50 dark:hover:bg-slate-700/50 rounded-l-[12px] select-none"
+                      className="flex items-center gap-2 pl-[44px] pr-4 h-full border-r border-slate-300 dark:border-white/5 text-[14px] font-bold text-[#1D293D] dark:text-[#F5F7F6] shrink-0 cursor-pointer hover:bg-slate-50 dark:hover:bg-slate-700/50 rounded-l-[12px] select-none"
                     >
                       <span>
                         {filters.propertyType
@@ -159,7 +159,7 @@ export default function PropertyHero({
                       onFocus={() => setIsSearchFocused(true)}
                       onBlur={() => setTimeout(() => setIsSearchFocused(false), 200)}
                       placeholder="Search by location, landmark..."
-                      className="w-full h-full bg-transparent text-[14px] focus:outline-none text-[#1D293D] dark:text-white placeholder-[#999999]"
+                      className="w-full h-full bg-transparent text-[14px] focus:outline-none text-[#1D293D] dark:text-[#F5F7F6] placeholder-[#999999]"
                     />
                     {(filters.search || filters.locality) && (
                       <button type="button" onClick={() => setFilters({ ...filters, search: '', locality: '' })} className="absolute right-3 text-slate-400 hover:text-slate-600 focus:outline-none">

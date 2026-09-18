@@ -79,7 +79,7 @@ export default function GlobalSearch() {
                 value={query}
                 onChange={(e) => setQuery(e.target.value)}
                 placeholder="Search properties, projects, builders..."
-                className="w-full pl-12 pr-4 py-4 rounded-xl outline-none focus:ring-2 focus:ring-brand-400 text-slate-900 dark:text-white"
+                className="w-full pl-12 pr-4 py-4 rounded-xl outline-none focus:ring-2 focus:ring-brand-400 text-slate-900 dark:text-[#F5F7F6]"
               />
             </div>
             <button 
@@ -96,7 +96,7 @@ export default function GlobalSearch() {
       {query && !loading && (results.properties?.length > 0 || results.projects?.length > 0) && (
         <div className="max-w-6xl mx-auto px-4 py-4 flex items-center justify-between border-b border-slate-200 dark:border-white/5">
           <p className="text-[14px] text-slate-600 dark:text-[#B8CDF4]">
-            Showing results for <span className="font-bold text-slate-900 dark:text-white">"{query}"</span>
+            Showing results for <span className="font-bold text-slate-900 dark:text-[#F5F7F6]">"{query}"</span>
           </p>
           <button
             onClick={handleSaveSearch}
@@ -119,7 +119,7 @@ export default function GlobalSearch() {
         ) : (!results.properties?.length && !results.projects?.length && !results.builders?.length) && query ? (
           <div className="text-center py-20 text-slate-500 dark:text-[#B8CDF4]">
             <FiSearch className="mx-auto text-5xl mb-4 opacity-20" />
-            <h3 className="text-xl font-medium text-slate-700 dark:text-white">No results found for "{query}"</h3>
+            <h3 className="text-xl font-medium text-slate-700 dark:text-[#F5F7F6]">No results found for "{query}"</h3>
             <p className="mt-2">Try adjusting your search keywords.</p>
           </div>
         ) : (
@@ -129,7 +129,7 @@ export default function GlobalSearch() {
               <section>
                 <div className="flex items-center gap-2 mb-4 border-b border-slate-200 dark:border-white/5 pb-2">
                   <FiHome className="text-brand-600" size={20} />
-                  <h2 className="text-xl font-bold text-slate-900 dark:text-white">Properties</h2>
+                  <h2 className="text-xl font-bold text-slate-900 dark:text-[#F5F7F6]">Properties</h2>
                 </div>
                 <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
                   {results.properties.map(p => (
@@ -139,7 +139,7 @@ export default function GlobalSearch() {
                       </div>
                       <div className="p-4">
                         <div className="text-brand-600 font-bold mb-1">{formatPrice(p.price)}</div>
-                        <h3 className="font-semibold text-slate-900 dark:text-white line-clamp-1">{p.title}</h3>
+                        <h3 className="font-semibold text-slate-900 dark:text-[#F5F7F6] line-clamp-1">{p.title}</h3>
                         <p className="text-sm text-slate-500 dark:text-[#B8CDF4] line-clamp-1">{p.address?.locality || p.address?.city}</p>
                       </div>
                     </Link>
@@ -153,13 +153,13 @@ export default function GlobalSearch() {
               <section>
                 <div className="flex items-center gap-2 mb-4 border-b border-slate-200 dark:border-white/5 pb-2">
                   <FiBriefcase className="text-brand-600" size={20} />
-                  <h2 className="text-xl font-bold text-slate-900 dark:text-white">Projects</h2>
+                  <h2 className="text-xl font-bold text-slate-900 dark:text-[#F5F7F6]">Projects</h2>
                 </div>
                 <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
                   {results.projects.map(p => (
                     <Link key={p._id} href={`/projects/${p.slug || p._id}`} className="bg-white dark:bg-[#112240] rounded-xl overflow-hidden border border-slate-200 dark:border-white/5 hover:shadow-lg transition">
                       <div className="p-4">
-                        <h3 className="font-bold text-lg text-slate-900 dark:text-white line-clamp-1">{p.name}</h3>
+                        <h3 className="font-bold text-lg text-slate-900 dark:text-[#F5F7F6] line-clamp-1">{p.name}</h3>
                         <p className="text-sm text-slate-500 dark:text-[#B8CDF4] mt-1 line-clamp-1">{p.address?.locality || p.address?.city}</p>
                         <span className="inline-block mt-3 text-xs bg-slate-100 dark:bg-slate-700 px-2 py-1 rounded capitalize">
                           {p.status?.replace(/_/g, ' ')}
@@ -176,7 +176,7 @@ export default function GlobalSearch() {
               <section>
                 <div className="flex items-center gap-2 mb-4 border-b border-slate-200 dark:border-white/5 pb-2">
                   <FiUser className="text-brand-600" size={20} />
-                  <h2 className="text-xl font-bold text-slate-900 dark:text-white">Builders & Agents</h2>
+                  <h2 className="text-xl font-bold text-slate-900 dark:text-[#F5F7F6]">Builders & Agents</h2>
                 </div>
                 <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
                   {results.builders.map(b => (
@@ -185,7 +185,7 @@ export default function GlobalSearch() {
                         {b.avatar ? <img src={b.avatar} className="w-full h-full object-cover" /> : b.name?.charAt(0)}
                       </div>
                       <div>
-                        <div className="font-semibold text-slate-900 dark:text-white line-clamp-1">{b.name}</div>
+                        <div className="font-semibold text-slate-900 dark:text-[#F5F7F6] line-clamp-1">{b.name}</div>
                         <div className="text-xs text-slate-500 dark:text-[#B8CDF4] capitalize">{b.role}</div>
                       </div>
                     </Link>

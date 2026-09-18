@@ -57,7 +57,7 @@ export default function SavedVendorsPage() {
       </div>
 
       <div className="w-full px-4 lg:pl-0 lg:pr-[80px] mt-10">
-        <h2 className="text-xl font-semibold text-[#1D293D] dark:text-white mb-6">{vendors.length} Saved Vendors</h2>
+        <h2 className="text-xl font-semibold text-[#1D293D] dark:text-[#F5F7F6] mb-6">{vendors.length} Saved Vendors</h2>
 
         {loading && vendors.length === 0 ? (
           <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-6">
@@ -74,7 +74,7 @@ export default function SavedVendorsPage() {
         ) : vendors.length === 0 ? (
           <div className="text-center py-20 bg-[#F4F6F9] dark:bg-[#112240] rounded-xl border border-[#E6E9ED] dark:border-white/5">
             <FiStar className="mx-auto text-slate-300 dark:text-slate-500 mb-4" size={48} />
-            <h3 className="text-lg font-semibold text-[#1D293D] dark:text-white mb-2">No Saved Vendors</h3>
+            <h3 className="text-lg font-semibold text-[#1D293D] dark:text-[#F5F7F6] mb-2">No Saved Vendors</h3>
             <p className="text-[#626A78] dark:text-[#B8CDF4] mb-6">You haven't saved any vendors yet.</p>
             <Link href="/vendors" className="px-6 py-2.5 bg-[#0E9B00] hover:bg-[#0F7715] text-white font-medium rounded-full transition-colors">
               Browse Vendors
@@ -103,21 +103,21 @@ export default function SavedVendorsPage() {
                 {/* Bottom Info */}
                 <div className="flex-1 flex flex-col bg-white dark:bg-[#112240]">
                   <div className="flex justify-between items-start mb-2">
-                    <h3 className="text-[18px] font-bold text-[#1D293D] dark:text-white truncate pr-2">{vendor.name}</h3>
+                    <h3 className="text-[18px] font-bold text-[#1D293D] dark:text-[#F5F7F6] truncate pr-2">{vendor.name}</h3>
                   </div>
 
                   <div className="flex items-center gap-1.5 text-xs text-[#626A78] dark:text-[#B8CDF4] mb-3">
                     <FiStar className="text-[#FFB800] fill-[#FFB800]" size={14} />
-                    <span className="font-bold text-[#1D293D] dark:text-white">{vendor.rating ? vendor.rating.toFixed(1) : '4.4'}</span>
+                    <span className="font-bold text-[#1D293D] dark:text-[#F5F7F6]">{vendor.rating ? vendor.rating.toFixed(1) : '4.4'}</span>
                     <span>({vendor.reviewCount || 245} Reviews)</span>
                   </div>
 
-                  <div className="flex items-center gap-1.5 text-[13px] font-bold text-[#1D293D] dark:text-white mb-4 truncate">
+                  <div className="flex items-center gap-1.5 text-[13px] font-bold text-[#1D293D] dark:text-[#F5F7F6] mb-4 truncate">
                     <FiMapPin className="text-[#0E9B00] shrink-0" size={14} />
                     {vendor.address?.city || 'Hyderabad'}
                   </div>
 
-                  <div className="flex gap-2 text-[11px] text-[#1D293D] dark:text-white font-bold mb-5 min-h-[24px]">
+                  <div className="flex gap-2 text-[11px] text-[#1D293D] dark:text-[#F5F7F6] font-bold mb-5 min-h-[24px]">
                     {vendor.isVerified && (
                       <span className="pl-1.5 pr-3 py-1.5 bg-[#F0FDF4] dark:bg-[#112240] rounded-full flex items-center gap-1.5">
                         <div className="w-[18px] h-[18px] bg-[#1D293D] dark:bg-slate-700 rounded-full flex items-center justify-center">
@@ -139,7 +139,7 @@ export default function SavedVendorsPage() {
                   <div className="mt-auto flex justify-between items-center pt-4 border-t border-dashed border-[#E6E9ED] dark:border-white/5">
                     <div className="flex flex-col">
                       <p className="text-[11px] text-[#626A78] font-bold">Starting</p>
-                      <p className="font-bold text-[#1D293D] dark:text-white text-[16px]">{vendor.price || (vendor.pricing?.startingPrice ? `₹${vendor.pricing.startingPrice}` : '₹3 Lakhs')}</p>
+                      <p className="font-bold text-[#1D293D] dark:text-[#F5F7F6] text-[16px]">{vendor.price || (vendor.pricing?.startingPrice ? `₹${vendor.pricing.startingPrice}` : '₹3 Lakhs')}</p>
                     </div>
                     <Link href={`/vendors/${vendor._id}`} className="px-6 py-2 bg-white dark:bg-[#112240] border border-[#0E9B00] text-[#0E9B00] font-bold text-[12px] rounded-2xl hover:bg-[#ECFCE6] transition-colors">
                       View Profile

@@ -307,7 +307,7 @@ export default function PropertiesPage() {
               <div className="w-1/2 overflow-y-auto p-6 bg-white dark:bg-[#112240] custom-scrollbar border-l border-slate-200 dark:border-white/5 relative">
               <div className="flex justify-between items-end mb-6">
                 <div>
-                  <h2 className="text-[20px] font-semibold text-[#2A2A33] dark:text-white leading-[24px] tracking-normal font-['Inter']">{heading}</h2>
+                  <h2 className="text-[20px] font-semibold text-[#2A2A33] dark:text-[#F5F7F6] leading-[24px] tracking-normal font-['Inter']">{heading}</h2>
                   <p className="text-[13px] font-semibold text-[#626A78] dark:text-[#B8CDF4] mt-1">{(pagination.total || properties.length || 0).toLocaleString('en-IN')} results</p>
                 </div>
                 <div className="flex gap-2 items-center shrink-0">
@@ -316,7 +316,7 @@ export default function PropertiesPage() {
                     <select 
                       value={filters.sort} 
                       onChange={(e) => { const newFilters = { ...filters, sort: e.target.value, page: 1 }; setFilters(newFilters); fetchProperties(newFilters); }} 
-                      className="appearance-none bg-transparent pr-5 text-xs md:text-sm font-bold text-[#1D293D] dark:text-white focus:outline-none cursor-pointer"
+                      className="appearance-none bg-transparent pr-5 text-xs md:text-sm font-bold text-[#1D293D] dark:text-[#F5F7F6] focus:outline-none cursor-pointer"
                     >
                       <option value="views">Homes for You</option>
                       <option value="newest">Newest First</option>
@@ -340,7 +340,7 @@ export default function PropertiesPage() {
               ) : properties.length === 0 ? (
                 <div className="text-center py-20 bg-white dark:bg-[#112240] rounded-2xl border border-slate-200 dark:border-white/5">
                   <FiMapPin className="mx-auto text-slate-300 mb-4" size={48} />
-                  <h3 className="text-lg font-bold text-[#1D293D] dark:text-white">No properties found</h3>
+                  <h3 className="text-lg font-bold text-[#1D293D] dark:text-[#F5F7F6]">No properties found</h3>
                 </div>
               ) : (
                 <div className="grid sm:grid-cols-2 gap-4">
@@ -375,7 +375,7 @@ export default function PropertiesPage() {
         <div className="w-full mx-auto px-4 lg:px-6 xl:px-8">
           <div className="flex flex-wrap items-center justify-between gap-3 mb-6">
             <div>
-              <p className="text-sm font-semibold text-slate-900 dark:text-white">
+              <p className="text-sm font-semibold text-slate-900 dark:text-[#F5F7F6]">
                 {(pagination.total || 0).toLocaleString('en-IN')} results <span className="text-slate-300 mx-1">|</span> <span className="font-medium text-slate-500 dark:text-[#B8CDF4]">{heading}</span>
               </p>
             </div>
