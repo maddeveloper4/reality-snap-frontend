@@ -113,38 +113,7 @@ export default function CreateListingPage() {
   };
 
   const calculateProgress = () => {
-    const requiredFields = [
-      form.listingType,
-      form.propertyType,
-      form.title,
-      form.description,
-      form.price,
-      form.size,
-      form.address?.locality,
-      form.address?.city,
-    ];
-    
-    // Add media requirement if at least one media item exists
-    if (form.media && form.media.length > 0) {
-      requiredFields.push(true);
-    } else {
-      requiredFields.push(false);
-    }
-    
-    // Coordinates (location)
-    if (form.location?.coordinates && (form.location.coordinates[0] !== 0 || form.location.coordinates[1] !== 0)) {
-      requiredFields.push(true);
-    } else {
-      requiredFields.push(false);
-    }
-    
-    const filledCount = requiredFields.filter(field => {
-      if (typeof field === 'string') return field.trim().length > 0;
-      if (typeof field === 'number') return field > 0;
-      return !!field;
-    }).length;
-    
-    return Math.round((filledCount / requiredFields.length) * 100);
+    return (step - 1) * 20;
   };
 
   const handleFileUpload = async (files) => {

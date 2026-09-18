@@ -15,11 +15,11 @@ import CompletionIndicator from '@/components/common/CompletionIndicator';
 const steps = ['Business', 'Experience', 'Location & Contact', 'Pricing & Media', 'Review'];
 
 const emptyForm = {
-  name: '', category: 'interior_design', subcategories: [], description: '',
+  name: '', category: '', subcategories: [], description: '',
   yearsInOperation: '', teamSize: '', completedProjects: '', availability: true,
   address: { street: '', city: CITY, state: STATE, pincode: '' },
   contactEmail: '', contactPhone: '', whatsappNumber: '',
-  pricing: { type: 'per_project', startingPrice: '', currency: 'INR' },
+  pricing: { type: '', startingPrice: '', currency: 'INR' },
   logo: '', coverImage: '', portfolio: [],
 };
 
@@ -432,6 +432,7 @@ export default function VendorListingPage() {
                   <div>
                     <label className={labelClass}>Pricing Type</label>
                     <select value={form.pricing.type} onChange={(e) => updateForm('pricing.type', e.target.value)} className={inputClass}>
+                      <option value="" disabled>Select Pricing</option>
                       {VENDOR_PRICING_TYPES.map((p) => <option key={p.id} value={p.id}>{p.name}</option>)}
                     </select>
                   </div>
