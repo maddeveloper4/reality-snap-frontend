@@ -231,8 +231,8 @@ export default function SavedPage() {
                   </div>
 
                   <div className="p-[20px] flex flex-col gap-[12px]">
-                    <h3 className="text-[20px] font-semibold text-[#000000] leading-[1.5] truncate">{property.title}</h3>
-                    <div className="flex items-center gap-1.5 text-[16px] font-semibold text-[#222222] leading-[1.5]">
+                    <h3 className="text-[20px] font-semibold text-[#000000] dark:text-white leading-[1.5] truncate">{property.title}</h3>
+                    <div className="flex items-center gap-1.5 text-[16px] font-semibold text-[#222222] dark:text-[#B8CDF4] leading-[1.5]">
                       <svg width="16" height="20" viewBox="0 0 16 20" fill="none" xmlns="http://www.w3.org/2000/svg" className="w-[14px] h-auto shrink-0">
                         <path d="M16 8C16 12.418 8 20 8 20C8 20 0 12.418 0 8C0 5.87827 0.842855 3.84344 2.34315 2.34315C3.84344 0.842855 5.87827 0 8 0C10.1217 0 12.1566 0.842855 13.6569 2.34315C15.1571 3.84344 16 5.87827 16 8Z" fill="#0E9B00"/>
                         <path d="M8.00078 8.80039C8.31904 8.80039 8.62426 8.67396 8.84931 8.44892C9.07435 8.22388 9.20078 7.91865 9.20078 7.60039C9.20078 7.28213 9.07435 6.97691 8.84931 6.75186C8.62426 6.52682 8.31904 6.40039 8.00078 6.40039C7.68252 6.40039 7.3773 6.52682 7.15225 6.75186C6.92721 6.97691 6.80078 7.28213 6.80078 7.60039C6.80078 7.91865 6.92721 8.22388 7.15225 8.44892C7.3773 8.67396 7.68252 8.80039 8.00078 8.80039Z" fill="white" stroke="white" strokeWidth="1.25" strokeLinecap="round" strokeLinejoin="round"/>
@@ -280,7 +280,7 @@ export default function SavedPage() {
                     <div className="flex items-end justify-between">
                       <div>
                         <p className="text-xs text-slate-500 dark:text-[#B8CDF4] mb-0.5">Price</p>
-                        <p className="text-lg font-bold text-[#1D293D]">{formatPrice(property.price)}</p>
+                        <p className="text-lg font-bold text-[#1D293D] dark:text-white">{formatPrice(property.price)}</p>
                       </div>
                       <span className="text-xs text-slate-400 font-medium">{timeAgo(property.createdAt)}</span>
                     </div>
@@ -294,7 +294,7 @@ export default function SavedPage() {
                 <button
                   onClick={loadMore}
                   disabled={loading}
-                  className="px-8 py-3 bg-white dark:bg-[#112240] border border-slate-200 dark:border-white/5 text-[#1D293D] rounded-full font-medium hover:bg-slate-50 dark:bg-[#112240]/50 transition-colors shadow-sm disabled:opacity-50"
+                  className="px-8 py-3 bg-white dark:bg-[#112240] border border-slate-200 dark:border-white/5 text-[#1D293D] dark:text-white rounded-full font-medium hover:bg-slate-50 dark:hover:bg-[#112240]/50 transition-colors shadow-sm disabled:opacity-50"
                 >
                   {loading ? 'Loading...' : 'Load More Saved Properties'}
                 </button>

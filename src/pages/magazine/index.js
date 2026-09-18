@@ -154,11 +154,11 @@ export default function MagazinePage() {
                       <div className="w-full h-full bg-slate-200 dark:bg-slate-700"></div>
                     )}
                   </div>
-                  <h3 className="font-bold text-lg text-[#1D293D] mb-2 leading-tight group-hover:text-[#0E9B00] transition-colors">{article.title}</h3>
-                  <p className="text-sm text-[#626A78] line-clamp-2">{article.excerpt}</p>
+                  <h3 className="font-bold text-lg text-[#1D293D] dark:text-white mb-2 leading-tight group-hover:text-[#0E9B00] transition-colors">{article.title}</h3>
+                  <p className="text-sm text-[#626A78] dark:text-[#B8CDF4] line-clamp-2">{article.excerpt}</p>
                 </Link>
               )) : (
-                <div className="col-span-full text-center py-12 text-[#626A78]">No articles found in this category.</div>
+                <div className="col-span-full text-center py-12 text-[#626A78] dark:text-[#B8CDF4]">No articles found in this category.</div>
               )}
             </div>
           )}
