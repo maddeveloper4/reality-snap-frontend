@@ -562,15 +562,8 @@ export default function CreateListingPage() {
               <FiUpload className="mx-auto text-slate-400 mb-3" size={32} />
               <p className="text-sm font-medium text-slate-700 dark:text-[#B8CDF4] mb-1">Upload Property Media</p>
               <p className="text-xs text-slate-500 dark:text-[#B8CDF4] mb-2">Up to 20 photos and video shorts (up to 30 seconds)<br />JPEG, PNG, WebP (Max 10MB) • MP4 (Max 100MB)</p>
-              <button 
-                type="button" 
-                onClick={() => setIsTermsOpen(true)}
-                className="text-xs text-brand-600 hover:text-brand-700 font-semibold mb-6 underline underline-offset-2"
-              >
-                View Image Guidelines & Terms
-              </button>
               
-              <div className="relative inline-block">
+              <div className="relative inline-block mb-3">
                 <button type="button" disabled={isUploading} className="px-6 py-2.5 bg-brand-50 hover:bg-brand-100 border border-brand-200 text-brand-700 font-semibold text-sm rounded-lg transition-colors cursor-pointer disabled:opacity-50 disabled:cursor-not-allowed">
                   {isUploading ? 'Uploading...' : 'Choose Files'}
                 </button>
@@ -581,6 +574,14 @@ export default function CreateListingPage() {
                   }
                 }} />
               </div>
+
+              <button 
+                type="button" 
+                onClick={() => setIsTermsOpen(true)}
+                className="text-xs text-brand-600 hover:text-brand-700 font-semibold mb-6 underline underline-offset-2 block mx-auto"
+              >
+                View Image Guidelines & Terms
+              </button>
               
               {isUploading && (
                 <div className="mt-6 max-w-sm mx-auto">
