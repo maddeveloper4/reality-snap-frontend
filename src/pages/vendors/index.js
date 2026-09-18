@@ -341,7 +341,7 @@ export default function VendorsPage() {
                     value={search}
                     onChange={(e) => setSearch(e.target.value)}
                     placeholder="Search by location"
-                    className="w-full pl-8 py-0 h-full bg-transparent text-sm focus:outline-none text-[#1D293D] dark:text-white placeholder-[#626A78] font-medium"
+                    className="w-full pl-8 py-0 h-full bg-transparent text-sm focus:outline-none text-[#1D293D] dark:text-white placeholder-[#626A78] dark:placeholder-[#B8CDF4] font-medium"
                   />
                 </div>
 
@@ -679,7 +679,7 @@ export default function VendorsPage() {
                                 <h3 className="text-[18px] font-bold text-[#1D293D] dark:text-white truncate pr-2">{vendor.name}</h3>
                               </div>
 
-                              <div className="flex items-center gap-1.5 text-xs text-[#626A78] mb-3">
+                              <div className="flex items-center gap-1.5 text-xs text-[#626A78] dark:text-[#B8CDF4] mb-3">
                                 <FiStar className="text-[#FFB800] fill-[#FFB800]" size={14} />
                                 <span className="font-bold text-[#1D293D] dark:text-white">{vendor.rating ? vendor.rating.toFixed(1) : '4.4'}</span>
                                 <span>({vendor.reviewCount || 245} Reviews)</span>
@@ -714,7 +714,7 @@ export default function VendorsPage() {
 
                               <div className="mt-auto flex justify-between items-center pt-4 border-t border-dashed border-[#E6E9ED] dark:border-white/5">
                                 <div className="flex flex-col">
-                                  <p className="text-[11px] text-[#626A78] font-bold">Starting</p>
+                                  <p className="text-[11px] text-[#626A78] dark:text-[#B8CDF4] font-bold">Starting</p>
                                   <p className="font-bold text-[#1D293D] dark:text-white text-[16px]">{vendor.price || (vendor.pricing?.startingPrice ? `₹${vendor.pricing.startingPrice}` : '₹3 Lakhs')}</p>
                                 </div>
                                 <Link href={`/vendors/${vendor._id}`} className="px-6 py-2 bg-white dark:bg-[#112240] border border-[#0E9B00] text-[#0E9B00] font-bold text-[12px] rounded-2xl hover:bg-[#ECFCE6] transition-colors">
