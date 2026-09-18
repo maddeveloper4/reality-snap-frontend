@@ -29,6 +29,7 @@ export default function VendorListingPage() {
   const { user, loading: authLoading } = useAuth();
   const [step, setStep] = useState(0);
   const [loading, setLoading] = useState(false);
+  const [isDraft, setIsDraft] = useState(false);
   const [hydrating, setHydrating] = useState(false);
   const [cropperState, setCropperState] = useState({
     isOpen: false,
@@ -130,6 +131,7 @@ export default function VendorListingPage() {
 
         const v = listings.find((x) => x._id === id);
         if (!v) { toast.error('Listing not found'); router.replace('/dashboard/vendor-listings'); return; }
+        setIsDraft(v.status === 'draft');
         setForm({
           name: v.name || '', category: v.category || 'interior_design', subcategories: v.subcategories || [], description: v.description || '',
           yearsInOperation: v.yearsInOperation ?? '', teamSize: v.teamSize ?? '', completedProjects: v.completedProjects ?? '',
@@ -281,6 +283,33 @@ export default function VendorListingPage() {
       })),
   });
 
+  const handleSaveDraft = async () => {
+    if (!form.name.trim()) {
+      toast.error('Company name is required to save draft');
+      setStep(0);
+      return;
+    }
+    setLoading(true);
+    try {
+      const payload = buildPayload();
+      if (id && isDraft) {
+        await vendorAPI.updateDraft(id, payload);
+        toast.success('Draft updated successfully!');
+      } else if (id && !isDraft) {
+        await vendorAPI.update(id, payload);
+        toast.success('Listing updated successfully!');
+      } else {
+        await vendorAPI.saveDraft(payload);
+        toast.success('Draft saved successfully!');
+      }
+      router.push('/dashboard/vendor-listings');
+    } catch (err) {
+      toast.error(err.response?.data?.message || 'Failed to save draft');
+    } finally {
+      setLoading(false);
+    }
+  };
+
   const handleSubmit = async () => {
     if (!form.name.trim()) { toast.error('Company name is required'); setStep(0); return; }
     if (!form.description.trim()) { toast.error('Description is required'); setStep(0); return; }
@@ -289,7 +318,10 @@ export default function VendorListingPage() {
     setLoading(true);
     try {
       const payload = buildPayload();
-      if (id) {
+      if (id && isDraft) {
+        await vendorAPI.publishDraft(id, payload);
+        toast.success('Draft published successfully!');
+      } else if (id) {
         await vendorAPI.update(id, payload);
         toast.success('Listing updated successfully!');
       } else {
@@ -627,19 +659,26 @@ export default function VendorListingPage() {
             )}
 
                   {/* Navigation */}
-                  <div className="flex justify-between mt-8 pt-6 border-t border-slate-100 dark:border-white/5">
+                  <div className="flex justify-between items-center mt-8 pt-6 border-t border-slate-100 dark:border-white/5">
                     <button onClick={() => setStep(Math.max(0, step - 1))} disabled={step === 0} className="flex items-center gap-2 px-4 py-2 border border-slate-200 dark:border-white/5 rounded-lg text-sm font-medium text-slate-600 dark:text-[#B4BFBA] disabled:opacity-50">
                       <FiArrowLeft size={16} /> Previous
                     </button>
-                    {step < steps.length - 1 ? (
-                      <button onClick={() => setStep(step + 1)} className="flex items-center gap-2 px-6 py-2 bg-brand-600 text-white rounded-lg text-sm font-medium hover:bg-brand-700">
-                        Next <FiArrowRight size={16} />
-                      </button>
-                    ) : (
-                      <button onClick={handleSubmit} disabled={loading} className="px-8 py-2 bg-brand-600 text-white rounded-lg text-sm font-medium hover:bg-brand-700 disabled:opacity-50">
-                        {loading ? 'Saving...' : id ? 'Save Changes' : 'Publish Listing'}
-                      </button>
-                    )}
+                    <div className="flex items-center gap-3">
+                      {(!id || isDraft) && (
+                        <button onClick={handleSaveDraft} disabled={loading} className="px-5 py-2 border border-slate-300 dark:border-white/10 rounded-lg text-sm font-medium text-slate-700 dark:text-[#F5F7F6] hover:bg-slate-50 dark:hover:bg-[#101D33] disabled:opacity-50">
+                          {loading ? 'Saving...' : (id ? 'Update Draft' : 'Save as Draft')}
+                        </button>
+                      )}
+                      {step < steps.length - 1 ? (
+                        <button onClick={() => setStep(step + 1)} className="flex items-center gap-2 px-6 py-2 bg-brand-600 text-white rounded-lg text-sm font-medium hover:bg-brand-700">
+                          Next <FiArrowRight size={16} />
+                        </button>
+                      ) : (
+                        <button onClick={handleSubmit} disabled={loading} className="px-8 py-2 bg-brand-600 text-white rounded-lg text-sm font-medium hover:bg-brand-700 disabled:opacity-50">
+                          {loading ? 'Saving...' : (id && !isDraft ? 'Save Changes' : 'Publish Listing')}
+                        </button>
+                      )}
+                    </div>
                   </div>
                 </>
               )}
