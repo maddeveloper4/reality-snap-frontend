@@ -2,6 +2,7 @@
 import Link from 'next/link';
 import { FaCheckCircle } from 'react-icons/fa';
 import ImageWithFallback from '@/components/common/ImageWithFallback';
+import { getImageUrl } from '@/utils/media';
 
 export default function PopularBuildersSection({ builders: apiBuilders = [] }) {
   // Ensure apiBuilders is an array
@@ -20,8 +21,8 @@ export default function PopularBuildersSection({ builders: apiBuilders = [] }) {
       projects: b.projectsCount || b.totalProjects || 0,
       ongoing: b.ongoingProjects || 0,
       price: b.startingPrice ? `₹${b.startingPrice}` : 'Price on request',
-      logo: b.logo || logoMedia?.url || logoMedia?.path || `https://ui-avatars.com/api/?name=${encodeURIComponent(b.name || 'B')}&background=0D8ABC&color=fff`,
-      bg: b.coverImage || b.banner || bgMedia?.url || bgMedia?.path || `https://via.placeholder.com/400x200?text=${encodeURIComponent(b.name || 'Builder')}+Cover`,
+      logo: getImageUrl(b.logo || logoMedia?.url || logoMedia?.path) || `https://ui-avatars.com/api/?name=${encodeURIComponent(b.name || 'B')}&background=0D8ABC&color=fff`,
+      bg: getImageUrl(b.coverImage || b.banner || bgMedia?.url || bgMedia?.path) || `https://via.placeholder.com/400x200?text=${encodeURIComponent(b.name || 'Builder')}+Cover`,
       rating: b.rating || '4.8'
     };
   });
