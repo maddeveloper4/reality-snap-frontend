@@ -140,6 +140,7 @@ export default function BuilderVerificationPage() {
         setHasProfile(true);
         toast.success('Builder profile submitted successfully!');
       }
+      window.dispatchEvent(new Event('builderProfileUpdated'));
     } catch (err) {
       toast.error(err?.response?.data?.message || 'Failed to submit profile');
     } finally {
