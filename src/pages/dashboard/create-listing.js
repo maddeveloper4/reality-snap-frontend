@@ -33,6 +33,9 @@ export default function CreateListingPage() {
   const [quota, setQuota] = useState({ loaded: false, limit: 2, current: 0, plan: 'free' });
   const [isUpgradeModalOpen, setIsUpgradeModalOpen] = useState(false);
   const [isTermsOpen, setIsTermsOpen] = useState(false);
+  const { id } = router.query;
+  const [isDraft, setIsDraft] = useState(false);
+  const [hydrating, setHydrating] = useState(false);
 
   useEffect(() => {
     if (!user) return;
@@ -72,6 +75,75 @@ export default function CreateListingPage() {
     address: { street: '', locality: '', city: CITY, state: STATE, pincode: '', landmark: '' },
     location: { coordinates: [0, 0] }, rawPolygonPoints: [], media: [], reraNumber: '', virtualTourUrl: '', ownershipDocument: '', priceSheet: '', priceSheetName: '', maintenanceFee: '', maintenancePeriod: ''
   });
+
+  useEffect(() => {
+    if (authLoading || !user) return;
+    if (!id) {
+      setHydrating(false);
+      return;
+    }
+    setHydrating(true);
+    propertyAPI.getMyListings()
+      .then(({ data }) => {
+        const listings = data.results || data.data || [];
+        const property = listings.find(x => x._id === id);
+        if (!property) {
+          toast.error('Listing not found');
+          router.replace('/dashboard/listings');
+          return;
+        }
+        setIsDraft(property.status === 'draft');
+        setForm(f => ({
+          ...f,
+          title: property.title || '',
+          description: property.description || '',
+          briefing: property.briefing || '',
+          propertyType: property.propertyType || '',
+          propertySubType: property.propertySubType || '',
+          listingType: property.listingType || '',
+          price: property.price || '',
+          deposit: property.deposit || '',
+          operatingExpense: property.operatingExpense || '',
+          maintenanceFee: property.maintenanceFee || '',
+          maintenancePeriod: property.maintenancePeriod || '',
+          priceSheet: property.priceSheetUrl || '',
+          priceSheetName: property.priceSheetName || '',
+          size: property.features?.areaSqFt || '',
+          sizeUnit: 'sqft',
+          bedrooms: property.features?.bedrooms || '',
+          bathrooms: property.features?.bathrooms || '',
+          balconies: property.features?.balconies || '',
+          floor: property.features?.floor || property.features?.floorNumber || '',
+          totalFloors: property.features?.totalFloors || '',
+          facing: property.features?.facing || '',
+          age: property.features?.age || '',
+          possessionStatus: property.features?.possessionStatus || '',
+          furnishing: property.features?.furnishing?.replace(/-/g, '_') || '',
+          parking: {
+            covered: property.features?.parking || 0,
+            open: 0
+          },
+          amenities: property.amenities || [],
+          highlights: property.highlights || [],
+          address: {
+            street: property.address?.street || property.address?.line1 || '',
+            locality: property.address?.locality || '',
+            city: property.address?.city || CITY,
+            state: property.address?.state || STATE,
+            pincode: property.address?.pincode || '',
+            landmark: property.address?.landmark || ''
+          },
+          location: property.location || { coordinates: [0, 0] },
+          rawPolygonPoints: property.parcelPolygon?.coordinates?.[0]?.map(c => [c[1], c[0]]) || [],
+          media: property.media || [],
+          reraNumber: property.reraNumber || '',
+          virtualTourUrl: property.virtualTourUrl || '',
+          ownershipDocument: property.ownershipDocument || ''
+        }));
+      })
+      .catch(() => toast.error('Failed to load listing'))
+      .finally(() => setHydrating(false));
+  }, [id, user, authLoading, router]);
 
   const updateForm = (field, value) => {
     if (field.includes('.')) {
@@ -249,6 +321,93 @@ export default function CreateListingPage() {
     setIsUploading(false);
   };
 
+  const buildPayload = () => {
+    let parcelPolygon = undefined;
+    if (form.rawPolygonPoints && form.rawPolygonPoints.length >= 3) {
+      const ring = form.rawPolygonPoints.map(p => [p[1], p[0]]);
+      if (ring[0][0] !== ring[ring.length - 1][0] || ring[0][1] !== ring[ring.length - 1][1]) {
+        ring.push([...ring[0]]);
+      }
+      parcelPolygon = { type: 'Polygon', coordinates: [ring] };
+    }
+    const validPropertyTypes = ['apartment', 'villa', 'plot', 'commercial', 'office', 'land', 'house', 'independent_house', 'penthouse', 'studio', 'shop', 'warehouse', 'residential_plot', 'commercial_plot', 'agricultural_land', 'residential', 'factory', 'industrial_plot', 'cold_storage', 'hotel_resort', 'serviced_apartment', 'builder_floor', 'farmhouse', 'farm_land'];
+    const resolvedPropertyType = validPropertyTypes.includes(form.propertySubType) ? form.propertySubType : (validPropertyTypes.includes(form.propertyType) ? form.propertyType : 'residential');
+    
+    return {
+      title: form.title,
+      description: form.description,
+      briefing: form.briefing,
+      propertyType: resolvedPropertyType,
+      propertySubType: form.propertySubType,
+      listingType: form.listingType,
+      price: form.price ? Number(form.price) : undefined,
+      deposit: Number(form.deposit) || undefined,
+      operatingExpense: Number(form.operatingExpense) || undefined,
+      maintenanceFee: Number(form.maintenanceFee) || undefined,
+      maintenancePeriod: form.maintenancePeriod || undefined,
+      priceSheetUrl: form.priceSheet || undefined,
+      priceSheetName: form.priceSheetName || undefined,
+      address: {
+        line1: form.address.street,
+        street: form.address.street,
+        landmark: form.address.landmark,
+        locality: form.address.locality,
+        city: form.address.city,
+        state: form.address.state,
+        pincode: form.address.pincode
+      },
+      location: form.location,
+      parcelPolygon,
+      media: form.media,
+      ownershipDocument: form.ownershipDocument || undefined,
+      virtualTourUrl: form.virtualTourUrl || undefined,
+      amenities: form.amenities,
+      highlights: form.highlights,
+      reraNumber: form.reraNumber,
+      features: {
+        bedrooms: Number(form.bedrooms) || 0,
+        bathrooms: Number(form.bathrooms) || 0,
+        balconies: Number(form.balconies) || 0,
+        floor: Number(form.floor) || undefined,
+        floorNumber: Number(form.floor) || undefined,
+        totalFloors: form.totalFloors ? Number(form.totalFloors) : undefined,
+        areaSqFt: Number(form.size) || 0,
+        furnishing: form.furnishing ? form.furnishing.replace(/_/g, '-') : undefined,
+        parking: (Number(form.parking.covered) || 0) + (Number(form.parking.open) || 0),
+        facing: form.facing || undefined,
+        age: form.age || undefined,
+        possessionStatus: form.possessionStatus || undefined,
+      }
+    };
+  };
+
+  const handleSaveDraft = async () => {
+    if (!form.title || form.title.length < 5) {
+      toast.error('Title must be at least 5 characters to save draft');
+      setStep(1); // Usually title is on Details step (index 1)
+      return;
+    }
+    setLoading(true);
+    try {
+      const payload = buildPayload();
+      if (id && isDraft) {
+        await propertyAPI.updateDraft(id, payload);
+        toast.success('Draft updated successfully!');
+      } else if (id && !isDraft) {
+        await propertyAPI.update(id, payload);
+        toast.success('Listing updated successfully!');
+      } else {
+        await propertyAPI.saveDraft(payload);
+        toast.success('Draft saved successfully!');
+      }
+      router.push('/dashboard/listings');
+    } catch (err) {
+      toast.error(err.response?.data?.message || 'Failed to save draft');
+    } finally {
+      setLoading(false);
+    }
+  };
+
   const handleSubmit = async () => {
     if (!form.title || form.title.length < 5) {
       toast.error('Title must be at least 5 characters');
@@ -269,74 +428,7 @@ export default function CreateListingPage() {
 
     setLoading(true);
     try {
-      let parcelPolygon = undefined;
-      
-      if (form.rawPolygonPoints && form.rawPolygonPoints.length >= 3) {
-        // Convert Leaflet [lat, lng] to MongoDB GeoJSON [lng, lat]
-        const ring = form.rawPolygonPoints.map(p => [p[1], p[0]]);
-        
-        // Ensure polygon is closed (first point matches last point)
-        if (ring[0][0] !== ring[ring.length - 1][0] || ring[0][1] !== ring[ring.length - 1][1]) {
-          ring.push([...ring[0]]);
-        }
-        
-        parcelPolygon = {
-          type: 'Polygon',
-          coordinates: [ring]
-        };
-      }
-
-      const validPropertyTypes = ['apartment', 'villa', 'plot', 'commercial', 'office', 'land', 'house', 'independent_house', 'penthouse', 'studio', 'shop', 'warehouse', 'residential_plot', 'commercial_plot', 'agricultural_land', 'residential', 'factory', 'industrial_plot', 'cold_storage', 'hotel_resort', 'serviced_apartment', 'builder_floor', 'farmhouse', 'farm_land'];
-      const resolvedPropertyType = validPropertyTypes.includes(form.propertySubType) 
-        ? form.propertySubType 
-        : (validPropertyTypes.includes(form.propertyType) ? form.propertyType : 'residential');
-
-      const payload = {
-        title: form.title,
-        description: form.description,
-        briefing: form.briefing,
-        propertyType: resolvedPropertyType,
-        propertySubType: form.propertySubType,
-        listingType: form.listingType,
-        price: Number(form.price),
-        deposit: Number(form.deposit) || undefined,
-        operatingExpense: Number(form.operatingExpense) || undefined,
-        maintenanceFee: Number(form.maintenanceFee) || undefined,
-        maintenancePeriod: form.maintenancePeriod || undefined,
-        priceSheetUrl: form.priceSheet || undefined,
-        priceSheetName: form.priceSheetName || undefined,
-        address: {
-          line1: form.address.street,
-          street: form.address.street,
-          landmark: form.address.landmark,
-          locality: form.address.locality,
-          city: form.address.city,
-          state: form.address.state,
-          pincode: form.address.pincode
-        },
-        location: form.location,
-        parcelPolygon,
-        media: form.media,
-        ownershipDocument: form.ownershipDocument || undefined,
-        virtualTourUrl: form.virtualTourUrl || undefined,
-        amenities: form.amenities,
-        highlights: form.highlights,
-        reraNumber: form.reraNumber,
-        features: {
-          bedrooms: Number(form.bedrooms) || 0,
-          bathrooms: Number(form.bathrooms) || 0,
-          balconies: Number(form.balconies) || 0,
-          floor: Number(form.floor) || undefined,
-          floorNumber: Number(form.floor) || undefined,
-          totalFloors: form.totalFloors ? Number(form.totalFloors) : undefined,
-          areaSqFt: Number(form.size) || 0,
-          furnishing: form.furnishing ? form.furnishing.replace(/_/g, '-') : undefined,
-          parking: (Number(form.parking.covered) || 0) + (Number(form.parking.open) || 0),
-          facing: form.facing || undefined,
-          age: form.age || undefined,
-          possessionStatus: form.possessionStatus || undefined,
-        }
-      };
+      const payload = buildPayload();
 
       if (id && isDraft) {
         await propertyAPI.publishDraft(id, payload);
@@ -865,20 +957,22 @@ export default function CreateListingPage() {
           <button onClick={() => setStep(Math.max(0, step - 1))} disabled={step === 0} className="flex items-center gap-2 px-4 py-2 border border-slate-200 dark:border-white/5 rounded-lg text-sm font-medium text-slate-600 dark:text-[#B4BFBA] disabled:opacity-50">
             <FiArrowLeft size={16} /> Previous
           </button>
-          {step < steps.length - 1 ? (
-            <button onClick={() => setStep(step + 1)} className="flex items-center gap-2 px-6 py-2 bg-brand-600 text-white rounded-lg text-sm font-medium hover:bg-brand-700">
-              Next <FiArrowRight size={16} />
-            </button>
-          ) : (
-            <div className="flex gap-3">
+          <div className="flex gap-3">
+            {(!id || isDraft) && (
               <button onClick={handleSaveDraft} disabled={loading} className="px-6 py-2 border border-slate-200 dark:border-white/5 text-slate-700 dark:text-[#B4BFBA] rounded-lg text-sm font-medium hover:bg-slate-50 dark:hover:bg-slate-800 disabled:opacity-50 transition-colors">
                 {loading ? 'Saving...' : (id && isDraft ? 'Update Draft' : 'Save as Draft')}
               </button>
+            )}
+            {step < steps.length - 1 ? (
+              <button onClick={() => setStep(step + 1)} className="flex items-center gap-2 px-6 py-2 bg-brand-600 text-white rounded-lg text-sm font-medium hover:bg-brand-700">
+                Next <FiArrowRight size={16} />
+              </button>
+            ) : (
               <button onClick={handleSubmit} disabled={loading} className="px-8 py-2 bg-brand-600 text-white rounded-lg text-sm font-medium hover:bg-brand-700 disabled:opacity-50 shadow-md">
                 {loading ? 'Publishing...' : (id && isDraft ? 'Publish Now' : 'Publish Listing')}
               </button>
-            </div>
-          )}
+            )}
+          </div>
         </div>
       </div>
         
