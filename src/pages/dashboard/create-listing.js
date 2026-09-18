@@ -334,12 +334,12 @@ export default function CreateListingPage() {
     const resolvedPropertyType = validPropertyTypes.includes(form.propertySubType) ? form.propertySubType : (validPropertyTypes.includes(form.propertyType) ? form.propertyType : 'residential');
     
     return {
-      title: form.title,
-      description: form.description,
-      briefing: form.briefing,
-      propertyType: resolvedPropertyType,
-      propertySubType: form.propertySubType,
-      listingType: form.listingType,
+      title: form.title || undefined,
+      description: form.description || undefined,
+      briefing: form.briefing || undefined,
+      propertyType: resolvedPropertyType || undefined,
+      propertySubType: form.propertySubType || undefined,
+      listingType: form.listingType || undefined,
       price: form.price ? Number(form.price) : undefined,
       deposit: Number(form.deposit) || undefined,
       operatingExpense: Number(form.operatingExpense) || undefined,
@@ -348,13 +348,13 @@ export default function CreateListingPage() {
       priceSheetUrl: form.priceSheet || undefined,
       priceSheetName: form.priceSheetName || undefined,
       address: {
-        line1: form.address.street,
-        street: form.address.street,
-        landmark: form.address.landmark,
-        locality: form.address.locality,
-        city: form.address.city,
-        state: form.address.state,
-        pincode: form.address.pincode
+        line1: form.address.street || undefined,
+        street: form.address.street || undefined,
+        landmark: form.address.landmark || undefined,
+        locality: form.address.locality || undefined,
+        city: form.address.city || undefined,
+        state: form.address.state || undefined,
+        pincode: form.address.pincode || undefined
       },
       location: form.location,
       parcelPolygon,
@@ -363,7 +363,7 @@ export default function CreateListingPage() {
       virtualTourUrl: form.virtualTourUrl || undefined,
       amenities: form.amenities,
       highlights: form.highlights,
-      reraNumber: form.reraNumber,
+      reraNumber: form.reraNumber || undefined,
       features: {
         bedrooms: Number(form.bedrooms) || 0,
         bathrooms: Number(form.bathrooms) || 0,
