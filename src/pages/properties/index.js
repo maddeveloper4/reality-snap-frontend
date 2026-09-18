@@ -281,6 +281,13 @@ export default function PropertiesPage() {
               />
               <div className="absolute top-4 left-4 z-[400] flex items-center border border-slate-200 dark:border-white/5 rounded-full bg-white dark:bg-[#112240] overflow-hidden shadow-md p-0.5">
                 <button
+                  onClick={() => changeView('grid')}
+                  title="Grid View"
+                  className="px-3 py-1.5 rounded-full flex items-center gap-1.5 text-xs font-bold transition-colors text-slate-600 dark:text-[#B8CDF4] hover:bg-slate-100 dark:hover:bg-slate-800"
+                >
+                  Grid
+                </button>
+                <button
                   onClick={() => changeView('map')}
                   title="Full Map View"
                   className={`px-3 py-1.5 rounded-full flex items-center gap-1.5 text-xs font-bold transition-colors ${view !== 'split' ? 'bg-[#1D293D] text-white' : 'text-slate-600 dark:text-[#B8CDF4] hover:bg-slate-100 dark:hover:bg-slate-800'}`}

@@ -231,7 +231,7 @@ export default function VendorDetailPage() {
               <div className="bg-white dark:bg-[#112240] rounded-[20px] shadow-[0_2px_10px_rgba(0,0,0,0.03)] border border-slate-100 dark:border-white/5 p-8">
                 <h2 className="text-lg font-bold text-[#1D293D] dark:text-white mb-3">About</h2>
                 <p className="text-[13px] text-[#4B566B] dark:text-[#B8CDF4] leading-relaxed mb-6">
-                  {vendor.description || 'Modern Living Interiors is a premier interior design studio based in Hyderabad, specializing in creating beautiful, functional, and timeless spaces.'}
+                  {vendor.description || vendor.about || 'Modern Living Interiors is a premier interior design studio based in Hyderabad, specializing in creating beautiful, functional, and timeless spaces.'}
                 </p>
                 <div className="flex items-center justify-between border-t border-slate-200 dark:border-white/5 pt-6 divide-x divide-slate-200 dark:divide-slate-700 overflow-x-auto scrollbar-hide">
                   {[
