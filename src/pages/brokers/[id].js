@@ -333,10 +333,10 @@ export default function BrokerDetailPage() {
                   <div className="mb-6">
                     <p className="font-bold text-[#1D293D] dark:text-[var(--rt-text-primary)] text-sm mb-1.5">{agentName}</p>
                     <div className="space-y-1.5">
-                      <a href={`tel:${agentPhone}`} className="flex items-center gap-2 text-sm text-[#4B566B] hover:text-[#0E9B00] transition-colors">
+                      <a href={`tel:${agentPhone}`} className="flex items-center gap-2 text-sm text-[#4B566B] dark:text-[var(--rt-text-secondary)] hover:text-[#0E9B00] transition-colors">
                         <FiPhone size={14} className="text-[#626A78] dark:text-[var(--rt-text-secondary)]" /> {agentPhone}
                       </a>
-                      <a href={`mailto:${agentEmail}`} className="flex items-center gap-2 text-sm text-[#4B566B] hover:text-[#0E9B00] transition-colors">
+                      <a href={`mailto:${agentEmail}`} className="flex items-center gap-2 text-sm text-[#4B566B] dark:text-[var(--rt-text-secondary)] hover:text-[#0E9B00] transition-colors">
                         <FiMail size={14} className="text-[#626A78] dark:text-[var(--rt-text-secondary)]" /> <span className="line-clamp-1">{agentEmail}</span>
                       </a>
                     </div>
