@@ -3,7 +3,8 @@ import { useRouter } from 'next/router';
 import Head from 'next/head';
 import Link from 'next/link';
 import dynamic from 'next/dynamic';
-import { magazineAPI } from '@/services/api';
+import { magazineAPI } from '@/services/api';                                                             
+
 import { FiArrowLeft, FiChevronLeft, FiChevronRight, FiZoomIn, FiZoomOut, FiDownload, FiMaximize, FiMinimize } from 'react-icons/fi';
 import ImageWithFallback from '@/components/common/ImageWithFallback';
 import DOMPurify from 'isomorphic-dompurify';
