@@ -44,7 +44,7 @@ export default function ForgotPasswordPage() {
     <div className="min-h-screen flex items-center justify-center bg-sand-50 dark:bg-[var(--background)] p-8">
       <div className="w-full max-w-md">
         <Link href="/" className="flex justify-center mb-8" aria-label="Realto home">
-          <Logo size={36} textClassName="text-slate-900 dark:text-[#F5F7F6]" accentClassName="text-brand-500" />
+          <Logo height={36} />
         </Link>
 
         <div className="bg-white dark:bg-[var(--card)] rounded-2xl shadow-sm border border-slate-200 dark:border-white/10 p-8">

@@ -178,7 +178,7 @@ export default function MobileAppCTASection() {
           <h2 className="text-[80px] font-[700] text-[#000000] mb-6 leading-none tracking-[-3px]">
             Take Realto<br />Wherever You Go
           </h2>
-          <p className="text-[20px] font-[500] text-[#575757] dark:text-[#0D1931] dark:text-[#F5F7F6] mb-[74px] max-w-[548px] leading-[26px]">
+          <p className="text-[20px] font-[500] mb-[74px] max-w-[548px] leading-[26px]" style={{ color: 'var(--rt-text-primary)' }}>
             Search properties, connect with owners and manage everything on the go.
           </p>
 
@@ -205,7 +205,7 @@ export default function MobileAppCTASection() {
           <h2 className="text-[80px] font-[700] text-[#000000] mb-6 leading-none tracking-[-1px]">
             Take Realto<br />Wherever You Go
           </h2>
-          <p className="text-[20px] font-[500] text-[#575757] dark:text-[#0D1931] dark:text-[#F5F7F6] mb-10 max-w-[548px] mx-auto md:mx-0 leading-[26px]">
+          <p className="text-[20px] font-[500] mb-10 max-w-[548px] mx-auto md:mx-0 leading-[26px]" style={{ color: 'var(--rt-text-primary)' }}>
             Search properties, connect with owners and manage everything on the go.
           </p>
 

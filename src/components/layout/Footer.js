@@ -15,7 +15,7 @@ export default function Footer() {
           {/* Column 1: Brand & Description */}
           <div className="lg:col-span-4">
             <Link href="/" className="inline-flex mb-6" aria-label="Realto home">
-              <Logo size={32} textClassName="text-[#1D293D] dark:text-[#F5F7F6]" accentClassName="text-[#0E9B00]" />
+              <Logo height={32} />
             </Link>
             <p className="text-sm text-[#626A78] dark:text-[#B8CDF4] mb-4 max-w-sm leading-relaxed">
               {t('footer.desc')}
