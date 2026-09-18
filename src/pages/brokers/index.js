@@ -43,7 +43,7 @@ export default function BrokersPage() {
         <meta name="description" content="Connect with verified agents who can help you buy, sell or rent property." />
       </Head>
 
-      <div className="bg-[#F4F6F9] min-h-screen pb-20">
+      <div className="bg-[#F4F6F9] dark:bg-[#0B1120] min-h-screen pb-20">
 
         {/* Hero Section */}
         <div className="relative w-full h-[calc(100vh-60px)] lg:h-[calc(100vh-80px)] overflow-hidden flex flex-col items-center justify-center pt-8">
