@@ -304,8 +304,8 @@ export default function BuilderProfilePage() {
         contactPhone: editForm.contactPhone,
         website: editForm.website,
         city: editForm.city,
-        logo: typeof editForm.logo === 'object' ? editForm.logo.url : editForm.logo,
-        coverImage: typeof editForm.coverImage === 'object' ? editForm.coverImage.url : editForm.coverImage,
+        logo: editForm.logo ? (typeof editForm.logo === 'object' ? editForm.logo.url : editForm.logo) : undefined,
+        coverImage: editForm.coverImage ? (typeof editForm.coverImage === 'object' ? editForm.coverImage.url : editForm.coverImage) : undefined,
       };
       await builderAPI.update(builder._id, payload);
       toast.success('Profile updated successfully');
