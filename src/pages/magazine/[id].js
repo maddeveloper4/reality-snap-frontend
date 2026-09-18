@@ -231,7 +231,7 @@ export default function MagazineViewerPage() {
   };
 
   return (
-    <div className="bg-[#F4F6F9] min-h-[calc(100vh-80px)] pt-6 pb-20 overflow-x-hidden dark:bg-[var(--rt-bg-page)]">
+    <div className="bg-[#F4F6F9] min-h-[calc(100vh-80px)] pt-6 pb-20 dark:bg-[var(--rt-bg-page)]">
       <Head>
         <title>{article.title} · Realto Magazine Viewer</title>
       </Head>
