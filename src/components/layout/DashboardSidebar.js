@@ -28,6 +28,8 @@ export default function DashboardSidebar() {
             const fields = [
               agentData.agencyName,
               agentData.licenseNumber,
+              agentData.city,
+              (agentData.experienceYears !== undefined && agentData.experienceYears !== null) ? true : false,
               agentData.description,
               agentData.serviceAreas?.length > 0 ? true : false,
               agentData.languages?.length > 0 ? true : false,
@@ -41,7 +43,7 @@ export default function DashboardSidebar() {
               if (typeof f === 'string') return f.trim().length > 0;
               return !!f;
             }).length;
-            setAgentCompletion(Math.round((filled / 10) * 100));
+            setAgentCompletion(Math.round((filled / 12) * 100));
           }
         }).catch(err => console.error('Failed to fetch agent profile for completion', err));
       }

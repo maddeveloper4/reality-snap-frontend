@@ -56,6 +56,8 @@ export default function AgentProfilePage() {
         const fields = [
           agentData.agencyName,
           agentData.licenseNumber,
+          agentData.city,
+          (agentData.experienceYears !== undefined && agentData.experienceYears !== null) ? true : false,
           agentData.description,
           agentData.serviceAreas?.length > 0 ? true : false,
           agentData.languages?.length > 0 ? true : false,
@@ -69,7 +71,7 @@ export default function AgentProfilePage() {
           if (typeof f === 'string') return f.trim().length > 0;
           return !!f;
         }).length;
-        setCompletion(Math.round((filled / 10) * 100));
+        setCompletion(Math.round((filled / 12) * 100));
         
         // Notify sidebar to refresh its own calculation
         if (typeof window !== 'undefined') {
