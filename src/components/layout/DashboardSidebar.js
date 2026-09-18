@@ -4,7 +4,7 @@ import { useRouter } from 'next/router';
 import { useAuth } from '@/context/AuthContext';
 import { useLanguage } from '@/context/LanguageContext';
 import { getDashboardLinks } from '@/utils/dashboardNav';
-import CompletionIndicator from '@/components/common/CompletionIndicator';
+import CircularProgress from '@/components/common/CircularProgress';
 import { agentAPI } from '@/services/api';
 
 export default function DashboardSidebar() {
@@ -89,7 +89,7 @@ export default function DashboardSidebar() {
               className="flex items-center gap-3 bg-slate-50 dark:bg-[#101D33] p-3 rounded-lg border border-slate-100 dark:border-white/5 hover:bg-slate-100 dark:hover:bg-[#1A2C49] transition-colors cursor-pointer"
             >
               <div className="shrink-0">
-                <CompletionIndicator percentage={completionPercent} size={40} strokeWidth={4} />
+                <CircularProgress percentage={completionPercent} size={40} strokeWidth={4} showLabel={false} />
               </div>
               <div className="flex-1 min-w-0">
                 <div className="text-xs font-semibold text-slate-700 dark:text-[#B4BFBA]">Profile Completion</div>

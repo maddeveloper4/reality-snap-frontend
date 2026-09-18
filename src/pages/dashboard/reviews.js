@@ -88,7 +88,7 @@ export default function DashboardReviews() {
     if (!replyText.trim()) return;
     try {
       setSubmittingReply(true);
-      await reviewAPI.reply(reviewId, { content: replyText });
+      await reviewAPI.reply(reviewId, { message: replyText });
       toast.success('Reply posted successfully!');
       setReplyText('');
       setReplyingTo(null);
@@ -193,7 +193,7 @@ export default function DashboardReviews() {
                                 <span className="text-[12px] font-bold text-[#0E9B00] uppercase tracking-wide">Your Reply</span>
                                 {review.reply.createdAt && <span className="text-[11px] text-slate-400 ml-auto">{new Date(review.reply.createdAt).toLocaleDateString()}</span>}
                               </div>
-                              <p className="text-[13px] text-slate-600 dark:text-[#B4BFBA] leading-relaxed">{review.reply.content}</p>
+                              <p className="text-[13px] text-slate-600 dark:text-[#B4BFBA] leading-relaxed">{review.reply.message}</p>
                             </div>
                           ) : replyingTo === review._id ? (
                             <form onSubmit={(e) => handleReply(e, review._id)} className="mt-1">
