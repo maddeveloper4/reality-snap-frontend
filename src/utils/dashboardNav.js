@@ -73,7 +73,7 @@ export function getDashboardLinks(role) {
     { href: '/dashboard/leads', label: 'Leads & Inquiries', icon: FiUsers },
     // { href: '/dashboard/chat', label: 'Messages', icon: FiMessageSquare },
     { href: '/dashboard/reviews', label: 'My Reviews', icon: FiStar },
-    { href: '/dashboard/qa', label: 'Q&A', icon: FiHelpCircle },
+    ...(role === 'agent' ? [{ href: '/dashboard/qa', label: 'Q&A', icon: FiHelpCircle }] : []),
     { href: '/dashboard/ai', label: 'AI Analytics', icon: FiCpu },
     ...(role === 'agent' ? [{ href: '/dashboard/agent-profile', label: 'Agent Profile', icon: FiShield }] : []),
     { href: '/dashboard/subscription', label: 'Subscription', icon: FiCreditCard },
