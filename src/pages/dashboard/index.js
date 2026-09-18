@@ -177,8 +177,6 @@ export default function DashboardPage() {
                       <span className={`px-2 py-0.5 text-xs rounded-full ${listing.status === 'active' || listing.status === 'available' ? 'bg-green-100 text-green-700 dark:bg-green-900/30 dark:text-green-400' : listing.status === 'pending' ? 'bg-yellow-100 text-yellow-700 dark:bg-yellow-900/30 dark:text-yellow-400' : 'bg-slate-100 dark:bg-[#112240] text-slate-600 dark:text-[#B8CDF4]'}`}>{listing.status}</span>
                       {(() => {
                         const expiryDate = listing.expiresAt ? new Date(listing.expiresAt) : new Date(new Date(listing.createdAt || Date.now()).getTime() + 45 * 24 * 60 * 60 * 1000);
-                        const isExpired = expiryDate < new Date();
-                        const isExpiringSoon = !isExpired && (expiryDate.getTime() - Date.now() < 7 * 24 * 60 * 60 * 1000);
                         return (
                           <div className={`flex items-center gap-1 text-[11px] font-medium text-red-500`}>
                             <FiClock size={12} />
