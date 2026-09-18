@@ -365,8 +365,16 @@ export default function BuilderProfilePage() {
                     >
                       Edit Profile
                     </button>
-                    <div className="hidden md:block">
+                    <div className="hidden md:block relative group cursor-help">
                       <CircularProgress percentage={completion} size={64} strokeWidth={5} label="PROFILE COMPLETION" />
+                      <div className="absolute top-full mt-2 right-0 w-64 p-4 bg-slate-900 dark:bg-slate-800 text-white text-xs rounded-xl shadow-xl opacity-0 invisible group-hover:opacity-100 group-hover:visible transition-all z-50 pointer-events-none">
+                        <p className="font-bold mb-2 text-white text-[13px]">Completion Breakdown:</p>
+                        <ul className="space-y-1.5 text-slate-300">
+                          <li><span className="font-semibold text-white">Basic Info (40%):</span> Name, Est. Year, Description, Logo, Cover</li>
+                          <li><span className="font-semibold text-white">Contact (30%):</span> City, Email, Phone, Website</li>
+                          <li><span className="font-semibold text-white">Showcase (30%):</span> Portfolio (3+ items), Awards, Accreditations</li>
+                        </ul>
+                      </div>
                     </div>
                   </div>
                 </div>
