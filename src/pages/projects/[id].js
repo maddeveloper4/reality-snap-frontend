@@ -139,15 +139,15 @@ export default function ProjectDetailPage() {
           {/* Header */}
           <div className="mb-6 flex flex-col md:flex-row justify-between items-start md:items-center">
             <div>
-              <button onClick={() => router.back()} className="flex items-center gap-2 text-sm font-bold text-[#1D293D] hover:text-[#0E9B00] transition-colors mb-4">
+              <button onClick={() => router.back()} className="flex items-center gap-2 text-sm font-bold text-[#1D293D] dark:text-[var(--rt-text-primary)] hover:text-[#0E9B00] transition-colors mb-4">
                 <FiArrowLeft size={16} /> Back
               </button>
               <div className="flex items-center gap-3 mb-2">
                 <span className={`px-3 py-1 text-xs rounded-full font-bold uppercase tracking-wider ${project.status === 'ready_to_move' || project.status === 'completed' ? 'bg-[#ECFCE6] text-[#0E9B00]' : project.status === 'under_construction' || project.status === 'ongoing' ? 'bg-blue-100 text-blue-700' : 'bg-amber-100 text-amber-700'}`}>{project.status.replace(/_/g, ' ')}</span>
                 {project.reraNumber && <span className="px-3 py-1 text-xs rounded-full bg-slate-200 dark:bg-slate-700 text-slate-700 dark:text-[#B4BFBA] font-bold flex items-center gap-1"><FiShield size={12} /> RERA: {project.reraNumber}</span>}
               </div>
-              <h1 className="text-3xl font-bold text-[#1D293D] mb-1">{project.name}</h1>
-              {project.builder && <p className="text-sm font-medium text-[#626A78]">by {project.builder.name}</p>}
+              <h1 className="text-3xl font-bold text-[#1D293D] dark:text-[var(--rt-text-primary)] mb-1">{project.name}</h1>
+              {project.builder && <p className="text-sm font-medium text-[#626A78] dark:text-[var(--rt-text-secondary)]">by {project.builder.name}</p>}
             </div>
           </div>
 
@@ -165,7 +165,7 @@ export default function ProjectDetailPage() {
 
             <div className="flex items-center gap-6 mb-6 px-2 border-b border-slate-200 dark:border-white/5">
               <div 
-                className="flex items-center gap-2 text-[13px] font-extrabold pb-3 cursor-pointer transition-colors text-[#1D293D] border-b-[3px] border-[#1D293D]">
+                className="flex items-center gap-2 text-[13px] font-extrabold pb-3 cursor-pointer transition-colors text-[#1D293D] dark:text-[var(--rt-text-primary)] border-b-[3px] border-[#1D293D] dark:border-[var(--rt-text-primary)]">
                 <FiBox size={16} /> Gallery ({project.media?.length || 0})
               </div>
             </div>
@@ -184,7 +184,7 @@ export default function ProjectDetailPage() {
                     const originalIdx = project.media.findIndex(m => m.url === img.url);
                     const isActive = originalIdx === activeImageIndex;
                     return (
-                      <div key={idx} className={`rounded-[16px] overflow-hidden relative cursor-pointer shadow-sm group border-[3px] transition-all ${isActive ? 'border-[#1D293D]' : 'border-transparent'}`} onClick={() => setActiveImageIndex(originalIdx)}>
+                      <div key={idx} className={`rounded-[16px] overflow-hidden relative cursor-pointer shadow-sm group border-[3px] transition-all ${isActive ? 'border-[#1D293D] dark:border-[var(--rt-text-primary)]' : 'border-transparent'}`} onClick={() => setActiveImageIndex(originalIdx)}>
                         <img src={img.url} className={`w-full h-full object-cover transition-transform duration-500 ${isActive ? '' : 'group-hover:scale-105'} ${isActive ? 'opacity-100' : 'opacity-80 group-hover:opacity-100'}`} />
                       </div>
                     );
@@ -207,30 +207,30 @@ export default function ProjectDetailPage() {
               
               {/* Description */}
               <div className="bg-white dark:bg-[#14223A] rounded-[20px] p-6 shadow-[0_2px_10px_rgba(0,0,0,0.03)] border border-slate-100 dark:border-white/5/50">
-                <h2 className="text-xl font-bold text-[#1D293D] mb-4">About Project</h2>
-                <p className="text-[15px] text-[#626A78] leading-relaxed whitespace-pre-line mb-8">
+                <h2 className="text-xl font-bold text-[#1D293D] dark:text-[var(--rt-text-primary)] mb-4">About Project</h2>
+                <p className="text-[15px] text-[#626A78] dark:text-[var(--rt-text-secondary)] leading-relaxed whitespace-pre-line mb-8">
                   {project.description}
                 </p>
                 <div className="grid sm:grid-cols-3 gap-4 border-t border-slate-100 dark:border-white/5 pt-6">
                   {project.totalUnits && (
                     <div className="text-center">
                       <FiHome className="mx-auto text-[#0E9B00] mb-2" size={24} />
-                      <div className="text-xl font-extrabold text-[#1D293D]">{project.totalUnits}</div>
-                      <div className="text-[11px] font-bold text-[#626A78] uppercase mt-1">Total Units</div>
+                      <div className="text-xl font-extrabold text-[#1D293D] dark:text-[var(--rt-text-primary)]">{project.totalUnits}</div>
+                      <div className="text-[11px] font-bold text-[#626A78] dark:text-[var(--rt-text-secondary)] uppercase mt-1">Total Units</div>
                     </div>
                   )}
                   {project.totalTowers && (
                     <div className="text-center border-l border-slate-100 dark:border-white/5">
                       <FiLayers className="mx-auto text-[#0E9B00] mb-2" size={24} />
-                      <div className="text-xl font-extrabold text-[#1D293D]">{project.totalTowers}</div>
-                      <div className="text-[11px] font-bold text-[#626A78] uppercase mt-1">Towers</div>
+                      <div className="text-xl font-extrabold text-[#1D293D] dark:text-[var(--rt-text-primary)]">{project.totalTowers}</div>
+                      <div className="text-[11px] font-bold text-[#626A78] dark:text-[var(--rt-text-secondary)] uppercase mt-1">Towers</div>
                     </div>
                   )}
                   {project.totalFloors && (
                     <div className="text-center border-l border-slate-100 dark:border-white/5">
                       <FiLayers className="mx-auto text-[#0E9B00] mb-2" size={24} />
-                      <div className="text-xl font-extrabold text-[#1D293D]">{project.totalFloors}</div>
-                      <div className="text-[11px] font-bold text-[#626A78] uppercase mt-1">Floors</div>
+                      <div className="text-xl font-extrabold text-[#1D293D] dark:text-[var(--rt-text-primary)]">{project.totalFloors}</div>
+                      <div className="text-[11px] font-bold text-[#626A78] dark:text-[var(--rt-text-secondary)] uppercase mt-1">Floors</div>
                     </div>
                   )}
                 </div>
@@ -239,22 +239,22 @@ export default function ProjectDetailPage() {
               {/* Configurations */}
               {project.configurations?.length > 0 && (
                 <div className="bg-white dark:bg-[#14223A] rounded-[20px] p-6 md:p-8 shadow-[0_2px_10px_rgba(0,0,0,0.03)] border border-slate-100 dark:border-white/5/50">
-                  <h3 className="text-lg font-extrabold text-[#1D293D] mb-6">Configurations & Pricing</h3>
+                  <h3 className="text-lg font-extrabold text-[#1D293D] dark:text-[var(--rt-text-primary)] mb-6">Configurations & Pricing</h3>
                   <div className="overflow-x-auto">
                     <table className="w-full text-sm">
                       <thead>
                         <tr className="border-b border-slate-200 dark:border-white/5">
-                          <th className="text-left py-3 text-[11px] font-bold text-[#626A78] uppercase">Type</th>
-                          <th className="text-left py-3 text-[11px] font-bold text-[#626A78] uppercase">Carpet Area</th>
-                          <th className="text-left py-3 text-[11px] font-bold text-[#626A78] uppercase">Price</th>
-                          <th className="text-left py-3 text-[11px] font-bold text-[#626A78] uppercase">Status</th>
+                          <th className="text-left py-3 text-[11px] font-bold text-[#626A78] dark:text-[var(--rt-text-secondary)] uppercase">Type</th>
+                          <th className="text-left py-3 text-[11px] font-bold text-[#626A78] dark:text-[var(--rt-text-secondary)] uppercase">Carpet Area</th>
+                          <th className="text-left py-3 text-[11px] font-bold text-[#626A78] dark:text-[var(--rt-text-secondary)] uppercase">Price</th>
+                          <th className="text-left py-3 text-[11px] font-bold text-[#626A78] dark:text-[var(--rt-text-secondary)] uppercase">Status</th>
                         </tr>
                       </thead>
                       <tbody className="divide-y divide-slate-100">
                         {project.configurations.map((cfg, i) => (
                           <tr key={i} className="hover:bg-slate-50 dark:bg-[#14223A]/50 transition-colors">
-                            <td className="py-4 font-extrabold text-[#1D293D]">{cfg.type}</td>
-                            <td className="py-4 font-medium text-[#626A78]">{cfg.carpet} sq ft</td>
+                            <td className="py-4 font-extrabold text-[#1D293D] dark:text-[var(--rt-text-primary)]">{cfg.type}</td>
+                            <td className="py-4 font-medium text-[#626A78] dark:text-[var(--rt-text-secondary)]">{cfg.carpet} sq ft</td>
                             <td className="py-4 font-extrabold text-[#0E9B00]">{formatPrice(cfg.price)}</td>
                             <td className="py-4">
                               <span className="px-2 py-1 text-[10px] font-bold rounded-md bg-slate-100 dark:bg-[#14223A] text-slate-600 dark:text-[#B4BFBA]">
@@ -271,9 +271,9 @@ export default function ProjectDetailPage() {
 
               {/* Location & Map */}
               <div className="bg-white dark:bg-[#14223A] rounded-[20px] p-6 shadow-[0_2px_10px_rgba(0,0,0,0.03)] border border-slate-100 dark:border-white/5/50">
-                <h3 className="text-lg font-extrabold text-[#1D293D] mb-4">Location</h3>
+                <h3 className="text-lg font-extrabold text-[#1D293D] dark:text-[var(--rt-text-primary)] mb-4">Location</h3>
                 {project.address && (
-                  <p className="text-sm text-[#626A78] leading-relaxed mb-6 flex items-center gap-2">
+                  <p className="text-sm text-[#626A78] dark:text-[var(--rt-text-secondary)] leading-relaxed mb-6 flex items-center gap-2">
                     <FiMapPin className="text-[#0E9B00]" /> {[project.address.locality, project.address.city, project.address.state].filter(Boolean).join(', ')}
                   </p>
                 )}
@@ -356,20 +356,20 @@ export default function ProjectDetailPage() {
               <div className="bg-white dark:bg-[#14223A] rounded-[20px] shadow-[0_2px_10px_rgba(0,0,0,0.03)] border border-slate-100 dark:border-white/5/50 p-6 md:p-8">
                 {project.configurations?.length > 0 && (
                   <div className="mb-6 pb-6 border-b border-slate-100 dark:border-white/5">
-                    <p className="text-[11px] font-bold text-[#626A78] uppercase mb-1">Starting from</p>
-                    <p className="text-3xl font-extrabold text-[#1D293D]">
+                    <p className="text-[11px] font-bold text-[#626A78] dark:text-[var(--rt-text-secondary)] uppercase mb-1">Starting from</p>
+                    <p className="text-3xl font-extrabold text-[#1D293D] dark:text-[var(--rt-text-primary)]">
                       {formatPrice(Math.min(...project.configurations.map(c => c.price)))}
                     </p>
                   </div>
                 )}
                 
-                <h3 className="text-[15px] font-extrabold text-[#1D293D] mb-4">Interested in {project.name}?</h3>
+                <h3 className="text-[15px] font-extrabold text-[#1D293D] dark:text-[var(--rt-text-primary)] mb-4">Interested in {project.name}?</h3>
                 <div className="space-y-3">
                   <button onClick={() => setShowVisitModal(true)} className="w-full bg-[#0E9B00] text-white font-bold rounded-xl py-3.5 hover:bg-[#0F7715] transition-colors shadow-md">
                     Request Site Visit
                   </button>
                   {project.builder?.contactInfo?.phone && (
-                    <a href={`tel:${project.builder.contactInfo.phone}`} className="w-full bg-white dark:bg-[#14223A] border border-slate-200 dark:border-white/5 text-[#1D293D] font-bold rounded-xl py-3.5 flex items-center justify-center gap-2 hover:bg-slate-50 dark:bg-[#14223A]/50 transition-colors">
+                    <a href={`tel:${project.builder.contactInfo.phone}`} className="w-full bg-white dark:bg-[#14223A] border border-slate-200 dark:border-white/5 text-[#1D293D] dark:text-[var(--rt-text-primary)] font-bold rounded-xl py-3.5 flex items-center justify-center gap-2 hover:bg-slate-50 dark:bg-[#14223A]/50 transition-colors">
                       <FiPhone size={16} /> Contact Builder
                     </a>
                   )}
@@ -391,14 +391,14 @@ export default function ProjectDetailPage() {
 
               {project.timeline?.length > 0 && (
                 <div className="bg-white dark:bg-[#14223A] rounded-[20px] shadow-[0_2px_10px_rgba(0,0,0,0.03)] border border-slate-100 dark:border-white/5/50 p-6">
-                  <h3 className="text-[15px] font-extrabold text-[#1D293D] mb-6 flex items-center gap-2"><FiClock /> Timeline</h3>
+                  <h3 className="text-[15px] font-extrabold text-[#1D293D] dark:text-[var(--rt-text-primary)] mb-6 flex items-center gap-2"><FiClock /> Timeline</h3>
                   <div className="space-y-0 relative before:absolute before:inset-0 before:ml-2 before:-translate-x-px md:before:mx-auto md:before:translate-x-0 before:h-full before:w-0.5 before:bg-gradient-to-b before:from-transparent before:via-slate-200 before:to-transparent">
                     {project.timeline.map((item, i) => (
                       <div key={i} className="relative flex items-center justify-between md:justify-normal md:odd:flex-row-reverse group is-active py-3">
                         <div className={`flex items-center justify-center w-4 h-4 rounded-full border-2 border-white shadow shrink-0 md:order-1 md:group-odd:-translate-x-1/2 md:group-even:translate-x-1/2 ${item.status === 'completed' ? 'bg-[#0E9B00]' : item.status === 'ongoing' ? 'bg-amber-400' : 'bg-slate-300'}`}></div>
                         <div className="w-[calc(100%-2.5rem)] md:w-[calc(50%-1.5rem)] ml-4 md:ml-0 p-3 rounded-xl bg-slate-50 dark:bg-[#14223A]/50 border border-slate-100 dark:border-white/5 shadow-sm">
-                          <p className="text-[13px] font-bold text-[#1D293D]">{item.milestone}</p>
-                          <p className="text-[11px] text-[#626A78] font-medium mt-1">{new Date(item.date).toLocaleDateString('en-IN', {month: 'short', year:'numeric'})}</p>
+                          <p className="text-[13px] font-bold text-[#1D293D] dark:text-[var(--rt-text-primary)]">{item.milestone}</p>
+                          <p className="text-[11px] text-[#626A78] dark:text-[var(--rt-text-secondary)] font-medium mt-1">{new Date(item.date).toLocaleDateString('en-IN', {month: 'short', year:'numeric'})}</p>
                         </div>
                       </div>
                     ))}
@@ -433,37 +433,37 @@ export default function ProjectDetailPage() {
       {showVisitModal && (
         <div className="fixed inset-0 z-[9999] flex items-center justify-center bg-slate-900/60 p-4 backdrop-blur-sm" onClick={() => setShowVisitModal(false)}>
           <div className="bg-white dark:bg-[#14223A] rounded-2xl p-6 md:p-8 w-full max-w-md shadow-2xl" onClick={e => e.stopPropagation()}>
-            <h3 className="text-xl font-bold text-[#1D293D] mb-6">Request Site Visit</h3>
+            <h3 className="text-xl font-bold text-[#1D293D] dark:text-[var(--rt-text-primary)] mb-6">Request Site Visit</h3>
             <div className="space-y-4 max-h-[60vh] overflow-y-auto px-1">
               <div>
-                <label className="block text-[11px] font-bold text-[#626A78] uppercase mb-1.5">Name</label>
+                <label className="block text-[11px] font-bold text-[#626A78] dark:text-[var(--rt-text-secondary)] uppercase mb-1.5">Name</label>
                 <input type="text" value={visitForm.name} onChange={(e) => setVisitForm({ ...visitForm, name: e.target.value })} className="w-full px-4 py-3 rounded-xl border border-slate-200 dark:border-white/5 bg-slate-50 dark:bg-[#14223A]/50 text-sm focus:bg-white dark:bg-[#14223A] focus:outline-none focus:border-[#0E9B00] font-medium" placeholder="Your Name" />
               </div>
               <div>
-                <label className="block text-[11px] font-bold text-[#626A78] uppercase mb-1.5">Email</label>
+                <label className="block text-[11px] font-bold text-[#626A78] dark:text-[var(--rt-text-secondary)] uppercase mb-1.5">Email</label>
                 <input type="email" value={visitForm.email} onChange={(e) => setVisitForm({ ...visitForm, email: e.target.value })} className="w-full px-4 py-3 rounded-xl border border-slate-200 dark:border-white/5 bg-slate-50 dark:bg-[#14223A]/50 text-sm focus:bg-white dark:bg-[#14223A] focus:outline-none focus:border-[#0E9B00] font-medium" placeholder="your@email.com" />
               </div>
               <div>
-                <label className="block text-[11px] font-bold text-[#626A78] uppercase mb-1.5">Phone</label>
+                <label className="block text-[11px] font-bold text-[#626A78] dark:text-[var(--rt-text-secondary)] uppercase mb-1.5">Phone</label>
                 <input type="tel" value={visitForm.phone} onChange={(e) => setVisitForm({ ...visitForm, phone: e.target.value })} className="w-full px-4 py-3 rounded-xl border border-slate-200 dark:border-white/5 bg-slate-50 dark:bg-[#14223A]/50 text-sm focus:bg-white dark:bg-[#14223A] focus:outline-none focus:border-[#0E9B00] font-medium" placeholder="Phone Number" />
               </div>
               <div>
-                <label className="block text-[11px] font-bold text-[#626A78] uppercase mb-1.5">Preferred Date</label>
+                <label className="block text-[11px] font-bold text-[#626A78] dark:text-[var(--rt-text-secondary)] uppercase mb-1.5">Preferred Date</label>
                 <input type="date" value={visitForm.preferredDate} onChange={(e) => setVisitForm({ ...visitForm, preferredDate: e.target.value })} className="w-full px-4 py-3 rounded-xl border border-slate-200 dark:border-white/5 bg-slate-50 dark:bg-[#14223A]/50 text-sm focus:bg-white dark:bg-[#14223A] focus:outline-none focus:border-[#0E9B00] font-medium" />
               </div>
               <div>
-                <label className="block text-[11px] font-bold text-[#626A78] uppercase mb-1.5">Preferred Time</label>
+                <label className="block text-[11px] font-bold text-[#626A78] dark:text-[var(--rt-text-secondary)] uppercase mb-1.5">Preferred Time</label>
                 <select value={visitForm.preferredTimeSlot} onChange={(e) => setVisitForm({ ...visitForm, preferredTimeSlot: e.target.value })} className="w-full px-4 py-3 rounded-xl border border-slate-200 dark:border-white/5 bg-slate-50 dark:bg-[#14223A]/50 text-sm focus:bg-white dark:bg-[#14223A] focus:outline-none focus:border-[#0E9B00] font-medium">
                   <option value="">Select time</option><option value="9:00 AM">9:00 AM</option><option value="10:00 AM">10:00 AM</option><option value="11:00 AM">11:00 AM</option><option value="12:00 PM">12:00 PM</option><option value="2:00 PM">2:00 PM</option><option value="3:00 PM">3:00 PM</option><option value="4:00 PM">4:00 PM</option>
                 </select>
               </div>
               <div>
-                <label className="block text-[11px] font-bold text-[#626A78] uppercase mb-1.5">Notes (Optional)</label>
+                <label className="block text-[11px] font-bold text-[#626A78] dark:text-[var(--rt-text-secondary)] uppercase mb-1.5">Notes (Optional)</label>
                 <textarea value={visitForm.notes} onChange={(e) => setVisitForm({ ...visitForm, notes: e.target.value })} placeholder="Any specific requirements..." rows={3} className="w-full px-4 py-3 rounded-xl border border-slate-200 dark:border-white/5 bg-slate-50 dark:bg-[#14223A]/50 text-sm focus:bg-white dark:bg-[#14223A] focus:outline-none focus:border-[#0E9B00] resize-none font-medium" />
               </div>
             </div>
             <div className="flex gap-3 mt-8">
-              <button onClick={() => setShowVisitModal(false)} className="flex-1 py-3.5 bg-slate-100 dark:bg-[#14223A] text-[#626A78] rounded-xl font-bold hover:bg-slate-200 dark:bg-slate-700 transition-colors">Cancel</button>
+              <button onClick={() => setShowVisitModal(false)} className="flex-1 py-3.5 bg-slate-100 dark:bg-[#14223A] text-[#626A78] dark:text-[var(--rt-text-secondary)] rounded-xl font-bold hover:bg-slate-200 dark:bg-slate-700 transition-colors">Cancel</button>
               <button onClick={handleSiteVisit} className="flex-1 py-3.5 bg-[#0E9B00] text-white rounded-xl font-bold hover:bg-[#0F7715] transition-colors shadow-md">Submit Request</button>
             </div>
           </div>

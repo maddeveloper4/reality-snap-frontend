@@ -205,7 +205,7 @@ export default function BrokerDetailPage() {
                 <div>
                   <div className="flex flex-col md:flex-row items-center md:items-start justify-between gap-4">
                     <div>
-                      <div className="inline-flex items-center gap-1.5 px-3 py-1.5 bg-white rounded-full text-[13px] font-semibold text-[#1D293D] mb-4">
+                      <div className="inline-flex items-center gap-1.5 px-3 py-1.5 bg-white rounded-full text-[13px] font-semibold text-[#1D293D] dark:text-[var(--rt-text-primary)] mb-4">
                         <FiCheckCircle className="text-[#0E9B00] fill-white" size={16} /> Verified
                       </div>
                       <h1 className="text-3xl md:text-[32px] font-bold text-white mb-1.5">{agentName}</h1>
@@ -255,7 +255,7 @@ export default function BrokerDetailPage() {
 
               {/* About Section */}
               <div className="bg-white dark:bg-[#14223A] rounded-[16px] shadow-[0px_8px_24px_rgba(149,157,165,0.2)] p-6 md:p-8">
-                <h2 className="text-xl font-bold text-[#1D293D] mb-4">About {firstName}</h2>
+                <h2 className="text-xl font-bold text-[#1D293D] dark:text-[var(--rt-text-primary)] mb-4">About {firstName}</h2>
                 <p className="text-sm text-[#4B566B] leading-relaxed mb-8">
                   {firstName} has over 11 years of extensive real estate experience, specializing in premium residential properties across Hyderabad. With a deep understanding of local market trends and property valuations, {firstName} is committed to providing transparent, end-to-end real estate solutions for buyers, sellers, and investors.
                 </p>
@@ -263,23 +263,23 @@ export default function BrokerDetailPage() {
                 <div className="flex flex-col gap-y-3 text-[13px] md:text-[14px] mt-6">
                   <div className="flex items-center gap-2">
                     <FiCheckCircle className="text-[#0E9B00] bg-[#ECFCE6] rounded-full" size={20} />
-                    <div><span className="text-[#091638] font-bold">Specialization:</span> <span className="text-[#626A78] ml-2 font-medium">Residential Sales</span></div>
+                    <div><span className="text-[#091638] dark:text-[var(--rt-text-primary)] font-bold">Specialization:</span> <span className="text-[#626A78] dark:text-[var(--rt-text-secondary)] ml-2 font-medium">Residential Sales</span></div>
                   </div>
                   <div className="flex items-center gap-2">
                     <FiCheckCircle className="text-[#0E9B00] bg-[#ECFCE6] rounded-full" size={20} />
-                    <div><span className="text-[#091638] font-bold">Property Types:</span> <span className="text-[#626A78] ml-2 font-medium">Apartment, Villa, Plot</span></div>
+                    <div><span className="text-[#091638] dark:text-[var(--rt-text-primary)] font-bold">Property Types:</span> <span className="text-[#626A78] dark:text-[var(--rt-text-secondary)] ml-2 font-medium">Apartment, Villa, Plot</span></div>
                   </div>
                   <div className="flex items-center gap-2">
                     <FiCheckCircle className="text-[#0E9B00] bg-[#ECFCE6] rounded-full" size={20} />
-                    <div><span className="text-[#091638] font-bold">Languages:</span> <span className="text-[#626A78] ml-2 font-medium">English, Hindi, Telugu</span></div>
+                    <div><span className="text-[#091638] dark:text-[var(--rt-text-primary)] font-bold">Languages:</span> <span className="text-[#626A78] dark:text-[var(--rt-text-secondary)] ml-2 font-medium">English, Hindi, Telugu</span></div>
                   </div>
                   <div className="flex items-center gap-2">
                     <FiCheckCircle className="text-[#0E9B00] bg-[#ECFCE6] rounded-full" size={20} />
-                    <div><span className="text-[#091638] font-bold">RERA ID:</span> <span className="text-[#626A78] ml-2 font-medium">TS/AG/2021/1258</span></div>
+                    <div><span className="text-[#091638] dark:text-[var(--rt-text-primary)] font-bold">RERA ID:</span> <span className="text-[#626A78] dark:text-[var(--rt-text-secondary)] ml-2 font-medium">TS/AG/2021/1258</span></div>
                   </div>
                   <div className="flex items-center gap-2">
                     <FiCheckCircle className="text-[#0E9B00] bg-[#ECFCE6] rounded-full" size={20} />
-                    <div><span className="text-[#091638] font-bold">Member Since:</span> <span className="text-[#626A78] ml-2 font-medium">Jan 2021</span></div>
+                    <div><span className="text-[#091638] dark:text-[var(--rt-text-primary)] font-bold">Member Since:</span> <span className="text-[#626A78] dark:text-[var(--rt-text-secondary)] ml-2 font-medium">Jan 2021</span></div>
                   </div>
                 </div>
               </div>
@@ -289,7 +289,7 @@ export default function BrokerDetailPage() {
 
               {/* Areas of Expertise */}
               <div className="bg-white dark:bg-[#14223A] rounded-[16px] shadow-[0px_8px_24px_rgba(149,157,165,0.2)] p-6 md:p-8">
-                <h2 className="text-xl font-bold text-[#1D293D] mb-4">Areas of Expertise</h2>
+                <h2 className="text-xl font-bold text-[#1D293D] dark:text-[var(--rt-text-primary)] mb-4">Areas of Expertise</h2>
                 <div className="flex flex-wrap gap-2 mb-8 mt-2">
                   {(agent.operatingLocalities && agent.operatingLocalities.length > 0 ? agent.operatingLocalities : ['Gachibowli', 'Kokapet', 'Madhapur', 'Financial District', 'Nallagandla', 'Manikonda']).map(skill => (
                     <span key={skill} className="px-4 py-1 bg-[#ECFCE6] border border-[#BDE8B3] text-[#222222] text-[13px] font-medium rounded-full">
@@ -328,16 +328,16 @@ export default function BrokerDetailPage() {
 
                 {/* Contact Widget */}
                 <div className="bg-white dark:bg-[#14223A] rounded-[20px] shadow-[0px_8px_24px_rgba(149,157,165,0.2)] p-6 md:p-8">
-                  <h3 className="text-xl font-bold text-[#1D293D] mb-4">Contact us</h3>
+                  <h3 className="text-xl font-bold text-[#1D293D] dark:text-[var(--rt-text-primary)] mb-4">Contact us</h3>
 
                   <div className="mb-6">
-                    <p className="font-bold text-[#1D293D] text-sm mb-1.5">{agentName}</p>
+                    <p className="font-bold text-[#1D293D] dark:text-[var(--rt-text-primary)] text-sm mb-1.5">{agentName}</p>
                     <div className="space-y-1.5">
                       <a href={`tel:${agentPhone}`} className="flex items-center gap-2 text-sm text-[#4B566B] hover:text-[#0E9B00] transition-colors">
-                        <FiPhone size={14} className="text-[#626A78]" /> {agentPhone}
+                        <FiPhone size={14} className="text-[#626A78] dark:text-[var(--rt-text-secondary)]" /> {agentPhone}
                       </a>
                       <a href={`mailto:${agentEmail}`} className="flex items-center gap-2 text-sm text-[#4B566B] hover:text-[#0E9B00] transition-colors">
-                        <FiMail size={14} className="text-[#626A78]" /> <span className="line-clamp-1">{agentEmail}</span>
+                        <FiMail size={14} className="text-[#626A78] dark:text-[var(--rt-text-secondary)]" /> <span className="line-clamp-1">{agentEmail}</span>
                       </a>
                     </div>
                   </div>
@@ -406,7 +406,7 @@ export default function BrokerDetailPage() {
             {/* Properties Listed */}
             < div className="bg-transparent" >
               <div className="flex justify-between items-end mb-6 border-b border-slate-200 dark:border-white/5 pb-2">
-                <h2 className="text-xl font-bold text-[#1D293D]">Properties Listed By {firstName}{listings.length > 0 ? ` (${listings.length})` : ''}</h2>
+                <h2 className="text-xl font-bold text-[#1D293D] dark:text-[var(--rt-text-primary)]">Properties Listed By {firstName}{listings.length > 0 ? ` (${listings.length})` : ''}</h2>
                 <Link href={`/properties?agentId=${id}`} className="text-sm font-bold text-[#0E9B00] hover:underline mb-1">View All Properties</Link>
               </div>
 
@@ -442,7 +442,7 @@ export default function BrokerDetailPage() {
             {/* Customer Reviews */}
             < div className="bg-transparent pt-4" >
               <div className="flex justify-between items-end mb-6 border-b border-slate-200 dark:border-white/5 pb-2">
-                <h2 className="text-xl font-bold text-[#1D293D]">Customer Reviews{reviews.length > 0 ? ` (${reviews.length})` : ''}</h2>
+                <h2 className="text-xl font-bold text-[#1D293D] dark:text-[var(--rt-text-primary)]">Customer Reviews{reviews.length > 0 ? ` (${reviews.length})` : ''}</h2>
                 <div className="flex items-center gap-3">
                   <button
                     onClick={() => setShowReviewModal(true)}
@@ -472,14 +472,14 @@ export default function BrokerDetailPage() {
                                 {(review.userName || review.user?.name || 'U').charAt(0).toUpperCase()}
                               </div>
                               <div>
-                                <p className="font-bold text-[#1D293D] text-[16px] leading-tight mb-1">{review.userName || review.user?.name}</p>
-                                <p className="text-[14px] text-[#626A78] leading-tight">{review.user?.city || 'Hyderabad'}</p>
+                                <p className="font-bold text-[#1D293D] dark:text-[var(--rt-text-primary)] text-[16px] leading-tight mb-1">{review.userName || review.user?.name}</p>
+                                <p className="text-[14px] text-[#626A78] dark:text-[var(--rt-text-secondary)] leading-tight">{review.user?.city || 'Hyderabad'}</p>
                               </div>
                             </div>
                           </div>
                           {/* Rating number + stars */}
                           <div className="flex items-center gap-2 mb-3">
-                            <span className="font-bold text-[#1D293D] text-[14px]">{review.rating?.toFixed(1) || '5.0'}</span>
+                            <span className="font-bold text-[#1D293D] dark:text-[var(--rt-text-primary)] text-[14px]">{review.rating?.toFixed(1) || '5.0'}</span>
                             <div className="flex gap-0.5">
                               {[...Array(5)].map((_, idx) => (
                                 <FiStar key={idx} className={idx < (review.rating || 5) ? "fill-[#F1B105] text-[#F1B105]" : "text-slate-300"} size={16} />
@@ -494,9 +494,9 @@ export default function BrokerDetailPage() {
                         {/* Project + Completed */}
                         <div className="flex flex-col gap-1 text-[13px]">
                           {review.createdAt ? (
-                            <span><span className="font-bold text-[#1D293D]">Date:</span> <span className="text-[#626A78]">{new Date(review.createdAt).toLocaleDateString('en-IN', { month: 'short', year: 'numeric' })}</span></span>
+                            <span><span className="font-bold text-[#1D293D] dark:text-[var(--rt-text-primary)]">Date:</span> <span className="text-[#626A78] dark:text-[var(--rt-text-secondary)]">{new Date(review.createdAt).toLocaleDateString('en-IN', { month: 'short', year: 'numeric' })}</span></span>
                           ) : (
-                            <span><span className="font-bold text-[#1D293D]">Date:</span> <span className="text-[#626A78]">N/A</span></span>
+                            <span><span className="font-bold text-[#1D293D] dark:text-[var(--rt-text-primary)]">Date:</span> <span className="text-[#626A78] dark:text-[var(--rt-text-secondary)]">N/A</span></span>
                           )}
                         </div>
                       </div>
@@ -512,7 +512,7 @@ export default function BrokerDetailPage() {
             {/* Q&A */}
             <div className="bg-white dark:bg-[#14223A] rounded-[20px] shadow-[0px_1px_2px_rgba(11,32,71,0.04),_0px_6px_20px_rgba(11,32,71,0.06)] p-6 md:p-8 mb-12">
               <div className="flex justify-between items-center mb-6">
-                <h2 className="text-[20px] md:text-[22px] font-bold text-[#1D293D]">
+                <h2 className="text-[20px] md:text-[22px] font-bold text-[#1D293D] dark:text-[var(--rt-text-primary)]">
                   Questions & Answers {questions.length > 0 ? `(${String(questions.length).padStart(2, '0')})` : ''}
                 </h2>
                 <button onClick={() => setShowQAModal(true)} className="text-sm font-bold bg-[#0E9B00] text-white px-4 py-2 rounded-full hover:bg-[#0c8500] transition-colors shrink-0">
@@ -525,7 +525,7 @@ export default function BrokerDetailPage() {
                   {questions.map((q, i) => (
                     <div key={q._id} className="pb-6 border-b border-slate-200 dark:border-white/5 last:border-0 last:pb-0">
                       <div className="flex items-start justify-between mb-2">
-                        <h4 className="font-bold text-[#1D293D] text-[15px] md:text-[16px]">Q{i+1}. {q.content || q.title}</h4>
+                        <h4 className="font-bold text-[#1D293D] dark:text-[var(--rt-text-primary)] text-[15px] md:text-[16px]">Q{i+1}. {q.content || q.title}</h4>
                         {q.isPinned && <span className="bg-blue-50 text-blue-600 text-[10px] uppercase font-bold px-2 py-1 rounded-md shrink-0 border border-blue-100 ml-4">Pinned</span>}
                       </div>
 
@@ -545,7 +545,7 @@ export default function BrokerDetailPage() {
                 </div>
               ) : (
                 <div className="py-8 text-center">
-                  <p className="text-[#626A78] mb-4">No questions have been asked yet.</p>
+                  <p className="text-[#626A78] dark:text-[var(--rt-text-secondary)] mb-4">No questions have been asked yet.</p>
                   <button onClick={() => setShowQAModal(true)} className="text-sm font-bold bg-[#1D293D] text-white px-6 py-2 rounded-full hover:bg-slate-800 transition-colors">Be the first to ask</button>
                 </div>
               )}
@@ -558,11 +558,11 @@ export default function BrokerDetailPage() {
       {showQAModal && (
         <div className="fixed inset-0 z-[9999] flex items-center justify-center p-4 bg-black/50 backdrop-blur-sm">
           <div className="bg-white rounded-[24px] w-full max-w-md p-8 relative shadow-2xl">
-            <button onClick={() => setShowQAModal(false)} className="absolute top-6 right-6 text-slate-400 hover:text-[#1D293D]">
+            <button onClick={() => setShowQAModal(false)} className="absolute top-6 right-6 text-slate-400 hover:text-[#1D293D] dark:text-[var(--rt-text-primary)]">
               <FiX size={24} />
             </button>
             
-            <h3 className="text-2xl font-bold text-[#1D293D] mb-2">Ask a Question</h3>
+            <h3 className="text-2xl font-bold text-[#1D293D] dark:text-[var(--rt-text-primary)] mb-2">Ask a Question</h3>
             <p className="text-slate-500 mb-6 text-sm">Have a question about this agent's services? Ask below and they'll respond.</p>
             
             <form onSubmit={async (e) => {
@@ -587,7 +587,7 @@ export default function BrokerDetailPage() {
               }
             }}>
               <div className="mb-4">
-                <label className="block text-sm font-bold text-[#1D293D] mb-2">Your Question *</label>
+                <label className="block text-sm font-bold text-[#1D293D] dark:text-[var(--rt-text-primary)] mb-2">Your Question *</label>
                 <textarea
                   required
                   rows={4}

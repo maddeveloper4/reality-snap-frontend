@@ -170,7 +170,7 @@ export default function BuilderDetailPage() {
         <div className="w-full mx-auto px-4 lg:pl-[32px] lg:pr-[80px] pt-6">
 
           {/* Breadcrumb */}
-          <div className="flex items-center gap-2 text-sm font-semibold text-[#091638] mb-6">
+          <div className="flex items-center gap-2 text-sm font-semibold text-[#091638] dark:text-[var(--rt-text-primary)] mb-6">
             <Link href="/" className="flex items-center gap-2 hover:opacity-80"><FiArrowLeft size={16} /> Home</Link>
             <span>&gt;</span>
             <Link href="/builders" className="hover:text-[#0E9B00]">Builders</Link>
@@ -195,17 +195,17 @@ export default function BuilderDetailPage() {
           <div className="flex flex-col md:flex-row md:items-start justify-between gap-4 mb-8 pt-20 pl-2">
             <div>
               <div className="flex items-center gap-4 mb-2">
-                <h1 className="text-[32px] font-bold text-[#1D293D]">{builder.name}</h1>
+                <h1 className="text-[32px] font-bold text-[#1D293D] dark:text-[var(--rt-text-primary)]">{builder.name}</h1>
                 {builder.isVerified && <span className="flex items-center gap-1.5 px-3 py-1 bg-[#ECFCE6] text-[#0E9B00] rounded-full text-xs font-bold"><FiCheckCircle size={14} /> Verified</span>}
               </div>
-              <p className="text-[15px] font-bold text-[#1D293D] flex items-center gap-1.5 mt-2">
+              <p className="text-[15px] font-bold text-[#1D293D] dark:text-[var(--rt-text-primary)] flex items-center gap-1.5 mt-2">
                 <MdLocationOn className="text-[#0E9B00]" size={20} /> {builder.city || 'Location not specified'}
               </p>
             </div>
             <div className="flex items-center gap-2">
               <FiStar className="text-[#F1B105] fill-[#F1B105]" size={24} />
-              <span className="text-[24px] font-bold text-[#1D293D]">{avgRating}</span>
-              <span className="text-[#626A78]">({reviews.length > 0 ? reviews.length : (builder.reviewCount || 0)} Reviews)</span>
+              <span className="text-[24px] font-bold text-[#1D293D] dark:text-[var(--rt-text-primary)]">{avgRating}</span>
+              <span className="text-[#626A78] dark:text-[var(--rt-text-secondary)]">({reviews.length > 0 ? reviews.length : (builder.reviewCount || 0)} Reviews)</span>
             </div>
           </div>
 
@@ -216,8 +216,8 @@ export default function BuilderDetailPage() {
             <div className="flex-1 space-y-12">
               {/* About */}
               <div className="bg-white rounded-[16px] p-8 border border-[#E9ECEF] shadow-[0_2px_10px_-4px_rgba(0,0,0,0.1)]">
-                <h2 className="text-[20px] font-bold text-[#1D293D] mb-4">About</h2>
-                <p className="text-[14px] text-[#626A78] leading-relaxed mb-6">{builder.description || 'No description available.'}</p>
+                <h2 className="text-[20px] font-bold text-[#1D293D] dark:text-[var(--rt-text-primary)] mb-4">About</h2>
+                <p className="text-[14px] text-[#626A78] dark:text-[var(--rt-text-secondary)] leading-relaxed mb-6">{builder.description || 'No description available.'}</p>
                 <div className="flex items-center justify-between border-t border-[#D9D9D9] pt-6">
                   {[
                     { icon: <FiCheckCircle size={20} />, value: builder.completedProjects || 0, label: 'Projects Completed' },
@@ -227,8 +227,8 @@ export default function BuilderDetailPage() {
                     <div key={i} className="flex items-center gap-3 w-[30%]" style={{ justifyContent: i === 1 ? 'center' : i === 2 ? 'flex-end' : 'flex-start' }}>
                       <div className="w-10 h-10 rounded-full bg-[#ECFCE6] text-[#0E9B00] flex items-center justify-center shrink-0">{icon}</div>
                       <div>
-                        <p className="text-[15px] font-bold text-[#1D293D]">{value}</p>
-                        <p className="text-[12px] text-[#626A78]">{label}</p>
+                        <p className="text-[15px] font-bold text-[#1D293D] dark:text-[var(--rt-text-primary)]">{value}</p>
+                        <p className="text-[12px] text-[#626A78] dark:text-[var(--rt-text-secondary)]">{label}</p>
                       </div>
                     </div>
                   ))}
@@ -240,15 +240,15 @@ export default function BuilderDetailPage() {
 
               {/* Services */}
               <div className="mt-8">
-                <h2 className="text-[20px] font-bold text-[#1D293D] mb-6">Our Services</h2>
+                <h2 className="text-[20px] font-bold text-[#1D293D] dark:text-[var(--rt-text-primary)] mb-6">Our Services</h2>
                 <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5">
                   {services.map((service, idx) => {
                     const [name, description] = (typeof service === 'string' ? service : service.name + (service.description ? ' || ' + service.description : '')).split(' || ');
                     return (
                       <div key={idx} className="bg-white rounded-[20px] px-6 py-10 border border-[#E9ECEF] flex flex-col items-center text-center shadow-sm h-[260px]">
                         <div className="w-[72px] h-[72px] rounded-full bg-[#ECFCE6] text-[#0E9B00] flex items-center justify-center mb-6 shrink-0"><FiCheckCircle size={34} strokeWidth={2} /></div>
-                        <h3 className="text-[15px] font-bold text-[#1D293D] mb-2 leading-snug">{name}</h3>
-                        {description && <p className="text-[13px] text-[#626A78] leading-relaxed mt-1">{description}</p>}
+                        <h3 className="text-[15px] font-bold text-[#1D293D] dark:text-[var(--rt-text-primary)] mb-2 leading-snug">{name}</h3>
+                        {description && <p className="text-[13px] text-[#626A78] dark:text-[var(--rt-text-secondary)] leading-relaxed mt-1">{description}</p>}
                       </div>
                     );
                   })}
@@ -266,16 +266,16 @@ export default function BuilderDetailPage() {
             <div className="w-full lg:w-[420px] space-y-8">
               {/* Contact Widget */}
               <div className="bg-white rounded-[16px] p-6 border border-[#E9ECEF] shadow-[0_2px_10px_-4px_rgba(0,0,0,0.1)]">
-                <h3 className="text-[20px] font-bold text-[#1D293D] mb-6">Contact us</h3>
+                <h3 className="text-[20px] font-bold text-[#1D293D] dark:text-[var(--rt-text-primary)] mb-6">Contact us</h3>
                 <div className="flex items-center gap-4 mb-8">
                   <div className="w-12 h-12 rounded-full overflow-hidden border border-[#E9ECEF] flex items-center justify-center bg-white shadow-sm shrink-0">
                     {builder.logo ? <img src={builder.logo} className="w-full h-full object-cover" alt="" /> : <span className="text-xl font-bold">{builder.name[0]}</span>}
                   </div>
                   <div>
-                    <p className="font-bold text-[#091638] text-[15px]">{builder.name}</p>
+                    <p className="font-bold text-[#091638] dark:text-[var(--rt-text-primary)] text-[15px]">{builder.name}</p>
                     {builder.contactPhone && (
-                      <a href={`tel:${builder.contactPhone}`} className="text-[#091638] text-[13px] mt-0.5 flex items-center gap-1.5 font-semibold hover:underline">
-                        <FiPhone className="text-[#091638]" size={12} /> <u>{builder.contactPhone}</u>
+                      <a href={`tel:${builder.contactPhone}`} className="text-[#091638] dark:text-[var(--rt-text-primary)] text-[13px] mt-0.5 flex items-center gap-1.5 font-semibold hover:underline">
+                        <FiPhone className="text-[#091638] dark:text-[var(--rt-text-primary)]" size={12} /> <u>{builder.contactPhone}</u>
                       </a>
                     )}
                   </div>
@@ -287,14 +287,14 @@ export default function BuilderDetailPage() {
                     { label: 'Phone Number', key: 'phone', type: 'tel', placeholder: 'Your phone number' },
                   ].map(({ label, key, type, placeholder }) => (
                     <div key={key}>
-                      <label className="block text-[13px] font-bold text-[#091638] mb-1.5">{label}</label>
-                      <input type={type} required placeholder={placeholder} className="w-full px-4 py-2.5 bg-white border border-[#D9D9D9] rounded-[8px] text-[14px] text-[#1D293D] focus:outline-none focus:border-[#0E9B00]"
+                      <label className="block text-[13px] font-bold text-[#091638] dark:text-[var(--rt-text-primary)] mb-1.5">{label}</label>
+                      <input type={type} required placeholder={placeholder} className="w-full px-4 py-2.5 bg-white border border-[#D9D9D9] rounded-[8px] text-[14px] text-[#1D293D] dark:text-[var(--rt-text-primary)] focus:outline-none focus:border-[#0E9B00]"
                         value={contactForm[key]} onChange={e => setContactForm({ ...contactForm, [key]: e.target.value })} />
                     </div>
                   ))}
                   <div>
-                    <label className="block text-[13px] font-bold text-[#091638] mb-1.5">Message</label>
-                    <textarea required placeholder="Your message" rows={4} className="w-full px-4 py-2.5 bg-white border border-[#D9D9D9] rounded-[8px] text-[14px] text-[#1D293D] focus:outline-none focus:border-[#0E9B00] resize-none"
+                    <label className="block text-[13px] font-bold text-[#091638] dark:text-[var(--rt-text-primary)] mb-1.5">Message</label>
+                    <textarea required placeholder="Your message" rows={4} className="w-full px-4 py-2.5 bg-white border border-[#D9D9D9] rounded-[8px] text-[14px] text-[#1D293D] dark:text-[var(--rt-text-primary)] focus:outline-none focus:border-[#0E9B00] resize-none"
                       value={contactForm.message} onChange={e => setContactForm({ ...contactForm, message: e.target.value })} />
                   </div>
                   <button type="submit" className="w-full py-3 bg-white border-2 border-[#0E9B00] hover:bg-[#ECFCE6] text-[#0E9B00] font-bold rounded-[8px] transition-colors mt-2 text-[15px]">Send Message</button>
@@ -303,29 +303,29 @@ export default function BuilderDetailPage() {
 
               {/* Builder Info */}
               <div className="bg-white rounded-[16px] p-6 border border-[#E9ECEF] shadow-[0_2px_10px_-4px_rgba(0,0,0,0.1)]">
-                <h3 className="text-[16px] font-bold text-[#1D293D] mb-4">Builder Information</h3>
+                <h3 className="text-[16px] font-bold text-[#1D293D] dark:text-[var(--rt-text-primary)] mb-4">Builder Information</h3>
                 <div className="space-y-4">
                   {[
-                    { icon: <FiMapPin size={16} className="text-[#626A78]" />, label: 'Location:', value: builder.city || 'N/A' },
-                    { icon: <FiHome size={16} className="text-[#626A78]" />, label: 'Company Type:', value: builder.companyType || 'Private Limited' },
-                    { icon: <FiCalendar size={16} className="text-[#626A78]" />, label: 'Founded:', value: builder.establishedYear || 'N/A' },
-                    { icon: <FiAward size={16} className="text-[#626A78]" />, label: 'RERA Number:', value: builder.reraNumber || 'Not provided' },
-                    { icon: <FiMapPin size={16} className="text-[#626A78]" />, label: 'Operating Cities:', value: builder.operatingCities?.join(', ') || builder.city || 'N/A' },
+                    { icon: <FiMapPin size={16} className="text-[#626A78] dark:text-[var(--rt-text-secondary)]" />, label: 'Location:', value: builder.city || 'N/A' },
+                    { icon: <FiHome size={16} className="text-[#626A78] dark:text-[var(--rt-text-secondary)]" />, label: 'Company Type:', value: builder.companyType || 'Private Limited' },
+                    { icon: <FiCalendar size={16} className="text-[#626A78] dark:text-[var(--rt-text-secondary)]" />, label: 'Founded:', value: builder.establishedYear || 'N/A' },
+                    { icon: <FiAward size={16} className="text-[#626A78] dark:text-[var(--rt-text-secondary)]" />, label: 'RERA Number:', value: builder.reraNumber || 'Not provided' },
+                    { icon: <FiMapPin size={16} className="text-[#626A78] dark:text-[var(--rt-text-secondary)]" />, label: 'Operating Cities:', value: builder.operatingCities?.join(', ') || builder.city || 'N/A' },
                   ].map(({ icon, label, value }) => (
                     <div key={label} className="flex justify-between items-start">
-                      <div className="flex items-center gap-2 text-[#1D293D] font-bold text-[14px] w-[40%] shrink-0">{icon} {label}</div>
-                      <div className="text-[14px] font-medium text-[#626A78] text-right">{value}</div>
+                      <div className="flex items-center gap-2 text-[#1D293D] dark:text-[var(--rt-text-primary)] font-bold text-[14px] w-[40%] shrink-0">{icon} {label}</div>
+                      <div className="text-[14px] font-medium text-[#626A78] dark:text-[var(--rt-text-secondary)] text-right">{value}</div>
                     </div>
                   ))}
                   {builder.contactEmail && (
                     <div className="flex justify-between items-start">
-                      <div className="flex items-center gap-2 text-[#1D293D] font-bold text-[14px] w-[40%] shrink-0"><FiMail size={16} className="text-[#626A78]" /> Email:</div>
+                      <div className="flex items-center gap-2 text-[#1D293D] dark:text-[var(--rt-text-primary)] font-bold text-[14px] w-[40%] shrink-0"><FiMail size={16} className="text-[#626A78] dark:text-[var(--rt-text-secondary)]" /> Email:</div>
                       <div className="text-[14px] font-medium text-[#4491ED] hover:underline text-right break-all"><a href={`mailto:${builder.contactEmail}`}>{builder.contactEmail}</a></div>
                     </div>
                   )}
                   {builder.website && (
                     <div className="flex justify-between items-start">
-                      <div className="flex items-center gap-2 text-[#1D293D] font-bold text-[14px] w-[40%] shrink-0"><FiGlobe size={16} className="text-[#626A78]" /> Website:</div>
+                      <div className="flex items-center gap-2 text-[#1D293D] dark:text-[var(--rt-text-primary)] font-bold text-[14px] w-[40%] shrink-0"><FiGlobe size={16} className="text-[#626A78] dark:text-[var(--rt-text-secondary)]" /> Website:</div>
                       <div className="text-[14px] font-medium text-[#4491ED] hover:underline text-right break-all"><a href={builder.website} target="_blank" rel="noopener noreferrer">{builder.website.replace(/^https?:\/\//, '')}</a></div>
                     </div>
                   )}
@@ -340,7 +340,7 @@ export default function BuilderDetailPage() {
             {/* Featured Projects */}
             <div>
               <div className="flex justify-between items-end mb-6">
-                <h2 className="text-2xl font-bold text-[#1D293D]">Featured Projects</h2>
+                <h2 className="text-2xl font-bold text-[#1D293D] dark:text-[var(--rt-text-primary)]">Featured Projects</h2>
                 <Link href="#" className="text-sm font-bold text-[#0E9B00] hover:underline">View All Projects</Link>
               </div>
               <div className="grid md:grid-cols-3 gap-6">
@@ -348,21 +348,21 @@ export default function BuilderDetailPage() {
                   <Link key={idx} href={`/projects/${project._id}`} className="block border border-[#E9ECEF] rounded-[16px] overflow-hidden hover:shadow-lg transition-shadow group">
                     <div className="h-[200px] bg-[#E2E8F0] relative overflow-hidden flex items-center justify-center">
                       {project.media?.[0]?.url && <img src={project.media[0].url} alt="" className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500" onError={e => { e.target.style.display = 'none'; }} />}
-                      <span className="absolute top-4 left-4 px-3 py-1 bg-white text-[#1D293D] text-xs font-bold rounded-full shadow-sm capitalize z-10">{project.propertyType || 'Residential'}</span>
+                      <span className="absolute top-4 left-4 px-3 py-1 bg-white text-[#1D293D] dark:text-[var(--rt-text-primary)] text-xs font-bold rounded-full shadow-sm capitalize z-10">{project.propertyType || 'Residential'}</span>
                     </div>
                     <div className="p-5">
-                      <h3 className="font-bold text-[#1D293D] text-lg mb-2 truncate">{project.name}</h3>
-                      <p className="text-sm text-[#626A78] flex items-center gap-1.5 truncate"><FiMapPin className="text-[#0E9B00]" /> {project.address?.locality || ''}, {project.address?.city || ''}</p>
+                      <h3 className="font-bold text-[#1D293D] dark:text-[var(--rt-text-primary)] text-lg mb-2 truncate">{project.name}</h3>
+                      <p className="text-sm text-[#626A78] dark:text-[var(--rt-text-secondary)] flex items-center gap-1.5 truncate"><FiMapPin className="text-[#0E9B00]" /> {project.address?.locality || ''}, {project.address?.city || ''}</p>
                     </div>
                   </Link>
                 )) : [1,2,3].map(idx => (
                   <div key={idx} className="block border border-[#E9ECEF] rounded-[16px] overflow-hidden hover:shadow-lg transition-shadow">
                     <div className="h-[200px] bg-[#E2E8F0] relative overflow-hidden flex items-center justify-center">
-                      <span className="absolute top-4 left-4 px-3 py-1 bg-white text-[#1D293D] text-xs font-bold rounded-full shadow-sm capitalize z-10">Residential</span>
+                      <span className="absolute top-4 left-4 px-3 py-1 bg-white text-[#1D293D] dark:text-[var(--rt-text-primary)] text-xs font-bold rounded-full shadow-sm capitalize z-10">Residential</span>
                     </div>
                     <div className="p-5">
-                      <h3 className="font-bold text-[#1D293D] text-lg mb-2 truncate">Project Name {idx}</h3>
-                      <p className="text-sm text-[#626A78] flex items-center gap-1.5 truncate"><FiMapPin className="text-[#0E9B00]" /> Bengaluru, Karnataka</p>
+                      <h3 className="font-bold text-[#1D293D] dark:text-[var(--rt-text-primary)] text-lg mb-2 truncate">Project Name {idx}</h3>
+                      <p className="text-sm text-[#626A78] dark:text-[var(--rt-text-secondary)] flex items-center gap-1.5 truncate"><FiMapPin className="text-[#0E9B00]" /> Bengaluru, Karnataka</p>
                     </div>
                   </div>
                 ))}
