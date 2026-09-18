@@ -292,13 +292,13 @@ export default function BrokerDetailPage() {
                 <h2 className="text-xl font-bold text-[#1D293D] dark:text-[var(--rt-text-primary)] mb-4">Areas of Expertise</h2>
                 <div className="flex flex-wrap gap-2 mb-8 mt-2">
                   {(agent.operatingLocalities && agent.operatingLocalities.length > 0 ? agent.operatingLocalities : ['Gachibowli', 'Kokapet', 'Madhapur', 'Financial District', 'Nallagandla', 'Manikonda']).map(skill => (
-                    <span key={skill} className="px-4 py-1 bg-[#ECFCE6] border border-[#BDE8B3] text-[#222222] text-[13px] font-medium rounded-full">
+                    <span key={skill} className="px-4 py-1 bg-[#ECFCE6] border border-[#BDE8B3] text-[#222222] dark:text-[var(--rt-text-secondary)] text-[13px] font-medium rounded-full">
                       {skill}
                     </span>
                   ))}
                 </div>
 
-                <h3 className="text-base font-bold text-[#000000] mb-4">Why Clients Choose {firstName}?</h3>
+                <h3 className="text-base font-bold text-[#000000] dark:text-[var(--rt-text-primary)] mb-4">Why Clients Choose {firstName}?</h3>
                 <ul className="space-y-2.5">
                   {[
                     'In-depth local market knowledge',
@@ -307,7 +307,7 @@ export default function BrokerDetailPage() {
                     'Best price negotiation',
                     'Complete support till property registration'
                   ].map(reason => (
-                    <li key={reason} className="flex items-center gap-2 text-[13px] md:text-[14px] font-medium text-[#222222]">
+                    <li key={reason} className="flex items-center gap-2 text-[13px] md:text-[14px] font-medium text-[#222222] dark:text-[var(--rt-text-secondary)]">
                       <FiCheckCircle className="text-[#0E9B00]" size={20} />
                       {reason}
                     </li>
@@ -422,13 +422,13 @@ export default function BrokerDetailPage() {
                         ) : (
                           <div className="w-full h-full flex items-center justify-center text-slate-400 text-xs">No image</div>
                         )}
-                        <span className="absolute top-4 left-4 px-[14px] py-[6px] bg-[#ECFCE6] text-[#222222] text-[14px] font-semibold rounded-[28px] shadow-sm capitalize">
+                        <span className="absolute top-4 left-4 px-[14px] py-[6px] bg-[#ECFCE6] text-[#222222] dark:text-[var(--rt-text-secondary)] text-[14px] font-semibold rounded-[28px] shadow-sm capitalize">
                           {property.status || 'Residential'}
                         </span>
                       </div>
                       <div className="px-1">
-                        <h3 className="font-semibold text-[#000000] text-[20px] mb-2 truncate">{property.title}</h3>
-                        <p className="text-[16px] font-semibold text-[#222222] flex items-center gap-1.5 truncate">
+                        <h3 className="font-semibold text-[#000000] dark:text-[var(--rt-text-primary)] text-[20px] mb-2 truncate">{property.title}</h3>
+                        <p className="text-[16px] font-semibold text-[#222222] dark:text-[var(--rt-text-secondary)] flex items-center gap-1.5 truncate">
                           <span className="w-6 h-6 rounded-full bg-[#0E9B00] flex items-center justify-center text-white shrink-0"><FiMapPin size={12} /></span>
                           {property.address?.locality ? `${property.address.locality}, ${property.address.city || ''}` : property.address?.city}
                         </p>
