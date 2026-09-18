@@ -71,6 +71,11 @@ export default function AgentProfilePage() {
         }).length;
         setCompletion(Math.round((filled / 10) * 100));
         
+        // Notify sidebar to refresh its own calculation
+        if (typeof window !== 'undefined') {
+          window.dispatchEvent(new Event('agentProfileUpdated'));
+        }
+        
       } else {
         router.replace('/dashboard/agent-verification');
       }

@@ -19,35 +19,42 @@ export default function DashboardSidebar() {
   const [agentCompletion, setAgentCompletion] = useState(null);
 
   useEffect(() => {
-    if (user?.role === 'agent') {
-      agentAPI.getAll({ user: user._id || user.id }).then(res => {
-        const agents = res.data?.data || [];
-        const agentData = agents.find(a => (a.user?._id || a.user) === (user._id || user.id)) || agents[0];
-        if (agentData) {
-          const fields = [
-            agentData.agencyName,
-            agentData.licenseNumber,
-            agentData.description,
-            agentData.serviceAreas?.length > 0 ? true : false,
-            agentData.languages?.length > 0 ? true : false,
-            agentData.socialLinks?.linkedin,
-            agentData.socialLinks?.facebook,
-            agentData.logo,
-            agentData.coverImage,
-            agentData.teamMembers?.length > 0 ? true : false
-          ];
-          const filled = fields.filter(f => {
-            if (typeof f === 'string') return f.trim().length > 0;
-            return !!f;
-          }).length;
-          setAgentCompletion(Math.round((filled / 10) * 100));
-        }
-      }).catch(err => console.error('Failed to fetch agent profile for completion', err));
-    }
+    const fetchAgentCompletion = () => {
+      if (user?.role === 'agent') {
+        agentAPI.getAll({ user: user._id || user.id }).then(res => {
+          const agents = res.data?.data || [];
+          const agentData = agents.find(a => (a.user?._id || a.user) === (user._id || user.id)) || agents[0];
+          if (agentData) {
+            const fields = [
+              agentData.agencyName,
+              agentData.licenseNumber,
+              agentData.description,
+              agentData.serviceAreas?.length > 0 ? true : false,
+              agentData.languages?.length > 0 ? true : false,
+              agentData.socialLinks?.linkedin,
+              agentData.socialLinks?.facebook,
+              agentData.logo,
+              agentData.coverImage,
+              agentData.teamMembers?.length > 0 ? true : false
+            ];
+            const filled = fields.filter(f => {
+              if (typeof f === 'string') return f.trim().length > 0;
+              return !!f;
+            }).length;
+            setAgentCompletion(Math.round((filled / 10) * 100));
+          }
+        }).catch(err => console.error('Failed to fetch agent profile for completion', err));
+      }
+    };
+
+    fetchAgentCompletion();
+    
+    window.addEventListener('agentProfileUpdated', fetchAgentCompletion);
+    return () => window.removeEventListener('agentProfileUpdated', fetchAgentCompletion);
   }, [user]);
 
   const calculateProfileCompletion = (u) => {
-    if (u.role === 'agent' && agentCompletion !== null) return agentCompletion;
+    if (u.role === 'agent') return agentCompletion !== null ? agentCompletion : 0;
     if (!u) return 0;
     const fields = ['name', 'email', 'phone'];
     if (u.role === 'vendor' || u.role === 'agent' || u.role === 'builder') {
