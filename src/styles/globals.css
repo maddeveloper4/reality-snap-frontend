@@ -230,6 +230,12 @@
 .dark :where(.dark\:text-slate-200) { color: var(--rt-text-primary) !important; }
 .dark :where(.dark\:text-slate-300) { color: var(--rt-text-secondary) !important; }
 
+/* Force correct placeholder and disabled text colours in dark mode globally */
+.dark ::placeholder { color: var(--rt-text-tertiary) !important; }
+.dark :disabled { color: var(--rt-text-disabled) !important; opacity: 1; }
+.dark .disabled\:text-slate-400:disabled { color: var(--rt-text-disabled) !important; }
+.dark .placeholder-slate-400::placeholder { color: var(--rt-text-tertiary) !important; }
+
 .gradient-primary {
   background: linear-gradient(135deg, #0ea800 0%, #1b7b10 100%);
 }
