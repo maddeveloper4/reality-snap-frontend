@@ -18,7 +18,6 @@ export function getDashboardLinks(role) {
       { href: '/dashboard/project', label: 'Create Project', icon: FiPlus },
       { href: '/dashboard/projects', label: 'My Projects', icon: FiList },
       { href: '/dashboard/leads', label: 'Leads & Inquiries', icon: FiUsers },
-      // { href: '/dashboard/chat', label: 'Messages', icon: FiMessageSquare },
       { href: '/dashboard/reviews', label: 'Customer Reviews', icon: FiStar },
       { href: '/dashboard/qa', label: 'Q&A', icon: FiHelpCircle },
       { href: '/dashboard/ai', label: 'AI Analytics', icon: FiCpu },

@@ -2,6 +2,7 @@ import React from 'react';
 import Link from 'next/link';
 import dynamic from 'next/dynamic';
 import { FiMapPin } from 'react-icons/fi';
+import { formatPrice } from '@/utils/cn';
 
 const BedIcon = ({ className }) => (
   <svg width="16" height="16" viewBox="0 0 16 16" fill="none" xmlns="http://www.w3.org/2000/svg" className={className}>
@@ -59,11 +60,7 @@ export default function MapPreviewSection({ properties = [] }) {
               const bedrooms = prop.features?.bedrooms || prop.bedrooms;
               const bathrooms = prop.features?.bathrooms || prop.bathrooms;
               const locality = [prop.address?.locality, prop.address?.city, prop.address?.state].filter(Boolean).join(', ') || 'Location unavailable';
-              const price = prop.price >= 10000000
-                ? `₹${(prop.price / 10000000).toFixed(2)} Cr`
-                : prop.price >= 100000
-                ? `₹${(prop.price / 100000).toFixed(2)} L`
-                : prop.price ? `₹${prop.price}` : 'Price on Request';
+              const price = prop.price ? formatPrice(prop.price) : 'Price on Request';
 
               return (
                 <Link
@@ -90,7 +87,7 @@ export default function MapPreviewSection({ properties = [] }) {
                   <div className="flex-1 flex flex-col py-1 min-w-0">
                     <h4 className="font-[800] text-[#0A1F46] dark:text-[#F5F7F6] text-[16px] leading-relaxed pb-1 truncate shrink-0">{prop.title}</h4>
                     <p className="text-[12px] text-[#A9AFBA] dark:text-[#B4BFBA] line-clamp-2 leading-snug mb-2 font-[400] shrink-0">{prop.description || `An elegant ${bedrooms || 3}-bedroom, ${bathrooms || 2.5}-bathroom ${(prop.propertyType || 'townhouse').toLowerCase().replace('_', ' ')} in a gated community...`}</p>
-                    <p className="font-[800] text-[#1b4b82] dark:text-[#3b82f6] text-[18px] mb-1.5 shrink-0">{price}</p>
+                    <p className="font-[800] text-[#0A1F46] dark:text-[#F5F7F6] text-[18px] mb-1.5 shrink-0">{price}</p>
                     
                     <div className="flex items-center gap-1.5 mb-3 shrink-0">
                       <svg width="12" height="16" viewBox="0 0 16 20" fill="none" xmlns="http://www.w3.org/2000/svg" className="shrink-0">
