@@ -93,7 +93,7 @@
 
   /* ── Backgrounds ── */
   --rt-bg-page:     #ffffff;    /* Page canvas */
-  --rt-bg-section:  #f8fafc;    /* Secondary sections */
+  --rt-bg-section:  #F0FFF8;    /* Secondary sections — light mint tint for visual alternation */
   --rt-bg-card:     #ffffff;    /* Cards, modals */
   --rt-bg-elevated: #f1f5f9;    /* Dropdowns, popovers */
   --rt-bg-input:    #f8fafc;    /* Inputs, selects */

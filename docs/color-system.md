@@ -11,7 +11,7 @@
 | Token name | CSS Variable | Light Hex | Dark Hex | Usage |
 |---|---|---|---|---|
 | Page Background | `--rt-bg-page` | `#ffffff` | `#0B162B` | Default page canvas |
-| Section Background | `--rt-bg-section` | `#f8fafc` | `#0E1A30` | Secondary sections, subtle layering |
+| Section Background | `--rt-bg-section` | `#F0FFF8` | `#0E1A30` | Secondary sections, subtle layering |
 | Card / Surface | `--rt-bg-card` | `#ffffff` | `#14223A` | Cards, modals, containers |
 | Elevated Surface | `--rt-bg-elevated` | `#f1f5f9` | `#192A45` | Dropdowns, popovers, floating menus |
 | Input Background | `--rt-bg-input` | `#f8fafc` | `#101D33` | Search inputs, text fields, selects |
