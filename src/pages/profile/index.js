@@ -3,7 +3,7 @@ import { useRouter } from 'next/router';
 import { useAuth } from '@/context/AuthContext';
 import { authAPI, uploadAPI } from '@/services/api';
 import toast from 'react-hot-toast';
-import { FiUser, FiMail, FiPhone, FiSave, FiShield, FiGlobe } from 'react-icons/fi';
+import { FiUser, FiMail, FiPhone, FiSave, FiShield, FiGlobe, FiCopy } from 'react-icons/fi';
 
 export default function ProfilePage() {
   const { user, updateUser, loading: authLoading } = useAuth();
@@ -37,6 +37,13 @@ export default function ProfilePage() {
       toast.error('Failed to update profile');
     } finally {
       setLoading(false);
+    }
+  };
+
+  const handleCopyId = () => {
+    if (user?.customId) {
+      navigator.clipboard.writeText(user.customId);
+      toast.success('Account ID copied to clipboard');
     }
   };
 
@@ -95,6 +102,17 @@ export default function ProfilePage() {
         </div>
 
         <div className="space-y-4">
+          {user.customId && (
+            <div>
+              <label className="block text-sm font-medium text-slate-700 dark:text-[#B8CDF4] mb-1">Account ID</label>
+              <div className="relative">
+                <input value={user.customId} readOnly className="w-full px-3 py-2.5 rounded-lg border border-slate-200 dark:border-white/5 bg-slate-50 dark:bg-[#0B1727] text-sm text-slate-500 font-mono focus:outline-none cursor-default pr-10" />
+                <button type="button" onClick={handleCopyId} className="absolute right-2 top-1/2 -translate-y-1/2 p-1.5 text-slate-400 hover:text-brand-600 dark:hover:text-brand-400 transition-colors" title="Copy Account ID">
+                  <FiCopy size={16} />
+                </button>
+              </div>
+            </div>
+          )}
           <div><label className="block text-sm font-medium text-slate-700 dark:text-[#B8CDF4] mb-1">Full Name</label><input value={form.name} onChange={(e) => setForm({ ...form, name: e.target.value })} className="w-full px-3 py-2.5 rounded-lg border border-slate-200 dark:border-white/5 bg-white dark:bg-[#112240] text-sm" /></div>
           <div><label className="block text-sm font-medium text-slate-700 dark:text-[#B8CDF4] mb-1">Phone</label><input value={form.phone} onChange={(e) => setForm({ ...form, phone: e.target.value })} className="w-full px-3 py-2.5 rounded-lg border border-slate-200 dark:border-white/5 bg-white dark:bg-[#112240] text-sm" /></div>
         </div>
