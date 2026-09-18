@@ -64,14 +64,13 @@ export default function AgentProfilePage() {
           agentData.socialLinks?.linkedin,
           agentData.socialLinks?.facebook,
           agentData.logo,
-          agentData.coverImage,
-          agentData.teamMembers?.length > 0 ? true : false
+          agentData.coverImage
         ];
         const filled = fields.filter(f => {
           if (typeof f === 'string') return f.trim().length > 0;
           return !!f;
         }).length;
-        setCompletion(Math.round((filled / 12) * 100));
+        setCompletion(Math.round((filled / 11) * 100));
         
         // Notify sidebar to refresh its own calculation
         if (typeof window !== 'undefined') {
@@ -351,7 +350,7 @@ export default function AgentProfilePage() {
 
       {/* Edit Agency Info Modal */}
       {showEditModal && (
-        <div className="fixed inset-0 z-[9999] flex items-center justify-center p-4 bg-black/60 backdrop-blur-sm">
+        <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/60 backdrop-blur-sm">
           <div className="bg-white dark:bg-[#14223A] rounded-2xl w-full max-w-2xl overflow-hidden shadow-2xl flex flex-col max-h-[90vh]">
             <div className="flex justify-between items-center p-6 border-b border-slate-100 dark:border-white/5">
               <h3 className="font-bold text-xl text-slate-900 dark:text-[#F5F7F6]">Edit Agency Info</h3>
@@ -370,12 +369,21 @@ export default function AgentProfilePage() {
                       <label className="block text-sm font-medium text-slate-700 dark:text-[#B4BFBA] mb-1">Agency Logo</label>
                       <div className="flex items-center gap-3">
                         {typeof editForm.logo === 'string' && editForm.logo.trim() !== '' && (
-                          <img 
-                            src={editForm.logo} 
-                            alt="Logo" 
-                            className="w-16 h-16 object-contain rounded border border-slate-200 dark:border-white/5 bg-white dark:bg-[#14223A] p-1"
-                            onError={(e) => { e.target.style.display='none'; e.target.nextSibling.style.display='flex' }}
-                          />
+                          <div className="relative group">
+                            <img 
+                              src={editForm.logo} 
+                              alt="Logo" 
+                              className="w-16 h-16 object-contain rounded border border-slate-200 dark:border-white/5 bg-white dark:bg-[#14223A] p-1"
+                              onError={(e) => { e.target.style.display='none'; }}
+                            />
+                            <button 
+                              type="button"
+                              onClick={() => setEditForm({...editForm, logo: ''})}
+                              className="absolute -top-2 -right-2 bg-red-500 hover:bg-red-600 text-white rounded-full p-1 opacity-0 group-hover:opacity-100 transition-opacity shadow-sm"
+                            >
+                              <svg className="w-3 h-3" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path strokeLinecap="round" strokeLinejoin="round" strokeWidth={3} d="M6 18L18 6M6 6l12 12" /></svg>
+                            </button>
+                          </div>
                         )}
                         <label className="cursor-pointer bg-brand-50 hover:bg-brand-100 text-brand-700 px-4 py-2 rounded-xl text-sm font-bold flex items-center transition-colors">
                           {uploadingLogo ? 'Uploading...' : 'Choose File'}
@@ -387,12 +395,21 @@ export default function AgentProfilePage() {
                       <label className="block text-sm font-medium text-slate-700 dark:text-[#B4BFBA] mb-1">Cover Image</label>
                       <div className="flex items-center gap-3">
                         {typeof editForm.coverImage === 'string' && editForm.coverImage.trim() !== '' && (
-                          <img 
-                            src={editForm.coverImage} 
-                            alt="Cover" 
-                            className="w-24 h-16 object-cover rounded border border-slate-200 dark:border-white/5 bg-white dark:bg-[#14223A]"
-                            onError={(e) => { e.target.style.display='none'; e.target.nextSibling.style.display='flex' }}
-                          />
+                          <div className="relative group">
+                            <img 
+                              src={editForm.coverImage} 
+                              alt="Cover" 
+                              className="w-24 h-16 object-cover rounded border border-slate-200 dark:border-white/5 bg-white dark:bg-[#14223A]"
+                              onError={(e) => { e.target.style.display='none'; }}
+                            />
+                            <button 
+                              type="button"
+                              onClick={() => setEditForm({...editForm, coverImage: ''})}
+                              className="absolute -top-2 -right-2 bg-red-500 hover:bg-red-600 text-white rounded-full p-1 opacity-0 group-hover:opacity-100 transition-opacity shadow-sm"
+                            >
+                              <svg className="w-3 h-3" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path strokeLinecap="round" strokeLinejoin="round" strokeWidth={3} d="M6 18L18 6M6 6l12 12" /></svg>
+                            </button>
+                          </div>
                         )}
                         <label className="cursor-pointer bg-brand-50 hover:bg-brand-100 text-brand-700 px-4 py-2 rounded-xl text-sm font-bold flex items-center transition-colors">
                           {uploadingCover ? 'Uploading...' : 'Choose File'}
@@ -420,7 +437,7 @@ export default function AgentProfilePage() {
                   </div>
                   <div>
                     <label className="block text-sm font-medium text-slate-700 dark:text-[#B4BFBA] mb-1">Experience (Years)</label>
-                    <input type="number" min="0" value={editForm.experienceYears || ''} onChange={(e) => setEditForm({...editForm, experienceYears: e.target.value})} className="w-full px-4 py-2 bg-slate-50 dark:bg-[#14223A] border border-slate-200 dark:border-white/5 rounded-lg focus:outline-none focus:ring-2 focus:ring-brand-500 text-slate-900 dark:text-[#F5F7F6]" placeholder="e.g. 5" />
+                    <input type="number" min="0" value={editForm.experienceYears ?? ''} onChange={(e) => setEditForm({...editForm, experienceYears: e.target.value})} className="w-full px-4 py-2 bg-slate-50 dark:bg-[#14223A] border border-slate-200 dark:border-white/5 rounded-lg focus:outline-none focus:ring-2 focus:ring-brand-500 text-slate-900 dark:text-[#F5F7F6]" placeholder="e.g. 5" />
                   </div>
                 </div>
                 
