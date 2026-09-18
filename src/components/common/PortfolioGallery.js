@@ -5,6 +5,8 @@ import { getImageUrl } from '@/utils/media';
 export default function PortfolioGallery({ images = [], videos = [], title = "Portfolio" }) {
   const [selectedMedia, setSelectedMedia] = useState(null);
 
+  const getUrlStr = (v) => (typeof v === 'string' ? v : v?.url || '');
+
   return (
     <>
       <div className="bg-white dark:bg-[#112240] rounded-[20px] shadow-[0_2px_10px_rgba(0,0,0,0.03)] border border-slate-100 dark:border-white/5 p-8">
@@ -21,7 +23,7 @@ export default function PortfolioGallery({ images = [], videos = [], title = "Po
                 <div className="absolute inset-0 bg-black/0 group-hover:bg-black/20 transition-colors duration-300" />
               </div>
             ))}
-            {videos.filter(vid => vid && !vid.includes('mov_bbb.mp4') && !vid.includes('dummy')).slice(0, 2).map((vid, idx) => (
+            {videos.filter(vid => vid && !getUrlStr(vid).includes('mov_bbb.mp4') && !getUrlStr(vid).includes('dummy')).slice(0, 2).map((vid, idx) => (
               <div 
                 key={`vid-${idx}`} 
                 className="relative rounded-xl overflow-hidden cursor-pointer group shadow-sm border border-slate-100 dark:border-white/5 bg-slate-900 aspect-square" 

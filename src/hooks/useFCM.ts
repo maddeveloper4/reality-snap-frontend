@@ -20,6 +20,7 @@ export function useFCM(onToken?: (token: string) => void, enabled = false) {
     if (!enabled || !messaging || typeof window === 'undefined') return;
     if (!('Notification' in window) || !('serviceWorker' in navigator)) return;
 
+    let isMounted = true;
     let unsubscribe: (() => void) | undefined;
 
     const init = async () => {
@@ -76,10 +77,14 @@ export function useFCM(onToken?: (token: string) => void, enabled = false) {
         console.error('[FCM] Initialization error:', err);
       }
     };
-
-    init();
+    init().then(() => {
+      if (!isMounted && unsubscribe) {
+        unsubscribe();
+      }
+    });
 
     return () => {
+      isMounted = false;
       unsubscribe?.();
     };
   }, [enabled, onToken]);

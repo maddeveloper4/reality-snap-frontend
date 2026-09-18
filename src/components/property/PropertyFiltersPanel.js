@@ -30,6 +30,19 @@ export default function PropertyFiltersPanel({ filters, setFilters, handleFilter
       {/* Filter Sections */}
       <div className="overflow-y-auto max-h-[calc(100vh-220px)] custom-scrollbar">
 
+        {/* Verified Only */}
+        <div className="px-5 py-4 border-b border-slate-100 dark:border-white/5">
+          <label className="flex items-center gap-2.5 cursor-pointer">
+            <input
+              type="checkbox"
+              checked={filters.isVerified === 'true'}
+              onChange={(e) => setFilters({ ...filters, isVerified: e.target.checked ? 'true' : '' })}
+              className="w-4 h-4 rounded text-[#0E9B00] focus:ring-[#0E9B00] border-slate-300"
+            />
+            <span className="text-[13px] font-medium text-[#1D293D] dark:text-white">Verified Only</span>
+          </label>
+        </div>
+
         {/* City */}
         <div className="px-5 py-4 border-b border-slate-100 dark:border-white/5">
           <p className="text-[11px] font-extrabold text-[#1D293D] dark:text-[#B8CDF4] uppercase tracking-wider mb-3">City</p>
