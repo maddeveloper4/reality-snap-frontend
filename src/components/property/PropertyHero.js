@@ -38,7 +38,7 @@ export default function PropertyHero({
         <div className="absolute inset-0 bg-gradient-to-b from-transparent to-slate-900/60"></div>
       </div>
 
-      <div className="relative z-[30] w-full max-w-[1100px] mx-auto px-4 text-white text-center flex flex-col items-center">
+      <div className="relative z-[100] w-full max-w-[1100px] mx-auto px-4 text-white text-center flex flex-col items-center">
         <h1 suppressHydrationWarning className="text-[40px] md:text-[64px] font-bold text-white mb-8 drop-shadow-md leading-tight">
           {heroData.title}
         </h1>

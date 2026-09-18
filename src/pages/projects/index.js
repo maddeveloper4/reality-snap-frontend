@@ -3,6 +3,7 @@ import { useRouter } from 'next/router';
 import Link from 'next/link';
 import { projectAPI } from '@/services/api';
 import { formatPrice } from '@/utils/cn';
+import FloatingSearchBar from '@/components/common/FloatingSearchBar';
 import Select from 'react-select';
 import { FiMapPin, FiCalendar, FiCheck, FiSearch, FiBarChart2, FiLock, FiChevronDown } from 'react-icons/fi';
 
@@ -98,6 +99,7 @@ export default function ProjectsPage() {
           </p>
 
           {/* Search Bar Container */}
+          <FloatingSearchBar>
           <div className="bg-white dark:bg-[#112240] rounded-2xl p-6 flex flex-col md:flex-row items-center shadow-[0_8px_30px_rgb(0,0,0,0.12)] w-full max-w-[769px] mx-auto gap-4 h-auto md:h-[102px]">
             
             {/* Inputs Group */}
@@ -137,6 +139,7 @@ export default function ProjectsPage() {
               <FiSearch size={18} /> Search
             </button>
           </div>
+          </FloatingSearchBar>
         </div>
       </div>
 

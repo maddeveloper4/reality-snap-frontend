@@ -1,6 +1,7 @@
 import { useState, useEffect } from 'react';
 import Link from 'next/link';
 import Head from 'next/head';
+import FloatingSearchBar from '@/components/common/FloatingSearchBar';
 import { builderAPI } from '@/services/api';
 
 
@@ -57,6 +58,7 @@ export default function BuildersPage() {
               </p>
 
               {/* Integrated Search Bar */}
+              <FloatingSearchBar>
               <form onSubmit={(e) => { e.preventDefault(); setPage(1); fetchBuilders(); }} className="bg-white dark:bg-[#112240] p-[24px] rounded-[16px] shadow-lg w-full max-w-[896px] flex flex-col md:flex-row items-center gap-4 mt-8">
                 
                 {/* Inputs Container */}
@@ -100,6 +102,7 @@ export default function BuildersPage() {
                 </button>
                 
               </form>
+              </FloatingSearchBar>
             </div>
           </div>
         </div>

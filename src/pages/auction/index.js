@@ -3,7 +3,7 @@ import Head from 'next/head';
 import Link from 'next/link';
 import { auctionAPI } from '@/services/api';
 import AuctionCard from '@/components/auction/AuctionCard';
-
+import FloatingSearchBar from '@/components/common/FloatingSearchBar';
 import BuyAbilityCalculator from '@/components/auction/BuyAbilityCalculator';
 
 const CustomDropdown = ({ name, options, placeholder, className }) => {
@@ -115,6 +115,7 @@ export default function AuctionLandingPage() {
           </div>
 
           {/* Advanced Search Bar */}
+          <FloatingSearchBar>
           <form 
             onSubmit={(e) => {
               e.preventDefault();
@@ -192,6 +193,7 @@ export default function AuctionLandingPage() {
             </button>
             
           </form>
+          </FloatingSearchBar>
 
         </div>
       </div>
