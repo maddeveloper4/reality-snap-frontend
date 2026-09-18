@@ -197,7 +197,7 @@ export default function Navbar() {
               <button
                 onClick={() => setTheme(theme === 'dark' ? 'light' : 'dark')}
                 aria-label="Toggle theme"
-                className="p-2 rounded-lg text-ink-400 hover:bg-sand-100 dark:hover:bg-slate-800 transition-colors"
+                className="p-2 rounded-lg text-ink-400 dark:text-white hover:bg-sand-100 dark:hover:bg-slate-800 transition-colors"
               >
                 {theme === 'dark' ? <FiMoon size={18} /> : <FiSun size={18} />}
               </button>
@@ -211,7 +211,7 @@ export default function Navbar() {
                     if (profileOpen) setProfileOpen(false);
                     if (langOpen) setLangOpen(false);
                   }}
-                  className="p-2 rounded-lg text-ink-400 hover:bg-sand-100 dark:hover:bg-slate-800 relative"
+                  className="p-2 rounded-lg text-ink-400 dark:text-white hover:bg-sand-100 dark:hover:bg-slate-800 relative"
                 >
                   <FiBell size={18} />
                   {unreadCount > 0 && (
@@ -272,7 +272,7 @@ export default function Navbar() {
                   if (profileOpen) setProfileOpen(false);
                   if (notificationsOpen) setNotificationsOpen(false);
                 }}
-                className="p-2 rounded-lg text-ink-400 hover:bg-sand-100 dark:hover:bg-slate-800 flex items-center gap-1"
+                className="p-2 rounded-lg text-ink-400 dark:text-white hover:bg-sand-100 dark:hover:bg-slate-800 flex items-center gap-1"
               >
                 <FiGlobe size={18} />
                 <span className="text-xs font-semibold">{langLabels[lang] || 'EN'}</span>
