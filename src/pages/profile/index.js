@@ -40,9 +40,11 @@ export default function ProfilePage() {
     }
   };
 
+  const displayId = user?.customId || user?.vendorId || user?.builderId || user?.agentId || user?.ownerId || null;
+
   const handleCopyId = () => {
-    if (user?.customId) {
-      navigator.clipboard.writeText(user.customId);
+    if (displayId) {
+      navigator.clipboard.writeText(displayId);
       toast.success('Account ID copied to clipboard');
     }
   };
@@ -93,8 +95,8 @@ export default function ProfilePage() {
           <div>
             <h2 className="text-lg font-semibold text-slate-900 dark:text-white flex items-center gap-2">
               {user.name || 'Profile Name Not Set'}
-              {user.customId && (
-                <span className="text-[10px] px-1.5 py-0.5 rounded bg-brand-100 text-brand-700 font-bold tracking-wider">{user.customId}</span>
+              {displayId && (
+                <span className="text-[10px] px-1.5 py-0.5 rounded bg-brand-100 text-brand-700 font-bold tracking-wider">{displayId}</span>
               )}
             </h2>
             <p className="text-sm text-slate-500 dark:text-[#B8CDF4]">{user.email || 'No email provided'} | <span className="capitalize">{user.role || 'User'}</span></p>
@@ -102,11 +104,11 @@ export default function ProfilePage() {
         </div>
 
         <div className="space-y-4">
-          {user.customId && (
+          {displayId && (
             <div>
               <label className="block text-sm font-medium text-slate-700 dark:text-[#B8CDF4] mb-1">Account ID</label>
               <div className="relative">
-                <input value={user.customId} readOnly className="w-full px-3 py-2.5 rounded-lg border border-slate-200 dark:border-white/5 bg-slate-50 dark:bg-[#0B1727] text-sm text-slate-500 font-mono focus:outline-none cursor-default pr-10" />
+                <input value={displayId} readOnly className="w-full px-3 py-2.5 rounded-lg border border-slate-200 dark:border-white/5 bg-slate-50 dark:bg-[#0B1727] text-sm text-slate-500 font-mono focus:outline-none cursor-default pr-10" />
                 <button type="button" onClick={handleCopyId} className="absolute right-2 top-1/2 -translate-y-1/2 p-1.5 text-slate-400 hover:text-brand-600 dark:hover:text-brand-400 transition-colors" title="Copy Account ID">
                   <FiCopy size={16} />
                 </button>

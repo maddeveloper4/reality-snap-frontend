@@ -144,6 +144,7 @@ export default function RegisterPage() {
             <GoogleLogin
               onSuccess={handleGoogleSuccess}
               onError={() => toast.error('Google Registration Failed')}
+              text="signup_with"
               useOneTap
             />
           </div>
