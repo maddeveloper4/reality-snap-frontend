@@ -452,61 +452,6 @@ export default function CreateListingPage() {
     }
   };
 
-  const handleSaveDraft = async () => {
-    if (!form.title || form.title.length < 3) {
-      toast.error('Title must be at least 3 characters to save as draft');
-      return;
-    }
-    
-    setLoading(true);
-    try {
-      let parcelPolygon = undefined;
-      if (form.rawPolygonPoints && form.rawPolygonPoints.length >= 3) {
-        const ring = form.rawPolygonPoints.map(p => [p[1], p[0]]);
-        if (ring[0][0] !== ring[ring.length - 1][0] || ring[0][1] !== ring[ring.length - 1][1]) {
-          ring.push([...ring[0]]);
-        }
-        parcelPolygon = { type: 'Polygon', coordinates: [ring] };
-      }
-
-      const payload = {
-        title: form.title, description: form.description || undefined, briefing: form.briefing || undefined,
-        propertyType: form.propertyType || undefined, propertySubType: form.propertySubType || undefined,
-        listingType: form.listingType || undefined, price: Number(form.price) || undefined,
-        deposit: Number(form.deposit) || undefined, operatingExpense: Number(form.operatingExpense) || undefined,
-        maintenanceFee: Number(form.maintenanceFee) || undefined, maintenancePeriod: form.maintenancePeriod || undefined,
-        priceSheetUrl: form.priceSheet || undefined, priceSheetName: form.priceSheetName || undefined,
-        address: {
-          line1: form.address.street || undefined, street: form.address.street || undefined,
-          landmark: form.address.landmark || undefined, locality: form.address.locality || undefined,
-          city: form.address.city || undefined, state: form.address.state || undefined, pincode: form.address.pincode || undefined
-        },
-        location: form.location, parcelPolygon, media: form.media, ownershipDocument: form.ownershipDocument || undefined,
-        virtualTourUrl: form.virtualTourUrl || undefined, amenities: form.amenities, highlights: form.highlights,
-        reraNumber: form.reraNumber,
-        features: {
-          bedrooms: Number(form.bedrooms) || 0, bathrooms: Number(form.bathrooms) || 0, balconies: Number(form.balconies) || 0,
-          floor: Number(form.floor) || undefined, floorNumber: Number(form.floor) || undefined, totalFloors: form.totalFloors ? Number(form.totalFloors) : undefined,
-          areaSqFt: Number(form.size) || 0, furnishing: form.furnishing ? form.furnishing.replace(/_/g, '-') : undefined,
-          parking: (Number(form.parking.covered) || 0) + (Number(form.parking.open) || 0), facing: form.facing || undefined,
-          age: form.age || undefined, possessionStatus: form.possessionStatus || undefined,
-        }
-      };
-
-      if (id && isDraft) {
-        await propertyAPI.updateDraft(id, payload);
-        toast.success('Draft updated successfully!');
-      } else {
-        const { data } = await propertyAPI.saveDraft(payload);
-        toast.success('Draft saved successfully!');
-        router.replace(`/dashboard/create-listing?id=${data.data._id}`);
-      }
-    } catch (err) {
-      toast.error(err.response?.data?.message || 'Failed to save draft');
-    } finally {
-      setLoading(false);
-    }
-  };
 
   const inputClass = "w-full px-3 py-2.5 rounded-lg border border-slate-200 dark:border-white/5 bg-white dark:bg-[#14223A] text-slate-900 dark:text-[#F5F7F6] text-sm focus:ring-2 focus:ring-brand-500 outline-none";
   const labelClass = "block text-sm font-medium text-slate-700 dark:text-[#B4BFBA] mb-1";
