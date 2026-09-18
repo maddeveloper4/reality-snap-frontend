@@ -65,7 +65,7 @@ export default function RegisterPage() {
           <Logo size={36} textClassName="text-white" accentClassName="text-brand-200" markClassName="text-white" />
         </Link>
         <div>
-          <h1 className="text-4xl font-bold mb-4">Join Realto</h1>
+          <h1 className="text-4xl font-bold mb-4 text-white">Join Realto</h1>
           <p className="text-brand-100 text-lg">Create your account to explore properties, connect with agents, and leverage AI-powered insights for smarter investment decisions.</p>
         </div>
         <p className="text-brand-200 text-sm">Trusted by 10,000+ users across Hyderabad</p>
