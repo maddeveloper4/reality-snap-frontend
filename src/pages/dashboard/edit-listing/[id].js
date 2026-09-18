@@ -669,6 +669,7 @@ export default function EditListingPage() {
       
           </div>
         </main>
+        )}
       </div>
       
       <ImageTermsModal isOpen={isTermsOpen} onClose={() => setIsTermsOpen(false)} />
