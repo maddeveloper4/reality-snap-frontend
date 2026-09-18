@@ -198,36 +198,31 @@ export default function DashboardLeads() {
               </div>
             );
             
-            if (leads.length === 0) return (
-              <div className="text-center py-20 bg-white dark:bg-[#112240] rounded-xl border border-dashed border-slate-300 dark:border-white/5">
-                <FiUsers className="mx-auto text-slate-300 mb-4" size={48} />
-                <p className="text-slate-500 dark:text-[#B8CDF4] text-lg font-medium">{searchTerm || typeFilter || startDate || endDate ? 'No leads match your search' : 'Your pipeline is empty'}</p>
-                <p className="text-sm text-slate-400 mt-2">When users contact you, their inquiries will appear here.</p>
-              </div>
-            );
-            
+
             const columns = [
-              { id: 'new', label: 'New Lead', color: 'border-brand-500 bg-brand-50 dark:bg-brand-900/20 text-brand-700 dark:text-brand-400' },
+              { id: 'new', label: 'New', color: 'border-brand-500 bg-brand-50 dark:bg-brand-900/20 text-brand-700 dark:text-brand-400' },
               { id: 'contacted', label: 'Contacted', color: 'border-yellow-500 bg-yellow-50 dark:bg-yellow-900/20 text-yellow-700 dark:text-yellow-400' },
-              { id: 'interested', label: 'Interested / Qualified', color: 'border-green-500 bg-green-50 dark:bg-green-900/20 text-green-700 dark:text-green-400' },
-              { id: 'closed', label: 'Closed / Won / Lost', color: 'border-blue-500 bg-blue-50 dark:bg-blue-900/20 text-blue-700 dark:text-blue-400' }
+              { id: 'qualified', label: 'Qualified', color: 'border-green-500 bg-green-50 dark:bg-green-900/20 text-green-700 dark:text-green-400' },
+              { id: 'closed', label: 'Closed', color: 'border-blue-500 bg-blue-50 dark:bg-blue-900/20 text-blue-700 dark:text-blue-400' },
+              { id: 'rejected', label: 'Rejected', color: 'border-red-500 bg-red-50 dark:bg-red-900/20 text-red-700 dark:text-red-400' }
             ];
 
             return (
-              <div className="grid grid-cols-1 md:grid-cols-4 gap-6 overflow-x-auto pb-4">
+              <div className="flex gap-6 overflow-x-auto pb-4 snap-x">
                 {columns.map(col => {
                   // Filter leads matching column status
                   const colLeads = leads.filter(l => {
                     const s = l.status || 'new';
                     if (col.id === 'new') return s === 'new';
                     if (col.id === 'contacted') return s === 'contacted';
-                    if (col.id === 'interested') return s === 'interested' || s === 'qualified';
-                    if (col.id === 'closed') return s === 'closed' || s === 'lost' || s === 'not_interested' || s === 'rejected';
+                    if (col.id === 'qualified') return s === 'qualified' || s === 'interested';
+                    if (col.id === 'closed') return s === 'closed' || s === 'won';
+                    if (col.id === 'rejected') return s === 'rejected' || s === 'lost' || s === 'not_interested';
                     return false;
                   });
                   
                   return (
-                    <div key={col.id} className="flex flex-col min-w-[280px]">
+                    <div key={col.id} className="flex flex-col min-w-[280px] w-full md:w-[280px] snap-center">
                       {/* Column Header */}
                       <div className={`px-4 py-3 rounded-lg border-t-2 shadow-sm mb-4 flex items-center justify-between ${col.color}`}>
                         <h3 className="font-bold text-sm uppercase tracking-wider">{col.label}</h3>
@@ -245,6 +240,12 @@ export default function DashboardLeads() {
                               </span>
                             </div>
                             
+                            {lead.property && (
+                              <div className="mb-2 text-xs font-semibold text-brand-600 dark:text-brand-400 truncate">
+                                🏠 {typeof lead.property === 'object' ? lead.property.title || 'Property Inquiry' : 'Property Inquiry'}
+                              </div>
+                            )}
+
                             <p className="text-xs text-slate-600 dark:text-[#B8CDF4] mb-4 line-clamp-2 leading-relaxed">
                               {lead.message || 'No message provided.'}
                             </p>
@@ -267,7 +268,9 @@ export default function DashboardLeads() {
                                 const currentStatus = (lead.status === 'qualified' || lead.status === 'interested')
                                   ? 'qualified'
                                   : (lead.status === 'lost' || lead.status === 'not_interested' || lead.status === 'rejected')
-                                  ? 'lost'
+                                  ? 'rejected'
+                                  : (lead.status === 'closed' || lead.status === 'won')
+                                  ? 'closed'
                                   : (lead.status || 'new');
 
                                 return (
@@ -278,9 +281,9 @@ export default function DashboardLeads() {
                                   >
                                     <option value="new">New</option>
                                     <option value="contacted">Contacted</option>
-                                    <option value="qualified">Qualified / Interested</option>
-                                    <option value="lost">Lost / Rejected</option>
-                                    <option value="closed">Won / Closed</option>
+                                    <option value="qualified">Qualified</option>
+                                    <option value="closed">Closed</option>
+                                    <option value="rejected">Rejected</option>
                                   </select>
                                 );
                               })()}
