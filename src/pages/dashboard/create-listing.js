@@ -113,7 +113,61 @@ export default function CreateListingPage() {
   };
 
   const calculateProgress = () => {
-    return (step - 1) * 20;
+    let totalProgress = 0;
+    // We only calculate up to step 4 (the first 5 steps). The 6th step (Review) doesn't add to progress.
+    for (let i = 0; i < 5; i++) {
+      const status = getStepStatus(i);
+      if (status === 'complete') {
+        totalProgress += 20;
+      } else if (status === 'partial') {
+        totalProgress += 10;
+      }
+    }
+    return totalProgress;
+  };
+
+  const getStepStatus = (index) => {
+    if (index > step) return 'upcoming';
+    
+    let reqFields = [];
+    let optFields = [];
+    if (index === 0) {
+      reqFields = [form.listingType, form.propertyType];
+      optFields = [form.propertySubType];
+    } else if (index === 1) {
+      reqFields = [form.title, form.description, form.size, form.sizeUnit];
+      optFields = [form.bedrooms, form.bathrooms, form.facing, form.age, form.furnishing];
+    } else if (index === 2) {
+      reqFields = [form.address?.locality, form.address?.city];
+      optFields = [form.address?.street, form.address?.pincode, (form.location?.coordinates?.[0] !== 0 || form.location?.coordinates?.[1] !== 0) ? true : false];
+    } else if (index === 3) {
+      reqFields = [form.media && form.media.length > 0 ? true : false];
+      optFields = [form.virtualTourUrl];
+    } else if (index === 4) {
+      reqFields = [form.price];
+      optFields = [form.possessionStatus, form.maintenanceFee];
+    } else if (index === 5) {
+      return 'complete';
+    }
+
+    const isReqComplete = reqFields.length > 0 && reqFields.every(f => {
+      if (typeof f === 'string') return f.trim().length > 0;
+      if (typeof f === 'number') return f > 0;
+      if (typeof f === 'boolean') return f;
+      return !!f;
+    });
+
+    const isAnyFilled = [...reqFields, ...optFields].some(f => {
+      if (typeof f === 'string') return f.trim().length > 0;
+      if (typeof f === 'number') return f > 0;
+      if (typeof f === 'boolean') return f;
+      return !!f;
+    });
+
+    if (isReqComplete) return 'complete';
+    if (isAnyFilled) return 'partial';
+    if (index < step) return 'skipped';
+    return 'upcoming';
   };
 
   const handleFileUpload = async (files) => {
@@ -335,14 +389,27 @@ export default function CreateListingPage() {
 
       {/* Progress */}
       <div className="flex items-center gap-2 mb-8 overflow-x-auto">
-        {steps.map((s, i) => (
+        {steps.map((s, i) => {
+          const status = getStepStatus(i);
+          let colorClass = 'bg-slate-100 dark:bg-[#14223A] text-slate-500 dark:text-[#B4BFBA] border border-transparent';
+          
+          if (i === step) {
+            colorClass = 'bg-brand-600 text-white border border-brand-600';
+          } else if (status === 'complete') {
+            colorClass = 'bg-green-100 text-green-700 border border-green-500';
+          } else if (status === 'partial' || status === 'skipped') {
+            colorClass = 'bg-yellow-100 text-yellow-700 border border-yellow-500';
+          }
+
+          return (
           <div key={s} className="flex items-center gap-2">
-            <button onClick={() => setStep(i)} className={`px-3 py-1.5 rounded-full text-xs font-medium whitespace-nowrap ${i === step ? 'bg-brand-600 text-white' : i < step ? 'bg-green-100 text-green-700' : 'bg-slate-100 dark:bg-[#14223A] text-slate-500 dark:text-[#B4BFBA]'}`}>
+            <button onClick={() => setStep(i)} className={`px-4 py-1.5 rounded-full text-xs font-medium whitespace-nowrap transition-colors ${colorClass}`}>
               {i + 1}. {s}
             </button>
             {i < steps.length - 1 && <div className="w-6 h-px bg-slate-300 dark:bg-slate-700"></div>}
           </div>
-        ))}
+          );
+        })}
       </div>
 
       <div className="bg-white dark:bg-[#14223A] rounded-xl border border-slate-200 dark:border-white/5 p-6">

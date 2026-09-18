@@ -37,31 +37,66 @@ export default function VendorListingPage() {
     aspectRatio: 1
   });
   const [kycStatus, setKycStatus] = useState('loading');
-  const [form, setForm] = useState(emptyForm);
-
   const calculateProgress = () => {
-    const requiredFields = [
-      form.name,
-      form.category,
-      form.description,
-      form.contactPhone,
-      form.contactEmail,
-      form.address?.street,
-      form.address?.city,
-      form.address?.pincode,
-      form.pricing?.type,
-      form.pricing?.startingPrice,
-    ];
-    
-    // Add media requirement if at least one media item exists
-    if (form.logo || form.coverImage || (form.portfolio && form.portfolio.length > 0)) {
-      requiredFields.push(true);
-    } else {
-      requiredFields.push(false);
+    let totalProgress = 0;
+    // Calculate up to step 3 (first 4 steps). Review doesn't add to progress.
+    for (let i = 0; i < 4; i++) {
+      const status = getStepStatus(i);
+      if (status === 'complete') {
+        totalProgress += 25;
+      } else if (status === 'partial') {
+        totalProgress += 12.5;
+      }
     }
+    return Math.round(totalProgress);
+  };
+
+  const getStepStatus = (index) => {
+    if (index > step) return 'upcoming';
     
-    const filled = requiredFields.filter(field => field && field.toString().trim() !== '').length;
-    return Math.round((filled / requiredFields.length) * 100);
+    let reqFields = [];
+    let optFields = [];
+    if (index === 0) {
+      reqFields = [form.name, form.category];
+      optFields = [form.subcategories?.length > 0 ? true : false, form.description];
+    } else if (index === 1) {
+      reqFields = [];
+      optFields = [form.yearsInOperation, form.teamSize, form.completedProjects];
+    } else if (index === 2) {
+      reqFields = [form.address?.city, form.contactPhone, form.contactEmail];
+      optFields = [form.address?.street, form.address?.pincode, form.whatsappNumber];
+    } else if (index === 3) {
+      reqFields = [form.pricing?.type, form.pricing?.startingPrice];
+      optFields = [form.logo, form.coverImage, form.portfolio?.length > 0 ? true : false];
+    } else if (index === 4) {
+      return 'complete';
+    }
+
+    const isReqComplete = reqFields.every(f => {
+      if (typeof f === 'string') return f.trim().length > 0;
+      if (typeof f === 'number') return f > 0;
+      if (typeof f === 'boolean') return f;
+      return !!f;
+    });
+
+    const isAnyFilled = [...reqFields, ...optFields].some(f => {
+      if (typeof f === 'string') return f.trim().length > 0;
+      if (typeof f === 'number') return f > 0;
+      if (typeof f === 'boolean') return f;
+      return !!f;
+    });
+
+    // If there are no required fields, and something is filled, it's complete
+    if (reqFields.length === 0 && isAnyFilled) return 'complete';
+    // If no required fields and nothing filled, it's skipped if we moved past it
+    if (reqFields.length === 0 && !isAnyFilled && index < step) return 'skipped';
+    // If no required fields and nothing filled, and it's current step, it's partial/upcoming
+    if (reqFields.length === 0 && !isAnyFilled && index === step) return 'upcoming';
+
+    if (isReqComplete) return 'complete';
+    if (isAnyFilled) return 'partial';
+    if (index < step) return 'skipped';
+    return 'upcoming';
   };
 
   // Guard: vendors only.
@@ -334,15 +369,28 @@ export default function VendorListingPage() {
 
             {/* Progress */}
             <div className="flex items-center gap-2 mb-8 overflow-x-auto">
-              {steps.map((s, i) => (
-                <div key={s} className="flex items-center gap-2">
-                  <button onClick={() => setStep(i)} className={`px-3 py-1.5 rounded-full text-xs font-medium whitespace-nowrap ${i === step ? 'bg-brand-600 text-white' : i < step ? 'bg-green-100 text-green-700' : 'bg-slate-100 dark:bg-[#14223A] text-slate-500 dark:text-[#B4BFBA]'}`}>
-                    {i + 1}. {s}
-                  </button>
-                  {i < steps.length - 1 && <div className="w-6 h-px bg-slate-300 dark:bg-slate-700"></div>}
-                </div>
-              ))}
+          {steps.map((s, i) => {
+            const status = getStepStatus(i);
+            let colorClass = 'bg-slate-100 dark:bg-[#14223A] text-slate-500 dark:text-[#B4BFBA] border border-transparent';
+            
+            if (i === step) {
+              colorClass = 'bg-brand-600 text-white border border-brand-600';
+            } else if (status === 'complete') {
+              colorClass = 'bg-green-100 text-green-700 border border-green-500';
+            } else if (status === 'partial' || status === 'skipped') {
+              colorClass = 'bg-yellow-100 text-yellow-700 border border-yellow-500';
+            }
+  
+            return (
+            <div key={s} className="flex items-center gap-2">
+              <button onClick={() => setStep(i)} className={`px-4 py-1.5 rounded-full text-xs font-medium whitespace-nowrap transition-colors ${colorClass}`}>
+                {i + 1}. {s}
+              </button>
+              {i < steps.length - 1 && <div className="w-6 h-px bg-slate-300 dark:bg-slate-700"></div>}
             </div>
+            );
+          })}
+        </div>
 
             <div className="bg-white dark:bg-[#14223A] rounded-xl border border-slate-200 dark:border-white/5 p-6">
               {hydrating ? (
