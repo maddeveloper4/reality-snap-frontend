@@ -18,8 +18,12 @@ export default function DashboardQA() {
   const [activeFilter, setActiveFilter] = useState('unanswered');
 
   useEffect(() => {
-    if (user && (user.role === 'agent' || user.role === 'builder' || user.role === 'vendor')) {
-      fetchQAData();
+    if (user) {
+      if (['agent', 'builder', 'vendor', 'owner'].includes(user.role)) {
+        fetchQAData();
+      } else {
+        setLoading(false);
+      }
     }
   }, [user]);
 
