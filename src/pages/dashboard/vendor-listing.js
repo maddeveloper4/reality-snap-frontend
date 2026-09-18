@@ -38,6 +38,7 @@ export default function VendorListingPage() {
     aspectRatio: 1
   });
   const [kycStatus, setKycStatus] = useState('loading');
+  const [form, setForm] = useState(emptyForm);
   const calculateProgress = () => {
     let totalProgress = 0;
     // Calculate up to step 3 (first 4 steps). Review doesn't add to progress.
