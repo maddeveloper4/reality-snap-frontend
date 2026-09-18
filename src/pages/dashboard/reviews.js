@@ -153,18 +153,46 @@ export default function DashboardReviews() {
                 reviews.map(review => (
                   <div key={review._id} className="bg-white dark:bg-[#14223A] rounded-2xl border border-slate-200 dark:border-white/5 p-6 shadow-sm flex flex-col md:flex-row gap-6">
                     <div className="flex-1">
-                      <div className="flex items-center gap-2 mb-3">
-                        <div className="flex items-center">
-                          {[1, 2, 3, 4, 5].map((star) => (
-                            <FiStar 
-                              key={star} 
-                              className={`w-5 h-5 ${star <= review.rating ? 'fill-amber-400 text-amber-400' : 'fill-slate-100 text-slate-200 dark:fill-slate-700 dark:text-slate-700 dark:text-[#B4BFBA]'}`} 
-                            />
-                          ))}
+                      <div className="flex items-start justify-between mb-4">
+                        <div className="flex items-center gap-3">
+                          <div className="w-10 h-10 rounded-full bg-brand-100 text-brand-600 flex items-center justify-center font-bold text-lg overflow-hidden shrink-0">
+                            {review.user?.avatar ? (
+                              <img src={review.user.avatar} alt="avatar" className="w-full h-full object-cover" />
+                            ) : (
+                              (review.user?.name?.[0] || review.reviewerName?.[0] || 'G').toUpperCase()
+                            )}
+                          </div>
+                          <div>
+                            <div className="font-bold text-slate-900 dark:text-[#F5F7F6] text-sm flex items-center gap-2">
+                              {review.user?.name || review.reviewerName || 'Guest User'}
+                              {review.isVerifiedBuyer && (
+                                <span className="bg-brand-50 text-brand-600 border border-brand-100 px-1.5 py-0.5 rounded text-[10px] font-bold uppercase">Verified Buyer</span>
+                              )}
+                            </div>
+                            <div className="flex items-center gap-2 mt-1">
+                              <div className="flex items-center">
+                                {[1, 2, 3, 4, 5].map((star) => (
+                                  <FiStar 
+                                    key={star} 
+                                    className={`w-3.5 h-3.5 ${star <= review.rating ? 'fill-amber-400 text-amber-400' : 'fill-slate-100 text-slate-200 dark:fill-slate-700 dark:text-slate-700'}`} 
+                                  />
+                                ))}
+                              </div>
+                              <span className="text-xs font-medium text-slate-400">
+                                {new Date(review.createdAt).toLocaleDateString()}
+                              </span>
+                            </div>
+                          </div>
                         </div>
-                        <span className="text-xs font-bold text-slate-500 dark:text-[#B4BFBA] bg-slate-100 dark:bg-slate-700 px-2 py-1 rounded-md ml-2">
-                          {new Date(review.createdAt).toLocaleDateString()}
-                        </span>
+                        
+                        {!isBusiness && review.targetType && (
+                           <div className="text-right">
+                             <span className="text-[10px] font-bold text-slate-400 uppercase tracking-wider block mb-1">Reviewed</span>
+                             <span className="text-xs font-semibold text-brand-600 bg-brand-50 px-2 py-1 rounded-md capitalize">
+                               {review.targetType}
+                             </span>
+                           </div>
+                        )}
                       </div>
                       
                       <h3 className="font-bold text-lg text-slate-900 dark:text-[#F5F7F6] mb-2">{review.title}</h3>
