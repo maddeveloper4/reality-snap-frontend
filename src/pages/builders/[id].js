@@ -184,7 +184,7 @@ export default function BuilderDetailPage() {
               <img src={builder.coverImage || 'https://images.unsplash.com/photo-1545324418-cc1a3fa10c00?w=1600&h=400&fit=crop'} alt="Builder Hero" className="w-full h-full object-cover opacity-80" onError={e => { e.target.onerror = null; e.target.src = 'https://via.placeholder.com/1200x400'; }} />
               <div className="absolute inset-0 bg-gradient-to-t from-black/50 to-transparent" />
             </div>
-            <div className="absolute bottom-0 left-8 w-[150px] h-[150px] bg-white rounded-[16px] shadow-[0_4px_12px_rgba(0,0,0,0.1)] z-10 translate-y-1/2 flex items-center justify-center overflow-hidden">
+            <div className="absolute bottom-0 left-8 w-[150px] h-[150px] bg-white rounded-[16px] shadow-[0_4px_12px_rgba(0,0,0,0.1)] z-10 translate-y-1/2 flex items-center justify-center overflow-hidden dark:bg-[var(--rt-bg-card)]">
               {builder.logo ? <img src={builder.logo} alt={builder.name} className="w-full h-full object-cover" /> : (
                 <div className="w-full h-full flex items-center justify-center text-4xl font-bold text-slate-300">{builder.name?.[0]?.toUpperCase()}</div>
               )}
@@ -215,7 +215,7 @@ export default function BuilderDetailPage() {
             {/* Left Column */}
             <div className="flex-1 space-y-12">
               {/* About */}
-              <div className="bg-white rounded-[16px] p-8 border border-[#E9ECEF] shadow-[0_2px_10px_-4px_rgba(0,0,0,0.1)]">
+              <div className="bg-white rounded-[16px] p-8 border border-[#E9ECEF] shadow-[0_2px_10px_-4px_rgba(0,0,0,0.1)] dark:bg-[var(--rt-bg-card)]">
                 <h2 className="text-[20px] font-bold text-[#1D293D] dark:text-[var(--rt-text-primary)] mb-4">About</h2>
                 <p className="text-[14px] text-[#626A78] dark:text-[var(--rt-text-secondary)] leading-relaxed mb-6">{builder.description || 'No description available.'}</p>
                 <div className="flex items-center justify-between border-t border-[#D9D9D9] pt-6">
@@ -245,7 +245,7 @@ export default function BuilderDetailPage() {
                   {services.map((service, idx) => {
                     const [name, description] = (typeof service === 'string' ? service : service.name + (service.description ? ' || ' + service.description : '')).split(' || ');
                     return (
-                      <div key={idx} className="bg-white rounded-[20px] px-6 py-10 border border-[#E9ECEF] flex flex-col items-center text-center shadow-sm h-[260px]">
+                      <div key={idx} className="bg-white rounded-[20px] px-6 py-10 border border-[#E9ECEF] flex flex-col items-center text-center shadow-sm h-[260px] dark:bg-[var(--rt-bg-card)]">
                         <div className="w-[72px] h-[72px] rounded-full bg-[#ECFCE6] dark:bg-[var(--rt-green-surface)] text-[#0E9B00] flex items-center justify-center mb-6 shrink-0"><FiCheckCircle size={34} strokeWidth={2} /></div>
                         <h3 className="text-[15px] font-bold text-[#1D293D] dark:text-[var(--rt-text-primary)] mb-2 leading-snug">{name}</h3>
                         {description && <p className="text-[13px] text-[#626A78] dark:text-[var(--rt-text-secondary)] leading-relaxed mt-1">{description}</p>}
@@ -265,10 +265,10 @@ export default function BuilderDetailPage() {
             {/* Right Column */}
             <div className="w-full lg:w-[420px] space-y-8">
               {/* Contact Widget */}
-              <div className="bg-white rounded-[16px] p-6 border border-[#E9ECEF] shadow-[0_2px_10px_-4px_rgba(0,0,0,0.1)]">
+              <div className="bg-white rounded-[16px] p-6 border border-[#E9ECEF] shadow-[0_2px_10px_-4px_rgba(0,0,0,0.1)] dark:bg-[var(--rt-bg-card)]">
                 <h3 className="text-[20px] font-bold text-[#1D293D] dark:text-[var(--rt-text-primary)] mb-6">Contact us</h3>
                 <div className="flex items-center gap-4 mb-8">
-                  <div className="w-12 h-12 rounded-full overflow-hidden border border-[#E9ECEF] flex items-center justify-center bg-white shadow-sm shrink-0">
+                  <div className="w-12 h-12 rounded-full overflow-hidden border border-[#E9ECEF] flex items-center justify-center bg-white shadow-sm shrink-0 dark:bg-[var(--rt-bg-card)]">
                     {builder.logo ? <img src={builder.logo} className="w-full h-full object-cover" alt="" /> : <span className="text-xl font-bold">{builder.name[0]}</span>}
                   </div>
                   <div>
@@ -288,13 +288,13 @@ export default function BuilderDetailPage() {
                   ].map(({ label, key, type, placeholder }) => (
                     <div key={key}>
                       <label className="block text-[13px] font-bold text-[#091638] dark:text-[var(--rt-text-primary)] mb-1.5">{label}</label>
-                      <input type={type} required placeholder={placeholder} className="w-full px-4 py-2.5 bg-white border border-[#D9D9D9] rounded-[8px] text-[14px] text-[#1D293D] dark:text-[var(--rt-text-primary)] focus:outline-none focus:border-[#0E9B00]"
+                      <input type={type} required placeholder={placeholder} className="w-full px-4 py-2.5 bg-white border border-[#D9D9D9] rounded-[8px] text-[14px] text-[#1D293D] dark:text-[var(--rt-text-primary)] focus:outline-none focus:border-[#0E9B00] dark:bg-[var(--rt-bg-card)]"
                         value={contactForm[key]} onChange={e => setContactForm({ ...contactForm, [key]: e.target.value })} />
                     </div>
                   ))}
                   <div>
                     <label className="block text-[13px] font-bold text-[#091638] dark:text-[var(--rt-text-primary)] mb-1.5">Message</label>
-                    <textarea required placeholder="Your message" rows={4} className="w-full px-4 py-2.5 bg-white border border-[#D9D9D9] rounded-[8px] text-[14px] text-[#1D293D] dark:text-[var(--rt-text-primary)] focus:outline-none focus:border-[#0E9B00] resize-none"
+                    <textarea required placeholder="Your message" rows={4} className="w-full px-4 py-2.5 bg-white border border-[#D9D9D9] rounded-[8px] text-[14px] text-[#1D293D] dark:text-[var(--rt-text-primary)] focus:outline-none focus:border-[#0E9B00] resize-none dark:bg-[var(--rt-bg-card)]"
                       value={contactForm.message} onChange={e => setContactForm({ ...contactForm, message: e.target.value })} />
                   </div>
                   <button type="submit" className="w-full py-3 bg-white border-2 border-[#0E9B00] hover:bg-[#ECFCE6] dark:bg-[var(--rt-green-surface)] text-[#0E9B00] font-bold rounded-[8px] transition-colors mt-2 text-[15px]">Send Message</button>
@@ -302,7 +302,7 @@ export default function BuilderDetailPage() {
               </div>
 
               {/* Builder Info */}
-              <div className="bg-white rounded-[16px] p-6 border border-[#E9ECEF] shadow-[0_2px_10px_-4px_rgba(0,0,0,0.1)]">
+              <div className="bg-white rounded-[16px] p-6 border border-[#E9ECEF] shadow-[0_2px_10px_-4px_rgba(0,0,0,0.1)] dark:bg-[var(--rt-bg-card)]">
                 <h3 className="text-[16px] font-bold text-[#1D293D] dark:text-[var(--rt-text-primary)] mb-4">Builder Information</h3>
                 <div className="space-y-4">
                   {[
@@ -346,9 +346,9 @@ export default function BuilderDetailPage() {
               <div className="grid md:grid-cols-3 gap-6">
                 {projects.length > 0 ? projects.map((project, idx) => (
                   <Link key={idx} href={`/projects/${project._id}`} className="block border border-[#E9ECEF] rounded-[16px] overflow-hidden hover:shadow-lg transition-shadow group">
-                    <div className="h-[200px] bg-[#E2E8F0] relative overflow-hidden flex items-center justify-center">
+                    <div className="h-[200px] bg-[#E2E8F0] dark:bg-[var(--rt-bg-input)] relative overflow-hidden flex items-center justify-center">
                       {project.media?.[0]?.url && <img src={project.media[0].url} alt="" className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500" onError={e => { e.target.style.display = 'none'; }} />}
-                      <span className="absolute top-4 left-4 px-3 py-1 bg-white text-[#1D293D] dark:text-[var(--rt-text-primary)] text-xs font-bold rounded-full shadow-sm capitalize z-10">{project.propertyType || 'Residential'}</span>
+                      <span className="absolute top-4 left-4 px-3 py-1 bg-white text-[#1D293D] dark:text-[var(--rt-text-primary)] text-xs font-bold rounded-full shadow-sm capitalize z-10 dark:bg-[var(--rt-bg-card)]">{project.propertyType || 'Residential'}</span>
                     </div>
                     <div className="p-5">
                       <h3 className="font-bold text-[#1D293D] dark:text-[var(--rt-text-primary)] text-lg mb-2 truncate">{project.name}</h3>
@@ -357,8 +357,8 @@ export default function BuilderDetailPage() {
                   </Link>
                 )) : [1,2,3].map(idx => (
                   <div key={idx} className="block border border-[#E9ECEF] rounded-[16px] overflow-hidden hover:shadow-lg transition-shadow">
-                    <div className="h-[200px] bg-[#E2E8F0] relative overflow-hidden flex items-center justify-center">
-                      <span className="absolute top-4 left-4 px-3 py-1 bg-white text-[#1D293D] dark:text-[var(--rt-text-primary)] text-xs font-bold rounded-full shadow-sm capitalize z-10">Residential</span>
+                    <div className="h-[200px] bg-[#E2E8F0] dark:bg-[var(--rt-bg-input)] relative overflow-hidden flex items-center justify-center">
+                      <span className="absolute top-4 left-4 px-3 py-1 bg-white text-[#1D293D] dark:text-[var(--rt-text-primary)] text-xs font-bold rounded-full shadow-sm capitalize z-10 dark:bg-[var(--rt-bg-card)]">Residential</span>
                     </div>
                     <div className="p-5">
                       <h3 className="font-bold text-[#1D293D] dark:text-[var(--rt-text-primary)] text-lg mb-2 truncate">Project Name {idx}</h3>
