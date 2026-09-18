@@ -3,7 +3,7 @@
 
 export function LogoMark({ size = 41, className = '' }) {
   return (
-    <svg width={size} height={size} viewBox="0 0 41 41" fill="none" xmlns="http://www.w3.org/2000/svg" className={className}>
+    <svg width={size} height={size} viewBox="10 17 22 22" fill="none" xmlns="http://www.w3.org/2000/svg" className={className}>
       <path d="M12 37L22 17L30 39L22 34L12 37Z" fill="#0E9B00"/>
     </svg>
   );

@@ -67,35 +67,35 @@ export default function ExplorePlatformSection() {
       
       {/* Stats Cards Section */}
       <div className="grid grid-cols-2 md:grid-cols-4 gap-6 max-w-5xl mx-auto">
-        <div className="bg-white dark:bg-[#112240] p-8 rounded-[24px] shadow-[0_48px_80px_0_rgba(17,12,46,0.15)] flex flex-col items-center justify-center text-center">
-          <div className="w-12 h-12 bg-green-50 text-[#0E9B00] rounded-full flex items-center justify-center mb-4">
+        <div className="bg-white dark:bg-[#14223A] dark:border dark:border-[#30415A] p-8 rounded-[24px] shadow-[0_48px_80px_0_rgba(17,12,46,0.15)] flex flex-col items-center justify-center text-center">
+          <div className="w-12 h-12 bg-green-50 dark:bg-[#0FB500]/10 text-[#0E9B00] dark:text-[#0FB500] rounded-full flex items-center justify-center mb-4">
             <FaHome size={20} />
           </div>
-          <p className="text-2xl md:text-[28px] font-extrabold text-[#194082] dark:text-white mb-1">50,000+</p>
+          <p className="text-2xl md:text-[28px] font-extrabold text-[#194082] dark:text-[#F5F7F6] mb-1">50,000+</p>
           <p className="text-[10px] font-bold text-slate-400 uppercase tracking-wider">Properties Listed</p>
         </div>
         
-        <div className="bg-white dark:bg-[#112240] p-8 rounded-[24px] shadow-[0_48px_80px_0_rgba(17,12,46,0.15)] flex flex-col items-center justify-center text-center">
-          <div className="w-12 h-12 bg-green-50 text-[#0E9B00] rounded-full flex items-center justify-center mb-4">
+        <div className="bg-white dark:bg-[#14223A] dark:border dark:border-[#30415A] p-8 rounded-[24px] shadow-[0_48px_80px_0_rgba(17,12,46,0.15)] flex flex-col items-center justify-center text-center">
+          <div className="w-12 h-12 bg-green-50 dark:bg-[#0FB500]/10 text-[#0E9B00] dark:text-[#0FB500] rounded-full flex items-center justify-center mb-4">
             <FaMapMarkerAlt size={20} />
           </div>
-          <p className="text-2xl md:text-[28px] font-extrabold text-[#194082] dark:text-white mb-1">30+</p>
+          <p className="text-2xl md:text-[28px] font-extrabold text-[#194082] dark:text-[#F5F7F6] mb-1">30+</p>
           <p className="text-[10px] font-bold text-slate-400 uppercase tracking-wider">Prime Locations</p>
         </div>
         
-        <div className="bg-white dark:bg-[#112240] p-8 rounded-[24px] shadow-[0_48px_80px_0_rgba(17,12,46,0.15)] flex flex-col items-center justify-center text-center">
-          <div className="w-12 h-12 bg-green-50 text-[#0E9B00] rounded-full flex items-center justify-center mb-4">
+        <div className="bg-white dark:bg-[#14223A] dark:border dark:border-[#30415A] p-8 rounded-[24px] shadow-[0_48px_80px_0_rgba(17,12,46,0.15)] flex flex-col items-center justify-center text-center">
+          <div className="w-12 h-12 bg-green-50 dark:bg-[#0FB500]/10 text-[#0E9B00] dark:text-[#0FB500] rounded-full flex items-center justify-center mb-4">
             <FaSmile size={20} />
           </div>
-          <p className="text-2xl md:text-[28px] font-extrabold text-[#194082] dark:text-white mb-1">10,000+</p>
+          <p className="text-2xl md:text-[28px] font-extrabold text-[#194082] dark:text-[#F5F7F6] mb-1">10,000+</p>
           <p className="text-[10px] font-bold text-slate-400 uppercase tracking-wider">Happy Buyers</p>
         </div>
         
-        <div className="bg-white dark:bg-[#112240] p-8 rounded-[24px] shadow-[0_48px_80px_0_rgba(17,12,46,0.15)] flex flex-col items-center justify-center text-center">
-          <div className="w-12 h-12 bg-green-50 text-[#0E9B00] rounded-full flex items-center justify-center mb-4">
+        <div className="bg-white dark:bg-[#14223A] dark:border dark:border-[#30415A] p-8 rounded-[24px] shadow-[0_48px_80px_0_rgba(17,12,46,0.15)] flex flex-col items-center justify-center text-center">
+          <div className="w-12 h-12 bg-green-50 dark:bg-[#0FB500]/10 text-[#0E9B00] dark:text-[#0FB500] rounded-full flex items-center justify-center mb-4">
             <FaStar size={20} />
           </div>
-          <p className="text-2xl md:text-[28px] font-extrabold text-[#194082] dark:text-white mb-1">5,000+</p>
+          <p className="text-2xl md:text-[28px] font-extrabold text-[#194082] dark:text-[#F5F7F6] mb-1">5,000+</p>
           <p className="text-[10px] font-bold text-slate-400 uppercase tracking-wider">Verified Brokers</p>
         </div>
       </div>
