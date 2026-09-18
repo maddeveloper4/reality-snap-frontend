@@ -43,12 +43,12 @@ export default function NewDevelopmentsSection({ properties = [] }) {
   }));
 
   return (
-    <section className="bg-[#F2FFFA] dark:bg-[#0D1931]">
+    <section style={{ background: 'var(--rt-bg-section)' }}>
       <div className="max-w-[1440px] mx-auto px-4 lg:px-20 py-20">
         <div className="flex justify-between items-end mb-10">
           <div>
-            <h2 className="text-[36px] font-extrabold text-[#0D1931] dark:text-[#F5F7F6] leading-[40px] tracking-tight">New Developments</h2>
-            <p className="text-[#0D1931] dark:text-[#F5F7F6] mt-2 max-w-2xl">
+            <h2 className="text-[36px] font-extrabold leading-[40px] tracking-tight" style={{ color: 'var(--rt-text-primary)' }}>New Developments</h2>
+            <p className="mt-2 max-w-2xl" style={{ color: 'var(--rt-text-secondary)' }}>
               Fulfill your career dreams, enjoy all the achievements of the city center and luxury housing to the fullest.
             </p>
           </div>

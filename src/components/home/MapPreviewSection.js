@@ -33,11 +33,11 @@ const PropertyMap = dynamic(() => import('@/components/map/PropertyMap'), {
 
 export default function MapPreviewSection({ properties = [] }) {
   return (
-    <div className="py-20 px-4 bg-white dark:bg-[#0D1931]">
+    <div className="py-20 px-4" style={{ background: 'var(--rt-bg-page)' }}>
       <div className="max-w-[1440px] mx-auto px-4 lg:px-20">
         <div className="mb-6">
-          <h2 className="text-[36px] font-extrabold text-[#0b2047] dark:text-[#0D1931] dark:text-[#F5F7F6] leading-[40px] tracking-tight mb-2">Find Home on the Maps</h2>
-          <p className="text-[#626A78] dark:text-[#0D1931] dark:text-[#F5F7F6] text-sm mb-4">Pan and zoom across the map to explore listings with live price pins - tap a pin to preview the home.</p>
+          <h2 className="text-[36px] font-extrabold leading-[40px] tracking-tight mb-2" style={{ color: 'var(--rt-text-primary)' }}>Find Home on the Maps</h2>
+          <p className="text-sm mb-4" style={{ color: 'var(--rt-text-secondary)' }}>Pan and zoom across the map to explore listings with live price pins - tap a pin to preview the home.</p>
           <Link
             href="/properties?view=map"
             className="inline-flex items-center justify-center gap-2 bg-[#0E9B00] text-white px-5 py-2.5 rounded-full font-bold hover:bg-[#0c8500] transition-colors text-sm shadow-sm"
