@@ -32,8 +32,8 @@ const STEPS = ['Basics', 'Location & Pricing', 'Details', 'Advanced Assets'];
 const emptyForm = {
   name: '',
   description: '',
-  propertyType: 'residential',
-  status: 'under_construction',
+  propertyType: '',
+  status: '',
   locality: '',
   minPrice: '',
   maxPrice: '',
@@ -144,8 +144,8 @@ export default function DashboardProject() {
         setForm({
           name: p.name || '',
           description: p.description || '',
-          propertyType: p.propertyType || 'residential',
-          status: p.status || 'under_construction',
+          propertyType: p.propertyType || '',
+          status: p.status || '',
           locality: p.address?.locality || '',
           minPrice: p.priceRange?.min ?? '',
           maxPrice: p.priceRange?.max ?? '',
@@ -351,12 +351,14 @@ export default function DashboardProject() {
                   <div>
                     <label className={labelClass}>Property type <span className="text-red-500">*</span></label>
                     <select value={form.propertyType} onChange={(e) => update('propertyType', e.target.value)} className={inputClass}>
+                      <option value="" disabled hidden>Select an option...</option>
                       {PROPERTY_TYPES.map((t) => <option key={t.value} value={t.value}>{t.label}</option>)}
                     </select>
                   </div>
                   <div>
                     <label className={labelClass}>Construction status <span className="text-red-500">*</span></label>
                     <select value={form.status} onChange={(e) => update('status', e.target.value)} className={inputClass}>
+                      <option value="" disabled hidden>Select an option...</option>
                       {STATUSES.map((s) => <option key={s.value} value={s.value}>{s.label}</option>)}
                     </select>
                   </div>

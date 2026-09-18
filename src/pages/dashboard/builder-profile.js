@@ -4,7 +4,7 @@ import { useAuth } from '@/context/AuthContext';
 
 import { builderAPI, uploadAPI } from '@/services/api';
 import toast from 'react-hot-toast';
-import { FiPlus, FiTrash2, FiAward, FiCheckCircle, FiEdit2, FiX, FiImage, FiUploadCloud } from 'react-icons/fi';
+import { FiPlus, FiTrash2, FiAward, FiCheckCircle, FiEdit2, FiX, FiImage, FiUploadCloud, FiMapPin, FiCalendar } from 'react-icons/fi';
 import ImageCropperModal from '@/components/common/ImageCropperModal';
 import CircularProgress from '@/components/common/CircularProgress';
 import PortfolioGallery from '@/components/common/PortfolioGallery';
