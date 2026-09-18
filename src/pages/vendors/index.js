@@ -8,11 +8,6 @@ import { CITY } from '@/utils/locations';
 import {
   FiSearch, FiMapPin, FiStar, FiChevronDown, FiHeart, FiShield, FiBriefcase, FiCheckCircle, FiCheck
 } from 'react-icons/fi';
-import {
-  MdOutlineDesignServices, MdOutlineElectricalServices,
-  MdOutlineChair, MdOutlineGavel, MdOutlineApps, MdOutlineWidgets
-} from 'react-icons/md';
-import { FiHome, FiSettings, FiGrid, FiSun, FiMap } from 'react-icons/fi';
 
 const CustomHomeIcon = () => (
   <svg width="60" height="60" viewBox="0 0 60 60" fill="none" xmlns="http://www.w3.org/2000/svg">

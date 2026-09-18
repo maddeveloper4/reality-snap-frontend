@@ -101,7 +101,7 @@ export default function MagazinePage() {
                 onClick={() => setActiveCategory(cat.id)}
                 className={`px-6 py-2 rounded-full text-sm font-bold whitespace-nowrap shrink-0 transition-colors ${activeCategory === cat.id
                     ? 'bg-[#0E9B00] text-white shadow-sm'
-                    : 'bg-slate-100 dark:bg-[#112240] border border-transparent text-[#4B566B] hover:bg-slate-200 dark:bg-slate-700'
+                    : 'bg-slate-100 dark:bg-[#112240] border border-transparent text-[#4B566B] dark:text-[#B8CDF4] hover:bg-slate-200 dark:hover:bg-slate-800'
                   }`}
               >
                 {cat.name}
@@ -117,7 +117,7 @@ export default function MagazinePage() {
                 value={searchQuery}
                 onChange={(e) => setSearchQuery(e.target.value)}
                 placeholder="Search articles, guides, market reports..."
-                className="w-full pl-8 py-3 bg-transparent text-sm focus:outline-none text-[#1D293D]"
+                className="w-full pl-8 py-3 bg-transparent text-sm focus:outline-none text-[#1D293D] dark:text-white dark:placeholder-[#B8CDF4]"
               />
             </div>
             <button type="submit" className="w-full md:w-[140px] py-3 bg-[#0E9B00] text-white font-bold rounded-xl hover:bg-[#0F7715] transition-colors shrink-0">
