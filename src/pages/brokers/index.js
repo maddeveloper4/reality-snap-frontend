@@ -56,11 +56,7 @@ export default function BrokersPage() {
             <h1 className="text-4xl md:text-5xl font-bold text-white mb-4 drop-shadow-md">Find Expert Agents</h1>
             <p className="text-lg text-white/90 drop-shadow mb-8">Connect with verified agents who can help you buy, rent or sell perfect property.</p>
 
-            {(!user || user.role === 'user') && (
-              <Link href="/auth/register" className="px-6 py-2.5 bg-transparent border-2 border-white text-white font-bold rounded-full hover:bg-white dark:bg-[#14223A] hover:text-slate-900 dark:text-[#F5F7F6] transition-colors mb-12">
-                Become an Agent
-              </Link>
-            )}
+
 
             {/* Integrated Search Bar */}
             <FloatingSearchBar>

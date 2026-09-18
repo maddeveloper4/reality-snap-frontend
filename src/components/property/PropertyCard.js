@@ -263,7 +263,7 @@ export default function PropertyCard({
           )}
         </div>
 
-        <div className="mt-4 flex items-end justify-between gap-3 pt-1">
+        <div className="mt-auto pt-4 flex items-end justify-between gap-3">
           <div>
             <p className="text-[11px] text-ink-400 dark:text-[#B4BFBA]">Price</p>
             <p className="text-lg font-bold text-ink-900 dark:text-[#F5F7F6]">
