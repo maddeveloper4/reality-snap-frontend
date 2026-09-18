@@ -145,11 +145,11 @@ export default function MagazineViewerPage() {
       
       // Format basic markdown if present
       if (text.startsWith('# ')) {
-         text = text.replace(/^#\s*(.*)/, '<h1 class="text-xl md:text-3xl font-serif text-[#1D293D] mt-4 md:mt-6 mb-2 md:mb-4 leading-tight">$1</h1>');
+         text = text.replace(/^#\s*(.*)/, '<h1 class="text-xl md:text-3xl font-serif text-[#1D293D] dark:text-[#F5F7F6] dark:text-[#F5F7F6] mt-4 md:mt-6 mb-2 md:mb-4 leading-tight">$1</h1>');
       } else if (text.startsWith('## ')) {
-         text = text.replace(/^##\s*(.*)/, '<h2 class="text-lg md:text-2xl font-serif text-[#1D293D] mt-3 md:mt-5 mb-2 md:mb-3 leading-tight">$1</h2>');
+         text = text.replace(/^##\s*(.*)/, '<h2 class="text-lg md:text-2xl font-serif text-[#1D293D] dark:text-[#F5F7F6] dark:text-[#F5F7F6] mt-3 md:mt-5 mb-2 md:mb-3 leading-tight">$1</h2>');
       } else if (text.startsWith('### ')) {
-         text = text.replace(/^###\s*(.*)/, '<strong class="block text-brand-700 mt-4 mb-1 text-lg">$1</strong>');
+         text = text.replace(/^###\s*(.*)/, '<strong class="block text-[#0E9B00] dark:text-[#4ade80] mt-4 mb-1 text-lg">$1</strong>');
       } else {
          // Bold text
          text = text.replace(/\*\*(.*?)\*\*/g, '<strong>$1</strong>');
@@ -217,7 +217,7 @@ export default function MagazineViewerPage() {
     </div>
   );
 
-  if (!article) return <div className="text-center py-20 text-[#626A78]">Article not found.</div>;
+  if (!article) return <div className="text-center py-20 text-[#626A78] dark:text-[#B4BFBA]">Article not found.</div>;
 
   const prevPage = () => {
     bookRef.current?.pageFlip().flipPrev();
@@ -240,13 +240,13 @@ export default function MagazineViewerPage() {
         
         {/* Top Header */}
         <div className="flex justify-between items-center mb-6 print:hidden">
-           <button onClick={() => router.back()} className="flex items-center gap-2 text-sm font-bold text-[#1D293D] hover:text-[#0E9B00] transition-colors">
+           <button onClick={() => router.back()} className="flex items-center gap-2 text-sm font-bold text-[#1D293D] dark:text-[#F5F7F6] hover:text-[#0E9B00] transition-colors">
              <FiArrowLeft size={16} /> Back
            </button>
            <div className="flex gap-2">
              <button 
                onClick={toggleFullscreen} 
-               className="flex items-center gap-2 px-3 sm:px-4 py-2 bg-white dark:bg-[#14223A] text-[#1D293D] dark:text-[#F5F7F6] border border-slate-200 dark:border-white/5 rounded-lg text-sm font-bold hover:bg-slate-50 dark:hover:bg-slate-700 transition-colors"
+               className="flex items-center gap-2 px-3 sm:px-4 py-2 bg-white dark:bg-[#14223A] text-[#1D293D] dark:text-[#F5F7F6] dark:text-[#F5F7F6] border border-slate-200 dark:border-white/5 rounded-lg text-sm font-bold hover:bg-slate-50 dark:hover:bg-slate-700 transition-colors"
                title={isFullscreen ? "Exit Full Screen" : "Full Screen"}
              >
                {isFullscreen ? <FiMinimize size={16} /> : <FiMaximize size={16} />} 
@@ -324,29 +324,29 @@ export default function MagazineViewerPage() {
                   {/* We omit the hardcoded title if the user provides their own h1 at the very beginning of the content */}
                   {!contentChunks[0]?.startsWith('<h1') && (
                     <div className="shrink-0 flex flex-col justify-end border-b-2 border-brand-500 mb-4 pb-2 md:mb-6 md:pb-4">
-                      <h1 className="text-2xl md:text-4xl font-serif font-bold text-[#1D293D] leading-tight line-clamp-2">
+                      <h1 className="text-2xl md:text-4xl font-serif font-bold text-[#1D293D] dark:text-[#F5F7F6] leading-tight line-clamp-2">
                         {article.title || "How to Stage Your Home for a Quick Sale"}
                       </h1>
                     </div>
                   )}
                   
-                  <div className="text-xs md:text-sm text-[#4B566B] text-justify leading-relaxed gap-6 flipbook-content" dangerouslySetInnerHTML={{ __html: contentChunks[0] }}></div>
+                  <div className="text-xs md:text-sm text-[#4B566B] dark:text-[#B4BFBA] text-justify leading-relaxed gap-6 flipbook-content" dangerouslySetInnerHTML={{ __html: contentChunks[0] }}></div>
                </Page>
 
                {/* PAGE 2: RIGHT */}
                <Page>
                   <div className="h-full flex flex-col">
                     <div className="shrink-0 flex flex-col justify-end mb-4 pb-2">
-                      <div className="text-right text-[10px] md:text-xs font-bold text-[#626A78] uppercase tracking-wider">
+                      <div className="text-right text-[10px] md:text-xs font-bold text-[#626A78] dark:text-[#B4BFBA] uppercase tracking-wider">
                         {article.publishedAt ? new Date(article.publishedAt).toLocaleDateString('en-US', { weekday: 'long', year: 'numeric', month: 'long', day: 'numeric' }) : 'Recently Published'}
                       </div>
                     </div>
                     
-                    <div className="text-xs md:text-sm text-[#4B566B] text-justify leading-relaxed gap-6 flipbook-content" dangerouslySetInnerHTML={{ __html: contentChunks[1] }}></div>
+                    <div className="text-xs md:text-sm text-[#4B566B] dark:text-[#B4BFBA] text-justify leading-relaxed gap-6 flipbook-content" dangerouslySetInnerHTML={{ __html: contentChunks[1] }}></div>
                     
                     <div className="text-center shrink-0 mt-auto pt-4 pb-2 md:pt-6 md:pb-4">
                        <p className="text-[10px] md:text-xs font-bold text-[#0E9B00] uppercase tracking-widest mb-1">Presented By</p>
-                       <p className="font-serif text-sm md:text-lg text-[#1D293D]">Jarro & "Y" Kay & Burton</p>
+                       <p className="font-serif text-sm md:text-lg text-[#1D293D] dark:text-[#F5F7F6]">Jarro & "Y" Kay & Burton</p>
                     </div>
                   </div>
                </Page>
@@ -355,7 +355,7 @@ export default function MagazineViewerPage() {
                {contentChunks.slice(2).map((chunk, idx) => (
                  <Page key={`extra-page-${idx}`}>
                     <div className="h-full flex flex-col pt-12 pb-12">
-                       <div className="text-xs md:text-sm text-[#4B566B] text-justify leading-relaxed gap-6 flipbook-content" dangerouslySetInnerHTML={{ __html: chunk }}></div>
+                       <div className="text-xs md:text-sm text-[#4B566B] dark:text-[#B4BFBA] text-justify leading-relaxed gap-6 flipbook-content" dangerouslySetInnerHTML={{ __html: chunk }}></div>
                     </div>
                  </Page>
                ))}
@@ -363,7 +363,7 @@ export default function MagazineViewerPage() {
                {/* PAGE 3 */}
                <Page>
                   <div className="h-full flex flex-col items-center justify-center text-center">
-                    <h2 className="text-3xl font-serif text-[#1D293D] mb-4">The End</h2>
+                    <h2 className="text-3xl font-serif text-[#1D293D] dark:text-[#F5F7F6] mb-4">The End</h2>
                     <p className="text-slate-500 dark:text-[#B4BFBA] max-w-sm">Flip back to see the incredible 3D effect again, or download the PDF to save this magazine for offline reading.</p>
                   </div>
                </Page>
@@ -397,7 +397,7 @@ export default function MagazineViewerPage() {
           </div>
 
           {/* Navigation Arrows */}
-          <button onClick={prevPage} className="absolute left-1/3 md:left-4 bottom-2 md:bottom-auto md:top-1/2 md:-translate-y-1/2 w-10 h-10 rounded-full bg-white dark:bg-[#14223A] border border-slate-200 dark:border-white/5 shadow-md flex items-center justify-center text-[#1D293D] hover:text-[#0E9B00] hover:border-[#0E9B00] transition-colors z-[100] print:hidden -translate-x-1/2 md:translate-x-0">
+          <button onClick={prevPage} className="absolute left-1/3 md:left-4 bottom-2 md:bottom-auto md:top-1/2 md:-translate-y-1/2 w-10 h-10 rounded-full bg-white dark:bg-[#14223A] border border-slate-200 dark:border-white/5 shadow-md flex items-center justify-center text-[#1D293D] dark:text-[#F5F7F6] hover:text-[#0E9B00] hover:border-[#0E9B00] transition-colors z-[100] print:hidden -translate-x-1/2 md:translate-x-0">
              <FiChevronLeft size={20} />
           </button>
           
@@ -408,7 +408,7 @@ export default function MagazineViewerPage() {
         </div>
 
         {/* Viewer Controls (Bottom Bar) */}
-        <div className="max-w-[1200px] mx-auto flex items-center justify-between text-[#626A78] text-sm print:hidden">
+        <div className="max-w-[1200px] mx-auto flex items-center justify-between text-[#626A78] dark:text-[#B4BFBA] text-sm print:hidden">
            <span className="font-bold">Page {currentPage + 1}-{Math.min(currentPage + 2, totalPages)} of {totalPages}</span>
            <div className="flex gap-2">
              <button 
