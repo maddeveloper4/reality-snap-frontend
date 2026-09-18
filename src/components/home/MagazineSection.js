@@ -49,10 +49,10 @@ export default function MagazineSection({ articles: initialArticles = [] }) {
   return (
     <div className="py-20 max-w-[1440px] mx-auto px-4 lg:px-20">
       <div className="mb-10">
-        <h2 className="text-[32px] font-extrabold text-[#111827] dark:text-[#0D1931] dark:text-[#F5F7F6] mb-3">
+        <h2 className="text-[32px] font-extrabold mb-3" style={{ color: 'var(--rt-text-primary)' }}>
           Magazine
         </h2>
-        <p className="text-[15px] text-slate-500 dark:text-[#0D1931] dark:text-[#F5F7F6] max-w-2xl leading-relaxed">
+        <p className="text-[15px] max-w-2xl leading-relaxed" style={{ color: 'var(--rt-text-secondary)' }}>
           Market reports, buyer guides, investment tips, and area insights for the Hyderabad real estate market.
         </p>
       </div>
@@ -66,7 +66,7 @@ export default function MagazineSection({ articles: initialArticles = [] }) {
             className={`px-5 py-2 rounded-full text-xs font-bold whitespace-nowrap transition-colors ${
               activeCategory === cat.id 
                 ? 'bg-[#0E9B00] text-white font-[700] shadow-[0px_4px_10px_0px_rgba(14,155,0,0.3)]'
-                : 'bg-slate-50 dark:bg-[#14223A] text-slate-500 dark:text-[#0D1931] dark:text-[#F5F7F6] hover:bg-slate-100 dark:hover:bg-white dark:bg-[#14223A]/80'
+                : 'bg-slate-50 dark:bg-[#14223A] text-slate-500 dark:text-[#F5F7F6] hover:bg-slate-100 dark:hover:bg-[#192A45]'
             }`}
           >
             {cat.name}
@@ -90,7 +90,7 @@ export default function MagazineSection({ articles: initialArticles = [] }) {
                 <h3 className="text-[28px] font-[500] text-[#0B2047] dark:text-[#F5F7F6] mb-3 group-hover:text-brand-600 transition-colors leading-[1] line-clamp-2">
                   {art.title}
                 </h3>
-                <p className="text-[#626A78] dark:text-[#0D1931] dark:text-[#F5F7F6] text-[14px] font-[400] leading-[22.75px] line-clamp-2">
+                <p className="text-[#626A78] dark:text-[#F5F7F6] text-[14px] font-[400] leading-[22.75px] line-clamp-2">
                   {art.desc || art.excerpt || art.description || 'Discover the latest insights and trends in the real estate market.'}
                 </p>
               </Link>
@@ -115,7 +115,7 @@ export default function MagazineSection({ articles: initialArticles = [] }) {
         </>
       ) : (
         <div className="bg-slate-50 dark:bg-[#14223A] rounded-2xl p-10 text-center border border-slate-100 dark:border-white/5">
-          <p className="text-slate-500 dark:text-[#0D1931] dark:text-[#F5F7F6] text-lg">
+          <p className="text-slate-500 dark:text-[#F5F7F6] text-lg">
             {activeCategory 
               ? `No ${categories.find(c => c.id === activeCategory)?.name.toLowerCase()} available at the moment. Check back soon!`
               : 'No articles available at the moment. Check back soon!'}

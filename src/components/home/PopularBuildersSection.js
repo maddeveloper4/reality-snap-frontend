@@ -57,12 +57,12 @@ export default function PopularBuildersSection({ builders: apiBuilders = [] }) {
               
               <div className="flex items-center gap-4 mt-5">
                 <div className="flex items-center gap-2 bg-[#F0FDF4] dark:bg-[#101D33] border border-transparent dark:border-white/10 px-3 py-1.5 rounded-full">
-                  <FaCheckCircle className="text-[#222222] dark:text-[#0D1931] dark:text-[#F5F7F6]" size={16} />
-                  <span className="text-[14px] font-[500] leading-[21px] text-[#222222] dark:text-[#0D1931] dark:text-[#F5F7F6]">Projects: {b.projects}</span>
+                  <FaCheckCircle className="text-[#222222] dark:text-[#F5F7F6]" size={16} />
+                  <span className="text-[14px] font-[500] leading-[21px] text-[#222222] dark:text-[#F5F7F6]">Projects: {b.projects}</span>
                 </div>
                 <div className="flex items-center gap-2 bg-[#F0FDF4] dark:bg-[#101D33] border border-transparent dark:border-white/10 px-3 py-1.5 rounded-full">
-                  <FaCheckCircle className="text-[#222222] dark:text-[#0D1931] dark:text-[#F5F7F6]" size={16} />
-                  <span className="text-[14px] font-[500] leading-[21px] text-[#222222] dark:text-[#0D1931] dark:text-[#F5F7F6]">Ongoing: {b.ongoing}</span>
+                  <FaCheckCircle className="text-[#222222] dark:text-[#F5F7F6]" size={16} />
+                  <span className="text-[14px] font-[500] leading-[21px] text-[#222222] dark:text-[#F5F7F6]">Ongoing: {b.ongoing}</span>
                 </div>
               </div>
               

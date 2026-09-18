@@ -89,7 +89,7 @@ export default function MapPreviewSection({ properties = [] }) {
                   {/* Details */}
                   <div className="flex-1 flex flex-col py-1 min-w-0">
                     <h4 className="font-[800] text-[#0A1F46] dark:text-[#F5F7F6] text-[16px] leading-relaxed pb-1 truncate shrink-0">{prop.title}</h4>
-                    <p className="text-[12px] text-[#A9AFBA] dark:text-[#0D1931] dark:text-[#F5F7F6] line-clamp-2 leading-snug mb-2 font-[400] shrink-0">{prop.description || `An elegant ${bedrooms || 3}-bedroom, ${bathrooms || 2.5}-bathroom ${(prop.propertyType || 'townhouse').toLowerCase().replace('_', ' ')} in a gated community...`}</p>
+                    <p className="text-[12px] text-[#A9AFBA] dark:text-[#F5F7F6] line-clamp-2 leading-snug mb-2 font-[400] shrink-0">{prop.description || `An elegant ${bedrooms || 3}-bedroom, ${bathrooms || 2.5}-bathroom ${(prop.propertyType || 'townhouse').toLowerCase().replace('_', ' ')} in a gated community...`}</p>
                     <p className="font-[800] text-[#1b4b82] dark:text-[#3b82f6] text-[18px] mb-1.5 shrink-0">{price}</p>
                     
                     <div className="flex items-center gap-1.5 mb-3 shrink-0">
@@ -101,13 +101,13 @@ export default function MapPreviewSection({ properties = [] }) {
                     </div>
 
                     <div className="flex gap-2 mt-auto">
-                      <span className="flex items-center gap-[3px] bg-[#ECFCE6] dark:bg-[#101D33] border border-transparent dark:border-white/10 px-[10.5px] py-[4.5px] rounded-[21px] text-[11px] font-[700] text-[#0A1F46] dark:text-[#0D1931] dark:text-[#F5F7F6] h-[25px] whitespace-nowrap">
-                        <BedIcon className="text-[#222222] dark:text-[#0D1931] dark:text-[#F5F7F6]" /> {bedrooms || 3}
+                      <span className="flex items-center gap-[3px] bg-[#ECFCE6] dark:bg-[#101D33] border border-transparent dark:border-white/10 px-[10.5px] py-[4.5px] rounded-[21px] text-[11px] font-[700] text-[#0A1F46] dark:text-[#F5F7F6] h-[25px] whitespace-nowrap">
+                        <BedIcon className="text-[#222222] dark:text-[#F5F7F6]" /> {bedrooms || 3}
                       </span>
-                      <span className="flex items-center gap-[3px] bg-[#ECFCE6] dark:bg-[#101D33] border border-transparent dark:border-white/10 px-[10.5px] py-[4.5px] rounded-[21px] text-[11px] font-[700] text-[#0A1F46] dark:text-[#0D1931] dark:text-[#F5F7F6] h-[25px] whitespace-nowrap">
-                        <BathIcon className="text-[#222222] dark:text-[#0D1931] dark:text-[#F5F7F6]" /> {bathrooms || 2}
+                      <span className="flex items-center gap-[3px] bg-[#ECFCE6] dark:bg-[#101D33] border border-transparent dark:border-white/10 px-[10.5px] py-[4.5px] rounded-[21px] text-[11px] font-[700] text-[#0A1F46] dark:text-[#F5F7F6] h-[25px] whitespace-nowrap">
+                        <BathIcon className="text-[#222222] dark:text-[#F5F7F6]" /> {bathrooms || 2}
                       </span>
-                      <span className="flex items-center gap-[3px] bg-[#ECFCE6] dark:bg-[#101D33] border border-transparent dark:border-white/10 px-[10.5px] py-[4.5px] rounded-[21px] text-[11px] font-[700] text-[#0A1F46] dark:text-[#0D1931] dark:text-[#F5F7F6] h-[25px] whitespace-nowrap capitalize">
+                      <span className="flex items-center gap-[3px] bg-[#ECFCE6] dark:bg-[#101D33] border border-transparent dark:border-white/10 px-[10.5px] py-[4.5px] rounded-[21px] text-[11px] font-[700] text-[#0A1F46] dark:text-[#F5F7F6] h-[25px] whitespace-nowrap capitalize">
                         <HouseIcon className="text-[#222222] dark:text-[#F5F7F6]" /> {(prop.propertyType || 'Apartment').replace('_', ' ')}
                       </span>
                     </div>
