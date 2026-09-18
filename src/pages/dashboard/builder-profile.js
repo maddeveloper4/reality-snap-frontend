@@ -70,12 +70,13 @@ export default function BuilderProfilePage() {
         setBuilder(builderData);
         setEditForm(builderData);
         setServices(builderData.services || []);
-        try {
-          const compRes = await builderAPI.getCompletion(builderData._id);
-          setCompletion(compRes.data?.data?.percentage || 0);
-        } catch (e) {
-          console.error('Failed to load completion', e);
-        }
+          try {
+            const compRes = await builderAPI.getCompletion(builderData._id);
+            setCompletion(compRes.data?.data?.percentage || 0);
+            window.dispatchEvent(new Event('builderProfileUpdated'));
+          } catch (e) {
+            console.error('Failed to load completion', e);
+          }
       } else {
         router.replace('/dashboard/builder-verification');
       }
