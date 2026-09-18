@@ -11,7 +11,7 @@ export default function AIPoweredSearch({ onClick }) {
         <FiZap className="text-[#0E9B00]" size={20} />
       </div>
       
-      <h3 className="text-lg font-bold text-[#1D293D] mb-2 group-hover:text-[#0E9B00] transition-colors">
+      <h3 className="text-lg font-bold text-[#1D293D] dark:text-[#F5F7F6] mb-2 group-hover:text-[#0E9B00] transition-colors">
         AI-Powered Search
       </h3>
       

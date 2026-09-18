@@ -164,7 +164,7 @@ export default function MainSearchBar() {
 
   return (
     <div className="w-full max-w-[880px]">
-      <div className="bg-[var(--rt-bg-card)] dark:bg-[#14223A] transition-all duration-300 shadow-[0_8px_30px_rgba(0,0,0,0.12)] p-6 md:p-8 rounded-2xl w-[95%] sm:w-full">
+      <div className="bg-white dark:bg-[#14223A] transition-all duration-300 shadow-[0_8px_30px_rgba(0,0,0,0.12)] p-6 md:p-8 rounded-2xl w-[95%] sm:w-full">
         <div className="flex flex-wrap gap-3">
           <button
             onClick={() => { setActiveTab('buy'); setPropertyType(''); }}
@@ -199,7 +199,7 @@ export default function MainSearchBar() {
         </div>
 
         <form onSubmit={handleSearchClick} className="flex flex-col md:flex-row gap-4 relative z-20 mt-6">
-          <div className="flex-1 flex items-center border border-slate-200 dark:border-white/5 rounded-[12px] bg-white dark:bg-[#14223A] relative shadow-sm" style={{ height: '53px' }}>
+          <div className="flex-1 flex items-center border border-slate-200 dark:border-white/5 rounded-[12px] bg-white dark:bg-[#101D33] relative shadow-sm" style={{ height: '53px' }}>
             
             {/* Property Types Dropdown */}
             <div className="relative hidden md:flex h-full w-[183px] shrink-0">
@@ -237,17 +237,17 @@ export default function MainSearchBar() {
 
             <div className="flex-1 w-full relative" ref={searchContainerRef}>
               <div className="relative flex items-center h-full bg-transparent transition-colors">
-                <FiMapPin className="absolute left-4 text-slate-400 hidden md:block" size={18} />
+                <FiSearch className="absolute left-4 text-slate-400 hidden md:block" size={18} />
               <input 
                 type="text" 
                 placeholder="Search by location, landmark or project..." 
                 value={searchQuery}
                 onChange={(e) => setSearchQuery(e.target.value)}
                 onFocus={() => setShowSuggestions(true)}
-                className="w-full h-full pl-4 md:pl-11 pr-10 bg-transparent text-sm text-[#1D293D] placeholder-slate-400 focus:outline-none rounded-r-xl"
+                className="w-full h-full pl-4 md:pl-11 pr-10 bg-transparent text-sm text-[#1D293D] dark:text-[#F5F7F6] placeholder-slate-400 focus:outline-none rounded-r-xl"
                 onKeyDown={(e) => e.key === 'Enter' && handleSearchClick()}
               />
-              <FiMapPin className="text-slate-400 absolute left-4 md:hidden" />
+              <FiSearch className="text-slate-400 absolute left-4 md:hidden" />
               {searchQuery && (
                 <button type="button" onClick={() => { setSearchQuery(''); setShowSuggestions(false); }} className="absolute right-3 text-slate-400 hover:text-slate-600 dark:text-[#B8CDF4] focus:outline-none">
                   <FiX size={16} />
