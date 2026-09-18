@@ -180,7 +180,7 @@ export default function DashboardPage() {
                         const isExpired = expiryDate < new Date();
                         const isExpiringSoon = !isExpired && (expiryDate.getTime() - Date.now() < 7 * 24 * 60 * 60 * 1000);
                         return (
-                          <div className={`flex items-center gap-1 text-[11px] font-medium ${isExpired ? 'text-red-500' : isExpiringSoon ? 'text-orange-500' : 'text-slate-500 dark:text-[#B8CDF4]'}`}>
+                          <div className={`flex items-center gap-1 text-[11px] font-medium text-red-500`}>
                             <FiClock size={12} />
                             Expires: {expiryDate.toLocaleDateString('en-US', { month: 'short', day: 'numeric', year: 'numeric' })}
                           </div>
