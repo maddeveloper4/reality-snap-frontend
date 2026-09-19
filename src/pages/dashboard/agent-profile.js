@@ -22,6 +22,7 @@ export default function AgentProfilePage() {
   const [uploadingLogo, setUploadingLogo] = useState(false);
   const [uploadingCover, setUploadingCover] = useState(false);
   const [completion, setCompletion] = useState(0);
+  const [completionData, setCompletionData] = useState(null);
 
   // Cropper State
   const [cropperState, setCropperState] = useState({
@@ -52,26 +53,14 @@ export default function AgentProfilePage() {
         setEditForm(agentData);
         setTeamMembers(agentData.teamMembers || []);
         
-        // Calculate completion locally (12 fields)
-        const fields = [
-          agentData.agencyName,
-          agentData.licenseNumber,
-          agentData.city,
-          (agentData.experienceYears !== undefined && agentData.experienceYears !== null) ? true : false,
-          agentData.description,
-          agentData.serviceAreas?.length > 0 ? true : false,
-          agentData.languages?.length > 0 ? true : false,
-          agentData.socialLinks?.linkedin,
-          agentData.socialLinks?.facebook,
-          agentData.logo,
-          agentData.coverImage,
-          agentData.teamMembers?.length > 0 ? true : false
-        ];
-        const filled = fields.filter(f => {
-          if (typeof f === 'string') return f.trim().length > 0;
-          return !!f;
-        }).length;
-        setCompletion(Math.round((filled / 12) * 100));
+        try {
+          const compRes = await agentAPI.getCompletion(agentData._id);
+          setCompletion(compRes.data?.data?.percentage || 0);
+          setCompletionData(compRes.data?.data || null);
+        } catch (e) {
+          console.error('Failed to load completion', e);
+        }
+
         
         // Notify sidebar to refresh its own calculation
         if (typeof window !== 'undefined') {
@@ -216,8 +205,39 @@ export default function AgentProfilePage() {
                 </div>
               </div>
               
-              <div className="flex shrink-0">
+              <div className="flex shrink-0 relative group">
                 <CircularProgress percentage={completion} size={64} strokeWidth={5} label="Profile Completion" />
+                
+                {/* Tooltip for Completion Breakdown */}
+                <div className="absolute top-full right-0 mt-2 w-72 bg-white dark:bg-[#1A2C49] border border-slate-200 dark:border-white/5 rounded-xl shadow-xl p-4 opacity-0 invisible group-hover:opacity-100 group-hover:visible transition-all z-50">
+                  <h4 className="font-bold text-slate-900 dark:text-[#F5F7F6] mb-3">Profile Completion</h4>
+                  
+                  <div className="space-y-3 mb-4 text-sm">
+                    <div className="flex justify-between items-center">
+                      <span className="text-slate-600 dark:text-[#B4BFBA]">Basic Profile (40%)</span>
+                      <span className="font-semibold text-brand-600">{completionData?.breakdown?.basicInfo || 0}%</span>
+                    </div>
+                    <div className="flex justify-between items-center">
+                      <span className="text-slate-600 dark:text-[#B4BFBA]">Locality & Details (40%)</span>
+                      <span className="font-semibold text-brand-600">{completionData?.breakdown?.areasAndDetails || 0}%</span>
+                    </div>
+                    <div className="flex justify-between items-center">
+                      <span className="text-slate-600 dark:text-[#B4BFBA]">Social & Team (20%)</span>
+                      <span className="font-semibold text-brand-600">{completionData?.breakdown?.socialAndTeam || 0}%</span>
+                    </div>
+                  </div>
+
+                  {completionData?.missingFields?.length > 0 && (
+                    <div className="pt-3 border-t border-slate-100 dark:border-white/5">
+                      <p className="text-xs font-semibold text-red-500 mb-2">Missing Fields:</p>
+                      <ul className="list-disc pl-4 space-y-1">
+                        {completionData.missingFields.map((field, i) => (
+                          <li key={i} className="text-xs text-slate-500 dark:text-slate-400">{field}</li>
+                        ))}
+                      </ul>
+                    </div>
+                  )}
+                </div>
               </div>
             </div>
             
