@@ -24,6 +24,12 @@ export default function AgentProfilePage() {
   const [completion, setCompletion] = useState(0);
   const [completionData, setCompletionData] = useState(null);
 
+  // Team Modal State
+  const [showTeamModal, setShowTeamModal] = useState(false);
+  const [editingTeamMemberId, setEditingTeamMemberId] = useState(null);
+  const [teamForm, setTeamForm] = useState({ name: '', role: 'associate', email: '', phone: '', designation: '' });
+  const [savingTeam, setSavingTeam] = useState(false);
+
   // Cropper State
   const [cropperState, setCropperState] = useState({
     isOpen: false,
@@ -77,35 +83,55 @@ export default function AgentProfilePage() {
     }
   };
 
-  const handleAddMember = () => {
-    setTeamMembers([
-      ...teamMembers, 
-      { name: '', role: '', email: '', phone: '', designation: '' }
-    ]);
+  const handleOpenTeamModal = (member = null) => {
+    if (member) {
+      setEditingTeamMemberId(member._id);
+      setTeamForm({
+        name: member.name || '',
+        role: member.role || 'associate',
+        email: member.email || '',
+        phone: member.phone || '',
+        designation: member.designation || ''
+      });
+    } else {
+      setEditingTeamMemberId(null);
+      setTeamForm({ name: '', role: 'associate', email: '', phone: '', designation: '' });
+    }
+    setShowTeamModal(true);
   };
 
-  const handleUpdateMember = (index, field, value) => {
-    const updated = [...teamMembers];
-    updated[index] = { ...updated[index], [field]: value };
-    setTeamMembers(updated);
-  };
-
-  const handleRemoveMember = (index) => {
-    const updated = teamMembers.filter((_, i) => i !== index);
-    setTeamMembers(updated);
-  };
-
-  const handleSaveTeam = async () => {
-    if (!agent?._id) return;
-    setSaving(true);
+  const handleSaveTeamMember = async (e) => {
+    e.preventDefault();
+    if (!agent?._id || !teamForm.name.trim()) return;
+    setSavingTeam(true);
     try {
-      await agentAPI.update(agent._id, { teamMembers });
-      toast.success('Team updated successfully');
+      const payload = { ...teamForm, role: teamForm.role || 'associate' };
+      if (!payload.email) delete payload.email;
+
+      if (editingTeamMemberId) {
+        await agentAPI.updateTeamMember(agent._id, editingTeamMemberId, payload);
+        toast.success('Team member updated');
+      } else {
+        await agentAPI.addTeamMember(agent._id, payload);
+        toast.success('Team member added');
+      }
+      setShowTeamModal(false);
       fetchProfile();
     } catch (err) {
-      toast.error(err.response?.data?.message || 'Failed to update team');
+      toast.error(err.response?.data?.message || 'Failed to save team member');
     } finally {
-      setSaving(false);
+      setSavingTeam(false);
+    }
+  };
+
+  const handleDeleteTeamMember = async (memberId) => {
+    if (!window.confirm('Remove this team member?')) return;
+    try {
+      await agentAPI.removeTeamMember(agent._id, memberId);
+      toast.success('Team member removed');
+      fetchProfile();
+    } catch (err) {
+      toast.error('Failed to remove team member');
     }
   };
 
@@ -284,64 +310,47 @@ export default function AgentProfilePage() {
                   <p className="text-sm text-slate-500 dark:text-[#B4BFBA]">Add agents that work under your agency</p>
                 </div>
                 <button 
-                  onClick={handleAddMember}
+                  onClick={() => handleOpenTeamModal()}
                   className="bg-brand-50 hover:bg-brand-100 text-brand-700 px-4 py-2 rounded-xl text-sm font-bold flex items-center gap-2 transition-colors"
                 >
                   <FiPlus /> Add Member
                 </button>
               </div>
 
-              <div className="space-y-4 mb-6">
+              <div className="space-y-4">
                 {teamMembers.map((member, idx) => (
-                  <div key={idx} className="border border-slate-200 dark:border-white/5 rounded-xl p-5 relative">
-                    <button 
-                      onClick={() => handleRemoveMember(idx)} 
-                      className="absolute top-4 right-4 text-slate-400 hover:text-red-500 transition-colors"
-                    >
-                      <FiTrash2 />
-                    </button>
-                    
-                    <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
-                      <div>
-                        <label className="block text-xs font-bold text-slate-700 dark:text-[#B4BFBA] mb-1.5">Name</label>
-                        <input 
-                          type="text" 
-                          className="w-full px-3 py-2 bg-slate-50 dark:bg-[#14223A] border border-slate-200 dark:border-white/5 rounded-lg text-sm focus:outline-none focus:border-brand-500 dark:text-[#F5F7F6]"
-                          value={member.name}
-                          onChange={e => handleUpdateMember(idx, 'name', e.target.value)}
-                          placeholder="Full Name"
-                        />
+                  <div key={idx} className="border border-slate-200 dark:border-white/5 rounded-xl p-5 flex flex-col md:flex-row md:items-center justify-between gap-4">
+                    <div>
+                      <h4 className="font-bold text-slate-900 dark:text-[#F5F7F6] text-lg">{member.name}</h4>
+                      {member.designation && <p className="text-sm font-semibold text-brand-600">{member.designation}</p>}
+                      <div className="flex flex-wrap items-center gap-4 mt-2">
+                        {member.email && (
+                          <div className="flex items-center gap-1 text-xs text-slate-500 dark:text-[#B4BFBA]">
+                            <svg className="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M3 8l7.89 5.26a2 2 0 002.22 0L21 8M5 19h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z" /></svg>
+                            {member.email}
+                          </div>
+                        )}
+                        {member.phone && (
+                          <div className="flex items-center gap-1 text-xs text-slate-500 dark:text-[#B4BFBA]">
+                            <svg className="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M3 5a2 2 0 012-2h3.28a1 1 0 01.948.684l1.498 4.493a1 1 0 01-.502 1.21l-2.257 1.13a11.042 11.042 0 005.516 5.516l1.13-2.257a1 1 0 011.21-.502l4.493 1.498a1 1 0 01.684.949V19a2 2 0 01-2 2h-1C9.716 21 3 14.284 3 6V5z" /></svg>
+                            {member.phone}
+                          </div>
+                        )}
                       </div>
-                      <div>
-                        <label className="block text-xs font-bold text-slate-700 dark:text-[#B4BFBA] mb-1.5">Designation</label>
-                        <input 
-                          type="text" 
-                          className="w-full px-3 py-2 bg-slate-50 dark:bg-[#14223A] border border-slate-200 dark:border-white/5 rounded-lg text-sm focus:outline-none focus:border-brand-500 dark:text-[#F5F7F6]"
-                          value={member.designation}
-                          onChange={e => handleUpdateMember(idx, 'designation', e.target.value)}
-                          placeholder="e.g. Senior Broker"
-                        />
-                      </div>
-                      <div>
-                        <label className="block text-xs font-bold text-slate-700 dark:text-[#B4BFBA] mb-1.5">Email</label>
-                        <input 
-                          type="email" 
-                          className="w-full px-3 py-2 bg-slate-50 dark:bg-[#14223A] border border-slate-200 dark:border-white/5 rounded-lg text-sm focus:outline-none focus:border-brand-500 dark:text-[#F5F7F6]"
-                          value={member.email}
-                          onChange={e => handleUpdateMember(idx, 'email', e.target.value)}
-                          placeholder="Email Address"
-                        />
-                      </div>
-                      <div>
-                        <label className="block text-xs font-bold text-slate-700 dark:text-[#B4BFBA] mb-1.5">Phone</label>
-                        <input 
-                          type="text" 
-                          className="w-full px-3 py-2 bg-slate-50 dark:bg-[#14223A] border border-slate-200 dark:border-white/5 rounded-lg text-sm focus:outline-none focus:border-brand-500 dark:text-[#F5F7F6]"
-                          value={member.phone}
-                          onChange={e => handleUpdateMember(idx, 'phone', e.target.value)}
-                          placeholder="Phone Number"
-                        />
-                      </div>
+                    </div>
+                    <div className="flex items-center gap-2 shrink-0">
+                      <button 
+                        onClick={() => handleOpenTeamModal(member)} 
+                        className="p-2 text-slate-400 hover:text-brand-600 bg-slate-50 hover:bg-brand-50 dark:bg-white/5 dark:hover:bg-brand-500/10 rounded-lg transition-colors"
+                      >
+                        <svg className="w-5 h-5" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M11 5H6a2 2 0 00-2 2v11a2 2 0 002 2h11a2 2 0 002-2v-5m-1.414-9.414a2 2 0 112.828 2.828L11.828 15H9v-2.828l8.586-8.586z" /></svg>
+                      </button>
+                      <button 
+                        onClick={() => handleDeleteTeamMember(member._id)} 
+                        className="p-2 text-slate-400 hover:text-red-500 bg-slate-50 hover:bg-red-50 dark:bg-white/5 dark:hover:bg-red-500/10 rounded-lg transition-colors"
+                      >
+                        <FiTrash2 className="w-5 h-5" />
+                      </button>
                     </div>
                   </div>
                 ))}
@@ -352,18 +361,6 @@ export default function AgentProfilePage() {
                   </div>
                 )}
               </div>
-
-              {teamMembers.length > 0 && (
-                <div className="flex justify-end pt-4 border-t border-slate-100 dark:border-white/5">
-                  <button 
-                    onClick={handleSaveTeam}
-                    disabled={saving}
-                    className="bg-brand-600 hover:bg-brand-700 text-white px-6 py-2.5 rounded-xl text-sm font-bold flex items-center gap-2 transition-colors disabled:opacity-50"
-                  >
-                    <FiSave /> {saving ? 'Saving...' : 'Save Team Members'}
-                  </button>
-                </div>
-              )}
             </div>
           </div>
         </main>
@@ -503,13 +500,15 @@ export default function AgentProfilePage() {
       )}
 
       {/* Image Cropper Modal */}
-      <ImageCropperModal
-        isOpen={cropperState.isOpen}
-        onClose={() => setCropperState({ ...cropperState, isOpen: false })}
-        imageSrc={cropperState.imageSrc}
-        aspectRatio={cropperState.aspectRatio}
-        onCropComplete={handleCropComplete}
-      />
+      {cropperState.isOpen && (
+        <ImageCropperModal
+          isOpen={cropperState.isOpen}
+          onClose={() => setCropperState({ isOpen: false, imageSrc: null, type: null, aspectRatio: 1 })}
+          imageSrc={cropperState.imageSrc}
+          onCropComplete={handleCropComplete}
+          aspectRatio={cropperState.aspectRatio}
+        />
+      )}
     </div>
   );
 }
