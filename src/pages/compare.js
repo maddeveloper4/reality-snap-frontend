@@ -72,7 +72,7 @@ export default function ComparePage() {
       
       const [savedRes, cmpRes] = await Promise.all([
         user ? propertyAPI.getSaved().catch(() => ({ data: { data: [] } })) : Promise.resolve({ data: { data: [] } }),
-        allTargetIds.length ? comparisonAPI.compare({ propertyIds: allTargetIds }).catch(() => ({ data: { data: [] } })) : Promise.resolve({ data: { data: [] } }),
+        allTargetIds.length >= 2 ? comparisonAPI.compare({ propertyIds: allTargetIds }).catch(() => ({ data: { data: [] } })) : Promise.resolve({ data: { data: [] } }),
       ]);
       const saved = savedRes.data.data || [];
       const cmp = cmpRes.data.data || [];

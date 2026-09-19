@@ -467,6 +467,7 @@ export const reviewAPI = {
   delete: (id) => api.delete(`/reviews/${id}`),
   markHelpful: (id) => api.post(`/reviews/${id}/helpful`),
   reply: (id, data) => api.post(`/reviews/${id}/reply`, data),
+  getMyReviews: (params) => api.get('/reviews/my-reviews', { params }),
 };
 
 export const newsletterAPI = {
@@ -513,7 +514,7 @@ export const uploadAPI = {
 
 export const userAPI = {
   getProfile: () => api.get('/users/profile'),
-  getMe: () => api.get('/users/me'),
+  getMe: () => api.get('/users/profile'),
   deleteMe: () => api.delete('/users/me'),
   getKYCStatus: () => api.get('/users/kyc/status'),
   submitKYC: (data) => api.post('/users/kyc', data),
@@ -614,7 +615,7 @@ export const adminAPI = {
   moderateProperty: (id, data) => api.patch(`/admin/properties/${id}/verify`, data),
   bulkApprove: (data) => api.post('/admin/bulk-approve', data),
   moderateEntity: (type, id, data) => api.put(`/admin/entities/${type}/${id}`, data),
-  getReportedEntities: (params) => api.get('/admin/entities/reported', { params }), // Fallback/maybe generic entity filter
+  getReportedEntities: (params) => api.get('/admin/reported-entities', { params }), // Fallback/maybe generic entity filter
   
   // Entity Management (Generic)
   listEntities: (type, params) => api.get(`/admin/entities/${type}`, { params }),

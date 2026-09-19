@@ -59,10 +59,14 @@ export default function DashboardReviews() {
          return;
       }
 
-      const params = isBusiness 
-        ? { targetType: user.role, targetId } 
-        : { targetType: 'property', targetId: '000000000000000000000000' }; // TODO: buyer reviews logic
-        
+      if (!isBusiness) {
+        const { data } = await reviewAPI.getMyReviews();
+        setReviews(data.data || []);
+        setLoading(false);
+        return;
+      }
+      
+      const params = { targetType: user.role, targetId };
       const { data } = await reviewAPI.getAll(params);
       setReviews(data.data || []);
     } catch (err) {

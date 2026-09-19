@@ -15,7 +15,7 @@ export default function AdminMagazine() {
   const [articles, setArticles] = useState([]);
   const [loading, setLoading] = useState(true);
   const [showCreate, setShowCreate] = useState(false);
-  const [form, setForm] = useState({ title: '', content: '', excerpt: '', category: 'news', tags: '', isFeatured: false, status: 'draft' });
+  const [form, setForm] = useState({ title: '', content: '', summary: '', category: 'news', tags: '', isFeatured: false, status: 'draft' });
 
   useEffect(() => {
     if (!authLoading && (!user || !['admin', 'content_manager'].includes(user.role))) router.push('/auth/login');
@@ -34,7 +34,7 @@ export default function AdminMagazine() {
       await magazineAPI.create({ ...form, tags: form.tags.split(',').map(t => t.trim()).filter(Boolean) });
       toast.success('Article created');
       setShowCreate(false);
-      setForm({ title: '', content: '', excerpt: '', category: 'news', tags: '', isFeatured: false, status: 'draft' });
+      setForm({ title: '', content: '', summary: '', category: 'news', tags: '', isFeatured: false, status: 'draft' });
       fetchArticles();
     } catch (err) { toast.error('Failed to create article'); }
   };
