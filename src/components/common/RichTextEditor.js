@@ -123,7 +123,7 @@ const PAGE_CSS = `
   .rte-page .ProseMirror h1 { font-size:2.2rem;font-weight:700;margin:1.5rem 0 0.75rem;font-family:Georgia,serif;line-height:1.2;color:#111827; }
   .rte-page .ProseMirror h2 { font-size:1.6rem;font-weight:600;margin:1.25rem 0 0.6rem;font-family:Georgia,serif;line-height:1.3;color:#1e293b; }
   .rte-page .ProseMirror h3 { font-size:1.25rem;font-weight:600;margin:1rem 0 0.5rem;font-family:Georgia,serif;line-height:1.4;color:#334155; }
-  .rte-page .ProseMirror p  { margin:0.8rem 0;line-height:1.85;color:#1e293b;font-size:0.97rem; }
+  .rte-page .ProseMirror p  { margin:0.8rem 0;line-height:1.85;color:#1e293b;font-size:0.97rem; word-break: break-word; overflow-wrap: break-word; }
   .rte-page .ProseMirror a  { color:#2563eb;text-decoration:underline;text-underline-offset:3px; }
   .rte-page .ProseMirror ul { list-style:disc;margin:1rem 0;padding-left:1.5rem;color:#1e293b; }
   .rte-page .ProseMirror ol { list-style:decimal;margin:1rem 0;padding-left:1.5rem;color:#1e293b; }
@@ -333,6 +333,12 @@ export default function RichTextEditor({ value, onChange, isFullscreen, setIsFul
   useEffect(() => {
     const handleOverflowEvent = (e) => {
        const index = e.detail.pageIndex;
+       
+       // Force blur the current editor so user stops typing into it
+       const currentEditor = editorsMap[index];
+       if (currentEditor) {
+         currentEditor.commands.blur();
+       }
        
        // If it's the last page, we add a new one
        if (index === pages.length - 1) {
