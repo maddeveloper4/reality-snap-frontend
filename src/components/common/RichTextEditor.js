@@ -5,12 +5,31 @@ import TextAlign from '@tiptap/extension-text-align';
 import TipTapLink from '@tiptap/extension-link';
 import Underline from '@tiptap/extension-underline';
 import Placeholder from '@tiptap/extension-placeholder';
-import { useEffect, useCallback } from 'react';
+import { useEffect, useCallback, useRef } from 'react';
 
+// ── Convert legacy markdown content to HTML for the editor ────────────────────
+function mdToHtml(input) {
+  if (!input) return '';
+  // If it already looks like HTML, return as-is
+  if (/<[a-z][\s\S]*>/i.test(input)) return input;
+  // Simple markdown → html
+  return input
+    .replace(/^#{3}\s+(.+)$/gm, '<h3>$1</h3>')
+    .replace(/^#{2}\s+(.+)$/gm, '<h2>$1</h2>')
+    .replace(/^#{1}\s+(.+)$/gm, '<h1>$1</h1>')
+    .replace(/\*\*(.+?)\*\*/g, '<strong>$1</strong>')
+    .replace(/\*(.+?)\*/g, '<em>$1</em>')
+    .replace(/^[-*]\s+(.+)$/gm, '<li>$1</li>')
+    .replace(/(<li>[\s\S]+?<\/li>)/g, '<ul>$1</ul>')
+    .replace(/^(?!<[hul]).+$/gm, (line) => line.trim() ? `<p>${line}</p>` : '')
+    .replace(/\n{2,}/g, '\n');
+}
+
+// ── Image extension with alignment ───────────────────────────────────────────
 const styleMap = {
-  left: 'float:left;margin:0 1.5rem 1rem 0;max-width:50%;',
-  right: 'float:right;margin:0 0 1rem 1.5rem;max-width:50%;',
-  center: 'display:block;margin:1.5rem auto;max-width:100%;',
+  left:   'float:left;margin:0 1.5rem 1rem 0;max-width:48%;border-radius:8px;',
+  right:  'float:right;margin:0 0 1rem 1.5rem;max-width:48%;border-radius:8px;',
+  center: 'display:block;margin:2rem auto;max-width:100%;border-radius:8px;',
 };
 
 const AlignableImage = TipTapImage.extend({
@@ -29,19 +48,21 @@ const AlignableImage = TipTapImage.extend({
   },
 });
 
+// ── Toolbar atoms ─────────────────────────────────────────────────────────────
 function Btn({ onClick, active, title, children, disabled }) {
-  const base = 'px-2 py-1.5 rounded text-sm font-medium transition-colors ';
-  const col = active
-    ? 'bg-brand-600 text-white'
-    : 'text-slate-600 dark:text-[#B4BFBA] hover:bg-slate-100 dark:hover:bg-slate-700';
-  const dis = disabled ? ' opacity-40 cursor-not-allowed' : '';
   return (
     <button
       type="button"
       onMouseDown={(e) => { e.preventDefault(); onClick(); }}
       disabled={disabled}
       title={title}
-      className={base + col + dis}
+      className={
+        'px-2.5 py-1.5 rounded-md text-sm font-medium transition-all select-none ' +
+        (active
+          ? 'bg-brand-600 text-white shadow-sm'
+          : 'text-slate-600 dark:text-slate-300 hover:bg-slate-200/70 dark:hover:bg-slate-700') +
+        (disabled ? ' opacity-30 cursor-not-allowed' : '')
+      }
     >
       {children}
     </button>
@@ -49,10 +70,67 @@ function Btn({ onClick, active, title, children, disabled }) {
 }
 
 function Sep() {
-  return <div className="w-px h-6 bg-slate-200 dark:bg-white/10 mx-1 self-center" />;
+  return <div className="w-px h-5 bg-slate-300/60 dark:bg-white/10 mx-1 self-center flex-shrink-0" />;
 }
 
+// ── Inline CSS for page canvas ────────────────────────────────────────────────
+const PAGE_CSS = `
+  .page-editor-canvas { background:#e8ecf0; }
+  .dark .page-editor-canvas { background:#0b1628; }
+  .editor-page {
+    background:#fff;
+    width:794px;
+    min-height:1123px;
+    padding:80px 90px;
+    margin:32px auto;
+    border-radius:2px;
+    box-shadow:0 4px 24px rgba(0,0,0,0.13), 0 1px 4px rgba(0,0,0,0.08);
+    position:relative;
+  }
+  .dark .editor-page {
+    background:#1e2d45;
+    box-shadow:0 4px 24px rgba(0,0,0,0.4);
+  }
+  /* Page number line at bottom */
+  .editor-page::after {
+    content:'';
+    display:block;
+    height:1px;
+    background:rgba(0,0,0,0.06);
+    margin-top:60px;
+  }
+  /* ProseMirror resets */
+  .editor-page .ProseMirror { outline: none; min-height: 900px; }
+  .editor-page .ProseMirror h1 { font-size:2.2rem;font-weight:700;margin:1.5rem 0 0.75rem;font-family:Georgia,serif;line-height:1.2;color:#111827; }
+  .editor-page .ProseMirror h2 { font-size:1.6rem;font-weight:700;margin:1.5rem 0 0.6rem;font-family:Georgia,serif;color:#111827; }
+  .editor-page .ProseMirror h3 { font-size:1.25rem;font-weight:600;margin:1.2rem 0 0.4rem;color:#1f2937; }
+  .editor-page .ProseMirror p  { margin:0.8rem 0;line-height:1.85;color:#1e293b;font-size:0.97rem; }
+  .editor-page .ProseMirror ul { list-style:disc;padding-left:1.6rem;margin:0.8rem 0; }
+  .editor-page .ProseMirror ol { list-style:decimal;padding-left:1.6rem;margin:0.8rem 0; }
+  .editor-page .ProseMirror li { margin:0.3rem 0;line-height:1.7; }
+  .editor-page .ProseMirror blockquote {
+    border-left:3px solid #0E9B00;padding-left:1.2rem;margin:1.2rem 0;
+    color:#4b5563;font-style:italic;
+  }
+  .editor-page .ProseMirror a { color:#0E9B00;text-decoration:underline; }
+  .editor-page .ProseMirror hr { border:none;border-top:1px solid #e5e7eb;margin:2rem 0; }
+  .editor-page .ProseMirror img { max-width:100%; }
+  .editor-page .ProseMirror p.is-editor-empty:first-child::before {
+    color:#9ca3af;content:attr(data-placeholder);float:left;height:0;pointer-events:none;
+  }
+  .dark .editor-page .ProseMirror h1,
+  .dark .editor-page .ProseMirror h2,
+  .dark .editor-page .ProseMirror h3 { color:#f1f5f9; }
+  .dark .editor-page .ProseMirror p { color:#e2e8f0; }
+  .dark .editor-page .ProseMirror blockquote { color:#94a3b8; }
+  /* Selection color */
+  .editor-page .ProseMirror ::selection { background:#0E9B0033; }
+`;
+
+// ── Component ─────────────────────────────────────────────────────────────────
 export default function RichTextEditor({ value, onChange, onImageUpload, uploadingImage }) {
+  const toolbarRef = useRef(null);
+
   const editor = useEditor({
     extensions: [
       StarterKit.configure({ heading: { levels: [1, 2, 3] } }),
@@ -60,18 +138,19 @@ export default function RichTextEditor({ value, onChange, onImageUpload, uploadi
       TextAlign.configure({ types: ['heading', 'paragraph'] }),
       TipTapLink.configure({ openOnClick: false }),
       Underline,
-      Placeholder.configure({ placeholder: 'Start writing your article...' }),
+      Placeholder.configure({ placeholder: 'Start writing your article here...' }),
     ],
-    content: value || '',
+    content: mdToHtml(value),
     onUpdate: ({ editor: ed }) => { onChange(ed.getHTML()); },
-    editorProps: {
-      attributes: { class: 'rich-editor-content focus:outline-none min-h-[350px] px-6 py-5' },
-    },
+    editorProps: { attributes: { class: 'ProseMirror' } },
   });
 
+  // Sync external changes (e.g. article load)
   useEffect(() => {
-    if (editor && value !== undefined && value !== editor.getHTML()) {
-      editor.commands.setContent(value || '', false);
+    if (!editor || value === undefined) return;
+    const html = mdToHtml(value);
+    if (html !== editor.getHTML()) {
+      editor.commands.setContent(html, false);
     }
   }, [value, editor]);
 
@@ -87,81 +166,106 @@ export default function RichTextEditor({ value, onChange, onImageUpload, uploadi
   const handleSetLink = () => {
     const url = window.prompt('Enter URL:');
     if (url === null) return;
-    if (url === '') {
-      editor.chain().focus().extendMarkRange('link').unsetLink().run();
-      return;
-    }
+    if (!url) { editor.chain().focus().extendMarkRange('link').unsetLink().run(); return; }
     editor.chain().focus().extendMarkRange('link').setLink({ href: url }).run();
   };
 
-  if (!editor) return null;
+  if (!editor) return (
+    <div className="page-editor-canvas" style={{ minHeight: 600 }}>
+      <div className="editor-page" style={{ minHeight: 600 }} />
+    </div>
+  );
+
   const imgSel = editor.isActive('image');
 
-  const editorCss = [
-    '.rich-editor-content{color:#1e293b}',
-    '.dark .rich-editor-content{color:#F5F7F6}',
-    '.ProseMirror:focus{outline:none}',
-    '.rich-editor-content h1{font-size:2rem;font-weight:700;margin:1.5rem 0 0.75rem;font-family:Georgia,serif}',
-    '.rich-editor-content h2{font-size:1.5rem;font-weight:700;margin:1.25rem 0 0.5rem;font-family:Georgia,serif}',
-    '.rich-editor-content h3{font-size:1.2rem;font-weight:600;margin:1rem 0 0.5rem}',
-    '.rich-editor-content p{margin:0.75rem 0;line-height:1.8}',
-    '.rich-editor-content ul{list-style:disc;padding-left:1.5rem;margin:0.75rem 0}',
-    '.rich-editor-content ol{list-style:decimal;padding-left:1.5rem;margin:0.75rem 0}',
-    '.rich-editor-content li{margin:0.25rem 0}',
-    '.rich-editor-content blockquote{border-left:3px solid #0E9B00;padding-left:1rem;margin:1rem 0;color:#626A78;font-style:italic}',
-    '.rich-editor-content a{color:#0E9B00;text-decoration:underline}',
-    '.rich-editor-content hr{border:none;border-top:1px solid #e2e8f0;margin:1.5rem 0}',
-    '.rich-editor-content img{max-width:100%;border-radius:8px}',
-    '.ProseMirror p.is-editor-empty:first-child::before{color:#adb5bd;content:attr(data-placeholder);float:left;height:0;pointer-events:none}',
-  ].join('\n');
-
   return (
-    <div className="border border-slate-200 dark:border-white/10 rounded-xl overflow-hidden bg-white dark:bg-[#14223A]">
-      <div className="flex flex-wrap items-center gap-0.5 px-3 py-2 border-b border-slate-200 dark:border-white/10 bg-slate-50 dark:bg-[#0f1c31]">
-        <Btn onClick={() => editor.chain().focus().toggleHeading({ level: 1 }).run()} active={editor.isActive('heading', { level: 1 })} title="H1">H1</Btn>
-        <Btn onClick={() => editor.chain().focus().toggleHeading({ level: 2 }).run()} active={editor.isActive('heading', { level: 2 })} title="H2">H2</Btn>
-        <Btn onClick={() => editor.chain().focus().toggleHeading({ level: 3 }).run()} active={editor.isActive('heading', { level: 3 })} title="H3">H3</Btn>
+    <div className="flex flex-col">
+      <style>{PAGE_CSS}</style>
+
+      {/* ── Sticky Toolbar ── */}
+      <div
+        ref={toolbarRef}
+        className="sticky top-[57px] z-30 flex flex-wrap items-center gap-0.5 px-4 py-2 bg-white/95 dark:bg-[#14223A]/95 backdrop-blur border-b border-slate-200 dark:border-white/10"
+      >
+        {/* Headings */}
+        <Btn onClick={() => editor.chain().focus().toggleHeading({ level: 1 }).run()} active={editor.isActive('heading', { level: 1 })} title="Heading 1">H1</Btn>
+        <Btn onClick={() => editor.chain().focus().toggleHeading({ level: 2 }).run()} active={editor.isActive('heading', { level: 2 })} title="Heading 2">H2</Btn>
+        <Btn onClick={() => editor.chain().focus().toggleHeading({ level: 3 }).run()} active={editor.isActive('heading', { level: 3 })} title="Heading 3">H3</Btn>
         <Sep />
+        {/* Formatting */}
         <Btn onClick={() => editor.chain().focus().toggleBold().run()} active={editor.isActive('bold')} title="Bold"><strong>B</strong></Btn>
         <Btn onClick={() => editor.chain().focus().toggleItalic().run()} active={editor.isActive('italic')} title="Italic"><em>I</em></Btn>
         <Btn onClick={() => editor.chain().focus().toggleUnderline().run()} active={editor.isActive('underline')} title="Underline"><u>U</u></Btn>
-        <Btn onClick={() => editor.chain().focus().toggleStrike().run()} active={editor.isActive('strike')} title="Strike"><s>S</s></Btn>
+        <Btn onClick={() => editor.chain().focus().toggleStrike().run()} active={editor.isActive('strike')} title="Strikethrough"><s>S</s></Btn>
         <Sep />
-        <Btn onClick={() => editor.chain().focus().setTextAlign('left').run()} active={editor.isActive({ textAlign: 'left' })} title="Align Left">Left</Btn>
-        <Btn onClick={() => editor.chain().focus().setTextAlign('center').run()} active={editor.isActive({ textAlign: 'center' })} title="Center">Center</Btn>
-        <Btn onClick={() => editor.chain().focus().setTextAlign('right').run()} active={editor.isActive({ textAlign: 'right' })} title="Align Right">Right</Btn>
+        {/* Alignment */}
+        <Btn onClick={() => editor.chain().focus().setTextAlign('left').run()} active={editor.isActive({ textAlign: 'left' })} title="Align Left">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor"><path d="M3 5h18v2H3zm0 4h12v2H3zm0 4h18v2H3zm0 4h12v2H3z"/></svg>
+        </Btn>
+        <Btn onClick={() => editor.chain().focus().setTextAlign('center').run()} active={editor.isActive({ textAlign: 'center' })} title="Align Center">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor"><path d="M3 5h18v2H3zm3 4h12v2H6zm-3 4h18v2H3zm3 4h12v2H6z"/></svg>
+        </Btn>
+        <Btn onClick={() => editor.chain().focus().setTextAlign('right').run()} active={editor.isActive({ textAlign: 'right' })} title="Align Right">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor"><path d="M3 5h18v2H3zm6 4h12v2H9zm-6 4h18v2H3zm6 4h12v2H9z"/></svg>
+        </Btn>
         <Sep />
-        <Btn onClick={() => editor.chain().focus().toggleBulletList().run()} active={editor.isActive('bulletList')} title="Bullets">Bullets</Btn>
-        <Btn onClick={() => editor.chain().focus().toggleOrderedList().run()} active={editor.isActive('orderedList')} title="Numbered">Numbered</Btn>
+        {/* Lists */}
+        <Btn onClick={() => editor.chain().focus().toggleBulletList().run()} active={editor.isActive('bulletList')} title="Bullet List">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor"><circle cx="4" cy="6" r="2"/><path d="M8 5h13v2H8zm-4 6a2 2 0 110 4 2 2 0 010-4zm4 1h13v2H8zm-4 5a2 2 0 110 4 2 2 0 010-4zm4 1h13v2H8z"/></svg>
+        </Btn>
+        <Btn onClick={() => editor.chain().focus().toggleOrderedList().run()} active={editor.isActive('orderedList')} title="Numbered List">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor"><path d="M4 6H2v-.5h1V5H2v-.5h2V4H1v3h3zm-2 5h2v.5H3V12H2v-.5zm0 4h2v.5H2v.5h2v.5H2v.5h2V17H2zM6 5h13v2H6zm0 6h13v2H6zm0 6h13v2H6z"/></svg>
+        </Btn>
         <Sep />
-        <Btn onClick={() => editor.chain().focus().toggleBlockquote().run()} active={editor.isActive('blockquote')} title="Quote">Quote</Btn>
-        <Btn onClick={() => editor.chain().focus().setHorizontalRule().run()} title="Divider">Divider</Btn>
+        {/* Quote / HR */}
+        <Btn onClick={() => editor.chain().focus().toggleBlockquote().run()} active={editor.isActive('blockquote')} title="Blockquote">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor"><path d="M6 17h3l2-4V7H5v6h3zm8 0h3l2-4V7h-6v6h3z"/></svg>
+        </Btn>
+        <Btn onClick={() => editor.chain().focus().setHorizontalRule().run()} title="Horizontal Rule">—</Btn>
         <Sep />
-        <Btn onClick={handleSetLink} active={editor.isActive('link')} title="Link">Link</Btn>
+        {/* Link */}
+        <Btn onClick={handleSetLink} active={editor.isActive('link')} title="Insert/Edit Link">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><path d="M10 13a5 5 0 007.54.54l3-3a5 5 0 00-7.07-7.07l-1.72 1.71"/><path d="M14 11a5 5 0 00-7.54-.54l-3 3a5 5 0 007.07 7.07l1.71-1.71"/></svg>
+        </Btn>
         <Sep />
+        {/* Image */}
         <label
           title="Insert Image"
-          className={'px-2 py-1.5 rounded text-sm font-medium cursor-pointer flex items-center gap-1 ' + (uploadingImage ? 'opacity-50 cursor-wait text-slate-400' : 'text-brand-600 hover:bg-brand-50 dark:hover:bg-brand-900/20')}
+          className={'flex items-center gap-1.5 px-2.5 py-1.5 rounded-md text-sm font-medium cursor-pointer transition-all ' + (uploadingImage ? 'opacity-50 cursor-wait text-slate-400' : 'text-brand-600 hover:bg-brand-50 dark:hover:bg-brand-900/20')}
         >
-          {uploadingImage ? 'Uploading...' : '+ Image'}
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="8.5" cy="8.5" r="1.5"/><polyline points="21 15 16 10 5 21"/></svg>
+          {uploadingImage ? 'Uploading...' : 'Image'}
           <input type="file" className="hidden" accept="image/*" onChange={onImageUpload} disabled={uploadingImage} />
         </label>
+
+        {/* Image align (contextual) */}
         {imgSel && (
           <>
             <Sep />
-            <span className="text-xs text-slate-400 px-1">Img:</span>
-            <Btn onClick={() => setImageAlign('left')} title="Float Left">Float L</Btn>
-            <Btn onClick={() => setImageAlign('center')} title="Center">Ctr</Btn>
-            <Btn onClick={() => setImageAlign('right')} title="Float Right">Float R</Btn>
+            <span className="text-[10px] text-slate-400 uppercase tracking-wider px-1">Img align</span>
+            <Btn onClick={() => setImageAlign('left')} title="Float image left">◧ L</Btn>
+            <Btn onClick={() => setImageAlign('center')} title="Center image">⬛ C</Btn>
+            <Btn onClick={() => setImageAlign('right')} title="Float image right">◨ R</Btn>
           </>
         )}
-        <div className="ml-auto flex gap-0.5">
-          <Btn onClick={() => editor.chain().focus().undo().run()} disabled={!editor.can().undo()} title="Undo">Undo</Btn>
-          <Btn onClick={() => editor.chain().focus().redo().run()} disabled={!editor.can().redo()} title="Redo">Redo</Btn>
+
+        {/* Undo/Redo */}
+        <div className="ml-auto flex items-center gap-0.5">
+          <Btn onClick={() => editor.chain().focus().undo().run()} disabled={!editor.can().undo()} title="Undo (Ctrl+Z)">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><path d="M3 7v6h6"/><path d="M21 17a9 9 0 00-9-9 9 9 0 00-6 2.3L3 13"/></svg>
+          </Btn>
+          <Btn onClick={() => editor.chain().focus().redo().run()} disabled={!editor.can().redo()} title="Redo (Ctrl+Y)">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><path d="M21 7v6h-6"/><path d="M3 17a9 9 0 019-9 9 9 0 016 2.3L21 13"/></svg>
+          </Btn>
         </div>
       </div>
-      <EditorContent editor={editor} />
-      <style>{editorCss}</style>
+
+      {/* ── Page Canvas ── */}
+      <div className="page-editor-canvas overflow-y-auto" style={{ minHeight: '70vh' }}>
+        <div className="editor-page" onClick={() => editor.commands.focus()}>
+          <EditorContent editor={editor} />
+        </div>
+      </div>
     </div>
   );
 }

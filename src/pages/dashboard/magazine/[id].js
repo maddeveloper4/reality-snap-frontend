@@ -231,206 +231,244 @@ export default function ArticleEditor() {
     setForm(prev => ({ ...prev, locationTags: prev.locationTags.filter(t => t !== tag) }));
   };
 
-  if (authLoading || loading) return <div className="min-h-screen bg-slate-50 dark:bg-[#14223A]/50 flex items-center justify-center">Loading...</div>;
+  if (authLoading || loading) return (
+    <div className="min-h-screen bg-slate-50 dark:bg-[#0b1628] flex items-center justify-center">
+      <div className="flex flex-col items-center gap-3">
+        <div className="w-10 h-10 border-4 border-brand-600 border-t-transparent rounded-full animate-spin" />
+        <span className="text-sm text-slate-500 dark:text-[#B4BFBA] font-medium">Loading editor...</span>
+      </div>
+    </div>
+  );
 
   return (
-    <div className="min-h-screen bg-slate-50 dark:bg-[#14223A] flex flex-col">
-      <div className="flex-1 max-w-7xl w-full mx-auto flex flex-col md:flex-row">
+    <div className="min-h-screen bg-[#F4F6F9] dark:bg-[#0b1628] flex flex-col">
 
-        <main className="flex-1 p-6 md:p-10 border-l border-slate-200 dark:border-white/5">
-          <div className="max-w-4xl mx-auto">
-            <div className="flex justify-between items-center mb-8">
-              <div className="flex items-center gap-4">
-                <Link href="/dashboard/magazine" className="p-2 bg-white dark:bg-[#14223A] border border-slate-200 dark:border-white/5 rounded-lg text-slate-500 dark:text-[#B4BFBA] hover:text-brand-600 transition-colors">
-                  <ArrowLeft />
-                </Link>
-                <div>
-                  <h1 className="text-2xl font-bold text-slate-900 dark:text-[#F5F7F6]">
-                    {isEdit ? 'Edit Article' : 'Create New Article'}
-                  </h1>
-                </div>
-              </div>
-              <div className="flex items-center gap-3">
-                <button
-                  onClick={() => setShowPreview(true)}
-                  className="bg-white dark:bg-[#14223A] border border-slate-200 dark:border-white/5 hover:bg-slate-50 dark:bg-[#14223A]/50 text-slate-700 dark:text-[#B4BFBA] px-6 py-2.5 rounded-xl text-sm font-bold flex items-center gap-2 transition-colors"
-                >
-                  <Eye /> Preview
-                </button>
-                <button
-                  onClick={handlePublishToggle}
-                  disabled={saving || !form.title || !form.content}
-                  className={`px-5 py-2.5 rounded-xl text-sm font-bold flex items-center gap-2 transition-colors disabled:opacity-50 ${
-                    form.status === 'published'
-                      ? 'bg-amber-100 text-amber-700 border border-amber-300 hover:bg-amber-200'
-                      : 'bg-[#ECFCE6] text-[#0E9B00] border border-[#0E9B00]/30 hover:bg-green-100'
-                  }`}
-                >
-                  <Zap size={14} />
-                  {form.status === 'published' ? 'Move to Draft' : 'Publish Now'}
-                </button>
-                <button
-                  onClick={handleSave}
-                  disabled={saving || !form.title || !form.content}
-                  className="bg-brand-600 hover:bg-brand-700 text-white px-6 py-2.5 rounded-xl text-sm font-bold flex items-center gap-2 transition-colors disabled:opacity-50"
-                >
-                  <Save /> {saving ? 'Saving...' : 'Save Article'}
-                </button>
+      {/* ── Sticky Top Action Bar ── */}
+      <div className="sticky top-0 z-40 bg-white dark:bg-[#14223A] border-b border-slate-200 dark:border-white/5 shadow-sm">
+        <div className="w-full px-6 py-3 flex items-center justify-between gap-4">
+          <div className="flex items-center gap-3 min-w-0">
+            <Link
+              href="/dashboard/magazine"
+              className="flex-shrink-0 p-2 rounded-lg text-slate-500 dark:text-[#B4BFBA] hover:bg-slate-100 dark:hover:bg-slate-800 hover:text-brand-600 transition-colors"
+            >
+              <ArrowLeft size={18} />
+            </Link>
+            <div className="min-w-0">
+              <h1 className="text-base font-bold text-slate-900 dark:text-[#F5F7F6] truncate">
+                {isEdit ? 'Edit Article' : 'New Article'}
+              </h1>
+              <div className="flex items-center gap-2 mt-0.5">
+                <span className={`inline-flex items-center px-2 py-0.5 rounded-full text-[10px] font-bold uppercase tracking-wide ${
+                  form.status === 'published'
+                    ? 'bg-green-100 text-green-700'
+                    : form.status === 'archived'
+                    ? 'bg-slate-200 text-slate-600'
+                    : 'bg-amber-100 text-amber-700'
+                }`}>
+                  {form.status}
+                </span>
+                {form.category && (
+                  <span className="text-xs text-slate-400 capitalize">{form.category.replace(/_/g, ' ')}</span>
+                )}
               </div>
             </div>
+          </div>
 
-            <div className="flex flex-col md:flex-row gap-6">
-              {/* Main Editor Content */}
-              <div className="flex-1 space-y-6">
-                <div className="bg-white dark:bg-[#14223A] rounded-2xl border border-slate-200 dark:border-white/5 p-6 shadow-sm">
-                  <label className="block text-xs font-bold text-slate-700 dark:text-[#B4BFBA] mb-2">Article Title *</label>
-                  <input
-                    type="text"
-                    required
-                    className="w-full px-4 py-3 bg-slate-50 dark:bg-[#14223A] border border-slate-200 dark:border-white/5 rounded-xl font-bold text-lg focus:outline-none focus:border-brand-500 dark:text-[#F5F7F6] mb-4"
-                    value={form.title}
-                    onChange={handleTitleChange}
-                    placeholder="Enter an engaging title..."
-                  />
+          <div className="flex items-center gap-2 flex-shrink-0">
+            <button
+              onClick={() => setShowPreview(true)}
+              className="flex items-center gap-2 px-4 py-2 rounded-lg border border-slate-200 dark:border-white/10 bg-white dark:bg-[#14223A] text-slate-700 dark:text-[#B4BFBA] text-sm font-semibold hover:bg-slate-50 dark:hover:bg-slate-800 transition-colors"
+            >
+              <Eye size={15} /> Preview
+            </button>
+            <button
+              onClick={handlePublishToggle}
+              disabled={saving || !form.title || !form.content}
+              className={`flex items-center gap-2 px-4 py-2 rounded-lg text-sm font-semibold transition-colors disabled:opacity-50 ${
+                form.status === 'published'
+                  ? 'bg-amber-50 text-amber-700 border border-amber-200 hover:bg-amber-100'
+                  : 'bg-[#ECFCE6] text-[#0E9B00] border border-[#0E9B00]/30 hover:bg-green-100'
+              }`}
+            >
+              <Zap size={14} />
+              {form.status === 'published' ? 'Unpublish' : 'Publish'}
+            </button>
+            <button
+              onClick={handleSave}
+              disabled={saving || !form.title || !form.content}
+              className="flex items-center gap-2 px-5 py-2 bg-brand-600 hover:bg-brand-700 text-white rounded-lg text-sm font-bold transition-colors disabled:opacity-50 shadow-sm"
+            >
+              <Save size={15} /> {saving ? 'Saving...' : 'Save'}
+            </button>
+          </div>
+        </div>
+      </div>
 
-                  <label className="block text-xs font-bold text-slate-700 dark:text-[#B4BFBA] mb-2">Summary / Excerpt</label>
-                  <textarea
-                    rows={2}
-                    className="w-full px-4 py-3 bg-slate-50 dark:bg-[#14223A] border border-slate-200 dark:border-white/5 rounded-xl text-sm focus:outline-none focus:border-brand-500 dark:text-[#F5F7F6] resize-none"
-                    value={form.summary}
-                    onChange={e => setForm({ ...form, summary: e.target.value })}
-                    placeholder="A brief 1-2 sentence summary for the listings page..."
-                  />
-                </div>
+      {/* ── Editor Body ── */}
+      <div className="flex-1 w-full flex flex-col xl:flex-row gap-0">
 
-                <div className="bg-white dark:bg-[#14223A] rounded-2xl border border-slate-200 dark:border-white/5 p-6 shadow-sm">
-                  <div className="flex justify-between items-center mb-3">
-                    <label className="block text-xs font-bold text-slate-700 dark:text-[#B4BFBA]">Article Content *</label>
-                  </div>
-                  <RichTextEditor
-                    value={form.content}
-                    onChange={(html) => setForm(prev => ({ ...prev, content: html }))}
-                    onImageUpload={handleContentImageUpload}
-                    uploadingImage={uploadingImage}
-                  />
-                </div>
-              </div>
+        {/* ── Main Editor Column ── */}
+        <main className="flex-1 min-w-0 p-6 xl:p-8 space-y-5">
 
-              {/* Sidebar Settings */}
-              <div className="w-full md:w-80 space-y-6">
-                <div className="bg-white dark:bg-[#14223A] rounded-2xl border border-slate-200 dark:border-white/5 p-6 shadow-sm">
-                  <h3 className="font-bold text-slate-900 dark:text-[#F5F7F6] mb-4">Publishing Options</h3>
-
-                  <label className="block text-xs font-bold text-slate-700 dark:text-[#B4BFBA] mb-1.5">Status</label>
-                  <select
-                    className="w-full px-4 py-2.5 bg-slate-50 dark:bg-[#14223A] border border-slate-200 dark:border-white/5 rounded-xl text-sm focus:outline-none focus:border-brand-500 dark:text-[#F5F7F6] mb-4"
-                    value={form.status}
-                    onChange={e => setForm({ ...form, status: e.target.value })}
-                  >
-                    <option value="draft">Draft</option>
-                    <option value="published">Published</option>
-                    <option value="archived">Archived</option>
-                  </select>
-
-                  <label className="block text-xs font-bold text-slate-700 dark:text-[#B4BFBA] mb-1.5">Category</label>
-                  <select
-                    className="w-full px-4 py-2.5 bg-slate-50 dark:bg-[#14223A] border border-slate-200 dark:border-white/5 rounded-xl text-sm focus:outline-none focus:border-brand-500 dark:text-[#F5F7F6] mb-4"
-                    value={form.category}
-                    onChange={e => setForm({ ...form, category: e.target.value })}
-                  >
-                    <option value="news">News</option>
-                    <option value="market_reports">Market Reports</option>
-                    <option value="buyer_guides">Buyer Guides</option>
-                    <option value="investment_tips">Investment Tips</option>
-                    <option value="area_insights">Area Insights</option>
-                  </select>
-
-                  <label className="flex items-center gap-2 cursor-pointer mt-4">
-                    <input
-                      type="checkbox"
-                      className="w-4 h-4 text-brand-600 rounded focus:ring-brand-500"
-                      checked={form.featured}
-                      onChange={e => setForm({ ...form, featured: e.target.checked })}
-                    />
-                    <span className="text-sm font-bold text-slate-700 dark:text-[#B4BFBA]">Feature this article</span>
-                  </label>
-                </div>
-
-                <div className="bg-white dark:bg-[#14223A] rounded-2xl border border-slate-200 dark:border-white/5 p-6 shadow-sm">
-                  <h3 className="font-bold text-slate-900 dark:text-[#F5F7F6] mb-4">Metadata</h3>
-
-                  <label className="block text-xs font-bold text-slate-700 dark:text-[#B4BFBA] mb-1.5">URL Slug</label>
-                  <input
-                    type="text"
-                    className="w-full px-4 py-2 bg-slate-50 dark:bg-[#14223A] border border-slate-200 dark:border-white/5 rounded-lg text-sm focus:outline-none focus:border-brand-500 dark:text-[#F5F7F6] mb-4"
-                    value={form.slug}
-                    onChange={e => setForm({ ...form, slug: e.target.value })}
-                  />
-
-                  <label className="block text-xs font-bold text-slate-700 dark:text-[#B4BFBA] mb-1.5">Author Name</label>
-                  <input
-                    type="text"
-                    className="w-full px-4 py-2 bg-slate-50 dark:bg-[#14223A] border border-slate-200 dark:border-white/5 rounded-lg text-sm focus:outline-none focus:border-brand-500 dark:text-[#F5F7F6] mb-4"
-                    value={form.authorName}
-                    onChange={e => setForm({ ...form, authorName: e.target.value })}
-                  />
-
-                  <label className="block text-xs font-bold text-slate-700 dark:text-[#B4BFBA] mb-2">Cover Image</label>
-                  <div className="border-2 border-dashed border-slate-200 dark:border-white/5 rounded-xl p-4 text-center">
-                    {form.thumbnail ? (
-                      <div className="relative rounded-lg overflow-hidden h-32 mb-2">
-                        <img src={form.thumbnail.url || form.thumbnail} alt="Cover" className="w-full h-full object-cover" />
-                        <button
-                          onClick={() => setForm({ ...form, thumbnail: null })}
-                          className="absolute top-2 right-2 p-1 bg-red-500 text-white rounded hover:bg-red-600"
-                        >
-                          &times;
-                        </button>
-                      </div>
-                    ) : (
-                      <div className="py-4">
-                        <Image className="mx-auto h-8 w-8 text-slate-400 mb-2" />
-                        <span className="text-xs text-slate-500 dark:text-[#B4BFBA] block mb-2">{uploadingImage ? 'Uploading...' : 'No cover image'}</span>
-                        <label className="text-xs font-bold text-brand-600 hover:text-brand-700 cursor-pointer">
-                          <span>Upload Image</span>
-                          <input type="file" className="hidden" accept="image/*" onChange={(e) => handleImageUpload(e, 'thumbnail')} disabled={uploadingImage} />
-                        </label>
-                      </div>
-                    )}
-                  </div>
-                </div>
-
-                {/* Location Tags */}
-                <div className="bg-white dark:bg-[#14223A] rounded-2xl border border-slate-200 dark:border-white/5 p-6 shadow-sm">
-                  <h3 className="font-bold text-slate-900 dark:text-[#F5F7F6] mb-1 flex items-center gap-2"><Globe size={14} /> Location Tags</h3>
-                  <p className="text-xs text-slate-500 mb-3">Tag specific localities (press Enter or comma to add)</p>
-
-                  {form.locationTags.length > 0 && (
-                    <div className="flex flex-wrap gap-1.5 mb-3">
-                      {form.locationTags.map(tag => (
-                        <span key={tag} className="inline-flex items-center gap-1 px-2.5 py-1 bg-[#ECFCE6] text-[#0E9B00] text-xs font-bold rounded-full border border-[#0E9B00]/20">
-                          {tag}
-                          <button onClick={() => handleRemoveLocationTag(tag)} className="hover:text-red-500 transition-colors"><X size={10} /></button>
-                        </span>
-                      ))}
-                    </div>
-                  )}
-
-                  <input
-                    type="text"
-                    placeholder="e.g. Gachibowli, Kokapet"
-                    className="w-full px-3 py-2 bg-slate-50 dark:bg-[#14223A] border border-slate-200 dark:border-white/5 rounded-lg text-sm focus:outline-none focus:border-[#0E9B00] dark:text-[#F5F7F6]"
-                    value={form.locationTagInput}
-                    onChange={e => setForm({ ...form, locationTagInput: e.target.value })}
-                    onKeyDown={handleAddLocationTag}
-                  />
-                </div>
-              </div>
+          {/* Title & Summary */}
+          <div className="bg-white dark:bg-[#14223A] rounded-2xl border border-slate-200 dark:border-white/5 shadow-sm overflow-hidden">
+            <div className="px-6 pt-6 pb-4">
+              <input
+                type="text"
+                required
+                className="w-full bg-transparent text-2xl font-bold text-slate-900 dark:text-[#F5F7F6] placeholder-slate-300 dark:placeholder-slate-600 focus:outline-none border-b border-slate-100 dark:border-white/5 pb-4 mb-4"
+                value={form.title}
+                onChange={handleTitleChange}
+                placeholder="Article title..."
+              />
+              <textarea
+                rows={2}
+                className="w-full bg-transparent text-sm text-slate-500 dark:text-[#B4BFBA] placeholder-slate-300 dark:placeholder-slate-600 focus:outline-none resize-none leading-relaxed"
+                value={form.summary}
+                onChange={e => setForm({ ...form, summary: e.target.value })}
+                placeholder="Brief summary or excerpt shown on the listing page..."
+              />
             </div>
+          </div>
 
+          {/* Rich Content Editor — page view */}
+          <div className="rounded-2xl border border-slate-200 dark:border-white/5 shadow-sm overflow-hidden">
+            <RichTextEditor
+              value={form.content}
+              onChange={(html) => setForm(prev => ({ ...prev, content: html }))}
+              onImageUpload={handleContentImageUpload}
+              uploadingImage={uploadingImage}
+            />
           </div>
         </main>
+
+        {/* ── Settings Sidebar ── */}
+        <aside className="w-full xl:w-72 2xl:w-80 flex-shrink-0 p-6 xl:p-8 xl:pl-0 space-y-4">
+
+          {/* Publishing */}
+          <div className="bg-white dark:bg-[#14223A] rounded-2xl border border-slate-200 dark:border-white/5 shadow-sm p-5">
+            <h3 className="text-xs font-bold text-slate-400 uppercase tracking-widest mb-4">Publishing</h3>
+            <div className="space-y-3">
+              <div>
+                <label className="block text-xs font-semibold text-slate-600 dark:text-[#B4BFBA] mb-1.5">Status</label>
+                <select
+                  className="w-full px-3 py-2 bg-slate-50 dark:bg-[#0f1c31] border border-slate-200 dark:border-white/5 rounded-lg text-sm focus:outline-none focus:ring-2 focus:ring-brand-500/30 dark:text-[#F5F7F6] transition"
+                  value={form.status}
+                  onChange={e => setForm({ ...form, status: e.target.value })}
+                >
+                  <option value="draft">Draft</option>
+                  <option value="published">Published</option>
+                  <option value="archived">Archived</option>
+                </select>
+              </div>
+              <div>
+                <label className="block text-xs font-semibold text-slate-600 dark:text-[#B4BFBA] mb-1.5">Category</label>
+                <select
+                  className="w-full px-3 py-2 bg-slate-50 dark:bg-[#0f1c31] border border-slate-200 dark:border-white/5 rounded-lg text-sm focus:outline-none focus:ring-2 focus:ring-brand-500/30 dark:text-[#F5F7F6] transition"
+                  value={form.category}
+                  onChange={e => setForm({ ...form, category: e.target.value })}
+                >
+                  <option value="news">News</option>
+                  <option value="market_reports">Market Reports</option>
+                  <option value="buyer_guides">Buyer Guides</option>
+                  <option value="investment_tips">Investment Tips</option>
+                  <option value="area_insights">Area Insights</option>
+                </select>
+              </div>
+              <label className="flex items-center gap-2.5 cursor-pointer group">
+                <div className={`relative w-9 h-5 rounded-full transition-colors ${form.featured ? 'bg-brand-600' : 'bg-slate-200 dark:bg-slate-700'}`}>
+                  <div className={`absolute top-0.5 w-4 h-4 bg-white rounded-full shadow transition-all ${form.featured ? 'left-4' : 'left-0.5'}`} />
+                  <input
+                    type="checkbox"
+                    className="sr-only"
+                    checked={form.featured}
+                    onChange={e => setForm({ ...form, featured: e.target.checked })}
+                  />
+                </div>
+                <span className="text-sm font-medium text-slate-700 dark:text-[#B4BFBA]">Featured article</span>
+              </label>
+            </div>
+          </div>
+
+          {/* Metadata */}
+          <div className="bg-white dark:bg-[#14223A] rounded-2xl border border-slate-200 dark:border-white/5 shadow-sm p-5">
+            <h3 className="text-xs font-bold text-slate-400 uppercase tracking-widest mb-4">Metadata</h3>
+            <div className="space-y-3">
+              <div>
+                <label className="block text-xs font-semibold text-slate-600 dark:text-[#B4BFBA] mb-1.5">URL Slug</label>
+                <input
+                  type="text"
+                  className="w-full px-3 py-2 bg-slate-50 dark:bg-[#0f1c31] border border-slate-200 dark:border-white/5 rounded-lg text-sm font-mono focus:outline-none focus:ring-2 focus:ring-brand-500/30 dark:text-[#F5F7F6] transition"
+                  value={form.slug}
+                  onChange={e => setForm({ ...form, slug: e.target.value })}
+                  placeholder="url-slug"
+                />
+              </div>
+              <div>
+                <label className="block text-xs font-semibold text-slate-600 dark:text-[#B4BFBA] mb-1.5">Author Name</label>
+                <input
+                  type="text"
+                  className="w-full px-3 py-2 bg-slate-50 dark:bg-[#0f1c31] border border-slate-200 dark:border-white/5 rounded-lg text-sm focus:outline-none focus:ring-2 focus:ring-brand-500/30 dark:text-[#F5F7F6] transition"
+                  value={form.authorName}
+                  onChange={e => setForm({ ...form, authorName: e.target.value })}
+                />
+              </div>
+            </div>
+          </div>
+
+          {/* Cover Image */}
+          <div className="bg-white dark:bg-[#14223A] rounded-2xl border border-slate-200 dark:border-white/5 shadow-sm p-5">
+            <h3 className="text-xs font-bold text-slate-400 uppercase tracking-widest mb-4">Cover Image</h3>
+            {form.thumbnail ? (
+              <div className="relative rounded-xl overflow-hidden h-36 group">
+                <img src={form.thumbnail.url || form.thumbnail} alt="Cover" className="w-full h-full object-cover" />
+                <div className="absolute inset-0 bg-black/0 group-hover:bg-black/30 transition-colors flex items-center justify-center opacity-0 group-hover:opacity-100">
+                  <button
+                    onClick={() => setForm({ ...form, thumbnail: null })}
+                    className="px-3 py-1.5 bg-red-500 text-white text-xs font-bold rounded-lg"
+                  >
+                    Remove
+                  </button>
+                </div>
+              </div>
+            ) : (
+              <label className="flex flex-col items-center justify-center h-28 border-2 border-dashed border-slate-200 dark:border-white/10 rounded-xl cursor-pointer hover:border-brand-400 hover:bg-brand-50/50 dark:hover:bg-brand-900/10 transition-all group">
+                <Image className="text-slate-300 group-hover:text-brand-400 transition-colors mb-2" size={24} />
+                <span className="text-xs font-semibold text-slate-400 group-hover:text-brand-500 transition-colors">
+                  {uploadingImage ? 'Uploading...' : 'Click to upload'}
+                </span>
+                <input type="file" className="hidden" accept="image/*" onChange={(e) => handleImageUpload(e, 'thumbnail')} disabled={uploadingImage} />
+              </label>
+            )}
+          </div>
+
+          {/* Location Tags */}
+          <div className="bg-white dark:bg-[#14223A] rounded-2xl border border-slate-200 dark:border-white/5 shadow-sm p-5">
+            <h3 className="text-xs font-bold text-slate-400 uppercase tracking-widest mb-1 flex items-center gap-1.5"><Globe size={12} /> Location Tags</h3>
+            <p className="text-xs text-slate-400 mb-3">Press Enter or comma to add</p>
+            {form.locationTags.length > 0 && (
+              <div className="flex flex-wrap gap-1.5 mb-3">
+                {form.locationTags.map(tag => (
+                  <span key={tag} className="inline-flex items-center gap-1 px-2.5 py-1 bg-[#ECFCE6] text-[#0E9B00] text-xs font-bold rounded-full border border-[#0E9B00]/20">
+                    {tag}
+                    <button onClick={() => handleRemoveLocationTag(tag)} className="hover:text-red-500 transition-colors"><X size={10} /></button>
+                  </span>
+                ))}
+              </div>
+            )}
+            <input
+              type="text"
+              placeholder="e.g. Gachibowli, Kokapet"
+              className="w-full px-3 py-2 bg-slate-50 dark:bg-[#0f1c31] border border-slate-200 dark:border-white/5 rounded-lg text-sm focus:outline-none focus:ring-2 focus:ring-brand-500/30 dark:text-[#F5F7F6]"
+              value={form.locationTagInput}
+              onChange={e => setForm({ ...form, locationTagInput: e.target.value })}
+              onKeyDown={handleAddLocationTag}
+            />
+          </div>
+
+        </aside>
       </div>
+
 
       {/* FULL SCREEN PREVIEW MODAL */}
       {showPreview && (
