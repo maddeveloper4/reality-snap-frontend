@@ -1,64 +1,33 @@
+import { useState, useEffect, useRef, useMemo } from 'react';
+import Map, { Marker, Source, Layer } from 'react-map-gl/maplibre';
+import 'maplibre-gl/dist/maplibre-gl.css';
+import * as maplibregl from 'maplibre-gl';
 import { Trash2, Navigation } from 'lucide-react';
-import { useState, useEffect, useRef } from 'react';
-import { MapContainer, TileLayer, Polygon, useMapEvents, Marker, useMap } from 'react-leaflet';
-import 'leaflet/dist/leaflet.css';
-import L from 'leaflet';
-
 import toast from 'react-hot-toast';
 
-// Fix Leaflet's default icon path issues with Next.js/Webpack
-delete L.Icon.Default.prototype._getIconUrl;
-L.Icon.Default.mergeOptions({
-  iconRetinaUrl: 'https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.7.1/images/marker-icon-2x.png',
-  iconUrl: 'https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.7.1/images/marker-icon.png',
-  shadowUrl: 'https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.7.1/images/marker-shadow.png',
-});
-
-// Component to handle map clicks and drawing
-function MapClickHandler({ points, setPoints, isDrawing, onChange }) {
-  useMapEvents({
-    click(e) {
-      if (!isDrawing) return;
-      const newPoints = [...points, [e.latlng.lat, e.latlng.lng]];
-      setPoints(newPoints);
-
-      // Update parent
-      if (onChange) {
-        onChange(newPoints);
-      }
-    },
-  });
-  return null;
-}
-
-// Component to fit map to points
-function MapFitter({ boundsPoints }) {
-  const map = useMap();
-  useEffect(() => {
-    if (boundsPoints && boundsPoints.length > 0) {
-      try {
-        map.fitBounds(L.latLngBounds(boundsPoints), { padding: [50, 50] });
-      } catch (e) {}
-    }
-  }, [map, boundsPoints]);
-  return null;
+if (typeof window !== 'undefined') {
+  maplibregl.setWorkerUrl("/maplibre-worker.js");
 }
 
 export default function MapPolygonDrawer({ 
   initialPoints = [], 
   onChange, 
-  onPointChange, // Optional callback to set main point (lat/lng)
-  center = [17.4065, 78.4772] // Default to Hyderabad
+  onPointChange,
+  center = [17.4065, 78.4772] 
 }) {
   const [points, setPoints] = useState(initialPoints);
   const [isDrawing, setIsDrawing] = useState(true);
-  const [map, setMap] = useState(null);
+  const mapRef = useRef(null);
+  
+  const [viewState, setViewState] = useState({
+    longitude: center[1],
+    latitude: center[0],
+    zoom: 12
+  });
 
-  // When points change, try to extract a centroid or first point
   const lastReportedPoint = useRef(null);
   useEffect(() => {
     if (points.length > 0 && onPointChange) {
-      // Just use the first point as the main coordinate for simplicity
       const p = points[0];
       const str = `${p[0]},${p[1]}`;
       if (lastReportedPoint.current !== str) {
@@ -67,6 +36,14 @@ export default function MapPolygonDrawer({
       }
     }
   }, [points, onPointChange]);
+
+  useEffect(() => {
+    if (initialPoints && initialPoints.length > 0 && mapRef.current) {
+      const bounds = new maplibregl.LngLatBounds();
+      initialPoints.forEach(p => bounds.extend([p[1], p[0]])); // MapLibre takes [lng, lat]
+      mapRef.current.fitBounds(bounds, { padding: 50, duration: 1000 });
+    }
+  }, [initialPoints]);
 
   const handleClear = () => {
     setPoints([]);
@@ -86,9 +63,12 @@ export default function MapPolygonDrawer({
     navigator.geolocation.getCurrentPosition(
       (position) => {
         const { latitude, longitude } = position.coords;
-        if (map) {
-          map.flyTo([latitude, longitude], 16);
-        }
+        setViewState(prev => ({
+          ...prev,
+          latitude,
+          longitude,
+          zoom: 16
+        }));
       },
       (error) => {
         toast.error("Could not get your location. Please check browser permissions.");
@@ -97,9 +77,37 @@ export default function MapPolygonDrawer({
     );
   };
 
+  const handleMapClick = (e) => {
+    if (!isDrawing) return;
+    const newPoints = [...points, [e.lngLat.lat, e.lngLat.lng]];
+    setPoints(newPoints);
+    if (onChange) onChange(newPoints);
+  };
+
+  const handleMarkerDragEnd = (e, index) => {
+    if (!isDrawing) return;
+    const newPoints = [...points];
+    newPoints[index] = [e.lngLat.lat, e.lngLat.lng];
+    setPoints(newPoints);
+    if (onChange) onChange(newPoints);
+  };
+
+  const polygonData = useMemo(() => {
+    if (points.length < 3) return null;
+    const coordinates = points.map(p => [p[1], p[0]]); // [lng, lat]
+    // Close the polygon
+    coordinates.push(coordinates[0]);
+    return {
+      type: 'Feature',
+      geometry: {
+        type: 'Polygon',
+        coordinates: [coordinates]
+      }
+    };
+  }, [points]);
+
   return (
     <div className="w-full relative border border-slate-200 dark:border-white/5 rounded-xl overflow-hidden shadow-sm" style={{ height: '400px' }}>
-      {/* Control overlay */}
       <div className="absolute top-4 right-4 z-[400] flex gap-2">
         <button 
           type="button"
@@ -120,7 +128,7 @@ export default function MapPolygonDrawer({
           <button 
             type="button"
             onClick={handleFinish}
-            className="px-3 py-1.5 bg-brand-600 text-white rounded-lg shadow-md hover:bg-brand-700 text-sm font-medium"
+            className="px-3 py-1.5 bg-brand-600 text-white rounded-lg shadow-md hover:bg-brand-700 text-sm font-medium z-[400]"
           >
             Finish Shape
           </button>
@@ -133,54 +141,57 @@ export default function MapPolygonDrawer({
           : "Boundary finalized"}
       </div>
 
-      <MapContainer 
-        center={center} 
-        zoom={12} 
-        scrollWheelZoom={true} 
-        style={{ height: '100%', width: '100%' }}
-        className="z-0"
-        ref={setMap}
+      <Map
+        ref={mapRef}
+        {...viewState}
+        onMove={evt => setViewState(evt.viewState)}
+        mapStyle="https://basemaps.cartocdn.com/gl/positron-gl-style/style.json"
+        onClick={handleMapClick}
+        style={{ width: '100%', height: '100%' }}
       >
-        <TileLayer
-          attribution='&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> contributors'
-          url="https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png"
-        />
+        {points.map((p, i) => (
+          <Marker 
+            key={i} 
+            latitude={p[0]} 
+            longitude={p[1]} 
+            draggable={isDrawing}
+            onDragEnd={(e) => handleMarkerDragEnd(e, i)}
+          >
+            <div 
+              style={{
+                width: '12px',
+                height: '12px',
+                backgroundColor: '#4f46e5',
+                borderRadius: '50%',
+                border: '2px solid white',
+                opacity: isDrawing ? 1 : 0.5,
+                cursor: isDrawing ? 'grab' : 'default'
+              }}
+            />
+          </Marker>
+        ))}
 
-        <MapClickHandler 
-          points={points} 
-          setPoints={setPoints} 
-          isDrawing={isDrawing} 
-          onChange={onChange} 
-        />
-
-        <MapFitter boundsPoints={initialPoints} />
-
-        {points.length > 0 && (
-          <>
-            {points.map((p, i) => (
-              <Marker 
-                key={i} 
-                position={p} 
-                draggable={isDrawing}
-                opacity={isDrawing ? 1 : 0.5} 
-                eventHandlers={{
-                  dragend: (e) => {
-                    const marker = e.target;
-                    const position = marker.getLatLng();
-                    const newPoints = [...points];
-                    newPoints[i] = [position.lat, position.lng];
-                    setPoints(newPoints);
-                    if (onChange) onChange(newPoints);
-                  }
-                }}
-              />
-            ))}
-            {points.length >= 3 && (
-              <Polygon positions={points} color="#4f46e5" fillColor="#4f46e5" fillOpacity={0.2} />
-            )}
-          </>
+        {polygonData && (
+          <Source type="geojson" data={polygonData}>
+            <Layer
+              id="polygon-fill"
+              type="fill"
+              paint={{
+                'fill-color': '#4f46e5',
+                'fill-opacity': 0.2
+              }}
+            />
+            <Layer
+              id="polygon-outline"
+              type="line"
+              paint={{
+                'line-color': '#4f46e5',
+                'line-width': 2
+              }}
+            />
+          </Source>
         )}
-      </MapContainer>
+      </Map>
     </div>
   );
 }
