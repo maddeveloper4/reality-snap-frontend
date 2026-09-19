@@ -79,8 +79,8 @@ export default function ArticleEditor() {
 
   const fetchArticle = async () => {
     try {
-      const { data } = await magazineAPI.getAll({ limit: 100 });
-      const found = data?.data?.find(a => a._id === id || a.slug === id);
+      const { data } = await magazineAPI.getOne(id);
+      const found = data?.data;
       if (found) {
         setForm({
           title: found.title || '',
