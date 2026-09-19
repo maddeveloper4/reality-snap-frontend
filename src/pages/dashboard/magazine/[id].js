@@ -1,4 +1,4 @@
-import { Save, ArrowLeft, Image, Eye, X, Globe, Zap } from 'lucide-react';
+import { Save, ArrowLeft, Image, Eye, X, Globe, Zap, Download } from 'lucide-react';
 import { useEffect, useState, useRef, forwardRef } from 'react';
 import { useRouter } from 'next/router';
 import Link from 'next/link';
@@ -259,6 +259,24 @@ export default function ArticleEditor() {
     setForm(prev => ({ ...prev, locationTags: prev.locationTags.filter(t => t !== tag) }));
   };
 
+  const handleDownloadPdf = async () => {
+    try {
+      const slugOrId = form.slug || id;
+      const response = await magazineAPI.downloadPdf(slugOrId);
+      const url = window.URL.createObjectURL(new Blob([response.data]));
+      const link = document.createElement('a');
+      link.href = url;
+      link.setAttribute('download', `${slugOrId}.pdf`);
+      document.body.appendChild(link);
+      link.click();
+      document.body.removeChild(link);
+      window.URL.revokeObjectURL(url);
+    } catch (error) {
+      console.error(error);
+      toast.error('Failed to download PDF');
+    }
+  };
+
   if (authLoading || loading) return (
     <div className="min-h-screen bg-slate-50 dark:bg-[#0b1628] flex items-center justify-center">
       <div className="flex flex-col items-center gap-3">
@@ -303,6 +321,15 @@ export default function ArticleEditor() {
           </div>
 
           <div className="flex items-center gap-2 flex-shrink-0">
+            {isEdit && (
+              <button
+                onClick={handleDownloadPdf}
+                className="flex items-center gap-2 px-4 py-2 rounded-lg border border-slate-200 dark:border-white/10 bg-white dark:bg-[#14223A] text-slate-700 dark:text-[#B4BFBA] text-sm font-semibold hover:bg-slate-50 dark:hover:bg-slate-800 transition-colors"
+                title="Download as PDF"
+              >
+                <Download size={15} /> PDF
+              </button>
+            )}
             <button
               onClick={() => setShowPreview(true)}
               className="flex items-center gap-2 px-4 py-2 rounded-lg border border-slate-200 dark:border-white/10 bg-white dark:bg-[#14223A] text-slate-700 dark:text-[#B4BFBA] text-sm font-semibold hover:bg-slate-50 dark:hover:bg-slate-800 transition-colors"
