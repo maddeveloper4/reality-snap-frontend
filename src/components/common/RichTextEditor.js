@@ -104,6 +104,8 @@ const PAGE_CSS = `
     background-color: #fff;
     box-shadow: 0 0 15px rgba(0,0,0,0.05);
     min-height: 1123px;
+    max-height: 1123px;
+    overflow-y: hidden;
   }
   .dark .rte-page {
     background-color: #1e2d45;
@@ -269,6 +271,27 @@ function PageEditor({ initialContent, pageIndex, onChange, onFocus, onRemove, ac
     }
   }, [editor, pageIndex, onEditorReady]);
 
+  // Overflow Detection
+  useEffect(() => {
+    if (!editor) return;
+    const checkOverflow = () => {
+      const el = document.getElementById(`page-${pageIndex}`);
+      // A4 at 96 DPI is ~1123px. Padding is 160px. Let's trigger if scrollHeight > 1123.
+      if (el && el.scrollHeight > 1123) {
+         if (editor.view.dom.dataset.overflowing !== "true") {
+            editor.view.dom.dataset.overflowing = "true";
+            // Dispatch a custom event to the parent
+            const event = new CustomEvent('page-overflow', { detail: { pageIndex } });
+            document.dispatchEvent(event);
+         }
+      } else {
+         editor.view.dom.dataset.overflowing = "false";
+      }
+    };
+    editor.on('update', checkOverflow);
+    return () => editor.off('update', checkOverflow);
+  }, [editor, pageIndex]);
+
   return (
     <div id={`page-${pageIndex}`} className={`rte-page group transition-shadow ${active ? 'ring-2 ring-brand-500 shadow-lg' : ''}`}>
       <div className="absolute top-2 right-2 opacity-0 group-hover:opacity-100 transition-opacity z-10">
@@ -304,6 +327,34 @@ export default function RichTextEditor({ value, onChange, isFullscreen, setIsFul
       setInitialized(true);
     }
   }, [value, initialized]);
+
+  // Handle Overflow auto-jump
+  useEffect(() => {
+    const handleOverflowEvent = (e) => {
+       const index = e.detail.pageIndex;
+       
+       // If it's the last page, we add a new one
+       if (index === pages.length - 1) {
+          setPages(prev => {
+             const newPages = [...prev, ''];
+             onChange(serializePages(newPages));
+             return newPages;
+          });
+       }
+
+       // Focus the next page
+       setTimeout(() => {
+          const nextEditor = editorsMap[index + 1];
+          if (nextEditor) {
+             nextEditor.commands.focus('start');
+             document.getElementById(`page-${index + 1}`)?.scrollIntoView({ behavior: 'smooth', block: 'center' });
+          }
+       }, 50);
+    };
+
+    document.addEventListener('page-overflow', handleOverflowEvent);
+    return () => document.removeEventListener('page-overflow', handleOverflowEvent);
+  }, [pages.length, editorsMap, onChange]);
 
   const serializePages = (pagesArray) => {
     // Join pages with an HR tag, which serves as the physical delimiter
