@@ -307,7 +307,7 @@ export default function RichTextEditor({ value, onChange, isFullscreen, setIsFul
 
   const serializePages = (pagesArray) => {
     // Join pages with an HR tag, which serves as the physical delimiter
-    return pagesArray.join('\\n<hr data-page-break>\\n');
+    return pagesArray.join('<hr data-page-break>');
   };
 
   const updatePage = (index, newHtml) => {
