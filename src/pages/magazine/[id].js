@@ -224,6 +224,7 @@ export default function MagazineViewerPage() {
                <span className="hidden sm:inline">{isFullscreen ? 'Exit Fullscreen' : 'Fullscreen'}</span>
              </button>
 
+             {/* Download PDF button hidden until ready
              <button 
                onClick={handleDownloadPDF} 
                className="flex items-center gap-2 px-3 sm:px-4 py-2 bg-[#1D293D] text-white rounded-lg text-sm font-bold hover:bg-[#0E9B00] transition-colors"
@@ -231,6 +232,7 @@ export default function MagazineViewerPage() {
              >
                <Download size={16} /> <span className="hidden sm:inline">Download PDF</span>
              </button>
+             */}
            </div>
         </div>
 

@@ -167,7 +167,7 @@ export default function TicketDetailPage() {
 
             {/* Replies */}
             {ticket.responses?.map((r, i) => {
-              const isSupport = r.senderType === 'admin';
+              const isSupport = r.senderType?.toLowerCase() === 'admin' || r.senderModel === 'Admin' || r.role === 'admin';
               return (
                 <div key={i} className={`flex flex-col gap-1 max-w-[85%] ${isSupport ? 'ml-auto items-end' : ''}`}>
                   <div className="flex items-center gap-2 text-sm text-slate-500 dark:text-[#B4BFBA] mb-1">

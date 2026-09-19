@@ -229,13 +229,12 @@ export default function DashboardLeads() {
                           <th className="px-6 py-4">Date & Time</th>
                           <th className="px-6 py-4">Message</th>
                           <th className="px-6 py-4">Name</th>
-                          <th className="px-6 py-4 text-right">Actions</th>
                         </tr>
                       </thead>
                       <tbody className="divide-y divide-slate-200 dark:divide-white/5">
                         {leads.length === 0 ? (
                           <tr>
-                            <td colSpan="5" className="px-6 py-8 text-center text-slate-500">
+                            <td colSpan="4" className="px-6 py-8 text-center text-slate-500">
                               No leads found.
                             </td>
                           </tr>
@@ -253,18 +252,6 @@ export default function DashboardLeads() {
                               </td>
                               <td className="px-6 py-4 font-medium text-slate-900 dark:text-[#F5F7F6]">
                                 {lead.name}
-                              </td>
-                              <td className="px-6 py-4 text-right space-x-2">
-                                {lead.phone && (
-                                  <a href={`tel:${lead.phone}`} className="inline-flex p-2 rounded-lg bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-400 hover:text-brand-600 transition-colors">
-                                    <Phone size={14} />
-                                  </a>
-                                )}
-                                {lead.email && (
-                                  <a href={`mailto:${lead.email}`} className="inline-flex p-2 rounded-lg bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-400 hover:text-brand-600 transition-colors">
-                                    <Mail size={14} />
-                                  </a>
-                                )}
                               </td>
                             </tr>
                           ))
