@@ -11,6 +11,7 @@ import dynamic from 'next/dynamic';
 import DOMPurify from 'isomorphic-dompurify';
 
 const MagazineFlipBook = dynamic(() => import('@/components/common/MagazineFlipBook'), { ssr: false });
+const RichTextEditor = dynamic(() => import('@/components/common/RichTextEditor'), { ssr: false });
 
 const Page = forwardRef((props, ref) => {
   return (
@@ -34,6 +35,7 @@ export default function ArticleEditor() {
   const [previewZoom, setPreviewZoom] = useState(1);
   const contentRef = useRef(null);
   const bookRef = useRef(null);
+  const editorRef = useRef(null);
 
   const [form, setForm] = useState({
     title: '',
@@ -140,25 +142,14 @@ export default function ArticleEditor() {
       });
       if (res.data.data?.[0]) {
         const url = res.data.data[0].url || res.data.data[0];
-        const imageTag = `\n<br/>\n<img src="${url}" alt="Embedded image" />\n<br/>\n`;
-
-        const textarea = contentRef.current;
-        if (textarea) {
-          const start = textarea.selectionStart;
-          const end = textarea.selectionEnd;
-          const textBefore = form.content.substring(0, start);
-          const textAfter = form.content.substring(end);
-
-          setForm(prev => ({ ...prev, content: textBefore + imageTag + textAfter }));
-
-          setTimeout(() => {
-            textarea.selectionStart = textarea.selectionEnd = start + imageTag.length;
-            textarea.focus();
-          }, 0);
+        // Insert image into TipTap editor via ref
+        if (editorRef.current?.insertImage) {
+          editorRef.current.insertImage(url);
         } else {
+          // Fallback: append to content HTML
           setForm(prev => ({
             ...prev,
-            content: prev.content + imageTag
+            content: prev.content + `<img src="${url}" alt="Embedded image" />`
           }));
         }
         toast.success('Image inserted into content');
@@ -167,6 +158,8 @@ export default function ArticleEditor() {
       toast.error('Failed to upload image');
     } finally {
       setUploadingImage(false);
+      // Reset the file input
+      if (e.target) e.target.value = '';
     }
   };
 
@@ -311,24 +304,14 @@ export default function ArticleEditor() {
                 </div>
 
                 <div className="bg-white dark:bg-[#14223A] rounded-2xl border border-slate-200 dark:border-white/5 p-6 shadow-sm">
-                  <div className="flex justify-between items-center mb-2">
+                  <div className="flex justify-between items-center mb-3">
                     <label className="block text-xs font-bold text-slate-700 dark:text-[#B4BFBA]">Article Content *</label>
-                    <label className="text-xs font-bold text-brand-600 hover:text-brand-700 cursor-pointer flex items-center gap-1 bg-brand-50 px-3 py-1.5 rounded-lg border border-brand-100">
-                      <Image /> <span>{uploadingImage ? 'Uploading...' : 'Insert Image'}</span>
-                      <input type="file" className="hidden" accept="image/*" onChange={handleContentImageUpload} disabled={uploadingImage} />
-                    </label>
                   </div>
-                  <div className="bg-amber-50 text-amber-700 text-xs p-3 rounded-lg border border-amber-200 mb-4">
-                    <strong>Tip:</strong> You can use standard HTML tags like &lt;h2&gt;, &lt;strong&gt;, &lt;p&gt;, and &lt;ul&gt; to format your content.
-                  </div>
-                  <textarea
-                    ref={contentRef}
-                    rows={15}
-                    required
-                    className="w-full px-4 py-4 bg-slate-50 dark:bg-[#14223A] border border-slate-200 dark:border-white/5 rounded-xl text-sm focus:outline-none focus:border-brand-500 dark:text-[#F5F7F6] font-mono"
+                  <RichTextEditor
                     value={form.content}
-                    onChange={e => setForm({ ...form, content: e.target.value })}
-                    placeholder="<h1>Your Header</h1><p>Start writing your article here...</p>"
+                    onChange={(html) => setForm(prev => ({ ...prev, content: html }))}
+                    onImageUpload={handleContentImageUpload}
+                    uploadingImage={uploadingImage}
                   />
                 </div>
               </div>
