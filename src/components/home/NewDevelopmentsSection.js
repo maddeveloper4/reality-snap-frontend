@@ -84,23 +84,6 @@ export default function NewDevelopmentsSection({ properties = [] }) {
                  >
                    <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round"><path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"></path></svg>
                  </div>
-              </div>
-              <div className="pt-5 flex-1 flex flex-col min-w-0">
-                <h3 className="font-[800] text-[#0A1F46] dark:text-[#F5F7F6] text-[17px] mb-1.5 truncate">{p.title}</h3>
-                <p className="text-[12px] text-[#A9AFBA] dark:text-[#B4BFBA] mb-4 line-clamp-2 leading-snug font-[400]">A stunning {p.beds}-bedroom, {p.baths}-bathroom {(p.type || 'property').toLowerCase().replace(/_/g, ' ')} in a peaceful suburban neighborhood...</p>
-
-                <div className="flex gap-2 mb-5">
-                  <span className="flex items-center gap-[3px] bg-white dark:bg-[#101D33] border border-white/10 px-[10.5px] py-[4.5px] rounded-[21px] text-[11px] font-[700] text-[#0D1931] dark:text-[#F5F7F6] h-[25px] whitespace-nowrap">
-                    <BedIcon className="text-[#222222] dark:text-[#F5F7F6]" /> {p.beds}
-                  </span>
-                  <span className="flex items-center gap-[3px] bg-white dark:bg-[#101D33] border border-white/10 px-[10.5px] py-[4.5px] rounded-[21px] text-[11px] font-[700] text-[#0D1931] dark:text-[#F5F7F6] h-[25px] whitespace-nowrap">
-                    <BathIcon className="text-[#222222] dark:text-[#F5F7F6]" /> {p.baths}
-                  </span>
-                  <span className="flex items-center gap-[3px] bg-[#ECFCE6] dark:bg-[#14223A] px-[10.5px] py-[4.5px] rounded-[21px] text-[11px] font-[700] text-[#0A1F46] dark:text-[#F5F7F6] h-[25px] whitespace-nowrap capitalize">
-                    <HouseIcon className="text-[#222222] dark:text-[#F5F7F6]" /> {p.type.replace(/_/g, ' ')}
-                  </span>
-                </div>
-
                 <div className="mt-auto flex justify-between items-center pt-2">
                   <div>
                     <p className="text-[11px] text-[#A9AFBA] font-[700] capitalize mb-0.5">Price</p>
