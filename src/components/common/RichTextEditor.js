@@ -107,7 +107,7 @@ const PAGE_CSS = `
 
   .rte-page {
     width: 794px;
-    margin: 28px auto;
+    margin: 60px auto 40px auto;
     padding: 80px 90px;
     position: relative;
     background-color: #fff;
@@ -174,7 +174,7 @@ const PAGE_CSS = `
 `;
 
 // ── Component ─────────────────────────────────────────────────────────────────
-export default function RichTextEditor({ value, onChange, onImageUpload, uploadingImage, titleValue, onTitleChange, summaryValue, onSummaryChange }) {
+export default function RichTextEditor({ value, onChange, onImageUpload, uploadingImage }) {
   const toolbarRef = useRef(null);
   const canvasRef = useRef(null);
   const initialised = useRef(false);
@@ -325,27 +325,6 @@ export default function RichTextEditor({ value, onChange, onImageUpload, uploadi
         style={isFullscreen ? { height: 'calc(100vh - 57px)', maxHeight: 'none' } : {}}
         onClick={() => editor.commands.focus()}
       >
-        {/* Fullscreen Title/Summary Editor */}
-        {isFullscreen && onTitleChange && (
-          <div className="relative z-10 w-[794px] mx-auto mt-8 mb-4 p-8 bg-white dark:bg-[#1e2d45] rounded shadow-sm border border-slate-200 dark:border-white/5" onClick={(e) => e.stopPropagation()}>
-            <h3 className="text-xs font-bold text-slate-400 uppercase tracking-widest mb-4">Article Metadata</h3>
-            <input
-              type="text"
-              className="w-full bg-transparent text-2xl font-bold text-slate-900 dark:text-[#F5F7F6] focus:outline-none border-b border-slate-100 dark:border-white/5 pb-4 mb-4"
-              value={titleValue}
-              onChange={(e) => onTitleChange(e.target.value)}
-              placeholder="Article title..."
-            />
-            <textarea
-              rows={2}
-              className="w-full bg-transparent text-sm text-slate-500 dark:text-[#B4BFBA] focus:outline-none resize-none leading-relaxed"
-              value={summaryValue}
-              onChange={e => onSummaryChange(e.target.value)}
-              placeholder="Brief summary or excerpt..."
-            />
-          </div>
-        )}
-
         {/* Page 1 label */}
         <div className="relative" style={{ width: 794, margin: '0 auto' }}>
           <span className="rte-page-label" style={{ top: 28 }}>Page 1</span>
