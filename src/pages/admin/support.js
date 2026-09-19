@@ -1,8 +1,9 @@
+import { MessageSquare, Clock, Search, Filter, X, Send, User, AlertTriangle, ChevronLeft, ChevronRight } from 'lucide-react';
 import { useState, useEffect } from 'react';
 import { supportAPI } from '@/services/api';
 import Navbar from '@/components/layout/Navbar';
 import AdminSidebar from '@/components/layout/AdminSidebar';
-import { FiMessageSquare, FiClock, FiSearch, FiFilter, FiX, FiSend, FiUser, FiAlertTriangle, FiChevronLeft, FiChevronRight } from 'react-icons/fi';
+
 import toast from 'react-hot-toast';
 
 export default function AdminSupportPage() {
@@ -93,7 +94,7 @@ export default function AdminSupportPage() {
   const handleReply = async (e) => {
     e.preventDefault();
     if (!reply.trim() || !selectedTicket) return;
-    
+
     setSending(true);
     try {
       await supportAPI.addReply(selectedTicket._id, { message: reply });
@@ -118,10 +119,10 @@ export default function AdminSupportPage() {
           <h1 className="text-2xl font-bold text-slate-900 dark:text-[#F5F7F6] mb-1">Support Tickets</h1>
           <p className="text-sm text-slate-500 dark:text-[#B4BFBA]">Manage and respond to user inquiries.</p>
         </div>
-        
+
         <div className="flex items-center gap-3">
           <div className="relative">
-            <FiSearch className="absolute left-3 top-1/2 -translate-y-1/2 text-slate-400" />
+            <Search className="absolute left-3 top-1/2 -translate-y-1/2 text-slate-400" />
             <input 
               type="text" 
               placeholder="Search tickets..." 
@@ -131,7 +132,7 @@ export default function AdminSupportPage() {
             />
           </div>
           <div className="relative flex items-center">
-            <FiFilter className="absolute left-3 text-slate-400" />
+            <Filter className="absolute left-3 text-slate-400" />
             <select 
               value={statusFilter} 
               onChange={(e) => setStatusFilter(e.target.value)}
@@ -158,7 +159,7 @@ export default function AdminSupportPage() {
           onClick={() => setActiveTab('sla')} 
           className={`pb-3 font-medium text-sm border-b-2 transition-colors flex items-center gap-2 ${activeTab === 'sla' ? 'border-red-600 text-red-600' : 'border-transparent text-slate-500 dark:text-[#B4BFBA] hover:text-slate-700 dark:hover:text-slate-300'}`}
         >
-          <FiAlertTriangle /> SLA Breached
+          <AlertTriangle /> SLA Breached
         </button>
       </div>
 
@@ -187,7 +188,7 @@ export default function AdminSupportPage() {
               ) : filteredTickets.length === 0 ? (
                 <tr>
                   <td colSpan="6" className="p-16 text-center text-slate-500 dark:text-[#B4BFBA]">
-                    <FiMessageSquare className="mx-auto mb-3 text-slate-300" size={32} />
+                    <MessageSquare className="mx-auto mb-3 text-slate-300" size={32} />
                     <p>No tickets found matching your criteria.</p>
                   </td>
                 </tr>
@@ -220,7 +221,7 @@ export default function AdminSupportPage() {
                       <div>{new Date(ticket.updatedAt).toLocaleDateString()}</div>
                       {ticket.isEscalated && (
                          <div className="text-red-600 font-bold mt-1 flex items-center gap-1">
-                           <FiAlertTriangle size={12}/> Escalated
+                           <AlertTriangle size={12}/> Escalated
                          </div>
                       )}
                       {ticket.slaDueAt && ticket.status !== 'resolved' && ticket.status !== 'closed' && (
@@ -250,7 +251,7 @@ export default function AdminSupportPage() {
               disabled={page <= 1}
               className="w-9 h-9 flex items-center justify-center rounded-lg border border-slate-200 dark:border-white/5 text-slate-500 dark:text-[#B4BFBA] hover:bg-slate-100 dark:hover:bg-slate-800 disabled:opacity-40 disabled:cursor-not-allowed transition-colors"
             >
-              <FiChevronLeft size={16} />
+              <ChevronLeft size={16} />
             </button>
             {Array.from({ length: Math.min(totalPages, 10) }, (_, i) => (
               <button
@@ -270,7 +271,7 @@ export default function AdminSupportPage() {
               disabled={page >= totalPages}
               className="w-9 h-9 flex items-center justify-center rounded-lg border border-slate-200 dark:border-white/5 text-slate-500 dark:text-[#B4BFBA] hover:bg-slate-100 dark:hover:bg-slate-800 disabled:opacity-40 disabled:cursor-not-allowed transition-colors"
             >
-              <FiChevronRight size={16} />
+              <ChevronRight size={16} />
             </button>
           </div>
         )}
@@ -281,7 +282,7 @@ export default function AdminSupportPage() {
       {selectedTicket && (
         <div className="fixed inset-0 z-[9999] flex items-center justify-center p-4 bg-slate-900/50 backdrop-blur-sm">
           <div className="bg-white dark:bg-[#14223A] rounded-2xl shadow-xl w-full max-w-3xl flex flex-col max-h-[90vh]">
-            
+
             {/* Header */}
             <div className="flex items-center justify-between p-6 border-b border-slate-200 dark:border-white/5">
               <div>
@@ -294,7 +295,7 @@ export default function AdminSupportPage() {
                 </div>
               </div>
               <button onClick={() => setSelectedTicket(null)} className="p-2 text-slate-400 hover:bg-slate-100 dark:bg-[#14223A] rounded-lg transition-colors">
-                <FiX size={24} />
+                <X size={24} />
               </button>
             </div>
 
@@ -302,7 +303,7 @@ export default function AdminSupportPage() {
             <div className="flex-1 overflow-y-auto p-6 space-y-6">
               <div className="bg-slate-50 dark:bg-slate-700/30 rounded-xl p-4">
                 <div className="flex items-center gap-2 mb-2">
-                  <div className="w-8 h-8 rounded-full bg-slate-200 dark:bg-slate-700 flex items-center justify-center"><FiUser /></div>
+                  <div className="w-8 h-8 rounded-full bg-slate-200 dark:bg-slate-700 flex items-center justify-center"><User /></div>
                   <div>
                     <div className="text-sm font-bold">{selectedTicket.name || 'User'}</div>
                     <div className="text-xs text-slate-500 dark:text-[#B4BFBA]">{new Date(selectedTicket.createdAt).toLocaleString()}</div>
@@ -339,7 +340,7 @@ export default function AdminSupportPage() {
                     disabled={sending || !reply.trim()}
                     className="px-6 py-3 bg-brand-600 text-white font-bold rounded-xl hover:bg-brand-700 transition-colors disabled:opacity-50 disabled:cursor-not-allowed flex items-center gap-2 h-12"
                   >
-                    {sending ? 'Sending...' : <><FiSend /> Send</>}
+                    {sending ? 'Sending...' : <><Send /> Send</>}
                   </button>
                 </div>
               </form>

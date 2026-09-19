@@ -1,10 +1,10 @@
+import { Compass, Wrench, User, Briefcase, Shield } from 'lucide-react';
 import Head from 'next/head';
 import Link from 'next/link';
-import { FiCompass, FiTool, FiUser, FiBriefcase, FiShield } from 'react-icons/fi';
 
 const groups = [
   {
-    icon: FiCompass,
+    icon: Compass,
     title: 'Explore',
     links: [
       { href: '/properties?listingType=sale', label: 'Properties for Sale' },
@@ -18,7 +18,7 @@ const groups = [
     ],
   },
   {
-    icon: FiTool,
+    icon: Wrench,
     title: 'Tools & Insights',
     links: [
       { href: '/ai/emi-calculator', label: 'EMI Calculator' },
@@ -28,7 +28,7 @@ const groups = [
     ],
   },
   {
-    icon: FiUser,
+    icon: User,
     title: 'Your Account',
     links: [
       { href: '/auth/login', label: 'Sign In' },
@@ -44,7 +44,7 @@ const groups = [
     ],
   },
   {
-    icon: FiBriefcase,
+    icon: Briefcase,
     title: 'Company',
     links: [
       { href: '/about', label: 'About Us' },
@@ -53,7 +53,7 @@ const groups = [
     ],
   },
   {
-    icon: FiShield,
+    icon: Shield,
     title: 'Legal',
     links: [
       { href: '/terms', label: 'Terms of Service' },

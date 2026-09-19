@@ -1,3 +1,4 @@
+import { Grid, Map, Filter, ChevronDown, MapPin, X } from 'lucide-react';
 import { useState, useEffect, useMemo } from 'react';
 import { useRouter } from 'next/router';
 import Head from 'next/head';
@@ -7,8 +8,6 @@ import { timeAgo } from '@/utils/cn';
 import toast from 'react-hot-toast';
 import { CITY } from '@/utils/locations';
 import PropertyCard from '@/components/property/PropertyCard';
-import { FiGrid, FiMap, FiFilter, FiChevronDown, FiMapPin, FiX } from 'react-icons/fi';
-
 
 import PropertyHero from '@/components/property/PropertyHero';
 import PropertyFiltersPanel from '@/components/property/PropertyFiltersPanel';
@@ -52,7 +51,7 @@ export default function PropertiesPage() {
   useEffect(() => {
     if (!userLocation) return;
     const [userLng, userLat] = userLocation;
-    
+
     const deg2rad = (deg) => deg * (Math.PI / 180);
     const getDistance = (lat1, lon1, lat2, lon2) => {
       const R = 6371;
@@ -323,11 +322,11 @@ export default function PropertiesPage() {
                       <option value="price_asc">Price: Low to High</option>
                       <option value="price_desc">Price: High to Low</option>
                     </select>
-                    <FiChevronDown className="absolute right-3 top-1/2 -translate-y-1/2 text-slate-400 pointer-events-none" size={14} />
+                    <ChevronDown className="absolute right-3 top-1/2 -translate-y-1/2 text-slate-400 pointer-events-none" size={14} />
                   </div>
                 </div>
               </div>
-              
+
               {loading ? (
                 <div className="grid sm:grid-cols-2 gap-4">
                   {[...Array(6)].map((_, i) => (
@@ -339,7 +338,7 @@ export default function PropertiesPage() {
                 </div>
               ) : properties.length === 0 ? (
                 <div className="text-center py-20 bg-white dark:bg-[#14223A] rounded-2xl border border-slate-200 dark:border-white/5">
-                  <FiMapPin className="mx-auto text-slate-300 mb-4" size={48} />
+                  <MapPin className="mx-auto text-slate-300 mb-4" size={48} />
                   <h3 className="text-lg font-bold text-[#1D293D] dark:text-[#F5F7F6]">No properties found</h3>
                 </div>
               ) : (
@@ -381,16 +380,16 @@ export default function PropertiesPage() {
             </div>
             <div className="flex flex-wrap gap-2">
               <div className="inline-flex rounded-lg border border-slate-200 dark:border-white/5 p-0.5" role="group">
-                <button onClick={() => changeView('grid')} className={`inline-flex items-center gap-1.5 px-3 py-1.5 rounded-md text-sm font-medium transition ${view === 'grid' ? 'bg-[#0E9B00] text-white shadow-sm' : 'text-[#626A78] hover:bg-slate-50 dark:bg-[#14223A]/50'}`}><FiGrid size={15} /> Grid</button>
-                <button onClick={() => changeView('split')} className={`inline-flex items-center gap-1.5 px-3 py-1.5 rounded-md text-sm font-medium transition ${view === 'split' ? 'bg-[#0E9B00] text-white shadow-sm' : 'text-[#626A78] hover:bg-slate-50 dark:bg-[#14223A]/50'}`}><FiGrid size={15} /> Split</button>
-                <button onClick={() => changeView('map')} className={`inline-flex items-center gap-1.5 px-3 py-1.5 rounded-md text-sm font-medium transition ${view === 'map' ? 'bg-[#0E9B00] text-white shadow-sm' : 'text-[#626A78] hover:bg-slate-50 dark:bg-[#14223A]/50'}`}><FiMap size={15} /> Map</button>
+                <button onClick={() => changeView('grid')} className={`inline-flex items-center gap-1.5 px-3 py-1.5 rounded-md text-sm font-medium transition ${view === 'grid' ? 'bg-[#0E9B00] text-white shadow-sm' : 'text-[#626A78] hover:bg-slate-50 dark:bg-[#14223A]/50'}`}><Grid size={15} /> Grid</button>
+                <button onClick={() => changeView('split')} className={`inline-flex items-center gap-1.5 px-3 py-1.5 rounded-md text-sm font-medium transition ${view === 'split' ? 'bg-[#0E9B00] text-white shadow-sm' : 'text-[#626A78] hover:bg-slate-50 dark:bg-[#14223A]/50'}`}><Grid size={15} /> Split</button>
+                <button onClick={() => changeView('map')} className={`inline-flex items-center gap-1.5 px-3 py-1.5 rounded-md text-sm font-medium transition ${view === 'map' ? 'bg-[#0E9B00] text-white shadow-sm' : 'text-[#626A78] hover:bg-slate-50 dark:bg-[#14223A]/50'}`}><Map size={15} /> Map</button>
               </div>
-              <button onClick={() => setShowFilters(!showFilters)} className={`flex items-center gap-2 px-4 py-1.5 border rounded-lg text-sm font-bold transition-colors ${showFilters ? 'bg-[#ECFCE6] border-[#0E9B00]/30 text-[#0E9B00]' : 'border-slate-200 dark:border-white/5 bg-white dark:bg-[#14223A] text-[#4B566B] hover:bg-slate-50 dark:bg-[#14223A]/50'}`}><FiFilter size={16} /> Filters</button>
+              <button onClick={() => setShowFilters(!showFilters)} className={`flex items-center gap-2 px-4 py-1.5 border rounded-lg text-sm font-bold transition-colors ${showFilters ? 'bg-[#ECFCE6] border-[#0E9B00]/30 text-[#0E9B00]' : 'border-slate-200 dark:border-white/5 bg-white dark:bg-[#14223A] text-[#4B566B] hover:bg-slate-50 dark:bg-[#14223A]/50'}`}><Filter size={16} /> Filters</button>
               <div className="relative border border-slate-200 dark:border-white/5 rounded-lg bg-white dark:bg-[#14223A]">
                 <select value={filters.sort} onChange={(e) => { const newFilters = { ...filters, sort: e.target.value, page: 1 }; setFilters(newFilters); fetchProperties(newFilters); }} className="appearance-none pl-4 pr-9 py-1.5 bg-transparent text-sm font-bold text-[#4B566B] focus:outline-none cursor-pointer">
                   {filterOptions.sort.map((opt) => <option key={opt.value} value={opt.value}>{opt.label}</option>)}
                 </select>
-                <FiChevronDown className="absolute right-3 top-1/2 -translate-y-1/2 text-slate-400 pointer-events-none" />
+                <ChevronDown className="absolute right-3 top-1/2 -translate-y-1/2 text-slate-400 pointer-events-none" />
               </div>
             </div>
           </div>
@@ -416,7 +415,7 @@ export default function PropertiesPage() {
             </div>
           ) : properties.length === 0 ? (
             <div className="text-center py-20 bg-white dark:bg-[#14223A] rounded-2xl border border-slate-200 dark:border-white/5">
-              <FiMapPin className="mx-auto text-slate-300 mb-4" size={48} />
+              <MapPin className="mx-auto text-slate-300 mb-4" size={48} />
               <h3 className="text-lg font-bold text-[#1D293D]">No properties found</h3>
               <p className="text-[#626A78] mt-1 text-sm">Try adjusting your filters or search in a different area</p>
               <button onClick={() => { setFilters({ ...filters, propertyType: '', locality: '', minPrice: '', maxPrice: '', bedrooms: '', furnishing: '', possessionStatus: '', isVerified: '' }); }} className="mt-4 px-6 py-2 border border-[#0E9B00] text-[#0E9B00] rounded-lg text-sm font-bold">Clear All Filters</button>

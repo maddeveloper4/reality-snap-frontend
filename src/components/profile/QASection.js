@@ -1,24 +1,25 @@
+import { MessageCircle, ChevronDown, Send, User, CheckCircle } from 'lucide-react';
 import { useState, useEffect } from 'react';
 import { useAuth } from '@/context/AuthContext';
 import { builderAPI, agentAPI } from '@/services/api';
 import toast from 'react-hot-toast';
-import { FiMessageCircle, FiChevronDown, FiSend, FiUser, FiCheckCircle } from 'react-icons/fi';
+
 import { timeAgo } from '@/utils/cn';
 
 export default function QASection({ targetId, targetType }) {
   const { user } = useAuth();
   const [questions, setQuestions] = useState([]);
   const [loading, setLoading] = useState(true);
-  
+
   const [isAsking, setIsAsking] = useState(false);
   const [newQuestion, setNewQuestion] = useState('');
   const [submitting, setSubmitting] = useState(false);
-  
+
   const apiMap = {
     builder: builderAPI,
     agent: agentAPI,
   };
-  
+
   const api = apiMap[targetType];
 
   useEffect(() => {
@@ -79,7 +80,7 @@ export default function QASection({ targetId, targetType }) {
         <h2 className="text-[18px] font-bold text-[#1D293D] dark:text-[var(--rt-text-primary)]">
           Questions & Answers ({questions.length < 10 ? `0${questions.length}` : questions.length})
         </h2>
-        
+
         {!isAsking && (
           <button 
             onClick={() => setIsAsking(true)}
@@ -115,7 +116,7 @@ export default function QASection({ targetId, targetType }) {
               disabled={submitting || !newQuestion.trim()}
               className="px-5 py-2 bg-[#0E9B00] hover:bg-green-700 text-white text-[14px] font-bold rounded-lg transition-colors flex items-center gap-2 disabled:opacity-50"
             >
-              {submitting ? <span className="w-4 h-4 border-2 border-white/30 border-t-white rounded-full animate-spin"></span> : <><FiSend size={14} /> Submit</>}
+              {submitting ? <span className="w-4 h-4 border-2 border-white/30 border-t-white rounded-full animate-spin"></span> : <><Send size={14} /> Submit</>}
             </button>
           </div>
         </form>

@@ -1,3 +1,4 @@
+import { MapPin, Calendar, Check, Search, BarChart2, Lock, ChevronDown } from 'lucide-react';
 import { useState, useEffect } from 'react';
 import { useRouter } from 'next/router';
 import Link from 'next/link';
@@ -5,7 +6,6 @@ import { projectAPI } from '@/services/api';
 import { formatPrice } from '@/utils/cn';
 import FloatingSearchBar from '@/components/common/FloatingSearchBar';
 import Select from 'react-select';
-import { FiMapPin, FiCalendar, FiCheck, FiSearch, FiBarChart2, FiLock, FiChevronDown } from 'react-icons/fi';
 
 const CITY_OPTIONS = [
   "Mumbai", "Delhi", "Bangalore", "Hyderabad", "Ahmedabad", "Chennai", 
@@ -91,7 +91,7 @@ export default function ProjectsPage() {
           style={{ backgroundImage: "url('https://real-estate-marketplace-uploads.s3.ap-south-1.amazonaws.com/static-assets/images/projects-hero.jpg')" }} 
         />
         <div className="absolute inset-0 bg-slate-900/40 z-10" />
-        
+
         <div className="relative z-20 w-full mt-4">
           <h1 className="text-4xl md:text-[64px] leading-[64px] font-bold text-white mb-6 drop-shadow-md">Explore Our Projects</h1>
           <p className="text-[17px] font-medium leading-[17px] text-white max-w-[823px] mx-auto mb-[42px] drop-shadow-md">
@@ -101,11 +101,11 @@ export default function ProjectsPage() {
           {/* Search Bar Container */}
           <FloatingSearchBar>
           <div className="bg-white dark:bg-[#14223A] rounded-2xl p-6 flex flex-col md:flex-row items-center shadow-[0_8px_30px_rgb(0,0,0,0.12)] w-full max-w-[769px] mx-auto gap-4 h-auto md:h-[102px]">
-            
+
             {/* Inputs Group */}
             <div className="flex-1 w-full h-[54px] flex items-center border border-slate-200 dark:border-white/5 rounded-xl overflow-hidden">
               <div className="flex-[1.5] h-full px-4 flex items-center gap-3 border-r border-slate-200 dark:border-white/5">
-                <FiMapPin className="text-slate-400 shrink-0" size={18} />
+                <MapPin className="text-slate-400 shrink-0" size={18} />
                 <input 
                   type="text" 
                   placeholder="Search by location..." 
@@ -114,7 +114,7 @@ export default function ProjectsPage() {
                   className="w-full outline-none text-[15px] font-medium text-[#1D293D] dark:text-[#F5F7F6] bg-transparent placeholder-slate-400"
                 />
               </div>
-              
+
               <div className="flex-1 h-full px-4 flex items-center relative">
                 <select 
                   value={filters.projectType} 
@@ -127,16 +127,16 @@ export default function ProjectsPage() {
                   <option value="mixed" className="text-slate-800">Mixed</option>
                 </select>
                 <div className="absolute right-4 top-1/2 -translate-y-1/2 pointer-events-none text-[#626A78] dark:text-[#B4BFBA] z-0">
-                  <FiChevronDown size={20} />
+                  <ChevronDown size={20} />
                 </div>
               </div>
             </div>
-            
+
             <button 
               onClick={() => fetchProjects()} 
               className="w-full md:w-auto h-[54px] bg-white border border-[#0E9B00] text-[#0E9B00] px-8 rounded-xl font-bold flex items-center justify-center gap-2 hover:bg-[#ECFCE6] transition-colors shrink-0 shadow-sm"
             >
-              <FiSearch size={18} /> Search
+              <Search size={18} /> Search
             </button>
           </div>
           </FloatingSearchBar>
@@ -162,7 +162,7 @@ export default function ProjectsPage() {
                     <div className="w-full h-full bg-slate-200"></div>
                   )}
                 </div>
-                
+
                 <span className="absolute left-[16px] top-[16px] bg-[#ECFCE6] text-[#222222] text-[14px] font-semibold px-[14px] py-[6px] rounded-[28px] z-10 capitalize shadow-sm leading-[21px]">
                   {project.status === 'ready_to_move' ? 'Available' : 'New'}
                 </span>
@@ -172,7 +172,7 @@ export default function ProjectsPage() {
                 <h3 className="line-clamp-1 text-[20px] font-semibold leading-[30px] text-[#222222] dark:text-[#F5F7F6] transition group-hover:text-[#0E9B00]">
                   {project.name}
                 </h3>
-                
+
                 <p className="mt-1 flex items-center gap-2 text-[16px] font-medium leading-snug text-[#222222] dark:text-[#B4BFBA]">
                   <svg width="14" height="18" viewBox="0 0 16 20" fill="none" xmlns="http://www.w3.org/2000/svg" className="shrink-0">
                     <path d="M16 8C16 12.418 8 20 8 20C8 20 0 12.418 0 8C0 5.87827 0.842855 3.84344 2.34315 2.34315C3.84344 0.842855 5.87827 0 8 0C10.1217 0 12.1566 0.842855 13.6569 2.34315C15.1571 3.84344 16 5.87827 16 8Z" fill="#0E9B00"/>
@@ -180,7 +180,7 @@ export default function ProjectsPage() {
                   </svg>
                   <span className="line-clamp-1">{project.address?.locality}{project.address?.locality && project.address?.city ? ', ' : ''}{project.address?.city}</span>
                 </p>
-                
+
                 <div className="mt-4 flex flex-col gap-1">
                   <div className="flex justify-between items-center text-[13px] text-[#555555] dark:text-[#B4BFBA] font-medium">
                     <span>Price</span>
@@ -193,7 +193,7 @@ export default function ProjectsPage() {
                     {project.priceRange?.min ? `${formatPrice(project.priceRange.min)} - ${formatPrice(project.priceRange.max)}` : formatPrice(project.price || 0)}
                   </p>
                 </div>
-                
+
                 <div className="mt-4 flex gap-2">
                   <span className="flex items-center gap-[5px] px-[14px] py-[6px] h-[33px] bg-[#ECFCE6] dark:bg-[#14223A] text-[#222222] dark:text-[#F5F7F6] rounded-full text-[15px] font-semibold leading-none">
                     <span className="text-black dark:text-[#F5F7F6] flex items-center">

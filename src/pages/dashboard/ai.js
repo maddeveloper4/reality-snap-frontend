@@ -1,7 +1,7 @@
+import { Cpu, Search, CheckCircle, TrendingUp } from 'lucide-react';
 import { useState, useEffect, useRef } from 'react';
 import { useAuth } from '@/context/AuthContext';
 import { aiAPI, propertyAPI } from '@/services/api';
-import { FiCpu, FiSearch, FiCheckCircle, FiTrendingUp } from 'react-icons/fi';
 
 export default function DashboardAI() {
   const { user, loading: authLoading } = useAuth();
@@ -84,11 +84,11 @@ export default function DashboardAI() {
         <main className="min-w-0">
           <div className="mb-6">
               <h1 className="text-2xl font-bold text-ink-900 dark:text-[#F5F7F6] flex items-center gap-2">
-                <FiCpu className="text-brand-600" /> AI Property Analytics
+                <Cpu className="text-brand-600" /> AI Property Analytics
               </h1>
               <p className="text-slate-500 dark:text-[#B4BFBA] mt-1">Get instant valuations, growth predictions, and investment scores.</p>
             </div>
-            
+
             <div className="bg-white dark:bg-[#14223A] rounded-xl border border-slate-200 dark:border-white/5 p-6 mb-6">
               <div className="flex gap-4">
                 {fetchingProps ? (
@@ -110,7 +110,7 @@ export default function DashboardAI() {
                       }}
                       onFocus={() => setShowSuggestions(true)}
                     />
-                    
+
                     {showSuggestions && filteredProperties.length > 0 && myProperties.length > 0 && (
                       <div className="absolute z-10 w-full mt-1 bg-white dark:bg-[#14223A] border border-slate-200 dark:border-white/5 rounded-lg shadow-lg max-h-60 overflow-y-auto">
                         {filteredProperties.map(p => (
@@ -137,7 +137,7 @@ export default function DashboardAI() {
                   disabled={loading || !propertyId}
                   className="flex items-center gap-2 px-6 py-2 bg-brand-600 text-white rounded-lg hover:bg-brand-700 disabled:opacity-50"
                 >
-                  {loading ? 'Analyzing...' : <><FiSearch /> Analyze</>}
+                  {loading ? 'Analyzing...' : <><Search /> Analyze</>}
                 </button>
               </div>
               {error && <p className="text-red-500 mt-2 text-sm">{error}</p>}
@@ -148,7 +148,7 @@ export default function DashboardAI() {
                 {/* Investment Score Detailed Card */}
                 <div className="bg-white dark:bg-[#14223A] rounded-xl border border-slate-200 dark:border-white/5 p-6 flex flex-col">
                   <h3 className="font-bold text-lg mb-4 flex items-center gap-2">
-                    <FiCheckCircle className="text-green-500" /> Investment Score
+                    <CheckCircle className="text-green-500" /> Investment Score
                   </h3>
                   {analysis.investment ? (
                     <div className="flex flex-col flex-1">
@@ -159,7 +159,7 @@ export default function DashboardAI() {
                       <p className="text-slate-600 dark:text-[#B4BFBA] mb-6 leading-relaxed">
                         {analysis.investment.details || analysis.investment.summary}
                       </p>
-                      
+
                       <div className="grid grid-cols-2 gap-3 mt-auto">
                         <div className="bg-slate-50 dark:bg-slate-700/50 p-3 rounded-lg border border-slate-100 dark:border-slate-600/50">
                           <div className="text-xs text-slate-500 dark:text-[#B4BFBA] uppercase tracking-wider mb-1 font-medium">Rental Yield</div>
@@ -187,11 +187,11 @@ export default function DashboardAI() {
                     <p className="text-slate-500 dark:text-[#B4BFBA] flex-1 flex items-center justify-center">Data unavailable</p>
                   )}
                 </div>
-                
+
                 {/* Growth Predictions Detailed Card */}
                 <div className="bg-white dark:bg-[#14223A] rounded-xl border border-slate-200 dark:border-white/5 p-6 flex flex-col">
                   <h3 className="font-bold text-lg mb-4 flex items-center gap-2">
-                    <FiTrendingUp className="text-blue-500" /> Growth Predictions
+                    <TrendingUp className="text-blue-500" /> Growth Predictions
                   </h3>
                   {analysis.growth ? (
                     <div className="flex flex-col flex-1">
@@ -212,7 +212,7 @@ export default function DashboardAI() {
                           <div className="text-[10px] text-slate-500 dark:text-[#B4BFBA] uppercase tracking-wider">{(analysis.growth.fiveYear?.confidence * 100).toFixed(0)}% conf</div>
                         </div>
                       </div>
-                      
+
                       {analysis.growth.drivers && analysis.growth.drivers.length > 0 && (
                         <div className="mt-auto bg-slate-50 dark:bg-[#101D33] rounded-xl p-4 border border-slate-100 dark:border-white/5/50">
                           <h4 className="text-xs font-bold text-slate-500 dark:text-[#B4BFBA] uppercase tracking-wider mb-3">Key Growth Drivers</h4>

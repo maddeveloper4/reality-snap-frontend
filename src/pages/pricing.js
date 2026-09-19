@@ -1,3 +1,4 @@
+import { Check, Star, Tag, X } from 'lucide-react';
 import { useState, useEffect } from 'react';
 import Head from 'next/head';
 import { useRouter } from 'next/router';
@@ -5,7 +6,7 @@ import Navbar from '@/components/layout/Navbar';
 import Footer from '@/components/layout/Footer';
 import { paymentAPI } from '@/services/api';
 import { useAuth } from '@/context/AuthContext';
-import { FiCheck, FiStar, FiTag, FiX } from 'react-icons/fi';
+
 import toast from 'react-hot-toast';
 
 const loadRazorpay = () => {
@@ -81,7 +82,7 @@ export default function PricingPage() {
       toast.error('Please log in to subscribe.');
       return router.push('/auth/login');
     }
-    
+
     setIsProcessing(true);
     try {
       const res = await loadRazorpay();
@@ -97,7 +98,7 @@ export default function PricingPage() {
         state: user?.state || undefined
       });
       const order = data?.data || data;
-      
+
       if (!order || !order.orderId) {
          toast.error('Failed to initialize order');
          setIsProcessing(false);
@@ -134,7 +135,7 @@ export default function PricingPage() {
           color: '#0E9B00'
         }
       };
-      
+
       const paymentObject = new window.Razorpay(options);
       paymentObject.on('payment.failed', function (response) {
         toast.error(`Payment failed: ${response.error.description}`);
@@ -154,10 +155,10 @@ export default function PricingPage() {
         <title>Pricing & Subscriptions - Realto</title>
       </Head>
       <Navbar />
-      
+
       <main className="min-h-screen bg-slate-50 dark:bg-[#14223A]/50 pt-24 pb-20">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-          
+
           <div className="text-center max-w-3xl mx-auto mb-16">
             <h1 className="text-4xl md:text-5xl font-bold text-slate-900 dark:text-[#F5F7F6] mb-6">
               Simple, transparent pricing
@@ -165,7 +166,7 @@ export default function PricingPage() {
             <p className="text-xl text-slate-600 dark:text-[#B4BFBA] mb-8">
               Choose the perfect plan to accelerate your property search journey.
             </p>
-            
+
             <div className="flex items-center justify-center gap-4">
               <span className={`text-sm font-medium ${billingCycle === 'monthly' ? 'text-slate-900 dark:text-[#F5F7F6]' : 'text-slate-500 dark:text-[#B4BFBA]'}`}>Monthly</span>
               <button 
@@ -178,7 +179,7 @@ export default function PricingPage() {
                 Annually <span className="ml-1.5 inline-flex items-center rounded-full bg-green-100 px-2 py-0.5 text-xs font-medium text-green-800">Save 20%</span>
               </span>
             </div>
-            
+
             <div className="mt-6 flex justify-center max-w-sm mx-auto gap-2">
               <input 
                 type="text" 
@@ -190,7 +191,7 @@ export default function PricingPage() {
               />
               {couponResult ? (
                 <button onClick={clearCoupon} className="px-3 py-2 rounded-lg bg-slate-100 dark:bg-[#14223A] text-slate-600 dark:text-[#B4BFBA] hover:bg-slate-200 dark:bg-slate-700 transition text-sm">
-                  <FiX size={16} />
+                  <X size={16} />
                 </button>
               ) : (
                 <button
@@ -204,7 +205,7 @@ export default function PricingPage() {
             </div>
             {couponResult?.valid && (
               <div className="mt-3 flex items-center justify-center gap-2 text-sm text-green-700 bg-green-50 border border-green-200 rounded-lg px-4 py-2 max-w-sm mx-auto">
-                <FiTag size={14} className="shrink-0" />
+                <Tag size={14} className="shrink-0" />
                 <span><strong>{couponCode}</strong> — {couponResult.description} &nbsp;·&nbsp; You save <strong>₹{couponResult.discountAmount}</strong></span>
               </div>
             )}
@@ -223,31 +224,31 @@ export default function PricingPage() {
                 >
                   {plan.popular && (
                     <div className="absolute -top-4 left-0 right-0 mx-auto w-32 rounded-full bg-brand-500 px-3 py-1 text-center text-sm font-medium text-white flex items-center justify-center gap-1">
-                      <FiStar size={14} /> Most Popular
+                      <Star size={14} /> Most Popular
                     </div>
                   )}
-                  
+
                   <div className="mb-8">
                     <h3 className="text-xl font-bold text-slate-900 dark:text-[#F5F7F6] mb-2">{plan.name}</h3>
                     <p className="text-slate-500 dark:text-[#B4BFBA] text-sm h-10">{plan.description}</p>
                   </div>
-                  
+
                   <div className="mb-8 flex items-baseline text-slate-900 dark:text-[#F5F7F6]">
                     <span className="text-5xl font-extrabold tracking-tight">
                       ₹{billingCycle === 'monthly' ? plan.monthlyPrice : plan.annualPrice}
                     </span>
                     <span className="text-slate-500 dark:text-[#B4BFBA] ml-1 font-medium">/{billingCycle === 'monthly' ? 'mo' : 'yr'}</span>
                   </div>
-                  
+
                   <ul className="mb-8 space-y-4 flex-1">
                     {(Array.isArray(plan.features) ? plan.features : []).map((feature, i) => (
                       <li key={i} className="flex items-start">
-                        <FiCheck className="h-5 w-5 text-brand-500 shrink-0 mr-3" />
+                        <Check className="h-5 w-5 text-brand-500 shrink-0 mr-3" />
                         <span className="text-sm text-slate-700 dark:text-[#B4BFBA]">{feature}</span>
                       </li>
                     ))}
                   </ul>
-                  
+
                   <button
                     onClick={() => handleSubscribe(plan)}
                     disabled={isProcessing}
@@ -263,11 +264,10 @@ export default function PricingPage() {
               ))}
             </div>
           )}
-          
-          
+
         </div>
       </main>
-      
+
       <Footer />
     </>
   );

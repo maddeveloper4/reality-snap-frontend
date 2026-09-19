@@ -296,6 +296,7 @@ export const magazineAPI = {
   suggestLocations: (params) => api.get('/magazine/locations/suggest', { params }),
   publish: (id) => api.post(`/magazine/${id}/publish`),
   putUpdate: (id, data) => api.put(`/magazine/${id}`, data),
+  downloadPdf: (slug) => api.get(`/content/${slug}/pdf`, { responseType: 'blob' }),
 };
 
 
@@ -449,7 +450,7 @@ export const paymentAPI = {
   webhook: (data) => api.post('/payments/webhook', data),
   applyCoupon: (data) => api.post('/payments/apply-coupon', data),
   getActiveCoupons: () => api.get('/payments/coupons/active'),
-  getInvoice: (transactionId) => api.get(`/payments/invoice/${transactionId}`),
+  getInvoice: (transactionId) => api.get(`/payments/invoice/${transactionId}`, { responseType: 'blob' }),
   upgradeListing: (data) => api.post('/payments/upgrade-listing/order', data),
   verifyUpgradeListing: (data) => api.post('/payments/upgrade-listing/verify', data),
   getMySubscription: () => api.get('/payments/subscription/my'),
@@ -467,6 +468,7 @@ export const reviewAPI = {
   delete: (id) => api.delete(`/reviews/${id}`),
   markHelpful: (id) => api.post(`/reviews/${id}/helpful`),
   reply: (id, data) => api.post(`/reviews/${id}/reply`, data),
+  getMyReviews: (params) => api.get('/reviews/my-reviews', { params }),
 };
 
 export const newsletterAPI = {
@@ -513,7 +515,7 @@ export const uploadAPI = {
 
 export const userAPI = {
   getProfile: () => api.get('/users/profile'),
-  getMe: () => api.get('/users/me'),
+  getMe: () => api.get('/users/profile'),
   deleteMe: () => api.delete('/users/me'),
   getKYCStatus: () => api.get('/users/kyc/status'),
   submitKYC: (data) => api.post('/users/kyc', data),
@@ -614,7 +616,7 @@ export const adminAPI = {
   moderateProperty: (id, data) => api.patch(`/admin/properties/${id}/verify`, data),
   bulkApprove: (data) => api.post('/admin/bulk-approve', data),
   moderateEntity: (type, id, data) => api.put(`/admin/entities/${type}/${id}`, data),
-  getReportedEntities: (params) => api.get('/admin/entities/reported', { params }), // Fallback/maybe generic entity filter
+  getReportedEntities: (params) => api.get('/admin/reported-entities', { params }), // Fallback/maybe generic entity filter
   
   // Entity Management (Generic)
   listEntities: (type, params) => api.get(`/admin/entities/${type}`, { params }),

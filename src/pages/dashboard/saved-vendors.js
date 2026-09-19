@@ -1,10 +1,10 @@
+import { MapPin, Heart, CheckCircle, Star, Check } from 'lucide-react';
 import { useState, useEffect } from 'react';
 import { useRouter } from 'next/router';
 import Link from 'next/link';
 import { useAuth } from '@/context/AuthContext';
 import { userAPI } from '@/services/api';
 import toast from 'react-hot-toast';
-import { FiMapPin, FiHeart, FiCheckCircle, FiStar, FiCheck } from 'react-icons/fi';
 
 export default function SavedVendorsPage() {
   const { user, loading: authLoading, updateUser } = useAuth();
@@ -73,7 +73,7 @@ export default function SavedVendorsPage() {
           </div>
         ) : vendors.length === 0 ? (
           <div className="text-center py-20 bg-[#F4F6F9] dark:bg-[#14223A] rounded-xl border border-[#E6E9ED] dark:border-white/5">
-            <FiStar className="mx-auto text-slate-300 dark:text-slate-500 mb-4" size={48} />
+            <Star className="mx-auto text-slate-300 dark:text-slate-500 mb-4" size={48} />
             <h3 className="text-lg font-semibold text-[#1D293D] dark:text-[#F5F7F6] mb-2">No Saved Vendors</h3>
             <p className="text-[#626A78] dark:text-[#B4BFBA] mb-6">You haven't saved any vendors yet.</p>
             <Link href="/vendors" className="px-6 py-2.5 bg-[#0E9B00] hover:bg-[#0F7715] text-white font-medium rounded-full transition-colors">
@@ -96,7 +96,7 @@ export default function SavedVendorsPage() {
                     className="absolute top-3 right-3 w-8 h-8 rounded-full flex items-center justify-center transition-colors bg-white text-[#FF1F2A] shadow-md hover:bg-rose-50"
                     title="Remove from saved"
                   >
-                    <FiHeart size={16} className="fill-[#FF1F2A]" />
+                    <Heart size={16} className="fill-[#FF1F2A]" />
                   </button>
                 </div>
 
@@ -107,13 +107,13 @@ export default function SavedVendorsPage() {
                   </div>
 
                   <div className="flex items-center gap-1.5 text-xs text-[#626A78] dark:text-[#B4BFBA] mb-3">
-                    <FiStar className="text-[#FFB800] fill-[#FFB800]" size={14} />
+                    <Star className="text-[#FFB800] fill-[#FFB800]" size={14} />
                     <span className="font-bold text-[#1D293D] dark:text-[#F5F7F6]">{vendor.rating ? vendor.rating.toFixed(1) : '4.4'}</span>
                     <span>({vendor.reviewCount || 245} Reviews)</span>
                   </div>
 
                   <div className="flex items-center gap-1.5 text-[13px] font-bold text-[#1D293D] dark:text-[#F5F7F6] mb-4 truncate">
-                    <FiMapPin className="text-[#0E9B00] shrink-0" size={14} />
+                    <MapPin className="text-[#0E9B00] shrink-0" size={14} />
                     {vendor.address?.city || 'Hyderabad'}
                   </div>
 
@@ -121,7 +121,7 @@ export default function SavedVendorsPage() {
                     {vendor.isVerified && (
                       <span className="pl-1.5 pr-3 py-1.5 bg-[#F0FDF4] dark:bg-[#14223A] rounded-full flex items-center gap-1.5">
                         <div className="w-[18px] h-[18px] bg-[#1D293D] dark:bg-slate-700 rounded-full flex items-center justify-center">
-                          <FiCheck className="text-white w-3 h-3" strokeWidth={4} />
+                          <Check className="text-white w-3 h-3" strokeWidth={4} />
                         </div>
                         Verified Vendor
                       </span>
@@ -129,7 +129,7 @@ export default function SavedVendorsPage() {
                     {true && (
                       <span className="pl-1.5 pr-3 py-1.5 bg-[#F0FDF4] dark:bg-[#14223A] rounded-full flex items-center gap-1.5">
                         <div className="w-[18px] h-[18px] bg-[#1D293D] dark:bg-slate-700 rounded-full flex items-center justify-center">
-                          <FiCheck className="text-white w-3 h-3" strokeWidth={4} />
+                          <Check className="text-white w-3 h-3" strokeWidth={4} />
                         </div>
                         {vendor.completedProjects || '120+'} Projects
                       </span>

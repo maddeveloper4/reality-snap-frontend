@@ -26,25 +26,12 @@ export default function DashboardSidebar() {
           const agents = res.data?.data || [];
           const agentData = agents.find(a => (a.user?._id || a.user) === (user._id || user.id)) || agents[0];
           if (agentData) {
-            const fields = [
-              agentData.agencyName,
-              agentData.licenseNumber,
-              agentData.city,
-              (agentData.experienceYears !== undefined && agentData.experienceYears !== null) ? true : false,
-              agentData.description,
-              agentData.serviceAreas?.length > 0 ? true : false,
-              agentData.languages?.length > 0 ? true : false,
-              agentData.socialLinks?.linkedin,
-              agentData.socialLinks?.facebook,
-              agentData.logo,
-              agentData.coverImage,
-              agentData.teamMembers?.length > 0 ? true : false
-            ];
-            const filled = fields.filter(f => {
-              if (typeof f === 'string') return f.trim().length > 0;
-              return !!f;
-            }).length;
-            setFetchedCompletion(Math.round((filled / 12) * 100));
+            try {
+              const compRes = await agentAPI.getCompletion(agentData._id);
+              setFetchedCompletion(compRes.data?.data?.percentage || 0);
+            } catch (e) {
+              console.error('Failed to load agent completion', e);
+            }
           }
         } else if (user?.role === 'builder') {
           const res = await builderAPI.getMyProfile();

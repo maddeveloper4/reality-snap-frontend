@@ -1,6 +1,7 @@
+import { Star, Trash2, MessageSquare } from 'lucide-react';
 import React, { useEffect, useState } from 'react';
 import { reviewAPI } from '@/services/api';
-import { FiStar, FiTrash2, FiMessageSquare } from 'react-icons/fi';
+
 import { formatDistanceToNow } from 'date-fns';
 
 export default function AdminReviews() {
@@ -65,7 +66,7 @@ export default function AdminReviews() {
             <div className="p-10 text-center text-slate-500 dark:text-[#B4BFBA]">Loading reviews...</div>
           ) : reviews.length === 0 ? (
             <div className="p-10 text-center text-slate-500 dark:text-[#B4BFBA]">
-              <FiMessageSquare className="mx-auto text-4xl mb-3 opacity-30" />
+              <MessageSquare className="mx-auto text-4xl mb-3 opacity-30" />
               <p>No reviews found.</p>
             </div>
           ) : (
@@ -89,7 +90,7 @@ export default function AdminReviews() {
                       </td>
                       <td className="px-6 py-4">
                         <div className="flex items-center text-brand-500">
-                          <FiStar className="fill-current mr-1" />
+                          <Star className="fill-current mr-1" />
                           <span className="font-medium text-slate-900 dark:text-[#F5F7F6]">{r.rating}</span>
                         </div>
                       </td>
@@ -109,7 +110,7 @@ export default function AdminReviews() {
                           className="p-2 text-red-500 hover:bg-red-50 dark:hover:bg-red-900/20 rounded transition"
                           title="Delete Review"
                         >
-                          <FiTrash2 />
+                          <Trash2 />
                         </button>
                       </td>
                     </tr>
@@ -118,7 +119,7 @@ export default function AdminReviews() {
               </table>
             </div>
           )}
-          
+
           {totalPages > 1 && (
             <div className="p-4 border-t border-slate-200 dark:border-white/5 flex justify-center gap-2">
               <button 

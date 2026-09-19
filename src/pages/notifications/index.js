@@ -1,9 +1,9 @@
+import { Bell, CheckCircle, Trash2 } from 'lucide-react';
 import { useState, useEffect } from 'react';
 import { useRouter } from 'next/router';
 import { useAuth } from '@/context/AuthContext';
 import { notificationAPI } from '@/services/api';
 import { timeAgo } from '@/utils/cn';
-import { FiBell, FiCheckCircle, FiTrash2 } from 'react-icons/fi';
 
 export default function NotificationsPage() {
   const { user } = useAuth();
@@ -58,15 +58,15 @@ export default function NotificationsPage() {
       <div className="flex items-center justify-between mb-6">
         <h1 className="text-2xl font-bold text-slate-900 dark:text-[#F5F7F6]">Notifications</h1>
         <div className="flex gap-4">
-          <button onClick={markAllRead} className="flex items-center gap-2 text-sm text-brand-600 hover:underline"><FiCheckCircle size={16} /> Mark all as read</button>
-          <button onClick={clearAll} className="flex items-center gap-2 text-sm text-red-500 hover:underline"><FiTrash2 size={16} /> Clear all</button>
+          <button onClick={markAllRead} className="flex items-center gap-2 text-sm text-brand-600 hover:underline"><CheckCircle size={16} /> Mark all as read</button>
+          <button onClick={clearAll} className="flex items-center gap-2 text-sm text-red-500 hover:underline"><Trash2 size={16} /> Clear all</button>
         </div>
       </div>
 
       {loading ? (
         <div className="space-y-3">{[...Array(5)].map((_, i) => <div key={i} className="h-20 bg-slate-200 dark:bg-[#14223A] rounded-xl animate-pulse"></div>)}</div>
       ) : notifications.length === 0 ? (
-        <div className="text-center py-20"><FiBell className="mx-auto text-slate-300 mb-4" size={48} /><p className="text-slate-500 dark:text-[#B4BFBA]">No notifications yet</p></div>
+        <div className="text-center py-20"><Bell className="mx-auto text-slate-300 mb-4" size={48} /><p className="text-slate-500 dark:text-[#B4BFBA]">No notifications yet</p></div>
       ) : (
         <div className="space-y-2">
           {notifications.map((notification) => (

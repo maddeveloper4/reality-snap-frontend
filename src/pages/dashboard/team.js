@@ -1,18 +1,18 @@
+import { Users, Plus, Trash2, Edit2, Mail, User, X } from 'lucide-react';
 import { useState, useEffect } from 'react';
 import { useRouter } from 'next/router';
 import { useAuth } from '@/context/AuthContext';
 import { agentAPI } from '@/services/api';
 import toast from 'react-hot-toast';
-import { FiUsers, FiPlus, FiTrash2, FiEdit2, FiMail, FiUser, FiX } from 'react-icons/fi';
 
 export default function DashboardTeam() {
   const { user, loading: authLoading } = useAuth();
   const router = useRouter();
-  
+
   const [agent, setAgent] = useState(null);
   const [team, setTeam] = useState([]);
   const [loading, setLoading] = useState(true);
-  
+
   const [isModalOpen, setIsModalOpen] = useState(false);
   const [form, setForm] = useState({ name: '', email: '', role: 'associate' });
   const [saving, setSaving] = useState(false);
@@ -38,7 +38,7 @@ export default function DashboardTeam() {
       const agentData = agents.find(a => (a.user?._id || a.user) === user._id || (a.user?._id || a.user) === user.id) || agents[0];
       if (agentData) {
         setAgent(agentData);
-        
+
         // Fetch team using the new dedicated team API
         const teamRes = await agentAPI.getTeam(agentData._id);
         setTeam(teamRes.data.data || []);
@@ -57,7 +57,7 @@ export default function DashboardTeam() {
   const handleAddMember = async (e) => {
     e.preventDefault();
     if (!agent) return;
-    
+
     try {
       setSaving(true);
       const res = await agentAPI.addTeamMember(agent._id, form);
@@ -74,7 +74,7 @@ export default function DashboardTeam() {
 
   const handleRemoveMember = async (memberId) => {
     if (!confirm('Are you sure you want to remove this team member?')) return;
-    
+
     try {
       await agentAPI.removeTeamMember(agent._id, memberId);
       setTeam(team.filter(m => m._id !== memberId));
@@ -89,7 +89,7 @@ export default function DashboardTeam() {
   return (
     <div className="min-h-screen bg-slate-50 dark:bg-[#0B162B]">
       <div className="flex flex-col gap-8 px-4 lg:px-8 py-8 max-w-[1400px] mx-auto">
-        
+
         <main className="flex-1 p-0">
           <div className="flex items-center justify-between mb-8">
             <h1 className="text-2xl font-bold text-slate-900 dark:text-[#F5F7F6]">Team Management</h1>
@@ -97,7 +97,7 @@ export default function DashboardTeam() {
               onClick={() => setIsModalOpen(true)}
               className="flex items-center gap-2 px-5 py-2.5 bg-brand-600 hover:bg-brand-700 text-white rounded-lg text-sm font-medium transition-colors shadow-sm"
             >
-              <FiPlus size={16} /> Add Member
+              <Plus size={16} /> Add Member
             </button>
           </div>
 
@@ -109,7 +109,7 @@ export default function DashboardTeam() {
             </div>
           ) : team.length === 0 ? (
             <div className="text-center py-20 bg-white dark:bg-[#14223A] rounded-xl border border-dashed border-slate-300 dark:border-white/5">
-              <FiUsers className="mx-auto text-slate-300 dark:text-slate-700 mb-4" size={48} />
+              <Users className="mx-auto text-slate-300 dark:text-slate-700 mb-4" size={48} />
               <h3 className="text-lg font-bold text-slate-900 dark:text-[#F5F7F6] mb-2">Build Your Team</h3>
               <p className="text-slate-500 dark:text-[#B4BFBA] max-w-sm mx-auto mb-6">
                 You haven't added any team members yet. Invite agents and assistants to help manage your properties and leads.
@@ -128,25 +128,25 @@ export default function DashboardTeam() {
                   <div className="flex items-start justify-between mb-4">
                     <div className="flex items-center gap-4">
                       <div className="w-12 h-12 rounded-full bg-brand-100 dark:bg-brand-900/30 flex items-center justify-center border border-brand-200 dark:border-brand-800/50">
-                        <FiUser className="text-brand-600 dark:text-brand-400" size={20} />
+                        <User className="text-brand-600 dark:text-brand-400" size={20} />
                       </div>
                       <div>
                         <h4 className="font-bold text-slate-900 dark:text-[#F5F7F6] text-base">{member.name || member.user?.name}</h4>
                         <p className="text-xs font-medium text-slate-500 dark:text-[#B4BFBA] capitalize">{member.role || 'Member'}</p>
                       </div>
                     </div>
-                    
+
                     <button 
                       onClick={() => handleRemoveMember(member._id)}
                       className="w-8 h-8 rounded-full bg-slate-50 dark:bg-[#14223A] flex items-center justify-center text-slate-400 hover:text-red-500 hover:bg-red-50 dark:hover:bg-red-900/20 transition-colors opacity-0 group-hover:opacity-100"
                     >
-                      <FiTrash2 size={14} />
+                      <Trash2 size={14} />
                     </button>
                   </div>
-                  
+
                   <div className="mt-2 space-y-2">
                     <div className="flex items-center gap-2 text-sm text-slate-600 dark:text-[#B4BFBA]">
-                      <FiMail size={14} className="shrink-0" />
+                      <Mail size={14} className="shrink-0" />
                       <span className="truncate">{member.email || member.user?.email}</span>
                     </div>
                   </div>
@@ -167,10 +167,10 @@ export default function DashboardTeam() {
                 onClick={() => setIsModalOpen(false)}
                 className="w-8 h-8 rounded-full bg-slate-100 dark:bg-[#14223A] flex items-center justify-center text-slate-500 hover:text-slate-900 dark:hover:text-white transition-colors"
               >
-                <FiX size={18} />
+                <X size={18} />
               </button>
             </div>
-            
+
             <form onSubmit={handleAddMember} className="p-6">
               <div className="space-y-4">
                 <div>
@@ -184,7 +184,7 @@ export default function DashboardTeam() {
                     placeholder="Enter full name"
                   />
                 </div>
-                
+
                 <div>
                   <label className="block text-sm font-bold text-slate-700 dark:text-[#B4BFBA] mb-1.5">Email Address</label>
                   <input
@@ -196,7 +196,7 @@ export default function DashboardTeam() {
                     placeholder="member@example.com"
                   />
                 </div>
-                
+
                 <div>
                   <label className="block text-sm font-bold text-slate-700 dark:text-[#B4BFBA] mb-1.5">Role</label>
                   <select
@@ -212,7 +212,7 @@ export default function DashboardTeam() {
                   </select>
                 </div>
               </div>
-              
+
               <div className="mt-8">
                 <button
                   type="submit"

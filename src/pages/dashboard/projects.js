@@ -1,3 +1,4 @@
+import { BarChart2, Users, Settings, List, DollarSign, Plus, Edit2, Trash2, Eye, Home, Heart, Phone, Mail, Download, Filter, Check, Star, Zap, Award, Lock, Bell, MoreVertical, MapPin, CheckCircle, Clock, Search, ChevronDown, UploadCloud, Layers, ExternalLink } from 'lucide-react';
 import { useState, useEffect } from 'react';
 import Link from 'next/link';
 import { useRouter } from 'next/router';
@@ -5,7 +6,6 @@ import { useAuth } from '@/context/AuthContext';
 import { projectAPI } from '@/services/api';
 import { getDashboardLinks } from '@/utils/dashboardNav';
 import { formatPrice } from '@/utils/cn';
-import { FiBarChart2, FiUsers, FiSettings, FiList, FiDollarSign, FiPlus, FiEdit2, FiTrash2, FiEye, FiHome, FiHeart, FiPhone, FiMail, FiDownload, FiFilter, FiCheck, FiStar, FiZap, FiAward, FiLock, FiBell, FiMoreVertical, FiMapPin, FiCheckCircle, FiClock, FiSearch, FiChevronDown, FiUploadCloud, FiLayers, FiExternalLink } from 'react-icons/fi';
 
 /** A builder's own developments. Mirrors the vendor listings dashboard. */
 export default function DashboardProjects() {
@@ -70,7 +70,7 @@ export default function DashboardProjects() {
               </div>
             ) : projects.length === 0 ? (
               <div className="p-14 text-center">
-                <FiLayers className="mx-auto text-ink-200 mb-3" size={40} />
+                <Layers className="mx-auto text-ink-200 mb-3" size={40} />
                 <p className="text-sm text-ink-400">
                   No projects yet. Contact an administrator to have your development listed.
                 </p>
@@ -110,21 +110,21 @@ export default function DashboardProjects() {
                               title="Edit project"
                               className="p-2 rounded-lg text-ink-500 hover:bg-ink-100 dark:hover:bg-white dark:bg-[#101D33] mr-1"
                             >
-                              <FiEdit2 size={14} />
+                              <Edit2 size={14} />
                             </Link>
                             <button
                               onClick={() => handleDelete(p._id)}
                               title="Delete project"
                               className="p-2 rounded-lg text-red-500 hover:bg-red-50 dark:hover:bg-red-900/20 mr-1"
                             >
-                              <FiTrash2 size={14} />
+                              <Trash2 size={14} />
                             </button>
                             <Link
                               href={`/projects/${p.slug || p._id}`}
                               title="View public page"
                               className="p-2 rounded-lg text-ink-500 hover:bg-ink-100 dark:hover:bg-white dark:bg-[#101D33]"
                             >
-                              <FiExternalLink size={14} />
+                              <ExternalLink size={14} />
                             </Link>
                           </div>
                         </td>

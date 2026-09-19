@@ -1,6 +1,6 @@
+import { MapPin, Search, X } from 'lucide-react';
 import { useState } from 'react';
 import FloatingSearchBar from '@/components/common/FloatingSearchBar';
-import { FiMapPin, FiSearch, FiX } from 'react-icons/fi';
 
 export default function PropertyHero({
   isRent,
@@ -151,7 +151,7 @@ export default function PropertyHero({
 
                   {/* Search Input */}
                   <div className="flex-1 flex items-center px-4 relative h-full">
-                    <FiMapPin className="text-[#999999] mr-3 shrink-0" size={18} />
+                    <MapPin className="text-[#999999] mr-3 shrink-0" size={18} />
                     <input
                       type="text"
                       value={filters.search || filters.locality || ''}
@@ -163,7 +163,7 @@ export default function PropertyHero({
                     />
                     {(filters.search || filters.locality) && (
                       <button type="button" onClick={() => setFilters({ ...filters, search: '', locality: '' })} className="absolute right-3 text-slate-400 hover:text-slate-600 focus:outline-none">
-                        <FiX size={16} />
+                        <X size={16} />
                       </button>
                     )}
                   </div>
@@ -177,7 +177,7 @@ export default function PropertyHero({
                           <div className="flex flex-wrap gap-2">
                             {frequentSearches.trendingLocalities.map((loc, i) => (
                               <button key={i} type="button" onClick={() => { setFilters({ ...filters, locality: loc.locality }); setIsSearchFocused(false); }} className="px-3 py-1.5 bg-slate-50 hover:bg-slate-100 border border-slate-100 rounded-lg text-sm text-slate-700 transition-colors cursor-pointer">
-                                <FiMapPin className="inline mr-1 text-slate-400" size={12} /> {loc.locality}
+                                <MapPin className="inline mr-1 text-slate-400" size={12} /> {loc.locality}
                               </button>
                             ))}
                           </div>
@@ -189,7 +189,7 @@ export default function PropertyHero({
                           <div className="flex flex-col gap-1">
                             {frequentSearches.popularCategories.map((cat, i) => (
                               <button key={i} type="button" onClick={() => { setFilters({ ...filters, [cat.type]: cat.query }); setIsSearchFocused(false); }} className="px-3 py-2 text-left hover:bg-slate-50 rounded-lg text-sm text-slate-700 transition-colors flex items-center justify-between">
-                                <span><FiSearch className="inline mr-2 text-slate-400" size={14} /> {cat.label}</span>
+                                <span><Search className="inline mr-2 text-slate-400" size={14} /> {cat.label}</span>
                               </button>
                             ))}
                           </div>
@@ -201,7 +201,7 @@ export default function PropertyHero({
 
                 {/* Search Button */}
                 <button type="submit" className="px-8 h-[54px] bg-[#0E9B00] text-white text-[16px] font-bold rounded-[8px] hover:bg-[#0F7715] transition-colors flex items-center justify-center gap-2 shrink-0 w-full md:w-auto">
-                  <FiSearch size={20} strokeWidth={2.5} /> Search
+                  <Search size={20} strokeWidth={2.5} /> Search
                 </button>
               </form>
             </div>

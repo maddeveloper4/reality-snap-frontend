@@ -1,10 +1,8 @@
+import { MapPin, BedDouble, Bath, Ruler, Building2 } from 'lucide-react';
 import React from 'react';
 import Link from 'next/link';
-import { FiMapPin } from 'react-icons/fi';
-import { LuBedDouble, LuBath, LuRuler } from 'react-icons/lu';
-import { MdOutlineApartment } from 'react-icons/md';
-import { formatPrice } from '@/utils/cn';
 
+import { formatPrice } from '@/utils/cn';
 
 const BedIcon = () => (
   <svg width="16" height="16" viewBox="0 0 16 16" fill="none" xmlns="http://www.w3.org/2000/svg">
@@ -84,7 +82,7 @@ export default function MapPropertyCard({ property }) {
           />
         ) : (
           <span className="grid h-full w-full place-items-center text-slate-300">
-            <MdOutlineApartment size={40} />
+            <Building2 size={40} />
           </span>
         )}
       </Link>
@@ -103,7 +101,7 @@ export default function MapPropertyCard({ property }) {
           <div className="flex flex-wrap gap-[5.05px]">
             {isLand ? (
               <>
-                {area > 0 && <Chip icon={LuRuler}>{area} Sq.Yds</Chip>}
+                {area > 0 && <Chip icon={Ruler}>{area} Sq.Yds</Chip>}
                 <Chip icon={HouseTypeIcon}>Plot/Land</Chip>
               </>
             ) : (

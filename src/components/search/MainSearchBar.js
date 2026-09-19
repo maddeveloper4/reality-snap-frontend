@@ -1,11 +1,11 @@
 'use client';
+import { Search, ChevronDown, Clock, TrendingUp, MapPin, Bookmark, Filter, X, Trash2 } from 'lucide-react';
 import { useState, useEffect, useRef } from 'react';
 import { useRouter } from 'next/router';
 import { useSearch } from '@/hooks/useSearch';
 import { useAuth } from '@/context/AuthContext';
 import { searchAPI, savedSearchAPI, userAPI } from '@/services/api';
-import { FiSearch, FiChevronDown, FiClock, FiTrendingUp, FiMapPin, FiBookmark, FiFilter, FiX, FiTrash2 } from 'react-icons/fi';
- 
+
 const RESIDENTIAL_TYPES = [
   'Flat/Apartment', 'House/Villa', 'Builder Floor', 'Farm House', 
   'Serviced Apartments', 'Studio', 'Other'
@@ -24,7 +24,7 @@ export default function MainSearchBar() {
   const [propertyType, setPropertyType] = useState('');
   const [showTypeDropdown, setShowTypeDropdown] = useState(false);
   const [searchQuery, setSearchQuery] = useState('');
-  
+
   // Search suggestions state
   const [showSuggestions, setShowSuggestions] = useState(false);
   const [frequentSearches, setFrequentSearches] = useState([]);
@@ -32,9 +32,9 @@ export default function MainSearchBar() {
   const [savedSearches, setSavedSearches] = useState([]);
   const [searchHistory, setSearchHistory] = useState([]);
   const [loadingSuggestions, setLoadingSuggestions] = useState(false);
-  
+
   const searchContainerRef = useRef(null);
-  
+
   const propertyTypes = [
     { value: '', label: 'All Types' },
     { value: 'apartment', label: 'Apartment' },
@@ -68,11 +68,11 @@ export default function MainSearchBar() {
       const trendingLocs = freqData.trendingLocalities || [];
       const popularProjs = freqData.popularProjects || [];
       setFrequentSearches([...trendingLocs, ...popularProjs]);
-      
+
       if (user) {
         const savedRes = await savedSearchAPI.getAll();
         setSavedSearches(savedRes.data?.data || []);
-        
+
         try {
           const histRes = await userAPI.getSearchHistory();
           setSearchHistory(histRes.data?.data || []);
@@ -90,7 +90,7 @@ export default function MainSearchBar() {
       setSuggestions([]);
       return;
     }
-    
+
     const delayDebounceFn = setTimeout(async () => {
       setLoadingSuggestions(true);
       try {
@@ -111,7 +111,7 @@ export default function MainSearchBar() {
     setShowSuggestions(false);
     const query = new URLSearchParams();
     if (searchQuery) query.append('search', searchQuery);
-    
+
     if (activeTab === 'rent') {
       query.append('listingType', 'rent');
     } else if (activeTab === 'lease') {
@@ -119,21 +119,19 @@ export default function MainSearchBar() {
     } else {
       query.append('listingType', 'sale');
     }
-    
+
     if (activeTab === 'commercial') query.append('propertyType', 'commercial');
     else if (activeTab === 'plot_land') query.append('propertyType', 'land');
     else if (activeTab === 'new_homes') query.append('possessionStatus', 'ready_to_move');
-    
+
     if (propertyType) {
       query.set('propertyType', propertyType);
     }
-    
+
     router.push(`/properties?${query.toString()}`);
   };
 
   const router = useRouter();
-
-
 
   const handleClearHistory = async (e) => {
     e.stopPropagation();
@@ -160,7 +158,6 @@ export default function MainSearchBar() {
     if (propertyType) query.set('propertyType', propertyType);
     router.push(`/properties?${query.toString()}`);
   };
-
 
   return (
     <div className="w-full max-w-[880px]">
@@ -200,7 +197,7 @@ export default function MainSearchBar() {
 
         <form onSubmit={handleSearchClick} className="flex flex-col md:flex-row gap-4 relative z-20 mt-6">
           <div className="flex-1 flex items-center border border-slate-200 dark:border-white/5 rounded-[12px] bg-white dark:bg-[#101D33] relative shadow-sm" style={{ height: '53px' }}>
-            
+
             {/* Property Types Dropdown */}
             <div className="relative hidden md:flex h-full w-[183px] shrink-0">
               <div 
@@ -212,7 +209,7 @@ export default function MainSearchBar() {
                     ? propertyTypes.find(t => t.value === propertyType)?.label || 'Property Types'
                     : 'Property Types'}
                 </span>
-                <FiChevronDown className="text-slate-500 shrink-0" size={20} />
+                <ChevronDown className="text-slate-500 shrink-0" size={20} />
               </div>
               {showTypeDropdown && (
                 <>
@@ -237,7 +234,7 @@ export default function MainSearchBar() {
 
             <div className="flex-1 w-full relative" ref={searchContainerRef}>
               <div className="relative flex items-center h-full bg-transparent transition-colors">
-                <FiSearch className="absolute left-4 text-slate-400 hidden md:block" size={18} />
+                <Search className="absolute left-4 text-slate-400 hidden md:block" size={18} />
               <input 
                 type="text" 
                 placeholder="Search by location, landmark or project..." 
@@ -247,14 +244,14 @@ export default function MainSearchBar() {
                 className="w-full h-full pl-4 md:pl-11 pr-10 bg-transparent text-sm text-[#1D293D] dark:text-[#F5F7F6] placeholder-slate-400 focus:outline-none rounded-r-xl"
                 onKeyDown={(e) => e.key === 'Enter' && handleSearchClick()}
               />
-              <FiSearch className="text-slate-400 absolute left-4 md:hidden" />
+              <Search className="text-slate-400 absolute left-4 md:hidden" />
               {searchQuery && (
                 <button type="button" onClick={() => { setSearchQuery(''); setShowSuggestions(false); }} className="absolute right-3 text-slate-400 hover:text-slate-600 dark:text-[#B4BFBA] focus:outline-none">
-                  <FiX size={16} />
+                  <X size={16} />
                 </button>
               )}
             </div>
-            
+
             {/* Suggestions Dropdown */}
             {showSuggestions && (
               <div className="absolute top-full left-0 right-0 mt-2 bg-white dark:bg-[#192A45] rounded-xl shadow-xl border border-slate-100 dark:border-white/5 py-3 z-50 max-h-80 overflow-y-auto">
@@ -263,7 +260,7 @@ export default function MainSearchBar() {
                     {user && savedSearches.length > 0 && (
                       <div className="mb-4">
                         <div className="px-4 mb-2 text-xs font-bold text-slate-400 uppercase tracking-wider flex items-center gap-2">
-                          <FiBookmark /> Saved Searches
+                          <Bookmark /> Saved Searches
                         </div>
                         {savedSearches.slice(0, 3).map((saved, idx) => (
                           <div 
@@ -272,7 +269,7 @@ export default function MainSearchBar() {
                             className="px-4 py-2 hover:bg-slate-50 dark:bg-[#14223A]/50 cursor-pointer flex items-center gap-3 group"
                           >
                             <div className="w-8 h-8 rounded-full bg-blue-50 text-blue-600 flex items-center justify-center shrink-0">
-                              <FiBookmark size={14} />
+                              <Bookmark size={14} />
                             </div>
                             <div className="truncate">
                               <p className="text-sm font-medium text-slate-700 dark:text-[#B4BFBA] group-hover:text-blue-600 transition-colors truncate">{saved.title || 'Saved Search'}</p>
@@ -287,10 +284,10 @@ export default function MainSearchBar() {
                       <div className="mb-4">
                         <div className="px-4 mb-2 text-xs font-bold text-slate-400 uppercase tracking-wider flex items-center justify-between">
                           <div className="flex items-center gap-2">
-                            <FiClock /> Recent Searches
+                            <Clock /> Recent Searches
                           </div>
                           <button onClick={handleClearHistory} className="flex items-center gap-1 text-slate-400 hover:text-red-500 transition-colors">
-                            <FiTrash2 size={12} /> Clear
+                            <Trash2 size={12} /> Clear
                           </button>
                         </div>
                         {searchHistory.slice(0, 3).map((hist, idx) => (
@@ -300,7 +297,7 @@ export default function MainSearchBar() {
                             className="px-4 py-2 hover:bg-slate-50 dark:bg-[#14223A]/50 cursor-pointer flex items-center gap-3 group"
                           >
                             <div className="w-8 h-8 rounded-full bg-slate-100 dark:bg-[#14223A] text-slate-500 dark:text-[#B4BFBA] flex items-center justify-center shrink-0">
-                              <FiClock size={14} />
+                              <Clock size={14} />
                             </div>
                             <div className="truncate">
                               <p className="text-sm font-medium text-slate-700 dark:text-[#B4BFBA] group-hover:text-brand-600 transition-colors truncate">{hist.query || hist.filters?.city || 'Search'}</p>
@@ -314,7 +311,7 @@ export default function MainSearchBar() {
                     {frequentSearches.length > 0 && (
                       <div>
                         <div className="px-4 mb-2 text-xs font-bold text-slate-400 uppercase tracking-wider flex items-center gap-2">
-                          <FiTrendingUp /> Trending Searches
+                          <TrendingUp /> Trending Searches
                         </div>
                         {frequentSearches.slice(0, 5).map((freq, idx) => {
                           const label = freq.query || freq.locality || freq.city || freq._id?.locality;
@@ -325,7 +322,7 @@ export default function MainSearchBar() {
                               className="px-4 py-2 hover:bg-slate-50 dark:bg-[#14223A]/50 cursor-pointer flex items-center gap-3 group"
                             >
                               <div className="w-8 h-8 rounded-full bg-brand-50 text-brand-600 flex items-center justify-center shrink-0">
-                                <FiTrendingUp size={14} />
+                                <TrendingUp size={14} />
                               </div>
                               <span className="text-sm font-medium text-slate-700 dark:text-[#B4BFBA] group-hover:text-brand-600 transition-colors">
                                 {label}
@@ -348,7 +345,7 @@ export default function MainSearchBar() {
                           className="px-4 py-2 hover:bg-slate-50 dark:bg-[#14223A]/50 cursor-pointer flex items-center gap-3 group"
                         >
                           <div className="w-8 h-8 rounded-full bg-slate-100 dark:bg-[#14223A] text-slate-500 dark:text-[#B4BFBA] flex items-center justify-center shrink-0">
-                            {sugg.type === 'project' ? <FiSearch size={14} /> : <FiMapPin size={14} />}
+                            {sugg.type === 'project' ? <Search size={14} /> : <MapPin size={14} />}
                           </div>
                           <div className="truncate">
                             <p className="text-sm font-medium text-slate-700 dark:text-[#B4BFBA] group-hover:text-brand-600 transition-colors truncate">
@@ -375,12 +372,12 @@ export default function MainSearchBar() {
 
           {/* Search Button moved outside to match Figma 16px gap */}
           <button type="submit" className="hidden md:flex px-8 h-[53px] bg-[#0E9B00] text-white font-bold rounded-xl hover:bg-[#0c8500] transition-colors items-center justify-center gap-2 text-base shadow-sm shrink-0">
-            <FiSearch size={18} /> Search
+            <Search size={18} /> Search
           </button>
-          
+
         {/* Mobile Search Button */}
         <button type="submit" className="md:hidden w-full h-[53px] px-8 bg-[#0E9B00] text-white font-bold rounded-xl hover:bg-[#0F7715] transition-colors flex items-center justify-center gap-2 mt-4">
-          <FiSearch size={16} /> Search
+          <Search size={16} /> Search
         </button>
         </form>
       </div>

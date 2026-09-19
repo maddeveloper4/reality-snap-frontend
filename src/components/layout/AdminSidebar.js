@@ -1,13 +1,9 @@
 'use client';
+import { Users, Shield, DollarSign, TrendingUp, BarChart2, FileText, Package, Settings, LogOut, Home, Grid, Briefcase, Layers, Mail, Activity, HelpCircle, Award, List, MessageSquare, HardDrive } from 'lucide-react';
 import Link from 'next/link';
 import { useRouter } from 'next/router';
 import { useAuth } from '@/context/AuthContext';
 import { useLanguage } from '@/context/LanguageContext';
-import {
-  FiUsers, FiShield, FiDollarSign, FiTrendingUp, FiBarChart2, FiFileText,
-  FiPackage, FiSettings, FiLogOut, FiHome, FiGrid, FiBriefcase, FiLayers,
-  FiMail, FiActivity, FiHelpCircle, FiAward, FiList, FiMessageSquare, FiHardDrive
-} from 'react-icons/fi';
 
 /**
  * Single source of truth for admin navigation.
@@ -20,40 +16,41 @@ import {
 export function getAdminLinks(role) {
   if (role === 'moderator') {
     return [
-      { href: '/admin', label: 'Dashboard', icon: FiBarChart2 },
-      { href: '/admin/moderation', label: 'Moderation Queue', icon: FiShield },
+      { href: '/admin', label: 'Dashboard', icon: BarChart2 },
+      { href: '/admin/moderation', label: 'Moderation Queue', icon: Shield },
     ];
   }
 
   if (role === 'content_manager') {
     return [
-      { href: '/admin', label: 'Dashboard', icon: FiBarChart2 },
-      { href: '/admin/magazine', label: 'Magazine CMS', icon: FiFileText },
+      { href: '/admin', label: 'Dashboard', icon: BarChart2 },
+      { href: '/admin/magazine', label: 'Magazine CMS', icon: FileText },
     ];
   }
 
   return [
-    { href: '/admin', label: 'Dashboard', icon: FiBarChart2 },
-    { href: '/admin/users', label: 'Users', icon: FiUsers },
-    { href: '/admin/roles', label: 'Roles & Permissions', icon: FiShield },
-    { href: '/admin/properties', label: 'Properties', icon: FiHome },
-    { href: '/admin/projects', label: 'Projects', icon: FiPackage },
-    { href: '/admin/builders', label: 'Builders', icon: FiBriefcase },
-    { href: '/admin/vendors', label: 'Vendors', icon: FiLayers },
-    { href: '/admin/moderation', label: 'Moderation Queue', icon: FiShield },
-    { href: '/admin/kyc', label: 'KYC Verification', icon: FiAward },
-    { href: '/admin/auctions', label: 'Auctions', icon: FiDollarSign },
-    { href: '/auction/create', label: 'Create Auction', icon: FiDollarSign },
-    { href: '/admin/revenue', label: 'Revenue', icon: FiTrendingUp },
-    { href: '/admin/subscriptions', label: 'Subscriptions', icon: FiList },
-    { href: '/admin/analytics', label: 'Analytics', icon: FiActivity },
+    { href: '/admin', label: 'Dashboard', icon: BarChart2 },
+    { href: '/admin/users', label: 'Users', icon: Users },
+    { href: '/admin/roles', label: 'Roles & Permissions', icon: Shield },
+    { href: '/admin/properties', label: 'Properties', icon: Home },
+    { href: '/admin/projects', label: 'Projects', icon: Package },
+    { href: '/admin/builders', label: 'Builders', icon: Briefcase },
+    { href: '/admin/vendors', label: 'Vendors', icon: Layers },
+    { href: '/admin/leads', label: 'Leads', icon: MessageSquare },
+    { href: '/admin/moderation', label: 'Moderation Queue', icon: Shield },
+    { href: '/admin/kyc', label: 'KYC Verification', icon: Award },
+    { href: '/admin/auctions', label: 'Auctions', icon: DollarSign },
+    { href: '/auction/create', label: 'Create Auction', icon: DollarSign },
+    { href: '/admin/revenue', label: 'Revenue', icon: TrendingUp },
+    { href: '/admin/subscriptions', label: 'Subscriptions', icon: List },
+    { href: '/admin/analytics', label: 'Analytics', icon: Activity },
 
-    { href: '/admin/magazine', label: 'Magazine CMS', icon: FiFileText },
-    { href: '/admin/newsletter', label: 'Newsletter', icon: FiMail },
-    { href: '/admin/support', label: 'Support Tickets', icon: FiHelpCircle },
-    { href: '/admin/audit-logs', label: 'Audit Logs', icon: FiActivity },
-    { href: '/admin/backups', label: 'Backups', icon: FiHardDrive },
-    { href: '/admin/settings', label: 'Platform Settings', icon: FiSettings },
+    { href: '/admin/magazine', label: 'Magazine CMS', icon: FileText },
+    { href: '/admin/newsletter', label: 'Newsletter', icon: Mail },
+    { href: '/admin/support', label: 'Support Tickets', icon: HelpCircle },
+    { href: '/admin/audit-logs', label: 'Audit Logs', icon: Activity },
+    { href: '/admin/backups', label: 'Backups', icon: HardDrive },
+    { href: '/admin/settings', label: 'Platform Settings', icon: Settings },
   ];
 }
 
@@ -96,7 +93,7 @@ export default function AdminSidebar() {
           className="group flex items-center gap-3 px-3 py-2.5 mt-4 text-sm font-medium text-orange-600 hover:bg-orange-50 dark:hover:bg-orange-500/10 rounded-lg w-full"
         >
           <span className="transition-transform duration-300 ease-[cubic-bezier(0.34,1.56,0.64,1)] group-hover:-translate-y-1">
-            <FiLogOut size={18} />
+            <LogOut size={18} />
           </span> 
           {t('nav.logout')}
         </button>

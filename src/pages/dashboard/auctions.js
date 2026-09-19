@@ -1,10 +1,11 @@
+import { Activity, Eye, Trash2, Plus, Edit2, DollarSign, CheckCircle } from 'lucide-react';
 import { useState, useEffect } from 'react';
 import Link from 'next/link';
 import { useRouter } from 'next/router';
 import { useAuth } from '@/context/AuthContext';
 import { auctionAPI } from '@/services/api';
 import { formatPrice } from '@/utils/cn';
-import { FiActivity, FiEye, FiTrash2, FiPlus, FiEdit2, FiDollarSign, FiCheckCircle } from 'react-icons/fi';
+
 import EmptyState from '@/components/common/EmptyState';
 import toast from 'react-hot-toast';
 
@@ -62,7 +63,7 @@ export default function DashboardAuctions() {
   return (
     <div className="min-h-screen bg-slate-50 dark:bg-[var(--background)]">
       <div className="flex flex-col lg:flex-row gap-8 px-4 lg:px-8 py-8 max-w-7xl mx-auto">
-        
+
         <main className="flex-1 p-6">
           <div className="flex items-center justify-between mb-6">
             <h1 className="text-2xl font-bold text-slate-900 dark:text-[#F5F7F6]">My Auctions</h1>
@@ -76,7 +77,7 @@ export default function DashboardAuctions() {
             </div>
           ) : auctions.length === 0 ? (
             <EmptyState 
-              icon={FiDollarSign}
+              icon={DollarSign}
               title={user.role === 'buyer' ? 'No Registered Auctions' : 'No Auctions Created'}
               description={user.role === 'buyer' ? 'You have not registered for any auctions yet.' : 'You haven\'t created any auctions yet. Start by creating an auction from your listings.'}
               actionLabel={user.role !== 'buyer' ? 'Go to My Listings' : 'Browse Auctions'}
@@ -121,20 +122,20 @@ export default function DashboardAuctions() {
                         <td className="px-4 py-4">
                           <div className="flex items-center justify-end gap-1">
                             <Link href={`/auction/${auction._id}`} className="p-2 hover:bg-slate-100 dark:hover:bg-slate-700 rounded-lg text-slate-600 dark:text-[#B4BFBA]" title="View Auction Page">
-                              <FiEye size={16} />
+                              <Eye size={16} />
                             </Link>
                             {user?.role !== 'buyer' && (
                               <>
                                 {(auction.status === 'live' || auction.status === 'active') && (
                                   <button onClick={() => handleComplete(auction._id)} className="p-2 hover:bg-green-50 text-green-600 rounded-lg" title="Mark as Completed">
-                                    <FiCheckCircle size={16} />
+                                    <CheckCircle size={16} />
                                   </button>
                                 )}
                                 <Link href={`/dashboard/edit-auction/${auction._id}`} className="p-2 hover:bg-slate-100 dark:hover:bg-slate-700 rounded-lg text-brand-600" title="Edit Auction">
-                                  <FiEdit2 size={16} />
+                                  <Edit2 size={16} />
                                 </Link>
                                 <button onClick={() => handleDelete(auction._id)} className="p-2 hover:bg-red-50 text-red-500 rounded-lg" title="Delete">
-                                  <FiTrash2 size={16} />
+                                  <Trash2 size={16} />
                                 </button>
                               </>
                             )}

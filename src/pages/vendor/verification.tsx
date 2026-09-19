@@ -1,9 +1,9 @@
+import { CheckCircle, Clock, FileText, Shield, UploadCloud } from 'lucide-react';
 import { useEffect, useMemo, useState } from 'react';
 import { useRouter } from 'next/router';
 import VendorLayout from '@/components/vendor/VendorLayout';
 import { useAuth } from '@/context/AuthContext';
 import { uploadAPI, userAPI } from '@/services/api';
-import { FiCheckCircle, FiClock, FiFileText, FiShield, FiUploadCloud } from 'react-icons/fi';
 
 type KycDocType = 'aadhaar' | 'pan' | 'passport' | 'business_registration';
 
@@ -52,10 +52,10 @@ export default function VendorVerificationPage() {
 
   const statusIcon =
     status === 'approved'
-      ? <FiCheckCircle size={18} />
+      ? <CheckCircle size={18} />
       : status === 'pending'
-        ? <FiClock size={18} />
-        : <FiShield size={18} />;
+        ? <Clock size={18} />
+        : <Shield size={18} />;
 
   const handleFileUpload = async (file: File) => {
     const formData = new FormData();
@@ -102,7 +102,7 @@ export default function VendorVerificationPage() {
           <div className="flex flex-col gap-6 lg:flex-row lg:items-end lg:justify-between">
             <div className="max-w-2xl">
               <div className="mb-4 inline-flex items-center gap-2 rounded-full border border-brand-200 bg-brand-50 px-3 py-1 text-xs font-semibold text-brand-700 dark:border-brand-500/30 dark:bg-brand-500/10 dark:text-brand-300">
-                <FiShield size={14} /> Verification Center
+                <Shield size={14} /> Verification Center
               </div>
               <h1 className="text-3xl font-bold tracking-tight text-ink-900 dark:text-white md:text-4xl">Vendor Verification</h1>
               <p className="mt-3 max-w-2xl text-base leading-7 text-ink-600 dark:text-slate-300">{statusCopy}</p>
@@ -129,7 +129,7 @@ export default function VendorVerificationPage() {
           <div className="rounded-3xl border border-ink-100 bg-white dark:bg-slate-900 p-6 shadow-sm dark:border-white/10 dark:bg-ink-800 md:p-8">
             <div className="mb-6 flex items-start gap-3 rounded-2xl border border-brand-100 bg-brand-50/60 p-4 dark:border-brand-500/20 dark:bg-brand-500/10">
               <div className="mt-0.5 rounded-full bg-brand-600 p-2 text-white">
-                <FiUploadCloud size={18} />
+                <UploadCloud size={18} />
               </div>
               <div>
                 <h2 className="text-lg font-semibold text-ink-900 dark:text-white">Upload verification documents</h2>
@@ -169,7 +169,7 @@ export default function VendorVerificationPage() {
               <div className="grid gap-4 md:grid-cols-2">
                 <div className="rounded-2xl border border-dashed border-ink-200 bg-slate-50 dark:bg-slate-800/50 p-4 dark:border-white/10 dark:bg-ink-900/40">
                   <div className="mb-3 flex items-center gap-2 text-sm font-medium text-ink-700 dark:text-slate-300">
-                    <FiFileText size={16} /> Front Document
+                    <FileText size={16} /> Front Document
                   </div>
                   <input
                     type="file"
@@ -182,7 +182,7 @@ export default function VendorVerificationPage() {
 
                 <div className="rounded-2xl border border-dashed border-ink-200 bg-slate-50 dark:bg-slate-800/50 p-4 dark:border-white/10 dark:bg-ink-900/40">
                   <div className="mb-3 flex items-center gap-2 text-sm font-medium text-ink-700 dark:text-slate-300">
-                    <FiFileText size={16} /> Back Document
+                    <FileText size={16} /> Back Document
                   </div>
                   <input
                     type="file"

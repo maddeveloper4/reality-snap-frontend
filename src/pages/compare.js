@@ -1,10 +1,10 @@
+import { Home, X, Check, GitMerge } from 'lucide-react';
 import { useState, useEffect, useMemo } from 'react';
 import { useRouter } from 'next/router';
 import Link from 'next/link';
 import { useAuth } from '@/context/AuthContext';
 import { propertyAPI, comparisonAPI } from '@/services/api';
 import { formatPrice, formatArea, timeAgo } from '@/utils/cn';
-import { FiHome, FiX, FiCheck, FiGitMerge } from 'react-icons/fi';
 
 import { useCompare } from '@/context/CompareContext';
 
@@ -34,7 +34,7 @@ const rows = [
   { label: 'Possession', render: (p) => <span className="capitalize">{cap(p.features?.possessionStatus || p.possessionStatus)}</span> },
   { label: 'Location', render: (p) => [p.address?.locality, p.address?.city].filter(Boolean).join(', ') || '—' },
   { label: 'AI Score', render: (p) => (p.aiScore?.overall ? <span className="inline-flex items-center justify-center w-8 h-8 rounded-full bg-brand-600 text-white text-xs font-bold">{p.aiScore.overall}</span> : '—') },
-  { label: 'Verified', render: (p) => (p.isVerified ? <FiCheck className="text-brand-600" /> : '—') },
+  { label: 'Verified', render: (p) => (p.isVerified ? <Check className="text-brand-600" /> : '—') },
   { label: 'Listed', render: (p) => timeAgo(p.createdAt) },
 ];
 
@@ -69,17 +69,17 @@ export default function ComparePage() {
       const queryIds = typeof router?.query?.ids === 'string' ? router.query.ids.split(',').filter(Boolean) : [];
       // Combine queryIds and context compareIds
       const allTargetIds = [...new Set([...queryIds, ...compareIds])];
-      
+
       const [savedRes, cmpRes] = await Promise.all([
         user ? propertyAPI.getSaved().catch(() => ({ data: { data: [] } })) : Promise.resolve({ data: { data: [] } }),
-        allTargetIds.length ? comparisonAPI.compare({ propertyIds: allTargetIds }).catch(() => ({ data: { data: [] } })) : Promise.resolve({ data: { data: [] } }),
+        allTargetIds.length >= 2 ? comparisonAPI.compare({ propertyIds: allTargetIds }).catch(() => ({ data: { data: [] } })) : Promise.resolve({ data: { data: [] } }),
       ]);
       const saved = savedRes.data.data || [];
       const cmp = cmpRes.data.data || [];
       const merged = [...cmp];
       saved.forEach((p) => { if (!merged.find((m) => m._id === p._id)) merged.push(p); });
       setPool(merged);
-      
+
       // Auto-select up to 3 target IDs if present, otherwise fallback to first 3 saved
       setSelected((allTargetIds.length ? allTargetIds : merged.slice(0, 3).map((p) => p._id)).slice(0, 3));
     } catch (err) { console.error(err); } finally { setLoading(false); }
@@ -101,7 +101,7 @@ export default function ComparePage() {
   return (
     <div className="max-w-6xl mx-auto px-4 py-8">
       <div className="flex items-center gap-2 mb-1">
-        <FiGitMerge className="text-brand-600" />
+        <GitMerge className="text-brand-600" />
         <h1 className="text-2xl font-bold text-slate-900 dark:text-[#F5F7F6]">Property Comparison</h1>
       </div>
       <p className="text-slate-500 dark:text-[#B4BFBA] text-sm mb-6">Select up to 3 properties to compare side by side.</p>
@@ -111,7 +111,7 @@ export default function ComparePage() {
       ) : pool.length === 0 ? (
         <div className="text-center py-20">
           <div className="w-16 h-16 rounded-full bg-brand-50 dark:bg-brand-900/30 text-brand-600 flex items-center justify-center mx-auto mb-4">
-            <FiGitMerge size={28} />
+            <GitMerge size={28} />
           </div>
           <h3 className="text-lg font-medium text-slate-700 dark:text-[#B4BFBA]">Nothing to compare yet</h3>
           <p className="text-slate-500 dark:text-[#B4BFBA] mt-1 mb-6">Save a few properties, then come back to compare them here.</p>
@@ -132,8 +132,8 @@ export default function ComparePage() {
                   className={`shrink-0 w-40 text-left rounded-xl border-2 overflow-hidden transition ${active ? 'border-brand-500' : 'border-slate-200 dark:border-white/5'} ${disabled ? 'opacity-40 cursor-not-allowed' : 'hover:border-brand-300'}`}
                 >
                   <div className="h-20 bg-slate-200 dark:bg-slate-700 relative">
-                    {p.media?.[0] ? <img src={p.media[0].url} alt="" className="w-full h-full object-cover" /> : <div className="flex items-center justify-center h-full text-slate-400"><FiHome size={20} /></div>}
-                    {active && <span className="absolute top-1.5 right-1.5 w-5 h-5 rounded-full bg-brand-500 text-white flex items-center justify-center"><FiCheck size={12} /></span>}
+                    {p.media?.[0] ? <img src={p.media[0].url} alt="" className="w-full h-full object-cover" /> : <div className="flex items-center justify-center h-full text-slate-400"><Home size={20} /></div>}
+                    {active && <span className="absolute top-1.5 right-1.5 w-5 h-5 rounded-full bg-brand-500 text-white flex items-center justify-center"><Check size={12} /></span>}
                   </div>
                   <div className="p-2">
                     <p className="text-xs font-medium text-slate-900 dark:text-[#F5F7F6] line-clamp-1">{p.title}</p>
@@ -156,10 +156,10 @@ export default function ComparePage() {
                     {columns.map((p) => (
                       <th key={p._id} className="px-4 py-4 text-left min-w-[180px]">
                         <div className="relative">
-                          <button onClick={() => toggle(p._id)} aria-label="Remove" className="absolute -top-2 -right-2 w-6 h-6 rounded-full bg-slate-100 dark:bg-slate-700 text-slate-500 dark:text-[#B4BFBA] hover:text-red-500 flex items-center justify-center"><FiX size={12} /></button>
+                          <button onClick={() => toggle(p._id)} aria-label="Remove" className="absolute -top-2 -right-2 w-6 h-6 rounded-full bg-slate-100 dark:bg-slate-700 text-slate-500 dark:text-[#B4BFBA] hover:text-red-500 flex items-center justify-center"><X size={12} /></button>
                           <Link href={`/properties/${p.slug || p._id}`} className="block">
                             <div className="h-24 rounded-lg bg-slate-200 dark:bg-slate-700 overflow-hidden mb-2">
-                              {p.media?.[0] ? <img src={p.media[0].url} alt="" className="w-full h-full object-cover" /> : <div className="flex items-center justify-center h-full text-slate-400"><FiHome size={20} /></div>}
+                              {p.media?.[0] ? <img src={p.media[0].url} alt="" className="w-full h-full object-cover" /> : <div className="flex items-center justify-center h-full text-slate-400"><Home size={20} /></div>}
                             </div>
                             <p className="font-semibold text-slate-900 dark:text-[#F5F7F6] line-clamp-2 hover:text-brand-600">{p.title}</p>
                           </Link>

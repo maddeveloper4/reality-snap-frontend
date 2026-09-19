@@ -1,3 +1,4 @@
+import { Search, TrendingUp, Heart, MapPin, BookOpen, ArrowLeft, CheckCircle, Gavel, University } from 'lucide-react';
 import React, { useEffect, useState } from 'react';
 import Head from 'next/head';
 import { useRouter } from 'next/router';
@@ -7,9 +8,6 @@ import { auctionAPI } from '@/services/api';
 import { useAuth } from '@/context/AuthContext';
 import toast from 'react-hot-toast';
 import { formatPrice } from '@/utils/cn';
-import { FiSearch, FiTrendingUp, FiHeart, FiMapPin, FiBookOpen, FiArrowLeft, FiCheckCircle } from 'react-icons/fi';
-import { MdGavel, MdLocationOn } from 'react-icons/md';
-import { FaUniversity } from 'react-icons/fa';
 
 import AuctionImageGallery from '@/components/auction/AuctionImageGallery';
 import AuctionPropertyOverview from '@/components/auction/AuctionPropertyOverview';
@@ -234,11 +232,11 @@ export default function AuctionDetailPage() {
       {/* Left Sidebar */}
       <div className="hidden lg:flex flex-col items-center py-8 gap-8 w-20 bg-white h-screen fixed left-0 top-[64px] z-10">
         {[
-          { icon: <FiSearch size={24} />, label: 'Search' },
-          { icon: <FiTrendingUp size={24} />, label: 'Auction', active: true },
-          { icon: <FiHeart size={24} />, label: 'Favorites' },
-          { icon: <FiMapPin size={24} />, label: 'Maps' },
-          { icon: <FiBookOpen size={24} />, label: 'Magazine' },
+          { icon: <Search size={24} />, label: 'Search' },
+          { icon: <TrendingUp size={24} />, label: 'Auction', active: true },
+          { icon: <Heart size={24} />, label: 'Favorites' },
+          { icon: <MapPin size={24} />, label: 'Maps' },
+          { icon: <BookOpen size={24} />, label: 'Magazine' },
         ].map(({ icon, label, active }) => (
           <div key={label} className="flex flex-col items-center gap-1 cursor-pointer group">
             <div className={`w-12 h-12 rounded-full flex items-center justify-center transition-colors ${active ? 'bg-[#EAFFE3] text-[#0E9B00]' : 'text-[#4B566B] group-hover:bg-slate-50'}`}>
@@ -254,7 +252,7 @@ export default function AuctionDetailPage() {
         <div className="flex flex-col gap-3 w-full">
           <div className="text-[17px] font-semibold text-[#091638] flex items-center gap-2 mb-1">
             <button onClick={() => router.back()} className="flex items-center justify-center text-[#091638] cursor-pointer hover:opacity-80">
-              <FiArrowLeft size={18} />
+              <ArrowLeft size={18} />
             </button>
             <div className="flex items-center gap-1">
               <Link href="/" className="hover:underline">Home</Link>
@@ -289,21 +287,21 @@ export default function AuctionDetailPage() {
                 })()}
               </div>
               <div className="hidden md:flex items-center gap-2 px-4 py-1.5 bg-[#ECFCE6] rounded-[28px]">
-                <FiCheckCircle size={20} className="text-[#0E9B00]" />
+                <CheckCircle size={20} className="text-[#0E9B00]" />
                 <span className="text-[16px] font-medium text-[#222222]">Verified</span>
               </div>
             </div>
             <div className="flex items-center gap-2 text-[20px] font-semibold text-[#222222]">
-              <MdLocationOn size={24} className="text-[#0E9B00]" /> {location}
+              <MapPin size={24} className="text-[#0E9B00]" /> {location}
             </div>
             <div className="flex items-center gap-6 mt-1">
               <div className="flex items-center gap-2">
-                <FaUniversity size={20} className="text-[#00AEEF]" />
+                <University size={20} className="text-[#00AEEF]" />
                 <span className="text-[16px] font-semibold text-[#222222]">{bank}</span>
               </div>
               {(auction.auctionId || auction._id) && (
                 <div className="flex items-center gap-2">
-                  <MdGavel size={20} className="text-[#222222]" />
+                  <Gavel size={20} className="text-[#222222]" />
                   <span className="text-[16px] font-semibold text-[#222222]">Auction ID: {auction.auctionId || auction._id}</span>
                 </div>
               )}

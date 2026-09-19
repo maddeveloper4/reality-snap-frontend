@@ -1,8 +1,9 @@
+import { ArrowLeft } from 'lucide-react';
 import { useState, useEffect } from 'react';
 import { useRouter } from 'next/router';
 import { useAuth } from '@/context/AuthContext';
 import { supportAPI } from '@/services/api';
-import { FiArrowLeft } from 'react-icons/fi';
+
 import toast from 'react-hot-toast';
 
 export default function NewTicketPage() {
@@ -58,7 +59,7 @@ export default function NewTicketPage() {
 
         <main className="flex-1 p-6 lg:p-8 bg-white dark:bg-[#14223A] rounded-2xl border border-slate-200 dark:border-white/5">
           <button onClick={() => router.back()} className="flex items-center gap-2 text-sm text-slate-500 dark:text-[#B4BFBA] hover:text-brand-600 mb-6 transition-colors">
-            <FiArrowLeft /> Back to Support
+            <ArrowLeft /> Back to Support
           </button>
 
           <div className="mb-8">

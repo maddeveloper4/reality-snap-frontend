@@ -1,16 +1,16 @@
+import { ArrowLeft, MessageSquare, Clock, Send, AlertTriangle, X, Paperclip } from 'lucide-react';
 import { useState, useEffect } from 'react';
 import { useRouter } from 'next/router';
 import { useAuth } from '@/context/AuthContext';
 import { supportAPI } from '@/services/api';
 
-import { FiArrowLeft, FiMessageSquare, FiClock, FiSend, FiAlertTriangle, FiX, FiPaperclip } from 'react-icons/fi';
 import toast from 'react-hot-toast';
 
 export default function TicketDetailPage() {
   const router = useRouter();
   const { id } = router.query;
   const { user, loading: authLoading } = useAuth();
-  
+
   const [ticket, setTicket] = useState(null);
   const [loading, setLoading] = useState(true);
   const [reply, setReply] = useState('');
@@ -36,7 +36,7 @@ export default function TicketDetailPage() {
   const handleReply = async (e) => {
     e.preventDefault();
     if (!reply.trim() && !attachment) return;
-    
+
     setSending(true);
     try {
       let attachmentUrl = null;
@@ -88,7 +88,7 @@ export default function TicketDetailPage() {
     return (
       <div className="min-h-screen bg-slate-50 dark:bg-[var(--background)]">
         <div className="flex flex-col lg:flex-row gap-8 px-4 lg:px-8 py-8 max-w-7xl mx-auto">
-          
+
           <main className="flex-1 p-6 lg:p-8 bg-white dark:bg-[#14223A] rounded-2xl border border-slate-200 dark:border-white/5">
             <div className="h-8 w-48 bg-slate-100 dark:bg-slate-700 rounded animate-pulse mb-8"></div>
             <div className="space-y-4">
@@ -108,20 +108,19 @@ export default function TicketDetailPage() {
   return (
     <div className="min-h-screen bg-slate-50 dark:bg-[var(--background)]">
       <div className="flex flex-col lg:flex-row gap-8 px-4 lg:px-8 py-8 max-w-7xl mx-auto">
-        
-        
+
         <main className="flex-1 bg-white dark:bg-[#14223A] rounded-2xl border border-slate-200 dark:border-white/5 flex flex-col h-[calc(100vh-4rem)]">
           {/* Header */}
           <div className="p-6 border-b border-slate-200 dark:border-white/5">
             <button onClick={() => router.back()} className="flex items-center gap-2 text-sm text-slate-500 dark:text-[#B4BFBA] hover:text-brand-600 mb-4 transition-colors">
-              <FiArrowLeft /> Back to Tickets
+              <ArrowLeft /> Back to Tickets
             </button>
             <div className="flex justify-between items-start">
               <div>
                 <h1 className="text-2xl font-bold text-slate-900 dark:text-[#F5F7F6] mb-2">{ticket.subject}</h1>
                 <div className="flex items-center gap-4 text-sm text-slate-500 dark:text-[#B4BFBA] flex-wrap">
-                  <span className="flex items-center gap-1"><FiMessageSquare size={14} /> Ticket #{ticket.ticketId || ticket._id.slice(-6).toUpperCase()}</span>
-                  <span className="flex items-center gap-1"><FiClock size={14} /> {new Date(ticket.createdAt).toLocaleString()}</span>
+                  <span className="flex items-center gap-1"><MessageSquare size={14} /> Ticket #{ticket.ticketId || ticket._id.slice(-6).toUpperCase()}</span>
+                  <span className="flex items-center gap-1"><Clock size={14} /> {new Date(ticket.createdAt).toLocaleString()}</span>
                   {ticket.slaDueAt && !isClosed && (
                     <span className="flex items-center gap-1 text-red-600 font-medium">
                       SLA Due: {new Date(ticket.slaDueAt).toLocaleString()}
@@ -136,12 +135,12 @@ export default function TicketDetailPage() {
                       onClick={handleEscalate}
                       className="px-3 py-1 text-sm font-medium text-red-600 bg-red-50 hover:bg-red-100 rounded-full transition-colors flex items-center gap-1"
                     >
-                      <FiAlertTriangle size={14} /> Escalate
+                      <AlertTriangle size={14} /> Escalate
                     </button>
                   )}
                   {ticket.isEscalated && (
                     <span className="px-3 py-1 rounded-full text-sm font-medium bg-red-100 text-red-700 flex items-center gap-1">
-                      <FiAlertTriangle size={14} /> Escalated (L{ticket.escalationLevel || 1})
+                      <AlertTriangle size={14} /> Escalated (L{ticket.escalationLevel || 1})
                     </span>
                   )}
                   <span className={`px-3 py-1 rounded-full text-sm font-medium capitalize ${getStatusColor(ticket.status)}`}>
@@ -184,7 +183,7 @@ export default function TicketDetailPage() {
                     {r.message}
                     {r.attachment && (
                       <a href={r.attachment} target="_blank" rel="noopener noreferrer" className="block mt-2 text-xs underline opacity-80 hover:opacity-100 flex items-center gap-1">
-                        <FiPaperclip /> View Attachment
+                        <Paperclip /> View Attachment
                       </a>
                     )}
                   </div>
@@ -217,11 +216,11 @@ export default function TicketDetailPage() {
                         onChange={(e) => setAttachment(e.target.files[0])}
                         accept="image/*,.pdf,.doc,.docx"
                       />
-                      <FiPaperclip /> {attachment ? attachment.name : 'Attach File'}
+                      <Paperclip /> {attachment ? attachment.name : 'Attach File'}
                     </label>
                     {attachment && (
                       <button type="button" onClick={() => setAttachment(null)} className="text-red-500 hover:text-red-700">
-                        <FiX size={14} />
+                        <X size={14} />
                       </button>
                     )}
                   </div>
@@ -230,7 +229,7 @@ export default function TicketDetailPage() {
                     disabled={sending || (!reply.trim() && !attachment)}
                     className="flex items-center gap-2 px-6 py-2.5 bg-brand-600 text-white rounded-xl font-medium hover:bg-brand-700 transition-colors disabled:opacity-70 disabled:cursor-not-allowed"
                   >
-                    {sending ? 'Sending...' : 'Send Reply'} <FiSend size={16} />
+                    {sending ? 'Sending...' : 'Send Reply'} <Send size={16} />
                   </button>
                 </div>
               </form>

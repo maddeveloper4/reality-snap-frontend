@@ -1,16 +1,16 @@
+import { TrendingUp, DollarSign, Search, Home } from 'lucide-react';
 import React, { useState, useEffect } from 'react';
 import { useRouter } from 'next/router';
-import { FiTrendingUp, FiDollarSign, FiSearch, FiHome } from 'react-icons/fi';
 
 export default function BuyAbilityCalculator() {
   const router = useRouter();
-  
+
   // Inputs
   const [monthlyIncome, setMonthlyIncome] = useState(150000);
   const [monthlyEmi, setMonthlyEmi] = useState(25000);
   const [savings, setSavings] = useState(1500000);
   const [creditScore, setCreditScore] = useState(750);
-  
+
   // Outputs
   const [maxAffordablePrice, setMaxAffordablePrice] = useState(0);
   const [maxLoanAmount, setMaxLoanAmount] = useState(0);
@@ -23,12 +23,12 @@ export default function BuyAbilityCalculator() {
     else if (creditScore >= 750) rate = 8.5;
     else if (creditScore >= 700) rate = 8.9;
     else if (creditScore >= 650) rate = 9.25;
-    
+
     setInterestRate(rate);
 
     // 2. Net Disposable Income
     const netIncome = Math.max(0, monthlyIncome - monthlyEmi);
-    
+
     // 3. FOIR (Fixed Obligation to Income Ratio)
     const allowedNewEmi = netIncome * 0.50;
 
@@ -36,17 +36,17 @@ export default function BuyAbilityCalculator() {
     const tenureYears = 20;
     const n = tenureYears * 12; // total months
     const r = rate / 12 / 100; // monthly interest rate
-    
+
     let loanAmount = 0;
     if (allowedNewEmi > 0 && r > 0 && n > 0) {
       loanAmount = allowedNewEmi * (Math.pow(1 + r, n) - 1) / (r * Math.pow(1 + r, n));
     }
-    
+
     setMaxLoanAmount(Math.round(loanAmount));
-    
+
     // 5. Total Property Price
     setMaxAffordablePrice(Math.round(loanAmount + savings));
-    
+
   }, [monthlyIncome, monthlyEmi, savings, creditScore]);
 
   const handleSearch = () => {
@@ -130,21 +130,21 @@ export default function BuyAbilityCalculator() {
 
             <div className="space-y-4 mb-8">
               <div className="flex justify-between items-center py-3 border-b border-slate-200 dark:border-white/5">
-                <span className="flex items-center gap-2 text-sm text-[#626A78] dark:text-[#B4BFBA] font-semibold"><FiHome className="text-brand-500"/> Eligible Loan</span>
+                <span className="flex items-center gap-2 text-sm text-[#626A78] dark:text-[#B4BFBA] font-semibold"><Home className="text-brand-500"/> Eligible Loan</span>
                 <span className="font-bold text-[#1D293D] dark:text-white">{formatCurrency(maxLoanAmount)}</span>
               </div>
               <div className="flex justify-between items-center py-3 border-b border-slate-200 dark:border-white/5">
-                <span className="flex items-center gap-2 text-sm text-[#626A78] dark:text-[#B4BFBA] font-semibold"><FiDollarSign className="text-brand-500"/> Downpayment</span>
+                <span className="flex items-center gap-2 text-sm text-[#626A78] dark:text-[#B4BFBA] font-semibold"><DollarSign className="text-brand-500"/> Downpayment</span>
                 <span className="font-bold text-[#1D293D] dark:text-white">{formatCurrency(savings)}</span>
               </div>
               <div className="flex justify-between items-center py-3 border-b border-transparent">
-                <span className="flex items-center gap-2 text-sm text-[#626A78] dark:text-[#B4BFBA] font-semibold"><FiTrendingUp className="text-brand-500"/> Est. Interest</span>
+                <span className="flex items-center gap-2 text-sm text-[#626A78] dark:text-[#B4BFBA] font-semibold"><TrendingUp className="text-brand-500"/> Est. Interest</span>
                 <span className="font-bold text-[#1D293D] dark:text-white">{interestRate.toFixed(2)}% p.a</span>
               </div>
             </div>
 
             <button onClick={handleSearch} className="w-full bg-[#0E9B00] text-white font-bold rounded-xl py-4 shadow-[0_4px_14px_rgba(14,155,0,0.3)] hover:bg-[#0c8a00] hover:-translate-y-0.5 transition-all flex items-center justify-center gap-2 text-lg">
-              <FiSearch /> Find Affordable Homes
+              <Search /> Find Affordable Homes
             </button>
           </div>
         </div>

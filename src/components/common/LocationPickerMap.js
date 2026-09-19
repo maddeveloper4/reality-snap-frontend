@@ -1,7 +1,8 @@
+import { MapPin, Crosshair } from 'lucide-react';
 import React, { useState, useCallback } from 'react';
 import Map, { Marker, NavigationControl } from 'react-map-gl/maplibre';
 import * as maplibregl from 'maplibre-gl';
-import { FiMapPin, FiCrosshair } from 'react-icons/fi';
+
 import { toast } from 'react-hot-toast';
 
 if (typeof window !== 'undefined') {
@@ -64,7 +65,7 @@ export default function LocationPickerMap({ coordinates, onLocationChange }) {
         interactiveLayerIds={[]}
       >
         <NavigationControl position="bottom-right" />
-        
+
         {marker && (
           <Marker
             longitude={marker.lng}
@@ -74,7 +75,7 @@ export default function LocationPickerMap({ coordinates, onLocationChange }) {
             anchor="bottom"
           >
             <div className="text-red-500 drop-shadow-md cursor-pointer -mt-4">
-              <FiMapPin size={36} className="fill-red-500 text-white stroke-white stroke-2" />
+              <MapPin size={36} className="fill-red-500 text-white stroke-white stroke-2" />
             </div>
           </Marker>
         )}
@@ -85,14 +86,14 @@ export default function LocationPickerMap({ coordinates, onLocationChange }) {
         onClick={locateMe}
         className="absolute top-4 right-4 bg-white dark:bg-[#14223A] hover:bg-slate-50 dark:hover:bg-[#112240]/80 text-slate-700 dark:text-white px-4 py-2.5 rounded-full shadow-md border border-slate-200 dark:border-white/5 transition-all z-10 flex items-center gap-2 font-bold text-sm"
       >
-        <FiCrosshair size={18} className="text-[#0E9B00]" />
+        <Crosshair size={18} className="text-[#0E9B00]" />
         <span className="hidden sm:inline">Locate Me</span>
       </button>
 
       {!marker && (
         <div className="absolute inset-x-0 bottom-6 flex justify-center pointer-events-none">
           <div className="bg-slate-900/90 text-white px-5 py-2.5 rounded-full text-sm font-medium shadow-xl pointer-events-auto backdrop-blur-sm border border-white/10 flex items-center gap-2">
-            <FiMapPin size={16} /> Click anywhere on the map to drop a pin
+            <MapPin size={16} /> Click anywhere on the map to drop a pin
           </div>
         </div>
       )}

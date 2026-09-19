@@ -1,9 +1,9 @@
+import { Send, MessageSquare, User, Info, Paperclip, X, File } from 'lucide-react';
 import { useState, useEffect, useRef } from 'react';
 import { useAuth } from '@/context/AuthContext';
 import { chatAPI } from '@/services/api';
 import { useSocket } from '@/hooks/useSocket';
 
-import { FiSend, FiMessageSquare, FiUser, FiInfo, FiPaperclip, FiX, FiFile } from 'react-icons/fi';
 import toast from 'react-hot-toast';
 
 export default function ChatInboxPage() {
@@ -74,10 +74,10 @@ export default function ChatInboxPage() {
       const { data } = await chatAPI.getMessages(conversationId);
       // Backend should ideally return messages ascending, if not we might need to reverse
       setMessages(data.data || []);
-      
+
       // Mark as read
       await chatAPI.markAsRead(conversationId);
-      
+
       // Update local unread count
       setConversations(prev => prev.map(c => 
         c._id === conversationId ? { ...c, unreadCount: 0 } : c
@@ -141,15 +141,15 @@ export default function ChatInboxPage() {
 
   return (
     <div className="h-full flex flex-col lg:flex-row bg-white dark:bg-[#14223A] overflow-hidden border-t border-slate-200 dark:border-white/5">
-      
+
         {/* Sidebar - Conversation List */}
         <div className="w-full md:w-80 border-r border-slate-200 dark:border-white/5 flex flex-col h-full bg-slate-50 dark:bg-[#14223A]/50">
             <div className="p-4 border-b border-slate-200 dark:border-white/5">
               <h2 className="text-xl font-bold text-slate-900 dark:text-[#F5F7F6] flex items-center gap-2">
-                <FiMessageSquare /> Messages
+                <MessageSquare /> Messages
               </h2>
             </div>
-            
+
             <div className="flex-1 overflow-y-auto">
               {loading ? (
                 <div className="p-4 space-y-3">
@@ -160,7 +160,7 @@ export default function ChatInboxPage() {
                   {conversations.map((conv) => {
                     const otherUser = getOtherParticipant(conv);
                     const isUnread = conv.unreadCount > 0;
-                    
+
                     return (
                       <button 
                         key={conv._id}
@@ -170,7 +170,7 @@ export default function ChatInboxPage() {
                         }`}
                       >
                         <div className="w-10 h-10 rounded-full bg-slate-200 dark:bg-slate-700 flex items-center justify-center flex-shrink-0 text-slate-500 dark:text-[#B4BFBA] font-bold overflow-hidden">
-                          {otherUser?.avatar ? <img src={otherUser.avatar} className="w-full h-full object-cover" /> : <FiUser />}
+                          {otherUser?.avatar ? <img src={otherUser.avatar} className="w-full h-full object-cover" /> : <User />}
                         </div>
                         <div className="flex-1 min-w-0">
                           <div className="flex justify-between items-baseline mb-1">
@@ -196,7 +196,7 @@ export default function ChatInboxPage() {
                 </div>
               ) : (
                 <div className="p-8 text-center text-slate-500 dark:text-[#B4BFBA]">
-                  <FiMessageSquare className="mx-auto mb-3 opacity-50" size={24} />
+                  <MessageSquare className="mx-auto mb-3 opacity-50" size={24} />
                   <p className="text-sm">No messages yet.</p>
                 </div>
               )}
@@ -214,7 +214,7 @@ export default function ChatInboxPage() {
                       {getOtherParticipant(activeConversation)?.avatar ? (
                         <img src={getOtherParticipant(activeConversation).avatar} className="w-full h-full object-cover" />
                       ) : (
-                        <FiUser />
+                        <User />
                       )}
                     </div>
                     <div>
@@ -229,7 +229,7 @@ export default function ChatInboxPage() {
                     </div>
                   </div>
                   <button className="p-2 text-slate-400 hover:text-slate-600 dark:text-[#B4BFBA] transition-colors">
-                    <FiInfo size={20} />
+                    <Info size={20} />
                   </button>
                 </div>
 
@@ -240,12 +240,12 @@ export default function ChatInboxPage() {
                     const prevSenderId = idx > 0 ? (typeof messages[idx - 1].sender === 'object' ? messages[idx - 1].sender?._id : messages[idx - 1].sender) : null;
                     const isMe = senderId === user?._id;
                     const showAvatar = idx === 0 || prevSenderId !== senderId;
-                    
+
                     return (
                       <div key={msg._id || idx} className={`flex gap-3 max-w-[80%] ${isMe ? 'ml-auto flex-row-reverse' : ''}`}>
                         {showAvatar ? (
                           <div className="w-8 h-8 rounded-full bg-slate-200 dark:bg-slate-700 flex items-center justify-center flex-shrink-0 text-slate-500 dark:text-[#B4BFBA] text-xs overflow-hidden mt-auto">
-                            {msg.sender?.avatar ? <img src={msg.sender.avatar} className="w-full h-full object-cover" /> : <FiUser />}
+                            {msg.sender?.avatar ? <img src={msg.sender.avatar} className="w-full h-full object-cover" /> : <User />}
                           </div>
                         ) : (
                           <div className="w-8 flex-shrink-0"></div>
@@ -258,12 +258,12 @@ export default function ChatInboxPage() {
                                   <a key={i} href={getFileUrl(att.url)} target="_blank" rel="noreferrer" className="block rounded-xl overflow-hidden border border-slate-200 dark:border-white/5 shadow-sm relative group">
                                     <img src={getFileUrl(att.url)} alt="Attachment" className="max-w-full h-auto max-h-48 object-contain bg-white dark:bg-[#14223A]" />
                                     <div className="absolute inset-0 bg-black/40 flex items-center justify-center opacity-0 group-hover:opacity-100 transition-opacity">
-                                      <FiInfo className="text-white" size={24} />
+                                      <Info className="text-white" size={24} />
                                     </div>
                                   </a>
                                 ) : (
                                   <a key={i} href={getFileUrl(att.url)} target="_blank" rel="noreferrer" className="flex items-center gap-2 p-3 rounded-xl bg-slate-100 dark:bg-[#14223A] border border-slate-200 dark:border-white/5 hover:bg-slate-200 dark:hover:bg-slate-700 transition-colors text-sm text-brand-600 font-medium">
-                                    <FiFile className="text-slate-500 dark:text-[#B4BFBA] shrink-0" size={18} />
+                                    <File className="text-slate-500 dark:text-[#B4BFBA] shrink-0" size={18} />
                                     <span className="truncate max-w-[200px]">{att.fileName || 'Download File'}</span>
                                   </a>
                                 )
@@ -296,13 +296,13 @@ export default function ChatInboxPage() {
                       {sending && uploadProgress > 0 && (
                         <div className="absolute left-0 top-0 bottom-0 bg-brand-100 dark:bg-brand-900/30 transition-all duration-300 -z-10" style={{ width: `${uploadProgress}%` }}></div>
                       )}
-                      <FiFile className="text-brand-600" />
+                      <File className="text-brand-600" />
                       <span className="truncate max-w-[200px]">{attachment.name}</span>
                       {sending ? (
                         <span className="text-xs text-brand-600 ml-2">{uploadProgress}%</span>
                       ) : (
                         <button type="button" onClick={() => setAttachment(null)} className="ml-2 p-0.5 text-slate-400 hover:text-red-500 transition-colors rounded-full hover:bg-slate-100 dark:hover:bg-slate-600">
-                          <FiX size={14} />
+                          <X size={14} />
                         </button>
                       )}
                     </div>
@@ -331,7 +331,7 @@ export default function ChatInboxPage() {
                       className="p-2.5 text-slate-400 hover:text-brand-600 hover:bg-brand-50 dark:hover:bg-brand-500/10 rounded-full transition-colors shrink-0"
                       title="Attach file"
                     >
-                      <FiPaperclip size={20} />
+                      <Paperclip size={20} />
                     </button>
                     <input
                       type="text"
@@ -348,7 +348,7 @@ export default function ChatInboxPage() {
                       {sending ? (
                         <div className="w-5 h-5 border-2 border-white border-t-transparent rounded-full animate-spin"></div>
                       ) : (
-                        <FiSend size={18} className="ml-1" />
+                        <Send size={18} className="ml-1" />
                       )}
                     </button>
                   </form>
@@ -357,7 +357,7 @@ export default function ChatInboxPage() {
             ) : (
               <div className="flex-1 flex flex-col items-center justify-center text-slate-400 p-8 text-center h-full">
                 <div className="w-16 h-16 rounded-full bg-slate-100 dark:bg-[#14223A] flex items-center justify-center mb-4">
-                  <FiMessageSquare size={28} />
+                  <MessageSquare size={28} />
                 </div>
                 <h3 className="text-lg font-medium text-slate-900 dark:text-[#F5F7F6] mb-2">Your Messages</h3>
                 <p className="text-sm max-w-sm">Select a conversation from the left to start chatting, or contact an agent from a property listing.</p>

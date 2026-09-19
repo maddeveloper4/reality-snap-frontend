@@ -1,6 +1,7 @@
+import { X, Check } from 'lucide-react';
 import React, { useState, useCallback } from 'react';
 import Cropper from 'react-easy-crop';
-import { FiX, FiCheck } from 'react-icons/fi';
+
 import { getCroppedImg } from '@/utils/canvasUtils';
 import toast from 'react-hot-toast';
 
@@ -22,7 +23,7 @@ export default function ImageCropperModal({
 
   const handleSave = async () => {
     if (!croppedAreaPixels || !imageSrc) return;
-    
+
     setIsProcessing(true);
     try {
       const croppedFile = await getCroppedImg(
@@ -30,7 +31,7 @@ export default function ImageCropperModal({
         croppedAreaPixels,
         `cropped-${Date.now()}.jpeg`
       );
-      
+
       if (croppedFile) {
         onCropComplete(croppedFile);
       }
@@ -50,7 +51,7 @@ export default function ImageCropperModal({
         <div className="flex justify-between items-center p-4 border-b border-slate-200 dark:border-white/5">
           <h3 className="text-lg font-bold text-slate-900 dark:text-white">Crop Image</h3>
           <button onClick={onClose} className="p-2 text-slate-400 hover:text-slate-600 dark:hover:text-slate-300 rounded-full transition-colors">
-            <FiX size={20} />
+            <X size={20} />
           </button>
         </div>
 
@@ -96,7 +97,7 @@ export default function ImageCropperModal({
               disabled={isProcessing}
               className="px-4 py-2 text-sm font-semibold text-white bg-brand-600 hover:bg-brand-700 rounded-xl transition-colors flex items-center gap-2 disabled:opacity-50"
             >
-              {isProcessing ? 'Processing...' : <><FiCheck /> Crop & Save</>}
+              {isProcessing ? 'Processing...' : <><Check /> Crop & Save</>}
             </button>
           </div>
         </div>

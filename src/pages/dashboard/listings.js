@@ -1,12 +1,13 @@
+import { DollarSign, Plus, Edit2, Trash2, Eye, Home, Star, Zap, UploadCloud, Image, X, RefreshCw } from 'lucide-react';
 import { useState, useEffect } from 'react';
 import Link from 'next/link';
 import { useRouter } from 'next/router';
 import { useAuth } from '@/context/AuthContext';
 import { propertyAPI, aiAPI, paymentAPI, uploadAPI } from '@/services/api';
 import { formatPrice } from '@/utils/cn';
-import { FiDollarSign, FiPlus, FiEdit2, FiTrash2, FiEye, FiHome,  FiStar, FiZap, FiUploadCloud, FiImage, FiX, FiRefreshCw } from 'react-icons/fi';
+
 import toast from 'react-hot-toast';
- 
+
 const loadRazorpay = () => {
   return new Promise((resolve) => {
     if (window.Razorpay) return resolve(true);
@@ -61,7 +62,7 @@ export default function DashboardListings() {
       if (typeof field === 'number') return field > 0;
       return !!field;
     }).length;
-    
+
     if (prop.media && (prop.media.length > 0 || prop.media.images?.length > 0)) count++;
     if (prop.location?.coordinates && (prop.location.coordinates[0] !== 0 || prop.location.coordinates[1] !== 0)) count++;
 
@@ -103,19 +104,19 @@ export default function DashboardListings() {
     if (!stagingFile) return toast.error('Please upload an image first.');
     if (!stagingForm.roomDescription || stagingForm.roomDescription.length < 3) return toast.error('Please provide a room description (min 3 chars).');
     setIsStaging(true);
-    
+
     try {
       const imgFd = new FormData();
-      imgFd.append('file', stagingFile);
-      const uploadRes = await uploadAPI.uploadSingle(imgFd);
-      const inputImageUrl = uploadRes.data?.data?.url || uploadRes.data?.url;
+      imgFd.append('images', stagingFile);
+      const uploadRes = await uploadAPI.propertyImages(imgFd);
+      const inputImageUrl = uploadRes.data?.data?.url || uploadRes.data?.url || uploadRes.data?.urls?.[0];
 
       const payload = {
         inputImageUrl,
         style: stagingForm.style,
         roomDescription: stagingForm.roomDescription,
       };
-      
+
       const { data } = await aiAPI.generateStaging(stagingProperty._id, payload);
       const resultUrl = data.data?.url || data.data?.imageUrl || data.url;
       if (resultUrl) {
@@ -223,7 +224,7 @@ export default function DashboardListings() {
               <p className="text-slate-500 dark:text-[#B4BFBA] mt-1">Manage and optimize your property portfolio</p>
             </div>
             <Link href="/dashboard/create-listing" className="bg-brand-600 text-white px-6 py-3 rounded-xl font-bold hover:bg-brand-700 transition flex items-center gap-2 shadow-lg shadow-brand-500/20">
-              <FiPlus /> Add Property
+              <Plus /> Add Property
             </Link>
           </div>
 
@@ -253,7 +254,7 @@ export default function DashboardListings() {
                           <div className="w-16 h-16 rounded-xl bg-slate-100 dark:bg-[#14223A] overflow-hidden shrink-0">
                             {property.media?.images?.[0] ? (
                               <img src={property.media.images[0].url} alt="" className="w-full h-full object-cover" />
-                            ) : <div className="w-full h-full flex items-center justify-center text-slate-400"><FiHome /></div>}
+                            ) : <div className="w-full h-full flex items-center justify-center text-slate-400"><Home /></div>}
                           </div>
                           <div>
                             <p className="font-bold text-slate-900 dark:text-[#F5F7F6] line-clamp-1">{property.title}</p>
@@ -334,8 +335,8 @@ export default function DashboardListings() {
                       </td>
                       <td className="p-4">
                         <div className="flex flex-col gap-1">
-                          <span className="text-sm font-medium"><FiEye className="inline mr-1 text-slate-400" /> {property.views || 0}</span>
-                          <span className="text-sm font-medium"><FiStar className="inline mr-1 text-brand-400" /> {property.saves || 0}</span>
+                          <span className="text-sm font-medium"><Eye className="inline mr-1 text-slate-400" /> {property.views || 0}</span>
+                          <span className="text-sm font-medium"><Star className="inline mr-1 text-brand-400" /> {property.saves || 0}</span>
                         </div>
                       </td>
                       <td className="p-4">
@@ -351,30 +352,30 @@ export default function DashboardListings() {
                           {property.status === 'expired' && (
                             <>
                               <button onClick={() => handleRenewProperty(property._id)} className="p-2 rounded-lg text-green-600 hover:bg-green-50 dark:hover:bg-green-900/30 font-bold text-xs" title="Renew Listing (extend same listing 45 days)">
-                                <span className="flex items-center gap-1"><FiRefreshCw size={14} /> Renew</span>
+                                <span className="flex items-center gap-1"><RefreshCw size={14} /> Renew</span>
                               </button>
                               <button onClick={() => handleRelistProperty(property._id)} className="p-2 rounded-lg text-blue-600 hover:bg-blue-50 dark:hover:bg-blue-900/30 font-bold text-xs" title="Relist (create fresh new listing)">
-                                <span className="flex items-center gap-1"><FiPlus size={14} /> Relist</span>
+                                <span className="flex items-center gap-1"><Plus size={14} /> Relist</span>
                               </button>
                             </>
                           )}
                           <Link href={`/properties/${property._id}`} className="p-2 rounded-lg text-slate-400 hover:text-brand-600 hover:bg-brand-50 dark:hover:bg-brand-900/30 transition" title="View">
-                            <FiEye size={18} />
+                            <Eye size={18} />
                           </Link>
                           <button onClick={() => { setStagingProperty(property); setShowStagingModal(true); }} className="p-2 text-purple-600 hover:bg-purple-50 dark:hover:bg-purple-900/20 rounded-lg tooltip-trigger" title="AI Virtual Staging">
-                            <FiImage size={18} />
+                            <Image size={18} />
                           </button>
                           <button onClick={() => { setBoostProperty(property); setShowBoostModal(true); }} className="p-2 text-amber-500 hover:bg-amber-50 dark:hover:bg-amber-900/20 rounded-lg tooltip-trigger" title="Boost Listing">
-                            <FiZap size={18} />
+                            <Zap size={18} />
                           </button>
                           <Link href={`/dashboard/create-auction?propertyId=${property._id}`} className="p-2 text-emerald-600 hover:bg-emerald-50 dark:hover:bg-emerald-900/20 rounded-lg tooltip-trigger" title="Create Auction">
-                            <FiDollarSign size={18} />
+                            <DollarSign size={18} />
                           </Link>
                           <Link href={`/dashboard/edit-listing/${property._id}`} className="p-2 text-brand-600 hover:bg-brand-50 dark:hover:bg-brand-900/20 rounded-lg" title="Edit Listing">
-                            <FiEdit2 size={18} />
+                            <Edit2 size={18} />
                           </Link>
                           <button onClick={() => handleDelete(property._id)} className="p-2 text-red-500 hover:bg-red-50 dark:hover:bg-red-900/20 rounded-lg" title="Delete Listing">
-                            <FiTrash2 size={18} />
+                            <Trash2 size={18} />
                           </button>
                         </div>
                       </td>
@@ -401,13 +402,13 @@ export default function DashboardListings() {
             <div className="flex justify-between items-center p-6 border-b border-slate-100 dark:border-white/5 bg-gradient-to-r from-purple-50 to-indigo-50 dark:from-slate-800 dark:to-slate-800">
               <div>
                 <h2 className="text-xl font-bold bg-clip-text text-transparent bg-gradient-to-r from-purple-600 to-indigo-600 flex items-center gap-2">
-                  <FiImage /> AI Virtual Staging
+                  <Image /> AI Virtual Staging
                 </h2>
                 <p className="text-sm text-slate-500 dark:text-[#B4BFBA] mt-1">Transform empty rooms into fully furnished spaces instantly.</p>
               </div>
-              <button onClick={() => { setShowStagingModal(false); setStagingResult(null); }} className="p-2 hover:bg-white dark:hover:bg-slate-700 rounded-full transition-colors"><FiX size={24} /></button>
+              <button onClick={() => { setShowStagingModal(false); setStagingResult(null); }} className="p-2 hover:bg-white dark:hover:bg-slate-700 rounded-full transition-colors"><X size={24} /></button>
             </div>
-            
+
             <div className="p-6">
               {!stagingResult ? (
                 <form onSubmit={handleGenerateStaging} className="space-y-6">
@@ -415,7 +416,7 @@ export default function DashboardListings() {
                     <label className="block text-sm font-bold mb-2 text-slate-700 dark:text-[#B4BFBA]">Upload Empty Room Image</label>
                     <label className="border-2 border-dashed border-slate-300 dark:border-slate-600 rounded-2xl p-8 flex flex-col items-center justify-center cursor-pointer hover:border-purple-400 hover:bg-purple-50/50 transition-colors">
                       <input type="file" accept="image/*" className="hidden" onChange={(e) => setStagingFile(e.target.files[0])} />
-                      <FiUploadCloud size={48} className="text-slate-400 mb-4" />
+                      <UploadCloud size={48} className="text-slate-400 mb-4" />
                       {stagingFile ? (
                         <p className="text-sm font-bold text-slate-700 dark:text-[#F5F7F6]">{stagingFile.name}</p>
                       ) : (
@@ -463,7 +464,7 @@ export default function DashboardListings() {
                       <img src={stagingResult} alt="AI Staged Room" className="w-full h-auto" />
                     ) : (
                       <div className="w-full h-64 flex flex-col items-center justify-center text-slate-400 bg-slate-100 dark:bg-[#14223A]">
-                        <FiImage size={48} className="mb-4 opacity-50" />
+                        <Image size={48} className="mb-4 opacity-50" />
                         <p className="font-medium text-sm">Image not available</p>
                       </div>
                     )}
@@ -484,8 +485,8 @@ export default function DashboardListings() {
         <div className="fixed inset-0 bg-slate-900/60 z-50 flex items-center justify-center p-4 backdrop-blur-sm">
           <div className="bg-white dark:bg-[#14223A] rounded-2xl w-full max-w-md overflow-hidden shadow-2xl">
             <div className="flex justify-between items-center p-4 border-b border-slate-100 dark:border-white/5">
-              <h2 className="text-lg font-bold flex items-center gap-2"><FiZap className="text-amber-500" /> Boost Listing</h2>
-              <button onClick={() => setShowBoostModal(false)} className="p-2 hover:bg-slate-100 dark:hover:bg-slate-700 rounded-full"><FiX /></button>
+              <h2 className="text-lg font-bold flex items-center gap-2"><Zap className="text-amber-500" /> Boost Listing</h2>
+              <button onClick={() => setShowBoostModal(false)} className="p-2 hover:bg-slate-100 dark:hover:bg-slate-700 rounded-full"><X /></button>
             </div>
             <div className="p-6">
               <p className="text-sm text-slate-500 dark:text-[#B4BFBA] mb-1">Boosting:</p>
@@ -510,7 +511,7 @@ export default function DashboardListings() {
                   ))}
                 </div>
                 <button type="submit" disabled={boosting} className="w-full py-3 bg-amber-500 hover:bg-amber-600 text-white font-bold rounded-xl disabled:opacity-50 flex items-center justify-center gap-2">
-                  <FiZap /> {boosting ? 'Processing...' : 'Boost Now'}
+                  <Zap /> {boosting ? 'Processing...' : 'Boost Now'}
                 </button>
               </form>
             </div>

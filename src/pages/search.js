@@ -1,9 +1,10 @@
+import { Search, Home, Briefcase, User, Bookmark } from 'lucide-react';
 import React, { useEffect, useState } from 'react';
 import { useRouter } from 'next/router';
 import Link from 'next/link';
 import { searchAPI, savedSearchAPI } from '@/services/api';
 import { useAuth } from '@/context/AuthContext';
-import { FiSearch, FiHome, FiBriefcase, FiUser, FiBookmark } from 'react-icons/fi';
+
 import { formatPrice } from '@/utils/cn';
 
 export default function GlobalSearch() {
@@ -73,7 +74,7 @@ export default function GlobalSearch() {
           <h1 className="text-3xl md:text-4xl font-bold text-white mb-6">Global Search</h1>
           <form onSubmit={handleSearch} className="flex flex-col sm:flex-row gap-2 max-w-2xl mx-auto">
             <div className="relative flex-1">
-              <FiSearch className="absolute left-4 top-1/2 -translate-y-1/2 text-slate-400 text-lg" />
+              <Search className="absolute left-4 top-1/2 -translate-y-1/2 text-slate-400 text-lg" />
               <input
                 type="text"
                 value={query}
@@ -107,7 +108,7 @@ export default function GlobalSearch() {
                 : 'bg-white dark:bg-[#14223A] border border-slate-200 dark:border-white/5 text-slate-600 dark:text-[#B4BFBA] hover:border-[#0E9B00] hover:text-[#0E9B00]'
             }`}
           >
-            <FiBookmark size={14} className={searchSaved ? 'fill-[#0E9B00]' : ''} />
+            <Bookmark size={14} className={searchSaved ? 'fill-[#0E9B00]' : ''} />
             {searchSaved ? 'Search Saved!' : savingSearch ? 'Saving...' : 'Save This Search'}
           </button>
         </div>
@@ -118,7 +119,7 @@ export default function GlobalSearch() {
           <div className="text-center py-20 text-slate-500 dark:text-[#B4BFBA]">Searching...</div>
         ) : (!results.properties?.length && !results.projects?.length && !results.builders?.length) && query ? (
           <div className="text-center py-20 text-slate-500 dark:text-[#B4BFBA]">
-            <FiSearch className="mx-auto text-5xl mb-4 opacity-20" />
+            <Search className="mx-auto text-5xl mb-4 opacity-20" />
             <h3 className="text-xl font-medium text-slate-700 dark:text-[#F5F7F6]">No results found for "{query}"</h3>
             <p className="mt-2">Try adjusting your search keywords.</p>
           </div>
@@ -128,7 +129,7 @@ export default function GlobalSearch() {
             {results.properties?.length > 0 && (
               <section>
                 <div className="flex items-center gap-2 mb-4 border-b border-slate-200 dark:border-white/5 pb-2">
-                  <FiHome className="text-brand-600" size={20} />
+                  <Home className="text-brand-600" size={20} />
                   <h2 className="text-xl font-bold text-slate-900 dark:text-[#F5F7F6]">Properties</h2>
                 </div>
                 <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
@@ -152,7 +153,7 @@ export default function GlobalSearch() {
             {results.projects?.length > 0 && (
               <section>
                 <div className="flex items-center gap-2 mb-4 border-b border-slate-200 dark:border-white/5 pb-2">
-                  <FiBriefcase className="text-brand-600" size={20} />
+                  <Briefcase className="text-brand-600" size={20} />
                   <h2 className="text-xl font-bold text-slate-900 dark:text-[#F5F7F6]">Projects</h2>
                 </div>
                 <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
@@ -175,7 +176,7 @@ export default function GlobalSearch() {
             {results.builders?.length > 0 && (
               <section>
                 <div className="flex items-center gap-2 mb-4 border-b border-slate-200 dark:border-white/5 pb-2">
-                  <FiUser className="text-brand-600" size={20} />
+                  <User className="text-brand-600" size={20} />
                   <h2 className="text-xl font-bold text-slate-900 dark:text-[#F5F7F6]">Builders & Agents</h2>
                 </div>
                 <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">

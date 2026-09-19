@@ -1,5 +1,6 @@
+import { MessageCircle, X } from 'lucide-react';
 import React, { useState } from 'react';
-import { FiMessageCircle, FiX } from 'react-icons/fi';
+
 import { qaAPI } from '@/services/api';
 import toast from 'react-hot-toast';
 
@@ -11,7 +12,7 @@ export default function PropertyQA({ propertyId, questions = [], onQuestionAdded
   const handleSubmit = async (e) => {
     e.preventDefault();
     if (!questionText.trim()) return;
-    
+
     try {
       setSubmitting(true);
       await qaAPI.askQuestion({ 
@@ -42,7 +43,7 @@ export default function PropertyQA({ propertyId, questions = [], onQuestionAdded
             </button>
           )}
         </div>
-        
+
         {questions && questions.length > 0 ? (
           <div className="overflow-x-auto">
             <table className="w-full text-left border-collapse">
@@ -83,7 +84,7 @@ export default function PropertyQA({ propertyId, questions = [], onQuestionAdded
         ) : (
           <div className="py-12 flex flex-col items-center justify-center text-center bg-slate-50 dark:bg-[#14223A]/50 rounded-xl border border-slate-100 dark:border-white/5/50 border-dashed">
             <div className="w-16 h-16 bg-[#ECFCE6] dark:bg-[#0E9B00]/10 rounded-full flex items-center justify-center mb-4">
-              <FiMessageCircle size={28} className="text-[#0E9B00]" />
+              <MessageCircle size={28} className="text-[#0E9B00]" />
             </div>
             <h4 className="text-lg font-bold text-slate-900 dark:text-[#F5F7F6] mb-2">No Questions Yet</h4>
             <p className="text-sm text-slate-500 max-w-sm mb-6">
@@ -103,12 +104,12 @@ export default function PropertyQA({ propertyId, questions = [], onQuestionAdded
         <div className="fixed inset-0 z-[9999] flex items-center justify-center p-4 bg-black/50 backdrop-blur-sm">
           <div className="bg-white dark:bg-[#14223A] rounded-[24px] w-full max-w-md p-8 relative shadow-2xl animate-fade-in-up">
             <button onClick={() => setShowModal(false)} className="absolute top-6 right-6 text-slate-400 hover:text-[#1D293D] dark:hover:text-white transition-colors">
-              <FiX size={24} />
+              <X size={24} />
             </button>
-            
+
             <h3 className="text-2xl font-bold text-[#1D293D] dark:text-[#F5F7F6] mb-2">Ask a Question</h3>
             <p className="text-slate-500 mb-6 text-sm">Have a question about this property? Ask below and the owner will respond.</p>
-            
+
             <form onSubmit={handleSubmit}>
               <div className="mb-6">
                 <label className="block text-sm font-bold text-slate-700 dark:text-[#B4BFBA] mb-2">Your Question</label>
@@ -121,7 +122,7 @@ export default function PropertyQA({ propertyId, questions = [], onQuestionAdded
                   required
                 />
               </div>
-              
+
               <button 
                 type="submit" 
                 disabled={submitting || !questionText.trim()}

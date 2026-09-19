@@ -1,9 +1,9 @@
+import { Map, Activity, Filter } from 'lucide-react';
 import { useState, useEffect } from 'react';
 import Head from 'next/head';
 import dynamic from 'next/dynamic';
 import { analyticsAPI } from '@/services/api';
 import Navbar from '@/components/layout/Navbar';
-import { FiMap, FiActivity, FiFilter } from 'react-icons/fi';
 
 const HotspotsMap = dynamic(() => import('@/components/map/HotspotsMap'), {
   ssr: false,
@@ -46,14 +46,14 @@ export default function HotspotsPage() {
         <div className="bg-white dark:bg-[#14223A] border-b border-slate-200 dark:border-white/5 px-6 py-4 flex flex-col sm:flex-row justify-between items-start sm:items-center gap-4">
           <div>
             <h1 className="text-2xl font-bold text-slate-900 dark:text-[#F5F7F6] flex items-center gap-2">
-              <FiMap className="text-brand-500" /> Market Heatmap
+              <Map className="text-brand-500" /> Market Heatmap
             </h1>
             <p className="text-sm text-slate-500 dark:text-[#B4BFBA] mt-1">Discover high-demand localities based on buyer activity and listings.</p>
           </div>
-          
+
           <div className="flex items-center gap-3 z-10">
             <div className="relative">
-              <FiFilter className="absolute left-3 top-1/2 -translate-y-1/2 text-slate-400" />
+              <Filter className="absolute left-3 top-1/2 -translate-y-1/2 text-slate-400" />
               <select 
                 value={city} 
                 onChange={(e) => setCity(e.target.value)}
@@ -69,13 +69,13 @@ export default function HotspotsPage() {
 
         <div className="flex-1 relative bg-slate-900">
           <HotspotsMap hotspots={hotspots} />
-          
+
           {loading && (
             <div className="absolute top-4 left-1/2 -translate-x-1/2 z-[400] bg-white dark:bg-[#101D33] backdrop-blur-sm px-4 py-2 rounded-full shadow-lg flex items-center gap-2 text-sm font-semibold text-brand-600">
-              <FiActivity className="animate-pulse" /> Analyzing Market Data...
+              <Activity className="animate-pulse" /> Analyzing Market Data...
             </div>
           )}
-          
+
           {/* Legend */}
           <div className="absolute bottom-6 right-6 z-[400] bg-white dark:bg-[#101D33] backdrop-blur-sm p-4 rounded-xl shadow-xl border border-slate-200 dark:border-white/5 w-48">
             <h4 className="text-xs font-bold text-slate-400 uppercase tracking-wider mb-3">Demand Heat Level</h4>

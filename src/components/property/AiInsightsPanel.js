@@ -1,4 +1,4 @@
-import { FiTrendingUp, FiShield, FiCompass, FiPieChart } from 'react-icons/fi';
+import { TrendingUp, Shield, Compass, PieChart } from 'lucide-react';
 
 export default function AiInsightsPanel({ investmentScore, growthPrediction, legalAnalysis, vastuAnalysis }) {
   // Gracefully handle missing data
@@ -22,7 +22,7 @@ export default function AiInsightsPanel({ investmentScore, growthPrediction, leg
           <div className="p-5 rounded-2xl bg-slate-50 dark:bg-[#14223A]/50 border border-slate-100 dark:border-white/5">
             <div className="flex justify-between items-start mb-3">
               <div className="flex items-center gap-2 text-indigo-600 dark:text-indigo-400">
-                <FiPieChart size={18} />
+                <PieChart size={18} />
                 <span className="font-bold text-sm">Investment Score</span>
               </div>
               <div className="bg-indigo-100 dark:bg-indigo-900/50 text-indigo-700 dark:text-indigo-300 px-3 py-1 rounded-full text-xs font-bold">
@@ -43,7 +43,7 @@ export default function AiInsightsPanel({ investmentScore, growthPrediction, leg
           <div className="p-5 rounded-2xl bg-slate-50 dark:bg-[#14223A]/50 border border-slate-100 dark:border-white/5">
             <div className="flex justify-between items-start mb-3">
               <div className="flex items-center gap-2 text-emerald-600 dark:text-emerald-400">
-                <FiTrendingUp size={18} />
+                <TrendingUp size={18} />
                 <span className="font-bold text-sm">Appreciation Forecast</span>
               </div>
               <div className="bg-emerald-100 dark:bg-emerald-900/50 text-emerald-700 dark:text-emerald-300 px-3 py-1 rounded-full text-xs font-bold">
@@ -68,7 +68,7 @@ export default function AiInsightsPanel({ investmentScore, growthPrediction, leg
           <div className="p-5 rounded-2xl bg-slate-50 dark:bg-[#14223A]/50 border border-slate-100 dark:border-white/5">
             <div className="flex justify-between items-start mb-3">
               <div className="flex items-center gap-2 text-blue-600 dark:text-blue-400">
-                <FiShield size={18} />
+                <Shield size={18} />
                 <span className="font-bold text-sm">Legal & Compliance Check</span>
               </div>
               {legalAnalysis.verified ? (
@@ -96,7 +96,7 @@ export default function AiInsightsPanel({ investmentScore, growthPrediction, leg
           <div className="p-5 rounded-2xl bg-slate-50 dark:bg-[#14223A]/50 border border-slate-100 dark:border-white/5">
             <div className="flex justify-between items-start mb-3">
               <div className="flex items-center gap-2 text-orange-600 dark:text-orange-400">
-                <FiCompass size={18} />
+                <Compass size={18} />
                 <span className="font-bold text-sm">Vastu Shastra Score</span>
               </div>
               <div className="bg-orange-100 dark:bg-orange-900/50 text-orange-700 dark:text-orange-300 px-3 py-1 rounded-full text-xs font-bold">

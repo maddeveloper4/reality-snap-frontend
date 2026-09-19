@@ -1,3 +1,4 @@
+import { Plus, Trash2, Edit2, Eye } from 'lucide-react';
 import { useEffect, useState } from 'react';
 import { useRouter } from 'next/router';
 import Link from 'next/link';
@@ -5,12 +6,11 @@ import { useAuth } from '@/context/AuthContext';
 import Navbar from '@/components/layout/Navbar';
 import { magazineAPI } from '@/services/api';
 import toast from 'react-hot-toast';
-import { FiPlus, FiTrash2, FiEdit2, FiEye } from 'react-icons/fi';
 
 export default function MagazineCMS() {
   const router = useRouter();
   const { user, loading: authLoading } = useAuth();
-  
+
   const [articles, setArticles] = useState([]);
   const [loading, setLoading] = useState(true);
 
@@ -51,7 +51,7 @@ export default function MagazineCMS() {
   return (
     <div className="min-h-screen bg-slate-50 dark:bg-[#14223A] flex flex-col">
       <div className="flex-1 max-w-7xl w-full mx-auto flex flex-col md:flex-row">
-                
+
         <main className="flex-1 p-6 md:p-10 border-l border-slate-200 dark:border-white/5">
           <div className="max-w-5xl mx-auto">
             <div className="flex justify-between items-end mb-8">
@@ -63,10 +63,10 @@ export default function MagazineCMS() {
                 href="/dashboard/magazine/create"
                 className="bg-brand-600 hover:bg-brand-700 text-white px-5 py-2.5 rounded-xl text-sm font-bold flex items-center gap-2 transition-colors shadow-sm"
               >
-                <FiPlus /> New Article
+                <Plus /> New Article
               </Link>
             </div>
-            
+
             <div className="bg-white dark:bg-[#14223A] rounded-2xl border border-slate-200 dark:border-white/5 shadow-sm overflow-hidden">
               <div className="overflow-x-auto">
                 <table className="w-full text-left border-collapse">
@@ -110,13 +110,13 @@ export default function MagazineCMS() {
                           </td>
                           <td className="p-4 flex items-center justify-end gap-2">
                             <a href={`/magazine/${article.slug}`} target="_blank" rel="noopener noreferrer" className="p-2 text-slate-400 hover:text-brand-600 bg-white dark:bg-[#14223A] border border-slate-200 dark:border-white/5 rounded-lg shadow-sm transition-colors" title="View Public Page">
-                              <FiEye size={14} />
+                              <Eye size={14} />
                             </a>
                             <Link href={`/dashboard/magazine/${article._id}`} className="p-2 text-slate-400 hover:text-brand-600 bg-white dark:bg-[#14223A] border border-slate-200 dark:border-white/5 rounded-lg shadow-sm transition-colors" title="Edit">
-                              <FiEdit2 size={14} />
+                              <Edit2 size={14} />
                             </Link>
                             <button onClick={() => handleDelete(article._id)} className="p-2 text-slate-400 hover:text-red-600 bg-white dark:bg-[#14223A] border border-slate-200 dark:border-white/5 rounded-lg shadow-sm transition-colors" title="Delete">
-                              <FiTrash2 size={14} />
+                              <Trash2 size={14} />
                             </button>
                           </td>
                         </tr>

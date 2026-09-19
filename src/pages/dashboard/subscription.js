@@ -1,10 +1,11 @@
+import { BarChart2, Users, Settings, List, DollarSign, Plus, Edit2, Trash2, Eye, Home, Heart, Phone, Mail, Download, Filter, Check, Star, Zap, Award, Lock, Bell, MoreVertical, MapPin, CheckCircle, Clock, Search, ChevronDown, UploadCloud } from 'lucide-react';
 import { useState, useEffect } from 'react';
 import Link from 'next/link';
 import { useRouter } from 'next/router';
 import { useAuth } from '@/context/AuthContext';
 import { paymentAPI } from '@/services/api';
 import { formatPrice } from '@/utils/cn';
-import { FiBarChart2, FiUsers, FiSettings, FiList, FiDollarSign, FiPlus, FiEdit2, FiTrash2, FiEye, FiHome, FiHeart, FiPhone, FiMail, FiDownload, FiFilter, FiCheck, FiStar, FiZap, FiAward, FiLock, FiBell, FiMoreVertical, FiMapPin, FiCheckCircle, FiClock, FiSearch, FiChevronDown, FiUploadCloud } from 'react-icons/fi';
+
 import toast from 'react-hot-toast';
 
 const loadRazorpay = () => {
@@ -18,7 +19,7 @@ const loadRazorpay = () => {
   });
 };
 
-const planIcons = { free: FiStar, silver: FiZap, gold: FiAward, platinum: FiAward };
+const planIcons = { free: Star, silver: Zap, gold: Award, platinum: Award };
 const planColors = {
   free: { icon: 'text-slate-500 dark:text-[#B4BFBA]', border: 'border-slate-500' },
   silver: { icon: 'text-ink-500', border: 'border-ink-500' },
@@ -69,7 +70,7 @@ export default function DashboardSubscription() {
         state: user?.state || undefined
       });
       const order = data?.data || data;
-      
+
       const options = {
         key: order.keyId || process.env.NEXT_PUBLIC_RAZORPAY_KEY_ID,
         amount: (order.amount || 0) * 100, // Amount in paise
@@ -134,75 +135,18 @@ export default function DashboardSubscription() {
 
   const downloadInvoice = async (transactionId) => {
     try {
-      const res = await paymentAPI.getInvoice(transactionId);
-      const invoice = res.data.data;
-      
-      const { jsPDF } = await import('jspdf');
-      const doc = new jsPDF();
-      
-      doc.setFontSize(22);
-      doc.text('TAX INVOICE', 105, 20, { align: 'center' });
-      
-      doc.setFontSize(12);
-      doc.text(`Invoice Number: ${invoice.invoiceNumber}`, 20, 40);
-      doc.text(`Date: ${new Date(invoice.invoiceDate).toLocaleDateString()}`, 20, 48);
-      doc.text(`Payment Gateway: ${invoice.paymentGateway?.toUpperCase() || 'N/A'}`, 20, 56);
-      doc.text(`Status: ${invoice.status?.toUpperCase() || 'N/A'}`, 20, 64);
-      
-      doc.setFontSize(14);
-      doc.text('Seller Details:', 20, 80);
-      doc.setFontSize(11);
-      doc.text(invoice.sellerDetails?.companyName || 'Realto', 20, 88);
-      doc.text(`GSTIN: ${invoice.sellerDetails?.gstin || 'N/A'}`, 20, 96);
-      const addressLines = doc.splitTextToSize(invoice.sellerDetails?.registeredAddress || '', 80);
-      doc.text(addressLines, 20, 104);
-      
-      doc.setFontSize(14);
-      doc.text('Bill To:', 120, 80);
-      doc.setFontSize(11);
-      doc.text(invoice.buyerDetails?.name || 'Customer', 120, 88);
-      doc.text(invoice.buyerDetails?.email || '', 120, 96);
-      
-      doc.line(20, 125, 190, 125);
-      
-      let y = 132;
-      doc.setFontSize(12);
-      doc.text('Description', 20, y);
-      doc.text('Amount', 170, y);
-      
-      doc.line(20, 137, 190, 137);
-      
-      y = 145;
-      doc.setFontSize(10);
-      if (invoice.lineItems && invoice.lineItems.length > 0) {
-        invoice.lineItems.forEach(item => {
-          const textLines = doc.splitTextToSize(item.description, 140);
-          doc.text(textLines, 20, y);
-          doc.text(`INR ${item.totalAmount}`, 170, y);
-          y += (textLines.length * 6) + 4;
-        });
-      }
-      
-      doc.line(20, y, 190, y);
-      
-      y += 10;
-      doc.setFontSize(12);
-      doc.text('Summary', 120, y);
-      y += 8;
-      doc.setFontSize(10);
-      if (invoice.financialSummary) {
-        doc.text('Base Amount:', 120, y); doc.text(`INR ${invoice.financialSummary.baseAmount}`, 170, y); y += 6;
-        if (invoice.financialSummary.discountAmount > 0) {
-          doc.text('Discount:', 120, y); doc.text(`- INR ${invoice.financialSummary.discountAmount}`, 170, y); y += 6;
-        }
-        doc.text('Total Tax:', 120, y); doc.text(`INR ${invoice.financialSummary.totalTax}`, 170, y); y += 8;
-        doc.setFontSize(12);
-        doc.text('Grand Total:', 120, y); doc.text(`INR ${invoice.financialSummary.grandTotal}`, 170, y);
-      }
-      
-      doc.save(`${invoice.invoiceNumber}.pdf`);
+      toast.loading('Generating invoice PDF...', { id: 'pdf-toast' });
+      const res = await paymentAPI.getInvoice(transactionId, { responseType: 'blob' });
+      const url = window.URL.createObjectURL(new Blob([res.data], { type: 'application/pdf' }));
+      const link = document.createElement('a');
+      link.href = url;
+      link.setAttribute('download', `invoice-${transactionId}.pdf`);
+      document.body.appendChild(link);
+      link.click();
+      toast.success('Invoice downloaded successfully!', { id: 'pdf-toast' });
     } catch (err) {
       console.error('Failed to download invoice:', err);
+      toast.error('Failed to download invoice', { id: 'pdf-toast' });
     }
   };
 
@@ -211,7 +155,7 @@ export default function DashboardSubscription() {
   return (
     <div className="min-h-screen bg-slate-50 dark:bg-[var(--background)]">
       <div className="flex flex-col lg:flex-row gap-8 px-4 lg:px-8 py-8 max-w-7xl mx-auto">
-        
+
         <main className="flex-1 p-6">
           <h1 className="text-2xl font-bold text-slate-900 dark:text-[#F5F7F6] mb-6">Subscription</h1>
 
@@ -236,7 +180,7 @@ export default function DashboardSubscription() {
                 <div className="mt-4 grid sm:grid-cols-2 gap-2">
                   {Object.entries(subscription.features).map(([key, val]) => (
                     <div key={key} className="flex items-center gap-2 text-sm text-slate-600 dark:text-[#B4BFBA]">
-                      <FiCheck className="text-green-500" size={14} />
+                      <Check className="text-green-500" size={14} />
                       <span className="capitalize">{key.replace(/([A-Z])/g, ' $1')}: {typeof val === 'boolean' ? (val ? 'Yes' : 'No') : val}</span>
                     </div>
                   ))}
@@ -258,7 +202,7 @@ export default function DashboardSubscription() {
                   <ul className="mt-4 space-y-2 text-sm">
                     {plan.features && Object.entries(plan.features).slice(0, 5).map(([key, val]) => (
                       <li key={key} className="flex items-center gap-2 text-slate-600 dark:text-[#B4BFBA]">
-                        <FiCheck className="text-green-500 flex-shrink-0" size={12} />
+                        <Check className="text-green-500 flex-shrink-0" size={12} />
                         <span className="capitalize">{key.replace(/([A-Z])/g, ' $1')}: {typeof val === 'boolean' ? (val ? 'Yes' : 'No') : val}</span>
                       </li>
                     ))}
@@ -310,7 +254,7 @@ export default function DashboardSubscription() {
                           )}
                           {(h.status === 'captured' || h.status === 'success' || h.status === 'refund_requested' || h.status === 'refunded') && (
                             <button onClick={() => downloadInvoice(h._id)} className="text-slate-500 dark:text-[#B4BFBA] hover:text-brand-600 transition-colors" title="Download Invoice">
-                              <FiDownload size={16} />
+                              <Download size={16} />
                             </button>
                           )}
                         </div>

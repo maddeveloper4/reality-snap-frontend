@@ -1,6 +1,7 @@
+import { ArrowRight } from 'lucide-react';
 import React from 'react';
 import Link from 'next/link';
-import { FiArrowRight } from 'react-icons/fi';
+
 import ImageWithFallback from '@/components/common/ImageWithFallback';
 
 const BedIcon = ({ className }) => (
@@ -30,7 +31,7 @@ const HouseIcon = ({ className }) => (
 export default function NewDevelopmentsSection({ properties = [] }) {
   // Ensure properties is an array
   const safeProperties = Array.isArray(properties) ? properties : [];
-  
+
   // Map API fields to UI properties, fallback to defaults for missing fields
   const displayProperties = safeProperties.map(p => ({
     id: p._id || p.id,
@@ -53,10 +54,10 @@ export default function NewDevelopmentsSection({ properties = [] }) {
             </p>
           </div>
           <Link href="/properties" className="text-brand-600 font-semibold hover:text-brand-700 items-center gap-1 hidden md:flex">
-            View All <FiArrowRight />
+            View All <ArrowRight />
           </Link>
         </div>
-        
+
         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
           {displayProperties.slice(0, 3).map(p => {
             const displayPrice = p.price >= 10000000 
@@ -87,19 +88,19 @@ export default function NewDevelopmentsSection({ properties = [] }) {
               <div className="pt-5 flex-1 flex flex-col min-w-0">
                 <h3 className="font-[800] text-[#0A1F46] dark:text-[#F5F7F6] text-[17px] mb-1.5 truncate">{p.title}</h3>
                 <p className="text-[12px] text-[#A9AFBA] dark:text-[#B4BFBA] mb-4 line-clamp-2 leading-snug font-[400]">A stunning {p.beds}-bedroom, {p.baths}-bathroom {(p.type || 'property').toLowerCase().replace(/_/g, ' ')} in a peaceful suburban neighborhood...</p>
-                
+
                 <div className="flex gap-2 mb-5">
-                  <span className="flex items-center gap-[3px] bg-white dark:bg-[#101D33] border border-white/10 px-[10.5px] py-[4.5px] rounded-[21px] text-[11px] font-[700] text-[#0D1931] dark:text-[#F5F7F6] h-[25px] whitespace-nowrap">
+                  <span className="flex items-center gap-[3px] bg-[#ECFCE6] dark:bg-[#14223A] px-[10.5px] py-[4.5px] rounded-[21px] text-[11px] font-[700] text-[#0A1F46] dark:text-[#F5F7F6] h-[25px] whitespace-nowrap">
                     <BedIcon className="text-[#222222] dark:text-[#F5F7F6]" /> {p.beds}
                   </span>
-                  <span className="flex items-center gap-[3px] bg-white dark:bg-[#101D33] border border-white/10 px-[10.5px] py-[4.5px] rounded-[21px] text-[11px] font-[700] text-[#0D1931] dark:text-[#F5F7F6] h-[25px] whitespace-nowrap">
+                  <span className="flex items-center gap-[3px] bg-[#ECFCE6] dark:bg-[#14223A] px-[10.5px] py-[4.5px] rounded-[21px] text-[11px] font-[700] text-[#0A1F46] dark:text-[#F5F7F6] h-[25px] whitespace-nowrap">
                     <BathIcon className="text-[#222222] dark:text-[#F5F7F6]" /> {p.baths}
                   </span>
                   <span className="flex items-center gap-[3px] bg-[#ECFCE6] dark:bg-[#14223A] px-[10.5px] py-[4.5px] rounded-[21px] text-[11px] font-[700] text-[#0A1F46] dark:text-[#F5F7F6] h-[25px] whitespace-nowrap capitalize">
                     <HouseIcon className="text-[#222222] dark:text-[#F5F7F6]" /> {p.type.replace(/_/g, ' ')}
                   </span>
                 </div>
-                
+
                 <div className="mt-auto flex justify-between items-center pt-2">
                   <div>
                     <p className="text-[11px] text-[#A9AFBA] font-[700] capitalize mb-0.5">Price</p>

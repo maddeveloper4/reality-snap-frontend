@@ -1,3 +1,4 @@
+import { Search, MapPin, Star, ChevronDown, Filter, X, Home, TrendingUp, Gavel } from 'lucide-react';
 import { useState, useEffect, useCallback } from 'react';
 import Link from 'next/link';
 import Head from 'next/head';
@@ -6,10 +7,6 @@ import { useLanguage } from '@/context/LanguageContext';
 import { useAuth } from '@/context/AuthContext';
 import { CITY } from '@/utils/locations';
 import FloatingSearchBar from '@/components/common/FloatingSearchBar';
-import {
-  FiSearch, FiMapPin, FiStar, FiChevronDown, FiFilter, FiX, FiHome, FiTrendingUp
-} from 'react-icons/fi';
-import { TbGavel } from 'react-icons/tb';
 
 export default function BrokersPage() {
   const { t } = useLanguage();
@@ -56,13 +53,11 @@ export default function BrokersPage() {
             <h1 className="text-4xl md:text-5xl font-bold text-white mb-4 drop-shadow-md">Find Expert Agents</h1>
             <p className="text-lg text-white/90 drop-shadow mb-8">Connect with verified agents who can help you buy, rent or sell perfect property.</p>
 
-
-
             {/* Integrated Search Bar */}
             <FloatingSearchBar>
               <form onSubmit={onSubmit} className="bg-white dark:bg-[#14223A] p-2 rounded-xl shadow-2xl w-full max-w-4xl flex flex-col md:flex-row items-center divide-y md:divide-y-0 md:divide-x divide-slate-200 mt-4">
                 <div className="flex-1 w-full flex items-center px-4 relative">
-                  <FiMapPin className="text-slate-400 absolute left-4" />
+                  <MapPin className="text-slate-400 absolute left-4" />
                   <input
                     type="text"
                     placeholder="Search by location"
@@ -72,7 +67,7 @@ export default function BrokersPage() {
                   />
                   {search && (
                     <button type="button" onClick={() => setSearch('')} className="absolute right-4 text-slate-400 hover:text-slate-600 dark:text-[#B4BFBA] focus:outline-none flex items-center justify-center p-1">
-                      <FiX size={16} />
+                      <X size={16} />
                     </button>
                   )}
                 </div>
@@ -83,7 +78,7 @@ export default function BrokersPage() {
                     <option value="residential" className="bg-white dark:bg-[#14223A] text-slate-900 dark:text-[#F5F7F6]">Residential</option>
                     <option value="commercial" className="bg-white dark:bg-[#14223A] text-slate-900 dark:text-[#F5F7F6]">Commercial</option>
                   </select>
-                  <FiChevronDown className="absolute right-4 top-1/2 -translate-y-1/2 text-slate-400 pointer-events-none" />
+                  <ChevronDown className="absolute right-4 top-1/2 -translate-y-1/2 text-slate-400 pointer-events-none" />
                 </div>
 
                 <div className="w-full md:w-48 relative px-2">
@@ -92,13 +87,13 @@ export default function BrokersPage() {
                     <option value="0-50L" className="bg-white dark:bg-[#14223A] text-slate-900 dark:text-[#F5F7F6]">Under 50L</option>
                     <option value="50L-1Cr" className="bg-white dark:bg-[#14223A] text-slate-900 dark:text-[#F5F7F6]">50L - 1Cr</option>
                   </select>
-                  <FiChevronDown className="absolute right-4 top-1/2 -translate-y-1/2 text-slate-400 pointer-events-none" />
+                  <ChevronDown className="absolute right-4 top-1/2 -translate-y-1/2 text-slate-400 pointer-events-none" />
                 </div>
 
                 <div className="p-2 w-full md:w-auto shrink-0 flex gap-2">
 
                   <button type="submit" className="flex-1 md:w-auto px-8 py-2.5 bg-transparent border-2 border-[#0E9B00] text-[#0E9B00] font-bold rounded-lg hover:bg-[#ECFCE6] transition-colors flex items-center justify-center gap-2">
-                    <FiSearch /> Search
+                    <Search /> Search
                   </button>
                 </div>
               </form>
@@ -113,19 +108,19 @@ export default function BrokersPage() {
           <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
             <div className="bg-white dark:bg-[#14223A] rounded-[20px] shadow-[0px_2px_8px_rgba(11,32,71,0.04)] border border-slate-100 dark:border-white/5 p-6 flex flex-col items-center text-center justify-center">
               <div className="w-12 h-12 rounded-full bg-[#ECFCE6] text-[#0E9B00] flex items-center justify-center mb-3">
-                <FiHome size={22} />
+                <Home size={22} />
               </div>
               <p className="font-bold text-[14px] text-[#1D293D] dark:text-[#F5F7F6] leading-snug">Looking to sell?<br />Get a free appraisal</p>
             </div>
             <div className="bg-white dark:bg-[#14223A] rounded-[20px] shadow-[0px_2px_8px_rgba(11,32,71,0.04)] border border-slate-100 dark:border-white/5 p-6 flex flex-col items-center text-center justify-center">
               <div className="w-12 h-12 rounded-full bg-[#ECFCE6] text-[#0E9B00] flex items-center justify-center mb-3">
-                <FiTrendingUp size={22} />
+                <TrendingUp size={22} />
               </div>
               <p className="font-bold text-[14px] text-[#1D293D] dark:text-[#F5F7F6] leading-snug">Follow your property<br />to understand its value</p>
             </div>
             <div className="bg-white dark:bg-[#14223A] rounded-[20px] shadow-[0px_2px_8px_rgba(11,32,71,0.04)] border border-slate-100 dark:border-white/5 p-6 flex flex-col items-center text-center justify-center">
               <div className="w-12 h-12 rounded-full bg-[#ECFCE6] text-[#0E9B00] flex items-center justify-center mb-3">
-                <TbGavel size={22} />
+                <Gavel size={22} />
               </div>
               <p className="font-bold text-[14px] text-[#1D293D] dark:text-[#F5F7F6] leading-snug">See recently sold<br />properties in your area</p>
             </div>
@@ -163,7 +158,7 @@ export default function BrokersPage() {
                   <div className="p-4 flex flex-col gap-[4px]">
                     <h3 className="font-bold text-[#1D293D] dark:text-[#F5F7F6] text-[18px] truncate">{agent.user?.name || 'Agent'}</h3>
                     <div className="flex items-center gap-1.5 text-[14px] text-[#626A78] dark:text-[#B4BFBA]">
-                      <FiStar className="text-[#FEB823] fill-[#FEB823]" size={14} />
+                      <Star className="text-[#FEB823] fill-[#FEB823]" size={14} />
                       <span className="font-bold text-[16px] text-[#1D293D] dark:text-[#F5F7F6]">
                         {(agent.reviewCount || 0) > 0 ? agent.rating?.toFixed(1) || '0.0' : '0.0'}
                       </span>

@@ -1,3 +1,4 @@
+import { Globe, Plus, Trash2, PlayCircle, CheckCircle } from 'lucide-react';
 import { useState, useEffect } from 'react';
 
 import AdminSidebar from '@/components/layout/AdminSidebar';
@@ -5,7 +6,6 @@ import Navbar from '@/components/layout/Navbar';
 import { useAuth } from '@/context/AuthContext';
 import { leadWebhookAPI } from '@/services/api';
 import toast from 'react-hot-toast';
-import { FiGlobe, FiPlus, FiTrash2, FiPlayCircle, FiCheckCircle } from 'react-icons/fi';
 
 export default function DashboardWebhooks() {
   const { user, loading: authLoading } = useAuth();
@@ -72,11 +72,11 @@ export default function DashboardWebhooks() {
     <div className="bg-white dark:bg-[#14223A] rounded-xl border border-slate-200 dark:border-white/5 overflow-hidden shadow-sm">
       <div className="p-6 border-b border-slate-200 dark:border-white/5 flex flex-col sm:flex-row justify-between items-start sm:items-center gap-4">
         <div>
-          <h2 className="text-lg font-semibold text-slate-900 dark:text-[#F5F7F6] flex items-center gap-2"><FiGlobe className="text-brand-600" /> Webhook Integrations</h2>
+          <h2 className="text-lg font-semibold text-slate-900 dark:text-[#F5F7F6] flex items-center gap-2"><Globe className="text-brand-600" /> Webhook Integrations</h2>
           <p className="text-sm text-slate-500 dark:text-[#B4BFBA] mt-1">Stream lead data in real-time to your CRM (Zapier, HubSpot, Salesforce).</p>
         </div>
         <button onClick={() => setFormOpen(!formOpen)} className="flex items-center gap-2 px-4 py-2 bg-brand-600 text-white rounded-lg text-sm font-medium hover:bg-brand-700 transition-colors">
-          <FiPlus /> Add Webhook
+          <Plus /> Add Webhook
         </button>
       </div>
 
@@ -113,7 +113,7 @@ export default function DashboardWebhooks() {
         ) : webhooks.length === 0 ? (
           <div className="p-12 text-center flex flex-col items-center justify-center">
              <div className="w-16 h-16 bg-slate-100 dark:bg-[#14223A] rounded-full flex items-center justify-center text-slate-400 mb-4">
-                <FiGlobe size={24} />
+                <Globe size={24} />
              </div>
              <p className="text-slate-500 dark:text-[#B4BFBA] max-w-sm">No webhooks configured yet. Click "Add Webhook" to start pushing leads directly to your CRM.</p>
           </div>
@@ -124,7 +124,7 @@ export default function DashboardWebhooks() {
                 <div className="flex-1 min-w-0">
                   <div className="flex items-center gap-3 mb-1">
                     <span className="font-bold text-slate-900 dark:text-[#F5F7F6] capitalize text-lg">{w.provider} Integration</span>
-                    {w.isActive && <span className="inline-flex items-center gap-1 text-[10px] font-bold uppercase tracking-wider text-green-700 bg-green-100 dark:bg-green-900/30 dark:text-green-400 px-2.5 py-1 rounded-full"><FiCheckCircle size={10}/> Active</span>}
+                    {w.isActive && <span className="inline-flex items-center gap-1 text-[10px] font-bold uppercase tracking-wider text-green-700 bg-green-100 dark:bg-green-900/30 dark:text-green-400 px-2.5 py-1 rounded-full"><CheckCircle size={10}/> Active</span>}
                   </div>
                   <p className="text-sm text-slate-500 dark:text-[#B4BFBA] truncate max-w-xl font-mono bg-slate-100 dark:bg-[#14223A] px-2 py-1 rounded inline-block mt-1" title={w.targetUrl}>{w.targetUrl}</p>
                   <div className="mt-3 flex flex-wrap gap-2">
@@ -133,10 +133,10 @@ export default function DashboardWebhooks() {
                 </div>
                 <div className="flex items-center gap-2 shrink-0">
                   <button onClick={() => handleTest(w._id)} className="flex items-center gap-1.5 px-3 py-1.5 text-sm font-medium text-brand-600 bg-brand-50 hover:bg-brand-100 dark:bg-brand-900/20 dark:hover:bg-brand-900/40 rounded-lg transition-colors border border-transparent hover:border-brand-200" title="Send Test Ping">
-                     <FiPlayCircle size={16} /> Test
+                     <PlayCircle size={16} /> Test
                   </button>
                   <button onClick={() => handleDelete(w._id)} className="p-2 text-red-500 hover:bg-red-50 dark:hover:bg-red-900/20 rounded-lg transition-colors" title="Delete Webhook">
-                     <FiTrash2 size={18} />
+                     <Trash2 size={18} />
                   </button>
                 </div>
               </div>

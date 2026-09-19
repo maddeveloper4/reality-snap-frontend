@@ -1,5 +1,6 @@
+import { Download, CheckCircle } from 'lucide-react';
 import React from 'react';
-import { FiDownload, FiCheckCircle } from 'react-icons/fi';
+
 import AuctionTimer from '@/components/auction/AuctionTimer';
 import { formatPrice } from '@/utils/cn';
 
@@ -71,7 +72,7 @@ export default function AuctionHighlights({
           ) : auction.status === 'completed' && (registration?.status === 'won' || auction?.winningBid?.bidder === user?._id) ? (
             registration?.escrowSettled ? (
               <button className="w-full h-[48px] flex justify-center items-center bg-slate-100 text-green-700 font-semibold text-[15px] rounded-[8px] gap-2 cursor-not-allowed border border-green-200" disabled>
-                <FiCheckCircle size={18} /> Escrow Settled
+                <CheckCircle size={18} /> Escrow Settled
               </button>
             ) : (
               <button className="w-full h-[48px] flex justify-center items-center bg-purple-600 text-white font-semibold text-[15px] rounded-[8px] gap-2 hover:bg-purple-700 transition-colors animate-pulse" onClick={onSettleEscrow}>
@@ -84,7 +85,7 @@ export default function AuctionHighlights({
             </button>
           ) : (
             <button className="w-full h-[48px] flex justify-center items-center bg-slate-100 text-slate-600 font-semibold text-[15px] rounded-[8px] gap-2 cursor-not-allowed border border-slate-200" disabled>
-              <FiCheckCircle size={18} className="text-green-600" /> {auction.status === 'completed' ? 'Auction Completed' : 'EMD Locked & Registered'}
+              <CheckCircle size={18} className="text-green-600" /> {auction.status === 'completed' ? 'Auction Completed' : 'EMD Locked & Registered'}
             </button>
           )
         ) : auction.status !== 'completed' ? (

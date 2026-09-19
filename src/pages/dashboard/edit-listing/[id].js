@@ -1,3 +1,4 @@
+import { ArrowLeft, ArrowRight, Upload, X, Lock, MapPin, Command, Star, CheckCircle, Shield, Zap, Check, UploadCloud } from 'lucide-react';
 import { useState, useEffect } from 'react';
 import { useRouter } from 'next/router';
 import dynamic from 'next/dynamic';
@@ -5,7 +6,7 @@ import { useAuth } from '@/context/AuthContext';
 import { propertyAPI, uploadAPI } from '@/services/api';
 import { HYDERABAD_LOCALITIES, CITY, STATE } from '@/utils/locations';
 import toast from 'react-hot-toast';
-import { FiArrowLeft, FiArrowRight, FiUpload, FiX, FiLock, FiMapPin, FiCommand, FiStar, FiCheckCircle, FiShield, FiZap, FiCheck, FiUploadCloud } from 'react-icons/fi';
+
 import { HighlightLocationIcon, HighlightLayoutIcon, HighlightLuxuryIcon, HighlightCheckIcon, HighlightShieldIcon, HighlightZapIcon } from '@/components/property/HighlightIcons';
 import ImageTermsModal from '@/components/common/ImageTermsModal';
 
@@ -138,10 +139,10 @@ export default function EditListingPage() {
     const validVideos = [];
     const allowedImageTypes = ['image/jpeg', 'image/png', 'image/webp'];
     const allowedVideoTypes = ['video/mp4'];
-    
+
     const MAX_IMAGE_SIZE = Number(process.env.NEXT_PUBLIC_MAX_FILE_SIZE_MB || 10) * 1024 * 1024;
     const MAX_VIDEO_SIZE = Number(process.env.NEXT_PUBLIC_MAX_VIDEO_SIZE_MB || 100) * 1024 * 1024;
-    
+
     for (const file of files) {
       if (allowedImageTypes.includes(file.type)) {
         if (file.size > MAX_IMAGE_SIZE) {
@@ -159,7 +160,7 @@ export default function EditListingPage() {
       }
       else toast.error(`File ${file.name} has an unsupported format and was skipped.`);
     }
-    
+
     setIsUploading(true);
     setUploadProgress(0);
 
@@ -208,7 +209,7 @@ export default function EditListingPage() {
         toast.error(err.response?.data?.message || 'Failed to upload videos', { id: toastId });
       }
     }
-    
+
     setIsUploading(false);
   };
 
@@ -233,16 +234,16 @@ export default function EditListingPage() {
     setLoading(true);
     try {
       let parcelPolygon = undefined;
-      
+
       if (form.rawPolygonPoints && form.rawPolygonPoints.length >= 3) {
         // Convert Leaflet [lat, lng] to MongoDB GeoJSON [lng, lat]
         const ring = form.rawPolygonPoints.map(p => [p[1], p[0]]);
-        
+
         // Ensure polygon is closed (first point matches last point)
         if (ring[0][0] !== ring[ring.length - 1][0] || ring[0][1] !== ring[ring.length - 1][1]) {
           ring.push([...ring[0]]);
         }
-        
+
         parcelPolygon = {
           type: 'Polygon',
           coordinates: [ring]
@@ -319,8 +320,7 @@ export default function EditListingPage() {
   return (
     <div className="min-h-screen bg-slate-50 dark:bg-[var(--background)]">
       <div className="flex flex-col lg:flex-row gap-8 px-4 lg:px-8 py-8 max-w-7xl mx-auto">
-        
-        
+
         {isFetching ? (
           <main className="flex-1 p-6 lg:p-8 flex items-center justify-center">
             <div className="w-10 h-10 border-4 border-slate-200 dark:border-white/5 border-t-brand-600 rounded-full animate-spin"></div>
@@ -328,7 +328,7 @@ export default function EditListingPage() {
         ) : (
           <main className="flex-1 p-6 lg:p-8">
             <div className="max-w-4xl mx-auto">
-            <button onClick={() => router.back()} className="flex items-center gap-2 text-sm text-slate-500 dark:text-[#B4BFBA] hover:text-brand-600 mb-6"><FiArrowLeft /> Back</button>
+            <button onClick={() => router.back()} className="flex items-center gap-2 text-sm text-slate-500 dark:text-[#B4BFBA] hover:text-brand-600 mb-6"><ArrowLeft /> Back</button>
             <h1 className="text-2xl font-bold text-slate-900 dark:text-[#F5F7F6] mb-2">Edit Listing</h1>
 
       {/* Progress */}
@@ -439,7 +439,7 @@ export default function EditListingPage() {
                 <button type="button" onClick={addHighlight} className="text-xs font-semibold text-brand-600 hover:text-brand-700">+ Add Highlight</button>
               </div>
               <p className="text-xs text-slate-500 dark:text-[#B4BFBA] mb-3">Add key highlights like "Prime Location" or "Luxury Interior" to stand out.</p>
-              
+
               <div className="space-y-3">
                 {(form.highlights || []).map((highlight, index) => (
                   <div key={index} className="p-4 border border-slate-200 dark:border-white/5 rounded-lg space-y-3 relative">
@@ -492,16 +492,16 @@ export default function EditListingPage() {
               </div>
               <div>
                 <label className={labelClass}>City <span className="text-red-500">*</span></label>
-                <div className={lockedClass} title="This marketplace operates in Hyderabad only"><FiLock size={13} /> {CITY}</div>
+                <div className={lockedClass} title="This marketplace operates in Hyderabad only"><Lock size={13} /> {CITY}</div>
               </div>
               <div>
                 <label className={labelClass}>State <span className="text-red-500">*</span></label>
-                <div className={lockedClass}><FiLock size={13} /> {STATE}</div>
+                <div className={lockedClass}><Lock size={13} /> {STATE}</div>
               </div>
               <div><label className={labelClass}>Pincode</label><input value={form.address.pincode} onChange={(e) => updateForm('address.pincode', e.target.value)} className={inputClass} /></div>
             <div><label className={labelClass}>Landmark</label><input value={form.address.landmark} onChange={(e) => updateForm('address.landmark', e.target.value)} className={inputClass} /></div>
             </div>
-            
+
             <div>
               <label className={labelClass}>Property Boundary (Optional)</label>
               <p className="text-xs text-slate-500 dark:text-[#B4BFBA] mb-3">Draw the boundary of your property on the map. This will automatically set your location coordinates.</p>
@@ -511,7 +511,7 @@ export default function EditListingPage() {
                 onPointChange={(latlng) => setForm(f => ({...f, location: { type: 'Point', coordinates: [latlng[1], latlng[0]] }}))}
               />
             </div>
-            
+
             <div className="grid grid-cols-2 gap-4 mt-4">
               <div><label className={labelClass}>Latitude</label><input type="number" step="any" value={form.location.coordinates[1]} onChange={(e) => setForm({...form, location: { type: 'Point', coordinates: [form.location.coordinates[0], Number(e.target.value)] }})} placeholder="e.g. 17.4326" className={inputClass} /></div>
               <div><label className={labelClass}>Longitude</label><input type="number" step="any" value={form.location.coordinates[0]} onChange={(e) => setForm({...form, location: { type: 'Point', coordinates: [Number(e.target.value), form.location.coordinates[1]] }})} placeholder="e.g. 78.3811" className={inputClass} /></div>
@@ -523,7 +523,7 @@ export default function EditListingPage() {
         {step === 3 && (
           <div className="space-y-4">
             <div className="border-2 border-dashed border-slate-300 dark:border-slate-600 rounded-xl p-8 text-center">
-              <FiUpload className="mx-auto text-slate-400 mb-3" size={32} />
+              <Upload className="mx-auto text-slate-400 mb-3" size={32} />
               <p className="text-sm font-medium text-slate-700 dark:text-[#B4BFBA] mb-1">Upload Property Media</p>
               <p className="text-xs text-slate-500 dark:text-[#B4BFBA] mb-2">Up to 20 photos and video shorts (up to 30 seconds)<br />JPEG, PNG, WebP (Max 10MB) • MP4 (Max 100MB)</p>
               <div className="relative inline-block block mb-3">
@@ -545,7 +545,7 @@ export default function EditListingPage() {
               >
                 View Image Guidelines & Terms
               </button>
-              
+
               {isUploading && (
                 <div className="mt-6 max-w-sm mx-auto">
                   <div className="flex justify-between text-xs font-bold text-slate-600 dark:text-[#B4BFBA] mb-1.5">
@@ -562,10 +562,10 @@ export default function EditListingPage() {
             </div>
 
             <div className="border-2 border-dashed border-slate-300 dark:border-slate-600 rounded-xl p-8 text-center mt-6">
-              <FiUpload className="mx-auto text-slate-400 mb-3" size={32} />
+              <Upload className="mx-auto text-slate-400 mb-3" size={32} />
               <p className="text-sm font-medium text-slate-700 dark:text-[#B4BFBA] mb-1">Upload Ownership Document (Optional)</p>
               <p className="text-xs text-slate-500 dark:text-[#B4BFBA] mb-6">Sale Deed, EC, or Property Tax Receipt (PDF/Image)</p>
-              
+
               <div className="relative inline-block">
                 <button type="button" className="px-6 py-2.5 bg-slate-100 dark:bg-[#14223A] hover:bg-slate-200 dark:hover:bg-slate-700 text-slate-700 dark:text-[#B4BFBA] font-semibold text-sm rounded-lg transition-colors cursor-pointer">
                   {form.ownershipDocument ? 'Document Uploaded (Click to Change)' : 'Choose Document'}
@@ -587,7 +587,7 @@ export default function EditListingPage() {
                 }} />
               </div>
             </div>
-            
+
             <div className="mt-6">
               <label className={labelClass}>Virtual 3D Tour URL (Optional)</label>
               <input 
@@ -609,7 +609,7 @@ export default function EditListingPage() {
                     ) : (
                       <img src={item.url} alt="" className="w-full h-full object-cover" />
                     )}
-                    <button onClick={() => setForm({ ...form, media: form.media.filter((_, j) => j !== i) })} className="absolute top-1 right-1 p-1 bg-red-500 text-white rounded-full z-10 opacity-0 group-hover:opacity-100 transition-opacity"><FiX size={12} /></button>
+                    <button onClick={() => setForm({ ...form, media: form.media.filter((_, j) => j !== i) })} className="absolute top-1 right-1 p-1 bg-red-500 text-white rounded-full z-10 opacity-0 group-hover:opacity-100 transition-opacity"><X size={12} /></button>
                     {i === 0 ? (
                       <span className="absolute bottom-1 left-1 px-2 py-0.5 bg-brand-600 text-white text-[10px] font-bold rounded shadow-sm">Cover</span>
                     ) : (
@@ -672,11 +672,11 @@ export default function EditListingPage() {
         {/* Navigation */}
         <div className="flex justify-between mt-8 pt-6 border-t border-slate-100 dark:border-white/5">
           <button onClick={() => setStep(Math.max(0, step - 1))} disabled={step === 0} className="flex items-center gap-2 px-4 py-2 border border-slate-200 dark:border-white/5 rounded-lg text-sm font-medium text-slate-600 dark:text-[#B4BFBA] disabled:opacity-50">
-            <FiArrowLeft size={16} /> Previous
+            <ArrowLeft size={16} /> Previous
           </button>
           {step < steps.length - 1 ? (
             <button onClick={() => setStep(step + 1)} className="flex items-center gap-2 px-6 py-2 bg-brand-600 text-white rounded-lg text-sm font-medium hover:bg-brand-700">
-              Next <FiArrowRight size={16} />
+              Next <ArrowRight size={16} />
             </button>
           ) : (
             <button onClick={handleSubmit} disabled={loading} className="px-8 py-2 bg-brand-600 text-white rounded-lg text-sm font-medium hover:bg-brand-700 disabled:opacity-50">
@@ -685,12 +685,12 @@ export default function EditListingPage() {
           )}
         </div>
       </div>
-      
+
           </div>
         </main>
         )}
       </div>
-      
+
       <ImageTermsModal isOpen={isTermsOpen} onClose={() => setIsTermsOpen(false)} />
     </div>
   );

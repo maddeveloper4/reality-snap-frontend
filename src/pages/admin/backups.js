@@ -1,3 +1,4 @@
+import { HardDrive, Download, RotateCcw, Trash2, Play, RefreshCw, AlertCircle, CheckCircle } from 'lucide-react';
 import { useState, useEffect } from 'react';
 import Head from 'next/head';
 import { useRouter } from 'next/router';
@@ -5,7 +6,7 @@ import { useAuth } from '@/context/AuthContext';
 import { backupAPI } from '@/services/api';
 import Navbar from '@/components/layout/Navbar';
 import AdminSidebar from '@/components/layout/AdminSidebar';
-import { FiHardDrive, FiDownload, FiRotateCcw, FiTrash2, FiPlay, FiRefreshCw, FiAlertCircle, FiCheckCircle } from 'react-icons/fi';
+
 import toast from 'react-hot-toast';
 import { timeAgo } from '@/utils/cn';
 import Skeleton from '@/components/common/Skeleton';
@@ -14,11 +15,11 @@ import EmptyState from '@/components/common/EmptyState';
 export default function AdminBackups() {
   const { user, loading: authLoading } = useAuth();
   const router = useRouter();
-  
+
   const [backups, setBackups] = useState([]);
   const [loading, setLoading] = useState(true);
   const [running, setRunning] = useState(false);
-  
+
   const [confirmModal, setConfirmModal] = useState({ show: false, action: null, backupId: null, message: '' });
 
   useEffect(() => {
@@ -69,7 +70,7 @@ export default function AdminBackups() {
   const executeConfirmAction = async () => {
     const { action, backupId } = confirmModal;
     setConfirmModal({ show: false, action: null, backupId: null, message: '' });
-    
+
     if (action === 'restore') {
       try {
         toast.loading('Restoring backup...', { id: 'restore' });
@@ -99,17 +100,17 @@ export default function AdminBackups() {
       <Head>
         <title>Database Backups - Admin | Realto</title>
       </Head>
-      
+
       <Navbar />
-      
+
       <div className="flex-1 flex max-w-[1600px] w-full mx-auto">
         <AdminSidebar />
-        
+
         <main className="flex-1 p-4 md:p-8 overflow-y-auto">
           <div className="flex flex-col md:flex-row justify-between items-start md:items-center mb-8 gap-4">
             <div>
               <h1 className="text-2xl font-bold text-ink-900 dark:text-[#F5F7F6] flex items-center gap-2">
-                <FiHardDrive className="text-brand-600" /> Database Backups
+                <HardDrive className="text-brand-600" /> Database Backups
               </h1>
               <p className="text-ink-500 dark:text-ink-400 text-sm mt-1">
                 Manage, download, and restore system database backups.
@@ -121,14 +122,14 @@ export default function AdminBackups() {
                 className="p-2.5 text-ink-600 dark:text-ink-300 hover:bg-ink-100 dark:hover:bg-ink-800 rounded-lg transition"
                 title="Refresh"
               >
-                <FiRefreshCw size={18} className={loading ? 'animate-spin' : ''} />
+                <RefreshCw size={18} className={loading ? 'animate-spin' : ''} />
               </button>
               <button
                 onClick={handleRunBackup}
                 disabled={running}
                 className="flex items-center gap-2 px-5 py-2.5 bg-brand-600 text-white font-semibold rounded-lg hover:bg-brand-700 transition disabled:opacity-50 disabled:cursor-not-allowed"
               >
-                {running ? <FiRefreshCw className="animate-spin" /> : <FiPlay />}
+                {running ? <RefreshCw className="animate-spin" /> : <Play />}
                 Run Backup Now
               </button>
             </div>
@@ -149,12 +150,12 @@ export default function AdminBackups() {
                   {loading ? (
                     <tr><td colSpan="4" className="px-6 py-10 text-center"><Skeleton className="h-6 w-full max-w-md mx-auto" /></td></tr>
                   ) : backups.length === 0 ? (
-                    <tr><td colSpan="4" className="px-6 py-10"><EmptyState icon={FiHardDrive} title="No backups found" subtitle="Run a backup to create your first snapshot." /></td></tr>
+                    <tr><td colSpan="4" className="px-6 py-10"><EmptyState icon={HardDrive} title="No backups found" subtitle="Run a backup to create your first snapshot." /></td></tr>
                   ) : (
                     backups.map((backup) => (
                       <tr key={backup.filename} className="hover:bg-ink-50 dark:hover:bg-ink-800/30 transition">
                         <td className="px-6 py-4 font-medium text-ink-900 dark:text-[#F5F7F6] flex items-center gap-2">
-                          <FiHardDrive className="text-brand-500 shrink-0" />
+                          <HardDrive className="text-brand-500 shrink-0" />
                           <span className="truncate max-w-[200px] md:max-w-[400px]">{backup.filename}</span>
                         </td>
                         <td className="px-6 py-4 whitespace-nowrap">
@@ -172,21 +173,21 @@ export default function AdminBackups() {
                               className="p-2 text-ink-600 dark:text-ink-400 hover:text-brand-600 dark:hover:text-brand-400 hover:bg-brand-50 dark:hover:bg-brand-500/10 rounded-lg transition"
                               title="Download"
                             >
-                              <FiDownload size={16} />
+                              <Download size={16} />
                             </a>
                             <button
                               onClick={() => setConfirmModal({ show: true, action: 'restore', backupId: backup.filename, message: `Are you sure you want to restore the database to ${backup.filename}? This will overwrite all current data.` })}
                               className="p-2 text-ink-600 dark:text-ink-400 hover:text-orange-600 dark:hover:text-orange-400 hover:bg-orange-50 dark:hover:bg-orange-500/10 rounded-lg transition"
                               title="Restore"
                             >
-                              <FiRotateCcw size={16} />
+                              <RotateCcw size={16} />
                             </button>
                             <button
                               onClick={() => setConfirmModal({ show: true, action: 'delete', backupId: backup.filename, message: `Are you sure you want to delete the backup ${backup.filename}? This action cannot be undone.` })}
                               className="p-2 text-ink-600 dark:text-ink-400 hover:text-red-600 dark:hover:text-red-400 hover:bg-red-50 dark:hover:bg-red-500/10 rounded-lg transition"
                               title="Delete"
                             >
-                              <FiTrash2 size={16} />
+                              <Trash2 size={16} />
                             </button>
                           </div>
                         </td>
@@ -206,7 +207,7 @@ export default function AdminBackups() {
           <div className="bg-white dark:bg-[#14223A] rounded-2xl p-6 max-w-md w-full shadow-2xl border border-ink-100 dark:border-ink-800">
             <div className="flex items-start gap-4">
               <div className={`p-3 rounded-full ${confirmModal.action === 'delete' ? 'bg-red-100 text-red-600 dark:bg-red-500/20' : 'bg-orange-100 text-orange-600 dark:bg-orange-500/20'}`}>
-                {confirmModal.action === 'delete' ? <FiTrash2 size={24} /> : <FiAlertCircle size={24} />}
+                {confirmModal.action === 'delete' ? <Trash2 size={24} /> : <AlertCircle size={24} />}
               </div>
               <div>
                 <h3 className="text-lg font-bold text-ink-900 dark:text-[#F5F7F6] mb-2 capitalize">

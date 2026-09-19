@@ -1,3 +1,4 @@
+import { Plus, Edit2, Trash2, Eye } from 'lucide-react';
 import { useState, useEffect } from 'react';
 import Link from 'next/link';
 import { useRouter } from 'next/router';
@@ -7,7 +8,6 @@ import { timeAgo } from '@/utils/cn';
 import Navbar from '@/components/layout/Navbar';
 import AdminSidebar from '@/components/layout/AdminSidebar';
 import toast from 'react-hot-toast';
-import { FiPlus, FiEdit2, FiTrash2, FiEye } from 'react-icons/fi';
 
 export default function AdminMagazine() {
   const { user, loading: authLoading, logout } = useAuth();
@@ -15,7 +15,7 @@ export default function AdminMagazine() {
   const [articles, setArticles] = useState([]);
   const [loading, setLoading] = useState(true);
   const [showCreate, setShowCreate] = useState(false);
-  const [form, setForm] = useState({ title: '', content: '', excerpt: '', category: 'news', tags: '', isFeatured: false, status: 'draft' });
+  const [form, setForm] = useState({ title: '', content: '', summary: '', category: 'news', tags: '', isFeatured: false, status: 'draft' });
 
   useEffect(() => {
     if (!authLoading && (!user || !['admin', 'content_manager'].includes(user.role))) router.push('/auth/login');
@@ -34,7 +34,7 @@ export default function AdminMagazine() {
       await magazineAPI.create({ ...form, tags: form.tags.split(',').map(t => t.trim()).filter(Boolean) });
       toast.success('Article created');
       setShowCreate(false);
-      setForm({ title: '', content: '', excerpt: '', category: 'news', tags: '', isFeatured: false, status: 'draft' });
+      setForm({ title: '', content: '', summary: '', category: 'news', tags: '', isFeatured: false, status: 'draft' });
       fetchArticles();
     } catch (err) { toast.error('Failed to create article'); }
   };
@@ -62,7 +62,7 @@ export default function AdminMagazine() {
               href="/dashboard/magazine/create"
               className="flex items-center gap-2 bg-brand-600 hover:bg-brand-700 text-white px-4 py-2.5 rounded-lg text-sm font-medium transition-colors"
             >
-              <FiPlus size={16} />
+              <Plus size={16} />
               New Article
             </Link>
           </div>
@@ -94,9 +94,9 @@ export default function AdminMagazine() {
                     <td className="px-4 py-3 text-slate-500 dark:text-[#B4BFBA] text-xs">{timeAgo(article.createdAt)}</td>
                     <td className="px-4 py-3 text-right">
                       <div className="flex items-center justify-end gap-1">
-                        <Link href={`/magazine/${article._id}`} className="p-2 hover:bg-slate-100 dark:hover:bg-slate-700 rounded-lg"><FiEye size={14} /></Link>
-                        <Link href={`/dashboard/magazine/${article._id}`} className="p-2 hover:bg-slate-100 dark:hover:bg-slate-700 text-brand-600 rounded-lg"><FiEdit2 size={14} /></Link>
-                        <button onClick={() => handleDelete(article._id)} className="p-2 hover:bg-red-50 text-red-500 rounded-lg"><FiTrash2 size={14} /></button>
+                        <Link href={`/magazine/${article._id}`} className="p-2 hover:bg-slate-100 dark:hover:bg-slate-700 rounded-lg"><Eye size={14} /></Link>
+                        <Link href={`/dashboard/magazine/${article._id}`} className="p-2 hover:bg-slate-100 dark:hover:bg-slate-700 text-brand-600 rounded-lg"><Edit2 size={14} /></Link>
+                        <button onClick={() => handleDelete(article._id)} className="p-2 hover:bg-red-50 text-red-500 rounded-lg"><Trash2 size={14} /></button>
                       </div>
                     </td>
                   </tr>

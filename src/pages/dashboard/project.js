@@ -1,3 +1,4 @@
+import { ArrowRight, ArrowLeft, BarChart2, Users, Settings, List, DollarSign, Plus, Edit2, Trash2, Eye, Home, Heart, Phone, Mail, Download, Filter, Check, Star, Zap, Award, Lock, Bell, MoreVertical, MapPin, CheckCircle, Clock, Search, ChevronDown, UploadCloud, X } from 'lucide-react';
 import { useState, useEffect } from 'react';
 import { useRouter } from 'next/router';
 import Link from 'next/link';
@@ -5,11 +6,9 @@ import { useAuth } from '@/context/AuthContext';
 import { projectAPI, uploadAPI } from '@/services/api';
 import { getDashboardLinks } from '@/utils/dashboardNav';
 import { CITY, STATE, HYDERABAD_LOCALITIES } from '@/utils/locations';
-import { FiArrowRight, FiArrowLeft, FiBarChart2, FiUsers, FiSettings, FiList, FiDollarSign, FiPlus, FiEdit2, FiTrash2, FiEye, FiHome, FiHeart, FiPhone, FiMail, FiDownload, FiFilter, FiCheck, FiStar, FiZap, FiAward, FiLock, FiBell, FiMoreVertical, FiMapPin, FiCheckCircle, FiClock, FiSearch, FiChevronDown, FiUploadCloud, FiX } from 'react-icons/fi';
+
 import toast from 'react-hot-toast';
 import CompletionIndicator from '@/components/common/CompletionIndicator';
-
-
 
 /**
  * Create / edit a development. Builders only — the API derives the owning
@@ -61,7 +60,7 @@ export default function DashboardProject() {
   const [milestones, setMilestones] = useState([]);
   const [floorPlans, setFloorPlans] = useState([]);
   const [bankPartners, setBankPartners] = useState([]);
-  
+
   // Forms for new advanced assets
   const [newMilestone, setNewMilestone] = useState({ title: '', date: '' });
   const [newFloorPlanName, setNewFloorPlanName] = useState('');
@@ -83,7 +82,7 @@ export default function DashboardProject() {
 
   const getStepStatus = (index) => {
     if (index > step) return 'upcoming';
-    
+
     let reqFields = [];
     let optFields = [];
     if (index === 0) {
@@ -229,15 +228,15 @@ export default function DashboardProject() {
       setSaving(true);
       const formData = new FormData();
       formData.append('documents', file);
-      
+
       // 1. Upload to storage
       const uploadRes = await uploadAPI.uploadDocuments(formData);
-      
+
       // 2. Attach to project if upload returns URLs
       if (uploadRes.data?.urls?.[0]) {
         await projectAPI.addDocument(editId, {
-          title: file.name,
-          type: 'brochure',
+          name: file.name,
+          category: 'brochure',
           url: uploadRes.data.urls[0]
         });
         toast.success('Document uploaded successfully!');
@@ -258,9 +257,9 @@ export default function DashboardProject() {
       const toastId = toast.loading('Uploading images...');
       const formData = new FormData();
       files.forEach(f => formData.append('images', f));
-      
+
       const uploadRes = await uploadAPI.propertyImages(formData);
-      
+
       if (uploadRes.data?.data) {
         const newMedia = uploadRes.data.data.map((d, i) => ({
           url: d.url,
@@ -278,11 +277,13 @@ export default function DashboardProject() {
     }
   };
 
-
   const handleAddMilestone = async () => {
     if (!editId || !newMilestone.title || !newMilestone.date) return;
     try {
-      const res = await projectAPI.addMilestone(editId, newMilestone);
+      const res = await projectAPI.addMilestone(editId, {
+        title: newMilestone.title,
+        targetDate: newMilestone.date
+      });
       setMilestones(res.data?.data?.milestones || [...milestones, res.data?.data]); // Fallback if API returns single or array
       setNewMilestone({ title: '', date: '' });
       // Re-fetch project to be safe, or just append. Let's just append for now if the API returns the added item
@@ -299,7 +300,10 @@ export default function DashboardProject() {
       formData.append('documents', file);
       const uploadRes = await uploadAPI.uploadDocuments(formData);
       if (uploadRes.data?.urls?.[0]) {
-        await projectAPI.addFloorPlan(editId, { name: newFloorPlanName, image: uploadRes.data.urls[0] });
+        await projectAPI.addFloorPlan(editId, { 
+          configurationName: newFloorPlanName, 
+          floorPlanImage: uploadRes.data.urls[0] 
+        });
         setNewFloorPlanName('');
         alert('Floor plan added');
       }
@@ -321,7 +325,7 @@ export default function DashboardProject() {
   return (
     <div className="min-h-screen bg-slate-50 dark:bg-[#14223A] flex flex-col">
       <div className="flex-1 max-w-7xl w-full mx-auto flex flex-col md:flex-row">
-                
+
         <main className="flex-1 p-6 md:p-10 border-l border-slate-200 dark:border-white/5 min-w-0">
           <div className="max-w-4xl mx-auto">
             <div className="flex items-center justify-between mb-2">
@@ -379,7 +383,7 @@ export default function DashboardProject() {
                   <div>
                     <label className={labelClass}>City</label>
                     <div className={lockedClass} title="This marketplace operates in Hyderabad only">
-                      <FiLock size={13} /> {CITY}, {STATE}
+                      <Lock size={13} /> {CITY}, {STATE}
                     </div>
                   </div>
                 </div>
@@ -420,7 +424,7 @@ export default function DashboardProject() {
                     <label className={labelClass}>Upload Project Document (Brochure / Plans)</label>
                     <div className="mt-2">
                       <label className="inline-flex items-center gap-2 px-4 py-2 bg-ink-50 dark:bg-[#14223A] border border-ink-200 dark:border-white/5 rounded-lg cursor-pointer hover:bg-ink-100">
-                        <FiUploadCloud />
+                        <UploadCloud />
                         <span className="text-sm font-medium">Select File</span>
                         <input type="file" className="hidden" accept=".pdf,.png,.jpg,.jpeg" onChange={handleDocumentUpload} disabled={saving} />
                       </label>
@@ -435,7 +439,7 @@ export default function DashboardProject() {
               <div className="space-y-6">
                 {!editId ? (
                   <div className="p-8 text-center text-ink-500 bg-ink-50 dark:bg-white dark:bg-[#101D33] rounded-xl border border-ink-100 dark:border-white/10">
-                    <FiLock className="mx-auto mb-3" size={32} />
+                    <Lock className="mx-auto mb-3" size={32} />
                     <p className="font-medium">Save Project First</p>
                     <p className="text-sm mt-1">Advanced assets (Milestones, Floor Plans, Bank Partners) can only be added to an existing, saved project.</p>
                   </div>
@@ -445,7 +449,7 @@ export default function DashboardProject() {
                       <h3 className="font-semibold text-ink-900 dark:text-[#F5F7F6] mb-3">Project Images</h3>
                       <div className="mb-4">
                         <label className="inline-flex items-center gap-2 px-4 py-2 bg-brand-500 text-white rounded-lg cursor-pointer hover:bg-brand-600">
-                          <FiUploadCloud />
+                          <UploadCloud />
                           <span className="text-sm font-medium">Upload Images</span>
                           <input type="file" multiple className="hidden" accept="image/*" onChange={handleMediaUpload} disabled={saving} />
                         </label>
@@ -455,7 +459,7 @@ export default function DashboardProject() {
                           {form.media.map((item, i) => (
                             <div key={i} className="relative rounded-lg overflow-hidden h-20 bg-slate-100 dark:bg-[#14223A] group">
                               <img src={item.url} alt="" className="w-full h-full object-cover" />
-                              <button type="button" onClick={() => setForm({ ...form, media: form.media.filter((_, j) => j !== i) })} className="absolute top-1 right-1 p-1 bg-red-500 text-white rounded-full z-10 opacity-0 group-hover:opacity-100 transition-opacity"><FiX size={12} /></button>
+                              <button type="button" onClick={() => setForm({ ...form, media: form.media.filter((_, j) => j !== i) })} className="absolute top-1 right-1 p-1 bg-red-500 text-white rounded-full z-10 opacity-0 group-hover:opacity-100 transition-opacity"><X size={12} /></button>
                             </div>
                           ))}
                         </div>
@@ -526,7 +530,7 @@ export default function DashboardProject() {
                 disabled={step === 0}
                 className="inline-flex items-center gap-2 px-4 py-2.5 rounded-lg border border-ink-200 dark:border-white/15 text-sm font-medium text-ink-600 dark:text-[#B4BFBA] disabled:opacity-40"
               >
-                <FiArrowLeft size={15} /> Back
+                <ArrowLeft size={15} /> Back
               </button>
 
               {step < STEPS.length - 1 ? (
@@ -534,7 +538,7 @@ export default function DashboardProject() {
                   onClick={handleNext}
                   className="inline-flex items-center gap-2 px-5 py-2.5 rounded-lg bg-brand-500 text-white text-sm font-semibold hover:bg-brand-600"
                 >
-                  Next <FiArrowRight size={15} />
+                  Next <ArrowRight size={15} />
                 </button>
               ) : (
                 <button
@@ -542,7 +546,7 @@ export default function DashboardProject() {
                   disabled={saving}
                   className="inline-flex items-center gap-2 px-5 py-2.5 rounded-lg bg-brand-500 text-white text-sm font-semibold hover:bg-brand-600 disabled:opacity-60"
                 >
-                  <FiCheck size={15} /> {saving ? 'Saving…' : editId ? 'Save changes' : 'Create project'}
+                  <Check size={15} /> {saving ? 'Saving…' : editId ? 'Save changes' : 'Create project'}
                 </button>
               )}
             </div>

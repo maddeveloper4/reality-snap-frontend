@@ -1,8 +1,8 @@
 'use client';
+import { X, GitMerge } from 'lucide-react';
 import React, { useEffect, useState } from 'react';
 import Link from 'next/link';
 import { useCompare } from '@/context/CompareContext';
-import { FiX, FiGitMerge } from 'react-icons/fi';
 
 export default function CompareFloatingBar() {
   const { compareIds, clearCompare, removeFromCompare } = useCompare();
@@ -32,24 +32,24 @@ export default function CompareFloatingBar() {
                 }}
                 className="absolute -top-1 -right-1 bg-red-500 text-white rounded-full w-4 h-4 flex items-center justify-center opacity-0 group-hover:opacity-100 transition-opacity"
               >
-                <FiX size={10} />
+                <X size={10} />
               </button>
             </div>
           ))}
         </div>
-        
+
         <div className="text-slate-700 dark:text-[#B4BFBA]">
           {compareIds.length} / 3 selected
         </div>
-        
+
         <div className="h-6 w-px bg-slate-200 dark:bg-slate-700" />
-        
+
         <div className="flex gap-2">
           <Link
             href={`/compare?ids=${compareIds.join(',')}`}
             className="flex items-center gap-2 px-4 py-2 bg-brand-600 hover:bg-brand-700 text-white rounded-full transition-colors"
           >
-            <FiGitMerge />
+            <GitMerge />
             Compare
           </Link>
           <button
@@ -57,7 +57,7 @@ export default function CompareFloatingBar() {
             className="p-2 text-slate-400 hover:text-slate-600 dark:hover:text-slate-200 transition-colors"
             title="Clear all"
           >
-            <FiX size={18} />
+            <X size={18} />
           </button>
         </div>
       </div>

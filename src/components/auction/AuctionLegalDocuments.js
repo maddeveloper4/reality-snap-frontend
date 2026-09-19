@@ -1,5 +1,5 @@
+import { Download, FileText } from 'lucide-react';
 import React from 'react';
-import { FiDownload, FiFileText } from 'react-icons/fi';
 
 export default function AuctionLegalDocuments({ documents }) {
   return (
@@ -10,7 +10,7 @@ export default function AuctionLegalDocuments({ documents }) {
           documents.map((doc, idx) => (
             <div key={idx} className="flex items-center gap-4 w-full">
               <div className="w-[48px] h-[48px] bg-[#EAFFE3] rounded-full flex items-center justify-center shrink-0">
-                <FiFileText size={20} className="text-[#0E9B00]" />
+                <FileText size={20} className="text-[#0E9B00]" />
               </div>
               <div className="flex flex-col flex-1 min-w-0 pr-2">
                 <span className="text-[15px] font-semibold text-[#000000] leading-[1.2] truncate block">
@@ -25,7 +25,7 @@ export default function AuctionLegalDocuments({ documents }) {
                   className="cursor-pointer p-2 hover:bg-slate-50 rounded-full transition-colors"
                   onClick={() => window.open(doc.url, '_blank')}
                 >
-                  <FiDownload size={22} className="text-[#0E9B00]" />
+                  <Download size={22} className="text-[#0E9B00]" />
                 </div>
               )}
             </div>

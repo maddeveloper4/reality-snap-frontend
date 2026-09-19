@@ -1,10 +1,10 @@
+import { CheckCircle, Shield } from 'lucide-react';
 import { useEffect, useState } from 'react';
 import { useRouter } from 'next/router';
 import { useAuth } from '@/context/AuthContext';
 import Navbar from '@/components/layout/Navbar';
 import { agentAPI } from '@/services/api';
 import toast from 'react-hot-toast';
-import { FiCheckCircle, FiShield } from 'react-icons/fi';
 
 export default function AgentVerificationPage() {
   const router = useRouter();
@@ -42,7 +42,7 @@ export default function AgentVerificationPage() {
   const handleSubmit = async (e) => {
     e.preventDefault();
     setSubmitting(true);
-    
+
     try {
       const payload = {
         ...form,
@@ -50,7 +50,7 @@ export default function AgentVerificationPage() {
         operatingLocalities: form.operatingLocalities.split(',').map(l => l.trim()).filter(l => l),
         user: user._id
       };
-      
+
       await agentAPI.create(payload);
       setHasProfile(true);
       toast.success('Agent profile submitted successfully!');
@@ -65,17 +65,17 @@ export default function AgentVerificationPage() {
 
   return (
     <div className="min-h-screen bg-slate-50 dark:bg-[#14223A] flex flex-col">
-      
+
       <div className="flex-1 max-w-7xl w-full mx-auto flex flex-col md:flex-row">
-                
+
         <main className="flex-1 p-6 md:p-10 border-l border-slate-200 dark:border-white/5">
           <div className="max-w-2xl mx-auto">
             <h1 className="text-3xl font-extrabold text-slate-900 dark:text-[#F5F7F6] mb-2">Agent Verification</h1>
             <p className="text-slate-600 dark:text-[#B4BFBA] mb-8">Complete your broker profile to list properties and accept leads.</p>
-            
+
             {hasProfile ? (
               <div className="border border-emerald-200 bg-emerald-50 text-emerald-900 p-6 rounded-xl flex items-start gap-4">
-                <FiCheckCircle size={24} className="text-emerald-500 mt-1" />
+                <CheckCircle size={24} className="text-emerald-500 mt-1" />
                 <div>
                   <h3 className="font-bold text-lg mb-1">Profile Submitted</h3>
                   <p className="text-sm opacity-90">Your agent profile is active. You can now manage your listings and team from the dashboard.</p>
@@ -85,7 +85,7 @@ export default function AgentVerificationPage() {
               <div className="bg-white dark:bg-[#14223A] rounded-2xl border border-slate-200 dark:border-white/5 p-8 shadow-sm">
                 <div className="flex items-center gap-3 mb-6 pb-6 border-b border-slate-100 dark:border-white/5">
                   <div className="w-12 h-12 rounded-full bg-brand-50 flex items-center justify-center text-brand-600">
-                    <FiShield size={24} />
+                    <Shield size={24} />
                   </div>
                   <div>
                     <h2 className="text-lg font-bold text-slate-900 dark:text-[#F5F7F6]">Broker Profile Setup</h2>
@@ -105,7 +105,7 @@ export default function AgentVerificationPage() {
                       placeholder="e.g. Prestige Estates"
                     />
                   </div>
-                  
+
                   <div>
                     <label className="block text-sm font-semibold text-slate-700 dark:text-[#B4BFBA] mb-1.5">Real Estate License Number (RERA)</label>
                     <input 

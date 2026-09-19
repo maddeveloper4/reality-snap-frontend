@@ -1,8 +1,8 @@
+import { TrendingUp, List } from 'lucide-react';
 import { useState, useEffect, useRef } from 'react';
 import Map, { Marker, Popup } from 'react-map-gl/maplibre';
 import * as maplibregl from 'maplibre-gl';
 import 'maplibre-gl/dist/maplibre-gl.css';
-import { FiTrendingUp, FiList } from 'react-icons/fi';
 
 // Fix Next.js Web Worker issue by loading from CDN
 if (typeof window !== 'undefined') {
@@ -17,7 +17,7 @@ const getHeatColor = (heatLevel) => {
 
 export default function HotspotsMap({ hotspots = [] }) {
   const mapRef = useRef();
-  
+
   const [viewState, setViewState] = useState({
     longitude: 78.4772,
     latitude: 17.4065,
@@ -79,7 +79,7 @@ export default function HotspotsMap({ hotspots = [] }) {
           if (!spot.centroid || spot.centroid.length < 2) return null;
           const color = getHeatColor(spot.heatLevel);
           const radius = Math.max(15, (spot.demandIntensityScore / 100) * 40);
-          
+
           return (
             <Marker
               key={i}
@@ -122,14 +122,14 @@ export default function HotspotsMap({ hotspots = [] }) {
                 </span>
                 <span className="text-xs font-semibold text-slate-500">Score: {popupInfo.demandIntensityScore}</span>
               </div>
-              
+
               <div className="space-y-2 text-sm text-slate-600">
                 <div className="flex justify-between border-b border-slate-100 pb-1">
-                  <span className="flex items-center gap-1"><FiList size={12}/> Listings:</span>
+                  <span className="flex items-center gap-1"><List size={12}/> Listings:</span>
                   <span className="font-bold text-slate-900">{popupInfo.totalListings}</span>
                 </div>
                 <div className="flex justify-between border-b border-slate-100 pb-1">
-                  <span className="flex items-center gap-1"><FiTrendingUp size={12}/> Avg Price:</span>
+                  <span className="flex items-center gap-1"><TrendingUp size={12}/> Avg Price:</span>
                   <span className="font-bold text-slate-900">{formatPrice(popupInfo.avgPrice)}</span>
                 </div>
                 <div className="flex justify-between pb-1">

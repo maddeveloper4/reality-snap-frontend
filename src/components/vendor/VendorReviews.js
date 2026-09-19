@@ -1,5 +1,5 @@
+import { Star, ChevronLeft, ChevronRight, X } from 'lucide-react';
 import React from 'react';
-import { FiStar, FiChevronLeft, FiChevronRight, FiX } from 'react-icons/fi';
 
 export default function VendorReviews({ reviews, vendor, user, onWriteReview, onViewAll }) {
   const scrollRef = React.useRef(null);
@@ -26,7 +26,7 @@ export default function VendorReviews({ reviews, vendor, user, onWriteReview, on
       {reviews.length > 0 ? (
         <div className="relative pb-4 group">
           <button onClick={scrollLeft} className="absolute left-0 top-1/2 -translate-y-1/2 w-10 h-10 rounded-full bg-white dark:bg-[#14223A] border border-slate-200 dark:border-white/5 shadow-sm flex items-center justify-center text-slate-400 hover:text-[#0E9B00] hover:border-[#0E9B00] z-10 -ml-3">
-            <FiChevronLeft size={20} />
+            <ChevronLeft size={20} />
           </button>
 
           <div ref={scrollRef} className="flex gap-6 overflow-x-auto scrollbar-hide pb-2 snap-x px-4">
@@ -44,7 +44,7 @@ export default function VendorReviews({ reviews, vendor, user, onWriteReview, on
                   </div>
                   <div className="flex gap-1 text-[#FF9900]">
                     {[...Array(5)].map((_, idx) => (
-                      <FiStar key={idx} className={idx < review.rating ? 'fill-[#FF9900]' : 'text-slate-200 dark:text-slate-700'} size={14} />
+                      <Star key={idx} className={idx < review.rating ? 'fill-[#FF9900]' : 'text-slate-200 dark:text-slate-700'} size={14} />
                     ))}
                   </div>
                 </div>
@@ -54,7 +54,7 @@ export default function VendorReviews({ reviews, vendor, user, onWriteReview, on
           </div>
 
           <button onClick={scrollRight} className="absolute right-0 top-1/2 -translate-y-1/2 w-10 h-10 rounded-full bg-[#0E9B00] text-white shadow-sm flex items-center justify-center hover:bg-[#0F7715] z-10 -mr-3">
-            <FiChevronRight size={20} />
+            <ChevronRight size={20} />
           </button>
         </div>
       ) : (
@@ -86,14 +86,14 @@ export function AllReviewsModal({ show, onClose, reviews, vendor }) {
               <span className="font-bold text-[#1D293D] dark:text-white">{vendor.rating?.toFixed(1) || '4.8'}</span>
               <div className="flex gap-0.5 text-yellow-400">
                 {[...Array(5)].map((_, idx) => (
-                  <FiStar key={idx} className={idx < Math.round(vendor.rating || 5) ? 'fill-yellow-400' : 'text-slate-300'} size={14} />
+                  <Star key={idx} className={idx < Math.round(vendor.rating || 5) ? 'fill-yellow-400' : 'text-slate-300'} size={14} />
                 ))}
               </div>
               <span className="text-[#626A78] dark:text-[#B4BFBA]">({reviews.length} Reviews)</span>
             </div>
           </div>
           <button className="w-8 h-8 flex items-center justify-center rounded-full bg-slate-100 dark:bg-[#14223A] text-slate-600 hover:bg-slate-200 transition-colors" onClick={onClose}>
-            <FiX size={20} />
+            <X size={20} />
           </button>
         </div>
 
@@ -112,7 +112,7 @@ export function AllReviewsModal({ show, onClose, reviews, vendor }) {
                 </div>
                 <div className="flex gap-1 text-yellow-400">
                   {[...Array(5)].map((_, idx) => (
-                    <FiStar key={idx} className={idx < review.rating ? 'fill-yellow-400' : 'text-slate-300'} size={14} />
+                    <Star key={idx} className={idx < review.rating ? 'fill-yellow-400' : 'text-slate-300'} size={14} />
                   ))}
                 </div>
               </div>

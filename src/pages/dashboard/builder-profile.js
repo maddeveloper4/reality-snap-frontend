@@ -1,13 +1,13 @@
+import { Plus, Trash2, Award, CheckCircle, Edit2, X, Image, UploadCloud, MapPin, Calendar, Grid } from 'lucide-react';
 import { useEffect, useState } from 'react';
 import { useRouter } from 'next/router';
 import { useAuth } from '@/context/AuthContext';
 
 import { builderAPI, uploadAPI } from '@/services/api';
 import toast from 'react-hot-toast';
-import { FiPlus, FiTrash2, FiAward, FiCheckCircle, FiEdit2, FiX, FiImage, FiUploadCloud, FiMapPin, FiCalendar } from 'react-icons/fi';
+
 import ImageCropperModal from '@/components/common/ImageCropperModal';
 import CircularProgress from '@/components/common/CircularProgress';
-import PortfolioGallery from '@/components/common/PortfolioGallery';
 
 export default function BuilderProfilePage() {
   const router = useRouter();
@@ -261,7 +261,7 @@ export default function BuilderProfilePage() {
       type,
       aspectRatio: type === 'logo' ? 1 : 16 / 9
     });
-    
+
     // Reset file input
     e.target.value = '';
   };
@@ -353,7 +353,7 @@ export default function BuilderProfilePage() {
                     <div>
                       <h1 className="text-3xl font-extrabold text-slate-900 dark:text-[#F5F7F6] flex items-center gap-2">
                         {builder.name} 
-                        {builder.isVerified && <FiCheckCircle className="text-brand-500 size-5" />}
+                        {builder.isVerified && <CheckCircle className="text-brand-500 size-5" />}
                       </h1>
                       <p className="text-sm text-slate-500 dark:text-[#B4BFBA]">{builder.city} • Est. {builder.establishedYear}</p>
                     </div>
@@ -389,31 +389,46 @@ export default function BuilderProfilePage() {
 
             <div className="bg-white dark:bg-[#14223A] rounded-2xl border border-slate-200 dark:border-white/5 p-8 shadow-sm mb-8">
               <div className="flex justify-between items-center mb-4">
-                <h2 className="text-xl font-bold text-slate-900 dark:text-[#F5F7F6]">Basic Information</h2>
+                <h2 className="text-xl font-bold text-slate-900 dark:text-[#F5F7F6] flex items-center">
+                  Basic Information
+                  <span className="text-brand-600 dark:text-brand-400 font-bold ml-2 text-[10px] bg-brand-50 dark:bg-brand-500/10 px-1.5 py-0.5 rounded-md">70%</span>
+                </h2>
               </div>
               <div className="grid grid-cols-2 gap-4">
                 <div>
-                  <label className="block text-sm text-slate-500 dark:text-[#B4BFBA] mb-1">Company Name</label>
+                  <label className="block text-sm text-slate-500 dark:text-[#B4BFBA] mb-1">
+                    Company Name <span className="text-brand-600 dark:text-brand-400 font-bold ml-1 text-[10px] bg-brand-50 dark:bg-brand-500/10 px-1.5 py-0.5 rounded-md">10%</span>
+                  </label>
                   <p className="font-semibold text-slate-900 dark:text-[#F5F7F6]">{builder.name}</p>
                 </div>
                 <div>
-                  <label className="block text-sm text-slate-500 dark:text-[#B4BFBA] mb-1">Established Year</label>
+                  <label className="block text-sm text-slate-500 dark:text-[#B4BFBA] mb-1">
+                    Established Year <span className="text-brand-600 dark:text-brand-400 font-bold ml-1 text-[10px] bg-brand-50 dark:bg-brand-500/10 px-1.5 py-0.5 rounded-md">5%</span>
+                  </label>
                   <p className="font-semibold text-slate-900 dark:text-[#F5F7F6]">{builder.establishedYear || '-'}</p>
                 </div>
                 <div>
-                  <label className="block text-sm text-slate-500 dark:text-[#B4BFBA] mb-1">City</label>
+                  <label className="block text-sm text-slate-500 dark:text-[#B4BFBA] mb-1">
+                    City <span className="text-brand-600 dark:text-brand-400 font-bold ml-1 text-[10px] bg-brand-50 dark:bg-brand-500/10 px-1.5 py-0.5 rounded-md">10%</span>
+                  </label>
                   <p className="font-semibold text-slate-900 dark:text-[#F5F7F6] capitalize">{builder.city || '-'}</p>
                 </div>
                 <div>
-                  <label className="block text-sm text-slate-500 dark:text-[#B4BFBA] mb-1">Contact Email</label>
+                  <label className="block text-sm text-slate-500 dark:text-[#B4BFBA] mb-1">
+                    Contact Email <span className="text-brand-600 dark:text-brand-400 font-bold ml-1 text-[10px] bg-brand-50 dark:bg-brand-500/10 px-1.5 py-0.5 rounded-md">10%</span>
+                  </label>
                   <p className="font-semibold text-slate-900 dark:text-[#F5F7F6]">{builder.contactEmail || '-'}</p>
                 </div>
                 <div>
-                  <label className="block text-sm text-slate-500 dark:text-[#B4BFBA] mb-1">Contact Phone</label>
+                  <label className="block text-sm text-slate-500 dark:text-[#B4BFBA] mb-1">
+                    Contact Phone <span className="text-brand-600 dark:text-brand-400 font-bold ml-1 text-[10px] bg-brand-50 dark:bg-brand-500/10 px-1.5 py-0.5 rounded-md">5%</span>
+                  </label>
                   <p className="font-semibold text-slate-900 dark:text-[#F5F7F6]">{builder.contactPhone || '-'}</p>
                 </div>
                 <div>
-                  <label className="block text-sm text-slate-500 dark:text-[#B4BFBA] mb-1">Website</label>
+                  <label className="block text-sm text-slate-500 dark:text-[#B4BFBA] mb-1">
+                    Website <span className="text-brand-600 dark:text-brand-400 font-bold ml-1 text-[10px] bg-brand-50 dark:bg-brand-500/10 px-1.5 py-0.5 rounded-md">5%</span>
+                  </label>
                   <p className="font-semibold text-slate-900 dark:text-[#F5F7F6] truncate">
                     {builder.website ? <a href={builder.website} target="_blank" rel="noreferrer" className="text-brand-600 hover:underline">{builder.website}</a> : '-'}
                   </p>
@@ -426,7 +441,7 @@ export default function BuilderProfilePage() {
               <div className="flex justify-between items-center mb-6">
                 <div>
                   <h2 className="text-xl font-bold text-slate-900 dark:text-[#F5F7F6] flex items-center gap-2">
-                    <FiCheckCircle className="text-brand-600" /> Our Services
+                    <CheckCircle className="text-brand-600" /> Our Services
                   </h2>
                   <p className="text-sm text-slate-500 dark:text-[#B4BFBA]">Services you offer, shown on your public profile</p>
                 </div>
@@ -434,7 +449,7 @@ export default function BuilderProfilePage() {
                   onClick={() => { setServiceForm({ name: '' }); setEditingServiceIdx(null); setShowServiceModal(true); }}
                   className="bg-brand-50 hover:bg-brand-100 text-brand-700 px-4 py-2 rounded-xl text-sm font-bold flex items-center gap-2 transition-colors"
                 >
-                  <FiPlus /> Add Service
+                  <Plus /> Add Service
                 </button>
               </div>
 
@@ -451,13 +466,13 @@ export default function BuilderProfilePage() {
                           onClick={() => { setServiceForm({ name: service.split(' || ')[0] || service, description: service.split(' || ')[1] || '' }); setEditingServiceIdx(idx); setShowServiceModal(true); }}
                           className="text-brand-600 hover:text-brand-700 text-xs font-bold flex items-center gap-1 transition-colors"
                         >
-                          <FiEdit2 size={12} /> Edit
+                          <Edit2 size={12} /> Edit
                         </button>
                         <button
                           onClick={() => handleDeleteService(idx)}
                           className="text-red-500 hover:text-red-700 text-xs font-bold flex items-center gap-1 transition-colors"
                         >
-                          <FiTrash2 size={12} /> Remove
+                          <Trash2 size={12} /> Remove
                         </button>
                       </div>
                     </div>
@@ -474,7 +489,8 @@ export default function BuilderProfilePage() {
               <div className="flex justify-between items-center mb-6">
                 <div>
                   <h2 className="text-xl font-bold text-slate-900 dark:text-[#F5F7F6] flex items-center gap-2">
-                    <FiAward className="text-brand-600" /> Awards & Accreditations
+                    <Award className="text-brand-600" /> Awards & Accreditations
+                    <span className="text-brand-600 dark:text-brand-400 font-bold ml-1 text-[10px] bg-brand-50 dark:bg-brand-500/10 px-1.5 py-0.5 rounded-md">5%</span>
                   </h2>
                   <p className="text-sm text-slate-500 dark:text-[#B4BFBA]">Highlight your achievements on your public profile</p>
                 </div>
@@ -482,7 +498,7 @@ export default function BuilderProfilePage() {
                   onClick={() => setShowAwardModal(true)}
                   className="bg-brand-50 hover:bg-brand-100 text-brand-700 px-4 py-2 rounded-xl text-sm font-bold flex items-center gap-2 transition-colors"
                 >
-                  <FiPlus /> Add Award
+                  <Plus /> Add Award
                 </button>
               </div>
 
@@ -494,7 +510,7 @@ export default function BuilderProfilePage() {
                         <div className="flex justify-between items-start mb-2">
                           <h3 className="font-bold text-slate-900 dark:text-[#F5F7F6] text-sm pr-4 leading-tight">{award.title}</h3>
                           {award.isVerified ? (
-                            <span className="flex items-center text-[10px] font-bold text-emerald-700 bg-emerald-50 px-2 py-0.5 rounded shrink-0"><FiCheckCircle className="mr-1 size-3" /> Verified</span>
+                            <span className="flex items-center text-[10px] font-bold text-emerald-700 bg-emerald-50 px-2 py-0.5 rounded shrink-0"><CheckCircle className="mr-1 size-3" /> Verified</span>
                           ) : (
                             <span className="text-[10px] font-bold text-yellow-700 bg-yellow-50 px-2 py-0.5 rounded shrink-0">Pending Review</span>
                           )}
@@ -504,7 +520,7 @@ export default function BuilderProfilePage() {
                       </div>
                       <div className="mt-4 pt-3 border-t border-slate-100 dark:border-white/5 flex justify-end">
                         <button onClick={() => handleRemoveAward(award._id)} className="text-red-500 hover:text-red-700 text-xs font-bold flex items-center gap-1 transition-colors">
-                          <FiTrash2 size={12} /> Remove
+                          <Trash2 size={12} /> Remove
                         </button>
                       </div>
                     </div>
@@ -521,7 +537,8 @@ export default function BuilderProfilePage() {
               <div className="flex justify-between items-center mb-6">
                 <div>
                   <h2 className="text-xl font-bold text-slate-900 dark:text-[#F5F7F6] flex items-center gap-2">
-                    <FiCheckCircle className="text-brand-600" /> Accreditations
+                    <CheckCircle className="text-brand-600" /> Accreditations
+                    <span className="text-brand-600 dark:text-brand-400 font-bold ml-1 text-[10px] bg-brand-50 dark:bg-brand-500/10 px-1.5 py-0.5 rounded-md">5%</span>
                   </h2>
                   <p className="text-sm text-slate-500 dark:text-[#B4BFBA]">Add licenses, ISO certs, RERA registrations, etc.</p>
                 </div>
@@ -529,7 +546,7 @@ export default function BuilderProfilePage() {
                   onClick={() => setShowAccreditationModal(true)}
                   className="bg-brand-50 hover:bg-brand-100 text-brand-700 px-4 py-2 rounded-xl text-sm font-bold flex items-center gap-2 transition-colors"
                 >
-                  <FiPlus /> Add Accreditation
+                  <Plus /> Add Accreditation
                 </button>
               </div>
 
@@ -541,7 +558,7 @@ export default function BuilderProfilePage() {
                         <div className="flex justify-between items-start mb-2">
                           <h3 className="font-bold text-slate-900 dark:text-[#F5F7F6] text-sm pr-4 leading-tight">{acc.name}</h3>
                           {acc.isVerified ? (
-                            <span className="flex items-center text-[10px] font-bold text-emerald-700 bg-emerald-50 px-2 py-0.5 rounded shrink-0"><FiCheckCircle className="mr-1 size-3" /> Verified</span>
+                            <span className="flex items-center text-[10px] font-bold text-emerald-700 bg-emerald-50 px-2 py-0.5 rounded shrink-0"><CheckCircle className="mr-1 size-3" /> Verified</span>
                           ) : (
                             <span className="text-[10px] font-bold text-yellow-700 bg-yellow-50 px-2 py-0.5 rounded shrink-0">Pending Review</span>
                           )}
@@ -551,7 +568,7 @@ export default function BuilderProfilePage() {
                       </div>
                       <div className="mt-4 pt-3 border-t border-slate-100 dark:border-white/5 flex justify-end">
                         <button onClick={() => handleRemoveAccreditation(acc._id)} className="text-red-500 hover:text-red-700 text-xs font-bold flex items-center gap-1 transition-colors">
-                          <FiTrash2 size={12} /> Remove
+                          <Trash2 size={12} /> Remove
                         </button>
                       </div>
                     </div>
@@ -568,15 +585,16 @@ export default function BuilderProfilePage() {
               <div className="flex justify-between items-center mb-6">
                 <div>
                   <h2 className="text-xl font-bold text-slate-900 dark:text-[#F5F7F6] flex items-center gap-2">
-                    <FiImage className="text-brand-600" /> Portfolio
+                    <Image className="text-brand-600" /> Portfolio
+                    <span className="text-brand-600 dark:text-brand-400 font-bold ml-1 text-[10px] bg-brand-50 dark:bg-brand-500/10 px-1.5 py-0.5 rounded-md">20%</span>
                   </h2>
-                  <p className="text-sm text-slate-500 dark:text-[#B4BFBA]">Showcase your completed projects with images</p>
+                  <p className="text-sm text-slate-500 dark:text-[#B4BFBA]">Showcase your completed projects with images. Add 3 projects to complete.</p>
                 </div>
                 <button
                   onClick={() => { setPortfolioForm({ title: '', description: '', completionYear: '', location: '' }); setPortfolioImages([]); setEditingPortfolioId(null); setShowPortfolioModal(true); }}
                   className="bg-brand-50 hover:bg-brand-100 text-brand-700 px-4 py-2 rounded-xl text-sm font-bold flex items-center gap-2 transition-colors"
                 >
-                  <FiPlus /> Add Project
+                  <Plus /> Add Project
                 </button>
               </div>
 
@@ -589,23 +607,23 @@ export default function BuilderProfilePage() {
                           <img src={item.images[0]} alt={item.title} className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500" />
                           {item.images.length > 1 && (
                             <div className="absolute bottom-2 right-2 px-2 py-1 bg-black/60 backdrop-blur-sm text-white text-[10px] font-bold rounded-lg flex items-center gap-1">
-                              <FiImage size={12} /> +{item.images.length - 1}
+                              <Image size={12} /> +{item.images.length - 1}
                             </div>
                           )}
                         </div>
                       ) : (
                         <div className="h-48 bg-slate-50 dark:bg-slate-800/50 flex items-center justify-center border-b border-slate-100 dark:border-white/5">
-                          <FiGrid size={32} className="text-slate-300 dark:text-slate-600" />
+                          <Grid size={32} className="text-slate-300 dark:text-slate-600" />
                         </div>
                       )}
                       <div className="p-5 flex flex-col flex-1">
                         <h3 className="font-bold text-slate-900 dark:text-[#F5F7F6] text-lg mb-1.5 leading-snug">{item.title}</h3>
                         {item.description && <p className="text-sm text-slate-500 dark:text-[#B4BFBA] mb-4 line-clamp-2 leading-relaxed">{item.description}</p>}
-                        
+
                         <div className="mt-auto pt-4 border-t border-slate-100 dark:border-white/5 flex items-center justify-between">
                           <div className="flex items-center gap-3 text-[11px] font-semibold text-slate-500 dark:text-[#B4BFBA]">
-                            {item.location && <span className="flex items-center gap-1 px-2 py-1 bg-slate-50 dark:bg-slate-800 rounded-md"><FiMapPin className="text-brand-500" /> {item.location}</span>}
-                            {item.completionYear && <span className="flex items-center gap-1 px-2 py-1 bg-slate-50 dark:bg-slate-800 rounded-md"><FiCalendar className="text-brand-500" /> {item.completionYear}</span>}
+                            {item.location && <span className="flex items-center gap-1 px-2 py-1 bg-slate-50 dark:bg-slate-800 rounded-md"><MapPin className="text-brand-500" /> {item.location}</span>}
+                            {item.completionYear && <span className="flex items-center gap-1 px-2 py-1 bg-slate-50 dark:bg-slate-800 rounded-md"><Calendar className="text-brand-500" /> {item.completionYear}</span>}
                           </div>
                           <div className="flex justify-end gap-2 shrink-0">
                             <button
@@ -613,14 +631,14 @@ export default function BuilderProfilePage() {
                               className="w-8 h-8 flex items-center justify-center rounded-lg bg-slate-50 dark:bg-slate-800 text-brand-600 hover:bg-brand-50 hover:text-brand-700 transition-colors"
                               title="Edit Project"
                             >
-                              <FiEdit2 size={14} />
+                              <Edit2 size={14} />
                             </button>
                             <button
                               onClick={() => handleDeletePortfolioItem(item._id)}
                               className="w-8 h-8 flex items-center justify-center rounded-lg bg-slate-50 dark:bg-slate-800 text-red-500 hover:bg-red-50 transition-colors"
                               title="Remove Project"
                             >
-                              <FiTrash2 size={14} />
+                              <Trash2 size={14} />
                             </button>
                           </div>
                         </div>
@@ -645,7 +663,7 @@ export default function BuilderProfilePage() {
             <div className="flex justify-between items-center p-6 border-b border-slate-100 dark:border-white/5">
               <h3 className="font-bold text-xl text-slate-900 dark:text-[#F5F7F6]">Edit Profile</h3>
               <button onClick={() => setShowEditModal(false)} className="text-slate-400 hover:text-slate-600 dark:hover:text-slate-200 transition-colors">
-                <FiTrash2 className="hidden" /> {/* just to import icon correctly if needed */}
+                <Trash2 className="hidden" /> {/* just to import icon correctly if needed */}
                 <svg className="w-6 h-6" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M6 18L18 6M6 6l12 12" /></svg>
               </button>
             </div>
@@ -654,7 +672,7 @@ export default function BuilderProfilePage() {
               <div className="space-y-4">
                 <div className="grid grid-cols-2 gap-4">
                   <div>
-                    <label className="block text-sm font-medium text-slate-700 dark:text-[#B4BFBA] mb-1">Company Logo</label>
+                    <label className="block text-sm font-medium text-slate-700 dark:text-[#B4BFBA] mb-1">Company Logo <span className="text-red-500">*</span></label>
                     <div className="flex items-center gap-3">
                       {typeof editForm.logo === 'string' && editForm.logo.trim() !== '' && (
                         <img 
@@ -668,7 +686,7 @@ export default function BuilderProfilePage() {
                     </div>
                   </div>
                   <div>
-                    <label className="block text-sm font-medium text-slate-700 dark:text-[#B4BFBA] mb-1">Cover Image</label>
+                    <label className="block text-sm font-medium text-slate-700 dark:text-[#B4BFBA] mb-1">Cover Image <span className="text-red-500">*</span></label>
                     <div className="flex items-center gap-3">
                       {typeof editForm.coverImage === 'string' && editForm.coverImage.trim() !== '' && (
                         <img 
@@ -860,7 +878,7 @@ export default function BuilderProfilePage() {
             <div className="px-6 py-4 border-b border-slate-100 dark:border-white/5 flex justify-between items-center">
               <h3 className="font-bold text-slate-900 dark:text-[#F5F7F6] text-lg">{editingServiceIdx !== null ? 'Edit Service' : 'Add New Service'}</h3>
               <button onClick={() => setShowServiceModal(false)} className="text-slate-400 hover:text-slate-600">
-                <FiX size={20} />
+                <X size={20} />
               </button>
             </div>
             <form onSubmit={handleSaveService} className="p-6 space-y-4">
@@ -904,7 +922,7 @@ export default function BuilderProfilePage() {
           <div className="bg-white dark:bg-[#14223A] rounded-2xl w-full max-w-lg overflow-hidden shadow-2xl flex flex-col max-h-[90vh]">
             <div className="flex justify-between items-center p-6 border-b border-slate-100 dark:border-white/5">
               <h3 className="font-bold text-xl text-slate-900 dark:text-[#F5F7F6]">{editingPortfolioId ? 'Edit Project' : 'Add Portfolio Project'}</h3>
-              <button onClick={() => setShowPortfolioModal(false)} className="text-slate-400 hover:text-slate-600"><FiX size={22} /></button>
+              <button onClick={() => setShowPortfolioModal(false)} className="text-slate-400 hover:text-slate-600"><X size={22} /></button>
             </div>
             <form onSubmit={handleSavePortfolioItem} className="p-6 overflow-y-auto flex-1 space-y-4">
               <div>
@@ -933,14 +951,14 @@ export default function BuilderProfilePage() {
                       <div key={i} className="relative group aspect-square rounded-lg overflow-hidden border border-slate-200 dark:border-white/5">
                         <img src={img} alt="" className="w-full h-full object-cover" />
                         <button type="button" onClick={() => setPortfolioImages(prev => prev.filter((_, idx) => idx !== i))} className="absolute top-1 right-1 bg-red-500 text-white rounded-full p-0.5 opacity-0 group-hover:opacity-100 transition-opacity">
-                          <FiX size={10} />
+                          <X size={10} />
                         </button>
                       </div>
                     ))}
                   </div>
                 )}
                 <label className="flex items-center gap-2 cursor-pointer px-4 py-2.5 border-2 border-dashed border-slate-200 dark:border-white/5 rounded-xl hover:border-brand-400 transition-colors text-sm text-slate-500 dark:text-[#B4BFBA]">
-                  <FiUploadCloud size={18} />
+                  <UploadCloud size={18} />
                   {uploadingPortfolioImages ? 'Uploading...' : 'Upload Images (multiple)'}
                   <input type="file" accept="image/*" multiple onChange={handlePortfolioImageUpload} disabled={uploadingPortfolioImages} className="hidden" />
                 </label>

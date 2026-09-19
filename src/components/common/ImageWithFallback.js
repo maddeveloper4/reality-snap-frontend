@@ -1,11 +1,11 @@
+import { Image } from 'lucide-react';
 import React, { useState } from 'react';
-import { FiImage } from 'react-icons/fi';
 
 export default function ImageWithFallback({ 
   src, 
   alt, 
   className,
-  fallbackIcon: FallbackIcon = FiImage,
+  fallbackIcon: FallbackIcon = Image,
   fallbackIconSize = 24,
   fallbackClassName = "bg-slate-100 dark:bg-[#14223A] text-slate-400 flex flex-col items-center justify-center",
   ...props 

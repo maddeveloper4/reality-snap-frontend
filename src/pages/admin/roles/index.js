@@ -1,10 +1,11 @@
+import { Plus, Shield, Edit2, Trash2 } from 'lucide-react';
 import { useState, useEffect } from 'react';
 import Link from 'next/link';
 import { useRouter } from 'next/router';
 import { adminAPI } from '@/services/api';
 import Navbar from '@/components/layout/Navbar';
 import AdminSidebar from '@/components/layout/AdminSidebar';
-import { FiPlus, FiShield, FiEdit2, FiTrash2 } from 'react-icons/fi';
+
 import toast from 'react-hot-toast';
 
 export default function AdminRolesPage() {
@@ -43,12 +44,12 @@ export default function AdminRolesPage() {
       <Navbar />
       <div className="flex flex-col lg:flex-row">
         <AdminSidebar />
-        
+
         <main className="flex-1 p-6 lg:p-8">
           <div className="flex justify-between items-center mb-8">
             <div>
               <h1 className="text-2xl font-bold text-slate-900 dark:text-[#F5F7F6] flex items-center gap-2">
-                <FiShield className="text-brand-600" /> Admin Roles & Permissions
+                <Shield className="text-brand-600" /> Admin Roles & Permissions
               </h1>
               <p className="text-sm text-slate-500 dark:text-[#B4BFBA] mt-1">Manage RBAC roles and their specific module permissions.</p>
             </div>
@@ -56,7 +57,7 @@ export default function AdminRolesPage() {
               href="/admin/roles/new" 
               className="flex items-center gap-2 px-4 py-2 bg-brand-600 text-white rounded-lg text-sm font-medium hover:bg-brand-700 transition-colors shadow-sm"
             >
-              <FiPlus /> Create Role
+              <Plus /> Create Role
             </Link>
           </div>
 
@@ -83,7 +84,7 @@ export default function AdminRolesPage() {
                   ) : roles.length === 0 ? (
                     <tr>
                       <td colSpan="4" className="p-16 text-center text-slate-500 dark:text-[#B4BFBA]">
-                        <FiShield className="mx-auto mb-3 text-slate-300" size={32} />
+                        <Shield className="mx-auto mb-3 text-slate-300" size={32} />
                         <p>No roles configured yet.</p>
                       </td>
                     </tr>
@@ -115,7 +116,7 @@ export default function AdminRolesPage() {
                               className="w-8 h-8 rounded-lg border border-slate-200 dark:border-slate-600 flex items-center justify-center text-slate-500 dark:text-[#B4BFBA] hover:text-brand-600 hover:bg-brand-50 hover:border-brand-200 transition-colors"
                               title="Edit Role"
                             >
-                              <FiEdit2 size={14} />
+                              <Edit2 size={14} />
                             </Link>
                             <button
                               onClick={() => handleDelete(role._id)}
@@ -123,7 +124,7 @@ export default function AdminRolesPage() {
                               className="w-8 h-8 rounded-lg border border-slate-200 dark:border-slate-600 flex items-center justify-center text-slate-500 dark:text-[#B4BFBA] hover:text-red-600 hover:bg-red-50 hover:border-red-200 disabled:opacity-30 disabled:cursor-not-allowed transition-colors"
                               title={role.isSystem ? "System roles cannot be deleted" : "Delete Role"}
                             >
-                              <FiTrash2 size={14} />
+                              <Trash2 size={14} />
                             </button>
                           </div>
                         </td>

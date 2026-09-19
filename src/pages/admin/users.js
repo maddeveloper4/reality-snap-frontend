@@ -1,3 +1,4 @@
+import { Search, Users, Shield, DollarSign, TrendingUp, BarChart2, Settings, FileText, Package, LogOut, CheckCircle, XCircle, Edit2, AlertCircle } from 'lucide-react';
 import { useState, useEffect } from 'react';
 import Link from 'next/link';
 import { useRouter } from 'next/router';
@@ -6,7 +7,7 @@ import { adminAPI } from '@/services/api';
 import { timeAgo } from '@/utils/cn';
 import Navbar from '@/components/layout/Navbar';
 import AdminSidebar from '@/components/layout/AdminSidebar';
-import { FiSearch, FiUsers, FiShield, FiDollarSign, FiTrendingUp, FiBarChart2, FiSettings, FiFileText, FiPackage, FiLogOut, FiCheckCircle, FiXCircle, FiEdit2, FiAlertCircle } from 'react-icons/fi';
+
 import toast from 'react-hot-toast';
 import Skeleton from '@/components/common/Skeleton';
 import EmptyState from '@/components/common/EmptyState';
@@ -172,7 +173,7 @@ export default function AdminUsers() {
 
           <div className="flex flex-wrap gap-3 mb-6">
             <form onSubmit={handleSearch} className="relative flex-1 min-w-[200px]">
-              <FiSearch className="absolute left-3 top-1/2 -translate-y-1/2 text-slate-400" />
+              <Search className="absolute left-3 top-1/2 -translate-y-1/2 text-slate-400" />
               <input 
                 value={search} 
                 onChange={(e) => {
@@ -191,7 +192,7 @@ export default function AdminUsers() {
                   onClick={handleClearSearch}
                   className="absolute right-3 top-1/2 -translate-y-1/2 text-slate-400 hover:text-slate-600 dark:hover:text-slate-200"
                 >
-                  <FiXCircle size={16} />
+                  <XCircle size={16} />
                 </button>
               )}
             </form>
@@ -224,7 +225,7 @@ export default function AdminUsers() {
                   <tr>
                     <td colSpan="5" className="p-0">
                       <EmptyState 
-                        icon={<FiUsers size={40} />}
+                        icon={<Users size={40} />}
                         title="No users found"
                         description={search ? `No users match "${search}"` : "There are no users to display right now."}
                       />
@@ -236,7 +237,7 @@ export default function AdminUsers() {
                       <td className="px-4 py-3">
                         <div className="flex items-center gap-2">
                           <div className="font-medium text-slate-900 dark:text-[#F5F7F6]">{u.name}</div>
-                          {u.isVerified && <FiCheckCircle className="text-brand-500" size={14} title="Verified" />}
+                          {u.isVerified && <CheckCircle className="text-brand-500" size={14} title="Verified" />}
                         </div>
                         <div className="text-xs text-slate-500 dark:text-[#B4BFBA]">{u.email}</div>
                       </td>
@@ -295,7 +296,7 @@ export default function AdminUsers() {
                     {editingUser ? 'Edit User' : 'Add New User'}
                   </h2>
                   <button onClick={() => setShowModal(false)} className="text-slate-400 hover:text-slate-600 dark:hover:text-slate-200">
-                    <FiXCircle size={24} />
+                    <XCircle size={24} />
                   </button>
                 </div>
                 <form onSubmit={handleSaveUser} className="space-y-4">

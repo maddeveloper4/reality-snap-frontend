@@ -1,10 +1,10 @@
+import { UploadCloud, CheckCircle, Shield, AlertCircle, Clock } from 'lucide-react';
 import { useState, useEffect } from 'react';
 import Head from 'next/head';
 import { useRouter } from 'next/router';
 import { useAuth } from '@/context/AuthContext';
 import { userAPI, uploadAPI } from '@/services/api';
 
-import { FiUploadCloud, FiCheckCircle, FiShield, FiAlertCircle, FiClock } from 'react-icons/fi';
 import toast from 'react-hot-toast';
 
 export default function BuyerVerificationPage() {
@@ -12,7 +12,7 @@ export default function BuyerVerificationPage() {
   const router = useRouter();
   const [loading, setLoading] = useState(false);
   const [status, setStatus] = useState('unverified'); // 'unverified', 'pending', 'verified'
-  
+
   const [form, setForm] = useState({
     idType: 'aadhaar',
     idNumber: '',
@@ -37,19 +37,19 @@ export default function BuyerVerificationPage() {
       toast.error('Please complete all fields and upload documents.');
       return;
     }
-    
+
     setLoading(true);
     try {
       const frontFd = new FormData();
-      frontFd.append('file', form.idDocument);
-      const frontRes = await uploadAPI.uploadSingle(frontFd);
-      const frontImageUrl = frontRes.data?.data?.url || frontRes.data?.url;
+      frontFd.append('documents', form.idDocument);
+      const frontRes = await uploadAPI.documents(frontFd);
+      const frontImageUrl = frontRes.data?.data?.url || frontRes.data?.url || frontRes.data?.urls?.[0];
 
       const backFd = new FormData();
-      backFd.append('file', form.addressProof);
-      const backRes = await uploadAPI.uploadSingle(backFd);
-      const backImageUrl = backRes.data?.data?.url || backRes.data?.url;
-      
+      backFd.append('documents', form.addressProof);
+      const backRes = await uploadAPI.documents(backFd);
+      const backImageUrl = backRes.data?.data?.url || backRes.data?.url || backRes.data?.urls?.[0];
+
       await userAPI.submitKYC({
         docType: form.idType,
         docNumberMasked: form.idNumber,
@@ -73,16 +73,15 @@ export default function BuyerVerificationPage() {
       <Head>
         <title>Buyer Verification - Realto Dashboard</title>
       </Head>
-      
+
       <div className="min-h-screen bg-slate-50 dark:bg-[#14223A]/50 flex flex-col md:flex-row">
-        
-        
+
         <main className="flex-1 p-4 md:p-8">
           <div className="max-w-3xl mx-auto">
-            
+
             <div className="mb-8">
               <h1 className="text-2xl font-bold text-slate-900 dark:text-[#F5F7F6] mb-2 flex items-center gap-2">
-                <FiShield className="text-brand-600" /> Identity Verification
+                <Shield className="text-brand-600" /> Identity Verification
               </h1>
               <p className="text-slate-600 dark:text-[#B4BFBA] text-sm">
                 Verify your identity to unlock exclusive features, participate in auctions, and contact sellers directly.
@@ -90,7 +89,7 @@ export default function BuyerVerificationPage() {
             </div>
 
             <div className="bg-white dark:bg-[#14223A] rounded-xl shadow-sm border border-slate-200 dark:border-white/5 overflow-hidden">
-              
+
               {/* Status Banner */}
               <div className={`p-4 border-b ${
                 status === 'verified' ? 'bg-green-50 border-green-100' :
@@ -99,11 +98,11 @@ export default function BuyerVerificationPage() {
               }`}>
                 <div className="flex items-center gap-3">
                   {status === 'verified' ? (
-                    <FiCheckCircle className="text-green-600 w-5 h-5" />
+                    <CheckCircle className="text-green-600 w-5 h-5" />
                   ) : status === 'pending' ? (
-                    <FiClock className="text-amber-600 w-5 h-5" />
+                    <Clock className="text-amber-600 w-5 h-5" />
                   ) : (
-                    <FiAlertCircle className="text-slate-500 dark:text-[#B4BFBA] w-5 h-5" />
+                    <AlertCircle className="text-slate-500 dark:text-[#B4BFBA] w-5 h-5" />
                   )}
                   <div>
                     <h3 className={`font-semibold ${
@@ -131,7 +130,7 @@ export default function BuyerVerificationPage() {
               {status === 'unverified' && (
                 <div className="p-6">
                   <form onSubmit={handleSubmit} className="space-y-6">
-                    
+
                     <div className="grid md:grid-cols-2 gap-6">
                       <div>
                         <label className="block text-sm font-medium text-slate-700 dark:text-[#B4BFBA] mb-2">ID Type</label>
@@ -146,7 +145,7 @@ export default function BuyerVerificationPage() {
                           <option value="voter_id">Voter ID</option>
                         </select>
                       </div>
-                      
+
                       <div>
                         <label className="block text-sm font-medium text-slate-700 dark:text-[#B4BFBA] mb-2">ID Number</label>
                         <input 
@@ -162,7 +161,7 @@ export default function BuyerVerificationPage() {
                     <div>
                       <label className="block text-sm font-medium text-slate-700 dark:text-[#B4BFBA] mb-2">Upload ID Document (Front & Back)</label>
                       <div className="border-2 border-dashed border-slate-300 dark:border-white/5 rounded-xl p-8 text-center hover:bg-slate-50 dark:bg-[#14223A]/50 transition-colors">
-                        <FiUploadCloud className="mx-auto h-12 w-12 text-slate-400 mb-3" />
+                        <UploadCloud className="mx-auto h-12 w-12 text-slate-400 mb-3" />
                         <div className="text-sm text-slate-600 dark:text-[#B4BFBA]">
                           <label className="relative cursor-pointer bg-white dark:bg-[#14223A] rounded-md font-medium text-brand-600 hover:text-brand-500">
                             <span>Upload a file</span>
@@ -183,7 +182,7 @@ export default function BuyerVerificationPage() {
                     <div>
                       <label className="block text-sm font-medium text-slate-700 dark:text-[#B4BFBA] mb-2">Upload Address Proof (Optional if same as ID)</label>
                       <div className="border-2 border-dashed border-slate-300 dark:border-white/5 rounded-xl p-8 text-center hover:bg-slate-50 dark:bg-[#14223A]/50 transition-colors">
-                        <FiUploadCloud className="mx-auto h-12 w-12 text-slate-400 mb-3" />
+                        <UploadCloud className="mx-auto h-12 w-12 text-slate-400 mb-3" />
                         <div className="text-sm text-slate-600 dark:text-[#B4BFBA]">
                           <label className="relative cursor-pointer bg-white dark:bg-[#14223A] rounded-md font-medium text-brand-600 hover:text-brand-500">
                             <span>Upload a file</span>
@@ -214,7 +213,7 @@ export default function BuyerVerificationPage() {
                 </div>
               )}
             </div>
-            
+
           </div>
         </main>
       </div>

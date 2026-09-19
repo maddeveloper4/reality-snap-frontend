@@ -1,8 +1,8 @@
+import { DollarSign, CreditCard, TrendingUp, Percent, Calendar, ArrowRight, Info } from 'lucide-react';
 import { useState, useMemo } from 'react';
 import Head from 'next/head';
 import Link from 'next/link';
 import { formatPrice } from '@/utils/cn';
-import { FiDollarSign, FiCreditCard, FiTrendingUp, FiPercent, FiCalendar, FiArrowRight, FiInfo } from 'react-icons/fi';
 
 const inr = (n) => `₹${Math.round(n || 0).toLocaleString('en-IN')}`;
 
@@ -61,14 +61,14 @@ export default function AffordabilityPage() {
         <div className="grid lg:grid-cols-5 gap-6">
           {/* Controls */}
           <div className="lg:col-span-3 bg-white dark:bg-[#14223A] rounded-2xl border border-slate-200 dark:border-white/5 p-6 md:p-8 space-y-8">
-            <Slider icon={FiDollarSign} label="Monthly Income" value={income} onChange={setIncome} min={20000} max={1000000} step={5000} format={inr} />
-            <Slider icon={FiCreditCard} label="Existing EMIs / Obligations" value={existingEMI} onChange={setExistingEMI} min={0} max={300000} step={1000} format={inr} />
-            <Slider icon={FiTrendingUp} label="Savings for Down Payment" value={savings} onChange={setSavings} min={0} max={20000000} step={50000} format={formatPrice} />
-            <Slider icon={FiPercent} label="Interest Rate (p.a.)" value={interestRate} onChange={setInterestRate} min={5} max={18} step={0.05} format={(v) => `${v.toFixed(2)}%`} />
-            <Slider icon={FiCalendar} label="Loan Tenure" value={tenureYears} onChange={setTenureYears} min={1} max={30} step={1} format={(v) => `${v} ${v === 1 ? 'year' : 'years'}`} />
+            <Slider icon={DollarSign} label="Monthly Income" value={income} onChange={setIncome} min={20000} max={1000000} step={5000} format={inr} />
+            <Slider icon={CreditCard} label="Existing EMIs / Obligations" value={existingEMI} onChange={setExistingEMI} min={0} max={300000} step={1000} format={inr} />
+            <Slider icon={TrendingUp} label="Savings for Down Payment" value={savings} onChange={setSavings} min={0} max={20000000} step={50000} format={formatPrice} />
+            <Slider icon={Percent} label="Interest Rate (p.a.)" value={interestRate} onChange={setInterestRate} min={5} max={18} step={0.05} format={(v) => `${v.toFixed(2)}%`} />
+            <Slider icon={Calendar} label="Loan Tenure" value={tenureYears} onChange={setTenureYears} min={1} max={30} step={1} format={(v) => `${v} ${v === 1 ? 'year' : 'years'}`} />
 
             <div className="flex items-start gap-2 text-xs text-slate-400 pt-2 border-t border-slate-100 dark:border-white/5">
-              <FiInfo size={14} className="mt-0.5 shrink-0" />
+              <Info size={14} className="mt-0.5 shrink-0" />
               <p>Based on a 50% fixed-obligation-to-income ratio (FOIR). Lenders may apply different criteria. This is an indicative estimate, not a loan offer.</p>
             </div>
           </div>

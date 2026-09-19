@@ -51,7 +51,7 @@ export default function CreateAuctionPage() {
         ...formData,
         reservePrice: Number(formData.reservePrice),
         emdAmount: Number(formData.emdAmount),
-        bidIncrement: Number(formData.bidIncrement),
+        minBidIncrement: Number(formData.bidIncrement) || 100,
         startTime: new Date(formData.startTime).toISOString(),
         endTime: new Date(formData.endTime).toISOString()
       };

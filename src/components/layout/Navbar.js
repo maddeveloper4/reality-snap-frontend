@@ -1,4 +1,5 @@
 'use client';
+import { Menu, X, Sun, Moon, Bell, User, ChevronDown, LogOut, Settings, Layout, Globe, Heart, Bookmark, Shield, MessageSquare, TrendingUp } from 'lucide-react';
 import { useState, useEffect } from 'react';
 
 import Link from 'next/link';
@@ -7,7 +8,7 @@ import { useLanguage } from '@/context/LanguageContext';
 import { useTheme } from 'next-themes';
 import { useSocket } from '@/hooks/useSocket';
 import { notificationAPI } from '@/services/api';
-import { FiMenu, FiX, FiSun, FiMoon, FiBell, FiUser, FiChevronDown, FiLogOut, FiSettings, FiLayout, FiGlobe, FiHeart, FiBookmark, FiShield, FiMessageSquare, FiTrendingUp } from 'react-icons/fi';
+
 import Logo from '@/components/layout/Logo';
 
 // Dynamic Top-bar links based on role (per the 05 Jun design draft and roles.md).
@@ -136,7 +137,7 @@ export default function Navbar() {
           {/* Left â€” desktop nav + mobile hamburger */}
           <div className="flex items-center gap-1 justify-self-start min-w-0">
             <button onClick={() => setMobileOpen(!mobileOpen)} className="lg:hidden p-2 rounded-lg text-ink-400 hover:bg-sand-100 dark:hover:bg-slate-800" aria-label="Toggle menu">
-              {mobileOpen ? <FiX size={20} /> : <FiMenu size={20} />}
+              {mobileOpen ? <X size={20} /> : <Menu size={20} />}
             </button>
             <div className="hidden lg:flex items-center gap-1">
               {getNavLinks(user).map((link) => {
@@ -145,7 +146,7 @@ export default function Navbar() {
                     <div key={link.key} className="group relative">
                       <button className="px-3 py-2 text-sm font-medium text-ink-500 dark:text-[#B4BFBA] hover:text-brand-600 dark:hover:text-brand-400 rounded-lg hover:bg-sand-50 dark:hover:bg-slate-800 transition-colors inline-flex items-center gap-1">
                         {link.label || t(link.key)}
-                        <FiChevronDown size={14} className="group-hover:rotate-180 transition-transform duration-200" />
+                        <ChevronDown size={14} className="group-hover:rotate-180 transition-transform duration-200" />
                       </button>
 
                       <div className="absolute top-full left-0 pt-4 opacity-0 invisible group-hover:opacity-100 group-hover:visible transition-all duration-200 z-50 w-48">
@@ -165,8 +166,6 @@ export default function Navbar() {
                     </div>
                   );
                 }
-
-
 
                 return (
                   <Link key={link.href} href={link.href} className="px-3 py-2 text-sm font-medium text-ink-500 dark:text-[#B4BFBA] hover:text-brand-600 dark:hover:text-brand-400 rounded-lg hover:bg-sand-50 dark:hover:bg-slate-800 transition-colors">
@@ -200,7 +199,7 @@ export default function Navbar() {
                 aria-label="Toggle theme"
                 className="p-2 rounded-lg text-ink-400 dark:text-[#F5F7F6] hover:bg-sand-100 dark:hover:bg-slate-800 transition-colors"
               >
-                {theme === 'dark' ? <FiMoon size={18} /> : <FiSun size={18} />}
+                {theme === 'dark' ? <Moon size={18} /> : <Sun size={18} />}
               </button>
             )}
 
@@ -214,7 +213,7 @@ export default function Navbar() {
                   }}
                   className="p-2 rounded-lg text-ink-400 dark:text-[#F5F7F6] hover:bg-sand-100 dark:hover:bg-slate-800 relative"
                 >
-                  <FiBell size={18} />
+                  <Bell size={18} />
                   {unreadCount > 0 && (
                     <span className="absolute top-1 right-1 w-2.5 h-2.5 bg-red-500 rounded-full border-2 border-white dark:border-ink-900"></span>
                   )}
@@ -244,7 +243,7 @@ export default function Navbar() {
                           >
                             <div className="flex gap-3">
                               <div className={`w-8 h-8 rounded-full flex items-center justify-center shrink-0 ${!notif.isRead ? 'bg-brand-100 text-brand-600' : 'bg-sand-100 text-ink-400'}`}>
-                                {notif.type === 'message' ? <FiMessageSquare size={14} /> : notif.type === 'auction' ? <FiTrendingUp size={14} /> : <FiBell size={14} />}
+                                {notif.type === 'message' ? <MessageSquare size={14} /> : notif.type === 'auction' ? <TrendingUp size={14} /> : <Bell size={14} />}
                               </div>
                               <div>
                                 <p className={`text-sm ${!notif.isRead ? 'font-semibold text-ink-900 dark:text-[#F5F7F6]' : 'text-ink-700 dark:text-[#B4BFBA]'}`}>{notif.title}</p>
@@ -266,6 +265,7 @@ export default function Navbar() {
               </div>
             )}
 
+            {/* Multi-language temporarily disabled
             <div className="relative hidden sm:block">
               <button
                 onClick={() => {
@@ -275,7 +275,7 @@ export default function Navbar() {
                 }}
                 className="p-2 rounded-lg text-ink-400 dark:text-[#F5F7F6] hover:bg-sand-100 dark:hover:bg-slate-800 flex items-center gap-1"
               >
-                <FiGlobe size={18} />
+                <Globe size={18} />
                 <span className="text-xs font-semibold">{langLabels[lang] || 'EN'}</span>
               </button>
               {langOpen && (
@@ -295,6 +295,7 @@ export default function Navbar() {
                 </div>
               )}
             </div>
+            */}
 
             {user ? (
               <div className="relative">
@@ -309,7 +310,7 @@ export default function Navbar() {
                     <span className="text-sm font-medium text-ink-700 dark:text-[#F5F7F6] hidden sm:block">
                       {user.name || 'Profile'}
                     </span>
-                    <FiChevronDown size={14} className="text-ink-300 hidden sm:block" />
+                    <ChevronDown size={14} className="text-ink-300 hidden sm:block" />
                   </button>
                   {profileOpen && (
                     <div className="absolute right-0 mt-2 w-56 bg-white dark:bg-[#192A45] rounded-xl shadow-lg border border-ink-100 dark:border-white/10 py-2 animate-slide-up z-50">
@@ -324,24 +325,24 @@ export default function Navbar() {
                       </div>
 
                       <Link href="/profile" className="flex items-center gap-2 px-4 py-2 text-sm text-ink-600 dark:text-[#F5F7F6] hover:bg-sand-50 dark:hover:bg-slate-800" onClick={() => setProfileOpen(false)}>
-                        <FiUser size={16} /> {t('nav.profile')}
+                        <User size={16} /> {t('nav.profile')}
                       </Link>
                       <Link href="/saved" className="flex items-center gap-2 px-4 py-2 text-sm text-ink-600 dark:text-[#F5F7F6] hover:bg-sand-50 dark:hover:bg-slate-800" onClick={() => setProfileOpen(false)}>
-                        <FiHeart size={16} /> {t('nav.saved')}
+                        <Heart size={16} /> {t('nav.saved')}
                       </Link>
                       <Link href="/saved-searches" className="flex items-center gap-2 px-4 py-2 text-sm text-ink-600 dark:text-[#F5F7F6] hover:bg-sand-50 dark:hover:bg-slate-800" onClick={() => setProfileOpen(false)}>
-                        <FiBookmark size={16} /> {t('nav.savedSearches')}
+                        <Bookmark size={16} /> {t('nav.savedSearches')}
                       </Link>
                       <Link href="/dashboard/settings" className="flex items-center gap-2 px-4 py-2 text-sm text-ink-600 dark:text-[#F5F7F6] hover:bg-sand-50 dark:hover:bg-slate-800" onClick={() => setProfileOpen(false)}>
-                        <FiSettings size={16} /> {t('nav.settings')}
+                        <Settings size={16} /> {t('nav.settings')}
                       </Link>
                       {['admin', 'moderator', 'content_manager'].includes(user.role) && (
                         <Link href="/admin" className="flex items-center gap-2 px-4 py-2 text-sm text-brand-600 hover:bg-sand-50 dark:hover:bg-slate-800" onClick={() => setProfileOpen(false)}>
-                          <FiShield size={16} /> {user.role === 'admin' ? t('nav.adminPanel') : t('nav.staffPanel')}
+                          <Shield size={16} /> {user.role === 'admin' ? t('nav.adminPanel') : t('nav.staffPanel')}
                         </Link>
                       )}
                       <button onClick={() => { logout(); setProfileOpen(false); }} className="flex items-center gap-2 w-full px-4 py-2 text-sm text-orange-600 hover:bg-orange-50 dark:hover:bg-slate-800">
-                        <FiLogOut size={16} /> {t('nav.logout')}
+                        <LogOut size={16} /> {t('nav.logout')}
                       </button>
                     </div>
                   )}
@@ -380,8 +381,6 @@ export default function Navbar() {
                 </div>
               );
             }
-
-
 
             return (
               <Link key={link.href} href={link.href} className="block px-3 py-2 text-sm font-medium text-ink-500 dark:text-[#B4BFBA] hover:bg-sand-50 dark:hover:bg-slate-800 rounded-lg" onClick={() => setMobileOpen(false)}>

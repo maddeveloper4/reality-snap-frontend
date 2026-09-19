@@ -1,3 +1,4 @@
+import { Plus, List, Users, Eye, MessageSquare, Play, Briefcase, Clock } from 'lucide-react';
 import { useState, useEffect } from 'react';
 import { useRouter } from 'next/router';
 import Link from 'next/link';
@@ -5,7 +6,7 @@ import { useAuth } from '@/context/AuthContext';
 import { propertyAPI, leadAPI, vendorAPI } from '@/services/api';
 import { formatPrice, timeAgo } from '@/utils/cn';
 import { getDashboardLinks, VENDOR_CATEGORIES } from '@/utils/dashboardNav';
-import { FiPlus, FiList, FiUsers, FiEye, FiMessageSquare,  FiPlay, FiBriefcase, FiClock } from 'react-icons/fi';
+
 import { LineChart, Line, XAxis, YAxis, CartesianGrid, Tooltip, ResponsiveContainer } from 'recharts';
 
 const chartData = [
@@ -74,16 +75,16 @@ export default function DashboardPage() {
   const listingsHref = isVendor ? '/dashboard/vendor-listings' : '/dashboard/listings';
   const statCards = isVendor
     ? [
-      { label: 'Total Listings', subtext: 'Your total portfolio', value: stats.totalListings, icon: FiList, color: 'bg-brand-50 text-brand-600' },
-      { label: 'Active Listings', subtext: 'Your live listings', value: stats.activeListings, icon: FiPlay, color: 'bg-ink-50 text-ink-600' },
-      { label: 'Total Views', subtext: 'Across your listings', value: stats.totalViews, icon: FiEye, color: 'bg-cream-100 text-gold-600' },
-      { label: 'Total Inquiries', subtext: 'From your listings', value: stats.totalLeads, icon: FiMessageSquare, color: 'bg-orange-50 text-orange-600' },
+      { label: 'Total Listings', subtext: 'Your total portfolio', value: stats.totalListings, icon: List, color: 'bg-brand-50 text-brand-600' },
+      { label: 'Active Listings', subtext: 'Your live listings', value: stats.activeListings, icon: Play, color: 'bg-ink-50 text-ink-600' },
+      { label: 'Total Views', subtext: 'Across your listings', value: stats.totalViews, icon: Eye, color: 'bg-cream-100 text-gold-600' },
+      { label: 'Total Inquiries', subtext: 'From your listings', value: stats.totalLeads, icon: MessageSquare, color: 'bg-orange-50 text-orange-600' },
     ]
     : [
-      { label: 'Total Listings', subtext: 'Properties you added', value: stats.totalListings, icon: FiList, color: 'bg-brand-50 text-brand-600' },
-      { label: 'Active Listings', subtext: 'Your live properties', value: stats.activeListings, icon: FiPlay, color: 'bg-ink-50 text-ink-600' },
-      { label: 'Total Views', subtext: 'Across your listings', value: stats.totalViews, icon: FiEye, color: 'bg-cream-100 text-gold-600' },
-      { label: 'Total Leads', subtext: 'Your inquiries received', value: stats.totalLeads, icon: FiUsers, color: 'bg-orange-50 text-orange-600' },
+      { label: 'Total Listings', subtext: 'Properties you added', value: stats.totalListings, icon: List, color: 'bg-brand-50 text-brand-600' },
+      { label: 'Active Listings', subtext: 'Your live properties', value: stats.activeListings, icon: Play, color: 'bg-ink-50 text-ink-600' },
+      { label: 'Total Views', subtext: 'Across your listings', value: stats.totalViews, icon: Eye, color: 'bg-cream-100 text-gold-600' },
+      { label: 'Total Leads', subtext: 'Your inquiries received', value: stats.totalLeads, icon: Users, color: 'bg-orange-50 text-orange-600' },
     ];
 
   return (
@@ -96,7 +97,7 @@ export default function DashboardPage() {
           <div className="flex items-center justify-between">
             <h1 className="text-2xl font-bold text-slate-900 dark:text-[#F5F7F6]">Dashboard</h1>
             <Link href={newListingHref} className="flex items-center gap-2 px-4 py-2 bg-brand-600 text-white rounded-lg text-sm font-medium hover:bg-brand-700">
-              <FiPlus size={16} /> New Listing
+              <Plus size={16} /> New Listing
             </Link>
           </div>
 
@@ -146,7 +147,7 @@ export default function DashboardPage() {
                   <div key={listing._id} className="flex items-center justify-between p-3 rounded-lg hover:bg-slate-50 dark:hover:bg-slate-700/50 dark:bg-[var(--rt-bg-page)]">
                     <div className="flex items-center gap-3">
                       <div className="w-12 h-12 rounded-lg bg-brand-100 dark:bg-brand-900/30 text-brand-600 flex items-center justify-center overflow-hidden">
-                        {listing.logo ? <img src={listing.logo} alt="" className="w-full h-full object-cover" /> : <FiBriefcase size={18} />}
+                        {listing.logo ? <img src={listing.logo} alt="" className="w-full h-full object-cover" /> : <Briefcase size={18} />}
                       </div>
                       <div>
                         <Link href={`/vendors/${listing._id}`} className="text-sm font-medium text-slate-900 dark:text-[#F5F7F6] hover:text-brand-600">{listing.name}</Link>
@@ -155,7 +156,7 @@ export default function DashboardPage() {
                     </div>
                     <div className="flex items-center gap-2">
                       <span className={`px-2 py-1 text-xs rounded-full ${listing.status === 'active' || listing.status === 'available' ? 'bg-green-100 text-green-700 dark:bg-green-900/30 dark:text-green-400' : listing.status === 'pending' ? 'bg-yellow-100 text-yellow-700 dark:bg-yellow-900/30 dark:text-yellow-400' : 'bg-slate-100 dark:bg-[#14223A] text-slate-600 dark:text-[#B4BFBA]'}`}>{listing.status}</span>
-                      <Link href={`/dashboard/vendor-listing?id=${listing._id}`} className="p-1.5 hover:bg-slate-100 dark:hover:bg-slate-700 rounded-lg text-slate-400 hover:text-brand-600" title="View / Edit"><FiEye size={14} /></Link>
+                      <Link href={`/dashboard/vendor-listing?id=${listing._id}`} className="p-1.5 hover:bg-slate-100 dark:hover:bg-slate-700 rounded-lg text-slate-400 hover:text-brand-600" title="View / Edit"><Eye size={14} /></Link>
                     </div>
                   </div>
                 ))}
@@ -179,7 +180,7 @@ export default function DashboardPage() {
                         const expiryDate = listing.expiresAt ? new Date(listing.expiresAt) : new Date(new Date(listing.createdAt || Date.now()).getTime() + 45 * 24 * 60 * 60 * 1000);
                         return (
                           <div className={`flex items-center gap-1 text-[11px] font-medium text-red-500`}>
-                            <FiClock size={12} />
+                            <Clock size={12} />
                             Expires: {expiryDate.toLocaleDateString('en-US', { month: 'short', day: 'numeric', year: 'numeric' })}
                           </div>
                         );

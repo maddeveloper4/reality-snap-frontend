@@ -1,5 +1,6 @@
+import { X, AlertTriangle } from 'lucide-react';
 import { useState } from 'react';
-import { FiX, FiAlertTriangle } from 'react-icons/fi';
+
 import api from '@/services/api';
 import toast from 'react-hot-toast';
 
@@ -16,11 +17,13 @@ export default function ReportModal({ isOpen, onClose, targetType, targetId, tar
       toast.error('Please select a reason for reporting.');
       return;
     }
-    
+
     setLoading(true);
-    api.post('/reports', {
-      targetType,
-      targetId,
+    const endpoint = targetType === 'property' 
+      ? `/properties/${targetId}/report`
+      : `/qa/questions/${targetId}/report`;
+
+    api.post(endpoint, {
       reason,
       description
     }).then(() => {
@@ -68,17 +71,17 @@ export default function ReportModal({ isOpen, onClose, targetType, targetId, tar
       >
         <div className="flex items-center justify-between p-4 border-b border-slate-200 dark:border-white/5">
           <h2 className="text-lg font-bold text-slate-900 dark:text-white flex items-center gap-2">
-            <FiAlertTriangle className="text-red-500" />
+            <AlertTriangle className="text-red-500" />
             Report {targetType.charAt(0).toUpperCase() + targetType.slice(1)}
           </h2>
           <button 
             onClick={onClose}
             className="text-slate-400 hover:text-slate-600 dark:hover:text-slate-200 transition-colors"
           >
-            <FiX size={24} />
+            <X size={24} />
           </button>
         </div>
-        
+
         <form onSubmit={handleSubmit} className="p-6">
           <p className="text-sm text-slate-600 dark:text-[#B4BFBA] mb-4">
             You are reporting <span className="font-semibold text-slate-900 dark:text-white">{targetName || targetId}</span>. 

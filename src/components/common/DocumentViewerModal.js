@@ -1,5 +1,5 @@
+import { X, Maximize, Minimize, Download } from 'lucide-react';
 import React, { useState, useEffect } from 'react';
-import { FiX, FiMaximize, FiMinimize, FiDownload } from 'react-icons/fi';
 
 export default function DocumentViewerModal({ documentUrl, documentName, isOpen, onClose }) {
   const [isFullScreen, setIsFullScreen] = useState(false);
@@ -46,21 +46,21 @@ export default function DocumentViewerModal({ documentUrl, documentName, isOpen,
               className="p-2 text-slate-500 dark:text-[#B4BFBA] hover:text-brand-600 hover:bg-brand-50 rounded-lg transition-colors"
               title="Download"
             >
-              <FiDownload size={20} />
+              <Download size={20} />
             </a>
             <button 
               onClick={() => setIsFullScreen(!isFullScreen)}
               className="p-2 text-slate-500 dark:text-[#B4BFBA] hover:text-brand-600 hover:bg-brand-50 rounded-lg transition-colors"
               title={isFullScreen ? "Exit Fullscreen" : "Fullscreen"}
             >
-              {isFullScreen ? <FiMinimize size={20} /> : <FiMaximize size={20} />}
+              {isFullScreen ? <Minimize size={20} /> : <Maximize size={20} />}
             </button>
             <button 
               onClick={onClose}
               className="p-2 text-slate-500 dark:text-[#B4BFBA] hover:text-red-600 hover:bg-red-50 rounded-lg transition-colors ml-2"
               title="Close"
             >
-              <FiX size={24} />
+              <X size={24} />
             </button>
           </div>
         </div>

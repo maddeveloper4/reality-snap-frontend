@@ -1,3 +1,4 @@
+import { Users, Shield, DollarSign, TrendingUp, BarChart2, Settings, FileText, Package, LogOut, Plus, Trash2, Eye } from 'lucide-react';
 import { useState, useEffect } from 'react';
 import Link from 'next/link';
 import { useRouter } from 'next/router';
@@ -7,7 +8,6 @@ import { formatPrice } from '@/utils/cn';
 import Navbar from '@/components/layout/Navbar';
 import AdminSidebar from '@/components/layout/AdminSidebar';
 import toast from 'react-hot-toast';
-import { FiUsers, FiShield, FiDollarSign, FiTrendingUp, FiBarChart2, FiSettings, FiFileText, FiPackage, FiLogOut, FiPlus, FiTrash2, FiEye } from 'react-icons/fi';
 
 export default function AdminAuctions() {
   const { user, loading: authLoading, logout } = useAuth();
@@ -48,7 +48,7 @@ export default function AdminAuctions() {
           <div className="flex items-center justify-between mb-6">
             <h1 className="text-2xl font-bold text-slate-900 dark:text-[#F5F7F6]">Auction Management</h1>
             <Link href="/dashboard/create-auction" className="flex items-center gap-2 px-4 py-2.5 bg-brand-600 text-white rounded-lg text-sm font-medium hover:bg-brand-700">
-              <FiPlus size={16} /> Create Auction
+              <Plus size={16} /> Create Auction
             </Link>
           </div>
 
@@ -77,8 +77,8 @@ export default function AdminAuctions() {
                     </td>
                     <td className="px-4 py-3 text-right">
                       <div className="flex items-center justify-end gap-1">
-                        <Link href={`/auction/${auction._id}`} className="p-2 hover:bg-slate-100 dark:hover:bg-slate-700 rounded-lg"><FiEye size={14} /></Link>
-                        <button onClick={() => handleDelete(auction._id)} className="p-2 hover:bg-red-50 text-red-500 rounded-lg"><FiTrash2 size={14} /></button>
+                        <Link href={`/auction/${auction._id}`} className="p-2 hover:bg-slate-100 dark:hover:bg-slate-700 rounded-lg"><Eye size={14} /></Link>
+                        <button onClick={() => handleDelete(auction._id)} className="p-2 hover:bg-red-50 text-red-500 rounded-lg"><Trash2 size={14} /></button>
                       </div>
                     </td>
                   </tr>

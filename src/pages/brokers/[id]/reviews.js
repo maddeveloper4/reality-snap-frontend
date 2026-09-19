@@ -1,9 +1,10 @@
+import { Star, ChevronLeft, MapPin, MessageSquare } from 'lucide-react';
 import { useState, useEffect } from 'react';
 import { useRouter } from 'next/router';
 import Head from 'next/head';
 import Link from 'next/link';
 import { agentAPI, reviewAPI } from '@/services/api';
-import { FiStar, FiChevronLeft, FiMapPin, FiMessageSquare } from 'react-icons/fi';
+
 import toast from 'react-hot-toast';
 
 export default function AgentReviewsPage() {
@@ -71,16 +72,16 @@ export default function AgentReviewsPage() {
             onClick={() => router.push(`/brokers/${id}`)}
             className="flex items-center gap-2 text-slate-500 dark:text-[#B4BFBA] hover:text-[#0E9B00] font-medium mb-6 transition-colors"
           >
-            <FiChevronLeft size={20} /> Back to {agentName}'s Profile
+            <ChevronLeft size={20} /> Back to {agentName}'s Profile
           </button>
-          
+
           <div className="flex flex-col md:flex-row md:items-center justify-between gap-4">
             <div>
               <h1 className="text-3xl md:text-4xl font-bold text-[#1D293D] dark:text-[#F5F7F6] mb-2">
                 Reviews for {agentName}
               </h1>
               <p className="text-slate-500 dark:text-[#B4BFBA] text-[15px] flex items-center gap-2">
-                <FiMessageSquare /> {reviews.length} {reviews.length === 1 ? 'Review' : 'Reviews'}
+                <MessageSquare /> {reviews.length} {reviews.length === 1 ? 'Review' : 'Reviews'}
               </p>
             </div>
           </div>
@@ -90,7 +91,7 @@ export default function AgentReviewsPage() {
         {reviews.length === 0 ? (
           <div className="bg-white dark:bg-[#14223A] rounded-2xl shadow-sm border border-slate-200 dark:border-white/5 p-12 text-center">
             <div className="w-16 h-16 bg-slate-100 dark:bg-slate-800 text-slate-400 dark:text-[#B4BFBA] rounded-full flex items-center justify-center mx-auto mb-4">
-              <FiStar size={24} />
+              <Star size={24} />
             </div>
             <h2 className="text-xl font-bold text-[#1D293D] dark:text-[#F5F7F6] mb-2">No Reviews Yet</h2>
             <p className="text-slate-500 dark:text-[#B4BFBA]">This agent hasn't received any reviews yet.</p>
@@ -111,21 +112,21 @@ export default function AgentReviewsPage() {
                       </div>
                     </div>
                   </div>
-                  
+
                   <div className="flex items-center gap-2 mb-3">
                     <span className="font-bold text-[#1D293D] dark:text-[#F5F7F6] text-[14px]">{review.rating?.toFixed(1) || '5.0'}</span>
                     <div className="flex gap-0.5">
                       {[...Array(5)].map((_, idx) => (
-                        <FiStar key={idx} className={idx < (review.rating || 5) ? "fill-[#F1B105] text-[#F1B105]" : "text-slate-300"} size={16} />
+                        <Star key={idx} className={idx < (review.rating || 5) ? "fill-[#F1B105] text-[#F1B105]" : "text-slate-300"} size={16} />
                       ))}
                     </div>
                   </div>
-                  
+
                   <p className="text-[#4B566B] dark:text-[#B4BFBA] leading-relaxed mb-4 text-[14px]">
                     {review.comment}
                   </p>
                 </div>
-                
+
                 <div className="flex flex-col gap-1 text-[13px] pt-4 border-t border-slate-100 dark:border-white/5">
                   {review.createdAt ? (
                     <span><span className="font-bold text-[#1D293D] dark:text-[#F5F7F6]">Date:</span> <span className="text-[#626A78] dark:text-[#B4BFBA]">{new Date(review.createdAt).toLocaleDateString('en-IN', { month: 'short', year: 'numeric' })}</span></span>

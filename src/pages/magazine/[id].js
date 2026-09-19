@@ -1,3 +1,4 @@
+import { ArrowLeft, ChevronLeft, ChevronRight, ZoomIn, ZoomOut, Download, Maximize, Minimize } from 'lucide-react';
 import React, { useState, useEffect, useRef } from 'react';
 import { useRouter } from 'next/router';
 import Head from 'next/head';
@@ -5,7 +6,6 @@ import Link from 'next/link';
 import dynamic from 'next/dynamic';
 import { magazineAPI } from '@/services/api';                                                             
 
-import { FiArrowLeft, FiChevronLeft, FiChevronRight, FiZoomIn, FiZoomOut, FiDownload, FiMaximize, FiMinimize } from 'react-icons/fi';
 import ImageWithFallback from '@/components/common/ImageWithFallback';
 import DOMPurify from 'isomorphic-dompurify';
 import toast from 'react-hot-toast';
@@ -64,56 +64,17 @@ export default function MagazineViewerPage() {
   const handleDownloadPDF = async () => {
     try {
       toast.loading('Generating PDF...', { id: 'pdf-toast' });
-      const element = document.getElementById('pdf-content');
-      
-      // Temporarily show the element for html2canvas to capture it properly
-      element.classList.remove('hidden');
-      element.style.position = 'absolute';
-      element.style.top = '0';
-      element.style.left = '0';
-      element.style.zIndex = '-1000';
-      element.style.opacity = '0.01'; // Invisible but rendered in viewport
-      
-      const html2canvas = (await import('html2canvas-pro')).default;
-      window.html2canvas = html2canvas; // Inject for jsPDF
-      const { jsPDF } = await import('jspdf');
-      
-      const pdf = new jsPDF({ unit: 'pt', format: 'letter', orientation: 'portrait' });
-      
-      await pdf.html(element, {
-        callback: function (doc) {
-          doc.save(`${article?.slug || 'realto-magazine'}.pdf`);
-          
-          // Hide it again
-          element.classList.add('hidden');
-          element.style.position = '';
-          element.style.top = '';
-          element.style.left = '';
-          element.style.zIndex = '';
-          element.style.opacity = '';
-          
-          toast.success('PDF downloaded successfully!', { id: 'pdf-toast' });
-        },
-        margin: [40, 40, 40, 40],
-        autoPaging: 'text',
-        width: 612 - 80, // letter width in pt (612) minus margins
-        windowWidth: element.scrollWidth
-      });
-      
-      // The rest of the finally block is handled in the callback above, 
-      // but in case of error:
+      const res = await magazineAPI.downloadPdf(article.slug || article._id || id);
+      const url = window.URL.createObjectURL(new Blob([res.data], { type: 'application/pdf' }));
+      const link = document.createElement('a');
+      link.href = url;
+      link.setAttribute('download', `${article.slug || id}.pdf`);
+      document.body.appendChild(link);
+      link.click();
+      toast.success('PDF downloaded successfully!', { id: 'pdf-toast' });
     } catch (error) {
       console.error(error);
-      toast.error('Failed to generate PDF', { id: 'pdf-toast' });
-      const element = document.getElementById('pdf-content');
-      if (element) {
-        element.classList.add('hidden');
-        element.style.position = '';
-        element.style.top = '';
-        element.style.left = '';
-        element.style.zIndex = '';
-        element.style.opacity = '';
-      }
+      toast.error('Failed to download PDF', { id: 'pdf-toast' });
     }
   };
 
@@ -121,16 +82,16 @@ export default function MagazineViewerPage() {
   const contentChunks = [];
   if (article) {
     let rawContent = DOMPurify.sanitize(article.content || '');
-    
+
     // Split by paragraphs, preserving HTML
     // We split by <p>, <br>, or double newline.
     // A quick way is to split by double newline or <br> since the editor might produce those.
     const paragraphs = rawContent.split(/\n\n|<br\s*\/?>|<\/p>\s*<p>/).filter(p => p.trim().length > 0);
-    
+
     let currentChunk = '';
     let currentWeight = 0;
     let pageIndex = 0;
-    
+
     // Helper to calculate visual space taken by a string
     const getVisualWeight = (htmlString) => {
        let weight = 0;
@@ -140,11 +101,11 @@ export default function MagazineViewerPage() {
        weight += rawText.length;
        return weight;
     };
-    
+
     paragraphs.forEach(p => {
       let text = p.trim();
       if (!text) return;
-      
+
       // Format basic markdown if present
       if (text.startsWith('# ')) {
          text = text.replace(/^#\s*(.*)/, '<h1 class="text-xl md:text-3xl font-serif text-[#1D293D] dark:text-[#F5F7F6] dark:text-[#F5F7F6] mt-4 md:mt-6 mb-2 md:mb-4 leading-tight">$1</h1>');
@@ -162,12 +123,12 @@ export default function MagazineViewerPage() {
             text = text + '<br/>';
          }
       }
-      
+
       const pWeight = getVisualWeight(text);
       const isMobile = typeof window !== 'undefined' && window.innerWidth < 640;
       // Page 0 has a header, so it needs a smaller limit
       let limit = (pageIndex === 0) ? (isMobile ? 250 : 700) : (isMobile ? 400 : 900); 
-      
+
       if (currentWeight + pWeight > limit && currentChunk.length > 0) {
         contentChunks.push(currentChunk);
         currentChunk = '';
@@ -179,7 +140,7 @@ export default function MagazineViewerPage() {
     });
     if (currentChunk) contentChunks.push(currentChunk);
   }
-  
+
   if (contentChunks.length === 0) contentChunks.push('No content available.');
   if (contentChunks.length === 1) contentChunks.push(' '); // Ensure at least 2 chunks
 
@@ -239,41 +200,43 @@ export default function MagazineViewerPage() {
       </Head>
 
       <div ref={containerRef} className={`mx-auto px-4 relative transition-all ${isFullscreen ? 'w-screen h-screen max-w-none bg-[#F4F6F9] dark:bg-[#14223A] pt-6 overflow-y-auto' : 'max-w-[1400px]'}`}>
-        
+
         {/* Top Header */}
         <div className="flex justify-between items-center mb-6 print:hidden">
            <button onClick={() => router.back()} className="flex items-center gap-2 text-sm font-bold text-[#1D293D] dark:text-[#F5F7F6] hover:text-[#0E9B00] transition-colors">
-             <FiArrowLeft size={16} /> Back
+             <ArrowLeft size={16} /> Back
            </button>
            <div className="flex gap-2 items-center">
+             {/*
              <LikeButton 
                targetType="magazine" 
                targetId={article._id || article.id} 
                initialCount={article.likes || 0} 
                variant="heart"
              />
+             */}
              <button 
                onClick={toggleFullscreen} 
                className="flex items-center gap-2 px-3 sm:px-4 py-2 bg-white dark:bg-[#14223A] text-[#1D293D] dark:text-[#F5F7F6] dark:text-[#F5F7F6] border border-slate-200 dark:border-white/5 rounded-lg text-sm font-bold hover:bg-slate-50 dark:hover:bg-slate-700 transition-colors"
                title={isFullscreen ? "Exit Full Screen" : "Full Screen"}
              >
-               {isFullscreen ? <FiMinimize size={16} /> : <FiMaximize size={16} />} 
+               {isFullscreen ? <Minimize size={16} /> : <Maximize size={16} />} 
                <span className="hidden sm:inline">{isFullscreen ? 'Exit Fullscreen' : 'Fullscreen'}</span>
              </button>
-             
+
              <button 
                onClick={handleDownloadPDF} 
                className="flex items-center gap-2 px-3 sm:px-4 py-2 bg-[#1D293D] text-white rounded-lg text-sm font-bold hover:bg-[#0E9B00] transition-colors"
                title="Download PDF"
              >
-               <FiDownload size={16} /> <span className="hidden sm:inline">Download PDF</span>
+               <Download size={16} /> <span className="hidden sm:inline">Download PDF</span>
              </button>
            </div>
         </div>
 
         {/* Digital Magazine Viewer Container (Hidden on Print) */}
         <div className="relative w-full max-w-[1200px] mx-auto mb-10 print:hidden py-12 -my-10">
-          
+
           <div className="flex justify-center w-full px-2 sm:px-16 h-[500px] sm:h-[600px] md:h-[750px] drop-shadow-2xl items-center overflow-visible" style={{ transform: `scale(${zoom})`, transition: 'transform 0.3s ease' }}>
             <MagazineFlipBook 
               key={article._id || id}
@@ -299,7 +262,7 @@ export default function MagazineViewerPage() {
                        <ImageWithFallback src={article.coverImage?.url || article.coverImage || null} alt="Cover" className="w-full h-full object-cover opacity-70" />
                      </div>
                      <div className="absolute inset-0 bg-gradient-to-t from-black/80 via-transparent to-black/40 z-0"></div>
-                     
+
                      <div className="relative z-10 text-center mt-4 md:mt-6">
                        <h1 className="text-3xl md:text-5xl font-serif font-bold text-white tracking-widest uppercase drop-shadow-md">REALITY SNAP</h1>
                        <div className="text-brand-400 text-[10px] md:text-sm font-bold tracking-[0.3em] mt-2 md:mt-3 drop-shadow">MAGAZINE</div>
@@ -309,7 +272,7 @@ export default function MagazineViewerPage() {
                        <div className="text-brand-400 text-[10px] md:text-xs font-bold tracking-widest uppercase mb-2 md:mb-3">
                          {article.category || 'Featured Article'}
                        </div>
-                       <h2 className="text-xl md:text-4xl font-serif font-bold text-white leading-tight mb-2 md:mb-4 drop-shadow-md">
+                       <h2 className="text-xl md:text-4xl font-serif font-bold text-white leading-tight mb-2 md:mb-4 drop-shadow-md line-clamp-2">
                          {article.title || "How to Stage Your Home for a Quick Sale"}
                        </h2>
                        <p className="text-white/90 text-xs md:text-base line-clamp-2 md:line-clamp-3 leading-relaxed">
@@ -337,7 +300,7 @@ export default function MagazineViewerPage() {
                       </h1>
                     </div>
                   )}
-                  
+
                   <div className="text-xs md:text-sm text-[#4B566B] dark:text-[#B4BFBA] text-justify leading-relaxed gap-6 flipbook-content" dangerouslySetInnerHTML={{ __html: contentChunks[0] }}></div>
                </Page>
 
@@ -349,9 +312,9 @@ export default function MagazineViewerPage() {
                         {article.publishedAt ? new Date(article.publishedAt).toLocaleDateString('en-US', { weekday: 'long', year: 'numeric', month: 'long', day: 'numeric' }) : 'Recently Published'}
                       </div>
                     </div>
-                    
+
                     <div className="text-xs md:text-sm text-[#4B566B] dark:text-[#B4BFBA] text-justify leading-relaxed gap-6 flipbook-content" dangerouslySetInnerHTML={{ __html: contentChunks[1] }}></div>
-                    
+
                     <div className="text-center shrink-0 mt-auto pt-4 pb-2 md:pt-6 md:pb-4">
                        <p className="text-[10px] md:text-xs font-bold text-[#0E9B00] uppercase tracking-widest mb-1">Presented By</p>
                        <p className="font-serif text-sm md:text-lg text-[#1D293D] dark:text-[#F5F7F6]">Jarro & "Y" Kay & Burton</p>
@@ -406,13 +369,13 @@ export default function MagazineViewerPage() {
 
           {/* Navigation Arrows */}
           <button onClick={prevPage} className="absolute left-1/3 md:left-4 bottom-2 md:bottom-auto md:top-1/2 md:-translate-y-1/2 w-10 h-10 rounded-full bg-white dark:bg-[#14223A] border border-slate-200 dark:border-white/5 shadow-md flex items-center justify-center text-[#1D293D] dark:text-[#F5F7F6] hover:text-[#0E9B00] hover:border-[#0E9B00] transition-colors z-[100] print:hidden -translate-x-1/2 md:translate-x-0">
-             <FiChevronLeft size={20} />
+             <ChevronLeft size={20} />
           </button>
-          
+
           <button onClick={nextPage} className="absolute right-1/3 md:right-4 bottom-2 md:bottom-auto md:top-1/2 md:-translate-y-1/2 w-10 h-10 rounded-full bg-[#1D293D] shadow-md flex items-center justify-center text-white hover:bg-[#0E9B00] transition-colors z-[100] print:hidden translate-x-1/2 md:translate-x-0">
-             <FiChevronRight size={20} />
+             <ChevronRight size={20} />
           </button>
-          
+
         </div>
 
         {/* Viewer Controls (Bottom Bar) */}
@@ -423,13 +386,13 @@ export default function MagazineViewerPage() {
                onClick={() => setZoom(z => Math.max(0.5, z - 0.2))}
                className="w-8 h-8 rounded-full border border-slate-200 dark:border-white/5 bg-white dark:bg-[#14223A] flex items-center justify-center hover:border-[#0E9B00] hover:text-[#0E9B00] transition-colors"
              >
-               <FiZoomOut size={16} />
+               <ZoomOut size={16} />
              </button>
              <button 
                onClick={() => setZoom(z => Math.min(3, z + 0.2))}
                className="w-8 h-8 rounded-full border border-slate-200 dark:border-white/5 bg-[#ECFCE6] border-[#0E9B00]/30 text-[#0E9B00] flex items-center justify-center hover:bg-[#0E9B00] hover:text-white transition-colors"
              >
-               <FiZoomIn size={16} />
+               <ZoomIn size={16} />
              </button>
            </div>
         </div>
@@ -442,13 +405,13 @@ export default function MagazineViewerPage() {
            <div className="text-sm font-bold text-gray-500 uppercase tracking-wider mb-6 border-b border-gray-200 pb-4">
              Realto Magazine · {new Date().toLocaleDateString('en-US', { weekday: 'long', year: 'numeric', month: 'long', day: 'numeric' })}
            </div>
-           
+
            {article.coverImage && (
              <div className="w-full h-auto mb-8">
                <img src={article.coverImage?.url || article.coverImage} alt="Cover" className="w-full h-auto rounded-lg" crossOrigin="anonymous" />
              </div>
            )}
-           
+
            <div className="text-base text-black leading-relaxed flipbook-content flex flex-col gap-4">
              <ReactMarkdown 
                remarkPlugins={[remarkGfm]} 

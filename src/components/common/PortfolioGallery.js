@@ -1,5 +1,6 @@
+import { X } from 'lucide-react';
 import { useState } from 'react';
-import { FiX } from 'react-icons/fi';
+
 import { getImageUrl } from '@/utils/media';
 
 export default function PortfolioGallery({ images = [], videos = [], title = "Portfolio" }) {
@@ -55,7 +56,7 @@ export default function PortfolioGallery({ images = [], videos = [], title = "Po
             className="absolute top-6 right-6 text-white hover:text-red-500 transition-colors" 
             onClick={() => setSelectedMedia(null)}
           >
-            <FiX size={32} />
+            <X size={32} />
           </button>
           <div className="max-w-5xl w-full max-h-[90vh] flex items-center justify-center" onClick={e => e.stopPropagation()}>
             {selectedMedia.type === 'video' ? (

@@ -1,3 +1,4 @@
+import { MapPin, Heart, Home, ChevronDown, Bed, Bath } from 'lucide-react';
 import { useState, useEffect } from 'react';
 import { useRouter } from 'next/router';
 import Link from 'next/link';
@@ -5,8 +6,6 @@ import { useAuth } from '@/context/AuthContext';
 import { propertyAPI } from '@/services/api';
 import { formatPrice, timeAgo } from '@/utils/cn';
 import toast from 'react-hot-toast';
-import { FiMapPin, FiHeart, FiHome, FiChevronDown } from 'react-icons/fi';
-import { FaBed, FaBath, FaHome, FaHeart } from 'react-icons/fa';
 
 export default function SavedPage() {
   const { user, loading: authLoading } = useAuth();
@@ -139,7 +138,7 @@ export default function SavedPage() {
               onClick={() => setIsSortOpen(!isSortOpen)}
               className="flex items-center justify-between gap-2 bg-[#F4F6F9] dark:bg-[#14223A] px-4 py-2.5 rounded-xl text-base text-[#626A78] font-semibold min-w-[180px]"
             >
-              {sortOption} <FiChevronDown />
+              {sortOption} <ChevronDown />
             </button>
 
             {isSortOpen && (
@@ -200,7 +199,7 @@ export default function SavedPage() {
         ) : properties.length === 0 ? (
           <div className="text-center py-20 bg-white dark:bg-[#14223A] rounded-xl shadow-sm border border-[#E6E9ED]">
             <div className="w-16 h-16 rounded-full bg-brand-50 text-brand-600 flex items-center justify-center mx-auto mb-4">
-              <FiHeart size={28} />
+              <Heart size={28} />
             </div>
             <h3 className="text-lg font-medium text-[#1D293D]">No saved properties yet</h3>
             <p className="text-slate-500 dark:text-[#B4BFBA] mt-1 mb-6">Tap the heart on any listing to save it here for later.</p>
@@ -215,7 +214,7 @@ export default function SavedPage() {
                     {property.media?.[0] ? (
                       <img src={property.media[0].url} alt={property.title} className="w-full h-full object-cover" />
                     ) : (
-                      <div className="flex items-center justify-center h-full bg-slate-100 dark:bg-[#14223A] text-slate-400"><FiHome size={32} /></div>
+                      <div className="flex items-center justify-center h-full bg-slate-100 dark:bg-[#14223A] text-slate-400"><Home size={32} /></div>
                     )}
                     <div className="absolute top-[16px] left-[16px]">
                       <span className="w-[60px] h-[33px] px-[14px] py-[6px] bg-[#ECFCE6] text-[#1D293D] text-[12px] font-bold rounded-[28px] shadow-sm flex items-center justify-center">RERA</span>

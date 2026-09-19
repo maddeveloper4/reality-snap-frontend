@@ -1,8 +1,8 @@
+import { Search } from 'lucide-react';
 import { useState, useEffect } from 'react';
 import Link from 'next/link';
 import Head from 'next/head';
 import { magazineAPI } from '@/services/api';
-import { FiSearch } from 'react-icons/fi';
 
 const categories = [
   { id: '', name: 'All' },
@@ -17,7 +17,7 @@ export default function MagazinePage() {
   const [loading, setLoading] = useState(true);
   const [activeCategory, setActiveCategory] = useState('');
   const [searchQuery, setSearchQuery] = useState('');
-  
+
   const [buyerGuides, setBuyerGuides] = useState([]);
   const [buyerGuidesLoading, setBuyerGuidesLoading] = useState(true);
 
@@ -111,7 +111,7 @@ export default function MagazinePage() {
 
           <form onSubmit={handleSearch} className="flex flex-col md:flex-row gap-4 relative z-20">
             <div className="flex-1 flex items-center px-4 border border-slate-200 dark:border-white/5 rounded-xl bg-white dark:bg-[#14223A] relative">
-              <FiSearch className="text-slate-400 absolute left-4" />
+              <Search className="text-slate-400 absolute left-4" />
               <input
                 type="text"
                 value={searchQuery}
@@ -163,8 +163,6 @@ export default function MagazinePage() {
             </div>
           )}
 
-
-
           {/* Buyer Guides Section */}
           {activeCategory !== 'buying_guide' && (
             <div className="mt-12 mb-20">
@@ -185,7 +183,7 @@ export default function MagazinePage() {
                         <div className="absolute inset-0 bg-slate-800"></div>
                       )}
                       <div className="absolute inset-0 bg-gradient-to-t from-[#1D293D]/95 via-[#1D293D]/50 to-transparent"></div>
-                      
+
                       <div className="absolute inset-0 p-6 flex flex-col justify-end">
                         <h3 className="font-bold text-white text-[16px] leading-snug mb-2">{guide.title}</h3>
                         {guide.excerpt && (

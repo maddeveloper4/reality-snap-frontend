@@ -1,9 +1,9 @@
+import { Mail, Lock, ArrowRight, CheckCircle } from 'lucide-react';
 import { useState, useEffect } from 'react';
 import { useRouter } from 'next/router';
 import Head from 'next/head';
 import Link from 'next/link';
 import { useAuth } from '@/context/AuthContext';
-import { FiMail, FiLock, FiArrowRight, FiCheckCircle } from 'react-icons/fi';
 
 export default function VendorLogin() {
   const router = useRouter();
@@ -55,7 +55,7 @@ export default function VendorLogin() {
         <title>Vendor Portal | Realto</title>
       </Head>
       <div className="min-h-screen flex bg-white dark:bg-slate-900 font-sans overflow-hidden">
-        
+
         {/* Left Side - Image/Brand Area */}
         <div className="hidden lg:flex lg:w-1/2 relative bg-slate-900">
           <div className="absolute inset-0 bg-gradient-to-t from-slate-900 via-transparent to-transparent z-10" />
@@ -73,22 +73,22 @@ export default function VendorLogin() {
                 Realto
               </Link>
             </div>
-            
+
             <div className="max-w-md">
               <h1 className="text-5xl font-bold text-white mb-6 leading-tight">Elevate your real estate business.</h1>
               <p className="text-lg text-slate-300 mb-8 font-light">Access premium clientele, manage your luxury portfolio, and dominate your market with our exclusive vendor tools.</p>
-              
+
               <div className="space-y-4">
                 <div className="flex items-center gap-4 text-white">
-                  <FiCheckCircle className="text-[#0E9B00]" size={24} />
+                  <CheckCircle className="text-[#0E9B00]" size={24} />
                   <span className="font-medium">Verified elite badge on your profile</span>
                 </div>
                 <div className="flex items-center gap-4 text-white">
-                  <FiCheckCircle className="text-[#0E9B00]" size={24} />
+                  <CheckCircle className="text-[#0E9B00]" size={24} />
                   <span className="font-medium">Direct leads from high-net-worth clients</span>
                 </div>
                 <div className="flex items-center gap-4 text-white">
-                  <FiCheckCircle className="text-[#0E9B00]" size={24} />
+                  <CheckCircle className="text-[#0E9B00]" size={24} />
                   <span className="font-medium">Advanced analytics and performance insights</span>
                 </div>
               </div>
@@ -98,7 +98,7 @@ export default function VendorLogin() {
 
         {/* Right Side - Form Area */}
         <div className="w-full lg:w-1/2 flex items-center justify-center p-8 sm:p-16 lg:p-24 bg-white dark:bg-slate-900 relative">
-          
+
           <Link href="/" className="lg:hidden absolute top-8 left-8 text-2xl font-black tracking-tighter text-[#1D293D] inline-flex items-center gap-2">
             <div className="w-8 h-8 bg-[#0E9B00] rounded-lg flex items-center justify-center">
               <span className="text-white text-sm">R</span>
@@ -113,7 +113,7 @@ export default function VendorLogin() {
             </div>
 
             <form onSubmit={handleSubmit} className="space-y-6">
-              
+
               {error && (
                 <div className="p-4 bg-red-50 border border-red-100 rounded-xl flex items-start gap-3">
                   <div className="w-6 h-6 rounded-full bg-red-100 flex flex-shrink-0 items-center justify-center text-red-600 mt-0.5">
@@ -128,7 +128,7 @@ export default function VendorLogin() {
                   <label className="block text-sm font-bold text-[#1D293D] mb-2">Email Address or Role ID</label>
                   <div className="relative group">
                     <div className="absolute inset-y-0 left-0 pl-4 flex items-center pointer-events-none text-[#626A78] group-focus-within:text-[#0E9B00] transition-colors">
-                      <FiMail size={18} />
+                      <Mail size={18} />
                     </div>
                     <input
                       name="email"
@@ -149,7 +149,7 @@ export default function VendorLogin() {
                   </div>
                   <div className="relative group">
                     <div className="absolute inset-y-0 left-0 pl-4 flex items-center pointer-events-none text-[#626A78] group-focus-within:text-[#0E9B00] transition-colors">
-                      <FiLock size={18} />
+                      <Lock size={18} />
                     </div>
                     <input
                       name="password"
@@ -174,7 +174,7 @@ export default function VendorLogin() {
                 ) : (
                   <>
                     <span className="relative z-10">Access Dashboard</span>
-                    <FiArrowRight className="relative z-10 group-hover:translate-x-1 transition-transform" />
+                    <ArrowRight className="relative z-10 group-hover:translate-x-1 transition-transform" />
                   </>
                 )}
               </button>
@@ -205,7 +205,7 @@ export default function VendorLogin() {
                 </Link>
               </p>
             </div>
-            
+
           </div>
         </div>
       </div>

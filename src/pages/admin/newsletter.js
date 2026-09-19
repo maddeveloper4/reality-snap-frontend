@@ -1,10 +1,11 @@
+import { Mail, Download, Activity, Users } from 'lucide-react';
 import { useState, useEffect } from 'react';
 import { useRouter } from 'next/router';
 import { useAuth } from '@/context/AuthContext';
 import { newsletterAPI, adminAPI } from '@/services/api';
 import Navbar from '@/components/layout/Navbar';
 import AdminSidebar from '@/components/layout/AdminSidebar';
-import { FiMail, FiDownload, FiActivity, FiUsers } from 'react-icons/fi';
+
 import toast from 'react-hot-toast';
 
 export default function AdminNewsletter() {
@@ -53,12 +54,12 @@ export default function AdminNewsletter() {
       <Navbar />
       <div className="flex flex-col lg:flex-row">
         <AdminSidebar />
-        
+
         <main className="flex-1 p-6">
           <div className="flex flex-col md:flex-row justify-between items-start md:items-center gap-4 mb-6">
             <div>
               <h1 className="text-2xl font-bold text-slate-900 dark:text-[#F5F7F6] flex items-center gap-2">
-                <FiMail className="text-brand-600" /> Newsletter Subscribers
+                <Mail className="text-brand-600" /> Newsletter Subscribers
               </h1>
               <p className="text-sm text-slate-500 dark:text-[#B4BFBA]">Manage your mailing list</p>
             </div>
@@ -67,15 +68,15 @@ export default function AdminNewsletter() {
               disabled={exporting}
               className="px-4 py-2 bg-slate-900 text-white dark:bg-white dark:text-slate-900 dark:text-[#F5F7F6] rounded-lg text-sm font-bold flex items-center gap-2 hover:bg-slate-800 disabled:opacity-70 transition-colors"
             >
-              <FiDownload /> {exporting ? 'Exporting...' : 'Export CSV'}
+              <Download /> {exporting ? 'Exporting...' : 'Export CSV'}
             </button>
           </div>
 
           <div className="bg-white dark:bg-[#14223A] rounded-xl border border-slate-200 dark:border-white/5 overflow-hidden">
-            
+
             <div className="p-4 border-b border-slate-200 dark:border-white/5 bg-slate-50 dark:bg-[#14223A] flex items-center justify-between">
               <div className="flex items-center gap-2 text-slate-700 dark:text-[#B4BFBA] font-medium text-sm">
-                <FiUsers /> Total Subscribers: {subscribers.length}
+                <Users /> Total Subscribers: {subscribers.length}
               </div>
             </div>
 
@@ -94,7 +95,7 @@ export default function AdminNewsletter() {
                   {loading ? (
                     <tr>
                       <td colSpan="3" className="px-4 py-8 text-center text-slate-500 dark:text-[#B4BFBA]">
-                        <div className="flex justify-center mb-2"><FiActivity className="animate-pulse" size={24} /></div>
+                        <div className="flex justify-center mb-2"><Activity className="animate-pulse" size={24} /></div>
                         Loading subscribers...
                       </td>
                     </tr>

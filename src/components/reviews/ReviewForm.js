@@ -1,11 +1,11 @@
 'use client';
+import { Star, UploadCloud } from 'lucide-react';
 import { useState } from 'react';
-import { FiStar, FiUploadCloud } from 'react-icons/fi';
 
 export default function ReviewForm({ onSubmit }) {
   const [rating, setRating] = useState(0);
   const [hoverRating, setHoverRating] = useState(0);
-  
+
   const [formData, setFormData] = useState({
     title: '',
     review: '',
@@ -29,9 +29,9 @@ export default function ReviewForm({ onSubmit }) {
   return (
     <div className="bg-white dark:bg-[#14223A] rounded-xl shadow-lg border border-slate-100 dark:border-white/5 p-6 max-w-2xl mx-auto">
       <h3 className="text-xl font-bold text-[#1D293D] mb-6">Write a Review</h3>
-      
+
       <form onSubmit={handleSubmit} className="space-y-5">
-        
+
         {/* Rating */}
         <div>
           <label className="block text-sm font-medium text-slate-700 dark:text-[#B4BFBA] mb-2">Your Rating</label>
@@ -45,7 +45,7 @@ export default function ReviewForm({ onSubmit }) {
                 onMouseEnter={() => setHoverRating(star)}
                 onMouseLeave={() => setHoverRating(0)}
               >
-                <FiStar 
+                <Star 
                   size={28} 
                   className={`${(hoverRating || rating) >= star ? 'fill-yellow-400 text-yellow-400' : 'text-slate-300'}`} 
                 />
@@ -118,7 +118,7 @@ export default function ReviewForm({ onSubmit }) {
         <div>
           <label className="block text-sm font-medium text-slate-700 dark:text-[#B4BFBA] mb-1">Upload Photos (Optional)</label>
           <div className="border-2 border-dashed border-slate-200 dark:border-white/5 rounded-xl p-6 flex flex-col items-center justify-center text-center cursor-pointer hover:bg-slate-50 dark:bg-[#14223A]/50 transition-colors">
-            <FiUploadCloud size={32} className="text-slate-400 mb-2" />
+            <UploadCloud size={32} className="text-slate-400 mb-2" />
             <p className="text-sm text-slate-500 dark:text-[#B4BFBA]"><span className="text-[#0E9B00] font-medium">Click to upload</span> or drag and drop</p>
             <p className="text-xs text-slate-400 mt-1">SVG, PNG, JPG or GIF (max. 800x400px)</p>
             <input type="file" className="hidden" multiple accept="image/*" />

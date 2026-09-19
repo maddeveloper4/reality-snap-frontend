@@ -1,6 +1,6 @@
+import { MapPin, X, ChevronDown, Check, Filter, Search, List } from 'lucide-react';
 import React from 'react';
 import dynamic from 'next/dynamic';
-import { FiMapPin, FiX, FiChevronDown, FiCheck, FiFilter, FiSearch, FiList } from 'react-icons/fi';
 
 const PropertyMap = dynamic(() => import('@/components/map/PropertyMap'), {
   ssr: false,
@@ -84,14 +84,10 @@ export default function PropertyMapView({
           )}
         </div> */}
 
-
-
-
-
         {/* Close Map Button (Return to Grid) */}
         {!inline && (
           <button onClick={() => changeView('grid')} className="absolute bottom-6 left-1/2 -translate-x-1/2 pointer-events-auto px-6 py-3 bg-[#1D293D] text-white rounded-full font-bold text-sm shadow-xl flex items-center gap-2 hover:bg-black transition-colors">
-            <FiList size={16} /> Return to Grid View
+            <List size={16} /> Return to Grid View
           </button>
         )}
       </div>

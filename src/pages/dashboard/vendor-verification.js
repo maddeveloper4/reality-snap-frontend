@@ -1,8 +1,8 @@
+import { CheckCircle, Clock, FileText, Shield, UploadCloud } from 'lucide-react';
 import { useEffect, useMemo, useState } from 'react';
 import { useRouter } from 'next/router';
 import { useAuth } from '@/context/AuthContext';
 import { uploadAPI, userAPI } from '@/services/api';
-import { FiCheckCircle, FiClock, FiFileText, FiShield, FiUploadCloud } from 'react-icons/fi';
 
 export default function VendorVerificationPage() {
   const router = useRouter();
@@ -64,10 +64,10 @@ export default function VendorVerificationPage() {
 
   const statusIcon =
     status === 'approved'
-      ? <FiCheckCircle size={18} />
+      ? <CheckCircle size={18} />
       : status === 'pending'
-        ? <FiClock size={18} />
-        : <FiShield size={18} />;
+        ? <Clock size={18} />
+        : <Shield size={18} />;
 
   const handleFileUpload = async (file) => {
     const formData = new FormData();
@@ -108,7 +108,7 @@ export default function VendorVerificationPage() {
               <div className="flex flex-col gap-6 lg:flex-row lg:items-end lg:justify-between">
                 <div className="max-w-2xl">
                   <div className="mb-4 inline-flex items-center gap-2 rounded-full border border-brand-200 bg-brand-50 px-3 py-1 text-xs font-semibold text-brand-700 dark:border-brand-500/30 dark:bg-brand-500/10 dark:text-brand-300">
-                    <FiShield size={14} /> Verification Center
+                    <Shield size={14} /> Verification Center
                   </div>
                   <h1 className="text-3xl font-bold tracking-tight text-ink-900 dark:text-[#F5F7F6] md:text-4xl">Vendor Verification</h1>
                   <p className="mt-3 max-w-2xl text-base leading-7 text-ink-600 dark:text-[#B4BFBA]">{statusCopy}</p>
@@ -133,7 +133,7 @@ export default function VendorVerificationPage() {
             <div className="grid gap-6 lg:grid-cols-[1.1fr_0.9fr]">
               <div className="rounded-3xl border border-ink-100 bg-white dark:bg-[#14223A] p-6 shadow-sm dark:border-white/10 dark:bg-ink-800 md:p-8">
                 <div className="mb-6 flex items-start gap-3 rounded-2xl border border-brand-100 bg-brand-50/60 p-4 dark:border-brand-500/20 dark:bg-brand-500/10">
-                  <div className="mt-0.5 rounded-full bg-brand-600 p-2 text-white"><FiUploadCloud size={18} /></div>
+                  <div className="mt-0.5 rounded-full bg-brand-600 p-2 text-white"><UploadCloud size={18} /></div>
                   <div>
                     <h2 className="text-lg font-semibold text-ink-900 dark:text-[#F5F7F6]">Upload verification documents</h2>
                     <p className="mt-1 text-sm leading-6 text-ink-600 dark:text-[#B4BFBA]">Use clear scans or photos. Approved verification unlocks listing creation.</p>
@@ -159,12 +159,12 @@ export default function VendorVerificationPage() {
                   </div>
                   <div className="grid gap-4 md:grid-cols-2">
                     <div className="rounded-2xl border border-dashed border-ink-200 bg-slate-50 dark:bg-[#14223A]/50 p-4 dark:border-white/10 dark:bg-[#14223A]/50">
-                      <div className="mb-3 flex items-center gap-2 text-sm font-medium text-ink-700 dark:text-[#B4BFBA]"><FiFileText size={16} /> Front Document</div>
+                      <div className="mb-3 flex items-center gap-2 text-sm font-medium text-ink-700 dark:text-[#B4BFBA]"><FileText size={16} /> Front Document</div>
                       <input type="file" accept="image/*,.pdf" onChange={(e) => setFrontFile(e.target.files?.[0] || null)} className="block w-full cursor-pointer text-sm text-ink-600 file:mr-4 file:rounded-full file:border-0 file:bg-brand-600 file:px-4 file:py-2 file:text-sm file:font-semibold file:text-white hover:file:bg-brand-700 dark:text-[#B4BFBA]" />
                       <p className="mt-2 text-xs leading-5 text-slate-500 dark:text-[#B4BFBA]">PNG, JPG or PDF. This is required.</p>
                     </div>
                     <div className="rounded-2xl border border-dashed border-ink-200 bg-slate-50 dark:bg-[#14223A]/50 p-4 dark:border-white/10 dark:bg-[#14223A]/50">
-                      <div className="mb-3 flex items-center gap-2 text-sm font-medium text-ink-700 dark:text-[#B4BFBA]"><FiFileText size={16} /> Back Document</div>
+                      <div className="mb-3 flex items-center gap-2 text-sm font-medium text-ink-700 dark:text-[#B4BFBA]"><FileText size={16} /> Back Document</div>
                       <input type="file" accept="image/*,.pdf" onChange={(e) => setBackFile(e.target.files?.[0] || null)} className="block w-full cursor-pointer text-sm text-ink-600 file:mr-4 file:rounded-full file:border-0 file:bg-slate-700 file:px-4 file:py-2 file:text-sm file:font-semibold file:text-white hover:file:bg-slate-800 dark:text-[#B4BFBA]" />
                       <p className="mt-2 text-xs leading-5 text-slate-500 dark:text-[#B4BFBA]">Optional for single-sided documents.</p>
                     </div>

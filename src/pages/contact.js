@@ -1,15 +1,15 @@
+import { MapPin, Mail, Phone, Clock, Send } from 'lucide-react';
 import { useState } from 'react';
 import Head from 'next/head';
 import toast from 'react-hot-toast';
-import { FiMapPin, FiMail, FiPhone, FiClock, FiSend } from 'react-icons/fi';
 
 const SUPPORT_EMAIL = 'info@realitysnap.com';
 
 const contactCards = [
-  { icon: FiMapPin, title: 'Office', lines: ['Hyderabad, Telangana', 'India'] },
-  { icon: FiMail, title: 'Email', lines: [SUPPORT_EMAIL], href: `mailto:${SUPPORT_EMAIL}` },
-  { icon: FiPhone, title: 'Phone', lines: ['+91 9550100002'], href: 'tel:+919550100002' },
-  { icon: FiClock, title: 'Hours', lines: ['Mon - Sat', '9:00 AM - 7:00 PM IST'] },
+  { icon: MapPin, title: 'Office', lines: ['Hyderabad, Telangana', 'India'] },
+  { icon: Mail, title: 'Email', lines: [SUPPORT_EMAIL], href: `mailto:${SUPPORT_EMAIL}` },
+  { icon: Phone, title: 'Phone', lines: ['+91 9550100002'], href: 'tel:+919550100002' },
+  { icon: Clock, title: 'Hours', lines: ['Mon - Sat', '9:00 AM - 7:00 PM IST'] },
 ];
 
 export default function ContactPage() {
@@ -87,7 +87,7 @@ export default function ContactPage() {
               <textarea value={form.message} onChange={(e) => update('message', e.target.value)} rows={5} placeholder="Tell us a bit more…" className={inputClass} />
             </div>
             <button type="submit" className="flex items-center justify-center gap-2 w-full py-3 bg-brand-600 text-white rounded-lg font-medium hover:bg-brand-700 transition">
-              <FiSend size={16} /> Send Message
+              <Send size={16} /> Send Message
             </button>
           </form>
         </div>
