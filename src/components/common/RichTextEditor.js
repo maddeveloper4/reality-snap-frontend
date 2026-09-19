@@ -7,7 +7,8 @@ import Underline from '@tiptap/extension-underline';
 import Placeholder from '@tiptap/extension-placeholder';
 import { Node, mergeAttributes } from '@tiptap/core';
 import { useEffect, useCallback, useRef, useState } from 'react';
-import { Maximize, Minimize, FileMinus } from 'lucide-react';
+import { createPortal } from 'react-dom';
+import { Maximize, Minimize, FileMinus, ArrowLeft } from 'lucide-react';
 
 // ── Page Break Extension ──────────────────────────────────────────────────────
 const PageBreak = Node.create({
@@ -252,8 +253,8 @@ export default function RichTextEditor({ value, onChange, onImageUpload, uploadi
 
   const imgSel = editor.isActive('image');
 
-  return (
-    <div className={`flex flex-col transition-all bg-white dark:bg-[#14223A] ${isFullscreen ? 'fixed inset-0 z-[100] w-full h-screen overflow-hidden' : ''}`}>
+  const editorContent = (
+    <div className={`flex flex-col transition-all bg-[#dde1e7] dark:bg-[#0d1829] ${isFullscreen ? 'fixed inset-0 z-[9999] w-screen h-screen overflow-hidden' : ''}`}>
       <style>{PAGE_CSS}</style>
 
       {/* ── Sticky Toolbar ── */}
@@ -261,6 +262,17 @@ export default function RichTextEditor({ value, onChange, onImageUpload, uploadi
         ref={toolbarRef}
         className={`sticky ${isFullscreen ? 'top-0' : 'top-[57px]'} z-30 flex flex-wrap items-center gap-0.5 px-4 py-2 bg-white/95 dark:bg-[#14223A]/95 backdrop-blur border-b border-slate-200 dark:border-white/10`}
       >
+        {isFullscreen && (
+          <>
+            <button 
+              onClick={() => setIsFullscreen(false)} 
+              className="flex items-center gap-1.5 px-3 py-1.5 mr-2 text-sm font-semibold text-slate-600 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-800 rounded-lg transition-colors"
+            >
+              <ArrowLeft size={16} /> Exit Fullscreen
+            </button>
+            <div className="w-[1px] h-6 bg-slate-200 dark:bg-slate-700 mx-1" />
+          </>
+        )}
         {/* Headings */}
         <Btn onClick={() => editor.chain().focus().toggleHeading({ level: 1 }).run()} active={editor.isActive('heading', { level: 1 })} title="Heading 1">H1</Btn>
         <Btn onClick={() => editor.chain().focus().toggleHeading({ level: 2 }).run()} active={editor.isActive('heading', { level: 2 })} title="Heading 2">H2</Btn>
@@ -363,4 +375,10 @@ export default function RichTextEditor({ value, onChange, onImageUpload, uploadi
       </div>
     </div>
   );
+
+  if (isFullscreen && typeof document !== 'undefined') {
+    return createPortal(editorContent, document.body);
+  }
+
+  return editorContent;
 }
