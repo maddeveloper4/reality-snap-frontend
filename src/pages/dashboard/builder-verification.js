@@ -298,7 +298,7 @@ export default function BuilderVerificationPage() {
 
                   <div className="grid grid-cols-2 gap-4">
                     <div>
-                      <label className="block text-sm font-semibold text-slate-700 dark:text-[#B4BFBA] mb-1.5">Company Logo</label>
+                      <label className="block text-sm font-semibold text-slate-700 dark:text-[#B4BFBA] mb-1.5">Company Logo <span className="text-red-500">*</span></label>
                       <div className="flex items-center gap-4">
                         {form.logo && (
                           <div className="w-16 h-16 rounded-lg overflow-hidden border border-slate-200 dark:border-white/5 relative shrink-0">
@@ -320,7 +320,7 @@ export default function BuilderVerificationPage() {
                     </div>
 
                     <div>
-                      <label className="block text-sm font-semibold text-slate-700 dark:text-[#B4BFBA] mb-1.5">Company Banner</label>
+                      <label className="block text-sm font-semibold text-slate-700 dark:text-[#B4BFBA] mb-1.5">Company Banner <span className="text-red-500">*</span></label>
                       <div className="flex items-center gap-4">
                         {form.coverImage && (
                           <div className="w-32 h-16 rounded-lg overflow-hidden border border-slate-200 dark:border-white/5 relative shrink-0">

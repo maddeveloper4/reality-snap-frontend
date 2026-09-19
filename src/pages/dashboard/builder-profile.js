@@ -4,10 +4,10 @@ import { useAuth } from '@/context/AuthContext';
 
 import { builderAPI, uploadAPI } from '@/services/api';
 import toast from 'react-hot-toast';
-import { FiPlus, FiTrash2, FiAward, FiCheckCircle, FiEdit2, FiX, FiImage, FiUploadCloud, FiMapPin, FiCalendar } from 'react-icons/fi';
+import { FiPlus, FiTrash2, FiAward, FiCheckCircle, FiEdit2, FiX, FiImage, FiUploadCloud, FiMapPin, FiCalendar, FiGrid } from 'react-icons/fi';
 import ImageCropperModal from '@/components/common/ImageCropperModal';
 import CircularProgress from '@/components/common/CircularProgress';
-import PortfolioGallery from '@/components/common/PortfolioGallery';
+
 
 export default function BuilderProfilePage() {
   const router = useRouter();
@@ -654,7 +654,7 @@ export default function BuilderProfilePage() {
               <div className="space-y-4">
                 <div className="grid grid-cols-2 gap-4">
                   <div>
-                    <label className="block text-sm font-medium text-slate-700 dark:text-[#B4BFBA] mb-1">Company Logo</label>
+                    <label className="block text-sm font-medium text-slate-700 dark:text-[#B4BFBA] mb-1">Company Logo <span className="text-red-500">*</span></label>
                     <div className="flex items-center gap-3">
                       {typeof editForm.logo === 'string' && editForm.logo.trim() !== '' && (
                         <img 
@@ -668,7 +668,7 @@ export default function BuilderProfilePage() {
                     </div>
                   </div>
                   <div>
-                    <label className="block text-sm font-medium text-slate-700 dark:text-[#B4BFBA] mb-1">Cover Image</label>
+                    <label className="block text-sm font-medium text-slate-700 dark:text-[#B4BFBA] mb-1">Cover Image <span className="text-red-500">*</span></label>
                     <div className="flex items-center gap-3">
                       {typeof editForm.coverImage === 'string' && editForm.coverImage.trim() !== '' && (
                         <img 
