@@ -10,19 +10,33 @@ import { useEffect, useCallback, useRef } from 'react';
 // ── Convert legacy markdown content to HTML for the editor ────────────────────
 function mdToHtml(input) {
   if (!input) return '';
-  // If it already looks like HTML, return as-is
-  if (/<[a-z][\s\S]*>/i.test(input)) return input;
-  // Simple markdown → html
-  return input
-    .replace(/^#{3}\s+(.+)$/gm, '<h3>$1</h3>')
-    .replace(/^#{2}\s+(.+)$/gm, '<h2>$1</h2>')
-    .replace(/^#{1}\s+(.+)$/gm, '<h1>$1</h1>')
-    .replace(/\*\*(.+?)\*\*/g, '<strong>$1</strong>')
-    .replace(/\*(.+?)\*/g, '<em>$1</em>')
-    .replace(/^[-*]\s+(.+)$/gm, '<li>$1</li>')
-    .replace(/(<li>[\s\S]+?<\/li>)/g, '<ul>$1</ul>')
-    .replace(/^(?!<[hul]).+$/gm, (line) => line.trim() ? `<p>${line}</p>` : '')
-    .replace(/\n{2,}/g, '\n');
+  // Already proper HTML with no markdown headings - pass through
+  if (!/(^|\n)#{1,3}\s/.test(input) && /<[a-z]/i.test(input)) return input;
+
+  // Process line by line for reliability, but first ensure markdown headings start on a new line
+  // because legacy data might be one giant string with ' ## Heading' embedded.
+  let processed = input
+    .replace(/(^|\s)#{3}\s+(.*?)(?=(\s#{1,3}\s|$))/g, '\n### $2\n')
+    .replace(/(^|\s)#{2}\s+(.*?)(?=(\s#{1,3}\s|$))/g, '\n## $2\n')
+    .replace(/(^|\s)#{1}\s+(.*?)(?=(\s#{1,3}\s|$))/g, '\n# $2\n');
+
+  const lines = processed.split('\n');
+  const out = [];
+  for (const raw of lines) {
+    const line = raw.trim();
+    if (!line) { out.push(''); continue; }
+    if (line.startsWith('### ')) { out.push(`<h3>${line.slice(4)}</h3>`); continue; }
+    if (line.startsWith('## '))  { out.push(`<h2>${line.slice(3)}</h2>`); continue; }
+    if (line.startsWith('# '))   { out.push(`<h1>${line.slice(2)}</h1>`); continue; }
+    // line that already is an html tag — pass through
+    if (/^<[a-zA-Z]/.test(line)) { out.push(line); continue; }
+    // plain text
+    const formatted = line
+      .replace(/\*\*(.+?)\*\*/g, '<strong>$1</strong>')
+      .replace(/\*(.+?)\*/g, '<em>$1</em>');
+    out.push(`<p>${formatted}</p>`);
+  }
+  return out.join('\n');
 }
 
 // ── Image extension with alignment ───────────────────────────────────────────
@@ -75,61 +89,96 @@ function Sep() {
 
 // ── Inline CSS for page canvas ────────────────────────────────────────────────
 const PAGE_CSS = `
-  .page-editor-canvas { background:#e8ecf0; }
-  .dark .page-editor-canvas { background:#0b1628; }
-  .editor-page {
-    background:#fff;
-    width:794px;
-    min-height:1123px;
-    padding:80px 90px;
-    margin:32px auto;
-    border-radius:2px;
-    box-shadow:0 4px 24px rgba(0,0,0,0.13), 0 1px 4px rgba(0,0,0,0.08);
-    position:relative;
+  .rte-canvas {
+    background: #dde1e7;
+    overflow-y: auto;
+    height: 70vh; /* Fixed height to force internal scrollbar */
+    max-height: 800px;
+    scroll-behavior: smooth;
+    /* Custom scrollbar to make it obvious */
+    scrollbar-width: thin;
+    scrollbar-color: #94a3b8 transparent;
   }
-  .dark .editor-page {
-    background:#1e2d45;
-    box-shadow:0 4px 24px rgba(0,0,0,0.4);
+  .rte-canvas::-webkit-scrollbar { width: 8px; }
+  .rte-canvas::-webkit-scrollbar-thumb { background-color: #94a3b8; border-radius: 4px; }
+  .dark .rte-canvas { background: #0d1829; scrollbar-color: #475569 transparent; }
+  .dark .rte-canvas::-webkit-scrollbar-thumb { background-color: #475569; }
+
+  .rte-page {
+    width: 794px;
+    margin: 0 auto;
+    padding: 80px 90px;
+    position: relative;
+    /* Simulate separate pages: white page, subtle border, then a gap showing the canvas background */
+    background-image: repeating-linear-gradient(
+      to bottom,
+      #fff 0,
+      #fff 1122px,
+      rgba(0,0,0,0.1) 1122px,
+      rgba(0,0,0,0.1) 1123px,
+      #dde1e7 1123px,
+      #dde1e7 1163px /* 40px gap */
+    );
+    box-shadow: 0 0 15px rgba(0,0,0,0.05);
+    min-height: 1123px;
   }
-  /* Page number line at bottom */
-  .editor-page::after {
-    content:'';
-    display:block;
-    height:1px;
-    background:rgba(0,0,0,0.06);
-    margin-top:60px;
+  .dark .rte-page {
+    background-image: repeating-linear-gradient(
+      to bottom,
+      #1e2d45 0,
+      #1e2d45 1122px,
+      rgba(0,0,0,0.5) 1122px,
+      rgba(0,0,0,0.5) 1123px,
+      #0d1829 1123px,
+      #0d1829 1163px
+    );
+    box-shadow: 0 0 20px rgba(0,0,0,0.4);
   }
-  /* ProseMirror resets */
-  .editor-page .ProseMirror { outline: none; min-height: 900px; }
-  .editor-page .ProseMirror h1 { font-size:2.2rem;font-weight:700;margin:1.5rem 0 0.75rem;font-family:Georgia,serif;line-height:1.2;color:#111827; }
-  .editor-page .ProseMirror h2 { font-size:1.6rem;font-weight:700;margin:1.5rem 0 0.6rem;font-family:Georgia,serif;color:#111827; }
-  .editor-page .ProseMirror h3 { font-size:1.25rem;font-weight:600;margin:1.2rem 0 0.4rem;color:#1f2937; }
-  .editor-page .ProseMirror p  { margin:0.8rem 0;line-height:1.85;color:#1e293b;font-size:0.97rem; }
-  .editor-page .ProseMirror ul { list-style:disc;padding-left:1.6rem;margin:0.8rem 0; }
-  .editor-page .ProseMirror ol { list-style:decimal;padding-left:1.6rem;margin:0.8rem 0; }
-  .editor-page .ProseMirror li { margin:0.3rem 0;line-height:1.7; }
-  .editor-page .ProseMirror blockquote {
+
+  /* page-number chips at each break */
+  .rte-page-label {
+    position: absolute;
+    right: -72px;
+    font-size: 10px;
+    color: #94a3b8;
+    letter-spacing: 0.05em;
+    pointer-events: none;
+    user-select: none;
+  }
+
+  /* ProseMirror content */
+  .rte-page .ProseMirror { outline: none; min-height: 900px; }
+  .rte-page .ProseMirror h1 { font-size:2.2rem;font-weight:700;margin:1.5rem 0 0.75rem;font-family:Georgia,serif;line-height:1.2;color:#111827; }
+  .rte-page .ProseMirror h2 { font-size:1.6rem;font-weight:700;margin:1.5rem 0 0.6rem;font-family:Georgia,serif;color:#111827; }
+  .rte-page .ProseMirror h3 { font-size:1.25rem;font-weight:600;margin:1.2rem 0 0.4rem;color:#1f2937; }
+  .rte-page .ProseMirror p  { margin:0.8rem 0;line-height:1.85;color:#1e293b;font-size:0.97rem; }
+  .rte-page .ProseMirror ul { list-style:disc;padding-left:1.6rem;margin:0.8rem 0; }
+  .rte-page .ProseMirror ol { list-style:decimal;padding-left:1.6rem;margin:0.8rem 0; }
+  .rte-page .ProseMirror li { margin:0.3rem 0;line-height:1.7; }
+  .rte-page .ProseMirror blockquote {
     border-left:3px solid #0E9B00;padding-left:1.2rem;margin:1.2rem 0;
     color:#4b5563;font-style:italic;
   }
-  .editor-page .ProseMirror a { color:#0E9B00;text-decoration:underline; }
-  .editor-page .ProseMirror hr { border:none;border-top:1px solid #e5e7eb;margin:2rem 0; }
-  .editor-page .ProseMirror img { max-width:100%; }
-  .editor-page .ProseMirror p.is-editor-empty:first-child::before {
+  .rte-page .ProseMirror a { color:#0E9B00;text-decoration:underline; }
+  .rte-page .ProseMirror hr { border:none;border-top:1px solid #e5e7eb;margin:2rem 0; }
+  .rte-page .ProseMirror img { max-width:100%; }
+  .rte-page .ProseMirror p.is-editor-empty:first-child::before {
     color:#9ca3af;content:attr(data-placeholder);float:left;height:0;pointer-events:none;
   }
-  .dark .editor-page .ProseMirror h1,
-  .dark .editor-page .ProseMirror h2,
-  .dark .editor-page .ProseMirror h3 { color:#f1f5f9; }
-  .dark .editor-page .ProseMirror p { color:#e2e8f0; }
-  .dark .editor-page .ProseMirror blockquote { color:#94a3b8; }
+  .dark .rte-page .ProseMirror h1,
+  .dark .rte-page .ProseMirror h2,
+  .dark .rte-page .ProseMirror h3 { color:#f1f5f9; }
+  .dark .rte-page .ProseMirror p { color:#e2e8f0; }
+  .dark .rte-page .ProseMirror blockquote { color:#94a3b8; }
   /* Selection color */
-  .editor-page .ProseMirror ::selection { background:#0E9B0033; }
+  .rte-page .ProseMirror ::selection { background:#0E9B0033; }
 `;
 
 // ── Component ─────────────────────────────────────────────────────────────────
 export default function RichTextEditor({ value, onChange, onImageUpload, uploadingImage }) {
   const toolbarRef = useRef(null);
+  const canvasRef = useRef(null);
+  const initialised = useRef(false);
 
   const editor = useEditor({
     extensions: [
@@ -260,11 +309,18 @@ export default function RichTextEditor({ value, onChange, onImageUpload, uploadi
         </div>
       </div>
 
-      {/* ── Page Canvas ── */}
-      <div className="page-editor-canvas overflow-y-auto" style={{ minHeight: '70vh' }}>
-        <div className="editor-page" onClick={() => editor.commands.focus()}>
+      {/* ── Scrollable Page Canvas ── */}
+      <div ref={canvasRef} className="rte-canvas" onClick={() => editor.commands.focus()}>
+        {/* Page 1 label */}
+        <div className="relative" style={{ width: 794, margin: '0 auto' }}>
+          <span className="rte-page-label" style={{ top: 28 }}>Page 1</span>
+        </div>
+
+        <div className="rte-page">
           <EditorContent editor={editor} />
         </div>
+
+        <div className="pb-8" />
       </div>
     </div>
   );

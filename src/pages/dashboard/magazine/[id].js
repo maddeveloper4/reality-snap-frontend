@@ -1,4 +1,4 @@
-import { Save, ArrowLeft, Image, Eye, X, Globe, Zap, Download } from 'lucide-react';
+import { Save, ArrowLeft, Image, Eye, X, Globe, Zap, Upload } from 'lucide-react';
 import { useEffect, useState, useRef, forwardRef } from 'react';
 import { useRouter } from 'next/router';
 import Link from 'next/link';
@@ -8,7 +8,7 @@ import api, { magazineAPI } from '@/services/api';
 import toast from 'react-hot-toast';
 
 import dynamic from 'next/dynamic';
-import DOMPurify from 'isomorphic-dompurify';
+
 
 const MagazineFlipBook = dynamic(() => import('@/components/common/MagazineFlipBook'), { ssr: false });
 const RichTextEditor = dynamic(() => import('@/components/common/RichTextEditor'), { ssr: false });
@@ -259,21 +259,29 @@ export default function ArticleEditor() {
     setForm(prev => ({ ...prev, locationTags: prev.locationTags.filter(t => t !== tag) }));
   };
 
-  const handleDownloadPdf = async () => {
+  const handleImportPdf = async (e) => {
+    const file = e.target.files?.[0];
+    if (!file) return;
+
+    const formData = new FormData();
+    formData.append('file', file);
+
+    const toastId = toast.loading('Importing PDF and extracting content...');
     try {
-      const slugOrId = form.slug || id;
-      const response = await magazineAPI.downloadPdf(slugOrId);
-      const url = window.URL.createObjectURL(new Blob([response.data]));
-      const link = document.createElement('a');
-      link.href = url;
-      link.setAttribute('download', `${slugOrId}.pdf`);
-      document.body.appendChild(link);
-      link.click();
-      document.body.removeChild(link);
-      window.URL.revokeObjectURL(url);
+      const response = await magazineAPI.importPdf(formData);
+      // We expect the backend to parse the PDF and return HTML in `data.html`
+      const parsedHtml = response.data?.data?.html || response.data?.html || '';
+      if (parsedHtml) {
+        setForm(prev => ({ ...prev, content: parsedHtml }));
+        toast.success('PDF successfully imported!', { id: toastId });
+      } else {
+        throw new Error('No content returned');
+      }
     } catch (error) {
       console.error(error);
-      toast.error('Failed to download PDF');
+      toast.error('Failed to import PDF. Make sure the backend endpoint is implemented.', { id: toastId });
+    } finally {
+      if (e.target) e.target.value = '';
     }
   };
 
@@ -321,15 +329,23 @@ export default function ArticleEditor() {
           </div>
 
           <div className="flex items-center gap-2 flex-shrink-0">
-            {isEdit && (
-              <button
-                onClick={handleDownloadPdf}
-                className="flex items-center gap-2 px-4 py-2 rounded-lg border border-slate-200 dark:border-white/10 bg-white dark:bg-[#14223A] text-slate-700 dark:text-[#B4BFBA] text-sm font-semibold hover:bg-slate-50 dark:hover:bg-slate-800 transition-colors"
-                title="Download as PDF"
+            {/* Import PDF Feature */}
+            <div>
+              <input
+                type="file"
+                id="pdf-upload"
+                className="hidden"
+                accept="application/pdf"
+                onChange={handleImportPdf}
+              />
+              <label
+                htmlFor="pdf-upload"
+                className="flex items-center gap-2 px-4 py-2 cursor-pointer rounded-lg border border-slate-200 dark:border-white/10 bg-white dark:bg-[#14223A] text-slate-700 dark:text-[#B4BFBA] text-sm font-semibold hover:bg-slate-50 dark:hover:bg-slate-800 transition-colors"
+                title="Import content from a PDF file"
               >
-                <Download size={15} /> PDF
-              </button>
-            )}
+                <Upload size={15} /> Import PDF
+              </label>
+            </div>
             <button
               onClick={() => setShowPreview(true)}
               className="flex items-center gap-2 px-4 py-2 rounded-lg border border-slate-200 dark:border-white/10 bg-white dark:bg-[#14223A] text-slate-700 dark:text-[#B4BFBA] text-sm font-semibold hover:bg-slate-50 dark:hover:bg-slate-800 transition-colors"
