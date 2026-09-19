@@ -588,7 +588,7 @@ export default function BuilderProfilePage() {
                     <FiImage className="text-brand-600" /> Portfolio
                     <span className="text-brand-600 dark:text-brand-400 font-bold ml-1 text-[10px] bg-brand-50 dark:bg-brand-500/10 px-1.5 py-0.5 rounded-md">20%</span>
                   </h2>
-                  <p className="text-sm text-slate-500 dark:text-[#B4BFBA]">Showcase your completed projects with images</p>
+                  <p className="text-sm text-slate-500 dark:text-[#B4BFBA]">Showcase your completed projects with images. Add 3 projects to complete.</p>
                 </div>
                 <button
                   onClick={() => { setPortfolioForm({ title: '', description: '', completionYear: '', location: '' }); setPortfolioImages([]); setEditingPortfolioId(null); setShowPortfolioModal(true); }}
