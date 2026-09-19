@@ -36,6 +36,7 @@ export function getAdminLinks(role) {
     { href: '/admin/projects', label: 'Projects', icon: Package },
     { href: '/admin/builders', label: 'Builders', icon: Briefcase },
     { href: '/admin/vendors', label: 'Vendors', icon: Layers },
+    { href: '/admin/leads', label: 'Leads', icon: MessageSquare },
     { href: '/admin/moderation', label: 'Moderation Queue', icon: Shield },
     { href: '/admin/kyc', label: 'KYC Verification', icon: Award },
     { href: '/admin/auctions', label: 'Auctions', icon: DollarSign },
