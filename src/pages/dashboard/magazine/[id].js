@@ -33,6 +33,7 @@ export default function ArticleEditor() {
   const [uploadingImage, setUploadingImage] = useState(false);
   const [showPreview, setShowPreview] = useState(false);
   const [previewZoom, setPreviewZoom] = useState(1);
+  const [customCategories, setCustomCategories] = useState([]);
   const contentRef = useRef(null);
   const bookRef = useRef(null);
   const editorRef = useRef(null);
@@ -56,6 +57,14 @@ export default function ArticleEditor() {
     if (authLoading) return;
     if (!user || user.role !== 'admin') {
       router.replace('/dashboard');
+    }
+    
+    // Load custom categories from local storage
+    const savedCats = localStorage.getItem('magazine_custom_categories');
+    if (savedCats) {
+      try {
+        setCustomCategories(JSON.parse(savedCats));
+      } catch (e) { }
     }
   }, [authLoading, user, router]);
 
@@ -92,6 +101,25 @@ export default function ArticleEditor() {
       toast.error('Failed to fetch article details');
     } finally {
       setLoading(false);
+    }
+  };
+
+  const handleCategoryChange = (e) => {
+    const val = e.target.value;
+    if (val === '__add_new__') {
+      const newCatRaw = window.prompt('Enter new category name:');
+      if (!newCatRaw || !newCatRaw.trim()) return;
+      const newCat = newCatRaw.trim();
+      const slugified = newCat.toLowerCase().replace(/\s+/g, '_');
+      
+      if (!customCategories.find(c => c.value === slugified)) {
+        const updatedCats = [...customCategories, { label: newCat, value: slugified }];
+        setCustomCategories(updatedCats);
+        localStorage.setItem('magazine_custom_categories', JSON.stringify(updatedCats));
+      }
+      setForm(prev => ({ ...prev, category: slugified }));
+    } else {
+      setForm(prev => ({ ...prev, category: val }));
     }
   };
 
@@ -366,13 +394,18 @@ export default function ArticleEditor() {
                 <select
                   className="w-full px-3 py-2 bg-slate-50 dark:bg-[#0f1c31] border border-slate-200 dark:border-white/5 rounded-lg text-sm focus:outline-none focus:ring-2 focus:ring-brand-500/30 dark:text-[#F5F7F6] transition"
                   value={form.category}
-                  onChange={e => setForm({ ...form, category: e.target.value })}
+                  onChange={handleCategoryChange}
                 >
                   <option value="news">News</option>
                   <option value="market_reports">Market Reports</option>
                   <option value="buyer_guides">Buyer Guides</option>
                   <option value="investment_tips">Investment Tips</option>
                   <option value="area_insights">Area Insights</option>
+                  {customCategories.map(cat => (
+                    <option key={cat.value} value={cat.value}>{cat.label}</option>
+                  ))}
+                  <option disabled>──────────</option>
+                  <option value="__add_new__">+ Add New Category</option>
                 </select>
               </div>
               <label className="flex items-center gap-2.5 cursor-pointer group">
