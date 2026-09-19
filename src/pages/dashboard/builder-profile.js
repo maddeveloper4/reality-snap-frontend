@@ -389,31 +389,46 @@ export default function BuilderProfilePage() {
 
             <div className="bg-white dark:bg-[#14223A] rounded-2xl border border-slate-200 dark:border-white/5 p-8 shadow-sm mb-8">
               <div className="flex justify-between items-center mb-4">
-                <h2 className="text-xl font-bold text-slate-900 dark:text-[#F5F7F6]">Basic Information</h2>
+                <h2 className="text-xl font-bold text-slate-900 dark:text-[#F5F7F6] flex items-center">
+                  Basic Information
+                  <span className="text-brand-600 dark:text-brand-400 font-bold ml-2 text-[10px] bg-brand-50 dark:bg-brand-500/10 px-1.5 py-0.5 rounded-md">70%</span>
+                </h2>
               </div>
               <div className="grid grid-cols-2 gap-4">
                 <div>
-                  <label className="block text-sm text-slate-500 dark:text-[#B4BFBA] mb-1">Company Name</label>
+                  <label className="block text-sm text-slate-500 dark:text-[#B4BFBA] mb-1">
+                    Company Name <span className="text-brand-600 dark:text-brand-400 font-bold ml-1 text-[10px] bg-brand-50 dark:bg-brand-500/10 px-1.5 py-0.5 rounded-md">10%</span>
+                  </label>
                   <p className="font-semibold text-slate-900 dark:text-[#F5F7F6]">{builder.name}</p>
                 </div>
                 <div>
-                  <label className="block text-sm text-slate-500 dark:text-[#B4BFBA] mb-1">Established Year</label>
+                  <label className="block text-sm text-slate-500 dark:text-[#B4BFBA] mb-1">
+                    Established Year <span className="text-brand-600 dark:text-brand-400 font-bold ml-1 text-[10px] bg-brand-50 dark:bg-brand-500/10 px-1.5 py-0.5 rounded-md">5%</span>
+                  </label>
                   <p className="font-semibold text-slate-900 dark:text-[#F5F7F6]">{builder.establishedYear || '-'}</p>
                 </div>
                 <div>
-                  <label className="block text-sm text-slate-500 dark:text-[#B4BFBA] mb-1">City</label>
+                  <label className="block text-sm text-slate-500 dark:text-[#B4BFBA] mb-1">
+                    City <span className="text-brand-600 dark:text-brand-400 font-bold ml-1 text-[10px] bg-brand-50 dark:bg-brand-500/10 px-1.5 py-0.5 rounded-md">10%</span>
+                  </label>
                   <p className="font-semibold text-slate-900 dark:text-[#F5F7F6] capitalize">{builder.city || '-'}</p>
                 </div>
                 <div>
-                  <label className="block text-sm text-slate-500 dark:text-[#B4BFBA] mb-1">Contact Email</label>
+                  <label className="block text-sm text-slate-500 dark:text-[#B4BFBA] mb-1">
+                    Contact Email <span className="text-brand-600 dark:text-brand-400 font-bold ml-1 text-[10px] bg-brand-50 dark:bg-brand-500/10 px-1.5 py-0.5 rounded-md">10%</span>
+                  </label>
                   <p className="font-semibold text-slate-900 dark:text-[#F5F7F6]">{builder.contactEmail || '-'}</p>
                 </div>
                 <div>
-                  <label className="block text-sm text-slate-500 dark:text-[#B4BFBA] mb-1">Contact Phone</label>
+                  <label className="block text-sm text-slate-500 dark:text-[#B4BFBA] mb-1">
+                    Contact Phone <span className="text-brand-600 dark:text-brand-400 font-bold ml-1 text-[10px] bg-brand-50 dark:bg-brand-500/10 px-1.5 py-0.5 rounded-md">5%</span>
+                  </label>
                   <p className="font-semibold text-slate-900 dark:text-[#F5F7F6]">{builder.contactPhone || '-'}</p>
                 </div>
                 <div>
-                  <label className="block text-sm text-slate-500 dark:text-[#B4BFBA] mb-1">Website</label>
+                  <label className="block text-sm text-slate-500 dark:text-[#B4BFBA] mb-1">
+                    Website <span className="text-brand-600 dark:text-brand-400 font-bold ml-1 text-[10px] bg-brand-50 dark:bg-brand-500/10 px-1.5 py-0.5 rounded-md">5%</span>
+                  </label>
                   <p className="font-semibold text-slate-900 dark:text-[#F5F7F6] truncate">
                     {builder.website ? <a href={builder.website} target="_blank" rel="noreferrer" className="text-brand-600 hover:underline">{builder.website}</a> : '-'}
                   </p>
@@ -475,6 +490,7 @@ export default function BuilderProfilePage() {
                 <div>
                   <h2 className="text-xl font-bold text-slate-900 dark:text-[#F5F7F6] flex items-center gap-2">
                     <FiAward className="text-brand-600" /> Awards & Accreditations
+                    <span className="text-brand-600 dark:text-brand-400 font-bold ml-1 text-[10px] bg-brand-50 dark:bg-brand-500/10 px-1.5 py-0.5 rounded-md">5%</span>
                   </h2>
                   <p className="text-sm text-slate-500 dark:text-[#B4BFBA]">Highlight your achievements on your public profile</p>
                 </div>
@@ -522,6 +538,7 @@ export default function BuilderProfilePage() {
                 <div>
                   <h2 className="text-xl font-bold text-slate-900 dark:text-[#F5F7F6] flex items-center gap-2">
                     <FiCheckCircle className="text-brand-600" /> Accreditations
+                    <span className="text-brand-600 dark:text-brand-400 font-bold ml-1 text-[10px] bg-brand-50 dark:bg-brand-500/10 px-1.5 py-0.5 rounded-md">5%</span>
                   </h2>
                   <p className="text-sm text-slate-500 dark:text-[#B4BFBA]">Add licenses, ISO certs, RERA registrations, etc.</p>
                 </div>
@@ -569,6 +586,7 @@ export default function BuilderProfilePage() {
                 <div>
                   <h2 className="text-xl font-bold text-slate-900 dark:text-[#F5F7F6] flex items-center gap-2">
                     <FiImage className="text-brand-600" /> Portfolio
+                    <span className="text-brand-600 dark:text-brand-400 font-bold ml-1 text-[10px] bg-brand-50 dark:bg-brand-500/10 px-1.5 py-0.5 rounded-md">20%</span>
                   </h2>
                   <p className="text-sm text-slate-500 dark:text-[#B4BFBA]">Showcase your completed projects with images</p>
                 </div>
