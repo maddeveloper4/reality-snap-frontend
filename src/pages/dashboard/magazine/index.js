@@ -26,7 +26,7 @@ export default function MagazineCMS() {
   const fetchArticles = async () => {
     setLoading(true);
     try {
-      const { data } = await magazineAPI.getAll({ sort: '-createdAt' });
+      const { data } = await magazineAPI.getAll({ sort: '-createdAt', status: 'all' });
       setArticles(data.data || []);
     } catch (err) {
       toast.error('Failed to load articles');
