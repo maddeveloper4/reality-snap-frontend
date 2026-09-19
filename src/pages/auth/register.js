@@ -43,7 +43,7 @@ export default function RegisterPage() {
   const handleGoogleSuccess = async (credentialResponse) => {
     setLoading(true);
     try {
-      const res = await authAPI.googleAuth({ token: credentialResponse.credential, role: formData.role });
+      const res = await authAPI.googleAuth({ credential: credentialResponse.credential, role: formData.role });
       const data = res.data.data;
       
       localStorage.setItem('token', data.accessToken);

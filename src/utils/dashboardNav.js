@@ -58,7 +58,6 @@ export function getDashboardLinks(role) {
       { href: '/notifications', label: 'Notifications', icon: FiFileText },
       { href: '/dashboard/buyer-verification', label: 'KYC Verification', icon: FiShield },
       { href: '/dashboard/subscription', label: 'Subscription', icon: FiCreditCard },
-      { href: '/dashboard/support', label: 'Help & Support', icon: FiHelpCircle },
       { href: '/dashboard/settings', label: 'Settings', icon: FiSettings },
     ];
   }
@@ -73,7 +72,7 @@ export function getDashboardLinks(role) {
     // { href: '/dashboard/chat', label: 'Messages', icon: FiMessageSquare },
     { href: '/dashboard/reviews', label: 'My Reviews', icon: FiStar },
     ...(role === 'agent' ? [{ href: '/dashboard/qa', label: 'Q&A', icon: FiHelpCircle }] : []),
-    { href: '/dashboard/ai', label: 'AI Analytics', icon: FiCpu },
+    // { href: '/dashboard/ai', label: 'AI Analytics', icon: FiCpu },
     ...(role === 'agent' ? [{ href: '/dashboard/agent-profile', label: 'Agent Profile', icon: FiShield }] : []),
     { href: '/dashboard/subscription', label: 'Subscription', icon: FiCreditCard },
     { href: '/dashboard/support', label: 'Help & Support', icon: FiHelpCircle },

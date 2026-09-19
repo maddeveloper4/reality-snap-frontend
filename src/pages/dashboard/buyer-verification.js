@@ -41,14 +41,14 @@ export default function BuyerVerificationPage() {
     setLoading(true);
     try {
       const frontFd = new FormData();
-      frontFd.append('file', form.idDocument);
-      const frontRes = await uploadAPI.uploadSingle(frontFd);
-      const frontImageUrl = frontRes.data?.data?.url || frontRes.data?.url;
+      frontFd.append('documents', form.idDocument);
+      const frontRes = await uploadAPI.documents(frontFd);
+      const frontImageUrl = frontRes.data?.data?.url || frontRes.data?.url || frontRes.data?.urls?.[0];
 
       const backFd = new FormData();
-      backFd.append('file', form.addressProof);
-      const backRes = await uploadAPI.uploadSingle(backFd);
-      const backImageUrl = backRes.data?.data?.url || backRes.data?.url;
+      backFd.append('documents', form.addressProof);
+      const backRes = await uploadAPI.documents(backFd);
+      const backImageUrl = backRes.data?.data?.url || backRes.data?.url || backRes.data?.urls?.[0];
       
       await userAPI.submitKYC({
         docType: form.idType,

@@ -236,8 +236,8 @@ export default function DashboardProject() {
       // 2. Attach to project if upload returns URLs
       if (uploadRes.data?.urls?.[0]) {
         await projectAPI.addDocument(editId, {
-          title: file.name,
-          type: 'brochure',
+          name: file.name,
+          category: 'brochure',
           url: uploadRes.data.urls[0]
         });
         toast.success('Document uploaded successfully!');
@@ -282,7 +282,10 @@ export default function DashboardProject() {
   const handleAddMilestone = async () => {
     if (!editId || !newMilestone.title || !newMilestone.date) return;
     try {
-      const res = await projectAPI.addMilestone(editId, newMilestone);
+      const res = await projectAPI.addMilestone(editId, {
+        title: newMilestone.title,
+        targetDate: newMilestone.date
+      });
       setMilestones(res.data?.data?.milestones || [...milestones, res.data?.data]); // Fallback if API returns single or array
       setNewMilestone({ title: '', date: '' });
       // Re-fetch project to be safe, or just append. Let's just append for now if the API returns the added item
@@ -299,7 +302,10 @@ export default function DashboardProject() {
       formData.append('documents', file);
       const uploadRes = await uploadAPI.uploadDocuments(formData);
       if (uploadRes.data?.urls?.[0]) {
-        await projectAPI.addFloorPlan(editId, { name: newFloorPlanName, image: uploadRes.data.urls[0] });
+        await projectAPI.addFloorPlan(editId, { 
+          configurationName: newFloorPlanName, 
+          floorPlanImage: uploadRes.data.urls[0] 
+        });
         setNewFloorPlanName('');
         alert('Floor plan added');
       }

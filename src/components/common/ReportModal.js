@@ -18,9 +18,11 @@ export default function ReportModal({ isOpen, onClose, targetType, targetId, tar
     }
     
     setLoading(true);
-    api.post('/reports', {
-      targetType,
-      targetId,
+    const endpoint = targetType === 'property' 
+      ? `/properties/${targetId}/report`
+      : `/qa/questions/${targetId}/report`;
+      
+    api.post(endpoint, {
       reason,
       description
     }).then(() => {

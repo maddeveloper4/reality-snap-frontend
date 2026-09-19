@@ -246,12 +246,14 @@ export default function MagazineViewerPage() {
              <FiArrowLeft size={16} /> Back
            </button>
            <div className="flex gap-2 items-center">
+             {/*
              <LikeButton 
                targetType="magazine" 
                targetId={article._id || article.id} 
                initialCount={article.likes || 0} 
                variant="heart"
              />
+             */}
              <button 
                onClick={toggleFullscreen} 
                className="flex items-center gap-2 px-3 sm:px-4 py-2 bg-white dark:bg-[#14223A] text-[#1D293D] dark:text-[#F5F7F6] dark:text-[#F5F7F6] border border-slate-200 dark:border-white/5 rounded-lg text-sm font-bold hover:bg-slate-50 dark:hover:bg-slate-700 transition-colors"
@@ -261,6 +263,7 @@ export default function MagazineViewerPage() {
                <span className="hidden sm:inline">{isFullscreen ? 'Exit Fullscreen' : 'Fullscreen'}</span>
              </button>
              
+             {/* 
              <button 
                onClick={handleDownloadPDF} 
                className="flex items-center gap-2 px-3 sm:px-4 py-2 bg-[#1D293D] text-white rounded-lg text-sm font-bold hover:bg-[#0E9B00] transition-colors"
@@ -268,6 +271,7 @@ export default function MagazineViewerPage() {
              >
                <FiDownload size={16} /> <span className="hidden sm:inline">Download PDF</span>
              </button>
+             */}
            </div>
         </div>
 
@@ -309,7 +313,7 @@ export default function MagazineViewerPage() {
                        <div className="text-brand-400 text-[10px] md:text-xs font-bold tracking-widest uppercase mb-2 md:mb-3">
                          {article.category || 'Featured Article'}
                        </div>
-                       <h2 className="text-xl md:text-4xl font-serif font-bold text-white leading-tight mb-2 md:mb-4 drop-shadow-md">
+                       <h2 className="text-xl md:text-4xl font-serif font-bold text-white leading-tight mb-2 md:mb-4 drop-shadow-md line-clamp-2">
                          {article.title || "How to Stage Your Home for a Quick Sale"}
                        </h2>
                        <p className="text-white/90 text-xs md:text-base line-clamp-2 md:line-clamp-3 leading-relaxed">

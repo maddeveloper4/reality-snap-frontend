@@ -106,9 +106,9 @@ export default function DashboardListings() {
     
     try {
       const imgFd = new FormData();
-      imgFd.append('file', stagingFile);
-      const uploadRes = await uploadAPI.uploadSingle(imgFd);
-      const inputImageUrl = uploadRes.data?.data?.url || uploadRes.data?.url;
+      imgFd.append('images', stagingFile);
+      const uploadRes = await uploadAPI.propertyImages(imgFd);
+      const inputImageUrl = uploadRes.data?.data?.url || uploadRes.data?.url || uploadRes.data?.urls?.[0];
 
       const payload = {
         inputImageUrl,

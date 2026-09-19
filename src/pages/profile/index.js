@@ -124,7 +124,6 @@ export default function ProfilePage() {
       <div className="bg-white dark:bg-[#14223A] rounded-xl border border-slate-200 dark:border-white/5 p-6 mb-6">
         <h3 className="font-semibold text-slate-900 dark:text-[#F5F7F6] mb-4 flex items-center gap-2"><FiGlobe /> Preferences</h3>
         <div className="grid md:grid-cols-2 gap-4">
-          <div><label className="block text-sm text-slate-600 dark:text-[#B4BFBA] mb-1">Language</label><select value={prefs.language} onChange={(e) => setPrefs({ ...prefs, language: e.target.value })} className="w-full px-3 py-2 rounded-lg border border-slate-200 dark:border-white/5 bg-white dark:bg-[#14223A] text-sm"><option value="en">English</option><option value="te">Telugu</option></select></div>
           <div><label className="block text-sm text-slate-600 dark:text-[#B4BFBA] mb-1">Theme</label><select value={prefs.theme} onChange={(e) => setPrefs({ ...prefs, theme: e.target.value })} className="w-full px-3 py-2 rounded-lg border border-slate-200 dark:border-white/5 bg-white dark:bg-[#14223A] text-sm"><option value="system">System</option><option value="light">Light</option><option value="dark">Dark</option></select></div>
         </div>
       </div>

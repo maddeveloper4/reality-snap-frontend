@@ -72,7 +72,7 @@ export default function LoginPage() {
   const handleGoogleSuccess = async (credentialResponse) => {
     setLoading(true);
     try {
-      const res = await authAPI.googleAuth({ token: credentialResponse.credential });
+      const res = await authAPI.googleAuth({ credential: credentialResponse.credential });
       const data = res.data.data;
       localStorage.setItem('token', data.accessToken);
       if (data.refreshToken) localStorage.setItem('refreshToken', data.refreshToken);

@@ -27,8 +27,10 @@ export default function DashboardLeads() {
   const [typeFilter, setTypeFilter] = useState('');
   const [searchTerm, setSearchTerm] = useState('');
   const [startDate, setStartDate] = useState('');
+  
   const [endDate, setEndDate] = useState('');
   const [draggedLeadId, setDraggedLeadId] = useState(null);
+  const [viewMode, setViewMode] = useState('table');
 
   const [debouncedSearch, setDebouncedSearch] = useState('');
 
@@ -185,6 +187,22 @@ export default function DashboardLeads() {
                 </div>
               </div>
             </div>
+            {user?.role === 'builder' && (
+              <div className="flex bg-slate-100 dark:bg-slate-800 rounded-lg p-1">
+                <button 
+                  onClick={() => setViewMode('table')}
+                  className={`px-4 py-1.5 rounded-md text-sm font-medium transition-colors ${viewMode === 'table' ? 'bg-white dark:bg-[#14223A] text-slate-900 dark:text-[#F5F7F6] shadow-sm' : 'text-slate-500 hover:text-slate-700 dark:hover:text-slate-300'}`}
+                >
+                  Table
+                </button>
+                <button 
+                  onClick={() => setViewMode('kanban')}
+                  className={`px-4 py-1.5 rounded-md text-sm font-medium transition-colors ${viewMode === 'kanban' ? 'bg-white dark:bg-[#14223A] text-slate-900 dark:text-[#F5F7F6] shadow-sm' : 'text-slate-500 hover:text-slate-700 dark:hover:text-slate-300'}`}
+                >
+                  Kanban
+                </button>
+              </div>
+            )}
           </div>
 
           {(() => {
@@ -200,6 +218,65 @@ export default function DashboardLeads() {
             );
             
 
+            if (viewMode === 'table') {
+              return (
+                <div className="bg-white dark:bg-[#14223A] rounded-xl border border-slate-200 dark:border-white/5 overflow-hidden">
+                  <div className="overflow-x-auto">
+                    <table className="w-full text-left text-sm whitespace-nowrap">
+                      <thead className="bg-slate-50 dark:bg-slate-800/50 border-b border-slate-200 dark:border-white/5 text-slate-500 dark:text-slate-400 font-semibold">
+                        <tr>
+                          <th className="px-6 py-4">Property Name</th>
+                          <th className="px-6 py-4">Date & Time</th>
+                          <th className="px-6 py-4">Message</th>
+                          <th className="px-6 py-4">Name</th>
+                          <th className="px-6 py-4 text-right">Actions</th>
+                        </tr>
+                      </thead>
+                      <tbody className="divide-y divide-slate-200 dark:divide-white/5">
+                        {leads.length === 0 ? (
+                          <tr>
+                            <td colSpan="5" className="px-6 py-8 text-center text-slate-500">
+                              No leads found.
+                            </td>
+                          </tr>
+                        ) : (
+                          leads.map(lead => (
+                            <tr key={lead._id} className="hover:bg-slate-50 dark:hover:bg-slate-800/50 transition-colors">
+                              <td className="px-6 py-4 font-medium text-slate-900 dark:text-[#F5F7F6] max-w-[200px] truncate">
+                                {typeof lead.property === 'object' ? lead.property?.title : 'General Inquiry'}
+                              </td>
+                              <td className="px-6 py-4 text-slate-600 dark:text-[#B4BFBA]">
+                                {new Date(lead.createdAt).toLocaleString()}
+                              </td>
+                              <td className="px-6 py-4 text-slate-600 dark:text-[#B4BFBA] max-w-[300px] truncate" title={lead.message}>
+                                {lead.message || '—'}
+                              </td>
+                              <td className="px-6 py-4 font-medium text-slate-900 dark:text-[#F5F7F6]">
+                                {lead.name}
+                              </td>
+                              <td className="px-6 py-4 text-right space-x-2">
+                                {lead.phone && (
+                                  <a href={`tel:${lead.phone}`} className="inline-flex p-2 rounded-lg bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-400 hover:text-brand-600 transition-colors">
+                                    <FiPhone size={14} />
+                                  </a>
+                                )}
+                                {lead.email && (
+                                  <a href={`mailto:${lead.email}`} className="inline-flex p-2 rounded-lg bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-400 hover:text-brand-600 transition-colors">
+                                    <FiMail size={14} />
+                                  </a>
+                                )}
+                              </td>
+                            </tr>
+                          ))
+                        )}
+                      </tbody>
+                    </table>
+                  </div>
+                </div>
+              );
+            }
+
+            // Kanban view
             const columns = [
               { id: 'new', label: 'New', color: 'border-brand-500 bg-brand-50 dark:bg-brand-900/20 text-brand-700 dark:text-brand-400' },
               { id: 'contacted', label: 'Contacted', color: 'border-yellow-500 bg-yellow-50 dark:bg-yellow-900/20 text-yellow-700 dark:text-yellow-400' },
