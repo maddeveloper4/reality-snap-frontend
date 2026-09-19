@@ -1,8 +1,9 @@
+import { MessageSquare, X, Send, ArrowLeft, User } from 'lucide-react';
 import { useState, useEffect, useRef } from 'react';
 import { useAuth } from '@/context/AuthContext';
 import { useSocket } from '@/hooks/useSocket';
 import { chatAPI } from '@/services/api';
-import { FiMessageSquare, FiX, FiSend, FiArrowLeft, FiUser } from 'react-icons/fi';
+
 import toast from 'react-hot-toast';
 
 export default function FloatingChatWidget() {
@@ -13,7 +14,7 @@ export default function FloatingChatWidget() {
   const [messages, setMessages] = useState([]);
   const [newMessage, setNewMessage] = useState('');
   const [loading, setLoading] = useState(false);
-  
+
   const messagesEndRef = useRef(null);
   const socket = useSocket();
 
@@ -44,7 +45,7 @@ export default function FloatingChatWidget() {
           m._id === newMsg._id || 
           (m.content === newMsg.content && m.sender === newMsg.sender && Date.now() - new Date(m.createdAt).getTime() < 5000)
         );
-        
+
         if (isDuplicate) {
           // Replace the optimistic temp message with the real one from the server
           return prev.map(m => (m.content === newMsg.content && m.sender === newMsg.sender) ? newMsg : m);
@@ -112,7 +113,7 @@ export default function FloatingChatWidget() {
       content: newMessage,
       createdAt: new Date().toISOString()
     };
-    
+
     setMessages(prev => [...prev, tempMessage]);
     setNewMessage('');
 
@@ -145,7 +146,7 @@ export default function FloatingChatWidget() {
 
   return (
     <div className="fixed bottom-20 lg:bottom-6 right-4 lg:right-6 z-[9999] flex flex-col items-end pointer-events-none">
-      
+
       {/* Chat Drawer */}
       <div 
         className={`bg-white dark:bg-[#14223A] rounded-2xl shadow-2xl border border-slate-200 dark:border-white/5 w-[calc(100vw-2rem)] sm:w-96 mb-4 overflow-hidden flex flex-col transition-all duration-300 pointer-events-auto origin-bottom-right
@@ -167,12 +168,12 @@ export default function FloatingChatWidget() {
                 className="flex items-center gap-1 px-2 py-1 hover:bg-white/20 dark:hover:bg-slate-900/20 rounded-lg text-sm font-medium transition-colors"
                 aria-label="Back to conversations"
               >
-                <FiArrowLeft size={16} />
+                <ArrowLeft size={16} />
                 <span>Back</span>
               </button>
             )}
             <button onClick={() => setIsOpen(false)} className="p-1 hover:bg-white/20 dark:hover:bg-slate-900/20 rounded transition-colors">
-              <FiX size={18} />
+              <X size={18} />
             </button>
           </div>
         </div>
@@ -183,7 +184,7 @@ export default function FloatingChatWidget() {
             <div className="flex flex-col h-full">
               {conversations.length === 0 ? (
                 <div className="flex-1 flex flex-col items-center justify-center text-slate-500 dark:text-[#B4BFBA] text-center">
-                  <FiMessageSquare size={32} className="mb-2 opacity-50" />
+                  <MessageSquare size={32} className="mb-2 opacity-50" />
                   <p className="text-sm">No recent messages</p>
                 </div>
               ) : (
@@ -195,7 +196,7 @@ export default function FloatingChatWidget() {
                       className="w-full text-left p-3 bg-white dark:bg-[#14223A] rounded-xl border border-slate-100 dark:border-white/5 hover:shadow-md transition-shadow flex items-center gap-3"
                     >
                       <div className="w-10 h-10 rounded-full bg-brand-100 text-brand-600 flex items-center justify-center flex-shrink-0">
-                        <FiUser />
+                        <User />
                       </div>
                       <div className="flex-1 overflow-hidden">
                         {(() => {
@@ -228,7 +229,7 @@ export default function FloatingChatWidget() {
             <div className="flex flex-col space-y-4">
               {messages.length === 0 ? (
                 <div className="flex-1 flex flex-col items-center justify-center text-slate-500 dark:text-[#B4BFBA] py-10">
-                  <FiMessageSquare size={32} className="mb-2 opacity-50" />
+                  <MessageSquare size={32} className="mb-2 opacity-50" />
                   <p className="text-sm">No messages yet. Send a message to start the conversation!</p>
                 </div>
               ) : (
@@ -267,7 +268,7 @@ export default function FloatingChatWidget() {
               disabled={!newMessage.trim()}
               className="w-10 h-10 rounded-full bg-brand-600 text-white flex items-center justify-center flex-shrink-0 disabled:opacity-50"
             >
-              <FiSend size={16} className="relative right-[1px] top-[1px]" />
+              <Send size={16} className="relative right-[1px] top-[1px]" />
             </button>
           </form>
         )}
@@ -278,7 +279,7 @@ export default function FloatingChatWidget() {
         onClick={() => setIsOpen(!isOpen)}
         className="w-14 h-14 bg-brand-600 text-white rounded-full shadow-xl flex items-center justify-center hover:scale-105 active:scale-95 transition-transform pointer-events-auto relative z-50"
       >
-        {isOpen ? <FiX size={24} /> : <FiMessageSquare size={24} />}
+        {isOpen ? <X size={24} /> : <MessageSquare size={24} />}
       </button>
 
     </div>

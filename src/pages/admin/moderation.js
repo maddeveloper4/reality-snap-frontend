@@ -1,3 +1,4 @@
+import { Users, Shield, DollarSign, TrendingUp, BarChart2, Settings, FileText, Package, LogOut, CheckCircle, XCircle, Eye, AlertTriangle } from 'lucide-react';
 import { useState, useEffect } from 'react';
 import Link from 'next/link';
 import { useRouter } from 'next/router';
@@ -6,7 +7,6 @@ import { adminAPI } from '@/services/api';
 import { formatPrice, timeAgo } from '@/utils/cn';
 import Navbar from '@/components/layout/Navbar';
 import AdminSidebar from '@/components/layout/AdminSidebar';
-import { FiUsers, FiShield, FiDollarSign, FiTrendingUp, FiBarChart2, FiSettings, FiFileText, FiPackage, FiLogOut, FiCheckCircle, FiXCircle, FiEye, FiAlertTriangle } from 'react-icons/fi';
 
 export default function AdminModeration() {
   const { user, loading: authLoading, logout } = useAuth();
@@ -66,7 +66,7 @@ export default function AdminModeration() {
             <div className="space-y-3">{[...Array(5)].map((_, i) => <div key={i} className="h-32 bg-slate-200 dark:bg-[#14223A] rounded-xl animate-pulse"></div>)}</div>
           ) : properties.length === 0 ? (
             <div className="text-center py-20 bg-white dark:bg-[#14223A] rounded-xl border border-slate-200 dark:border-white/5">
-              <FiCheckCircle className="mx-auto text-green-400 mb-4" size={48} />
+              <CheckCircle className="mx-auto text-green-400 mb-4" size={48} />
               <p className="text-slate-500 dark:text-[#B4BFBA]">All clear! No pending properties to review.</p>
             </div>
           ) : (
@@ -84,12 +84,12 @@ export default function AdminModeration() {
                       </div>
                       <p className="text-sm text-slate-500 dark:text-[#B4BFBA]">{property.address?.locality}, {property.address?.city} | {property.propertyType} | {formatPrice(property.price)}</p>
                       <p className="text-sm text-slate-500 dark:text-[#B4BFBA] mt-1">Listed by: {property.owner?.name} ({property.owner?.email}) | {timeAgo(property.createdAt)}</p>
-                      {property.reraNumber && <p className="text-xs text-green-600 mt-1 flex items-center gap-1"><FiShield size={10} /> RERA: {property.reraNumber}</p>}
+                      {property.reraNumber && <p className="text-xs text-green-600 mt-1 flex items-center gap-1"><Shield size={10} /> RERA: {property.reraNumber}</p>}
                     </div>
                     <div className="flex gap-2 flex-shrink-0">
-                      <Link href={`/properties/${property._id}`} className="p-2 bg-slate-100 dark:bg-slate-700 rounded-lg hover:bg-slate-200 dark:bg-slate-700"><FiEye size={16} /></Link>
-                      <button onClick={() => handleModerate(property._id, 'approve')} className="p-2 bg-green-100 text-green-600 rounded-lg hover:bg-green-200"><FiCheckCircle size={16} /></button>
-                      <button onClick={() => setRejectId(property._id)} className="p-2 bg-red-100 text-red-600 rounded-lg hover:bg-red-200"><FiXCircle size={16} /></button>
+                      <Link href={`/properties/${property._id}`} className="p-2 bg-slate-100 dark:bg-slate-700 rounded-lg hover:bg-slate-200 dark:bg-slate-700"><Eye size={16} /></Link>
+                      <button onClick={() => handleModerate(property._id, 'approve')} className="p-2 bg-green-100 text-green-600 rounded-lg hover:bg-green-200"><CheckCircle size={16} /></button>
+                      <button onClick={() => setRejectId(property._id)} className="p-2 bg-red-100 text-red-600 rounded-lg hover:bg-red-200"><XCircle size={16} /></button>
                     </div>
                   </div>
                 </div>
@@ -102,7 +102,7 @@ export default function AdminModeration() {
       {rejectId && (
         <div className="fixed inset-0 bg-black/50 flex items-center justify-center z-50 p-4" onClick={() => setRejectId(null)}>
           <div className="bg-white dark:bg-[#14223A] rounded-xl p-6 w-full max-w-md" onClick={(e) => e.stopPropagation()}>
-            <h3 className="text-lg font-semibold text-slate-900 dark:text-[#F5F7F6] mb-4 flex items-center gap-2"><FiAlertTriangle className="text-red-500" /> Reject Property</h3>
+            <h3 className="text-lg font-semibold text-slate-900 dark:text-[#F5F7F6] mb-4 flex items-center gap-2"><AlertTriangle className="text-red-500" /> Reject Property</h3>
             <textarea value={rejectReason} onChange={(e) => setRejectReason(e.target.value)} placeholder="Reason for rejection..." rows={3} className="w-full px-3 py-2 rounded-lg border border-slate-200 dark:border-white/5 bg-white dark:bg-[#14223A] text-sm" />
             <div className="flex gap-3 mt-4">
               <button onClick={() => setRejectId(null)} className="flex-1 py-2.5 border border-slate-200 dark:border-white/5 rounded-lg text-sm font-medium">Cancel</button>

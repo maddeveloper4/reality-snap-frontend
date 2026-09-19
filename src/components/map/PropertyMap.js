@@ -1,3 +1,4 @@
+import { ExternalLink, MapPin, Settings, Home, Map as MapIcon, Navigation } from 'lucide-react';
 import { useState, useEffect, useRef } from 'react';
 import Map, { Marker, Popup, NavigationControl, Source, Layer } from 'react-map-gl/maplibre';
 import * as maplibregl from 'maplibre-gl';
@@ -9,7 +10,7 @@ if (typeof window !== 'undefined') {
 }
 
 import Link from 'next/link';
-import { FiExternalLink, FiMapPin, FiSettings, FiHome, FiMap, FiNavigation } from 'react-icons/fi';
+
 import { formatPrice } from '@/utils/cn';
 
 export default function PropertyMap({ properties = [], center, zoom, isDrawingMode, onPolygonChange, polygonPoints = [], searchQuery = '', userLocation, setUserLocation }) {
@@ -154,7 +155,7 @@ export default function PropertyMap({ properties = [], center, zoom, isDrawingMo
             onClick={async (e) => {
               e.preventDefault();
               e.stopPropagation();
-              
+
               if (!navigator.geolocation) {
                 toast.error("Geolocation is not supported by this browser.");
                 return;
@@ -197,9 +198,9 @@ export default function PropertyMap({ properties = [], center, zoom, isDrawingMo
             className="bg-white dark:bg-[#14223A] px-3 py-2 rounded-lg shadow-[0_4px_12px_rgba(0,0,0,0.1)] border border-slate-200 dark:border-white/5 text-slate-700 dark:text-[#B4BFBA] hover:bg-slate-50 dark:bg-[#14223A]/50 flex items-center gap-2 font-medium text-sm transition-colors w-fit"
             title="Find my location"
           >
-            <FiNavigation size={16} /> Locate Me
+            <Navigation size={16} /> Locate Me
           </button>
-          
+
           <button 
             type="button"
             onClick={(e) => {
@@ -211,7 +212,7 @@ export default function PropertyMap({ properties = [], center, zoom, isDrawingMo
             }}
             className="bg-white dark:bg-[#14223A] px-3 py-2 rounded-lg shadow-[0_4px_12px_rgba(0,0,0,0.1)] border border-slate-200 dark:border-white/5 text-slate-700 dark:text-[#B4BFBA] hover:bg-slate-50 dark:bg-[#14223A]/50 flex items-center gap-2 font-medium text-sm transition-colors w-fit"
           >
-            <FiMap size={16} /> 
+            <MapIcon size={16} /> 
             {mapMode === 'default' ? 'Minimal View' : mapMode === 'minimal' ? 'Satellite View' : 'Default Map'}
           </button>
         </div> */}
@@ -249,7 +250,7 @@ export default function PropertyMap({ properties = [], center, zoom, isDrawingMo
         {/* Draw Polygons from parcelPolygon */}
         {(Array.isArray(properties) ? properties : []).map((property, idx) => {
           if (!property.parcelPolygon || !property.parcelPolygon.coordinates) return null;
-          
+
           const geojson = {
             type: 'Feature',
             geometry: property.parcelPolygon,
@@ -306,7 +307,7 @@ export default function PropertyMap({ properties = [], center, zoom, isDrawingMo
             >
               <div className="relative group cursor-pointer transition-transform duration-200 hover:scale-110 hover:z-[60]">
                 <div className="bg-[#9A0000] text-white px-2 py-1 rounded-full text-[10px] font-bold shadow-md flex items-center gap-1 border border-white whitespace-nowrap">
-                  <FiHome size={10} />
+                  <Home size={10} />
                   {price >= 10000000 ? `${(price / 10000000).toFixed(1)} Cr` : price >= 100000 ? `${(price / 100000).toFixed(1)} L` : price >= 1000 ? `${(price / 1000).toFixed(0)} K` : price}
                 </div>
                 {/* Pointer triangle */}
@@ -334,23 +335,23 @@ export default function PropertyMap({ properties = [], center, zoom, isDrawingMo
                     <img src={popupInfo.media?.[0]?.url || popupInfo.images?.[0]?.url} alt={popupInfo.title} className="w-full h-full object-cover" />
                   </div>
                 )}
-                
+
                 <div className="p-3">
                   <h4 className="font-bold text-sm text-[#1D293D] dark:text-white truncate mb-1">{popupInfo.title || popupInfo.locality}</h4>
-                  
+
                   {popupInfo.description && (
                     <p className="text-[11px] text-[#626A78] dark:text-[#B4BFBA] line-clamp-2 mb-3">
                       {popupInfo.description.substring(0, 80)}...
                     </p>
                   )}
-                  
+
                   <div className="mb-3">
                     <span className="text-[10px] text-[#626A78] dark:text-[#B4BFBA] font-bold block mb-0.5">Price</span>
                     <div className="font-bold text-[#1D293D] dark:text-white text-base leading-none">
                       {popupInfo.price >= 10000000 ? `₹${(popupInfo.price/10000000).toFixed(2)} Cr` : popupInfo.price >= 100000 ? `₹${(popupInfo.price/100000).toFixed(2)} L` : `₹${popupInfo.price}`}
                     </div>
                   </div>
-                  
+
                   <div className="flex flex-wrap gap-1.5 pt-3 border-t border-slate-100 dark:border-white/5">
                     {(popupInfo.features?.bedrooms || popupInfo.bedrooms) && (
                       <span className="inline-flex items-center gap-1 px-2 py-1 rounded-full bg-[#ECFCE6] dark:bg-[#14223A] text-[9px] font-bold text-[#1D293D] dark:text-[#B4BFBA]">

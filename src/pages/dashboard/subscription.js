@@ -1,10 +1,11 @@
+import { BarChart2, Users, Settings, List, DollarSign, Plus, Edit2, Trash2, Eye, Home, Heart, Phone, Mail, Download, Filter, Check, Star, Zap, Award, Lock, Bell, MoreVertical, MapPin, CheckCircle, Clock, Search, ChevronDown, UploadCloud } from 'lucide-react';
 import { useState, useEffect } from 'react';
 import Link from 'next/link';
 import { useRouter } from 'next/router';
 import { useAuth } from '@/context/AuthContext';
 import { paymentAPI } from '@/services/api';
 import { formatPrice } from '@/utils/cn';
-import { FiBarChart2, FiUsers, FiSettings, FiList, FiDollarSign, FiPlus, FiEdit2, FiTrash2, FiEye, FiHome, FiHeart, FiPhone, FiMail, FiDownload, FiFilter, FiCheck, FiStar, FiZap, FiAward, FiLock, FiBell, FiMoreVertical, FiMapPin, FiCheckCircle, FiClock, FiSearch, FiChevronDown, FiUploadCloud } from 'react-icons/fi';
+
 import toast from 'react-hot-toast';
 
 const loadRazorpay = () => {
@@ -18,7 +19,7 @@ const loadRazorpay = () => {
   });
 };
 
-const planIcons = { free: FiStar, silver: FiZap, gold: FiAward, platinum: FiAward };
+const planIcons = { free: Star, silver: Zap, gold: Award, platinum: Award };
 const planColors = {
   free: { icon: 'text-slate-500 dark:text-[#B4BFBA]', border: 'border-slate-500' },
   silver: { icon: 'text-ink-500', border: 'border-ink-500' },
@@ -69,7 +70,7 @@ export default function DashboardSubscription() {
         state: user?.state || undefined
       });
       const order = data?.data || data;
-      
+
       const options = {
         key: order.keyId || process.env.NEXT_PUBLIC_RAZORPAY_KEY_ID,
         amount: (order.amount || 0) * 100, // Amount in paise
@@ -150,7 +151,7 @@ export default function DashboardSubscription() {
   return (
     <div className="min-h-screen bg-slate-50 dark:bg-[var(--background)]">
       <div className="flex flex-col lg:flex-row gap-8 px-4 lg:px-8 py-8 max-w-7xl mx-auto">
-        
+
         <main className="flex-1 p-6">
           <h1 className="text-2xl font-bold text-slate-900 dark:text-[#F5F7F6] mb-6">Subscription</h1>
 
@@ -175,7 +176,7 @@ export default function DashboardSubscription() {
                 <div className="mt-4 grid sm:grid-cols-2 gap-2">
                   {Object.entries(subscription.features).map(([key, val]) => (
                     <div key={key} className="flex items-center gap-2 text-sm text-slate-600 dark:text-[#B4BFBA]">
-                      <FiCheck className="text-green-500" size={14} />
+                      <Check className="text-green-500" size={14} />
                       <span className="capitalize">{key.replace(/([A-Z])/g, ' $1')}: {typeof val === 'boolean' ? (val ? 'Yes' : 'No') : val}</span>
                     </div>
                   ))}
@@ -197,7 +198,7 @@ export default function DashboardSubscription() {
                   <ul className="mt-4 space-y-2 text-sm">
                     {plan.features && Object.entries(plan.features).slice(0, 5).map(([key, val]) => (
                       <li key={key} className="flex items-center gap-2 text-slate-600 dark:text-[#B4BFBA]">
-                        <FiCheck className="text-green-500 flex-shrink-0" size={12} />
+                        <Check className="text-green-500 flex-shrink-0" size={12} />
                         <span className="capitalize">{key.replace(/([A-Z])/g, ' $1')}: {typeof val === 'boolean' ? (val ? 'Yes' : 'No') : val}</span>
                       </li>
                     ))}
@@ -249,7 +250,7 @@ export default function DashboardSubscription() {
                           )}
                           {(h.status === 'captured' || h.status === 'success' || h.status === 'refund_requested' || h.status === 'refunded') && (
                             <button onClick={() => downloadInvoice(h._id)} className="text-slate-500 dark:text-[#B4BFBA] hover:text-brand-600 transition-colors" title="Download Invoice">
-                              <FiDownload size={16} />
+                              <Download size={16} />
                             </button>
                           )}
                         </div>

@@ -1,15 +1,15 @@
+import { TrendingUp, Heart, Zap, Globe, Coffee, Award, MapPin, Clock, ArrowRight } from 'lucide-react';
 import Head from 'next/head';
-import { FiTrendingUp, FiHeart, FiZap, FiGlobe, FiCoffee, FiAward, FiMapPin, FiClock, FiArrowRight } from 'react-icons/fi';
 
 const CAREERS_EMAIL = 'careers@realitysnap.com';
 
 const perks = [
-  { icon: FiTrendingUp, title: 'Growth & Ownership', desc: 'Take real ownership of features that reach buyers and sellers across Hyderabad.' },
-  { icon: FiZap, title: 'Move Fast', desc: 'A small, focused team that ships quickly and values impact over process.' },
-  { icon: FiHeart, title: 'Health & Wellbeing', desc: 'Comprehensive health cover for you and your family, plus wellness support.' },
-  { icon: FiGlobe, title: 'Hybrid Flexibility', desc: 'Work from our Hyderabad office or remotely — we care about outcomes.' },
-  { icon: FiCoffee, title: 'Learning Budget', desc: 'Annual budget for courses, books, and conferences to keep growing.' },
-  { icon: FiAward, title: 'Meaningful Equity', desc: 'Share in the success you help build with competitive ESOPs.' },
+  { icon: TrendingUp, title: 'Growth & Ownership', desc: 'Take real ownership of features that reach buyers and sellers across Hyderabad.' },
+  { icon: Zap, title: 'Move Fast', desc: 'A small, focused team that ships quickly and values impact over process.' },
+  { icon: Heart, title: 'Health & Wellbeing', desc: 'Comprehensive health cover for you and your family, plus wellness support.' },
+  { icon: Globe, title: 'Hybrid Flexibility', desc: 'Work from our Hyderabad office or remotely — we care about outcomes.' },
+  { icon: Coffee, title: 'Learning Budget', desc: 'Annual budget for courses, books, and conferences to keep growing.' },
+  { icon: Award, title: 'Meaningful Equity', desc: 'Share in the success you help build with competitive ESOPs.' },
 ];
 
 const openings = [
@@ -64,12 +64,12 @@ export default function CareersPage() {
                   <h3 className="font-semibold text-slate-900 dark:text-[#F5F7F6]">{o.role}</h3>
                   <div className="flex flex-wrap items-center gap-x-4 gap-y-1 mt-1.5 text-xs text-slate-500 dark:text-[#B4BFBA]">
                     <span>{o.team}</span>
-                    <span className="flex items-center gap-1"><FiClock size={12} /> {o.type}</span>
-                    <span className="flex items-center gap-1"><FiMapPin size={12} /> {o.location}</span>
+                    <span className="flex items-center gap-1"><Clock size={12} /> {o.type}</span>
+                    <span className="flex items-center gap-1"><MapPin size={12} /> {o.location}</span>
                   </div>
                 </div>
                 <span className="flex items-center gap-1 text-sm font-medium text-brand-600 whitespace-nowrap">
-                  Apply <FiArrowRight size={14} className="group-hover:translate-x-0.5 transition" />
+                  Apply <ArrowRight size={14} className="group-hover:translate-x-0.5 transition" />
                 </span>
               </a>
             );

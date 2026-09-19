@@ -1,5 +1,5 @@
+import { ChevronDown } from 'lucide-react';
 import { useState } from 'react';
-import { FiChevronDown } from 'react-icons/fi';
 
 export default function ForSaleDropdown() {
   const [isOpen, setIsOpen] = useState(false);
@@ -12,7 +12,7 @@ export default function ForSaleDropdown() {
         className="w-full px-4 py-2 bg-white dark:bg-[#14223A] border border-slate-200 dark:border-white/5 rounded-lg text-xs font-bold text-[#1D293D] flex items-center justify-between shadow-sm focus:outline-none focus:border-[#0E9B00]"
       >
         {selected}
-        <FiChevronDown className={`text-slate-400 transition-transform ${isOpen ? 'rotate-180' : ''}`} />
+        <ChevronDown className={`text-slate-400 transition-transform ${isOpen ? 'rotate-180' : ''}`} />
       </button>
 
       {isOpen && (
@@ -32,7 +32,7 @@ export default function ForSaleDropdown() {
               </div>
               <span className={`text-sm font-bold ${selected === 'For sale' ? 'text-[#1D293D]' : 'text-[#626A78]'}`}>For sale</span>
             </label>
-            
+
             <label className="flex items-center gap-3 cursor-pointer group">
               <div className="relative flex items-center justify-center">
                 <input 
@@ -48,7 +48,7 @@ export default function ForSaleDropdown() {
               <span className={`text-sm font-bold ${selected === 'For rent' ? 'text-[#1D293D]' : 'text-[#626A78]'}`}>For rent</span>
             </label>
           </div>
-          
+
           <button 
             onClick={() => setIsOpen(false)}
             className="w-full py-2 bg-[#0E9B00] text-white rounded-lg text-xs font-bold hover:bg-[#0F7715] transition-colors"

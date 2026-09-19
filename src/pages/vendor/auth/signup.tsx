@@ -1,9 +1,10 @@
+import { User, Mail, Lock, Eye, EyeOff } from 'lucide-react';
 import { useState } from 'react';
 import Link from 'next/link';
 import { useRouter } from 'next/router';
 import { vendorAuthAPI } from '@/services/api';
 import toast from 'react-hot-toast';
-import { FiUser, FiMail, FiLock, FiEye, FiEyeOff } from 'react-icons/fi';
+
 import Logo from '@/components/layout/Logo';
 
 export default function VendorSignUp() {
@@ -55,20 +56,20 @@ export default function VendorSignUp() {
 
           <form onSubmit={handleSubmit} className="space-y-4">
             <div className="relative">
-              <FiUser className="absolute left-3 top-1/2 -translate-y-1/2 text-slate-400" />
+              <User className="absolute left-3 top-1/2 -translate-y-1/2 text-slate-400" />
               <input name="name" value={form.name} onChange={handleChange} required placeholder="Full Name or Business Name" className="w-full pl-10 pr-4 py-3 rounded-xl border border-slate-200 dark:border-slate-700 bg-white dark:bg-[var(--card)] text-slate-900 dark:text-white focus:ring-2 focus:ring-brand-500 outline-none" />
             </div>
-            
+
             <div className="relative">
-              <FiMail className="absolute left-3 top-1/2 -translate-y-1/2 text-slate-400" />
+              <Mail className="absolute left-3 top-1/2 -translate-y-1/2 text-slate-400" />
               <input name="email" type="email" value={form.email} onChange={handleChange} required placeholder="Work Email Address" className="w-full pl-10 pr-4 py-3 rounded-xl border border-slate-200 dark:border-slate-700 bg-white dark:bg-[var(--card)] text-slate-900 dark:text-white focus:ring-2 focus:ring-brand-500 outline-none" />
             </div>
-            
+
             <div className="relative">
-              <FiLock className="absolute left-3 top-1/2 -translate-y-1/2 text-slate-400" />
+              <Lock className="absolute left-3 top-1/2 -translate-y-1/2 text-slate-400" />
               <input name="password" type={showPassword ? 'text' : 'password'} value={form.password} onChange={handleChange} required placeholder="Password (min 6 characters)" className="w-full pl-10 pr-12 py-3 rounded-xl border border-slate-200 dark:border-slate-700 bg-white dark:bg-[var(--card)] text-slate-900 dark:text-white focus:ring-2 focus:ring-brand-500 outline-none" />
               <button type="button" onClick={() => setShowPassword(!showPassword)} className="absolute right-3 top-1/2 -translate-y-1/2 text-slate-400">
-                {showPassword ? <FiEyeOff size={18} /> : <FiEye size={18} />}
+                {showPassword ? <EyeOff size={18} /> : <Eye size={18} />}
               </button>
             </div>
 

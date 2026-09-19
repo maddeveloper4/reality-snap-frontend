@@ -1,3 +1,4 @@
+import { Search, MapPin, Star, ChevronDown, Heart, Shield, Briefcase, CheckCircle, Check } from 'lucide-react';
 import { useState, useEffect, useRef } from 'react';
 import Link from 'next/link';
 import Head from 'next/head';
@@ -5,9 +6,6 @@ import { vendorAPI, userAPI } from '@/services/api';
 import { useAuth } from '@/context/AuthContext';
 import toast from 'react-hot-toast';
 import { CITY } from '@/utils/locations';
-import {
-  FiSearch, FiMapPin, FiStar, FiChevronDown, FiHeart, FiShield, FiBriefcase, FiCheckCircle, FiCheck
-} from 'react-icons/fi';
 
 const CustomHomeIcon = () => (
   <svg width="60" height="60" viewBox="0 0 60 60" fill="none" xmlns="http://www.w3.org/2000/svg">
@@ -324,13 +322,13 @@ export default function VendorsPage() {
           {/* Sticky Search Bar */}
           <div className="w-[95%] max-w-[1000px] mx-auto sticky top-[120px] z-50">
             <form onSubmit={(e) => { e.preventDefault(); fetchVendors(); setIsRatingOpen(false); }} className="w-full flex flex-col md:flex-row gap-6 items-center bg-white dark:bg-[#14223A] p-6 rounded-[16px] shadow-sm">
-              
+
               {/* Inputs Container */}
               <div className="flex-1 flex flex-col md:flex-row w-full bg-white dark:bg-[#14223A] border border-[#E6E9ED] dark:border-white/5 rounded-[12px] divide-y md:divide-y-0 md:divide-x divide-[#E6E9ED] dark:divide-slate-800 shadow-sm">
-                
+
                 {/* Search Location */}
                 <div className="flex-1 flex items-center px-4 relative h-[52px]">
-                  <FiMapPin className="text-[#626A78] absolute left-4 size-4" />
+                  <MapPin className="text-[#626A78] absolute left-4 size-4" />
                   <input
                     type="text"
                     value={search}
@@ -349,7 +347,7 @@ export default function VendorsPage() {
                     <span className="text-sm font-bold text-[#4B566B] dark:text-[#B4BFBA]">
                       {rating ? `${rating} Stars & Up` : 'Rating'}
                     </span>
-                    <FiChevronDown className="text-[#4B566B] dark:text-[#B4BFBA]" />
+                    <ChevronDown className="text-[#4B566B] dark:text-[#B4BFBA]" />
                   </div>
 
                   {isRatingOpen && (
@@ -362,7 +360,7 @@ export default function VendorsPage() {
                           <span className="text-sm font-bold text-[#1D293D] dark:text-[#F5F7F6]">{num}</span>
                           <div className="flex gap-0.5">
                             {[...Array(5)].map((_, i) => (
-                              <FiStar key={i} size={14} className={i < num ? "fill-[#0E9B00] text-[#0E9B00]" : "fill-slate-200 text-slate-200"} />
+                              <Star key={i} size={14} className={i < num ? "fill-[#0E9B00] text-[#0E9B00]" : "fill-slate-200 text-slate-200"} />
                             ))}
                           </div>
                         </div>
@@ -380,7 +378,7 @@ export default function VendorsPage() {
                     <span className={`text-sm font-bold ${searchSpec ? 'text-[#1D293D] dark:text-[#F5F7F6]' : 'text-[#4B566B] dark:text-[#B4BFBA]'}`}>
                       {searchSpec || 'Specialization'}
                     </span>
-                    <FiChevronDown className="text-[#4B566B]" size={16} />
+                    <ChevronDown className="text-[#4B566B]" size={16} />
                   </div>
 
                   {isSearchSpecOpen && (
@@ -401,7 +399,7 @@ export default function VendorsPage() {
 
               {/* Search Button */}
               <button type="submit" className="w-full md:w-[120px] h-[52px] bg-white dark:bg-[#14223A] border border-[#0E9B00] text-[#0E9B00] font-bold text-sm rounded-[12px] hover:bg-[#ECFCE6] transition-colors flex items-center justify-center gap-2 shrink-0 shadow-sm">
-                <FiSearch size={16} /> Search
+                <Search size={16} /> Search
               </button>
             </form>
           </div>
@@ -479,7 +477,7 @@ export default function VendorsPage() {
                     <div className="border-b border-slate-200 dark:border-white/5 pb-6">
                       <h3 className="text-[13px] font-bold text-[#1D293D] dark:text-[#F5F7F6] mb-4">Location</h3>
                       <div className="relative mb-4">
-                        <FiSearch className="absolute left-3 top-1/2 -translate-y-1/2 text-[#4B566B] size-3.5" />
+                        <Search className="absolute left-3 top-1/2 -translate-y-1/2 text-[#4B566B] size-3.5" />
                         <input
                           type="text"
                           placeholder="Search location"
@@ -499,7 +497,7 @@ export default function VendorsPage() {
                                 onClick={() => setSelectedLocations(prev => isSelected ? prev.filter(l => l !== loc) : [...prev, loc])}
                                 className={`flex items-center gap-1.5 px-3 py-1.5 rounded-full text-[10px] font-bold transition-colors ${isSelected ? 'bg-[#2B3C9B] text-white border border-[#2B3C9B]' : 'bg-[#F8F9FA] dark:bg-[#14223A] text-[#4B566B] dark:text-[#B4BFBA] border border-[#E6E9ED] dark:border-white/5 hover:border-[#2B3C9B]'}`}
                               >
-                                {loc} {isSelected ? <FiCheckCircle size={10} /> : <span className="text-slate-400 font-normal">+</span>}
+                                {loc} {isSelected ? <CheckCircle size={10} /> : <span className="text-slate-400 font-normal">+</span>}
                               </button>
                             );
                           })}
@@ -539,7 +537,7 @@ export default function VendorsPage() {
                             >
                               <span>{stars}</span>
                               <div className="flex gap-0.5 text-[#0E9B00]">
-                                {[...Array(stars)].map((_, i) => <FiStar key={i} className="fill-current" size={12} />)}
+                                {[...Array(stars)].map((_, i) => <Star key={i} className="fill-current" size={12} />)}
                               </div>
                             </button>
                           );
@@ -634,7 +632,7 @@ export default function VendorsPage() {
                           <option className="bg-white dark:bg-[#14223A] text-slate-900 dark:text-[#F5F7F6]">Recommended</option>
                           <option className="bg-white dark:bg-[#14223A] text-slate-900 dark:text-[#F5F7F6]">Highest Rated</option>
                         </select>
-                        <FiChevronDown className="absolute right-3 top-1/2 -translate-y-1/2 text-[#1D293D] dark:text-[#F5F7F6] pointer-events-none" />
+                        <ChevronDown className="absolute right-3 top-1/2 -translate-y-1/2 text-[#1D293D] dark:text-[#F5F7F6] pointer-events-none" />
                       </div>
                     </div>
                   </div>
@@ -659,7 +657,7 @@ export default function VendorsPage() {
                                 onClick={(e) => toggleSave(vendor._id, e)}
                                 className="absolute top-3 right-3 transition-transform hover:scale-110 drop-shadow-md"
                               >
-                                <FiHeart 
+                                <Heart 
                                   style={{ width: '37px', height: '33px' }} 
                                   fill={savedVendorIds.has(vendor._id) ? '#FF1F2A' : 'rgba(75, 86, 107, 1)'}
                                   stroke={savedVendorIds.has(vendor._id) ? '#FF1F2A' : 'white'}
@@ -675,7 +673,7 @@ export default function VendorsPage() {
                               </div>
 
                               <div className="flex items-center gap-1.5 text-xs text-[#626A78] dark:text-[#B4BFBA] mb-3">
-                                <FiStar className="text-[#FFB800] fill-[#FFB800]" size={14} />
+                                <Star className="text-[#FFB800] fill-[#FFB800]" size={14} />
                                 <span className="font-bold text-[#1D293D] dark:text-[#F5F7F6]">{vendor.rating ? vendor.rating.toFixed(1) : '4.4'}</span>
                                 <span>({vendor.reviewCount || 245} Reviews)</span>
                               </div>
@@ -692,7 +690,7 @@ export default function VendorsPage() {
                                 {vendor.isVerified && (
                                   <span className="pl-1.5 pr-3 py-1.5 bg-[#F0FDF4] rounded-full flex items-center gap-1.5">
                                     <div className="w-[18px] h-[18px] bg-[#1D293D] rounded-full flex items-center justify-center">
-                                      <FiCheck className="text-white w-3 h-3" strokeWidth={4} />
+                                      <Check className="text-white w-3 h-3" strokeWidth={4} />
                                     </div>
                                     Verified Vendor
                                   </span>
@@ -700,7 +698,7 @@ export default function VendorsPage() {
                                 {true && (
                                   <span className="pl-1.5 pr-3 py-1.5 bg-[#F0FDF4] rounded-full flex items-center gap-1.5">
                                     <div className="w-[18px] h-[18px] bg-[#1D293D] rounded-full flex items-center justify-center">
-                                      <FiCheck className="text-white w-3 h-3" strokeWidth={4} />
+                                      <Check className="text-white w-3 h-3" strokeWidth={4} />
                                     </div>
                                     {vendor.completedProjects || '120+' } Projects
                                   </span>

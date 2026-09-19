@@ -1,10 +1,11 @@
+import { Download, Search, Filter, Activity, Server } from 'lucide-react';
 import { useState, useEffect } from 'react';
 import { useRouter } from 'next/router';
 import { useAuth } from '@/context/AuthContext';
 import { adminAPI } from '@/services/api';
 import Navbar from '@/components/layout/Navbar';
 import AdminSidebar from '@/components/layout/AdminSidebar';
-import { FiDownload, FiSearch, FiFilter, FiActivity, FiServer } from 'react-icons/fi';
+
 import toast from 'react-hot-toast';
 import { timeAgo } from '@/utils/cn';
 
@@ -55,12 +56,12 @@ export default function AdminAuditLogs() {
       <Navbar />
       <div className="flex flex-col lg:flex-row">
         <AdminSidebar />
-        
+
         <main className="flex-1 p-6">
           <div className="flex flex-col md:flex-row justify-between items-start md:items-center gap-4 mb-6">
             <div>
               <h1 className="text-2xl font-bold text-slate-900 dark:text-[#F5F7F6] flex items-center gap-2">
-                <FiServer className="text-brand-600" /> System Audit Logs
+                <Server className="text-brand-600" /> System Audit Logs
               </h1>
               <p className="text-sm text-slate-500 dark:text-[#B4BFBA]">Track and monitor all administrative actions</p>
             </div>
@@ -69,16 +70,16 @@ export default function AdminAuditLogs() {
               disabled={exporting}
               className="px-4 py-2 bg-slate-900 text-white dark:bg-white dark:text-slate-900 dark:text-[#F5F7F6] rounded-lg text-sm font-bold flex items-center gap-2 hover:bg-slate-800 disabled:opacity-70 transition-colors"
             >
-              <FiDownload /> {exporting ? 'Exporting...' : 'Export Logs'}
+              <Download /> {exporting ? 'Exporting...' : 'Export Logs'}
             </button>
           </div>
 
           <div className="bg-white dark:bg-[#14223A] rounded-xl border border-slate-200 dark:border-white/5 overflow-hidden">
-            
+
             {/* Filters */}
             <div className="p-4 border-b border-slate-200 dark:border-white/5 bg-slate-50 dark:bg-[#14223A] flex gap-4">
               <div className="relative flex-1 max-w-xs">
-                <FiFilter className="absolute left-3 top-1/2 -translate-y-1/2 text-slate-400" />
+                <Filter className="absolute left-3 top-1/2 -translate-y-1/2 text-slate-400" />
                 <select 
                   className="w-full pl-9 pr-3 py-2 bg-white dark:bg-[#14223A] border border-slate-200 dark:border-white/5 rounded-lg text-sm"
                   value={filter.action}
@@ -110,7 +111,7 @@ export default function AdminAuditLogs() {
                   {loading ? (
                     <tr>
                       <td colSpan="5" className="px-4 py-8 text-center text-slate-500 dark:text-[#B4BFBA]">
-                        <div className="flex justify-center mb-2"><FiActivity className="animate-pulse" size={24} /></div>
+                        <div className="flex justify-center mb-2"><Activity className="animate-pulse" size={24} /></div>
                         Loading logs...
                       </td>
                     </tr>

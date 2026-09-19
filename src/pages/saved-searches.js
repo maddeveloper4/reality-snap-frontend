@@ -1,3 +1,4 @@
+import { Bell, BellOff, Trash2, Search, ArrowRight } from 'lucide-react';
 import { useState, useEffect } from 'react';
 import { useRouter } from 'next/router';
 import Link from 'next/link';
@@ -5,7 +6,6 @@ import { useAuth } from '@/context/AuthContext';
 import { savedSearchAPI } from '@/services/api';
 import { formatPrice, timeAgo } from '@/utils/cn';
 import toast from 'react-hot-toast';
-import { FiBell, FiBellOff, FiTrash2, FiSearch, FiArrowRight } from 'react-icons/fi';
 
 const FREQUENCIES = [
   { value: 'instant', label: 'Instant' },
@@ -113,7 +113,7 @@ export default function SavedSearchesPage() {
       ) : searches.length === 0 ? (
         <div className="text-center py-20">
           <div className="w-16 h-16 rounded-full bg-brand-50 dark:bg-brand-900/30 text-brand-600 flex items-center justify-center mx-auto mb-4">
-            <FiSearch size={28} />
+            <Search size={28} />
           </div>
           <h3 className="text-lg font-medium text-slate-700 dark:text-[#B4BFBA]">No saved searches</h3>
           <p className="text-slate-500 dark:text-[#B4BFBA] mt-1 mb-6">Save a search to get notified when matching properties are listed.</p>
@@ -133,7 +133,7 @@ export default function SavedSearchesPage() {
                   </div>
                 </div>
                 <button onClick={() => handleDelete(s._id)} aria-label="Delete saved search" className="p-2 text-slate-400 hover:text-red-500 hover:bg-red-50 dark:hover:bg-red-900/10 rounded-lg shrink-0">
-                  <FiTrash2 size={16} />
+                  <Trash2 size={16} />
                 </button>
               </div>
 
@@ -143,7 +143,7 @@ export default function SavedSearchesPage() {
                     onClick={() => toggleAlert(s)}
                     className={`flex items-center gap-2 px-3 py-1.5 rounded-lg text-sm font-medium transition ${s.alertEnabled ? 'bg-brand-50 dark:bg-brand-900/20 text-brand-600' : 'bg-slate-100 dark:bg-slate-700 text-slate-500 dark:text-[#B4BFBA]'}`}
                   >
-                    {s.alertEnabled ? <FiBell size={14} /> : <FiBellOff size={14} />}
+                    {s.alertEnabled ? <Bell size={14} /> : <BellOff size={14} />}
                     {s.alertEnabled ? 'Alerts on' : 'Alerts off'}
                   </button>
                   <select
@@ -156,7 +156,7 @@ export default function SavedSearchesPage() {
                   </select>
                 </div>
                 <button onClick={() => runSearch(s)} className="flex items-center gap-1.5 text-sm font-medium text-brand-600 hover:text-brand-700">
-                  View matches <FiArrowRight size={14} />
+                  View matches <ArrowRight size={14} />
                 </button>
               </div>
             </div>

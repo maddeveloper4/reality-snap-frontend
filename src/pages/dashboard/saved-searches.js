@@ -1,3 +1,4 @@
+import { Search, Trash2, ExternalLink, Bell } from 'lucide-react';
 import { useState, useEffect } from 'react';
 import Head from 'next/head';
 import Link from 'next/link';
@@ -6,8 +7,6 @@ import { useAuth } from '@/context/AuthContext';
 import { savedSearchAPI } from '@/services/api';
 import { timeAgo } from '@/utils/cn';
 import toast from 'react-hot-toast';
-import { FiSearch, FiTrash2, FiExternalLink, FiBell } from 'react-icons/fi';
-
 
 export default function SavedSearchesPage() {
   const router = useRouter();
@@ -81,7 +80,7 @@ export default function SavedSearchesPage() {
                   <p className="text-slate-500 dark:text-[#B4BFBA] mt-1">Manage your saved map filters and alerts</p>
                 </div>
                 <Link href="/properties" className="px-4 py-2 bg-brand-600 hover:bg-brand-700 text-white font-medium rounded-lg transition-colors flex items-center gap-2 text-sm">
-                  <FiSearch /> New Search
+                  <Search /> New Search
                 </Link>
               </div>
 
@@ -92,7 +91,7 @@ export default function SavedSearchesPage() {
               ) : searches.length === 0 ? (
                 <div className="bg-white dark:bg-[#14223A] rounded-2xl border border-slate-200 dark:border-white/5 p-12 text-center">
                   <div className="w-16 h-16 bg-brand-50 dark:bg-brand-900/20 text-brand-600 rounded-full flex items-center justify-center mx-auto mb-4">
-                    <FiSearch size={28} />
+                    <Search size={28} />
                   </div>
                   <h3 className="text-xl font-bold text-slate-900 dark:text-[#F5F7F6] mb-2">No saved searches</h3>
                   <p className="text-slate-500 dark:text-[#B4BFBA] mb-6 max-w-sm mx-auto">
@@ -114,7 +113,7 @@ export default function SavedSearchesPage() {
                         <p className="text-sm text-slate-600 dark:text-[#B4BFBA] mb-4">{formatFilters(search.filters)}</p>
                         <div className="flex items-center gap-2 text-xs">
                           <span className={`inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full font-medium ${search.alertEnabled ? 'bg-green-100 text-green-700 dark:bg-green-900/30 dark:text-green-400' : 'bg-slate-100 text-slate-600 dark:bg-slate-700 dark:text-[#B4BFBA]'}`}>
-                            <FiBell size={12} />
+                            <Bell size={12} />
                             {search.alertEnabled ? `Alerts On (${search.alertFrequency})` : 'Alerts Off'}
                           </span>
                           <span className="text-slate-400 hidden md:inline-block pl-2 border-l border-slate-200 dark:border-white/5">
@@ -122,13 +121,13 @@ export default function SavedSearchesPage() {
                           </span>
                         </div>
                       </div>
-                      
+
                       <div className="flex items-center gap-3 md:pl-6 md:border-l border-slate-200 dark:border-white/5 w-full md:w-auto justify-end">
                         <button onClick={() => handleDelete(search._id)} className="p-2 text-slate-400 hover:text-red-500 hover:bg-red-50 dark:hover:bg-red-900/20 rounded-lg transition-colors" title="Delete search">
-                          <FiTrash2 size={18} />
+                          <Trash2 size={18} />
                         </button>
                         <Link href={buildSearchUrl(search.filters)} className="flex items-center gap-2 px-5 py-2.5 bg-brand-50 hover:bg-brand-100 dark:bg-brand-900/20 dark:hover:bg-brand-900/40 text-brand-700 dark:text-brand-400 font-semibold rounded-lg transition-colors whitespace-nowrap text-sm">
-                          <FiExternalLink /> Apply Filters
+                          <ExternalLink /> Apply Filters
                         </Link>
                       </div>
                     </div>

@@ -1,3 +1,4 @@
+import { MapPin, Heart, Phone, Check, Home, CheckCircle, Map, X, Box, Compass, ArrowLeft, FileText, Download, Copy, Command, Star, Shield, Zap } from 'lucide-react';
 import { useState, useEffect } from 'react';
 import { useRouter } from 'next/router';
 import Link from 'next/link';
@@ -7,11 +8,7 @@ import { propertyAPI, aiAPI, leadAPI, analyticsAPI } from '@/services/api';
 import { useAuth } from '@/context/AuthContext';
 import { formatPrice, formatArea } from '@/utils/cn';
 import toast from 'react-hot-toast';
-import {
-  FiMapPin, FiHeart, FiPhone, FiCheck, FiHome, FiCheckCircle, FiMap, FiX,
-  FiBox, FiCompass, FiArrowLeft, FiFileText, FiDownload, FiCopy,
-  FiCommand, FiStar, FiShield, FiZap
-} from 'react-icons/fi';
+
 import { HighlightLocationIcon, HighlightLayoutIcon, HighlightLuxuryIcon, HighlightCheckIcon, HighlightShieldIcon, HighlightZapIcon } from '@/components/property/HighlightIcons';
 
 import PropertyCard from '@/components/property/PropertyCard';
@@ -217,7 +214,7 @@ export default function PropertyDetailPage() {
           <div className="mb-6 flex flex-col md:flex-row justify-between items-start md:items-center">
             <div>
               <button onClick={() => router.back()} className="flex items-center gap-2 text-sm font-bold text-[#1D293D] dark:text-[#B4BFBA] hover:text-[#0E9B00] dark:hover:text-[#0E9B00] transition-colors mb-4">
-                <FiArrowLeft size={16} /> Back
+                <ArrowLeft size={16} /> Back
               </button>
               <h1 className="text-[41.5px] font-bold  text-[#1D293D] dark:text-[#F5F7F6] flex items-center gap-2">
                 {property.title}
@@ -409,7 +406,7 @@ export default function PropertyDetailPage() {
                 {downloadingBrochure ? (
                   <><span className="w-4 h-4 border-2 border-[#0E9B00]/30 border-t-[#0E9B00] rounded-full animate-spin" /> Downloading...</>
                 ) : (
-                  <><FiDownload size={16} /> Download Brochure</>
+                  <><Download size={16} /> Download Brochure</>
                 )}
               </button>
             </div>
@@ -424,7 +421,7 @@ export default function PropertyDetailPage() {
             <div className="flex justify-between items-center p-4 border-b border-slate-100 dark:border-white/5">
               <h3 className="font-bold text-lg">Location Map</h3>
               <button onClick={() => setShowMapModal(false)} className="p-2 hover:bg-slate-100 dark:bg-[#14223A] rounded-full transition-colors">
-                <FiX size={24} />
+                <X size={24} />
               </button>
             </div>
             <div className="flex-1 relative z-0">

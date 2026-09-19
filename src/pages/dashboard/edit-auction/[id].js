@@ -1,10 +1,10 @@
+import { DollarSign, Calendar, Home, AlertCircle } from 'lucide-react';
 import { useState, useEffect } from 'react';
 import Head from 'next/head';
 import { useRouter } from 'next/router';
 import { useAuth } from '@/context/AuthContext';
 import { propertyAPI, auctionAPI } from '@/services/api';
 
-import { FiDollarSign, FiCalendar, FiHome, FiAlertCircle } from 'react-icons/fi';
 import toast from 'react-hot-toast';
 
 export default function EditAuctionPage() {
@@ -124,7 +124,6 @@ export default function EditAuctionPage() {
     try {
       // Remove the bulk document upload from standard save. We manage docs separately now.
 
-
       const payload = {
         property: form.propertyId,
         reservePrice: Number(form.reservePrice),
@@ -137,7 +136,6 @@ export default function EditAuctionPage() {
       };
 
       // Documents are managed separately, no need to include them in the general update payload.
-
 
       await auctionAPI.update(id, payload);
       toast.success('Auction updated successfully!');
@@ -171,7 +169,7 @@ export default function EditAuctionPage() {
             </div>
 
             <div className="bg-amber-50 border border-amber-200 rounded-lg p-4 mb-6 flex gap-3">
-              <FiAlertCircle className="text-amber-600 w-5 h-5 shrink-0 mt-0.5" />
+              <AlertCircle className="text-amber-600 w-5 h-5 shrink-0 mt-0.5" />
               <div className="text-sm text-amber-800">
                 <p className="font-semibold mb-1">Important Note</p>
                 <p>Modifying an auction may require re-approval. If bids have already been placed, you may not be able to lower the reserve price below the current highest bid.</p>
@@ -185,7 +183,7 @@ export default function EditAuctionPage() {
                   <div>
                     <label className="block text-sm font-medium text-slate-700 dark:text-[#B4BFBA] mb-2">Select Property <span className="text-red-500">*</span></label>
                     <div className="relative">
-                      <FiHome className="absolute left-3 top-1/2 -translate-y-1/2 text-slate-400" />
+                      <Home className="absolute left-3 top-1/2 -translate-y-1/2 text-slate-400" />
                       <select
                         value={form.propertyId}
                         onChange={(e) => setForm({ ...form, propertyId: e.target.value })}
@@ -234,7 +232,7 @@ export default function EditAuctionPage() {
                 <div>
                   <label className="block text-sm font-medium text-slate-700 dark:text-[#B4BFBA] mb-2">Reserve Price (₹) <span className="text-red-500">*</span></label>
                   <div className="relative">
-                    <FiDollarSign className="absolute left-3 top-1/2 -translate-y-1/2 text-slate-400" />
+                    <DollarSign className="absolute left-3 top-1/2 -translate-y-1/2 text-slate-400" />
                     <input
                       type="number"
                       min={1}
@@ -252,7 +250,7 @@ export default function EditAuctionPage() {
                   <div>
                     <label className="block text-sm font-medium text-slate-700 dark:text-[#B4BFBA] mb-2">Start Date <span className="text-red-500">*</span></label>
                     <div className="relative">
-                      <FiCalendar className="absolute left-3 top-1/2 -translate-y-1/2 text-slate-400" />
+                      <Calendar className="absolute left-3 top-1/2 -translate-y-1/2 text-slate-400" />
                       <input
                         type="datetime-local"
                         value={form.startDate}
@@ -265,7 +263,7 @@ export default function EditAuctionPage() {
                   <div>
                     <label className="block text-sm font-medium text-slate-700 dark:text-[#B4BFBA] mb-2">End Date <span className="text-red-500">*</span></label>
                     <div className="relative">
-                      <FiCalendar className="absolute left-3 top-1/2 -translate-y-1/2 text-slate-400" />
+                      <Calendar className="absolute left-3 top-1/2 -translate-y-1/2 text-slate-400" />
                       <input
                         type="datetime-local"
                         value={form.endDate}

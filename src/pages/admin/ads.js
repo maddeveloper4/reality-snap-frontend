@@ -1,7 +1,7 @@
+import { Activity, TrendingUp, MousePointer, DollarSign } from 'lucide-react';
 import React, { useEffect, useState } from 'react';
 import { adminAPI } from '@/services/api';
 import { formatPrice } from '@/utils/cn';
-import { FiActivity, FiTrendingUp, FiMousePointer, FiDollarSign } from 'react-icons/fi';
 
 export default function AdminAds() {
   const [overview, setOverview] = useState(null);
@@ -27,7 +27,7 @@ export default function AdminAds() {
             <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6 mb-8">
               <div className="bg-white dark:bg-[#14223A] p-6 rounded-xl border border-slate-200 dark:border-white/5">
                 <div className="flex items-center gap-3 text-brand-600 mb-2">
-                  <FiActivity size={20} />
+                  <Activity size={20} />
                   <span className="font-medium text-slate-600 dark:text-[#B4BFBA]">Total Ads</span>
                 </div>
                 <div className="text-3xl font-bold text-slate-900 dark:text-[#F5F7F6]">
@@ -38,7 +38,7 @@ export default function AdminAds() {
 
               <div className="bg-white dark:bg-[#14223A] p-6 rounded-xl border border-slate-200 dark:border-white/5">
                 <div className="flex items-center gap-3 text-blue-600 mb-2">
-                  <FiTrendingUp size={20} />
+                  <TrendingUp size={20} />
                   <span className="font-medium text-slate-600 dark:text-[#B4BFBA]">Total Impressions</span>
                 </div>
                 <div className="text-3xl font-bold text-slate-900 dark:text-[#F5F7F6]">
@@ -48,7 +48,7 @@ export default function AdminAds() {
 
               <div className="bg-white dark:bg-[#14223A] p-6 rounded-xl border border-slate-200 dark:border-white/5">
                 <div className="flex items-center gap-3 text-purple-600 mb-2">
-                  <FiMousePointer size={20} />
+                  <MousePointer size={20} />
                   <span className="font-medium text-slate-600 dark:text-[#B4BFBA]">Total Clicks</span>
                 </div>
                 <div className="text-3xl font-bold text-slate-900 dark:text-[#F5F7F6]">
@@ -58,7 +58,7 @@ export default function AdminAds() {
 
               <div className="bg-white dark:bg-[#14223A] p-6 rounded-xl border border-slate-200 dark:border-white/5">
                 <div className="flex items-center gap-3 text-emerald-600 mb-2">
-                  <FiDollarSign size={20} />
+                  <DollarSign size={20} />
                   <span className="font-medium text-slate-600 dark:text-[#B4BFBA]">Ad Revenue</span>
                 </div>
                 <div className="text-3xl font-bold text-slate-900 dark:text-[#F5F7F6]">

@@ -1,14 +1,15 @@
+import { MessageCircle, CheckCircle, Clock, AlertCircle, Send } from 'lucide-react';
 import { useState, useEffect } from 'react';
 import Head from 'next/head';
 import { useAuth } from '@/context/AuthContext';
 import { agentAPI, builderAPI, qaAPI, vendorAPI } from '@/services/api';
 import toast from 'react-hot-toast';
-import { FiMessageCircle, FiCheckCircle, FiClock, FiAlertCircle, FiSend } from 'react-icons/fi';
+
 import { timeAgo } from '@/utils/cn';
 
 export default function DashboardQA() {
   const { user, loading: authLoading } = useAuth();
-  
+
   const [stats, setStats] = useState(null);
   const [questions, setQuestions] = useState([]);
   const [loading, setLoading] = useState(true);
@@ -30,7 +31,7 @@ export default function DashboardQA() {
   const fetchQAData = async () => {
     try {
       setLoading(true);
-      
+
       let targetId = user._id;
 
       if (user.role === 'builder') {
@@ -55,7 +56,7 @@ export default function DashboardQA() {
         qaAPI.getStats(user.role, targetId),
         qaAPI.getQuestions({ targetType: user.role, targetId })
       ]);
-      
+
       setStats(statsRes.data.data);
       setQuestions(questionsRes.data.data || []);
     } catch (err) {
@@ -73,11 +74,11 @@ export default function DashboardQA() {
     try {
       setSubmitting(true);
       await qaAPI.postAnswer(questionId, { content: replyContent });
-      
+
       toast.success('Reply posted successfully!');
       setReplyContent('');
       setReplyingTo(null);
-      
+
       // Refresh data
       fetchQAData();
     } catch (err) {
@@ -108,7 +109,7 @@ export default function DashboardQA() {
   }
 
   const hasAnswered = (q) => q.answers && q.answers.length > 0;
-  
+
   const filteredQuestions = questions.filter(q => {
     if (activeFilter === 'unanswered') return !hasAnswered(q);
     if (activeFilter === 'answered') return hasAnswered(q);
@@ -131,17 +132,17 @@ export default function DashboardQA() {
         <div className="grid grid-cols-1 md:grid-cols-3 gap-6 mb-10">
           <div className="bg-white rounded-xl p-6 border border-[#E9ECEF] shadow-sm flex items-center gap-4">
             <div className="w-12 h-12 rounded-full bg-[#ECFCE6] text-[#0E9B00] flex items-center justify-center shrink-0">
-              <FiMessageCircle size={24} />
+              <MessageCircle size={24} />
             </div>
             <div>
               <p className="text-[13px] font-medium text-[#626A78] mb-1">Total Questions</p>
               <h3 className="text-[24px] font-bold text-[#1D293D] leading-none">{stats.totalQuestions || 0}</h3>
             </div>
           </div>
-          
+
           <div className="bg-white rounded-xl p-6 border border-[#E9ECEF] shadow-sm flex items-center gap-4">
             <div className="w-12 h-12 rounded-full bg-blue-50 text-blue-600 flex items-center justify-center shrink-0">
-              <FiCheckCircle size={24} />
+              <CheckCircle size={24} />
             </div>
             <div>
               <p className="text-[13px] font-medium text-[#626A78] mb-1">Answer Rate</p>
@@ -150,10 +151,10 @@ export default function DashboardQA() {
               </h3>
             </div>
           </div>
-          
+
           <div className="bg-white rounded-xl p-6 border border-[#E9ECEF] shadow-sm flex items-center gap-4">
             <div className="w-12 h-12 rounded-full bg-orange-50 text-orange-600 flex items-center justify-center shrink-0">
-              <FiClock size={24} />
+              <Clock size={24} />
             </div>
             <div>
               <p className="text-[13px] font-medium text-[#626A78] mb-1">Avg Response Time</p>
@@ -193,7 +194,7 @@ export default function DashboardQA() {
           {filteredQuestions.length === 0 ? (
             <div className="p-12 text-center">
               <div className="w-16 h-16 bg-slate-100 rounded-full flex items-center justify-center mx-auto mb-4">
-                <FiMessageCircle size={24} className="text-slate-400" />
+                <MessageCircle size={24} className="text-slate-400" />
               </div>
               <h3 className="text-[16px] font-bold text-[#1D293D] mb-1">No questions found</h3>
               <p className="text-[14px] text-[#626A78]">You're all caught up!</p>
@@ -213,7 +214,7 @@ export default function DashboardQA() {
                       )}
                       <span className="font-bold text-[#1D293D] text-[14px]">{q.asker?.name || 'User'}</span>
                       <span className="text-[12px] text-[#626A78]">• {timeAgo(q.createdAt)}</span>
-                      {!hasAnswered(q) && <span className="flex items-center gap-1 text-[10px] font-bold px-2 py-0.5 rounded bg-orange-100 text-orange-700 ml-2"><FiAlertCircle size={10} /> Action Needed</span>}
+                      {!hasAnswered(q) && <span className="flex items-center gap-1 text-[10px] font-bold px-2 py-0.5 rounded bg-orange-100 text-orange-700 ml-2"><AlertCircle size={10} /> Action Needed</span>}
                     </div>
                     <h3 className="text-[16px] font-semibold text-[#091638]">{q.title}</h3>
                   </div>
@@ -265,7 +266,7 @@ export default function DashboardQA() {
                         disabled={submitting || !replyContent.trim()}
                         className="px-5 py-2 bg-[#0E9B00] hover:bg-green-700 text-white text-[13px] font-bold rounded-md transition-colors flex items-center gap-2 disabled:opacity-50"
                       >
-                        {submitting ? <span className="w-4 h-4 border-2 border-white/30 border-t-white rounded-full animate-spin"></span> : <><FiSend size={14} /> Send Reply</>}
+                        {submitting ? <span className="w-4 h-4 border-2 border-white/30 border-t-white rounded-full animate-spin"></span> : <><Send size={14} /> Send Reply</>}
                       </button>
                     </div>
                   </form>

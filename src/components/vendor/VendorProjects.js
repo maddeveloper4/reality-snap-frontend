@@ -1,5 +1,6 @@
+import { MapPin, Grid, Globe, X } from 'lucide-react';
 import React from 'react';
-import { FiMapPin, FiGrid, FiGlobe, FiX } from 'react-icons/fi';
+
 import { getImageUrl } from '@/utils/media';
 
 export default function VendorProjects({ vendor, featuredProjects, onSelectProject, onViewAll }) {
@@ -22,7 +23,7 @@ export default function VendorProjects({ vendor, featuredProjects, onSelectProje
                 ) : project.videoUrls?.[0] ? (
                   <video src={getImageUrl(project.videoUrls[0])} className="w-full h-full object-cover opacity-80" muted />
                 ) : (
-                  <div className="w-full h-full flex items-center justify-center text-slate-400"><FiGrid size={24} /></div>
+                  <div className="w-full h-full flex items-center justify-center text-slate-400"><Grid size={24} /></div>
                 )}
                 <span className="absolute top-3 left-3 px-3 py-1 bg-white/90 backdrop-blur text-[#1D293D] text-[10px] font-bold rounded-full shadow-sm capitalize">
                   {vendor.category?.replace(/_/g, ' ') || 'Project'}
@@ -31,7 +32,7 @@ export default function VendorProjects({ vendor, featuredProjects, onSelectProje
               <div className="px-1 pb-1">
                 <h3 className="font-bold text-[#1D293D] dark:text-white text-[15px] mb-1.5 truncate">{project.title}</h3>
                 <p className="text-[11px] font-medium text-[#626A78] dark:text-[#B4BFBA] flex items-center gap-1.5 truncate">
-                  <FiMapPin className="text-[#0E9B00] shrink-0" size={12} />
+                  <MapPin className="text-[#0E9B00] shrink-0" size={12} />
                   {project.location || vendor.address?.city || 'Mega Hills, Madhapur, Hyderabad'}
                 </p>
               </div>
@@ -56,7 +57,7 @@ export function ProjectDetailModal({ project, vendor, onClose }) {
       <div className="fixed inset-0 z-[9998] flex items-center justify-center p-4 bg-black/50 backdrop-blur-sm" onClick={onClose}>
         <div className="bg-white dark:bg-[#14223A] rounded-2xl w-full max-w-4xl max-h-[90vh] overflow-hidden flex flex-col shadow-2xl relative" onClick={e => e.stopPropagation()}>
           <button className="absolute top-4 right-4 w-8 h-8 flex items-center justify-center rounded-full bg-slate-100 dark:bg-[#14223A] text-slate-600 hover:bg-slate-200 z-10 transition-colors" onClick={onClose}>
-            <FiX size={20} />
+            <X size={20} />
           </button>
           <div className="p-6 md:p-8 border-b border-slate-100 dark:border-white/5 shrink-0">
             <span className="px-3 py-1 bg-[#ECFCE6] text-[#0E9B00] text-xs font-bold rounded-full mb-3 inline-block capitalize">
@@ -66,7 +67,7 @@ export function ProjectDetailModal({ project, vendor, onClose }) {
             {project.description && <p className="text-sm text-[#4B566B] dark:text-[#B4BFBA] leading-relaxed max-w-2xl">{project.description}</p>}
             {project.virtualTourUrl && (
               <a href={project.virtualTourUrl} target="_blank" rel="noopener noreferrer" className="mt-4 inline-flex items-center gap-2 px-4 py-2 bg-brand-600 text-white text-sm font-bold rounded-lg hover:bg-brand-700 transition-colors">
-                <FiGlobe /> View Virtual 3D Tour
+                <Globe /> View Virtual 3D Tour
               </a>
             )}
           </div>
@@ -94,10 +95,10 @@ export function ProjectDetailModal({ project, vendor, onClose }) {
           </div>
         </div>
       </div>
-      
+
       {selectedMedia && (
         <div className="fixed inset-0 z-[9999] flex items-center justify-center p-4 bg-black/90 backdrop-blur-sm" onClick={() => setSelectedMedia(null)}>
-          <button className="absolute top-6 right-6 text-white hover:text-red-500 transition-colors" onClick={() => setSelectedMedia(null)}><FiX size={32} /></button>
+          <button className="absolute top-6 right-6 text-white hover:text-red-500 transition-colors" onClick={() => setSelectedMedia(null)}><X size={32} /></button>
           <div className="max-w-5xl w-full max-h-[90vh] flex items-center justify-center" onClick={e => e.stopPropagation()}>
             {selectedMedia.type === 'video' ? (
               <video src={selectedMedia.url} controls autoPlay className="max-w-full max-h-[85vh] rounded-xl shadow-2xl bg-black" />
@@ -122,7 +123,7 @@ export function AllProjectsModal({ show, vendor, onClose, onSelectProject }) {
             <p className="text-xs text-slate-500 dark:text-[#B4BFBA] mt-1">{vendor.portfolio?.length || 0} projects</p>
           </div>
           <button className="w-8 h-8 flex items-center justify-center rounded-full bg-slate-100 dark:bg-[#14223A] text-slate-600 hover:bg-slate-200 transition-colors" onClick={onClose}>
-            <FiX size={20} />
+            <X size={20} />
           </button>
         </div>
         <div className="p-6 md:p-8 overflow-y-auto bg-slate-50 dark:bg-[#14223A]/50 flex-1">
@@ -135,7 +136,7 @@ export function AllProjectsModal({ show, vendor, onClose, onSelectProject }) {
                   ) : project.videoUrls?.[0] ? (
                     <video src={getImageUrl(project.videoUrls[0])} className="w-full h-full object-cover opacity-80" muted />
                   ) : (
-                    <div className="w-full h-full bg-slate-100 flex items-center justify-center text-slate-400"><FiGrid size={24} /></div>
+                    <div className="w-full h-full bg-slate-100 flex items-center justify-center text-slate-400"><Grid size={24} /></div>
                   )}
                   <span className="absolute top-3 left-3 px-2.5 py-1 bg-white backdrop-blur-sm text-[#1D293D] text-[10px] font-bold rounded-full shadow-sm capitalize">
                     {vendor.category?.replace(/_/g, ' ') || 'Project'}

@@ -1,7 +1,8 @@
+import { Search, ChevronLeft, ChevronRight } from 'lucide-react';
 import React, { useEffect, useState } from 'react';
 import Head from 'next/head';
 import { useRouter } from 'next/router';
-import { FiSearch, FiChevronLeft, FiChevronRight } from 'react-icons/fi';
+
 import { auctionAPI } from '@/services/api';
 import AuctionCard from '@/components/auction/AuctionCard';
 
@@ -36,14 +37,14 @@ export default function AuctionSearchPage() {
       <Head>
         <title>Search Auctions | Realto</title>
       </Head>
-      
+
       <div className="max-w-7xl mx-auto px-4">
         <button onClick={() => router.back()} className="text-sm text-slate-500 dark:text-[#B4BFBA] hover:text-slate-800 dark:text-[#F5F7F6] mb-6 flex items-center gap-2 font-medium transition-colors">
-          <FiChevronLeft /> Back
+          <ChevronLeft /> Back
         </button>
 
         <h1 className="text-2xl font-bold text-slate-900 dark:text-[#F5F7F6] mb-8">Auction Search Results</h1>
-        
+
         {loading ? (
           <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-[24px]">
             {[...Array(6)].map((_, i) => <div key={i} className="h-72 bg-slate-200 dark:bg-[#14223A] rounded-xl animate-pulse"></div>)}
@@ -51,7 +52,7 @@ export default function AuctionSearchPage() {
         ) : auctions.length === 0 ? (
           <div className="bg-white dark:bg-[#14223A] rounded-2xl p-10 text-center shadow-sm border border-slate-200 dark:border-white/5 max-w-2xl mx-auto mt-20">
             <div className="w-20 h-20 bg-brand-50 dark:bg-brand-900/20 text-brand-500 rounded-full flex items-center justify-center mx-auto mb-6">
-              <FiSearch size={32} />
+              <Search size={32} />
             </div>
             <h2 className="text-2xl font-bold text-slate-900 dark:text-[#F5F7F6] mb-4">No Auctions Found</h2>
             <p className="text-slate-600 dark:text-[#B4BFBA] mb-8 leading-relaxed">
@@ -77,7 +78,7 @@ export default function AuctionSearchPage() {
               disabled={page <= 1}
               className="w-9 h-9 flex items-center justify-center rounded-lg border border-slate-200 dark:border-white/5 text-slate-500 dark:text-[#B4BFBA] hover:bg-slate-100 dark:hover:bg-slate-800 disabled:opacity-40 disabled:cursor-not-allowed transition-colors"
             >
-              <FiChevronLeft size={16} />
+              <ChevronLeft size={16} />
             </button>
             {Array.from({ length: Math.max(1, Math.min(totalPages, 10)) }, (_, i) => (
               <button
@@ -93,7 +94,7 @@ export default function AuctionSearchPage() {
               disabled={page >= totalPages}
               className="w-9 h-9 flex items-center justify-center rounded-lg border border-slate-200 dark:border-white/5 text-slate-500 dark:text-[#B4BFBA] hover:bg-slate-100 dark:hover:bg-slate-800 disabled:opacity-40 disabled:cursor-not-allowed transition-colors"
             >
-              <FiChevronRight size={16} />
+              <ChevronRight size={16} />
             </button>
           </div>
         )}

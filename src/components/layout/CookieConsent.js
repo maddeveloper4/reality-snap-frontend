@@ -1,7 +1,8 @@
 'use client';
+import { Shield, X } from 'lucide-react';
 import { useState, useEffect } from 'react';
 import Link from 'next/link';
-import { FiShield, FiX } from 'react-icons/fi';
+
 import { useLanguage } from '@/context/LanguageContext';
 
 const STORAGE_KEY = 'cookie-consent';
@@ -44,7 +45,7 @@ export default function CookieConsent() {
         <div className="p-5 sm:p-6">
           <div className="flex items-start gap-4">
             <div className="hidden sm:flex w-10 h-10 shrink-0 rounded-xl bg-brand-50 dark:bg-brand-900/30 items-center justify-center">
-              <FiShield className="text-brand-600" size={20} />
+              <Shield className="text-brand-600" size={20} />
             </div>
             <div className="flex-1 min-w-0">
               <h3 className="font-semibold text-slate-900 dark:text-[#F5F7F6]">{t('cookie.title')}</h3>
@@ -81,7 +82,7 @@ export default function CookieConsent() {
               </div>
             </div>
             <button onClick={rejectAll} aria-label="Dismiss" className="p-1.5 rounded-lg text-slate-400 hover:bg-slate-100 dark:hover:bg-slate-700">
-              <FiX size={18} />
+              <X size={18} />
             </button>
           </div>
         </div>

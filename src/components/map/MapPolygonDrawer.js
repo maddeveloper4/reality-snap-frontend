@@ -1,8 +1,9 @@
+import { Trash2, Navigation } from 'lucide-react';
 import { useState, useEffect, useRef } from 'react';
 import { MapContainer, TileLayer, Polygon, useMapEvents, Marker, useMap } from 'react-leaflet';
 import 'leaflet/dist/leaflet.css';
 import L from 'leaflet';
-import { FiTrash2, FiNavigation } from 'react-icons/fi';
+
 import toast from 'react-hot-toast';
 
 // Fix Leaflet's default icon path issues with Next.js/Webpack
@@ -20,7 +21,7 @@ function MapClickHandler({ points, setPoints, isDrawing, onChange }) {
       if (!isDrawing) return;
       const newPoints = [...points, [e.latlng.lat, e.latlng.lng]];
       setPoints(newPoints);
-      
+
       // Update parent
       if (onChange) {
         onChange(newPoints);
@@ -106,14 +107,14 @@ export default function MapPolygonDrawer({
           className="flex items-center gap-1.5 px-3 py-1.5 bg-white dark:bg-[#14223A] text-slate-700 dark:text-white rounded-lg shadow-md hover:bg-slate-50 dark:hover:bg-slate-800 text-sm font-medium border border-slate-200 dark:border-white/5"
           title="Find my location"
         >
-          <FiNavigation size={14} /> Locate Me
+          <Navigation size={14} /> Locate Me
         </button>
         <button 
           type="button"
           onClick={handleClear}
           className="flex items-center gap-1.5 px-3 py-1.5 bg-white dark:bg-[#14223A] text-red-600 rounded-lg shadow-md hover:bg-slate-50 dark:hover:bg-slate-800/50 text-sm font-medium border border-slate-200 dark:border-white/5"
         >
-          <FiTrash2 size={14} /> Clear
+          <Trash2 size={14} /> Clear
         </button>
         {isDrawing && points.length >= 3 && (
           <button 
@@ -144,16 +145,16 @@ export default function MapPolygonDrawer({
           attribution='&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> contributors'
           url="https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png"
         />
-        
+
         <MapClickHandler 
           points={points} 
           setPoints={setPoints} 
           isDrawing={isDrawing} 
           onChange={onChange} 
         />
-        
+
         <MapFitter boundsPoints={initialPoints} />
-        
+
         {points.length > 0 && (
           <>
             {points.map((p, i) => (

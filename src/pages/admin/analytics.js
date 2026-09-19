@@ -1,3 +1,4 @@
+import { Users, Shield, DollarSign, TrendingUp, BarChart2, Settings, FileText, Package, LogOut, Activity, Search, MapPin } from 'lucide-react';
 import { useState, useEffect } from 'react';
 import Link from 'next/link';
 import { useRouter } from 'next/router';
@@ -5,7 +6,6 @@ import { useAuth } from '@/context/AuthContext';
 import { adminAPI } from '@/services/api';
 import Navbar from '@/components/layout/Navbar';
 import AdminSidebar from '@/components/layout/AdminSidebar';
-import { FiUsers, FiShield, FiDollarSign, FiTrendingUp, FiBarChart2, FiSettings, FiFileText, FiPackage, FiLogOut, FiActivity, FiSearch, FiMapPin } from 'react-icons/fi';
 
 export default function AdminAnalytics() {
   const { user, loading: authLoading, logout } = useAuth();
@@ -42,22 +42,22 @@ export default function AdminAnalytics() {
             <div className="space-y-6">
               <div className="grid sm:grid-cols-2 lg:grid-cols-4 gap-4">
                 <div className="bg-white dark:bg-[#14223A] rounded-xl border border-slate-200 dark:border-white/5 p-5">
-                  <FiUsers className="text-brand-500 mb-2" size={20} />
+                  <Users className="text-brand-500 mb-2" size={20} />
                   <p className="text-2xl font-bold text-slate-900 dark:text-[#F5F7F6]">{analytics?.dau || 0}</p>
                   <p className="text-xs text-slate-500 dark:text-[#B4BFBA]">Daily Active Users</p>
                 </div>
                 <div className="bg-white dark:bg-[#14223A] rounded-xl border border-slate-200 dark:border-white/5 p-5">
-                  <FiActivity className="text-ink-500 mb-2" size={20} />
+                  <Activity className="text-ink-500 mb-2" size={20} />
                   <p className="text-2xl font-bold text-slate-900 dark:text-[#F5F7F6]">{analytics?.mau || 0}</p>
                   <p className="text-xs text-slate-500 dark:text-[#B4BFBA]">Monthly Active Users</p>
                 </div>
                 <div className="bg-white dark:bg-[#14223A] rounded-xl border border-slate-200 dark:border-white/5 p-5">
-                  <FiSearch className="text-orange-500 mb-2" size={20} />
+                  <Search className="text-orange-500 mb-2" size={20} />
                   <p className="text-2xl font-bold text-slate-900 dark:text-[#F5F7F6]">{analytics?.totalSearches || 0}</p>
                   <p className="text-xs text-slate-500 dark:text-[#B4BFBA]">Total Searches</p>
                 </div>
                 <div className="bg-white dark:bg-[#14223A] rounded-xl border border-slate-200 dark:border-white/5 p-5">
-                  <FiTrendingUp className="text-gold-500 mb-2" size={20} />
+                  <TrendingUp className="text-gold-500 mb-2" size={20} />
                   <p className="text-2xl font-bold text-slate-900 dark:text-[#F5F7F6]">{analytics?.conversionRate || '0%'}</p>
                   <p className="text-xs text-slate-500 dark:text-[#B4BFBA]">Lead Conversion Rate</p>
                 </div>
@@ -65,7 +65,7 @@ export default function AdminAnalytics() {
 
               {analytics?.topLocalities?.length > 0 && (
                 <div className="bg-white dark:bg-[#14223A] rounded-xl border border-slate-200 dark:border-white/5 p-6">
-                  <h2 className="text-lg font-semibold text-slate-900 dark:text-[#F5F7F6] mb-4 flex items-center gap-2"><FiMapPin /> Top Localities</h2>
+                  <h2 className="text-lg font-semibold text-slate-900 dark:text-[#F5F7F6] mb-4 flex items-center gap-2"><MapPin /> Top Localities</h2>
                   <div className="space-y-3">
                     {analytics.topLocalities.map((loc, i) => (
                       <div key={i} className="flex items-center gap-4">
@@ -88,7 +88,7 @@ export default function AdminAnalytics() {
               <div className="grid lg:grid-cols-2 gap-6">
                 {analytics?.searchTrends?.length > 0 && (
                   <div className="bg-white dark:bg-[#14223A] rounded-xl border border-slate-200 dark:border-white/5 p-6">
-                    <h2 className="text-lg font-semibold text-slate-900 dark:text-[#F5F7F6] mb-4 flex items-center gap-2"><FiSearch /> Search Trends</h2>
+                    <h2 className="text-lg font-semibold text-slate-900 dark:text-[#F5F7F6] mb-4 flex items-center gap-2"><Search /> Search Trends</h2>
                     <div className="space-y-2">
                       {analytics.searchTrends.map((trend, i) => (
                         <div key={i} className="flex items-center justify-between p-2 bg-slate-50 dark:bg-slate-700/50 rounded-lg">

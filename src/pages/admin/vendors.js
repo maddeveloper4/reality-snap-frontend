@@ -1,3 +1,4 @@
+import { Check, X, ExternalLink, Clock, Shield, Maximize2 } from 'lucide-react';
 import { useEffect, useState } from 'react';
 import { useRouter } from 'next/router';
 import Link from 'next/link';
@@ -6,7 +7,6 @@ import Navbar from '@/components/layout/Navbar';
 import AdminSidebar from '@/components/layout/AdminSidebar';
 import { adminAPI, vendorAPI } from '@/services/api';
 import { getImageUrl } from '@/utils/media';
-import { FiCheck, FiX, FiExternalLink, FiClock, FiShield, FiMaximize2 } from 'react-icons/fi';
 
 export default function AdminVendors() {
   const { user, loading: authLoading } = useAuth();
@@ -115,12 +115,12 @@ export default function AdminVendors() {
                         <td className="px-4 py-3 capitalize text-ink-600 dark:text-[#B4BFBA]">{String(v.category || '—').replace(/_/g, ' ')}</td>
                         <td className="px-4 py-3">
                           <span className="inline-flex items-center gap-1 rounded-full bg-brand-50 px-2.5 py-1 text-[11px] font-semibold text-brand-700 dark:bg-brand-500/15 dark:text-brand-300">
-                            <FiShield size={12} /> Active
+                            <Shield size={12} /> Active
                           </span>
                         </td>
                         <td className="px-4 py-3">
                           <span className={`inline-flex items-center gap-1 rounded-full px-2.5 py-1 text-[11px] font-semibold ${v.isVerified ? 'bg-brand-50 text-brand-700 dark:bg-brand-500/15 dark:text-brand-300' : 'bg-ink-100 text-ink-500 dark:bg-white dark:bg-[#101D33] dark:text-[#B4BFBA]'}`}>
-                            {v.isVerified ? <FiCheck size={12} /> : <FiClock size={12} />}
+                            {v.isVerified ? <Check size={12} /> : <Clock size={12} />}
                             {v.isVerified ? 'Verified' : 'Unverified'}
                           </span>
                         </td>
@@ -129,7 +129,7 @@ export default function AdminVendors() {
                             {v.isVerified ? 'Unverify' : 'Verify'}
                           </button>
                           <Link href={`/vendors/${v._id}`} className="inline-flex items-center gap-1 rounded-lg px-3 py-2 text-ink-500 hover:bg-ink-100 dark:hover:bg-white dark:bg-[#101D33]">
-                            <FiExternalLink size={14} /> View
+                            <ExternalLink size={14} /> View
                           </Link>
                         </td>
                       </tr>
@@ -177,10 +177,10 @@ export default function AdminVendors() {
             <div className="p-6 border-b border-ink-100 dark:border-white/10 shrink-0 flex justify-between items-center">
               <h2 className="text-xl font-bold">KYC Details</h2>
               <button onClick={() => setSelectedKycItem(null)} className="text-ink-500 hover:text-ink-700">
-                <FiX size={24} />
+                <X size={24} />
               </button>
             </div>
-            
+
             <div className="p-6 overflow-y-auto flex-1">
               <div className="grid grid-cols-2 lg:grid-cols-4 gap-4 mb-8">
                 <div>
@@ -206,7 +206,7 @@ export default function AdminVendors() {
                   <div className="flex items-center justify-between mb-3">
                     <h3 className="font-semibold text-lg">Front Document</h3>
                     <a href={getImageUrl(selectedKycItem.frontImageUrl)} target="_blank" rel="noreferrer" className="inline-flex items-center gap-1.5 text-brand-600 hover:text-brand-700 text-sm font-medium">
-                      <FiMaximize2 size={14} /> Open Full Size
+                      <Maximize2 size={14} /> Open Full Size
                     </a>
                   </div>
                   <div className="w-full h-[400px] bg-ink-50 dark:bg-black/20 rounded-xl border border-ink-200 dark:border-white/10 overflow-hidden">
@@ -217,13 +217,13 @@ export default function AdminVendors() {
                     )}
                   </div>
                 </div>
-                
+
                 {selectedKycItem.backImageUrl && (
                   <div className="flex-1 min-w-0">
                     <div className="flex items-center justify-between mb-3">
                       <h3 className="font-semibold text-lg">Back Document</h3>
                       <a href={getImageUrl(selectedKycItem.backImageUrl)} target="_blank" rel="noreferrer" className="inline-flex items-center gap-1.5 text-brand-600 hover:text-brand-700 text-sm font-medium">
-                        <FiMaximize2 size={14} /> Open Full Size
+                        <Maximize2 size={14} /> Open Full Size
                       </a>
                     </div>
                     <div className="w-full h-[400px] bg-ink-50 dark:bg-black/20 rounded-xl border border-ink-200 dark:border-white/10 overflow-hidden">

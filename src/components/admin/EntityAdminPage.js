@@ -1,11 +1,11 @@
 'use client';
+import { Search, ExternalLink, Trash2, Inbox } from 'lucide-react';
 import { useState, useEffect } from 'react';
 import Link from 'next/link';
 import { useRouter } from 'next/router';
 import { useAuth } from '@/context/AuthContext';
 import Navbar from '@/components/layout/Navbar';
 import AdminSidebar from '@/components/layout/AdminSidebar';
-import { FiSearch, FiExternalLink, FiTrash2, FiInbox } from 'react-icons/fi';
 
 /**
  * Shared shell for the admin entity-management screens (properties, projects,
@@ -94,7 +94,7 @@ export default function EntityAdminPage({
               {description && <p className="text-sm text-ink-400 mt-1">{description}</p>}
             </div>
             <div className="relative">
-              <FiSearch className="absolute left-3 top-1/2 -translate-y-1/2 text-ink-300" size={15} />
+              <Search className="absolute left-3 top-1/2 -translate-y-1/2 text-ink-300" size={15} />
               <input
                 value={q}
                 onChange={(e) => setQ(e.target.value)}
@@ -118,7 +118,7 @@ export default function EntityAdminPage({
               </div>
             ) : rows.length === 0 ? (
               <div className="p-14 text-center">
-                <FiInbox className="mx-auto text-ink-200 mb-3" size={40} />
+                <Inbox className="mx-auto text-ink-200 mb-3" size={40} />
                 <p className="text-sm text-ink-400">
                   {q ? 'Nothing matches that search.' : `No ${title.toLowerCase()} yet.`}
                 </p>
@@ -160,7 +160,7 @@ export default function EntityAdminPage({
                                 title="View public page"
                                 className="p-2 rounded-lg text-ink-500 hover:bg-ink-100 dark:hover:bg-white dark:bg-[#101D33]"
                               >
-                                <FiExternalLink size={14} />
+                                <ExternalLink size={14} />
                               </Link>
                             )}
                             {onDelete && (
@@ -169,7 +169,7 @@ export default function EntityAdminPage({
                                 title="Delete"
                                 className="p-2 rounded-lg text-orange-600 hover:bg-orange-50 dark:hover:bg-orange-500/10"
                               >
-                                <FiTrash2 size={14} />
+                                <Trash2 size={14} />
                               </button>
                             )}
                           </div>

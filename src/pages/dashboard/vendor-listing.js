@@ -1,3 +1,4 @@
+import { ArrowLeft, ArrowRight, Plus, X, Lock, Shield } from 'lucide-react';
 import { useState, useEffect } from 'react';
 import Head from 'next/head';
 import { useRouter } from 'next/router';
@@ -7,10 +8,9 @@ import { getImageUrl } from '@/utils/media';
 import { VENDOR_CATEGORIES, VENDOR_PRICING_TYPES } from '@/utils/dashboardNav';
 import { HYDERABAD_LOCALITIES, CITY, STATE } from '@/utils/locations';
 import toast from 'react-hot-toast';
-import { FiArrowLeft, FiArrowRight, FiPlus, FiX, FiLock, FiShield } from 'react-icons/fi';
+
 import ImageCropperModal from '@/components/common/ImageCropperModal';
 import CompletionIndicator from '@/components/common/CompletionIndicator';
-
 
 const steps = ['Business', 'Experience', 'Location & Contact', 'Pricing & Media', 'Review'];
 
@@ -55,7 +55,7 @@ export default function VendorListingPage() {
 
   const getStepStatus = (index) => {
     if (index > step) return 'upcoming';
-    
+
     let reqFields = [];
     let optFields = [];
     if (index === 0) {
@@ -194,10 +194,10 @@ export default function VendorListingPage() {
         formData.append('image', file);
         res = await uploadAPI.profileImage(formData);
       }
-      
+
       const fileUrl = res.data?.data?.[0]?.url;
       if (!fileUrl) throw new Error('Upload failed');
-      
+
       if (index !== null) {
         updatePortfolioItem(index, field, fileUrl);
       } else {
@@ -210,8 +210,6 @@ export default function VendorListingPage() {
     }
   };
 
-
-
   const addPortfolioItem = () => setForm((f) => ({ ...f, portfolio: [...f.portfolio, { title: '', description: '', images: [], videoUrls: [], virtualTourUrl: '' }] }));
   const updatePortfolioItem = (i, key, value) => setForm((f) => ({ ...f, portfolio: f.portfolio.map((p, j) => (j === i ? { ...p, [key]: value } : p)) }));
   const removePortfolioItem = (i) => setForm((f) => ({ ...f, portfolio: f.portfolio.filter((_, j) => j !== i) }));
@@ -219,7 +217,7 @@ export default function VendorListingPage() {
   const handlePortfolioUpload = async (e, type, index) => {
     const files = Array.from(e.target.files);
     if (!files.length) return;
-    
+
     const toastId = toast.loading(`Uploading ${files.length} ${type}(s)...`);
     try {
       const newUrls = [];
@@ -236,7 +234,7 @@ export default function VendorListingPage() {
         const fileUrl = res.data?.data?.[0]?.url;
         if (fileUrl) newUrls.push(fileUrl);
       }
-      
+
       setForm((f) => ({
         ...f,
         portfolio: f.portfolio.map((p, j) => {
@@ -347,7 +345,7 @@ export default function VendorListingPage() {
     return (
       <div className="min-h-screen bg-slate-50 dark:bg-[var(--background)]">
         <div className="flex flex-col lg:flex-row gap-8 px-4 lg:px-8 py-8 max-w-7xl mx-auto">
-          
+
           <main className="flex-1 min-w-0">
             <div className="max-w-3xl mx-auto bg-white dark:bg-[#14223A] rounded-xl border border-slate-200 dark:border-white/5 p-8">
               <h1 className="text-2xl font-bold text-slate-900 dark:text-[#F5F7F6] mb-3">Vendor KYC Required</h1>
@@ -366,14 +364,14 @@ export default function VendorListingPage() {
                   onClick={() => router.push('/dashboard/vendor-verification')}
                   className="inline-flex items-center gap-2 rounded-full bg-brand-600 px-5 py-3 text-sm font-semibold text-white shadow-sm transition hover:bg-brand-700"
                 >
-                  <FiShield size={16} /> Go to Verification
+                  <Shield size={16} /> Go to Verification
                 </button>
                 <button
                   type="button"
                   onClick={() => router.push('/dashboard')}
                   className="inline-flex items-center gap-2 rounded-full border border-ink-200 px-5 py-3 text-sm font-semibold text-ink-700 transition hover:bg-slate-50 dark:border-white/10 dark:text-[#F5F7F6] dark:hover:bg-white dark:bg-[#101D33]"
                 >
-                  <FiArrowLeft size={16} /> Back to Dashboard
+                  <ArrowLeft size={16} /> Back to Dashboard
                 </button>
               </div>
             </div>
@@ -386,7 +384,6 @@ export default function VendorListingPage() {
   return (
     <div className="min-h-screen bg-slate-50 dark:bg-[var(--background)]">
       <div className="flex flex-col lg:flex-row gap-8 px-4 lg:px-8 py-8 max-w-7xl mx-auto">
-        
 
         <main className="flex-1 min-w-0">
           <div className="max-w-4xl mx-auto px-0 py-0 lg:py-0">
@@ -405,7 +402,7 @@ export default function VendorListingPage() {
           {steps.map((s, i) => {
             const status = getStepStatus(i);
             let colorClass = 'bg-slate-100 dark:bg-[#14223A] text-slate-500 dark:text-[#B4BFBA] border border-transparent';
-            
+
             if (i === step) {
               colorClass = 'bg-brand-600 text-white border border-brand-600';
             } else if (status === 'complete') {
@@ -415,7 +412,7 @@ export default function VendorListingPage() {
             } else if (status === 'skipped') {
               colorClass = 'bg-red-50 text-red-700 border border-red-500';
             }
-  
+
             return (
             <div key={s} className="flex items-center gap-2">
               <button onClick={() => setStep(i)} className={`px-4 py-1.5 rounded-full text-xs font-medium whitespace-nowrap transition-colors ${colorClass}`}>
@@ -493,11 +490,11 @@ export default function VendorListingPage() {
                   <div className="col-span-2"><label className={labelClass}>Street / Office Address</label><input value={form.address.street} onChange={(e) => updateForm('address.street', e.target.value)} className={inputClass} /></div>
                   <div>
                     <label className={labelClass}>City <span className="text-red-500">*</span></label>
-                    <div className={lockedClass} title="This marketplace operates in Hyderabad only"><FiLock size={13} /> {CITY}</div>
+                    <div className={lockedClass} title="This marketplace operates in Hyderabad only"><Lock size={13} /> {CITY}</div>
                   </div>
                   <div>
                     <label className={labelClass}>State <span className="text-red-500">*</span></label>
-                    <div className={lockedClass}><FiLock size={13} /> {STATE}</div>
+                    <div className={lockedClass}><Lock size={13} /> {STATE}</div>
                   </div>
                   <div><label className={labelClass}>Pincode</label><input value={form.address.pincode} onChange={(e) => updateForm('address.pincode', e.target.value)} className={inputClass} /></div>
                 </div>
@@ -550,7 +547,7 @@ export default function VendorListingPage() {
                 <div>
                   <div className="flex items-center justify-between mb-2">
                     <label className={labelClass + ' mb-0'}>Projects</label>
-                    <button type="button" onClick={addPortfolioItem} className="flex items-center gap-1 text-xs font-medium text-brand-600 hover:text-brand-700"><FiPlus size={14} /> Add Project</button>
+                    <button type="button" onClick={addPortfolioItem} className="flex items-center gap-1 text-xs font-medium text-brand-600 hover:text-brand-700"><Plus size={14} /> Add Project</button>
                   </div>
                   {form.portfolio.length === 0 ? (
                     <p className="text-xs text-slate-400">No projects added yet.</p>
@@ -563,14 +560,14 @@ export default function VendorListingPage() {
                           <div className="col-span-2">
                             <input value={p.virtualTourUrl || ''} onChange={(e) => updatePortfolioItem(i, 'virtualTourUrl', e.target.value)} placeholder="Virtual 3D Tour URL (e.g., Matterport, Kuula, YouTube 360)" className={inputClass} type="url" />
                           </div>
-                          
+
                           <div className="col-span-2 grid grid-cols-2 gap-4 mt-2">
                             {/* Images Upload */}
                             <div className="bg-white dark:bg-[#14223A] p-3 rounded-lg border border-slate-200 dark:border-white/5">
                               <div className="flex justify-between items-center mb-2">
                                 <label className="text-xs font-semibold block">Images ({p.images?.length || 0})</label>
                               </div>
-                              
+
                               {p.images && p.images.length > 0 && (
                                 <div className="grid grid-cols-4 gap-2 mb-3">
                                   {p.images.map((imgUrl, imgIdx) => (
@@ -581,13 +578,13 @@ export default function VendorListingPage() {
                                         onClick={() => updatePortfolioItem(i, 'images', p.images.filter((_, idx) => idx !== imgIdx))}
                                         className="absolute top-1 right-1 bg-red-500 text-white rounded-full p-0.5 opacity-0 group-hover:opacity-100 transition-opacity"
                                       >
-                                        <FiX size={10} />
+                                        <X size={10} />
                                       </button>
                                     </div>
                                   ))}
                                 </div>
                               )}
-                              
+
                               <input 
                                 type="file" 
                                 accept="image/*"
@@ -596,13 +593,13 @@ export default function VendorListingPage() {
                                 className="text-xs file:mr-2 file:py-1 file:px-3 file:rounded-full file:border-0 file:text-[10px] file:font-semibold file:bg-brand-50 file:text-brand-700 w-full cursor-pointer"
                               />
                             </div>
-                            
+
                             {/* Videos Upload */}
                             <div className="bg-white dark:bg-[#14223A] p-3 rounded-lg border border-slate-200 dark:border-white/5">
                               <div className="flex justify-between items-center mb-2">
                                 <label className="text-xs font-semibold block">Videos ({p.videoUrls?.length || 0})</label>
                               </div>
-                              
+
                               {p.videoUrls && p.videoUrls.length > 0 && (
                                 <div className="grid grid-cols-2 gap-2 mb-3">
                                   {p.videoUrls.map((vidUrl, vidIdx) => (
@@ -613,7 +610,7 @@ export default function VendorListingPage() {
                                         onClick={() => updatePortfolioItem(i, 'videoUrls', p.videoUrls.filter((_, idx) => idx !== vidIdx))}
                                         className="absolute top-1 right-1 bg-red-500 text-white rounded-full p-0.5 opacity-0 group-hover:opacity-100 transition-opacity z-10"
                                       >
-                                        <FiX size={10} />
+                                        <X size={10} />
                                       </button>
                                       <div className="absolute inset-0 flex items-center justify-center pointer-events-none">
                                         <div className="w-6 h-6 bg-black/50 rounded-full flex items-center justify-center">
@@ -624,7 +621,7 @@ export default function VendorListingPage() {
                                   ))}
                                 </div>
                               )}
-                              
+
                               <input 
                                 type="file" 
                                 accept="video/*"
@@ -634,8 +631,8 @@ export default function VendorListingPage() {
                               />
                             </div>
                           </div>
-                          
-                          <button type="button" onClick={() => removePortfolioItem(i)} className="absolute -top-2 -right-2 p-1.5 bg-red-500 hover:bg-red-600 text-white rounded-full shadow-sm transition-colors"><FiX size={14} /></button>
+
+                          <button type="button" onClick={() => removePortfolioItem(i)} className="absolute -top-2 -right-2 p-1.5 bg-red-500 hover:bg-red-600 text-white rounded-full shadow-sm transition-colors"><X size={14} /></button>
                         </div>
                       ))}
                     </div>
@@ -664,7 +661,7 @@ export default function VendorListingPage() {
                   {/* Navigation */}
                   <div className="flex justify-between items-center mt-8 pt-6 border-t border-slate-100 dark:border-white/5">
                     <button onClick={() => setStep(Math.max(0, step - 1))} disabled={step === 0} className="flex items-center gap-2 px-4 py-2 border border-slate-200 dark:border-white/5 rounded-lg text-sm font-medium text-slate-600 dark:text-[#B4BFBA] disabled:opacity-50">
-                      <FiArrowLeft size={16} /> Previous
+                      <ArrowLeft size={16} /> Previous
                     </button>
                     <div className="flex items-center gap-3">
                       {(!id || isDraft) && (
@@ -674,7 +671,7 @@ export default function VendorListingPage() {
                       )}
                       {step < steps.length - 1 ? (
                         <button onClick={() => setStep(step + 1)} className="flex items-center gap-2 px-6 py-2 bg-brand-600 text-white rounded-lg text-sm font-medium hover:bg-brand-700">
-                          Next <FiArrowRight size={16} />
+                          Next <ArrowRight size={16} />
                         </button>
                       ) : (
                         <button onClick={handleSubmit} disabled={loading} className="px-8 py-2 bg-brand-600 text-white rounded-lg text-sm font-medium hover:bg-brand-700 disabled:opacity-50">
@@ -689,7 +686,7 @@ export default function VendorListingPage() {
           </div>
         </main>
       </div>
-      
+
       <ImageCropperModal
         isOpen={cropperState.isOpen}
         onClose={() => setCropperState({ ...cropperState, isOpen: false })}

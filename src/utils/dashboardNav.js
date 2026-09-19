@@ -1,4 +1,4 @@
-import { FiBarChart2, FiPlus, FiList, FiUsers, FiCreditCard, FiSettings, FiMessageSquare, FiHelpCircle, FiGlobe, FiDollarSign, FiBriefcase, FiShield, FiFileText, FiStar, FiCpu, FiTrendingUp, FiHeart } from 'react-icons/fi';
+import { BarChart2, Plus, List, Users, CreditCard, Settings, MessageSquare, HelpCircle, Globe, DollarSign, Briefcase, Shield, FileText, Star, Cpu, TrendingUp, Heart } from 'lucide-react';
 
 /**
  * Role-aware dashboard sidebar links.
@@ -14,70 +14,70 @@ export function getDashboardLinks(role) {
   // /dashboard/listings showed an always-empty property table.
   if (role === 'builder') {
     return [
-      { href: '/dashboard', label: 'Overview', icon: FiBarChart2 },
-      { href: '/dashboard/project', label: 'Create Project', icon: FiPlus },
-      { href: '/dashboard/projects', label: 'My Projects', icon: FiList },
-      { href: '/dashboard/leads', label: 'Leads & Inquiries', icon: FiUsers },
-      { href: '/dashboard/reviews', label: 'Customer Reviews', icon: FiStar },
-      { href: '/dashboard/qa', label: 'Q&A', icon: FiHelpCircle },
-      { href: '/dashboard/ai', label: 'AI Analytics', icon: FiCpu },
-      { href: '/dashboard/builder-profile', label: 'Builder Profile', icon: FiBriefcase },
-      { href: '/dashboard/subscription', label: 'Subscription', icon: FiCreditCard },
-      { href: '/dashboard/support', label: 'Help & Support', icon: FiHelpCircle },
-      { href: '/dashboard/settings', label: 'Settings', icon: FiSettings },
+      { href: '/dashboard', label: 'Overview', icon: BarChart2 },
+      { href: '/dashboard/project', label: 'Create Project', icon: Plus },
+      { href: '/dashboard/projects', label: 'My Projects', icon: List },
+      { href: '/dashboard/leads', label: 'Leads & Inquiries', icon: Users },
+      { href: '/dashboard/reviews', label: 'Customer Reviews', icon: Star },
+      { href: '/dashboard/qa', label: 'Q&A', icon: HelpCircle },
+      { href: '/dashboard/ai', label: 'AI Analytics', icon: Cpu },
+      { href: '/dashboard/builder-profile', label: 'Builder Profile', icon: Briefcase },
+      { href: '/dashboard/subscription', label: 'Subscription', icon: CreditCard },
+      { href: '/dashboard/support', label: 'Help & Support', icon: HelpCircle },
+      { href: '/dashboard/settings', label: 'Settings', icon: Settings },
     ];
   }
 
   if (role === 'vendor') {
     return [
-      { href: '/dashboard', label: 'Overview', icon: FiBarChart2 },
-      { href: '/dashboard/vendor-listing', label: 'Create Listing', icon: FiPlus },
-      { href: '/dashboard/vendor-listings', label: 'My Listings', icon: FiList },
-      { href: '/dashboard/leads', label: 'Leads & Inquiries', icon: FiUsers },
-      // { href: '/dashboard/chat', label: 'Messages', icon: FiMessageSquare },
-      { href: '/dashboard/reviews', label: 'Customer Reviews', icon: FiStar },
-      { href: '/dashboard/qa', label: 'Q&A', icon: FiHelpCircle },
-      { href: '/dashboard/vendor-verification', label: 'Verification', icon: FiShield },
-      { href: '/dashboard/subscription', label: 'Subscription', icon: FiCreditCard },
-      // { href: '/dashboard/webhooks', label: 'Webhooks', icon: FiGlobe },
-      { href: '/dashboard/support', label: 'Help & Support', icon: FiHelpCircle },
-      { href: '/dashboard/settings', label: 'Settings', icon: FiSettings },
+      { href: '/dashboard', label: 'Overview', icon: BarChart2 },
+      { href: '/dashboard/vendor-listing', label: 'Create Listing', icon: Plus },
+      { href: '/dashboard/vendor-listings', label: 'My Listings', icon: List },
+      { href: '/dashboard/leads', label: 'Leads & Inquiries', icon: Users },
+      // { href: '/dashboard/chat', label: 'Messages', icon: MessageSquare },
+      { href: '/dashboard/reviews', label: 'Customer Reviews', icon: Star },
+      { href: '/dashboard/qa', label: 'Q&A', icon: HelpCircle },
+      { href: '/dashboard/vendor-verification', label: 'Verification', icon: Shield },
+      { href: '/dashboard/subscription', label: 'Subscription', icon: CreditCard },
+      // { href: '/dashboard/webhooks', label: 'Webhooks', icon: Globe },
+      { href: '/dashboard/support', label: 'Help & Support', icon: HelpCircle },
+      { href: '/dashboard/settings', label: 'Settings', icon: Settings },
     ];
   }
   if (role === 'buyer') {
     return [
-      { href: '/dashboard', label: 'Overview', icon: FiBarChart2 },
-      { href: '/dashboard/leads', label: 'My Leads & Inquiries', icon: FiUsers },
-      // { href: '/dashboard/chat', label: 'Messages', icon: FiMessageSquare },
-      { href: '/dashboard/reviews', label: 'My Reviews', icon: FiStar },
-      { href: '/dashboard/saved-properties', label: 'Saved Properties', icon: FiHeart },
-      { href: '/dashboard/saved-vendors', label: 'Saved Vendors', icon: FiStar },
-      { href: '/dashboard/saved-searches', label: 'Saved Searches', icon: FiList },
-      { href: '/dashboard/auctions', label: 'My Registered Auctions', icon: FiDollarSign },
-      { href: '/dashboard/won-auctions', label: 'Won Auctions', icon: FiTrendingUp },
-      { href: '/notifications', label: 'Notifications', icon: FiFileText },
-      { href: '/dashboard/buyer-verification', label: 'KYC Verification', icon: FiShield },
-      { href: '/dashboard/subscription', label: 'Subscription', icon: FiCreditCard },
-      { href: '/dashboard/settings', label: 'Settings', icon: FiSettings },
+      { href: '/dashboard', label: 'Overview', icon: BarChart2 },
+      { href: '/dashboard/leads', label: 'My Leads & Inquiries', icon: Users },
+      // { href: '/dashboard/chat', label: 'Messages', icon: MessageSquare },
+      { href: '/dashboard/reviews', label: 'My Reviews', icon: Star },
+      { href: '/dashboard/saved-properties', label: 'Saved Properties', icon: Heart },
+      { href: '/dashboard/saved-vendors', label: 'Saved Vendors', icon: Star },
+      { href: '/dashboard/saved-searches', label: 'Saved Searches', icon: List },
+      { href: '/dashboard/auctions', label: 'My Registered Auctions', icon: DollarSign },
+      { href: '/dashboard/won-auctions', label: 'Won Auctions', icon: TrendingUp },
+      { href: '/notifications', label: 'Notifications', icon: FileText },
+      { href: '/dashboard/buyer-verification', label: 'KYC Verification', icon: Shield },
+      { href: '/dashboard/subscription', label: 'Subscription', icon: CreditCard },
+      { href: '/dashboard/settings', label: 'Settings', icon: Settings },
     ];
   }
 
   // owner and agent get the standard property management dashboard
   return [
-    { href: '/dashboard', label: 'Overview', icon: FiBarChart2 },
-    { href: '/dashboard/create-listing', label: 'Create Listing', icon: FiPlus },
-    { href: '/dashboard/listings', label: 'My Listings', icon: FiList },
-    { href: '/dashboard/auctions', label: 'My Auctions', icon: FiDollarSign },
-    { href: '/dashboard/leads', label: 'Leads & Inquiries', icon: FiUsers },
-    // { href: '/dashboard/chat', label: 'Messages', icon: FiMessageSquare },
-    { href: '/dashboard/reviews', label: 'My Reviews', icon: FiStar },
-    ...(role === 'agent' ? [{ href: '/dashboard/qa', label: 'Q&A', icon: FiHelpCircle }] : []),
-    // { href: '/dashboard/ai', label: 'AI Analytics', icon: FiCpu },
-    ...(role === 'agent' ? [{ href: '/dashboard/agent-profile', label: 'Agent Profile', icon: FiShield }] : []),
-    { href: '/dashboard/subscription', label: 'Subscription', icon: FiCreditCard },
-    { href: '/dashboard/support', label: 'Help & Support', icon: FiHelpCircle },
-    { href: '/dashboard/settings', label: 'Settings', icon: FiSettings },
-    ...(role === 'admin' ? [{ href: '/dashboard/magazine', label: 'Magazine CMS', icon: FiFileText }] : []),
+    { href: '/dashboard', label: 'Overview', icon: BarChart2 },
+    { href: '/dashboard/create-listing', label: 'Create Listing', icon: Plus },
+    { href: '/dashboard/listings', label: 'My Listings', icon: List },
+    { href: '/dashboard/auctions', label: 'My Auctions', icon: DollarSign },
+    { href: '/dashboard/leads', label: 'Leads & Inquiries', icon: Users },
+    // { href: '/dashboard/chat', label: 'Messages', icon: MessageSquare },
+    { href: '/dashboard/reviews', label: 'My Reviews', icon: Star },
+    ...(role === 'agent' ? [{ href: '/dashboard/qa', label: 'Q&A', icon: HelpCircle }] : []),
+    // { href: '/dashboard/ai', label: 'AI Analytics', icon: Cpu },
+    ...(role === 'agent' ? [{ href: '/dashboard/agent-profile', label: 'Agent Profile', icon: Shield }] : []),
+    { href: '/dashboard/subscription', label: 'Subscription', icon: CreditCard },
+    { href: '/dashboard/support', label: 'Help & Support', icon: HelpCircle },
+    { href: '/dashboard/settings', label: 'Settings', icon: Settings },
+    ...(role === 'admin' ? [{ href: '/dashboard/magazine', label: 'Magazine CMS', icon: FileText }] : []),
   ];
 }
 

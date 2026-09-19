@@ -1,3 +1,4 @@
+import { TrendingUp, CheckCircle } from 'lucide-react';
 import { useState, useEffect } from 'react';
 import { useAuth } from '@/context/AuthContext';
 import { useRouter } from 'next/router';
@@ -5,7 +6,7 @@ import { auctionAPI } from '@/services/api';
 import EmptyState from '@/components/common/EmptyState';
 import ImageWithFallback from '@/components/common/ImageWithFallback';
 import { formatPrice } from '@/utils/cn';
-import { FiTrendingUp, FiCheckCircle } from 'react-icons/fi';
+
 import Link from 'next/link';
 
 export default function WonAuctionsPage() {
@@ -54,7 +55,7 @@ export default function WonAuctionsPage() {
         </div>
       ) : auctions.length === 0 ? (
         <EmptyState
-          icon={FiTrendingUp}
+          icon={TrendingUp}
           title="No Won Auctions Yet"
           description="You haven't won any auctions yet. Start bidding to acquire your dream property!"
           actionLabel="Browse Auctions"
@@ -71,7 +72,7 @@ export default function WonAuctionsPage() {
                   className="w-full h-full object-cover"
                 />
                 <div className="absolute top-4 left-4 bg-green-500 text-white px-3 py-1 rounded-full text-xs font-bold flex items-center gap-1 shadow-md">
-                  <FiCheckCircle size={14} /> Won
+                  <CheckCircle size={14} /> Won
                 </div>
               </div>
               <div className="p-5">

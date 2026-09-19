@@ -1,7 +1,6 @@
+import { Wrench, Home, MapPin, Smile, Star } from 'lucide-react';
 import React from 'react';
 import Link from 'next/link';
-import { FiTool } from 'react-icons/fi';
-import { FaHome, FaMapMarkerAlt, FaSmile, FaStar } from 'react-icons/fa';
 
 export default function ExplorePlatformSection() {
   return (
@@ -9,7 +8,7 @@ export default function ExplorePlatformSection() {
       <div className="text-center mb-12">
         <h2 className="text-[28px] md:text-[32px] font-extrabold mb-2" style={{ color: 'var(--rt-text-primary)' }}>Explore Our Platform</h2>
       </div>
-      
+
       <div className="flex flex-col lg:flex-row gap-6 mb-20">
         {/* Featured Left Card - Vendors */}
         <Link
@@ -19,14 +18,14 @@ export default function ExplorePlatformSection() {
         >
           <div className="absolute inset-0 bg-[url('https://real-estate-marketplace-uploads.s3.ap-south-1.amazonaws.com/static-assets/images/vendor-marketplace.jpg')] bg-cover bg-right z-0 transition-transform duration-700 group-hover:scale-105"></div>
           <div className="absolute inset-0 w-full md:w-3/4 z-0" style={{ background: 'linear-gradient(to right, var(--rt-bg-section) 40%, transparent)' }}></div>
-          
+
           <div className="relative z-10 w-full max-w-sm">
             <h3 className="text-2xl font-bold mb-3" style={{ color: 'var(--rt-text-primary)' }}>Vendors Marketplace</h3>
             <p className="mb-6 leading-relaxed text-[15px]" style={{ color: 'var(--rt-text-secondary)' }}>Property management, interiors, vastu, furniture, electrical, decor, flooring &amp; tiles.</p>
             <div className="flex flex-col gap-3 mb-8">
-              <span className="flex items-center gap-2 font-bold text-[13px]" style={{ color: 'var(--rt-green)' }}><FiTool style={{ color: 'var(--rt-green)' }}/> 1200+ Verified Vendors</span>
-              <span className="flex items-center gap-2 font-bold text-[13px]" style={{ color: 'var(--rt-green)' }}><FiTool style={{ color: 'var(--rt-green)' }}/> Transparent Pricing</span>
-              <span className="flex items-center gap-2 font-bold text-[13px]" style={{ color: 'var(--rt-green)' }}><FiTool style={{ color: 'var(--rt-green)' }}/> Quality Services</span>
+              <span className="flex items-center gap-2 font-bold text-[13px]" style={{ color: 'var(--rt-green)' }}><Wrench style={{ color: 'var(--rt-green)' }}/> 1200+ Verified Vendors</span>
+              <span className="flex items-center gap-2 font-bold text-[13px]" style={{ color: 'var(--rt-green)' }}><Wrench style={{ color: 'var(--rt-green)' }}/> Transparent Pricing</span>
+              <span className="flex items-center gap-2 font-bold text-[13px]" style={{ color: 'var(--rt-green)' }}><Wrench style={{ color: 'var(--rt-green)' }}/> Quality Services</span>
             </div>
             <button
               className="text-white px-6 py-2.5 rounded-lg font-bold shadow text-sm w-max transition-colors"
@@ -38,7 +37,7 @@ export default function ExplorePlatformSection() {
             </button>
           </div>
         </Link>
-        
+
         {/* Right Stacked Cards */}
         <div className="flex-1 flex flex-col gap-4">
           {[
@@ -68,14 +67,14 @@ export default function ExplorePlatformSection() {
           ))}
         </div>
       </div>
-      
+
       {/* Stats Cards Section */}
       <div className="grid grid-cols-2 md:grid-cols-4 gap-6 max-w-5xl mx-auto">
         {[
-          { icon: <FaHome size={20} />, value: '50,000+', label: 'Properties Listed' },
-          { icon: <FaMapMarkerAlt size={20} />, value: '30+', label: 'Prime Locations' },
-          { icon: <FaSmile size={20} />, value: '10,000+', label: 'Happy Buyers' },
-          { icon: <FaStar size={20} />, value: '5,000+', label: 'Verified Brokers' },
+          { icon: <Home size={20} />, value: '50,000+', label: 'Properties Listed' },
+          { icon: <MapPin size={20} />, value: '30+', label: 'Prime Locations' },
+          { icon: <Smile size={20} />, value: '10,000+', label: 'Happy Buyers' },
+          { icon: <Star size={20} />, value: '5,000+', label: 'Verified Brokers' },
         ].map(stat => (
           <div
             key={stat.label}

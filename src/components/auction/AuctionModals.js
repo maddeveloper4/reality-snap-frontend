@@ -1,5 +1,6 @@
+import { X, CheckCircle } from 'lucide-react';
 import React from 'react';
-import { FiX, FiCheckCircle } from 'react-icons/fi';
+
 import { formatPrice } from '@/utils/cn';
 
 function ModalWrapper({ onClose, title, children }) {
@@ -8,7 +9,7 @@ function ModalWrapper({ onClose, title, children }) {
       <div className="bg-white dark:bg-[#14223A] w-full max-w-md rounded-2xl overflow-hidden shadow-2xl">
         <div className="flex justify-between items-center p-6 border-b border-slate-100 dark:border-white/5">
           <h3 className="font-bold text-lg text-slate-900 dark:text-white">{title}</h3>
-          <button onClick={onClose} className="p-2 text-slate-400 hover:bg-slate-100 dark:bg-[#14223A] rounded-full transition-colors"><FiX size={20} /></button>
+          <button onClick={onClose} className="p-2 text-slate-400 hover:bg-slate-100 dark:bg-[#14223A] rounded-full transition-colors"><X size={20} /></button>
         </div>
         <div className="p-6">{children}</div>
       </div>

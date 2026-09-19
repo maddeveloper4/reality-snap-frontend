@@ -1,8 +1,8 @@
+import { MapPin, Heart, Edit2, Trash2, CheckCircle, GitMerge, Building2 } from 'lucide-react';
 import { useState, useEffect } from 'react';
 import Link from 'next/link';
 import { useAuth } from '@/context/AuthContext';
-import { FiMapPin, FiHeart, FiEdit2, FiTrash2, FiCheckCircle, FiGitMerge } from 'react-icons/fi';
-import { MdOutlineApartment } from 'react-icons/md';
+
 import { formatPrice } from '@/utils/cn';
 import { propertyAPI } from '@/services/api';
 import toast from 'react-hot-toast';
@@ -73,11 +73,11 @@ export default function PropertyCard({
 }) {
   // Use property.isSaved from backend if saved is not explicitly passed
   const initialSaved = saved !== undefined ? saved : (property?.isSaved || false);
-  
+
   // Uncontrolled by default so the heart still works without a save handler;
   // pass `saved` + `onToggleSave` to drive it from a parent instead.
   const [localSaved, setLocalSaved] = useState(initialSaved);
-  
+
   // Sync state if initialSaved prop changes asynchronously
   useEffect(() => {
     setLocalSaved(initialSaved);
@@ -87,7 +87,7 @@ export default function PropertyCard({
   const isSaved = isControlled ? saved !== undefined ? saved : localSaved : localSaved;
   const { user } = useAuth();
   const isAdmin = user && ['admin', 'moderator', 'content_manager'].includes(user.role);
-  
+
   // Conditionally use compare context (since this component might be used where CompareProvider isn't ready, though it's global now)
   const compareContext = require('@/context/CompareContext');
   const { compareIds = [], toggleCompare } = compareContext.useCompare ? compareContext.useCompare() : {};
@@ -127,7 +127,7 @@ export default function PropertyCard({
             />
           ) : (
             <span className="grid h-full w-full place-items-center text-ink-300">
-              <MdOutlineApartment size={40} />
+              <Building2 size={40} />
             </span>
           )}
         </Link>
@@ -148,7 +148,7 @@ export default function PropertyCard({
               className="grid h-8 w-8 place-items-center rounded-full bg-blue-500/90 text-white shadow-sm backdrop-blur transition hover:scale-105 active:scale-95"
               title="Edit Property"
             >
-              <FiEdit2 size={14} />
+              <Edit2 size={14} />
             </button>
             <button
               onClick={(e) => {
@@ -162,7 +162,7 @@ export default function PropertyCard({
               className="grid h-8 w-8 place-items-center rounded-full bg-red-500/90 text-white shadow-sm backdrop-blur transition hover:scale-105 active:scale-95"
               title="Delete Property"
             >
-              <FiTrash2 size={14} />
+              <Trash2 size={14} />
             </button>
           </div>
         )}
@@ -195,14 +195,14 @@ export default function PropertyCard({
             aria-pressed={isSaved}
             className="transition-transform hover:scale-110 drop-shadow-md"
           >
-            <FiHeart
+            <Heart
               style={{ width: '37px', height: '33px' }}
               fill={isSaved ? '#FF1F2A' : 'rgba(75, 86, 107, 1)'}
               stroke={isSaved ? '#FF1F2A' : 'white'}
               strokeWidth={1.5}
             />
           </button>
-          
+
           {toggleCompare && (
             <button
               type="button"
@@ -216,7 +216,7 @@ export default function PropertyCard({
               title="Compare Property"
               className="grid h-9 w-9 place-items-center rounded-full bg-white dark:bg-[#101D33] text-ink-600 shadow-sm backdrop-blur transition hover:scale-105 hover:text-brand-600 active:scale-95"
             >
-              <FiGitMerge size={17} className={isCompared ? 'text-brand-500' : ''} />
+              <GitMerge size={17} className={isCompared ? 'text-brand-500' : ''} />
             </button>
           )}
         </div>

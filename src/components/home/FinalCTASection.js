@@ -1,5 +1,5 @@
+import { ArrowUpRight } from 'lucide-react';
 import Link from 'next/link';
-import { FiArrowUpRight } from 'react-icons/fi';
 
 export default function FinalCTASection() {
   return (
@@ -20,7 +20,7 @@ export default function FinalCTASection() {
             Get Started Free
           </Link>
           <Link href="/properties" className="px-8 py-[14px] bg-white hover:bg-slate-100 text-[#0E9B00] font-semibold rounded-xl transition-colors flex items-center gap-2">
-            Browse Properties <FiArrowUpRight className="w-5 h-5 text-[#0E9B00]" />
+            Browse Properties <ArrowUpRight className="w-5 h-5 text-[#0E9B00]" />
           </Link>
         </div>
       </div>

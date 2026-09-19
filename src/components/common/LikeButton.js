@@ -1,5 +1,6 @@
+import { ThumbsUp, Heart } from 'lucide-react';
 import React, { useState } from 'react';
-import { FiThumbsUp, FiHeart } from 'react-icons/fi';
+
 import toast from 'react-hot-toast';
 
 export default function LikeButton({ 
@@ -37,9 +38,9 @@ export default function LikeButton({
     }
   };
 
-  const Icon = variant === 'heart' ? FiHeart : FiThumbsUp;
+  const Icon = variant === 'heart' ? Heart : FiThumbsUp;
   const activeColorClass = variant === 'heart' ? 'text-red-500 fill-red-500' : 'text-brand-500 fill-brand-500';
-  
+
   return (
     <button 
       onClick={handleToggleLike}

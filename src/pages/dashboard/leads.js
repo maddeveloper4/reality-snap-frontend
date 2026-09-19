@@ -1,10 +1,11 @@
+import { BarChart2, Users, Settings, List, DollarSign, Plus, Edit2, Trash2, Eye, Home, Heart, Phone, Mail, Download, Filter, Check, Star, Zap, Award, Lock, Unlock, Bell, MoreVertical, MapPin, CheckCircle, Clock, Search, ChevronDown, UploadCloud, MessageSquare } from 'lucide-react';
 import { useState, useEffect } from 'react';
 import Link from 'next/link';
 import { useRouter } from 'next/router';
 import { useAuth } from '@/context/AuthContext';
 import { leadAPI, vendorInquiryAPI } from '@/services/api';
 import { timeAgo } from '@/utils/cn';
-import { FiBarChart2, FiUsers, FiSettings, FiList, FiDollarSign, FiPlus, FiEdit2, FiTrash2, FiEye, FiHome, FiHeart, FiPhone, FiMail, FiDownload, FiFilter, FiCheck, FiStar, FiZap, FiAward, FiLock, FiUnlock, FiBell, FiMoreVertical, FiMapPin, FiCheckCircle, FiClock, FiSearch, FiChevronDown, FiUploadCloud, FiMessageSquare } from 'react-icons/fi';
+
 import toast from 'react-hot-toast';
 
 const statusColors = {
@@ -27,7 +28,7 @@ export default function DashboardLeads() {
   const [typeFilter, setTypeFilter] = useState('');
   const [searchTerm, setSearchTerm] = useState('');
   const [startDate, setStartDate] = useState('');
-  
+
   const [endDate, setEndDate] = useState('');
   const [draggedLeadId, setDraggedLeadId] = useState(null);
   const [viewMode, setViewMode] = useState('table');
@@ -102,12 +103,12 @@ export default function DashboardLeads() {
   return (
     <div className="min-h-screen bg-slate-50 dark:bg-[var(--background)]">
       <div className="flex flex-col gap-8 px-4 lg:px-8 py-8 max-w-[1400px] mx-auto">
-        
+
         <main className="flex-1 p-0">
           <div className="flex flex-col sm:flex-row sm:items-center justify-between mb-8 gap-4">
             <h1 className="text-2xl font-bold text-slate-900 dark:text-[#F5F7F6]">Lead Management</h1>
             <button onClick={handleExport} className="flex items-center justify-center gap-2 px-4 py-2.5 border border-slate-200 dark:border-white/5 bg-white dark:bg-[#14223A] rounded-lg text-sm font-medium hover:bg-slate-50 dark:hover:bg-slate-800 transition-colors shadow-sm w-full sm:w-auto">
-              <FiDownload size={16} /> Export CSV
+              <Download size={16} /> Export CSV
             </button>
           </div>
 
@@ -115,28 +116,28 @@ export default function DashboardLeads() {
           <div className="grid grid-cols-2 md:grid-cols-4 gap-4 mb-8">
             <div className="bg-white dark:bg-[#14223A] p-5 rounded-xl border border-slate-200 dark:border-white/5 shadow-sm">
               <div className="flex items-center gap-3 text-slate-500 dark:text-[#B4BFBA] mb-2">
-                <FiUsers size={18} />
+                <Users size={18} />
                 <span className="text-xs font-bold uppercase tracking-wider">Total Leads</span>
               </div>
               <p className="text-3xl font-extrabold text-slate-900 dark:text-[#F5F7F6]">{leads.length}</p>
             </div>
             <div className="bg-brand-50 dark:bg-brand-900/20 p-5 rounded-xl border border-brand-100 dark:border-brand-800/30 shadow-sm">
               <div className="flex items-center gap-3 text-brand-600 dark:text-brand-400 mb-2">
-                <FiZap size={18} />
+                <Zap size={18} />
                 <span className="text-xs font-bold uppercase tracking-wider">New</span>
               </div>
               <p className="text-3xl font-extrabold text-brand-700 dark:text-brand-300">{leads.filter(l => !l.status || l.status === 'new').length}</p>
             </div>
             <div className="bg-green-50 dark:bg-green-900/20 p-5 rounded-xl border border-green-100 dark:border-green-800/30 shadow-sm">
               <div className="flex items-center gap-3 text-green-600 dark:text-green-400 mb-2">
-                <FiStar size={18} />
+                <Star size={18} />
                 <span className="text-xs font-bold uppercase tracking-wider">Interested</span>
               </div>
               <p className="text-3xl font-extrabold text-green-700 dark:text-green-300">{leads.filter(l => l.status === 'interested' || l.status === 'qualified').length}</p>
             </div>
             <div className="bg-blue-50 dark:bg-blue-900/20 p-5 rounded-xl border border-blue-100 dark:border-blue-800/30 shadow-sm">
               <div className="flex items-center gap-3 text-blue-600 dark:text-blue-400 mb-2">
-                <FiAward size={18} />
+                <Award size={18} />
                 <span className="text-xs font-bold uppercase tracking-wider">Closed</span>
               </div>
               <p className="text-3xl font-extrabold text-blue-700 dark:text-blue-300">{leads.filter(l => l.status === 'closed' || l.status === 'lost' || l.status === 'not_interested' || l.status === 'rejected').length}</p>
@@ -147,7 +148,7 @@ export default function DashboardLeads() {
             {/* Search & Type Filters */}
             <div className="flex flex-col sm:flex-row gap-3 w-full">
               <div className="relative flex-1 max-w-sm">
-                <FiSearch className="absolute left-3 top-1/2 -translate-y-1/2 text-slate-400" size={16} />
+                <Search className="absolute left-3 top-1/2 -translate-y-1/2 text-slate-400" size={16} />
                 <input 
                   type="text" 
                   placeholder="Search by name, email, or phone..." 
@@ -156,7 +157,7 @@ export default function DashboardLeads() {
                   className="pl-9 pr-4 py-2.5 w-full bg-[#F4F6F9] dark:bg-[#14223A] border-none rounded-lg text-sm focus:outline-none focus:ring-2 focus:ring-brand-500 transition-shadow"
                 />
               </div>
-              
+
               <div className="flex gap-2">
                 <div className="relative">
                   <select 
@@ -169,7 +170,7 @@ export default function DashboardLeads() {
                     <option value="vendor_inquiry">Vendor Inquiry</option>
                     <option value="contact">General Contact</option>
                   </select>
-                  <FiChevronDown className="absolute right-3 top-1/2 -translate-y-1/2 text-slate-400 pointer-events-none" size={14} />
+                  <ChevronDown className="absolute right-3 top-1/2 -translate-y-1/2 text-slate-400 pointer-events-none" size={14} />
                 </div>
                 <div className="hidden md:flex gap-2">
                   <input 
@@ -216,7 +217,6 @@ export default function DashboardLeads() {
                 ))}
               </div>
             );
-            
 
             if (viewMode === 'table') {
               return (
@@ -257,12 +257,12 @@ export default function DashboardLeads() {
                               <td className="px-6 py-4 text-right space-x-2">
                                 {lead.phone && (
                                   <a href={`tel:${lead.phone}`} className="inline-flex p-2 rounded-lg bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-400 hover:text-brand-600 transition-colors">
-                                    <FiPhone size={14} />
+                                    <Phone size={14} />
                                   </a>
                                 )}
                                 {lead.email && (
                                   <a href={`mailto:${lead.email}`} className="inline-flex p-2 rounded-lg bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-400 hover:text-brand-600 transition-colors">
-                                    <FiMail size={14} />
+                                    <Mail size={14} />
                                   </a>
                                 )}
                               </td>
@@ -298,7 +298,7 @@ export default function DashboardLeads() {
                     if (col.id === 'rejected') return s === 'rejected' || s === 'lost' || s === 'not_interested';
                     return false;
                   });
-                  
+
                   return (
                     <div 
                       key={col.id} 
@@ -317,7 +317,7 @@ export default function DashboardLeads() {
                         <h3 className="font-bold text-sm uppercase tracking-wider">{col.label}</h3>
                         <span className="bg-white/50 dark:bg-black/20 px-2 py-0.5 rounded-full text-xs font-bold">{colLeads.length}</span>
                       </div>
-                      
+
                       {/* Column Cards */}
                       <div className="flex-1 space-y-3">
                         {colLeads.map(lead => (
@@ -334,7 +334,7 @@ export default function DashboardLeads() {
                                 {timeAgo(lead.createdAt)}
                               </span>
                             </div>
-                            
+
                             {lead.property && (
                               <div className="mb-2 text-xs font-semibold text-brand-600 dark:text-brand-400 truncate">
                                 🏠 {typeof lead.property === 'object' ? lead.property.title || 'Property Inquiry' : 'Property Inquiry'}
@@ -344,20 +344,20 @@ export default function DashboardLeads() {
                             <p className="text-xs text-slate-600 dark:text-[#B4BFBA] mb-4 line-clamp-2 leading-relaxed">
                               {lead.message || 'No message provided.'}
                             </p>
-                            
+
                             <div className="flex items-center gap-3 mb-4">
                               {lead.phone && (
                                 <a href={`tel:${lead.phone}`} className="w-8 h-8 rounded-full bg-slate-50 dark:bg-[#14223A] border border-slate-200 dark:border-white/5 flex items-center justify-center text-slate-500 hover:text-brand-600 dark:hover:text-brand-400 transition-colors">
-                                  <FiPhone size={12} />
+                                  <Phone size={12} />
                                 </a>
                               )}
                               {lead.email && (
                                 <a href={`mailto:${lead.email}`} className="w-8 h-8 rounded-full bg-slate-50 dark:bg-[#14223A] border border-slate-200 dark:border-white/5 flex items-center justify-center text-slate-500 hover:text-brand-600 dark:hover:text-brand-400 transition-colors">
-                                  <FiMail size={12} />
+                                  <Mail size={12} />
                                 </a>
                               )}
                             </div>
-                            
+
                             <div className="pt-3 border-t border-slate-100 dark:border-white/5 flex items-center justify-between">
                               {(() => {
                                 const currentStatus = (lead.status === 'qualified' || lead.status === 'interested')
@@ -382,16 +382,16 @@ export default function DashboardLeads() {
                                   </select>
                                 );
                               })()}
-                              
+
                               {lead.userId && (
                                 <button onClick={() => router.push(`/dashboard/chat?user=${lead.userId}`)} className="p-1.5 text-brand-600 hover:bg-brand-50 rounded-lg transition-colors tooltip-trigger" title="Quick Reply via Chat">
-                                  <FiMessageSquare size={16} />
+                                  <MessageSquare size={16} />
                                 </button>
                               )}
                             </div>
                           </div>
                         ))}
-                        
+
                         {colLeads.length === 0 && (
                           <div className="border-2 border-dashed border-slate-200 dark:border-white/5 rounded-xl p-4 flex items-center justify-center text-slate-400 text-xs font-medium">
                             Drop leads here

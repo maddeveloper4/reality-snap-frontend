@@ -1,3 +1,4 @@
+import { Users, Shield, DollarSign, TrendingUp, BarChart2, Settings, FileText, Package, LogOut } from 'lucide-react';
 import { useState, useEffect } from 'react';
 import Link from 'next/link';
 import { useRouter } from 'next/router';
@@ -6,7 +7,6 @@ import { adminAPI } from '@/services/api';
 import { formatPrice, timeAgo } from '@/utils/cn';
 import Navbar from '@/components/layout/Navbar';
 import AdminSidebar from '@/components/layout/AdminSidebar';
-import { FiUsers, FiShield, FiDollarSign, FiTrendingUp, FiBarChart2, FiSettings, FiFileText, FiPackage, FiLogOut } from 'react-icons/fi';
 
 export default function AdminSubscriptions() {
   const { user, loading: authLoading, logout } = useAuth();
@@ -67,7 +67,7 @@ export default function AdminSubscriptions() {
                   const subStatus = sub.status || 'N/A';
                   const subAmount = sub.amount || 0;
                   const expires = sub.endDate;
-                  
+
                   return (
                   <tr key={sub._id} className="border-b border-slate-100 dark:border-white/5/50">
                     <td className="px-4 py-3">

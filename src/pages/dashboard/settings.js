@@ -1,9 +1,9 @@
+import { Lock, Bell, Trash2, MapPin, Plus, Phone, CheckCircle, Edit2 } from 'lucide-react';
 import { useState, useEffect } from 'react';
 import { useRouter } from 'next/router';
 import { useAuth } from '@/context/AuthContext';
 import { authAPI, notificationAPI, userAPI } from '@/services/api';
 import toast from 'react-hot-toast';
-import { FiLock, FiBell, FiTrash2, FiMapPin, FiPlus, FiPhone, FiCheckCircle, FiEdit2 } from 'react-icons/fi';
 
 export default function DashboardSettings() {
   const { user, loading: authLoading } = useAuth();
@@ -182,7 +182,7 @@ export default function DashboardSettings() {
   const settingsContent = (
     <>
       <div className="bg-white dark:bg-[#14223A] rounded-xl border border-slate-200 dark:border-white/5 p-6 mb-6">
-        <h2 className="text-lg font-semibold text-slate-900 dark:text-[#F5F7F6] mb-4 flex items-center gap-2"><FiLock /> Change Password</h2>
+        <h2 className="text-lg font-semibold text-slate-900 dark:text-[#F5F7F6] mb-4 flex items-center gap-2"><Lock /> Change Password</h2>
         <div className="space-y-3 max-w-md">
           <div>
             <label className="block text-sm text-slate-600 dark:text-[#B4BFBA] mb-1">Current Password <span className="text-red-500">*</span></label>
@@ -201,7 +201,7 @@ export default function DashboardSettings() {
       </div>
 
       <div className="bg-white dark:bg-[#14223A] rounded-xl border border-slate-200 dark:border-white/5 p-6 mb-6">
-        <h2 className="text-lg font-semibold text-slate-900 dark:text-[#F5F7F6] mb-4 flex items-center gap-2"><FiBell className="text-brand-600" /> Notification Preferences</h2>
+        <h2 className="text-lg font-semibold text-slate-900 dark:text-[#F5F7F6] mb-4 flex items-center gap-2"><Bell className="text-brand-600" /> Notification Preferences</h2>
         {prefLoading ? (
           <div className="animate-pulse flex flex-col gap-4">
             <div className="h-6 bg-slate-200 dark:bg-slate-700 rounded w-1/4"></div>
@@ -258,7 +258,7 @@ export default function DashboardSettings() {
       <div className="bg-white dark:bg-[#14223A] rounded-xl border border-slate-200 dark:border-white/5 p-6 mb-6">
         <div className="flex items-center justify-between mb-4">
           <h2 className="text-lg font-semibold text-slate-900 dark:text-[#F5F7F6] flex items-center gap-2">
-            <FiMapPin className="text-brand-600" /> Address Book
+            <MapPin className="text-brand-600" /> Address Book
           </h2>
           <button
             onClick={() => {
@@ -268,7 +268,7 @@ export default function DashboardSettings() {
             }}
             className="text-sm font-medium text-brand-600 hover:text-brand-700 flex items-center gap-1"
           >
-            <FiPlus /> Add New
+            <Plus /> Add New
           </button>
         </div>
 
@@ -324,10 +324,10 @@ export default function DashboardSettings() {
                   </h3>
                   <div className="flex items-center gap-2 opacity-0 group-hover:opacity-100 transition-opacity">
                     <button onClick={() => handleEditAddress(addr)} className="text-slate-400 hover:text-brand-500" title="Edit">
-                      <FiEdit2 size={14} />
+                      <Edit2 size={14} />
                     </button>
                     <button onClick={() => handleDeleteAddress(addr._id)} className="text-slate-400 hover:text-red-500" title="Delete">
-                      <FiTrash2 size={14} />
+                      <Trash2 size={14} />
                     </button>
                   </div>
                 </div>
@@ -340,11 +340,11 @@ export default function DashboardSettings() {
       </div>
 
       <div className="bg-white dark:bg-[#14223A] rounded-xl border border-slate-200 dark:border-white/5 p-6 mb-6">
-        <h2 className="text-lg font-semibold text-slate-900 dark:text-[#F5F7F6] mb-1 flex items-center gap-2"><FiPhone className="text-brand-600" /> Phone Verification</h2>
+        <h2 className="text-lg font-semibold text-slate-900 dark:text-[#F5F7F6] mb-1 flex items-center gap-2"><Phone className="text-brand-600" /> Phone Verification</h2>
         <p className="text-sm text-slate-500 dark:text-[#B4BFBA] mb-4">Verify your phone number to secure your account and receive important alerts.</p>
         {phoneVerified ? (
           <div className="flex items-center gap-2 text-green-600 font-medium">
-            <FiCheckCircle /> Phone number verified!
+            <CheckCircle /> Phone number verified!
           </div>
         ) : (
           <div className="space-y-3 max-w-sm">
@@ -390,7 +390,7 @@ export default function DashboardSettings() {
       </div>
 
       <div className="bg-white dark:bg-[#14223A] rounded-xl border border-red-200 dark:border-red-800 p-6">
-        <h2 className="text-lg font-semibold text-red-600 mb-2 flex items-center gap-2"><FiTrash2 /> Danger Zone</h2>
+        <h2 className="text-lg font-semibold text-red-600 mb-2 flex items-center gap-2"><Trash2 /> Danger Zone</h2>
         <p className="text-sm text-slate-500 dark:text-[#B4BFBA] mb-4">Once you delete your account, there is no going back. Please be certain.</p>
         <button
           onClick={handleDeleteAccount}
@@ -400,14 +400,12 @@ export default function DashboardSettings() {
           {deletingAccount ? (
             <><span className="w-4 h-4 border-2 border-red-400/30 border-t-red-500 rounded-full animate-spin" /> Deleting...</>
           ) : (
-            <><FiTrash2 size={14} /> Delete My Account</>
+            <><Trash2 size={14} /> Delete My Account</>
           )}
         </button>
       </div>
     </>
   );
-
-
 
   return (
     <div className="min-h-screen bg-slate-50 dark:bg-[var(--background)]">

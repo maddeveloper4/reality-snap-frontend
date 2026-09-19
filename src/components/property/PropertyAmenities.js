@@ -1,7 +1,5 @@
+import { Check, CarOutline, Pool, OutlineBalcony, OutlineStorefront } from 'lucide-react';
 import React from 'react';
-import { FiCheck } from 'react-icons/fi';
-import { IoCarOutline } from 'react-icons/io5';
-import { MdPool, MdOutlineBalcony, MdOutlineStorefront } from 'react-icons/md';
 
 export default function PropertyAmenities({ amenities }) {
   if (!amenities?.length) return null;

@@ -1,5 +1,6 @@
+import { X, Star } from 'lucide-react';
 import { useState, useEffect } from 'react';
-import { FiX, FiStar } from 'react-icons/fi';
+
 import { reviewAPI, projectAPI, agentAPI, propertyAPI, vendorAPI } from '@/services/api';
 import toast from 'react-hot-toast';
 import { useAuth } from '@/context/AuthContext';
@@ -15,7 +16,7 @@ export default function WriteReviewModal({ isOpen, onClose, targetType, targetId
 
   useEffect(() => {
     if (!isOpen) return;
-    
+
     const fetchContextData = async () => {
       try {
         let list = [];
@@ -36,14 +37,14 @@ export default function WriteReviewModal({ isOpen, onClose, targetType, targetId
           const portfolio = venRes.data?.data?.portfolio || [];
           list = portfolio.map(p => p.title);
         }
-        
+
         list = [...new Set(list.filter(Boolean))];
         setProjectsList(list);
       } catch (err) {
         console.error('Failed to fetch context projects for review modal', err);
       }
     };
-    
+
     fetchContextData();
   }, [isOpen, targetType, targetId]);
 
@@ -85,7 +86,7 @@ export default function WriteReviewModal({ isOpen, onClose, targetType, targetId
         <div className="flex items-center justify-between p-6 border-b border-slate-100 dark:border-white/5">
           <h2 className="text-xl font-bold text-slate-900 dark:text-white">Write a Review</h2>
           <button onClick={onClose} className="p-2 hover:bg-slate-100 dark:hover:bg-slate-700 rounded-full text-slate-500 dark:text-[#B4BFBA] transition-colors">
-            <FiX size={20} />
+            <X size={20} />
           </button>
         </div>
 
@@ -104,7 +105,7 @@ export default function WriteReviewModal({ isOpen, onClose, targetType, targetId
                   onMouseLeave={() => setHoverRating(0)}
                   className="p-1 focus:outline-none transition-transform hover:scale-110"
                 >
-                  <FiStar
+                  <Star
                     size={36}
                     className={`${(hoverRating || rating) >= star ? 'fill-yellow-400 text-yellow-400' : 'text-slate-200 dark:text-slate-700 dark:text-[#B4BFBA]'}`}
                   />
@@ -112,7 +113,7 @@ export default function WriteReviewModal({ isOpen, onClose, targetType, targetId
               ))}
             </div>
           </div>
-          
+
           {projectsList.length > 0 && (
             <div className="mb-6">
               <label htmlFor="project" className="block text-sm font-medium text-slate-700 dark:text-[#B4BFBA] mb-2 text-center">

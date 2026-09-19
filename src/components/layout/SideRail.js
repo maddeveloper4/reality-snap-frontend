@@ -1,10 +1,11 @@
 
 'use client';
+import { Search, Compass, Shield } from 'lucide-react';
 import Link from 'next/link';
 import { useRouter } from 'next/router';
 import { useAuth } from '@/context/AuthContext';
 import { useLanguage } from '@/context/LanguageContext';
-import { FiSearch, FiCompass, FiShield } from 'react-icons/fi';
+
 import AuctionIcon from '@/components/icons/AuctionIcon';
 import FavoritesIcon from '@/components/icons/FavoritesIcon';
 import MapsIcon from '@/components/icons/MapsIcon';
@@ -19,7 +20,7 @@ export function getRailItems(user) {
   const role = user?.role || 'buyer';
 
   const defaultItems = [
-    { href: '/properties', key: 'common.search', label: 'Search', icon: FiSearch },
+    { href: '/properties', key: 'common.search', label: 'Search', icon: Search },
 
     { href: '/auction', key: 'nav.auction', label: 'Auction', icon: AuctionIcon },
     { href: '/saved', key: 'nav.favorites', label: 'Favorites', icon: FavoritesIcon },
@@ -29,19 +30,19 @@ export function getRailItems(user) {
 
   if (['admin', 'moderator', 'content_manager'].includes(role)) {
     return [
-      { href: '/properties', key: 'common.search', label: 'Search', icon: FiSearch },
+      { href: '/properties', key: 'common.search', label: 'Search', icon: Search },
 
       { href: '/auction', key: 'nav.auction', label: 'Auction', icon: AuctionIcon },
       { href: '/properties?view=map', key: 'nav.maps', label: 'Maps', icon: MapsIcon },
       { href: '/magazine', key: 'nav.magazine', label: 'Magazine', icon: MagazineIcon },
-      { href: '/admin', key: 'nav.adminPanel', label: 'Admin', icon: FiShield },
+      { href: '/admin', key: 'nav.adminPanel', label: 'Admin', icon: Shield },
     ];
   }
 
   if (['owner', 'agent'].includes(role)) {
     return [
-      { href: '/dashboard', key: 'nav.dashboard', label: 'Dashboard', icon: FiSearch },
-      { href: '/dashboard/listings', key: 'nav.myProperties', label: 'Properties', icon: FiCompass },
+      { href: '/dashboard', key: 'nav.dashboard', label: 'Dashboard', icon: Search },
+      { href: '/dashboard/listings', key: 'nav.myProperties', label: 'Properties', icon: Compass },
       { href: '/dashboard/leads', key: 'nav.leads', label: 'Leads', icon: FavoritesIcon },
       { href: '/properties?view=map', key: 'nav.maps', label: 'Maps', icon: MapsIcon },
       { href: '/magazine', key: 'nav.magazine', label: 'Magazine', icon: MagazineIcon },
@@ -51,7 +52,7 @@ export function getRailItems(user) {
 
   if (role === 'builder') {
     return [
-      { href: '/dashboard', key: 'nav.dashboard', label: 'Dashboard', icon: FiSearch },
+      { href: '/dashboard', key: 'nav.dashboard', label: 'Dashboard', icon: Search },
 
       { href: '/dashboard/leads', key: 'nav.leads', label: 'Leads', icon: FavoritesIcon },
       { href: '/properties?view=map', key: 'nav.maps', label: 'Maps', icon: MapsIcon },
@@ -62,8 +63,8 @@ export function getRailItems(user) {
 
   if (role === 'vendor') {
     return [
-      { href: '/dashboard', key: 'nav.dashboard', label: 'Dashboard', icon: FiSearch },
-      { href: '/dashboard/vendor-listings', key: 'nav.myServices', label: 'Services', icon: FiCompass },
+      { href: '/dashboard', key: 'nav.dashboard', label: 'Dashboard', icon: Search },
+      { href: '/dashboard/vendor-listings', key: 'nav.myServices', label: 'Services', icon: Compass },
       { href: '/dashboard/leads', key: 'nav.leads', label: 'Inquiries', icon: FavoritesIcon },
       { href: '/magazine', key: 'nav.magazine', label: 'Magazine', icon: MagazineIcon },
       { href: '/auction', key: 'nav.auction', label: 'Auction', icon: AuctionIcon },
@@ -77,7 +78,7 @@ export default function SideRail() {
   const router = useRouter();
   const { user } = useAuth();
   const { t } = useLanguage();
-  
+
   const items = getRailItems(user);
 
   return (

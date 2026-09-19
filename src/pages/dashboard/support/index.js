@@ -1,10 +1,9 @@
+import { Plus, MessageSquare, Clock, CheckCircle } from 'lucide-react';
 import { useState, useEffect } from 'react';
 import Link from 'next/link';
 import { useRouter } from 'next/router';
 import { useAuth } from '@/context/AuthContext';
 import { supportAPI } from '@/services/api';
-
-import { FiPlus, FiMessageSquare, FiClock, FiCheckCircle } from 'react-icons/fi';
 
 export default function SupportDashboard() {
   const router = useRouter();
@@ -46,8 +45,7 @@ export default function SupportDashboard() {
   return (
     <div className="min-h-screen bg-slate-50 dark:bg-[var(--background)]">
       <div className="flex flex-col lg:flex-row gap-8 px-4 lg:px-8 py-8 max-w-7xl mx-auto">
-        
-        
+
         <main className="flex-1 p-6 lg:p-8 bg-white dark:bg-[#14223A] rounded-2xl border border-slate-200 dark:border-white/5">
           <div className="flex justify-between items-center mb-8">
             <div>
@@ -55,7 +53,7 @@ export default function SupportDashboard() {
               <p className="text-sm text-slate-500 dark:text-[#B4BFBA]">Manage your support tickets and inquiries.</p>
             </div>
             <Link href="/dashboard/support/new" className="flex items-center gap-2 px-4 py-2 bg-brand-600 text-white rounded-lg text-sm font-medium hover:bg-brand-700 transition-colors">
-              <FiPlus /> New Ticket
+              <Plus /> New Ticket
             </Link>
           </div>
 
@@ -70,7 +68,7 @@ export default function SupportDashboard() {
                   <div className="flex justify-between items-start">
                     <div className="flex gap-4">
                       <div className={`p-3 rounded-xl ${ticket.status === 'resolved' || ticket.status === 'closed' ? 'bg-green-50 text-green-600' : 'bg-brand-50 text-brand-600'}`}>
-                        {ticket.status === 'resolved' || ticket.status === 'closed' ? <FiCheckCircle size={20} /> : <FiMessageSquare size={20} />}
+                        {ticket.status === 'resolved' || ticket.status === 'closed' ? <CheckCircle size={20} /> : <MessageSquare size={20} />}
                       </div>
                       <div>
                         <h3 className="font-bold text-slate-900 dark:text-[#F5F7F6] mb-1">{ticket.subject}</h3>
@@ -78,7 +76,7 @@ export default function SupportDashboard() {
                           <span className="capitalize bg-slate-100 dark:bg-slate-700 px-2 py-0.5 rounded text-slate-600 dark:text-[#B4BFBA]">
                             {ticket.category?.replace(/_/g, ' ')}
                           </span>
-                          <span className="flex items-center gap-1"><FiClock size={12} /> {new Date(ticket.updatedAt).toLocaleDateString()}</span>
+                          <span className="flex items-center gap-1"><Clock size={12} /> {new Date(ticket.updatedAt).toLocaleDateString()}</span>
                         </div>
                       </div>
                     </div>
@@ -92,7 +90,7 @@ export default function SupportDashboard() {
           ) : (
             <div className="text-center py-16 bg-slate-50 dark:bg-[#14223A] rounded-xl border border-dashed border-slate-200 dark:border-white/5">
               <div className="w-16 h-16 bg-white dark:bg-[#14223A] rounded-full flex items-center justify-center mx-auto mb-4 shadow-sm">
-                <FiMessageSquare className="text-slate-400" size={24} />
+                <MessageSquare className="text-slate-400" size={24} />
               </div>
               <h3 className="text-lg font-bold text-slate-900 dark:text-[#F5F7F6] mb-2">No support tickets</h3>
               <p className="text-slate-500 dark:text-[#B4BFBA] text-sm mb-6 max-w-md mx-auto">You haven't opened any support tickets yet. Need help with a listing or your account?</p>

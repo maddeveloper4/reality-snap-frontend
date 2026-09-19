@@ -1,19 +1,20 @@
+import { Star, Trash2, Edit2, AlertCircle, MessageSquare, Send, CornerDownRight } from 'lucide-react';
 import { useEffect, useState } from 'react';
 import { useRouter } from 'next/router';
 import { useAuth } from '@/context/AuthContext';
 import Navbar from '@/components/layout/Navbar';
 import { reviewAPI, builderAPI, vendorAPI, agentAPI } from '@/services/api';
 import toast from 'react-hot-toast';
-import { FiStar, FiTrash2, FiEdit2, FiAlertCircle, FiMessageSquare, FiSend, FiCornerDownRight } from 'react-icons/fi';
+
 import WriteReviewModal from '@/components/reviews/WriteReviewModal';
 
 export default function DashboardReviews() {
   const router = useRouter();
   const { user, loading: authLoading } = useAuth();
-  
+
   const [reviews, setReviews] = useState([]);
   const [loading, setLoading] = useState(true);
-  
+
   // For buyers editing a review
   const [editReviewModal, setEditReviewModal] = useState({ isOpen: false, review: null });
 
@@ -65,7 +66,7 @@ export default function DashboardReviews() {
         setLoading(false);
         return;
       }
-      
+
       const params = { targetType: user.role, targetId };
       const { data } = await reviewAPI.getAll(params);
       setReviews(data.data || []);
@@ -114,7 +115,7 @@ export default function DashboardReviews() {
   return (
     <div className="min-h-screen bg-slate-50 dark:bg-[#14223A] flex flex-col">
       <div className="flex-1 max-w-7xl w-full mx-auto flex flex-col md:flex-row">
-                
+
         <main className="flex-1 p-6 md:p-10 border-l border-slate-200 dark:border-white/5">
           <div className="max-w-5xl mx-auto">
             <div className="mb-8">
@@ -123,12 +124,12 @@ export default function DashboardReviews() {
                 {isBusiness ? 'Manage and monitor the feedback left by your customers.' : 'Manage all the reviews you have written on Realto.'}
               </p>
             </div>
-            
+
             {isBusiness && (
               <div className="grid grid-cols-1 sm:grid-cols-2 gap-6 mb-8">
                 <div className="bg-white dark:bg-[#14223A] rounded-2xl p-6 border border-slate-200 dark:border-white/5 shadow-sm flex items-center gap-4">
                   <div className="w-14 h-14 rounded-full bg-brand-50 flex items-center justify-center text-brand-600">
-                    <FiStar size={24} className="fill-brand-600" />
+                    <Star size={24} className="fill-brand-600" />
                   </div>
                   <div>
                     <p className="text-xs font-bold text-slate-500 dark:text-[#B4BFBA] uppercase tracking-wider">Average Rating</p>
@@ -137,7 +138,7 @@ export default function DashboardReviews() {
                 </div>
                 <div className="bg-white dark:bg-[#14223A] rounded-2xl p-6 border border-slate-200 dark:border-white/5 shadow-sm flex items-center gap-4">
                   <div className="w-14 h-14 rounded-full bg-blue-50 flex items-center justify-center text-blue-600">
-                    <FiStar size={24} />
+                    <Star size={24} />
                   </div>
                   <div>
                     <p className="text-xs font-bold text-slate-500 dark:text-[#B4BFBA] uppercase tracking-wider">Total Reviews</p>
@@ -150,7 +151,7 @@ export default function DashboardReviews() {
             <div className="space-y-4">
               {reviews.length === 0 ? (
                 <div className="bg-white dark:bg-[#14223A] rounded-2xl border border-slate-200 dark:border-white/5 p-10 text-center shadow-sm">
-                  <FiAlertCircle size={40} className="mx-auto text-slate-300 mb-4" />
+                  <AlertCircle size={40} className="mx-auto text-slate-300 mb-4" />
                   <p className="text-slate-500 dark:text-[#B4BFBA] font-medium">No reviews found.</p>
                 </div>
               ) : (
@@ -176,7 +177,7 @@ export default function DashboardReviews() {
                             <div className="flex items-center gap-2 mt-1">
                               <div className="flex items-center">
                                 {[1, 2, 3, 4, 5].map((star) => (
-                                  <FiStar 
+                                  <Star 
                                     key={star} 
                                     className={`w-3.5 h-3.5 ${star <= review.rating ? 'fill-amber-400 text-amber-400' : 'fill-slate-100 text-slate-200 dark:fill-slate-700 dark:text-slate-700'}`} 
                                   />
@@ -188,7 +189,7 @@ export default function DashboardReviews() {
                             </div>
                           </div>
                         </div>
-                        
+
                         {!isBusiness && review.targetType && (
                            <div className="text-right">
                              <span className="text-[10px] font-bold text-slate-400 uppercase tracking-wider block mb-1">Reviewed</span>
@@ -198,10 +199,10 @@ export default function DashboardReviews() {
                            </div>
                         )}
                       </div>
-                      
+
                       <h3 className="font-bold text-lg text-slate-900 dark:text-[#F5F7F6] mb-2">{review.title}</h3>
                       <p className="text-slate-600 dark:text-[#B4BFBA] text-sm leading-relaxed mb-4">{review.comment}</p>
-                      
+
                       {/* Extra Meta Info from Backend */}
                       {(review.project || review.completedDate) && (
                         <div className="flex flex-wrap gap-4 mb-4 bg-slate-50 dark:bg-[#101D33] p-3 rounded-xl border border-slate-100 dark:border-white/5">
@@ -221,7 +222,7 @@ export default function DashboardReviews() {
                           )}
                         </div>
                       )}
-                      
+
                       <div className="flex flex-wrap gap-2 mb-4">
                         {review.pros?.map((pro, i) => (
                           <span key={`pro-${i}`} className="text-xs font-medium bg-emerald-50 text-emerald-700 border border-emerald-100 px-2.5 py-1 rounded-full">
@@ -244,7 +245,7 @@ export default function DashboardReviews() {
                                 {review.reply.repliedBy?.avatar ? (
                                   <img src={review.reply.repliedBy.avatar} alt="avatar" className="w-5 h-5 rounded-full object-cover border border-[#0E9B00]/20" />
                                 ) : (
-                                  <FiCornerDownRight size={14} className="text-[#0E9B00]" />
+                                  <CornerDownRight size={14} className="text-[#0E9B00]" />
                                 )}
                                 <span className="text-[12px] font-bold text-[#0E9B00] uppercase tracking-wide">
                                   {isBusiness ? 'Your Reply' : `Reply from ${review.reply.repliedBy?.name || 'Business'}`}
@@ -277,7 +278,7 @@ export default function DashboardReviews() {
                                   disabled={submittingReply || !replyText.trim()}
                                   className="flex items-center gap-2 px-4 py-1.5 bg-[#0E9B00] hover:bg-green-700 text-white text-[13px] font-bold rounded-lg transition-colors disabled:opacity-50"
                                 >
-                                  {submittingReply ? <span className="w-3.5 h-3.5 border-2 border-white/30 border-t-white rounded-full animate-spin" /> : <FiSend size={13} />}
+                                  {submittingReply ? <span className="w-3.5 h-3.5 border-2 border-white/30 border-t-white rounded-full animate-spin" /> : <Send size={13} />}
                                   Post Reply
                                 </button>
                               </div>
@@ -287,7 +288,7 @@ export default function DashboardReviews() {
                               onClick={() => { setReplyingTo(review._id); setReplyText(''); }}
                               className="flex items-center gap-2 text-[13px] font-bold text-[#0E9B00] hover:underline transition-colors"
                             >
-                              <FiMessageSquare size={14} /> Reply to this review
+                              <MessageSquare size={14} /> Reply to this review
                             </button>
                           ) : null}
                         </div>
@@ -300,13 +301,13 @@ export default function DashboardReviews() {
                             onClick={() => setEditReviewModal({ isOpen: true, review })}
                             className="flex items-center justify-center gap-2 px-4 py-2 bg-slate-50 dark:bg-[#14223A]/50 hover:bg-slate-100 dark:bg-slate-700 dark:hover:bg-slate-600 text-slate-700 dark:text-[#B4BFBA] rounded-xl text-sm font-bold transition-colors w-full"
                           >
-                            <FiEdit2 size={16} /> Edit
+                            <Edit2 size={16} /> Edit
                           </button>
                           <button 
                             onClick={() => handleDelete(review._id)}
                             className="flex items-center justify-center gap-2 px-4 py-2 bg-rose-50 hover:bg-rose-100 text-rose-600 rounded-xl text-sm font-bold transition-colors w-full"
                           >
-                            <FiTrash2 size={16} /> Delete
+                            <Trash2 size={16} /> Delete
                           </button>
                         </div>
                       )}

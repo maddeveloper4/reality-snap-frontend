@@ -1,3 +1,4 @@
+import { MapPin, Heart, Search, FileText, Map, X, Shield, Home, Star, CheckCircle, Layers, Clock, Box, ArrowLeft, ArrowRight, Phone, Download } from 'lucide-react';
 import { useState, useEffect } from 'react';
 import { useRouter } from 'next/router';
 import Head from 'next/head';
@@ -6,12 +7,6 @@ import { projectAPI, reviewAPI, aiAPI } from '@/services/api';
 import { useAuth } from '@/context/AuthContext';
 import { formatPrice } from '@/utils/cn';
 import toast from 'react-hot-toast';
-import {
-  FiMapPin, FiHeart, FiSearch, FiFileText, FiMap, FiX, FiShield,
-  FiHome, FiStar, FiCheckCircle, FiLayers, FiClock, FiBox, FiArrowLeft, FiArrowRight, FiPhone, FiDownload
-} from 'react-icons/fi';
-
-
 
 const PropertyMap = dynamic(() => import('@/components/map/PropertyMap'), {
   ssr: false,
@@ -22,18 +17,18 @@ export default function ProjectDetailPage() {
   const router = useRouter();
   const { id } = router.query;
   const { user } = useAuth();
-  
+
   const [project, setProject] = useState(null);
   const [reviews, setReviews] = useState([]);
   const [loading, setLoading] = useState(true);
   const [showVisitModal, setShowVisitModal] = useState(false);
   const [isReviewModalOpen, setIsReviewModalOpen] = useState(false);
   const [visitForm, setVisitForm] = useState({ name: '', email: '', phone: '', preferredDate: '', preferredTimeSlot: '', notes: '' });
-  
+
   const [aiReport, setAiReport] = useState(null);
   const [reportLoading, setReportLoading] = useState(false);
   const [comparableProjects, setComparableProjects] = useState([]);
-  
+
   const [activeMediaTab, setActiveMediaTab] = useState('photos');
   const [activeImageIndex, setActiveImageIndex] = useState(0);
   const [showMapModal, setShowMapModal] = useState(false);
@@ -72,7 +67,7 @@ export default function ProjectDetailPage() {
         console.warn('Failed to load reviews:', reviewErr);
         setReviews([]);
       }
-      
+
       fetchAiReport(id);
 
       projectAPI.getComparable(id).then(res => {
@@ -135,16 +130,16 @@ export default function ProjectDetailPage() {
 
       <div className="bg-white dark:bg-[var(--rt-bg-page)] min-h-screen pb-20">
         <div className="w-full px-6 pt-8">
-          
+
           {/* Header */}
           <div className="mb-6 flex flex-col md:flex-row justify-between items-start md:items-center">
             <div>
               <button onClick={() => router.back()} className="flex items-center gap-2 text-sm font-bold text-[#1D293D] dark:text-[var(--rt-text-primary)] hover:text-[#0E9B00] transition-colors mb-4">
-                <FiArrowLeft size={16} /> Back
+                <ArrowLeft size={16} /> Back
               </button>
               <div className="flex items-center gap-3 mb-2">
                 <span className={`px-3 py-1 text-xs rounded-full font-bold uppercase tracking-wider ${project.status === 'ready_to_move' || project.status === 'completed' ? 'bg-[#ECFCE6] text-[#0E9B00]' : project.status === 'under_construction' || project.status === 'ongoing' ? 'bg-blue-100 text-blue-700' : 'bg-amber-100 text-amber-700'}`}>{project.status.replace(/_/g, ' ')}</span>
-                {project.reraNumber && <span className="px-3 py-1 text-xs rounded-full bg-slate-200 dark:bg-slate-700 text-slate-700 dark:text-[#B4BFBA] font-bold flex items-center gap-1"><FiShield size={12} /> RERA: {project.reraNumber}</span>}
+                {project.reraNumber && <span className="px-3 py-1 text-xs rounded-full bg-slate-200 dark:bg-slate-700 text-slate-700 dark:text-[#B4BFBA] font-bold flex items-center gap-1"><Shield size={12} /> RERA: {project.reraNumber}</span>}
               </div>
               <h1 className="text-3xl font-bold text-[#1D293D] dark:text-[var(--rt-text-primary)] mb-1">{project.name}</h1>
               {project.builder && <p className="text-sm font-medium text-[#626A78] dark:text-[var(--rt-text-secondary)]">by {project.builder.name}</p>}
@@ -158,7 +153,7 @@ export default function ProjectDetailPage() {
                 <img src={project.media[activeImageIndex]?.url} className="w-full h-full object-cover" />
               ) : (
                 <div className="w-full h-full bg-slate-200 dark:bg-slate-700 flex items-center justify-center text-slate-400">
-                  <FiHome size={64} />
+                  <Home size={64} />
                 </div>
               )}
             </div>
@@ -166,7 +161,7 @@ export default function ProjectDetailPage() {
             <div className="flex items-center gap-6 mb-6 px-2 border-b border-slate-200 dark:border-white/5">
               <div 
                 className="flex items-center gap-2 text-[13px] font-extrabold pb-3 cursor-pointer transition-colors text-[#1D293D] dark:text-[var(--rt-text-primary)] border-b-[3px] border-[#1D293D] dark:border-[var(--rt-text-primary)]">
-                <FiBox size={16} /> Gallery ({project.media?.length || 0})
+                <Box size={16} /> Gallery ({project.media?.length || 0})
               </div>
             </div>
 
@@ -176,7 +171,7 @@ export default function ProjectDetailPage() {
                   <button 
                     onClick={() => setActiveImageIndex(prev => (prev > 0 ? prev - 1 : project.media.length - 1))}
                     className="w-10 h-10 shrink-0 rounded-full bg-[#E9ECEF] hover:bg-slate-300 flex items-center justify-center text-slate-500 dark:text-[#B4BFBA] transition-colors">
-                    <FiArrowLeft size={18} />
+                    <ArrowLeft size={18} />
                   </button>
                 )}
                 <div className="flex-1 grid grid-cols-4 gap-4 overflow-hidden h-[80px] md:h-[120px]">
@@ -194,7 +189,7 @@ export default function ProjectDetailPage() {
                   <button 
                     onClick={() => setActiveImageIndex(prev => (prev < project.media.length - 1 ? prev + 1 : 0))}
                     className="w-10 h-10 shrink-0 rounded-full bg-[#032D60] hover:bg-[#021d3d] flex items-center justify-center text-white shadow-md transition-colors">
-                    <FiArrowRight size={18} />
+                    <ArrowRight size={18} />
                   </button>
                 )}
               </div>
@@ -204,7 +199,7 @@ export default function ProjectDetailPage() {
           {/* Main Layout */}
           <div className="grid lg:grid-cols-3 gap-8">
             <div className="lg:col-span-2 space-y-8">
-              
+
               {/* Description */}
               <div className="bg-white dark:bg-[#14223A] rounded-[20px] p-6 shadow-[0_2px_10px_rgba(0,0,0,0.03)] border border-slate-100 dark:border-white/5/50">
                 <h2 className="text-xl font-bold text-[#1D293D] dark:text-[var(--rt-text-primary)] mb-4">About Project</h2>
@@ -214,21 +209,21 @@ export default function ProjectDetailPage() {
                 <div className="grid sm:grid-cols-3 gap-4 border-t border-slate-100 dark:border-white/5 pt-6">
                   {project.totalUnits && (
                     <div className="text-center">
-                      <FiHome className="mx-auto text-[#0E9B00] mb-2" size={24} />
+                      <Home className="mx-auto text-[#0E9B00] mb-2" size={24} />
                       <div className="text-xl font-extrabold text-[#1D293D] dark:text-[var(--rt-text-primary)]">{project.totalUnits}</div>
                       <div className="text-[11px] font-bold text-[#626A78] dark:text-[var(--rt-text-secondary)] uppercase mt-1">Total Units</div>
                     </div>
                   )}
                   {project.totalTowers && (
                     <div className="text-center border-l border-slate-100 dark:border-white/5">
-                      <FiLayers className="mx-auto text-[#0E9B00] mb-2" size={24} />
+                      <Layers className="mx-auto text-[#0E9B00] mb-2" size={24} />
                       <div className="text-xl font-extrabold text-[#1D293D] dark:text-[var(--rt-text-primary)]">{project.totalTowers}</div>
                       <div className="text-[11px] font-bold text-[#626A78] dark:text-[var(--rt-text-secondary)] uppercase mt-1">Towers</div>
                     </div>
                   )}
                   {project.totalFloors && (
                     <div className="text-center border-l border-slate-100 dark:border-white/5">
-                      <FiLayers className="mx-auto text-[#0E9B00] mb-2" size={24} />
+                      <Layers className="mx-auto text-[#0E9B00] mb-2" size={24} />
                       <div className="text-xl font-extrabold text-[#1D293D] dark:text-[var(--rt-text-primary)]">{project.totalFloors}</div>
                       <div className="text-[11px] font-bold text-[#626A78] dark:text-[var(--rt-text-secondary)] uppercase mt-1">Floors</div>
                     </div>
@@ -274,7 +269,7 @@ export default function ProjectDetailPage() {
                 <h3 className="text-lg font-extrabold text-[#1D293D] dark:text-[var(--rt-text-primary)] mb-4">Location</h3>
                 {project.address && (
                   <p className="text-sm text-[#626A78] dark:text-[var(--rt-text-secondary)] leading-relaxed mb-6 flex items-center gap-2">
-                    <FiMapPin className="text-[#0E9B00]" /> {[project.address.locality, project.address.city, project.address.state].filter(Boolean).join(', ')}
+                    <MapPin className="text-[#0E9B00]" /> {[project.address.locality, project.address.city, project.address.state].filter(Boolean).join(', ')}
                   </p>
                 )}
                 <div className="bg-white dark:bg-[#14223A] rounded-2xl overflow-hidden shadow-sm border border-slate-100 dark:border-white/5 p-2 relative">
@@ -288,7 +283,7 @@ export default function ProjectDetailPage() {
                   </div>
                   <div className="mt-4">
                     <button onClick={() => setShowMapModal(true)} className="w-full py-3.5 bg-[#0E9B00] text-white font-bold text-sm rounded-xl shadow-[0_4px_14px_rgba(14,155,0,0.25)] hover:bg-[#0c8a00] transition-colors flex items-center justify-center gap-2">
-                      <FiMap /> Open full map
+                      <Map /> Open full map
                     </button>
                   </div>
                 </div>
@@ -297,8 +292,8 @@ export default function ProjectDetailPage() {
               {/* AI Report */}
               <div className="bg-white dark:bg-[#14223A] rounded-[20px] shadow-[0_2px_10px_rgba(0,0,0,0.03)] border border-slate-100 dark:border-white/5 p-6 md:p-8 relative overflow-hidden">
                 <div className="absolute top-0 right-0 w-48 h-48 bg-[#0E9B00] opacity-5 rounded-full blur-3xl -mr-10 -mt-10 z-0"></div>
-                <h3 className="text-lg font-extrabold text-[#1D293D] dark:text-[var(--rt-text-primary)] mb-6 flex items-center gap-2 relative z-10"><FiStar className="text-[#0E9B00]" /> AI Insights</h3>
-                
+                <h3 className="text-lg font-extrabold text-[#1D293D] dark:text-[var(--rt-text-primary)] mb-6 flex items-center gap-2 relative z-10"><Star className="text-[#0E9B00]" /> AI Insights</h3>
+
                 {reportLoading ? (
                   <div className="animate-pulse space-y-3 relative z-10">
                     <div className="h-4 bg-slate-200 dark:bg-slate-700 rounded w-full"></div>
@@ -311,7 +306,7 @@ export default function ProjectDetailPage() {
                       <div className="text-[#626A78] dark:text-[var(--rt-text-secondary)] mb-1 font-bold text-sm">Investment Score</div>
                     </div>
                     <p className="text-[15px] text-[#4B566B] dark:text-[var(--rt-text-secondary)] mb-8 leading-relaxed italic border-l-4 border-[#0E9B00]/30 pl-5 py-1">"{aiReport.aiSummary}"</p>
-                    
+
                     <div className="grid grid-cols-2 md:grid-cols-4 gap-4 text-center mb-8">
                       <div className="bg-[#F8F9FA] dark:bg-[var(--rt-bg-input)] p-4 rounded-xl border border-slate-200 dark:border-white/5">
                         <p className="text-[10px] uppercase font-bold text-[#626A78] dark:text-[var(--rt-text-tertiary)] mb-1.5 tracking-wider">Infrastructure</p>
@@ -330,14 +325,14 @@ export default function ProjectDetailPage() {
                         <p className="text-sm font-extrabold text-amber-600 leading-tight line-clamp-2" title={aiReport.growthProspects}>{aiReport.growthProspects?.split(' ')[0] || 'High'}</p>
                       </div>
                     </div>
-                    
+
                     {aiReport.highlights && aiReport.highlights.length > 0 && (
                       <div className="bg-[#ECFCE6]/40 dark:bg-[var(--rt-green-surface)] rounded-xl p-5 border border-[#ECFCE6] dark:border-white/5">
                         <h4 className="text-[11px] font-bold text-[#0E9B00] uppercase tracking-wider mb-3">Key Highlights</h4>
                         <ul className="space-y-2.5">
                           {aiReport.highlights.map((h, i) => (
                             <li key={i} className="text-[14px] text-[#1D293D] dark:text-[var(--rt-text-primary)] flex items-start gap-3 font-medium">
-                              <span className="text-[#0E9B00] mt-1 shrink-0"><FiCheckCircle size={14} /></span>
+                              <span className="text-[#0E9B00] mt-1 shrink-0"><CheckCircle size={14} /></span>
                               <span>{h}</span>
                             </li>
                           ))}
@@ -352,7 +347,7 @@ export default function ProjectDetailPage() {
 
             {/* Right Column (Sidebar) */}
             <div className="space-y-6 sticky top-24 self-start">
-              
+
               <div className="bg-white dark:bg-[#14223A] rounded-[20px] shadow-[0_2px_10px_rgba(0,0,0,0.03)] border border-slate-100 dark:border-white/5/50 p-6 md:p-8">
                 {project.configurations?.length > 0 && (
                   <div className="mb-6 pb-6 border-b border-slate-100 dark:border-white/5">
@@ -362,7 +357,7 @@ export default function ProjectDetailPage() {
                     </p>
                   </div>
                 )}
-                
+
                 <h3 className="text-[15px] font-extrabold text-[#1D293D] dark:text-[var(--rt-text-primary)] mb-4">Interested in {project.name}?</h3>
                 <div className="space-y-3">
                   <button onClick={() => setShowVisitModal(true)} className="w-full bg-[#0E9B00] text-white font-bold rounded-xl py-3.5 hover:bg-[#0F7715] transition-colors shadow-md">
@@ -370,7 +365,7 @@ export default function ProjectDetailPage() {
                   </button>
                   {project.builder?.contactInfo?.phone && (
                     <a href={`tel:${project.builder.contactInfo.phone}`} className="w-full bg-white dark:bg-[#14223A] border border-slate-200 dark:border-white/5 text-[#1D293D] dark:text-[var(--rt-text-primary)] font-bold rounded-xl py-3.5 flex items-center justify-center gap-2 hover:bg-slate-50 dark:bg-[#14223A]/50 transition-colors">
-                      <FiPhone size={16} /> Contact Builder
+                      <Phone size={16} /> Contact Builder
                     </a>
                   )}
 
@@ -383,7 +378,7 @@ export default function ProjectDetailPage() {
                     {downloadingBrochure ? (
                       <><span className="w-4 h-4 border-2 border-[#0E9B00]/30 border-t-[#0E9B00] rounded-full animate-spin" /> Downloading...</>
                     ) : (
-                      <><FiDownload size={16} /> Download Brochure</>
+                      <><Download size={16} /> Download Brochure</>
                     )}
                   </button>
                 </div>
@@ -391,7 +386,7 @@ export default function ProjectDetailPage() {
 
               {project.timeline?.length > 0 && (
                 <div className="bg-white dark:bg-[#14223A] rounded-[20px] shadow-[0_2px_10px_rgba(0,0,0,0.03)] border border-slate-100 dark:border-white/5/50 p-6">
-                  <h3 className="text-[15px] font-extrabold text-[#1D293D] dark:text-[var(--rt-text-primary)] mb-6 flex items-center gap-2"><FiClock /> Timeline</h3>
+                  <h3 className="text-[15px] font-extrabold text-[#1D293D] dark:text-[var(--rt-text-primary)] mb-6 flex items-center gap-2"><Clock /> Timeline</h3>
                   <div className="space-y-0 relative before:absolute before:inset-0 before:ml-2 before:-translate-x-px md:before:mx-auto md:before:translate-x-0 before:h-full before:w-0.5 before:bg-gradient-to-b before:from-transparent before:via-slate-200 before:to-transparent">
                     {project.timeline.map((item, i) => (
                       <div key={i} className="relative flex items-center justify-between md:justify-normal md:odd:flex-row-reverse group is-active py-3">
@@ -416,7 +411,7 @@ export default function ProjectDetailPage() {
           <div className="bg-white dark:bg-[#14223A] w-full h-full max-w-6xl rounded-2xl overflow-hidden shadow-2xl relative flex flex-col">
             <div className="flex justify-between items-center p-4 border-b border-slate-100 dark:border-white/5">
               <h3 className="font-bold text-lg">Project Location</h3>
-              <button onClick={() => setShowMapModal(false)} className="p-2 hover:bg-slate-100 dark:bg-[#14223A] rounded-full transition-colors"><FiX size={24} /></button>
+              <button onClick={() => setShowMapModal(false)} className="p-2 hover:bg-slate-100 dark:bg-[#14223A] rounded-full transition-colors"><X size={24} /></button>
             </div>
             <div className="flex-1 relative z-0">
               <PropertyMap

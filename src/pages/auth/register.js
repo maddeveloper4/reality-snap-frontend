@@ -1,3 +1,4 @@
+import { User, Mail, Lock, Phone, Eye, EyeOff } from 'lucide-react';
 import { useState } from 'react';
 import Link from 'next/link';
 import { useRouter } from 'next/router';
@@ -5,7 +6,7 @@ import { useAuth } from '@/context/AuthContext';
 import { GoogleLogin } from '@react-oauth/google';
 import { authAPI } from '@/services/api';
 import toast from 'react-hot-toast';
-import { FiUser, FiMail, FiLock, FiPhone, FiEye, FiEyeOff } from 'react-icons/fi';
+
 import Logo from '@/components/layout/Logo';
 
 const roles = [
@@ -45,10 +46,10 @@ export default function RegisterPage() {
     try {
       const res = await authAPI.googleAuth({ credential: credentialResponse.credential, role: formData.role });
       const data = res.data.data;
-      
+
       localStorage.setItem('token', data.accessToken);
       if (data.refreshToken) localStorage.setItem('refreshToken', data.refreshToken);
-      
+
       toast.success('Registration successful with Google!');
       window.location.href = data.user.role === 'buyer' ? '/properties?listingType=sale' : '/dashboard';
     } catch (err) {
@@ -96,31 +97,31 @@ export default function RegisterPage() {
             <div>
               <label className="block text-sm font-medium text-slate-700 dark:text-[#B4BFBA] mb-1">Full Name <span className="text-red-500">*</span></label>
               <div className="relative">
-                <FiUser className="absolute left-3 top-1/2 -translate-y-1/2 text-slate-400" />
+                <User className="absolute left-3 top-1/2 -translate-y-1/2 text-slate-400" />
                 <input name="name" minLength={2} value={formData.name} onChange={handleChange} required placeholder="Full Name" className="w-full pl-10 pr-4 py-3 rounded-xl border border-slate-200 dark:border-white/5 bg-white dark:bg-[var(--card)] text-slate-900 dark:text-[#F5F7F6] focus:ring-2 focus:ring-brand-500 outline-none" />
               </div>
             </div>
             <div>
               <label className="block text-sm font-medium text-slate-700 dark:text-[#B4BFBA] mb-1">Email Address <span className="text-red-500">*</span></label>
               <div className="relative">
-                <FiMail className="absolute left-3 top-1/2 -translate-y-1/2 text-slate-400" />
+                <Mail className="absolute left-3 top-1/2 -translate-y-1/2 text-slate-400" />
                 <input name="email" type="email" value={formData.email} onChange={handleChange} required placeholder="Email Address" className="w-full pl-10 pr-4 py-3 rounded-xl border border-slate-200 dark:border-white/5 bg-white dark:bg-[var(--card)] text-slate-900 dark:text-[#F5F7F6] focus:ring-2 focus:ring-brand-500 outline-none" />
               </div>
             </div>
             <div>
               <label className="block text-sm font-medium text-slate-700 dark:text-[#B4BFBA] mb-1">Phone Number</label>
               <div className="relative">
-                <FiPhone className="absolute left-3 top-1/2 -translate-y-1/2 text-slate-400" />
+                <Phone className="absolute left-3 top-1/2 -translate-y-1/2 text-slate-400" />
                 <input name="phone" type="tel" value={formData.phone} onChange={handleChange} placeholder="Phone Number" className="w-full pl-10 pr-4 py-3 rounded-xl border border-slate-200 dark:border-white/5 bg-white dark:bg-[var(--card)] text-slate-900 dark:text-[#F5F7F6] focus:ring-2 focus:ring-brand-500 outline-none" />
               </div>
             </div>
             <div>
               <label className="block text-sm font-medium text-slate-700 dark:text-[#B4BFBA] mb-1">Password <span className="text-red-500">*</span></label>
               <div className="relative">
-                <FiLock className="absolute left-3 top-1/2 -translate-y-1/2 text-slate-400" />
+                <Lock className="absolute left-3 top-1/2 -translate-y-1/2 text-slate-400" />
                 <input name="password" type={showPassword ? 'text' : 'password'} value={formData.password} onChange={handleChange} required minLength={6} placeholder="Password (min 6 characters)" className="w-full pl-10 pr-12 py-3 rounded-xl border border-slate-200 dark:border-white/5 bg-white dark:bg-[var(--card)] text-slate-900 dark:text-[#F5F7F6] focus:ring-2 focus:ring-brand-500 outline-none" />
                 <button type="button" onClick={() => setShowPassword(!showPassword)} className="absolute right-3 top-1/2 -translate-y-1/2 text-slate-400">
-                  {showPassword ? <FiEyeOff size={18} /> : <FiEye size={18} />}
+                  {showPassword ? <EyeOff size={18} /> : <Eye size={18} />}
                 </button>
               </div>
             </div>

@@ -1,14 +1,9 @@
+import { Search, MapPin, Star, ChevronDown, CheckCircle, Activity, Filter, X } from 'lucide-react';
 import { useState, useEffect } from 'react';
 import Link from 'next/link';
 import Head from 'next/head';
 import FloatingSearchBar from '@/components/common/FloatingSearchBar';
 import { builderAPI } from '@/services/api';
-
-
-import {
-  FiSearch, FiMapPin, FiStar, FiChevronDown, FiCheckCircle, FiActivity, FiFilter, FiX
-} from 'react-icons/fi';
-import { MdLocationOn } from 'react-icons/md';
 
 export default function BuildersPage() {
   const [builders, setBuilders] = useState([]);
@@ -60,7 +55,7 @@ export default function BuildersPage() {
               {/* Integrated Search Bar */}
               <FloatingSearchBar>
               <form onSubmit={(e) => { e.preventDefault(); setPage(1); fetchBuilders(); }} className="bg-white dark:bg-[#14223A] p-[24px] rounded-[16px] shadow-lg w-full max-w-[896px] flex flex-col md:flex-row items-center gap-4 mt-8">
-                
+
                 {/* Inputs Container */}
                 <div className="flex-1 flex items-center border border-slate-300 dark:border-white/5 rounded-[8px] h-[54px] w-full">
                   {/* City Dropdown */}
@@ -75,12 +70,12 @@ export default function BuildersPage() {
                       <option value="Bengaluru" className="bg-white dark:bg-[#14223A] text-slate-900 dark:text-[#F5F7F6]">Bengaluru</option>
                       <option value="Mumbai" className="bg-white dark:bg-[#14223A] text-slate-900 dark:text-[#F5F7F6]">Mumbai</option>
                     </select>
-                    <FiChevronDown className="absolute right-4 top-1/2 -translate-y-1/2 text-[#4B566B] dark:text-[#B4BFBA] pointer-events-none" size={20} />
+                    <ChevronDown className="absolute right-4 top-1/2 -translate-y-1/2 text-[#4B566B] dark:text-[#B4BFBA] pointer-events-none" size={20} />
                   </div>
 
                   {/* Search Input */}
                   <div className="flex-1 flex items-center px-4 relative h-full">
-                    <FiMapPin className="text-[#999999] mr-3 shrink-0" size={20} />
+                    <MapPin className="text-[#999999] mr-3 shrink-0" size={20} />
                     <input
                       type="text"
                       value={search}
@@ -90,7 +85,7 @@ export default function BuildersPage() {
                     />
                     {search && (
                       <button type="button" onClick={() => setSearch('')} className="absolute right-4 text-slate-400 hover:text-slate-600 focus:outline-none">
-                        <FiX size={20} />
+                        <X size={20} />
                       </button>
                     )}
                   </div>
@@ -98,9 +93,9 @@ export default function BuildersPage() {
 
                 {/* Search Button */}
                 <button type="submit" className="px-8 h-[54px] bg-[#0E9B00] text-white text-[16px] font-bold rounded-[8px] hover:bg-[#0F7715] transition-colors flex items-center justify-center gap-2 shrink-0 w-full md:w-auto">
-                  <FiSearch size={20} strokeWidth={2.5} /> Search
+                  <Search size={20} strokeWidth={2.5} /> Search
                 </button>
-                
+
               </form>
               </FloatingSearchBar>
             </div>
@@ -147,23 +142,23 @@ export default function BuildersPage() {
                       <h3 className="text-[20px] font-bold text-[#091638] dark:text-[#F5F7F6] mb-2 truncate">{builder.name}</h3>
 
                       <div className="flex items-center gap-2 text-[14px] text-[#091638] dark:text-[#B4BFBA] mb-4">
-                        <FiStar className="text-[#FFB800] fill-[#FFB800]" size={18} />
+                        <Star className="text-[#FFB800] fill-[#FFB800]" size={18} />
                         <span className="font-bold">{builder.rating?.toFixed(1) || '0.0'}</span>
                         <span className="text-[#626A78]">({builder.reviewCount || 0} Reviews)</span>
                       </div>
 
                       <div className="flex items-center gap-2 text-[15px] text-[#091638] dark:text-[#F5F7F6] font-semibold mb-5 truncate">
-                        <MdLocationOn className="text-[#0E9B00] shrink-0" size={20} />
+                        <MapPin className="text-[#0E9B00] shrink-0" size={20} />
                         {builder.city || 'Location not specified'}
                       </div>
 
                       <div className="flex gap-2 text-[14px] text-[#091638] font-medium">
                         <div className="flex items-center gap-1.5 px-3 py-1.5 bg-[#F2FCEE] rounded-full">
-                          <FiCheckCircle className="fill-[#1D293D] text-white" size={18} />
+                          <CheckCircle className="fill-[#1D293D] text-white" size={18} />
                           Projects: {builder.completedProjects || 0}
                         </div>
                         <div className="flex items-center gap-1.5 px-3 py-1.5 bg-[#F2FCEE] rounded-full">
-                          <FiCheckCircle className="fill-[#1D293D] text-white" size={18} />
+                          <CheckCircle className="fill-[#1D293D] text-white" size={18} />
                           Ongoing: {builder.ongoingProjects || 0}
                         </div>
                       </div>

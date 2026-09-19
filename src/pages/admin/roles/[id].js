@@ -1,10 +1,11 @@
+import { ArrowLeft, Save, Shield } from 'lucide-react';
 import { useState, useEffect } from 'react';
 import { useRouter } from 'next/router';
 import Link from 'next/link';
 import { adminAPI } from '@/services/api';
 import Navbar from '@/components/layout/Navbar';
 import AdminSidebar from '@/components/layout/AdminSidebar';
-import { FiArrowLeft, FiSave, FiShield } from 'react-icons/fi';
+
 import toast from 'react-hot-toast';
 
 const DEFAULT_PERMISSIONS = {
@@ -105,7 +106,7 @@ export default function AdminRoleEditor() {
   const handleSubmit = async (e) => {
     e.preventDefault();
     if (formData.isSystem) return toast.error('System roles cannot be modified');
-    
+
     setSaving(true);
     try {
       if (isNew) {
@@ -140,22 +141,22 @@ export default function AdminRoleEditor() {
       <Navbar />
       <div className="flex flex-col lg:flex-row">
         <AdminSidebar />
-        
+
         <main className="flex-1 p-6 lg:p-8 max-w-5xl mx-auto w-full">
           <div className="mb-6 flex items-center gap-4">
             <Link href="/admin/roles" className="w-10 h-10 rounded-full bg-white dark:bg-[#14223A] border border-slate-200 dark:border-white/5 flex items-center justify-center text-slate-500 dark:text-[#B4BFBA] hover:text-brand-600 hover:border-brand-200 transition-colors">
-              <FiArrowLeft />
+              <ArrowLeft />
             </Link>
             <div>
               <h1 className="text-2xl font-bold text-slate-900 dark:text-[#F5F7F6] flex items-center gap-2">
-                <FiShield className="text-brand-600" /> {isNew ? 'Create New Role' : 'Edit Role'}
+                <Shield className="text-brand-600" /> {isNew ? 'Create New Role' : 'Edit Role'}
               </h1>
               <p className="text-sm text-slate-500 dark:text-[#B4BFBA]">{isNew ? 'Define a new RBAC role and its permissions.' : 'Modify role details and access capabilities.'}</p>
             </div>
           </div>
 
           <form onSubmit={handleSubmit} className="space-y-6">
-            
+
             {/* General Info */}
             <div className="bg-white dark:bg-[#14223A] rounded-2xl border border-slate-200 dark:border-white/5 p-6 shadow-sm">
               <h3 className="text-lg font-bold text-slate-900 dark:text-[#F5F7F6] mb-4">Role Information</h3>
@@ -261,7 +262,7 @@ export default function AdminRoleEditor() {
                   disabled={saving || !formData.name.trim() || !formData.slug.trim()}
                   className="flex items-center gap-2 px-8 py-2.5 bg-brand-600 text-white rounded-xl font-medium hover:bg-brand-700 transition-colors disabled:opacity-50 shadow-sm"
                 >
-                  <FiSave /> {saving ? 'Saving...' : 'Save Role'}
+                  <Save /> {saving ? 'Saving...' : 'Save Role'}
                 </button>
               )}
             </div>

@@ -1,5 +1,6 @@
+import { Check, X } from 'lucide-react';
 import React from 'react';
-import { FiCheck, FiX } from 'react-icons/fi';
+
 import { HYDERABAD_LOCALITIES } from '@/utils/locations';
 
 const filterOptions = {
@@ -81,7 +82,7 @@ export default function PropertyFiltersPanel({ filters, setFilters, handleFilter
                   className={`w-4 h-4 rounded border-[2px] flex items-center justify-center transition-colors shrink-0 ${filters.propertyType === opt.value ? 'bg-[#0E9B00] border-[#0E9B00]' : 'border-slate-300 dark:border-slate-600 group-hover:border-[#0E9B00]'}`}
                   onClick={() => setFilters({ ...filters, propertyType: filters.propertyType === opt.value ? '' : opt.value })}
                 >
-                  {filters.propertyType === opt.value && <FiCheck className="text-white" size={10} strokeWidth={3} />}
+                  {filters.propertyType === opt.value && <Check className="text-white" size={10} strokeWidth={3} />}
                 </div>
                 <span className="text-[13px] text-[#1D293D] dark:text-[#B4BFBA] font-medium">{opt.label}</span>
               </label>
@@ -151,7 +152,7 @@ export default function PropertyFiltersPanel({ filters, setFilters, handleFilter
                   className={`w-4 h-4 rounded border-[2px] flex items-center justify-center transition-colors shrink-0 ${filters.furnishing === opt.value ? 'bg-[#0E9B00] border-[#0E9B00]' : 'border-slate-300 dark:border-slate-600 group-hover:border-[#0E9B00]'}`}
                   onClick={() => setFilters({ ...filters, furnishing: filters.furnishing === opt.value ? '' : opt.value })}
                 >
-                  {filters.furnishing === opt.value && <FiCheck className="text-white" size={10} strokeWidth={3} />}
+                  {filters.furnishing === opt.value && <Check className="text-white" size={10} strokeWidth={3} />}
                 </div>
                 <span className="text-[13px] text-[#1D293D] dark:text-[#B4BFBA] font-medium">{opt.label}</span>
               </label>
@@ -169,7 +170,7 @@ export default function PropertyFiltersPanel({ filters, setFilters, handleFilter
                   className={`w-4 h-4 rounded border-[2px] flex items-center justify-center transition-colors shrink-0 ${filters.possessionStatus === opt.value ? 'bg-[#0E9B00] border-[#0E9B00]' : 'border-slate-300 dark:border-slate-600 group-hover:border-[#0E9B00]'}`}
                   onClick={() => setFilters({ ...filters, possessionStatus: filters.possessionStatus === opt.value ? '' : opt.value })}
                 >
-                  {filters.possessionStatus === opt.value && <FiCheck className="text-white" size={10} strokeWidth={3} />}
+                  {filters.possessionStatus === opt.value && <Check className="text-white" size={10} strokeWidth={3} />}
                 </div>
                 <span className="text-[13px] text-[#1D293D] dark:text-[#B4BFBA] font-medium">{opt.label}</span>
               </label>
@@ -247,5 +248,4 @@ export default function PropertyFiltersPanel({ filters, setFilters, handleFilter
     </div>
   );
 }
-
 

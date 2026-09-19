@@ -1,3 +1,4 @@
+import { Users, Shield, DollarSign, TrendingUp, BarChart2, Settings, FileText, Package, LogOut, Calendar } from 'lucide-react';
 import { useState, useEffect } from 'react';
 import Link from 'next/link';
 import { useRouter } from 'next/router';
@@ -6,7 +7,6 @@ import { adminAPI } from '@/services/api';
 import { formatPrice } from '@/utils/cn';
 import Navbar from '@/components/layout/Navbar';
 import AdminSidebar from '@/components/layout/AdminSidebar';
-import { FiUsers, FiShield, FiDollarSign, FiTrendingUp, FiBarChart2, FiSettings, FiFileText, FiPackage, FiLogOut, FiCalendar } from 'react-icons/fi';
 
 export default function AdminRevenue() {
   const { user, loading: authLoading, logout } = useAuth();

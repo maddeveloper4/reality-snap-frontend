@@ -1,9 +1,9 @@
+import { Lock, ArrowLeft } from 'lucide-react';
 import { useState, useEffect } from 'react';
 import { useRouter } from 'next/router';
 import Link from 'next/link';
 import { authAPI } from '@/services/api';
 import toast from 'react-hot-toast';
-import { FiLock, FiArrowLeft } from 'react-icons/fi';
 
 export default function ResetPassword() {
   const router = useRouter();
@@ -47,7 +47,7 @@ export default function ResetPassword() {
           {success ? (
             <div className="text-center">
               <div className="mx-auto flex items-center justify-center h-12 w-12 rounded-full bg-green-100 mb-4">
-                <FiLock className="h-6 w-6 text-green-600" />
+                <Lock className="h-6 w-6 text-green-600" />
               </div>
               <h3 className="text-lg font-medium text-slate-900 dark:text-[#F5F7F6] mb-2">Password Reset Successful</h3>
               <p className="text-sm text-slate-500 dark:text-[#B4BFBA] mb-6">Your password has been reset successfully. You can now log in with your new password.</p>
@@ -94,10 +94,10 @@ export default function ResetPassword() {
               </div>
             </form>
           )}
-          
+
           <div className="mt-6">
             <Link href="/auth/login" className="flex items-center justify-center gap-2 text-sm font-medium text-brand-600 hover:text-brand-500">
-              <FiArrowLeft /> Back to login
+              <ArrowLeft /> Back to login
             </Link>
           </div>
         </div>

@@ -1,10 +1,11 @@
+import { Plus, Trash2, Users, Save } from 'lucide-react';
 import { useEffect, useState } from 'react';
 import { useRouter } from 'next/router';
 import { useAuth } from '@/context/AuthContext';
 import Navbar from '@/components/layout/Navbar';
 import { agentAPI, uploadAPI } from '@/services/api';
 import toast from 'react-hot-toast';
-import { FiPlus, FiTrash2, FiUsers, FiSave } from 'react-icons/fi';
+
 import ImageCropperModal from '@/components/common/ImageCropperModal';
 import CircularProgress from '@/components/common/CircularProgress';
 
@@ -66,7 +67,6 @@ export default function AgentProfilePage() {
         } catch (e) {
           console.error('Failed to load completion', e);
         }
-
 
         // Notify sidebar to refresh its own calculation
         if (typeof window !== 'undefined') {
@@ -306,7 +306,7 @@ export default function AgentProfilePage() {
               <div className="flex justify-between items-center mb-6">
                 <div>
                   <h2 className="text-xl font-bold text-slate-900 dark:text-[#F5F7F6] flex items-center gap-2">
-                    <FiUsers className="text-brand-600" /> Team Members
+                    <Users className="text-brand-600" /> Team Members
                     <span className="text-brand-600 dark:text-brand-400 font-bold ml-1 text-[10px] bg-brand-50 dark:bg-brand-500/10 px-1.5 py-0.5 rounded-md">10%</span>
                   </h2>
                   <p className="text-sm text-slate-500 dark:text-[#B4BFBA]">Add agents that work under your agency</p>
@@ -315,7 +315,7 @@ export default function AgentProfilePage() {
                   onClick={() => handleOpenTeamModal()}
                   className="bg-brand-50 hover:bg-brand-100 text-brand-700 px-4 py-2 rounded-xl text-sm font-bold flex items-center gap-2 transition-colors"
                 >
-                  <FiPlus /> Add Member
+                  <Plus /> Add Member
                 </button>
               </div>
 
@@ -351,7 +351,7 @@ export default function AgentProfilePage() {
                     onClick={() => handleDeleteTeamMember(member._id)}
                     className="p-2 text-slate-400 hover:text-red-500 bg-slate-50 hover:bg-red-50 dark:bg-white/5 dark:hover:bg-red-500/10 rounded-lg transition-colors"
                   >
-                    <FiTrash2 className="w-5 h-5" />
+                    <Trash2 className="w-5 h-5" />
                   </button>
                 </div>
               </div>
@@ -515,7 +515,7 @@ export default function AgentProfilePage() {
                       <input type="url" value={editForm.socialLinks?.linkedin || ''} onChange={(e) => setEditForm({ ...editForm, socialLinks: { ...editForm.socialLinks, linkedin: e.target.value } })} className="w-full px-4 py-2 bg-slate-50 dark:bg-[#14223A] border border-slate-200 dark:border-white/5 rounded-lg text-sm text-slate-900 dark:text-[#F5F7F6]" />
                     </div>
                     <div>
-                      <label className="block text-xs font-medium text-slate-700 dark:text-[#B4BFBA] mb-1">Facebook</label>
+                      <label className="block text-xs font-medium text-slate-700 dark:text-[#B4BFBA] mb-1">Globe</label>
                       <input type="url" value={editForm.socialLinks?.facebook || ''} onChange={(e) => setEditForm({ ...editForm, socialLinks: { ...editForm.socialLinks, facebook: e.target.value } })} className="w-full px-4 py-2 bg-slate-50 dark:bg-[#14223A] border border-slate-200 dark:border-white/5 rounded-lg text-sm text-slate-900 dark:text-[#F5F7F6]" />
                     </div>
                   </div>
@@ -597,7 +597,7 @@ export default function AgentProfilePage() {
                 Cancel
               </button>
               <button type="submit" disabled={savingTeam} className="bg-brand-600 hover:bg-brand-700 text-white px-5 py-2.5 rounded-xl font-bold flex items-center gap-2 transition-colors disabled:opacity-50">
-                <FiSave /> {savingTeam ? 'Saving...' : 'Save Member'}
+                <Save /> {savingTeam ? 'Saving...' : 'Save Member'}
               </button>
             </div>
           </form>

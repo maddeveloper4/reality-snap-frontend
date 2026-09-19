@@ -1,5 +1,5 @@
+import { Search } from 'lucide-react';
 import { useState } from 'react';
-import { FiSearch } from 'react-icons/fi';
 
 export default function AISearchToggle() {
   const [isActive, setIsActive] = useState(false);
@@ -11,7 +11,7 @@ export default function AISearchToggle() {
     >
       <div className="flex items-center gap-3 mb-2">
         <div className={`w-8 h-8 rounded-full flex items-center justify-center ${isActive ? 'bg-[#0E9B00] text-white' : 'bg-slate-100 dark:bg-[#14223A] text-[#0E9B00]'}`}>
-          <FiSearch size={14} />
+          <Search size={14} />
         </div>
         <h4 className={`font-bold ${isActive ? 'text-[#0E9B00]' : 'text-[#1D293D]'}`}>
           AI-Powered Search
@@ -20,7 +20,7 @@ export default function AISearchToggle() {
       <p className="text-xs text-[#626A78] leading-relaxed">
         Smart recommendations based on your preferences and browsing patterns.
       </p>
-      
+
       {/* Decorative dashed border effect when inactive to match mockup loosely */}
       {!isActive && (
          <div className="absolute inset-0 rounded-2xl border-2 border-dashed border-[#0E9B00]/20 pointer-events-none opacity-0 hover:opacity-100 transition-opacity"></div>

@@ -1,3 +1,4 @@
+import { Mail, Lock, Eye, EyeOff, Phone, CheckCircle } from 'lucide-react';
 import { useState } from 'react';
 import Link from 'next/link';
 import { useRouter } from 'next/router';
@@ -5,7 +6,7 @@ import { useAuth } from '@/context/AuthContext';
 import { GoogleLogin } from '@react-oauth/google';
 import { authAPI } from '@/services/api';
 import toast from 'react-hot-toast';
-import { FiMail, FiLock, FiEye, FiEyeOff, FiPhone, FiCheckCircle } from 'react-icons/fi';
+
 import Logo from '@/components/layout/Logo';
 
 const seededAccounts = [
@@ -51,8 +52,6 @@ export default function LoginPage() {
       setLoading(false);
     }
   };
-
-
 
   const handleDemoLogin = async (demoEmail, demoPassword) => {
     setEmail(demoEmail);
@@ -111,7 +110,7 @@ export default function LoginPage() {
             <div>
               <label className="block text-sm font-medium text-slate-700 dark:text-[#B4BFBA] mb-1">Email or Role ID <span className="text-red-500">*</span></label>
               <div className="relative">
-                <FiMail className="absolute left-3 top-1/2 -translate-y-1/2 text-slate-400" />
+                <Mail className="absolute left-3 top-1/2 -translate-y-1/2 text-slate-400" />
                 <input type="text" value={email} onChange={(e) => setEmail(e.target.value)} required placeholder="your@email.com or ID" className="w-full pl-10 pr-4 py-3 rounded-xl border border-slate-200 dark:border-white/5 bg-white dark:bg-[var(--card)] text-slate-900 dark:text-[#F5F7F6] focus:ring-2 focus:ring-brand-500 outline-none" />
               </div>
             </div>
@@ -119,10 +118,10 @@ export default function LoginPage() {
             <div>
               <label className="block text-sm font-medium text-slate-700 dark:text-[#B4BFBA] mb-1">Password <span className="text-red-500">*</span></label>
               <div className="relative">
-                <FiLock className="absolute left-3 top-1/2 -translate-y-1/2 text-slate-400" />
+                <Lock className="absolute left-3 top-1/2 -translate-y-1/2 text-slate-400" />
                 <input type={showPassword ? 'text' : 'password'} value={password} onChange={(e) => setPassword(e.target.value)} required placeholder="Your password" className="w-full pl-10 pr-12 py-3 rounded-xl border border-slate-200 dark:border-white/5 bg-white dark:bg-[var(--card)] text-slate-900 dark:text-[#F5F7F6] focus:ring-2 focus:ring-brand-500 outline-none" />
                 <button type="button" onClick={() => setShowPassword(!showPassword)} className="absolute right-3 top-1/2 -translate-y-1/2 text-slate-400 hover:text-slate-600 dark:text-[#B4BFBA]">
-                  {showPassword ? <FiEyeOff size={18} /> : <FiEye size={18} />}
+                  {showPassword ? <EyeOff size={18} /> : <Eye size={18} />}
                 </button>
               </div>
             </div>
@@ -138,7 +137,6 @@ export default function LoginPage() {
               {loading ? 'Signing in...' : 'Sign In with Email or ID'}
             </button>
           </form>
-
 
           <p className="text-center text-sm text-slate-500 dark:text-[#B4BFBA] mt-6 mb-6">
             Don&apos;t have an account? <Link href="/auth/register" className="text-brand-600 font-medium hover:underline">Sign Up</Link>

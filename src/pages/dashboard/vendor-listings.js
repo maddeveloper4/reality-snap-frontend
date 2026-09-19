@@ -1,10 +1,11 @@
+import { Eye, Edit2, Trash2, Plus, Calendar, X, Star } from 'lucide-react';
 import { useEffect, useState } from 'react';
 import { useRouter } from 'next/router';
 import Link from 'next/link';
 import { useAuth } from '@/context/AuthContext';
 import { vendorAPI } from '@/services/api';
 import { VENDOR_CATEGORIES } from '@/utils/dashboardNav';
-import { FiEye, FiEdit2, FiTrash2, FiPlus, FiCalendar, FiX, FiStar } from 'react-icons/fi';
+
 import toast from 'react-hot-toast';
 
 export default function VendorListingsPage() {
@@ -92,7 +93,7 @@ export default function VendorListingsPage() {
   return (
     <div className="min-h-screen bg-slate-50 dark:bg-[var(--background)]">
       <div className="flex flex-col lg:flex-row gap-8 px-4 lg:px-8 py-8 max-w-7xl mx-auto">
-        
+
         <main className="flex-1 min-w-0">
           <div className="flex items-center justify-between mb-8">
             <div>
@@ -100,7 +101,7 @@ export default function VendorListingsPage() {
               <p className="text-sm text-slate-500 dark:text-[#B4BFBA]">Manage your vendor service listings.</p>
             </div>
             <Link href="/dashboard/vendor-listing" className="inline-flex items-center gap-2 rounded-lg bg-brand-600 px-4 py-2.5 text-sm font-semibold text-white hover:bg-brand-700">
-              <FiPlus size={16} /> Create Listing
+              <Plus size={16} /> Create Listing
             </Link>
           </div>
 
@@ -134,7 +135,7 @@ export default function VendorListingsPage() {
                           {VENDOR_CATEGORIES.find((c) => c.id === listing.category)?.name || listing.category}
                         </td>
                         <td className="px-4 py-3 text-slate-600 dark:text-[#B4BFBA] flex items-center gap-1">
-                          <FiStar className="text-amber-400 fill-amber-400" size={14} /> 
+                          <Star className="text-amber-400 fill-amber-400" size={14} /> 
                           {listing.rating || 0}
                         </td>
                         <td className="px-4 py-3 text-slate-600 dark:text-[#B4BFBA]">{listing.reviewCount || 0}</td>
@@ -148,16 +149,16 @@ export default function VendorListingsPage() {
                         <td className="px-4 py-3">
                           <div className="flex items-center justify-end gap-2">
                             <button onClick={() => handleOpenSlots(listing._id)} className="p-2 rounded-lg text-brand-600 hover:bg-brand-50 dark:hover:bg-brand-900/20" title="Manage Slots">
-                              <FiCalendar size={14} />
+                              <Calendar size={14} />
                             </button>
                             <Link href={`/vendors/${listing._id}`} target="_blank" rel="noopener noreferrer" className="p-2 rounded-lg text-slate-500 dark:text-[#B4BFBA] hover:bg-slate-100 dark:hover:bg-white dark:bg-[#101D33]" title="View public listing">
-                              <FiEye size={14} />
+                              <Eye size={14} />
                             </Link>
                             <Link href={`/dashboard/vendor-listing?id=${listing._id}`} className="p-2 rounded-lg text-slate-500 dark:text-[#B4BFBA] hover:bg-slate-100 dark:hover:bg-white dark:bg-[#101D33]" title="Edit">
-                              <FiEdit2 size={14} />
+                              <Edit2 size={14} />
                             </Link>
                             <button className="p-2 rounded-lg text-red-500 hover:bg-red-50 dark:hover:bg-red-500/10" title="Delete" disabled>
-                              <FiTrash2 size={14} />
+                              <Trash2 size={14} />
                             </button>
                           </div>
                         </td>
@@ -176,13 +177,13 @@ export default function VendorListingsPage() {
           <div className="bg-white dark:bg-[#14223A] rounded-2xl p-8 w-full max-w-lg shadow-2xl transform transition-all" onClick={(e) => e.stopPropagation()}>
             <div className="flex items-center justify-between mb-6">
               <h3 className="text-xl font-bold text-[#1D293D]">Manage Consultation Slots</h3>
-              <button onClick={() => setShowSlotModal(false)} className="text-slate-400 hover:text-slate-600 dark:text-[#B4BFBA]"><FiX size={24} /></button>
+              <button onClick={() => setShowSlotModal(false)} className="text-slate-400 hover:text-slate-600 dark:text-[#B4BFBA]"><X size={24} /></button>
             </div>
-            
+
             <form onSubmit={handleAddSlot} className="flex gap-2 mb-6">
               <input type="date" value={newSlot.date} onChange={e => setNewSlot({...newSlot, date: e.target.value})} className="px-3 py-2 border rounded-lg text-sm w-full" required />
               <input type="text" placeholder="e.g. 10:00 AM - 11:00 AM" value={newSlot.timeSlot} onChange={e => setNewSlot({...newSlot, timeSlot: e.target.value})} className="px-3 py-2 border rounded-lg text-sm w-full" required />
-              <button type="submit" className="px-4 py-2 bg-[#0E9B00] text-white rounded-lg text-sm font-bold flex items-center shrink-0 hover:bg-[#0F7715]"><FiPlus /></button>
+              <button type="submit" className="px-4 py-2 bg-[#0E9B00] text-white rounded-lg text-sm font-bold flex items-center shrink-0 hover:bg-[#0F7715]"><Plus /></button>
             </form>
 
             <div>
@@ -205,7 +206,7 @@ export default function VendorListingsPage() {
                         </span>
                         {!s.isBooked && (
                           <button onClick={() => handleDeleteSlot(s._id)} className="text-slate-400 hover:text-red-500" title="Delete Slot">
-                            <FiTrash2 size={16} />
+                            <Trash2 size={16} />
                           </button>
                         )}
                       </div>

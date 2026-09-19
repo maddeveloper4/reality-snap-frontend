@@ -1,8 +1,8 @@
+import { CheckCircle, XCircle, Loader } from 'lucide-react';
 import { useEffect, useState } from 'react';
 import { useRouter } from 'next/router';
 import Link from 'next/link';
 import { authAPI } from '@/services/api';
-import { FiCheckCircle, FiXCircle, FiLoader } from 'react-icons/fi';
 
 export default function VerifyEmail() {
   const router = useRouter();
@@ -43,10 +43,10 @@ export default function VerifyEmail() {
 
       <div className="mt-8 sm:mx-auto sm:w-full sm:max-w-md">
         <div className="bg-white dark:bg-[#14223A] py-8 px-4 shadow sm:rounded-lg sm:px-10 border border-slate-100 dark:border-white/5 text-center">
-          
+
           {status === 'loading' && (
             <div className="flex flex-col items-center">
-              <FiLoader className="h-12 w-12 text-brand-500 animate-spin mb-4" />
+              <Loader className="h-12 w-12 text-brand-500 animate-spin mb-4" />
               <h3 className="text-lg font-medium text-slate-900 dark:text-[#F5F7F6]">{message}</h3>
             </div>
           )}
@@ -54,7 +54,7 @@ export default function VerifyEmail() {
           {status === 'success' && (
             <div className="flex flex-col items-center">
               <div className="mx-auto flex items-center justify-center h-16 w-16 rounded-full bg-green-100 mb-4">
-                <FiCheckCircle className="h-8 w-8 text-green-600" />
+                <CheckCircle className="h-8 w-8 text-green-600" />
               </div>
               <h3 className="text-lg font-medium text-slate-900 dark:text-[#F5F7F6] mb-2">{message}</h3>
               <p className="text-sm text-slate-500 dark:text-[#B4BFBA] mb-6">Thank you for verifying your email address. You can now access all features of your account.</p>
@@ -67,7 +67,7 @@ export default function VerifyEmail() {
           {status === 'error' && (
             <div className="flex flex-col items-center">
               <div className="mx-auto flex items-center justify-center h-16 w-16 rounded-full bg-red-100 mb-4">
-                <FiXCircle className="h-8 w-8 text-red-600" />
+                <XCircle className="h-8 w-8 text-red-600" />
               </div>
               <h3 className="text-lg font-medium text-slate-900 dark:text-[#F5F7F6] mb-2">Verification Failed</h3>
               <p className="text-sm text-slate-500 dark:text-[#B4BFBA] mb-6">{message}</p>

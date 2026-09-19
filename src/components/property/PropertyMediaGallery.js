@@ -1,5 +1,5 @@
+import { ArrowLeft, ArrowRight, Box, Compass, Home } from 'lucide-react';
 import React from 'react';
-import { FiArrowLeft, FiArrowRight, FiBox, FiCompass, FiHome } from 'react-icons/fi';
 
 export default function PropertyMediaGallery({ property, activeImageIndex, setActiveImageIndex, activeMediaTab, setActiveMediaTab }) {
   return (
@@ -16,7 +16,7 @@ export default function PropertyMediaGallery({ property, activeImageIndex, setAc
           )
         ) : (
           <div className="w-full h-full bg-slate-100 dark:bg-[#14223A] flex items-center justify-center text-slate-300">
-            <FiHome size={64} />
+            <Home size={64} />
           </div>
         )}
       </div>
@@ -31,7 +31,7 @@ export default function PropertyMediaGallery({ property, activeImageIndex, setAc
           }}
           className={`flex items-center gap-2 text-[13px] font-extrabold pb-3 cursor-pointer transition-colors ${activeMediaTab === 'photos' ? 'text-[#1D293D] border-b-[3px] border-[#1D293D]' : 'text-[#626A78] hover:text-[#1D293D]'}`}
         >
-          <FiBox size={16} /> Photos ({property.media?.filter(m => m.type === 'image' || !m.url?.match(/\.(mp4|webm|mov|m4v|ogg|mkv)$/i)).length || 0})
+          <Box size={16} /> Photos ({property.media?.filter(m => m.type === 'image' || !m.url?.match(/\.(mp4|webm|mov|m4v|ogg|mkv)$/i)).length || 0})
         </div>
         <div
           onClick={() => {
@@ -41,14 +41,14 @@ export default function PropertyMediaGallery({ property, activeImageIndex, setAc
           }}
           className={`flex items-center gap-2 text-[13px] font-extrabold pb-3 cursor-pointer transition-colors ${activeMediaTab === 'videos' ? 'text-[#1D293D] border-b-[3px] border-[#1D293D]' : 'text-[#626A78] hover:text-[#1D293D]'}`}
         >
-          <FiBox size={16} /> Video ({property.media?.filter(m => m.type === 'video' || m.url?.match(/\.(mp4|webm|mov|m4v|ogg|mkv)$/i)).length || 0})
+          <Box size={16} /> Video ({property.media?.filter(m => m.type === 'video' || m.url?.match(/\.(mp4|webm|mov|m4v|ogg|mkv)$/i)).length || 0})
         </div>
         {property.virtualTourUrl && (
           <div
             onClick={() => setActiveMediaTab('3d')}
             className={`flex items-center gap-2 text-[13px] font-extrabold pb-3 cursor-pointer transition-colors ${activeMediaTab === '3d' ? 'text-[#1D293D] border-b-[3px] border-[#1D293D]' : 'text-[#626A78] hover:text-[#1D293D]'}`}
           >
-            <FiCompass size={16} /> 3D Tour
+            <Compass size={16} /> 3D Tour
           </div>
         )}
       </div>
@@ -68,7 +68,7 @@ export default function PropertyMediaGallery({ property, activeImageIndex, setAc
                 onClick={() => setActiveImageIndex(prev => (prev > 0 ? prev - 1 : property.media.length - 1))}
                 className="absolute left-0 z-10 w-8 h-8 sm:w-10 sm:h-10 -ml-2 sm:-ml-4 rounded-full bg-white dark:bg-[#14223A] border border-slate-200 dark:border-white/5 hover:bg-slate-100 flex items-center justify-center text-slate-500 shadow-md"
               >
-                <FiArrowLeft size={16} />
+                <ArrowLeft size={16} />
               </button>
             )}
             <div className="flex-1 flex overflow-x-auto gap-2 sm:gap-4 scrollbar-hide py-2 px-6 sm:px-8 snap-x">
@@ -102,7 +102,7 @@ export default function PropertyMediaGallery({ property, activeImageIndex, setAc
                 onClick={() => setActiveImageIndex(prev => (prev < property.media.length - 1 ? prev + 1 : 0))}
                 className="absolute right-0 z-10 w-8 h-8 sm:w-10 sm:h-10 -mr-2 sm:-mr-4 rounded-full bg-white dark:bg-[#14223A] border border-slate-200 dark:border-white/5 hover:bg-slate-100 flex items-center justify-center text-slate-500 shadow-md"
               >
-                <FiArrowRight size={16} />
+                <ArrowRight size={16} />
               </button>
             )}
           </div>

@@ -1,24 +1,25 @@
+import { Home, Search, TrendingUp, Shield, Users, Globe, Award, Heart, CheckCircle } from 'lucide-react';
 import Head from 'next/head';
 import Link from 'next/link';
-import { FiHome, FiSearch, FiTrendingUp, FiShield, FiUsers, FiGlobe, FiAward, FiHeart, FiCheckCircle } from 'react-icons/fi';
+
 import { useLanguage } from '@/context/LanguageContext';
 
 export default function AboutPage() {
   const { t } = useLanguage();
 
   const offerings = [
-    { icon: FiSearch, title: t('about.offer.search.title'), desc: t('about.offer.search.desc') },
-    { icon: FiTrendingUp, title: t('about.offer.ai.title'), desc: t('about.offer.ai.desc') },
-    { icon: FiHome, title: t('about.offer.projects.title'), desc: t('about.offer.projects.desc') },
-    { icon: FiAward, title: t('about.offer.auctions.title'), desc: t('about.offer.auctions.desc') },
-    { icon: FiShield, title: t('about.offer.secure.title'), desc: t('about.offer.secure.desc') },
-    { icon: FiGlobe, title: t('about.offer.local.title'), desc: t('about.offer.local.desc') },
+    { icon: Search, title: t('about.offer.search.title'), desc: t('about.offer.search.desc') },
+    { icon: TrendingUp, title: t('about.offer.ai.title'), desc: t('about.offer.ai.desc') },
+    { icon: Home, title: t('about.offer.projects.title'), desc: t('about.offer.projects.desc') },
+    { icon: Award, title: t('about.offer.auctions.title'), desc: t('about.offer.auctions.desc') },
+    { icon: Shield, title: t('about.offer.secure.title'), desc: t('about.offer.secure.desc') },
+    { icon: Globe, title: t('about.offer.local.title'), desc: t('about.offer.local.desc') },
   ];
 
   const values = [
-    { icon: FiCheckCircle, title: t('about.values.transparency.title'), desc: t('about.values.transparency.desc') },
-    { icon: FiUsers, title: t('about.values.people.title'), desc: t('about.values.people.desc') },
-    { icon: FiHeart, title: t('about.values.trust.title'), desc: t('about.values.trust.desc') },
+    { icon: CheckCircle, title: t('about.values.transparency.title'), desc: t('about.values.transparency.desc') },
+    { icon: Users, title: t('about.values.people.title'), desc: t('about.values.people.desc') },
+    { icon: Heart, title: t('about.values.trust.title'), desc: t('about.values.trust.desc') },
   ];
 
   return (

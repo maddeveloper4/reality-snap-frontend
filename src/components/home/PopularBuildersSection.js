@@ -1,13 +1,14 @@
 
+import { CheckCircle } from 'lucide-react';
 import Link from 'next/link';
-import { FaCheckCircle } from 'react-icons/fa';
+
 import ImageWithFallback from '@/components/common/ImageWithFallback';
 import { getImageUrl } from '@/utils/media';
 
 export default function PopularBuildersSection({ builders: apiBuilders = [] }) {
   // Ensure apiBuilders is an array
   const safeBuilders = Array.isArray(apiBuilders) ? apiBuilders : [];
-  
+
   // Use real data from API, fallback to some defaults if missing fields
   const builders = safeBuilders.map(b => {
     // If the backend returns a 'media' array instead of direct fields
@@ -32,7 +33,7 @@ export default function PopularBuildersSection({ builders: apiBuilders = [] }) {
       <div className="mb-8">
         <h2 className="text-[36px] font-[800] leading-[40px] tracking-tight" style={{ color: 'var(--rt-text-primary)' }}>Popular Builders</h2>
       </div>
-      
+
       <div className="flex flex-wrap justify-center xl:justify-between gap-6">
         {builders.map((b, i) => (
           <Link key={i} href={`/builders/${b.id}`} className="block border border-slate-200 dark:border-white/5 rounded-[20px] overflow-hidden bg-white dark:bg-[#14223A] hover:shadow-lg transition-all p-[20px] w-full md:w-[402px] min-h-[496px] flex flex-col">
@@ -42,12 +43,12 @@ export default function PopularBuildersSection({ builders: apiBuilders = [] }) {
                 <ImageWithFallback src={b.logo} className="max-w-full max-h-full object-contain" alt="Logo" />
               </div>
             </div>
-            
+
             <div className="pt-5 pb-2 flex-grow flex flex-col">
               <h3 className="text-[20px] font-[600] leading-[30px]" style={{ color: 'var(--rt-text-primary)' }}>
                 {b.name}
               </h3>
-              
+
               <div className="flex items-center gap-2 mt-2 text-[16px] font-[500]" style={{ color: 'var(--rt-text-secondary)' }}>
                 <svg width="16" height="20" viewBox="0 0 16 20" fill="none" xmlns="http://www.w3.org/2000/svg">
                   <path d="M16 8C16 12.418 8 20 8 20C8 20 0 12.418 0 8C0 5.87827 0.842855 3.84344 2.34315 2.34315C3.84344 0.842855 5.87827 0 8 0C10.1217 0 12.1566 0.842855 13.6569 2.34315C15.1571 3.84344 16 5.87827 16 8Z" fill="#0E9B00"/>
@@ -55,18 +56,18 @@ export default function PopularBuildersSection({ builders: apiBuilders = [] }) {
                 </svg>
                 <span>{b.location}</span>
               </div>
-              
+
               <div className="flex items-center gap-4 mt-5">
                 <div className="flex items-center gap-2 bg-[#F0FDF4] dark:bg-[#101D33] border border-transparent dark:border-white/10 px-3 py-1.5 rounded-full">
-                  <FaCheckCircle className="text-[#222222] dark:text-[#F5F7F6]" size={16} />
+                  <CheckCircle className="text-[#222222] dark:text-[#F5F7F6]" size={16} />
                   <span className="text-[14px] font-[500] leading-[21px] text-[#222222] dark:text-[#F5F7F6]">Projects: {b.projects}</span>
                 </div>
                 <div className="flex items-center gap-2 bg-[#F0FDF4] dark:bg-[#101D33] border border-transparent dark:border-white/10 px-3 py-1.5 rounded-full">
-                  <FaCheckCircle className="text-[#222222] dark:text-[#F5F7F6]" size={16} />
+                  <CheckCircle className="text-[#222222] dark:text-[#F5F7F6]" size={16} />
                   <span className="text-[14px] font-[500] leading-[21px] text-[#222222] dark:text-[#F5F7F6]">Ongoing: {b.ongoing}</span>
                 </div>
               </div>
-              
+
               <div className="mt-auto pt-6">
                 <span className="inline-block bg-[#F0FDF4] dark:bg-[#101D33] border border-transparent dark:border-[#0E9B00]/30 text-[#00A651] dark:text-[#4ade80] px-4 py-2 rounded-[10px] text-[14px] font-[600]">
                   RERA Registered

@@ -1,5 +1,6 @@
+import { ChevronLeft, ChevronRight } from 'lucide-react';
 import React, { useRef } from 'react';
-import { FiChevronLeft, FiChevronRight } from 'react-icons/fi';
+
 import ImageWithFallback from '@/components/common/ImageWithFallback';
 
 export default function AuctionImageGallery({ images, selectedImageIndex, setSelectedImageIndex }) {
@@ -34,7 +35,7 @@ export default function AuctionImageGallery({ images, selectedImageIndex, setSel
             }}
             className="w-[56px] h-[56px] shrink-0 bg-[#E1E1EC] rounded-full flex items-center justify-center cursor-pointer shadow-sm hover:bg-[#d5d5e5] transition-colors"
           >
-            <FiChevronLeft size={24} className="text-[#4B566B]" />
+            <ChevronLeft size={24} className="text-[#4B566B]" />
           </div>
 
           <div ref={thumbnailContainerRef} className="flex gap-3 overflow-hidden w-full justify-start snap-x scroll-smooth">
@@ -57,7 +58,7 @@ export default function AuctionImageGallery({ images, selectedImageIndex, setSel
             }}
             className="w-[56px] h-[56px] shrink-0 bg-[#0E9B00] rounded-full flex items-center justify-center cursor-pointer shadow-sm hover:bg-green-700 transition-colors"
           >
-            <FiChevronRight size={24} className="text-white" />
+            <ChevronRight size={24} className="text-white" />
           </div>
         </div>
       )}

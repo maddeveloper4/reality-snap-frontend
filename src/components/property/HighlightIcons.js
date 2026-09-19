@@ -1,4 +1,4 @@
-import { FiCheck, FiShield, FiZap } from 'react-icons/fi';
+import { Check, Shield, Zap } from 'lucide-react';
 
 export const HighlightLocationIcon = ({ className = "w-10 h-10" }) => (
   <svg className={className} viewBox="0 0 36 36" fill="none" xmlns="http://www.w3.org/2000/svg">
@@ -20,18 +20,18 @@ export const HighlightLuxuryIcon = ({ className = "w-10 h-10" }) => (
 
 export const HighlightCheckIcon = ({ className = "w-10 h-10" }) => (
   <div className={`rounded-full bg-[#283891] flex items-center justify-center ${className}`}>
-    <FiCheck className="text-white w-[50%] h-[50%]" strokeWidth={2.5} />
+    <Check className="text-white w-[50%] h-[50%]" strokeWidth={2.5} />
   </div>
 );
 
 export const HighlightShieldIcon = ({ className = "w-10 h-10" }) => (
   <div className={`rounded-full bg-[#283891] flex items-center justify-center ${className}`}>
-    <FiShield className="text-white w-[50%] h-[50%]" strokeWidth={2} />
+    <Shield className="text-white w-[50%] h-[50%]" strokeWidth={2} />
   </div>
 );
 
 export const HighlightZapIcon = ({ className = "w-10 h-10" }) => (
   <div className={`rounded-full bg-[#283891] flex items-center justify-center ${className}`}>
-    <FiZap className="text-white w-[50%] h-[50%]" strokeWidth={2} />
+    <Zap className="text-white w-[50%] h-[50%]" strokeWidth={2} />
   </div>
 );

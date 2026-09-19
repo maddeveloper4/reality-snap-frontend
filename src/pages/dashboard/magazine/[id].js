@@ -1,3 +1,4 @@
+import { Save, ArrowLeft, Image, Eye, X, Globe, Zap } from 'lucide-react';
 import { useEffect, useState, useRef, forwardRef } from 'react';
 import { useRouter } from 'next/router';
 import Link from 'next/link';
@@ -5,7 +6,7 @@ import { useAuth } from '@/context/AuthContext';
 
 import api, { magazineAPI } from '@/services/api';
 import toast from 'react-hot-toast';
-import { FiSave, FiArrowLeft, FiImage, FiEye, FiX, FiGlobe, FiZap } from 'react-icons/fi';
+
 import dynamic from 'next/dynamic';
 import DOMPurify from 'isomorphic-dompurify';
 
@@ -248,7 +249,7 @@ export default function ArticleEditor() {
             <div className="flex justify-between items-center mb-8">
               <div className="flex items-center gap-4">
                 <Link href="/dashboard/magazine" className="p-2 bg-white dark:bg-[#14223A] border border-slate-200 dark:border-white/5 rounded-lg text-slate-500 dark:text-[#B4BFBA] hover:text-brand-600 transition-colors">
-                  <FiArrowLeft />
+                  <ArrowLeft />
                 </Link>
                 <div>
                   <h1 className="text-2xl font-bold text-slate-900 dark:text-[#F5F7F6]">
@@ -261,7 +262,7 @@ export default function ArticleEditor() {
                   onClick={() => setShowPreview(true)}
                   className="bg-white dark:bg-[#14223A] border border-slate-200 dark:border-white/5 hover:bg-slate-50 dark:bg-[#14223A]/50 text-slate-700 dark:text-[#B4BFBA] px-6 py-2.5 rounded-xl text-sm font-bold flex items-center gap-2 transition-colors"
                 >
-                  <FiEye /> Preview
+                  <Eye /> Preview
                 </button>
                 <button
                   onClick={handlePublishToggle}
@@ -272,7 +273,7 @@ export default function ArticleEditor() {
                       : 'bg-[#ECFCE6] text-[#0E9B00] border border-[#0E9B00]/30 hover:bg-green-100'
                   }`}
                 >
-                  <FiZap size={14} />
+                  <Zap size={14} />
                   {form.status === 'published' ? 'Move to Draft' : 'Publish Now'}
                 </button>
                 <button
@@ -280,7 +281,7 @@ export default function ArticleEditor() {
                   disabled={saving || !form.title || !form.content}
                   className="bg-brand-600 hover:bg-brand-700 text-white px-6 py-2.5 rounded-xl text-sm font-bold flex items-center gap-2 transition-colors disabled:opacity-50"
                 >
-                  <FiSave /> {saving ? 'Saving...' : 'Save Article'}
+                  <Save /> {saving ? 'Saving...' : 'Save Article'}
                 </button>
               </div>
             </div>
@@ -313,7 +314,7 @@ export default function ArticleEditor() {
                   <div className="flex justify-between items-center mb-2">
                     <label className="block text-xs font-bold text-slate-700 dark:text-[#B4BFBA]">Article Content *</label>
                     <label className="text-xs font-bold text-brand-600 hover:text-brand-700 cursor-pointer flex items-center gap-1 bg-brand-50 px-3 py-1.5 rounded-lg border border-brand-100">
-                      <FiImage /> <span>{uploadingImage ? 'Uploading...' : 'Insert Image'}</span>
+                      <Image /> <span>{uploadingImage ? 'Uploading...' : 'Insert Image'}</span>
                       <input type="file" className="hidden" accept="image/*" onChange={handleContentImageUpload} disabled={uploadingImage} />
                     </label>
                   </div>
@@ -405,7 +406,7 @@ export default function ArticleEditor() {
                       </div>
                     ) : (
                       <div className="py-4">
-                        <FiImage className="mx-auto h-8 w-8 text-slate-400 mb-2" />
+                        <Image className="mx-auto h-8 w-8 text-slate-400 mb-2" />
                         <span className="text-xs text-slate-500 dark:text-[#B4BFBA] block mb-2">{uploadingImage ? 'Uploading...' : 'No cover image'}</span>
                         <label className="text-xs font-bold text-brand-600 hover:text-brand-700 cursor-pointer">
                           <span>Upload Image</span>
@@ -418,15 +419,15 @@ export default function ArticleEditor() {
 
                 {/* Location Tags */}
                 <div className="bg-white dark:bg-[#14223A] rounded-2xl border border-slate-200 dark:border-white/5 p-6 shadow-sm">
-                  <h3 className="font-bold text-slate-900 dark:text-[#F5F7F6] mb-1 flex items-center gap-2"><FiGlobe size={14} /> Location Tags</h3>
+                  <h3 className="font-bold text-slate-900 dark:text-[#F5F7F6] mb-1 flex items-center gap-2"><Globe size={14} /> Location Tags</h3>
                   <p className="text-xs text-slate-500 mb-3">Tag specific localities (press Enter or comma to add)</p>
-                  
+
                   {form.locationTags.length > 0 && (
                     <div className="flex flex-wrap gap-1.5 mb-3">
                       {form.locationTags.map(tag => (
                         <span key={tag} className="inline-flex items-center gap-1 px-2.5 py-1 bg-[#ECFCE6] text-[#0E9B00] text-xs font-bold rounded-full border border-[#0E9B00]/20">
                           {tag}
-                          <button onClick={() => handleRemoveLocationTag(tag)} className="hover:text-red-500 transition-colors"><FiX size={10} /></button>
+                          <button onClick={() => handleRemoveLocationTag(tag)} className="hover:text-red-500 transition-colors"><X size={10} /></button>
                         </span>
                       ))}
                     </div>
@@ -457,7 +458,7 @@ export default function ArticleEditor() {
                 onClick={() => setShowPreview(false)}
                 className="flex items-center gap-2 text-slate-500 dark:text-[#B4BFBA] hover:text-slate-800 dark:text-[#F5F7F6] transition-colors"
               >
-                <FiArrowLeft size={20} />
+                <ArrowLeft size={20} />
                 <span className="font-medium">Back to Editor</span>
               </button>
               <div className="h-6 w-px bg-slate-200 dark:bg-slate-700"></div>
@@ -488,7 +489,7 @@ export default function ArticleEditor() {
                 className="p-2 hover:bg-slate-100 dark:bg-[#14223A] rounded-full text-slate-500 dark:text-[#B4BFBA] transition-colors ml-2"
                 title="Close Preview"
               >
-                <FiX size={24} />
+                <X size={24} />
               </button>
             </div>
           </div>

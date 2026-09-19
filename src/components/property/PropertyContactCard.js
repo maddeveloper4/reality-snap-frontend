@@ -1,5 +1,6 @@
+import { Phone, Copy, Eye } from 'lucide-react';
 import React, { useState } from 'react';
-import { FiPhone, FiCopy, FiEye } from 'react-icons/fi';
+
 import toast from 'react-hot-toast';
 
 export default function PropertyContactCard({ property, contactForm, setContactForm, onSubmit, sending }) {
@@ -30,14 +31,14 @@ export default function PropertyContactCard({ property, contactForm, setContactF
               {showPhone ? (
                 <div className="flex items-center gap-2">
                   <p className="text-[13px] text-[#344186] dark:text-[#AAB7FF] font-bold flex items-center gap-1.5">
-                    <FiPhone size={14} className="text-[#344186] dark:text-[#AAB7FF]" /> {property.owner.phone}
+                    <Phone size={14} className="text-[#344186] dark:text-[#AAB7FF]" /> {property.owner.phone}
                   </p>
                   <button
                     onClick={() => { navigator.clipboard.writeText(property.owner.phone); toast.success('Phone number copied!'); }}
                     className="text-slate-400 hover:text-[#344186] dark:hover:text-[#AAB7FF] transition-colors p-1"
                     title="Copy phone number"
                   >
-                    <FiCopy size={12} />
+                    <Copy size={12} />
                   </button>
                 </div>
               ) : (
@@ -45,10 +46,10 @@ export default function PropertyContactCard({ property, contactForm, setContactF
                   onClick={() => setShowPhone(true)}
                   className="text-[13px] text-[#344186] dark:text-[#AAB7FF] font-bold flex items-center gap-1.5 hover:underline cursor-pointer group"
                 >
-                  <FiPhone size={14} className="text-[#344186] dark:text-[#AAB7FF]" /> 
+                  <Phone size={14} className="text-[#344186] dark:text-[#AAB7FF]" /> 
                   <span>{maskPhone(property.owner.phone)}</span>
                   <span className="text-[#0E9B00] ml-1 flex items-center gap-1 text-[11px] opacity-80 group-hover:opacity-100 transition-opacity">
-                    <FiEye size={12}/> View
+                    <Eye size={12}/> View
                   </span>
                 </button>
               )}

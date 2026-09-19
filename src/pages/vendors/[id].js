@@ -1,10 +1,11 @@
+import { Star, MapPin, Phone, ChevronRight, Clock, Shield, X, CheckCircle, Globe, Calendar, Grid, Heart } from 'lucide-react';
 import { useState, useEffect } from 'react';
 import { useRouter } from 'next/router';
 import { useAuth } from '@/context/AuthContext';
 import Link from 'next/link';
 import Head from 'next/head';
 import { vendorAPI, reviewAPI, userAPI } from '@/services/api';
-import { FiStar, FiMapPin, FiPhone, FiChevronRight, FiClock, FiShield, FiX, FiCheckCircle, FiGlobe, FiCalendar, FiGrid, FiHeart } from 'react-icons/fi';
+
 import toast from 'react-hot-toast';
 
 import WriteReviewModal from '@/components/reviews/WriteReviewModal';
@@ -67,11 +68,11 @@ export default function VendorDetailPage() {
       toast.error('Please login to save vendors');
       return;
     }
-    
+
     const newSavedVendors = isSaved 
       ? (user.savedVendors || []).filter(vId => vId !== id)
       : [...(user.savedVendors || []), id];
-      
+
     updateUser({ savedVendors: newSavedVendors });
 
     try {
@@ -175,17 +176,17 @@ export default function VendorDetailPage() {
                 <h1 className="text-[28px] md:text-3xl font-bold text-[#1D293D] dark:text-[#F5F7F6]">{vendor.name}</h1>
                 {vendor.isVerified && (
                   <span className="flex items-center gap-1.5 px-3 py-1 bg-[#ECFCE6] text-[#0E9B00] rounded-full text-[11px] font-bold border border-[#0E9B00]/10">
-                    <FiCheckCircle size={14} /> Verified
+                    <CheckCircle size={14} /> Verified
                   </span>
                 )}
               </div>
               <p className="text-[13px] text-[#1D293D] dark:text-[#F5F7F6] font-bold flex items-center gap-1.5">
-                <FiMapPin className="text-[#0E9B00]" size={16} /> {vendor.address?.city || 'Mega Hills, Madhapur, Hyderabad'}
+                <MapPin className="text-[#0E9B00]" size={16} /> {vendor.address?.city || 'Mega Hills, Madhapur, Hyderabad'}
               </p>
             </div>
             <div className="flex items-center gap-4 md:pt-1">
               <div className="flex items-center gap-2">
-                <FiStar className="text-[#FF9900] fill-[#FF9900]" size={20} />
+                <Star className="text-[#FF9900] fill-[#FF9900]" size={20} />
                 <span className="text-lg font-bold text-[#1D293D] dark:text-[#F5F7F6]">{vendor.rating?.toFixed(1) || '4.4'}</span>
                 <span className="text-sm font-medium text-[#626A78] dark:text-[#B4BFBA]">({vendor.reviewCount || 245} Reviews)</span>
               </div>
@@ -194,7 +195,7 @@ export default function VendorDetailPage() {
                 className={`w-10 h-10 rounded-full flex items-center justify-center shadow-sm border transition-all ${isSaved ? 'bg-rose-50 border-rose-200 text-rose-500' : 'bg-white dark:bg-[#14223A] border-slate-200 dark:border-white/5 text-slate-400 hover:text-rose-500 hover:border-rose-200'}`}
                 title={isSaved ? "Remove from Saved" : "Save Vendor"}
               >
-                <FiHeart size={18} className={isSaved ? 'fill-rose-500' : ''} />
+                <Heart size={18} className={isSaved ? 'fill-rose-500' : ''} />
               </button>
             </div>
           </div>
@@ -235,9 +236,9 @@ export default function VendorDetailPage() {
                 </p>
                 <div className="flex items-center justify-between border-t border-slate-200 dark:border-white/5 pt-6 divide-x divide-slate-200 dark:divide-slate-700 overflow-x-auto scrollbar-hide">
                   {[
-                    { icon: <FiCheckCircle size={18} />, value: vendor.projectsCompleted || '150+', label: 'Projects Completed' },
-                    { icon: <FiClock size={18} />, value: vendor.yearsInOperation || '7+', label: 'Years Experience' },
-                    { icon: <FiShield size={18} />, value: vendor.services?.length || '20+', label: 'Expert Designers' },
+                    { icon: <CheckCircle size={18} />, value: vendor.projectsCompleted || '150+', label: 'Projects Completed' },
+                    { icon: <Clock size={18} />, value: vendor.yearsInOperation || '7+', label: 'Years Experience' },
+                    { icon: <Shield size={18} />, value: vendor.services?.length || '20+', label: 'Expert Designers' },
                   ].map(({ icon, value, label }, i) => (
                     <div key={i} className="flex-1 flex items-center gap-3 px-4 shrink-0 first:pl-0 last:pr-0">
                       <div className="w-10 h-10 rounded-full bg-[#ECFCE6] border border-[#0E9B00]/10 text-[#0E9B00] flex items-center justify-center shrink-0">{icon}</div>
@@ -265,7 +266,7 @@ export default function VendorDetailPage() {
                   </div>
                   <div>
                     <p className="font-bold text-[#1D293D] dark:text-[#F5F7F6] text-sm">{vendor.name}</p>
-                    <p className="text-xs text-[#626A78] dark:text-[#B4BFBA] flex items-center gap-1 mt-0.5"><FiPhone size={10} className="text-[#0E9B00]" /> {vendor.phone || 'Not provided'}</p>
+                    <p className="text-xs text-[#626A78] dark:text-[#B4BFBA] flex items-center gap-1 mt-0.5"><Phone size={10} className="text-[#0E9B00]" /> {vendor.phone || 'Not provided'}</p>
                   </div>
                 </div>
                 <form onSubmit={handleContactSubmit} className="space-y-4">
@@ -300,7 +301,7 @@ export default function VendorDetailPage() {
                     { label: 'Working Hours:', value: typeof vendor.workingHours === 'object' && vendor.workingHours ? `${vendor.workingHours.start || '9:00 AM'} - ${vendor.workingHours.end || '7:00 PM'}` : (vendor.workingHours || 'Mon - Sat: 9:00 AM - 7:00 PM') },
                   ].map(({ label, value }) => (
                     <li key={label} className="flex gap-2 text-sm">
-                      <FiChevronRight className="text-[#1D293D] dark:text-[#F5F7F6] shrink-0 mt-1" size={14} />
+                      <ChevronRight className="text-[#1D293D] dark:text-[#F5F7F6] shrink-0 mt-1" size={14} />
                       <div className="flex-1">
                         <span className="font-bold text-[#1D293D] dark:text-[#F5F7F6] inline-block w-[110px]">{label}</span>
                         <span className="text-[#626A78] dark:text-[#B4BFBA] text-xs">{value}</span>
@@ -308,7 +309,7 @@ export default function VendorDetailPage() {
                     </li>
                   ))}
                   <li className="flex gap-2 text-sm">
-                    <FiChevronRight className="text-[#1D293D] dark:text-[#F5F7F6] shrink-0 mt-1" size={14} />
+                    <ChevronRight className="text-[#1D293D] dark:text-[#F5F7F6] shrink-0 mt-1" size={14} />
                     <div className="flex-1 flex items-center overflow-hidden">
                       <span className="font-bold text-[#1D293D] dark:text-[#F5F7F6] inline-block w-[110px] shrink-0">Email:</span>
                       <a href={`mailto:${vendor.email || 'hello@modernlivinginteriors.com'}`} className="text-[#0E9B00] font-medium text-xs hover:underline truncate">{vendor.email || 'hello@modernlivinginteriors.com'}</a>
@@ -364,7 +365,7 @@ export default function VendorDetailPage() {
           <div className="bg-white dark:bg-[#14223A] rounded-2xl p-8 w-full max-w-md shadow-2xl" onClick={e => e.stopPropagation()}>
             <div className="flex items-center justify-between mb-6">
               <h3 className="text-xl font-bold text-[#1D293D] dark:text-[#F5F7F6]">Request a Quote</h3>
-              <button onClick={() => setShowQuoteModal(false)} className="text-slate-400 hover:text-slate-600"><FiX size={24} /></button>
+              <button onClick={() => setShowQuoteModal(false)} className="text-slate-400 hover:text-slate-600"><X size={24} /></button>
             </div>
             <div className="space-y-4">
               {[

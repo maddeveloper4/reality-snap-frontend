@@ -1,5 +1,5 @@
+import { Star, UploadCloud } from 'lucide-react';
 import { useState } from 'react';
-import { FiStar, FiUploadCloud } from 'react-icons/fi';
 
 export default function WriteReview() {
   const [rating, setRating] = useState(0);
@@ -8,7 +8,7 @@ export default function WriteReview() {
   return (
     <div className="bg-white dark:bg-[#14223A] rounded-2xl shadow-lg border border-slate-100 dark:border-white/5 p-6 max-w-[600px] w-full">
       <h3 className="text-xl font-bold text-[#1D293D] mb-6">Write a Review</h3>
-      
+
       <div className="mb-6">
         <label className="block text-xs font-bold text-[#1D293D] mb-2">Your Rating</label>
         <div className="flex gap-2">
@@ -21,7 +21,7 @@ export default function WriteReview() {
               onClick={() => setRating(star)}
               className="focus:outline-none"
             >
-              <FiStar 
+              <Star 
                 className={`size-6 ${star <= (hoverRating || rating) ? 'fill-yellow-400 text-yellow-400' : 'text-slate-300'}`} 
               />
             </button>
@@ -68,7 +68,7 @@ export default function WriteReview() {
 
       <div className="mb-8">
         <div className="w-full py-8 border-2 border-dashed border-slate-200 dark:border-white/5 rounded-xl flex flex-col items-center justify-center text-slate-400 hover:bg-slate-50 dark:bg-[#14223A]/50 hover:border-[#0E9B00]/30 transition-colors cursor-pointer">
-          <FiUploadCloud size={24} className="mb-2" />
+          <UploadCloud size={24} className="mb-2" />
           <span className="text-xs font-bold text-[#626A78]">Upload Photos (Optional)</span>
         </div>
       </div>

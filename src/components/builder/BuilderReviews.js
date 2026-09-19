@@ -1,5 +1,5 @@
+import { X, Star, Edit2, Trash2, ChevronLeft, ChevronRight } from 'lucide-react';
 import React from 'react';
-import { FiX, FiStar, FiEdit2, FiTrash2, FiChevronLeft, FiChevronRight } from 'react-icons/fi';
 
 export function BuilderReviewModal({ show, onClose, onSubmit, reviewForm, setReviewForm, submitting, editingId, projects }) {
   if (!show) return null;
@@ -7,7 +7,7 @@ export function BuilderReviewModal({ show, onClose, onSubmit, reviewForm, setRev
   return (
     <div className="fixed inset-0 z-[9999] flex items-center justify-center p-4 bg-black/50 backdrop-blur-sm">
       <div className="bg-white dark:bg-[var(--rt-bg-card)] rounded-[24px] w-full max-w-md p-8 relative shadow-2xl">
-        <button onClick={onClose} className="absolute top-6 right-6 text-slate-400 hover:text-[#1D293D] dark:text-[var(--rt-text-primary)]" disabled={submitting}><FiX size={24} /></button>
+        <button onClick={onClose} className="absolute top-6 right-6 text-slate-400 hover:text-[#1D293D] dark:text-[var(--rt-text-primary)]" disabled={submitting}><X size={24} /></button>
         <h3 className="text-2xl font-bold text-[#1D293D] dark:text-[var(--rt-text-primary)] mb-2">{editingId ? 'Edit Review' : 'Add a Review'}</h3>
         <p className="text-[#626A78] dark:text-[var(--rt-text-secondary)] text-sm mb-6">Share your experience with this builder to help others.</p>
         <form onSubmit={onSubmit}>
@@ -15,7 +15,7 @@ export function BuilderReviewModal({ show, onClose, onSubmit, reviewForm, setRev
             <label className="block text-sm font-bold text-[#1D293D] dark:text-[var(--rt-text-primary)] mb-2">Rating</label>
             <div className="flex gap-2">
               {[1,2,3,4,5].map(star => (
-                <FiStar
+                <Star
                   key={star} size={24}
                   className={`cursor-pointer transition-colors ${reviewForm.rating >= star ? 'text-[#F1B105] fill-[#F1B105]' : 'text-slate-300 hover:text-[#F1B105]'}`}
                   onClick={() => setReviewForm({ ...reviewForm, rating: star })}
@@ -67,7 +67,7 @@ export function BuilderQAModal({ show, onClose, onSubmit, qaForm, setQaForm, sub
   return (
     <div className="fixed inset-0 z-[9999] flex items-center justify-center p-4 bg-black/50 backdrop-blur-sm">
       <div className="bg-white dark:bg-[var(--rt-bg-card)] rounded-[24px] w-full max-w-md p-8 relative shadow-2xl">
-        <button onClick={onClose} className="absolute top-6 right-6 text-slate-400 hover:text-[#1D293D] dark:text-[var(--rt-text-primary)]"><FiX size={24} /></button>
+        <button onClick={onClose} className="absolute top-6 right-6 text-slate-400 hover:text-[#1D293D] dark:text-[var(--rt-text-primary)]"><X size={24} /></button>
         <h3 className="text-2xl font-bold text-[#1D293D] dark:text-[var(--rt-text-primary)] mb-2">Ask a Question</h3>
         <p className="text-[#626A78] dark:text-[var(--rt-text-secondary)] text-sm mb-6">The builder or an authorized agent will reply to your question publicly.</p>
         <form onSubmit={onSubmit}>
@@ -104,7 +104,7 @@ export default function BuilderReviews({ reviews, user, onAddReview, onEdit, onD
       ) : (
         <div className="flex items-center relative">
           <button className="absolute -left-4 md:-left-6 top-1/2 -translate-y-1/2 w-8 h-8 rounded-full bg-slate-200 shadow-sm flex items-center justify-center text-slate-500 hover:text-white hover:bg-[#0E9B00] z-10 transition-colors">
-            <FiChevronLeft />
+            <ChevronLeft />
           </button>
           <div className="flex gap-[12px] overflow-x-auto scrollbar-hide py-4 w-full snap-x snap-mandatory px-1 md:px-0">
             {reviews.map((review, i) => (
@@ -122,8 +122,8 @@ export default function BuilderReviews({ reviews, user, onAddReview, onEdit, onD
                     </div>
                     {user && user._id === review.user?._id && (
                       <div className="flex gap-2 text-slate-400">
-                        <button onClick={() => onEdit(review)} className="hover:text-[#0E9B00] transition-colors" title="Edit Review"><FiEdit2 size={15} /></button>
-                        <button onClick={() => onDelete(review._id)} className="hover:text-red-500 transition-colors" title="Delete Review"><FiTrash2 size={15} /></button>
+                        <button onClick={() => onEdit(review)} className="hover:text-[#0E9B00] transition-colors" title="Edit Review"><Edit2 size={15} /></button>
+                        <button onClick={() => onDelete(review._id)} className="hover:text-red-500 transition-colors" title="Delete Review"><Trash2 size={15} /></button>
                       </div>
                     )}
                   </div>
@@ -131,7 +131,7 @@ export default function BuilderReviews({ reviews, user, onAddReview, onEdit, onD
                     <span className="font-bold text-[#1D293D] dark:text-[var(--rt-text-primary)] text-[14px]">{review.rating?.toFixed(1) || '5.0'}</span>
                     <div className="flex gap-0.5">
                       {[...Array(5)].map((_, idx) => (
-                        <FiStar key={idx} className={idx < (review.rating || 5) ? 'fill-[#F1B105] text-[#F1B105]' : 'text-slate-300'} size={16} />
+                        <Star key={idx} className={idx < (review.rating || 5) ? 'fill-[#F1B105] text-[#F1B105]' : 'text-slate-300'} size={16} />
                       ))}
                     </div>
                   </div>
@@ -145,7 +145,7 @@ export default function BuilderReviews({ reviews, user, onAddReview, onEdit, onD
             ))}
           </div>
           <button className="absolute -right-4 md:-right-6 top-1/2 -translate-y-1/2 w-8 h-8 rounded-full bg-[#0E9B00] text-white shadow-sm flex items-center justify-center hover:bg-[#0F7715] z-10 transition-colors">
-            <FiChevronRight />
+            <ChevronRight />
           </button>
         </div>
       )}
