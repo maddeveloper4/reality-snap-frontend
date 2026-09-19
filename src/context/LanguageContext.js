@@ -359,10 +359,12 @@ export function LanguageProvider({ children }) {
 
   // Hydrate from localStorage on mount (guarded for SSR/static export).
   useEffect(() => {
+    /* Multi-language temporarily disabled
     try {
       const stored = localStorage.getItem(STORAGE_KEY);
       if (stored && SUPPORTED.includes(stored)) setLangState(stored);
     } catch { }
+    */
   }, []);
 
   // Keep <html lang> in sync for accessibility/SEO.
@@ -371,14 +373,18 @@ export function LanguageProvider({ children }) {
   }, [lang]);
 
   const setLang = useCallback((next) => {
+    /* Multi-language temporarily disabled
     if (!SUPPORTED.includes(next)) return;
     setLangState(next);
     try { localStorage.setItem(STORAGE_KEY, next); } catch { }
+    */
   }, []);
 
   const t = useCallback(
-    (key) => translations[lang]?.[key] ?? translations.en[key] ?? key,
-    [lang]
+    // Multi-language temporarily disabled
+    (key) => translations.en[key] ?? key,
+    // (key) => translations[lang]?.[key] ?? translations.en[key] ?? key,
+    [] // [lang] removed
   );
 
   return (

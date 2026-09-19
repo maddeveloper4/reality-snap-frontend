@@ -265,6 +265,7 @@ export default function Navbar() {
               </div>
             )}
 
+            {/* Multi-language temporarily disabled
             <div className="relative hidden sm:block">
               <button
                 onClick={() => {
@@ -294,6 +295,7 @@ export default function Navbar() {
                 </div>
               )}
             </div>
+            */}
 
             {user ? (
               <div className="relative">
