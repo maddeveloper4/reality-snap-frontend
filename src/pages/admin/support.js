@@ -289,9 +289,16 @@ export default function AdminSupportPage() {
                 <h2 className="text-xl font-bold text-slate-900 dark:text-[#F5F7F6] mb-1">{selectedTicket.subject}</h2>
                 <div className="flex items-center gap-3 text-sm text-slate-500 dark:text-[#B4BFBA]">
                   <span>#{selectedTicket._id.slice(-6).toUpperCase()}</span>
-                  <span className={`px-2 py-0.5 rounded-full text-xs font-medium capitalize ${getStatusColor(selectedTicket.status)}`}>
-                    {selectedTicket.status.replace('_', ' ')}
-                  </span>
+                  <select 
+                    value={selectedTicket.status}
+                    onChange={(e) => updateTicketStatus(selectedTicket._id, e.target.value)}
+                    className={`px-2 py-1 rounded-full text-xs font-medium capitalize appearance-none cursor-pointer border-none outline-none ${getStatusColor(selectedTicket.status)}`}
+                  >
+                    <option value="open">Open</option>
+                    <option value="in_progress">In Progress</option>
+                    <option value="resolved">Resolved</option>
+                    <option value="closed">Closed</option>
+                  </select>
                 </div>
               </div>
               <button onClick={() => setSelectedTicket(null)} className="p-2 text-slate-400 hover:bg-slate-100 dark:bg-[#14223A] rounded-lg transition-colors">
