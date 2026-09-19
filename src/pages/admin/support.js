@@ -1,10 +1,47 @@
-import { MessageSquare, Clock, Search, Filter, X, Send, User, AlertTriangle, ChevronLeft, ChevronRight } from 'lucide-react';
+import { MessageSquare, Clock, Search, Filter, X, Send, User, AlertTriangle, ChevronLeft, ChevronRight, Download, FileText } from 'lucide-react';
 import { useState, useEffect } from 'react';
 import { supportAPI } from '@/services/api';
 import Navbar from '@/components/layout/Navbar';
 import AdminSidebar from '@/components/layout/AdminSidebar';
 
 import toast from 'react-hot-toast';
+
+const AttachmentRenderer = ({ url }) => {
+  if (!url) return null;
+  const isImage = url.match(/\.(jpeg|jpg|gif|png|webp|svg)$/i);
+  const isPdf = url.match(/\.pdf$/i);
+  const fileName = url.split('/').pop() || 'Attachment';
+
+  return (
+    <div className="mt-3 overflow-hidden rounded-xl border border-slate-200 dark:border-white/10 bg-white/50 dark:bg-black/20">
+      {isImage ? (
+        <a href={url} target="_blank" rel="noopener noreferrer" className="block group relative">
+          <img src={url} alt="Attachment" className="max-h-48 max-w-full object-contain bg-slate-100 dark:bg-slate-800" />
+          <div className="absolute inset-0 bg-black/0 group-hover:bg-black/10 transition-colors flex items-center justify-center">
+            <span className="opacity-0 group-hover:opacity-100 bg-black/70 text-white text-xs font-medium px-3 py-1.5 rounded-full backdrop-blur-sm transition-opacity shadow-lg flex items-center gap-1">
+              <Download size={14} /> Download Image
+            </span>
+          </div>
+        </a>
+      ) : (
+        <div className="flex items-center justify-between p-3">
+          <div className="flex items-center gap-3 overflow-hidden">
+            <div className="w-10 h-10 rounded-lg bg-brand-100 dark:bg-brand-900/30 text-brand-600 flex items-center justify-center shrink-0">
+              <FileText size={20} />
+            </div>
+            <div className="truncate">
+              <div className="text-sm font-medium text-slate-700 dark:text-slate-200 truncate max-w-[200px]">{fileName}</div>
+              <div className="text-xs text-slate-500 uppercase">{isPdf ? 'PDF Document' : 'Document'}</div>
+            </div>
+          </div>
+          <a href={url} target="_blank" rel="noopener noreferrer" download className="ml-3 shrink-0 p-2 rounded-lg bg-white dark:bg-slate-800 border border-slate-200 dark:border-white/10 text-slate-600 dark:text-slate-300 hover:text-brand-600 hover:border-brand-300 transition-colors shadow-sm">
+            <Download size={16} />
+          </a>
+        </div>
+      )}
+    </div>
+  );
+};
 
 export default function AdminSupportPage() {
   const [tickets, setTickets] = useState([]);
@@ -317,6 +354,7 @@ export default function AdminSupportPage() {
                   </div>
                 </div>
                 <p className="text-slate-700 dark:text-[#B4BFBA] text-sm whitespace-pre-wrap">{selectedTicket.message}</p>
+                {selectedTicket.attachment && <AttachmentRenderer url={selectedTicket.attachment} />}
               </div>
 
               {selectedTicket.responses?.map((msg, i) => (
@@ -324,6 +362,7 @@ export default function AdminSupportPage() {
                   <div className={`max-w-[80%] rounded-2xl p-4 ${msg.senderType === 'admin' ? 'bg-brand-600 text-white rounded-br-sm' : 'bg-slate-100 dark:bg-slate-700 text-slate-900 dark:text-[#F5F7F6] rounded-bl-sm'}`}>
                     <div className="text-xs opacity-70 mb-1 font-medium">{msg.senderType === 'admin' ? 'Support Team' : (msg.senderName || selectedTicket.name || 'User')}</div>
                     <p className="text-sm whitespace-pre-wrap">{msg.message}</p>
+                    {msg.attachment && <AttachmentRenderer url={msg.attachment} />}
                   </div>
                   <div className="text-[10px] text-slate-400 mt-1">{new Date(msg.createdAt).toLocaleString()}</div>
                 </div>
