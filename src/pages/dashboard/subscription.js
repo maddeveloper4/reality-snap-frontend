@@ -134,75 +134,14 @@ export default function DashboardSubscription() {
 
   const downloadInvoice = async (transactionId) => {
     try {
-      const res = await paymentAPI.getInvoice(transactionId);
-      const invoice = res.data.data;
-      
-      const { jsPDF } = await import('jspdf');
-      const doc = new jsPDF();
-      
-      doc.setFontSize(22);
-      doc.text('TAX INVOICE', 105, 20, { align: 'center' });
-      
-      doc.setFontSize(12);
-      doc.text(`Invoice Number: ${invoice.invoiceNumber}`, 20, 40);
-      doc.text(`Date: ${new Date(invoice.invoiceDate).toLocaleDateString()}`, 20, 48);
-      doc.text(`Payment Gateway: ${invoice.paymentGateway?.toUpperCase() || 'N/A'}`, 20, 56);
-      doc.text(`Status: ${invoice.status?.toUpperCase() || 'N/A'}`, 20, 64);
-      
-      doc.setFontSize(14);
-      doc.text('Seller Details:', 20, 80);
-      doc.setFontSize(11);
-      doc.text(invoice.sellerDetails?.companyName || 'Realto', 20, 88);
-      doc.text(`GSTIN: ${invoice.sellerDetails?.gstin || 'N/A'}`, 20, 96);
-      const addressLines = doc.splitTextToSize(invoice.sellerDetails?.registeredAddress || '', 80);
-      doc.text(addressLines, 20, 104);
-      
-      doc.setFontSize(14);
-      doc.text('Bill To:', 120, 80);
-      doc.setFontSize(11);
-      doc.text(invoice.buyerDetails?.name || 'Customer', 120, 88);
-      doc.text(invoice.buyerDetails?.email || '', 120, 96);
-      
-      doc.line(20, 125, 190, 125);
-      
-      let y = 132;
-      doc.setFontSize(12);
-      doc.text('Description', 20, y);
-      doc.text('Amount', 170, y);
-      
-      doc.line(20, 137, 190, 137);
-      
-      y = 145;
-      doc.setFontSize(10);
-      if (invoice.lineItems && invoice.lineItems.length > 0) {
-        invoice.lineItems.forEach(item => {
-          const textLines = doc.splitTextToSize(item.description, 140);
-          doc.text(textLines, 20, y);
-          doc.text(`INR ${item.totalAmount}`, 170, y);
-          y += (textLines.length * 6) + 4;
-        });
-      }
-      
-      doc.line(20, y, 190, y);
-      
-      y += 10;
-      doc.setFontSize(12);
-      doc.text('Summary', 120, y);
-      y += 8;
-      doc.setFontSize(10);
-      if (invoice.financialSummary) {
-        doc.text('Base Amount:', 120, y); doc.text(`INR ${invoice.financialSummary.baseAmount}`, 170, y); y += 6;
-        if (invoice.financialSummary.discountAmount > 0) {
-          doc.text('Discount:', 120, y); doc.text(`- INR ${invoice.financialSummary.discountAmount}`, 170, y); y += 6;
-        }
-        doc.text('Total Tax:', 120, y); doc.text(`INR ${invoice.financialSummary.totalTax}`, 170, y); y += 8;
-        doc.setFontSize(12);
-        doc.text('Grand Total:', 120, y); doc.text(`INR ${invoice.financialSummary.grandTotal}`, 170, y);
-      }
-      
-      doc.save(`${invoice.invoiceNumber}.pdf`);
+      // TODO: Move invoice PDF generation to the backend
+      // const res = await paymentAPI.downloadInvoicePdf(transactionId);
+      // const url = window.URL.createObjectURL(new Blob([res.data], { type: 'application/pdf' }));
+      // window.open(url, '_blank');
+      toast.success('Invoice download will be handled by the backend API.');
     } catch (err) {
       console.error('Failed to download invoice:', err);
+      toast.error('Failed to download invoice');
     }
   };
 

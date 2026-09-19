@@ -64,56 +64,18 @@ export default function MagazineViewerPage() {
   const handleDownloadPDF = async () => {
     try {
       toast.loading('Generating PDF...', { id: 'pdf-toast' });
-      const element = document.getElementById('pdf-content');
-      
-      // Temporarily show the element for html2canvas to capture it properly
-      element.classList.remove('hidden');
-      element.style.position = 'absolute';
-      element.style.top = '0';
-      element.style.left = '0';
-      element.style.zIndex = '-1000';
-      element.style.opacity = '0.01'; // Invisible but rendered in viewport
-      
-      const html2canvas = (await import('html2canvas-pro')).default;
-      window.html2canvas = html2canvas; // Inject for jsPDF
-      const { jsPDF } = await import('jspdf');
-      
-      const pdf = new jsPDF({ unit: 'pt', format: 'letter', orientation: 'portrait' });
-      
-      await pdf.html(element, {
-        callback: function (doc) {
-          doc.save(`${article?.slug || 'realto-magazine'}.pdf`);
-          
-          // Hide it again
-          element.classList.add('hidden');
-          element.style.position = '';
-          element.style.top = '';
-          element.style.left = '';
-          element.style.zIndex = '';
-          element.style.opacity = '';
-          
-          toast.success('PDF downloaded successfully!', { id: 'pdf-toast' });
-        },
-        margin: [40, 40, 40, 40],
-        autoPaging: 'text',
-        width: 612 - 80, // letter width in pt (612) minus margins
-        windowWidth: element.scrollWidth
-      });
-      
-      // The rest of the finally block is handled in the callback above, 
-      // but in case of error:
+      // TODO: Replace with backend API call to generate and download PDF
+      // const res = await api.get(`/magazine/${article._id}/pdf`, { responseType: 'blob' });
+      // const url = window.URL.createObjectURL(new Blob([res.data]));
+      // const link = document.createElement('a');
+      // link.href = url;
+      // link.setAttribute('download', `${article.slug}.pdf`);
+      // document.body.appendChild(link);
+      // link.click();
+      toast.success('PDF download has been moved to the backend. Please wait for the API implementation.', { id: 'pdf-toast' });
     } catch (error) {
       console.error(error);
-      toast.error('Failed to generate PDF', { id: 'pdf-toast' });
-      const element = document.getElementById('pdf-content');
-      if (element) {
-        element.classList.add('hidden');
-        element.style.position = '';
-        element.style.top = '';
-        element.style.left = '';
-        element.style.zIndex = '';
-        element.style.opacity = '';
-      }
+      toast.error('Failed to download PDF', { id: 'pdf-toast' });
     }
   };
 
