@@ -59,12 +59,20 @@ export default function MagazineCMS() {
                 <h1 className="text-3xl font-extrabold text-slate-900 dark:text-[#F5F7F6] mb-2">Magazine CMS</h1>
                 <p className="text-slate-600 dark:text-[#B4BFBA]">Manage articles, news, and market reports.</p>
               </div>
-              <Link 
-                href="/dashboard/magazine/create"
-                className="bg-brand-600 hover:bg-brand-700 text-white px-5 py-2.5 rounded-xl text-sm font-bold flex items-center gap-2 transition-colors shadow-sm"
-              >
-                <Plus /> New Article
-              </Link>
+              <div className="flex gap-3">
+                <Link 
+                  href="/dashboard/magazine/categories"
+                  className="bg-white hover:bg-slate-50 dark:bg-[#14223A] dark:hover:bg-[#192A45] border border-slate-200 dark:border-white/10 text-slate-700 dark:text-[#F5F7F6] px-5 py-2.5 rounded-xl text-sm font-bold flex items-center gap-2 transition-colors shadow-sm"
+                >
+                  Manage Categories
+                </Link>
+                <Link 
+                  href="/dashboard/magazine/create"
+                  className="bg-brand-600 hover:bg-brand-700 text-white px-5 py-2.5 rounded-xl text-sm font-bold flex items-center gap-2 transition-colors shadow-sm"
+                >
+                  <Plus /> New Article
+                </Link>
+              </div>
             </div>
 
             <div className="bg-white dark:bg-[#14223A] rounded-2xl border border-slate-200 dark:border-white/5 shadow-sm overflow-hidden">

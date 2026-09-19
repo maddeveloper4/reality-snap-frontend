@@ -59,15 +59,22 @@ export default function ArticleEditor() {
     if (!user || user.role !== 'admin') {
       router.replace('/dashboard');
     }
-    
-    // Load custom categories from local storage
-    const savedCats = localStorage.getItem('magazine_custom_categories');
-    if (savedCats) {
-      try {
-        setCustomCategories(JSON.parse(savedCats));
-      } catch (e) { }
-    }
+    fetchCategories();
   }, [authLoading, user, router]);
+
+  const fetchCategories = async () => {
+    try {
+      const { data } = await magazineAPI.getCategories();
+      if (data?.data) {
+        setCustomCategories(data.data.map(cat => ({
+          value: cat.slug,
+          label: cat.name
+        })));
+      }
+    } catch (err) {
+      console.error('Failed to load categories', err);
+    }
+  };
 
   useEffect(() => {
     if (isEdit && id) {
