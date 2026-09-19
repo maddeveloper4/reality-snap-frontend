@@ -34,6 +34,7 @@ export default function ArticleEditor() {
   const [showPreview, setShowPreview] = useState(false);
   const [previewZoom, setPreviewZoom] = useState(1);
   const [customCategories, setCustomCategories] = useState([]);
+  const [isFullscreen, setIsFullscreen] = useState(false);
   const contentRef = useRef(null);
   const bookRef = useRef(null);
   const editorRef = useRef(null);
@@ -413,6 +414,8 @@ export default function ArticleEditor() {
               onTitleChange={(val) => setForm(prev => ({ ...prev, title: val }))}
               summaryValue={form.summary}
               onSummaryChange={(val) => setForm(prev => ({ ...prev, summary: val }))}
+              isFullscreen={isFullscreen}
+              setIsFullscreen={setIsFullscreen}
             />
           </div>
         </main>

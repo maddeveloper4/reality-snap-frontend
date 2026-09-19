@@ -6,37 +6,15 @@ import TipTapLink from '@tiptap/extension-link';
 import Underline from '@tiptap/extension-underline';
 import Placeholder from '@tiptap/extension-placeholder';
 import { Node, mergeAttributes } from '@tiptap/core';
-import { useEffect, useCallback, useRef, useState } from 'react';
+import { useEffect, useCallback, useState } from 'react';
 import { createPortal } from 'react-dom';
-import { Maximize, Minimize, FileMinus, ArrowLeft } from 'lucide-react';
-
-// ── Page Break Extension ──────────────────────────────────────────────────────
-const PageBreak = Node.create({
-  name: 'pageBreak',
-  group: 'block',
-  parseHTML() {
-    return [{ tag: 'hr[data-page-break]' }];
-  },
-  renderHTML({ HTMLAttributes }) {
-    return ['hr', mergeAttributes(HTMLAttributes, { 'data-page-break': '' })];
-  },
-  addCommands() {
-    return {
-      setPageBreak: () => ({ chain }) => {
-        return chain().insertContent({ type: this.name }).focus().run();
-      },
-    };
-  },
-});
+import { Maximize, ArrowLeft, Plus, Trash2 } from 'lucide-react';
 
 // ── Convert legacy markdown content to HTML for the editor ────────────────────
 function mdToHtml(input) {
   if (!input) return '';
-  // Already proper HTML with no markdown headings - pass through
   if (!/(^|\n)#{1,3}\s/.test(input) && /<[a-z]/i.test(input)) return input;
 
-  // Process line by line for reliability, but first ensure markdown headings start on a new line
-  // because legacy data might be one giant string with ' ## Heading' embedded.
   let processed = input
     .replace(/(^|\s)#{3}\s+(.*?)(?=(\s#{1,3}\s|$))/g, '\n### $2\n')
     .replace(/(^|\s)#{2}\s+(.*?)(?=(\s#{1,3}\s|$))/g, '\n## $2\n')
@@ -50,9 +28,7 @@ function mdToHtml(input) {
     if (line.startsWith('### ')) { out.push(`<h3>${line.slice(4)}</h3>`); continue; }
     if (line.startsWith('## '))  { out.push(`<h2>${line.slice(3)}</h2>`); continue; }
     if (line.startsWith('# '))   { out.push(`<h1>${line.slice(2)}</h1>`); continue; }
-    // line that already is an html tag — pass through
     if (/^<[a-zA-Z]/.test(line)) { out.push(line); continue; }
-    // plain text
     const formatted = line
       .replace(/\*\*(.+?)\*\*/g, '<strong>$1</strong>')
       .replace(/\*(.+?)\*/g, '<em>$1</em>');
@@ -104,22 +80,15 @@ function Btn({ onClick, active, title, children, disabled }) {
     </button>
   );
 }
+const Sep = () => <div className="w-[1px] h-5 bg-slate-300 dark:bg-slate-600 mx-1" />;
 
-function Sep() {
-  return <div className="w-px h-5 bg-slate-300/60 dark:bg-white/10 mx-1 self-center flex-shrink-0" />;
-}
-
-// ── Inline CSS for page canvas ────────────────────────────────────────────────
+// ── PAGE CSS ───────────────────────────────────────────────────────────
 const PAGE_CSS = `
   .rte-canvas {
     background: #dde1e7;
     overflow-y: scroll;
-    height: 70vh; /* Fixed height to force internal scrollbar */
-    max-height: 800px;
+    height: 100%;
     scroll-behavior: smooth;
-    /* Custom scrollbar to make it obvious */
-    scrollbar-width: thin;
-    scrollbar-color: #94a3b8 transparent;
   }
   .rte-canvas::-webkit-scrollbar { width: 14px; background: #cbd5e1; }
   .rte-canvas::-webkit-scrollbar-thumb { background-color: #64748b; border-radius: 7px; border: 3px solid #cbd5e1; }
@@ -129,7 +98,7 @@ const PAGE_CSS = `
 
   .rte-page {
     width: 794px;
-    margin: 60px auto 40px auto;
+    margin: 40px auto;
     padding: 80px 90px;
     position: relative;
     background-color: #fff;
@@ -141,94 +110,38 @@ const PAGE_CSS = `
     box-shadow: 0 0 20px rgba(0,0,0,0.4);
   }
 
-  /* Physical Page Break Node */
-  hr[data-page-break] {
-    display: block;
-    height: 40px;
-    background-color: #dde1e7;
-    border: none;
-    width: calc(100% + 180px);
-    margin-left: -90px;
-    margin-top: 80px;
-    margin-bottom: 80px;
-    box-shadow: inset 0 2px 4px rgba(0,0,0,0.02), 0 -1px 2px rgba(0,0,0,0.05), 0 1px 2px rgba(0,0,0,0.05);
-    cursor: default;
-  }
-  .dark hr[data-page-break] {
-    background-color: #0d1829;
-    box-shadow: inset 0 2px 4px rgba(0,0,0,0.2), 0 -1px 2px rgba(0,0,0,0.5), 0 1px 2px rgba(0,0,0,0.5);
-  }
-
-  /* page-number chips at each break */
-  .rte-page-label {
-    position: absolute;
-    right: -72px;
-    font-size: 10px;
+  .ProseMirror { min-height: 200px; outline: none; }
+  .ProseMirror p.is-editor-empty:first-child::before {
+    content: attr(data-placeholder);
+    float: left;
     color: #94a3b8;
-    letter-spacing: 0.05em;
     pointer-events: none;
-    user-select: none;
+    height: 0;
   }
-
-  /* ProseMirror content */
-  .rte-page .ProseMirror { outline: none; min-height: 900px; }
   .rte-page .ProseMirror h1 { font-size:2.2rem;font-weight:700;margin:1.5rem 0 0.75rem;font-family:Georgia,serif;line-height:1.2;color:#111827; }
-  .rte-page .ProseMirror h2 { font-size:1.6rem;font-weight:700;margin:1.5rem 0 0.6rem;font-family:Georgia,serif;color:#111827; }
-  .rte-page .ProseMirror h3 { font-size:1.25rem;font-weight:600;margin:1.2rem 0 0.4rem;color:#1f2937; }
+  .rte-page .ProseMirror h2 { font-size:1.6rem;font-weight:600;margin:1.25rem 0 0.6rem;font-family:Georgia,serif;line-height:1.3;color:#1e293b; }
+  .rte-page .ProseMirror h3 { font-size:1.25rem;font-weight:600;margin:1rem 0 0.5rem;font-family:Georgia,serif;line-height:1.4;color:#334155; }
   .rte-page .ProseMirror p  { margin:0.8rem 0;line-height:1.85;color:#1e293b;font-size:0.97rem; }
-  .rte-page .ProseMirror ul { list-style:disc;padding-left:1.6rem;margin:0.8rem 0; }
-  .rte-page .ProseMirror ol { list-style:decimal;padding-left:1.6rem;margin:0.8rem 0; }
-  .rte-page .ProseMirror li { margin:0.3rem 0;line-height:1.7; }
-  .rte-page .ProseMirror blockquote {
-    border-left:3px solid #0E9B00;padding-left:1.2rem;margin:1.2rem 0;
-    color:#4b5563;font-style:italic;
-  }
-  .rte-page .ProseMirror a { color:#0E9B00;text-decoration:underline; }
-  .rte-page .ProseMirror hr { border:none;border-top:1px solid #e5e7eb;margin:2rem 0; }
-  .rte-page .ProseMirror img { max-width:100%; }
-  .rte-page .ProseMirror p.is-editor-empty:first-child::before {
-    color:#9ca3af;content:attr(data-placeholder);float:left;height:0;pointer-events:none;
-  }
-  .dark .rte-page .ProseMirror h1,
-  .dark .rte-page .ProseMirror h2,
-  .dark .rte-page .ProseMirror h3 { color:#f1f5f9; }
-  .dark .rte-page .ProseMirror p { color:#e2e8f0; }
-  .dark .rte-page .ProseMirror blockquote { color:#94a3b8; }
-  /* Selection color */
-  .rte-page .ProseMirror ::selection { background:#0E9B0033; }
+  .rte-page .ProseMirror a  { color:#2563eb;text-decoration:underline;text-underline-offset:3px; }
+  .rte-page .ProseMirror ul { list-style:disc;margin:1rem 0;padding-left:1.5rem;color:#1e293b; }
+  .rte-page .ProseMirror ol { list-style:decimal;margin:1rem 0;padding-left:1.5rem;color:#1e293b; }
+  .rte-page .ProseMirror li { margin-bottom:0.4rem;line-height:1.7; }
+  .rte-page .ProseMirror blockquote { border-left:4px solid #cbd5e1;padding-left:1.25rem;margin:1.5rem 0;font-style:italic;color:#475569; }
+  .rte-page .ProseMirror hr { border:none;border-top:1px solid #e2e8f0;margin:2rem 0; }
+  .rte-page .ProseMirror img { max-width:100%;height:auto;border-radius:8px; }
+
+  .dark .rte-page .ProseMirror h1 { color: #f8fafc; }
+  .dark .rte-page .ProseMirror h2 { color: #f1f5f9; }
+  .dark .rte-page .ProseMirror h3 { color: #e2e8f0; }
+  .dark .rte-page .ProseMirror p,
+  .dark .rte-page .ProseMirror li { color: #cbd5e1; }
+  .dark .rte-page .ProseMirror a { color: #60a5fa; }
+  .dark .rte-page .ProseMirror blockquote { border-left-color: #475569; color: #94a3b8; }
+  .dark .rte-page .ProseMirror hr { border-top-color: #334155; }
 `;
 
-// ── Component ─────────────────────────────────────────────────────────────────
-export default function RichTextEditor({ value, onChange, onImageUpload, uploadingImage }) {
-  const toolbarRef = useRef(null);
-  const canvasRef = useRef(null);
-  const initialised = useRef(false);
-  const [isFullscreen, setIsFullscreen] = useState(false);
-
-  const editor = useEditor({
-    extensions: [
-      StarterKit.configure({ heading: { levels: [1, 2, 3] } }),
-      AlignableImage.configure({ inline: false, allowBase64: false }),
-      TextAlign.configure({ types: ['heading', 'paragraph'] }),
-      TipTapLink.configure({ openOnClick: false }),
-      Underline,
-      PageBreak,
-      Placeholder.configure({ placeholder: 'Start writing your article here...' }),
-    ],
-    content: mdToHtml(value),
-    onUpdate: ({ editor: ed }) => { onChange(ed.getHTML()); },
-    editorProps: { attributes: { class: 'ProseMirror' } },
-  });
-
-  // Sync external changes (e.g. article load)
-  useEffect(() => {
-    if (!editor || value === undefined) return;
-    const html = mdToHtml(value);
-    if (html !== editor.getHTML()) {
-      editor.commands.setContent(html, false);
-    }
-  }, [value, editor]);
-
+// ── Toolbar Component ──────────────────────────────────────────────────
+function EditorToolbar({ editor, isFullscreen, setIsFullscreen }) {
   const setImageAlign = useCallback((align) => {
     if (!editor) return;
     const { state, dispatch } = editor.view;
@@ -239,139 +152,265 @@ export default function RichTextEditor({ value, onChange, onImageUpload, uploadi
   }, [editor]);
 
   const handleSetLink = () => {
+    if (!editor) return;
     const url = window.prompt('Enter URL:');
     if (url === null) return;
     if (!url) { editor.chain().focus().extendMarkRange('link').unsetLink().run(); return; }
     editor.chain().focus().extendMarkRange('link').setLink({ href: url }).run();
   };
 
-  if (!editor) return (
-    <div className="page-editor-canvas" style={{ minHeight: 600 }}>
-      <div className="editor-page" style={{ minHeight: 600 }} />
-    </div>
-  );
+  const isActive = !!editor;
+  const imgSel = isActive && editor.isActive('image');
 
-  const imgSel = editor.isActive('image');
+  return (
+    <div className="sticky top-0 z-30 flex flex-wrap items-center gap-0.5 px-4 py-2 bg-white/95 dark:bg-[#14223A]/95 backdrop-blur border-b border-slate-200 dark:border-white/10">
+      {isFullscreen && (
+        <>
+          <button 
+            onClick={() => setIsFullscreen(false)} 
+            className="flex items-center gap-1.5 px-3 py-1.5 mr-2 text-sm font-semibold text-slate-600 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-800 rounded-lg transition-colors"
+          >
+            <ArrowLeft size={16} /> Exit Fullscreen
+          </button>
+          <div className="w-[1px] h-6 bg-slate-200 dark:bg-slate-700 mx-1" />
+        </>
+      )}
 
-  const editorContent = (
-    <div className={`flex flex-col transition-all bg-[#dde1e7] dark:bg-[#0d1829] ${isFullscreen ? 'fixed inset-0 z-[9999] w-screen h-screen overflow-hidden' : ''}`}>
-      <style>{PAGE_CSS}</style>
-
-      {/* ── Sticky Toolbar ── */}
-      <div
-        ref={toolbarRef}
-        className={`sticky ${isFullscreen ? 'top-0' : 'top-[57px]'} z-30 flex flex-wrap items-center gap-0.5 px-4 py-2 bg-white/95 dark:bg-[#14223A]/95 backdrop-blur border-b border-slate-200 dark:border-white/10`}
-      >
-        {isFullscreen && (
-          <>
-            <button 
-              onClick={() => setIsFullscreen(false)} 
-              className="flex items-center gap-1.5 px-3 py-1.5 mr-2 text-sm font-semibold text-slate-600 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-800 rounded-lg transition-colors"
-            >
-              <ArrowLeft size={16} /> Exit Fullscreen
-            </button>
-            <div className="w-[1px] h-6 bg-slate-200 dark:bg-slate-700 mx-1" />
-          </>
-        )}
-        {/* Headings */}
-        <Btn onClick={() => editor.chain().focus().toggleHeading({ level: 1 }).run()} active={editor.isActive('heading', { level: 1 })} title="Heading 1">H1</Btn>
-        <Btn onClick={() => editor.chain().focus().toggleHeading({ level: 2 }).run()} active={editor.isActive('heading', { level: 2 })} title="Heading 2">H2</Btn>
-        <Btn onClick={() => editor.chain().focus().toggleHeading({ level: 3 }).run()} active={editor.isActive('heading', { level: 3 })} title="Heading 3">H3</Btn>
-        <Sep />
-        {/* Formatting */}
-        <Btn onClick={() => editor.chain().focus().toggleBold().run()} active={editor.isActive('bold')} title="Bold"><strong>B</strong></Btn>
-        <Btn onClick={() => editor.chain().focus().toggleItalic().run()} active={editor.isActive('italic')} title="Italic"><em>I</em></Btn>
-        <Btn onClick={() => editor.chain().focus().toggleUnderline().run()} active={editor.isActive('underline')} title="Underline"><u>U</u></Btn>
-        <Btn onClick={() => editor.chain().focus().toggleStrike().run()} active={editor.isActive('strike')} title="Strikethrough"><s>S</s></Btn>
-        <Sep />
-        {/* Alignment */}
-        <Btn onClick={() => editor.chain().focus().setTextAlign('left').run()} active={editor.isActive({ textAlign: 'left' })} title="Align Left">
-          <svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor"><path d="M3 5h18v2H3zm0 4h12v2H3zm0 4h18v2H3zm0 4h12v2H3z"/></svg>
-        </Btn>
-        <Btn onClick={() => editor.chain().focus().setTextAlign('center').run()} active={editor.isActive({ textAlign: 'center' })} title="Align Center">
-          <svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor"><path d="M3 5h18v2H3zm3 4h12v2H6zm-3 4h18v2H3zm3 4h12v2H6z"/></svg>
-        </Btn>
-        <Btn onClick={() => editor.chain().focus().setTextAlign('right').run()} active={editor.isActive({ textAlign: 'right' })} title="Align Right">
-          <svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor"><path d="M3 5h18v2H3zm6 4h12v2H9zm-6 4h18v2H3zm6 4h12v2H9z"/></svg>
-        </Btn>
-        <Sep />
-        {/* Lists */}
-        <Btn onClick={() => editor.chain().focus().toggleBulletList().run()} active={editor.isActive('bulletList')} title="Bullet List">
-          <svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor"><circle cx="4" cy="6" r="2"/><path d="M8 5h13v2H8zm-4 6a2 2 0 110 4 2 2 0 010-4zm4 1h13v2H8zm-4 5a2 2 0 110 4 2 2 0 010-4zm4 1h13v2H8z"/></svg>
-        </Btn>
-        <Btn onClick={() => editor.chain().focus().toggleOrderedList().run()} active={editor.isActive('orderedList')} title="Numbered List">
-          <svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor"><path d="M4 6H2v-.5h1V5H2v-.5h2V4H1v3h3zm-2 5h2v.5H3V12H2v-.5zm0 4h2v.5H2v.5h2v.5H2v.5h2V17H2zM6 5h13v2H6zm0 6h13v2H6zm0 6h13v2H6z"/></svg>
-        </Btn>
-        <Sep />
-        {/* Quote / HR */}
-        <Btn onClick={() => editor.chain().focus().toggleBlockquote().run()} active={editor.isActive('blockquote')} title="Blockquote">
-          <svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor"><path d="M6 17h3l2-4V7H5v6h3zm8 0h3l2-4V7h-6v6h3z"/></svg>
-        </Btn>
-        <Btn onClick={() => editor.chain().focus().setHorizontalRule().run()} title="Horizontal Rule">—</Btn>
-        <Sep />
-        {/* Link */}
-        <Btn onClick={handleSetLink} active={editor.isActive('link')} title="Insert/Edit Link">
-          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><path d="M10 13a5 5 0 007.54.54l3-3a5 5 0 00-7.07-7.07l-1.72 1.71"/><path d="M14 11a5 5 0 00-7.54-.54l-3 3a5 5 0 007.07 7.07l1.71-1.71"/></svg>
-        </Btn>
-        <Sep />
-        {/* Image */}
-        <label
-          title="Insert Image"
-          className={'flex items-center gap-1.5 px-2.5 py-1.5 rounded-md text-sm font-medium cursor-pointer transition-all ' + (uploadingImage ? 'opacity-50 cursor-wait text-slate-400' : 'text-brand-600 hover:bg-brand-50 dark:hover:bg-brand-900/20')}
-        >
-          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="8.5" cy="8.5" r="1.5"/><polyline points="21 15 16 10 5 21"/></svg>
-          {uploadingImage ? 'Uploading...' : 'Image'}
-          <input type="file" className="hidden" accept="image/*" onChange={onImageUpload} disabled={uploadingImage} />
-        </label>
-
-        {/* Image align (contextual) */}
-        {imgSel && (
-          <>
-            <Sep />
-            <span className="text-[10px] text-slate-400 uppercase tracking-wider px-1">Img align</span>
-            <Btn onClick={() => setImageAlign('left')} title="Float image left">◧ L</Btn>
-            <Btn onClick={() => setImageAlign('center')} title="Center image">⬛ C</Btn>
-            <Btn onClick={() => setImageAlign('right')} title="Float image right">◨ R</Btn>
-          </>
-        )}
-
-        {/* Undo / Redo */}
-        <div className="ml-auto flex items-center gap-1">
-          <Btn onClick={() => editor.chain().focus().undo().run()} disabled={!editor.can().undo()} title="Undo (Ctrl+Z)">
-            <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><path d="M3 7v6h6"/><path d="M21 17a9 9 0 00-9-9 9 9 0 00-6 2.3L3 13"/></svg>
+      {isActive ? (
+        <>
+          {/* Headings */}
+          <Btn onClick={() => editor.chain().focus().toggleHeading({ level: 1 }).run()} active={editor.isActive('heading', { level: 1 })} title="Heading 1">H1</Btn>
+          <Btn onClick={() => editor.chain().focus().toggleHeading({ level: 2 }).run()} active={editor.isActive('heading', { level: 2 })} title="Heading 2">H2</Btn>
+          <Btn onClick={() => editor.chain().focus().toggleHeading({ level: 3 }).run()} active={editor.isActive('heading', { level: 3 })} title="Heading 3">H3</Btn>
+          <Sep />
+          {/* Formatting */}
+          <Btn onClick={() => editor.chain().focus().toggleBold().run()} active={editor.isActive('bold')} title="Bold"><strong>B</strong></Btn>
+          <Btn onClick={() => editor.chain().focus().toggleItalic().run()} active={editor.isActive('italic')} title="Italic"><em>I</em></Btn>
+          <Btn onClick={() => editor.chain().focus().toggleUnderline().run()} active={editor.isActive('underline')} title="Underline"><u>U</u></Btn>
+          <Btn onClick={() => editor.chain().focus().toggleStrike().run()} active={editor.isActive('strike')} title="Strikethrough"><s>S</s></Btn>
+          <Sep />
+          {/* Alignment */}
+          <Btn onClick={() => editor.chain().focus().setTextAlign('left').run()} active={editor.isActive({ textAlign: 'left' })} title="Align Left">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor"><path d="M3 5h18v2H3zm0 4h12v2H3zm0 4h18v2H3zm0 4h12v2H3z"/></svg>
           </Btn>
-          <Btn onClick={() => editor.chain().focus().redo().run()} disabled={!editor.can().redo()} title="Redo (Ctrl+Y)">
-            <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><path d="M21 7v6h-6"/><path d="M3 17a9 9 0 019-9 9 9 0 016 2.3L21 13"/></svg>
+          <Btn onClick={() => editor.chain().focus().setTextAlign('center').run()} active={editor.isActive({ textAlign: 'center' })} title="Align Center">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor"><path d="M3 5h18v2H3zm3 4h12v2H6zm-3 4h18v2H3zm3 4h12v2H6z"/></svg>
+          </Btn>
+          <Btn onClick={() => editor.chain().focus().setTextAlign('right').run()} active={editor.isActive({ textAlign: 'right' })} title="Align Right">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor"><path d="M3 5h18v2H3zm6 4h12v2H9zm-6 4h18v2H3zm6 4h12v2H9z"/></svg>
           </Btn>
           <Sep />
-          <button
-            type="button"
-            onClick={() => setIsFullscreen(!isFullscreen)}
-            className="p-1.5 text-slate-500 hover:bg-slate-200 dark:hover:bg-slate-700 rounded transition-colors"
-            title={isFullscreen ? 'Exit Fullscreen' : 'Fullscreen'}
+          {/* Lists */}
+          <Btn onClick={() => editor.chain().focus().toggleBulletList().run()} active={editor.isActive('bulletList')} title="Bullet List">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor"><circle cx="4" cy="6" r="2"/><path d="M8 5h13v2H8zm-4 6a2 2 0 110 4 2 2 0 010-4zm4 1h13v2H8zm-4 5a2 2 0 110 4 2 2 0 010-4zm4 1h13v2H8z"/></svg>
+          </Btn>
+          <Btn onClick={() => editor.chain().focus().toggleOrderedList().run()} active={editor.isActive('orderedList')} title="Numbered List">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor"><path d="M4 6H2v-.5h1V5H2v-.5h2V4H1v3h3zm-2 5h2v.5H3V12H2v-.5zm0 4h2v.5H2v.5h2v.5H2v.5h2V17H2zM6 5h13v2H6zm0 6h13v2H6zm0 6h13v2H6z"/></svg>
+          </Btn>
+          <Sep />
+          {/* Quote / HR */}
+          <Btn onClick={() => editor.chain().focus().toggleBlockquote().run()} active={editor.isActive('blockquote')} title="Blockquote">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor"><path d="M6 17h3l2-4V7H5v6h3zm8 0h3l2-4V7h-6v6h3z"/></svg>
+          </Btn>
+          <Btn onClick={() => editor.chain().focus().setHorizontalRule().run()} title="Horizontal Rule">—</Btn>
+          <Sep />
+          {/* Link */}
+          <Btn onClick={handleSetLink} active={editor.isActive('link')} title="Insert Link">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><path d="M10 13a5 5 0 007.54.54l3-3a5 5 0 00-7.07-7.07l-1.72 1.71"/><path d="M14 11a5 5 0 00-7.54-.54l-3 3a5 5 0 007.07 7.07l1.71-1.71"/></svg>
+          </Btn>
+          <Btn onClick={() => editor.chain().focus().unsetLink().run()} disabled={!editor.isActive('link')} title="Remove Link">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><path d="M18.36 6.64a9 9 0 01-1.06 13.56M5.64 17.36a9 9 0 011.06-13.56"/><line x1="2" y1="2" x2="22" y2="22"/></svg>
+          </Btn>
+          <Sep />
+          {/* Image Alignment Context */}
+          {imgSel && (
+            <div className="flex items-center bg-brand-50 dark:bg-brand-900/20 rounded px-1 ml-2 border border-brand-100 dark:border-brand-800">
+              <Btn onClick={() => setImageAlign('left')} active={editor.getAttributes('image').align === 'left'} title="Image Left"><svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor"><rect x="3" y="8" width="6" height="8" rx="1"/><line x1="11" y1="9" x2="21" y2="9" stroke="currentColor" strokeWidth="2"/><line x1="11" y1="12" x2="21" y2="12" stroke="currentColor" strokeWidth="2"/><line x1="11" y1="15" x2="21" y2="15" stroke="currentColor" strokeWidth="2"/></svg></Btn>
+              <Btn onClick={() => setImageAlign('center')} active={editor.getAttributes('image').align === 'center'} title="Image Center"><svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor"><rect x="6" y="8" width="12" height="8" rx="1"/><line x1="3" y1="6" x2="21" y2="6" stroke="currentColor" strokeWidth="2"/><line x1="3" y1="18" x2="21" y2="18" stroke="currentColor" strokeWidth="2"/></svg></Btn>
+              <Btn onClick={() => setImageAlign('right')} active={editor.getAttributes('image').align === 'right'} title="Image Right"><svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor"><rect x="15" y="8" width="6" height="8" rx="1"/><line x1="3" y1="9" x2="13" y2="9" stroke="currentColor" strokeWidth="2"/><line x1="3" y1="12" x2="13" y2="12" stroke="currentColor" strokeWidth="2"/><line x1="3" y1="15" x2="13" y2="15" stroke="currentColor" strokeWidth="2"/></svg></Btn>
+            </div>
+          )}
+        </>
+      ) : (
+        <span className="text-sm text-slate-400 px-2 font-medium">Select a page below to edit</span>
+      )}
+
+      <div className="flex-1" />
+      
+      {!isFullscreen && (
+        <button onClick={() => setIsFullscreen(true)} className="p-2 ml-2 text-slate-400 hover:text-slate-600 transition-colors" title="Fullscreen">
+          <Maximize size={18} />
+        </button>
+      )}
+    </div>
+  );
+}
+
+// ── Single Page Editor Component ──────────────────────────────────────────
+function PageEditor({ initialContent, pageIndex, onChange, onFocus, onRemove, active, onEditorReady }) {
+  const editor = useEditor({
+    extensions: [
+      StarterKit,
+      AlignableImage.configure({ inline: false, allowBase64: false }),
+      TextAlign.configure({ types: ['heading', 'paragraph'] }),
+      TipTapLink.configure({ openOnClick: false }),
+      Underline,
+      Placeholder.configure({ placeholder: 'Start writing your page content...' }),
+    ],
+    content: initialContent,
+    onUpdate: ({ editor }) => onChange(editor.getHTML()),
+    onFocus: ({ editor }) => onFocus(editor),
+    editorProps: { attributes: { class: 'ProseMirror' } },
+  });
+
+  useEffect(() => {
+    if (editor && onEditorReady) {
+      onEditorReady(editor, pageIndex);
+    }
+  }, [editor, pageIndex, onEditorReady]);
+
+  return (
+    <div id={`page-${pageIndex}`} className={`rte-page group transition-shadow ${active ? 'ring-2 ring-brand-500 shadow-lg' : ''}`}>
+      <div className="absolute top-2 right-2 opacity-0 group-hover:opacity-100 transition-opacity z-10">
+        <button onClick={onRemove} className="p-2 bg-white text-red-500 hover:bg-red-50 border border-slate-200 rounded-lg shadow-sm" title="Delete Page">
+          <Trash2 size={16} />
+        </button>
+      </div>
+      <div className="absolute -left-12 top-24 font-bold text-slate-400 w-8 text-right">
+        {pageIndex + 1}
+      </div>
+      <EditorContent editor={editor} />
+    </div>
+  );
+}
+
+// ── Main Multi-Page Editor Component ──────────────────────────────────────
+export default function RichTextEditor({ value, onChange, isFullscreen, setIsFullscreen }) {
+  const [pages, setPages] = useState([]);
+  const [activePageIndex, setActivePageIndex] = useState(0);
+  const [editorsMap, setEditorsMap] = useState({});
+  const [initialized, setInitialized] = useState(false);
+
+  // Initialize pages array from the single string value
+  useEffect(() => {
+    if (!initialized && value !== undefined) {
+      const html = mdToHtml(value);
+      // Split using <hr> tag which indicates our page breaks
+      let parsedPages = html.split(/<hr[^>]*>/i).map(p => p.trim());
+      if (parsedPages.length === 0 || (parsedPages.length === 1 && !parsedPages[0])) {
+        parsedPages = [''];
+      }
+      setPages(parsedPages);
+      setInitialized(true);
+    }
+  }, [value, initialized]);
+
+  const serializePages = (pagesArray) => {
+    // Join pages with an HR tag, which serves as the physical delimiter
+    return pagesArray.join('\\n<hr data-page-break>\\n');
+  };
+
+  const updatePage = (index, newHtml) => {
+    const newPages = [...pages];
+    newPages[index] = newHtml;
+    setPages(newPages);
+    onChange(serializePages(newPages));
+  };
+
+  const addPage = () => {
+    const newPages = [...pages, ''];
+    setPages(newPages);
+    onChange(serializePages(newPages));
+    setTimeout(() => {
+      document.getElementById(`page-${newPages.length - 1}`)?.scrollIntoView({ behavior: 'smooth' });
+    }, 100);
+  };
+
+  const removePage = (index) => {
+    if (pages.length <= 1) return;
+    if (!window.confirm('Are you sure you want to delete this page?')) return;
+    const newPages = pages.filter((_, i) => i !== index);
+    setPages(newPages);
+    onChange(serializePages(newPages));
+    // Clean up editor map for removed index, though not strictly necessary
+    setEditorsMap(prev => {
+      const next = { ...prev };
+      delete next[index];
+      return next;
+    });
+    setActivePageIndex(Math.max(0, index - 1));
+  };
+
+  const scrollToPage = (index) => {
+    document.getElementById(`page-${index}`)?.scrollIntoView({ behavior: 'smooth' });
+  };
+
+  const handleFocus = (editor, index) => {
+    setActivePageIndex(index);
+  };
+
+  const handleEditorReady = useCallback((editor, index) => {
+    setEditorsMap(prev => ({ ...prev, [index]: editor }));
+  }, []);
+
+  const computedActiveEditor = editorsMap[activePageIndex];
+
+  const editorContent = (
+    <div className={`flex bg-slate-50 dark:bg-[#0d1829] ${isFullscreen ? 'fixed inset-0 z-[9999] w-screen h-screen' : 'h-[800px] border border-slate-200 dark:border-white/5 rounded-2xl overflow-hidden'}`}>
+      <style>{PAGE_CSS}</style>
+
+      {/* Left Sidebar (Navigation Pane) */}
+      <div className="w-64 bg-white dark:bg-[#14223A] border-r border-slate-200 dark:border-white/10 flex flex-col h-full flex-shrink-0 z-20 shadow-sm relative">
+        <div className="p-4 font-bold text-slate-800 dark:text-slate-100 border-b border-slate-200 dark:border-white/10 flex items-center gap-2">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"></path><polyline points="14 2 14 8 20 8"></polyline><line x1="16" y1="13" x2="8" y2="13"></line><line x1="16" y1="17" x2="8" y2="17"></line><polyline points="10 9 9 9 8 9"></polyline></svg>
+          Pages
+        </div>
+        <div className="p-4 flex-1 overflow-y-auto space-y-3">
+          {pages.map((_, i) => (
+            <button
+              key={i}
+              onClick={() => scrollToPage(i)}
+              className={`w-full text-left p-3 rounded-lg border text-sm font-medium transition-all flex flex-col gap-1
+                ${activePageIndex === i 
+                  ? 'bg-brand-50 border-brand-500 text-brand-700 dark:bg-brand-900/30 dark:border-brand-500 dark:text-brand-300 shadow-sm' 
+                  : 'bg-white border-slate-200 text-slate-600 hover:border-brand-300 hover:shadow-sm dark:bg-[#1e2d45] dark:border-white/5 dark:text-slate-300'
+                }`}
+            >
+              <span className="text-xs font-bold text-slate-400 dark:text-slate-500 uppercase tracking-wider">Page {i + 1}</span>
+              <span className="truncate text-xs text-slate-400">Content Block</span>
+            </button>
+          ))}
+          <button 
+            onClick={addPage} 
+            className="w-full mt-4 flex items-center justify-center gap-2 p-3 text-sm font-medium text-brand-600 border-2 border-dashed border-brand-200 hover:bg-brand-50 hover:border-brand-400 rounded-lg transition-all dark:border-brand-800 dark:hover:bg-brand-900/20"
           >
-            {isFullscreen ? <Minimize size={16} /> : <Maximize size={16} />}
+            <Plus size={16} /> Add Page
           </button>
         </div>
       </div>
 
-      {/* ── Scrollable Page Canvas ── */}
-      <div 
-        ref={canvasRef} 
-        className="rte-canvas" 
-        style={isFullscreen ? { height: 'calc(100vh - 57px)', maxHeight: 'none' } : {}}
-        onClick={() => editor.commands.focus()}
-      >
-        {/* Page 1 label */}
-        <div className="relative" style={{ width: 794, margin: '0 auto' }}>
-          <span className="rte-page-label" style={{ top: 28 }}>Page 1</span>
+      {/* Main Content Area */}
+      <div className="flex-1 flex flex-col min-w-0 h-full relative">
+        <EditorToolbar 
+          editor={computedActiveEditor} 
+          isFullscreen={isFullscreen} 
+          setIsFullscreen={setIsFullscreen} 
+        />
+        
+        <div className="flex-1 rte-canvas py-8" id="editor-scroll-container">
+          {pages.map((content, i) => (
+            <PageEditor
+              key={i}
+              pageIndex={i}
+              initialContent={content}
+              onChange={(html) => updatePage(i, html)}
+              onFocus={(ed) => handleFocus(ed, i)}
+              onEditorReady={handleEditorReady}
+              onRemove={() => removePage(i)}
+              active={activePageIndex === i}
+            />
+          ))}
         </div>
-
-        <div className="rte-page">
-          <EditorContent editor={editor} />
-        </div>
-
-        <div className="pb-8" />
       </div>
     </div>
   );
