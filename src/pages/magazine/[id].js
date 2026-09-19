@@ -64,15 +64,14 @@ export default function MagazineViewerPage() {
   const handleDownloadPDF = async () => {
     try {
       toast.loading('Generating PDF...', { id: 'pdf-toast' });
-      // TODO: Replace with backend API call to generate and download PDF
-      // const res = await api.get(`/magazine/${article._id}/pdf`, { responseType: 'blob' });
-      // const url = window.URL.createObjectURL(new Blob([res.data]));
-      // const link = document.createElement('a');
-      // link.href = url;
-      // link.setAttribute('download', `${article.slug}.pdf`);
-      // document.body.appendChild(link);
-      // link.click();
-      toast.success('PDF download has been moved to the backend. Please wait for the API implementation.', { id: 'pdf-toast' });
+      const res = await magazineAPI.downloadPdf(article.slug || article._id || id);
+      const url = window.URL.createObjectURL(new Blob([res.data], { type: 'application/pdf' }));
+      const link = document.createElement('a');
+      link.href = url;
+      link.setAttribute('download', `${article.slug || id}.pdf`);
+      document.body.appendChild(link);
+      link.click();
+      toast.success('PDF downloaded successfully!', { id: 'pdf-toast' });
     } catch (error) {
       console.error(error);
       toast.error('Failed to download PDF', { id: 'pdf-toast' });
@@ -225,7 +224,6 @@ export default function MagazineViewerPage() {
                <span className="hidden sm:inline">{isFullscreen ? 'Exit Fullscreen' : 'Fullscreen'}</span>
              </button>
 
-             {/* 
              <button 
                onClick={handleDownloadPDF} 
                className="flex items-center gap-2 px-3 sm:px-4 py-2 bg-[#1D293D] text-white rounded-lg text-sm font-bold hover:bg-[#0E9B00] transition-colors"
@@ -233,7 +231,6 @@ export default function MagazineViewerPage() {
              >
                <Download size={16} /> <span className="hidden sm:inline">Download PDF</span>
              </button>
-             */}
            </div>
         </div>
 

@@ -296,6 +296,7 @@ export const magazineAPI = {
   suggestLocations: (params) => api.get('/magazine/locations/suggest', { params }),
   publish: (id) => api.post(`/magazine/${id}/publish`),
   putUpdate: (id, data) => api.put(`/magazine/${id}`, data),
+  downloadPdf: (slug) => api.get(`/content/${slug}/pdf`, { responseType: 'blob' }),
 };
 
 
@@ -449,7 +450,7 @@ export const paymentAPI = {
   webhook: (data) => api.post('/payments/webhook', data),
   applyCoupon: (data) => api.post('/payments/apply-coupon', data),
   getActiveCoupons: () => api.get('/payments/coupons/active'),
-  getInvoice: (transactionId) => api.get(`/payments/invoice/${transactionId}`),
+  getInvoice: (transactionId) => api.get(`/payments/invoice/${transactionId}`, { responseType: 'blob' }),
   upgradeListing: (data) => api.post('/payments/upgrade-listing/order', data),
   verifyUpgradeListing: (data) => api.post('/payments/upgrade-listing/verify', data),
   getMySubscription: () => api.get('/payments/subscription/my'),

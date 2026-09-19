@@ -135,14 +135,18 @@ export default function DashboardSubscription() {
 
   const downloadInvoice = async (transactionId) => {
     try {
-      // TODO: Move invoice PDF generation to the backend
-      // const res = await paymentAPI.downloadInvoicePdf(transactionId);
-      // const url = window.URL.createObjectURL(new Blob([res.data], { type: 'application/pdf' }));
-      // window.open(url, '_blank');
-      toast.success('Invoice download will be handled by the backend API.');
+      toast.loading('Generating invoice PDF...', { id: 'pdf-toast' });
+      const res = await paymentAPI.getInvoice(transactionId, { responseType: 'blob' });
+      const url = window.URL.createObjectURL(new Blob([res.data], { type: 'application/pdf' }));
+      const link = document.createElement('a');
+      link.href = url;
+      link.setAttribute('download', `invoice-${transactionId}.pdf`);
+      document.body.appendChild(link);
+      link.click();
+      toast.success('Invoice downloaded successfully!', { id: 'pdf-toast' });
     } catch (err) {
       console.error('Failed to download invoice:', err);
-      toast.error('Failed to download invoice');
+      toast.error('Failed to download invoice', { id: 'pdf-toast' });
     }
   };
 
