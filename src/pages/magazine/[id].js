@@ -207,14 +207,14 @@ export default function MagazineViewerPage() {
              <ArrowLeft size={16} /> Back
            </button>
            <div className="flex gap-2 items-center">
-             {/*
              <LikeButton 
                targetType="magazine" 
-               targetId={article._id || article.id} 
+               targetId={article._id || article.id || id} 
                initialCount={article.likes || 0} 
+               initialIsLiked={article.isLiked || false}
+               onToggle={(isLiked) => magazineAPI.toggleLike(article._id || article.id || id)}
                variant="heart"
              />
-             */}
              <button 
                onClick={toggleFullscreen} 
                className="flex items-center gap-2 px-3 sm:px-4 py-2 bg-white dark:bg-[#14223A] text-[#1D293D] dark:text-[#F5F7F6] dark:text-[#F5F7F6] border border-slate-200 dark:border-white/5 rounded-lg text-sm font-bold hover:bg-slate-50 dark:hover:bg-slate-700 transition-colors"

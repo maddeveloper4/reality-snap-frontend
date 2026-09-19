@@ -8,6 +8,7 @@ export default function LikeButton({
   targetId, 
   initialCount = 0, 
   initialIsLiked = false,
+  onToggle,
   variant = 'heart',
   className = ''
 }) {
@@ -26,8 +27,12 @@ export default function LikeButton({
     setIsLoading(true);
 
     try {
-      // Simulate network request
-      await new Promise(resolve => setTimeout(resolve, 500));
+      if (onToggle) {
+        await onToggle(!isLiked);
+      } else {
+        // Simulate network request if no onToggle is provided
+        await new Promise(resolve => setTimeout(resolve, 500));
+      }
     } catch (error) {
       setIsLiked(!isLiked);
       setCount(prev => isLiked ? prev + 1 : Math.max(0, prev - 1));

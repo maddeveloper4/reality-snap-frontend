@@ -297,6 +297,7 @@ export const magazineAPI = {
   publish: (id) => api.post(`/magazine/${id}/publish`),
   putUpdate: (id, data) => api.put(`/magazine/${id}`, data),
   downloadPdf: (slug) => api.get(`/content/${slug}/pdf`, { responseType: 'blob' }),
+  toggleLike: (id) => api.post(`/content/${id}/like`),
 };
 
 
