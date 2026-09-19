@@ -409,6 +409,10 @@ export default function ArticleEditor() {
               onChange={(html) => setForm(prev => ({ ...prev, content: html }))}
               onImageUpload={handleContentImageUpload}
               uploadingImage={uploadingImage}
+              titleValue={form.title}
+              onTitleChange={(val) => setForm(prev => ({ ...prev, title: val }))}
+              summaryValue={form.summary}
+              onSummaryChange={(val) => setForm(prev => ({ ...prev, summary: val }))}
             />
           </div>
         </main>

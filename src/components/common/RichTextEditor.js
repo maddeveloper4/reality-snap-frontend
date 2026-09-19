@@ -5,7 +5,8 @@ import TextAlign from '@tiptap/extension-text-align';
 import TipTapLink from '@tiptap/extension-link';
 import Underline from '@tiptap/extension-underline';
 import Placeholder from '@tiptap/extension-placeholder';
-import { useEffect, useCallback, useRef } from 'react';
+import { useEffect, useCallback, useRef, useState } from 'react';
+import { Maximize, Minimize } from 'lucide-react';
 
 // ── Convert legacy markdown content to HTML for the editor ────────────────────
 function mdToHtml(input) {
@@ -106,31 +107,29 @@ const PAGE_CSS = `
 
   .rte-page {
     width: 794px;
-    margin: 0 auto;
+    margin: 28px auto;
     padding: 80px 90px;
     position: relative;
-    /* Simulate separate pages: white page, subtle border, then a gap showing the canvas background */
+    background-color: #fff;
+    /* Clean 2px line to indicate page break without obscuring text */
     background-image: repeating-linear-gradient(
       to bottom,
-      #fff 0,
-      #fff 1122px,
-      rgba(0,0,0,0.1) 1122px,
-      rgba(0,0,0,0.1) 1123px,
-      #dde1e7 1123px,
-      #dde1e7 1163px /* 40px gap */
+      transparent,
+      transparent 1121px,
+      #cbd5e1 1121px,
+      #cbd5e1 1123px
     );
     box-shadow: 0 0 15px rgba(0,0,0,0.05);
     min-height: 1123px;
   }
   .dark .rte-page {
+    background-color: #1e2d45;
     background-image: repeating-linear-gradient(
       to bottom,
-      #1e2d45 0,
-      #1e2d45 1122px,
-      rgba(0,0,0,0.5) 1122px,
-      rgba(0,0,0,0.5) 1123px,
-      #0d1829 1123px,
-      #0d1829 1163px
+      transparent,
+      transparent 1121px,
+      #334155 1121px,
+      #334155 1123px
     );
     box-shadow: 0 0 20px rgba(0,0,0,0.4);
   }
@@ -175,10 +174,11 @@ const PAGE_CSS = `
 `;
 
 // ── Component ─────────────────────────────────────────────────────────────────
-export default function RichTextEditor({ value, onChange, onImageUpload, uploadingImage }) {
+export default function RichTextEditor({ value, onChange, onImageUpload, uploadingImage, titleValue, onTitleChange, summaryValue, onSummaryChange }) {
   const toolbarRef = useRef(null);
   const canvasRef = useRef(null);
   const initialised = useRef(false);
+  const [isFullscreen, setIsFullscreen] = useState(false);
 
   const editor = useEditor({
     extensions: [
@@ -228,7 +228,7 @@ export default function RichTextEditor({ value, onChange, onImageUpload, uploadi
   const imgSel = editor.isActive('image');
 
   return (
-    <div className="flex flex-col">
+    <div className={`flex flex-col transition-all bg-white dark:bg-[#14223A] ${isFullscreen ? 'fixed inset-0 z-[100] w-full h-screen overflow-hidden' : ''}`}>
       <style>{PAGE_CSS}</style>
 
       {/* ── Sticky Toolbar ── */}
@@ -298,19 +298,54 @@ export default function RichTextEditor({ value, onChange, onImageUpload, uploadi
           </>
         )}
 
-        {/* Undo/Redo */}
-        <div className="ml-auto flex items-center gap-0.5">
+        {/* Undo / Redo */}
+        <div className="ml-auto flex items-center gap-1">
           <Btn onClick={() => editor.chain().focus().undo().run()} disabled={!editor.can().undo()} title="Undo (Ctrl+Z)">
-            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><path d="M3 7v6h6"/><path d="M21 17a9 9 0 00-9-9 9 9 0 00-6 2.3L3 13"/></svg>
+            <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><path d="M3 7v6h6"/><path d="M21 17a9 9 0 00-9-9 9 9 0 00-6 2.3L3 13"/></svg>
           </Btn>
           <Btn onClick={() => editor.chain().focus().redo().run()} disabled={!editor.can().redo()} title="Redo (Ctrl+Y)">
-            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><path d="M21 7v6h-6"/><path d="M3 17a9 9 0 019-9 9 9 0 016 2.3L21 13"/></svg>
+            <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><path d="M21 7v6h-6"/><path d="M3 17a9 9 0 019-9 9 9 0 016 2.3L21 13"/></svg>
           </Btn>
+          <Sep />
+          <button
+            type="button"
+            onClick={() => setIsFullscreen(!isFullscreen)}
+            className="p-1.5 text-slate-500 hover:bg-slate-200 dark:hover:bg-slate-700 rounded transition-colors"
+            title={isFullscreen ? 'Exit Fullscreen' : 'Fullscreen'}
+          >
+            {isFullscreen ? <Minimize size={16} /> : <Maximize size={16} />}
+          </button>
         </div>
       </div>
 
       {/* ── Scrollable Page Canvas ── */}
-      <div ref={canvasRef} className="rte-canvas" onClick={() => editor.commands.focus()}>
+      <div 
+        ref={canvasRef} 
+        className="rte-canvas" 
+        style={isFullscreen ? { height: 'calc(100vh - 57px)', maxHeight: 'none' } : {}}
+        onClick={() => editor.commands.focus()}
+      >
+        {/* Fullscreen Title/Summary Editor */}
+        {isFullscreen && onTitleChange && (
+          <div className="relative z-10 w-[794px] mx-auto mt-8 mb-4 p-8 bg-white dark:bg-[#1e2d45] rounded shadow-sm border border-slate-200 dark:border-white/5" onClick={(e) => e.stopPropagation()}>
+            <h3 className="text-xs font-bold text-slate-400 uppercase tracking-widest mb-4">Article Metadata</h3>
+            <input
+              type="text"
+              className="w-full bg-transparent text-2xl font-bold text-slate-900 dark:text-[#F5F7F6] focus:outline-none border-b border-slate-100 dark:border-white/5 pb-4 mb-4"
+              value={titleValue}
+              onChange={(e) => onTitleChange(e.target.value)}
+              placeholder="Article title..."
+            />
+            <textarea
+              rows={2}
+              className="w-full bg-transparent text-sm text-slate-500 dark:text-[#B4BFBA] focus:outline-none resize-none leading-relaxed"
+              value={summaryValue}
+              onChange={e => onSummaryChange(e.target.value)}
+              placeholder="Brief summary or excerpt..."
+            />
+          </div>
+        )}
+
         {/* Page 1 label */}
         <div className="relative" style={{ width: 794, margin: '0 auto' }}>
           <span className="rte-page-label" style={{ top: 28 }}>Page 1</span>
