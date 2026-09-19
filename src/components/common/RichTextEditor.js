@@ -313,6 +313,7 @@ export default function RichTextEditor({ value, onChange, isFullscreen, setIsFul
   const [activePageIndex, setActivePageIndex] = useState(0);
   const [editorsMap, setEditorsMap] = useState({});
   const [initialized, setInitialized] = useState(false);
+  const [pendingFocusPage, setPendingFocusPage] = useState(null);
 
   // Initialize pages array from the single string value
   useEffect(() => {
@@ -342,19 +343,25 @@ export default function RichTextEditor({ value, onChange, isFullscreen, setIsFul
           });
        }
 
-       // Focus the next page
-       setTimeout(() => {
-          const nextEditor = editorsMap[index + 1];
-          if (nextEditor) {
-             nextEditor.commands.focus('start');
-             document.getElementById(`page-${index + 1}`)?.scrollIntoView({ behavior: 'smooth', block: 'center' });
-          }
-       }, 50);
+       // Set pending focus so it runs once the editor is mounted and ready
+       setPendingFocusPage(index + 1);
     };
 
     document.addEventListener('page-overflow', handleOverflowEvent);
     return () => document.removeEventListener('page-overflow', handleOverflowEvent);
-  }, [pages.length, editorsMap, onChange]);
+  }, [pages.length, onChange]);
+
+  // Execute pending focus when new editor mounts
+  useEffect(() => {
+    if (pendingFocusPage !== null) {
+      const editorToFocus = editorsMap[pendingFocusPage];
+      if (editorToFocus) {
+        editorToFocus.commands.focus('start');
+        document.getElementById(`page-${pendingFocusPage}`)?.scrollIntoView({ behavior: 'smooth', block: 'center' });
+        setPendingFocusPage(null);
+      }
+    }
+  }, [editorsMap, pendingFocusPage]);
 
   const serializePages = (pagesArray) => {
     // Join pages with an HR tag, which serves as the physical delimiter
