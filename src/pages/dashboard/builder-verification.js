@@ -189,7 +189,10 @@ export default function BuilderVerificationPage() {
 
                 <form onSubmit={handleSubmit} className="space-y-5">
                   <div>
-                    <label className="block text-sm font-semibold text-slate-700 dark:text-[#B4BFBA] mb-1.5">Company / Builder Name <span className="text-red-500">*</span></label>
+                    <label className="flex items-center text-sm font-semibold text-slate-700 dark:text-[#B4BFBA] mb-1.5">
+                      Company / Builder Name <span className="text-red-500 ml-1">*</span>
+                      <span className="text-brand-600 dark:text-brand-400 font-bold ml-2 text-[10px] bg-brand-50 dark:bg-brand-500/10 px-1.5 py-0.5 rounded-md">10%</span>
+                    </label>
                     <input 
                       type="text" 
                       required
@@ -202,7 +205,10 @@ export default function BuilderVerificationPage() {
                   
                   <div className="grid grid-cols-2 gap-4">
                     <div>
-                      <label className="block text-sm font-semibold text-slate-700 dark:text-[#B4BFBA] mb-1.5">Established Year <span className="text-red-500">*</span></label>
+                      <label className="flex items-center text-sm font-semibold text-slate-700 dark:text-[#B4BFBA] mb-1.5">
+                        Established Year <span className="text-red-500 ml-1">*</span>
+                        <span className="text-brand-600 dark:text-brand-400 font-bold ml-2 text-[10px] bg-brand-50 dark:bg-brand-500/10 px-1.5 py-0.5 rounded-md">5%</span>
+                      </label>
                       <input 
                         type="number" 
                         required
@@ -215,7 +221,10 @@ export default function BuilderVerificationPage() {
                       />
                     </div>
                     <div>
-                      <label className="block text-sm font-semibold text-slate-700 dark:text-[#B4BFBA] mb-1.5">Headquarters City <span className="text-red-500">*</span></label>
+                      <label className="flex items-center text-sm font-semibold text-slate-700 dark:text-[#B4BFBA] mb-1.5">
+                        Headquarters City <span className="text-red-500 ml-1">*</span>
+                        <span className="text-brand-600 dark:text-brand-400 font-bold ml-2 text-[10px] bg-brand-50 dark:bg-brand-500/10 px-1.5 py-0.5 rounded-md">10%</span>
+                      </label>
                       <input 
                         type="text" 
                         required
@@ -229,7 +238,10 @@ export default function BuilderVerificationPage() {
 
                   <div className="grid grid-cols-2 gap-4">
                     <div>
-                      <label className="block text-sm font-semibold text-slate-700 dark:text-[#B4BFBA] mb-1.5">Contact Email <span className="text-red-500">*</span></label>
+                      <label className="flex items-center text-sm font-semibold text-slate-700 dark:text-[#B4BFBA] mb-1.5">
+                        Contact Email <span className="text-red-500 ml-1">*</span>
+                        <span className="text-brand-600 dark:text-brand-400 font-bold ml-2 text-[10px] bg-brand-50 dark:bg-brand-500/10 px-1.5 py-0.5 rounded-md">10%</span>
+                      </label>
                       <input 
                         type="email" 
                         required
@@ -240,7 +252,10 @@ export default function BuilderVerificationPage() {
                       />
                     </div>
                     <div>
-                      <label className="block text-sm font-semibold text-slate-700 dark:text-[#B4BFBA] mb-1.5">Contact Phone <span className="text-red-500">*</span></label>
+                      <label className="flex items-center text-sm font-semibold text-slate-700 dark:text-[#B4BFBA] mb-1.5">
+                        Contact Phone <span className="text-red-500 ml-1">*</span>
+                        <span className="text-brand-600 dark:text-brand-400 font-bold ml-2 text-[10px] bg-brand-50 dark:bg-brand-500/10 px-1.5 py-0.5 rounded-md">5%</span>
+                      </label>
                       <input 
                         type="text" 
                         required
@@ -253,7 +268,10 @@ export default function BuilderVerificationPage() {
                   </div>
 
                   <div>
-                    <label className="block text-sm font-semibold text-slate-700 dark:text-[#B4BFBA] mb-1.5">Website (Optional)</label>
+                    <label className="flex items-center text-sm font-semibold text-slate-700 dark:text-[#B4BFBA] mb-1.5">
+                      Website (Optional)
+                      <span className="text-brand-600 dark:text-brand-400 font-bold ml-2 text-[10px] bg-brand-50 dark:bg-brand-500/10 px-1.5 py-0.5 rounded-md">5%</span>
+                    </label>
                     <input 
                       type="url" 
                       value={form.website} 
@@ -298,7 +316,10 @@ export default function BuilderVerificationPage() {
 
                   <div className="grid grid-cols-2 gap-4">
                     <div>
-                      <label className="block text-sm font-semibold text-slate-700 dark:text-[#B4BFBA] mb-1.5">Company Logo <span className="text-red-500">*</span></label>
+                      <label className="flex items-center text-sm font-semibold text-slate-700 dark:text-[#B4BFBA] mb-1.5">
+                        Company Logo <span className="text-red-500 ml-1">*</span>
+                        <span className="text-brand-600 dark:text-brand-400 font-bold ml-2 text-[10px] bg-brand-50 dark:bg-brand-500/10 px-1.5 py-0.5 rounded-md">10%</span>
+                      </label>
                       <div className="flex items-center gap-4">
                         {form.logo && (
                           <div className="w-16 h-16 rounded-lg overflow-hidden border border-slate-200 dark:border-white/5 relative shrink-0">
@@ -320,7 +341,10 @@ export default function BuilderVerificationPage() {
                     </div>
 
                     <div>
-                      <label className="block text-sm font-semibold text-slate-700 dark:text-[#B4BFBA] mb-1.5">Company Banner <span className="text-red-500">*</span></label>
+                      <label className="flex items-center text-sm font-semibold text-slate-700 dark:text-[#B4BFBA] mb-1.5">
+                        Company Banner <span className="text-red-500 ml-1">*</span>
+                        <span className="text-brand-600 dark:text-brand-400 font-bold ml-2 text-[10px] bg-brand-50 dark:bg-brand-500/10 px-1.5 py-0.5 rounded-md">5%</span>
+                      </label>
                       <div className="flex items-center gap-4">
                         {form.coverImage && (
                           <div className="w-32 h-16 rounded-lg overflow-hidden border border-slate-200 dark:border-white/5 relative shrink-0">
@@ -343,7 +367,10 @@ export default function BuilderVerificationPage() {
                   </div>
 
                   <div>
-                    <label className="block text-sm font-semibold text-slate-700 dark:text-[#B4BFBA] mb-1.5">Company Description</label>
+                    <label className="flex items-center text-sm font-semibold text-slate-700 dark:text-[#B4BFBA] mb-1.5">
+                      Company Description
+                      <span className="text-brand-600 dark:text-brand-400 font-bold ml-2 text-[10px] bg-brand-50 dark:bg-brand-500/10 px-1.5 py-0.5 rounded-md">10%</span>
+                    </label>
                     <textarea 
                       required
                       value={form.description} 
