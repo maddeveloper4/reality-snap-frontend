@@ -79,66 +79,73 @@ export default function MagazineViewerPage() {
   };
 
   // Chunk content to divide across pages
-  const contentChunks = [];
+  let contentChunks = [];
   if (article) {
     let rawContent = DOMPurify.sanitize(article.content || '');
 
-    // Split by paragraphs, preserving HTML
-    // We split by <p>, <br>, or double newline.
-    // A quick way is to split by double newline or <br> since the editor might produce those.
-    const paragraphs = rawContent.split(/\n\n|<br\s*\/?>|<\/p>\s*<p>/).filter(p => p.trim().length > 0);
+    // 1. Try splitting by explicit page breaks (Option 1 architecture)
+    const explicitPages = rawContent.split(/<hr[^>]*data-page-break[^>]*>/i).map(p => p.trim());
+    
+    if (explicitPages.length > 1) {
+      // Explicit pages found, use them directly
+      contentChunks = explicitPages.map(p => {
+        // Fix for legacy data where literal '\n' was saved by a bug
+        let cleaned = p.replace(/\\n/g, ''); 
+        return cleaned || ' ';
+      });
+    } else {
+      // 2. Legacy fallback: split by paragraphs and chunk by visual weight
+      const paragraphs = rawContent.split(/\n\n|<br\s*\/?>|<\/p>\s*<p>/).filter(p => p.trim().length > 0);
+      let currentChunk = '';
+      let currentWeight = 0;
+      let pageIndex = 0;
 
-    let currentChunk = '';
-    let currentWeight = 0;
-    let pageIndex = 0;
+      const getVisualWeight = (htmlString) => {
+         let weight = 0;
+         const imgCount = (htmlString.match(/<img[^>]*>/gi) || []).length;
+         weight += imgCount * 500;
+         const rawText = htmlString.replace(/<[^>]*>?/gm, '');
+         weight += rawText.length;
+         return weight;
+      };
 
-    // Helper to calculate visual space taken by a string
-    const getVisualWeight = (htmlString) => {
-       let weight = 0;
-       const imgCount = (htmlString.match(/<img[^>]*>/gi) || []).length;
-       weight += imgCount * 500; // An image takes roughly the space of 500 characters
-       const rawText = htmlString.replace(/<[^>]*>?/gm, '');
-       weight += rawText.length;
-       return weight;
-    };
+      paragraphs.forEach(p => {
+        let text = p.trim();
+        if (!text) return;
+        
+        // Remove literal \n just in case
+        text = text.replace(/\\n/g, '');
 
-    paragraphs.forEach(p => {
-      let text = p.trim();
-      if (!text) return;
+        if (text.startsWith('# ')) {
+           text = text.replace(/^#\s*(.*)/, '<h1 class="text-xl md:text-3xl font-serif text-[#1D293D] dark:text-[#F5F7F6] mt-4 md:mt-6 mb-2 md:mb-4 leading-tight">$1</h1>');
+        } else if (text.startsWith('## ')) {
+           text = text.replace(/^##\s*(.*)/, '<h2 class="text-lg md:text-2xl font-serif text-[#1D293D] dark:text-[#F5F7F6] mt-3 md:mt-5 mb-2 md:mb-3 leading-tight">$1</h2>');
+        } else if (text.startsWith('### ')) {
+           text = text.replace(/^###\s*(.*)/, '<strong class="block text-[#0E9B00] dark:text-[#4ade80] mt-4 mb-1 text-lg">$1</strong>');
+        } else {
+           text = text.replace(/\*\*(.*?)\*\*/g, '<strong>$1</strong>');
+           if (!text.startsWith('<')) {
+              text = '<p>' + text + '</p>';
+           } else {
+              text = text + '<br/>';
+           }
+        }
 
-      // Format basic markdown if present
-      if (text.startsWith('# ')) {
-         text = text.replace(/^#\s*(.*)/, '<h1 class="text-xl md:text-3xl font-serif text-[#1D293D] dark:text-[#F5F7F6] dark:text-[#F5F7F6] mt-4 md:mt-6 mb-2 md:mb-4 leading-tight">$1</h1>');
-      } else if (text.startsWith('## ')) {
-         text = text.replace(/^##\s*(.*)/, '<h2 class="text-lg md:text-2xl font-serif text-[#1D293D] dark:text-[#F5F7F6] dark:text-[#F5F7F6] mt-3 md:mt-5 mb-2 md:mb-3 leading-tight">$1</h2>');
-      } else if (text.startsWith('### ')) {
-         text = text.replace(/^###\s*(.*)/, '<strong class="block text-[#0E9B00] dark:text-[#4ade80] mt-4 mb-1 text-lg">$1</strong>');
-      } else {
-         // Bold text
-         text = text.replace(/\*\*(.*?)\*\*/g, '<strong>$1</strong>');
-         // Ensure it wraps in a paragraph if it's not an html tag block
-         if (!text.startsWith('<')) {
-            text = '<p>' + text + '</p>';
-         } else {
-            text = text + '<br/>';
-         }
-      }
+        const pWeight = getVisualWeight(text);
+        const isMobile = typeof window !== 'undefined' && window.innerWidth < 640;
+        let limit = (pageIndex === 0) ? (isMobile ? 250 : 700) : (isMobile ? 400 : 900); 
 
-      const pWeight = getVisualWeight(text);
-      const isMobile = typeof window !== 'undefined' && window.innerWidth < 640;
-      // Page 0 has a header, so it needs a smaller limit
-      let limit = (pageIndex === 0) ? (isMobile ? 250 : 700) : (isMobile ? 400 : 900); 
-
-      if (currentWeight + pWeight > limit && currentChunk.length > 0) {
-        contentChunks.push(currentChunk);
-        currentChunk = '';
-        currentWeight = 0;
-        pageIndex++;
-      }
-      currentChunk += text;
-      currentWeight += pWeight;
-    });
-    if (currentChunk) contentChunks.push(currentChunk);
+        if (currentWeight + pWeight > limit && currentChunk.length > 0) {
+          contentChunks.push(currentChunk);
+          currentChunk = '';
+          currentWeight = 0;
+          pageIndex++;
+        }
+        currentChunk += text;
+        currentWeight += pWeight;
+      });
+      if (currentChunk) contentChunks.push(currentChunk);
+    }
   }
 
   if (contentChunks.length === 0) contentChunks.push('No content available.');
@@ -152,18 +159,9 @@ export default function MagazineViewerPage() {
 
   const fetchArticle = async () => {
     try {
-      // Workaround: Backend /content/:slug only accepts slugs, but getAll() doesn't return slugs.
-      // So we fetch the list and find the article by ID locally.
-      const { data } = await magazineAPI.getAll({ limit: 100 });
-      const articles = data?.data || [];
-      const foundIndex = articles.findIndex(a => a._id === id || a.slug === id);
-      if (foundIndex !== -1) {
-        setArticle(articles[foundIndex]);
-        if (foundIndex + 1 < articles.length) {
-          setNextArticle(articles[foundIndex + 1]);
-        } else {
-          setNextArticle(null);
-        }
+      const { data } = await magazineAPI.getOne(id);
+      if (data?.data) {
+        setArticle(data.data);
       } else {
         setArticle(null);
       }
@@ -203,18 +201,18 @@ export default function MagazineViewerPage() {
 
         {/* Top Header */}
         <div className="flex justify-between items-center mb-6 print:hidden">
-           <button onClick={() => router.back()} className="flex items-center gap-2 text-sm font-bold text-[#1D293D] dark:text-[#F5F7F6] hover:text-[#0E9B00] transition-colors">
+           <Link href="/magazine" className="flex items-center gap-2 text-sm font-bold text-[#1D293D] dark:text-[#F5F7F6] hover:text-[#0E9B00] transition-colors">
              <ArrowLeft size={16} /> Back
-           </button>
+           </Link>
            <div className="flex gap-2 items-center">
-             {/*
              <LikeButton 
                targetType="magazine" 
-               targetId={article._id || article.id} 
+               targetId={article._id || article.id || id} 
                initialCount={article.likes || 0} 
+               initialIsLiked={article.isLiked || false}
+               onToggle={(isLiked) => magazineAPI.toggleLike(article._id || article.id || id)}
                variant="heart"
              />
-             */}
              <button 
                onClick={toggleFullscreen} 
                className="flex items-center gap-2 px-3 sm:px-4 py-2 bg-white dark:bg-[#14223A] text-[#1D293D] dark:text-[#F5F7F6] dark:text-[#F5F7F6] border border-slate-200 dark:border-white/5 rounded-lg text-sm font-bold hover:bg-slate-50 dark:hover:bg-slate-700 transition-colors"
@@ -224,6 +222,7 @@ export default function MagazineViewerPage() {
                <span className="hidden sm:inline">{isFullscreen ? 'Exit Fullscreen' : 'Fullscreen'}</span>
              </button>
 
+             {/* Download PDF button hidden until ready
              <button 
                onClick={handleDownloadPDF} 
                className="flex items-center gap-2 px-3 sm:px-4 py-2 bg-[#1D293D] text-white rounded-lg text-sm font-bold hover:bg-[#0E9B00] transition-colors"
@@ -231,6 +230,7 @@ export default function MagazineViewerPage() {
              >
                <Download size={16} /> <span className="hidden sm:inline">Download PDF</span>
              </button>
+             */}
            </div>
         </div>
 
@@ -290,43 +290,11 @@ export default function MagazineViewerPage() {
                   </div>
                </Page>
 
-               {/* PAGE 1: LEFT */}
-               <Page>
-                  {/* We omit the hardcoded title if the user provides their own h1 at the very beginning of the content */}
-                  {!contentChunks[0]?.startsWith('<h1') && (
-                    <div className="shrink-0 flex flex-col justify-end border-b-2 border-brand-500 mb-4 pb-2 md:mb-6 md:pb-4">
-                      <h1 className="text-2xl md:text-4xl font-serif font-bold text-[#1D293D] dark:text-[#F5F7F6] leading-tight line-clamp-2">
-                        {article.title || "How to Stage Your Home for a Quick Sale"}
-                      </h1>
-                    </div>
-                  )}
-
-                  <div className="text-xs md:text-sm text-[#4B566B] dark:text-[#B4BFBA] text-justify leading-relaxed gap-6 flipbook-content" dangerouslySetInnerHTML={{ __html: contentChunks[0] }}></div>
-               </Page>
-
-               {/* PAGE 2: RIGHT */}
-               <Page>
-                  <div className="h-full flex flex-col">
-                    <div className="shrink-0 flex flex-col justify-end mb-4 pb-2">
-                      <div className="text-right text-[10px] md:text-xs font-bold text-[#626A78] dark:text-[#B4BFBA] uppercase tracking-wider">
-                        {article.publishedAt ? new Date(article.publishedAt).toLocaleDateString('en-US', { weekday: 'long', year: 'numeric', month: 'long', day: 'numeric' }) : 'Recently Published'}
-                      </div>
-                    </div>
-
-                    <div className="text-xs md:text-sm text-[#4B566B] dark:text-[#B4BFBA] text-justify leading-relaxed gap-6 flipbook-content" dangerouslySetInnerHTML={{ __html: contentChunks[1] }}></div>
-
-                    <div className="text-center shrink-0 mt-auto pt-4 pb-2 md:pt-6 md:pb-4">
-                       <p className="text-[10px] md:text-xs font-bold text-[#0E9B00] uppercase tracking-widest mb-1">Presented By</p>
-                       <p className="font-serif text-sm md:text-lg text-[#1D293D] dark:text-[#F5F7F6]">Jarro & "Y" Kay & Burton</p>
-                    </div>
-                  </div>
-               </Page>
-
-               {/* DYNAMIC ADDITIONAL PAGES */}
-               {contentChunks.slice(2).map((chunk, idx) => (
-                 <Page key={`extra-page-${idx}`}>
-                    <div className="h-full flex flex-col pt-12 pb-12">
-                       <div className="text-xs md:text-sm text-[#4B566B] dark:text-[#B4BFBA] text-justify leading-relaxed gap-6 flipbook-content" dangerouslySetInnerHTML={{ __html: chunk }}></div>
+               {/* CONTENT PAGES */}
+               {contentChunks.map((chunk, idx) => (
+                 <Page key={`content-page-${idx}`}>
+                    <div className="h-full flex flex-col pt-4 md:pt-6 pb-4 md:pb-6 overflow-hidden">
+                       <div className="text-xs md:text-sm text-[#4B566B] dark:text-[#B4BFBA] text-justify leading-relaxed gap-6 flipbook-content h-full" dangerouslySetInnerHTML={{ __html: chunk }}></div>
                     </div>
                  </Page>
                ))}

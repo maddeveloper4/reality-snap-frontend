@@ -291,12 +291,17 @@ export const magazineAPI = {
   delete: (id) => api.delete(`/content/${id}`),
   getFeatured: () => api.get('/content?category=magazine_edition'),
   getTrending: () => api.get('/content?category=magazine_edition&sort=-views'),
-  getCategories: () => api.get('/magazine/categories'),
+  getCategories: () => api.get('/content/categories'),
+  createCategory: (data) => api.post('/content/categories', data),
+  updateCategory: (id, data) => api.put(`/content/categories/${id}`, data),
+  deleteCategory: (id) => api.delete(`/content/categories/${id}`),
   getPopularLocations: () => api.get('/magazine/locations/popular'),
   suggestLocations: (params) => api.get('/magazine/locations/suggest', { params }),
   publish: (id) => api.post(`/magazine/${id}/publish`),
   putUpdate: (id, data) => api.put(`/magazine/${id}`, data),
   downloadPdf: (slug) => api.get(`/content/${slug}/pdf`, { responseType: 'blob' }),
+  importPdf: (formData) => api.post('/content/import-pdf', formData, { headers: { 'Content-Type': 'multipart/form-data' } }),
+  toggleLike: (id) => api.post(`/content/${id}/like`),
 };
 
 

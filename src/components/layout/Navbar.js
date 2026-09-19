@@ -265,37 +265,7 @@ export default function Navbar() {
               </div>
             )}
 
-            {/* Multi-language temporarily disabled
-            <div className="relative hidden sm:block">
-              <button
-                onClick={() => {
-                  setLangOpen(!langOpen);
-                  if (profileOpen) setProfileOpen(false);
-                  if (notificationsOpen) setNotificationsOpen(false);
-                }}
-                className="p-2 rounded-lg text-ink-400 dark:text-[#F5F7F6] hover:bg-sand-100 dark:hover:bg-slate-800 flex items-center gap-1"
-              >
-                <Globe size={18} />
-                <span className="text-xs font-semibold">{langLabels[lang] || 'EN'}</span>
-              </button>
-              {langOpen && (
-                <div className="absolute right-0 mt-2 w-32 bg-white dark:bg-[#192A45] rounded-xl shadow-lg border border-ink-100 dark:border-white/10 py-1 animate-slide-up z-50">
-                  {Object.entries(langLabels).map(([code, label]) => (
-                    <button
-                      key={code}
-                      onClick={() => {
-                        setLang(code);
-                        setLangOpen(false);
-                      }}
-                      className={`w-full text-left px-4 py-2 text-sm hover:bg-sand-50 dark:hover:bg-slate-800 ${lang === code ? 'text-brand-600 font-semibold' : 'text-ink-600 dark:text-[#B4BFBA]'}`}
-                    >
-                      {label}
-                    </button>
-                  ))}
-                </div>
-              )}
-            </div>
-            */}
+
 
             {user ? (
               <div className="relative">

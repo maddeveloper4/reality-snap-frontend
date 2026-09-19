@@ -1,10 +1,52 @@
-import { ArrowLeft, MessageSquare, Clock, Send, AlertTriangle, X, Paperclip } from 'lucide-react';
+import { ArrowLeft, MessageSquare, Clock, Send, AlertTriangle, X, Paperclip, Download, FileText } from 'lucide-react';
 import { useState, useEffect } from 'react';
 import { useRouter } from 'next/router';
 import { useAuth } from '@/context/AuthContext';
 import { supportAPI } from '@/services/api';
 
 import toast from 'react-hot-toast';
+
+const AttachmentRenderer = ({ url }) => {
+  if (!url || (Array.isArray(url) && url.length === 0)) return null;
+  const urlString = Array.isArray(url) ? url[0] : url;
+  if (!urlString) return null;
+  
+  const isImage = urlString.match(/\.(jpeg|jpg|gif|png|webp|svg)$/i);
+  const isPdf = urlString.match(/\.pdf$/i);
+  const fileName = urlString.split('/').pop() || 'Attachment';
+
+  return (
+    <div className="mt-3">
+      {isImage ? (
+        <a href={urlString} target="_blank" rel="noopener noreferrer" className="inline-block group relative rounded-xl overflow-hidden border border-slate-200 dark:border-white/10 shadow-sm">
+          <img src={urlString} alt="Attachment" className="max-h-48 w-auto object-contain bg-white dark:bg-slate-800" />
+          <div className="absolute inset-0 bg-black/0 group-hover:bg-black/10 transition-colors flex items-center justify-center">
+            <span className="opacity-0 group-hover:opacity-100 bg-black/70 text-white text-xs font-medium px-3 py-1.5 rounded-full backdrop-blur-sm transition-opacity shadow-lg flex items-center gap-1">
+              <Download size={14} /> Download Image
+            </span>
+          </div>
+        </a>
+      ) : (
+        <div className="overflow-hidden rounded-xl border border-slate-200 dark:border-white/10 bg-white/50 dark:bg-black/20 inline-block min-w-[250px] max-w-full">
+          <div className="flex items-center justify-between p-3">
+          <div className="flex items-center gap-3 overflow-hidden">
+            <div className="w-10 h-10 rounded-lg bg-brand-100 dark:bg-brand-900/30 text-brand-600 flex items-center justify-center shrink-0">
+              <FileText size={20} />
+            </div>
+            <div className="truncate">
+              <div className="text-sm font-medium text-slate-700 dark:text-slate-200 truncate max-w-[200px]">{fileName}</div>
+              <div className="text-xs text-slate-500 uppercase">{isPdf ? 'PDF Document' : 'Document'}</div>
+            </div>
+          </div>
+          <a href={urlString} target="_blank" rel="noopener noreferrer" download className="ml-3 shrink-0 p-2 rounded-lg bg-white dark:bg-slate-800 border border-slate-200 dark:border-white/10 text-slate-600 dark:text-slate-300 hover:text-brand-600 hover:border-brand-300 transition-colors shadow-sm">
+            <Download size={16} />
+          </a>
+        </div>
+        </div>
+      )}
+    </div>
+  );
+};
 
 export default function TicketDetailPage() {
   const router = useRouter();
@@ -50,7 +92,7 @@ export default function TicketDetailPage() {
 
       await supportAPI.reply(id, { 
         message: reply || 'Sent an attachment',
-        attachment: attachmentUrl
+        attachments: attachmentUrl ? [attachmentUrl] : undefined
       });
       setReply('');
       setAttachment(null);
@@ -160,14 +202,15 @@ export default function TicketDetailPage() {
                 <span>•</span>
                 <span>{new Date(ticket.createdAt).toLocaleString()}</span>
               </div>
-              <div className="bg-white dark:bg-[#14223A] p-4 rounded-2xl rounded-tl-sm border border-slate-200 dark:border-white/5 text-slate-700 dark:text-[#B4BFBA] shadow-sm whitespace-pre-wrap">
+              <div className="bg-white dark:bg-[#14223A] p-4 rounded-2xl rounded-tl-sm border border-slate-200 dark:border-white/5 text-slate-700 dark:text-[#B4BFBA] shadow-sm whitespace-pre-wrap w-fit max-w-[85%]">
                 {ticket.message}
+                {(ticket.attachment || ticket.attachments?.length > 0) && <AttachmentRenderer url={ticket.attachments || ticket.attachment} />}
               </div>
             </div>
 
             {/* Replies */}
             {ticket.responses?.map((r, i) => {
-              const isSupport = r.senderType === 'admin';
+              const isSupport = r.senderType?.toLowerCase() === 'admin' || r.senderModel === 'Admin' || r.role === 'admin';
               return (
                 <div key={i} className={`flex flex-col gap-1 max-w-[85%] ${isSupport ? 'ml-auto items-end' : ''}`}>
                   <div className="flex items-center gap-2 text-sm text-slate-500 dark:text-[#B4BFBA] mb-1">
@@ -175,17 +218,13 @@ export default function TicketDetailPage() {
                     <span>•</span>
                     <span>{new Date(r.createdAt).toLocaleString()}</span>
                   </div>
-                  <div className={`p-4 rounded-2xl shadow-sm whitespace-pre-wrap ${
+                  <div className={`p-4 rounded-2xl shadow-sm whitespace-pre-wrap w-fit max-w-[85%] ${
                     isSupport 
                       ? 'bg-brand-600 text-white rounded-tr-sm' 
                       : 'bg-white dark:bg-[#14223A] border border-slate-200 dark:border-white/5 text-slate-700 dark:text-[#B4BFBA] rounded-tl-sm'
                   }`}>
                     {r.message}
-                    {r.attachment && (
-                      <a href={r.attachment} target="_blank" rel="noopener noreferrer" className="block mt-2 text-xs underline opacity-80 hover:opacity-100 flex items-center gap-1">
-                        <Paperclip /> View Attachment
-                      </a>
-                    )}
+                    {(r.attachment || r.attachments?.length > 0) && <AttachmentRenderer url={r.attachments || r.attachment} />}
                   </div>
                 </div>
               );
