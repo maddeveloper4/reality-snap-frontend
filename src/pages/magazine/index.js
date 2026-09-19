@@ -4,15 +4,10 @@ import Link from 'next/link';
 import Head from 'next/head';
 import { magazineAPI } from '@/services/api';
 
-const categories = [
-  { id: '', name: 'All' },
-  { id: 'news', name: 'News' },
-  { id: 'market_trends', name: 'Market Reports' },
-  { id: 'buying_guide', name: 'Buyer Guides' },
-  { id: 'magazine_edition', name: 'Magazine Editions' },
-];
+// Categories fetched dynamically from backend
 
 export default function MagazinePage() {
+  const [categories, setCategories] = useState([{ id: '', name: 'All' }]);
   const [articles, setArticles] = useState([]);
   const [loading, setLoading] = useState(true);
   const [activeCategory, setActiveCategory] = useState('');
@@ -26,8 +21,23 @@ export default function MagazinePage() {
   }, [activeCategory]);
 
   useEffect(() => {
+    fetchCategories();
     fetchBuyerGuides();
   }, []);
+
+  const fetchCategories = async () => {
+    try {
+      const { data } = await magazineAPI.getCategories();
+      if (data?.data) {
+        setCategories([
+          { id: '', name: 'All' },
+          ...data.data.map(c => ({ id: c.slug, name: c.name }))
+        ]);
+      }
+    } catch (err) {
+      console.error(err);
+    }
+  };
 
   const fetchBuyerGuides = async () => {
     setBuyerGuidesLoading(true);
@@ -94,7 +104,7 @@ export default function MagazinePage() {
         {/* Integrated Tabs & Search Widget (Sticky) */}
         <div className="w-full flex justify-center px-4 lg:px-8 xl:px-12 sticky top-[80px] z-50">
           <div className="w-full max-w-4xl bg-white dark:bg-[#14223A] rounded-2xl shadow-[0_8px_30px_rgba(0,0,0,0.12)] p-4 md:p-6">
-            <div className="flex items-center overflow-x-auto gap-3 mb-6 pb-2 [&::-webkit-scrollbar]:hidden [-ms-overflow-style:none] [scrollbar-width:none]">
+            <div className="flex flex-wrap items-center gap-3 mb-6">
             {categories.map((cat) => (
               <button
                 key={cat.id}

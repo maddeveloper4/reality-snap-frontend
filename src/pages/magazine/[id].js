@@ -201,9 +201,9 @@ export default function MagazineViewerPage() {
 
         {/* Top Header */}
         <div className="flex justify-between items-center mb-6 print:hidden">
-           <button onClick={() => router.back()} className="flex items-center gap-2 text-sm font-bold text-[#1D293D] dark:text-[#F5F7F6] hover:text-[#0E9B00] transition-colors">
+           <Link href="/magazine" className="flex items-center gap-2 text-sm font-bold text-[#1D293D] dark:text-[#F5F7F6] hover:text-[#0E9B00] transition-colors">
              <ArrowLeft size={16} /> Back
-           </button>
+           </Link>
            <div className="flex gap-2 items-center">
              <LikeButton 
                targetType="magazine" 

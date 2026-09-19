@@ -291,7 +291,7 @@ export const magazineAPI = {
   delete: (id) => api.delete(`/content/${id}`),
   getFeatured: () => api.get('/content?category=magazine_edition'),
   getTrending: () => api.get('/content?category=magazine_edition&sort=-views'),
-  getCategories: () => api.get('/magazine/categories'),
+  getCategories: () => api.get('/content/categories'),
   getPopularLocations: () => api.get('/magazine/locations/popular'),
   suggestLocations: (params) => api.get('/magazine/locations/suggest', { params }),
   publish: (id) => api.post(`/magazine/${id}/publish`),
