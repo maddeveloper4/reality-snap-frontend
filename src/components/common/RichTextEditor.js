@@ -5,8 +5,28 @@ import TextAlign from '@tiptap/extension-text-align';
 import TipTapLink from '@tiptap/extension-link';
 import Underline from '@tiptap/extension-underline';
 import Placeholder from '@tiptap/extension-placeholder';
+import { Node, mergeAttributes } from '@tiptap/core';
 import { useEffect, useCallback, useRef, useState } from 'react';
-import { Maximize, Minimize } from 'lucide-react';
+import { Maximize, Minimize, FileMinus } from 'lucide-react';
+
+// ── Page Break Extension ──────────────────────────────────────────────────────
+const PageBreak = Node.create({
+  name: 'pageBreak',
+  group: 'block',
+  parseHTML() {
+    return [{ tag: 'hr[data-page-break]' }];
+  },
+  renderHTML({ HTMLAttributes }) {
+    return ['hr', mergeAttributes(HTMLAttributes, { 'data-page-break': '' })];
+  },
+  addCommands() {
+    return {
+      setPageBreak: () => ({ chain }) => {
+        return chain().insertContent({ type: this.name }).focus().run();
+      },
+    };
+  },
+});
 
 // ── Convert legacy markdown content to HTML for the editor ────────────────────
 function mdToHtml(input) {
@@ -92,7 +112,7 @@ function Sep() {
 const PAGE_CSS = `
   .rte-canvas {
     background: #dde1e7;
-    overflow-y: auto;
+    overflow-y: scroll;
     height: 70vh; /* Fixed height to force internal scrollbar */
     max-height: 800px;
     scroll-behavior: smooth;
@@ -100,10 +120,11 @@ const PAGE_CSS = `
     scrollbar-width: thin;
     scrollbar-color: #94a3b8 transparent;
   }
-  .rte-canvas::-webkit-scrollbar { width: 8px; }
-  .rte-canvas::-webkit-scrollbar-thumb { background-color: #94a3b8; border-radius: 4px; }
-  .dark .rte-canvas { background: #0d1829; scrollbar-color: #475569 transparent; }
-  .dark .rte-canvas::-webkit-scrollbar-thumb { background-color: #475569; }
+  .rte-canvas::-webkit-scrollbar { width: 14px; background: #cbd5e1; }
+  .rte-canvas::-webkit-scrollbar-thumb { background-color: #64748b; border-radius: 7px; border: 3px solid #cbd5e1; }
+  .dark .rte-canvas { background: #0d1829; scrollbar-color: #475569 #1e293b; }
+  .dark .rte-canvas::-webkit-scrollbar { background: #1e293b; }
+  .dark .rte-canvas::-webkit-scrollbar-thumb { background-color: #475569; border-color: #1e293b; }
 
   .rte-page {
     width: 794px;
@@ -111,27 +132,30 @@ const PAGE_CSS = `
     padding: 80px 90px;
     position: relative;
     background-color: #fff;
-    /* Clean 2px line to indicate page break without obscuring text */
-    background-image: repeating-linear-gradient(
-      to bottom,
-      transparent,
-      transparent 1121px,
-      #cbd5e1 1121px,
-      #cbd5e1 1123px
-    );
     box-shadow: 0 0 15px rgba(0,0,0,0.05);
     min-height: 1123px;
   }
   .dark .rte-page {
     background-color: #1e2d45;
-    background-image: repeating-linear-gradient(
-      to bottom,
-      transparent,
-      transparent 1121px,
-      #334155 1121px,
-      #334155 1123px
-    );
     box-shadow: 0 0 20px rgba(0,0,0,0.4);
+  }
+
+  /* Physical Page Break Node */
+  hr[data-page-break] {
+    display: block;
+    height: 40px;
+    background-color: #dde1e7;
+    border: none;
+    width: calc(100% + 180px);
+    margin-left: -90px;
+    margin-top: 80px;
+    margin-bottom: 80px;
+    box-shadow: inset 0 2px 4px rgba(0,0,0,0.02), 0 -1px 2px rgba(0,0,0,0.05), 0 1px 2px rgba(0,0,0,0.05);
+    cursor: default;
+  }
+  .dark hr[data-page-break] {
+    background-color: #0d1829;
+    box-shadow: inset 0 2px 4px rgba(0,0,0,0.2), 0 -1px 2px rgba(0,0,0,0.5), 0 1px 2px rgba(0,0,0,0.5);
   }
 
   /* page-number chips at each break */
@@ -187,6 +211,7 @@ export default function RichTextEditor({ value, onChange, onImageUpload, uploadi
       TextAlign.configure({ types: ['heading', 'paragraph'] }),
       TipTapLink.configure({ openOnClick: false }),
       Underline,
+      PageBreak,
       Placeholder.configure({ placeholder: 'Start writing your article here...' }),
     ],
     content: mdToHtml(value),
@@ -234,7 +259,7 @@ export default function RichTextEditor({ value, onChange, onImageUpload, uploadi
       {/* ── Sticky Toolbar ── */}
       <div
         ref={toolbarRef}
-        className="sticky top-[57px] z-30 flex flex-wrap items-center gap-0.5 px-4 py-2 bg-white/95 dark:bg-[#14223A]/95 backdrop-blur border-b border-slate-200 dark:border-white/10"
+        className={`sticky ${isFullscreen ? 'top-0' : 'top-[57px]'} z-30 flex flex-wrap items-center gap-0.5 px-4 py-2 bg-white/95 dark:bg-[#14223A]/95 backdrop-blur border-b border-slate-200 dark:border-white/10`}
       >
         {/* Headings */}
         <Btn onClick={() => editor.chain().focus().toggleHeading({ level: 1 }).run()} active={editor.isActive('heading', { level: 1 })} title="Heading 1">H1</Btn>
