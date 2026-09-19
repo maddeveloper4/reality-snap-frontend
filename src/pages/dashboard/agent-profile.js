@@ -52,7 +52,7 @@ export default function AgentProfilePage() {
         setEditForm(agentData);
         setTeamMembers(agentData.teamMembers || []);
         
-        // Calculate completion locally (10 fields)
+        // Calculate completion locally (12 fields)
         const fields = [
           agentData.agencyName,
           agentData.licenseNumber,
@@ -64,13 +64,14 @@ export default function AgentProfilePage() {
           agentData.socialLinks?.linkedin,
           agentData.socialLinks?.facebook,
           agentData.logo,
-          agentData.coverImage
+          agentData.coverImage,
+          agentData.teamMembers?.length > 0 ? true : false
         ];
         const filled = fields.filter(f => {
           if (typeof f === 'string') return f.trim().length > 0;
           return !!f;
         }).length;
-        setCompletion(Math.round((filled / 11) * 100));
+        setCompletion(Math.round((filled / 12) * 100));
         
         // Notify sidebar to refresh its own calculation
         if (typeof window !== 'undefined') {
