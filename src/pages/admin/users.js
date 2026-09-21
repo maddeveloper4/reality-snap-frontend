@@ -1,6 +1,6 @@
-import { Search, Users, Shield, DollarSign, TrendingUp, BarChart2, Settings, FileText, Package, LogOut, CheckCircle, XCircle, Edit2, AlertCircle } from 'lucide-react';
+import { Search, Users, Shield, DollarSign, TrendingUp, BarChart2, Settings, FileText, Package, LogOut, CheckCircle, XCircle, Edit2, AlertCircle, Eye, EyeOff } from 'lucide-react';
 import { useState, useEffect } from 'react';
-import Link from 'next/link';
+
 import { useRouter } from 'next/router';
 import { useAuth } from '@/context/AuthContext';
 import { adminAPI } from '@/services/api';
@@ -28,6 +28,7 @@ export default function AdminUsers() {
   const [editingUser, setEditingUser] = useState(null);
   const [userForm, setUserForm] = useState({ name: '', email: '', password: '', role: 'buyer' });
   const [formLoading, setFormLoading] = useState(false);
+  const [showPassword, setShowPassword] = useState(false);
 
   useEffect(() => {
     if (!authLoading && (!user || user.role !== 'admin')) router.push('/auth/login');
@@ -140,6 +141,7 @@ export default function AdminUsers() {
       setEditingUser(null);
       setUserForm({ name: '', email: '', password: '', role: 'buyer' });
     }
+    setShowPassword(false);
     setShowModal(true);
   };
 
@@ -296,7 +298,12 @@ export default function AdminUsers() {
                   {!editingUser && (
                     <div>
                       <label className="block text-sm font-medium text-slate-700 dark:text-[#B4BFBA] mb-1">Password</label>
-                      <input required type="password" value={userForm.password} onChange={e => setUserForm({...userForm, password: e.target.value})} className="w-full px-3 py-2 rounded-lg border border-slate-200 dark:border-white/5 bg-white dark:bg-[#14223A] text-sm focus:outline-none focus:border-brand-500" />
+                      <div className="relative">
+                        <input required type={showPassword ? 'text' : 'password'} value={userForm.password} onChange={e => setUserForm({...userForm, password: e.target.value})} className="w-full pl-3 pr-10 py-2 rounded-lg border border-slate-200 dark:border-white/5 bg-white dark:bg-[#14223A] text-sm focus:outline-none focus:border-brand-500" />
+                        <button type="button" onClick={() => setShowPassword(!showPassword)} className="absolute right-3 top-1/2 -translate-y-1/2 text-slate-400 hover:text-slate-600 dark:hover:text-slate-200">
+                          {showPassword ? <EyeOff size={16} /> : <Eye size={16} />}
+                        </button>
+                      </div>
                     </div>
                   )}
                   <div>

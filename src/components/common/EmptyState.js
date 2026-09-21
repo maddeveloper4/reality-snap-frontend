@@ -15,7 +15,7 @@ export default function EmptyState({ title, description, icon, action, className
     <div className={`flex flex-col items-center justify-center p-10 text-center animate-fade-in ${className}`}>
       {icon && (
         <div className="mb-4 text-slate-400 dark:text-slate-500 dark:text-[#B4BFBA]">
-          {icon}
+          {React.isValidElement(icon) ? icon : React.createElement(icon, { size: 40 })}
         </div>
       )}
       <h3 className="text-lg font-bold text-slate-900 dark:text-white mb-2">
