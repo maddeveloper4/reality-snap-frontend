@@ -36,7 +36,7 @@ export default function AdminBackups() {
     try {
       setLoading(true);
       const res = await backupAPI.getAll();
-      setBackups(res.data?.data || []);
+      setBackups(res.data?.data?.backups || []);
     } catch (error) {
       console.error(error);
       toast.error('Failed to fetch backups');
