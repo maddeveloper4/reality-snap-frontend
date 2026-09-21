@@ -163,29 +163,34 @@ export default function AdminUsers() {
           </div>
 
           <div className="flex flex-wrap gap-3 mb-6">
-            <form onSubmit={handleSearch} className="relative flex-1 min-w-[200px]">
-              <Search className="absolute left-3 top-1/2 -translate-y-1/2 text-slate-400" />
-              <input 
-                value={search} 
-                onChange={(e) => {
-                  if (e.target.value === '') {
-                    handleClearSearch();
-                  } else {
+            <form onSubmit={handleSearch} className="flex items-center gap-2 flex-1 min-w-[220px]">
+              <div className="relative flex-1">
+                <Search className="absolute left-3 top-1/2 -translate-y-1/2 text-slate-400" size={16} />
+                <input 
+                  value={search} 
+                  onChange={(e) => {
                     setSearch(e.target.value);
-                  }
-                }} 
-                placeholder="Search by name or email..." 
-                className="w-full pl-10 pr-10 py-2.5 rounded-lg border border-slate-200 dark:border-white/5 bg-white dark:bg-[#14223A] text-sm focus:outline-none focus:border-brand-500" 
-              />
-              {search && (
-                <button 
-                  type="button" 
-                  onClick={handleClearSearch}
-                  className="absolute right-3 top-1/2 -translate-y-1/2 text-slate-400 hover:text-slate-600 dark:hover:text-slate-200"
-                >
-                  <XCircle size={16} />
-                </button>
-              )}
+                    if (e.target.value === '') handleClearSearch();
+                  }} 
+                  placeholder="Search by name or email..." 
+                  className="w-full pl-9 pr-9 py-2.5 rounded-lg border border-slate-200 dark:border-white/5 bg-white dark:bg-[#14223A] text-sm focus:outline-none focus:border-brand-500" 
+                />
+                {search && (
+                  <button 
+                    type="button" 
+                    onClick={handleClearSearch}
+                    className="absolute right-3 top-1/2 -translate-y-1/2 text-slate-400 hover:text-slate-600 dark:hover:text-slate-200"
+                  >
+                    <XCircle size={16} />
+                  </button>
+                )}
+              </div>
+              <button 
+                type="submit"
+                className="px-4 py-2.5 bg-brand-600 text-white rounded-lg text-sm font-medium hover:bg-brand-700 transition-colors whitespace-nowrap"
+              >
+                Search
+              </button>
             </form>
             <select value={roleFilter} onChange={(e) => { setRoleFilter(e.target.value); setPage(1); }} className="px-4 py-2.5 rounded-lg border border-slate-200 dark:border-white/5 bg-white dark:bg-[#14223A] text-sm capitalize">
               <option value="">All Roles</option>
