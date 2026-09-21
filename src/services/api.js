@@ -87,6 +87,9 @@ export const authAPI = {
 };
 
 export const propertyAPI = {
+  searchPolygon: (data) => api.post('/properties/search-polygon', data),
+  getTopBanks: () => api.get('/properties/top-banks'),
+  updateDraftPut: (id, data) => api.put(`/properties/draft/${id}`, data),
   getAll: (params) => api.get('/properties', { params }),
   getFeatured: (params) => api.get('/properties/featured', { params }),
   getNearby: (params) => api.get('/properties/nearby', { params }),
@@ -135,6 +138,9 @@ export const vendorAuthAPI = {
 };
 
 export const vendorAPI = {
+  getByCategoryParam: (category) => api.get(`/vendors/category/${category}`),
+  updateDraftPut: (id, data) => api.put(`/vendors/draft/${id}`, data),
+  updatePut: (id, data) => api.put(`/vendors/${id}`, data),
   getAll: (params) => api.get('/vendors', { params }),
   getOne: (id) => api.get(`/vendors/${id}`),
   getById: (id) => api.get(`/vendors/${id}`),
@@ -197,6 +203,8 @@ export const backupAPI = {
 // Vendor authentication helpers (moved up)
 
 export const projectAPI = {
+  updateProject: (id, data) => api.put(`/projects/${id}`, data),
+  deleteFloorPlan: (id, floorPlanId) => api.delete(`/projects/${id}/floor-plans/${floorPlanId}`),
   getAll: (params) => api.get('/projects', { params }),
   getOne: (id) => api.get(`/projects/${id}`),
   getById: (id) => api.get(`/projects/${id}`),
@@ -433,6 +441,20 @@ export const searchAPI = {
 };
 
 export const notificationAPI = {
+  getUnreadCount: () => api.get('/notification/unread-count'),
+  getPreferences: () => api.get('/notification/preferences'),
+  updatePreferences: (data) => api.put('/notification/preferences', data),
+  patchPreferences: (data) => api.patch('/notification/preferences', data),
+  registerPushToken: (data) => api.post('/notification/push-token', data),
+  registerFcmToken: (data) => api.post('/notification/fcm-token', data),
+  removePushToken: (data) => api.delete('/notification/push-token', { data }),
+  getAll: (params) => api.get('/notification', { params }),
+  markAllReadPatch: () => api.patch('/notification/read-all'),
+  markAllRead: () => api.put('/notification/read-all'),
+  markReadPatch: (id) => api.patch(`/notification/${id}/read`),
+  markRead: (id) => api.put(`/notification/${id}/read`),
+  clearAll: () => api.delete('/notification/clear-all'),
+  delete: (id) => api.delete(`/notification/${id}`),
   getAll: (params) => api.get('/notifications', { params }),
   getUnreadCount: () => api.get('/notifications/unread-count'),
   markRead: (id) => api.put(`/notifications/${id}/read`),
@@ -449,6 +471,25 @@ export const notificationAPI = {
 };
 
 export const paymentAPI = {
+  webhook: (data) => api.post('/payment/webhook', data),
+  getActiveCoupons: () => api.get('/payment/coupons/active'),
+  getPlans: () => api.get('/payment/plans'),
+  createOrder: (data) => api.post('/payment/create-order', data),
+  verify: (data) => api.post('/payment/verify', data),
+  verifyStripe: (data) => api.post('/payment/verify-stripe', data),
+  applyCoupon: (data) => api.post('/payment/apply-coupon', data),
+  getInvoice: (transactionId) => api.get(`/payment/invoice/${transactionId}`),
+  upgradeListing: (data) => api.post('/payment/upgrade-listing', data),
+  upgradeListingOrder: (data) => api.post('/payment/upgrade-listing/order', data),
+  upgradeListingVerify: (data) => api.post('/payment/upgrade-listing/verify', data),
+  getSubscription: () => api.get('/payment/subscription'),
+  getMySubscription: () => api.get('/payment/subscription/my'),
+  getSubscriptionHistory: () => api.get('/payment/subscription/history'),
+  renewSubscription: (data) => api.post('/payment/subscription/renew', data),
+  renewSubscriptionById: (id, data) => api.post(`/payment/subscription/${id}/renew`, data),
+  cancelSubscription: (id) => api.put(`/payment/subscription/${id}/cancel`),
+  refundTransaction: (id, data) => api.post(`/payment/transactions/${id}/refund`, data),
+  getAdminAnalytics: () => api.get('/payment/admin/analytics'),
   getPlans: () => api.get('/payments/plans'),
   createOrder: (data) => api.post('/payments/create-order', data),
   verify: (data) => api.post('/payments/verify', data),
@@ -467,6 +508,13 @@ export const paymentAPI = {
 };
 
 export const reviewAPI = {
+  getAll: (params) => api.get('/review', { params }),
+  create: (data) => api.post('/review', data),
+  patch: (id, data) => api.patch(`/review/${id}`, data),
+  update: (id, data) => api.put(`/review/${id}`, data),
+  delete: (id) => api.delete(`/review/${id}`),
+  reply: (id, data) => api.post(`/review/${id}/reply`, data),
+  markHelpful: (id) => api.post(`/review/${id}/helpful`),
   getAll: (params) => api.get('/reviews', { params }),
   create: (data) => api.post('/reviews', data),
   update: (id, data) => api.put(`/reviews/${id}`, data),
@@ -487,6 +535,7 @@ export const newsletterAPI = {
 };
 
 export const supportAPI = {
+  updateTicketStatus: (id, data) => api.patch(`/support/tickets/${id}/status`, data),
   createTicket: (data) => api.post('/support/tickets', data),
   getMyTickets: (params) => api.get('/support/tickets/my-tickets', { params }),
   getTicket: (id) => api.get(`/support/tickets/${id}`),
@@ -500,6 +549,8 @@ export const supportAPI = {
 };
 
 export const uploadAPI = {
+  deleteKey: (key) => api.delete(`/upload/${key}`),
+  deleteAll: (data) => api.delete('/upload', { data }),
   uploadSingle: (formData) => api.post('/upload/single', formData, { headers: { 'Content-Type': 'multipart/form-data' } }),
   uploadMultiple: (formData) => api.post('/upload/multiple', formData, { headers: { 'Content-Type': 'multipart/form-data' } }),
   propertyImages: (formData, config) => api.post('/upload/property-images', formData, { headers: { 'Content-Type': 'multipart/form-data' }, ...config }),
@@ -520,6 +571,16 @@ export const uploadAPI = {
 
 
 export const userAPI = {
+  updateProfilePut: (data) => api.put('/users/profile', data),
+  saveProperty: (propertyId) => api.post(`/users/save-property/${propertyId}`),
+  saveVendor: (vendorId) => api.post(`/users/saved-vendors/${vendorId}`),
+  unsaveVendor: (vendorId) => api.delete(`/users/saved-vendors/${vendorId}`),
+  deleteAddress: (addressId) => api.delete(`/users/addresses/${addressId}`),
+  getAll: (params) => api.get('/users', { params }),
+  getById: (id) => api.get(`/users/${id}`),
+  patchUser: (id, data) => api.patch(`/users/${id}`, data),
+  deleteUser: (id) => api.delete(`/users/${id}`),
+  backfillIds: () => api.post('/users/backfill-ids'),
   getProfile: () => api.get('/users/profile'),
   getMe: () => api.get('/users/profile'),
   deleteMe: () => api.delete('/users/me'),
@@ -607,6 +668,12 @@ export const adAPI = {
 export const notificationsAPI = notificationAPI;
 
 export const adminAPI = {
+  getReportedEntities: () => api.get('/admin/reported-entities'),
+  verifyProperty: (propertyId, data) => api.patch(`/admin/properties/${propertyId}/verify`, data),
+  verifyUserBadge: (userId, data) => api.put(`/admin/users/${userId}/verify-badge`, data),
+  getRevenue: () => api.get('/admin/revenue'),
+  assignRole: (userId, data) => api.post(`/admin/users/${userId}/assign-role`, data),
+  getEntity: (type, id) => api.get(`/admin/entities/${type}/${id}`),
   // Dashboard & Analytics
   getDashboard: () => api.get('/admin/dashboard-stats'),
   getAnalytics: (params) => api.get('/analytics', { params }), // Use global analytics route if /admin doesn't have it
@@ -680,3 +747,7 @@ export const qaAPI = {
 
 export default api;
 
+
+export const healthAPI = {
+  check: () => api.get('/health')
+};

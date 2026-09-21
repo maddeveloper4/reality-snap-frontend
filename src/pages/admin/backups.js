@@ -160,7 +160,7 @@ export default function AdminBackups() {
                           <span className="truncate max-w-[200px] md:max-w-[400px]">{backup.filename}</span>
                         </td>
                         <td className="px-6 py-4 whitespace-nowrap">
-                          {formatSize(backup.size)}
+                          {backup.sizeFormatted || formatSize(backup.sizeBytes)}
                         </td>
                         <td className="px-6 py-4 whitespace-nowrap">
                           {new Date(backup.createdAt).toLocaleString()} <span className="text-xs text-ink-400 ml-1">({timeAgo(backup.createdAt)})</span>
