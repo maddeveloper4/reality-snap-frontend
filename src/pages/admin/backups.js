@@ -196,21 +196,21 @@ export default function AdminBackups() {
                         <td className="px-6 py-4 text-right">
                           <div className="flex items-center justify-end gap-2">
                             <button
-                              onClick={() => handleDownload(backup.filename)}
+                              onClick={() => handleDownload(backup._id || backup.id)}
                               className="p-2 text-ink-600 dark:text-ink-400 hover:text-brand-600 dark:hover:text-brand-400 hover:bg-brand-50 dark:hover:bg-brand-500/10 rounded-lg transition"
                               title="Download"
                             >
                               <Download size={16} />
                             </button>
                             <button
-                              onClick={() => setConfirmModal({ show: true, action: 'restore', backupId: backup.filename, message: `Are you sure you want to restore the database to ${backup.filename}? This will overwrite all current data.` })}
+                              onClick={() => setConfirmModal({ show: true, action: 'restore', backupId: backup._id || backup.id, message: `Are you sure you want to restore the database to ${backup.filename}? This will overwrite all current data.` })}
                               className="p-2 text-ink-600 dark:text-ink-400 hover:text-orange-600 dark:hover:text-orange-400 hover:bg-orange-50 dark:hover:bg-orange-500/10 rounded-lg transition"
                               title="Restore"
                             >
                               <RotateCcw size={16} />
                             </button>
                             <button
-                              onClick={() => setConfirmModal({ show: true, action: 'delete', backupId: backup.filename, message: `Are you sure you want to delete the backup ${backup.filename}? This action cannot be undone.` })}
+                              onClick={() => setConfirmModal({ show: true, action: 'delete', backupId: backup._id || backup.id, message: `Are you sure you want to delete the backup ${backup.filename}? This action cannot be undone.` })}
                               className="p-2 text-ink-600 dark:text-ink-400 hover:text-red-600 dark:hover:text-red-400 hover:bg-red-50 dark:hover:bg-red-500/10 rounded-lg transition"
                               title="Delete"
                             >
