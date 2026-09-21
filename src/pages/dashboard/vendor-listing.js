@@ -15,7 +15,7 @@ import CompletionIndicator from '@/components/common/CompletionIndicator';
 const steps = ['Business', 'Experience', 'Location & Contact', 'Pricing & Media', 'Review'];
 
 const emptyForm = {
-  name: '', category: '', subcategories: [], description: '',
+  name: '', category: '', primaryCategory: '', description: '',
   yearsInOperation: '', teamSize: '', completedProjects: '', availability: true,
   address: { street: '', city: CITY, state: STATE, pincode: '' },
   contactEmail: '', contactPhone: '', whatsappNumber: '',
@@ -60,7 +60,7 @@ export default function VendorListingPage() {
     let optFields = [];
     if (index === 0) {
       reqFields = [form.name, form.category];
-      optFields = [form.subcategories?.length > 0 ? true : false, form.description];
+      optFields = [form.primaryCategory ? true : false, form.description];
     } else if (index === 1) {
       reqFields = [];
       optFields = [form.yearsInOperation, form.teamSize, form.completedProjects];
@@ -134,7 +134,7 @@ export default function VendorListingPage() {
         if (!v) { toast.error('Listing not found'); router.replace('/dashboard/vendor-listings'); return; }
         setIsDraft(v.status === 'draft');
         setForm({
-          name: v.name || '', category: v.category || 'interior_design', subcategories: v.subcategories || [], description: v.description || '',
+          name: v.name || '', category: v.category || 'interior_design', primaryCategory: v.primaryCategory || '', description: v.description || '',
           yearsInOperation: v.yearsInOperation ?? '', teamSize: v.teamSize ?? '', completedProjects: v.completedProjects ?? '',
           availability: v.availability !== false,
           address: { street: v.address ? v.address.split(', ')[0] || '' : '', city: CITY, state: STATE, pincode: v.address ? v.address.split(', ')[1] || '' : '' },
@@ -253,7 +253,7 @@ export default function VendorListingPage() {
   const buildPayload = () => ({
     name: form.name,
     category: form.category || undefined,
-    subcategories: form.subcategories || [],
+    primaryCategory: form.primaryCategory || undefined,
     description: form.description?.trim() || undefined,
     phone: form.contactPhone?.trim() || undefined,
     email: form.contactEmail?.trim() || undefined,
@@ -446,19 +446,13 @@ export default function VendorListingPage() {
                   </div>
                 </div>
                 <div>
-                  <label className={labelClass}>Subcategories (Optional)</label>
+                  <label className={labelClass}>Primary Focus (Optional)</label>
                   <div className="flex gap-4 mt-2">
-                    <label className="flex items-center gap-2 text-sm text-slate-700 dark:text-[#B4BFBA]">
-                      <input type="checkbox" checked={form.subcategories?.includes('residential')} onChange={(e) => {
-                        const subs = form.subcategories || [];
-                        updateForm('subcategories', e.target.checked ? [...subs, 'residential'] : subs.filter(s => s !== 'residential'));
-                      }} className="rounded border-slate-300 dark:border-white/5" /> Residential
+                    <label className="flex items-center gap-2 text-sm text-slate-700 dark:text-[#B4BFBA] cursor-pointer">
+                      <input type="radio" checked={form.primaryCategory === 'residential'} onChange={() => updateForm('primaryCategory', 'residential')} className="text-brand-600 border-slate-300 dark:border-white/5 focus:ring-brand-500" name="primaryCategory" /> Residential
                     </label>
-                    <label className="flex items-center gap-2 text-sm text-slate-700 dark:text-[#B4BFBA]">
-                      <input type="checkbox" checked={form.subcategories?.includes('commercial')} onChange={(e) => {
-                        const subs = form.subcategories || [];
-                        updateForm('subcategories', e.target.checked ? [...subs, 'commercial'] : subs.filter(s => s !== 'commercial'));
-                      }} className="rounded border-slate-300 dark:border-white/5" /> Commercial
+                    <label className="flex items-center gap-2 text-sm text-slate-700 dark:text-[#B4BFBA] cursor-pointer">
+                      <input type="radio" checked={form.primaryCategory === 'commercial'} onChange={() => updateForm('primaryCategory', 'commercial')} className="text-brand-600 border-slate-300 dark:border-white/5 focus:ring-brand-500" name="primaryCategory" /> Commercial
                     </label>
                   </div>
                 </div>
