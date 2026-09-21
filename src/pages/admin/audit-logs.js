@@ -8,6 +8,7 @@ import AdminSidebar from '@/components/layout/AdminSidebar';
 
 import toast from 'react-hot-toast';
 import { timeAgo } from '@/utils/cn';
+import { isStaffRole } from '@/utils/rbac';
 
 export default function AdminAuditLogs() {
   const { user, loading: authLoading } = useAuth();
@@ -18,7 +19,7 @@ export default function AdminAuditLogs() {
   const [filter, setFilter] = useState({ action: '', target: '' });
 
   useEffect(() => {
-    if (!authLoading && (!user || user.role !== 'admin')) {
+    if (!authLoading && (!user || !isStaffRole(user))) {
       router.push('/auth/login');
     } else if (user?.role === 'admin') {
       fetchLogs();
@@ -49,7 +50,7 @@ export default function AdminAuditLogs() {
     }
   };
 
-  if (authLoading || !user || user.role !== 'admin') return null;
+  if (authLoading || !user || !isStaffRole(user)) return null;
 
   return (
     <div className="min-h-screen bg-slate-50 dark:bg-[var(--background)]">

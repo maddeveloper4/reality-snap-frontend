@@ -7,6 +7,7 @@ import { adminAPI } from '@/services/api';
 import { formatPrice, timeAgo } from '@/utils/cn';
 import Navbar from '@/components/layout/Navbar';
 import AdminSidebar from '@/components/layout/AdminSidebar';
+import { isStaffRole } from '@/utils/rbac';
 
 export default function AdminSubscriptions() {
   const { user, loading: authLoading, logout } = useAuth();
@@ -15,7 +16,7 @@ export default function AdminSubscriptions() {
   const [loading, setLoading] = useState(true);
 
   useEffect(() => {
-    if (!authLoading && (!user || user.role !== 'admin')) router.push('/auth/login');
+    if (!authLoading && (!user || !isStaffRole(user))) router.push('/auth/login');
     if (user?.role === 'admin') fetchSubscriptions();
   }, [user, authLoading]);
 
@@ -26,7 +27,7 @@ export default function AdminSubscriptions() {
     } catch (err) { console.error(err); } finally { setLoading(false); }
   };
 
-  if (authLoading || !user || user.role !== 'admin') return null;
+  if (authLoading || !user || !isStaffRole(user)) return null;
 
   const planCounts = subscriptions.reduce((acc, sub) => { 
     const plan = sub.plan || 'free';

@@ -11,6 +11,7 @@ import AdminSidebar from '@/components/layout/AdminSidebar';
 import toast from 'react-hot-toast';
 import Skeleton from '@/components/common/Skeleton';
 import EmptyState from '@/components/common/EmptyState';
+import { isStaffRole } from '@/utils/rbac';
 
 export default function AdminUsers() {
   const { user, loading: authLoading, logout } = useAuth();
@@ -31,7 +32,7 @@ export default function AdminUsers() {
   const [showPassword, setShowPassword] = useState(false);
 
   useEffect(() => {
-    if (!authLoading && (!user || user.role !== 'admin')) router.push('/auth/login');
+    if (!authLoading && (!user || !isStaffRole(user))) router.push('/auth/login');
     if (user?.role === 'admin') {
       fetchUsers();
       fetchAdminRoles();
@@ -145,7 +146,7 @@ export default function AdminUsers() {
     setShowModal(true);
   };
 
-  if (authLoading || !user || user.role !== 'admin') return null;
+  if (authLoading || !user || !isStaffRole(user)) return null;
 
   return (
     <div className="h-screen flex flex-col bg-slate-50 dark:bg-[var(--background)] overflow-hidden">

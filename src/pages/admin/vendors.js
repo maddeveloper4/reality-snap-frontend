@@ -7,6 +7,7 @@ import Navbar from '@/components/layout/Navbar';
 import AdminSidebar from '@/components/layout/AdminSidebar';
 import { adminAPI, vendorAPI } from '@/services/api';
 import { getImageUrl } from '@/utils/media';
+import { isStaffRole } from '@/utils/rbac';
 
 export default function AdminVendors() {
   const { user, loading: authLoading } = useAuth();
@@ -21,7 +22,7 @@ export default function AdminVendors() {
 
   useEffect(() => {
     if (authLoading) return;
-    if (!user || user.role !== 'admin') {
+    if (!user || !isStaffRole(user)) {
       router.push('/auth/login');
       return;
     }
@@ -68,7 +69,7 @@ export default function AdminVendors() {
     } catch (err) { toast.error('Failed to update status'); }
   };
 
-  if (authLoading || !user || user.role !== 'admin') return null;
+  if (authLoading || !user || !isStaffRole(user)) return null;
 
   return (
     <div className="min-h-screen bg-ink-50/60 dark:bg-[var(--background)]">

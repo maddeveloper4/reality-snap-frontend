@@ -11,6 +11,7 @@ import toast from 'react-hot-toast';
 import { timeAgo } from '@/utils/cn';
 import Skeleton from '@/components/common/Skeleton';
 import EmptyState from '@/components/common/EmptyState';
+import { isStaffRole } from '@/utils/rbac';
 
 export default function AdminBackups() {
   const { user, loading: authLoading } = useAuth();
@@ -25,7 +26,7 @@ export default function AdminBackups() {
   useEffect(() => {
     if (!authLoading && !user) {
       router.push('/login');
-    } else if (user && user.role !== 'admin') {
+    } else if (user && !isStaffRole(user)) {
       router.push('/dashboard');
     } else if (user && user.role === 'admin') {
       fetchBackups();
@@ -91,7 +92,7 @@ export default function AdminBackups() {
     }
   };
 
-  if (authLoading || (user && user.role !== 'admin')) {
+  if (authLoading || (user && !isStaffRole(user))) {
     return <div className="min-h-screen bg-slate-50 dark:bg-ink-950 flex items-center justify-center"><Skeleton className="h-10 w-32" /></div>;
   }
 

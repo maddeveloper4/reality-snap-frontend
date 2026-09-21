@@ -7,6 +7,7 @@ import Navbar from '@/components/layout/Navbar';
 import AdminSidebar from '@/components/layout/AdminSidebar';
 
 import toast from 'react-hot-toast';
+import { isStaffRole } from '@/utils/rbac';
 
 export default function AdminNewsletter() {
   const { user, loading: authLoading } = useAuth();
@@ -16,7 +17,7 @@ export default function AdminNewsletter() {
   const [exporting, setExporting] = useState(false);
 
   useEffect(() => {
-    if (!authLoading && (!user || user.role !== 'admin')) {
+    if (!authLoading && (!user || !isStaffRole(user))) {
       router.push('/auth/login');
     } else if (user?.role === 'admin') {
       fetchSubscribers();
@@ -47,7 +48,7 @@ export default function AdminNewsletter() {
     }
   };
 
-  if (authLoading || !user || user.role !== 'admin') return null;
+  if (authLoading || !user || !isStaffRole(user)) return null;
 
   return (
     <div className="min-h-screen bg-slate-50 dark:bg-[var(--background)]">

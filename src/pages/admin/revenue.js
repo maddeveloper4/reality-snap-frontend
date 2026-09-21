@@ -7,6 +7,7 @@ import { adminAPI } from '@/services/api';
 import { formatPrice } from '@/utils/cn';
 import Navbar from '@/components/layout/Navbar';
 import AdminSidebar from '@/components/layout/AdminSidebar';
+import { isStaffRole } from '@/utils/rbac';
 
 export default function AdminRevenue() {
   const { user, loading: authLoading, logout } = useAuth();
@@ -16,7 +17,7 @@ export default function AdminRevenue() {
   const [loading, setLoading] = useState(true);
 
   useEffect(() => {
-    if (!authLoading && (!user || user.role !== 'admin')) router.push('/auth/login');
+    if (!authLoading && (!user || !isStaffRole(user))) router.push('/auth/login');
     if (user?.role === 'admin') fetchRevenue();
   }, [user, authLoading, period]);
 
@@ -28,7 +29,7 @@ export default function AdminRevenue() {
     } catch (err) { console.error(err); } finally { setLoading(false); }
   };
 
-  if (authLoading || !user || user.role !== 'admin') return null;
+  if (authLoading || !user || !isStaffRole(user)) return null;
 
   return (
     <div className="min-h-screen bg-slate-50 dark:bg-[var(--background)]">
