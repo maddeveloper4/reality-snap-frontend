@@ -72,7 +72,7 @@ export default function BrokersPage() {
                   )}
                 </div>
 
-                <div className="w-full md:w-56 relative px-2">
+                <div className="w-full md:w-56 relative px-2 h-[53px] flex items-center">
                   <select className="w-full appearance-none pl-4 pr-10 py-3 bg-transparent text-sm text-[#1D293D] dark:text-[#F5F7F6] focus:outline-none cursor-pointer">
                     <option value="" className="bg-white dark:bg-[#14223A] text-slate-900 dark:text-[#F5F7F6]">Property Type</option>
                     <option value="residential" className="bg-white dark:bg-[#14223A] text-slate-900 dark:text-[#F5F7F6]">Residential</option>
@@ -81,7 +81,7 @@ export default function BrokersPage() {
                   <ChevronDown className="absolute right-4 top-1/2 -translate-y-1/2 text-slate-400 pointer-events-none" />
                 </div>
 
-                <div className="w-full md:w-48 relative px-2">
+                <div className="w-full md:w-48 relative px-2 h-[53px] flex items-center">
                   <select className="w-full appearance-none pl-4 pr-10 py-3 bg-transparent text-sm text-[#1D293D] dark:text-[#F5F7F6] focus:outline-none cursor-pointer">
                     <option value="" className="bg-white dark:bg-[#14223A] text-slate-900 dark:text-[#F5F7F6]">Price</option>
                     <option value="0-50L" className="bg-white dark:bg-[#14223A] text-slate-900 dark:text-[#F5F7F6]">Under 50L</option>

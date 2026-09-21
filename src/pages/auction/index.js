@@ -125,9 +125,9 @@ export default function AuctionLandingPage() {
           >
             
             {/* Input Group (Search + Type + Price) */}
-            <div className="flex flex-1 items-center h-[54px] border border-[#D0D3D9] dark:border-white/5 rounded-[8px] w-full">
+            <div className="flex flex-col md:flex-row flex-1 border border-[#D0D3D9] dark:border-white/5 rounded-[8px] w-full divide-y md:divide-y-0 md:divide-x divide-[#D0D3D9] dark:divide-white/10">
               
-              <div className="flex flex-1 items-center gap-[12px] px-[16px] py-[11px] h-full">
+              <div className="flex flex-1 items-center gap-[12px] px-[16px] h-[54px]">
                 <svg width="18" height="18" viewBox="0 0 18 18" fill="none" xmlns="http://www.w3.org/2000/svg" className="shrink-0">
                   <g clipPath="url(#clip0_2867_13910)">
                     <path d="M15.75 7.5C15.75 12.75 9 17.25 9 17.25C9 17.25 2.25 12.75 2.25 7.5C2.25 5.70979 2.96116 3.9929 4.22703 2.72703C5.4929 1.46116 7.20979 0.75 9 0.75C10.7902 0.75 12.5071 1.46116 13.773 2.72703C15.0388 3.9929 15.75 5.70979 15.75 7.5Z" stroke="#626A78" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round"/>
@@ -147,11 +147,8 @@ export default function AuctionLandingPage() {
                 />
               </div>
 
-              {/* Divider */}
-              <div className="hidden md:block w-[1px] h-[30px] bg-[#D0D3D9] dark:bg-white/10"></div>
-
               {/* Auction Type */}
-              <div className="flex items-center px-[16px] h-full min-w-[180px]">
+              <div className="flex items-center px-[16px] h-[54px] w-full md:w-auto md:min-w-[180px]">
                 <CustomDropdown 
                   name="type" 
                   placeholder="Auction type" 
@@ -165,11 +162,8 @@ export default function AuctionLandingPage() {
                 />
               </div>
 
-              {/* Divider */}
-              <div className="hidden md:block w-[1px] h-[30px] bg-[#D0D3D9] dark:bg-white/10"></div>
-
               {/* Price */}
-              <div className="flex items-center px-[16px] h-full min-w-[150px]">
+              <div className="flex items-center px-[16px] h-[54px] w-full md:w-auto md:min-w-[150px]">
                 <CustomDropdown 
                   name="price" 
                   placeholder="Price" 
