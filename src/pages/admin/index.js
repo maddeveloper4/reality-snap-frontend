@@ -8,6 +8,8 @@ import { formatPrice } from '@/utils/cn';
 import Navbar from '@/components/layout/Navbar';
 import AdminSidebar from '@/components/layout/AdminSidebar';
 
+import { isStaffRole } from '@/utils/rbac';
+
 export default function AdminDashboard() {
   const { user, loading: authLoading, logout } = useAuth();
   const router = useRouter();
@@ -16,7 +18,7 @@ export default function AdminDashboard() {
   const [loading, setLoading] = useState(true);
 
   useEffect(() => {
-    if (!authLoading && (!user || !['admin', 'moderator', 'content_manager'].includes(user.role))) {
+    if (!authLoading && (!user || !isStaffRole(user))) {
       router.push('/auth/login');
     }
     if (user?.role === 'admin') fetchDashboard();
@@ -37,7 +39,7 @@ export default function AdminDashboard() {
     } catch (err) { console.error(err); }
   };
 
-  if (authLoading || !user || !['admin', 'moderator', 'content_manager'].includes(user.role)) return null;
+  if (authLoading || !user || !isStaffRole(user)) return null;
 
   return (
     <div className="min-h-screen bg-slate-50 dark:bg-[var(--background)]">

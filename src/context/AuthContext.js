@@ -35,7 +35,10 @@ export function AuthProvider({ children }) {
     const refreshToken = payload.refreshToken || payload.tokens?.refreshToken;
     if (accessToken) localStorage.setItem('token', accessToken);
     if (refreshToken) localStorage.setItem('refreshToken', refreshToken);
-    setUser(payload.user || payload.vendor);
+    
+    // Fetch user from /me to get populated role slug from JWT
+    await checkAuth();
+    
     return payload;
   };
 
@@ -46,7 +49,10 @@ export function AuthProvider({ children }) {
     const refreshToken = payload.refreshToken || payload.tokens?.refreshToken;
     if (accessToken) localStorage.setItem('token', accessToken);
     if (refreshToken) localStorage.setItem('refreshToken', refreshToken);
-    setUser(payload.user);
+    
+    // Fetch user from /me to get populated role slug from JWT
+    await checkAuth();
+    
     return payload;
   };
 

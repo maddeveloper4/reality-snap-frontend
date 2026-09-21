@@ -13,45 +13,65 @@ import { useLanguage } from '@/context/LanguageContext';
  * navigation at all (the sidebar was `hidden lg:block`). This component owns
  * both the desktop rail and a scrollable mobile bar.
  */
-export function getAdminLinks(role) {
-  if (role === 'moderator') {
-    return [
-      { href: '/admin', label: 'Dashboard', icon: BarChart2 },
-      { href: '/admin/moderation', label: 'Moderation Queue', icon: Shield },
-    ];
-  }
+import { hasPermission } from '@/utils/rbac';
 
-  if (role === 'content_manager') {
-    return [
-      { href: '/admin', label: 'Dashboard', icon: BarChart2 },
-      { href: '/admin/magazine', label: 'Magazine CMS', icon: FileText },
-    ];
-  }
-
-  return [
-    { href: '/admin', label: 'Dashboard', icon: BarChart2 },
-    { href: '/admin/users', label: 'Users', icon: Users },
-    { href: '/admin/roles', label: 'Roles & Permissions', icon: Shield },
-    { href: '/admin/properties', label: 'Properties', icon: Home },
-    { href: '/admin/projects', label: 'Projects', icon: Package },
-    { href: '/admin/builders', label: 'Builders', icon: Briefcase },
-    { href: '/admin/vendors', label: 'Vendors', icon: Layers },
-    { href: '/admin/leads', label: 'Leads', icon: MessageSquare },
-    { href: '/admin/moderation', label: 'Moderation Queue', icon: Shield },
-    { href: '/admin/kyc', label: 'KYC Verification', icon: Award },
-    { href: '/admin/auctions', label: 'Auctions', icon: DollarSign },
-    { href: '/auction/create', label: 'Create Auction', icon: DollarSign },
-    { href: '/admin/revenue', label: 'Revenue', icon: TrendingUp },
-    { href: '/admin/subscriptions', label: 'Subscriptions', icon: List },
-    { href: '/admin/analytics', label: 'Analytics', icon: Activity },
-
-    { href: '/admin/magazine', label: 'Magazine CMS', icon: FileText },
-    { href: '/admin/newsletter', label: 'Newsletter', icon: Mail },
-    { href: '/admin/support', label: 'Support Tickets', icon: HelpCircle },
-    { href: '/admin/audit-logs', label: 'Audit Logs', icon: Activity },
-    { href: '/admin/backups', label: 'Backups', icon: HardDrive },
-    { href: '/admin/settings', label: 'Platform Settings', icon: Settings },
+export function getAdminLinks(user) {
+  const links = [
+    { href: '/admin', label: 'Dashboard', icon: BarChart2 }
   ];
+
+  if (hasPermission(user, 'users:read')) {
+    links.push({ href: '/admin/users', label: 'Users', icon: Users });
+  }
+  if (hasPermission(user, 'roles:read')) {
+    links.push({ href: '/admin/roles', label: 'Roles & Permissions', icon: Shield });
+  }
+  if (hasPermission(user, 'properties:read')) {
+    links.push({ href: '/admin/properties', label: 'Properties', icon: Home });
+  }
+  if (hasPermission(user, 'projects:read')) {
+    links.push({ href: '/admin/projects', label: 'Projects', icon: Package });
+  }
+  if (hasPermission(user, 'users:read')) { // Assuming builder/vendor management falls under users, or add specific ones
+    links.push({ href: '/admin/builders', label: 'Builders', icon: Briefcase });
+    links.push({ href: '/admin/vendors', label: 'Vendors', icon: Layers });
+  }
+  if (hasPermission(user, 'properties:read') || hasPermission(user, 'users:read')) {
+    links.push({ href: '/admin/leads', label: 'Leads', icon: MessageSquare });
+  }
+  if (hasPermission(user, 'moderation:reviewQueue')) {
+    links.push({ href: '/admin/moderation', label: 'Moderation Queue', icon: Shield });
+  }
+  if (hasPermission(user, 'kyc:view')) {
+    links.push({ href: '/admin/kyc', label: 'KYC Verification', icon: Award });
+  }
+  if (hasPermission(user, 'finance:viewRevenue')) {
+    links.push({ href: '/admin/auctions', label: 'Auctions', icon: DollarSign });
+    links.push({ href: '/auction/create', label: 'Create Auction', icon: DollarSign });
+    links.push({ href: '/admin/revenue', label: 'Revenue', icon: TrendingUp });
+    links.push({ href: '/admin/subscriptions', label: 'Subscriptions', icon: List });
+  }
+  if (hasPermission(user, 'system:analytics') || user.role === 'admin') {
+    links.push({ href: '/admin/analytics', label: 'Analytics', icon: Activity });
+  }
+  if (hasPermission(user, 'content:manageArticles')) {
+    links.push({ href: '/admin/magazine', label: 'Magazine CMS', icon: FileText });
+  }
+  if (hasPermission(user, 'content:manageBanners')) {
+    links.push({ href: '/admin/newsletter', label: 'Newsletter', icon: Mail });
+  }
+  if (hasPermission(user, 'support:viewTickets')) {
+    links.push({ href: '/admin/support', label: 'Support Tickets', icon: HelpCircle });
+  }
+  if (hasPermission(user, 'auditLogs:view')) {
+    links.push({ href: '/admin/audit-logs', label: 'Audit Logs', icon: Activity });
+  }
+  if (user.role === 'admin') {
+    links.push({ href: '/admin/backups', label: 'Backups', icon: HardDrive });
+    links.push({ href: '/admin/settings', label: 'Platform Settings', icon: Settings });
+  }
+
+  return links;
 }
 
 export default function AdminSidebar() {
@@ -62,7 +82,7 @@ export default function AdminSidebar() {
 
   if (!user) return null;
 
-  const adminLinks = getAdminLinks(user.role);
+  const adminLinks = getAdminLinks(user);
 
   return (
     <>
