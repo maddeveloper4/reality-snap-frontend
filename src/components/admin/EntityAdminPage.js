@@ -96,27 +96,29 @@ export default function EntityAdminPage({
               <h1 className="text-2xl font-bold text-ink-900 dark:text-white">{title}</h1>
               {description && <p className="text-sm text-ink-400 mt-1">{description}</p>}
             </div>
-            <form 
-              className="flex items-center gap-2"
-              onSubmit={(e) => { e.preventDefault(); setSearchQuery(q); }}
-            >
+            <div className="flex items-center gap-2">
               <div className="relative">
                 <Search className="absolute left-3 top-1/2 -translate-y-1/2 text-ink-300" size={15} />
                 <input
                   value={q}
-                  onChange={(e) => setQ(e.target.value)}
+                  onChange={(e) => {
+                    const val = e.target.value;
+                    setQ(val);
+                    if (val.trim() === '') setSearchQuery('');
+                  }}
                   placeholder="Search…"
                   aria-label={`Search ${title}`}
                   className="pl-9 pr-3 py-2 w-56 rounded-lg border border-ink-200 dark:border-white/15 bg-white dark:bg-[#14223A] text-sm outline-none focus:ring-2 focus:ring-brand-500"
                 />
               </div>
               <button 
-                type="submit" 
+                type="button"
+                onClick={() => setSearchQuery(q)}
                 className="px-3 py-2 bg-brand-600 text-white dark:bg-white dark:text-brand-900 rounded-lg text-sm font-medium hover:bg-brand-700 dark:hover:bg-ink-100 transition-colors"
               >
                 Search
               </button>
-            </form>
+            </div>
           </div>
 
           <div className="rounded-2xl border border-ink-100 dark:border-white/10 bg-white dark:bg-[var(--card)] overflow-hidden">
