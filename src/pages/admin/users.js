@@ -1,6 +1,6 @@
-import { Search, Users, Shield, DollarSign, TrendingUp, BarChart2, Settings, FileText, Package, LogOut, CheckCircle, XCircle, Edit2, AlertCircle } from 'lucide-react';
+import { Search, Users, Shield, DollarSign, TrendingUp, BarChart2, Settings, FileText, Package, LogOut, CheckCircle, XCircle, Edit2, AlertCircle, Eye, EyeOff } from 'lucide-react';
 import { useState, useEffect } from 'react';
-import Link from 'next/link';
+
 import { useRouter } from 'next/router';
 import { useAuth } from '@/context/AuthContext';
 import { adminAPI } from '@/services/api';
@@ -11,6 +11,7 @@ import AdminSidebar from '@/components/layout/AdminSidebar';
 import toast from 'react-hot-toast';
 import Skeleton from '@/components/common/Skeleton';
 import EmptyState from '@/components/common/EmptyState';
+import { isStaffRole } from '@/utils/rbac';
 
 export default function AdminUsers() {
   const { user, loading: authLoading, logout } = useAuth();
@@ -28,9 +29,10 @@ export default function AdminUsers() {
   const [editingUser, setEditingUser] = useState(null);
   const [userForm, setUserForm] = useState({ name: '', email: '', password: '', role: 'buyer' });
   const [formLoading, setFormLoading] = useState(false);
+  const [showPassword, setShowPassword] = useState(false);
 
   useEffect(() => {
-    if (!authLoading && (!user || user.role !== 'admin')) router.push('/auth/login');
+    if (!authLoading && (!user || !isStaffRole(user))) router.push('/auth/login');
     if (user?.role === 'admin') {
       fetchUsers();
       fetchAdminRoles();
@@ -114,18 +116,6 @@ export default function AdminUsers() {
     }
   };
 
-  const updateAdminRole = async (userId, roleId) => {
-    const previous = [...users];
-    setUsers(users.map(u => u._id === userId ? { ...u, adminRole: roleId } : u));
-    try {
-      await adminAPI.assignRole(userId, roleId);
-      toast.success('Admin role assigned');
-    } catch (err) { 
-      setUsers(previous);
-      toast.error('Failed to assign admin role');
-    }
-  };
-
   const handleSaveUser = async (e) => {
     e.preventDefault();
     setFormLoading(true);
@@ -147,15 +137,16 @@ export default function AdminUsers() {
   const openModal = (user = null) => {
     if (user) {
       setEditingUser(user);
-      setUserForm({ name: user.name, email: user.email, password: '', role: user.role });
+      setUserForm({ name: user.name, email: user.email, password: '', role: user.role?._id || user.role });
     } else {
       setEditingUser(null);
       setUserForm({ name: '', email: '', password: '', role: 'buyer' });
     }
+    setShowPassword(false);
     setShowModal(true);
   };
 
-  if (authLoading || !user || user.role !== 'admin') return null;
+  if (authLoading || !user || !isStaffRole(user)) return null;
 
   return (
     <div className="h-screen flex flex-col bg-slate-50 dark:bg-[var(--background)] overflow-hidden">
@@ -172,32 +163,41 @@ export default function AdminUsers() {
           </div>
 
           <div className="flex flex-wrap gap-3 mb-6">
-            <form onSubmit={handleSearch} className="relative flex-1 min-w-[200px]">
-              <Search className="absolute left-3 top-1/2 -translate-y-1/2 text-slate-400" />
-              <input 
-                value={search} 
-                onChange={(e) => {
-                  if (e.target.value === '') {
-                    handleClearSearch();
-                  } else {
+            <form onSubmit={handleSearch} className="flex items-center gap-2 flex-1 min-w-[220px]">
+              <div className="relative flex-1">
+                <Search className="absolute left-3 top-1/2 -translate-y-1/2 text-slate-400" size={16} />
+                <input 
+                  value={search} 
+                  onChange={(e) => {
                     setSearch(e.target.value);
-                  }
-                }} 
-                placeholder="Search by name or email..." 
-                className="w-full pl-10 pr-10 py-2.5 rounded-lg border border-slate-200 dark:border-white/5 bg-white dark:bg-[#14223A] text-sm focus:outline-none focus:border-brand-500" 
-              />
-              {search && (
-                <button 
-                  type="button" 
-                  onClick={handleClearSearch}
-                  className="absolute right-3 top-1/2 -translate-y-1/2 text-slate-400 hover:text-slate-600 dark:hover:text-slate-200"
-                >
-                  <XCircle size={16} />
-                </button>
-              )}
+                    if (e.target.value === '') handleClearSearch();
+                  }} 
+                  placeholder="Search by name or email..." 
+                  className="w-full pl-9 pr-9 py-2.5 rounded-lg border border-slate-200 dark:border-white/5 bg-white dark:bg-[#14223A] text-sm focus:outline-none focus:border-brand-500" 
+                />
+                {search && (
+                  <button 
+                    type="button" 
+                    onClick={handleClearSearch}
+                    className="absolute right-3 top-1/2 -translate-y-1/2 text-slate-400 hover:text-slate-600 dark:hover:text-slate-200"
+                  >
+                    <XCircle size={16} />
+                  </button>
+                )}
+              </div>
+              <button 
+                type="submit"
+                className="px-4 py-2.5 bg-brand-600 text-white rounded-lg text-sm font-medium hover:bg-brand-700 transition-colors whitespace-nowrap"
+              >
+                Search
+              </button>
             </form>
-            <select value={roleFilter} onChange={(e) => { setRoleFilter(e.target.value); setPage(1); }} className="px-4 py-2.5 rounded-lg border border-slate-200 dark:border-white/5 bg-white dark:bg-[#14223A] text-sm">
-              <option value="">All Roles</option><option value="buyer">Buyer</option><option value="agent">Agent</option><option value="owner">Owner</option><option value="vendor">Vendor</option><option value="builder">Builder</option><option value="admin">Admin</option>
+            <select value={roleFilter} onChange={(e) => { setRoleFilter(e.target.value); setPage(1); }} className="px-4 py-2.5 rounded-lg border border-slate-200 dark:border-white/5 bg-white dark:bg-[#14223A] text-sm capitalize">
+              <option value="">All Roles</option>
+              {adminRoles.length > 0 
+                ? adminRoles.map(r => <option key={r._id} value={r._id}>{r.name}</option>)
+                : ['buyer', 'agent', 'owner', 'vendor', 'builder', 'admin'].map(r => <option key={r} value={r}>{r}</option>)
+              }
             </select>
           </div>
 
@@ -243,19 +243,12 @@ export default function AdminUsers() {
                       </td>
                       <td className="px-4 py-3">
                         <div className="flex flex-col gap-2">
-                          <select value={u.role} onChange={(e) => updateRole(u._id, e.target.value)} className="px-2 py-1 text-xs rounded border border-slate-200 dark:border-white/5 bg-white dark:bg-[#14223A] capitalize w-full">
-                            {['buyer', 'agent', 'owner', 'vendor', 'builder', 'admin'].map(r => <option key={r} value={r}>{r}</option>)}
+                          <select value={u.role?._id || u.role} onChange={(e) => updateRole(u._id, e.target.value)} className="px-2 py-1 text-xs rounded border border-slate-200 dark:border-white/5 bg-white dark:bg-[#14223A] capitalize w-full">
+                            {adminRoles.length > 0 
+                              ? adminRoles.map(r => <option key={r._id} value={r._id}>{r.name}</option>)
+                              : ['buyer', 'agent', 'owner', 'vendor', 'builder', 'admin'].map(r => <option key={r} value={r}>{r}</option>)
+                            }
                           </select>
-                          {u.role === 'admin' && (
-                            <select 
-                              value={u.adminRole?._id || u.adminRole || ''} 
-                              onChange={(e) => updateAdminRole(u._id, e.target.value)} 
-                              className="px-2 py-1 text-xs rounded border border-brand-200 bg-brand-50 text-brand-700 font-medium capitalize w-full"
-                            >
-                              <option value="">No Custom Role</option>
-                              {adminRoles.map(r => <option key={r._id} value={r._id}>{r.name}</option>)}
-                            </select>
-                          )}
                         </div>
                       </td>
                       <td className="px-4 py-3">
@@ -311,25 +304,23 @@ export default function AdminUsers() {
                   {!editingUser && (
                     <div>
                       <label className="block text-sm font-medium text-slate-700 dark:text-[#B4BFBA] mb-1">Password</label>
-                      <input required type="password" value={userForm.password} onChange={e => setUserForm({...userForm, password: e.target.value})} className="w-full px-3 py-2 rounded-lg border border-slate-200 dark:border-white/5 bg-white dark:bg-[#14223A] text-sm focus:outline-none focus:border-brand-500" />
+                      <div className="relative">
+                        <input required type={showPassword ? 'text' : 'password'} value={userForm.password} onChange={e => setUserForm({...userForm, password: e.target.value})} className="w-full pl-3 pr-10 py-2 rounded-lg border border-slate-200 dark:border-white/5 bg-white dark:bg-[#14223A] text-sm focus:outline-none focus:border-brand-500" />
+                        <button type="button" onClick={() => setShowPassword(!showPassword)} className="absolute right-3 top-1/2 -translate-y-1/2 text-slate-400 hover:text-slate-600 dark:hover:text-slate-200">
+                          {showPassword ? <EyeOff size={16} /> : <Eye size={16} />}
+                        </button>
+                      </div>
                     </div>
                   )}
                   <div>
                     <label className="block text-sm font-medium text-slate-700 dark:text-[#B4BFBA] mb-1">Role</label>
                     <div className="space-y-2">
                       <select value={userForm.role} onChange={e => setUserForm({...userForm, role: e.target.value})} className="w-full px-3 py-2 rounded-lg border border-slate-200 dark:border-white/5 bg-white dark:bg-[#14223A] text-sm focus:outline-none focus:border-brand-500 capitalize">
-                        {['buyer', 'agent', 'owner', 'vendor', 'builder', 'admin'].map(r => <option key={r} value={r}>{r}</option>)}
+                        {adminRoles.length > 0 
+                          ? adminRoles.map(r => <option key={r._id} value={r._id}>{r.name}</option>)
+                          : ['buyer', 'agent', 'owner', 'vendor', 'builder', 'admin'].map(r => <option key={r} value={r}>{r}</option>)
+                        }
                       </select>
-                      {userForm.role === 'admin' && (
-                        <select 
-                          value={userForm.adminRole || ''} 
-                          onChange={e => setUserForm({...userForm, adminRole: e.target.value})} 
-                          className="w-full px-3 py-2 rounded-lg border border-brand-200 bg-brand-50 text-brand-700 dark:bg-brand-900/20 dark:text-brand-300 dark:border-brand-800 text-sm font-medium focus:outline-none"
-                        >
-                          <option value="">Select Custom Admin Role (Optional)</option>
-                          {adminRoles.map(r => <option key={r._id} value={r._id}>{r.name}</option>)}
-                        </select>
-                      )}
                     </div>
                   </div>
                   <button type="submit" disabled={formLoading} className="w-full py-2.5 bg-brand-600 text-white rounded-lg font-medium hover:bg-brand-700 disabled:opacity-50 flex items-center justify-center gap-2 transition-all">

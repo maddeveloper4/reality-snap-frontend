@@ -5,6 +5,7 @@ import { useState, useEffect } from 'react';
 import Link from 'next/link';
 import { useAuth } from '@/context/AuthContext';
 import { useLanguage } from '@/context/LanguageContext';
+import { isStaffRole } from '@/utils/rbac';
 import { useTheme } from 'next-themes';
 import { useSocket } from '@/hooks/useSocket';
 import { notificationAPI } from '@/services/api';
@@ -16,7 +17,7 @@ function getNavLinks(user) {
   const role = user?.role || 'buyer';
 
   // Admins get management links
-  if (['admin', 'moderator', 'content_manager'].includes(role)) {
+  if (isStaffRole(user)) {
     return [
       { href: '/builders', key: 'nav.builders' },
       { href: '/brokers', key: 'nav.brokers', label: 'Agents' },
@@ -40,7 +41,7 @@ function getNavLinks(user) {
 
 function getNavCTA(user) {
   if (!user) return { href: '/auth/login', key: 'nav.cta.postProperty' };
-  if (['admin', 'moderator', 'content_manager'].includes(user.role)) return null;
+  if (isStaffRole(user)) return null;
   if (['owner', 'agent'].includes(user.role)) return { href: '/dashboard/create-listing', key: 'nav.cta.postProperty' };
   if (user.role === 'builder') return { href: '/dashboard/project', key: 'nav.cta.postProject' };
   if (user.role === 'vendor') return { href: '/dashboard/vendor-listing', key: 'nav.cta.postService' };
@@ -306,7 +307,7 @@ export default function Navbar() {
                       <Link href="/dashboard/settings" className="flex items-center gap-2 px-4 py-2 text-sm text-ink-600 dark:text-[#F5F7F6] hover:bg-sand-50 dark:hover:bg-slate-800" onClick={() => setProfileOpen(false)}>
                         <Settings size={16} /> {t('nav.settings')}
                       </Link>
-                      {['admin', 'moderator', 'content_manager'].includes(user.role) && (
+                      {isStaffRole(user) && (
                         <Link href="/admin" className="flex items-center gap-2 px-4 py-2 text-sm text-brand-600 hover:bg-sand-50 dark:hover:bg-slate-800" onClick={() => setProfileOpen(false)}>
                           <Shield size={16} /> {user.role === 'admin' ? t('nav.adminPanel') : t('nav.staffPanel')}
                         </Link>

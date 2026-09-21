@@ -8,6 +8,7 @@ import { formatPrice } from '@/utils/cn';
 import Navbar from '@/components/layout/Navbar';
 import AdminSidebar from '@/components/layout/AdminSidebar';
 import toast from 'react-hot-toast';
+import { isStaffRole } from '@/utils/rbac';
 
 export default function AdminAuctions() {
   const { user, loading: authLoading, logout } = useAuth();
@@ -16,7 +17,7 @@ export default function AdminAuctions() {
   const [loading, setLoading] = useState(true);
 
   useEffect(() => {
-    if (!authLoading && (!user || user.role !== 'admin')) router.push('/auth/login');
+    if (!authLoading && (!user || !isStaffRole(user))) router.push('/auth/login');
     if (user?.role === 'admin') fetchAuctions();
   }, [user, authLoading]);
 
@@ -36,7 +37,7 @@ export default function AdminAuctions() {
     } catch (err) { toast.error('Failed to delete'); }
   };
 
-  if (authLoading || !user || user.role !== 'admin') return null;
+  if (authLoading || !user || !isStaffRole(user)) return null;
 
   return (
     <div className="min-h-screen bg-slate-50 dark:bg-[var(--background)]">

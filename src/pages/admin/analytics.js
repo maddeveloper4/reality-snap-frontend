@@ -6,6 +6,7 @@ import { useAuth } from '@/context/AuthContext';
 import { adminAPI } from '@/services/api';
 import Navbar from '@/components/layout/Navbar';
 import AdminSidebar from '@/components/layout/AdminSidebar';
+import { isStaffRole } from '@/utils/rbac';
 
 export default function AdminAnalytics() {
   const { user, loading: authLoading, logout } = useAuth();
@@ -14,7 +15,7 @@ export default function AdminAnalytics() {
   const [loading, setLoading] = useState(true);
 
   useEffect(() => {
-    if (!authLoading && (!user || user.role !== 'admin')) router.push('/auth/login');
+    if (!authLoading && (!user || !isStaffRole(user))) router.push('/auth/login');
     if (user?.role === 'admin') fetchAnalytics();
   }, [user, authLoading]);
 
@@ -25,7 +26,7 @@ export default function AdminAnalytics() {
     } catch (err) { console.error(err); } finally { setLoading(false); }
   };
 
-  if (authLoading || !user || user.role !== 'admin') return null;
+  if (authLoading || !user || !isStaffRole(user)) return null;
 
   return (
     <div className="min-h-screen bg-slate-50 dark:bg-[var(--background)]">

@@ -2,6 +2,7 @@ import { Phone, Copy, Eye } from 'lucide-react';
 import React, { useState } from 'react';
 
 import toast from 'react-hot-toast';
+import PhoneInput from '@/components/common/PhoneInput';
 
 export default function PropertyContactCard({ property, contactForm, setContactForm, onSubmit, sending }) {
   const [showPhone, setShowPhone] = useState(false);
@@ -63,13 +64,23 @@ export default function PropertyContactCard({ property, contactForm, setContactF
           {Object.entries({ name: 'Name', phone: 'Phone Number', email: 'Email' }).map(([key, label]) => (
             <div key={key}>
               <label className="block text-[11px] font-bold text-[#344186] dark:text-[#AAB7FF] mb-1.5">{label} <span className="text-red-500">*</span></label>
-              <input
-                placeholder={`Your ${label.toLowerCase()}`}
-                className="w-full px-4 py-3 bg-white dark:bg-[#14223A] border border-slate-200 dark:border-white/5 rounded-xl text-xs text-slate-900 dark:text-white focus:outline-none focus:border-[#344186] dark:focus:border-[#AAB7FF] disabled:opacity-60 shadow-sm"
-                value={contactForm[key]}
-                onChange={e => setContactForm(prev => ({ ...prev, [key]: e.target.value }))}
-                disabled={property.status !== 'available'}
-              />
+              {key === 'phone' ? (
+                <PhoneInput
+                  placeholder={`Your ${label.toLowerCase()}`}
+                  className="[&_.PhoneInputInput]:w-full [&_.PhoneInputInput]:px-4 [&_.PhoneInputInput]:py-3 [&_.PhoneInputInput]:bg-white dark:[&_.PhoneInputInput]:bg-[#14223A] [&_.PhoneInputInput]:border [&_.PhoneInputInput]:border-slate-200 dark:[&_.PhoneInputInput]:border-white/5 [&_.PhoneInputInput]:rounded-xl [&_.PhoneInputInput]:text-xs [&_.PhoneInputInput]:text-slate-900 dark:[&_.PhoneInputInput]:text-white [&_.PhoneInputInput]:focus:outline-none [&_.PhoneInputInput]:focus:border-[#344186] dark:[&_.PhoneInputInput]:focus:border-[#AAB7FF] [&_.PhoneInputInput]:disabled:opacity-60 [&_.PhoneInputInput]:shadow-sm"
+                  value={contactForm[key]}
+                  onChange={value => setContactForm(prev => ({ ...prev, [key]: value }))}
+                  disabled={property.status !== 'available'}
+                />
+              ) : (
+                <input
+                  placeholder={`Your ${label.toLowerCase()}`}
+                  className="w-full px-4 py-3 bg-white dark:bg-[#14223A] border border-slate-200 dark:border-white/5 rounded-xl text-xs text-slate-900 dark:text-white focus:outline-none focus:border-[#344186] dark:focus:border-[#AAB7FF] disabled:opacity-60 shadow-sm"
+                  value={contactForm[key]}
+                  onChange={e => setContactForm(prev => ({ ...prev, [key]: e.target.value }))}
+                  disabled={property.status !== 'available'}
+                />
+              )}
             </div>
           ))}
           <div>

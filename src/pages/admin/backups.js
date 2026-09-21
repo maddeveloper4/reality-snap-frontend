@@ -11,6 +11,7 @@ import toast from 'react-hot-toast';
 import { timeAgo } from '@/utils/cn';
 import Skeleton from '@/components/common/Skeleton';
 import EmptyState from '@/components/common/EmptyState';
+import { isStaffRole } from '@/utils/rbac';
 
 export default function AdminBackups() {
   const { user, loading: authLoading } = useAuth();
@@ -25,7 +26,7 @@ export default function AdminBackups() {
   useEffect(() => {
     if (!authLoading && !user) {
       router.push('/login');
-    } else if (user && user.role !== 'admin') {
+    } else if (user && !isStaffRole(user)) {
       router.push('/dashboard');
     } else if (user && user.role === 'admin') {
       fetchBackups();
@@ -36,7 +37,7 @@ export default function AdminBackups() {
     try {
       setLoading(true);
       const res = await backupAPI.getAll();
-      setBackups(res.data?.data || []);
+      setBackups(res.data?.data?.backups || []);
     } catch (error) {
       console.error(error);
       toast.error('Failed to fetch backups');
@@ -91,7 +92,35 @@ export default function AdminBackups() {
     }
   };
 
-  if (authLoading || (user && user.role !== 'admin')) {
+  const handleDownload = async (backupId) => {
+    try {
+      toast.loading('Generating download link...', { id: 'download' });
+      const res = await backupAPI.getDownloadUrl(backupId);
+      const data = res.data?.data;
+      if (!data?.downloadUrl) throw new Error('No download URL returned');
+
+      if (data.storageDriver === 's3') {
+        toast.success('Download started', { id: 'download' });
+        window.open(data.downloadUrl, '_blank');
+      } else {
+        toast.loading('Downloading file...', { id: 'download' });
+        const fileRes = await backupAPI.downloadFile(data.downloadUrl);
+        const url = window.URL.createObjectURL(new Blob([fileRes.data]));
+        const link = document.createElement('a');
+        link.href = url;
+        link.setAttribute('download', data.filename || backupId);
+        document.body.appendChild(link);
+        link.click();
+        link.parentNode.removeChild(link);
+        toast.success('Download completed', { id: 'download' });
+      }
+    } catch (err) {
+      console.error(err);
+      toast.error(err?.response?.data?.message || 'Failed to download backup', { id: 'download' });
+    }
+  };
+
+  if (authLoading || (user && !isStaffRole(user))) {
     return <div className="min-h-screen bg-slate-50 dark:bg-ink-950 flex items-center justify-center"><Skeleton className="h-10 w-32" /></div>;
   }
 
@@ -159,31 +188,29 @@ export default function AdminBackups() {
                           <span className="truncate max-w-[200px] md:max-w-[400px]">{backup.filename}</span>
                         </td>
                         <td className="px-6 py-4 whitespace-nowrap">
-                          {formatSize(backup.size)}
+                          {backup.sizeFormatted || formatSize(backup.sizeBytes)}
                         </td>
                         <td className="px-6 py-4 whitespace-nowrap">
                           {new Date(backup.createdAt).toLocaleString()} <span className="text-xs text-ink-400 ml-1">({timeAgo(backup.createdAt)})</span>
                         </td>
                         <td className="px-6 py-4 text-right">
                           <div className="flex items-center justify-end gap-2">
-                            <a
-                              href={backupAPI.downloadUrl(backup.filename)}
-                              target="_blank"
-                              rel="noreferrer"
+                            <button
+                              onClick={() => handleDownload(backup._id || backup.id)}
                               className="p-2 text-ink-600 dark:text-ink-400 hover:text-brand-600 dark:hover:text-brand-400 hover:bg-brand-50 dark:hover:bg-brand-500/10 rounded-lg transition"
                               title="Download"
                             >
                               <Download size={16} />
-                            </a>
+                            </button>
                             <button
-                              onClick={() => setConfirmModal({ show: true, action: 'restore', backupId: backup.filename, message: `Are you sure you want to restore the database to ${backup.filename}? This will overwrite all current data.` })}
+                              onClick={() => setConfirmModal({ show: true, action: 'restore', backupId: backup._id || backup.id, message: `Are you sure you want to restore the database to ${backup.filename}? This will overwrite all current data.` })}
                               className="p-2 text-ink-600 dark:text-ink-400 hover:text-orange-600 dark:hover:text-orange-400 hover:bg-orange-50 dark:hover:bg-orange-500/10 rounded-lg transition"
                               title="Restore"
                             >
                               <RotateCcw size={16} />
                             </button>
                             <button
-                              onClick={() => setConfirmModal({ show: true, action: 'delete', backupId: backup.filename, message: `Are you sure you want to delete the backup ${backup.filename}? This action cannot be undone.` })}
+                              onClick={() => setConfirmModal({ show: true, action: 'delete', backupId: backup._id || backup.id, message: `Are you sure you want to delete the backup ${backup.filename}? This action cannot be undone.` })}
                               className="p-2 text-ink-600 dark:text-ink-400 hover:text-red-600 dark:hover:text-red-400 hover:bg-red-50 dark:hover:bg-red-500/10 rounded-lg transition"
                               title="Delete"
                             >

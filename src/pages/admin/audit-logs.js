@@ -1,4 +1,4 @@
-import { Download, Search, Filter, Activity, Server } from 'lucide-react';
+import { Download, Search, Filter, Activity, Server, X } from 'lucide-react';
 import { useState, useEffect } from 'react';
 import { useRouter } from 'next/router';
 import { useAuth } from '@/context/AuthContext';
@@ -7,7 +7,8 @@ import Navbar from '@/components/layout/Navbar';
 import AdminSidebar from '@/components/layout/AdminSidebar';
 
 import toast from 'react-hot-toast';
-import { timeAgo } from '@/utils/cn';
+
+import { isStaffRole } from '@/utils/rbac';
 
 export default function AdminAuditLogs() {
   const { user, loading: authLoading } = useAuth();
@@ -16,9 +17,10 @@ export default function AdminAuditLogs() {
   const [loading, setLoading] = useState(true);
   const [exporting, setExporting] = useState(false);
   const [filter, setFilter] = useState({ action: '', target: '' });
+  const [selectedLog, setSelectedLog] = useState(null);
 
   useEffect(() => {
-    if (!authLoading && (!user || user.role !== 'admin')) {
+    if (!authLoading && (!user || !isStaffRole(user))) {
       router.push('/auth/login');
     } else if (user?.role === 'admin') {
       fetchLogs();
@@ -49,7 +51,7 @@ export default function AdminAuditLogs() {
     }
   };
 
-  if (authLoading || !user || user.role !== 'admin') return null;
+  if (authLoading || !user || !isStaffRole(user)) return null;
 
   return (
     <div className="min-h-screen bg-slate-50 dark:bg-[var(--background)]">
@@ -123,7 +125,11 @@ export default function AdminAuditLogs() {
                     </tr>
                   ) : (
                     logs.map((log) => (
-                      <tr key={log._id} className="hover:bg-slate-50 dark:hover:bg-slate-700/20 dark:bg-[var(--rt-bg-page)]">
+                      <tr 
+                        key={log._id} 
+                        onClick={() => setSelectedLog(log)}
+                        className="hover:bg-slate-50 dark:hover:bg-slate-700/20 dark:bg-[var(--rt-bg-page)] cursor-pointer transition-colors"
+                      >
                         <td className="px-4 py-3 text-slate-500 dark:text-[#B4BFBA] whitespace-nowrap">
                           {new Date(log.createdAt).toLocaleString()}
                         </td>
@@ -139,8 +145,8 @@ export default function AdminAuditLogs() {
                             {log.action}
                           </span>
                         </td>
-                        <td className="px-4 py-3 text-slate-700 dark:text-[#B4BFBA]">
-                          {log.targetModel} ({log.targetId})
+                        <td className="px-4 py-3 text-slate-700 dark:text-[#B4BFBA] truncate max-w-[200px]">
+                          {log.targetModel ? `${log.targetModel} (${log.targetId || '-'})` : '-'}
                         </td>
                         <td className="px-4 py-3 text-slate-500 dark:text-[#B4BFBA] truncate max-w-[200px]" title={JSON.stringify(log.details)}>
                           {JSON.stringify(log.details)}
@@ -155,6 +161,55 @@ export default function AdminAuditLogs() {
           </div>
         </main>
       </div>
+
+      {/* Event Details Modal */}
+      {selectedLog && (
+        <div className="fixed inset-0 z-[9999] flex items-center justify-center p-4 bg-slate-900/50 backdrop-blur-sm" onClick={() => setSelectedLog(null)}>
+          <div className="bg-white dark:bg-[#14223A] rounded-2xl p-6 max-w-2xl w-full shadow-2xl border border-slate-200 dark:border-white/5 max-h-[90vh] flex flex-col" onClick={e => e.stopPropagation()}>
+            <div className="flex justify-between items-start mb-6 shrink-0">
+              <div>
+                <h3 className="text-xl font-bold text-slate-900 dark:text-[#F5F7F6]">Event Details</h3>
+                <p className="text-sm text-slate-500 mt-1 break-all">Audit log ID: {selectedLog._id}</p>
+              </div>
+              <button onClick={() => setSelectedLog(null)} className="p-2 hover:bg-slate-100 dark:hover:bg-slate-800 rounded-full transition-colors shrink-0">
+                <X size={20} className="text-slate-500" />
+              </button>
+            </div>
+            
+            <div className="space-y-4 overflow-y-auto pr-2">
+              <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
+                <div className="bg-slate-50 dark:bg-slate-800/50 p-3 rounded-lg">
+                  <p className="text-xs text-slate-500 uppercase font-semibold">Action</p>
+                  <p className="font-medium text-slate-900 dark:text-white mt-1 break-all uppercase">{selectedLog.action}</p>
+                </div>
+                <div className="bg-slate-50 dark:bg-slate-800/50 p-3 rounded-lg">
+                  <p className="text-xs text-slate-500 uppercase font-semibold">Timestamp</p>
+                  <p className="font-medium text-slate-900 dark:text-white mt-1">{new Date(selectedLog.createdAt).toLocaleString()}</p>
+                </div>
+                <div className="bg-slate-50 dark:bg-slate-800/50 p-3 rounded-lg">
+                  <p className="text-xs text-slate-500 uppercase font-semibold">Admin User</p>
+                  <p className="font-medium text-slate-900 dark:text-white mt-1">{selectedLog.admin?.name || 'System'}</p>
+                </div>
+                <div className="bg-slate-50 dark:bg-slate-800/50 p-3 rounded-lg">
+                  <p className="text-xs text-slate-500 uppercase font-semibold">Target Entity</p>
+                  <p className="font-medium text-slate-900 dark:text-white mt-1 break-all">
+                    {selectedLog.targetModel ? `${selectedLog.targetModel} (${selectedLog.targetId || '-'})` : '-'}
+                  </p>
+                </div>
+              </div>
+              
+              <div className="mt-4">
+                <p className="text-sm font-semibold text-slate-900 dark:text-white mb-2">Event Payload / Details</p>
+                <div className="bg-slate-900 rounded-lg overflow-hidden border border-slate-800">
+                  <pre className="text-slate-300 p-4 overflow-x-auto text-xs sm:text-sm font-mono whitespace-pre-wrap word-break">
+                    {JSON.stringify(selectedLog.details, null, 2)}
+                  </pre>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      )}
     </div>
   );
 }

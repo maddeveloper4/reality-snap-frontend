@@ -18,8 +18,21 @@ export function AuthProvider({ children }) {
     try {
       const token = localStorage.getItem('token');
       if (!token) { setLoading(false); return; }
+      
+      let jwtPayload = {};
+      try {
+        jwtPayload = JSON.parse(atob(token.split('.')[1]));
+      } catch (e) {}
+      
       const { data } = await authAPI.getMe();
-      setUser(data.data?.user || data.data);
+      const userData = data.data?.user || data.data;
+      
+      if (jwtPayload.role && userData) {
+        userData.role = jwtPayload.role;
+        userData.permissions = jwtPayload.permissions || [];
+      }
+      
+      setUser(userData);
     } catch {
       localStorage.removeItem('token');
       localStorage.removeItem('refreshToken');
@@ -35,7 +48,10 @@ export function AuthProvider({ children }) {
     const refreshToken = payload.refreshToken || payload.tokens?.refreshToken;
     if (accessToken) localStorage.setItem('token', accessToken);
     if (refreshToken) localStorage.setItem('refreshToken', refreshToken);
-    setUser(payload.user || payload.vendor);
+    
+    // Fetch user from /me to get populated role slug from JWT
+    await checkAuth();
+    
     return payload;
   };
 
@@ -46,7 +62,10 @@ export function AuthProvider({ children }) {
     const refreshToken = payload.refreshToken || payload.tokens?.refreshToken;
     if (accessToken) localStorage.setItem('token', accessToken);
     if (refreshToken) localStorage.setItem('refreshToken', refreshToken);
-    setUser(payload.user);
+    
+    // Fetch user from /me to get populated role slug from JWT
+    await checkAuth();
+    
     return payload;
   };
 

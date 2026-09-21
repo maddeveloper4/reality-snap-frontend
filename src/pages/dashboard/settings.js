@@ -4,6 +4,7 @@ import { useRouter } from 'next/router';
 import { useAuth } from '@/context/AuthContext';
 import { authAPI, notificationAPI, userAPI } from '@/services/api';
 import toast from 'react-hot-toast';
+import PhoneInput from '@/components/common/PhoneInput';
 
 export default function DashboardSettings() {
   const { user, loading: authLoading } = useAuth();
@@ -350,13 +351,11 @@ export default function DashboardSettings() {
           <div className="space-y-3 max-w-sm">
             <form onSubmit={otpSent ? handleVerifyOTP : handleSendOTP}>
               <div className="flex gap-2 mb-3">
-                <input
-                  type="tel"
-                  placeholder="+91 9876543210"
+                <PhoneInput
                   value={phone}
-                  onChange={e => setPhone(e.target.value)}
+                  onChange={setPhone}
                   disabled={otpSent}
-                  className="flex-1 px-3 py-2.5 rounded-lg border border-slate-200 dark:border-white/5 bg-white dark:bg-[#14223A] text-sm disabled:opacity-60"
+                  className="flex-1 [&_.PhoneInputInput]:px-3 [&_.PhoneInputInput]:py-2.5 [&_.PhoneInputInput]:rounded-lg [&_.PhoneInputInput]:border [&_.PhoneInputInput]:border-slate-200 dark:[&_.PhoneInputInput]:border-white/5 [&_.PhoneInputInput]:bg-white dark:[&_.PhoneInputInput]:bg-[#14223A] [&_.PhoneInputInput]:text-sm"
                 />
                 {!otpSent && (
                   <button type="submit" disabled={phoneLoading} className="px-4 py-2.5 bg-brand-600 text-white rounded-lg text-sm font-medium hover:bg-brand-700 disabled:opacity-50 whitespace-nowrap">

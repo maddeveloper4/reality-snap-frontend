@@ -7,6 +7,7 @@ import { adminAPI } from '@/services/api';
 import Navbar from '@/components/layout/Navbar';
 import AdminSidebar from '@/components/layout/AdminSidebar';
 import toast from 'react-hot-toast';
+import { isStaffRole } from '@/utils/rbac';
 
 export default function AdminSettings() {
   const { user, loading: authLoading, logout } = useAuth();
@@ -15,10 +16,10 @@ export default function AdminSettings() {
   const [bannerForm, setBannerForm] = useState({ title: '', subtitle: '', link: '', isActive: true });
 
   useEffect(() => {
-    if (!authLoading && (!user || user.role !== 'admin')) router.push('/auth/login');
+    if (!authLoading && (!user || !isStaffRole(user))) router.push('/auth/login');
   }, [user, authLoading, router]);
 
-  if (authLoading || !user || user.role !== 'admin') return null;
+  if (authLoading || !user || !isStaffRole(user)) return null;
 
   const handleSEO = async () => {
     try {

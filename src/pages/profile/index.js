@@ -4,6 +4,7 @@ import { useRouter } from 'next/router';
 import { useAuth } from '@/context/AuthContext';
 import { authAPI, uploadAPI } from '@/services/api';
 import toast from 'react-hot-toast';
+import PhoneInput from '@/components/common/PhoneInput';
 
 export default function ProfilePage() {
   const { user, updateUser, loading: authLoading } = useAuth();
@@ -116,7 +117,7 @@ export default function ProfilePage() {
             </div>
           )}
           <div><label className="block text-sm font-medium text-slate-700 dark:text-[#B4BFBA] mb-1">Full Name</label><input value={form.name} onChange={(e) => setForm({ ...form, name: e.target.value })} className="w-full px-3 py-2.5 rounded-lg border border-slate-200 dark:border-white/5 bg-white dark:bg-[#14223A] text-sm" /></div>
-          <div><label className="block text-sm font-medium text-slate-700 dark:text-[#B4BFBA] mb-1">Phone</label><input value={form.phone} onChange={(e) => setForm({ ...form, phone: e.target.value })} className="w-full px-3 py-2.5 rounded-lg border border-slate-200 dark:border-white/5 bg-white dark:bg-[#14223A] text-sm" /></div>
+          <div><label className="block text-sm font-medium text-slate-700 dark:text-[#B4BFBA] mb-1">Phone</label><PhoneInput value={form.phone} onChange={(value) => setForm({ ...form, phone: value })} className="[&_.PhoneInputInput]:w-full [&_.PhoneInputInput]:px-3 [&_.PhoneInputInput]:py-2.5 [&_.PhoneInputInput]:rounded-lg [&_.PhoneInputInput]:border [&_.PhoneInputInput]:border-slate-200 dark:[&_.PhoneInputInput]:border-white/5 [&_.PhoneInputInput]:bg-white dark:[&_.PhoneInputInput]:bg-[#14223A] [&_.PhoneInputInput]:text-sm" /></div>
         </div>
       </div>
 

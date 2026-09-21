@@ -7,6 +7,7 @@ import Navbar from '@/components/layout/Navbar';
 import AdminSidebar from '@/components/layout/AdminSidebar';
 import { adminAPI, vendorAPI } from '@/services/api';
 import { getImageUrl } from '@/utils/media';
+import { isStaffRole } from '@/utils/rbac';
 
 export default function AdminVendors() {
   const { user, loading: authLoading } = useAuth();
@@ -21,7 +22,7 @@ export default function AdminVendors() {
 
   useEffect(() => {
     if (authLoading) return;
-    if (!user || user.role !== 'admin') {
+    if (!user || !isStaffRole(user)) {
       router.push('/auth/login');
       return;
     }
@@ -68,7 +69,7 @@ export default function AdminVendors() {
     } catch (err) { toast.error('Failed to update status'); }
   };
 
-  if (authLoading || !user || user.role !== 'admin') return null;
+  if (authLoading || !user || !isStaffRole(user)) return null;
 
   return (
     <div className="min-h-screen bg-ink-50/60 dark:bg-[var(--background)]">
@@ -110,7 +111,7 @@ export default function AdminVendors() {
                       <tr key={v._id} className="border-b border-ink-100/70 dark:border-white/5 hover:bg-ink-50/60 dark:hover:bg-white dark:bg-[#101D33]">
                         <td className="px-4 py-3">
                           <div className="font-medium text-ink-900 dark:text-[#F5F7F6]">{v.name}</div>
-                          <div className="text-xs text-ink-400">{v.contactEmail || v.contactPhone || '—'}</div>
+                          <div className="text-xs text-ink-400">{v.email || v.contactEmail || v.phone || v.contactPhone || '—'}</div>
                         </td>
                         <td className="px-4 py-3 capitalize text-ink-600 dark:text-[#B4BFBA]">{String(v.category || '—').replace(/_/g, ' ')}</td>
                         <td className="px-4 py-3">
@@ -125,7 +126,11 @@ export default function AdminVendors() {
                           </span>
                         </td>
                         <td className="px-4 py-3 text-right">
-                          <button onClick={() => toggleVerify(v._id, v.isVerified)} className="inline-flex items-center gap-1 rounded-lg px-3 py-2 text-ink-500 hover:bg-ink-100 dark:hover:bg-white dark:bg-[#101D33] mr-2">
+                          <button onClick={() => toggleVerify(v._id, v.isVerified)} className={`inline-flex items-center gap-1 rounded-lg px-3 py-2 mr-2 transition-colors ${
+                              v.isVerified 
+                                ? 'text-red-600 hover:bg-red-50 dark:hover:bg-red-500/10' 
+                                : 'text-ink-500 hover:bg-ink-100 dark:hover:bg-white dark:bg-[#101D33]'
+                            }`}>
                             {v.isVerified ? 'Unverify' : 'Verify'}
                           </button>
                           <Link href={`/vendors/${v._id}`} className="inline-flex items-center gap-1 rounded-lg px-3 py-2 text-ink-500 hover:bg-ink-100 dark:hover:bg-white dark:bg-[#101D33]">

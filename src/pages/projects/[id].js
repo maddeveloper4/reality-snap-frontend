@@ -7,6 +7,7 @@ import { projectAPI, reviewAPI, aiAPI } from '@/services/api';
 import { useAuth } from '@/context/AuthContext';
 import { formatPrice } from '@/utils/cn';
 import toast from 'react-hot-toast';
+import PhoneInput from '@/components/common/PhoneInput';
 
 const PropertyMap = dynamic(() => import('@/components/map/PropertyMap'), {
   ssr: false,
@@ -440,7 +441,7 @@ export default function ProjectDetailPage() {
               </div>
               <div>
                 <label className="block text-[11px] font-bold text-[#626A78] dark:text-[var(--rt-text-secondary)] uppercase mb-1.5">Phone</label>
-                <input type="tel" value={visitForm.phone} onChange={(e) => setVisitForm({ ...visitForm, phone: e.target.value })} className="w-full px-4 py-3 rounded-xl border border-slate-200 dark:border-white/5 bg-slate-50 dark:bg-[#14223A]/50 text-sm focus:bg-white dark:bg-[#14223A] focus:outline-none focus:border-[#0E9B00] font-medium" placeholder="Phone Number" />
+                <PhoneInput value={visitForm.phone} onChange={(value) => setVisitForm({ ...visitForm, phone: value })} className="[&_.PhoneInputInput]:w-full [&_.PhoneInputInput]:px-4 [&_.PhoneInputInput]:py-3 [&_.PhoneInputInput]:rounded-xl [&_.PhoneInputInput]:border [&_.PhoneInputInput]:border-slate-200 dark:[&_.PhoneInputInput]:border-white/5 [&_.PhoneInputInput]:bg-slate-50 dark:[&_.PhoneInputInput]:bg-[#14223A]/50 [&_.PhoneInputInput]:text-sm focus:[&_.PhoneInputInput]:bg-white dark:focus:[&_.PhoneInputInput]:bg-[#14223A] focus:[&_.PhoneInputInput]:outline-none focus:[&_.PhoneInputInput]:border-[#0E9B00] [&_.PhoneInputInput]:font-medium" placeholder="Phone Number" />
               </div>
               <div>
                 <label className="block text-[11px] font-bold text-[#626A78] dark:text-[var(--rt-text-secondary)] uppercase mb-1.5">Preferred Date</label>

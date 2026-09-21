@@ -196,7 +196,7 @@ export default function MainSearchBar() {
         </div>
 
         <form onSubmit={handleSearchClick} className="flex flex-col md:flex-row gap-4 relative z-20 mt-6">
-          <div className="flex-1 flex items-center border border-slate-200 dark:border-white/5 rounded-[12px] bg-white dark:bg-[#101D33] relative shadow-sm" style={{ height: '53px' }}>
+          <div className="flex-1 w-full flex items-center h-[53px] min-h-[53px] border border-slate-200 dark:border-white/5 rounded-[12px] bg-white dark:bg-[#101D33] relative shadow-sm">
 
             {/* Property Types Dropdown */}
             <div className="relative hidden md:flex h-full w-[183px] shrink-0">
@@ -241,10 +241,10 @@ export default function MainSearchBar() {
                 value={searchQuery}
                 onChange={(e) => setSearchQuery(e.target.value)}
                 onFocus={() => setShowSuggestions(true)}
-                className="w-full h-full pl-4 md:pl-11 pr-10 bg-transparent text-sm text-[#1D293D] dark:text-[#F5F7F6] placeholder-slate-400 focus:outline-none rounded-r-xl"
+                className="w-full h-full pl-11 pr-10 bg-transparent text-sm text-[#1D293D] dark:text-[#F5F7F6] placeholder-slate-400 focus:outline-none rounded-r-xl"
                 onKeyDown={(e) => e.key === 'Enter' && handleSearchClick()}
               />
-              <Search className="text-slate-400 absolute left-4 md:hidden" />
+              <Search className="text-slate-400 absolute left-3 md:left-4 md:hidden" size={18} />
               {searchQuery && (
                 <button type="button" onClick={() => { setSearchQuery(''); setShowSuggestions(false); }} className="absolute right-3 text-slate-400 hover:text-slate-600 dark:text-[#B4BFBA] focus:outline-none">
                   <X size={16} />

@@ -22,6 +22,7 @@ export default function EntityAdminPage({
   viewHref,         // (row) => string  — public page for the row
   onDelete,         // optional: (row) => Promise — omit to hide the delete action
   onVerify,         // optional: (row) => Promise
+  extraActions,     // optional: (row) => ReactNode
 }) {
   const { user, loading: authLoading } = useAuth();
   const router = useRouter();
@@ -29,12 +30,13 @@ export default function EntityAdminPage({
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState('');
   const [q, setQ] = useState('');
+  const [searchQuery, setSearchQuery] = useState('');
   const [page, setPage] = useState(1);
   const [meta, setMeta] = useState({ total: 0, pages: 1 });
 
   // Searching restarts paging — otherwise page 4 of the old result set carries
   // over into a narrower one and looks empty.
-  useEffect(() => { setPage(1); }, [q]);
+  useEffect(() => { setPage(1); }, [searchQuery]);
 
   useEffect(() => {
     if (authLoading) return;
@@ -47,10 +49,9 @@ export default function EntityAdminPage({
     setLoading(true);
     setError('');
 
-    // Debounced so typing doesn't fire a request per keystroke.
-    const timer = setTimeout(async () => {
+    const fetchList = async () => {
       try {
-        const { data } = await fetcher({ page, limit: PAGE_SIZE, q: q.trim() || undefined });
+        const { data } = await fetcher({ page, limit: PAGE_SIZE, q: searchQuery.trim() || undefined });
         if (cancelled) return;
         setRows(Array.isArray(data?.data) ? data.data : []);
         setMeta({
@@ -63,10 +64,12 @@ export default function EntityAdminPage({
       } finally {
         if (!cancelled) setLoading(false);
       }
-    }, q ? 300 : 0);
+    };
 
-    return () => { cancelled = true; clearTimeout(timer); };
-  }, [user, authLoading, page, q]);
+    fetchList();
+
+    return () => { cancelled = true; };
+  }, [user, authLoading, page, searchQuery]);
 
   const handleDelete = async (row) => {
     if (!confirm(`Delete "${row.title || row.name}"? This cannot be undone.`)) return;
@@ -93,15 +96,28 @@ export default function EntityAdminPage({
               <h1 className="text-2xl font-bold text-ink-900 dark:text-white">{title}</h1>
               {description && <p className="text-sm text-ink-400 mt-1">{description}</p>}
             </div>
-            <div className="relative">
-              <Search className="absolute left-3 top-1/2 -translate-y-1/2 text-ink-300" size={15} />
-              <input
-                value={q}
-                onChange={(e) => setQ(e.target.value)}
-                placeholder="Search…"
-                aria-label={`Search ${title}`}
-                className="pl-9 pr-3 py-2 w-56 rounded-lg border border-ink-200 dark:border-white/15 bg-white dark:bg-[#14223A] text-sm outline-none focus:ring-2 focus:ring-brand-500"
-              />
+            <div className="flex items-center gap-2">
+              <div className="relative">
+                <Search className="absolute left-3 top-1/2 -translate-y-1/2 text-ink-300" size={15} />
+                <input
+                  value={q}
+                  onChange={(e) => {
+                    const val = e.target.value;
+                    setQ(val);
+                    if (val.trim() === '') setSearchQuery('');
+                  }}
+                  placeholder="Search…"
+                  aria-label={`Search ${title}`}
+                  className="pl-9 pr-3 py-2 w-56 rounded-lg border border-ink-200 dark:border-white/15 bg-white dark:bg-[#14223A] text-sm outline-none focus:ring-2 focus:ring-brand-500"
+                />
+              </div>
+              <button 
+                type="button"
+                onClick={() => setSearchQuery(q)}
+                className="px-3 py-2 bg-brand-600 text-white dark:bg-white dark:text-brand-900 rounded-lg text-sm font-medium hover:bg-brand-700 dark:hover:bg-ink-100 transition-colors"
+              >
+                Search
+              </button>
             </div>
           </div>
 
@@ -146,6 +162,7 @@ export default function EntityAdminPage({
                         ))}
                         <td className="px-4 py-3">
                           <div className="flex items-center justify-end gap-2">
+                            {extraActions && extraActions(row, setRows)}
                             {onVerify && (
                               <button
                                 onClick={() => onVerify(row)}

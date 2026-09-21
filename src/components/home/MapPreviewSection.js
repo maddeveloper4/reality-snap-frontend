@@ -97,7 +97,7 @@ export default function MapPreviewSection({ properties = [] }) {
                       <p className="text-[12px] text-[#0A1F46] dark:text-[#F5F7F6] truncate font-[700]">{locality}</p>
                     </div>
 
-                    <div className="flex gap-2 mt-auto">
+                    <div className="flex flex-wrap gap-2 mt-auto h-[25px] overflow-hidden">
                       <span className="flex items-center gap-[3px] bg-[#ECFCE6] dark:bg-[#101D33] border border-transparent dark:border-white/10 px-[10.5px] py-[4.5px] rounded-[21px] text-[11px] font-[700] text-[#0A1F46] dark:text-[#F5F7F6] h-[25px] whitespace-nowrap">
                         <BedIcon className="text-[#222222] dark:text-[#F5F7F6]" /> {bedrooms || 3}
                       </span>
