@@ -412,19 +412,19 @@ export default function VendorsPage() {
 
               {/* Categories Grid */}
               <div className="w-full mb-16">
-                <div className="flex flex-wrap justify-center gap-6 w-full">
+                <div className="grid grid-cols-3 sm:grid-cols-4 md:grid-cols-5 gap-3 sm:gap-4 md:gap-6 w-full">
                   {categories.map((cat, i) => (
                     <button
                       key={cat.id || 'all'}
                       onClick={() => setSelectedCategory(cat.id)}
-                      className={`flex flex-col items-center justify-center text-center transition-all bg-white dark:bg-[#192A45] rounded-[20px] p-4 h-[143px] ${i < 5 ? 'w-[calc(20%-19.2px)]' : 'w-[calc(25%-18px)]'} ${selectedCategory === cat.id ? 'border border-[#0E9B00] shadow-[0_8px_24px_0_rgba(149,157,165,0.2)] dark:shadow-none' : 'border border-slate-100 dark:border-white/10 hover:border-slate-300 dark:hover:border-white/20 shadow-[0_8px_24px_0_rgba(149,157,165,0.2)] dark:shadow-none'}`}
+                      className={`flex flex-col items-center justify-center text-center transition-all bg-white dark:bg-[#192A45] rounded-[20px] p-3 sm:p-4 h-[110px] sm:h-[130px] md:h-[143px] ${selectedCategory === cat.id ? 'border border-[#0E9B00] shadow-[0_8px_24px_0_rgba(149,157,165,0.2)] dark:shadow-none' : 'border border-slate-100 dark:border-white/10 hover:border-slate-300 dark:hover:border-white/20 shadow-[0_8px_24px_0_rgba(149,157,165,0.2)] dark:shadow-none'}`}
                     >
-                      <div className={`w-20 h-20 rounded-full flex items-center justify-center mb-3 transition-colors shrink-0 ${cat.bg}`}>
+                      <div className={`w-12 h-12 sm:w-16 sm:h-16 md:w-20 md:h-20 rounded-full flex items-center justify-center mb-2 sm:mb-3 transition-colors shrink-0 ${cat.bg}`}>
                         <div className={cat.iconColor}>
                           {cat.icon}
                         </div>
                       </div>
-                      <span className={`text-[14px] font-bold px-1 leading-tight ${selectedCategory === cat.id ? 'text-[#0E9B00] dark:text-[#0E9B00]' : 'text-[#626A78] dark:text-[#B4BFBA]'}`}>{cat.name}</span>
+                      <span className={`text-[11px] sm:text-[13px] md:text-[14px] font-bold px-1 leading-tight ${selectedCategory === cat.id ? 'text-[#0E9B00] dark:text-[#0E9B00]' : 'text-[#626A78] dark:text-[#B4BFBA]'}`}>{cat.name}</span>
                     </button>
                   ))}
                 </div>

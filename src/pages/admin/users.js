@@ -46,12 +46,13 @@ export default function AdminUsers() {
     } catch (err) {}
   };
 
-  const fetchUsers = async () => {
+  const fetchUsers = async (overrideSearch) => {
     setLoading(true);
     try {
+      const q = overrideSearch !== undefined ? overrideSearch : search;
       const params = { page, limit: 20 };
       if (roleFilter) params.role = roleFilter;
-      if (search) params.q = search;
+      if (q.trim()) params.q = q.trim();
       const { data } = await adminAPI.getUsers(params);
       setUsers(Array.isArray(data.data) ? data.data : data.data.users || []);
       setTotal(data.pagination?.total || data.data.pagination?.total || 0);
@@ -61,18 +62,13 @@ export default function AdminUsers() {
   const handleSearch = (e) => {
     e.preventDefault();
     setPage(1);
-    fetchUsers();
+    fetchUsers(search);
   };
 
   const handleClearSearch = () => {
     setSearch('');
-    const params = { page: 1, limit: 20 };
-    if (roleFilter) params.role = roleFilter;
-    adminAPI.getUsers(params).then(res => {
-      setUsers(Array.isArray(res.data.data) ? res.data.data : res.data.data.users || []);
-      setTotal(res.data.pagination?.total || res.data.data.pagination?.total || 0);
-    });
     setPage(1);
+    fetchUsers('');
   };
 
   const toggleStatus = async (userId, currentIsActive) => {
@@ -162,18 +158,15 @@ export default function AdminUsers() {
             </button>
           </div>
 
-          <div className="flex flex-wrap gap-3 mb-6">
-            <form onSubmit={handleSearch} className="flex items-center gap-2 flex-1 min-w-[220px]">
+          <div className="bg-white dark:bg-[#14223A] rounded-xl border border-slate-200 dark:border-white/5 p-4 mb-6 flex flex-col sm:flex-row items-stretch sm:items-center gap-3">
+            <form onSubmit={handleSearch} className="flex items-center gap-2 flex-1">
               <div className="relative flex-1">
                 <Search className="absolute left-3 top-1/2 -translate-y-1/2 text-slate-400" size={16} />
                 <input 
                   value={search} 
-                  onChange={(e) => {
-                    setSearch(e.target.value);
-                    if (e.target.value === '') handleClearSearch();
-                  }} 
+                  onChange={(e) => setSearch(e.target.value)} 
                   placeholder="Search by name or email..." 
-                  className="w-full pl-9 pr-9 py-2.5 rounded-lg border border-slate-200 dark:border-white/5 bg-white dark:bg-[#14223A] text-sm focus:outline-none focus:border-brand-500" 
+                  className="w-full pl-9 pr-9 py-2.5 rounded-lg border border-slate-200 dark:border-white/10 bg-slate-50 dark:bg-[#0F1A2E] text-sm focus:outline-none focus:ring-2 focus:ring-brand-500 focus:border-transparent transition" 
                 />
                 {search && (
                   <button 
@@ -187,12 +180,17 @@ export default function AdminUsers() {
               </div>
               <button 
                 type="submit"
-                className="px-4 py-2.5 bg-brand-600 text-white rounded-lg text-sm font-medium hover:bg-brand-700 transition-colors whitespace-nowrap"
+                className="px-5 py-2.5 bg-brand-600 text-white rounded-lg text-sm font-semibold hover:bg-brand-700 transition-colors whitespace-nowrap"
               >
                 Search
               </button>
             </form>
-            <select value={roleFilter} onChange={(e) => { setRoleFilter(e.target.value); setPage(1); }} className="px-4 py-2.5 rounded-lg border border-slate-200 dark:border-white/5 bg-white dark:bg-[#14223A] text-sm capitalize">
+            <div className="h-px sm:h-8 sm:w-px bg-slate-200 dark:bg-white/10" />
+            <select 
+              value={roleFilter} 
+              onChange={(e) => { setRoleFilter(e.target.value); setPage(1); }} 
+              className="px-4 py-2.5 rounded-lg border border-slate-200 dark:border-white/10 bg-slate-50 dark:bg-[#0F1A2E] text-sm capitalize focus:outline-none focus:ring-2 focus:ring-brand-500 sm:w-48"
+            >
               <option value="">All Roles</option>
               {adminRoles.length > 0 
                 ? adminRoles.map(r => <option key={r._id} value={r._id}>{r.name}</option>)
