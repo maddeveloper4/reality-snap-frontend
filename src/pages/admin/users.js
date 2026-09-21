@@ -114,18 +114,6 @@ export default function AdminUsers() {
     }
   };
 
-  const updateAdminRole = async (userId, roleId) => {
-    const previous = [...users];
-    setUsers(users.map(u => u._id === userId ? { ...u, adminRole: roleId } : u));
-    try {
-      await adminAPI.assignRole(userId, roleId);
-      toast.success('Admin role assigned');
-    } catch (err) { 
-      setUsers(previous);
-      toast.error('Failed to assign admin role');
-    }
-  };
-
   const handleSaveUser = async (e) => {
     e.preventDefault();
     setFormLoading(true);
@@ -147,7 +135,7 @@ export default function AdminUsers() {
   const openModal = (user = null) => {
     if (user) {
       setEditingUser(user);
-      setUserForm({ name: user.name, email: user.email, password: '', role: user.role });
+      setUserForm({ name: user.name, email: user.email, password: '', role: user.role?.slug || user.role });
     } else {
       setEditingUser(null);
       setUserForm({ name: '', email: '', password: '', role: 'buyer' });
@@ -196,8 +184,12 @@ export default function AdminUsers() {
                 </button>
               )}
             </form>
-            <select value={roleFilter} onChange={(e) => { setRoleFilter(e.target.value); setPage(1); }} className="px-4 py-2.5 rounded-lg border border-slate-200 dark:border-white/5 bg-white dark:bg-[#14223A] text-sm">
-              <option value="">All Roles</option><option value="buyer">Buyer</option><option value="agent">Agent</option><option value="owner">Owner</option><option value="vendor">Vendor</option><option value="builder">Builder</option><option value="admin">Admin</option>
+            <select value={roleFilter} onChange={(e) => { setRoleFilter(e.target.value); setPage(1); }} className="px-4 py-2.5 rounded-lg border border-slate-200 dark:border-white/5 bg-white dark:bg-[#14223A] text-sm capitalize">
+              <option value="">All Roles</option>
+              {adminRoles.length > 0 
+                ? adminRoles.map(r => <option key={r.slug} value={r.slug}>{r.name}</option>)
+                : ['buyer', 'agent', 'owner', 'vendor', 'builder', 'admin'].map(r => <option key={r} value={r}>{r}</option>)
+              }
             </select>
           </div>
 
@@ -243,19 +235,12 @@ export default function AdminUsers() {
                       </td>
                       <td className="px-4 py-3">
                         <div className="flex flex-col gap-2">
-                          <select value={u.role} onChange={(e) => updateRole(u._id, e.target.value)} className="px-2 py-1 text-xs rounded border border-slate-200 dark:border-white/5 bg-white dark:bg-[#14223A] capitalize w-full">
-                            {['buyer', 'agent', 'owner', 'vendor', 'builder', 'admin'].map(r => <option key={r} value={r}>{r}</option>)}
+                          <select value={u.role?.slug || u.role} onChange={(e) => updateRole(u._id, e.target.value)} className="px-2 py-1 text-xs rounded border border-slate-200 dark:border-white/5 bg-white dark:bg-[#14223A] capitalize w-full">
+                            {adminRoles.length > 0 
+                              ? adminRoles.map(r => <option key={r.slug} value={r.slug}>{r.name}</option>)
+                              : ['buyer', 'agent', 'owner', 'vendor', 'builder', 'admin'].map(r => <option key={r} value={r}>{r}</option>)
+                            }
                           </select>
-                          {u.role === 'admin' && (
-                            <select 
-                              value={u.adminRole?._id || u.adminRole || ''} 
-                              onChange={(e) => updateAdminRole(u._id, e.target.value)} 
-                              className="px-2 py-1 text-xs rounded border border-brand-200 bg-brand-50 text-brand-700 font-medium capitalize w-full"
-                            >
-                              <option value="">No Custom Role</option>
-                              {adminRoles.map(r => <option key={r._id} value={r._id}>{r.name}</option>)}
-                            </select>
-                          )}
                         </div>
                       </td>
                       <td className="px-4 py-3">
@@ -318,18 +303,11 @@ export default function AdminUsers() {
                     <label className="block text-sm font-medium text-slate-700 dark:text-[#B4BFBA] mb-1">Role</label>
                     <div className="space-y-2">
                       <select value={userForm.role} onChange={e => setUserForm({...userForm, role: e.target.value})} className="w-full px-3 py-2 rounded-lg border border-slate-200 dark:border-white/5 bg-white dark:bg-[#14223A] text-sm focus:outline-none focus:border-brand-500 capitalize">
-                        {['buyer', 'agent', 'owner', 'vendor', 'builder', 'admin'].map(r => <option key={r} value={r}>{r}</option>)}
+                        {adminRoles.length > 0 
+                          ? adminRoles.map(r => <option key={r.slug} value={r.slug}>{r.name}</option>)
+                          : ['buyer', 'agent', 'owner', 'vendor', 'builder', 'admin'].map(r => <option key={r} value={r}>{r}</option>)
+                        }
                       </select>
-                      {userForm.role === 'admin' && (
-                        <select 
-                          value={userForm.adminRole || ''} 
-                          onChange={e => setUserForm({...userForm, adminRole: e.target.value})} 
-                          className="w-full px-3 py-2 rounded-lg border border-brand-200 bg-brand-50 text-brand-700 dark:bg-brand-900/20 dark:text-brand-300 dark:border-brand-800 text-sm font-medium focus:outline-none"
-                        >
-                          <option value="">Select Custom Admin Role (Optional)</option>
-                          {adminRoles.map(r => <option key={r._id} value={r._id}>{r.name}</option>)}
-                        </select>
-                      )}
                     </div>
                   </div>
                   <button type="submit" disabled={formLoading} className="w-full py-2.5 bg-brand-600 text-white rounded-lg font-medium hover:bg-brand-700 disabled:opacity-50 flex items-center justify-center gap-2 transition-all">
