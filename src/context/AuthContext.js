@@ -18,8 +18,21 @@ export function AuthProvider({ children }) {
     try {
       const token = localStorage.getItem('token');
       if (!token) { setLoading(false); return; }
+      
+      let jwtPayload = {};
+      try {
+        jwtPayload = JSON.parse(atob(token.split('.')[1]));
+      } catch (e) {}
+      
       const { data } = await authAPI.getMe();
-      setUser(data.data?.user || data.data);
+      const userData = data.data?.user || data.data;
+      
+      if (jwtPayload.role && userData) {
+        userData.role = jwtPayload.role;
+        userData.permissions = jwtPayload.permissions || [];
+      }
+      
+      setUser(userData);
     } catch {
       localStorage.removeItem('token');
       localStorage.removeItem('refreshToken');
