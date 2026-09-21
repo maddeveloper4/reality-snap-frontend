@@ -188,22 +188,20 @@ export default function DashboardLeads() {
                 </div>
               </div>
             </div>
-            {user?.role === 'builder' && (
-              <div className="flex bg-slate-100 dark:bg-slate-800 rounded-lg p-1">
-                <button 
-                  onClick={() => setViewMode('table')}
-                  className={`px-4 py-1.5 rounded-md text-sm font-medium transition-colors ${viewMode === 'table' ? 'bg-white dark:bg-[#14223A] text-slate-900 dark:text-[#F5F7F6] shadow-sm' : 'text-slate-500 hover:text-slate-700 dark:hover:text-slate-300'}`}
-                >
-                  Table
-                </button>
-                <button 
-                  onClick={() => setViewMode('kanban')}
-                  className={`px-4 py-1.5 rounded-md text-sm font-medium transition-colors ${viewMode === 'kanban' ? 'bg-white dark:bg-[#14223A] text-slate-900 dark:text-[#F5F7F6] shadow-sm' : 'text-slate-500 hover:text-slate-700 dark:hover:text-slate-300'}`}
-                >
-                  Kanban
-                </button>
-              </div>
-            )}
+            <div className="flex bg-slate-100 dark:bg-slate-800 rounded-lg p-1">
+              <button 
+                onClick={() => setViewMode('table')}
+                className={`px-4 py-1.5 rounded-md text-sm font-medium transition-colors ${viewMode === 'table' ? 'bg-white dark:bg-[#14223A] text-slate-900 dark:text-[#F5F7F6] shadow-sm' : 'text-slate-500 hover:text-slate-700 dark:hover:text-slate-300'}`}
+              >
+                Table
+              </button>
+              <button 
+                onClick={() => setViewMode('kanban')}
+                className={`px-4 py-1.5 rounded-md text-sm font-medium transition-colors ${viewMode === 'kanban' ? 'bg-white dark:bg-[#14223A] text-slate-900 dark:text-[#F5F7F6] shadow-sm' : 'text-slate-500 hover:text-slate-700 dark:hover:text-slate-300'}`}
+              >
+                Kanban
+              </button>
+            </div>
           </div>
 
           {(() => {
