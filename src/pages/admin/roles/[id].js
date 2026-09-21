@@ -8,16 +8,8 @@ import AdminSidebar from '@/components/layout/AdminSidebar';
 
 import toast from 'react-hot-toast';
 
-const DEFAULT_PERMISSIONS = {
-  properties: { view: true, create: false, edit: false, delete: false, verify: false },
-  users: { view: true, edit: false, ban: false, verifyBadge: false },
-  kyc: { view: false, approve: false, reject: false },
-  finance: { viewRevenue: false, manageSubscriptions: false },
-  moderation: { reviewQueue: false, bulkApprove: false },
-  content: { manageBanners: false, manageSEO: false, manageArticles: false },
-  support: { viewTickets: false, replyTickets: false, escalateTickets: false },
-  auditLogs: { view: false }
-};
+// Default permissions are removed, we will use flat array of strings
+// and fetch the module schema dynamically.
 
 export default function AdminRoleEditor() {
   const router = useRouter();
@@ -26,17 +18,28 @@ export default function AdminRoleEditor() {
 
   const [loading, setLoading] = useState(!isNew);
   const [saving, setSaving] = useState(false);
+  const [permissionModules, setPermissionModules] = useState([]);
   const [formData, setFormData] = useState({
     name: '',
     slug: '',
     description: '',
-    permissions: JSON.parse(JSON.stringify(DEFAULT_PERMISSIONS)),
+    permissions: [],
     isSystem: false
   });
 
   useEffect(() => {
+    fetchModules();
     if (id && !isNew) fetchRole();
   }, [id]);
+
+  const fetchModules = async () => {
+    try {
+      const { data } = await adminAPI.getPermissions();
+      setPermissionModules(data.data?.modules || []);
+    } catch (err) {
+      console.error(err);
+    }
+  };
 
   const fetchRole = async () => {
     try {
@@ -50,56 +53,41 @@ export default function AdminRoleEditor() {
     }
   };
 
-  const handleTogglePermission = (moduleName, action) => {
+  const handleTogglePermission = (permissionKey) => {
     if (formData.isSystem) return; // System roles are read-only
-    setFormData(prev => ({
-      ...prev,
-      permissions: {
-        ...prev.permissions,
-        [moduleName]: {
-          ...prev.permissions[moduleName],
-          [action]: !prev.permissions[moduleName][action]
-        }
-      }
-    }));
-  };
-
-  const handleSelectAllModule = (moduleName) => {
-    if (formData.isSystem) return;
     setFormData(prev => {
-      const modulePerms = prev.permissions[moduleName];
-      const allSelected = Object.values(modulePerms).every(val => val === true);
-      const newModulePerms = {};
-      Object.keys(modulePerms).forEach(key => {
-        newModulePerms[key] = !allSelected;
-      });
+      const perms = prev.permissions || [];
+      const hasPerm = perms.includes(permissionKey);
       return {
         ...prev,
-        permissions: {
-          ...prev.permissions,
-          [moduleName]: newModulePerms
-        }
+        permissions: hasPerm ? perms.filter(p => p !== permissionKey) : [...perms, permissionKey]
       };
+    });
+  };
+
+  const handleSelectAllModule = (module) => {
+    if (formData.isSystem) return;
+    setFormData(prev => {
+      const perms = prev.permissions || [];
+      const moduleKeys = module.permissions.map(p => p.key);
+      const allSelected = moduleKeys.every(k => perms.includes(k));
+      let newPerms = [...perms];
+      if (allSelected) {
+        newPerms = newPerms.filter(k => !moduleKeys.includes(k));
+      } else {
+        moduleKeys.forEach(k => { if (!newPerms.includes(k)) newPerms.push(k); });
+      }
+      return { ...prev, permissions: newPerms };
     });
   };
 
   const handleGlobalSelectAll = () => {
     if (formData.isSystem) return;
     setFormData(prev => {
-      let allSelected = true;
-      Object.values(prev.permissions).forEach(mod => {
-        Object.values(mod).forEach(val => {
-          if (!val) allSelected = false;
-        });
-      });
-      const newPermissions = {};
-      Object.entries(prev.permissions).forEach(([modName, modPerms]) => {
-        newPermissions[modName] = {};
-        Object.keys(modPerms).forEach(act => {
-          newPermissions[modName][act] = !allSelected;
-        });
-      });
-      return { ...prev, permissions: newPermissions };
+      const perms = prev.permissions || [];
+      const allKeys = permissionModules.flatMap(m => m.permissions.map(p => p.key));
+      const allSelected = allKeys.every(k => perms.includes(k));
+      return { ...prev, permissions: allSelected ? [] : allKeys };
     });
   };
 
@@ -214,31 +202,37 @@ export default function AdminRoleEditor() {
               </div>
               <div className="p-6">
                 <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
-                  {Object.entries(formData.permissions).map(([moduleName, actions]) => (
-                    <div key={moduleName} className="border border-slate-200 dark:border-white/5 rounded-xl p-4 bg-slate-50 dark:bg-[#101D33]">
+                  {permissionModules.map((mod) => (
+                    <div key={mod.key} className="border border-slate-200 dark:border-white/5 rounded-xl p-4 bg-slate-50 dark:bg-[#101D33]">
                       <div className="flex justify-between items-center mb-4 border-b border-slate-200 dark:border-white/5 pb-2">
-                        <h4 className="font-bold text-slate-800 dark:text-[#F5F7F6] capitalize">{moduleName.replace(/([A-Z])/g, ' $1').trim()}</h4>
+                        <div>
+                          <h4 className="font-bold text-slate-800 dark:text-[#F5F7F6]">{mod.label}</h4>
+                          <p className="text-xs text-slate-500 dark:text-[#B4BFBA]">{mod.description}</p>
+                        </div>
                         {!formData.isSystem && (
                           <button 
                             type="button" 
-                            onClick={() => handleSelectAllModule(moduleName)}
+                            onClick={() => handleSelectAllModule(mod)}
                             className="text-xs text-brand-600 dark:text-brand-400 hover:text-brand-700 font-medium"
                           >
                             Select All
                           </button>
                         )}
                       </div>
-                      <div className="grid grid-cols-2 gap-y-3 gap-x-4">
-                        {Object.entries(actions).map(([action, isEnabled]) => (
-                          <label key={action} className={`flex items-center gap-2 text-sm cursor-pointer ${formData.isSystem ? 'opacity-60 cursor-not-allowed' : 'hover:text-brand-600'}`}>
+                      <div className="grid grid-cols-1 sm:grid-cols-2 gap-y-3 gap-x-4">
+                        {mod.permissions.map((perm) => (
+                          <label key={perm.key} className={`flex items-start gap-2 text-sm cursor-pointer ${formData.isSystem ? 'opacity-60 cursor-not-allowed' : 'hover:text-brand-600'}`}>
                             <input
                               type="checkbox"
                               disabled={formData.isSystem}
-                              checked={isEnabled}
-                              onChange={() => handleTogglePermission(moduleName, action)}
-                              className="w-4 h-4 rounded border-slate-300 dark:border-white/5 text-brand-600 focus:ring-brand-500 disabled:cursor-not-allowed"
+                              checked={(formData.permissions || []).includes(perm.key) || (formData.permissions || []).includes('*')}
+                              onChange={() => handleTogglePermission(perm.key)}
+                              className="w-4 h-4 mt-0.5 rounded border-slate-300 dark:border-white/5 text-brand-600 focus:ring-brand-500 disabled:cursor-not-allowed"
                             />
-                            <span className="capitalize text-slate-600 dark:text-[#B4BFBA]">{action.replace(/([A-Z])/g, ' $1').trim()}</span>
+                            <div>
+                              <div className="capitalize text-slate-700 dark:text-[#F5F7F6] font-medium">{perm.label}</div>
+                              <div className="text-[10px] text-slate-500 dark:text-[#B4BFBA] leading-tight mt-0.5">{perm.description}</div>
+                            </div>
                           </label>
                         ))}
                       </div>

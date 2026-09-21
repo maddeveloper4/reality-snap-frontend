@@ -1,29 +1,56 @@
 import { User, Mail, Lock, Phone, Eye, EyeOff } from 'lucide-react';
-import { useState } from 'react';
 import Link from 'next/link';
 import { useRouter } from 'next/router';
 import { useAuth } from '@/context/AuthContext';
 import { GoogleLogin } from '@react-oauth/google';
 import { authAPI } from '@/services/api';
+import { useState, useEffect } from 'react';
 import toast from 'react-hot-toast';
 import PhoneInput from '@/components/common/PhoneInput';
 
 import Logo from '@/components/layout/Logo';
 
-const roles = [
-  { id: 'buyer',   label: 'Buyer',   desc: 'Looking to buy or rent a property' },
-  { id: 'agent',   label: 'Agent',   desc: 'List & manage client properties' },
-  { id: 'owner',   label: 'Owner',   desc: 'List your own property directly' },
-  { id: 'builder', label: 'Builder', desc: 'Showcase development projects' },
-  { id: 'vendor',  label: 'Vendor',  desc: 'Offer property-related services' },
-];
-
 export default function RegisterPage() {
   const router = useRouter();
   const { register } = useAuth();
+  const [roles, setRoles] = useState([]);
   const [formData, setFormData] = useState({ name: '', email: '', phone: '', password: '', role: 'buyer' });
   const [showPassword, setShowPassword] = useState(false);
   const [loading, setLoading] = useState(false);
+
+  useEffect(() => {
+    const fetchRoles = async () => {
+      try {
+        const res = await authAPI.getPublicRoles();
+        if (res.data?.data) {
+          const standardRoles = ['buyer', 'agent', 'owner', 'builder', 'vendor'];
+          // Map backend roles to UI format and filter out custom/admin roles
+          const formattedRoles = res.data.data
+            .filter(r => standardRoles.includes(r.slug))
+            .map(r => ({
+              id: r.slug,
+              label: r.name,
+              desc: r.description || `Register as a ${r.name}`
+            }));
+          // Sort to keep buyer first, then arbitrary standard order
+          formattedRoles.sort((a, b) => standardRoles.indexOf(a.id) - standardRoles.indexOf(b.id));
+          
+          setRoles(formattedRoles);
+        }
+      } catch (err) {
+        console.error('Failed to fetch roles', err);
+        // Fallback roles if API fails
+        setRoles([
+          { id: 'buyer',   label: 'Buyer',   desc: 'Looking to buy or rent a property' },
+          { id: 'agent',   label: 'Agent',   desc: 'List & manage client properties' },
+          { id: 'owner',   label: 'Owner',   desc: 'List your own property directly' },
+          { id: 'builder', label: 'Builder', desc: 'Showcase development projects' },
+          { id: 'vendor',  label: 'Vendor',  desc: 'Offer property-related services' },
+        ]);
+      }
+    };
+    fetchRoles();
+  }, []);
 
   const handleChange = (e) => setFormData({ ...formData, [e.target.name]: e.target.value });
 

@@ -64,6 +64,7 @@ export const authAPI = {
   googleAuth: (data) => api.post('/auth/google', data),
   logout: (data) => api.post('/auth/logout', data || { refreshToken: typeof window !== 'undefined' ? localStorage.getItem('refreshToken') : undefined }),
   getMe: () => api.get('/users/profile'),
+  getPublicRoles: () => api.get('/roles'),
   verifyEmail: (data) => api.post('/auth/verify-email', data),
   sendPhoneOTP: (data) => api.post('/auth/send-phone-otp', data),
   verifyPhone: (data) => api.post('/auth/verify-phone', data),
@@ -644,6 +645,7 @@ export const adminAPI = {
   createRole: (data) => api.post('/admin/roles', data),
   updateRole: (id, data) => api.put(`/admin/roles/${id}`, data),
   deleteRole: (id) => api.delete(`/admin/roles/${id}`),
+  getPermissions: () => api.get('/roles/permissions'),
 
   // Subscriptions
   getSubscriptions: (params) => api.get('/admin/subscriptions', { params }),
