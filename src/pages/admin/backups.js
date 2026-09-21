@@ -92,6 +92,34 @@ export default function AdminBackups() {
     }
   };
 
+  const handleDownload = async (backupId) => {
+    try {
+      toast.loading('Generating download link...', { id: 'download' });
+      const res = await backupAPI.getDownloadUrl(backupId);
+      const data = res.data?.data;
+      if (!data?.downloadUrl) throw new Error('No download URL returned');
+
+      if (data.storageDriver === 's3') {
+        toast.success('Download started', { id: 'download' });
+        window.open(data.downloadUrl, '_blank');
+      } else {
+        toast.loading('Downloading file...', { id: 'download' });
+        const fileRes = await backupAPI.downloadFile(data.downloadUrl);
+        const url = window.URL.createObjectURL(new Blob([fileRes.data]));
+        const link = document.createElement('a');
+        link.href = url;
+        link.setAttribute('download', data.filename || backupId);
+        document.body.appendChild(link);
+        link.click();
+        link.parentNode.removeChild(link);
+        toast.success('Download completed', { id: 'download' });
+      }
+    } catch (err) {
+      console.error(err);
+      toast.error(err?.response?.data?.message || 'Failed to download backup', { id: 'download' });
+    }
+  };
+
   if (authLoading || (user && !isStaffRole(user))) {
     return <div className="min-h-screen bg-slate-50 dark:bg-ink-950 flex items-center justify-center"><Skeleton className="h-10 w-32" /></div>;
   }
@@ -167,15 +195,13 @@ export default function AdminBackups() {
                         </td>
                         <td className="px-6 py-4 text-right">
                           <div className="flex items-center justify-end gap-2">
-                            <a
-                              href={backupAPI.downloadUrl(backup.filename)}
-                              target="_blank"
-                              rel="noreferrer"
+                            <button
+                              onClick={() => handleDownload(backup.filename)}
                               className="p-2 text-ink-600 dark:text-ink-400 hover:text-brand-600 dark:hover:text-brand-400 hover:bg-brand-50 dark:hover:bg-brand-500/10 rounded-lg transition"
                               title="Download"
                             >
                               <Download size={16} />
-                            </a>
+                            </button>
                             <button
                               onClick={() => setConfirmModal({ show: true, action: 'restore', backupId: backup.filename, message: `Are you sure you want to restore the database to ${backup.filename}? This will overwrite all current data.` })}
                               className="p-2 text-ink-600 dark:text-ink-400 hover:text-orange-600 dark:hover:text-orange-400 hover:bg-orange-50 dark:hover:bg-orange-500/10 rounded-lg transition"

@@ -196,6 +196,8 @@ export const backupAPI = {
   run: () => api.post('/backups/run'),
   getById: (id) => api.get(`/backups/${id}`),
   downloadUrl: (id) => `${api.defaults.baseURL}/backups/${id}/download-file`,
+  getDownloadUrl: (id) => api.get(`/backups/${id}/download`),
+  downloadFile: (url) => api.get(url, { responseType: 'blob', baseURL: '' }),
   restore: (id) => api.post(`/backups/${id}/restore`),
   delete: (id) => api.delete(`/backups/${id}`)
 };
