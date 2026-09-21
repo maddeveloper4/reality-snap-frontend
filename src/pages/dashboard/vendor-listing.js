@@ -1,4 +1,4 @@
-import { ArrowLeft, ArrowRight, Plus, X, Lock, Shield } from 'lucide-react';
+import { ArrowLeft, ArrowRight, Plus, X, Lock, Shield, Palette, Scale, Home, Landmark, Sparkles, Truck, Package, Compass, Building, Sofa, FileText, Lamp, Zap, Grid } from 'lucide-react';
 import { useState, useEffect } from 'react';
 import Head from 'next/head';
 import { useRouter } from 'next/router';
@@ -14,6 +14,25 @@ import CompletionIndicator from '@/components/common/CompletionIndicator';
 import PhoneInput from '@/components/common/PhoneInput';
 
 const steps = ['Business', 'Experience', 'Location & Contact', 'Pricing & Media', 'Review'];
+
+const CATEGORY_ICONS = {
+  interior_design: Palette,
+  legal_advisory: Scale,
+  architecture: Building,
+  home_loans: Landmark,
+  cleaning: Sparkles,
+  packers_movers: Truck,
+  home_essentials: Package,
+  home_vastu: Compass,
+  property_management: Home,
+  interiors: Sofa,
+  legal_analysis: FileText,
+  furniture: Sofa,
+  electrical: Zap,
+  decor: Lamp,
+  flooring_tiles: Grid,
+};
+
 
 const emptyForm = {
   name: '', category: '', primaryCategory: '', description: '',
@@ -438,12 +457,47 @@ export default function VendorListingPage() {
                 </div>
                 <div>
                   <label className={labelClass}>Category <span className="text-red-500">*</span></label>
-                  <div className="grid grid-cols-2 md:grid-cols-3 gap-2">
-                    {VENDOR_CATEGORIES.map((c) => (
-                      <button key={c.id} type="button" onClick={() => updateForm('category', c.id)} className={`px-4 py-3 rounded-lg text-sm font-medium border ${form.category === c.id ? 'border-brand-500 bg-brand-50 dark:bg-brand-900/20 text-brand-600' : 'border-slate-200 dark:border-white/5 text-slate-600 dark:text-[#B4BFBA]'}`}>
-                        {c.name}
-                      </button>
-                    ))}
+                  <div className="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-4 mt-2">
+                    {VENDOR_CATEGORIES.map((c) => {
+                      const Icon = CATEGORY_ICONS[c.id] || Package;
+                      const isSelected = form.category === c.id;
+                      return (
+                        <button 
+                          key={c.id} 
+                          type="button" 
+                          onClick={() => updateForm('category', c.id)} 
+                          className={`group relative flex flex-col items-center justify-center p-5 rounded-2xl border transition-all duration-300 ease-out overflow-hidden ${
+                            isSelected 
+                              ? 'border-brand-500 bg-brand-50/50 dark:bg-brand-500/10 shadow-md shadow-brand-500/10' 
+                              : 'border-slate-200 dark:border-white/10 bg-white dark:bg-[#14223A] hover:border-brand-300 dark:hover:border-brand-500/30 hover:shadow-lg hover:shadow-brand-500/5 hover:-translate-y-0.5'
+                          }`}
+                        >
+                          {/* Subtle background glow effect on hover/active */}
+                          <div className={`absolute inset-0 bg-gradient-to-br from-brand-500/0 via-brand-500/0 to-brand-500/5 opacity-0 group-hover:opacity-100 transition-opacity ${isSelected ? 'opacity-100' : ''}`} />
+                          
+                          <div className={`relative mb-3 p-3 rounded-xl transition-colors duration-300 ${
+                            isSelected 
+                              ? 'bg-brand-500 text-white shadow-inner shadow-brand-600/50' 
+                              : 'bg-slate-50 dark:bg-[#1A2C4A] text-slate-500 dark:text-[#B4BFBA] group-hover:bg-brand-50 dark:group-hover:bg-brand-500/20 group-hover:text-brand-600 dark:group-hover:text-brand-400'
+                          }`}>
+                            <Icon size={24} strokeWidth={1.5} />
+                          </div>
+                          
+                          <span className={`relative text-sm font-semibold text-center transition-colors duration-300 ${
+                            isSelected 
+                              ? 'text-brand-700 dark:text-brand-300' 
+                              : 'text-slate-700 dark:text-slate-300 group-hover:text-brand-600 dark:group-hover:text-brand-400'
+                          }`}>
+                            {c.name}
+                          </span>
+                          
+                          {/* Selection Indicator dot */}
+                          <div className={`absolute top-3 right-3 w-2 h-2 rounded-full transition-all duration-300 ${
+                            isSelected ? 'bg-brand-500 shadow-[0_0_8px_rgba(34,197,94,0.6)] scale-100' : 'scale-0'
+                          }`} />
+                        </button>
+                      );
+                    })}
                   </div>
                 </div>
                 <div>
