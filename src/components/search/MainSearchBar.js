@@ -241,10 +241,10 @@ export default function MainSearchBar() {
                 value={searchQuery}
                 onChange={(e) => setSearchQuery(e.target.value)}
                 onFocus={() => setShowSuggestions(true)}
-                className="w-full h-full pl-4 md:pl-11 pr-10 bg-transparent text-sm text-[#1D293D] dark:text-[#F5F7F6] placeholder-slate-400 focus:outline-none rounded-r-xl"
+                className="w-full h-full pl-11 pr-10 bg-transparent text-sm text-[#1D293D] dark:text-[#F5F7F6] placeholder-slate-400 focus:outline-none rounded-r-xl"
                 onKeyDown={(e) => e.key === 'Enter' && handleSearchClick()}
               />
-              <Search className="text-slate-400 absolute left-4 md:hidden" />
+              <Search className="text-slate-400 absolute left-3 md:left-4 md:hidden" size={18} />
               {searchQuery && (
                 <button type="button" onClick={() => { setSearchQuery(''); setShowSuggestions(false); }} className="absolute right-3 text-slate-400 hover:text-slate-600 dark:text-[#B4BFBA] focus:outline-none">
                   <X size={16} />
