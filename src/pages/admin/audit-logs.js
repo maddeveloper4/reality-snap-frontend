@@ -7,7 +7,7 @@ import Navbar from '@/components/layout/Navbar';
 import AdminSidebar from '@/components/layout/AdminSidebar';
 
 import toast from 'react-hot-toast';
-import { timeAgo } from '@/utils/cn';
+
 import { isStaffRole } from '@/utils/rbac';
 
 export default function AdminAuditLogs() {
@@ -146,15 +146,7 @@ export default function AdminAuditLogs() {
                           </span>
                         </td>
                         <td className="px-4 py-3 text-slate-700 dark:text-[#B4BFBA] truncate max-w-[200px]">
-                          {(() => {
-                            if (!log.details) return '-';
-                            const idKey = Object.keys(log.details).find(k => k.toLowerCase().endsWith('id'));
-                            if (idKey) {
-                              const modelName = idKey.charAt(0).toUpperCase() + idKey.slice(1).replace(/id$/i, '');
-                              return <span title={log.details[idKey]}>{modelName} ({log.details[idKey]})</span>;
-                            }
-                            return '-';
-                          })()}
+                          {log.targetModel ? `${log.targetModel} (${log.targetId || '-'})` : '-'}
                         </td>
                         <td className="px-4 py-3 text-slate-500 dark:text-[#B4BFBA] truncate max-w-[200px]" title={JSON.stringify(log.details)}>
                           {JSON.stringify(log.details)}
@@ -201,15 +193,7 @@ export default function AdminAuditLogs() {
                 <div className="bg-slate-50 dark:bg-slate-800/50 p-3 rounded-lg">
                   <p className="text-xs text-slate-500 uppercase font-semibold">Target Entity</p>
                   <p className="font-medium text-slate-900 dark:text-white mt-1 break-all">
-                    {(() => {
-                      if (!selectedLog.details) return '-';
-                      const idKey = Object.keys(selectedLog.details).find(k => k.toLowerCase().endsWith('id'));
-                      if (idKey) {
-                        const modelName = idKey.charAt(0).toUpperCase() + idKey.slice(1).replace(/id$/i, '');
-                        return `${modelName} (${selectedLog.details[idKey]})`;
-                      }
-                      return '-';
-                    })()}
+                    {selectedLog.targetModel ? `${selectedLog.targetModel} (${selectedLog.targetId || '-'})` : '-'}
                   </p>
                 </div>
               </div>
