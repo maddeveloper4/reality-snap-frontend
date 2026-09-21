@@ -239,7 +239,7 @@ export default function AdminUsers() {
                         <div className="flex flex-col gap-2">
                           <select value={u.role?.slug || u.role} onChange={(e) => updateRole(u._id, e.target.value)} className="px-2 py-1 text-xs rounded border border-slate-200 dark:border-white/5 bg-white dark:bg-[#14223A] capitalize w-full">
                             {adminRoles.length > 0 
-                              ? adminRoles.map(r => <option key={r.slug} value={r.slug}>{r.name}</option>)
+                              ? adminRoles.map(r => <option key={r._id} value={r._id}>{r.name}</option>)
                               : ['buyer', 'agent', 'owner', 'vendor', 'builder', 'admin'].map(r => <option key={r} value={r}>{r}</option>)
                             }
                           </select>
