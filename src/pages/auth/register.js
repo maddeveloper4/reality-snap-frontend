@@ -6,6 +6,7 @@ import { useAuth } from '@/context/AuthContext';
 import { GoogleLogin } from '@react-oauth/google';
 import { authAPI } from '@/services/api';
 import toast from 'react-hot-toast';
+import PhoneInput from '@/components/common/PhoneInput';
 
 import Logo from '@/components/layout/Logo';
 
@@ -111,8 +112,12 @@ export default function RegisterPage() {
             <div>
               <label className="block text-sm font-medium text-slate-700 dark:text-[#B4BFBA] mb-1">Phone Number</label>
               <div className="relative">
-                <Phone className="absolute left-3 top-1/2 -translate-y-1/2 text-slate-400" />
-                <input name="phone" type="tel" value={formData.phone} onChange={handleChange} placeholder="Phone Number" className="w-full pl-10 pr-4 py-3 rounded-xl border border-slate-200 dark:border-white/5 bg-white dark:bg-[var(--card)] text-slate-900 dark:text-[#F5F7F6] focus:ring-2 focus:ring-brand-500 outline-none" />
+                <PhoneInput 
+                  value={formData.phone} 
+                  onChange={value => setFormData({ ...formData, phone: value })} 
+                  placeholder="Phone Number" 
+                  className="[&_.PhoneInputInput]:w-full [&_.PhoneInputInput]:px-4 [&_.PhoneInputInput]:py-3 [&_.PhoneInputInput]:rounded-xl [&_.PhoneInputInput]:border [&_.PhoneInputInput]:border-slate-200 dark:[&_.PhoneInputInput]:border-white/5 [&_.PhoneInputInput]:bg-white dark:[&_.PhoneInputInput]:bg-[var(--card)] [&_.PhoneInputInput]:text-slate-900 dark:[&_.PhoneInputInput]:text-[#F5F7F6] focus:[&_.PhoneInputInput]:ring-2 focus:[&_.PhoneInputInput]:ring-brand-500 [&_.PhoneInputInput]:outline-none" 
+                />
               </div>
             </div>
             <div>

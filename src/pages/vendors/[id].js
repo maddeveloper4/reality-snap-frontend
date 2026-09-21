@@ -4,9 +4,11 @@ import { useRouter } from 'next/router';
 import { useAuth } from '@/context/AuthContext';
 import Link from 'next/link';
 import Head from 'next/head';
+import { VENDOR_CATEGORIES, VENDOR_PRICING_TYPES } from '@/utils/dashboardNav';
 import { vendorAPI, reviewAPI, userAPI } from '@/services/api';
 
 import toast from 'react-hot-toast';
+import PhoneInput from '@/components/common/PhoneInput';
 
 import WriteReviewModal from '@/components/reviews/WriteReviewModal';
 import VendorReviews, { AllReviewsModal } from '@/components/vendor/VendorReviews';
@@ -277,8 +279,12 @@ export default function VendorDetailPage() {
                   ].map(({ label, key, type, placeholder }) => (
                     <div key={key}>
                       <label className="block text-xs font-bold text-[#1D293D] dark:text-[#F5F7F6] mb-1.5">{label}</label>
-                      <input type={type} required placeholder={placeholder} className="w-full px-4 py-2.5 bg-[#F4F6F9] dark:bg-[var(--rt-bg-page)] border border-slate-200 dark:border-white/5 rounded-xl text-sm focus:outline-none focus:border-[#0E9B00]"
-                        value={contactForm[key]} onChange={e => setContactForm({ ...contactForm, [key]: e.target.value })} />
+                      {type === 'tel' ? (
+                        <PhoneInput value={contactForm[key]} onChange={value => setContactForm({ ...contactForm, [key]: value })} required placeholder={placeholder} className="[&_.PhoneInputInput]:w-full [&_.PhoneInputInput]:px-4 [&_.PhoneInputInput]:py-2.5 [&_.PhoneInputInput]:bg-[#F4F6F9] dark:[&_.PhoneInputInput]:bg-[var(--rt-bg-page)] [&_.PhoneInputInput]:border [&_.PhoneInputInput]:border-slate-200 dark:[&_.PhoneInputInput]:border-white/5 [&_.PhoneInputInput]:rounded-xl [&_.PhoneInputInput]:text-sm [&_.PhoneInputInput]:focus:outline-none [&_.PhoneInputInput]:focus:border-[#0E9B00]" />
+                      ) : (
+                        <input type={type} required placeholder={placeholder} className="w-full px-4 py-2.5 bg-[#F4F6F9] dark:bg-[var(--rt-bg-page)] border border-slate-200 dark:border-white/5 rounded-xl text-sm focus:outline-none focus:border-[#0E9B00]"
+                          value={contactForm[key]} onChange={e => setContactForm({ ...contactForm, [key]: e.target.value })} />
+                      )}
                     </div>
                   ))}
                   <div>
@@ -375,7 +381,11 @@ export default function VendorDetailPage() {
               ].map(({ label, key, type, placeholder }) => (
                 <div key={key}>
                   <label className="block text-xs font-semibold text-[#1D293D] dark:text-[#F5F7F6] mb-1.5">{label}</label>
-                  <input type={type} value={quoteForm[key]} onChange={e => setQuoteForm({ ...quoteForm, [key]: e.target.value })} className="w-full px-4 py-2.5 rounded-xl border border-slate-200 text-sm focus:outline-none focus:border-[#0E9B00]" placeholder={placeholder} />
+                  {type === 'tel' ? (
+                    <PhoneInput value={quoteForm[key]} onChange={value => setQuoteForm({ ...quoteForm, [key]: value })} className="[&_.PhoneInputInput]:w-full [&_.PhoneInputInput]:px-4 [&_.PhoneInputInput]:py-2.5 [&_.PhoneInputInput]:rounded-xl [&_.PhoneInputInput]:border [&_.PhoneInputInput]:border-slate-200 [&_.PhoneInputInput]:text-sm [&_.PhoneInputInput]:focus:outline-none [&_.PhoneInputInput]:focus:border-[#0E9B00]" placeholder={placeholder} />
+                  ) : (
+                    <input type={type} value={quoteForm[key]} onChange={e => setQuoteForm({ ...quoteForm, [key]: e.target.value })} className="w-full px-4 py-2.5 rounded-xl border border-slate-200 text-sm focus:outline-none focus:border-[#0E9B00]" placeholder={placeholder} />
+                  )}
                 </div>
               ))}
               <div>

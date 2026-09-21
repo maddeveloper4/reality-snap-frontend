@@ -11,6 +11,7 @@ import toast from 'react-hot-toast';
 
 import ImageCropperModal from '@/components/common/ImageCropperModal';
 import CompletionIndicator from '@/components/common/CompletionIndicator';
+import PhoneInput from '@/components/common/PhoneInput';
 
 const steps = ['Business', 'Experience', 'Location & Contact', 'Pricing & Media', 'Review'];
 
@@ -494,7 +495,7 @@ export default function VendorListingPage() {
                 </div>
                 <div className="grid grid-cols-2 gap-4 pt-2 border-t border-slate-100 dark:border-white/5">
                   <div><label className={labelClass}>Contact Email <span className="text-red-500">*</span></label><input type="email" value={form.contactEmail} onChange={(e) => updateForm('contactEmail', e.target.value)} required placeholder="contact@business.com" className={inputClass} /></div>
-                  <div><label className={labelClass}>Contact Phone <span className="text-red-500">*</span></label><input type="tel" minLength={5} value={form.contactPhone} onChange={(e) => updateForm('contactPhone', e.target.value)} required placeholder="+91 98765 43210" className={inputClass} /></div>
+                  <div><label className={labelClass}>Contact Phone <span className="text-red-500">*</span></label><PhoneInput value={form.contactPhone} onChange={(value) => updateForm('contactPhone', value)} required className={`[&_.PhoneInputInput]:border-none [&_.PhoneInputInput]:bg-transparent [&_.PhoneInputInput]:focus:ring-0 ${inputClass}`} /></div>
                   <div><label className={labelClass}>WhatsApp Number</label><input value={form.whatsappNumber} onChange={(e) => updateForm('whatsappNumber', e.target.value)} placeholder="+91 98765 43210" className={inputClass} /></div>
                 </div>
               </div>
