@@ -288,8 +288,10 @@ export default function Navbar() {
                       <div className="px-4 py-2 border-b border-ink-100 dark:border-white/10">
                         <div className="flex items-center gap-2">
                           <p className="text-sm font-medium text-ink-900 dark:text-[#F5F7F6]">{user.name}</p>
-                          {user.customId && (
-                            <span className="text-[10px] px-1.5 py-0.5 rounded bg-brand-100 text-brand-700 font-bold">{user.customId}</span>
+                          {(user.customId || user.vendorId || user.builderId || user.agentId || user.ownerId) && (
+                            <span className="text-[10px] px-1.5 py-0.5 rounded bg-brand-100 text-brand-700 font-bold">
+                              {user.customId || user.vendorId || user.builderId || user.agentId || user.ownerId}
+                            </span>
                           )}
                         </div>
                         <p className="text-xs text-ink-400">{user.email}</p>

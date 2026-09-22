@@ -80,8 +80,10 @@ export default function DashboardSidebar() {
             <div className="min-w-0">
               <div className="flex items-center gap-2">
                 <div className="font-bold text-slate-900 dark:text-[#F5F7F6] truncate">{user.name}</div>
-                {user.customId && (
-                  <span className="text-[10px] px-1.5 py-0.5 rounded bg-brand-100 text-brand-700 font-bold">{user.customId}</span>
+                {(user.customId || user.vendorId || user.builderId || user.agentId || user.ownerId) && (
+                  <span className="text-[10px] px-1.5 py-0.5 rounded bg-brand-100 text-brand-700 font-bold">
+                    {user.customId || user.vendorId || user.builderId || user.agentId || user.ownerId}
+                  </span>
                 )}
               </div>
               <div className="text-xs text-slate-500 dark:text-[#B4BFBA] capitalize">{user.role}</div>
