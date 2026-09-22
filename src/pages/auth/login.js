@@ -1,4 +1,4 @@
-import { Mail, Lock, Eye, EyeOff, Phone, CheckCircle } from 'lucide-react';
+import { Mail, Lock, Eye, EyeOff, Phone } from 'lucide-react';
 import { useState } from 'react';
 import Link from 'next/link';
 import { useRouter } from 'next/router';
@@ -8,15 +8,6 @@ import { authAPI } from '@/services/api';
 import toast from 'react-hot-toast';
 
 import Logo from '@/components/layout/Logo';
-
-const seededAccounts = [
-  { label: 'Admin (Ready)', email: 'admin@mailinator.com', password: 'Admin@123', color: 'bg-red-500' },
-  { label: 'Agent (Ready)', email: 'agent@mailinator.com', password: 'Demo@123', color: 'bg-ink-900' },
-  { label: 'Builder (Ready)', email: 'builder@mailinator.com', password: 'Demo@123', color: 'bg-gold-600' },
-  { label: 'Vendor (Ready)', email: 'vendor@mailinator.com', password: 'Demo@123', color: 'bg-brand-700' },
-  { label: 'Owner (Ready)', email: 'owner@mailinator.com', password: 'Demo@123', color: 'bg-slate-700' },
-  { label: 'Buyer (Ready)', email: 'buyer@mailinator.com', password: 'Demo@123', color: 'bg-brand-500' }
-];
 
 export default function LoginPage() {
   const router = useRouter();
@@ -42,8 +33,10 @@ export default function LoginPage() {
   const handleEmailLogin = async (e) => {
     e.preventDefault();
     setLoading(true);
+
     try {
       const data = await login(email, password);
+
       toast.success('Login successful!');
       routeUser(data.user.role);
     } catch (err) {
@@ -53,30 +46,29 @@ export default function LoginPage() {
     }
   };
 
-  const handleDemoLogin = async (demoEmail, demoPassword) => {
-    setEmail(demoEmail);
-    setPassword(demoPassword);
-    setLoading(true);
-    try {
-      const data = await login(demoEmail, demoPassword);
-      toast.success('Demo login successful!');
-      routeUser(data.user.role);
-    } catch (err) {
-      toast.error(err.response?.data?.message || 'Demo login failed. Please run the seed script first.');
-    } finally {
-      setLoading(false);
-    }
-  };
-
   const handleGoogleSuccess = async (credentialResponse) => {
     setLoading(true);
+
     try {
-      const res = await authAPI.googleAuth({ credential: credentialResponse.credential });
+      const res = await authAPI.googleAuth({
+        credential: credentialResponse.credential
+      });
+
       const data = res.data.data;
+
       localStorage.setItem('token', data.accessToken);
-      if (data.refreshToken) localStorage.setItem('refreshToken', data.refreshToken);
+
+      if (data.refreshToken) {
+        localStorage.setItem('refreshToken', data.refreshToken);
+      }
+
       toast.success('Google Login successful!');
-      window.location.href = router.query.redirect || (data.user.role === 'buyer' ? '/properties?listingType=sale' : '/dashboard');
+
+      window.location.href =
+        router.query.redirect ||
+        (data.user.role === 'buyer'
+          ? '/properties?listingType=sale'
+          : '/dashboard');
     } catch (err) {
       toast.error(err.response?.data?.message || 'Google Login failed');
     } finally {
@@ -90,61 +82,135 @@ export default function LoginPage() {
         <Link href="/" className="inline-flex" aria-label="Realto home">
           <Logo height={36} />
         </Link>
+
         <div>
-          <h1 className="text-4xl font-bold mb-4 text-white">Welcome Back!</h1>
-          <p className="text-brand-200 text-lg">Access your dashboard, manage listings, track leads, and explore AI-powered property insights.</p>
+          <h1 className="text-4xl font-bold mb-4 text-white">
+            Welcome Back!
+          </h1>
+
+          <p className="text-brand-200 text-lg">
+            Access your dashboard, manage listings, track leads, and explore
+            AI-powered property insights.
+          </p>
         </div>
-        <p className="text-brand-300 text-sm">Hyderabad&apos;s smartest real estate marketplace</p>
+
+        <p className="text-brand-300 text-sm">
+          Hyderabad&apos;s smartest real estate marketplace
+        </p>
       </div>
 
       <div className="flex-1 flex items-center justify-center p-8 overflow-y-auto">
         <div className="w-full max-w-md">
-          <Link href="/" className="lg:hidden inline-flex mb-8" aria-label="Realto home">
+          <Link
+            href="/"
+            className="lg:hidden inline-flex mb-8"
+            aria-label="Realto home"
+          >
             <Logo height={36} />
           </Link>
 
-          <h2 className="text-2xl font-bold text-slate-900 dark:text-[#F5F7F6] mb-2">Sign In</h2>
-          <p className="text-slate-500 dark:text-[#B4BFBA] mb-6">Enter your credentials to access your account</p>
+          <h2 className="text-2xl font-bold text-slate-900 dark:text-[#F5F7F6] mb-2">
+            Sign In
+          </h2>
+
+          <p className="text-slate-500 dark:text-[#B4BFBA] mb-6">
+            Enter your credentials to access your account
+          </p>
 
           <form onSubmit={handleEmailLogin} className="space-y-4">
             <div>
-              <label className="block text-sm font-medium text-slate-700 dark:text-[#B4BFBA] mb-1">Email or Role ID <span className="text-red-500">*</span></label>
+              <label className="block text-sm font-medium text-slate-700 dark:text-[#B4BFBA] mb-1">
+                Email or Role ID <span className="text-red-500">*</span>
+              </label>
+
               <div className="relative">
                 <Mail className="absolute left-3 top-1/2 -translate-y-1/2 text-slate-400" />
-                <input type="text" value={email} onChange={(e) => setEmail(e.target.value)} required placeholder="your@email.com or ID" className="w-full pl-10 pr-4 py-3 rounded-xl border border-slate-200 dark:border-white/5 bg-white dark:bg-[var(--card)] text-slate-900 dark:text-[#F5F7F6] focus:ring-2 focus:ring-brand-500 outline-none" />
+
+                <input
+                  type="text"
+                  value={email}
+                  onChange={(e) => setEmail(e.target.value)}
+                  required
+                  placeholder="your@email.com or ID"
+                  className="w-full pl-10 pr-4 py-3 rounded-xl border border-slate-200 dark:border-white/5 bg-white dark:bg-[var(--card)] text-slate-900 dark:text-[#F5F7F6] focus:ring-2 focus:ring-brand-500 outline-none"
+                />
               </div>
             </div>
 
             <div>
-              <label className="block text-sm font-medium text-slate-700 dark:text-[#B4BFBA] mb-1">Password <span className="text-red-500">*</span></label>
+              <label className="block text-sm font-medium text-slate-700 dark:text-[#B4BFBA] mb-1">
+                Password <span className="text-red-500">*</span>
+              </label>
+
               <div className="relative">
                 <Lock className="absolute left-3 top-1/2 -translate-y-1/2 text-slate-400" />
-                <input type={showPassword ? 'text' : 'password'} value={password} onChange={(e) => setPassword(e.target.value)} required placeholder="Your password" className="w-full pl-10 pr-12 py-3 rounded-xl border border-slate-200 dark:border-white/5 bg-white dark:bg-[var(--card)] text-slate-900 dark:text-[#F5F7F6] focus:ring-2 focus:ring-brand-500 outline-none" />
-                <button type="button" onClick={() => setShowPassword(!showPassword)} className="absolute right-3 top-1/2 -translate-y-1/2 text-slate-400 hover:text-slate-600 dark:text-[#B4BFBA]">
-                  {showPassword ? <EyeOff size={18} /> : <Eye size={18} />}
+
+                <input
+                  type={showPassword ? 'text' : 'password'}
+                  value={password}
+                  onChange={(e) => setPassword(e.target.value)}
+                  required
+                  placeholder="Your password"
+                  className="w-full pl-10 pr-12 py-3 rounded-xl border border-slate-200 dark:border-white/5 bg-white dark:bg-[var(--card)] text-slate-900 dark:text-[#F5F7F6] focus:ring-2 focus:ring-brand-500 outline-none"
+                />
+
+                <button
+                  type="button"
+                  onClick={() => setShowPassword(!showPassword)}
+                  className="absolute right-3 top-1/2 -translate-y-1/2 text-slate-400 hover:text-slate-600 dark:text-[#B4BFBA]"
+                >
+                  {showPassword ? (
+                    <EyeOff size={18} />
+                  ) : (
+                    <Eye size={18} />
+                  )}
                 </button>
               </div>
             </div>
 
             <div className="flex justify-between items-center">
               <label className="flex items-center gap-2 text-sm text-slate-600 dark:text-[#B4BFBA]">
-                <input type="checkbox" className="rounded border-slate-300 dark:border-white/5" /> Remember me
+                <input
+                  type="checkbox"
+                  className="rounded border-slate-300 dark:border-white/5"
+                />
+                Remember me
               </label>
-              <Link href="/auth/forgot-password" className="text-sm text-brand-600 hover:underline">Forgot password?</Link>
+
+              <Link
+                href="/auth/forgot-password"
+                className="text-sm text-brand-600 hover:underline"
+              >
+                Forgot password?
+              </Link>
             </div>
 
-            <button type="submit" disabled={loading} className="w-full py-3 bg-brand-600 text-white rounded-xl font-semibold hover:bg-brand-700 transition disabled:opacity-50">
+            <button
+              type="submit"
+              disabled={loading}
+              className="w-full py-3 bg-brand-600 text-white rounded-xl font-semibold hover:bg-brand-700 transition disabled:opacity-50"
+            >
               {loading ? 'Signing in...' : 'Sign In with Email or ID'}
             </button>
           </form>
 
           <p className="text-center text-sm text-slate-500 dark:text-[#B4BFBA] mt-6 mb-6">
-            Don&apos;t have an account? <Link href="/auth/register" className="text-brand-600 font-medium hover:underline">Sign Up</Link>
+            Don&apos;t have an account?{' '}
+            <Link
+              href="/auth/register"
+              className="text-brand-600 font-medium hover:underline"
+            >
+              Sign Up
+            </Link>
           </p>
 
           <div className="flex items-center gap-4 mb-6">
             <div className="flex-1 h-px bg-slate-200 dark:bg-slate-700"></div>
-            <span className="text-sm text-slate-400">or continue with</span>
+
+            <span className="text-sm text-slate-400">
+              or continue with
+            </span>
+
             <div className="flex-1 h-px bg-slate-200 dark:bg-slate-700"></div>
           </div>
 
@@ -154,25 +220,6 @@ export default function LoginPage() {
               onError={() => toast.error('Google Login Failed')}
               useOneTap
             />
-          </div>
-
-          <div className="mt-8 max-w-4xl mx-auto">
-            <p className="text-center text-sm text-slate-500 dark:text-[#B4BFBA] mb-6">Quick Demo Login</p>
-            <div className="bg-slate-50 dark:bg-[#14223A]/50 p-6 rounded-xl border border-slate-100 dark:border-white/5">
-              <p className="text-sm font-semibold text-slate-700 dark:text-[#B4BFBA] mb-4 flex items-center justify-between">
-                <span>Ready to Use (Seeded)</span>
-                <span className="text-[10px] bg-green-100 text-green-700 px-2 py-0.5 rounded-full">Works Now</span>
-              </p>
-              <div className="grid grid-cols-2 md:grid-cols-3 gap-3">
-                {seededAccounts.map((demo) => (
-                  <button key={demo.label} onClick={() => handleDemoLogin(demo.email, demo.password)} className={`${demo.color} text-white p-3 rounded-lg text-xs hover:opacity-90 transition flex flex-col items-center justify-center text-center shadow-md border border-white/20 relative overflow-hidden group`}>
-                    <span className="font-bold truncate w-full mb-1">{demo.label}</span>
-                    <span className="text-[10px] font-medium opacity-90 truncate w-full">{demo.email}</span>
-                    <span className="text-[10px] font-normal opacity-75 truncate w-full mt-1">Pwd: {demo.password}</span>
-                  </button>
-                ))}
-              </div>
-            </div>
           </div>
         </div>
       </div>
