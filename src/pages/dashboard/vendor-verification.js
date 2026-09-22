@@ -81,6 +81,10 @@ export default function VendorVerificationPage() {
     setSubmitting(true);
     setMessage('');
     try {
+      if (!docNumberMasked.trim()) {
+        setMessage('Please provide your document number.');
+        return;
+      }
       if (!frontFile) {
         setMessage('Please upload a front document image or PDF.');
         return;
@@ -150,12 +154,10 @@ export default function VendorVerificationPage() {
                         <option value="passport">Passport</option>
                       </select>
                     </div>
-                    {/* 
                     <div>
-                      <label className="mb-2 block text-sm font-medium text-ink-700 dark:text-[#B4BFBA]">Masked Document Number</label>
+                      <label className="mb-2 block text-sm font-medium text-ink-700 dark:text-[#B4BFBA]">Document Number</label>
                       <input value={docNumberMasked} onChange={(e) => setDocNumberMasked(e.target.value)} placeholder="e.g. XXXX-XXXX-1234" className="w-full rounded-xl border border-ink-200 bg-white dark:bg-[#14223A] px-4 py-3 text-ink-900 outline-none transition placeholder:text-slate-400 focus:border-brand-500 focus:ring-2 focus:ring-brand-100 dark:border-white/10 dark:bg-[#14223A] dark:text-[#F5F7F6] dark:focus:ring-brand-500/20" />
                     </div>
-                    */}
                   </div>
                   <div className="grid gap-4 md:grid-cols-2">
                     <div className="rounded-2xl border border-dashed border-ink-200 bg-slate-50 dark:bg-[#14223A]/50 p-4 dark:border-white/10 dark:bg-[#14223A]/50">
