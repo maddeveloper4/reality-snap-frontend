@@ -1,4 +1,4 @@
-import { Check, CarOutline, Pool, OutlineBalcony, OutlineStorefront } from 'lucide-react';
+import { Check, Car, Waves, Box, Store } from 'lucide-react';
 import React from 'react';
 
 export default function PropertyAmenities({ amenities }) {
@@ -8,12 +8,12 @@ export default function PropertyAmenities({ amenities }) {
       <h3 className="text-lg font-extrabold text-[#1D293D] dark:text-white mb-6">Key Amenities</h3>
       <ul className="space-y-5">
         {amenities.slice(0, 6).map((amenity, i) => {
-          let Icon = FiCheck;
+          let Icon = Check;
           const lower = amenity.toLowerCase();
-          if (lower.includes('car') || lower.includes('parking')) Icon = IoCarOutline;
-          else if (lower.includes('pool')) Icon = MdPool;
-          else if (lower.includes('balcony')) Icon = MdOutlineBalcony;
-          else if (lower.includes('terrace')) Icon = MdOutlineStorefront;
+          if (lower.includes('car') || lower.includes('parking')) Icon = Car;
+          else if (lower.includes('pool')) Icon = Waves;
+          else if (lower.includes('balcony')) Icon = Box;
+          else if (lower.includes('terrace')) Icon = Store;
           return (
             <li key={i} className="flex items-center gap-4 text-[15px] font-bold text-[#1D293D] dark:text-[#B4BFBA]">
               <div className="w-10 h-10 rounded-full bg-[#344186] text-white flex items-center justify-center shadow-sm shrink-0">
