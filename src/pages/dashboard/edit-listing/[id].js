@@ -32,7 +32,7 @@ export default function EditListingPage() {
   // Vendors manage service listings via the vendor flow, not property listings.
   useEffect(() => {
     if (user?.role === 'vendor') router.replace('/dashboard/vendor-listing');
-  }, [user]);
+  }, [user, router]);
   const [form, setForm] = useState({
     title: '', description: '', briefing: '', propertyType: 'residential', propertySubType: 'apartment',
     listingType: 'sale', price: '', size: '', sizeUnit: 'sqft', bedrooms: '', bathrooms: '',
