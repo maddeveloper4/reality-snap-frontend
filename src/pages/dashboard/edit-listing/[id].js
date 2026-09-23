@@ -32,10 +32,10 @@ export default function EditListingPage() {
   // Vendors manage service listings via the vendor flow, not property listings.
   useEffect(() => {
     if (user?.role === 'vendor') router.replace('/dashboard/vendor-listing');
-  }, [user]);
+  }, [user, router]);
   const [form, setForm] = useState({
     title: '', description: '', briefing: '', propertyType: 'residential', propertySubType: 'apartment',
-    listingType: 'buy', price: '', size: '', sizeUnit: 'sqft', bedrooms: '', bathrooms: '',
+    listingType: 'sale', price: '', size: '', sizeUnit: 'sqft', bedrooms: '', bathrooms: '',
     balconies: '', floor: '', totalFloors: '', facing: '', age: '', possessionStatus: 'ready_to_move',
     furnishing: 'semi_furnished', parking: { covered: 0, open: 0 }, amenities: [], highlights: [],
     address: { street: '', locality: '', city: CITY, state: STATE, pincode: '', landmark: '' },
@@ -98,7 +98,7 @@ export default function EditListingPage() {
         briefing: p.briefing || '',
         propertyType: p.propertyType || 'residential',
         propertySubType: p.propertySubType || 'apartment',
-        listingType: p.listingType === 'sale' ? 'buy' : p.listingType || 'buy',
+        listingType: p.listingType === 'buy' || p.listingType === 'sell' ? 'sale' : (p.listingType || 'sale'),
         price: p.price || '',
         size: p.features?.areaSqFt || '',
         sizeUnit: 'sqft',
@@ -224,10 +224,17 @@ export default function EditListingPage() {
     }
     if (!form.price || Number(form.price) <= 0) {
       toast.error('Price must be greater than 0');
+      setStep(4);
+      return;
+    }
+    if (!form.size || Number(form.size) <= 0) {
+      toast.error('Property area / size (in sqft) is required');
+      setStep(4);
       return;
     }
     if (!form.address.locality) {
       toast.error('Locality is required');
+      setStep(2);
       return;
     }
 
@@ -261,7 +268,7 @@ export default function EditListingPage() {
         briefing: form.briefing,
         propertyType: resolvedPropertyType,
         propertySubType: form.propertySubType,
-        listingType: form.listingType === 'buy' ? 'sale' : form.listingType,
+        listingType: form.listingType === 'buy' || form.listingType === 'sell' ? 'sale' : form.listingType,
         price: Number(form.price),
         deposit: Number(form.deposit) || undefined,
         operatingExpense: Number(form.operatingExpense) || undefined,
@@ -349,9 +356,22 @@ export default function EditListingPage() {
             <div>
               <label className={labelClass}>Listing Type <span className="text-red-500">*</span></label>
               <div className="flex gap-2">
-                {['buy', 'rent'].map((t) => (
-                  <button key={t} onClick={() => updateForm('listingType', t)} className={`px-6 py-2 rounded-lg text-sm font-medium border ${form.listingType === t ? 'border-brand-500 bg-brand-50 dark:bg-brand-900/20 text-brand-600' : 'border-slate-200 dark:border-white/5 text-slate-600 dark:text-[#B4BFBA]'}`}>
-                    {t === 'buy' ? 'Sell' : 'Rent'}
+                {[
+                  { label: 'Sell', value: 'sale' },
+                  { label: 'Rent', value: 'rent' },
+                  { label: 'Lease', value: 'lease' },
+                ].map((item) => (
+                  <button
+                    key={item.value}
+                    type="button"
+                    onClick={() => updateForm('listingType', item.value)}
+                    className={`px-6 py-2 rounded-lg text-sm font-medium border capitalize ${
+                      form.listingType === item.value || (item.value === 'sale' && (form.listingType === 'buy' || form.listingType === 'sell'))
+                        ? 'border-brand-500 bg-brand-50 dark:bg-brand-900/20 text-brand-600'
+                        : 'border-slate-200 dark:border-white/5 text-slate-600 dark:text-[#B4BFBA]'
+                    }`}
+                  >
+                    {item.label}
                   </button>
                 ))}
               </div>
