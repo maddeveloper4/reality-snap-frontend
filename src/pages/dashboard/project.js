@@ -1,4 +1,4 @@
-import { ArrowRight, ArrowLeft, BarChart2, Users, Settings, List, DollarSign, Plus, Edit2, Trash2, Eye, Home, Heart, Phone, Mail, Download, Filter, Check, Star, Zap, Award, Lock, Bell, MoreVertical, MapPin, CheckCircle, Clock, Search, ChevronDown, UploadCloud, X } from 'lucide-react';
+import { ArrowRight, ArrowLeft, BarChart2, Users, Settings, List, DollarSign, Plus, Edit2, Trash2, Eye, Home, Heart, Phone, Mail, Download, Filter, Check, Star, Zap, Award, Lock, Bell, MoreVertical, MapPin, CheckCircle, Clock, Search, ChevronDown, UploadCloud, X, FileText, ExternalLink } from 'lucide-react';
 import { useState, useEffect } from 'react';
 import { useRouter } from 'next/router';
 import Link from 'next/link';
@@ -60,6 +60,8 @@ export default function DashboardProject() {
   const [milestones, setMilestones] = useState([]);
   const [floorPlans, setFloorPlans] = useState([]);
   const [bankPartners, setBankPartners] = useState([]);
+  const [documents, setDocuments] = useState([]);
+  const [uploadingDoc, setUploadingDoc] = useState(false);
 
   // Forms for new advanced assets
   const [newMilestone, setNewMilestone] = useState({ title: '', date: '' });
@@ -156,6 +158,7 @@ export default function DashboardProject() {
         setMilestones(p.milestones || []);
         setFloorPlans(p.floorPlans || []);
         setBankPartners(p.bankPartners || []);
+        setDocuments(p.documents || []);
       } catch (err) {
         console.error(err);
       }
@@ -225,27 +228,61 @@ export default function DashboardProject() {
     if (!file) return;
 
     try {
-      setSaving(true);
+      setUploadingDoc(true);
+      const toastId = toast.loading('Uploading document...');
       const formData = new FormData();
       formData.append('documents', file);
 
       // 1. Upload to storage
       const uploadRes = await uploadAPI.uploadDocuments(formData);
 
-      // 2. Attach to project if upload returns URLs
-      if (uploadRes.data?.urls?.[0]) {
-        await projectAPI.addDocument(editId, {
-          name: file.name,
-          category: 'brochure',
-          url: uploadRes.data.urls[0]
-        });
-        toast.success('Document uploaded successfully!');
+      // Defensive URL resolution (supporting urls array, data array/object, or url string)
+      const fileUrl =
+        uploadRes.data?.urls?.[0] ||
+        uploadRes.data?.url ||
+        uploadRes.data?.data?.[0]?.url ||
+        uploadRes.data?.data?.url ||
+        (typeof uploadRes.data?.data === 'string' ? uploadRes.data.data : null);
+
+      if (!fileUrl) {
+        throw new Error('Upload succeeded but no document URL was returned');
       }
+
+      // 2. Attach to project
+      const docRes = await projectAPI.addDocument(editId, {
+        name: file.name,
+        category: 'brochure',
+        url: fileUrl,
+      });
+
+      const addedDoc = docRes.data?.data || {
+        _id: Date.now().toString(),
+        name: file.name,
+        category: 'brochure',
+        url: fileUrl,
+        uploadedAt: new Date(),
+      };
+
+      setDocuments((prev) => [...prev, addedDoc]);
+      toast.success('Document uploaded successfully!', { id: toastId });
     } catch (err) {
       console.error('Upload failed', err);
       toast.error('Upload failed: ' + (err?.response?.data?.message || err.message));
     } finally {
-      setSaving(false);
+      setUploadingDoc(false);
+      e.target.value = '';
+    }
+  };
+
+  const handleDeleteDocument = async (docId) => {
+    if (!editId || !docId) return;
+    if (!confirm('Are you sure you want to delete this document?')) return;
+    try {
+      await projectAPI.removeDocument(editId, docId);
+      setDocuments((prev) => prev.filter((d) => (d._id || d.id) !== docId));
+      toast.success('Document removed successfully');
+    } catch (err) {
+      toast.error(err?.response?.data?.message || 'Failed to remove document');
     }
   };
 
@@ -299,13 +336,23 @@ export default function DashboardProject() {
       const formData = new FormData();
       formData.append('documents', file);
       const uploadRes = await uploadAPI.uploadDocuments(formData);
-      if (uploadRes.data?.urls?.[0]) {
+      const imageUrl =
+        uploadRes.data?.urls?.[0] ||
+        uploadRes.data?.url ||
+        uploadRes.data?.data?.[0]?.url;
+      if (imageUrl) {
         await projectAPI.addFloorPlan(editId, { 
           configurationName: newFloorPlanName, 
-          floorPlanImage: uploadRes.data.urls[0] 
+          floorPlanImage: imageUrl 
         });
+        setFloorPlans((prev) => [
+          ...prev,
+          { configurationName: newFloorPlanName, floorPlanImage: imageUrl, name: newFloorPlanName, image: imageUrl },
+        ]);
         setNewFloorPlanName('');
         alert('Floor plan added');
+      } else {
+        alert('Failed to get uploaded floor plan URL');
       }
     } catch (err) { alert('Failed to upload floor plan'); }
   };
@@ -423,13 +470,51 @@ export default function DashboardProject() {
                   <div className="pt-4 border-t border-ink-100 dark:border-white/10">
                     <label className={labelClass}>Upload Project Document (Brochure / Plans)</label>
                     <div className="mt-2">
-                      <label className="inline-flex items-center gap-2 px-4 py-2 bg-ink-50 dark:bg-[#14223A] border border-ink-200 dark:border-white/5 rounded-lg cursor-pointer hover:bg-ink-100">
-                        <UploadCloud />
-                        <span className="text-sm font-medium">Select File</span>
-                        <input type="file" className="hidden" accept=".pdf,.png,.jpg,.jpeg" onChange={handleDocumentUpload} disabled={saving} />
+                      <label className="inline-flex items-center gap-2 px-4 py-2 bg-ink-50 dark:bg-[#14223A] border border-ink-200 dark:border-white/5 rounded-lg cursor-pointer hover:bg-ink-100 dark:hover:bg-slate-800 transition-colors">
+                        <UploadCloud size={16} />
+                        <span className="text-sm font-medium">{uploadingDoc ? 'Uploading...' : 'Select File'}</span>
+                        <input type="file" className="hidden" accept=".pdf,.png,.jpg,.jpeg" onChange={handleDocumentUpload} disabled={saving || uploadingDoc} />
                       </label>
                       <p className="mt-1 text-xs text-ink-400">Can only upload after creating the project. Max 10MB.</p>
                     </div>
+
+                    {documents.length > 0 && (
+                      <div className="mt-4 space-y-2">
+                        <p className="text-xs font-semibold text-ink-500 uppercase tracking-wider">Uploaded Documents ({documents.length})</p>
+                        <div className="grid gap-2">
+                          {documents.map((doc, idx) => (
+                            <div key={doc._id || doc.id || idx} className="flex items-center justify-between p-3 bg-ink-50/60 dark:bg-[#14223A] rounded-xl border border-ink-100 dark:border-white/5 text-sm">
+                              <div className="flex items-center gap-2.5 min-w-0 pr-2">
+                                <FileText size={18} className="text-brand-500 shrink-0" />
+                                <div className="min-w-0">
+                                  <p className="font-medium text-ink-900 dark:text-[#F5F7F6] truncate">{doc.name}</p>
+                                  <p className="text-[11px] text-ink-400 capitalize">{doc.category || 'brochure'}</p>
+                                </div>
+                              </div>
+                              <div className="flex items-center gap-2 shrink-0">
+                                <a
+                                  href={doc.url}
+                                  target="_blank"
+                                  rel="noopener noreferrer"
+                                  className="p-1.5 text-brand-600 dark:text-brand-400 hover:bg-brand-50 dark:hover:bg-brand-500/10 rounded-lg text-xs font-semibold flex items-center gap-1 transition-colors"
+                                  title="View document"
+                                >
+                                  <ExternalLink size={13} /> View
+                                </a>
+                                <button
+                                  type="button"
+                                  onClick={() => handleDeleteDocument(doc._id || doc.id)}
+                                  className="p-1.5 text-red-500 hover:bg-red-50 dark:hover:bg-red-500/10 rounded-lg text-xs transition-colors"
+                                  title="Remove document"
+                                >
+                                  <Trash2 size={13} />
+                                </button>
+                              </div>
+                            </div>
+                          ))}
+                        </div>
+                      </div>
+                    )}
                   </div>
                 )}
               </div>

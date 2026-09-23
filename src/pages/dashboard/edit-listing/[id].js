@@ -576,10 +576,15 @@ export default function EditListingPage() {
                   const toastId = toast.loading('Uploading document...');
                   try {
                     const formData = new FormData();
-                    formData.append('file', file);
+                    formData.append('documents', file);
                     const res = await uploadAPI.documents(formData);
-                    updateForm('ownershipDocument', res.data.data.url);
-                    toast.success('Ownership document uploaded!', { id: toastId });
+                    const docUrl = res.data?.url || res.data?.urls?.[0] || res.data?.data?.[0]?.url || res.data?.data?.url;
+                    if (docUrl) {
+                      updateForm('ownershipDocument', docUrl);
+                      toast.success('Ownership document uploaded!', { id: toastId });
+                    } else {
+                      toast.error('Upload succeeded but no file URL returned', { id: toastId });
+                    }
                   } catch (err) {
                     toast.error('Failed to upload document', { id: toastId });
                   }
