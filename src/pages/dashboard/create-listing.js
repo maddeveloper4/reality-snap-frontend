@@ -101,7 +101,7 @@ export default function CreateListingPage() {
           briefing: property.briefing || '',
           propertyType: property.propertyType || '',
           propertySubType: property.propertySubType || '',
-          listingType: property.listingType || '',
+          listingType: property.listingType === 'sell' || property.listingType === 'buy' ? 'sale' : (property.listingType || ''),
           price: property.price || '',
           deposit: property.deposit || '',
           operatingExpense: property.operatingExpense || '',
@@ -208,7 +208,7 @@ export default function CreateListingPage() {
       reqFields = [form.listingType, form.propertyType];
       optFields = [form.propertySubType];
     } else if (index === 1) {
-      reqFields = [form.title, form.description, form.size, form.sizeUnit];
+      reqFields = [form.title, form.description];
       optFields = [form.bedrooms, form.bathrooms, form.facing, form.age, form.furnishing];
     } else if (index === 2) {
       reqFields = [form.address?.locality, form.address?.city];
@@ -217,8 +217,8 @@ export default function CreateListingPage() {
       reqFields = [form.media && form.media.length > 0 ? true : false];
       optFields = [form.virtualTourUrl];
     } else if (index === 4) {
-      reqFields = [form.price];
-      optFields = [form.possessionStatus, form.maintenanceFee];
+      reqFields = [form.price, form.size];
+      optFields = [form.sizeUnit, form.possessionStatus, form.maintenanceFee];
     } else if (index === 5) {
       return 'complete';
     }
@@ -333,6 +333,7 @@ export default function CreateListingPage() {
     }
     const validPropertyTypes = ['apartment', 'villa', 'plot', 'commercial', 'office', 'land', 'house', 'independent_house', 'penthouse', 'studio', 'shop', 'warehouse', 'residential_plot', 'commercial_plot', 'agricultural_land', 'residential', 'factory', 'industrial_plot', 'cold_storage', 'hotel_resort', 'serviced_apartment', 'builder_floor', 'farmhouse', 'farm_land'];
     const resolvedPropertyType = validPropertyTypes.includes(form.propertySubType) ? form.propertySubType : (validPropertyTypes.includes(form.propertyType) ? form.propertyType : 'residential');
+    const normalizedListingType = form.listingType === 'sell' || form.listingType === 'buy' ? 'sale' : (form.listingType || undefined);
 
     return {
       title: form.title || undefined,
@@ -340,8 +341,8 @@ export default function CreateListingPage() {
       briefing: form.briefing || undefined,
       propertyType: resolvedPropertyType || undefined,
       propertySubType: form.propertySubType || undefined,
-      listingType: form.listingType || undefined,
-      price: form.price ? Number(form.price) : undefined,
+      listingType: normalizedListingType,
+      price: form.price && Number(form.price) > 0 ? Number(form.price) : undefined,
       deposit: Number(form.deposit) || undefined,
       operatingExpense: Number(form.operatingExpense) || undefined,
       maintenanceFee: Number(form.maintenanceFee) || undefined,
@@ -372,7 +373,7 @@ export default function CreateListingPage() {
         floor: Number(form.floor) || undefined,
         floorNumber: Number(form.floor) || undefined,
         totalFloors: form.totalFloors ? Number(form.totalFloors) : undefined,
-        areaSqFt: Number(form.size) || 0,
+        areaSqFt: form.size && Number(form.size) > 0 ? Number(form.size) : 0,
         furnishing: form.furnishing ? form.furnishing.replace(/_/g, '-') : undefined,
         parking: (Number(form.parking.covered) || 0) + (Number(form.parking.open) || 0),
         facing: form.facing || undefined,
@@ -410,20 +411,39 @@ export default function CreateListingPage() {
   };
 
   const handleSubmit = async () => {
+    if (!form.listingType) {
+      toast.error('Listing type (Sell, Rent, or Lease) is required');
+      setStep(0);
+      return;
+    }
+    if (!form.propertyType) {
+      toast.error('Property type is required');
+      setStep(0);
+      return;
+    }
     if (!form.title || form.title.length < 5) {
       toast.error('Title must be at least 5 characters');
+      setStep(1);
       return;
     }
     if (!form.description || form.description.length < 10) {
       toast.error('Description must be at least 10 characters');
+      setStep(1);
+      return;
+    }
+    if (!form.address?.locality) {
+      toast.error('Locality is required');
+      setStep(2);
       return;
     }
     if (!form.price || Number(form.price) <= 0) {
       toast.error('Price must be greater than 0');
+      setStep(4);
       return;
     }
-    if (!form.address.locality) {
-      toast.error('Locality is required');
+    if (!form.size || Number(form.size) <= 0) {
+      toast.error('Property area / size (in sqft) is required');
+      setStep(4);
       return;
     }
 
@@ -518,9 +538,22 @@ export default function CreateListingPage() {
             <div>
               <label className={labelClass}>Listing Type <span className="text-red-500">*</span></label>
               <div className="flex gap-2">
-                {['sell', 'rent', 'lease'].map((t) => (
-                  <button key={t} onClick={() => updateForm('listingType', t)} className={`px-6 py-2 rounded-lg text-sm font-medium border capitalize ${form.listingType === t ? 'border-brand-500 bg-brand-50 dark:bg-brand-900/20 text-brand-600' : 'border-slate-200 dark:border-white/5 text-slate-600 dark:text-[#B4BFBA]'}`}>
-                    {t}
+                {[
+                  { label: 'Sell', value: 'sale' },
+                  { label: 'Rent', value: 'rent' },
+                  { label: 'Lease', value: 'lease' },
+                ].map((item) => (
+                  <button
+                    key={item.value}
+                    type="button"
+                    onClick={() => updateForm('listingType', item.value)}
+                    className={`px-6 py-2 rounded-lg text-sm font-medium border capitalize ${
+                      form.listingType === item.value || (item.value === 'sale' && form.listingType === 'sell')
+                        ? 'border-brand-500 bg-brand-50 dark:bg-brand-900/20 text-brand-600'
+                        : 'border-slate-200 dark:border-white/5 text-slate-600 dark:text-[#B4BFBA]'
+                    }`}
+                  >
+                    {item.label}
                   </button>
                 ))}
               </div>
@@ -820,8 +853,8 @@ export default function CreateListingPage() {
         {step === 4 && (
           <div className="space-y-4">
             <div className="grid grid-cols-2 gap-4">
-              <div><label className={labelClass}>{form.listingType === 'rent' ? 'Monthly Rent (INR)' : 'Price (INR)'} <span className="text-red-500">*</span></label><input type="number" min={1} value={form.price} onChange={(e) => updateForm('price', e.target.value)} required className={inputClass} /></div>
-              {form.listingType === 'rent' && (
+              <div><label className={labelClass}>{form.listingType === 'rent' || form.listingType === 'lease' ? 'Monthly Rent (INR)' : 'Price (INR)'} <span className="text-red-500">*</span></label><input type="number" min={1} value={form.price} onChange={(e) => updateForm('price', e.target.value)} required className={inputClass} /></div>
+              {(form.listingType === 'rent' || form.listingType === 'lease') && (
                 <>
                   <div><label className={labelClass}>Deposit (INR)</label><input type="number" min={0} value={form.deposit} onChange={(e) => updateForm('deposit', e.target.value)} className={inputClass} placeholder="Optional" /></div>
                   <div><label className={labelClass}>Maintenance Fee (INR)</label><input type="number" min={0} value={form.maintenanceFee} onChange={(e) => updateForm('maintenanceFee', e.target.value)} className={inputClass} placeholder="Optional" /></div>
