@@ -376,10 +376,10 @@ export default function PropertyDetailPage() {
                 <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
                   <AiInvestmentScore propertyId={property._id} />
                   <AiGrowthPrediction propertyId={property._id} />
-                  <AiPropertyValuation />
-                  <AiMarketTrends />
+                  <AiPropertyValuation property={property} />
+                  <AiMarketTrends property={property} />
                   <div className="md:col-span-2">
-                    <AiLegalRiskAnalysis />
+                    <AiLegalRiskAnalysis propertyId={property._id} />
                   </div>
                 </div>
               </div>
