@@ -11,9 +11,12 @@ export const AiChatAssistant = ({ propertyId }) => {
   ]);
   const [isLoading, setIsLoading] = useState(false);
   const messagesEndRef = useRef(null);
+  const chatContainerRef = useRef(null);
 
   const scrollToBottom = () => {
-    messagesEndRef.current?.scrollIntoView({ behavior: 'smooth' });
+    if (chatContainerRef.current) {
+      chatContainerRef.current.scrollTop = chatContainerRef.current.scrollHeight;
+    }
   };
 
   useEffect(() => {
@@ -73,7 +76,7 @@ export const AiChatAssistant = ({ propertyId }) => {
         </span>
       </div>
       
-      <div className="flex-1 overflow-y-auto mb-4 pr-2 space-y-4">
+      <div ref={chatContainerRef} className="flex-1 overflow-y-auto mb-4 pr-2 space-y-4">
         {messages.map((msg, idx) => (
           <div key={idx} className={`flex ${msg.role === 'user' ? 'justify-end' : 'justify-start'}`}>
             <div className={`text-sm rounded-lg p-3 max-w-[85%] ${
