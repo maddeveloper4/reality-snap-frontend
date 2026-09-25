@@ -374,8 +374,8 @@ export default function PropertyDetailPage() {
                   <h3 className="text-[22px] font-bold text-[#1D293D] dark:text-[#F5F7F6]">AI Property Insights</h3>
                 </div>
                 <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
-                  <AiInvestmentScore />
-                  <AiGrowthPrediction />
+                  <AiInvestmentScore propertyId={property._id} />
+                  <AiGrowthPrediction propertyId={property._id} />
                   <AiPropertyValuation />
                   <AiMarketTrends />
                   <div className="md:col-span-2">
