@@ -45,12 +45,12 @@ export const AiPropertyValuation = ({ property }) => {
       <h3 className="text-lg font-bold text-gray-900 dark:text-[#F5F7F6]">AI Property Valuation</h3>
       <p className="text-sm text-gray-500 dark:text-[#B4BFBA] mb-3">AI-estimated market value using comparable and market signals.</p>
       
-      <Badge>{data.confidence || '92% Confidence'}</Badge>
+      <Badge>{data.confidenceScore ? `${Math.round(data.confidenceScore * 100)}% Confidence` : '92% Confidence'}</Badge>
       
       <div className="mt-1">
         <p className="text-xs text-gray-500 dark:text-[#B4BFBA] font-medium">Estimated Market Value</p>
         <div className="text-4xl font-extrabold text-gray-900 dark:text-white mt-1">
-          {data.estimatedValue ? formatPrice(data.estimatedValue) : '₹3.82 Cr'}
+          {data.estimatedPrice ? formatPrice(data.estimatedPrice) : '₹3.82 Cr'}
         </div>
       </div>
       
@@ -60,13 +60,13 @@ export const AiPropertyValuation = ({ property }) => {
           <p className="font-bold text-xl text-gray-900 dark:text-white">{data.pricePerSqFt ? `₹${data.pricePerSqFt.toLocaleString('en-IN')}` : '₹9,850'}</p>
         </div>
         <div>
-          <p className="text-xs text-gray-500 dark:text-[#B4BFBA] mb-1">vs. Area Avg</p>
-          <p className="font-bold text-xl text-gray-900 dark:text-white">{data.vsAreaAvg > 0 ? `+${data.vsAreaAvg}%` : `${data.vsAreaAvg}%`}</p>
+          <p className="text-xs text-gray-500 dark:text-[#B4BFBA] mb-1">Market Demand</p>
+          <p className="font-bold text-xl text-gray-900 dark:text-white">{data.marketDemand || 'High'}</p>
         </div>
       </div>
       
       <div className="mt-6 pt-5 border-t border-gray-100 dark:border-white/5">
-        <p className="text-sm text-gray-600 dark:text-gray-400">{data.summary || 'Valuation is above the local average, supported by location and amenities.'}</p>
+        <p className="text-sm text-gray-600 dark:text-gray-400">{data.valuationSummary || 'Valuation is above the local average, supported by location and amenities.'}</p>
       </div>
     </div>
   );
