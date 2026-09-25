@@ -100,22 +100,20 @@ export const AiChatAssistant = ({ propertyId }) => {
         <div ref={messagesEndRef} />
       </div>
       
-      {messages.length === 1 && (
-        <div className="mb-4">
-          <p className="text-xs font-bold text-gray-900 dark:text-[#F5F7F6] mb-2">Quick actions</p>
-          <div className="flex flex-wrap gap-2">
-            {quickActions.map(action => (
-              <button 
-                key={action}
-                onClick={() => handleSend(action)}
-                className="bg-gray-50 dark:bg-slate-800 hover:bg-gray-100 dark:hover:bg-slate-700 text-gray-600 dark:text-gray-300 text-xs font-medium px-3 py-1.5 rounded-full border border-gray-200 dark:border-slate-700 transition-colors"
-              >
-                {action}
-              </button>
-            ))}
-          </div>
+      <div className="mb-4">
+        <p className="text-xs font-bold text-gray-900 dark:text-[#F5F7F6] mb-2">Quick actions</p>
+        <div className="flex flex-wrap gap-2">
+          {quickActions.map(action => (
+            <button 
+              key={action}
+              onClick={() => handleSend(action)}
+              className="bg-gray-50 dark:bg-slate-800 hover:bg-gray-100 dark:hover:bg-slate-700 text-gray-600 dark:text-gray-300 text-xs font-medium px-3 py-1.5 rounded-full border border-gray-200 dark:border-slate-700 transition-colors"
+            >
+              {action}
+            </button>
+          ))}
         </div>
-      )}
+      </div>
       
       <div className="relative mt-auto">
         <input 
