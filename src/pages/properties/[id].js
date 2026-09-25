@@ -423,7 +423,7 @@ export default function PropertyDetailPage() {
                 />
               )}
               
-              <AiChatAssistant />
+              <AiChatAssistant propertyId={property._id} />
               
               {!isLand && <PropertyAmenities amenities={property.amenities} />}
               
