@@ -1,4 +1,4 @@
-import { MapPin, Heart, Phone, Check, Home, CheckCircle, Map, X, Box, Compass, ArrowLeft, FileText, Download, Copy, Command, Star, Shield, Zap } from 'lucide-react';
+import { MapPin, Heart, Phone, Check, Home, CheckCircle, Map, X, Box, Compass, ArrowLeft, FileText, Download, Copy, Command, Star, Shield, Zap, Share2 } from 'lucide-react';
 import { useState, useEffect } from 'react';
 import { useRouter } from 'next/router';
 import Link from 'next/link';
@@ -187,6 +187,22 @@ export default function PropertyDetailPage() {
     toast.success('Link copied to clipboard');
   };
 
+  const handleShare = async () => {
+    if (navigator.share) {
+      try {
+        await navigator.share({
+          title: property.title,
+          text: `Check out this property on Realto: ${property.title}`,
+          url: window.location.href,
+        });
+      } catch (err) {
+        console.error('Error sharing:', err);
+      }
+    } else {
+      copyLink();
+    }
+  };
+
   const getHighlightIcon = (iconName) => {
     const props = { className: "w-full h-full" };
     switch(iconName) {
@@ -229,14 +245,19 @@ export default function PropertyDetailPage() {
       <div className="bg-white dark:bg-[var(--rt-bg-page)] min-h-screen pb-20">
         <div className="w-full px-6 pt-8">
           {/* Header */}
-          <div className="mb-6 flex flex-col md:flex-row justify-between items-start md:items-center">
-            <div>
-              <button onClick={() => router.back()} className="flex items-center gap-2 text-sm font-bold text-[#1D293D] dark:text-[#B4BFBA] hover:text-[#0E9B00] dark:hover:text-[#0E9B00] transition-colors mb-4">
-                <ArrowLeft size={16} /> Back
-              </button>
-              <h1 className="text-[41.5px] font-bold  text-[#1D293D] dark:text-[#F5F7F6] flex items-center gap-2">
+          <div className="mb-6">
+            <button onClick={() => router.back()} className="flex items-center gap-2 text-sm font-bold text-[#1D293D] dark:text-[#B4BFBA] hover:text-[#0E9B00] dark:hover:text-[#0E9B00] transition-colors mb-4">
+              <ArrowLeft size={16} /> Back
+            </button>
+            <div className="flex flex-col md:flex-row justify-between items-start md:items-center gap-4">
+              <h1 className="text-[41.5px] font-bold text-[#1D293D] dark:text-[#F5F7F6] flex items-center gap-2">
                 {property.title}
               </h1>
+              <div className="flex gap-3 shrink-0">
+                <button onClick={handleShare} className="flex items-center gap-2 px-4 py-2 bg-white dark:bg-[#14223A] border border-slate-200 dark:border-white/10 rounded-lg text-sm font-bold text-[#1D293D] dark:text-[#F5F7F6] hover:bg-slate-50 dark:hover:bg-[#1A2C4A] transition-colors shadow-sm">
+                  <Share2 size={16} /> Share
+                </button>
+              </div>
             </div>
           </div>
 
