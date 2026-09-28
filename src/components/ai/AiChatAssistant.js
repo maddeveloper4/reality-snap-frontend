@@ -58,31 +58,31 @@ export const AiChatAssistant = ({ propertyId }) => {
   };
 
   const quickActions = [
-    'Is it a good investment?',
-    'Expected rental yield',
-    'How is the locality?',
-    'Any legal risks?',
+    'Ask about property',
+    'Expected rent',
+    'How is locality?',
+    'Risks',
     'Calculate EMI'
   ];
 
   return (
     <div className="bg-white dark:bg-[#14223A] border border-gray-200 dark:border-white/5 rounded-xl p-6 flex flex-col w-full h-[500px]">
-      <h3 className="text-lg font-bold text-gray-900 dark:text-[#F5F7F6]">AI Chat Assistant</h3>
+      <h3 className="text-lg font-bold text-[#092B20] dark:text-[#F5F7F6]">AI Chat Assistant</h3>
       <p className="text-sm text-gray-500 dark:text-[#B4BFBA] mb-3">Ask questions about this property, locality or market.</p>
       
       <div className="flex items-center gap-2 mb-4">
-        <span className="bg-[#0A2622] text-white text-[10px] font-bold uppercase tracking-wider px-3 py-1 rounded-full flex items-center gap-1">
-          <Bot size={12} /> Realto AI
+        <span className="bg-[#092B20] text-white text-[10px] font-bold uppercase tracking-wider px-3 py-1 rounded-full flex items-center gap-1">
+          REALTO AI
         </span>
       </div>
       
       <div ref={chatContainerRef} className="flex-1 overflow-y-auto mb-4 pr-2 space-y-4">
         {messages.map((msg, idx) => (
           <div key={idx} className={`flex ${msg.role === 'user' ? 'justify-end' : 'justify-start'}`}>
-            <div className={`text-sm rounded-lg p-3 max-w-[85%] ${
+            <div className={`text-sm rounded-xl p-4 max-w-[85%] ${
               msg.role === 'user' 
-                ? 'bg-brand-600 text-white rounded-br-none' 
-                : 'bg-gray-50 dark:bg-slate-800 text-gray-800 dark:text-gray-200 rounded-bl-none border border-gray-100 dark:border-slate-700'
+                ? 'bg-[#0E9B00] text-white rounded-br-none' 
+                : 'bg-[#F5F7F6] dark:bg-slate-800 text-gray-800 dark:text-gray-200 rounded-bl-none'
             }`}>
               {msg.content}
             </div>
@@ -101,13 +101,13 @@ export const AiChatAssistant = ({ propertyId }) => {
       </div>
       
       <div className="mb-4">
-        <p className="text-xs font-bold text-gray-900 dark:text-[#F5F7F6] mb-2">Quick actions</p>
+        <p className="text-xs font-bold text-[#092B20] dark:text-[#F5F7F6] mb-2">Quick actions</p>
         <div className="flex flex-wrap gap-2">
           {quickActions.map(action => (
             <button 
               key={action}
               onClick={() => handleSend(action)}
-              className="bg-gray-50 dark:bg-slate-800 hover:bg-gray-100 dark:hover:bg-slate-700 text-gray-600 dark:text-gray-300 text-xs font-medium px-3 py-1.5 rounded-full border border-gray-200 dark:border-slate-700 transition-colors"
+              className="bg-[#F5F7F6] dark:bg-slate-800 hover:bg-gray-100 dark:hover:bg-slate-700 text-[#092B20] dark:text-gray-300 text-xs font-medium px-3 py-1.5 rounded-full transition-colors"
             >
               {action}
             </button>
@@ -123,12 +123,12 @@ export const AiChatAssistant = ({ propertyId }) => {
           onKeyDown={handleKeyDown}
           disabled={isLoading}
           placeholder="Ask a question..." 
-          className="w-full border border-gray-200 dark:border-white/10 dark:bg-[#1A2C4A] dark:text-white rounded-lg pl-3 pr-10 py-2.5 text-sm outline-none focus:border-brand-500 disabled:opacity-50"
+          className="w-full border border-[#E0E6EA] dark:border-white/10 dark:bg-[#1A2C4A] dark:text-white rounded-lg pl-3 pr-10 py-2.5 text-sm outline-none focus:border-[#0E9B00] disabled:opacity-50"
         />
         <button 
           onClick={() => handleSend()}
           disabled={!input.trim() || isLoading}
-          className="absolute right-3 top-1/2 -translate-y-1/2 text-brand-600 hover:text-brand-700 disabled:text-gray-400 disabled:dark:text-gray-600"
+          className="absolute right-3 top-1/2 -translate-y-1/2 text-[#0E9B00] hover:text-green-700 disabled:text-gray-400 disabled:dark:text-gray-600"
         >
           {isLoading ? <Loader2 size={16} className="animate-spin" /> : <ArrowRight size={16} />}
         </button>

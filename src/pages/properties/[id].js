@@ -105,6 +105,7 @@ export default function PropertyDetailPage() {
   const [activeImageIndex, setActiveImageIndex] = useState(0);
   const [activeMediaTab, setActiveMediaTab] = useState('photos');
   const [downloadingBrochure, setDownloadingBrochure] = useState(false);
+  const [brochureError, setBrochureError] = useState(false);
 
   useEffect(() => {
     if (id) { fetchProperty(); fetchSimilarProperties(); }
@@ -140,8 +141,10 @@ export default function PropertyDetailPage() {
       link.click();
       link.remove();
       window.URL.revokeObjectURL(url);
+      setBrochureError(false);
     } catch (err) {
       toast.error('Brochure not available for this property');
+      setBrochureError(true);
     } finally {
       setDownloadingBrochure(false);
     }
@@ -433,8 +436,8 @@ export default function PropertyDetailPage() {
               {/* Download Brochure Button */}
               <button
                 onClick={handleDownloadBrochure}
-                disabled={downloadingBrochure}
-                className="w-full flex items-center justify-center gap-2 py-3.5 bg-white dark:bg-[#14223A] border-2 border-[#0E9B00] text-[#0E9B00] font-bold text-sm rounded-xl hover:bg-[#ECFCE6] transition-colors disabled:opacity-60"
+                disabled={downloadingBrochure || brochureError}
+                className="w-full flex items-center justify-center gap-2 py-3.5 bg-white dark:bg-[#14223A] border-2 border-[#0E9B00] text-[#0E9B00] font-bold text-sm rounded-xl hover:bg-[#ECFCE6] transition-colors disabled:opacity-60 disabled:cursor-not-allowed"
               >
                 {downloadingBrochure ? (
                   <><span className="w-4 h-4 border-2 border-[#0E9B00]/30 border-t-[#0E9B00] rounded-full animate-spin" /> Downloading...</>
@@ -442,6 +445,9 @@ export default function PropertyDetailPage() {
                   <><Download size={16} /> Download Brochure</>
                 )}
               </button>
+              {brochureError && (
+                <p className="text-red-500 text-xs mt-2 text-center font-medium">*brochure is not available for this property</p>
+              )}
             </div>
           </div>
         </div>
