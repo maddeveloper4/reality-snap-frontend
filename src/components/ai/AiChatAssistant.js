@@ -1,10 +1,11 @@
 import React, { useState, useRef, useEffect } from 'react';
-import { ArrowRight, Loader2, Bot, User } from 'lucide-react';
+import { ArrowRight, Loader2, Bot, User, Maximize2, Minimize2 } from 'lucide-react';
 import { aiAPI } from '@/services/api';
 import { useRouter } from 'next/router';
 import toast from 'react-hot-toast';
 import ReactMarkdown from 'react-markdown';
 import remarkGfm from 'remark-gfm';
+import { createPortal } from 'react-dom';
 
 export const AiChatAssistant = ({ propertyId }) => {
   const [input, setInput] = useState('');
@@ -12,6 +13,7 @@ export const AiChatAssistant = ({ propertyId }) => {
     { role: 'assistant', content: 'Hi there! I am Realto AI. Ask me anything about this property, the locality, or market trends.' }
   ]);
   const [isLoading, setIsLoading] = useState(false);
+  const [isFullScreen, setIsFullScreen] = useState(false);
   const messagesEndRef = useRef(null);
   const chatContainerRef = useRef(null);
 
@@ -21,7 +23,10 @@ export const AiChatAssistant = ({ propertyId }) => {
     }
   };
 
+  const [isMounted, setIsMounted] = useState(false);
+
   useEffect(() => {
+    setIsMounted(true);
     scrollToBottom();
   }, [messages]);
 
@@ -67,10 +72,24 @@ export const AiChatAssistant = ({ propertyId }) => {
     'Calculate EMI'
   ];
 
-  return (
-    <div className="bg-white dark:bg-[#14223A] border border-gray-200 dark:border-white/5 rounded-xl p-6 flex flex-col w-full h-[500px]">
-      <h3 className="text-lg font-bold text-[#092B20] dark:text-[#F5F7F6]">AI Chat Assistant</h3>
-      <p className="text-sm text-gray-500 dark:text-[#B4BFBA] mb-3">Ask questions about this property, locality or market.</p>
+  const contentClasses = isFullScreen
+    ? "bg-white dark:bg-[#14223A] rounded-xl p-6 flex flex-col w-full h-full shadow-2xl relative"
+    : "bg-white dark:bg-[#14223A] border border-gray-200 dark:border-white/5 rounded-xl p-6 flex flex-col w-full h-[500px]";
+
+  const content = (
+    <div className={contentClasses}>
+      <div className="flex justify-between items-start mb-1">
+        <div>
+          <h3 className="text-lg font-bold text-[#092B20] dark:text-[#F5F7F6]">AI Chat Assistant</h3>
+          <p className="text-sm text-gray-500 dark:text-[#B4BFBA] mb-3">Ask questions about this property, locality or market.</p>
+        </div>
+        <button 
+          onClick={() => setIsFullScreen(!isFullScreen)} 
+          className="text-gray-500 hover:text-gray-700 dark:text-gray-400 dark:hover:text-gray-200 p-1"
+        >
+          {isFullScreen ? <Minimize2 size={18} /> : <Maximize2 size={18} />}
+        </button>
+      </div>
       
       <div className="flex items-center gap-2 mb-4">
         <span className="bg-[#092B20] text-white text-[10px] font-bold uppercase tracking-wider px-3 py-1 rounded-full flex items-center gap-1">
@@ -84,7 +103,7 @@ export const AiChatAssistant = ({ propertyId }) => {
             <div className={`text-sm rounded-xl p-4 max-w-[85%] ${
               msg.role === 'user' 
                 ? 'bg-[#0E9B00] text-white rounded-br-none' 
-                : 'bg-[#F5F7F6] dark:bg-slate-800 text-gray-800 dark:text-gray-200 rounded-bl-none prose prose-sm dark:prose-invert max-w-none'
+                : 'bg-[#F5F7F6] dark:bg-slate-800 text-gray-800 dark:text-gray-200 rounded-bl-none [&>p]:mb-3 [&>p:last-child]:mb-0 [&>ul]:list-disc [&>ul]:ml-5 [&>ul]:mb-3 [&>ol]:list-decimal [&>ol]:ml-5 [&>ol]:mb-3 [&>h1]:text-lg [&>h1]:font-bold [&>h2]:font-bold [&>h2]:mt-2 [&>h3]:font-bold [&>table]:w-full [&>table]:mb-3 [&_th]:border-b [&_td]:py-1 [&_td]:border-b [&_td]:border-gray-200 dark:[&_td]:border-gray-700'
             }`}>
               {msg.role === 'user' ? (
                 msg.content
@@ -141,6 +160,24 @@ export const AiChatAssistant = ({ propertyId }) => {
       </div>
     </div>
   );
+
+  if (isFullScreen && isMounted) {
+    return (
+      <>
+        <div className="w-full h-[500px]" />
+        {createPortal(
+          <div className="fixed inset-0 z-[9999] flex items-center justify-center bg-slate-900/60 p-4 sm:p-8 backdrop-blur-sm">
+            <div className="w-full max-w-3xl h-[85vh] relative z-0 flex flex-col">
+              {content}
+            </div>
+          </div>,
+          document.body
+        )}
+      </>
+    );
+  }
+
+  return content;
 };
 
 export default AiChatAssistant;
