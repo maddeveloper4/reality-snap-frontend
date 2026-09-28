@@ -45,28 +45,28 @@ export const AiPropertyValuation = ({ property }) => {
       <h3 className="text-lg font-bold text-gray-900 dark:text-[#F5F7F6]">AI Property Valuation</h3>
       <p className="text-sm text-gray-500 dark:text-[#B4BFBA] mb-3">AI-estimated market value using comparable and market signals.</p>
       
-      <Badge>{data.confidenceScore ? `${Math.round(data.confidenceScore * 100)}% Confidence` : '92% Confidence'}</Badge>
+      <Badge>{data.confidenceScore ? `${Math.round(data.confidenceScore * 100)}% Confidence` : 'N/A'}</Badge>
       
       <div className="mt-1">
         <p className="text-xs text-gray-500 dark:text-[#B4BFBA] font-medium">Estimated Market Value</p>
         <div className="text-4xl font-extrabold text-gray-900 dark:text-white mt-1">
-          {data.estimatedPrice ? formatPrice(data.estimatedPrice) : '₹3.82 Cr'}
+          {data.estimatedPrice ? formatPrice(data.estimatedPrice) : '0'}
         </div>
       </div>
       
       <div className="grid grid-cols-2 gap-8 mt-5 w-2/3">
         <div>
           <p className="text-xs text-gray-500 dark:text-[#B4BFBA] mb-1">Price / Sq.ft</p>
-          <p className="font-bold text-xl text-gray-900 dark:text-white">{data.pricePerSqFt ? `₹${data.pricePerSqFt.toLocaleString('en-IN')}` : '₹9,850'}</p>
+          <p className="font-bold text-xl text-gray-900 dark:text-white">{data.pricePerSqFt ? `₹${data.pricePerSqFt.toLocaleString('en-IN')}` : '0'}</p>
         </div>
         <div>
           <p className="text-xs text-gray-500 dark:text-[#B4BFBA] mb-1">Market Demand</p>
-          <p className="font-bold text-xl text-gray-900 dark:text-white">{data.marketDemand || 'High'}</p>
+          <p className="font-bold text-xl text-gray-900 dark:text-white">{data.marketDemand || 'N/A'}</p>
         </div>
       </div>
       
       <div className="mt-6 pt-5 border-t border-gray-100 dark:border-white/5">
-        <p className="text-sm text-gray-600 dark:text-gray-400">{data.valuationSummary || 'Valuation is above the local average, supported by location and amenities.'}</p>
+        <p className="text-sm text-gray-600 dark:text-gray-400">{data.valuationSummary || 'No valuation summary available.'}</p>
       </div>
     </div>
   );
