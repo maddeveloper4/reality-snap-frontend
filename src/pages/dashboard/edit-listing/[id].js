@@ -39,9 +39,16 @@ export default function EditListingPage() {
     listingType: 'sale', price: '', size: '', sizeUnit: 'sqft', bedrooms: '', bathrooms: '',
     balconies: '', floor: '', totalFloors: '', facing: '', age: '', possessionStatus: 'ready_to_move',
     furnishing: 'semi_furnished', parking: { covered: 0, open: 0 }, amenities: [], highlights: [],
-    address: { street: '', locality: '', city: CITY, state: STATE, pincode: '', landmark: '' },
+    address: { street: '', locality: '', city: '', state: '', country: '', pincode: '', landmark: '' },
     location: { coordinates: [0, 0] }, rawPolygonPoints: [], media: [], reraNumber: '', virtualTourUrl: '', ownershipDocument: ''
   });
+
+  const selectedCountryCode = Country.getAllCountries().find(c => c.name.toLowerCase() === form.address.country?.toLowerCase())?.isoCode;
+  const selectedStateCode = selectedCountryCode ? State.getStatesOfCountry(selectedCountryCode).find(s => s.name.toLowerCase() === form.address.state?.toLowerCase())?.isoCode : null;
+
+  const countriesList = Country.getAllCountries();
+  const statesList = selectedCountryCode ? State.getStatesOfCountry(selectedCountryCode) : [];
+  const citiesList = (selectedCountryCode && selectedStateCode) ? City.getCitiesOfState(selectedCountryCode, selectedStateCode) : [];
 
   const updateForm = (field, value) => {
     if (field.includes('.')) {
