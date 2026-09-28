@@ -5,7 +5,6 @@ import dynamic from 'next/dynamic';
 import Link from 'next/link';
 import { useAuth } from '@/context/AuthContext';
 import { propertyAPI, uploadAPI, paymentAPI } from '@/services/api';
-import { HYDERABAD_LOCALITIES } from '@/utils/locations';
 import { Country, State, City } from 'country-state-city';
 import toast from 'react-hot-toast';
 
@@ -698,8 +697,7 @@ export default function CreateListingPage() {
               <div><label className={labelClass}>Street</label><input value={form.address.street} onChange={(e) => updateForm('address.street', e.target.value)} className={inputClass} /></div>
               <div>
                 <label className={labelClass}>Locality <span className="text-red-500">*</span></label>
-                <input list="hyd-localities" value={form.address.locality} onChange={(e) => updateForm('address.locality', e.target.value)} required minLength={1} placeholder="e.g. Gachibowli" className={inputClass} />
-                <datalist id="hyd-localities">{HYDERABAD_LOCALITIES.map((loc) => <option key={loc} value={loc} />)}</datalist>
+                <input value={form.address.locality} onChange={(e) => updateForm('address.locality', e.target.value)} required minLength={1} placeholder="e.g. Gachibowli" className={inputClass} />
               </div>
               <div>
                 <label className={labelClass}>Country <span className="text-red-500">*</span></label>
