@@ -27,6 +27,10 @@ import AiEmiCalculator from '@/components/ai/AiEmiCalculator';
 import AiAffordabilityCalculator from '@/components/ai/AiAffordabilityCalculator';
 import AiRecommendedProperties from '@/components/ai/AiRecommendedProperties';
 import AiChatAssistant from '@/components/ai/AiChatAssistant';
+import AiVastuAnalysis from '@/components/ai/AiVastuAnalysis';
+import AiRentalForecast from '@/components/ai/AiRentalForecast';
+import AiNegotiationInsights from '@/components/ai/AiNegotiationInsights';
+import AiNeighborhoodScore from '@/components/ai/AiNeighborhoodScore';
 
 const DescBedIcon = ({ className }) => (
   <svg className={className} width="26" height="26" viewBox="0 0 26 26" fill="none" xmlns="http://www.w3.org/2000/svg">
@@ -381,6 +385,10 @@ export default function PropertyDetailPage() {
                   <AiGrowthPrediction propertyId={property._id} />
                   <AiPropertyValuation property={property} />
                   <AiMarketTrends property={property} />
+                  <AiRentalForecast propertyId={property._id} />
+                  <AiNeighborhoodScore propertyId={property._id} />
+                  <AiNegotiationInsights propertyId={property._id} />
+                  <AiVastuAnalysis propertyId={property._id} />
                   <div className="md:col-span-2">
                     <AiLegalRiskAnalysis propertyId={property._id} />
                   </div>

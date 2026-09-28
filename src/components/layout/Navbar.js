@@ -275,8 +275,12 @@ export default function Navbar() {
                   if (notificationsOpen) setNotificationsOpen(false);
                   if (langOpen) setLangOpen(false);
                 }} className="flex items-center gap-2 px-2 py-1.5 rounded-lg hover:bg-sand-100 dark:hover:bg-slate-800">
-                  <div className="w-8 h-8 rounded-full bg-brand-500 flex items-center justify-center text-white text-sm font-medium">
-                      {(user.name || user.email || '?')[0].toUpperCase()}
+                  <div className="w-8 h-8 rounded-full bg-brand-500 flex items-center justify-center text-white text-sm font-medium overflow-hidden">
+                      {user.avatar ? (
+                        <img src={user.avatar} alt="Profile" className="w-full h-full object-cover" />
+                      ) : (
+                        (user.name || user.email || '?')[0].toUpperCase()
+                      )}
                     </div>
                     <span className="text-sm font-medium text-ink-700 dark:text-[#F5F7F6] hidden sm:block">
                       {user.name || 'Profile'}
