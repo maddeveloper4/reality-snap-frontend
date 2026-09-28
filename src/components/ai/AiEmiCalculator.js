@@ -8,15 +8,15 @@ export const AiEmiCalculator = () => (
     <div className="grid grid-cols-3 gap-3 mb-6">
       <div>
         <label className="block text-[10px] uppercase text-gray-500 font-bold mb-1">Principal</label>
-        <div className="bg-gray-50 border border-gray-200 rounded px-3 py-2 text-sm text-gray-600">₹3.00 Cr</div>
+        <input type="text" defaultValue="₹3.00 Cr" className="bg-transparent border border-gray-200 rounded px-3 py-2 text-sm text-gray-600 w-full focus:outline-none focus:border-gray-400" />
       </div>
       <div>
         <label className="block text-[10px] uppercase text-gray-500 font-bold mb-1">Interest Rate</label>
-        <div className="bg-gray-50 border border-gray-200 rounded px-3 py-2 text-sm text-gray-600">8.5%</div>
+        <input type="text" defaultValue="8.5%" className="bg-transparent border border-gray-200 rounded px-3 py-2 text-sm text-gray-600 w-full focus:outline-none focus:border-gray-400" />
       </div>
       <div>
         <label className="block text-[10px] uppercase text-gray-500 font-bold mb-1">Tenure</label>
-        <div className="bg-gray-50 border border-gray-200 rounded px-3 py-2 text-sm text-gray-600">20 Years</div>
+        <input type="text" defaultValue="20 Years" className="bg-transparent border border-gray-200 rounded px-3 py-2 text-sm text-gray-600 w-full focus:outline-none focus:border-gray-400" />
       </div>
     </div>
     

@@ -8,26 +8,26 @@ export const AiAffordabilityCalculator = () => (
     <div className="grid grid-cols-3 gap-3 mb-4">
       <div>
         <label className="block text-[10px] uppercase text-gray-500 font-bold mb-1">Monthly Income</label>
-        <div className="bg-gray-50 border border-gray-200 rounded px-3 py-2 text-sm text-gray-600">₹2.50L</div>
+        <input type="text" defaultValue="₹2.50L" className="bg-transparent border border-gray-200 rounded px-3 py-2 text-sm text-gray-600 w-full focus:outline-none focus:border-gray-400" />
       </div>
       <div>
         <label className="block text-[10px] uppercase text-gray-500 font-bold mb-1">Existing EMI</label>
-        <div className="bg-gray-50 border border-gray-200 rounded px-3 py-2 text-sm text-gray-600">₹45K</div>
+        <input type="text" defaultValue="₹45K" className="bg-transparent border border-gray-200 rounded px-3 py-2 text-sm text-gray-600 w-full focus:outline-none focus:border-gray-400" />
       </div>
       <div>
         <label className="block text-[10px] uppercase text-gray-500 font-bold mb-1">Down Payment</label>
-        <div className="bg-gray-50 border border-gray-200 rounded px-3 py-2 text-sm text-gray-600">₹50L</div>
+        <input type="text" defaultValue="₹50L" className="bg-transparent border border-gray-200 rounded px-3 py-2 text-sm text-gray-600 w-full focus:outline-none focus:border-gray-400" />
       </div>
     </div>
     
     <div className="grid grid-cols-2 gap-3 mb-6 w-2/3">
       <div>
         <label className="block text-[10px] uppercase text-gray-500 font-bold mb-1">Interest</label>
-        <div className="bg-gray-50 border border-gray-200 rounded px-3 py-2 text-sm text-gray-600">8.5%</div>
+        <input type="text" defaultValue="8.5%" className="bg-transparent border border-gray-200 rounded px-3 py-2 text-sm text-gray-600 w-full focus:outline-none focus:border-gray-400" />
       </div>
       <div>
         <label className="block text-[10px] uppercase text-gray-500 font-bold mb-1">Tenure</label>
-        <div className="bg-gray-50 border border-gray-200 rounded px-3 py-2 text-sm text-gray-600">20 Years</div>
+        <input type="text" defaultValue="20 Years" className="bg-transparent border border-gray-200 rounded px-3 py-2 text-sm text-gray-600 w-full focus:outline-none focus:border-gray-400" />
       </div>
     </div>
     
