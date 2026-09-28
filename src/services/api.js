@@ -307,6 +307,7 @@ export const magazineAPI = {
   updateCategory: (id, data) => api.put(`/content/categories/${id}`, data),
   deleteCategory: (id) => api.delete(`/content/categories/${id}`),
   getPopularLocations: () => api.get('/content/locations/popular'),
+  getCities: () => api.get('/content/locations/cities'),
   suggestLocations: (params) => api.get('/content/locations/suggest', { params }),
   publish: (id) => api.post(`/content/${id}/publish`),
   putUpdate: (id, data) => api.put(`/content/${id}`, data),
@@ -643,6 +644,7 @@ export const contentAPI = {
   getFeatured: () => api.get('/content/featured'),
   getTrending: () => api.get('/content/trending'),
   getCategories: () => api.get('/content/categories'),
+  getCities: () => api.get('/content/locations/cities'),
 };
 
 export const adAPI = {

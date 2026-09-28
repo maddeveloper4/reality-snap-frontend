@@ -19,11 +19,9 @@ export default function BuildersPage() {
 
   // Fetch dynamic city suggestions on mount
   useEffect(() => {
-    contentAPI.suggestLocations()
+    contentAPI.getCities()
       .then(res => {
-        // extract unique cities from localities/cities array
-        const items = res.data?.data || [];
-        const uniqueCities = [...new Set(items.map(item => item.city).filter(Boolean))];
+        const uniqueCities = res.data?.data || [];
         setCitySuggestions(uniqueCities);
       })
       .catch(err => console.error(err));
