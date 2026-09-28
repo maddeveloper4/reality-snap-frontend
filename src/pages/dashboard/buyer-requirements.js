@@ -4,7 +4,7 @@ import { requirementAPI } from '@/services/api';
 import { useAuth } from '@/context/AuthContext';
 import toast from 'react-hot-toast';
 
-import { MapPin, Home, IndianRupee, BedDouble, Calendar, MessageSquare, Trash2, Edit2, MessageCircle } from 'lucide-react';
+import { MapPin, Home, IndianRupee, BedDouble, Bath, Calendar, MessageSquare, Trash2, Edit2, MessageCircle } from 'lucide-react';
 import { formatPrice } from '@/utils/cn';
 import Link from 'next/link';
 
@@ -129,7 +129,7 @@ export default function BuyerRequirementsPage() {
                     <MapPin size={16} className="text-slate-400 mt-[2px]" />
                     <div className="flex flex-col">
                       <span className="text-[11px] font-semibold text-slate-400 uppercase tracking-wider">Location</span>
-                      <span className="text-sm font-medium text-slate-800">{req.city} {req.localities?.length > 0 && `(${req.localities[0]})`}</span>
+                      <span className="text-sm font-medium text-slate-800">{req.city} {req.localities?.length > 0 && `(${req.localities.join(', ')})`}</span>
                     </div>
                   </div>
                   <div className="flex items-start gap-2">
@@ -150,16 +150,25 @@ export default function BuyerRequirementsPage() {
                       </div>
                     </div>
                   )}
+                  {req.bathrooms && (
+                    <div className="flex items-start gap-2">
+                      <Bath size={16} className="text-slate-400 mt-[2px]" />
+                      <div className="flex flex-col">
+                        <span className="text-[11px] font-semibold text-slate-400 uppercase tracking-wider">Baths</span>
+                        <span className="text-sm font-medium text-slate-800">{req.bathrooms}</span>
+                      </div>
+                    </div>
+                  )}
                 </div>
 
                 {req.description && (
-                  <div className="mb-6 p-4 bg-slate-50 rounded-xl text-sm text-slate-600 line-clamp-3">
+                  <div className="mb-6 p-4 bg-slate-50 rounded-xl text-sm text-slate-600 whitespace-pre-wrap">
                     "{req.description}"
                   </div>
                 )}
 
                 {isBuyer && req.pitchCount > 0 && (
-                  <Link href="/dashboard/messages" className="mb-6 block">
+                  <Link href="/dashboard/chat" className="mb-6 block">
                     <div className="flex items-center justify-between p-3 bg-brand-50 border border-brand-100 rounded-xl hover:bg-brand-100 transition-colors cursor-pointer">
                       <div className="flex items-center gap-2 text-brand-600">
                         <MessageCircle size={18} />
