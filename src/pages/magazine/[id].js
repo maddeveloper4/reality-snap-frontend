@@ -205,11 +205,11 @@ export default function MagazineViewerPage() {
              <Link href="/magazine" className="flex items-center gap-2 text-sm font-bold text-[#1D293D] dark:text-[#F5F7F6] hover:text-[#0E9B00] transition-colors">
                <ArrowLeft size={16} /> Back
              </Link>
-             <span className="text-xs font-semibold px-2 py-1 bg-slate-100 text-slate-600 dark:bg-slate-800 dark:text-slate-300 rounded-full">
-               v{article.version ? article.version.toFixed(1) : '1.0'}
-             </span>
            </div>
            <div className="flex gap-2 items-center">
+             <span className="text-xs font-bold px-3 py-1.5 bg-[#0E9B00] text-white rounded-full shadow-sm mr-2 flex items-center justify-center">
+               v{article.version ? article.version.toFixed(1) : '1.0'}
+             </span>
              <LikeButton 
                targetType="magazine" 
                targetId={article._id || article.id || id} 
