@@ -51,7 +51,7 @@ export default function CookieConsent() {
               <h3 className="font-semibold text-slate-900 dark:text-[#F5F7F6]">{t('cookie.title')}</h3>
               <p className="text-sm text-slate-500 dark:text-[#B4BFBA] mt-1">
                 {t('cookie.body')}{' '}
-                <Link href="/" className="text-brand-600 hover:underline">{t('cookie.privacyPolicy')}</Link>
+                <Link href="/cookies" className="text-brand-600 hover:underline">{t('cookie.privacyPolicy')}</Link>
               </p>
 
               {showPrefs && (
