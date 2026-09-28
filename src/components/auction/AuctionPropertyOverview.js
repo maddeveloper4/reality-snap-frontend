@@ -109,6 +109,46 @@ export default function AuctionPropertyOverview({ auction }) {
           {p.address?.fullAddress || `${p.address?.street || ''} ${p.address?.city || ''} ${p.address?.state || ''} ${p.address?.zipCode || ''}`.trim() || 'Plot No. 45, Avenue 12, Kokapet, Hyderabad, Telangana - 500075'}
         </p>
       </div>
+
+      {/* Property Specs Section */}
+      {auction?.propertySpecs?.length > 0 && (
+        <div className="pt-6 border-t border-[#E5E5E5] mt-6">
+          <h3 className="text-[18px] font-semibold text-[#000000] mb-4">Property Specifications</h3>
+          <div className="grid grid-cols-1 sm:grid-cols-2 gap-y-4 gap-x-6">
+            {auction.propertySpecs.map((spec, index) => (
+              <div key={index} className="flex flex-col">
+                <span className="text-[13px] font-medium text-[#888888]">{spec.label}</span>
+                <span className="text-[15px] font-medium text-[#222222]">{spec.value}</span>
+              </div>
+            ))}
+          </div>
+        </div>
+      )}
+
+      {/* Inspection Schedule Section */}
+      {auction?.inspectionSchedule?.length > 0 && (
+        <div className="pt-6 border-t border-[#E5E5E5] mt-6">
+          <h3 className="text-[18px] font-semibold text-[#000000] mb-4">Inspection Schedule</h3>
+          <div className="flex flex-col gap-4">
+            {auction.inspectionSchedule.map((schedule, index) => {
+              const date = schedule.date ? new Date(schedule.date).toLocaleDateString('en-US', { weekday: 'long', year: 'numeric', month: 'long', day: 'numeric' }) : '';
+              return (
+                <div key={index} className="bg-[#F9FAFB] border border-[#E5E5E5] rounded-xl p-4 flex flex-col gap-1">
+                  <div className="flex flex-col md:flex-row md:items-center gap-2">
+                    <span className="font-semibold text-[#222222] text-[15px]">{date}</span>
+                    {(schedule.startTime || schedule.endTime) && (
+                      <span className="text-[14px] text-[#666666] font-medium">
+                        ({schedule.startTime || ''} {schedule.startTime && schedule.endTime ? '-' : ''} {schedule.endTime || ''})
+                      </span>
+                    )}
+                  </div>
+                  {schedule.notes && <p className="text-[14px] text-[#666666] mt-1">{schedule.notes}</p>}
+                </div>
+              )
+            })}
+          </div>
+        </div>
+      )}
     </div>
   );
 }
