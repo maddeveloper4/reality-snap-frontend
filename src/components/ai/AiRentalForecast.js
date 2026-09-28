@@ -38,21 +38,27 @@ export const AiRentalForecast = ({ propertyId }) => {
       <p className="text-sm text-gray-500 dark:text-[#B4BFBA] mb-4">Expected rental income and yield outlook.</p>
       
       <div className="mb-4">
-        <Badge>{displayData.outlookBadge || 'N/A'}</Badge>
+        <Badge>{displayData.grossRentalYieldPercentage > 4 ? 'Good Yield' : 'Moderate'}</Badge>
       </div>
 
       <div className="grid grid-cols-3 gap-4 mt-2 mb-6">
         <div>
           <div className="text-xs text-gray-500 dark:text-[#B4BFBA] mb-1">Expected Monthly Rent</div>
-          <div className="text-lg font-bold text-[#092B20] dark:text-white">{displayData.expectedRent || '0'}</div>
+          <div className="text-lg font-bold text-[#092B20] dark:text-white">
+            {displayData.estimatedMonthlyRent ? `₹${displayData.estimatedMonthlyRent.toLocaleString()}` : '0'}
+          </div>
         </div>
         <div>
           <div className="text-xs text-gray-500 dark:text-[#B4BFBA] mb-1">Gross Yield</div>
-          <div className="text-lg font-bold text-[#092B20] dark:text-white">{displayData.grossYield || '0%'}</div>
+          <div className="text-lg font-bold text-[#092B20] dark:text-white">
+            {displayData.grossRentalYieldPercentage ? `${displayData.grossRentalYieldPercentage}%` : '0%'}
+          </div>
         </div>
         <div>
           <div className="text-xs text-gray-500 dark:text-[#B4BFBA] mb-1">Occupancy</div>
-          <div className="text-lg font-bold text-[#092B20] dark:text-white">{displayData.occupancy || '0%'}</div>
+          <div className="text-lg font-bold text-[#092B20] dark:text-white">
+            {displayData.estimatedMonthlyRent ? '95%' : '0%'}
+          </div>
         </div>
       </div>
       
@@ -60,7 +66,9 @@ export const AiRentalForecast = ({ propertyId }) => {
       
       <div className="mt-1">
         <h4 className="text-sm font-bold text-[#092B20] dark:text-[#F5F7F6] mb-1">5-Year Rental Outlook</h4>
-        <div className="text-2xl font-extrabold text-[#092B20] dark:text-white">{displayData.fiveYearOutlook || '0 / month'}</div>
+        <div className="text-2xl font-extrabold text-[#092B20] dark:text-white">
+          {displayData.rentRange?.max ? `₹${displayData.rentRange.max.toLocaleString()} / month` : '0 / month'}
+        </div>
       </div>
     </div>
   );

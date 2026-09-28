@@ -38,35 +38,34 @@ export const AiVastuAnalysis = ({ propertyId }) => {
       
       <div className="mb-4">
         <span className="bg-[#ECFCE6] text-[#0E9B00] text-[10px] font-bold uppercase tracking-wider px-3 py-1 rounded-full">
-          {displayData.score || 0} / 100
+          {displayData.vastuScore || 0} / 100
         </span>
       </div>
 
       <div className="grid grid-cols-2 gap-4 mt-2">
         <div>
-          <h4 className="text-sm font-bold text-[#092B20] dark:text-white mb-2">Pros</h4>
+          <h4 className="text-sm font-bold text-[#092B20] dark:text-white mb-2">Compliance Status</h4>
           <ul className="text-sm text-gray-600 dark:text-gray-300 space-y-1">
-            {(displayData.pros || []).map((pro, i) => (
-              <li key={i} className="flex items-start gap-1">
+            {displayData.complianceStatus ? (
+              <li className="flex items-start gap-1">
                 <Check size={14} className="text-[#0E9B00] mt-0.5 shrink-0" />
-                <span>{pro}</span>
+                <span>{displayData.complianceStatus}</span>
               </li>
-            ))}
-            {(!displayData.pros || displayData.pros.length === 0) && (
+            ) : (
               <li className="text-gray-400 italic">No pros identified</li>
             )}
           </ul>
         </div>
         <div>
-          <h4 className="text-sm font-bold text-[#092B20] dark:text-white mb-2">Cons</h4>
+          <h4 className="text-sm font-bold text-[#092B20] dark:text-white mb-2">Doshas Identified</h4>
           <ul className="text-sm text-gray-600 dark:text-gray-300 space-y-1">
-            {(displayData.cons || []).map((con, i) => (
+            {(displayData.doshasIdentified || []).map((con, i) => (
               <li key={i} className="flex items-start gap-1">
                 <span className="text-gray-400 mt-0.5 shrink-0 text-lg leading-[0.5]">•</span>
                 <span>{con}</span>
               </li>
             ))}
-            {(!displayData.cons || displayData.cons.length === 0) && (
+            {(!displayData.doshasIdentified || displayData.doshasIdentified.length === 0) && (
               <li className="text-gray-400 italic">No cons identified</li>
             )}
           </ul>
@@ -77,7 +76,17 @@ export const AiVastuAnalysis = ({ propertyId }) => {
       
       <div className="mt-1">
         <h4 className="text-sm font-bold text-[#092B20] dark:text-[#F5F7F6] mb-1">Remedies</h4>
-        <p className="text-sm text-gray-600 dark:text-gray-400">{displayData.remedies || 'No specific remedies suggested.'}</p>
+        <div className="text-sm text-gray-600 dark:text-gray-400 flex flex-col gap-1">
+          {displayData.remedies && displayData.remedies.length > 0 ? (
+            displayData.remedies.map((remedy, i) => (
+              <div key={i} className="flex items-start">
+                <span className="mr-2 text-gray-400 mt-[2px]">•</span> {remedy}
+              </div>
+            ))
+          ) : (
+            <div className="italic">No specific remedies suggested.</div>
+          )}
+        </div>
       </div>
     </div>
   );

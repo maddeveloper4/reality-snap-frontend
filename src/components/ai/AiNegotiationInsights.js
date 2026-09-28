@@ -38,18 +38,22 @@ export const AiNegotiationInsights = ({ propertyId }) => {
       
       <div className="mb-4">
         <span className="bg-[#FFF4E5] text-[#D97706] text-[10px] font-bold uppercase tracking-wider px-3 py-1 rounded-full">
-          {displayData.leverage || 'N/A'}
+          {displayData.sellerMotivationIndex ? `${displayData.sellerMotivationIndex} Leverage` : 'N/A'}
         </span>
       </div>
 
       <div className="grid grid-cols-2 gap-4 mt-2 mb-6">
         <div>
           <div className="text-xs text-gray-500 dark:text-[#B4BFBA] mb-1">Target Offer</div>
-          <div className="text-lg font-bold text-[#092B20] dark:text-white">{displayData.targetOffer || '0'}</div>
+          <div className="text-lg font-bold text-[#092B20] dark:text-white">
+            {displayData.targetClosingPrice ? `₹${displayData.targetClosingPrice.toLocaleString()}` : '0'}
+          </div>
         </div>
         <div>
           <div className="text-xs text-gray-500 dark:text-[#B4BFBA] mb-1">Walk-away Price</div>
-          <div className="text-lg font-bold text-[#092B20] dark:text-white">{displayData.walkAwayPrice || '0'}</div>
+          <div className="text-lg font-bold text-[#092B20] dark:text-white">
+            {displayData.maximumWalkawayPrice ? `₹${displayData.maximumWalkawayPrice.toLocaleString()}` : '0'}
+          </div>
         </div>
       </div>
       
@@ -58,10 +62,14 @@ export const AiNegotiationInsights = ({ propertyId }) => {
       <div className="mt-1 space-y-3">
         <div>
           <h4 className="text-sm font-bold text-[#092B20] dark:text-[#F5F7F6] mb-1">Strategy</h4>
-          <p className="text-sm text-gray-600 dark:text-gray-400">{displayData.strategy || 'No specific strategy available.'}</p>
+          <p className="text-sm text-gray-600 dark:text-gray-400">
+            {displayData.negotiationTactics?.[0] || 'No specific strategy available.'}
+          </p>
         </div>
         <div>
-          <span className="text-sm font-bold text-[#0E9B00]">Potential Saving: {displayData.potentialSaving || '0'}</span>
+          <span className="text-sm font-bold text-[#0E9B00]">
+            Potential Saving: {displayData.potentialSavings ? `₹${displayData.potentialSavings.toLocaleString()}` : '0'}
+          </span>
         </div>
       </div>
     </div>

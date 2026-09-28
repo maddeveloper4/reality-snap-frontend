@@ -3,6 +3,8 @@ import { ArrowRight, Loader2, Bot, User } from 'lucide-react';
 import { aiAPI } from '@/services/api';
 import { useRouter } from 'next/router';
 import toast from 'react-hot-toast';
+import ReactMarkdown from 'react-markdown';
+import remarkGfm from 'remark-gfm';
 
 export const AiChatAssistant = ({ propertyId }) => {
   const [input, setInput] = useState('');
@@ -82,9 +84,13 @@ export const AiChatAssistant = ({ propertyId }) => {
             <div className={`text-sm rounded-xl p-4 max-w-[85%] ${
               msg.role === 'user' 
                 ? 'bg-[#0E9B00] text-white rounded-br-none' 
-                : 'bg-[#F5F7F6] dark:bg-slate-800 text-gray-800 dark:text-gray-200 rounded-bl-none'
+                : 'bg-[#F5F7F6] dark:bg-slate-800 text-gray-800 dark:text-gray-200 rounded-bl-none prose prose-sm dark:prose-invert max-w-none'
             }`}>
-              {msg.content}
+              {msg.role === 'user' ? (
+                msg.content
+              ) : (
+                <ReactMarkdown remarkPlugins={[remarkGfm]}>{msg.content}</ReactMarkdown>
+              )}
             </div>
           </div>
         ))}
