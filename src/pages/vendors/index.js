@@ -360,7 +360,7 @@ export default function VendorsPage() {
                           <span className="text-sm font-bold text-[#1D293D] dark:text-[#F5F7F6]">{num}</span>
                           <div className="flex gap-0.5">
                             {[...Array(5)].map((_, i) => (
-                              <Star key={i} size={14} className={i < num ? "fill-[#0E9B00] text-[#0E9B00]" : "fill-slate-200 text-slate-200"} />
+                              <Star key={i} size={14} className={i < num ? "fill-[#FFB800] text-[#FFB800]" : "fill-slate-200 text-slate-200"} />
                             ))}
                           </div>
                         </div>
@@ -536,7 +536,7 @@ export default function VendorsPage() {
                               className={`flex items-center gap-1.5 px-4 py-2.5 rounded-[12px] text-[13px] font-bold transition-colors ${isSelected ? 'bg-[#2B3C9B] text-white' : 'bg-[#F4F5F8] dark:bg-[#14223A] text-[#1D293D] dark:text-[#F5F7F6] hover:bg-[#EAECEF]'}`}
                             >
                               <span>{stars}</span>
-                              <div className="flex gap-0.5 text-[#0E9B00]">
+                              <div className="flex gap-0.5 text-[#FFB800]">
                                 {[...Array(stars)].map((_, i) => <Star key={i} className="fill-current" size={12} />)}
                               </div>
                             </button>
