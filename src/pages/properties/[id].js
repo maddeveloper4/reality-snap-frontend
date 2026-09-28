@@ -252,6 +252,9 @@ export default function PropertyDetailPage() {
             <div className="flex flex-col md:flex-row justify-between items-start md:items-center gap-4">
               <h1 className="text-[41.5px] font-bold text-[#1D293D] dark:text-[#F5F7F6] flex items-center gap-2">
                 {property.title}
+                {property.isVerified && (
+                  <CheckCircle className="text-[#0E9B00] flex-shrink-0" size={32} fill="currentColor" stroke="white" title="Verified Property" />
+                )}
               </h1>
               <div className="flex gap-3 shrink-0">
                 <button onClick={handleShare} className="flex items-center gap-2 px-4 py-2 bg-white dark:bg-[#14223A] border border-slate-200 dark:border-white/10 rounded-lg text-sm font-bold text-[#1D293D] dark:text-[#F5F7F6] hover:bg-slate-50 dark:hover:bg-[#1A2C4A] transition-colors shadow-sm">
