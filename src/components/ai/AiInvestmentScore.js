@@ -43,7 +43,7 @@ export const AiInvestmentScore = ({ propertyId }) => {
             <Badge>AI INSIGHT</Badge>
           </div>
           <div className="flex items-baseline gap-1 mt-3">
-            <span className="text-[40px] leading-none font-extrabold text-[#092B20] dark:text-white">{data.score || 82}</span>
+            <span className="text-[40px] leading-none font-extrabold text-[#092B20] dark:text-white">{data.score || 0}</span>
             <span className="text-lg font-medium text-gray-500 dark:text-[#B4BFBA]">/ 100</span>
           </div>
         </div>
@@ -52,19 +52,19 @@ export const AiInvestmentScore = ({ propertyId }) => {
           <h4 className="text-sm font-bold text-[#092B20] dark:text-[#F5F7F6] mb-2">Score Breakdown</h4>
           <div className="grid grid-cols-[1fr_1fr] gap-y-1.5 text-sm w-3/4">
             <div className="text-gray-500 dark:text-[#B4BFBA]">Location</div>
-            <div className="font-bold text-[#092B20] dark:text-white">{data.breakdown?.location || 88}</div>
+            <div className="font-bold text-[#092B20] dark:text-white">{data.breakdown?.location || 0}</div>
             
             <div className="text-gray-500 dark:text-[#B4BFBA]">Growth</div>
-            <div className="font-bold text-[#092B20] dark:text-white">{data.breakdown?.growth || 86}</div>
+            <div className="font-bold text-[#092B20] dark:text-white">{data.breakdown?.growth || 0}</div>
             
             <div className="text-gray-500 dark:text-[#B4BFBA]">Rental</div>
-            <div className="font-bold text-[#092B20] dark:text-white">{data.breakdown?.rental || 84}</div>
+            <div className="font-bold text-[#092B20] dark:text-white">{data.breakdown?.rental || 0}</div>
             
             <div className="text-gray-500 dark:text-[#B4BFBA]">Demand</div>
-            <div className="font-bold text-[#092B20] dark:text-white">{data.breakdown?.demand || 91}</div>
+            <div className="font-bold text-[#092B20] dark:text-white">{data.breakdown?.demand || 0}</div>
             
             <div className="text-gray-500 dark:text-[#B4BFBA]">Risk</div>
-            <div className="font-bold text-[#092B20] dark:text-white">{data.breakdown?.risk || 72}</div>
+            <div className="font-bold text-[#092B20] dark:text-white">{data.breakdown?.risk || 0}</div>
           </div>
         </div>
       </div>
@@ -73,7 +73,7 @@ export const AiInvestmentScore = ({ propertyId }) => {
       
       <div className="mt-1">
         <h4 className="text-sm font-bold text-[#092B20] dark:text-[#F5F7F6] mb-1">Recommendation</h4>
-        <p className="text-sm text-gray-600 dark:text-gray-400">{data.recommendation || 'Strong investment potential based on location, growth, rental demand and market signals.'}</p>
+        <p className="text-sm text-gray-600 dark:text-gray-400">{data.recommendation || 'No recommendation available.'}</p>
       </div>
     </div>
   );

@@ -29,15 +29,7 @@ export const AiNeighborhoodScore = ({ propertyId }) => {
     );
   }
 
-  const fallbackData = {
-    score: 88,
-    safety: 88,
-    lifestyle: 91,
-    connectivity: 84,
-    summary: "Schools, transit and retail are within convenient reach."
-  };
-
-  const displayData = data && Object.keys(data).length > 0 ? data : fallbackData;
+  const displayData = data && Object.keys(data).length > 0 ? data : {};
 
   return (
     <div className="bg-white dark:bg-[#14223A] border border-gray-200 dark:border-white/5 rounded-xl p-6 flex flex-col w-full h-full">
@@ -46,22 +38,22 @@ export const AiNeighborhoodScore = ({ propertyId }) => {
       
       <div className="mb-4">
         <span className="bg-[#ECFCE6] text-[#0E9B00] text-[10px] font-bold uppercase tracking-wider px-3 py-1 rounded-full">
-          {displayData.score || fallbackData.score} / 100
+          {displayData.score || 0} / 100
         </span>
       </div>
 
       <div className="grid grid-cols-3 gap-4 mt-2 mb-6">
         <div>
           <div className="text-xs text-gray-500 dark:text-[#B4BFBA] mb-1">Safety</div>
-          <div className="text-lg font-bold text-[#092B20] dark:text-white">{displayData.safety || fallbackData.safety}</div>
+          <div className="text-lg font-bold text-[#092B20] dark:text-white">{displayData.safety || 0}</div>
         </div>
         <div>
           <div className="text-xs text-gray-500 dark:text-[#B4BFBA] mb-1">Lifestyle</div>
-          <div className="text-lg font-bold text-[#092B20] dark:text-white">{displayData.lifestyle || fallbackData.lifestyle}</div>
+          <div className="text-lg font-bold text-[#092B20] dark:text-white">{displayData.lifestyle || 0}</div>
         </div>
         <div>
           <div className="text-xs text-gray-500 dark:text-[#B4BFBA] mb-1">Connectivity</div>
-          <div className="text-lg font-bold text-[#092B20] dark:text-white">{displayData.connectivity || fallbackData.connectivity}</div>
+          <div className="text-lg font-bold text-[#092B20] dark:text-white">{displayData.connectivity || 0}</div>
         </div>
       </div>
       
@@ -69,7 +61,7 @@ export const AiNeighborhoodScore = ({ propertyId }) => {
       
       <div className="mt-1">
         <h4 className="text-sm font-bold text-[#092B20] dark:text-[#F5F7F6] mb-1">Summary</h4>
-        <p className="text-sm text-gray-600 dark:text-gray-400">{displayData.summary || fallbackData.summary}</p>
+        <p className="text-sm text-gray-600 dark:text-gray-400">{displayData.summary || 'No summary available.'}</p>
       </div>
     </div>
   );
