@@ -512,11 +512,15 @@ export default function EditListingPage() {
               </div>
               <div>
                 <label className={labelClass}>City <span className="text-red-500">*</span></label>
-                <div className={lockedClass} title="This marketplace operates in Hyderabad only"><Lock size={13} /> {CITY}</div>
+                <input value={form.address.city} onChange={(e) => updateForm('address.city', e.target.value)} required placeholder="e.g. Hyderabad" className={inputClass} />
               </div>
               <div>
                 <label className={labelClass}>State <span className="text-red-500">*</span></label>
-                <div className={lockedClass}><Lock size={13} /> {STATE}</div>
+                <input value={form.address.state} onChange={(e) => updateForm('address.state', e.target.value)} required placeholder="e.g. Telangana" className={inputClass} />
+              </div>
+              <div>
+                <label className={labelClass}>Country <span className="text-red-500">*</span></label>
+                <input value={form.address.country || ''} onChange={(e) => updateForm('address.country', e.target.value)} required placeholder="e.g. India" className={inputClass} />
               </div>
               <div><label className={labelClass}>Pincode</label><input value={form.address.pincode} onChange={(e) => updateForm('address.pincode', e.target.value)} className={inputClass} /></div>
             <div><label className={labelClass}>Landmark</label><input value={form.address.landmark} onChange={(e) => updateForm('address.landmark', e.target.value)} className={inputClass} /></div>
