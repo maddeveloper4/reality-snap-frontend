@@ -11,7 +11,7 @@ export const AiRecommendedProperties = () => (
     <div className="space-y-3 mt-4">
       <div className="flex items-center justify-between border border-[#E0E6EA] bg-[#F8FAF9] rounded-xl p-3">
         <div className="flex items-center gap-3">
-          <div className="w-8 h-8 rounded-full bg-green-50 text-[#0E9B00] flex items-center justify-center font-bold text-xs">P</div>
+
           <div>
             <p className="font-bold text-sm text-[#092B20]">Skyline Residences</p>
             <p className="text-xs text-gray-500">₹1.25 Cr</p>
@@ -22,7 +22,7 @@ export const AiRecommendedProperties = () => (
       
       <div className="flex items-center justify-between border border-[#E0E6EA] bg-[#F8FAF9] rounded-xl p-3">
         <div className="flex items-center gap-3">
-          <div className="w-8 h-8 rounded-full bg-green-50 text-[#0E9B00] flex items-center justify-center font-bold text-xs">P</div>
+
           <div>
             <p className="font-bold text-sm text-[#092B20]">Green Valley Heights</p>
             <p className="text-xs text-gray-500">₹1.48 Cr</p>
@@ -33,7 +33,7 @@ export const AiRecommendedProperties = () => (
       
       <div className="flex items-center justify-between border border-[#E0E6EA] bg-[#F8FAF9] rounded-xl p-3">
         <div className="flex items-center gap-3">
-          <div className="w-8 h-8 rounded-full bg-green-50 text-[#0E9B00] flex items-center justify-center font-bold text-xs">P</div>
+
           <div>
             <p className="font-bold text-sm text-[#092B20]">Urban Crest</p>
             <p className="text-xs text-gray-500">₹1.62 Cr</p>
