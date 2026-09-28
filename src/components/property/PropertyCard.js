@@ -223,10 +223,13 @@ export default function PropertyCard({
       </div>
 
       <div className="flex flex-1 flex-col px-1 pt-3.5">
-        <Link href={link}>
+        <Link href={link} className="flex items-center gap-1.5 group">
           <h3 className="line-clamp-2 text-[20px] font-semibold leading-[30px] text-[#222222] dark:text-[#F5F7F6] transition group-hover:text-brand-600">
             {title}
           </h3>
+          {property.isVerified && (
+            <CheckCircle className="text-[#0E9B00] flex-shrink-0" size={18} fill="currentColor" stroke="white" title="Verified Property" />
+          )}
         </Link>
 
         {property.description ? (
