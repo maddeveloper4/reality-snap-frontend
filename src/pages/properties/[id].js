@@ -17,6 +17,17 @@ import PropertyContactCard from '@/components/property/PropertyContactCard';
 import PropertyAmenities from '@/components/property/PropertyAmenities';
 import PropertyQA from '@/components/property/PropertyQA';
 
+// AI Components
+import AiInvestmentScore from '@/components/ai/AiInvestmentScore';
+import AiGrowthPrediction from '@/components/ai/AiGrowthPrediction';
+import AiLegalRiskAnalysis from '@/components/ai/AiLegalRiskAnalysis';
+import AiPropertyValuation from '@/components/ai/AiPropertyValuation';
+import AiMarketTrends from '@/components/ai/AiMarketTrends';
+import AiEmiCalculator from '@/components/ai/AiEmiCalculator';
+import AiAffordabilityCalculator from '@/components/ai/AiAffordabilityCalculator';
+import AiRecommendedProperties from '@/components/ai/AiRecommendedProperties';
+import AiChatAssistant from '@/components/ai/AiChatAssistant';
+
 const DescBedIcon = ({ className }) => (
   <svg className={className} width="26" height="26" viewBox="0 0 26 26" fill="none" xmlns="http://www.w3.org/2000/svg">
     <g clipPath="url(#clip0_2867_20689)">
@@ -357,6 +368,22 @@ export default function PropertyDetailPage() {
                 </div>
               </div>
 
+              {/* AI Insights Section */}
+              <div className="pt-4 space-y-6">
+                <div className="flex items-center justify-between mb-2">
+                  <h3 className="text-[22px] font-bold text-[#1D293D] dark:text-[#F5F7F6]">AI Property Insights</h3>
+                </div>
+                <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
+                  <AiInvestmentScore propertyId={property._id} />
+                  <AiGrowthPrediction propertyId={property._id} />
+                  <AiPropertyValuation property={property} />
+                  <AiMarketTrends property={property} />
+                  <div className="md:col-span-2">
+                    <AiLegalRiskAnalysis propertyId={property._id} />
+                  </div>
+                </div>
+              </div>
+
               {/* Location Section */}
               <div className="pt-4">
                 <h3 className="text-[15px] font-extrabold text-[#1D293D] mb-4">Location:</h3>
@@ -395,7 +422,13 @@ export default function PropertyDetailPage() {
                   sending={sending}
                 />
               )}
+              
+              <AiChatAssistant propertyId={property._id} />
+              
               {!isLand && <PropertyAmenities amenities={property.amenities} />}
+              
+              <AiEmiCalculator />
+              <AiAffordabilityCalculator />
 
               {/* Download Brochure Button */}
               <button
@@ -430,6 +463,15 @@ export default function PropertyDetailPage() {
           </div>
         </div>
       )}
+
+      {/* AI Recommendations */}
+      <section className="bg-slate-50 dark:bg-slate-900 py-12 border-t border-slate-100 dark:border-white/5">
+        <div className="max-w-[1024px] mx-auto px-4 md:px-8">
+          <div className="w-full md:w-1/2 mx-auto">
+            <AiRecommendedProperties />
+          </div>
+        </div>
+      </section>
 
       {/* Similar Properties */}
       {similarProperties.length > 0 && (
