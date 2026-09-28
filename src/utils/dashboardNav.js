@@ -17,6 +17,7 @@ export function getDashboardLinks(role) {
       { href: '/dashboard', label: 'Overview', icon: BarChart2 },
       { href: '/dashboard/project', label: 'Create Project', icon: Plus },
       { href: '/dashboard/projects', label: 'My Projects', icon: List },
+      { href: '/dashboard/buyer-requirements', label: 'Buyer Requirements', icon: Users },
       { href: '/dashboard/leads', label: 'Leads & Inquiries', icon: Users },
       { href: '/dashboard/chat', label: 'Messages', icon: MessageSquare },
       { href: '/dashboard/reviews', label: 'Customer Reviews', icon: Star },
@@ -34,6 +35,7 @@ export function getDashboardLinks(role) {
       { href: '/dashboard', label: 'Overview', icon: BarChart2 },
       { href: '/dashboard/vendor-listing', label: 'Create Listing', icon: Plus },
       { href: '/dashboard/vendor-listings', label: 'My Listings', icon: List },
+      { href: '/dashboard/buyer-requirements', label: 'Buyer Requirements', icon: Users },
       { href: '/dashboard/leads', label: 'Leads & Inquiries', icon: Users },
       { href: '/dashboard/chat', label: 'Messages', icon: MessageSquare },
       { href: '/dashboard/reviews', label: 'Customer Reviews', icon: Star },
@@ -48,6 +50,8 @@ export function getDashboardLinks(role) {
   if (role === 'buyer') {
     return [
       { href: '/dashboard', label: 'Overview', icon: BarChart2 },
+      { href: '/dashboard/post-requirement', label: 'Post Requirement', icon: Plus },
+      { href: '/dashboard/buyer-requirements', label: 'My Requirements', icon: List },
       { href: '/dashboard/leads', label: 'My Leads & Inquiries', icon: Users },
       { href: '/dashboard/chat', label: 'Messages', icon: MessageSquare },
       { href: '/dashboard/reviews', label: 'My Reviews', icon: Star },
@@ -69,6 +73,7 @@ export function getDashboardLinks(role) {
     { href: '/dashboard/create-listing', label: 'Create Listing', icon: Plus },
     { href: '/dashboard/listings', label: 'My Listings', icon: List },
     { href: '/dashboard/auctions', label: 'My Auctions', icon: DollarSign },
+    { href: '/dashboard/buyer-requirements', label: 'Buyer Requirements', icon: Users },
     { href: '/dashboard/leads', label: 'Leads & Inquiries', icon: Users },
     { href: '/dashboard/chat', label: 'Messages', icon: MessageSquare },
     { href: '/dashboard/reviews', label: 'My Reviews', icon: Star },

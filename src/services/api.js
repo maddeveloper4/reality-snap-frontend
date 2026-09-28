@@ -755,3 +755,12 @@ export default api;
 export const healthAPI = {
   check: () => api.get('/health')
 };
+
+export const requirementAPI = {
+  create: (data) => api.post('/requirements', data),
+  getAll: (params) => api.get('/requirements', { params }),
+  getMy: (params) => api.get('/requirements/me', { params }),
+  update: (id, data) => api.patch(`/requirements/${id}`, data),
+  delete: (id) => api.delete(`/requirements/${id}`),
+  pitch: (id, data) => api.post(`/requirements/${id}/pitch`, data),
+};
