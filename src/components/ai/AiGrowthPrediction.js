@@ -67,7 +67,7 @@ export const AiGrowthPrediction = ({ propertyId }) => {
       </div>
       
       <div className="mt-auto pt-5">
-        <span className="text-xs font-bold bg-green-50 text-green-700 px-2 py-1 rounded">
+        <span className="text-xs font-bold bg-green-50 text-[#0E9B00] px-2.5 py-1 rounded-full">
           5Y Change +{data.fiveYearGrowthPercentage || 26.4}%
         </span>
       </div>

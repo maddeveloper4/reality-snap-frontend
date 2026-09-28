@@ -35,31 +35,44 @@ export const AiLegalRiskAnalysis = ({ propertyId }) => {
   return (
     <div className="bg-white dark:bg-[#14223A] border border-gray-200 dark:border-white/5 rounded-xl p-6 flex flex-col w-full h-full">
       <h3 className="text-lg font-bold text-gray-900 dark:text-[#F5F7F6]">AI Legal & Risk Analysis</h3>
-      <p className="text-sm text-gray-500 dark:text-[#B4BFBA] mb-3">AI-generated property risk summary and key legal checks.</p>
+      <p className="text-sm text-gray-500 dark:text-[#B4BFBA] mb-4">AI-generated property risk summary and key legal checks.</p>
       
-      <Badge>{data.riskLevel || 'Low Risk'}</Badge>
-      
-      <div className="grid grid-cols-2 gap-y-3 gap-x-8 text-sm mt-3 w-3/4">
-        <div className="flex justify-between"><span className="text-gray-500 dark:text-[#B4BFBA]">Title & Ownership</span><span className="font-bold text-gray-900 dark:text-white">{data.checks?.title || 'Clear'}</span></div>
-        <div className="flex justify-between"><span className="text-gray-500 dark:text-[#B4BFBA]">Encumbrance</span><span className="font-bold text-gray-900 dark:text-white">{data.checks?.encumbrance || 'No Issue'}</span></div>
-        <div className="flex justify-between"><span className="text-gray-500 dark:text-[#B4BFBA]">Documents</span><span className="font-bold text-gray-900 dark:text-white">{data.checks?.documents || 'Verified'}</span></div>
+      <div>
+        <Badge>{data.riskLevel || 'LOW RISK'}</Badge>
       </div>
       
-      <div className="mt-6">
+      <div className="grid grid-cols-[1fr_1fr] gap-y-2 mt-5 text-sm w-3/4">
+        <div className="text-gray-500 dark:text-[#B4BFBA]">Title & Ownership</div>
+        <div className="font-bold text-gray-900 dark:text-white">{data.checks?.title || 'Clear'}</div>
+        
+        <div className="text-gray-500 dark:text-[#B4BFBA]">Encumbrance</div>
+        <div className="font-bold text-gray-900 dark:text-white">{data.checks?.encumbrance || 'No Issue'}</div>
+        
+        <div className="text-gray-500 dark:text-[#B4BFBA]">Documents</div>
+        <div className="font-bold text-gray-900 dark:text-white">{data.checks?.documents || 'Verified'}</div>
+      </div>
+      
+      <hr className="my-5 border-gray-100 dark:border-white/10" />
+      
+      <div className="mt-1">
         <h4 className="text-sm font-bold text-gray-900 dark:text-[#F5F7F6] mb-1">Concerns</h4>
         <p className="text-sm text-gray-600 dark:text-gray-400 mb-4">{data.concerns || 'No major legal concerns identified from available records.'}</p>
         
         <h4 className="text-sm font-bold text-gray-900 dark:text-[#F5F7F6] mb-1">Clearances Needed</h4>
-        <ul className="text-sm text-gray-600 dark:text-gray-400 list-disc pl-4 space-y-1">
+        <div className="text-sm text-gray-600 dark:text-gray-400 flex flex-wrap items-center gap-x-4">
           {data.clearancesNeeded ? (
-            data.clearancesNeeded.map((c, i) => <li key={i}>{c}</li>)
+            data.clearancesNeeded.map((c, i) => (
+              <div key={i} className="flex items-center">
+                <span className="mr-2 text-gray-400">•</span> {c}
+              </div>
+            ))
           ) : (
             <>
-              <li>Title check</li>
-              <li>EC check</li>
+              <div className="flex items-center"><span className="mr-2 text-gray-400">•</span> Title check</div>
+              <div className="flex items-center"><span className="mr-2 text-gray-400">•</span> EC check</div>
             </>
           )}
-        </ul>
+        </div>
       </div>
     </div>
   );

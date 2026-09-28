@@ -14,7 +14,7 @@ export const AiRecommendedProperties = () => (
           <p className="font-bold text-sm text-gray-900">Skyline Residences</p>
           <p className="text-xs text-gray-500">₹1.25 Cr</p>
         </div>
-        <span className="text-[10px] font-bold text-green-700 bg-green-50 px-2 py-1 rounded-full">92% Match</span>
+        <span className="text-[10px] font-bold text-[#0E9B00] bg-green-50 px-2.5 py-1 rounded-full">92% Match</span>
       </div>
       
       <div className="flex items-center justify-between border-t border-gray-100 pt-4">
@@ -22,7 +22,7 @@ export const AiRecommendedProperties = () => (
           <p className="font-bold text-sm text-gray-900">Green Valley Heights</p>
           <p className="text-xs text-gray-500">₹1.68 Cr</p>
         </div>
-        <span className="text-[10px] font-bold text-green-700 bg-green-50 px-2 py-1 rounded-full">88% Match</span>
+        <span className="text-[10px] font-bold text-[#0E9B00] bg-green-50 px-2.5 py-1 rounded-full">88% Match</span>
       </div>
       
       <div className="flex items-center justify-between border-t border-gray-100 pt-4">
@@ -30,7 +30,7 @@ export const AiRecommendedProperties = () => (
           <p className="font-bold text-sm text-gray-900">Urban Crest</p>
           <p className="text-xs text-gray-500">₹1.82 Cr</p>
         </div>
-        <span className="text-[10px] font-bold text-green-700 bg-green-50 px-2 py-1 rounded-full">86% Match</span>
+        <span className="text-[10px] font-bold text-[#0E9B00] bg-green-50 px-2.5 py-1 rounded-full">86% Match</span>
       </div>
     </div>
   </div>

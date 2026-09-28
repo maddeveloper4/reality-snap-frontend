@@ -43,7 +43,7 @@ export const AiAffordabilityCalculator = () => (
     </div>
     
     <div className="flex items-center gap-4">
-      <span className="text-[10px] font-bold uppercase bg-green-50 text-green-700 px-2 py-1 rounded">Affordable: Yes</span>
+      <span className="text-[10px] font-bold uppercase bg-green-50 text-[#0E9B00] px-2.5 py-1 rounded-full">Affordable: Yes</span>
       <span className="text-sm font-bold text-gray-900">Recommended EMI ₹1.35L</span>
     </div>
   </div>
