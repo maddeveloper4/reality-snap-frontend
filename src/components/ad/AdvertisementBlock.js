@@ -1,6 +1,6 @@
 import React, { useEffect, useState } from 'react';
 import { adAPI } from '@/services/api';
-import { ExternalLink, Info } from 'lucide-react';
+import { ExternalLink, Info, X } from 'lucide-react';
 
 export default function AdvertisementBlock({ placement, className = '' }) {
   const [ad, setAd] = useState(null);
@@ -44,6 +44,55 @@ export default function AdvertisementBlock({ placement, className = '' }) {
       console.error('Failed to record click:', err);
     }
   };
+
+  if (placement === 'mobile_interstitial') {
+    return (
+      <div className="fixed inset-0 z-[9999] bg-black/90 flex flex-col items-center justify-center p-4 sm:hidden backdrop-blur-sm">
+        <button 
+          onClick={() => setAd(null)} 
+          className="absolute top-4 right-4 z-[10000] bg-white/20 text-white rounded-full p-2 hover:bg-white/40 transition-colors"
+        >
+          <X size={24} />
+        </button>
+        <div className="w-full max-w-sm relative flex flex-col rounded-xl overflow-hidden shadow-2xl">
+          <div className="absolute top-2 left-2 bg-yellow-400 text-yellow-900 text-[10px] uppercase font-bold px-2 py-1 rounded-md flex items-center gap-1 z-20 shadow-sm">
+            <Info size={12} /> {ad.sponsoredType ? `Ad: ${ad.sponsoredType}` : 'Sponsored'}
+          </div>
+          <a 
+            href={ad.targetUrl || ad.activeCreative?.targetUrl || '#'} 
+            target="_blank" 
+            rel="noopener noreferrer"
+            onClick={handleClick}
+            className="flex flex-col w-full h-[400px] bg-slate-100 dark:bg-[#101D33] relative group"
+          >
+            {!imageLoaded && (
+              <div className="absolute inset-0 flex flex-col items-center justify-center bg-slate-100 dark:bg-[#101D33] animate-pulse z-10">
+                <div className="w-8 h-8 border-4 border-brand-500 border-t-transparent rounded-full animate-spin mb-2"></div>
+                <span className="text-xs text-slate-500 dark:text-slate-400 font-medium">Loading Advertisement...</span>
+              </div>
+            )}
+            <img 
+              src={ad.imageUrl || ad.activeCreative?.imageUrl || 'https://via.placeholder.com/600x800?text=Advertisement'} 
+              alt={ad.title || ad.activeCreative?.title || 'Advertisement'} 
+              className={`w-full h-full object-cover transition-transform duration-500 ${imageLoaded ? 'opacity-100' : 'opacity-0'}`} 
+              onLoad={() => setImageLoaded(true)}
+              onError={(e) => {
+                setImageLoaded(true);
+                e.target.src = 'https://via.placeholder.com/600x800?text=Advertisement';
+              }}
+            />
+            <div className="absolute bottom-0 left-0 right-0 p-4 flex items-center justify-between bg-gradient-to-t from-black/80 to-transparent">
+              <h4 className="text-lg font-bold text-white truncate pr-4 drop-shadow-md">{ad.title || ad.activeCreative?.title}</h4>
+              <span className="text-white flex-shrink-0 bg-white/20 p-2 rounded-full backdrop-blur-md">
+                <ExternalLink size={20} />
+              </span>
+            </div>
+          </a>
+        </div>
+        <p className="text-white/60 text-xs mt-6">Advertisement - Will close automatically</p>
+      </div>
+    );
+  }
 
   return (
     <div className={`relative overflow-hidden rounded-xl bg-white shadow-sm border border-slate-200 group ${className}`}>

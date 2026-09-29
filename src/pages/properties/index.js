@@ -376,7 +376,13 @@ export default function PropertiesPage() {
         <div className="w-full mx-auto px-4 lg:px-6 xl:px-8">
           <div className="w-full mb-8">
             <AdvertisementBlock placement="hero_banner" />
+            {filters.locality && (
+              <div className="mt-6">
+                <AdvertisementBlock placement="locality_top" />
+              </div>
+            )}
           </div>
+          <AdvertisementBlock placement="mobile_interstitial" />
           <div className="flex flex-wrap items-center justify-between gap-3 mb-6">
             <div>
               <p className="text-sm font-semibold text-slate-900 dark:text-[#F5F7F6]">
