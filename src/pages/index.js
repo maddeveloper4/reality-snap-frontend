@@ -4,7 +4,7 @@ import { analyticsAPI, builderAPI, propertyAPI, contentAPI, magazineAPI, aiAPI }
 import { useAuth } from '@/context/AuthContext';
 
 import HeroSection from '@/components/home/HeroSection';
-import AdvertisementBlock from '@/components/ad/AdvertisementBlock';
+
 import MapPreviewSection from '@/components/home/MapPreviewSection';
 import RecommendedForYouSection from '@/components/home/RecommendedForYouSection';
 import NewDevelopmentsSection from '@/components/home/NewDevelopmentsSection';
