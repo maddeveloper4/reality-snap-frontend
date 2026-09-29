@@ -250,8 +250,9 @@ export default function PropertiesPage() {
     return { title: 'Properties for Sale', subtitle: 'Fulfill your dream home, step in the achievement of the city center and luxury housing to the fullest.' };
   };
   const heroData = getHeroText();
-  const searchLoc = filters.locality || filters.city || 'Santa Monica CA';
-  const heading = `${searchLoc} Real Estate & Homes For Sale`;
+  const searchLoc = filters.locality || filters.city || '';
+  const actionText = isRent ? 'For Rent' : 'For Sale';
+  const heading = searchLoc ? `${searchLoc} Real Estate & Homes ${actionText}` : `Real Estate & Homes ${actionText}`;
 
   return (
     <>

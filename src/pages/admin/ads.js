@@ -1,107 +1,394 @@
-import { Activity, TrendingUp, MousePointer, DollarSign } from 'lucide-react';
+import { Activity, TrendingUp, MousePointer, DollarSign, CheckCircle, XCircle, Trash2, PauseCircle, PlayCircle, Plus, ChevronDown, ExternalLink } from 'lucide-react';
 import React, { useEffect, useState } from 'react';
-import { adminAPI } from '@/services/api';
+import { useRouter } from 'next/router';
+import { adAPI } from '@/services/api';
 import { formatPrice } from '@/utils/cn';
+import Navbar from '@/components/layout/Navbar';
+import AdminSidebar from '@/components/layout/AdminSidebar';
 
 export default function AdminAds() {
+  const router = useRouter();
   const [overview, setOverview] = useState(null);
   const [loading, setLoading] = useState(true);
+  
+  const [ads, setAds] = useState([]);
+  const [adsLoading, setAdsLoading] = useState(true);
+  const [page, setPage] = useState(1);
+  const [isCreateModalOpen, setIsCreateModalOpen] = useState(false);
+  const [newAd, setNewAd] = useState({
+    title: '',
+    placement: 'hero_banner',
+    imageUrl: '',
+    targetUrl: '',
+    sponsoredType: 'banner',
+    propertyId: '',
+    projectId: '',
+    builderId: '',
+    startDate: '',
+    endDate: ''
+  });
+  const [isDropdownOpen, setIsDropdownOpen] = useState(false);
+
+  const openCreateModal = (type) => {
+    setNewAd({ ...newAd, sponsoredType: type });
+    setIsCreateModalOpen(true);
+    setIsDropdownOpen(false);
+  };
 
   useEffect(() => {
-    adminAPI.getAdminOverview()
+    fetchOverview();
+  }, []);
+
+  useEffect(() => {
+    if (router.isReady) {
+      fetchAds(1, router.query.type);
+    }
+  }, [router.isReady, router.query.type]);
+
+  const fetchOverview = () => {
+    setLoading(true);
+    adAPI.getAdminOverview()
       .then(res => setOverview(res.data?.data || res.data))
       .catch(err => console.error('Failed to load ad overview', err))
       .finally(() => setLoading(false));
-  }, []);
+  };
+
+  const fetchAds = (p = 1, type = null) => {
+    setAdsLoading(true);
+    const params = { page: p, limit: 50 };
+    if (type) params.type = type;
+    adAPI.getAdminAdsList(params)
+      .then(res => {
+        setAds(res.data?.data || []);
+      })
+      .catch(err => console.error('Failed to fetch ads', err))
+      .finally(() => setAdsLoading(false));
+  };
+
+  const updateStatus = async (id, status) => {
+    try {
+      await adAPI.updateStatus(id, status);
+      fetchAds(page);
+      fetchOverview();
+    } catch (err) {
+      console.error(err);
+      alert('Failed to update ad status');
+    }
+  };
+
+  const deleteAd = async (id) => {
+    if (!window.confirm('Are you sure you want to delete this ad?')) return;
+    try {
+      await adAPI.deleteCampaign(id);
+      fetchAds(page);
+      fetchOverview();
+    } catch (err) {
+      console.error(err);
+      alert('Failed to delete ad');
+    }
+  };
+
+  const handleCreateAd = async (e) => {
+    e.preventDefault();
+    try {
+      const payload = {
+        title: newAd.title,
+        placement: newAd.placement,
+        sponsoredType: newAd.sponsoredType,
+        imageUrl: newAd.imageUrl,
+        targetUrl: newAd.targetUrl,
+        startDate: newAd.startDate ? new Date(newAd.startDate) : new Date(),
+        endDate: new Date(newAd.endDate)
+      };
+
+      if (newAd.sponsoredType === 'property' && newAd.propertyId) payload.property = newAd.propertyId;
+      if (newAd.sponsoredType === 'project' && newAd.projectId) payload.project = newAd.projectId;
+      if (newAd.sponsoredType === 'builder' && newAd.builderId) payload.builder = newAd.builderId;
+
+      await adAPI.createCampaign(payload);
+      setIsCreateModalOpen(false);
+      setNewAd({ title: '', placement: 'hero_banner', imageUrl: '', targetUrl: '', sponsoredType: 'banner', propertyId: '', projectId: '', builderId: '', startDate: '', endDate: '' });
+      fetchAds(1, router.query.type);
+      fetchOverview();
+      alert('Campaign created successfully');
+    } catch (err) {
+      console.error(err);
+      alert('Failed to create campaign: ' + (err.response?.data?.message || err.message));
+    }
+  };
 
   return (
-    <div className="min-h-screen bg-slate-50 dark:bg-[#14223A] p-6 md:p-10">
-      <div className="max-w-6xl mx-auto">
-        <h1 className="text-2xl font-bold text-ink-900 dark:text-[#F5F7F6] mb-2">Advertisement Monetization</h1>
-        <p className="text-sm text-ink-400 mb-8">Platform-wide overview of active ad campaigns and revenue.</p>
-
-        {loading ? (
-          <div className="text-center py-20 text-slate-500 dark:text-[#B4BFBA]">Loading ad statistics...</div>
-        ) : overview ? (
-          <>
-            <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6 mb-8">
-              <div className="bg-white dark:bg-[#14223A] p-6 rounded-xl border border-slate-200 dark:border-white/5">
-                <div className="flex items-center gap-3 text-brand-600 mb-2">
-                  <Activity size={20} />
-                  <span className="font-medium text-slate-600 dark:text-[#B4BFBA]">Total Ads</span>
-                </div>
-                <div className="text-3xl font-bold text-slate-900 dark:text-[#F5F7F6]">
-                  {overview.totalAds || 0}
-                </div>
-                <div className="text-sm text-green-600 mt-2">{overview.activeAds || 0} currently active</div>
+    <div className="min-h-screen bg-slate-50 dark:bg-[var(--background)]">
+      <Navbar />
+      <div className="flex flex-col lg:flex-row">
+        <AdminSidebar />
+        <main className="flex-1 p-6 md:p-10">
+          <div className="max-w-6xl mx-auto relative">
+            <div className="flex flex-col md:flex-row md:items-center justify-between mb-8 gap-4">
+              <div>
+                <h1 className="text-2xl font-bold text-ink-900 dark:text-[#F5F7F6] mb-2">Advertisement Monetization</h1>
+                <p className="text-sm text-ink-400">Platform-wide overview of active advertisements and revenue.</p>
               </div>
-
-              <div className="bg-white dark:bg-[#14223A] p-6 rounded-xl border border-slate-200 dark:border-white/5">
-                <div className="flex items-center gap-3 text-blue-600 mb-2">
-                  <TrendingUp size={20} />
-                  <span className="font-medium text-slate-600 dark:text-[#B4BFBA]">Total Impressions</span>
-                </div>
-                <div className="text-3xl font-bold text-slate-900 dark:text-[#F5F7F6]">
-                  {overview.totalImpressionsAgg?.[0]?.totalImpressions?.toLocaleString() || 0}
-                </div>
-              </div>
-
-              <div className="bg-white dark:bg-[#14223A] p-6 rounded-xl border border-slate-200 dark:border-white/5">
-                <div className="flex items-center gap-3 text-purple-600 mb-2">
-                  <MousePointer size={20} />
-                  <span className="font-medium text-slate-600 dark:text-[#B4BFBA]">Total Clicks</span>
-                </div>
-                <div className="text-3xl font-bold text-slate-900 dark:text-[#F5F7F6]">
-                  {overview.totalImpressionsAgg?.[0]?.totalClicks?.toLocaleString() || 0}
-                </div>
-              </div>
-
-              <div className="bg-white dark:bg-[#14223A] p-6 rounded-xl border border-slate-200 dark:border-white/5">
-                <div className="flex items-center gap-3 text-emerald-600 mb-2">
-                  <DollarSign size={20} />
-                  <span className="font-medium text-slate-600 dark:text-[#B4BFBA]">Ad Revenue</span>
-                </div>
-                <div className="text-3xl font-bold text-slate-900 dark:text-[#F5F7F6]">
-                  {formatPrice(overview.totalImpressionsAgg?.[0]?.totalSpent || 0)}
-                </div>
+              <div className="relative">
+                <button 
+                  onClick={() => setIsDropdownOpen(!isDropdownOpen)} 
+                  className="flex items-center gap-2 px-4 py-2 bg-green-600 text-white rounded-lg hover:bg-green-700 font-medium transition"
+                >
+                  <Plus size={18} /> Create New <ChevronDown size={16} />
+                </button>
+                {isDropdownOpen && (
+                  <div className="absolute right-0 mt-2 w-56 bg-white dark:bg-[#14223A] rounded-xl shadow-lg border border-slate-100 dark:border-white/10 overflow-hidden z-20">
+                    <button type="button" onClick={() => openCreateModal('banner')} className="w-full text-left px-4 py-3 text-sm hover:bg-slate-50 dark:hover:bg-white/5 text-slate-700 dark:text-[#F5F7F6] border-b border-slate-100 dark:border-white/5">Banner Advertisement</button>
+                    <button type="button" onClick={() => openCreateModal('property')} className="w-full text-left px-4 py-3 text-sm hover:bg-slate-50 dark:hover:bg-white/5 text-slate-700 dark:text-[#F5F7F6] border-b border-slate-100 dark:border-white/5">Sponsored Property</button>
+                    <button type="button" onClick={() => openCreateModal('project')} className="w-full text-left px-4 py-3 text-sm hover:bg-slate-50 dark:hover:bg-white/5 text-slate-700 dark:text-[#F5F7F6] border-b border-slate-100 dark:border-white/5">Promotional Campaign</button>
+                    <button type="button" onClick={() => openCreateModal('builder')} className="w-full text-left px-4 py-3 text-sm hover:bg-slate-50 dark:hover:bg-white/5 text-slate-700 dark:text-[#F5F7F6]">Featured Listing</button>
+                  </div>
+                )}
               </div>
             </div>
 
-            <div className="bg-white dark:bg-[#14223A] rounded-xl border border-slate-200 dark:border-white/5 p-6">
-              <h2 className="text-lg font-semibold text-slate-900 dark:text-[#F5F7F6] mb-6">Placement Breakdown</h2>
-              {overview.placementBreakdown?.length > 0 ? (
-                <div className="space-y-4">
-                  {overview.placementBreakdown.map((placement, idx) => (
-                    <div key={idx} className="flex justify-between items-center border-b border-slate-100 dark:border-white/5 pb-4">
-                      <div className="capitalize font-medium text-slate-700 dark:text-[#F5F7F6]">
-                        {placement._id?.replace(/_/g, ' ') || 'Unknown'}
+            {loading ? (
+              <div className="text-center py-20 text-slate-500 dark:text-[#B4BFBA]">Loading ad statistics...</div>
+            ) : overview ? (
+              <>
+                <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6 mb-8">
+                  <div className="bg-white dark:bg-[#14223A] p-6 rounded-xl border border-slate-200 dark:border-white/5">
+                    <div className="flex items-center gap-3 text-brand-600 mb-2">
+                      <Activity size={20} />
+                      <span className="font-medium text-slate-600 dark:text-[#B4BFBA]">Total Ads</span>
+                    </div>
+                    <div className="text-3xl font-bold text-slate-900 dark:text-[#F5F7F6]">
+                      {overview.totalAds || 0}
+                    </div>
+                    <div className="text-sm text-green-600 mt-2">{overview.activeAds || 0} currently active</div>
+                  </div>
+
+                  <div className="bg-white dark:bg-[#14223A] p-6 rounded-xl border border-slate-200 dark:border-white/5">
+                    <div className="flex items-center gap-3 text-blue-600 mb-2">
+                      <TrendingUp size={20} />
+                      <span className="font-medium text-slate-600 dark:text-[#B4BFBA]">Total Impressions</span>
+                    </div>
+                    <div className="text-3xl font-bold text-slate-900 dark:text-[#F5F7F6]">
+                      {overview.totalImpressionsAgg?.[0]?.totalImpressions?.toLocaleString() || 0}
+                    </div>
+                  </div>
+
+                  <div className="bg-white dark:bg-[#14223A] p-6 rounded-xl border border-slate-200 dark:border-white/5">
+                    <div className="flex items-center gap-3 text-purple-600 mb-2">
+                      <MousePointer size={20} />
+                      <span className="font-medium text-slate-600 dark:text-[#B4BFBA]">Total Clicks</span>
+                    </div>
+                    <div className="text-3xl font-bold text-slate-900 dark:text-[#F5F7F6]">
+                      {overview.totalImpressionsAgg?.[0]?.totalClicks?.toLocaleString() || 0}
+                    </div>
+                  </div>
+
+                  <div className="bg-white dark:bg-[#14223A] p-6 rounded-xl border border-slate-200 dark:border-white/5">
+                    <div className="flex items-center gap-3 text-emerald-600 mb-2">
+                      <DollarSign size={20} />
+                      <span className="font-medium text-slate-600 dark:text-[#B4BFBA]">Ad Revenue</span>
+                    </div>
+                    <div className="text-3xl font-bold text-slate-900 dark:text-[#F5F7F6]">
+                      {formatPrice(overview.totalImpressionsAgg?.[0]?.totalSpent || 0)}
+                    </div>
+                  </div>
+                </div>
+
+                <div className="bg-white dark:bg-[#14223A] rounded-xl border border-slate-200 dark:border-white/5 p-6 mb-8">
+                  <h2 className="text-lg font-semibold text-slate-900 dark:text-[#F5F7F6] mb-6">Placement Breakdown</h2>
+                  {overview.placementBreakdown?.length > 0 ? (
+                    <div className="space-y-4">
+                      {overview.placementBreakdown.map((placement, idx) => (
+                        <div key={idx} className="flex justify-between items-center border-b border-slate-100 dark:border-white/5 pb-4">
+                          <div className="capitalize font-medium text-slate-700 dark:text-[#F5F7F6]">
+                            {placement._id?.replace(/_/g, ' ') || 'Unknown'}
+                          </div>
+                          <div className="flex items-center gap-8 text-sm">
+                            <div className="text-slate-500 dark:text-[#B4BFBA]">
+                              <span className="font-semibold text-slate-900 dark:text-[#F5F7F6]">{placement.activeCount}</span> Active
+                            </div>
+                            <div className="text-slate-500 dark:text-[#B4BFBA] w-24 text-right">
+                              <span className="font-semibold text-slate-900 dark:text-[#F5F7F6]">{placement.count}</span> Total
+                            </div>
+                          </div>
+                        </div>
+                      ))}
+                    </div>
+                  ) : (
+                    <p className="text-slate-500 dark:text-[#B4BFBA] text-sm">No placement data available.</p>
+                  )}
+                </div>
+
+                {/* Ad Moderation Table */}
+                <div className="bg-white dark:bg-[#14223A] rounded-xl border border-slate-200 dark:border-white/5 p-6">
+                  <h2 className="text-lg font-semibold text-slate-900 dark:text-[#F5F7F6] mb-6">Manage Campaigns</h2>
+                  
+                  <div className="overflow-x-auto">
+                    <table className="w-full text-left border-collapse">
+                      <thead>
+                        <tr className="border-b border-slate-200 dark:border-white/10 text-sm text-slate-500 dark:text-[#B4BFBA]">
+                          <th className="py-3 px-4 font-medium">Campaign</th>
+                          <th className="py-3 px-4 font-medium">Advertiser</th>
+                          <th className="py-3 px-4 font-medium">Status</th>
+                          <th className="py-3 px-4 font-medium">Performance</th>
+                          <th className="py-3 px-4 font-medium text-right">Actions</th>
+                        </tr>
+                      </thead>
+                      <tbody>
+                        {adsLoading ? (
+                          <tr><td colSpan="5" className="text-center py-8 text-slate-500">Loading campaigns...</td></tr>
+                        ) : ads.length === 0 ? (
+                          <tr><td colSpan="5" className="text-center py-8 text-slate-500">No campaigns found.</td></tr>
+                        ) : (
+                          ads.map(ad => (
+                            <tr key={ad._id} className="border-b border-slate-100 dark:border-white/5 hover:bg-slate-50 dark:hover:bg-white/5">
+                              <td className="py-3 px-4">
+                                <div className="flex items-center gap-1.5 font-medium text-slate-900 dark:text-[#F5F7F6]">
+                                  {ad.targetUrl ? (
+                                    <a href={ad.targetUrl} target="_blank" rel="noopener noreferrer" className="hover:text-brand-600 dark:hover:text-brand-400 flex items-center gap-1.5 transition">
+                                      {ad.title}
+                                      <ExternalLink size={14} className="opacity-50" />
+                                    </a>
+                                  ) : (
+                                    ad.title
+                                  )}
+                                </div>
+                                <div className="text-xs text-slate-500">{ad.placement}</div>
+                              </td>
+                              <td className="py-3 px-4">
+                                <div className="text-sm text-slate-900 dark:text-[#F5F7F6]">{ad.advertiser?.name || 'Unknown'}</div>
+                                <div className="text-xs text-slate-500">{ad.advertiser?.email}</div>
+                              </td>
+                              <td className="py-3 px-4">
+                                <span className={`px-2 py-1 text-xs font-medium rounded-full ${
+                                  ad.status === 'active' ? 'bg-green-100 text-green-700' :
+                                  ad.status === 'pending' ? 'bg-yellow-100 text-yellow-700' :
+                                  ad.status === 'rejected' ? 'bg-red-100 text-red-700' :
+                                  'bg-slate-100 text-slate-700'
+                                }`}>
+                                  {ad.status}
+                                </span>
+                              </td>
+                              <td className="py-3 px-4 text-sm">
+                                <div className="flex gap-4">
+                                  <span><strong className="text-slate-700 dark:text-[#F5F7F6]">{ad.impressions || 0}</strong> views</span>
+                                  <span><strong className="text-slate-700 dark:text-[#F5F7F6]">{ad.clicks || 0}</strong> clicks</span>
+                                </div>
+                              </td>
+                              <td className="py-3 px-4 text-right">
+                                <div className="flex justify-end gap-2">
+                                  {ad.status === 'pending' && (
+                                    <>
+                                      <button onClick={() => updateStatus(ad._id, 'active')} className="p-1.5 bg-green-50 text-green-600 rounded hover:bg-green-100" title="Approve">
+                                        <CheckCircle size={16} />
+                                      </button>
+                                      <button onClick={() => updateStatus(ad._id, 'rejected')} className="p-1.5 bg-red-50 text-red-600 rounded hover:bg-red-100" title="Reject">
+                                        <XCircle size={16} />
+                                      </button>
+                                    </>
+                                  )}
+                                  {ad.status === 'active' && (
+                                    <button onClick={() => updateStatus(ad._id, 'paused')} className="p-1.5 bg-yellow-50 text-yellow-600 rounded hover:bg-yellow-100" title="Pause">
+                                      <PauseCircle size={16} />
+                                    </button>
+                                  )}
+                                  {ad.status === 'paused' && (
+                                    <button onClick={() => updateStatus(ad._id, 'active')} className="p-1.5 bg-blue-50 text-blue-600 rounded hover:bg-blue-100" title="Resume">
+                                      <PlayCircle size={16} />
+                                    </button>
+                                  )}
+                                  <button onClick={() => deleteAd(ad._id)} className="p-1.5 bg-red-50 text-red-600 rounded hover:bg-red-100" title="Delete">
+                                    <Trash2 size={16} />
+                                  </button>
+                                </div>
+                              </td>
+                            </tr>
+                          ))
+                        )}
+                      </tbody>
+                    </table>
+                  </div>
+                </div>
+
+              </>
+            ) : (
+              <div className="text-center py-20 text-slate-500 dark:text-[#B4BFBA]">Failed to load overview data.</div>
+            )}
+
+            {isCreateModalOpen && (
+              <div className="fixed inset-0 z-[999] flex items-center justify-center bg-black/50 p-4">
+                <div className="bg-white dark:bg-[#14223A] rounded-xl w-full max-w-md p-6 max-h-[90vh] overflow-y-auto">
+                  <div className="flex justify-between items-center mb-4">
+                    <h2 className="text-xl font-semibold text-slate-900 dark:text-white">Create New Advertisement</h2>
+                    <button onClick={() => setIsCreateModalOpen(false)} className="text-slate-500 hover:text-slate-700"><XCircle size={24} /></button>
+                  </div>
+                  <form onSubmit={handleCreateAd} className="space-y-4">
+                    <div>
+                      <label className="block text-sm font-medium text-slate-700 dark:text-slate-300 mb-1">Title</label>
+                      <input required type="text" value={newAd.title} onChange={e => setNewAd({...newAd, title: e.target.value})} className="w-full border rounded-lg p-2.5 dark:bg-[#101D33] dark:border-white/10 dark:text-white focus:outline-brand-500" placeholder="e.g. Summer Sale Promo" />
+                    </div>
+                    <div>
+                      <label className="block text-sm font-medium text-slate-700 dark:text-slate-300 mb-1">Placement</label>
+                      <select required value={newAd.placement} onChange={e => setNewAd({...newAd, placement: e.target.value})} className="w-full border rounded-lg p-2.5 dark:bg-[#101D33] dark:border-white/10 dark:text-white focus:outline-brand-500">
+                        <option value="hero_banner">Hero Banner</option>
+                        <option value="sponsored_feed">Sponsored Feed</option>
+                        <option value="search_sidebar">Search Sidebar</option>
+                        <option value="mobile_interstitial">Mobile Interstitial</option>
+                        <option value="locality_top">Locality Top</option>
+                      </select>
+                    </div>
+                    <div>
+                      <label className="block text-sm font-medium text-slate-700 dark:text-slate-300 mb-1">Ad Type</label>
+                      <select required value={newAd.sponsoredType} onChange={e => setNewAd({...newAd, sponsoredType: e.target.value})} className="w-full border rounded-lg p-2.5 dark:bg-[#101D33] dark:border-white/10 dark:text-white focus:outline-brand-500">
+                        <option value="banner">Banner Advertisement</option>
+                        <option value="property">Sponsored Property</option>
+                        <option value="project">Promotional Campaign (Project)</option>
+                        <option value="builder">Featured Listing (Builder)</option>
+                      </select>
+                    </div>
+                    <div>
+                      <label className="block text-sm font-medium text-slate-700 dark:text-slate-300 mb-1">Image URL</label>
+                      <input required type="url" value={newAd.imageUrl} onChange={e => setNewAd({...newAd, imageUrl: e.target.value})} className="w-full border rounded-lg p-2.5 dark:bg-[#101D33] dark:border-white/10 dark:text-white focus:outline-brand-500" placeholder="https://example.com/banner.jpg" />
+                    </div>
+                    <div>
+                      <label className="block text-sm font-medium text-slate-700 dark:text-slate-300 mb-1">Target URL (On Click)</label>
+                      <input required type="url" value={newAd.targetUrl} onChange={e => setNewAd({...newAd, targetUrl: e.target.value})} className="w-full border rounded-lg p-2.5 dark:bg-[#101D33] dark:border-white/10 dark:text-white focus:outline-brand-500" placeholder="https://example.com/promo" />
+                    </div>
+                    {newAd.sponsoredType === 'property' && (
+                      <div>
+                        <label className="block text-sm font-medium text-slate-700 dark:text-slate-300 mb-1">Property ID (Optional)</label>
+                        <input type="text" value={newAd.propertyId} onChange={e => setNewAd({...newAd, propertyId: e.target.value})} className="w-full border rounded-lg p-2.5 dark:bg-[#101D33] dark:border-white/10 dark:text-white focus:outline-brand-500" placeholder="64b4c..." />
                       </div>
-                      <div className="flex items-center gap-8 text-sm">
-                        <div className="text-slate-500 dark:text-[#B4BFBA]">
-                          <span className="font-semibold text-slate-900 dark:text-[#F5F7F6]">{placement.activeCount}</span> Active
-                        </div>
-                        <div className="text-slate-500 dark:text-[#B4BFBA] w-24 text-right">
-                          <span className="font-semibold text-slate-900 dark:text-[#F5F7F6]">{placement.count}</span> Total
-                        </div>
+                    )}
+                    {newAd.sponsoredType === 'project' && (
+                      <div>
+                        <label className="block text-sm font-medium text-slate-700 dark:text-slate-300 mb-1">Project ID (Optional)</label>
+                        <input type="text" value={newAd.projectId} onChange={e => setNewAd({...newAd, projectId: e.target.value})} className="w-full border rounded-lg p-2.5 dark:bg-[#101D33] dark:border-white/10 dark:text-white focus:outline-brand-500" placeholder="64b4c..." />
+                      </div>
+                    )}
+                    {newAd.sponsoredType === 'builder' && (
+                      <div>
+                        <label className="block text-sm font-medium text-slate-700 dark:text-slate-300 mb-1">Builder ID (Optional)</label>
+                        <input type="text" value={newAd.builderId} onChange={e => setNewAd({...newAd, builderId: e.target.value})} className="w-full border rounded-lg p-2.5 dark:bg-[#101D33] dark:border-white/10 dark:text-white focus:outline-brand-500" placeholder="64b4c..." />
+                      </div>
+                    )}
+                    <div className="grid grid-cols-2 gap-4">
+                      <div>
+                        <label className="block text-sm font-medium text-slate-700 dark:text-slate-300 mb-1">Start Date (Optional)</label>
+                        <input type="date" value={newAd.startDate} onChange={e => setNewAd({...newAd, startDate: e.target.value})} className="w-full border rounded-lg p-2.5 dark:bg-[#101D33] dark:border-white/10 dark:text-white focus:outline-brand-500" />
+                      </div>
+                      <div>
+                        <label className="block text-sm font-medium text-slate-700 dark:text-slate-300 mb-1">End Date</label>
+                        <input required type="date" value={newAd.endDate} onChange={e => setNewAd({...newAd, endDate: e.target.value})} className="w-full border rounded-lg p-2.5 dark:bg-[#101D33] dark:border-white/10 dark:text-white focus:outline-brand-500" />
                       </div>
                     </div>
-                  ))}
+                    <button type="submit" className="w-full bg-green-600 text-white font-medium py-3 rounded-lg hover:bg-green-700 transition mt-6">Create Advertisement</button>
+                  </form>
                 </div>
-              ) : (
-                <p className="text-slate-500 dark:text-[#B4BFBA] text-sm">No placement data available.</p>
-              )}
-            </div>
-
-            <div className="mt-8 p-6 bg-brand-50 dark:bg-brand-900/20 border border-brand-100 dark:border-brand-800 rounded-xl text-center">
-              <p className="text-brand-700 dark:text-brand-400 font-medium">Note</p>
-              <p className="text-brand-600 dark:text-brand-300 text-sm mt-1">
-                Detailed ad moderation table will be added once the backend listing API is available.
-              </p>
-            </div>
-          </>
-        ) : (
-          <div className="text-center py-20 text-slate-500 dark:text-[#B4BFBA]">Failed to load overview data.</div>
-        )}
+              </div>
+            )}
+          </div>
+        </main>
       </div>
     </div>
   );

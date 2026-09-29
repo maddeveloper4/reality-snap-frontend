@@ -1,5 +1,5 @@
 'use client';
-import { Users, Shield, DollarSign, TrendingUp, BarChart2, FileText, Package, Settings, LogOut, Home, Grid, Briefcase, Layers, Mail, Activity, HelpCircle, Award, List, MessageSquare, HardDrive } from 'lucide-react';
+import { Users, Shield, DollarSign, TrendingUp, BarChart2, FileText, Package, Settings, LogOut, Home, Grid, Briefcase, Layers, Mail, Activity, HelpCircle, Award, List, MessageSquare, HardDrive, Megaphone } from 'lucide-react';
 import Link from 'next/link';
 import { useRouter } from 'next/router';
 import { useAuth } from '@/context/AuthContext';
@@ -59,6 +59,11 @@ export function getAdminLinks(user) {
   }
   if (hasPermission(user, 'content:manageBanners')) {
     links.push({ href: '/admin/newsletter', label: 'Newsletter', icon: Mail });
+    links.push({ href: '/admin/ads', label: 'Advertisement Management', icon: Megaphone });
+    links.push({ href: '/admin/ads?type=banner', label: 'Banner Advertisements', isSubItem: true });
+    links.push({ href: '/admin/ads?type=property', label: 'Sponsored Properties', isSubItem: true });
+    links.push({ href: '/admin/ads?type=project', label: 'Promotional Campaigns', isSubItem: true });
+    links.push({ href: '/admin/ads?type=builder', label: 'Featured Listings', isSubItem: true });
   }
   if (hasPermission(user, 'support:viewTickets')) {
     links.push({ href: '/admin/support', label: 'Support Tickets', icon: HelpCircle });
@@ -90,21 +95,28 @@ export default function AdminSidebar() {
       <aside className="w-64 shrink-0 h-[calc(100vh-64px)] sticky top-16 overflow-y-auto bg-white dark:bg-[#14223A] border-r border-ink-100 dark:border-white/10 p-4 hidden lg:block">
         <h2 className="text-xs font-semibold text-ink-300 uppercase tracking-wider mb-3 px-3">{t('Admin Panel')}</h2>
         <nav className="space-y-1">
-          {adminLinks.map(({ href, label, icon: Icon }) => (
+          {adminLinks.map(({ href, label, icon: Icon, isSubItem }) => (
             <Link
               key={href}
               href={href}
               aria-current={isActive(href) ? 'page' : undefined}
-              className={`group flex items-center gap-3 px-3 py-2.5 rounded-lg text-sm font-medium transition ${
-                isActive(href)
+              className={`group flex items-center gap-3 py-2.5 rounded-lg text-sm transition ${
+                isSubItem ? 'pl-9 pr-3' : 'px-3 font-medium'
+              } ${
+                isActive(href.split('?')[0]) && (!isSubItem || router.asPath === href)
                   ? 'bg-brand-50 dark:bg-brand-500/15 text-brand-600 dark:text-brand-400'
                   : 'text-ink-600 dark:text-[#B4BFBA] hover:bg-ink-50 dark:hover:bg-white dark:bg-[#101D33]'
               }`}
             >
-              <span className="transition-transform duration-300 ease-[cubic-bezier(0.34,1.56,0.64,1)] group-hover:-translate-y-1">
-                <Icon size={16} />
-              </span> 
-              {t(label)}
+              {!isSubItem && (
+                <span className="transition-transform duration-300 ease-[cubic-bezier(0.34,1.56,0.64,1)] group-hover:-translate-y-1">
+                  <Icon size={16} />
+                </span> 
+              )}
+              {isSubItem && (
+                <span className="text-xl leading-none mr-1 opacity-60">•</span>
+              )}
+              <span className={isSubItem ? 'italic' : ''}>{t(label)}</span>
             </Link>
           ))}
         </nav>
@@ -124,18 +136,22 @@ export default function AdminSidebar() {
         aria-label="Admin sections"
         className="lg:hidden sticky top-16 z-30 flex gap-2 overflow-x-auto scrollbar-hide border-b border-ink-100 dark:border-white/10 bg-[var(--background)]/95 backdrop-blur px-3 py-2"
       >
-        {adminLinks.map(({ href, label, icon: Icon }) => (
+        {adminLinks.map(({ href, label, icon: Icon, isSubItem }) => (
           <Link
             key={href}
             href={href}
             aria-current={isActive(href) ? 'page' : undefined}
-            className={`inline-flex shrink-0 items-center gap-1.5 rounded-full px-3 py-1.5 text-xs font-semibold transition ${
-              isActive(href)
+            className={`inline-flex shrink-0 items-center gap-1.5 rounded-full px-3 py-1.5 text-xs transition ${
+              isSubItem ? 'italic font-normal' : 'font-semibold'
+            } ${
+              isActive(href.split('?')[0]) && (!isSubItem || router.asPath === href)
                 ? 'bg-brand-500 text-white'
                 : 'bg-ink-50 dark:bg-white dark:bg-[#101D33] text-ink-600 dark:text-[#B4BFBA]'
             }`}
           >
-            <Icon size={13} /> {t(label)}
+            {!isSubItem && <Icon size={13} />}
+            {isSubItem && <span className="opacity-60">•</span>}
+            {t(label)}
           </Link>
         ))}
       </nav>
