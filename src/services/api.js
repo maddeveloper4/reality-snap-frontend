@@ -668,6 +668,9 @@ export const adAPI = {
   deleteCreative: (id, creativeId) => api.delete(`/ads/${id}/creatives/${creativeId}`),
   getAdminOverview: (params) => api.get('/ads/admin/overview', { params }),
   getAdminAdsList: (params) => api.get('/ads/admin/list', { params }),
+  approveAd: (id, data) => api.patch(`/ads/admin/${id}/approve`, data),
+  rejectAd: (id, data) => api.patch(`/ads/admin/${id}/reject`, data),
+  updatePriority: (id, data) => api.patch(`/ads/admin/${id}/priority`, data),
 };
 
 export const notificationsAPI = notificationAPI;

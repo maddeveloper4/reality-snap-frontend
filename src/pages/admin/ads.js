@@ -65,10 +65,35 @@ export default function AdminAds() {
       .finally(() => setAdsLoading(false));
   };
 
+  const approveAd = async (id) => {
+    try {
+      await adAPI.approveAd(id, { priority: 1 });
+      fetchAds(page, router.query.type);
+      fetchOverview();
+    } catch (err) {
+      console.error(err);
+      alert('Failed to approve ad');
+    }
+  };
+
+  const rejectAd = async (id) => {
+    const reason = window.prompt('Please provide a reason for rejecting this ad:');
+    if (!reason) return;
+    
+    try {
+      await adAPI.rejectAd(id, { reason });
+      fetchAds(page, router.query.type);
+      fetchOverview();
+    } catch (err) {
+      console.error(err);
+      alert('Failed to reject ad');
+    }
+  };
+
   const updateStatus = async (id, status) => {
     try {
       await adAPI.updateStatus(id, status);
-      fetchAds(page);
+      fetchAds(page, router.query.type);
       fetchOverview();
     } catch (err) {
       console.error(err);
@@ -262,7 +287,7 @@ export default function AdminAds() {
                               <td className="py-3 px-4">
                                 <span className={`px-2 py-1 text-xs font-medium rounded-full ${
                                   ad.status === 'active' ? 'bg-green-100 text-green-700' :
-                                  ad.status === 'pending' ? 'bg-yellow-100 text-yellow-700' :
+                                  ad.status === 'pending_approval' ? 'bg-yellow-100 text-yellow-700' :
                                   ad.status === 'rejected' ? 'bg-red-100 text-red-700' :
                                   'bg-slate-100 text-slate-700'
                                 }`}>
@@ -277,12 +302,12 @@ export default function AdminAds() {
                               </td>
                               <td className="py-3 px-4 text-right">
                                 <div className="flex justify-end gap-2">
-                                  {ad.status === 'pending' && (
+                                  {ad.status === 'pending_approval' && (
                                     <>
-                                      <button onClick={() => updateStatus(ad._id, 'active')} className="p-1.5 bg-green-50 text-green-600 rounded hover:bg-green-100" title="Approve">
+                                      <button onClick={() => approveAd(ad._id)} className="p-1.5 bg-green-50 text-green-600 rounded hover:bg-green-100" title="Approve">
                                         <CheckCircle size={16} />
                                       </button>
-                                      <button onClick={() => updateStatus(ad._id, 'rejected')} className="p-1.5 bg-red-50 text-red-600 rounded hover:bg-red-100" title="Reject">
+                                      <button onClick={() => rejectAd(ad._id)} className="p-1.5 bg-red-50 text-red-600 rounded hover:bg-red-100" title="Reject">
                                         <XCircle size={16} />
                                       </button>
                                     </>
