@@ -55,9 +55,9 @@ export default function AdvertisementBlock({ placement, className = '' }) {
         target="_blank" 
         rel="noopener noreferrer"
         onClick={handleClick}
-        className="block w-full h-full"
+        className="flex flex-col w-full h-full"
       >
-        <div className="w-full aspect-[21/9] md:aspect-[3/1] bg-slate-100 dark:bg-[#101D33] relative">
+        <div className="w-full flex-1 min-h-[200px] bg-slate-100 dark:bg-[#101D33] relative">
           {!imageLoaded && (
             <div className="absolute inset-0 flex flex-col items-center justify-center bg-slate-100 dark:bg-[#101D33] animate-pulse z-10">
               <div className="w-8 h-8 border-4 border-brand-500 border-t-transparent rounded-full animate-spin mb-2"></div>

@@ -402,7 +402,7 @@ export default function PropertiesPage() {
           <div className="flex flex-col lg:flex-row gap-6 items-start">
             {/* Sticky Filter Card */}
             {showFilters && (
-              <div className="w-full lg:w-[260px] shrink-0 lg:sticky top-6 self-start">
+              <div className="w-full lg:w-[260px] shrink-0 lg:sticky top-6 self-start flex flex-col gap-6">
                 <PropertyFiltersPanel filters={filters} setFilters={setFilters} handleFilter={handleFilter} showFilters={showFilters} />
               </div>
             )}
@@ -439,6 +439,7 @@ export default function PropertiesPage() {
                     onToggleSave={handleToggleSave}
                   />
                 ))}
+                <AdvertisementBlock placement="search_sidebar" className="sm:col-span-1 md:col-span-2 lg:col-span-2 h-full min-h-[250px]" />
               </div>
 
               <div className="flex justify-center items-center gap-2 mt-12 mb-8">
