@@ -14,6 +14,7 @@ import PropertyFiltersPanel from '@/components/property/PropertyFiltersPanel';
 import PropertyMapView from '@/components/property/PropertyMapView';
 import MapFiltersSubheader from '@/components/property/MapFiltersSubheader';
 import MapPropertyCard from '@/components/property/MapPropertyCard';
+import AdvertisementBlock from '@/components/ad/AdvertisementBlock';
 
 const filterOptions = {
   sort: [{ value: 'newest', label: 'Newest First' }, { value: 'price_asc', label: 'Price: Low to High' }, { value: 'price_desc', label: 'Price: High to Low' }, { value: 'views', label: 'Most Popular' }],
@@ -424,6 +425,7 @@ export default function PropertiesPage() {
           ) : (
             <>
               <div className="grid sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-3 gap-6">
+                <AdvertisementBlock placement="sponsored_feed" className="sm:col-span-2 md:col-span-3 lg:col-span-3" />
                 {properties.map((property) => (
                   <PropertyCard
                     key={property._id}

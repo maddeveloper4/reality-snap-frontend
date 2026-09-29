@@ -1,6 +1,7 @@
 import { Activity, TrendingUp, MousePointer, DollarSign, CheckCircle, XCircle, Trash2, PauseCircle, PlayCircle, Plus, ChevronDown, ExternalLink } from 'lucide-react';
 import React, { useEffect, useState } from 'react';
 import { useRouter } from 'next/router';
+import Link from 'next/link';
 import { adAPI } from '@/services/api';
 import { formatPrice } from '@/utils/cn';
 import Navbar from '@/components/layout/Navbar';
@@ -36,18 +37,25 @@ export default function AdminAds() {
   };
 
   useEffect(() => {
-    fetchOverview();
-  }, []);
-
-  useEffect(() => {
     if (router.isReady) {
       fetchAds(1, router.query.type);
+      fetchOverview();
     }
   }, [router.isReady, router.query.type]);
 
+  const getPageTitle = () => {
+    switch (router.query.type) {
+      case 'banner': return 'Banner Advertisements';
+      case 'property': return 'Sponsored Properties';
+      case 'project': return 'Promotional Campaigns';
+      case 'builder': return 'Featured Listings';
+      default: return 'Advertisement Monetization';
+    }
+  };
+
   const fetchOverview = () => {
     setLoading(true);
-    adAPI.getAdminOverview()
+    adAPI.getAdminOverview({ type: router.query.type })
       .then(res => setOverview(res.data?.data || res.data))
       .catch(err => console.error('Failed to load ad overview', err))
       .finally(() => setLoading(false));
@@ -151,24 +159,18 @@ export default function AdminAds() {
           <div className="max-w-6xl mx-auto relative">
             <div className="flex flex-col md:flex-row md:items-center justify-between mb-8 gap-4">
               <div>
-                <h1 className="text-2xl font-bold text-ink-900 dark:text-[#F5F7F6] mb-2">Advertisement Monetization</h1>
-                <p className="text-sm text-ink-400">Platform-wide overview of active advertisements and revenue.</p>
+                <h1 className="text-2xl font-bold text-ink-900 dark:text-[#F5F7F6] mb-2">{getPageTitle()}</h1>
+                <p className="text-sm text-ink-400">
+                  {router.query.type ? `Manage your ${getPageTitle().toLowerCase()} and view performance metrics.` : 'Platform-wide overview of active advertisements and revenue.'}
+                </p>
               </div>
               <div className="relative">
                 <button 
-                  onClick={() => setIsDropdownOpen(!isDropdownOpen)} 
-                  className="flex items-center gap-2 px-4 py-2 bg-green-600 text-white rounded-lg hover:bg-green-700 font-medium transition"
+                  onClick={() => openCreateModal(router.query.type || 'banner')} 
+                  className="flex items-center gap-2 px-4 py-2 bg-brand-600 text-white rounded-lg hover:bg-brand-700 font-medium transition"
                 >
-                  <Plus size={18} /> Create New <ChevronDown size={16} />
+                  <Plus size={18} /> Create {router.query.type ? getPageTitle().replace(/s$/, '') : 'New'}
                 </button>
-                {isDropdownOpen && (
-                  <div className="absolute right-0 mt-2 w-56 bg-white dark:bg-[#14223A] rounded-xl shadow-lg border border-slate-100 dark:border-white/10 overflow-hidden z-20">
-                    <button type="button" onClick={() => openCreateModal('banner')} className="w-full text-left px-4 py-3 text-sm hover:bg-slate-50 dark:hover:bg-white/5 text-slate-700 dark:text-[#F5F7F6] border-b border-slate-100 dark:border-white/5">Banner Advertisement</button>
-                    <button type="button" onClick={() => openCreateModal('property')} className="w-full text-left px-4 py-3 text-sm hover:bg-slate-50 dark:hover:bg-white/5 text-slate-700 dark:text-[#F5F7F6] border-b border-slate-100 dark:border-white/5">Sponsored Property</button>
-                    <button type="button" onClick={() => openCreateModal('project')} className="w-full text-left px-4 py-3 text-sm hover:bg-slate-50 dark:hover:bg-white/5 text-slate-700 dark:text-[#F5F7F6] border-b border-slate-100 dark:border-white/5">Promotional Campaign</button>
-                    <button type="button" onClick={() => openCreateModal('builder')} className="w-full text-left px-4 py-3 text-sm hover:bg-slate-50 dark:hover:bg-white/5 text-slate-700 dark:text-[#F5F7F6]">Featured Listing</button>
-                  </div>
-                )}
               </div>
             </div>
 
@@ -194,7 +196,7 @@ export default function AdminAds() {
                       <span className="font-medium text-slate-600 dark:text-[#B4BFBA]">Total Impressions</span>
                     </div>
                     <div className="text-3xl font-bold text-slate-900 dark:text-[#F5F7F6]">
-                      {overview.totalImpressionsAgg?.[0]?.totalImpressions?.toLocaleString() || 0}
+                      {overview.totalImpressions?.toLocaleString() || 0}
                     </div>
                   </div>
 
@@ -204,7 +206,7 @@ export default function AdminAds() {
                       <span className="font-medium text-slate-600 dark:text-[#B4BFBA]">Total Clicks</span>
                     </div>
                     <div className="text-3xl font-bold text-slate-900 dark:text-[#F5F7F6]">
-                      {overview.totalImpressionsAgg?.[0]?.totalClicks?.toLocaleString() || 0}
+                      {overview.totalClicks?.toLocaleString() || 0}
                     </div>
                   </div>
 
@@ -214,10 +216,37 @@ export default function AdminAds() {
                       <span className="font-medium text-slate-600 dark:text-[#B4BFBA]">Ad Revenue</span>
                     </div>
                     <div className="text-3xl font-bold text-slate-900 dark:text-[#F5F7F6]">
-                      {formatPrice(overview.totalImpressionsAgg?.[0]?.totalSpent || 0)}
+                      {formatPrice(overview.totalRevenueSpent || 0)}
                     </div>
                   </div>
                 </div>
+
+                {!router.query.type && overview.typeBreakdown && overview.typeBreakdown.length > 0 && (
+                  <div className="bg-white dark:bg-[#14223A] rounded-xl border border-slate-200 dark:border-white/5 p-6 mb-8">
+                    <h2 className="text-lg font-semibold text-slate-900 dark:text-[#F5F7F6] mb-6">Category Breakdown</h2>
+                    <div className="space-y-4">
+                      {overview.typeBreakdown.map((typeObj, idx) => (
+                        <div key={idx} className="flex justify-between items-center border-b border-slate-100 dark:border-white/5 pb-4">
+                          <div className="capitalize font-medium text-slate-700 dark:text-[#F5F7F6]">
+                            {typeObj._id === 'banner' ? 'Banner Advertisements' : 
+                             typeObj._id === 'property' ? 'Sponsored Properties' : 
+                             typeObj._id === 'project' ? 'Promotional Campaigns' : 
+                             typeObj._id === 'builder' ? 'Featured Listings' : 
+                             typeObj._id || 'Unknown'}
+                          </div>
+                          <div className="flex items-center gap-8 text-sm">
+                            <div className="text-slate-500 dark:text-[#B4BFBA]">
+                              <span className="font-semibold text-slate-900 dark:text-[#F5F7F6]">{typeObj.activeCount}</span> Active
+                            </div>
+                            <div className="text-slate-500 dark:text-[#B4BFBA]">
+                              <span className="font-semibold text-slate-900 dark:text-[#F5F7F6]">{typeObj.count}</span> Total
+                            </div>
+                          </div>
+                        </div>
+                      ))}
+                    </div>
+                  </div>
+                )}
 
                 <div className="bg-white dark:bg-[#14223A] rounded-xl border border-slate-200 dark:border-white/5 p-6 mb-8">
                   <h2 className="text-lg font-semibold text-slate-900 dark:text-[#F5F7F6] mb-6">Placement Breakdown</h2>
@@ -246,13 +275,13 @@ export default function AdminAds() {
 
                 {/* Ad Moderation Table */}
                 <div className="bg-white dark:bg-[#14223A] rounded-xl border border-slate-200 dark:border-white/5 p-6">
-                  <h2 className="text-lg font-semibold text-slate-900 dark:text-[#F5F7F6] mb-6">Manage Campaigns</h2>
+                  <h2 className="text-lg font-semibold text-slate-900 dark:text-[#F5F7F6] mb-6">Manage {router.query.type ? getPageTitle() : 'Advertisements'}</h2>
                   
                   <div className="overflow-x-auto">
                     <table className="w-full text-left border-collapse">
                       <thead>
                         <tr className="border-b border-slate-200 dark:border-white/10 text-sm text-slate-500 dark:text-[#B4BFBA]">
-                          <th className="py-3 px-4 font-medium">Campaign</th>
+                          <th className="py-3 px-4 font-medium">Advertisement</th>
                           <th className="py-3 px-4 font-medium">Advertiser</th>
                           <th className="py-3 px-4 font-medium">Status</th>
                           <th className="py-3 px-4 font-medium">Performance</th>
@@ -261,19 +290,19 @@ export default function AdminAds() {
                       </thead>
                       <tbody>
                         {adsLoading ? (
-                          <tr><td colSpan="5" className="text-center py-8 text-slate-500">Loading campaigns...</td></tr>
+                          <tr><td colSpan="5" className="text-center py-8 text-slate-500">Loading advertisements...</td></tr>
                         ) : ads.length === 0 ? (
-                          <tr><td colSpan="5" className="text-center py-8 text-slate-500">No campaigns found.</td></tr>
+                          <tr><td colSpan="5" className="text-center py-8 text-slate-500">No advertisements found.</td></tr>
                         ) : (
                           ads.map(ad => (
                             <tr key={ad._id} className="border-b border-slate-100 dark:border-white/5 hover:bg-slate-50 dark:hover:bg-white/5">
                               <td className="py-3 px-4">
                                 <div className="flex items-center gap-1.5 font-medium text-slate-900 dark:text-[#F5F7F6]">
                                   {ad.targetUrl ? (
-                                    <a href={ad.targetUrl} target="_blank" rel="noopener noreferrer" className="hover:text-brand-600 dark:hover:text-brand-400 flex items-center gap-1.5 transition">
+                                    <Link href={ad.targetUrl} className="hover:text-brand-600 dark:hover:text-brand-400 flex items-center gap-1.5 transition">
                                       {ad.title}
                                       <ExternalLink size={14} className="opacity-50" />
-                                    </a>
+                                    </Link>
                                   ) : (
                                     ad.title
                                   )}
@@ -362,15 +391,7 @@ export default function AdminAds() {
                         <option value="locality_top">Locality Top</option>
                       </select>
                     </div>
-                    <div>
-                      <label className="block text-sm font-medium text-slate-700 dark:text-slate-300 mb-1">Ad Type</label>
-                      <select required value={newAd.sponsoredType} onChange={e => setNewAd({...newAd, sponsoredType: e.target.value})} className="w-full border rounded-lg p-2.5 dark:bg-[#101D33] dark:border-white/10 dark:text-white focus:outline-brand-500">
-                        <option value="banner">Banner Advertisement</option>
-                        <option value="property">Sponsored Property</option>
-                        <option value="project">Promotional Campaign (Project)</option>
-                        <option value="builder">Featured Listing (Builder)</option>
-                      </select>
-                    </div>
+
                     <div>
                       <label className="block text-sm font-medium text-slate-700 dark:text-slate-300 mb-1">Image URL</label>
                       <input required type="url" value={newAd.imageUrl} onChange={e => setNewAd({...newAd, imageUrl: e.target.value})} className="w-full border rounded-lg p-2.5 dark:bg-[#101D33] dark:border-white/10 dark:text-white focus:outline-brand-500" placeholder="https://example.com/banner.jpg" />

@@ -95,28 +95,35 @@ export default function AdminSidebar() {
       <aside className="w-64 shrink-0 h-[calc(100vh-64px)] sticky top-16 overflow-y-auto bg-white dark:bg-[#14223A] border-r border-ink-100 dark:border-white/10 p-4 hidden lg:block">
         <h2 className="text-xs font-semibold text-ink-300 uppercase tracking-wider mb-3 px-3">{t('Admin Panel')}</h2>
         <nav className="space-y-1">
-          {adminLinks.map(({ href, label, icon: Icon, isSubItem }) => (
+          {adminLinks.map(({ href, label, icon: Icon, isSubItem, tag }) => (
             <Link
               key={href}
               href={href}
               aria-current={isActive(href) ? 'page' : undefined}
-              className={`group flex items-center gap-3 py-2.5 rounded-lg text-sm transition ${
-                isSubItem ? 'pl-9 pr-3' : 'px-3 font-medium'
+              className={`group flex items-center py-2.5 rounded-lg text-sm transition ${
+                isSubItem ? 'pl-9 pr-3 gap-2' : 'px-3 gap-3 font-medium'
               } ${
                 isActive(href.split('?')[0]) && (!isSubItem || router.asPath === href)
                   ? 'bg-brand-50 dark:bg-brand-500/15 text-brand-600 dark:text-brand-400'
                   : 'text-ink-600 dark:text-[#B4BFBA] hover:bg-ink-50 dark:hover:bg-white dark:bg-[#101D33]'
               }`}
             >
-              {!isSubItem && (
-                <span className="transition-transform duration-300 ease-[cubic-bezier(0.34,1.56,0.64,1)] group-hover:-translate-y-1">
-                  <Icon size={16} />
-                </span> 
+              <div className="flex items-center flex-1">
+                {!isSubItem && (
+                  <span className="transition-transform duration-300 ease-[cubic-bezier(0.34,1.56,0.64,1)] group-hover:-translate-y-1 mr-3">
+                    <Icon size={16} />
+                  </span> 
+                )}
+                {isSubItem && (
+                  <span className="text-xl leading-none mr-2 opacity-60">•</span>
+                )}
+                <span className={isSubItem ? 'italic' : ''}>{t(label)}</span>
+              </div>
+              {tag && (
+                <span className="ml-auto bg-yellow-400 text-yellow-900 text-[9px] font-bold px-1.5 py-0.5 rounded uppercase">
+                  {tag}
+                </span>
               )}
-              {isSubItem && (
-                <span className="text-xl leading-none mr-1 opacity-60">•</span>
-              )}
-              <span className={isSubItem ? 'italic' : ''}>{t(label)}</span>
             </Link>
           ))}
         </nav>
@@ -136,7 +143,7 @@ export default function AdminSidebar() {
         aria-label="Admin sections"
         className="lg:hidden sticky top-16 z-30 flex gap-2 overflow-x-auto scrollbar-hide border-b border-ink-100 dark:border-white/10 bg-[var(--background)]/95 backdrop-blur px-3 py-2"
       >
-        {adminLinks.map(({ href, label, icon: Icon, isSubItem }) => (
+        {adminLinks.map(({ href, label, icon: Icon, isSubItem, tag }) => (
           <Link
             key={href}
             href={href}
@@ -152,6 +159,11 @@ export default function AdminSidebar() {
             {!isSubItem && <Icon size={13} />}
             {isSubItem && <span className="opacity-60">•</span>}
             {t(label)}
+            {tag && (
+              <span className="ml-1 bg-yellow-400 text-yellow-900 text-[8px] font-bold px-1.5 py-0.5 rounded-full uppercase">
+                {tag}
+              </span>
+            )}
           </Link>
         ))}
       </nav>
