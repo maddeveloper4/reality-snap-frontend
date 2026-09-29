@@ -373,7 +373,9 @@ export default function AdminAds() {
               <div className="fixed inset-0 z-[999] flex items-center justify-center bg-black/50 p-4">
                 <div className="bg-white dark:bg-[#14223A] rounded-xl w-full max-w-md p-6 max-h-[90vh] overflow-y-auto">
                   <div className="flex justify-between items-center mb-4">
-                    <h2 className="text-xl font-semibold text-slate-900 dark:text-white">Create New Advertisement</h2>
+                    <h2 className="text-xl font-semibold text-slate-900 dark:text-white">
+                      Create {newAd.sponsoredType === 'banner' ? 'Banner Advertisement' : newAd.sponsoredType === 'property' ? 'Sponsored Property' : newAd.sponsoredType === 'project' ? 'Promotional Campaign' : newAd.sponsoredType === 'builder' ? 'Featured Listing' : 'New Advertisement'}
+                    </h2>
                     <button onClick={() => setIsCreateModalOpen(false)} className="text-slate-500 hover:text-slate-700"><XCircle size={24} /></button>
                   </div>
                   <form onSubmit={handleCreateAd} className="space-y-4">
@@ -428,7 +430,9 @@ export default function AdminAds() {
                         <input required type="date" value={newAd.endDate} onChange={e => setNewAd({...newAd, endDate: e.target.value})} className="w-full border rounded-lg p-2.5 dark:bg-[#101D33] dark:border-white/10 dark:text-white focus:outline-brand-500" />
                       </div>
                     </div>
-                    <button type="submit" className="w-full bg-green-600 text-white font-medium py-3 rounded-lg hover:bg-green-700 transition mt-6">Create Advertisement</button>
+                    <button type="submit" className="w-full bg-green-600 text-white font-medium py-3 rounded-lg hover:bg-green-700 transition mt-6">
+                      Create {newAd.sponsoredType === 'banner' ? 'Banner' : newAd.sponsoredType === 'property' ? 'Sponsored Property' : newAd.sponsoredType === 'project' ? 'Promotional Campaign' : newAd.sponsoredType === 'builder' ? 'Featured Listing' : 'Advertisement'}
+                    </button>
                   </form>
                 </div>
               </div>
