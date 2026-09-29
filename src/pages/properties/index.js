@@ -434,6 +434,14 @@ export default function PropertiesPage() {
             <>
               <div className="grid sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-3 gap-6">
                 <AdvertisementBlock placement="sponsored_feed" className="h-full min-h-[350px]" />
+                <AdvertisementBlock 
+                  placement={
+                    filters.propertyType?.toLowerCase().includes('commercial') ? 'commercial_feed' :
+                    filters.listingType === 'rent' ? 'rent_feed' : 
+                    'buy_feed'
+                  } 
+                  className="h-full min-h-[350px]" 
+                />
                 {properties.map((property) => (
                   <PropertyCard
                     key={property._id}

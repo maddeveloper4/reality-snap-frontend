@@ -46,7 +46,15 @@ export default function AdminAds() {
   }, [isCreateModalOpen, newAd.sponsoredType]);
 
   const openCreateModal = (type) => {
-    setNewAd({ ...newAd, sponsoredType: type });
+    setNewAd({ 
+      ...newAd, 
+      sponsoredType: type,
+      placement: type === 'property' ? 'buy_feed' : 'hero_banner',
+      propertyId: '',
+      title: '',
+      imageUrl: '',
+      targetUrl: ''
+    });
     setIsCreateModalOpen(true);
     setIsDropdownOpen(false);
   };
@@ -429,11 +437,23 @@ export default function AdminAds() {
                     <div>
                       <label className="block text-sm font-medium text-slate-700 dark:text-slate-300 mb-1">Placement</label>
                       <select required value={newAd.placement} onChange={e => setNewAd({...newAd, placement: e.target.value})} className="w-full border rounded-lg p-2.5 dark:bg-[#101D33] dark:border-white/10 dark:text-white focus:outline-brand-500">
-                        <option value="hero_banner">Hero Banner</option>
-                        <option value="sponsored_feed">Sponsored Feed</option>
-                        <option value="search_sidebar">Search Sidebar</option>
-                        <option value="mobile_interstitial">Mobile Interstitial</option>
-                        <option value="locality_top">Locality Top</option>
+                        {newAd.sponsoredType === 'property' ? (
+                          <>
+                            <option value="buy_feed">Buy Page Feed (Featured)</option>
+                            <option value="rent_feed">Rent Page Feed (Featured)</option>
+                            <option value="commercial_feed">Commercial Page Feed (Featured)</option>
+                            <option value="home_page">Home Page (Featured Properties)</option>
+                            <option value="similar_properties">Similar Properties (Detail Page)</option>
+                          </>
+                        ) : (
+                          <>
+                            <option value="hero_banner">Hero Banner</option>
+                            <option value="sponsored_feed">Sponsored Feed</option>
+                            <option value="search_sidebar">Search Sidebar</option>
+                            <option value="mobile_interstitial">Mobile Interstitial</option>
+                            <option value="locality_top">Locality Top</option>
+                          </>
+                        )}
                       </select>
                     </div>
 
@@ -462,10 +482,20 @@ export default function AdminAds() {
                     {newAd.sponsoredType === 'property' && (
                       <div>
                         <label className="block text-sm font-medium text-slate-700 dark:text-slate-300 mb-1">Property ID (Optional)</label>
-                        <input list="property-list" type="text" value={newAd.propertyId} onChange={e => setNewAd({...newAd, propertyId: e.target.value})} className="w-full border rounded-lg p-2.5 dark:bg-[#101D33] dark:border-white/10 dark:text-white focus:outline-brand-500" placeholder="Type to search or paste ID..." />
+                        <input 
+                          list="property-list" 
+                          type="text" 
+                          value={availableProperties.find(p => p._id === newAd.propertyId)?.title || newAd.propertyId} 
+                          onChange={e => {
+                            const selected = availableProperties.find(p => p.title === e.target.value);
+                            setNewAd({...newAd, propertyId: selected ? selected._id : e.target.value});
+                          }} 
+                          className="w-full border rounded-lg p-2.5 dark:bg-[#101D33] dark:border-white/10 dark:text-white focus:outline-brand-500" 
+                          placeholder="Type to search property name or paste ID..." 
+                        />
                         <datalist id="property-list">
                           {availableProperties.map(p => (
-                            <option key={p._id} value={p._id}>{p.title}</option>
+                            <option key={p._id} value={p.title} />
                           ))}
                         </datalist>
                       </div>
