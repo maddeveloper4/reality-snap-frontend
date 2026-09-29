@@ -49,7 +49,7 @@ export default function AdvertisementBlock({ placement, className = '' }) {
         <Info size={12} /> {ad.sponsoredType ? `Ad: ${ad.sponsoredType}` : 'Sponsored'}
       </div>
       <a 
-        href={ad.targetUrl} 
+        href={ad.targetUrl || ad.activeCreative?.targetUrl || '#'} 
         target="_blank" 
         rel="noopener noreferrer"
         onClick={handleClick}
@@ -57,13 +57,13 @@ export default function AdvertisementBlock({ placement, className = '' }) {
       >
         <div className="w-full aspect-[21/9] md:aspect-[3/1] bg-slate-100 relative">
           <img 
-            src={ad.imageUrl} 
-            alt={ad.title} 
+            src={ad.imageUrl || ad.activeCreative?.imageUrl || 'https://via.placeholder.com/1200x400?text=Advertisement'} 
+            alt={ad.title || ad.activeCreative?.title || 'Advertisement'} 
             className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500" 
           />
         </div>
         <div className="p-3 flex items-center justify-between bg-white dark:bg-[#14223A] border-t border-slate-100 dark:border-white/5">
-          <h4 className="text-sm font-medium text-slate-800 dark:text-slate-200 truncate pr-4">{ad.title}</h4>
+          <h4 className="text-sm font-medium text-slate-800 dark:text-slate-200 truncate pr-4">{ad.title || ad.activeCreative?.title}</h4>
           <span className="text-brand-600 dark:text-brand-400 flex-shrink-0 bg-brand-50 dark:bg-brand-500/10 p-1.5 rounded-full">
             <ExternalLink size={16} />
           </span>
