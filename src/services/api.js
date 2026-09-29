@@ -307,6 +307,7 @@ export const magazineAPI = {
   updateCategory: (id, data) => api.put(`/content/categories/${id}`, data),
   deleteCategory: (id) => api.delete(`/content/categories/${id}`),
   getPopularLocations: () => api.get('/content/locations/popular'),
+  getCities: () => api.get('/content/locations/cities'),
   suggestLocations: (params) => api.get('/content/locations/suggest', { params }),
   publish: (id) => api.post(`/content/${id}/publish`),
   putUpdate: (id, data) => api.put(`/content/${id}`, data),
@@ -643,6 +644,7 @@ export const contentAPI = {
   getFeatured: () => api.get('/content/featured'),
   getTrending: () => api.get('/content/trending'),
   getCategories: () => api.get('/content/categories'),
+  getCities: () => api.get('/content/locations/cities'),
 };
 
 export const adAPI = {
@@ -752,4 +754,13 @@ export default api;
 
 export const healthAPI = {
   check: () => api.get('/health')
+};
+
+export const requirementAPI = {
+  create: (data) => api.post('/requirements', data),
+  getAll: (params) => api.get('/requirements', { params }),
+  getMy: (params) => api.get('/requirements/me', { params }),
+  update: (id, data) => api.patch(`/requirements/${id}`, data),
+  delete: (id) => api.delete(`/requirements/${id}`),
+  pitch: (id, data) => api.post(`/requirements/${id}/pitch`, data),
 };

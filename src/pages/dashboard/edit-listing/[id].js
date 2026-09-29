@@ -4,7 +4,8 @@ import { useRouter } from 'next/router';
 import dynamic from 'next/dynamic';
 import { useAuth } from '@/context/AuthContext';
 import { propertyAPI, uploadAPI } from '@/services/api';
-import { HYDERABAD_LOCALITIES, CITY, STATE } from '@/utils/locations';
+import { HYDERABAD_LOCALITIES } from '@/utils/locations';
+import { Country, State, City } from 'country-state-city';
 import toast from 'react-hot-toast';
 
 import { HighlightLocationIcon, HighlightLayoutIcon, HighlightLuxuryIcon, HighlightCheckIcon, HighlightShieldIcon, HighlightZapIcon } from '@/components/property/HighlightIcons';
@@ -38,9 +39,16 @@ export default function EditListingPage() {
     listingType: 'sale', price: '', size: '', sizeUnit: 'sqft', bedrooms: '', bathrooms: '',
     balconies: '', floor: '', totalFloors: '', facing: '', age: '', possessionStatus: 'ready_to_move',
     furnishing: 'semi_furnished', parking: { covered: 0, open: 0 }, amenities: [], highlights: [],
-    address: { street: '', locality: '', city: CITY, state: STATE, pincode: '', landmark: '' },
+    address: { street: '', locality: '', city: '', state: '', country: '', pincode: '', landmark: '' },
     location: { coordinates: [0, 0] }, rawPolygonPoints: [], media: [], reraNumber: '', virtualTourUrl: '', ownershipDocument: ''
   });
+
+  const selectedCountryCode = Country.getAllCountries().find(c => c.name.toLowerCase() === form.address.country?.toLowerCase())?.isoCode;
+  const selectedStateCode = selectedCountryCode ? State.getStatesOfCountry(selectedCountryCode).find(s => s.name.toLowerCase() === form.address.state?.toLowerCase())?.isoCode : null;
+
+  const countriesList = Country.getAllCountries();
+  const statesList = selectedCountryCode ? State.getStatesOfCountry(selectedCountryCode) : [];
+  const citiesList = (selectedCountryCode && selectedStateCode) ? City.getCitiesOfState(selectedCountryCode, selectedStateCode) : [];
 
   const updateForm = (field, value) => {
     if (field.includes('.')) {
@@ -511,12 +519,19 @@ export default function EditListingPage() {
                 <datalist id="hyd-localities">{HYDERABAD_LOCALITIES.map((loc) => <option key={loc} value={loc} />)}</datalist>
               </div>
               <div>
-                <label className={labelClass}>City <span className="text-red-500">*</span></label>
-                <div className={lockedClass} title="This marketplace operates in Hyderabad only"><Lock size={13} /> {CITY}</div>
+                <label className={labelClass}>Country <span className="text-red-500">*</span></label>
+                <input list="countries-list" value={form.address.country || ''} onChange={(e) => updateForm('address.country', e.target.value)} required placeholder="e.g. India" className={inputClass} />
+                <datalist id="countries-list">{countriesList.map(c => <option key={c.isoCode} value={c.name} />)}</datalist>
               </div>
               <div>
                 <label className={labelClass}>State <span className="text-red-500">*</span></label>
-                <div className={lockedClass}><Lock size={13} /> {STATE}</div>
+                <input list="states-list" value={form.address.state} onChange={(e) => updateForm('address.state', e.target.value)} required placeholder="e.g. Telangana" className={inputClass} />
+                <datalist id="states-list">{statesList.map(s => <option key={s.isoCode} value={s.name} />)}</datalist>
+              </div>
+              <div>
+                <label className={labelClass}>City <span className="text-red-500">*</span></label>
+                <input list="cities-list" value={form.address.city} onChange={(e) => updateForm('address.city', e.target.value)} required placeholder="e.g. Hyderabad" className={inputClass} />
+                <datalist id="cities-list">{citiesList.map(c => <option key={c.name} value={c.name} />)}</datalist>
               </div>
               <div><label className={labelClass}>Pincode</label><input value={form.address.pincode} onChange={(e) => updateForm('address.pincode', e.target.value)} className={inputClass} /></div>
             <div><label className={labelClass}>Landmark</label><input value={form.address.landmark} onChange={(e) => updateForm('address.landmark', e.target.value)} className={inputClass} /></div>

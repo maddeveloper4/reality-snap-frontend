@@ -3,18 +3,29 @@ import { useState, useEffect } from 'react';
 import Link from 'next/link';
 import Head from 'next/head';
 import FloatingSearchBar from '@/components/common/FloatingSearchBar';
-import { builderAPI } from '@/services/api';
+import { builderAPI, contentAPI } from '@/services/api';
 
 export default function BuildersPage() {
   const [builders, setBuilders] = useState([]);
   const [loading, setLoading] = useState(true);
   const [search, setSearch] = useState('');
   const [selectedCity, setSelectedCity] = useState('');
+  const [citySuggestions, setCitySuggestions] = useState([]);
   const [page, setPage] = useState(1);
   const [totalPages, setTotalPages] = useState(1);
 
   useEffect(() => { setPage(1); }, [search, selectedCity]);
   useEffect(() => { fetchBuilders(); }, [search, selectedCity, page]);
+
+  // Fetch dynamic city suggestions on mount
+  useEffect(() => {
+    contentAPI.getCities()
+      .then(res => {
+        const uniqueCities = res.data?.data || [];
+        setCitySuggestions(uniqueCities);
+      })
+      .catch(err => console.error(err));
+  }, []);
 
   const fetchBuilders = async () => {
     setLoading(true);
@@ -58,7 +69,7 @@ export default function BuildersPage() {
 
                 {/* Inputs Container */}
                 <div className="flex-1 flex items-center border border-slate-300 dark:border-white/5 rounded-[8px] h-[54px] w-full">
-                  {/* City Dropdown */}
+                  {/* City Dropdown (Dynamic) */}
                   <div className="w-[140px] h-full relative border-r border-slate-300 dark:border-white/5 shrink-0">
                     <select
                       value={selectedCity}
@@ -66,9 +77,9 @@ export default function BuildersPage() {
                       className="w-full h-full appearance-none pl-6 pr-8 bg-transparent text-[16px] text-[#4B566B] dark:text-[#B4BFBA] font-bold focus:outline-none cursor-pointer"
                     >
                       <option value="" className="bg-white dark:bg-[#14223A] text-slate-900 dark:text-[#F5F7F6]">City</option>
-                      <option value="Hyderabad" className="bg-white dark:bg-[#14223A] text-slate-900 dark:text-[#F5F7F6]">Hyderabad</option>
-                      <option value="Bengaluru" className="bg-white dark:bg-[#14223A] text-slate-900 dark:text-[#F5F7F6]">Bengaluru</option>
-                      <option value="Mumbai" className="bg-white dark:bg-[#14223A] text-slate-900 dark:text-[#F5F7F6]">Mumbai</option>
+                      {citySuggestions.map((city, idx) => (
+                        <option key={idx} value={city} className="bg-white dark:bg-[#14223A] text-slate-900 dark:text-[#F5F7F6]">{city}</option>
+                      ))}
                     </select>
                     <ChevronDown className="absolute right-4 top-1/2 -translate-y-1/2 text-[#4B566B] dark:text-[#B4BFBA] pointer-events-none" size={20} />
                   </div>

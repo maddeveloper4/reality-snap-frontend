@@ -9,14 +9,14 @@ import PhoneInput from '@/components/common/PhoneInput';
 export default function ProfilePage() {
   const { user, updateUser, loading: authLoading } = useAuth();
   const router = useRouter();
-  const [form, setForm] = useState({ name: user?.name || '', phone: user?.phone || '' });
+  const [form, setForm] = useState({ name: user?.name || '', phone: user?.phone || '', bio: user?.bio || '', city: user?.city || '' });
   const [prefs, setPrefs] = useState(user?.preferences || { language: 'en', theme: 'system', notifications: true });
   const [loading, setLoading] = useState(false);
   const [uploadingAvatar, setUploadingAvatar] = useState(false);
 
   useEffect(() => {
     if (user) {
-      setForm({ name: user.name || '', phone: user.phone || '', avatar: user.avatar || '' });
+      setForm({ name: user.name || '', phone: user.phone || '', avatar: user.avatar || '', bio: user.bio || '', city: user.city || '' });
       setPrefs(user.preferences || { language: 'en', theme: 'system', notifications: true });
     }
   }, [user]);
@@ -118,6 +118,8 @@ export default function ProfilePage() {
           )}
           <div><label className="block text-sm font-medium text-slate-700 dark:text-[#B4BFBA] mb-1">Full Name</label><input value={form.name} onChange={(e) => setForm({ ...form, name: e.target.value })} className="w-full px-3 py-2.5 rounded-lg border border-slate-200 dark:border-white/5 bg-white dark:bg-[#14223A] text-sm" /></div>
           <div><label className="block text-sm font-medium text-slate-700 dark:text-[#B4BFBA] mb-1">Phone</label><PhoneInput value={form.phone} onChange={(value) => setForm({ ...form, phone: value })} className="[&_.PhoneInputInput]:w-full [&_.PhoneInputInput]:px-3 [&_.PhoneInputInput]:py-2.5 [&_.PhoneInputInput]:rounded-lg [&_.PhoneInputInput]:border [&_.PhoneInputInput]:border-slate-200 dark:[&_.PhoneInputInput]:border-white/5 [&_.PhoneInputInput]:bg-white dark:[&_.PhoneInputInput]:bg-[#14223A] [&_.PhoneInputInput]:text-sm" /></div>
+          <div><label className="block text-sm font-medium text-slate-700 dark:text-[#B4BFBA] mb-1">City</label><input value={form.city} onChange={(e) => setForm({ ...form, city: e.target.value })} placeholder="e.g. Hyderabad" className="w-full px-3 py-2.5 rounded-lg border border-slate-200 dark:border-white/5 bg-white dark:bg-[#14223A] text-sm" /></div>
+          <div><label className="block text-sm font-medium text-slate-700 dark:text-[#B4BFBA] mb-1">Bio</label><textarea value={form.bio} onChange={(e) => setForm({ ...form, bio: e.target.value })} rows={3} placeholder="Tell us a bit about yourself..." className="w-full px-3 py-2.5 rounded-lg border border-slate-200 dark:border-white/5 bg-white dark:bg-[#14223A] text-sm" /></div>
         </div>
       </div>
 

@@ -1,5 +1,6 @@
 import Head from 'next/head';
 import Link from 'next/link';
+import { ArrowLeft } from 'lucide-react';
 
 const LAST_UPDATED = 'June 1, 2026';
 
@@ -66,6 +67,10 @@ export default function CookiesPage() {
     <>
       <Head><title>Cookie Policy · Realto</title></Head>
       <div className="max-w-3xl mx-auto px-4 py-12">
+        <Link href="/" className="inline-flex items-center gap-2 text-sm font-medium text-slate-500 hover:text-slate-900 dark:text-[#B4BFBA] dark:hover:text-[#F5F7F6] mb-6 transition-colors">
+          <ArrowLeft size={16} />
+          Back to Home
+        </Link>
         <h1 className="text-3xl font-bold text-slate-900 dark:text-[#F5F7F6] mb-2">Cookie Policy</h1>
         <p className="text-sm text-slate-500 dark:text-[#B4BFBA] mb-10">Last updated: {LAST_UPDATED}</p>
 

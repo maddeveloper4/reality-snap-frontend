@@ -201,10 +201,15 @@ export default function MagazineViewerPage() {
 
         {/* Top Header */}
         <div className="flex justify-between items-center mb-6 print:hidden">
-           <Link href="/magazine" className="flex items-center gap-2 text-sm font-bold text-[#1D293D] dark:text-[#F5F7F6] hover:text-[#0E9B00] transition-colors">
-             <ArrowLeft size={16} /> Back
-           </Link>
+           <div className="flex items-center gap-4">
+             <Link href="/magazine" className="flex items-center gap-2 text-sm font-bold text-[#1D293D] dark:text-[#F5F7F6] hover:text-[#0E9B00] transition-colors">
+               <ArrowLeft size={16} /> Back
+             </Link>
+           </div>
            <div className="flex gap-2 items-center">
+             <span className="text-xs font-bold px-3 py-1.5 bg-[#0E9B00] text-white rounded-full shadow-sm mr-2 flex items-center justify-center">
+               v{article.version ? article.version.toFixed(1) : '1.0'}
+             </span>
              <LikeButton 
                targetType="magazine" 
                targetId={article._id || article.id || id} 
