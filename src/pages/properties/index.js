@@ -434,7 +434,7 @@ export default function PropertiesPage() {
           ) : (
             <>
               <div className="grid sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-3 gap-6">
-                <AdvertisementBlock placement="sponsored_feed" className="sm:col-span-2 md:col-span-3 lg:col-span-3" />
+                <AdvertisementBlock placement="sponsored_feed" className="h-full min-h-[350px]" />
                 {properties.map((property) => (
                   <PropertyCard
                     key={property._id}
@@ -445,7 +445,7 @@ export default function PropertiesPage() {
                     onToggleSave={handleToggleSave}
                   />
                 ))}
-                <AdvertisementBlock placement="search_sidebar" className="sm:col-span-1 md:col-span-2 lg:col-span-2 h-full min-h-[250px]" />
+                <AdvertisementBlock placement="search_sidebar" className="h-full min-h-[350px]" />
               </div>
 
               <div className="flex justify-center items-center gap-2 mt-12 mb-8">

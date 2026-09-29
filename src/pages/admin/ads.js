@@ -2,7 +2,7 @@ import { Activity, TrendingUp, MousePointer, DollarSign, CheckCircle, XCircle, T
 import React, { useEffect, useState } from 'react';
 import { useRouter } from 'next/router';
 import Link from 'next/link';
-import { adAPI, uploadAPI } from '@/services/api';
+import { adAPI, uploadAPI, propertyAPI } from '@/services/api';
 import { formatPrice } from '@/utils/cn';
 import toast from 'react-hot-toast';
 import Navbar from '@/components/layout/Navbar';
@@ -12,6 +12,7 @@ export default function AdminAds() {
   const router = useRouter();
   const [overview, setOverview] = useState(null);
   const [loading, setLoading] = useState(true);
+
   
   const [ads, setAds] = useState([]);
   const [adsLoading, setAdsLoading] = useState(true);
@@ -31,6 +32,18 @@ export default function AdminAds() {
   });
   const [isDropdownOpen, setIsDropdownOpen] = useState(false);
   const [uploadingImage, setUploadingImage] = useState(false);
+  const [availableProperties, setAvailableProperties] = useState([]);
+
+  useEffect(() => {
+    if (isCreateModalOpen && newAd.sponsoredType === 'property') {
+      propertyAPI.getAll({ limit: 100 }).then(res => {
+        let items = res.data?.data || res.data || [];
+        if (Array.isArray(items)) {
+          setAvailableProperties(items);
+        }
+      }).catch(console.error);
+    }
+  }, [isCreateModalOpen, newAd.sponsoredType]);
 
   const openCreateModal = (type) => {
     setNewAd({ ...newAd, sponsoredType: type });
@@ -449,7 +462,12 @@ export default function AdminAds() {
                     {newAd.sponsoredType === 'property' && (
                       <div>
                         <label className="block text-sm font-medium text-slate-700 dark:text-slate-300 mb-1">Property ID (Optional)</label>
-                        <input type="text" value={newAd.propertyId} onChange={e => setNewAd({...newAd, propertyId: e.target.value})} className="w-full border rounded-lg p-2.5 dark:bg-[#101D33] dark:border-white/10 dark:text-white focus:outline-brand-500" placeholder="64b4c..." />
+                        <input list="property-list" type="text" value={newAd.propertyId} onChange={e => setNewAd({...newAd, propertyId: e.target.value})} className="w-full border rounded-lg p-2.5 dark:bg-[#101D33] dark:border-white/10 dark:text-white focus:outline-brand-500" placeholder="Type to search or paste ID..." />
+                        <datalist id="property-list">
+                          {availableProperties.map(p => (
+                            <option key={p._id} value={p._id}>{p.title}</option>
+                          ))}
+                        </datalist>
                       </div>
                     )}
                     {newAd.sponsoredType === 'project' && (
