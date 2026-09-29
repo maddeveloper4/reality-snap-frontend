@@ -46,11 +46,11 @@ export default function AdvertisementBlock({ placement, className = '' }) {
   };
 
   if (placement === 'mobile_interstitial') {
-    return (
-      <div className="fixed inset-0 z-[9999] bg-black/90 flex flex-col items-center justify-center p-4 sm:hidden backdrop-blur-sm">
+    const modalContent = (
+      <div className="fixed inset-0 z-[999999] bg-black/90 flex flex-col items-center justify-center p-4 sm:hidden backdrop-blur-sm">
         <button 
           onClick={() => setAd(null)} 
-          className="absolute top-4 right-4 z-[10000] bg-white/20 text-white rounded-full p-2 hover:bg-white/40 transition-colors"
+          className="absolute top-4 right-4 z-[1000000] bg-white/20 text-white rounded-full p-2 hover:bg-white/40 transition-colors"
         >
           <X size={24} />
         </button>
@@ -92,6 +92,12 @@ export default function AdvertisementBlock({ placement, className = '' }) {
         <p className="text-white/60 text-xs mt-6">Advertisement - Will close automatically</p>
       </div>
     );
+    
+    if (typeof window !== 'undefined') {
+      const { createPortal } = require('react-dom');
+      return createPortal(modalContent, document.body);
+    }
+    return null;
   }
 
   return (

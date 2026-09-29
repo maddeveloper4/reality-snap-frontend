@@ -382,7 +382,6 @@ export default function PropertiesPage() {
               </div>
             )}
           </div>
-          <AdvertisementBlock placement="mobile_interstitial" />
           <div className="flex flex-wrap items-center justify-between gap-3 mb-6">
             <div>
               <p className="text-sm font-semibold text-slate-900 dark:text-[#F5F7F6]">
@@ -475,6 +474,7 @@ export default function PropertiesPage() {
       </div>
       </>
       )}
+      <AdvertisementBlock placement="mobile_interstitial" />
     </>
   );
 }
