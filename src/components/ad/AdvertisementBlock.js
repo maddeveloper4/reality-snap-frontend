@@ -11,10 +11,10 @@ export default function AdvertisementBlock({ placement, className = '' }) {
     const fetchAd = async () => {
       try {
         const { data } = await adAPI.getActiveAds({ placement, limit: 1 });
-        if (mounted && data?.data?.ads?.length > 0) {
-          setAd(data.data.ads[0]);
+        if (mounted && Array.isArray(data?.data) && data.data.length > 0) {
+          setAd(data.data[0]);
           // Record impression as soon as it loads
-          await adAPI.recordImpression(data.data.ads[0]._id).catch(console.error);
+          await adAPI.recordImpression(data.data[0]._id).catch(console.error);
         }
       } catch (err) {
         console.error(`Failed to fetch ad for ${placement}:`, err);
