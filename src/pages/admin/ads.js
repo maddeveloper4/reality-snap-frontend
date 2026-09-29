@@ -33,6 +33,13 @@ export default function AdminAds() {
   const [isDropdownOpen, setIsDropdownOpen] = useState(false);
   const [uploadingImage, setUploadingImage] = useState(false);
   const [availableProperties, setAvailableProperties] = useState([]);
+  const [placementCatalog, setPlacementCatalog] = useState({});
+
+  useEffect(() => {
+    adAPI.getPlacementsCatalog().then(res => {
+      setPlacementCatalog(res.data?.data || res.data || {});
+    }).catch(console.error);
+  }, []);
 
   useEffect(() => {
     if (isCreateModalOpen && newAd.sponsoredType === 'property') {
@@ -437,24 +444,21 @@ export default function AdminAds() {
                     <div>
                       <label className="block text-sm font-medium text-slate-700 dark:text-slate-300 mb-1">Placement</label>
                       <select required value={newAd.placement} onChange={e => setNewAd({...newAd, placement: e.target.value})} className="w-full border rounded-lg p-2.5 dark:bg-[#101D33] dark:border-white/10 dark:text-white focus:outline-brand-500">
-                        {newAd.sponsoredType === 'property' ? (
-                          <>
-                            <option value="buy_feed">Buy Page Feed (Featured)</option>
-                            <option value="rent_feed">Rent Page Feed (Featured)</option>
-                            <option value="commercial_feed">Commercial Page Feed (Featured)</option>
-                            <option value="home_page">Home Page (Featured Properties)</option>
-                            <option value="similar_properties">Similar Properties (Detail Page)</option>
-                          </>
-                        ) : (
-                          <>
-                            <option value="hero_banner">Hero Banner</option>
-                            <option value="sponsored_feed">Sponsored Feed</option>
-                            <option value="search_sidebar">Search Sidebar</option>
-                            <option value="mobile_interstitial">Mobile Interstitial</option>
-                            <option value="locality_top">Locality Top</option>
-                          </>
-                        )}
+                        {Object.values(placementCatalog)
+                          .filter(p => p.allowedSponsoredTypes?.includes(newAd.sponsoredType))
+                          .map(p => (
+                            <option key={p.code} value={p.code}>{p.name}</option>
+                          ))}
                       </select>
+                      {placementCatalog[newAd.placement] && (
+                        <div className="mt-2 p-3 bg-slate-50 dark:bg-slate-800 rounded-lg text-xs text-slate-600 dark:text-slate-300 flex flex-col gap-1">
+                          <p><strong>Info:</strong> {placementCatalog[newAd.placement].description}</p>
+                          <div className="flex gap-4 mt-1">
+                            <span><strong>Size:</strong> {placementCatalog[newAd.placement].recommendedDimensions} ({placementCatalog[newAd.placement].aspectRatio})</span>
+                            <span><strong>Base Price:</strong> ₹{placementCatalog[newAd.placement].basePricePerDay}/day</span>
+                          </div>
+                        </div>
+                      )}
                     </div>
 
                     <div>

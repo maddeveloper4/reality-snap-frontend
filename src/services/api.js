@@ -648,6 +648,7 @@ export const contentAPI = {
 };
 
 export const adAPI = {
+  getPlacementsCatalog: () => api.get('/ads/placements'),
   getActiveAds: (params) => api.get('/ads/active', { params }),
   getSponsoredListings: (params) => api.get('/ads/sponsored-listings', { params }),
   clickCampaign: (id) => api.post(`/ads/${id}/click`),
