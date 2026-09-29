@@ -64,7 +64,7 @@ export default function AdminAds() {
   const fetchAds = (p = 1, type = null) => {
     setAdsLoading(true);
     const params = { page: p, limit: 50 };
-    if (type) params.type = type;
+    if (type) params.sponsoredType = type;
     adAPI.getAdminAdsList(params)
       .then(res => {
         setAds(res.data?.data || []);
