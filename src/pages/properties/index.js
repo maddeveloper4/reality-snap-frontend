@@ -370,14 +370,13 @@ export default function PropertiesPage() {
             setIsSearchFocused={setIsSearchFocused}
             frequentSearches={frequentSearches}
             setShowFilters={setShowFilters}
-          >
-            <div className="w-full max-w-4xl opacity-90 hover:opacity-100 transition-opacity">
-              <AdvertisementBlock placement="hero_banner" />
-            </div>
-          </PropertyHero>
+          />
 
       <div className="relative z-10 bg-slate-50 dark:bg-[var(--background)] w-full pt-12 pb-20">
         <div className="w-full mx-auto px-4 lg:px-6 xl:px-8">
+          <div className="w-full mb-8">
+            <AdvertisementBlock placement="hero_banner" />
+          </div>
           <div className="flex flex-wrap items-center justify-between gap-3 mb-6">
             <div>
               <p className="text-sm font-semibold text-slate-900 dark:text-[#F5F7F6]">

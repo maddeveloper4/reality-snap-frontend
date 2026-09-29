@@ -12,8 +12,7 @@ export default function PropertyHero({
   isSearchFocused,
   setIsSearchFocused,
   frequentSearches,
-  setShowFilters,
-  children
+  setShowFilters
 }) {
   const [showTypeDropdown, setShowTypeDropdown] = useState(false);
   const propertyTypes = [
@@ -208,11 +207,6 @@ export default function PropertyHero({
             </div>
           )}
         </FloatingSearchBar>
-        </div>
-        
-        {/* Render Advertisement or other children here */}
-        <div className="w-full mt-6 flex justify-center">
-          {children}
         </div>
       </div>
     </div>

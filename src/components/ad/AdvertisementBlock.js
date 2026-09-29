@@ -6,6 +6,8 @@ export default function AdvertisementBlock({ placement, className = '' }) {
   const [ad, setAd] = useState(null);
   const [loading, setLoading] = useState(true);
 
+  const [imageLoaded, setImageLoaded] = useState(false);
+
   useEffect(() => {
     let mounted = true;
     const fetchAd = async () => {
@@ -45,7 +47,7 @@ export default function AdvertisementBlock({ placement, className = '' }) {
 
   return (
     <div className={`relative overflow-hidden rounded-xl bg-white shadow-sm border border-slate-200 group ${className}`}>
-      <div className="absolute top-2 right-2 bg-yellow-400 text-yellow-900 text-[10px] uppercase font-bold px-2 py-1 rounded-md flex items-center gap-1 z-10 shadow-sm">
+      <div className="absolute top-2 right-2 bg-yellow-400 text-yellow-900 text-[10px] uppercase font-bold px-2 py-1 rounded-md flex items-center gap-1 z-20 shadow-sm">
         <Info size={12} /> {ad.sponsoredType ? `Ad: ${ad.sponsoredType}` : 'Sponsored'}
       </div>
       <a 
@@ -55,11 +57,22 @@ export default function AdvertisementBlock({ placement, className = '' }) {
         onClick={handleClick}
         className="block w-full h-full"
       >
-        <div className="w-full aspect-[21/9] md:aspect-[3/1] bg-slate-100 relative">
+        <div className="w-full aspect-[21/9] md:aspect-[3/1] bg-slate-100 dark:bg-[#101D33] relative">
+          {!imageLoaded && (
+            <div className="absolute inset-0 flex flex-col items-center justify-center bg-slate-100 dark:bg-[#101D33] animate-pulse z-10">
+              <div className="w-8 h-8 border-4 border-brand-500 border-t-transparent rounded-full animate-spin mb-2"></div>
+              <span className="text-xs text-slate-500 dark:text-slate-400 font-medium">Loading Advertisement...</span>
+            </div>
+          )}
           <img 
             src={ad.imageUrl || ad.activeCreative?.imageUrl || 'https://via.placeholder.com/1200x400?text=Advertisement'} 
             alt={ad.title || ad.activeCreative?.title || 'Advertisement'} 
-            className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500" 
+            className={`w-full h-full object-cover group-hover:scale-105 transition-transform duration-500 ${imageLoaded ? 'opacity-100' : 'opacity-0'}`} 
+            onLoad={() => setImageLoaded(true)}
+            onError={(e) => {
+              setImageLoaded(true);
+              e.target.src = 'https://via.placeholder.com/1200x400?text=Advertisement';
+            }}
           />
         </div>
         <div className="p-3 flex items-center justify-between bg-white dark:bg-[#14223A] border-t border-slate-100 dark:border-white/5">

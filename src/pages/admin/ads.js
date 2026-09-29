@@ -2,8 +2,9 @@ import { Activity, TrendingUp, MousePointer, DollarSign, CheckCircle, XCircle, T
 import React, { useEffect, useState } from 'react';
 import { useRouter } from 'next/router';
 import Link from 'next/link';
-import { adAPI } from '@/services/api';
+import { adAPI, uploadAPI } from '@/services/api';
 import { formatPrice } from '@/utils/cn';
+import toast from 'react-hot-toast';
 import Navbar from '@/components/layout/Navbar';
 import AdminSidebar from '@/components/layout/AdminSidebar';
 
@@ -29,11 +30,36 @@ export default function AdminAds() {
     endDate: ''
   });
   const [isDropdownOpen, setIsDropdownOpen] = useState(false);
+  const [uploadingImage, setUploadingImage] = useState(false);
 
   const openCreateModal = (type) => {
     setNewAd({ ...newAd, sponsoredType: type });
     setIsCreateModalOpen(true);
     setIsDropdownOpen(false);
+  };
+
+  const handleFileUpload = async (e) => {
+    const file = e.target.files?.[0];
+    if (!file) return;
+    
+    setUploadingImage(true);
+    const formData = new FormData();
+    formData.append('images', file); // API expects 'images'
+    
+    try {
+      const res = await uploadAPI.propertyImages(formData);
+      const url = res.data?.data?.url || res.data?.url || res.data?.fileUrl || (res.data?.data && res.data.data[0]?.url) || (Array.isArray(res.data?.data) && res.data.data[0]) || (typeof res.data === 'string' ? res.data : null);
+      if (url) {
+        setNewAd({ ...newAd, imageUrl: url });
+      } else {
+        toast.error('Failed to get uploaded image URL from server.');
+      }
+    } catch (err) {
+      console.error(err);
+      toast.error('Failed to upload image. Please try again.');
+    } finally {
+      setUploadingImage(false);
+    }
   };
 
   useEffect(() => {
@@ -78,9 +104,10 @@ export default function AdminAds() {
       await adAPI.approveAd(id, { priority: 1 });
       fetchAds(page, router.query.type);
       fetchOverview();
+      toast.success('Ad approved successfully');
     } catch (err) {
       console.error(err);
-      alert('Failed to approve ad');
+      toast.error('Failed to approve ad');
     }
   };
 
@@ -92,9 +119,10 @@ export default function AdminAds() {
       await adAPI.rejectAd(id, { reason });
       fetchAds(page, router.query.type);
       fetchOverview();
+      toast.success('Ad rejected successfully');
     } catch (err) {
       console.error(err);
-      alert('Failed to reject ad');
+      toast.error('Failed to reject ad');
     }
   };
 
@@ -103,9 +131,10 @@ export default function AdminAds() {
       await adAPI.updateStatus(id, status);
       fetchAds(page, router.query.type);
       fetchOverview();
+      toast.success(`Ad status updated to ${status}`);
     } catch (err) {
       console.error(err);
-      alert('Failed to update ad status');
+      toast.error('Failed to update ad status');
     }
   };
 
@@ -113,11 +142,12 @@ export default function AdminAds() {
     if (!window.confirm('Are you sure you want to delete this ad?')) return;
     try {
       await adAPI.deleteCampaign(id);
-      fetchAds(page);
+      fetchAds(page, router.query.type);
       fetchOverview();
+      toast.success('Ad deleted successfully');
     } catch (err) {
       console.error(err);
-      alert('Failed to delete ad');
+      toast.error('Failed to delete ad');
     }
   };
 
@@ -143,10 +173,10 @@ export default function AdminAds() {
       setNewAd({ title: '', placement: 'hero_banner', imageUrl: '', targetUrl: '', sponsoredType: 'banner', propertyId: '', projectId: '', builderId: '', startDate: '', endDate: '' });
       fetchAds(1, router.query.type);
       fetchOverview();
-      alert('Campaign created successfully');
+      toast.success('Campaign created successfully');
     } catch (err) {
       console.error(err);
-      alert('Failed to create campaign: ' + (err.response?.data?.message || err.message));
+      toast.error('Failed to create campaign: ' + (err.response?.data?.message || err.message));
     }
   };
 
@@ -395,8 +425,22 @@ export default function AdminAds() {
                     </div>
 
                     <div>
-                      <label className="block text-sm font-medium text-slate-700 dark:text-slate-300 mb-1">Image URL</label>
-                      <input required type="url" value={newAd.imageUrl} onChange={e => setNewAd({...newAd, imageUrl: e.target.value})} className="w-full border rounded-lg p-2.5 dark:bg-[#101D33] dark:border-white/10 dark:text-white focus:outline-brand-500" placeholder="https://example.com/banner.jpg" />
+                      <label className="block text-sm font-medium text-slate-700 dark:text-slate-300 mb-1 flex justify-between">
+                        <span>Image URL</span>
+                        <span className="text-xs text-brand-600 dark:text-brand-400 font-medium cursor-pointer relative overflow-hidden group">
+                          {uploadingImage ? 'Uploading...' : 'Upload from device instead'}
+                          <input type="file" accept="image/*" onChange={handleFileUpload} className="absolute inset-0 opacity-0 cursor-pointer" disabled={uploadingImage} />
+                        </span>
+                      </label>
+                      <input required type="url" value={newAd.imageUrl} onChange={e => setNewAd({...newAd, imageUrl: e.target.value})} className={`w-full border rounded-lg p-2.5 dark:bg-[#101D33] dark:border-white/10 dark:text-white focus:outline-brand-500 ${newAd.imageUrl ? 'mb-2' : ''}`} placeholder={uploadingImage ? "Uploading image..." : "https://example.com/banner.jpg"} disabled={uploadingImage} />
+                      {newAd.imageUrl && (
+                        <div className="relative w-full h-32 bg-slate-100 dark:bg-[#0B1426] rounded-lg border border-slate-200 dark:border-white/10 overflow-hidden group flex items-center justify-center">
+                          <img src={newAd.imageUrl} alt="Ad Preview" className="w-full h-full object-contain" onError={(e) => e.target.style.display = 'none'} onLoad={(e) => e.target.style.display = 'block'} />
+                          <button type="button" onClick={() => setNewAd({...newAd, imageUrl: ''})} className="absolute top-2 right-2 bg-black/60 text-white rounded-full p-1.5 opacity-0 group-hover:opacity-100 transition-opacity hover:bg-red-500 backdrop-blur-sm shadow-sm" title="Remove Image">
+                            <XCircle size={16} />
+                          </button>
+                        </div>
+                      )}
                     </div>
                     <div>
                       <label className="block text-sm font-medium text-slate-700 dark:text-slate-300 mb-1">Target URL (On Click)</label>
