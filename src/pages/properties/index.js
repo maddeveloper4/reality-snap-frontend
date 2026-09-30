@@ -433,26 +433,24 @@ export default function PropertiesPage() {
           ) : (
             <>
               <div className="grid sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-3 gap-6">
-                <AdvertisementBlock placement="sponsored_feed" className="h-full min-h-[350px]" sponsoredType="property" />
                 <AdvertisementBlock 
-                  placement={
-                    filters.propertyType?.toLowerCase().includes('commercial') ? 'commercial_feed' :
-                    filters.listingType === 'rent' ? 'rent_feed' : 
-                    'buy_feed'
-                  } 
+                  placement="sponsored_feed" 
+                  sponsoredType="property" 
                   className="h-full min-h-[350px]" 
-                  sponsoredType="property"
+                  interval={4}
+                  page={filters.page || 1}
+                  items={properties}
+                  renderItem={(property) => (
+                    <PropertyCard
+                      key={property._id}
+                      property={{ ...property, area: property.area ?? property.size, approvalLabel: property.isVerified ? 'RERA' : undefined, listingType: filters.listingType }}
+                      href={`/properties/${property.slug || property._id}`}
+                      postedAgo={timeAgo(property.createdAt)}
+                      saved={!!property.isSaved}
+                      onToggleSave={handleToggleSave}
+                    />
+                  )}
                 />
-                {properties.map((property) => (
-                  <PropertyCard
-                    key={property._id}
-                    property={{ ...property, area: property.area ?? property.size, approvalLabel: property.isVerified ? 'RERA' : undefined, listingType: filters.listingType }}
-                    href={`/properties/${property.slug || property._id}`}
-                    postedAgo={timeAgo(property.createdAt)}
-                    saved={!!property.isSaved}
-                    onToggleSave={handleToggleSave}
-                  />
-                ))}
                 <AdvertisementBlock placement="search_sidebar" className="h-full min-h-[350px]" sponsoredType="property" />
               </div>
 

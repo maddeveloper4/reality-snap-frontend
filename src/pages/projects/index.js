@@ -153,9 +153,15 @@ export default function ProjectsPage() {
         <div className="text-center py-20"><p className="text-slate-500 dark:text-[#B4BFBA]">No projects found.</p></div>
       ) : (
         <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-6">
-          <AdvertisementBlock placement="sponsored_feed" sponsoredType="project" className="h-[380px]" />
-          {projects.map((project) => (
-            <Link key={project._id} href={`/projects/${project._id}`} className="group flex flex-col w-full rounded-[20px] border border-[#E6E9ED] dark:border-white/10 bg-white dark:bg-[var(--card)] p-[20px] gap-[12px] shadow-[0px_2px_8px_rgba(0,0,0,0.06)] transition-all duration-300 hover:-translate-y-1.5 hover:shadow-lg">
+          <AdvertisementBlock 
+            placement="sponsored_feed" 
+            sponsoredType="project" 
+            className="h-[380px]" 
+            interval={4}
+            page={page || 1}
+            items={projects}
+            renderItem={(project) => (
+              <Link key={project._id} href={`/projects/${project._id}`} className="group flex flex-col w-full rounded-[20px] border border-[#E6E9ED] dark:border-white/10 bg-white dark:bg-[var(--card)] p-[20px] gap-[12px] shadow-[0px_2px_8px_rgba(0,0,0,0.06)] transition-all duration-300 hover:-translate-y-1.5 hover:shadow-lg">
               <div className="relative overflow-hidden rounded-[20px]">
                 <div className="block aspect-[4/3] bg-ink-50 dark:bg-[#101D33]">
                   {project.media?.[0] ? (
@@ -218,7 +224,8 @@ export default function ProjectsPage() {
                 </div>
               </div>
             </Link>
-          ))}
+            )}
+          />
         </div>
       )}
 

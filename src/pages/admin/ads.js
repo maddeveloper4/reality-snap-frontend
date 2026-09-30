@@ -197,7 +197,7 @@ export default function AdminAds() {
                  ad.sponsoredType === 'project' ? '/projects' : 
                  '/properties';
 
-    const hash = `#ad-${ad.placement}`;
+    const hash = `#ad-${ad._id}`;
 
     // Tailor the URL based on placement to point precisely to where the ad is shown
     if (ad.placement === 'commercial_feed') return `${base}?propertyType=commercial${hash}`;
