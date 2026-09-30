@@ -155,7 +155,6 @@ export default function ProjectsPage() {
         <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-6">
           <AdvertisementBlock 
             placement="sponsored_feed" 
-            sponsoredType="project" 
             className="h-[380px]" 
             interval={4}
             page={page || 1}
