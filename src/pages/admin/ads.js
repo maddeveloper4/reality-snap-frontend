@@ -2,7 +2,7 @@ import { Activity, TrendingUp, MousePointer, DollarSign, CheckCircle, XCircle, T
 import React, { useEffect, useState } from 'react';
 import { useRouter } from 'next/router';
 import Link from 'next/link';
-import { adAPI, uploadAPI, propertyAPI } from '@/services/api';
+import { adAPI, uploadAPI, propertyAPI, builderAPI, projectAPI } from '@/services/api';
 import { formatPrice } from '@/utils/cn';
 import toast from 'react-hot-toast';
 import Navbar from '@/components/layout/Navbar';
@@ -33,21 +33,78 @@ export default function AdminAds() {
   const [isDropdownOpen, setIsDropdownOpen] = useState(false);
   const [uploadingImage, setUploadingImage] = useState(false);
   const [availableProperties, setAvailableProperties] = useState([]);
+  const [availableBuilders, setAvailableBuilders] = useState([]);
+  const [availableProjects, setAvailableProjects] = useState([]);
   const [placementCatalog, setPlacementCatalog] = useState({});
 
+  const PLACEMENT_CATALOG = {
+    hero_banner: {
+      code: 'hero_banner',
+      name: 'Hero Banner',
+      allowedSponsoredTypes: ['banner'],
+      description: 'Main banner on the homepage above the fold.',
+      recommendedDimensions: '1200x400',
+      aspectRatio: '3:1',
+      basePricePerDay: 500
+    },
+    search_sidebar: {
+      code: 'search_sidebar',
+      name: 'Search Sidebar',
+      allowedSponsoredTypes: ['banner', 'property', 'project', 'builder'],
+      description: 'Sticky banner on the search results sidebar.',
+      recommendedDimensions: '300x600',
+      aspectRatio: '1:2',
+      basePricePerDay: 250
+    },
+    mobile_interstitial: {
+      code: 'mobile_interstitial',
+      name: 'Mobile Interstitial',
+      allowedSponsoredTypes: ['banner', 'project'],
+      description: 'Full screen ad on mobile app startup or section transition.',
+      recommendedDimensions: '320x480',
+      aspectRatio: '2:3',
+      basePricePerDay: 400
+    },
+    locality_top: {
+      code: 'locality_top',
+      name: 'Locality Top Banner',
+      allowedSponsoredTypes: ['banner', 'builder'],
+      description: 'Top banner when browsing specific localities.',
+      recommendedDimensions: '800x200',
+      aspectRatio: '4:1',
+      basePricePerDay: 300
+    },
+    sponsored_feed: {
+      code: 'sponsored_feed',
+      name: 'Sponsored Feed Listing',
+      allowedSponsoredTypes: ['property', 'project', 'builder'],
+      description: 'In-feed native looking advertisement block.',
+      recommendedDimensions: '800x600',
+      aspectRatio: '4:3',
+      basePricePerDay: 200
+    }
+  };
+
   useEffect(() => {
-    adAPI.getPlacementsCatalog().then(res => {
-      setPlacementCatalog(res.data?.data || res.data || {});
-    }).catch(console.error);
+    setPlacementCatalog(PLACEMENT_CATALOG);
   }, []);
 
   useEffect(() => {
-    if (isCreateModalOpen && newAd.sponsoredType === 'property') {
+    if (!isCreateModalOpen) return;
+    if (newAd.sponsoredType === 'property') {
       propertyAPI.getAll({ limit: 100 }).then(res => {
         let items = res.data?.data || res.data || [];
-        if (Array.isArray(items)) {
-          setAvailableProperties(items);
-        }
+        if (Array.isArray(items)) setAvailableProperties(items);
+      }).catch(console.error);
+    } else if (newAd.sponsoredType === 'project') {
+      projectAPI.getAll({ limit: 100 }).then(res => {
+        let items = res.data?.data || res.data || [];
+        if (Array.isArray(items)) setAvailableProjects(items);
+      }).catch(console.error);
+    } else if (newAd.sponsoredType === 'builder') {
+      builderAPI.getAll({ limit: 100 }).then(res => {
+        let items = res.data?.data || res.data || [];
+        if (Array.isArray(items)) setAvailableBuilders(items);
       }).catch(console.error);
     }
   }, [isCreateModalOpen, newAd.sponsoredType]);
@@ -56,7 +113,7 @@ export default function AdminAds() {
     setNewAd({ 
       ...newAd, 
       sponsoredType: type,
-      placement: type === 'property' ? 'buy_feed' : 'hero_banner',
+      placement: type === 'property' ? 'sponsored_feed' : type === 'builder' ? 'sponsored_feed' : type === 'project' ? 'sponsored_feed' : 'hero_banner',
       propertyId: '',
       title: '',
       imageUrl: '',
@@ -236,48 +293,50 @@ export default function AdminAds() {
               <div className="text-center py-20 text-slate-500 dark:text-[#B4BFBA]">Loading ad statistics...</div>
             ) : overview ? (
               <>
-                <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6 mb-8">
-                  <div className="bg-white dark:bg-[#14223A] p-6 rounded-xl border border-slate-200 dark:border-white/5">
-                    <div className="flex items-center gap-3 text-brand-600 mb-2">
-                      <Activity size={20} />
-                      <span className="font-medium text-slate-600 dark:text-[#B4BFBA]">Total Ads</span>
+                {!router.query.type && (
+                  <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6 mb-8">
+                    <div className="bg-white dark:bg-[#14223A] p-6 rounded-xl border border-slate-200 dark:border-white/5">
+                      <div className="flex items-center gap-3 text-brand-600 mb-2">
+                        <Activity size={20} />
+                        <span className="font-medium text-slate-600 dark:text-[#B4BFBA]">Total Ads</span>
+                      </div>
+                      <div className="text-3xl font-bold text-slate-900 dark:text-[#F5F7F6]">
+                        {overview.totalAds || 0}
+                      </div>
+                      <div className="text-sm text-green-600 mt-2">{overview.activeAds || 0} currently active</div>
                     </div>
-                    <div className="text-3xl font-bold text-slate-900 dark:text-[#F5F7F6]">
-                      {overview.totalAds || 0}
-                    </div>
-                    <div className="text-sm text-green-600 mt-2">{overview.activeAds || 0} currently active</div>
-                  </div>
 
-                  <div className="bg-white dark:bg-[#14223A] p-6 rounded-xl border border-slate-200 dark:border-white/5">
-                    <div className="flex items-center gap-3 text-blue-600 mb-2">
-                      <TrendingUp size={20} />
-                      <span className="font-medium text-slate-600 dark:text-[#B4BFBA]">Total Impressions</span>
+                    <div className="bg-white dark:bg-[#14223A] p-6 rounded-xl border border-slate-200 dark:border-white/5">
+                      <div className="flex items-center gap-3 text-blue-600 mb-2">
+                        <TrendingUp size={20} />
+                        <span className="font-medium text-slate-600 dark:text-[#B4BFBA]">Total Impressions</span>
+                      </div>
+                      <div className="text-3xl font-bold text-slate-900 dark:text-[#F5F7F6]">
+                        {overview.totalImpressions?.toLocaleString() || 0}
+                      </div>
                     </div>
-                    <div className="text-3xl font-bold text-slate-900 dark:text-[#F5F7F6]">
-                      {overview.totalImpressions?.toLocaleString() || 0}
-                    </div>
-                  </div>
 
-                  <div className="bg-white dark:bg-[#14223A] p-6 rounded-xl border border-slate-200 dark:border-white/5">
-                    <div className="flex items-center gap-3 text-purple-600 mb-2">
-                      <MousePointer size={20} />
-                      <span className="font-medium text-slate-600 dark:text-[#B4BFBA]">Total Clicks</span>
+                    <div className="bg-white dark:bg-[#14223A] p-6 rounded-xl border border-slate-200 dark:border-white/5">
+                      <div className="flex items-center gap-3 text-purple-600 mb-2">
+                        <MousePointer size={20} />
+                        <span className="font-medium text-slate-600 dark:text-[#B4BFBA]">Total Clicks</span>
+                      </div>
+                      <div className="text-3xl font-bold text-slate-900 dark:text-[#F5F7F6]">
+                        {overview.totalClicks?.toLocaleString() || 0}
+                      </div>
                     </div>
-                    <div className="text-3xl font-bold text-slate-900 dark:text-[#F5F7F6]">
-                      {overview.totalClicks?.toLocaleString() || 0}
-                    </div>
-                  </div>
 
-                  <div className="bg-white dark:bg-[#14223A] p-6 rounded-xl border border-slate-200 dark:border-white/5">
-                    <div className="flex items-center gap-3 text-emerald-600 mb-2">
-                      <DollarSign size={20} />
-                      <span className="font-medium text-slate-600 dark:text-[#B4BFBA]">Ad Revenue</span>
-                    </div>
-                    <div className="text-3xl font-bold text-slate-900 dark:text-[#F5F7F6]">
-                      {formatPrice(overview.totalRevenueSpent || 0)}
+                    <div className="bg-white dark:bg-[#14223A] p-6 rounded-xl border border-slate-200 dark:border-white/5">
+                      <div className="flex items-center gap-3 text-emerald-600 mb-2">
+                        <DollarSign size={20} />
+                        <span className="font-medium text-slate-600 dark:text-[#B4BFBA]">Ad Revenue</span>
+                      </div>
+                      <div className="text-3xl font-bold text-slate-900 dark:text-[#F5F7F6]">
+                        {formatPrice(overview.totalRevenueSpent || 0)}
+                      </div>
                     </div>
                   </div>
-                </div>
+                )}
 
                 {!router.query.type && overview.typeBreakdown && overview.typeBreakdown.length > 0 && (
                   <div className="bg-white dark:bg-[#14223A] rounded-xl border border-slate-200 dark:border-white/5 p-6 mb-8">
@@ -306,30 +365,32 @@ export default function AdminAds() {
                   </div>
                 )}
 
-                <div className="bg-white dark:bg-[#14223A] rounded-xl border border-slate-200 dark:border-white/5 p-6 mb-8">
-                  <h2 className="text-lg font-semibold text-slate-900 dark:text-[#F5F7F6] mb-6">Placement Breakdown</h2>
-                  {overview.placementBreakdown?.length > 0 ? (
-                    <div className="space-y-4">
-                      {overview.placementBreakdown.map((placement, idx) => (
-                        <div key={idx} className="flex justify-between items-center border-b border-slate-100 dark:border-white/5 pb-4">
-                          <div className="capitalize font-medium text-slate-700 dark:text-[#F5F7F6]">
-                            {placement._id?.replace(/_/g, ' ') || 'Unknown'}
-                          </div>
-                          <div className="flex items-center gap-8 text-sm">
-                            <div className="text-slate-500 dark:text-[#B4BFBA]">
-                              <span className="font-semibold text-slate-900 dark:text-[#F5F7F6]">{placement.activeCount}</span> Active
+                {!router.query.type && (
+                  <div className="bg-white dark:bg-[#14223A] rounded-xl border border-slate-200 dark:border-white/5 p-6 mb-8">
+                    <h2 className="text-lg font-semibold text-slate-900 dark:text-[#F5F7F6] mb-6">Placement Breakdown</h2>
+                    {overview.placementBreakdown?.length > 0 ? (
+                      <div className="space-y-4">
+                        {overview.placementBreakdown.map((placement, idx) => (
+                          <div key={idx} className="flex justify-between items-center border-b border-slate-100 dark:border-white/5 pb-4">
+                            <div className="capitalize font-medium text-slate-700 dark:text-[#F5F7F6]">
+                              {placement._id?.replace(/_/g, ' ') || 'Unknown'}
                             </div>
-                            <div className="text-slate-500 dark:text-[#B4BFBA] w-24 text-right">
-                              <span className="font-semibold text-slate-900 dark:text-[#F5F7F6]">{placement.count}</span> Total
+                            <div className="flex items-center gap-8 text-sm">
+                              <div className="text-slate-500 dark:text-[#B4BFBA]">
+                                <span className="font-semibold text-slate-900 dark:text-[#F5F7F6]">{placement.activeCount}</span> Active
+                              </div>
+                              <div className="text-slate-500 dark:text-[#B4BFBA] w-24 text-right">
+                                <span className="font-semibold text-slate-900 dark:text-[#F5F7F6]">{placement.count}</span> Total
+                              </div>
                             </div>
                           </div>
-                        </div>
-                      ))}
-                    </div>
-                  ) : (
-                    <p className="text-slate-500 dark:text-[#B4BFBA] text-sm">No placement data available.</p>
-                  )}
-                </div>
+                        ))}
+                      </div>
+                    ) : (
+                      <p className="text-slate-500 dark:text-[#B4BFBA] text-sm">No placement data available.</p>
+                    )}
+                  </div>
+                )}
 
                 {/* Ad Moderation Table */}
                 <div className="bg-white dark:bg-[#14223A] rounded-xl border border-slate-200 dark:border-white/5 p-6">
@@ -507,13 +568,43 @@ export default function AdminAds() {
                     {newAd.sponsoredType === 'project' && (
                       <div>
                         <label className="block text-sm font-medium text-slate-700 dark:text-slate-300 mb-1">Project ID (Optional)</label>
-                        <input type="text" value={newAd.projectId} onChange={e => setNewAd({...newAd, projectId: e.target.value})} className="w-full border rounded-lg p-2.5 dark:bg-[#101D33] dark:border-white/10 dark:text-white focus:outline-brand-500" placeholder="64b4c..." />
+                        <input 
+                          list="project-list" 
+                          type="text" 
+                          value={availableProjects.find(p => p._id === newAd.projectId)?.title || newAd.projectId} 
+                          onChange={e => {
+                            const selected = availableProjects.find(p => p.title === e.target.value);
+                            setNewAd({...newAd, projectId: selected ? selected._id : e.target.value});
+                          }} 
+                          className="w-full border rounded-lg p-2.5 dark:bg-[#101D33] dark:border-white/10 dark:text-white focus:outline-brand-500" 
+                          placeholder="Type to search project name or paste ID..." 
+                        />
+                        <datalist id="project-list">
+                          {availableProjects.map(p => (
+                            <option key={p._id} value={p.title} />
+                          ))}
+                        </datalist>
                       </div>
                     )}
                     {newAd.sponsoredType === 'builder' && (
                       <div>
                         <label className="block text-sm font-medium text-slate-700 dark:text-slate-300 mb-1">Builder ID (Optional)</label>
-                        <input type="text" value={newAd.builderId} onChange={e => setNewAd({...newAd, builderId: e.target.value})} className="w-full border rounded-lg p-2.5 dark:bg-[#101D33] dark:border-white/10 dark:text-white focus:outline-brand-500" placeholder="64b4c..." />
+                        <input 
+                          list="builder-list" 
+                          type="text" 
+                          value={availableBuilders.find(b => b._id === newAd.builderId)?.name || newAd.builderId} 
+                          onChange={e => {
+                            const selected = availableBuilders.find(b => b.name === e.target.value);
+                            setNewAd({...newAd, builderId: selected ? selected._id : e.target.value});
+                          }} 
+                          className="w-full border rounded-lg p-2.5 dark:bg-[#101D33] dark:border-white/10 dark:text-white focus:outline-brand-500" 
+                          placeholder="Type to search builder name or paste ID..." 
+                        />
+                        <datalist id="builder-list">
+                          {availableBuilders.map(b => (
+                            <option key={b._id} value={b.name} />
+                          ))}
+                        </datalist>
                       </div>
                     )}
                     <div className="grid grid-cols-2 gap-4">

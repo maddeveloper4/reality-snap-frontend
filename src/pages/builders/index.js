@@ -3,7 +3,7 @@ import { useState, useEffect } from 'react';
 import Link from 'next/link';
 import Head from 'next/head';
 import FloatingSearchBar from '@/components/common/FloatingSearchBar';
-import { builderAPI, contentAPI } from '@/services/api';
+import { builderAPI, contentAPI, adAPI } from '@/services/api';
 
 export default function BuildersPage() {
   const [builders, setBuilders] = useState([]);
@@ -33,9 +33,25 @@ export default function BuildersPage() {
       const params = { page, limit: 12 };
       if (selectedCity) params.city = selectedCity;
       if (search) params.search = search;
-      const { data } = await builderAPI.getAll(params);
-      setBuilders(data.data || []);
-      setTotalPages(data.meta?.totalPages || 1);
+      
+      const [buildersRes, sponsoredRes] = await Promise.all([
+        builderAPI.getAll(params),
+        page === 1 && !search ? adAPI.getSponsoredListings({ type: 'builder', city: selectedCity || undefined, limit: 2 }).catch(() => ({ data: { data: [] } })) : Promise.resolve({ data: { data: [] } })
+      ]);
+
+      let normalBuilders = buildersRes.data?.data || [];
+      const sponsoredAds = sponsoredRes.data?.data || [];
+      
+      const sponsoredBuilders = sponsoredAds.map(ad => ({
+        ...ad.builder,
+        isSponsored: true,
+      })).filter(b => b && b._id);
+
+      const sponsoredIds = new Set(sponsoredBuilders.map(b => b._id.toString()));
+      normalBuilders = normalBuilders.filter(b => !sponsoredIds.has(b._id.toString()));
+
+      setBuilders([...sponsoredBuilders, ...normalBuilders]);
+      setTotalPages(buildersRes.data?.meta?.totalPages || 1);
     } catch (err) { console.error(err); } finally { setLoading(false); }
   };
 
@@ -128,6 +144,11 @@ export default function BuildersPage() {
 
                   {/* Top Half: Project Image & Logo */}
                   <div className="h-[220px] relative shrink-0 w-full rounded-b-[24px] overflow-hidden z-20">
+                    {builder.isSponsored && (
+                      <div className="absolute top-4 right-4 z-40 bg-white/95 backdrop-blur-sm px-2.5 py-1 rounded shadow-sm border border-slate-200 dark:border-white/10 dark:bg-black/60 flex items-center gap-1.5">
+                        <span className="text-[11px] font-extrabold tracking-wide text-slate-800 dark:text-white uppercase">Ad</span>
+                      </div>
+                    )}
                     <img
                       src={builder.coverImage || builder.projectImage || builder.images?.[0]?.url || `https://placehold.co/600x400/e2e8f0/64748b?text=${encodeURIComponent(builder.name || 'Builder')}`}
                       alt={builder.name}

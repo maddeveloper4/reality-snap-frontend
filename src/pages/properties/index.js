@@ -375,10 +375,10 @@ export default function PropertiesPage() {
       <div className="relative z-10 bg-slate-50 dark:bg-[var(--background)] w-full pt-12 pb-20">
         <div className="w-full mx-auto px-4 lg:px-6 xl:px-8">
           <div className="w-full mb-8">
-            <AdvertisementBlock placement="hero_banner" />
+            <AdvertisementBlock placement="hero_banner" sponsoredType="banner" />
             {filters.locality && (
               <div className="mt-6">
-                <AdvertisementBlock placement="locality_top" />
+                <AdvertisementBlock placement="locality_top" sponsoredType="banner" />
               </div>
             )}
           </div>
@@ -433,7 +433,7 @@ export default function PropertiesPage() {
           ) : (
             <>
               <div className="grid sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-3 gap-6">
-                <AdvertisementBlock placement="sponsored_feed" className="h-full min-h-[350px]" />
+                <AdvertisementBlock placement="sponsored_feed" className="h-full min-h-[350px]" sponsoredType="property" />
                 <AdvertisementBlock 
                   placement={
                     filters.propertyType?.toLowerCase().includes('commercial') ? 'commercial_feed' :
@@ -441,6 +441,7 @@ export default function PropertiesPage() {
                     'buy_feed'
                   } 
                   className="h-full min-h-[350px]" 
+                  sponsoredType="property"
                 />
                 {properties.map((property) => (
                   <PropertyCard
@@ -452,7 +453,7 @@ export default function PropertiesPage() {
                     onToggleSave={handleToggleSave}
                   />
                 ))}
-                <AdvertisementBlock placement="search_sidebar" className="h-full min-h-[350px]" />
+                <AdvertisementBlock placement="search_sidebar" className="h-full min-h-[350px]" sponsoredType="property" />
               </div>
 
               <div className="flex justify-center items-center gap-2 mt-12 mb-8">
@@ -482,7 +483,7 @@ export default function PropertiesPage() {
       </div>
       </>
       )}
-      <AdvertisementBlock placement="mobile_interstitial" />
+      <AdvertisementBlock placement="mobile_interstitial" sponsoredType="banner" />
     </>
   );
 }

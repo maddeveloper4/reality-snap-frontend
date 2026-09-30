@@ -668,10 +668,10 @@ export const adAPI = {
   updateCreative: (id, creativeId, data) => api.patch(`/ads/${id}/creatives/${creativeId}`, data),
   deleteCreative: (id, creativeId) => api.delete(`/ads/${id}/creatives/${creativeId}`),
   getAdminOverview: (params) => api.get('/ads/admin/overview', { params }),
-  getAdminAdsList: (params) => api.get('/ads/admin/list', { params }),
-  approveAd: (id, data) => api.patch(`/ads/admin/${id}/approve`, data),
-  rejectAd: (id, data) => api.patch(`/ads/admin/${id}/reject`, data),
-  updatePriority: (id, data) => api.patch(`/ads/admin/${id}/priority`, data),
+  getAdminAdsList: (params) => api.get('/ads/my-ads', { params }),
+  approveAd: (id, data) => api.patch(`/ads/${id}`, data),
+  rejectAd: (id, data) => api.patch(`/ads/${id}/status`, { status: 'paused' }),
+  updatePriority: (id, data) => api.patch(`/ads/${id}`, data),
 };
 
 export const notificationsAPI = notificationAPI;

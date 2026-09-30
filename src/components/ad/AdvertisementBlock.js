@@ -2,7 +2,7 @@ import React, { useEffect, useState } from 'react';
 import { adAPI } from '@/services/api';
 import { ExternalLink, Info, X } from 'lucide-react';
 
-export default function AdvertisementBlock({ placement, className = '' }) {
+export default function AdvertisementBlock({ placement, className = '', sponsoredType }) {
   const [ad, setAd] = useState(null);
   const [loading, setLoading] = useState(true);
 
@@ -12,7 +12,9 @@ export default function AdvertisementBlock({ placement, className = '' }) {
     let mounted = true;
     const fetchAd = async () => {
       try {
-        const res = await adAPI.getActiveAds({ placement, limit: 1 });
+        const params = { placement, limit: 1 };
+        if (sponsoredType) params.sponsoredType = sponsoredType;
+        const res = await adAPI.getActiveAds(params);
         const payload = res.data;
         let adsArray = [];
         if (Array.isArray(payload)) adsArray = payload;
