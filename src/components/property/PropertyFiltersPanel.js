@@ -31,8 +31,8 @@ export default function PropertyFiltersPanel({ filters, setFilters, handleFilter
       {/* Filter Sections */}
       <div className="overflow-y-auto max-h-[calc(100vh-220px)] custom-scrollbar">
 
-        {/* Verified Only */}
-        <div className="px-5 py-4 border-b border-slate-100 dark:border-white/5">
+        {/* Quick Filters */}
+        <div className="px-5 py-4 border-b border-slate-100 dark:border-white/5 space-y-3">
           <label className="flex items-center gap-2.5 cursor-pointer">
             <input
               type="checkbox"
@@ -41,6 +41,15 @@ export default function PropertyFiltersPanel({ filters, setFilters, handleFilter
               className="w-4 h-4 rounded text-[#0E9B00] focus:ring-[#0E9B00] border-slate-300"
             />
             <span className="text-[13px] font-medium text-[#1D293D] dark:text-[#F5F7F6]">Verified Only</span>
+          </label>
+          <label className="flex items-center gap-2.5 cursor-pointer">
+            <input
+              type="checkbox"
+              checked={filters.maxPrice === '5000000'}
+              onChange={(e) => setFilters({ ...filters, maxPrice: e.target.checked ? '5000000' : '' })}
+              className="w-4 h-4 rounded text-[#0E9B00] focus:ring-[#0E9B00] border-slate-300"
+            />
+            <span className="text-[13px] font-medium text-[#1D293D] dark:text-[#F5F7F6]">Affordable Homes (Under ₹50L)</span>
           </label>
         </div>
 

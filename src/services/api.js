@@ -648,6 +648,7 @@ export const contentAPI = {
 };
 
 export const adAPI = {
+  getPlacementsCatalog: () => api.get('/ads/placements'),
   getActiveAds: (params) => api.get('/ads/active', { params }),
   getSponsoredListings: (params) => api.get('/ads/sponsored-listings', { params }),
   clickCampaign: (id) => api.post(`/ads/${id}/click`),
@@ -667,6 +668,10 @@ export const adAPI = {
   updateCreative: (id, creativeId, data) => api.patch(`/ads/${id}/creatives/${creativeId}`, data),
   deleteCreative: (id, creativeId) => api.delete(`/ads/${id}/creatives/${creativeId}`),
   getAdminOverview: (params) => api.get('/ads/admin/overview', { params }),
+  getAdminAdsList: (params) => api.get('/ads/admin/list', { params }),
+  approveAd: (id, data) => api.patch(`/ads/admin/${id}/approve`, data),
+  rejectAd: (id, data) => api.patch(`/ads/admin/${id}/reject`, data),
+  updatePriority: (id, data) => api.patch(`/ads/admin/${id}/priority`, data),
 };
 
 export const notificationsAPI = notificationAPI;

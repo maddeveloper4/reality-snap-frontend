@@ -14,6 +14,7 @@ import PropertyFiltersPanel from '@/components/property/PropertyFiltersPanel';
 import PropertyMapView from '@/components/property/PropertyMapView';
 import MapFiltersSubheader from '@/components/property/MapFiltersSubheader';
 import MapPropertyCard from '@/components/property/MapPropertyCard';
+import AdvertisementBlock from '@/components/ad/AdvertisementBlock';
 
 const filterOptions = {
   sort: [{ value: 'newest', label: 'Newest First' }, { value: 'price_asc', label: 'Price: Low to High' }, { value: 'price_desc', label: 'Price: High to Low' }, { value: 'views', label: 'Most Popular' }],
@@ -250,8 +251,9 @@ export default function PropertiesPage() {
     return { title: 'Properties for Sale', subtitle: 'Fulfill your dream home, step in the achievement of the city center and luxury housing to the fullest.' };
   };
   const heroData = getHeroText();
-  const searchLoc = filters.locality || filters.city || 'Santa Monica CA';
-  const heading = `${searchLoc} Real Estate & Homes For Sale`;
+  const searchLoc = filters.locality || filters.city || '';
+  const actionText = isRent ? 'For Rent' : 'For Sale';
+  const heading = searchLoc ? `${searchLoc} Real Estate & Homes ${actionText}` : `Real Estate & Homes ${actionText}`;
 
   return (
     <>
@@ -372,6 +374,14 @@ export default function PropertiesPage() {
 
       <div className="relative z-10 bg-slate-50 dark:bg-[var(--background)] w-full pt-12 pb-20">
         <div className="w-full mx-auto px-4 lg:px-6 xl:px-8">
+          <div className="w-full mb-8">
+            <AdvertisementBlock placement="hero_banner" />
+            {filters.locality && (
+              <div className="mt-6">
+                <AdvertisementBlock placement="locality_top" />
+              </div>
+            )}
+          </div>
           <div className="flex flex-wrap items-center justify-between gap-3 mb-6">
             <div>
               <p className="text-sm font-semibold text-slate-900 dark:text-[#F5F7F6]">
@@ -397,7 +407,7 @@ export default function PropertiesPage() {
           <div className="flex flex-col lg:flex-row gap-6 items-start">
             {/* Sticky Filter Card */}
             {showFilters && (
-              <div className="w-full lg:w-[260px] shrink-0 lg:sticky top-6 self-start">
+              <div className="w-full lg:w-[260px] shrink-0 lg:sticky top-6 self-start flex flex-col gap-6">
                 <PropertyFiltersPanel filters={filters} setFilters={setFilters} handleFilter={handleFilter} showFilters={showFilters} />
               </div>
             )}
@@ -423,6 +433,15 @@ export default function PropertiesPage() {
           ) : (
             <>
               <div className="grid sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-3 gap-6">
+                <AdvertisementBlock placement="sponsored_feed" className="h-full min-h-[350px]" />
+                <AdvertisementBlock 
+                  placement={
+                    filters.propertyType?.toLowerCase().includes('commercial') ? 'commercial_feed' :
+                    filters.listingType === 'rent' ? 'rent_feed' : 
+                    'buy_feed'
+                  } 
+                  className="h-full min-h-[350px]" 
+                />
                 {properties.map((property) => (
                   <PropertyCard
                     key={property._id}
@@ -433,6 +452,7 @@ export default function PropertiesPage() {
                     onToggleSave={handleToggleSave}
                   />
                 ))}
+                <AdvertisementBlock placement="search_sidebar" className="h-full min-h-[350px]" />
               </div>
 
               <div className="flex justify-center items-center gap-2 mt-12 mb-8">
@@ -462,6 +482,7 @@ export default function PropertiesPage() {
       </div>
       </>
       )}
+      <AdvertisementBlock placement="mobile_interstitial" />
     </>
   );
 }

@@ -23,7 +23,7 @@ export default function MapFiltersSubheader({
           value={filters.search || filters.locality || ''}
           onChange={(e) => setFilters({ ...filters, search: e.target.value, locality: '' })}
           onKeyDown={(e) => { if (e.key === 'Enter') handleFilter(); }}
-          placeholder="Santa Monica CA"
+          placeholder="Search by location, landmark..."
           className="w-full bg-transparent text-[13px] font-semibold text-[#1D293D] dark:text-[#F5F7F6] dark:text-[#F5F7F6] focus:outline-none placeholder-slate-400 pr-12"
         />
         <div className="absolute right-3 flex items-center gap-2">

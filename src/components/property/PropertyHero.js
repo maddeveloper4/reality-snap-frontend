@@ -12,7 +12,7 @@ export default function PropertyHero({
   isSearchFocused,
   setIsSearchFocused,
   frequentSearches,
-  setShowFilters,
+  setShowFilters
 }) {
   const [showTypeDropdown, setShowTypeDropdown] = useState(false);
   const propertyTypes = [
