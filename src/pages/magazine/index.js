@@ -101,8 +101,8 @@ export default function MagazinePage() {
           </p>
         </div>
 
-        {/* Integrated Tabs & Search Widget (Sticky) */}
-        <div className="w-full flex justify-center px-4 lg:px-8 xl:px-12 sticky top-[80px] z-50">
+        {/* Integrated Tabs & Search Widget */}
+        <div className="w-full flex justify-center px-4 lg:px-8 xl:px-12 relative z-50 mt-[-50px]">
           <div className="w-full max-w-4xl bg-white dark:bg-[#14223A] rounded-2xl shadow-[0_8px_30px_rgba(0,0,0,0.12)] p-4 md:p-6">
             <div className="flex flex-wrap items-center gap-3 mb-6">
             {categories.map((cat) => (
@@ -138,7 +138,7 @@ export default function MagazinePage() {
         </div>
 
         {/* Spacer to complete hero height minus text spacer minus widget */}
-        <div className="h-[200px]"></div>
+        <div className="h-[250px]"></div>
 
         <div className="max-w-[1200px] mx-auto px-4 lg:px-8 xl:px-12 w-full">
 
@@ -174,7 +174,7 @@ export default function MagazinePage() {
           )}
 
           {/* Buyer Guides Section */}
-          {activeCategory !== 'buying_guide' && (
+          {activeCategory !== 'buying_guide' && (buyerGuidesLoading || buyerGuides.length > 0) && (
             <div className="mt-12 mb-20">
               <h2 className="text-2xl font-bold text-[#1D293D] dark:text-[#F5F7F6] mb-6">Buyer Guides</h2>
               {buyerGuidesLoading ? (

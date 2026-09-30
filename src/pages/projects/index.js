@@ -3,6 +3,7 @@ import { useState, useEffect } from 'react';
 import { useRouter } from 'next/router';
 import Link from 'next/link';
 import { projectAPI } from '@/services/api';
+import AdvertisementBlock from '@/components/ad/AdvertisementBlock';
 import { formatPrice } from '@/utils/cn';
 import FloatingSearchBar from '@/components/common/FloatingSearchBar';
 import Select from 'react-select';
@@ -152,6 +153,7 @@ export default function ProjectsPage() {
         <div className="text-center py-20"><p className="text-slate-500 dark:text-[#B4BFBA]">No projects found.</p></div>
       ) : (
         <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-6">
+          <AdvertisementBlock placement="sponsored_feed" sponsoredType="project" className="h-[380px]" />
           {projects.map((project) => (
             <Link key={project._id} href={`/projects/${project._id}`} className="group flex flex-col w-full rounded-[20px] border border-[#E6E9ED] dark:border-white/10 bg-white dark:bg-[var(--card)] p-[20px] gap-[12px] shadow-[0px_2px_8px_rgba(0,0,0,0.06)] transition-all duration-300 hover:-translate-y-1.5 hover:shadow-lg">
               <div className="relative overflow-hidden rounded-[20px]">

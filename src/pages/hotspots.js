@@ -2,7 +2,7 @@ import { Map, Activity, Filter, Maximize, Minimize } from 'lucide-react';
 import { useState, useEffect } from 'react';
 import Head from 'next/head';
 import dynamic from 'next/dynamic';
-import { analyticsAPI } from '@/services/api';
+import { analyticsAPI, contentAPI } from '@/services/api';
 import Navbar from '@/components/layout/Navbar';
 
 const HotspotsMap = dynamic(() => import('@/components/map/HotspotsMap'), {
@@ -18,6 +18,17 @@ export default function HotspotsPage() {
   const [hotspots, setHotspots] = useState([]);
   const [loading, setLoading] = useState(true);
   const [city, setCity] = useState('Hyderabad');
+  const [cities, setCities] = useState(['Hyderabad', 'Bangalore', 'Mumbai']);
+
+  useEffect(() => {
+    contentAPI.getCities()
+      .then(res => {
+        if (res.data?.data?.length > 0) {
+          setCities(res.data.data);
+        }
+      })
+      .catch(console.error);
+  }, []);
 
   useEffect(() => {
     const fetchHotspots = async () => {
@@ -78,9 +89,9 @@ export default function HotspotsPage() {
                 onChange={(e) => setCity(e.target.value)}
                 className="pl-9 pr-8 py-2 rounded-lg border border-slate-200 dark:border-white/5 bg-slate-50 dark:bg-[#14223A] text-sm font-medium focus:ring-2 focus:ring-brand-500 outline-none"
               >
-                <option value="Hyderabad">Hyderabad</option>
-                <option value="Bangalore">Bangalore</option>
-                <option value="Mumbai">Mumbai</option>
+                {cities.map((c, idx) => (
+                  <option key={idx} value={c}>{c}</option>
+                ))}
               </select>
             </div>
             <button
