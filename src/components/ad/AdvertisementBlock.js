@@ -186,14 +186,6 @@ export default function AdvertisementBlock({ placement, className = '', sponsore
     
     let adCounter = 0;
     
-    // Push an ad at the very start if there are ads
-    if (pageAds.length > 0) {
-      interleaved.push(
-        <AdItem key={`ad-${pageAds[0]._id}`} ad={pageAds[0]} placement={placement} className={className} />
-      );
-      adCounter++;
-    }
-
     // Interleave items and ads
     items.forEach((item, index) => {
       interleaved.push(renderItem(item, index));

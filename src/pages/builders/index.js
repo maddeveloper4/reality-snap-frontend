@@ -35,23 +35,9 @@ export default function BuildersPage() {
       if (selectedCity) params.city = selectedCity;
       if (search) params.search = search;
       
-      const [buildersRes, sponsoredRes] = await Promise.all([
-        builderAPI.getAll(params),
-        page === 1 && !search ? adAPI.getSponsoredListings({ type: 'builder', city: selectedCity || undefined, limit: 2 }).catch(() => ({ data: { data: [] } })) : Promise.resolve({ data: { data: [] } })
-      ]);
-
-      let normalBuilders = buildersRes.data?.data || [];
-      const sponsoredAds = sponsoredRes.data?.data || [];
+      const buildersRes = await builderAPI.getAll(params);
       
-      const sponsoredBuilders = sponsoredAds.map(ad => ({
-        ...ad.builder,
-        isSponsored: true,
-      })).filter(b => b && b._id);
-
-      const sponsoredIds = new Set(sponsoredBuilders.map(b => b._id.toString()));
-      normalBuilders = normalBuilders.filter(b => !sponsoredIds.has(b._id.toString()));
-
-      setBuilders([...sponsoredBuilders, ...normalBuilders]);
+      setBuilders(buildersRes.data?.data || []);
       setTotalPages(buildersRes.data?.meta?.totalPages || 1);
     } catch (err) { console.error(err); } finally { setLoading(false); }
   };
