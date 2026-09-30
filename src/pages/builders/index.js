@@ -3,6 +3,7 @@ import { useState, useEffect } from 'react';
 import Link from 'next/link';
 import Head from 'next/head';
 import FloatingSearchBar from '@/components/common/FloatingSearchBar';
+import AdvertisementBlock from '@/components/ad/AdvertisementBlock';
 import { builderAPI, contentAPI, adAPI } from '@/services/api';
 
 export default function BuildersPage() {
@@ -139,74 +140,82 @@ export default function BuildersPage() {
             </div>
           ) : (
             <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-8">
-              {displayBuilders.map((builder) => (
-                <Link key={builder._id} href={`/builders/${builder._id}`} className="bg-white dark:bg-[#14223A] rounded-[24px] border border-slate-200 dark:border-white/5 shadow-sm hover:shadow-xl transition-shadow flex flex-col group overflow-hidden">
+              <AdvertisementBlock 
+                placement="sponsored_feed" 
+                sponsoredType="builder" 
+                className="h-[400px]" 
+                interval={4}
+                page={page || 1}
+                items={displayBuilders}
+                renderItem={(builder) => (
+                  <Link key={builder._id} href={`/builders/${builder._id}`} className="bg-white dark:bg-[#14223A] rounded-[24px] border border-slate-200 dark:border-white/5 shadow-sm hover:shadow-xl transition-shadow flex flex-col group overflow-hidden">
 
-                  {/* Top Half: Project Image & Logo */}
-                  <div className="h-[220px] relative shrink-0 w-full rounded-b-[24px] overflow-hidden z-20">
-                    {builder.isSponsored && (
-                      <div className="absolute top-2 right-2 bg-yellow-400 text-yellow-900 text-[10px] uppercase font-bold px-2 py-1 rounded-md flex items-center gap-1 z-20 shadow-sm">
-                        <Info size={12} /> Ad: Builder
-                      </div>
-                    )}
-                    <img
-                      src={builder.coverImage || builder.projectImage || builder.images?.[0]?.url || `https://placehold.co/600x400/e2e8f0/64748b?text=${encodeURIComponent(builder.name || 'Builder')}`}
-                      alt={builder.name}
-                      className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"
-                      onError={(e) => {
-                        e.target.onerror = null;
-                        e.target.src = `https://placehold.co/600x400/e2e8f0/64748b?text=${encodeURIComponent(builder.name || 'Builder')}`;
-                      }}
-                    />
-
-                    {/* Builder Logo (Inside the image) */}
-                    <div className="absolute bottom-4 left-4 w-[76px] h-[76px] bg-white dark:bg-[#14223A] rounded-[16px] shadow-sm flex items-center justify-center overflow-hidden z-30">
-                      <img src={builder.logo} alt={builder.name} className="w-full h-full object-cover" onError={(e) => { e.target.style.display = 'none'; e.target.nextSibling.style.display = 'flex' }} />
-                      <span className="hidden w-full h-full items-center justify-center bg-[#F4F6F9] text-[#1D293D] font-bold text-2xl dark:bg-[var(--rt-bg-page)]">
-                        {builder.name?.[0]?.toUpperCase()}
-                      </span>
-                    </div>
-                  </div>
-
-                  {/* Bottom Half: Builder Info */}
-                  <div className="px-5 pt-6 pb-5 flex-1 flex flex-col justify-between bg-white dark:bg-[#14223A] relative z-10">
-                    <div className="flex-1 min-w-0">
-                      <h3 className="text-[20px] font-bold text-[#091638] dark:text-[#F5F7F6] mb-2 truncate">{builder.name}</h3>
-
-                      <div className="flex items-center gap-2 text-[14px] text-[#091638] dark:text-[#B4BFBA] mb-4">
-                        <Star className="text-[#FFB800] fill-[#FFB800]" size={18} />
-                        <span className="font-bold">{builder.rating?.toFixed(1) || '0.0'}</span>
-                        <span className="text-[#626A78]">({builder.reviewCount || 0} Reviews)</span>
-                      </div>
-
-                      <div className="flex items-center gap-2 text-[15px] text-[#091638] dark:text-[#F5F7F6] font-semibold mb-5 truncate">
-                        <MapPin className="text-[#0E9B00] shrink-0" size={20} />
-                        {builder.city || 'Location not specified'}
-                      </div>
-
-                      <div className="flex gap-2 text-[14px] text-[#091638] font-medium">
-                        <div className="flex items-center gap-1.5 px-3 py-1.5 bg-[#F2FCEE] rounded-full">
-                          <CheckCircle className="fill-[#1D293D] text-white" size={18} />
-                          Projects: {builder.completedProjects || 0}
-                        </div>
-                        <div className="flex items-center gap-1.5 px-3 py-1.5 bg-[#F2FCEE] rounded-full">
-                          <CheckCircle className="fill-[#1D293D] text-white" size={18} />
-                          Ongoing: {builder.ongoingProjects || 0}
-                        </div>
-                      </div>
-                    </div>
-
-                    <div className="mt-5 flex items-center h-[32px]">
-                      {builder.isVerified && (
-                        <div className="px-4 py-1.5 bg-[#F2FCEE] text-[#0E9B00] rounded-full text-[13px] font-bold flex items-center">
-                          RERA Registered
+                    {/* Top Half: Project Image & Logo */}
+                    <div className="h-[220px] relative shrink-0 w-full rounded-b-[24px] overflow-hidden z-20">
+                      {builder.isSponsored && (
+                        <div className="absolute top-2 right-2 bg-yellow-400 text-yellow-900 text-[10px] uppercase font-bold px-2 py-1 rounded-md flex items-center gap-1 z-20 shadow-sm">
+                          <Info size={12} /> Ad: Builder
                         </div>
                       )}
-                    </div>
-                  </div>
+                      <img
+                        src={builder.coverImage || builder.projectImage || builder.images?.[0]?.url || `https://placehold.co/600x400/e2e8f0/64748b?text=${encodeURIComponent(builder.name || 'Builder')}`}
+                        alt={builder.name}
+                        className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"
+                        onError={(e) => {
+                          e.target.onerror = null;
+                          e.target.src = `https://placehold.co/600x400/e2e8f0/64748b?text=${encodeURIComponent(builder.name || 'Builder')}`;
+                        }}
+                      />
 
-                </Link>
-              ))}
+                      {/* Builder Logo (Inside the image) */}
+                      <div className="absolute bottom-4 left-4 w-[76px] h-[76px] bg-white dark:bg-[#14223A] rounded-[16px] shadow-sm flex items-center justify-center overflow-hidden z-30">
+                        <img src={builder.logo} alt={builder.name} className="w-full h-full object-cover" onError={(e) => { e.target.style.display = 'none'; e.target.nextSibling.style.display = 'flex' }} />
+                        <span className="hidden w-full h-full items-center justify-center bg-[#F4F6F9] text-[#1D293D] font-bold text-2xl dark:bg-[var(--rt-bg-page)]">
+                          {builder.name?.[0]?.toUpperCase()}
+                        </span>
+                      </div>
+                    </div>
+
+                    {/* Bottom Half: Builder Info */}
+                    <div className="px-5 pt-6 pb-5 flex-1 flex flex-col justify-between bg-white dark:bg-[#14223A] relative z-10">
+                      <div className="flex-1 min-w-0">
+                        <h3 className="text-[20px] font-bold text-[#091638] dark:text-[#F5F7F6] mb-2 truncate">{builder.name}</h3>
+
+                        <div className="flex items-center gap-2 text-[14px] text-[#091638] dark:text-[#B4BFBA] mb-4">
+                          <Star className="text-[#FFB800] fill-[#FFB800]" size={18} />
+                          <span className="font-bold">{builder.rating?.toFixed(1) || '0.0'}</span>
+                          <span className="text-[#626A78]">({builder.reviewCount || 0} Reviews)</span>
+                        </div>
+
+                        <div className="flex items-center gap-2 text-[15px] text-[#091638] dark:text-[#F5F7F6] font-semibold mb-5 truncate">
+                          <MapPin className="text-[#0E9B00] shrink-0" size={20} />
+                          {builder.city || 'Location not specified'}
+                        </div>
+
+                        <div className="flex gap-2 text-[14px] text-[#091638] font-medium">
+                          <div className="flex items-center gap-1.5 px-3 py-1.5 bg-[#F2FCEE] rounded-full">
+                            <CheckCircle className="fill-[#1D293D] text-white" size={18} />
+                            Projects: {builder.completedProjects || 0}
+                          </div>
+                          <div className="flex items-center gap-1.5 px-3 py-1.5 bg-[#F2FCEE] rounded-full">
+                            <CheckCircle className="fill-[#1D293D] text-white" size={18} />
+                            Ongoing: {builder.ongoingProjects || 0}
+                          </div>
+                        </div>
+                      </div>
+
+                      <div className="mt-5 flex items-center h-[32px]">
+                        {builder.isVerified && (
+                          <div className="px-4 py-1.5 bg-[#F2FCEE] text-[#0E9B00] rounded-full text-[13px] font-bold flex items-center">
+                            RERA Registered
+                          </div>
+                        )}
+                      </div>
+                    </div>
+
+                  </Link>
+                )}
+              />
             </div>
           )}
 

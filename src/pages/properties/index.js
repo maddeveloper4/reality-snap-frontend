@@ -435,6 +435,7 @@ export default function PropertiesPage() {
               <div className="grid sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-3 gap-6">
                 <AdvertisementBlock 
                   placement="sponsored_feed" 
+                  sponsoredType="property"
                   className="h-full min-h-[350px]" 
                   interval={4}
                   page={filters.page || 1}

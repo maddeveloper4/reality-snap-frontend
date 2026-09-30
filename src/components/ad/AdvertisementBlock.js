@@ -174,10 +174,12 @@ export default function AdvertisementBlock({ placement, className = '', sponsore
   if (items && renderItem) {
     const interleaved = [];
     const adsPerPage = 3; // 3 ads per page is typical for 12 items with interval 4
-    const startIndex = (page - 1) * adsPerPage;
+    
     const pageAds = [];
     if (ads.length > 0) {
-      for (let i = 0; i < Math.min(adsPerPage, Math.ceil(items.length / interval)); i++) {
+      const maxAdsOnPage = Math.min(adsPerPage, ads.length, Math.ceil(items.length / interval));
+      const startIndex = (page - 1) * maxAdsOnPage;
+      for (let i = 0; i < maxAdsOnPage; i++) {
         pageAds.push(ads[(startIndex + i) % ads.length]);
       }
     }
