@@ -1,4 +1,4 @@
-import { Activity, TrendingUp, MousePointer, DollarSign, CheckCircle, XCircle, Trash2, PauseCircle, PlayCircle, Plus, ChevronDown, ExternalLink } from 'lucide-react';
+import { Activity, TrendingUp, MousePointer, DollarSign, CheckCircle, XCircle, Trash2, PauseCircle, PlayCircle, Plus, ChevronDown, ExternalLink, Eye } from 'lucide-react';
 import React, { useEffect, useState } from 'react';
 import { useRouter } from 'next/router';
 import Link from 'next/link';
@@ -82,6 +82,33 @@ export default function AdminAds() {
       recommendedDimensions: '800x600',
       aspectRatio: '4:3',
       basePricePerDay: 200
+    },
+    commercial_feed: {
+      code: 'commercial_feed',
+      name: 'Commercial Properties Feed',
+      allowedSponsoredTypes: ['property', 'project', 'builder'],
+      description: 'Advertisement shown specifically in the commercial properties feed.',
+      recommendedDimensions: '800x600',
+      aspectRatio: '4:3',
+      basePricePerDay: 200
+    },
+    rent_feed: {
+      code: 'rent_feed',
+      name: 'Rentals Feed',
+      allowedSponsoredTypes: ['property', 'project', 'builder'],
+      description: 'Advertisement shown specifically in the rental properties feed.',
+      recommendedDimensions: '800x600',
+      aspectRatio: '4:3',
+      basePricePerDay: 150
+    },
+    buy_feed: {
+      code: 'buy_feed',
+      name: 'Buy/Sale Feed',
+      allowedSponsoredTypes: ['property', 'project', 'builder'],
+      description: 'Advertisement shown specifically in the properties for sale feed.',
+      recommendedDimensions: '800x600',
+      aspectRatio: '4:3',
+      basePricePerDay: 250
     }
   };
 
@@ -162,6 +189,28 @@ export default function AdminAds() {
       case 'builder': return 'Featured Listings';
       default: return 'Advertisement Monetization';
     }
+  };
+
+  const getAdDisplayUrl = (ad) => {
+    // Base URL depending on the sponsored entity
+    const base = ad.sponsoredType === 'builder' ? '/builders' : 
+                 ad.sponsoredType === 'project' ? '/projects' : 
+                 '/properties';
+
+    const hash = `#ad-${ad.placement}`;
+
+    // Tailor the URL based on placement to point precisely to where the ad is shown
+    if (ad.placement === 'commercial_feed') return `${base}?propertyType=commercial${hash}`;
+    if (ad.placement === 'rent_feed') return `${base}?listingType=rent${hash}`;
+    if (ad.placement === 'buy_feed') return `${base}?listingType=sale${hash}`;
+    if (ad.placement === 'locality_top') return `${base}${hash}`; 
+    
+    // For generic banners and feeds, fallback to properties (since they are mostly displayed there)
+    if (ad.placement?.includes('feed') || ad.placement === 'hero_banner' || ad.placement === 'search_sidebar' || ad.placement === 'mobile_interstitial') {
+      return `/properties${hash}`;
+    }
+    
+    return `${base}${hash}`; // Default home page
   };
 
   const fetchOverview = () => {
@@ -450,6 +499,9 @@ export default function AdminAds() {
                               </td>
                               <td className="py-3 px-4 text-right">
                                 <div className="flex justify-end gap-2">
+                                  <Link href={getAdDisplayUrl(ad)} target="_blank" className="p-1.5 bg-slate-50 text-slate-600 rounded hover:bg-slate-100 flex items-center justify-center transition-colors" title="View Page Displaying Ad">
+                                    <Eye size={16} />
+                                  </Link>
                                   {ad.status === 'pending_approval' && (
                                     <>
                                       <button onClick={() => approveAd(ad._id)} className="p-1.5 bg-green-50 text-green-600 rounded hover:bg-green-100" title="Approve">

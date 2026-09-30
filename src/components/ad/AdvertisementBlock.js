@@ -26,6 +26,19 @@ export default function AdvertisementBlock({ placement, className = '', sponsore
           setAd(adsArray[0]);
           // Record impression as soon as it loads
           await adAPI.recordImpression(adsArray[0]._id).catch(console.error);
+
+          // Auto-scroll if hash matches
+          if (typeof window !== 'undefined' && window.location.hash === `#ad-${placement}`) {
+            setTimeout(() => {
+              const el = document.getElementById(`ad-${placement}`);
+              if (el) {
+                el.scrollIntoView({ behavior: 'smooth', block: 'center' });
+                // Temporary highlight
+                el.classList.add('ring-4', 'ring-yellow-400', 'ring-offset-2', 'transition-all', 'duration-1000');
+                setTimeout(() => el.classList.remove('ring-4', 'ring-yellow-400', 'ring-offset-2'), 2500);
+              }
+            }, 500);
+          }
         }
       } catch (err) {
         console.error(`Failed to fetch ad for ${placement}:`, err);
@@ -103,7 +116,7 @@ export default function AdvertisementBlock({ placement, className = '', sponsore
   }
 
   return (
-    <div className={`relative overflow-hidden rounded-xl bg-white shadow-sm border border-slate-200 group ${className}`}>
+    <div id={`ad-${placement}`} className={`relative overflow-hidden rounded-xl bg-white shadow-sm border border-slate-200 group scroll-mt-24 ${className}`}>
       <div className="absolute top-2 right-2 bg-yellow-400 text-yellow-900 text-[10px] uppercase font-bold px-2 py-1 rounded-md flex items-center gap-1 z-20 shadow-sm">
         <Info size={12} /> {ad.sponsoredType ? `Ad: ${ad.sponsoredType}` : 'Sponsored'}
       </div>

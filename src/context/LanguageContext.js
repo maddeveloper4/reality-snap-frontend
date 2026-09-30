@@ -58,7 +58,7 @@ export const translations = {
     'footer.emiCalculator': 'EMI Calculator',
     'footer.affordability': 'Affordability Check',
     'footer.compare': 'Compare Properties',
-    'footer.hotspots': 'Market Hotspots',
+    'footer.hotspots': 'Hotspots',
     'footer.propertyMap': 'Property Map',
     'footer.savedSearches': 'Saved Searches',
     'footer.pricing': 'Pricing Plans',

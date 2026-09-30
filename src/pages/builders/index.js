@@ -1,4 +1,4 @@
-import { Search, MapPin, Star, ChevronDown, CheckCircle, Activity, Filter, X } from 'lucide-react';
+import { Search, MapPin, Star, ChevronDown, CheckCircle, Activity, Filter, X, Info } from 'lucide-react';
 import { useState, useEffect } from 'react';
 import Link from 'next/link';
 import Head from 'next/head';
@@ -145,8 +145,8 @@ export default function BuildersPage() {
                   {/* Top Half: Project Image & Logo */}
                   <div className="h-[220px] relative shrink-0 w-full rounded-b-[24px] overflow-hidden z-20">
                     {builder.isSponsored && (
-                      <div className="absolute top-4 right-4 z-40 bg-white/95 backdrop-blur-sm px-2.5 py-1 rounded shadow-sm border border-slate-200 dark:border-white/10 dark:bg-black/60 flex items-center gap-1.5">
-                        <span className="text-[11px] font-extrabold tracking-wide text-slate-800 dark:text-white uppercase">Ad</span>
+                      <div className="absolute top-2 right-2 bg-yellow-400 text-yellow-900 text-[10px] uppercase font-bold px-2 py-1 rounded-md flex items-center gap-1 z-20 shadow-sm">
+                        <Info size={12} /> Ad: Builder
                       </div>
                     )}
                     <img

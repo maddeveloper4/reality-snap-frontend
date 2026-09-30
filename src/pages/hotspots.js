@@ -1,4 +1,4 @@
-import { Map, Activity, Filter } from 'lucide-react';
+import { Map, Activity, Filter, Maximize, Minimize } from 'lucide-react';
 import { useState, useEffect } from 'react';
 import Head from 'next/head';
 import dynamic from 'next/dynamic';
@@ -36,17 +36,36 @@ export default function HotspotsPage() {
     fetchHotspots();
   }, [city]);
 
+  const [isFullscreen, setIsFullscreen] = useState(false);
+
+  useEffect(() => {
+    const handleFullscreenChange = () => setIsFullscreen(!!document.fullscreenElement);
+    document.addEventListener('fullscreenchange', handleFullscreenChange);
+    return () => document.removeEventListener('fullscreenchange', handleFullscreenChange);
+  }, []);
+
+  const toggleFullscreen = () => {
+    const el = document.getElementById('heatmap-page');
+    if (!el) return;
+    
+    if (!document.fullscreenElement) {
+      el.requestFullscreen().catch(console.error);
+    } else {
+      document.exitFullscreen();
+    }
+  };
+
   return (
     <>
       <Head>
-        <title>Market Heatmap - Realto</title>
+        <title>Hotspots - Realto</title>
       </Head>
 
-      <div className="flex flex-col h-[calc(100vh)] pt-16">
+      <div id="heatmap-page" className={`flex flex-col bg-white dark:bg-[#14223A] ${isFullscreen ? 'h-screen' : 'h-[calc(100vh-72px)]'}`}>
         <div className="bg-white dark:bg-[#14223A] border-b border-slate-200 dark:border-white/5 px-6 py-4 flex flex-col sm:flex-row justify-between items-start sm:items-center gap-4">
           <div>
             <h1 className="text-2xl font-bold text-slate-900 dark:text-[#F5F7F6] flex items-center gap-2">
-              <Map className="text-brand-500" /> Market Heatmap
+              <Map className="text-brand-500" /> Hotspots
             </h1>
             <p className="text-sm text-slate-500 dark:text-[#B4BFBA] mt-1">Discover high-demand localities based on buyer activity and listings.</p>
           </div>
@@ -64,6 +83,13 @@ export default function HotspotsPage() {
                 <option value="Mumbai">Mumbai</option>
               </select>
             </div>
+            <button
+              onClick={toggleFullscreen}
+              className="p-2 bg-slate-50 dark:bg-[#14223A] border border-slate-200 dark:border-white/5 rounded-lg hover:bg-slate-100 dark:hover:bg-slate-800 transition"
+              title="Toggle Fullscreen"
+            >
+              {isFullscreen ? <Minimize size={18} /> : <Maximize size={18} />}
+            </button>
           </div>
         </div>
 
