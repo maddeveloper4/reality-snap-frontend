@@ -23,8 +23,8 @@ export const AiNegotiationInsights = ({ propertyId }) => {
 
   if (loading) {
     return (
-      <div className="bg-white dark:bg-[#14223A] border border-gray-200 dark:border-white/5 rounded-xl p-6 flex flex-col w-full h-full min-h-[250px] items-center justify-center">
-        <Loader2 className="animate-spin text-brand-500" size={32} />
+      <div className="bg-white dark:bg-[#14223A] border border-gray-100 dark:border-white/5 rounded-2xl p-6 flex flex-col w-full h-full min-h-[300px] items-center justify-center shadow-[0_8px_30px_rgba(0,0,0,0.04)]">
+        <Loader2 className="animate-spin text-[#0E9B00]" size={32} />
       </div>
     );
   }
@@ -32,43 +32,41 @@ export const AiNegotiationInsights = ({ propertyId }) => {
   const displayData = data && Object.keys(data).length > 0 ? data : {};
 
   return (
-    <div className="bg-white dark:bg-[#14223A] border border-gray-200 dark:border-white/5 rounded-xl p-6 flex flex-col w-full h-full">
-      <h3 className="text-lg font-bold text-gray-900 dark:text-[#F5F7F6]">AI Negotiation Insights</h3>
-      <p className="text-sm text-gray-500 dark:text-[#B4BFBA] mb-4">AI guidance for making a stronger property offer.</p>
-      
-      <div className="mb-4">
+    <div className="bg-white dark:bg-[#14223A] border border-slate-100 dark:border-white/5 rounded-2xl p-5 md:p-6 flex flex-col w-full h-full shadow-[0_8px_30px_rgba(0,0,0,0.04)]">
+      <div className="flex justify-between items-start mb-1">
+        <h3 className="text-[20px] font-extrabold text-[#1D293D] dark:text-[#F5F7F6]">AI Negotiation Insights</h3>
         <span className="bg-[#FFF4E5] text-[#D97706] text-[10px] font-bold uppercase tracking-wider px-3 py-1 rounded-full">
           {displayData.sellerMotivationIndex ? `${displayData.sellerMotivationIndex} Leverage` : 'N/A'}
         </span>
       </div>
-
-      <div className="grid grid-cols-2 gap-4 mt-2 mb-6">
-        <div>
-          <div className="text-xs text-gray-500 dark:text-[#B4BFBA] mb-1">Target Offer</div>
-          <div className="text-lg font-bold text-[#092B20] dark:text-white">
+      <p className="text-[13px] text-slate-500 dark:text-[#B4BFBA] mb-6 font-medium">AI guidance for making a stronger property offer.</p>
+      
+      <div className="grid grid-cols-2 gap-4 mb-6">
+        <div className="bg-slate-50 dark:bg-white/5 rounded-xl p-4 border border-slate-100 dark:border-white/5">
+          <p className="text-[11px] text-slate-500 dark:text-[#B4BFBA] mb-1 font-bold uppercase tracking-wide">Target Offer</p>
+          <div className="text-[20px] font-extrabold text-[#1D293D] dark:text-white">
             {displayData.targetClosingPrice ? `₹${displayData.targetClosingPrice.toLocaleString()}` : '0'}
           </div>
         </div>
-        <div>
-          <div className="text-xs text-gray-500 dark:text-[#B4BFBA] mb-1">Walk-away Price</div>
-          <div className="text-lg font-bold text-[#092B20] dark:text-white">
+        <div className="bg-slate-50 dark:bg-white/5 rounded-xl p-4 border border-slate-100 dark:border-white/5">
+          <p className="text-[11px] text-slate-500 dark:text-[#B4BFBA] mb-1 font-bold uppercase tracking-wide">Walk-away Price</p>
+          <div className="text-[20px] font-extrabold text-[#1D293D] dark:text-white">
             {displayData.maximumWalkawayPrice ? `₹${displayData.maximumWalkawayPrice.toLocaleString()}` : '0'}
           </div>
         </div>
       </div>
       
-      <hr className="my-5 border-gray-100 dark:border-white/10" />
-      
-      <div className="mt-1 space-y-3">
+      <div className="mt-auto pt-5 border-t border-slate-100 dark:border-white/10 space-y-4">
         <div>
-          <h4 className="text-sm font-bold text-[#092B20] dark:text-[#F5F7F6] mb-1">Strategy</h4>
-          <p className="text-sm text-gray-600 dark:text-gray-400">
+          <h4 className="text-[12px] font-bold text-slate-500 dark:text-[#F5F7F6] mb-2 uppercase tracking-wide">Strategy</h4>
+          <p className="text-[14px] text-[#1D293D] dark:text-gray-300 font-medium leading-relaxed">
             {displayData.negotiationTactics?.[0] || 'No specific strategy available.'}
           </p>
         </div>
-        <div>
-          <span className="text-sm font-bold text-[#0E9B00]">
-            Potential Saving: {displayData.potentialSavings ? `₹${displayData.potentialSavings.toLocaleString()}` : '0'}
+        <div className="bg-[#0E9B00]/10 border border-[#0E9B00]/20 rounded-xl p-3 flex justify-between items-center">
+          <span className="text-[12px] font-bold text-[#0E9B00] uppercase tracking-wide">Potential Saving</span>
+          <span className="text-[18px] font-extrabold text-[#0E9B00]">
+            {displayData.potentialSavings ? `₹${displayData.potentialSavings.toLocaleString()}` : '0'}
           </span>
         </div>
       </div>
