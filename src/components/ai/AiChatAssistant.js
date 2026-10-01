@@ -1,7 +1,6 @@
 import React, { useState, useRef, useEffect } from 'react';
-import { ArrowRight, Loader2, Bot, User, Maximize2, Minimize2 } from 'lucide-react';
+import { ArrowRight, Loader2, Maximize2, Minimize2 } from 'lucide-react';
 import { aiAPI } from '@/services/api';
-import { useRouter } from 'next/router';
 import toast from 'react-hot-toast';
 import ReactMarkdown from 'react-markdown';
 import remarkGfm from 'remark-gfm';
@@ -73,19 +72,19 @@ export const AiChatAssistant = ({ propertyId }) => {
   ];
 
   const contentClasses = isFullScreen
-    ? "bg-white dark:bg-[#14223A] rounded-xl p-6 flex flex-col w-full h-full shadow-2xl relative"
-    : "bg-white dark:bg-[#14223A] border border-gray-200 dark:border-white/5 rounded-xl p-6 flex flex-col w-full h-[500px]";
+    ? "bg-white dark:bg-[#14223A] border border-slate-100 dark:border-white/5 rounded-2xl p-5 md:p-6 flex flex-col w-full h-full shadow-[0_8px_30px_rgba(0,0,0,0.04)] relative z-10"
+    : "bg-white dark:bg-[#14223A] border border-slate-100 dark:border-white/5 rounded-2xl p-5 md:p-6 flex flex-col w-full h-[500px] shadow-[0_8px_30px_rgba(0,0,0,0.04)]";
 
   const content = (
     <div className={contentClasses}>
       <div className="flex justify-between items-start mb-1">
         <div>
-          <h3 className="text-lg font-bold text-[#092B20] dark:text-[#F5F7F6]">AI Chat Assistant</h3>
-          <p className="text-sm text-gray-500 dark:text-[#B4BFBA] mb-3">Ask questions about this property, locality or market.</p>
+          <h3 className="text-[20px] font-extrabold text-[#1D293D] dark:text-[#F5F7F6]">AI Chat Assistant</h3>
+          <p className="text-[13px] text-slate-500 dark:text-[#B4BFBA] mt-1 mb-4 font-medium">Ask questions about this property, locality or market.</p>
         </div>
         <button 
           onClick={() => setIsFullScreen(!isFullScreen)} 
-          className="text-gray-500 hover:text-gray-700 dark:text-gray-400 dark:hover:text-gray-200 p-1"
+          className="text-slate-400 hover:text-slate-600 dark:hover:text-gray-200 p-1"
         >
           {isFullScreen ? <Minimize2 size={18} /> : <Maximize2 size={18} />}
         </button>
@@ -102,8 +101,8 @@ export const AiChatAssistant = ({ propertyId }) => {
           <div key={idx} className={`flex ${msg.role === 'user' ? 'justify-end' : 'justify-start'}`}>
             <div className={`text-sm rounded-xl p-4 max-w-[85%] ${
               msg.role === 'user' 
-                ? 'bg-[#0E9B00] text-white rounded-br-none' 
-                : 'bg-[#F5F7F6] dark:bg-slate-800 text-gray-800 dark:text-gray-200 rounded-bl-none [&>p]:mb-3 [&>p:last-child]:mb-0 [&>ul]:list-disc [&>ul]:ml-5 [&>ul]:mb-3 [&>ol]:list-decimal [&>ol]:ml-5 [&>ol]:mb-3 [&>h1]:text-lg [&>h1]:font-bold [&>h2]:font-bold [&>h2]:mt-2 [&>h3]:font-bold [&>table]:w-full [&>table]:mb-3 [&_th]:border-b [&_td]:py-1 [&_td]:border-b [&_td]:border-gray-200 dark:[&_td]:border-gray-700'
+                ? 'bg-[#0E9B00] text-white rounded-br-none shadow-sm' 
+                : 'bg-slate-50 border border-slate-100 dark:bg-slate-800 dark:border-white/5 text-[#1D293D] dark:text-gray-200 rounded-bl-none shadow-sm [&>p]:mb-3 [&>p:last-child]:mb-0 [&>ul]:list-disc [&>ul]:ml-5 [&>ul]:mb-3 [&>ol]:list-decimal [&>ol]:ml-5 [&>ol]:mb-3 [&>h1]:text-lg [&>h1]:font-bold [&>h2]:font-bold [&>h2]:mt-2 [&>h3]:font-bold [&>table]:w-full [&>table]:mb-3 [&_th]:border-b [&_td]:py-1 [&_td]:border-b [&_td]:border-gray-200 dark:[&_td]:border-gray-700'
             }`}>
               {msg.role === 'user' ? (
                 msg.content
@@ -115,10 +114,10 @@ export const AiChatAssistant = ({ propertyId }) => {
         ))}
         {isLoading && (
           <div className="flex justify-start">
-            <div className="bg-gray-50 dark:bg-slate-800 rounded-lg p-3 rounded-bl-none border border-gray-100 dark:border-slate-700 flex gap-1">
-              <span className="w-2 h-2 rounded-full bg-brand-400 animate-bounce"></span>
-              <span className="w-2 h-2 rounded-full bg-brand-400 animate-bounce delay-100"></span>
-              <span className="w-2 h-2 rounded-full bg-brand-400 animate-bounce delay-200"></span>
+            <div className="bg-slate-50 dark:bg-slate-800 rounded-lg p-3 rounded-bl-none border border-slate-100 dark:border-slate-700 flex gap-1">
+              <span className="w-2 h-2 rounded-full bg-[#0E9B00] animate-bounce"></span>
+              <span className="w-2 h-2 rounded-full bg-[#0E9B00] animate-bounce delay-100"></span>
+              <span className="w-2 h-2 rounded-full bg-[#0E9B00] animate-bounce delay-200"></span>
             </div>
           </div>
         )}
@@ -126,13 +125,13 @@ export const AiChatAssistant = ({ propertyId }) => {
       </div>
       
       <div className="mb-4">
-        <p className="text-xs font-bold text-[#092B20] dark:text-[#F5F7F6] mb-2">Quick actions</p>
+        <p className="text-[12px] font-bold text-slate-500 dark:text-[#F5F7F6] mb-2 uppercase tracking-wide">Quick actions</p>
         <div className="flex flex-wrap gap-2">
           {quickActions.map(action => (
             <button 
               key={action}
               onClick={() => handleSend(action)}
-              className="bg-[#F5F7F6] dark:bg-slate-800 hover:bg-gray-100 dark:hover:bg-slate-700 text-[#092B20] dark:text-gray-300 text-xs font-medium px-3 py-1.5 rounded-full transition-colors"
+              className="bg-slate-50 border border-slate-100 dark:border-white/5 dark:bg-slate-800 hover:bg-slate-100 dark:hover:bg-slate-700 text-[#1D293D] dark:text-gray-300 text-[12px] font-bold px-3 py-1.5 rounded-full transition-colors shadow-sm"
             >
               {action}
             </button>
@@ -140,7 +139,7 @@ export const AiChatAssistant = ({ propertyId }) => {
         </div>
       </div>
       
-      <div className="relative mt-auto">
+      <div className="relative mt-auto pt-2">
         <input 
           type="text" 
           value={input}
@@ -148,14 +147,14 @@ export const AiChatAssistant = ({ propertyId }) => {
           onKeyDown={handleKeyDown}
           disabled={isLoading}
           placeholder="Ask a question..." 
-          className="w-full border border-[#E0E6EA] dark:border-white/10 dark:bg-[#1A2C4A] dark:text-white rounded-lg pl-3 pr-10 py-2.5 text-sm outline-none focus:border-[#0E9B00] disabled:opacity-50"
+          className="w-full border border-slate-200 shadow-sm dark:border-white/10 dark:bg-[#1A2C4A] dark:text-white rounded-xl pl-4 pr-10 py-3 text-[14px] font-medium outline-none focus:border-[#0E9B00] focus:ring-1 focus:ring-[#0E9B00] disabled:opacity-50 transition-all"
         />
         <button 
           onClick={() => handleSend()}
           disabled={!input.trim() || isLoading}
-          className="absolute right-3 top-1/2 -translate-y-1/2 text-[#0E9B00] hover:text-green-700 disabled:text-gray-400 disabled:dark:text-gray-600"
+          className="absolute right-3 top-1/2 -translate-y-1/2 text-[#0E9B00] hover:text-green-700 disabled:text-gray-400 disabled:dark:text-gray-600 p-2"
         >
-          {isLoading ? <Loader2 size={16} className="animate-spin" /> : <ArrowRight size={16} />}
+          {isLoading ? <Loader2 size={18} className="animate-spin" /> : <ArrowRight size={18} />}
         </button>
       </div>
     </div>
