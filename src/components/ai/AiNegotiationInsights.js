@@ -1,6 +1,7 @@
-import React, { useState, useEffect } from 'react';
+import { useState, useEffect } from 'react';
 import { Loader2 } from 'lucide-react';
 import api from '@/services/api';
+import { PieChart, Pie, Cell, ResponsiveContainer, Tooltip as RechartsTooltip } from 'recharts';
 
 export const AiNegotiationInsights = ({ propertyId }) => {
   const [data, setData] = useState(null);
@@ -30,6 +31,27 @@ export const AiNegotiationInsights = ({ propertyId }) => {
   }
 
   const displayData = data && Object.keys(data).length > 0 ? data : {};
+  const targetPrice = displayData.targetClosingPrice || 0;
+  const savings = displayData.potentialSavings || 0;
+  
+  const chartData = [
+    { name: 'Target Offer', value: targetPrice, color: '#1D293D' },
+    { name: 'Potential Saving', value: savings, color: '#0E9B00' }
+  ];
+
+  const CustomTooltip = ({ active, payload }) => {
+    if (active && payload && payload.length) {
+      return (
+        <div className="bg-white dark:bg-[#1D293D] p-3 rounded-lg shadow-lg border border-slate-100 dark:border-white/10">
+          <p className="text-[12px] text-slate-500 font-bold mb-1 uppercase">{payload[0].name}</p>
+          <p className="text-[16px] font-extrabold" style={{ color: payload[0].payload.color }}>
+            ₹{payload[0].value.toLocaleString()}
+          </p>
+        </div>
+      );
+    }
+    return null;
+  };
 
   return (
     <div className="bg-white dark:bg-[#14223A] border border-slate-100 dark:border-white/5 rounded-2xl p-5 md:p-6 flex flex-col w-full h-full shadow-[0_8px_30px_rgba(0,0,0,0.04)]">
@@ -41,7 +63,7 @@ export const AiNegotiationInsights = ({ propertyId }) => {
       </div>
       <p className="text-[13px] text-slate-500 dark:text-[#B4BFBA] mb-6 font-medium">AI guidance for making a stronger property offer.</p>
       
-      <div className="grid grid-cols-2 gap-4 mb-6">
+      <div className="grid grid-cols-2 gap-4 mb-4">
         <div className="bg-slate-50 dark:bg-white/5 rounded-xl p-4 border border-slate-100 dark:border-white/5">
           <p className="text-[11px] text-slate-500 dark:text-[#B4BFBA] mb-1 font-bold uppercase tracking-wide">Target Offer</p>
           <div className="text-[20px] font-extrabold text-[#1D293D] dark:text-white">
@@ -55,6 +77,36 @@ export const AiNegotiationInsights = ({ propertyId }) => {
           </div>
         </div>
       </div>
+      
+      {targetPrice > 0 && (
+        <div className="flex-1 flex justify-center items-center min-h-[140px] w-full my-2 relative">
+          <ResponsiveContainer width="100%" height="100%">
+            <PieChart>
+              <Pie
+                data={chartData}
+                cx="50%"
+                cy="50%"
+                innerRadius={45}
+                outerRadius={65}
+                stroke="none"
+                paddingAngle={2}
+                dataKey="value"
+              >
+                {chartData.map((entry, index) => (
+                  <Cell key={`cell-${index}`} fill={entry.color} />
+                ))}
+              </Pie>
+              <RechartsTooltip content={<CustomTooltip />} />
+            </PieChart>
+          </ResponsiveContainer>
+          <div className="absolute inset-0 flex flex-col items-center justify-center pointer-events-none">
+            <span className="text-[10px] font-bold text-slate-400 uppercase tracking-widest">Savings</span>
+            <span className="text-[14px] font-extrabold text-[#0E9B00]">
+               {savings > 0 ? `${Math.round((savings / displayData.maximumWalkawayPrice) * 100)}%` : '0%'}
+            </span>
+          </div>
+        </div>
+      )}
       
       <div className="mt-auto pt-5 border-t border-slate-100 dark:border-white/10 space-y-4">
         <div>
