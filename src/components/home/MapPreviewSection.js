@@ -1,4 +1,4 @@
-import { MapPin } from 'lucide-react';
+import { MapPin, Building2 } from 'lucide-react';
 import Link from 'next/link';
 import dynamic from 'next/dynamic';
 
@@ -78,7 +78,7 @@ export default function MapPreviewSection({ properties = [] }) {
                       />
                     ) : (
                       <div className="w-full h-full flex items-center justify-center text-slate-300">
-                        <MdOutlineApartment size={36} />
+                        <Building2 size={36} />
                       </div>
                     )}
                   </div>
