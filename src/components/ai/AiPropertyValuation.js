@@ -32,8 +32,8 @@ export const AiPropertyValuation = ({ property }) => {
 
   if (loading) {
     return (
-      <div className="bg-white dark:bg-[#14223A] border border-gray-200 dark:border-white/5 rounded-xl p-6 flex flex-col w-full h-full min-h-[250px] items-center justify-center">
-        <Loader2 className="animate-spin text-brand-500" size={32} />
+      <div className="bg-white dark:bg-[#14223A] border border-gray-100 dark:border-white/5 rounded-2xl p-6 flex flex-col w-full h-full min-h-[300px] items-center justify-center shadow-[0_8px_30px_rgba(0,0,0,0.04)]">
+        <Loader2 className="animate-spin text-[#0E9B00]" size={32} />
       </div>
     );
   }
@@ -41,32 +41,33 @@ export const AiPropertyValuation = ({ property }) => {
   if (!data) return null;
 
   return (
-    <div className="bg-white dark:bg-[#14223A] border border-gray-200 dark:border-white/5 rounded-xl p-6 flex flex-col w-full h-full">
-      <h3 className="text-lg font-bold text-gray-900 dark:text-[#F5F7F6]">AI Property Valuation</h3>
-      <p className="text-sm text-gray-500 dark:text-[#B4BFBA] mb-3">AI-estimated market value using comparable and market signals.</p>
+    <div className="bg-white dark:bg-[#14223A] border border-slate-100 dark:border-white/5 rounded-2xl p-5 md:p-6 flex flex-col w-full h-full shadow-[0_8px_30px_rgba(0,0,0,0.04)]">
+      <div className="flex justify-between items-start mb-1">
+        <h3 className="text-[20px] font-extrabold text-[#1D293D] dark:text-[#F5F7F6]">AI Property Valuation</h3>
+        <Badge>{data.confidenceScore ? `${Math.round(data.confidenceScore * 100)}% Confidence` : 'N/A'}</Badge>
+      </div>
+      <p className="text-[13px] text-slate-500 dark:text-[#B4BFBA] mb-6 font-medium">AI-estimated market value using comparable and market signals.</p>
       
-      <Badge>{data.confidenceScore ? `${Math.round(data.confidenceScore * 100)}% Confidence` : 'N/A'}</Badge>
-      
-      <div className="mt-1">
-        <p className="text-xs text-gray-500 dark:text-[#B4BFBA] font-medium">Estimated Market Value</p>
-        <div className="text-4xl font-extrabold text-gray-900 dark:text-white mt-1">
+      <div className="mb-6 bg-[#0E9B00]/5 border border-[#0E9B00]/10 rounded-2xl p-6 flex flex-col items-center justify-center">
+        <p className="text-[12px] text-slate-500 font-bold uppercase tracking-widest mb-2">Estimated Market Value</p>
+        <div className="text-[40px] font-extrabold text-[#0E9B00] dark:text-[#0E9B00] leading-none">
           {data.estimatedPrice ? formatPrice(data.estimatedPrice) : '0'}
         </div>
       </div>
       
-      <div className="grid grid-cols-2 gap-8 mt-5 w-2/3">
-        <div>
-          <p className="text-xs text-gray-500 dark:text-[#B4BFBA] mb-1">Price / Sq.ft</p>
-          <p className="font-bold text-xl text-gray-900 dark:text-white">{data.pricePerSqFt ? `₹${data.pricePerSqFt.toLocaleString('en-IN')}` : '0'}</p>
+      <div className="grid grid-cols-2 gap-6 mb-6">
+        <div className="bg-slate-50 dark:bg-white/5 rounded-xl p-4 border border-slate-100 dark:border-white/5">
+          <p className="text-[11px] text-slate-500 dark:text-[#B4BFBA] mb-1 font-bold uppercase tracking-wide">Price / Sq.ft</p>
+          <p className="font-extrabold text-[18px] text-[#1D293D] dark:text-white">{data.pricePerSqFt ? `₹${data.pricePerSqFt.toLocaleString('en-IN')}` : '0'}</p>
         </div>
-        <div>
-          <p className="text-xs text-gray-500 dark:text-[#B4BFBA] mb-1">Market Demand</p>
-          <p className="font-bold text-xl text-gray-900 dark:text-white">{data.marketDemand || 'N/A'}</p>
+        <div className="bg-slate-50 dark:bg-white/5 rounded-xl p-4 border border-slate-100 dark:border-white/5">
+          <p className="text-[11px] text-slate-500 dark:text-[#B4BFBA] mb-1 font-bold uppercase tracking-wide">Market Demand</p>
+          <p className="font-extrabold text-[18px] text-[#1D293D] dark:text-white">{data.marketDemand || 'N/A'}</p>
         </div>
       </div>
       
-      <div className="mt-6 pt-5 border-t border-gray-100 dark:border-white/5">
-        <p className="text-sm text-gray-600 dark:text-gray-400">{data.valuationSummary || 'No valuation summary available.'}</p>
+      <div className="mt-auto pt-5 border-t border-slate-100 dark:border-white/10">
+        <p className="text-[13px] text-[#1D293D] dark:text-gray-300 font-medium leading-relaxed">{data.valuationSummary || 'No valuation summary available.'}</p>
       </div>
     </div>
   );
