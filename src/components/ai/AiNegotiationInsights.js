@@ -35,8 +35,8 @@ export const AiNegotiationInsights = ({ propertyId }) => {
   const savings = displayData.potentialSavings || 0;
   
   const chartData = [
-    { name: 'Target Offer', value: targetPrice, color: '#1D293D' },
-    { name: 'Potential Saving', value: savings, color: '#0E9B00' }
+    { name: 'Target Offer', value: targetPrice, color: '#0E9B00' }, // Base Brand Green
+    { name: 'Potential Saving', value: savings, color: '#86EFAC' }  // Light Green for contrast
   ];
 
   const CustomTooltip = ({ active, payload }) => {
@@ -44,7 +44,7 @@ export const AiNegotiationInsights = ({ propertyId }) => {
       return (
         <div className="bg-white dark:bg-[#1D293D] p-3 rounded-lg shadow-lg border border-slate-100 dark:border-white/10">
           <p className="text-[12px] text-slate-500 font-bold mb-1 uppercase">{payload[0].name}</p>
-          <p className="text-[16px] font-extrabold" style={{ color: payload[0].payload.color }}>
+          <p className="text-[16px] font-extrabold text-[#1D293D] dark:text-white">
             ₹{payload[0].value.toLocaleString()}
           </p>
         </div>
@@ -80,6 +80,12 @@ export const AiNegotiationInsights = ({ propertyId }) => {
       
       {targetPrice > 0 && (
         <div className="flex-1 flex justify-center items-center min-h-[140px] w-full my-2 relative">
+          <div className="absolute inset-0 flex flex-col items-center justify-center pointer-events-none">
+            <span className="text-[10px] font-bold text-slate-400 uppercase tracking-widest">Savings</span>
+            <span className="text-[14px] font-extrabold text-[#0E9B00]">
+               {savings > 0 ? `${Math.round((savings / displayData.maximumWalkawayPrice) * 100)}%` : '0%'}
+            </span>
+          </div>
           <ResponsiveContainer width="100%" height="100%">
             <PieChart>
               <Pie
@@ -99,12 +105,6 @@ export const AiNegotiationInsights = ({ propertyId }) => {
               <RechartsTooltip content={<CustomTooltip />} />
             </PieChart>
           </ResponsiveContainer>
-          <div className="absolute inset-0 flex flex-col items-center justify-center pointer-events-none">
-            <span className="text-[10px] font-bold text-slate-400 uppercase tracking-widest">Savings</span>
-            <span className="text-[14px] font-extrabold text-[#0E9B00]">
-               {savings > 0 ? `${Math.round((savings / displayData.maximumWalkawayPrice) * 100)}%` : '0%'}
-            </span>
-          </div>
         </div>
       )}
       
