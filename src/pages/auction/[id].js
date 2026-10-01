@@ -82,7 +82,8 @@ export default function AuctionDetailPage() {
         const regRes = await auctionAPI.getMyRegistration(id);
         setIsRegistered(regRes.data?.data?.isRegistered || false);
         setRegistration(regRes.data?.data?.registration || null);
-        setEmdStatus(regRes.data?.data?.registration?.emdStatus || 'pending');
+        const regData = regRes.data?.data?.registration;
+        setEmdStatus(regData?.escrowStatus === 'held' || regData?.depositPaid ? 'locked' : 'pending');
       } catch (err) {
         console.error('Error fetching registration:', err);
       }
