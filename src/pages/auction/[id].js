@@ -57,6 +57,10 @@ export default function AuctionDetailPage() {
 
   useEffect(() => {
     if (!id) return;
+    if (id === 'my-auctions') {
+      router.replace('/dashboard/auctions');
+      return;
+    }
     const fetchAuction = async () => {
       try {
         setLoading(true);
