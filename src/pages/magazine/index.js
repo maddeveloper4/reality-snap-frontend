@@ -31,7 +31,7 @@ export default function MagazinePage() {
       if (data?.data) {
         setCategories([
           { id: '', name: 'All' },
-          ...data.data.map(c => ({ id: c.slug, name: c.name }))
+          ...data.data.map(c => ({ id: c.slug || c.key, name: c.name || c.label }))
         ]);
       }
     } catch (err) {
