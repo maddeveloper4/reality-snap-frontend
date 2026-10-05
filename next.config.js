@@ -1,7 +1,6 @@
 /** @type {import('next').NextConfig} */
 const nextConfig = {
-  // Note: output: "standalone" is removed because AWS Amplify Hosting creates its own SSR bundle.
-  // "standalone" duplicates node_modules inside .next/standalone, causing build size to exceed Amplify's 230MB limit.
+  output: "export",
   experimental: {
     optimizePackageImports: [
       'lucide-react',
@@ -12,6 +11,7 @@ const nextConfig = {
     ],
   },
   images: {
+    unoptimized: true,
     remotePatterns: [
       { protocol: 'https', hostname: '*.amazonaws.com' },
       { protocol: 'https', hostname: '*.cloudfront.net' },
