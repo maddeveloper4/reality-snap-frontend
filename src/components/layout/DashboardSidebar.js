@@ -12,10 +12,6 @@ export default function DashboardSidebar() {
   const router = useRouter();
   const { t } = useLanguage();
 
-  if (!user) return null;
-
-  const sidebarLinks = getDashboardLinks(user.role);
-
   const [fetchedCompletion, setFetchedCompletion] = useState(null);
 
   useEffect(() => {
@@ -54,6 +50,9 @@ export default function DashboardSidebar() {
       window.removeEventListener('builderProfileUpdated', fetchCompletionData);
     };
   }, [user]);
+
+  if (!user) return null;
+  const sidebarLinks = getDashboardLinks(user.role);
 
   const calculateProfileCompletion = (u) => {
     if (u.role === 'agent' || u.role === 'builder') {
