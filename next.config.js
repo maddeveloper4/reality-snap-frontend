@@ -7,7 +7,6 @@ const nextConfig = {
       'lucide-react',
       'recharts',
       'date-fns',
-      '@tanstack/react-query',
       'country-state-city',
       '@tiptap/react',
     ],
