@@ -43,19 +43,19 @@ export default function BrokersPage() {
       <div className="bg-[#F4F6F9] dark:bg-[#0B162B] min-h-screen pb-20">
 
         {/* Hero Section */}
-        <div className="relative w-full h-[calc(100vh-60px)] lg:h-[calc(100vh-80px)] overflow-hidden flex flex-col items-center justify-center pt-8">
+        <div className="relative w-full h-[340px] md:h-[380px] overflow-hidden flex flex-col items-center justify-center">
           <div className="absolute inset-0">
             <img src="https://real-estate-marketplace-uploads.s3.ap-south-1.amazonaws.com/static-assets/images/banners/agents-hero.png" alt="Agents Hero" className="w-full h-full object-cover" onError={(e) => { e.target.onerror = null; e.target.src = 'https://via.placeholder.com/1200x500'; }} />
           </div>
           <div className="absolute inset-0 pointer-events-none" style={{ backgroundColor: 'rgba(0, 44, 27, 0.43)' }}></div>
 
           <div className="relative z-40 text-center px-4 w-full max-w-5xl flex flex-col items-center">
-            <h1 className="text-4xl md:text-5xl font-bold text-white mb-4 drop-shadow-md">Find Expert Agents</h1>
-            <p className="text-lg text-white/90 drop-shadow mb-8">Connect with verified agents who can help you buy, rent or sell perfect property.</p>
+            <h1 className="text-3xl md:text-5xl font-bold text-white mb-2 drop-shadow-md">Find Expert Agents</h1>
+            <p className="text-sm md:text-base text-white/90 drop-shadow mb-6">Connect with verified agents who can help you buy, rent or sell perfect property.</p>
 
             {/* Integrated Search Bar */}
             <FloatingSearchBar>
-              <form onSubmit={onSubmit} className="bg-white dark:bg-[#14223A] p-2 rounded-xl shadow-2xl w-full max-w-4xl flex flex-col md:flex-row items-center divide-y md:divide-y-0 md:divide-x divide-slate-200 mt-4">
+              <form onSubmit={onSubmit} className="bg-white dark:bg-[#14223A] p-2 rounded-xl shadow-2xl w-full max-w-4xl flex flex-col md:flex-row items-center divide-y md:divide-y-0 md:divide-x divide-slate-200 mt-2">
                 <div className="flex-1 w-full flex items-center px-4 relative h-[53px] min-h-[53px]">
                   <MapPin className="text-slate-400 absolute left-4" />
                   <input
@@ -75,8 +75,12 @@ export default function BrokersPage() {
                 <div className="w-full md:w-56 relative px-2 h-[53px] flex items-center">
                   <select className="w-full appearance-none pl-4 pr-10 py-3 bg-transparent text-sm text-[#1D293D] dark:text-[#F5F7F6] focus:outline-none cursor-pointer">
                     <option value="" className="bg-white dark:bg-[#14223A] text-slate-900 dark:text-[#F5F7F6]">Property Type</option>
+                    <option value="apartment" className="bg-white dark:bg-[#14223A] text-slate-900 dark:text-[#F5F7F6]">Apartments</option>
+                    <option value="villa" className="bg-white dark:bg-[#14223A] text-slate-900 dark:text-[#F5F7F6]">House / Villa</option>
+                    <option value="builder_floor" className="bg-white dark:bg-[#14223A] text-slate-900 dark:text-[#F5F7F6]">Builder Floor</option>
                     <option value="residential" className="bg-white dark:bg-[#14223A] text-slate-900 dark:text-[#F5F7F6]">Residential</option>
                     <option value="commercial" className="bg-white dark:bg-[#14223A] text-slate-900 dark:text-[#F5F7F6]">Commercial</option>
+                    <option value="plot" className="bg-white dark:bg-[#14223A] text-slate-900 dark:text-[#F5F7F6]">Plot / Land</option>
                   </select>
                   <ChevronDown className="absolute right-4 top-1/2 -translate-y-1/2 text-slate-400 pointer-events-none" />
                 </div>
@@ -102,31 +106,31 @@ export default function BrokersPage() {
         </div>
 
         {/* All Agents Grid */}
-        <div className="w-full px-[80px] pb-[70px] mt-8 flex flex-col gap-[50px]">
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pb-16 mt-8 flex flex-col gap-10 w-full">
 
           {/* Top Info Cards */}
           <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
-            <div className="bg-white dark:bg-[#14223A] rounded-[20px] shadow-[0px_2px_8px_rgba(11,32,71,0.04)] border border-slate-100 dark:border-white/5 p-6 flex flex-col items-center text-center justify-center">
-              <div className="w-12 h-12 rounded-full bg-[#ECFCE6] text-[#0E9B00] flex items-center justify-center mb-3">
+            <Link href="/dashboard/create-listing" className="bg-white dark:bg-[#14223A] rounded-[20px] shadow-[0px_2px_8px_rgba(11,32,71,0.04)] border border-slate-100 dark:border-white/5 hover:border-[#0E9B00] dark:hover:border-[#0E9B00] hover:shadow-lg transition-all p-6 flex flex-col items-center text-center justify-center group cursor-pointer">
+              <div className="w-12 h-12 rounded-full bg-[#ECFCE6] text-[#0E9B00] group-hover:scale-110 transition-transform flex items-center justify-center mb-3">
                 <Home size={22} />
               </div>
-              <p className="font-bold text-[14px] text-[#1D293D] dark:text-[#F5F7F6] leading-snug">Looking to sell?<br />Get a free appraisal</p>
-            </div>
-            <div className="bg-white dark:bg-[#14223A] rounded-[20px] shadow-[0px_2px_8px_rgba(11,32,71,0.04)] border border-slate-100 dark:border-white/5 p-6 flex flex-col items-center text-center justify-center">
-              <div className="w-12 h-12 rounded-full bg-[#ECFCE6] text-[#0E9B00] flex items-center justify-center mb-3">
+              <p className="font-bold text-[14px] text-[#1D293D] dark:text-[#F5F7F6] leading-snug group-hover:text-[#0E9B00] transition-colors">Looking to sell?<br />Get a free appraisal</p>
+            </Link>
+            <Link href="/ai/valuation" className="bg-white dark:bg-[#14223A] rounded-[20px] shadow-[0px_2px_8px_rgba(11,32,71,0.04)] border border-slate-100 dark:border-white/5 hover:border-[#0E9B00] dark:hover:border-[#0E9B00] hover:shadow-lg transition-all p-6 flex flex-col items-center text-center justify-center group cursor-pointer">
+              <div className="w-12 h-12 rounded-full bg-[#ECFCE6] text-[#0E9B00] group-hover:scale-110 transition-transform flex items-center justify-center mb-3">
                 <TrendingUp size={22} />
               </div>
-              <p className="font-bold text-[14px] text-[#1D293D] dark:text-[#F5F7F6] leading-snug">Follow your property<br />to understand its value</p>
-            </div>
-            <div className="bg-white dark:bg-[#14223A] rounded-[20px] shadow-[0px_2px_8px_rgba(11,32,71,0.04)] border border-slate-100 dark:border-white/5 p-6 flex flex-col items-center text-center justify-center">
-              <div className="w-12 h-12 rounded-full bg-[#ECFCE6] text-[#0E9B00] flex items-center justify-center mb-3">
+              <p className="font-bold text-[14px] text-[#1D293D] dark:text-[#F5F7F6] leading-snug group-hover:text-[#0E9B00] transition-colors">Follow your property<br />to understand its value</p>
+            </Link>
+            <Link href="/properties?status=sold" className="bg-white dark:bg-[#14223A] rounded-[20px] shadow-[0px_2px_8px_rgba(11,32,71,0.04)] border border-slate-100 dark:border-white/5 hover:border-[#0E9B00] dark:hover:border-[#0E9B00] hover:shadow-lg transition-all p-6 flex flex-col items-center text-center justify-center group cursor-pointer">
+              <div className="w-12 h-12 rounded-full bg-[#ECFCE6] text-[#0E9B00] group-hover:scale-110 transition-transform flex items-center justify-center mb-3">
                 <Gavel size={22} />
               </div>
-              <p className="font-bold text-[14px] text-[#1D293D] dark:text-[#F5F7F6] leading-snug">See recently sold<br />properties in your area</p>
-            </div>
+              <p className="font-bold text-[14px] text-[#1D293D] dark:text-[#F5F7F6] leading-snug group-hover:text-[#0E9B00] transition-colors">See recently sold<br />properties in your area</p>
+            </Link>
           </div>
 
-          <h2 className="text-[32px] font-bold text-[#1D293D] dark:text-[#F5F7F6] mb-6">All Agents</h2>
+          <h2 className="text-[32px] font-bold text-[#1D293D] dark:text-[#F5F7F6] mb-2">All Agents</h2>
 
           {loading ? (
             <div className="grid sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-6">
@@ -138,9 +142,9 @@ export default function BrokersPage() {
               <p className="text-sm text-[#626A78]">Try adjusting your search filters or try a different location.</p>
             </div>
           ) : (
-            <div className="flex flex-wrap gap-[20px]">
+            <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-6 w-full">
               {brokers.map((agent) => (
-                <Link key={agent._id} href={`/brokers/${agent._id}`} className="w-[290px] shrink-0 bg-white dark:bg-[#14223A] rounded-[20px] border border-[#E6E9ED] dark:border-white/5 overflow-hidden hover:shadow-lg transition-shadow group flex flex-col">
+                <Link key={agent._id} href={`/brokers/${agent._id}`} className="w-full bg-white dark:bg-[#14223A] rounded-[20px] border border-[#E6E9ED] dark:border-white/5 overflow-hidden hover:shadow-lg transition-shadow group flex flex-col">
                   {/* Photo with padding */}
                   <div className="p-[12px] pb-0">
                     <div className="h-44 bg-slate-200 dark:bg-slate-700 relative overflow-hidden rounded-[12px] shrink-0">

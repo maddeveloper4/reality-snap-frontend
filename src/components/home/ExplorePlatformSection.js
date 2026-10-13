@@ -74,7 +74,7 @@ export default function ExplorePlatformSection() {
           { icon: <Home size={20} />, value: '50,000+', label: 'Properties Listed' },
           { icon: <MapPin size={20} />, value: '30+', label: 'Prime Locations' },
           { icon: <Smile size={20} />, value: '10,000+', label: 'Happy Buyers' },
-          { icon: <Star size={20} />, value: '5,000+', label: 'Verified Brokers' },
+          { icon: <Star size={20} />, value: '5,000+', label: 'Verified Agents' },
         ].map(stat => (
           <div
             key={stat.label}
@@ -91,6 +91,76 @@ export default function ExplorePlatformSection() {
             <p className="text-[10px] font-bold uppercase tracking-wider" style={{ color: 'var(--rt-text-tertiary)' }}>{stat.label}</p>
           </div>
         ))}
+      </div>
+
+      {/* Quick Tools & Decision Engine Bar */}
+      <div className="mt-14 p-6 sm:p-8 rounded-[24px] bg-slate-50 dark:bg-[#14223A] border border-slate-200 dark:border-white/10 max-w-5xl mx-auto">
+        <div className="flex flex-col md:flex-row md:items-center justify-between gap-4 mb-6">
+          <div>
+            <h3 className="text-lg font-bold text-slate-900 dark:text-white">Smart Decision Tools</h3>
+            <p className="text-xs text-slate-500 dark:text-[#B4BFBA]">Analyze loans, evaluate market rates, and compare listings with 1-click.</p>
+          </div>
+          <Link href="/post-requirement" className="inline-flex items-center gap-1.5 px-4 py-2 rounded-xl bg-[#0E9B00] hover:bg-[#0c8500] text-white text-xs font-bold transition-all shadow-sm w-fit">
+            <span>Post Requirement</span>
+            <span>→</span>
+          </Link>
+        </div>
+
+        <div className="grid grid-cols-1 sm:grid-cols-3 gap-4">
+          <Link
+            href="/ai/emi-calculator"
+            className="p-4 rounded-2xl bg-white dark:bg-white/5 border border-slate-200 dark:border-white/10 hover:border-[#0E9B00] transition-all group flex flex-col justify-between"
+          >
+            <div>
+              <span className="text-xs font-bold text-[#0E9B00] uppercase tracking-wider block mb-1">Financial Tool</span>
+              <h4 className="text-sm font-bold text-slate-900 dark:text-white mb-1 group-hover:text-[#0E9B00] transition-colors">
+                Home Loan EMI Calculator
+              </h4>
+              <p className="text-xs text-slate-500 dark:text-[#B4BFBA] leading-relaxed">
+                Estimate monthly amortization, interest outlays, and top bank interest rates.
+              </p>
+            </div>
+            <span className="text-xs font-semibold text-[#0E9B00] mt-3 inline-flex items-center gap-1">
+              Calculate EMI →
+            </span>
+          </Link>
+
+          <Link
+            href="/compare"
+            className="p-4 rounded-2xl bg-white dark:bg-white/5 border border-slate-200 dark:border-white/10 hover:border-[#0E9B00] transition-all group flex flex-col justify-between"
+          >
+            <div>
+              <span className="text-xs font-bold text-[#0E9B00] uppercase tracking-wider block mb-1">Side-by-Side</span>
+              <h4 className="text-sm font-bold text-slate-900 dark:text-white mb-1 group-hover:text-[#0E9B00] transition-colors">
+                Compare Properties
+              </h4>
+              <p className="text-xs text-slate-500 dark:text-[#B4BFBA] leading-relaxed">
+                Directly compare pricing per sqft, configurations, and amenities side-by-side.
+              </p>
+            </div>
+            <span className="text-xs font-semibold text-[#0E9B00] mt-3 inline-flex items-center gap-1">
+              Open Comparison →
+            </span>
+          </Link>
+
+          <Link
+            href="/design/logos"
+            className="p-4 rounded-2xl bg-white dark:bg-white/5 border border-slate-200 dark:border-white/10 hover:border-[#0E9B00] transition-all group flex flex-col justify-between"
+          >
+            <div>
+              <span className="text-xs font-bold text-[#0E9B00] uppercase tracking-wider block mb-1">Design System</span>
+              <h4 className="text-sm font-bold text-slate-900 dark:text-white mb-1 group-hover:text-[#0E9B00] transition-colors">
+                Reality Snap Logo Options
+              </h4>
+              <p className="text-xs text-slate-500 dark:text-[#B4BFBA] leading-relaxed">
+                Review the 4 brand identity variants and switch active logo live.
+              </p>
+            </div>
+            <span className="text-xs font-semibold text-[#0E9B00] mt-3 inline-flex items-center gap-1">
+              View Showcase →
+            </span>
+          </Link>
+        </div>
       </div>
     </div>
   );

@@ -155,15 +155,15 @@ const CustomTilesIcon = () => (
 );
 
 const categories = [
-  { id: '', name: 'All', icon: <CustomHomeIcon />, iconColor: 'text-[#0E9B00] dark:text-[#0E9B00]', bg: 'bg-[#F4FDF4] dark:bg-[#0E9B00]/10' },
-  { id: 'home_vastu', name: 'Home Vastu', icon: <CustomVastuIcon />, iconColor: 'text-blue-500 dark:text-blue-400', bg: 'bg-blue-50 dark:bg-blue-500/10' },
-  { id: 'property_management', name: 'Property Management', icon: <CustomManagementIcon />, iconColor: 'text-purple-500 dark:text-purple-400', bg: 'bg-purple-50 dark:bg-purple-500/10' },
-  { id: 'interiors', name: 'Interiors', icon: <CustomInteriorsIcon />, iconColor: 'text-teal-500 dark:text-teal-400', bg: 'bg-teal-50 dark:bg-teal-500/10' },
-  { id: 'legal_analysis', name: 'Legal Analysis', icon: <CustomLegalIcon />, iconColor: 'text-slate-600 dark:text-slate-300', bg: 'bg-slate-100 dark:bg-slate-500/20' },
-  { id: 'furniture', name: 'Furniture', icon: <CustomFurnitureIcon />, iconColor: 'text-rose-500 dark:text-rose-400', bg: 'bg-rose-50 dark:bg-rose-500/10' },
-  { id: 'electrical', name: 'Electrical', icon: <CustomElectricalIcon />, iconColor: 'text-yellow-600 dark:text-yellow-400', bg: 'bg-yellow-50 dark:bg-yellow-500/10' },
-  { id: 'decor', name: 'Decor', icon: <CustomDecorIcon />, iconColor: 'text-indigo-500 dark:text-indigo-400', bg: 'bg-indigo-50 dark:bg-indigo-500/10' },
-  { id: 'flooring_tiles', name: 'Flooring & Tiles', icon: <CustomTilesIcon />, iconColor: 'text-emerald-500 dark:text-emerald-400', bg: 'bg-emerald-50 dark:bg-emerald-500/10' },
+  { id: '', name: 'All', icon: <CustomHomeIcon />, iconColor: 'text-[#0E9B00] dark:text-[#0E9B00]', bg: 'bg-[#F4FDF4] dark:bg-emerald-500/15' },
+  { id: 'home_vastu', name: 'Home Vastu', icon: <CustomVastuIcon />, iconColor: 'text-blue-500 dark:text-blue-400', bg: 'bg-blue-50 dark:bg-blue-500/15' },
+  { id: 'property_management', name: 'Property Management', icon: <CustomManagementIcon />, iconColor: 'text-purple-500 dark:text-purple-400', bg: 'bg-purple-50 dark:bg-purple-500/15' },
+  { id: 'interiors', name: 'Interiors', icon: <CustomInteriorsIcon />, iconColor: 'text-teal-500 dark:text-teal-400', bg: 'bg-teal-50 dark:bg-teal-500/15' },
+  { id: 'legal_analysis', name: 'Legal Analysis', icon: <CustomLegalIcon />, iconColor: 'text-indigo-600 dark:text-indigo-400', bg: 'bg-slate-100 dark:bg-indigo-500/15' },
+  { id: 'furniture', name: 'Furniture', icon: <CustomFurnitureIcon />, iconColor: 'text-rose-500 dark:text-rose-400', bg: 'bg-rose-50 dark:bg-rose-500/15' },
+  { id: 'electrical', name: 'Electrical', icon: <CustomElectricalIcon />, iconColor: 'text-amber-600 dark:text-amber-400', bg: 'bg-amber-50 dark:bg-amber-500/15' },
+  { id: 'decor', name: 'Decor', icon: <CustomDecorIcon />, iconColor: 'text-indigo-500 dark:text-indigo-400', bg: 'bg-indigo-50 dark:bg-indigo-500/15' },
+  { id: 'flooring_tiles', name: 'Flooring & Tiles', icon: <CustomTilesIcon />, iconColor: 'text-emerald-500 dark:text-emerald-400', bg: 'bg-emerald-50 dark:bg-teal-500/15' },
 ];
 
 export default function VendorsPage() {
@@ -302,8 +302,8 @@ export default function VendorsPage() {
 
       <div className="bg-[#F4F6F9] dark:bg-[#0B162B] min-h-screen pb-20 relative">
 
-        {/* Hero Background (Absolutely positioned behind everything) */}
-        <div className="absolute top-0 left-0 right-0 h-[calc(100vh-64px)] bg-[#183129] z-0 overflow-hidden">
+        {/* Hero Background */}
+        <div className="absolute top-0 left-0 right-0 h-[360px] md:h-[400px] bg-[#183129] z-0 overflow-hidden">
           <img src="https://real-estate-marketplace-uploads.s3.ap-south-1.amazonaws.com/static-assets/images/banners/vendors-bg.png" alt="Vendors Hero" className="w-full h-full object-cover opacity-80" onError={(e) => { e.target.onerror = null; e.target.src = 'https://via.placeholder.com/1200x400'; }} />
           <div className="absolute inset-0 bg-gradient-to-t from-[#183129]/80 to-transparent mix-blend-multiply"></div>
         </div>
@@ -311,9 +311,9 @@ export default function VendorsPage() {
         {/* Content Wrapper */}
         <div className="relative z-10 w-full flex flex-col">
 
-          {/* Hero Text Spacer */}
-          <div className="h-[calc(50vh-32px)] flex flex-col items-center justify-end px-4 text-center pb-8">
-            <h1 className="text-4xl md:text-5xl font-bold text-white mb-4 drop-shadow-lg">Vendors</h1>
+          {/* Hero Text */}
+          <div className="pt-10 pb-6 flex flex-col items-center justify-center px-4 text-center">
+            <h1 className="text-3xl md:text-5xl font-bold text-white mb-2 drop-shadow-lg">Vendors</h1>
             <p className="text-sm md:text-base text-white/95 drop-shadow-lg max-w-2xl leading-relaxed">
               Connect with trusted property-related vendors in Hyderabad across 7 categories. From interiors to property management, find the right professional for your needs.
             </p>
@@ -404,27 +404,28 @@ export default function VendorsPage() {
             </form>
           </div>
 
-          {/* Spacer to complete hero height */}
-          <div className="h-[calc(50vh-120px)]"></div>
-
-          <div className="w-full bg-[#F4F6F9] dark:bg-[#0B162B] relative z-10 pt-8">
+          {/* Categories Grid */}
+          <div className="w-full bg-[#F4F6F9] dark:bg-[#0B162B] relative z-10 pt-6">
             <div className="max-w-[1248px] mx-auto px-4 w-full">
 
-              {/* Categories Grid */}
-              <div className="w-full mb-16">
-                <div className="grid grid-cols-3 sm:grid-cols-4 md:grid-cols-5 gap-3 sm:gap-4 md:gap-6 w-full">
+              <div className="w-full mb-12">
+                <div className="grid grid-cols-3 sm:grid-cols-4 md:grid-cols-5 gap-3 sm:gap-4 md:gap-5 w-full">
                   {categories.map((cat, i) => (
                     <button
                       key={cat.id || 'all'}
                       onClick={() => setSelectedCategory(cat.id)}
-                      className={`flex flex-col items-center justify-center text-center transition-all bg-white dark:bg-[#192A45] rounded-[20px] p-3 sm:p-4 h-[110px] sm:h-[130px] md:h-[143px] ${selectedCategory === cat.id ? 'border border-[#0E9B00] shadow-[0_8px_24px_0_rgba(149,157,165,0.2)] dark:shadow-none' : 'border border-slate-100 dark:border-white/10 hover:border-slate-300 dark:hover:border-white/20 shadow-[0_8px_24px_0_rgba(149,157,165,0.2)] dark:shadow-none'}`}
+                      className={`flex flex-col items-center justify-center text-center transition-all rounded-[20px] p-3 sm:p-4 h-[110px] sm:h-[130px] md:h-[143px] ${
+                        selectedCategory === cat.id
+                          ? 'bg-[#ECFCE6] dark:bg-[#0E9B00]/20 border-2 border-[#0E9B00] shadow-[0_4px_24px_rgba(14,155,0,0.25)]'
+                          : 'bg-white dark:bg-[#14223A] border border-slate-200 dark:border-white/10 hover:border-[#0E9B00] dark:hover:border-[#0E9B00] shadow-sm hover:shadow-lg dark:hover:shadow-[0_4px_20px_rgba(14,155,0,0.15)]'
+                      }`}
                     >
-                      <div className={`w-12 h-12 sm:w-16 sm:h-16 md:w-20 md:h-20 rounded-full flex items-center justify-center mb-2 sm:mb-3 transition-colors shrink-0 ${cat.bg}`}>
-                        <div className={cat.iconColor}>
+                      <div className={`w-12 h-12 sm:w-14 sm:h-14 md:w-16 md:h-16 rounded-full flex items-center justify-center mb-2 sm:mb-2.5 transition-colors shrink-0 ${cat.bg}`}>
+                        <div className={`${cat.iconColor} [&>svg]:w-7 [&>svg]:h-7 sm:[&>svg]:w-8 sm:[&>svg]:h-8 md:[&>svg]:w-9 md:[&>svg]:h-9`}>
                           {cat.icon}
                         </div>
                       </div>
-                      <span className={`text-[11px] sm:text-[13px] md:text-[14px] font-bold px-1 leading-tight ${selectedCategory === cat.id ? 'text-[#0E9B00] dark:text-[#0E9B00]' : 'text-[#626A78] dark:text-[#B4BFBA]'}`}>{cat.name}</span>
+                      <span className={`text-[11px] sm:text-[13px] md:text-[14px] font-bold px-1 leading-tight ${selectedCategory === cat.id ? 'text-[#0E9B00] dark:text-[#0E9B00]' : 'text-[#626A78] dark:text-[#F5F7F6]'}`}>{cat.name}</span>
                     </button>
                   ))}
                 </div>

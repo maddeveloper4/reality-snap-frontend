@@ -7,7 +7,7 @@ import toast from 'react-hot-toast';
 
 
 const CITIES = ['Hyderabad', 'Bangalore', 'Chennai', 'Mumbai', 'Delhi NCR', 'Pune'];
-const PROPERTY_TYPES = ['Apartment', 'Villa', 'Independent House', 'Plot', 'Commercial Office', 'Retail Space'];
+const PROPERTY_TYPES = ['Apartment', 'Villa', 'Builder Floor', 'Independent House', 'Plot', 'Commercial Office', 'Retail Space'];
 
 export default function PostRequirementPage() {
   const router = useRouter();

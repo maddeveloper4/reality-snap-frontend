@@ -17,7 +17,7 @@ export const AiPropertyValuation = ({ property }) => {
           city: property.address?.city || 'Unknown',
           areaSqFt: property.features?.areaSqFt || 1000,
           bedrooms: property.features?.bedrooms,
-          propertyType: property.type
+          propertyType: property.propertyType || property.type || 'Apartment'
         };
         const res = await aiAPI.getValuation(payload);
         setData(res.data?.data);
