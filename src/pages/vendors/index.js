@@ -1,4 +1,4 @@
-import { Search, MapPin, Star, ChevronDown, Heart, Shield, Briefcase, CheckCircle, Check } from 'lucide-react';
+import { Search, MapPin, Star, ChevronDown, Heart, Shield, Briefcase, CheckCircle, Check, X } from 'lucide-react';
 import { useState, useEffect, useRef } from 'react';
 import Link from 'next/link';
 import Head from 'next/head';
@@ -6,6 +6,7 @@ import { vendorAPI, userAPI } from '@/services/api';
 import { useAuth } from '@/context/AuthContext';
 import toast from 'react-hot-toast';
 import { CITY } from '@/utils/locations';
+import FloatingSearchBar from '@/components/common/FloatingSearchBar';
 
 const CustomHomeIcon = () => (
   <svg width="60" height="60" viewBox="0 0 60 60" fill="none" xmlns="http://www.w3.org/2000/svg">
@@ -302,61 +303,59 @@ export default function VendorsPage() {
 
       <div className="bg-[#F4F6F9] dark:bg-[#0B162B] min-h-screen pb-20 relative">
 
-        {/* Hero Background */}
-        <div className="absolute top-0 left-0 right-0 h-[360px] md:h-[400px] bg-[#183129] z-0 overflow-hidden">
-          <img src="https://real-estate-marketplace-uploads.s3.ap-south-1.amazonaws.com/static-assets/images/banners/vendors-bg.png" alt="Vendors Hero" className="w-full h-full object-cover opacity-80" onError={(e) => { e.target.onerror = null; e.target.src = 'https://via.placeholder.com/1200x400'; }} />
-          <div className="absolute inset-0 bg-gradient-to-t from-[#183129]/80 to-transparent mix-blend-multiply"></div>
-        </div>
+        {/* Hero Section */}
+        <div className="relative w-full h-[340px] md:h-[380px] overflow-hidden flex flex-col items-center justify-center">
+          <div className="absolute inset-0">
+            <img src="https://real-estate-marketplace-uploads.s3.ap-south-1.amazonaws.com/static-assets/images/banners/vendors-bg.png" alt="Vendors Hero" className="w-full h-full object-cover" onError={(e) => { e.target.onerror = null; e.target.src = 'https://via.placeholder.com/1200x500'; }} />
+          </div>
+          <div className="absolute inset-0 pointer-events-none" style={{ backgroundColor: 'rgba(0, 44, 27, 0.43)' }}></div>
 
-        {/* Content Wrapper */}
-        <div className="relative z-10 w-full flex flex-col">
-
-          {/* Hero Text */}
-          <div className="pt-10 pb-6 flex flex-col items-center justify-center px-4 text-center">
-            <h1 className="text-3xl md:text-5xl font-bold text-white mb-2 drop-shadow-lg">Vendors</h1>
-            <p className="text-sm md:text-base text-white/95 drop-shadow-lg max-w-2xl leading-relaxed">
+          <div className="relative z-40 text-center px-4 w-full max-w-5xl flex flex-col items-center">
+            <h1 className="text-3xl md:text-5xl font-bold text-white mb-2 drop-shadow-md">Vendors</h1>
+            <p className="text-sm md:text-base text-white/90 drop-shadow mb-6 max-w-2xl leading-relaxed">
               Connect with trusted property-related vendors in Hyderabad across 7 categories. From interiors to property management, find the right professional for your needs.
             </p>
-          </div>
 
-          {/* Sticky Search Bar */}
-          <div className="w-[95%] max-w-[1000px] mx-auto sticky top-[120px] z-50">
-            <form onSubmit={(e) => { e.preventDefault(); fetchVendors(); setIsRatingOpen(false); }} className="w-full flex flex-col md:flex-row gap-6 items-center bg-white dark:bg-[#14223A] p-6 rounded-[16px] shadow-sm">
-
-              {/* Inputs Container */}
-              <div className="flex-1 flex flex-col md:flex-row w-full bg-white dark:bg-[#14223A] border border-[#E6E9ED] dark:border-white/5 rounded-[12px] divide-y md:divide-y-0 md:divide-x divide-[#E6E9ED] dark:divide-slate-800 shadow-sm">
+            {/* Integrated Search Bar */}
+            <FloatingSearchBar>
+              <form onSubmit={(e) => { e.preventDefault(); fetchVendors(); setIsRatingOpen(false); setIsSearchSpecOpen(false); }} className="bg-white dark:bg-[#14223A] p-2 rounded-xl shadow-2xl w-full max-w-4xl flex flex-col md:flex-row items-center divide-y md:divide-y-0 md:divide-x divide-slate-200 dark:divide-slate-800 mt-2">
 
                 {/* Search Location */}
-                <div className="flex-1 flex items-center px-4 relative h-[52px]">
-                  <MapPin className="text-[#626A78] absolute left-4 size-4" />
+                <div className="flex-1 w-full flex items-center px-4 relative h-[53px] min-h-[53px]">
+                  <MapPin className="text-slate-400 absolute left-4" size={18} />
                   <input
                     type="text"
                     value={search}
                     onChange={(e) => setSearch(e.target.value)}
                     placeholder="Search by location"
-                    className="w-full pl-8 py-0 h-full bg-transparent text-sm focus:outline-none text-[#1D293D] dark:text-[#F5F7F6] placeholder-[#626A78] dark:placeholder-[#B8CDF4] font-medium"
+                    className="w-full bg-transparent text-sm focus:outline-none pl-8 pr-10 h-full text-[#1D293D] dark:text-[#F5F7F6] placeholder-slate-400"
                   />
+                  {search && (
+                    <button type="button" onClick={() => setSearch('')} className="absolute right-4 text-slate-400 hover:text-slate-600 dark:text-[#B4BFBA] focus:outline-none flex items-center justify-center p-1">
+                      <X size={16} />
+                    </button>
+                  )}
                 </div>
 
-                {/* Custom Rating Dropdown */}
-                <div className="w-full md:w-[180px] relative h-[52px]" ref={ratingRef}>
+                {/* Rating Dropdown */}
+                <div className="w-full md:w-44 relative px-2 h-[53px] flex items-center" ref={ratingRef}>
                   <div
-                    className="w-full h-full flex items-center justify-between px-5 cursor-pointer"
+                    className="w-full h-full flex items-center justify-between px-3 cursor-pointer"
                     onClick={() => setIsRatingOpen(!isRatingOpen)}
                   >
-                    <span className="text-sm font-bold text-[#4B566B] dark:text-[#B4BFBA]">
+                    <span className="text-sm font-medium text-[#1D293D] dark:text-[#F5F7F6] truncate">
                       {rating ? `${rating} Stars & Up` : 'Rating'}
                     </span>
-                    <ChevronDown className="text-[#4B566B] dark:text-[#B4BFBA]" />
+                    <ChevronDown className="text-slate-400 dark:text-[#B4BFBA] shrink-0 pointer-events-none" size={16} />
                   </div>
 
                   {isRatingOpen && (
                     <div className="absolute top-full left-0 mt-2 w-full bg-white dark:bg-[#14223A] border border-[#E6E9ED] dark:border-white/5 shadow-xl rounded-[12px] py-2 z-50">
-                      <div className="px-4 py-2 hover:bg-slate-50 dark:bg-[#14223A]/50 cursor-pointer flex items-center justify-between" onClick={() => { setRating(''); setIsRatingOpen(false); }}>
+                      <div className="px-4 py-2 hover:bg-slate-50 dark:hover:bg-slate-800 cursor-pointer flex items-center justify-between" onClick={() => { setRating(''); setIsRatingOpen(false); }}>
                         <span className="text-sm font-bold text-[#1D293D] dark:text-[#F5F7F6]">All Ratings</span>
                       </div>
                       {[5, 4, 3, 2, 1].map(num => (
-                        <div key={num} className="px-4 py-2 hover:bg-slate-50 dark:bg-[#14223A]/50 cursor-pointer flex items-center gap-2" onClick={() => { setRating(num.toString()); setIsRatingOpen(false); }}>
+                        <div key={num} className="px-4 py-2 hover:bg-slate-50 dark:hover:bg-slate-800 cursor-pointer flex items-center gap-2" onClick={() => { setRating(num.toString()); setIsRatingOpen(false); }}>
                           <span className="text-sm font-bold text-[#1D293D] dark:text-[#F5F7F6]">{num}</span>
                           <div className="flex gap-0.5">
                             {[...Array(5)].map((_, i) => (
@@ -369,24 +368,30 @@ export default function VendorsPage() {
                   )}
                 </div>
 
-                {/* Specialization */}
-                <div className="w-full md:w-[220px] relative h-[52px]" ref={searchSpecRef}>
+                {/* Specialization Dropdown */}
+                <div className="w-full md:w-52 relative px-2 h-[53px] flex items-center" ref={searchSpecRef}>
                   <div
-                    className="w-full h-full pl-5 pr-5 flex items-center justify-between cursor-pointer"
+                    className="w-full h-full px-3 flex items-center justify-between cursor-pointer"
                     onClick={() => setIsSearchSpecOpen(!isSearchSpecOpen)}
                   >
-                    <span className={`text-sm font-bold ${searchSpec ? 'text-[#1D293D] dark:text-[#F5F7F6]' : 'text-[#4B566B] dark:text-[#B4BFBA]'}`}>
+                    <span className="text-sm font-medium text-[#1D293D] dark:text-[#F5F7F6] truncate">
                       {searchSpec || 'Specialization'}
                     </span>
-                    <ChevronDown className="text-[#4B566B]" size={16} />
+                    <ChevronDown className="text-slate-400 dark:text-[#B4BFBA] shrink-0 pointer-events-none" size={16} />
                   </div>
 
                   {isSearchSpecOpen && (
-                    <div className="absolute top-full left-0 right-0 mt-2 bg-white dark:bg-[#14223A] border border-[#E6E9ED] rounded-[12px] py-2 z-50 shadow-xl">
+                    <div className="absolute top-full left-0 right-0 mt-2 bg-white dark:bg-[#14223A] border border-[#E6E9ED] dark:border-white/10 rounded-[12px] py-2 z-50 shadow-xl">
+                      <div
+                        className="px-4 py-2 hover:bg-slate-50 dark:hover:bg-slate-800 cursor-pointer text-sm font-bold text-[#1D293D] dark:text-[#F5F7F6]"
+                        onClick={() => { setSearchSpec(''); setIsSearchSpecOpen(false); }}
+                      >
+                        All Specializations
+                      </div>
                       {['Residential Interiors', 'Commercial Spaces', 'Turnkey Projects'].map((spec) => (
                         <div
                           key={spec}
-                          className="px-5 py-3 hover:bg-slate-50 dark:hover:bg-slate-800 cursor-pointer text-sm font-bold text-[#1D293D] dark:text-[#F5F7F6] dark:bg-[var(--rt-bg-page)]"
+                          className="px-4 py-2 hover:bg-slate-50 dark:hover:bg-slate-800 cursor-pointer text-sm font-medium text-[#1D293D] dark:text-[#F5F7F6]"
                           onClick={() => { setSearchSpec(spec); setIsSearchSpecOpen(false); }}
                         >
                           {spec}
@@ -395,17 +400,23 @@ export default function VendorsPage() {
                     </div>
                   )}
                 </div>
-              </div>
 
-              {/* Search Button */}
-              <button type="submit" className="w-full md:w-[120px] h-[52px] bg-white dark:bg-[#14223A] border border-[#0E9B00] text-[#0E9B00] font-bold text-sm rounded-[12px] hover:bg-[#ECFCE6] transition-colors flex items-center justify-center gap-2 shrink-0 shadow-sm">
-                <Search size={16} /> Search
-              </button>
-            </form>
+                {/* Search Button */}
+                <div className="p-2 w-full md:w-auto shrink-0 flex gap-2">
+                  <button type="submit" className="flex-1 md:w-auto px-8 py-2.5 bg-transparent border-2 border-[#0E9B00] text-[#0E9B00] font-bold rounded-lg hover:bg-[#ECFCE6] dark:hover:bg-[#0E9B00]/20 transition-colors flex items-center justify-center gap-2">
+                    <Search size={18} /> Search
+                  </button>
+                </div>
+              </form>
+            </FloatingSearchBar>
           </div>
+        </div>
+
+        {/* Content Wrapper */}
+        <div className="relative z-10 w-full flex flex-col">
 
           {/* Categories Grid */}
-          <div className="w-full bg-[#F4F6F9] dark:bg-[#0B162B] relative z-10 pt-6">
+          <div className="w-full bg-[#F4F6F9] dark:bg-[#0B162B] relative z-10 pt-8">
             <div className="max-w-[1248px] mx-auto px-4 w-full">
 
               <div className="w-full mb-12">
