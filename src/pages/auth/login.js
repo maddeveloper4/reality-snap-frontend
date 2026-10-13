@@ -6,6 +6,8 @@ import { useAuth } from '@/context/AuthContext';
 import { GoogleLogin } from '@react-oauth/google';
 import { authAPI } from '@/services/api';
 import toast from 'react-hot-toast';
+import { loginSchema } from '@/validation/auth.schema';
+import { validatePayload } from '@/validation/validate';
 
 import Logo from '@/components/layout/Logo';
 
@@ -32,6 +34,9 @@ export default function LoginPage() {
 
   const handleEmailLogin = async (e) => {
     e.preventDefault();
+    const validation = validatePayload(loginSchema, { email, password });
+    if (!validation.success) return;
+
     setLoading(true);
 
     try {

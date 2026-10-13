@@ -7,6 +7,8 @@ import { useAuth } from '@/context/AuthContext';
 import { propertyAPI, uploadAPI, paymentAPI } from '@/services/api';
 import { Country, State, City } from 'country-state-city';
 import toast from 'react-hot-toast';
+import { createPropertySchema } from '@/validation/property.schema';
+import { validatePayload } from '@/validation/validate';
 
 import { HighlightLocationIcon, HighlightLayoutIcon, HighlightLuxuryIcon, HighlightCheckIcon, HighlightShieldIcon, HighlightZapIcon } from '@/components/property/HighlightIcons';
 import CompletionIndicator from '@/components/common/CompletionIndicator';
@@ -457,6 +459,14 @@ export default function CreateListingPage() {
     setLoading(true);
     try {
       const payload = buildPayload();
+      const validation = validatePayload(createPropertySchema, payload);
+      if (!validation.success) {
+        if (validation.errors?.title || validation.errors?.description) setStep(1);
+        else if (validation.errors?.['address.locality'] || validation.errors?.['address.city'] || validation.errors?.['address.state']) setStep(2);
+        else if (validation.errors?.price || validation.errors?.['features.areaSqFt']) setStep(4);
+        setLoading(false);
+        return;
+      }
 
       if (id && isDraft) {
         await propertyAPI.publishDraft(id, payload);

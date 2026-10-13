@@ -19,6 +19,8 @@ import {
 import { requirementAPI } from '@/services/api';
 import { useAuth } from '@/context/AuthContext';
 import toast from 'react-hot-toast';
+import { createRequirementSchema } from '@/validation/requirement.schema';
+import { validatePayload } from '@/validation/validate';
 
 const CITIES = ['Hyderabad', 'Bangalore', 'Chennai', 'Mumbai', 'Delhi NCR', 'Pune'];
 
@@ -119,6 +121,12 @@ export default function PublicPostRequirementPage() {
         guestEmail: !user ? form.guestEmail : undefined,
         guestPhone: !user ? form.guestPhone : undefined,
       };
+
+      const validation = validatePayload(createRequirementSchema, payload);
+      if (!validation.success) {
+        setLoading(false);
+        return;
+      }
 
       let res;
       if (user) {
