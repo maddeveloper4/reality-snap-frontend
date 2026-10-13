@@ -55,7 +55,7 @@ export default function PublicPostRequirementPage() {
   const [submittedId, setSubmittedId] = useState('');
 
   const [form, setForm] = useState({
-    purpose: 'buy', // 'buy' | 'rent'
+    purpose: 'buy', // 'buy' | 'rent' | 'sell'
     propertyType: 'Apartment',
     city: 'Hyderabad',
     localities: '',
@@ -109,6 +109,7 @@ export default function PublicPostRequirementPage() {
     setLoading(true);
     try {
       const payload = {
+        purpose: form.purpose,
         propertyType: form.propertyType,
         city: form.city,
         budgetMin: form.budgetMin ? Number(form.budgetMin) : undefined,
@@ -131,7 +132,11 @@ export default function PublicPostRequirementPage() {
       let res;
       if (user) {
         res = await requirementAPI.create(payload);
-        toast.success('Requirement posted successfully!');
+        toast.success(
+          form.purpose === 'sell'
+            ? 'Property to sell posted successfully!'
+            : 'Requirement posted successfully!'
+        );
         router.push('/dashboard/buyer-requirements');
         return;
       } else {
@@ -163,24 +168,28 @@ export default function PublicPostRequirementPage() {
           <div className="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
             <div className="inline-flex items-center gap-2 px-3 py-1.5 rounded-full bg-[#0E9B00]/10 border border-[#0E9B00]/20 text-[#0E9B00] text-xs font-bold uppercase tracking-wider mb-4">
               <Sparkles size={14} />
-              Free Buyer & Tenant Concierge
+              {form.purpose === 'sell' ? 'Free Owner & Seller Concierge' : 'Free Buyer & Tenant Concierge'}
             </div>
             <h1 className="text-3xl md:text-5xl font-extrabold tracking-tight text-slate-900 dark:text-white mb-4">
               Post Your Property Requirement
             </h1>
             <p className="max-w-2xl mx-auto text-base md:text-lg text-slate-600 dark:text-[#B4BFBA]">
-              Can't find what you're looking for? Let verified local agents and builders pitch properties that match your exact budget and micro-market preferences.
+              {form.purpose === 'sell'
+                ? "Selling your property? Let verified local agents and serious buyers pitch offers or connect directly with no upfront brokerage fees."
+                : "Can't find what you're looking for? Let verified local agents and builders pitch properties that match your exact budget and micro-market preferences."}
             </p>
 
             {/* Trust Highlights */}
             <div className="grid grid-cols-1 sm:grid-cols-3 gap-4 max-w-3xl mx-auto mt-8">
               <div className="flex items-center justify-center sm:justify-start gap-2.5 p-3 rounded-xl bg-white/70 dark:bg-white/5 border border-slate-200 dark:border-white/10 backdrop-blur-sm">
                 <CheckCircle2 size={18} className="text-[#0E9B00] shrink-0" />
-                <span className="text-xs font-semibold text-slate-800 dark:text-slate-200">100% Free for Buyers</span>
+                <span className="text-xs font-semibold text-slate-800 dark:text-slate-200">
+                  {form.purpose === 'sell' ? '100% Free for Sellers' : '100% Free for Buyers'}
+                </span>
               </div>
               <div className="flex items-center justify-center sm:justify-start gap-2.5 p-3 rounded-xl bg-white/70 dark:bg-white/5 border border-slate-200 dark:border-white/10 backdrop-blur-sm">
                 <ShieldCheck size={18} className="text-[#0E9B00] shrink-0" />
-                <span className="text-xs font-semibold text-slate-800 dark:text-slate-200">Verified Agents Only</span>
+                <span className="text-xs font-semibold text-slate-800 dark:text-slate-200">Verified Agents & Buyers</span>
               </div>
               <div className="flex items-center justify-center sm:justify-start gap-2.5 p-3 rounded-xl bg-white/70 dark:bg-white/5 border border-slate-200 dark:border-white/10 backdrop-blur-sm">
                 <Clock size={18} className="text-[#0E9B00] shrink-0" />
@@ -198,10 +207,12 @@ export default function PublicPostRequirementPage() {
                 <CheckCircle2 size={36} />
               </div>
               <h2 className="text-2xl md:text-3xl font-extrabold text-slate-900 dark:text-white mb-2">
-                Requirement Submitted Successfully!
+                {form.purpose === 'sell' ? 'Property Requirement Submitted!' : 'Requirement Submitted Successfully!'}
               </h2>
               <p className="text-slate-600 dark:text-[#B4BFBA] max-w-lg mx-auto mb-6 text-sm md:text-base">
-                Your requirement has been listed on our verified partner network. Agents matching your preferred localities will review it and send direct proposals.
+                {form.purpose === 'sell'
+                  ? 'Your property details have been registered on our verified network. Matched local agents and verified buyers will review and connect with you.'
+                  : 'Your requirement has been listed on our verified partner network. Agents matching your preferred localities will review it and send direct proposals.'}
               </p>
               
               <div className="inline-block bg-slate-100 dark:bg-white/5 px-4 py-2 rounded-xl text-xs font-mono text-slate-700 dark:text-slate-300 mb-8 border border-slate-200 dark:border-white/10">
@@ -247,22 +258,41 @@ export default function PublicPostRequirementPage() {
                 <label className="block text-xs font-bold uppercase tracking-wider text-slate-500 dark:text-[#B4BFBA] mb-3">
                   1. I am looking to
                 </label>
-                <div className="grid grid-cols-2 gap-3 max-w-sm mb-6">
-                  {['buy', 'rent'].map((type) => (
+                <div className="grid grid-cols-1 sm:grid-cols-3 gap-3 max-w-lg mb-4">
+                  {[
+                    { id: 'buy', label: 'Buy Property' },
+                    { id: 'rent', label: 'Rent Property' },
+                    { id: 'sell', label: 'Sell Property' },
+                  ].map((item) => (
                     <button
-                      key={type}
+                      key={item.id}
                       type="button"
-                      onClick={() => setForm((p) => ({ ...p, purpose: type }))}
-                      className={`py-3 px-4 rounded-xl text-sm font-bold capitalize transition-all border ${
-                        form.purpose === type
-                          ? 'bg-[#0E9B00] text-white border-[#0E9B00] shadow-sm'
+                      onClick={() => setForm((p) => ({ ...p, purpose: item.id }))}
+                      className={`py-3 px-4 rounded-xl text-sm font-bold capitalize transition-all border text-center ${
+                        form.purpose === item.id
+                          ? 'bg-[#0E9B00] text-white border-[#0E9B00] shadow-sm ring-2 ring-[#0E9B00]/20'
                           : 'bg-slate-50 dark:bg-white/5 text-slate-700 dark:text-slate-300 border-slate-200 dark:border-white/10 hover:border-[#0E9B00]'
                       }`}
                     >
-                      {type === 'buy' ? 'Buy Property' : 'Rent Property'}
+                      {item.label}
                     </button>
                   ))}
                 </div>
+
+                {form.purpose === 'sell' && (
+                  <div className="mb-6 p-3.5 rounded-2xl bg-amber-500/10 border border-amber-500/25 text-amber-900 dark:text-amber-200 flex flex-col sm:flex-row sm:items-center justify-between gap-3 text-xs animate-fade-in">
+                    <div>
+                      <span className="font-bold">Have photos & ready to publish directly?</span> List your property on the public marketplace.
+                    </div>
+                    <Link
+                      href="/dashboard/create-listing"
+                      className="inline-flex items-center gap-1 font-bold text-[#0E9B00] hover:underline shrink-0"
+                    >
+                      <span>Create Listing</span>
+                      <ArrowRight size={13} />
+                    </Link>
+                  </div>
+                )}
 
                 <label className="block text-xs font-bold uppercase tracking-wider text-slate-500 dark:text-[#B4BFBA] mb-3">
                   Property Category
@@ -289,12 +319,12 @@ export default function PublicPostRequirementPage() {
               {/* Step 2: Location & Preferred Areas */}
               <div className="pt-6 border-t border-slate-200 dark:border-white/10">
                 <label className="block text-xs font-bold uppercase tracking-wider text-slate-500 dark:text-[#B4BFBA] mb-3">
-                  2. Location Preferences
+                  {form.purpose === 'sell' ? '2. Property Location & City' : '2. Location Preferences'}
                 </label>
                 <div className="grid grid-cols-1 md:grid-cols-2 gap-4 mb-4">
                   <div>
                     <label className="block text-xs font-semibold text-slate-700 dark:text-slate-300 mb-1.5">
-                      Target City *
+                      {form.purpose === 'sell' ? 'Property City *' : 'Target City *'}
                     </label>
                     <select
                       name="city"
@@ -313,14 +343,14 @@ export default function PublicPostRequirementPage() {
 
                   <div>
                     <label className="block text-xs font-semibold text-slate-700 dark:text-slate-300 mb-1.5">
-                      Preferred Localities (comma-separated)
+                      {form.purpose === 'sell' ? 'Locality / Area' : 'Preferred Localities (comma-separated)'}
                     </label>
                     <input
                       type="text"
                       name="localities"
                       value={form.localities}
                       onChange={handleChange}
-                      placeholder="e.g. Gachibowli, Kokapet, Kondapur"
+                      placeholder={form.purpose === 'sell' ? 'e.g. Kokapet, Financial District' : 'e.g. Gachibowli, Kokapet, Kondapur'}
                       className="w-full px-4 py-3 rounded-xl bg-slate-50 dark:bg-white/5 border border-slate-200 dark:border-white/10 focus:outline-none focus:border-[#0E9B00] text-sm"
                     />
                   </div>
@@ -329,7 +359,7 @@ export default function PublicPostRequirementPage() {
                 {/* Popular locality chips */}
                 <div>
                   <p className="text-xs text-slate-500 dark:text-[#B4BFBA] mb-2 font-medium">
-                    Quick Add Hyderabad Tech Corridors:
+                    {form.purpose === 'sell' ? 'Quick Add Locality:' : 'Quick Add Hyderabad Tech Corridors:'}
                   </p>
                   <div className="flex flex-wrap gap-2">
                     {POPULAR_LOCALITIES.map((loc) => (
@@ -349,12 +379,20 @@ export default function PublicPostRequirementPage() {
               {/* Step 3: Budget & Bedrooms */}
               <div className="pt-6 border-t border-slate-200 dark:border-white/10">
                 <label className="block text-xs font-bold uppercase tracking-wider text-slate-500 dark:text-[#B4BFBA] mb-3">
-                  3. Budget & Layout
+                  {form.purpose === 'sell'
+                    ? '3. Expected Selling Price & Layout'
+                    : form.purpose === 'rent'
+                    ? '3. Rental Budget & Layout'
+                    : '3. Budget & Layout'}
                 </label>
                 <div className="grid grid-cols-1 sm:grid-cols-2 gap-4 mb-5">
                   <div>
                     <label className="block text-xs font-semibold text-slate-700 dark:text-slate-300 mb-1.5">
-                      Min Budget (₹)
+                      {form.purpose === 'sell'
+                        ? 'Min Expected Price (₹)'
+                        : form.purpose === 'rent'
+                        ? 'Min Rent (₹/mo)'
+                        : 'Min Budget (₹)'}
                     </label>
                     <div className="relative">
                       <span className="absolute left-3.5 top-3.5 text-slate-400 text-sm">₹</span>
@@ -363,7 +401,7 @@ export default function PublicPostRequirementPage() {
                         name="budgetMin"
                         value={form.budgetMin}
                         onChange={handleChange}
-                        placeholder="e.g. 8000000 (80 Lakhs)"
+                        placeholder={form.purpose === 'rent' ? 'e.g. 25000' : 'e.g. 8000000 (80 Lakhs)'}
                         className="w-full pl-8 pr-4 py-3 rounded-xl bg-slate-50 dark:bg-white/5 border border-slate-200 dark:border-white/10 focus:outline-none focus:border-[#0E9B00] text-sm"
                       />
                     </div>
@@ -371,7 +409,11 @@ export default function PublicPostRequirementPage() {
 
                   <div>
                     <label className="block text-xs font-semibold text-slate-700 dark:text-slate-300 mb-1.5">
-                      Max Budget (₹)
+                      {form.purpose === 'sell'
+                        ? 'Target Asking Price (₹)'
+                        : form.purpose === 'rent'
+                        ? 'Max Rent (₹/mo)'
+                        : 'Max Budget (₹)'}
                     </label>
                     <div className="relative">
                       <span className="absolute left-3.5 top-3.5 text-slate-400 text-sm">₹</span>
@@ -380,7 +422,7 @@ export default function PublicPostRequirementPage() {
                         name="budgetMax"
                         value={form.budgetMax}
                         onChange={handleChange}
-                        placeholder="e.g. 15000000 (1.5 Cr)"
+                        placeholder={form.purpose === 'rent' ? 'e.g. 45000' : 'e.g. 15000000 (1.5 Cr)'}
                         className="w-full pl-8 pr-4 py-3 rounded-xl bg-slate-50 dark:bg-white/5 border border-slate-200 dark:border-white/10 focus:outline-none focus:border-[#0E9B00] text-sm"
                       />
                     </div>
@@ -437,14 +479,20 @@ export default function PublicPostRequirementPage() {
               {/* Step 4: Notes & Preferences */}
               <div className="pt-6 border-t border-slate-200 dark:border-white/10">
                 <label className="block text-xs font-bold uppercase tracking-wider text-slate-500 dark:text-[#B4BFBA] mb-2">
-                  4. Specific Requirements or Amenities
+                  {form.purpose === 'sell'
+                    ? '4. Property Highlights & USPs'
+                    : '4. Specific Requirements or Amenities'}
                 </label>
                 <textarea
                   name="description"
                   rows={3}
                   value={form.description}
                   onChange={handleChange}
-                  placeholder="e.g. East-facing preferred, gated community with clubhouse, possession within 6 months, proximity to metro or international schools..."
+                  placeholder={
+                    form.purpose === 'sell'
+                      ? 'e.g. Ready to move 3 BHK, 1850 sq.ft, East-facing, gated community with clubhouse, OC received, 2 car parking spaces, immediate settlement...'
+                      : 'e.g. East-facing preferred, gated community with clubhouse, possession within 6 months, proximity to metro or international schools...'
+                  }
                   className="w-full px-4 py-3 rounded-xl bg-slate-50 dark:bg-white/5 border border-slate-200 dark:border-white/10 focus:outline-none focus:border-[#0E9B00] text-sm"
                 />
               </div>
@@ -459,7 +507,9 @@ export default function PublicPostRequirementPage() {
                     </h3>
                   </div>
                   <p className="text-xs text-slate-500 dark:text-[#B4BFBA] mb-4">
-                    Your contact is only shared with verified agents pitching suitable matching properties. No spam guaranteed.
+                    {form.purpose === 'sell'
+                      ? 'Your contact is only shared with verified buyers & agents interested in your property. No spam guaranteed.'
+                      : 'Your contact is only shared with verified agents pitching suitable matching properties. No spam guaranteed.'}
                   </p>
                   <div className="grid grid-cols-1 sm:grid-cols-3 gap-3">
                     <div>
@@ -522,7 +572,11 @@ export default function PublicPostRequirementPage() {
                   ) : (
                     <>
                       <Send size={16} />
-                      Post Requirement Now
+                      {form.purpose === 'sell'
+                        ? 'Post Property to Sell'
+                        : form.purpose === 'rent'
+                        ? 'Post Rental Requirement'
+                        : 'Post Requirement Now'}
                     </>
                   )}
                 </button>

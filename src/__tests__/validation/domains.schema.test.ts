@@ -30,6 +30,7 @@ describe('Domain Schemas Validation', () => {
   describe('createRequirementSchema', () => {
     it('passes for valid requirement', () => {
       const res = createRequirementSchema.safeParse({
+        purpose: 'buy',
         propertyType: 'apartment',
         city: 'Hyderabad',
         budgetMin: 5000000,
@@ -39,8 +40,21 @@ describe('Domain Schemas Validation', () => {
       expect(res.success).toBe(true);
     });
 
+    it('passes for sell purpose requirement', () => {
+      const res = createRequirementSchema.safeParse({
+        purpose: 'sell',
+        propertyType: 'villa',
+        city: 'Hyderabad',
+        budgetMin: 15000000,
+        budgetMax: 20000000,
+        bedrooms: 4,
+      });
+      expect(res.success).toBe(true);
+    });
+
     it('fails when city is missing', () => {
       const res = createRequirementSchema.safeParse({
+        purpose: 'sell',
         propertyType: 'apartment',
         city: '',
       });

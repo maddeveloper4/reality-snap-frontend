@@ -1,6 +1,7 @@
 import { z } from 'zod';
 
 export const createRequirementSchema = z.object({
+  purpose: z.enum(['buy', 'rent', 'sell']).optional(),
   propertyType: z.string().trim().min(1, 'Property type is required'),
   city: z.string().trim().min(1, 'City is required'),
   budgetMin: z.coerce.number().min(0, 'Minimum budget must be positive').optional(),

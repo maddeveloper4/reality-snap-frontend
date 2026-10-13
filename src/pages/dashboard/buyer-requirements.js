@@ -12,6 +12,7 @@ export default function BuyerRequirementsPage() {
   const { user } = useAuth();
   const [requirements, setRequirements] = useState([]);
   const [loading, setLoading] = useState(true);
+  const [purposeFilter, setPurposeFilter] = useState('all');
   
   // Pitch Modal State
   const [pitchingTo, setPitchingTo] = useState(null);
@@ -35,6 +36,18 @@ export default function BuyerRequirementsPage() {
       setLoading(false);
     }
   };
+
+  const getRequirementPurpose = (req) => {
+    if (req.purpose) return req.purpose.toLowerCase();
+    if (req.description?.includes('[Purpose: SELL]')) return 'sell';
+    if (req.description?.includes('[Purpose: RENT]')) return 'rent';
+    return 'buy';
+  };
+
+  const filteredRequirements = requirements.filter((req) => {
+    if (purposeFilter === 'all') return true;
+    return getRequirementPurpose(req) === purposeFilter;
+  });
 
   const handlePitch = async (e) => {
     e.preventDefault();
@@ -85,20 +98,44 @@ export default function BuyerRequirementsPage() {
           </div>
         </div>
 
+        {/* Filter Tabs */}
+        <div className="mb-6 flex flex-wrap items-center gap-2">
+          {[
+            { id: 'all', label: 'All Requirements' },
+            { id: 'buy', label: 'Buying' },
+            { id: 'rent', label: 'Renting' },
+            { id: 'sell', label: 'Selling' },
+          ].map((tab) => (
+            <button
+              key={tab.id}
+              onClick={() => setPurposeFilter(tab.id)}
+              className={`px-4 py-2 rounded-xl text-xs font-bold transition-all border ${
+                purposeFilter === tab.id
+                  ? 'bg-[#0E9B00] text-white border-[#0E9B00] shadow-sm'
+                  : 'bg-white text-slate-600 border-slate-200 hover:border-slate-300'
+              }`}
+            >
+              {tab.label}
+            </button>
+          ))}
+        </div>
+
         {loading ? (
           <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
             {[1, 2, 3, 4, 5, 6].map(i => (
               <div key={i} className="bg-white rounded-2xl h-[280px] shadow-sm border border-slate-100 animate-pulse"></div>
             ))}
           </div>
-        ) : requirements.length === 0 ? (
+        ) : filteredRequirements.length === 0 ? (
           <div className="bg-white rounded-2xl p-12 text-center border border-slate-100 shadow-sm">
             <h3 className="text-lg font-semibold text-slate-900">No requirements found</h3>
             <p className="text-slate-500 mt-2">There are currently no active requirements matching this view.</p>
           </div>
         ) : (
           <div className="grid grid-cols-1 lg:grid-cols-2 gap-6">
-            {requirements.map((req) => (
+            {filteredRequirements.map((req) => {
+              const reqPurpose = getRequirementPurpose(req);
+              return (
               <div key={req._id} className="bg-white rounded-2xl p-6 shadow-sm border border-slate-200 flex flex-col relative overflow-hidden transition-all hover:shadow-md">
                 <div className="flex justify-between items-start mb-4">
                   <div className="flex items-center gap-3">
@@ -106,15 +143,28 @@ export default function BuyerRequirementsPage() {
                       {req.user?.name ? req.user.name[0].toUpperCase() : 'U'}
                     </div>
                     <div>
-                      <h3 className="font-semibold text-slate-900 text-[15px]">{req.user?.name || 'Anonymous Buyer'}</h3>
+                      <h3 className="font-semibold text-slate-900 text-[15px]">{req.user?.name || (reqPurpose === 'sell' ? 'Anonymous Seller' : 'Anonymous Buyer')}</h3>
                       <p className="text-xs text-slate-500 flex items-center gap-1">
                         <Calendar size={12} /> {new Date(req.createdAt).toLocaleDateString()}
                       </p>
                     </div>
                   </div>
-                  <span className={`px-3 py-1 rounded-full text-xs font-semibold ${req.status === 'open' ? 'bg-green-100 text-green-700' : 'bg-slate-100 text-slate-600'}`}>
-                    {req.status.toUpperCase()}
-                  </span>
+                  <div className="flex items-center gap-2">
+                    <span
+                      className={`px-2.5 py-0.5 rounded-full text-[11px] font-bold uppercase tracking-wider ${
+                        reqPurpose === 'sell'
+                          ? 'bg-amber-100 text-amber-800 border border-amber-200'
+                          : reqPurpose === 'rent'
+                          ? 'bg-purple-100 text-purple-800 border border-purple-200'
+                          : 'bg-emerald-100 text-emerald-800 border border-emerald-200'
+                      }`}
+                    >
+                      {reqPurpose === 'sell' ? 'For Sale' : reqPurpose === 'rent' ? 'For Rent' : 'Buying'}
+                    </span>
+                    <span className={`px-3 py-1 rounded-full text-xs font-semibold ${req.status === 'open' ? 'bg-green-100 text-green-700' : 'bg-slate-100 text-slate-600'}`}>
+                      {req.status.toUpperCase()}
+                    </span>
+                  </div>
                 </div>
 
                 <div className="grid grid-cols-2 gap-y-4 gap-x-2 mb-6 flex-1">
@@ -135,7 +185,9 @@ export default function BuyerRequirementsPage() {
                   <div className="flex items-start gap-2">
                     <IndianRupee size={16} className="text-slate-400 mt-[2px]" />
                     <div className="flex flex-col">
-                      <span className="text-[11px] font-semibold text-slate-400 uppercase tracking-wider">Budget</span>
+                      <span className="text-[11px] font-semibold text-slate-400 uppercase tracking-wider">
+                        {reqPurpose === 'sell' ? 'Expected Price' : reqPurpose === 'rent' ? 'Rent Budget' : 'Budget'}
+                      </span>
                       <span className="text-sm font-medium text-slate-800">
                         {req.budgetMin ? formatPrice(req.budgetMin) : 'Any'} - {req.budgetMax ? formatPrice(req.budgetMax) : 'Any'}
                       </span>
@@ -198,11 +250,12 @@ export default function BuyerRequirementsPage() {
                     onClick={() => setPitchingTo(req)}
                     className="w-full h-11 bg-brand-50 hover:bg-brand-100 text-brand-600 font-semibold rounded-xl flex items-center justify-center gap-2 transition-colors"
                   >
-                    <MessageSquare size={18} /> Pitch Property
+                    <MessageSquare size={18} /> {reqPurpose === 'sell' ? 'Connect with Seller' : 'Pitch Property'}
                   </button>
                 )}
               </div>
-            ))}
+            );
+            })}
           </div>
         )}
 
