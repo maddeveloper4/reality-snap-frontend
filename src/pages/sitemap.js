@@ -11,7 +11,7 @@ const groups = [
       { href: '/properties?listingType=rent', label: 'Properties for Rent' },
       { href: '/projects', label: 'New Projects' },
       { href: '/builders', label: 'Builders & Developers' },
-      { href: '/brokers', label: 'Brokers & Agents' },
+      { href: '/brokers', label: 'Agents & Agencies' },
       { href: '/vendors', label: 'Service Vendors' },
       { href: '/auction', label: 'Property Auctions' },
       { href: '/magazine', label: 'Magazine & Insights' },

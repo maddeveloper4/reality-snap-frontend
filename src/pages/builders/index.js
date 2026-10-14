@@ -54,15 +54,15 @@ export default function BuildersPage() {
 
         <div className="w-full">
           {/* Hero Section */}
-          <div className="relative w-full lg:w-[calc(100%+5rem)] lg:-ml-20 h-[calc(100vh-56px)] overflow-hidden flex flex-col items-center justify-center">
+          <div className="relative w-full h-[340px] md:h-[380px] overflow-hidden flex flex-col items-center justify-center">
             <div className="absolute inset-0">
               <img src="https://real-estate-marketplace-uploads.s3.ap-south-1.amazonaws.com/static-assets/images/banners/builders-hero.jpg" alt="Builders Hero" className="w-full h-full object-cover" onError={(e) => { e.target.onerror = null; e.target.src = 'https://placehold.co/1200x500/e2e8f0/64748b?text=Builders'; }} />
             </div>
             <div className="absolute inset-0 pointer-events-none" style={{ backgroundColor: 'rgba(0, 44, 27, 0.43)' }}></div>
 
             <div className="relative z-40 text-center px-4 w-full flex flex-col items-center">
-              <h1 className="text-4xl md:text-[64px] font-bold text-white mb-4 drop-shadow-md leading-tight">Builder Directory</h1>
-              <p className="text-base md:text-[17px] text-white/90 drop-shadow-sm max-w-4xl leading-relaxed">
+              <h1 className="text-3xl md:text-5xl font-bold text-white mb-2 drop-shadow-md leading-tight">Builder Directory</h1>
+              <p className="text-sm md:text-base text-white/90 drop-shadow-sm max-w-3xl leading-relaxed mb-4">
                 Research verified builder profiles with completed, ongoing, and upcoming projects. Check RERA credentials and buyer reviews before investing.
               </p>
 

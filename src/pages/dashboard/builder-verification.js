@@ -5,6 +5,8 @@ import { useAuth } from '@/context/AuthContext';
 import Navbar from '@/components/layout/Navbar';
 import { builderAPI, uploadAPI } from '@/services/api';
 import toast from 'react-hot-toast';
+import { createBuilderSchema } from '@/validation/builder.schema';
+import { validatePayload } from '@/validation/validate';
 
 export default function BuilderVerificationPage() {
   const router = useRouter();
@@ -109,27 +111,30 @@ export default function BuilderVerificationPage() {
 
   const handleSubmit = async (e) => {
     e.preventDefault();
+
+    const payload = {
+      ...form,
+      establishedYear: form.establishedYear ? Number(form.establishedYear) : undefined,
+      owner: user._id
+    };
+
+    if (!payload.website) {
+      delete payload.website;
+    }
+
+    if (payload.logo && typeof payload.logo === 'object') {
+      payload.logo = payload.logo.url;
+    }
+
+    if (payload.coverImage && typeof payload.coverImage === 'object') {
+      payload.coverImage = payload.coverImage.url;
+    }
+
+    const validation = validatePayload(createBuilderSchema, payload);
+    if (!validation.success) return;
+
     setSubmitting(true);
-
     try {
-      const payload = {
-        ...form,
-        establishedYear: Number(form.establishedYear),
-        owner: user._id
-      };
-
-      // Cleanup for Zod validation
-      if (!payload.website) {
-        delete payload.website;
-      }
-
-      if (payload.logo && typeof payload.logo === 'object') {
-        payload.logo = payload.logo.url;
-      }
-
-      if (payload.coverImage && typeof payload.coverImage === 'object') {
-        payload.coverImage = payload.coverImage.url;
-      }
 
       if (hasProfile && profileId) {
         await builderAPI.update(profileId, payload);

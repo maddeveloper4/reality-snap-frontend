@@ -40,12 +40,13 @@ function getNavLinks(user) {
 }
 
 function getNavCTA(user) {
-  if (!user) return { href: '/auth/login', key: 'nav.cta.postProperty' };
+  if (!user) return { href: '/post-requirement', key: 'nav.cta.postRequirement', label: 'Post Requirement' };
   if (isStaffRole(user)) return null;
-  if (['owner', 'agent'].includes(user.role)) return { href: '/dashboard/create-listing', key: 'nav.cta.postProperty' };
-  if (user.role === 'builder') return { href: '/dashboard/project', key: 'nav.cta.postProject' };
-  if (user.role === 'vendor') return { href: '/dashboard/vendor-listing', key: 'nav.cta.postService' };
-  return { href: '/dashboard/create-listing', key: 'nav.cta.postProperty' }; // fallback
+  if (user.role === 'buyer') return { href: '/post-requirement', key: 'nav.cta.postRequirement', label: 'Post Requirement' };
+  if (['owner', 'agent'].includes(user.role)) return { href: '/dashboard/create-listing', key: 'nav.cta.postProperty', label: 'Post Property' };
+  if (user.role === 'builder') return { href: '/dashboard/project', key: 'nav.cta.postProject', label: 'Post Project' };
+  if (user.role === 'vendor') return { href: '/dashboard/vendor-listing', key: 'nav.cta.postService', label: 'Post Service' };
+  return { href: '/dashboard/create-listing', key: 'nav.cta.postProperty', label: 'Post Property' }; // fallback
 }
 
 const langLabels = { en: 'EN', te: 'తెలుగు' };
@@ -150,16 +151,25 @@ export default function Navbar() {
                         <ChevronDown size={14} className="group-hover:rotate-180 transition-transform duration-200" />
                       </button>
 
-                      <div className="absolute top-full left-0 pt-4 opacity-0 invisible group-hover:opacity-100 group-hover:visible transition-all duration-200 z-50 w-48">
-                        <div className="bg-[var(--rt-bg-card)] dark:bg-[#192A45] rounded-2xl shadow-xl border border-ink-100 dark:border-[#30415A] p-3 flex flex-col gap-1">
+                      <div className="absolute top-full left-0 pt-4 opacity-0 invisible group-hover:opacity-100 group-hover:visible transition-all duration-200 z-50 w-56">
+                        <div className="bg-[var(--rt-bg-card)] dark:bg-[#192A45] rounded-2xl shadow-xl border border-ink-100 dark:border-[#30415A] p-2.5 flex flex-col gap-0.5">
                           {[
+                            { label: 'Post Requirement', href: '/post-requirement', highlight: true },
+                            { label: 'Compare Properties', href: '/compare' },
+                            { label: 'EMI Calculator', href: '/ai/emi-calculator' },
                             { label: 'Sell Property', href: '/dashboard/create-listing' },
                             { label: 'Projects', href: '/projects' },
                             { label: 'Auction', href: '/auction' },
-                            { label: 'Magazine', href: '/magazine' }
+                            { label: 'Digital Magazine', href: '/magazine' },
+                            { label: 'Logo Options', href: '/design/logos' }
                           ].map(item => (
-                            <Link key={item.label} href={item.href} className="px-3 py-2 text-sm font-medium text-ink-600 dark:text-[#B4BFBA] hover:text-brand-600 dark:hover:text-[#0FB500] hover:bg-sand-50 dark:hover:bg-[#14223A] rounded-lg transition-colors">
-                              {item.label}
+                            <Link key={item.label} href={item.href} className={`px-3 py-2 text-sm font-medium rounded-lg transition-colors flex items-center justify-between ${
+                              item.highlight 
+                                ? 'text-[#0E9B00] dark:text-[#0FB500] hover:bg-[#0E9B00]/10 font-semibold' 
+                                : 'text-ink-600 dark:text-[#B4BFBA] hover:text-brand-600 dark:hover:text-[#0FB500] hover:bg-sand-50 dark:hover:bg-[#14223A]'
+                            }`}>
+                              <span>{item.label}</span>
+                              {item.highlight && <span className="text-[10px] uppercase tracking-wider bg-[#0E9B00]/15 text-[#0E9B00] dark:text-[#0FB500] px-1.5 py-0.5 rounded font-bold">New</span>}
                             </Link>
                           ))}
                         </div>
@@ -177,8 +187,8 @@ export default function Navbar() {
             </div>
           </div>
 
-          {/* Center â€” logo (Reality green / Snap dark, per draft) */}
-          <Link href="/" aria-label="Realto home" className="justify-self-center">
+          {/* Center — logo (Reality green / Snap dark, per draft) */}
+          <Link href="/" aria-label="Reality Snap home" className="justify-self-center">
             <Logo height={36} />
           </Link>
 
@@ -345,10 +355,14 @@ export default function Navbar() {
                   </div>
                   <div className="pl-6 py-1 space-y-1">
                     {[
+                      { label: 'Post Requirement', href: '/post-requirement' },
+                      { label: 'Compare Properties', href: '/compare' },
+                      { label: 'EMI Calculator', href: '/ai/emi-calculator' },
                       { label: 'Sell Property', href: '/dashboard/create-listing' },
                       { label: 'Projects', href: '/projects' },
                       { label: 'Auction', href: '/auction' },
-                      { label: 'Magazine', href: '/magazine' }
+                      { label: 'Digital Magazine', href: '/magazine' },
+                      { label: 'Logo Options', href: '/design/logos' }
                     ].map(item => (
                       <Link key={item.label} href={item.href} onClick={() => setMobileOpen(false)} className="block px-3 py-1.5 text-xs font-medium text-ink-500 dark:text-[#B4BFBA] hover:text-brand-600 dark:hover:text-brand-400 hover:bg-sand-50 dark:hover:bg-slate-800 rounded-lg transition-colors">
                         {item.label}

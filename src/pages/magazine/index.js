@@ -1,4 +1,4 @@
-import { Search } from 'lucide-react';
+import { Search, BookOpen, Sparkles } from 'lucide-react';
 import { useState, useEffect } from 'react';
 import Link from 'next/link';
 import Head from 'next/head';
@@ -72,14 +72,16 @@ export default function MagazinePage() {
     fetchArticles(searchQuery);
   };
 
+  const featuredArticle = articles?.[0];
+
   return (
     <div className="bg-white dark:bg-[#14223A] min-h-screen pb-20 relative w-full">
       <Head>
-        <title>Magazine · Realto</title>
+        <title>Magazine & Digital WebBook · Reality Snap</title>
       </Head>
 
       {/* Dynamic Hero Section */}
-      <div className="absolute top-0 left-0 right-0 h-[700px] z-0 overflow-hidden">
+      <div className="absolute top-0 left-0 right-0 h-[340px] md:h-[380px] z-0 overflow-hidden">
         <img
           src="https://real-estate-marketplace-uploads.s3.ap-south-1.amazonaws.com/static-assets/images/magazine-hero.png"
           alt="Magazine Hero"
@@ -90,20 +92,20 @@ export default function MagazinePage() {
       </div>
 
       {/* Content Wrapper */}
-      <div className="relative z-10 w-full flex flex-col pt-[64px]">
-        {/* Hero Text Spacer */}
-        <div className="h-[350px] flex flex-col items-center justify-center px-4 lg:px-8 xl:px-12 text-center">
-          <h1 className="text-4xl md:text-5xl font-bold text-white mb-4 drop-shadow-md">
-            Magazine
+      <div className="relative z-10 w-full flex flex-col pt-8">
+        {/* Hero Text */}
+        <div className="pt-8 pb-4 flex flex-col items-center justify-center px-4 lg:px-8 xl:px-12 text-center">
+          <h1 className="text-3xl md:text-5xl font-bold text-white mb-2 drop-shadow-md">
+            Magazine & WebBook
           </h1>
-          <p className="text-sm md:text-base text-white/90 drop-shadow max-w-2xl leading-relaxed">
-            Market reports, buyer guides, investment tips, and area insights for the Hyderabad real estate market.
+          <p className="text-sm md:text-base text-white/90 drop-shadow max-w-2xl leading-relaxed mb-4">
+            Interactive digital flipbooks, market reports, buyer guides, and Hyderabad real estate intelligence.
           </p>
         </div>
 
         {/* Integrated Tabs & Search Widget */}
-        <div className="w-full flex justify-center px-4 lg:px-8 xl:px-12 relative z-50 mt-[-50px]">
-          <div className="w-full max-w-4xl bg-white dark:bg-[#14223A] rounded-2xl shadow-[0_8px_30px_rgba(0,0,0,0.12)] p-4 md:p-6">
+        <div className="w-full flex justify-center px-4 lg:px-8 xl:px-12 relative z-50">
+          <div className="w-full max-w-4xl bg-white dark:bg-[#14223A] rounded-2xl shadow-[0_8px_30px_rgba(0,0,0,0.12)] p-4 md:p-6 border border-slate-100 dark:border-white/5">
             <div className="flex flex-wrap items-center gap-3 mb-6">
             {categories.map((cat) => (
               <button
@@ -126,7 +128,7 @@ export default function MagazinePage() {
                 type="text"
                 value={searchQuery}
                 onChange={(e) => setSearchQuery(e.target.value)}
-                placeholder="Search articles, guides, market reports..."
+                placeholder="Search articles, digital webbooks, market reports..."
                 className="w-full pl-8 py-3 bg-transparent text-sm focus:outline-none text-[#1D293D] dark:text-[#F5F7F6] dark:placeholder-[#B8CDF4]"
               />
             </div>
@@ -137,10 +139,45 @@ export default function MagazinePage() {
         </div>
         </div>
 
-        {/* Spacer to complete hero height minus text spacer minus widget */}
-        <div className="h-[250px]"></div>
+        <div className="max-w-[1200px] mx-auto px-4 lg:px-8 xl:px-12 w-full mt-10">
 
-        <div className="max-w-[1200px] mx-auto px-4 lg:px-8 xl:px-12 w-full">
+          {/* Featured Interactive Digital WebBook Showcase */}
+          {featuredArticle && (
+            <div className="mb-14 bg-gradient-to-r from-emerald-900 to-[#14223A] text-white rounded-3xl p-6 sm:p-10 shadow-xl border border-emerald-500/20 flex flex-col md:flex-row items-center gap-8">
+              <div className="flex-1">
+                <div className="inline-flex items-center gap-2 px-3 py-1 bg-emerald-500/20 text-emerald-300 rounded-full text-xs font-bold uppercase tracking-wider mb-4 border border-emerald-400/30">
+                  <Sparkles size={14} /> Digital Edition · WebBook Reader
+                </div>
+                <h2 className="text-2xl sm:text-4xl font-serif font-bold text-white mb-3 leading-tight">
+                  {featuredArticle.title}
+                </h2>
+                <p className="text-sm sm:text-base text-slate-300 line-clamp-3 mb-6 max-w-xl leading-relaxed">
+                  {featuredArticle.excerpt || 'Read our latest comprehensive real estate publication in high-definition 3D interactive flipbook format.'}
+                </p>
+                <div className="flex flex-wrap items-center gap-4">
+                  <Link
+                    href={`/magazine/${featuredArticle.slug || featuredArticle._id}`}
+                    className="inline-flex items-center gap-2 px-6 py-3 bg-[#0E9B00] hover:bg-[#0C8500] text-white font-bold rounded-xl shadow-lg transition-transform hover:scale-105"
+                  >
+                    <BookOpen size={18} /> Open 3D WebBook Reader
+                  </Link>
+                  <span className="text-xs text-slate-400">
+                    Includes interactive pages, PDF viewer, and mobile support
+                  </span>
+                </div>
+              </div>
+              <div className="w-full md:w-72 shrink-0 aspect-[3/4] relative rounded-2xl overflow-hidden shadow-2xl border-2 border-white/20 group">
+                <img
+                  src={featuredArticle.coverImage || 'https://images.unsplash.com/photo-1560518883-ce09059eeffa?w=800&q=80'}
+                  alt={featuredArticle.title}
+                  className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"
+                />
+                <div className="absolute inset-0 bg-gradient-to-t from-black/80 via-transparent to-transparent flex items-end p-4">
+                  <span className="text-xs font-bold text-white uppercase tracking-wider">Vol. 1 · Flip to Read →</span>
+                </div>
+              </div>
+            </div>
+          )}
 
           {/* Article Grid */}
           {loading ? (

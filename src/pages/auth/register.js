@@ -7,6 +7,8 @@ import { authAPI } from '@/services/api';
 import { useState, useEffect } from 'react';
 import toast from 'react-hot-toast';
 import PhoneInput from '@/components/common/PhoneInput';
+import { registerSchema } from '@/validation/auth.schema';
+import { validatePayload } from '@/validation/validate';
 
 import Logo from '@/components/layout/Logo';
 
@@ -56,7 +58,9 @@ export default function RegisterPage() {
 
   const handleSubmit = async (e) => {
     e.preventDefault();
-    if (formData.password.length < 6) return toast.error('Password must be at least 6 characters');
+    const validation = validatePayload(registerSchema, formData);
+    if (!validation.success) return;
+
     setLoading(true);
     try {
       await register(formData);

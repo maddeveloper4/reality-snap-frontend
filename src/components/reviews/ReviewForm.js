@@ -1,6 +1,8 @@
 'use client';
 import { Star, UploadCloud } from 'lucide-react';
 import { useState } from 'react';
+import { createReviewSchema } from '@/validation/review.schema';
+import { validatePayload } from '@/validation/validate';
 
 export default function ReviewForm({ onSubmit }) {
   const [rating, setRating] = useState(0);
@@ -20,10 +22,20 @@ export default function ReviewForm({ onSubmit }) {
 
   const handleSubmit = (e) => {
     e.preventDefault();
+    const payload = {
+      rating,
+      title: formData.title,
+      comment: formData.review,
+      reviewerName: formData.name,
+      reviewerEmail: formData.email,
+    };
+
+    const validation = validatePayload(createReviewSchema, payload);
+    if (!validation.success) return;
+
     if (onSubmit) {
       onSubmit({ ...formData, rating });
     }
-    console.log("Review submitted:", { ...formData, rating });
   };
 
   return (

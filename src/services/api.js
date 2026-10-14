@@ -763,6 +763,7 @@ export const healthAPI = {
 
 export const requirementAPI = {
   create: (data) => api.post('/requirements', data),
+  createPublic: (data) => api.post('/requirements/public', data),
   getAll: (params) => api.get('/requirements', { params }),
   getMy: (params) => api.get('/requirements/me', { params }),
   update: (id, data) => api.patch(`/requirements/${id}`, data),

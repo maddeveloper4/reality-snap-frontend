@@ -3,7 +3,7 @@ import Link from 'next/link';
 
 export default function FinalCTASection() {
   return (
-    <div className="relative min-h-[calc(100vh-64px)] flex flex-col items-center justify-center px-4 xl:px-0 overflow-hidden bg-cover bg-center" style={{ backgroundImage: "url('https://real-estate-marketplace-uploads.s3.ap-south-1.amazonaws.com/static-assets/images/final-cta-bg.jpg')" }}>
+    <div className="relative py-16 md:py-24 flex flex-col items-center justify-center px-4 xl:px-0 overflow-hidden bg-cover bg-center" style={{ backgroundImage: "url('https://real-estate-marketplace-uploads.s3.ap-south-1.amazonaws.com/static-assets/images/final-cta-bg.jpg')" }}>
       {/* Dark green overlay to match Figma */}
       <div className="absolute inset-0 bg-[#002C1B]/50"></div>
 

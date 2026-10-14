@@ -4,6 +4,8 @@ import Link from 'next/link';
 import { useRouter } from 'next/router';
 import { vendorAuthAPI } from '@/services/api';
 import toast from 'react-hot-toast';
+import { vendorAuthRegisterSchema } from '@/validation/vendorValidator';
+import { validatePayload } from '@/validation/validate';
 
 import Logo from '@/components/layout/Logo';
 
@@ -19,7 +21,9 @@ export default function VendorSignUp() {
 
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
-    if (form.password.length < 6) return toast.error('Password must be at least 6 characters');
+    const validation = validatePayload(vendorAuthRegisterSchema, form);
+    if (!validation.success) return;
+
     setLoading(true);
     try {
       await vendorAuthAPI.register(form);
