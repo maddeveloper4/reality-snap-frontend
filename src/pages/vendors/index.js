@@ -304,7 +304,7 @@ export default function VendorsPage() {
       <div className="bg-[#F4F6F9] dark:bg-[#0B162B] min-h-screen pb-20 relative">
 
         {/* Hero Section */}
-        <div className="relative w-full h-[340px] md:h-[380px] overflow-hidden flex flex-col items-center justify-center">
+        <div className="relative w-full h-[280px] md:h-[320px] overflow-hidden flex flex-col items-center justify-center">
           <div className="absolute inset-0">
             <img src="https://real-estate-marketplace-uploads.s3.ap-south-1.amazonaws.com/static-assets/images/banners/vendors-bg.png" alt="Vendors Hero" className="w-full h-full object-cover" onError={(e) => { e.target.onerror = null; e.target.src = 'https://via.placeholder.com/1200x500'; }} />
           </div>
@@ -425,18 +425,26 @@ export default function VendorsPage() {
                     <button
                       key={cat.id || 'all'}
                       onClick={() => setSelectedCategory(cat.id)}
-                      className={`flex flex-col items-center justify-center text-center transition-all rounded-[20px] p-3 sm:p-4 h-[110px] sm:h-[130px] md:h-[143px] ${
+                      className={`group flex flex-col items-center justify-center text-center transition-all duration-200 rounded-[22px] p-3 sm:p-4 h-[110px] sm:h-[130px] md:h-[143px] ${
                         selectedCategory === cat.id
-                          ? 'bg-[#ECFCE6] dark:bg-[#0E9B00]/20 border-2 border-[#0E9B00] shadow-[0_4px_24px_rgba(14,155,0,0.25)]'
-                          : 'bg-white dark:bg-[#14223A] border border-slate-200 dark:border-white/10 hover:border-[#0E9B00] dark:hover:border-[#0E9B00] shadow-sm hover:shadow-lg dark:hover:shadow-[0_4px_20px_rgba(14,155,0,0.15)]'
+                          ? 'bg-[#ECFCE6] dark:bg-[#0E9B00]/15 border-2 border-[#0E9B00] shadow-[0_4px_24px_rgba(14,155,0,0.22)] ring-2 ring-[#0E9B00]/20'
+                          : 'bg-white dark:bg-[#111E36]/90 backdrop-blur-md border border-slate-200 dark:border-white/10 hover:border-[#0E9B00]/60 dark:hover:border-[#0E9B00]/60 shadow-sm hover:shadow-lg dark:hover:shadow-[0_8px_24px_rgba(0,0,0,0.4)] hover:-translate-y-0.5'
                       }`}
                     >
-                      <div className={`w-12 h-12 sm:w-14 sm:h-14 md:w-16 md:h-16 rounded-full flex items-center justify-center mb-2 sm:mb-2.5 transition-colors shrink-0 ${cat.bg}`}>
+                      <div className={`w-12 h-12 sm:w-14 sm:h-14 md:w-16 md:h-16 rounded-2xl flex items-center justify-center mb-2 sm:mb-2.5 transition-all duration-200 shrink-0 group-hover:scale-105 ${
+                        selectedCategory === cat.id 
+                          ? 'bg-white dark:bg-[#0E9B00]/25 shadow-sm' 
+                          : 'bg-slate-50 dark:bg-white/[0.06] border border-slate-100 dark:border-white/5'
+                      }`}>
                         <div className={`${cat.iconColor} [&>svg]:w-7 [&>svg]:h-7 sm:[&>svg]:w-8 sm:[&>svg]:h-8 md:[&>svg]:w-9 md:[&>svg]:h-9`}>
                           {cat.icon}
                         </div>
                       </div>
-                      <span className={`text-[11px] sm:text-[13px] md:text-[14px] font-bold px-1 leading-tight ${selectedCategory === cat.id ? 'text-[#0E9B00] dark:text-[#0E9B00]' : 'text-[#626A78] dark:text-[#F5F7F6]'}`}>{cat.name}</span>
+                      <span className={`text-[11px] sm:text-[13px] md:text-[14px] font-bold px-1 leading-tight transition-colors ${
+                        selectedCategory === cat.id ? 'text-[#0E9B00] dark:text-[#22c55e]' : 'text-slate-700 dark:text-slate-200 group-hover:text-[#0E9B00]'
+                      }`}>
+                        {cat.name}
+                      </span>
                     </button>
                   ))}
                 </div>

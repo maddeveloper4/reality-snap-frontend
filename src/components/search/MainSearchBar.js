@@ -40,9 +40,9 @@ export default function MainSearchBar() {
     { value: 'apartment', label: 'Apartment' },
     { value: 'villa', label: 'Villa' },
     { value: 'house', label: 'House' },
+    { value: 'builder_floor', label: 'Builder Floor' },
     { value: 'commercial', label: 'Commercial' },
-    { value: 'plot', label: 'Plot' },
-    { value: 'land', label: 'Land' },
+    { value: 'plot', label: 'Plot/Land' },
     { value: 'farmhouse', label: 'Farmhouse' },
     { value: 'farm_land', label: 'Farm Land' },
   ];

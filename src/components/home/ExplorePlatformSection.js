@@ -41,9 +41,9 @@ export default function ExplorePlatformSection() {
         {/* Right Stacked Cards */}
         <div className="flex-1 flex flex-col gap-4">
           {[
-            { href: '/brokers', img: 'explore-brokers.png', title: 'Brokers & Agents', desc: 'Connect with verified brokers and agents, browse active listings, and get expert guidance.' },
+            { href: '/brokers', img: 'explore-brokers.png', title: 'Verified Agents', desc: 'Connect with verified real estate agents, browse active listings, and get expert guidance.' },
             { href: '/auction', img: 'explore-auction.png', title: 'Auction Properties', desc: 'Discover verified bank and DRT auction properties. Find high-value investment opportunities...' },
-            { href: '/ai-insights', img: 'explore-ai.png', title: 'AI Scoring', desc: 'Make smarter property decisions with AI insights. Analyze every property with data-driven confidence.' },
+            { href: '/ai/affordability', img: 'explore-ai.png', title: 'AI Scoring & Insights', desc: 'Make smarter property decisions with AI insights. Analyze every property with data-driven confidence.' },
           ].map(item => (
             <Link
               key={item.href}
