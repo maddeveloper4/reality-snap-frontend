@@ -11,7 +11,7 @@ const PROPERTY_TYPES = ['Apartment', 'Villa', 'Builder Floor', 'Independent Hous
 
 export default function PostRequirementPage() {
   const router = useRouter();
-  const { user } = useAuth();
+  const { user, loading: authLoading } = useAuth();
   const [loading, setLoading] = useState(false);
 
   const [form, setForm] = useState({
@@ -27,6 +27,21 @@ export default function PostRequirementPage() {
   });
 
   const isEditing = !!router.query.id;
+
+  useEffect(() => {
+    if (!authLoading && !user) {
+      router.replace(`/auth/login?redirect=${encodeURIComponent(router.asPath || '/dashboard/post-requirement')}`);
+    }
+  }, [authLoading, user, router]);
+
+  useEffect(() => {
+    if (!isEditing && router.isReady && router.query.purpose) {
+      const p = String(router.query.purpose).toLowerCase();
+      if (['buy', 'rent', 'sell'].includes(p)) {
+        setForm((prev) => ({ ...prev, purpose: p }));
+      }
+    }
+  }, [isEditing, router.isReady, router.query.purpose]);
 
   useEffect(() => {
     if (isEditing) {

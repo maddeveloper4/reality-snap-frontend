@@ -49,7 +49,7 @@ const BEDROOM_OPTIONS = ['1', '2', '3', '4', '5+'];
 
 export default function PublicPostRequirementPage() {
   const router = useRouter();
-  const { user } = useAuth();
+  const { user, loading: authLoading } = useAuth();
   const [loading, setLoading] = useState(false);
   const [submitted, setSubmitted] = useState(false);
   const [submittedId, setSubmittedId] = useState('');
@@ -68,6 +68,24 @@ export default function PublicPostRequirementPage() {
     guestEmail: '',
     guestPhone: '',
   });
+
+  // Guard route for authenticated users
+  useEffect(() => {
+    if (!authLoading && !user) {
+      const destination = router.asPath || '/post-requirement';
+      router.replace(`/auth/login?redirect=${encodeURIComponent(destination)}`);
+    }
+  }, [authLoading, user, router]);
+
+  // Sync purpose from URL query param (e.g. ?purpose=sell)
+  useEffect(() => {
+    if (router.isReady && router.query.purpose) {
+      const p = String(router.query.purpose).toLowerCase();
+      if (['buy', 'rent', 'sell'].includes(p)) {
+        setForm((prev) => ({ ...prev, purpose: p }));
+      }
+    }
+  }, [router.isReady, router.query.purpose]);
 
   useEffect(() => {
     if (user) {
@@ -151,6 +169,17 @@ export default function PublicPostRequirementPage() {
       setLoading(false);
     }
   };
+
+  if (authLoading || !user) {
+    return (
+      <div className="min-h-screen bg-slate-50 dark:bg-[#0B162B] flex flex-col items-center justify-center p-6 text-center">
+        <div className="w-12 h-12 rounded-full border-4 border-[#0E9B00]/20 border-t-[#0E9B00] animate-spin mb-4" />
+        <p className="text-sm font-semibold text-slate-600 dark:text-[#B4BFBA]">
+          {authLoading ? 'Verifying session...' : 'Redirecting to sign in...'}
+        </p>
+      </div>
+    );
+  }
 
   return (
     <>

@@ -56,6 +56,15 @@ export default function RegisterPage() {
 
   const handleChange = (e) => setFormData({ ...formData, [e.target.name]: e.target.value });
 
+  const getSafeRedirect = () => {
+    let redirect = router.query.redirect;
+    if (Array.isArray(redirect)) redirect = redirect[0];
+    if (redirect && typeof redirect === 'string' && redirect.startsWith('/') && !redirect.startsWith('//')) {
+      return redirect;
+    }
+    return null;
+  };
+
   const handleSubmit = async (e) => {
     e.preventDefault();
     const validation = validatePayload(registerSchema, formData);
@@ -65,7 +74,12 @@ export default function RegisterPage() {
     try {
       await register(formData);
       toast.success('Registration successful!');
-      router.push('/');
+      const redirectUrl = getSafeRedirect();
+      if (redirectUrl) {
+        router.push(redirectUrl);
+      } else {
+        router.push('/');
+      }
     } catch (err) {
       toast.error(err.response?.data?.message || 'Registration failed');
     } finally {
@@ -83,7 +97,8 @@ export default function RegisterPage() {
       if (data.refreshToken) localStorage.setItem('refreshToken', data.refreshToken);
 
       toast.success('Registration successful with Google!');
-      window.location.href = data.user.role === 'buyer' ? '/properties?listingType=sale' : '/dashboard';
+      const redirectUrl = getSafeRedirect();
+      window.location.href = redirectUrl || (data.user.role === 'buyer' ? '/properties?listingType=sale' : '/dashboard');
     } catch (err) {
       toast.error(err.response?.data?.message || 'Google Registration failed');
     } finally {
@@ -168,7 +183,17 @@ export default function RegisterPage() {
           </form>
 
           <p className="text-center text-sm text-slate-500 dark:text-[#B4BFBA] mt-6 mb-6">
-            Already have an account? <Link href="/auth/login" className="text-brand-600 font-medium hover:underline">Sign In</Link>
+            Already have an account?{' '}
+            <Link
+              href={
+                getSafeRedirect()
+                  ? `/auth/login?redirect=${encodeURIComponent(getSafeRedirect())}`
+                  : '/auth/login'
+              }
+              className="text-brand-600 font-medium hover:underline"
+            >
+              Sign In
+            </Link>
           </p>
 
           <div className="flex items-center gap-4 mb-6">
