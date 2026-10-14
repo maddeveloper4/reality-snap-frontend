@@ -1,4 +1,5 @@
 import React from 'react';
+import '@testing-library/jest-dom';
 import { render, screen, act } from '@testing-library/react';
 import PropertyHero from '@/components/property/PropertyHero';
 import MainSearchBar from '@/components/search/MainSearchBar';
@@ -43,8 +44,15 @@ describe('New Homes tab removal verification', () => {
 
       render(
         <PropertyHero
+          isRent={false}
           filters={mockFilters}
-          onFilterChange={jest.fn()}
+          setFilters={jest.fn()}
+          handleTabClick={jest.fn()}
+          handleFilter={jest.fn()}
+          isSearchFocused={false}
+          setIsSearchFocused={jest.fn()}
+          frequentSearches={[]}
+          setShowFilters={jest.fn()}
           heroData={{ title: 'Find Your Next Space', subtitle: '' }}
         />
       );
