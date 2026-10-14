@@ -19,6 +19,7 @@ export default function PropertyHero({
     { value: 'apartment', label: 'Apartment' },
     { value: 'villa', label: 'Villa' },
     { value: 'house', label: 'House' },
+    { value: 'builder_floor', label: 'Builder Floor' },
     { value: 'commercial', label: 'Commercial' },
     { value: 'plot_land', label: 'Plot/Land' },
   ];
@@ -90,12 +91,12 @@ export default function PropertyHero({
                     >
                       Commercial
                     </button>
-                    <button
+                    {/* <button
                       onClick={() => handleTabClick({ propertyType: '', possessionStatus: 'ready_to_move' })}
                       className={`px-5 py-2 text-sm font-bold rounded-full transition-colors ${filters.possessionStatus === 'ready_to_move' ? 'bg-[#0E9B00] text-white shadow-sm' : 'bg-slate-100 dark:bg-slate-700 hover:bg-slate-200 text-slate-700 dark:text-[#F5F7F6]'}`}
                     >
                       New Homes
-                    </button>
+                    </button> */}
                     <button
                       onClick={() => handleTabClick({ propertyType: 'plot', possessionStatus: '' })}
                       className={`px-5 py-2 text-sm font-bold rounded-full transition-colors ${filters.propertyType === 'plot' || filters.propertyType === 'land' ? 'bg-[#0E9B00] text-white shadow-sm' : 'bg-slate-100 dark:bg-slate-700 hover:bg-slate-200 text-slate-700 dark:text-[#F5F7F6]'}`}
@@ -121,7 +122,7 @@ export default function PropertyHero({
                           ? 'Plot/Land'
                           : propertyTypes.find(t => t.value === filters.propertyType)?.label || 'Property Types'}
                       </span>
-                      <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round"><path d="m6 9 6 6 6-6" /></svg>
+                      <svg className={`transition-transform duration-200 ${showTypeDropdown ? 'rotate-180' : ''}`} width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round"><path d="m6 9 6 6 6-6" /></svg>
                     </div>
                     {showTypeDropdown && (
                       <>

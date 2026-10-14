@@ -54,7 +54,7 @@ export default function BuildersPage() {
 
         <div className="w-full">
           {/* Hero Section */}
-          <div className="relative w-full h-[340px] md:h-[380px] overflow-hidden flex flex-col items-center justify-center">
+          <div className="relative w-full h-[280px] md:h-[320px] overflow-hidden flex flex-col items-center justify-center">
             <div className="absolute inset-0">
               <img src="https://real-estate-marketplace-uploads.s3.ap-south-1.amazonaws.com/static-assets/images/banners/builders-hero.jpg" alt="Builders Hero" className="w-full h-full object-cover" onError={(e) => { e.target.onerror = null; e.target.src = 'https://placehold.co/1200x500/e2e8f0/64748b?text=Builders'; }} />
             </div>

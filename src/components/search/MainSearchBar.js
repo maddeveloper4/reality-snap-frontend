@@ -40,9 +40,9 @@ export default function MainSearchBar() {
     { value: 'apartment', label: 'Apartment' },
     { value: 'villa', label: 'Villa' },
     { value: 'house', label: 'House' },
+    { value: 'builder_floor', label: 'Builder Floor' },
     { value: 'commercial', label: 'Commercial' },
-    { value: 'plot', label: 'Plot' },
-    { value: 'land', label: 'Land' },
+    { value: 'plot', label: 'Plot/Land' },
     { value: 'farmhouse', label: 'Farmhouse' },
     { value: 'farm_land', label: 'Farm Land' },
   ];
@@ -183,11 +183,11 @@ export default function MainSearchBar() {
             className={`px-6 py-2 text-base font-semibold rounded-full transition-colors ${activeTab === 'commercial' ? 'bg-[#0E9B00] text-white shadow-sm' : 'bg-slate-100 dark:bg-slate-700 hover:bg-slate-200 dark:hover:bg-slate-600 text-slate-700 dark:text-white'}`}>
             Commercial
           </button>
-          <button
+          {/* <button
             onClick={() => { setActiveTab('new_homes'); setPropertyType(''); }}
             className={`px-6 py-2 text-base font-semibold rounded-full transition-colors ${activeTab === 'new_homes' ? 'bg-[#0E9B00] text-white shadow-sm' : 'bg-slate-100 dark:bg-slate-700 hover:bg-slate-200 dark:hover:bg-slate-600 text-slate-700 dark:text-white'}`}>
             New Homes
-          </button>
+          </button> */}
           <button
             onClick={() => { setActiveTab('plot_land'); setPropertyType('land'); }}
             className={`px-6 py-2 text-base font-semibold rounded-full transition-colors ${activeTab === 'plot_land' ? 'bg-[#0E9B00] text-white shadow-sm' : 'bg-slate-100 dark:bg-slate-700 hover:bg-slate-200 dark:hover:bg-slate-600 text-slate-700 dark:text-white'}`}>

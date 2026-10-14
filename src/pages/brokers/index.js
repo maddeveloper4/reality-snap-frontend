@@ -43,7 +43,7 @@ export default function BrokersPage() {
       <div className="bg-[#F4F6F9] dark:bg-[#0B162B] min-h-screen pb-20">
 
         {/* Hero Section */}
-        <div className="relative w-full h-[340px] md:h-[380px] overflow-hidden flex flex-col items-center justify-center">
+        <div className="relative w-full h-[280px] md:h-[320px] overflow-hidden flex flex-col items-center justify-center">
           <div className="absolute inset-0">
             <img src="https://real-estate-marketplace-uploads.s3.ap-south-1.amazonaws.com/static-assets/images/banners/agents-hero.png" alt="Agents Hero" className="w-full h-full object-cover" onError={(e) => { e.target.onerror = null; e.target.src = 'https://via.placeholder.com/1200x500'; }} />
           </div>
@@ -106,11 +106,11 @@ export default function BrokersPage() {
         </div>
 
         {/* All Agents Grid */}
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pb-16 mt-8 flex flex-col gap-10 w-full">
+        <div className="w-full max-w-[1440px] mx-auto px-4 sm:px-6 lg:px-8 pb-16 mt-8 flex flex-col gap-10">
 
           {/* Top Info Cards */}
           <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
-            <Link href="/dashboard/create-listing" className="bg-white dark:bg-[#14223A] rounded-[20px] shadow-[0px_2px_8px_rgba(11,32,71,0.04)] border border-slate-100 dark:border-white/5 hover:border-[#0E9B00] dark:hover:border-[#0E9B00] hover:shadow-lg transition-all p-6 flex flex-col items-center text-center justify-center group cursor-pointer">
+            <Link href="/post-requirement?purpose=sell" className="bg-white dark:bg-[#14223A] rounded-[20px] shadow-[0px_2px_8px_rgba(11,32,71,0.04)] border border-slate-100 dark:border-white/5 hover:border-[#0E9B00] dark:hover:border-[#0E9B00] hover:shadow-lg transition-all p-6 flex flex-col items-center text-center justify-center group cursor-pointer">
               <div className="w-12 h-12 rounded-full bg-[#ECFCE6] text-[#0E9B00] group-hover:scale-110 transition-transform flex items-center justify-center mb-3">
                 <Home size={22} />
               </div>
