@@ -23,6 +23,7 @@ export default function EntityAdminPage({
   onDelete,         // optional: (row) => Promise — omit to hide the delete action
   onVerify,         // optional: (row) => Promise
   extraActions,     // optional: (row) => ReactNode
+  headerActions,    // optional: ReactNode — custom buttons (e.g. Add Entity) in the header
 }) {
   const { user, loading: authLoading } = useAuth();
   const router = useRouter();
@@ -96,7 +97,8 @@ export default function EntityAdminPage({
               <h1 className="text-2xl font-bold text-ink-900 dark:text-white">{title}</h1>
               {description && <p className="text-sm text-ink-400 mt-1">{description}</p>}
             </div>
-            <div className="flex items-center gap-2">
+            <div className="flex flex-wrap items-center gap-2">
+              {headerActions}
               <div className="relative">
                 <Search className="absolute left-3 top-1/2 -translate-y-1/2 text-ink-300" size={15} />
                 <input

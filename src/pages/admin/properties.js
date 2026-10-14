@@ -1,3 +1,5 @@
+import { Plus } from 'lucide-react';
+import Link from 'next/link';
 import EntityAdminPage, { StatusBadge } from '@/components/admin/EntityAdminPage';
 import { adminAPI } from '@/services/api';
 import { formatPrice } from '@/utils/cn';
@@ -7,6 +9,16 @@ export default function AdminProperties() {
     <EntityAdminPage
       title="Properties"
       description="Every listing on the marketplace — review, open or remove."
+      headerActions={
+        <Link
+          href="/dashboard/create-listing"
+          className="inline-flex items-center gap-1.5 px-3.5 py-2 bg-brand-600 hover:bg-brand-700 text-white text-sm font-semibold rounded-lg shadow-sm transition-all duration-150 hover:shadow active:scale-95 shrink-0"
+          title="Add Property"
+        >
+          <Plus size={16} strokeWidth={2.5} />
+          <span>Add Property</span>
+        </Link>
+      }
       fetcher={(params) => adminAPI.listEntities('properties', params)}
       viewHref={(p) => `/properties/${p.slug || p._id}`}
       onDelete={(p) => adminAPI.deleteEntity('properties', p._id)}
