@@ -20,8 +20,7 @@ export default function PropertyHero({
     { value: 'villa', label: 'Villa' },
     { value: 'house', label: 'House' },
     { value: 'commercial', label: 'Commercial' },
-    { value: 'plot', label: 'Plot' },
-    { value: 'land', label: 'Land' },
+    { value: 'plot_land', label: 'Plot/Land' },
   ];
 
   return (
@@ -118,9 +117,9 @@ export default function PropertyHero({
                       className="flex items-center gap-2 pl-[44px] pr-4 h-full border-r border-slate-300 dark:border-white/5 text-[14px] font-bold text-[#1D293D] dark:text-[#F5F7F6] shrink-0 cursor-pointer hover:bg-slate-50 dark:hover:bg-slate-700/50 rounded-l-[12px] select-none"
                     >
                       <span>
-                        {filters.propertyType
-                          ? propertyTypes.find(t => t.value === filters.propertyType)?.label || 'Property Types'
-                          : 'Property Types'}
+                        {filters.propertyType === 'plot' || filters.propertyType === 'land' || filters.propertyType === 'plot_land'
+                          ? 'Plot/Land'
+                          : propertyTypes.find(t => t.value === filters.propertyType)?.label || 'Property Types'}
                       </span>
                       <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round"><path d="m6 9 6 6 6-6" /></svg>
                     </div>
@@ -128,15 +127,24 @@ export default function PropertyHero({
                       <>
                         <div className="fixed inset-0 z-[9999]" onClick={() => setShowTypeDropdown(false)}></div>
                         <div className="absolute top-full left-0 mt-2 w-48 bg-white dark:bg-[#14223A] rounded-xl shadow-xl border border-slate-100 dark:border-white/5 py-2 z-50">
-                          {propertyTypes.map((type) => (
-                            <div
-                              key={type.value}
-                              onClick={() => { setFilters({ ...filters, propertyType: type.value }); setShowTypeDropdown(false); }}
-                              className={`px-4 py-2 text-sm cursor-pointer hover:bg-slate-50 dark:hover:bg-slate-800 ${filters.propertyType === type.value ? 'text-[#0E9B00] font-bold bg-[#ECFCE6]' : 'text-slate-700 dark:text-[#B4BFBA]'}`}
-                            >
-                              {type.label}
-                            </div>
-                          ))}
+                          {propertyTypes.map((type) => {
+                            const isSelected = type.value === 'plot_land'
+                              ? (filters.propertyType === 'plot' || filters.propertyType === 'land' || filters.propertyType === 'plot_land')
+                              : filters.propertyType === type.value;
+                            return (
+                              <div
+                                key={type.value}
+                                onClick={() => {
+                                  const val = type.value === 'plot_land' ? 'plot' : type.value;
+                                  setFilters({ ...filters, propertyType: val });
+                                  setShowTypeDropdown(false);
+                                }}
+                                className={`px-4 py-2 text-sm cursor-pointer hover:bg-slate-50 dark:hover:bg-slate-800 ${isSelected ? 'text-[#0E9B00] font-bold bg-[#ECFCE6]' : 'text-slate-700 dark:text-[#B4BFBA]'}`}
+                              >
+                                {type.label}
+                              </div>
+                            );
+                          })}
                         </div>
                       </>
                     )}

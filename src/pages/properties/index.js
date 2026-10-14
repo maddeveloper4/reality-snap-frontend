@@ -245,7 +245,7 @@ export default function PropertiesPage() {
   const isRent = filters.listingType === 'rent';
   const getHeroText = () => {
     if (filters.propertyType === 'commercial') return { title: 'Commercial Properties', subtitle: 'Find top commercial spaces, offices, and retail locations for your business.' };
-    if (filters.propertyType === 'land') return { title: 'Plots & Land', subtitle: 'Find the perfect plot to build your dream home or for secure investment.' };
+    if (filters.propertyType === 'land' || filters.propertyType === 'plot' || filters.propertyType === 'plot_land') return { title: 'Plots & Land', subtitle: 'Find the perfect plot to build your dream home or for secure investment.' };
     if (filters.possessionStatus === 'ready_to_move') return { title: 'New Homes', subtitle: 'Discover newly built, ready-to-move homes with modern amenities.' };
     if (isRent) return { title: 'Properties for Rent', subtitle: 'Find rental housing that suits you.' };
     return { title: 'Properties for Sale', subtitle: 'Fulfill your dream home, step in the achievement of the city center and luxury housing to the fullest.' };
