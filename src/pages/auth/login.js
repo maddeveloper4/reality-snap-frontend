@@ -22,13 +22,27 @@ export default function LoginPage() {
 
   const [loading, setLoading] = useState(false);
 
+  const getSafeRedirect = () => {
+    let redirect = router.query.redirect;
+    if (Array.isArray(redirect)) redirect = redirect[0];
+    if (redirect && typeof redirect === 'string' && redirect.startsWith('/') && !redirect.startsWith('//')) {
+      return redirect;
+    }
+    return null;
+  };
+
   const routeUser = (role) => {
+    const redirectUrl = getSafeRedirect();
+    if (redirectUrl) {
+      router.push(redirectUrl);
+      return;
+    }
     if (['admin', 'moderator', 'content_manager'].includes(role)) {
-      router.push(router.query.redirect || '/admin');
+      router.push('/admin');
     } else if (role === 'buyer') {
-      router.push(router.query.redirect || '/properties?listingType=sale');
+      router.push('/properties?listingType=sale');
     } else {
-      router.push(router.query.redirect || '/dashboard');
+      router.push('/dashboard');
     }
   };
 
@@ -69,8 +83,9 @@ export default function LoginPage() {
 
       toast.success('Google Login successful!');
 
+      const redirectUrl = getSafeRedirect();
       window.location.href =
-        router.query.redirect ||
+        redirectUrl ||
         (data.user.role === 'buyer'
           ? '/properties?listingType=sale'
           : '/dashboard');
@@ -202,7 +217,11 @@ export default function LoginPage() {
           <p className="text-center text-sm text-slate-500 dark:text-[#B4BFBA] mt-6 mb-6">
             Don&apos;t have an account?{' '}
             <Link
-              href="/auth/register"
+              href={
+                getSafeRedirect()
+                  ? `/auth/register?redirect=${encodeURIComponent(getSafeRedirect())}`
+                  : '/auth/register'
+              }
               className="text-brand-600 font-medium hover:underline"
             >
               Sign Up

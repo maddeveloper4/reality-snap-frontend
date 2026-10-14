@@ -110,7 +110,14 @@ export default function BrokersPage() {
 
           {/* Top Info Cards */}
           <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
-            <Link href="/post-requirement?purpose=sell" className="bg-white dark:bg-[#14223A] rounded-[20px] shadow-[0px_2px_8px_rgba(11,32,71,0.04)] border border-slate-100 dark:border-white/5 hover:border-[#0E9B00] dark:hover:border-[#0E9B00] hover:shadow-lg transition-all p-6 flex flex-col items-center text-center justify-center group cursor-pointer">
+            <Link
+              href={
+                user
+                  ? "/post-requirement?purpose=sell"
+                  : `/auth/login?redirect=${encodeURIComponent('/post-requirement?purpose=sell')}`
+              }
+              className="bg-white dark:bg-[#14223A] rounded-[20px] shadow-[0px_2px_8px_rgba(11,32,71,0.04)] border border-slate-100 dark:border-white/5 hover:border-[#0E9B00] dark:hover:border-[#0E9B00] hover:shadow-lg transition-all p-6 flex flex-col items-center text-center justify-center group cursor-pointer"
+            >
               <div className="w-12 h-12 rounded-full bg-[#ECFCE6] text-[#0E9B00] group-hover:scale-110 transition-transform flex items-center justify-center mb-3">
                 <Home size={22} />
               </div>
