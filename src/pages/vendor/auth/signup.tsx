@@ -40,7 +40,7 @@ export default function VendorSignUp() {
     <div className="min-h-screen flex bg-sand-50 dark:bg-[var(--background)]">
       <div className="hidden lg:flex lg:w-1/2 bg-gradient-to-br from-brand-700 to-brand-900 text-white p-12 flex-col justify-between">
         <Link href="/" className="inline-flex" aria-label="Realto home">
-          <Logo height={36} />
+          <Logo height={36} variant={1} />
         </Link>
         <div>
           <h1 className="text-4xl font-bold mb-4">Partner with Realto</h1>
@@ -52,7 +52,7 @@ export default function VendorSignUp() {
       <div className="flex-1 flex items-center justify-center p-8">
         <div className="w-full max-w-md">
           <Link href="/" className="lg:hidden inline-flex mb-8" aria-label="Realto home">
-            <Logo height={36} />
+            <Logo height={36} variant={1} />
           </Link>
 
           <h2 className="text-2xl font-bold text-slate-900 dark:text-white mb-2">Vendor Sign Up</h2>
