@@ -51,14 +51,6 @@ export default function EditListingPage() {
   const statesList = selectedCountryCode ? State.getStatesOfCountry(selectedCountryCode) : [];
   const citiesList = (selectedCountryCode && selectedStateCode) ? City.getCitiesOfState(selectedCountryCode, selectedStateCode) : [];
 
-  const updateForm = (field, value) => {
-    if (field.includes('.')) {
-      const [parent, child] = field.split('.');
-      setForm({ ...form, [parent]: { ...form[parent], [child]: value } });
-    } else {
-      setForm({ ...form, [field]: value });
-    }
-  };
 
   const toggleAmenity = (amenity) => {
     const amenities = form.amenities.includes(amenity) ? form.amenities.filter((a) => a !== amenity) : [...form.amenities, amenity];
