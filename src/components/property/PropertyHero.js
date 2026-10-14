@@ -16,7 +16,6 @@ export default function PropertyHero({
 }) {
   const [showTypeDropdown, setShowTypeDropdown] = useState(false);
   const propertyTypes = [
-    { value: '', label: 'Property Types' },
     { value: 'apartment', label: 'Apartment' },
     { value: 'villa', label: 'Villa' },
     { value: 'house', label: 'House' },
@@ -75,12 +74,6 @@ export default function PropertyHero({
                       className={`px-5 py-2 text-sm font-bold rounded-full transition-colors ${filters.propertyType === 'commercial' ? 'bg-[#0E9B00] text-white shadow-sm' : 'bg-slate-100 dark:bg-slate-700 hover:bg-slate-200 text-slate-700 dark:text-[#F5F7F6]'}`}
                     >
                       Commercial
-                    </button>
-                    <button
-                      onClick={() => handleTabClick({ propertyType: '', possessionStatus: 'ready_to_move' })}
-                      className={`px-5 py-2 text-sm font-bold rounded-full transition-colors ${filters.possessionStatus === 'ready_to_move' ? 'bg-[#0E9B00] text-white shadow-sm' : 'bg-slate-100 dark:bg-slate-700 hover:bg-slate-200 text-slate-700 dark:text-[#F5F7F6]'}`}
-                    >
-                      New Homes
                     </button>
                   </>
                 ) : (
