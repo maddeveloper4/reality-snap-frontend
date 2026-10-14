@@ -15,6 +15,7 @@ import CompletionIndicator from '@/components/common/CompletionIndicator';
 import ImageTermsModal from '@/components/common/ImageTermsModal';
 
 import { formatPrice } from '@/utils/cn';
+import { HYDERABAD_LOCALITIES, CITY, STATE, reverseGeocode } from '@/utils/locations';
 
 const steps = ['Property Type', 'Details', 'Location', 'Media', 'Pricing', 'Review'];
 const amenitiesList = ['Gym', 'Swimming Pool', 'Parking', 'Security', 'Power Backup', 'Lift', 'Garden', 'Club House', 'Children Play Area', 'Sports Facility', 'Rain Water Harvesting', 'Fire Safety', 'Intercom', 'Gas Pipeline', 'Visitor Parking', 'Jogging Track'];
@@ -39,6 +40,7 @@ export default function CreateListingPage() {
   const { id } = router.query;
   const [isDraft, setIsDraft] = useState(false);
   const [hydrating, setHydrating] = useState(false);
+  const [fieldErrors, setFieldErrors] = useState({});
 
   useEffect(() => {
     if (!user) return;
@@ -138,8 +140,8 @@ export default function CreateListingPage() {
           address: {
             street: property.address?.street || property.address?.line1 || '',
             locality: property.address?.locality || '',
-            city: property.address?.city || CITY,
-            state: property.address?.state || STATE,
+            city: property.address?.city || CITY || '',
+            state: property.address?.state || STATE || '',
             pincode: property.address?.pincode || '',
             landmark: property.address?.landmark || ''
           },
@@ -156,11 +158,18 @@ export default function CreateListingPage() {
   }, [id, user, authLoading, router]);
 
   const updateForm = (field, value) => {
+    if (fieldErrors[field]) {
+      setFieldErrors(prev => {
+        const next = { ...prev };
+        delete next[field];
+        return next;
+      });
+    }
     if (field.includes('.')) {
       const [parent, child] = field.split('.');
-      setForm({ ...form, [parent]: { ...form[parent], [child]: value } });
+      setForm(prev => ({ ...prev, [parent]: { ...prev[parent], [child]: value } }));
     } else {
-      setForm({ ...form, [field]: value });
+      setForm(prev => ({ ...prev, [field]: value }));
     }
   };
 
@@ -359,13 +368,14 @@ export default function CreateListingPage() {
       priceSheetUrl: form.priceSheet || undefined,
       priceSheetName: form.priceSheetName || undefined,
       address: {
-        line1: form.address.street || undefined,
-        street: form.address.street || undefined,
-        landmark: form.address.landmark || undefined,
-        locality: form.address.locality || undefined,
-        city: form.address.city || undefined,
-        state: form.address.state || undefined,
-        pincode: form.address.pincode || undefined
+        line1: form.address.street?.trim() || undefined,
+        street: form.address.street?.trim() || undefined,
+        landmark: form.address.landmark?.trim() || undefined,
+        locality: form.address.locality?.trim() || form.address.city?.trim() || undefined,
+        city: form.address.city?.trim() || undefined,
+        state: form.address.state?.trim() || undefined,
+        pincode: form.address.pincode?.trim() || undefined,
+        country: form.address.country?.trim() || 'India'
       },
       location: form.location,
       parcelPolygon,
@@ -419,6 +429,124 @@ export default function CreateListingPage() {
     }
   };
 
+  const validateCurrentStep = (stepIndex) => {
+    const errors = {};
+
+    if (stepIndex === 0) {
+      if (!form.listingType) {
+        errors.listingType = 'Please select a listing type (Sell, Rent, or Lease)';
+      }
+      if (!form.propertyType) {
+        errors.propertyType = 'Please select a property type';
+      }
+    } else if (stepIndex === 1) {
+      if (!form.title || form.title.trim().length < 5) {
+        errors.title = 'Title must be at least 5 characters long';
+      }
+      if (!form.description || form.description.trim().length < 10) {
+        errors.description = 'Description must be at least 10 characters long';
+      }
+    } else if (stepIndex === 2) {
+      const trimmedLocality = form.address?.locality?.trim();
+      const trimmedCity = form.address?.city?.trim();
+      const trimmedState = form.address?.state?.trim();
+      const trimmedCountry = form.address?.country?.trim();
+
+      if (!trimmedLocality && !trimmedCity) {
+        errors['address.locality'] = 'Locality / Area is required (e.g. Kukatpally, Gachibowli)';
+      }
+      if (!trimmedCity) {
+        errors['address.city'] = 'City is required';
+      }
+      if (!trimmedState) {
+        errors['address.state'] = 'State is required';
+      }
+      if (!trimmedCountry) {
+        errors['address.country'] = 'Country is required';
+      }
+    } else if (stepIndex === 3) {
+      if (isUploading) {
+        errors.media = 'Please wait for media uploads to finish before proceeding';
+      }
+    } else if (stepIndex === 4) {
+      if (!form.price || Number(form.price) <= 0) {
+        errors.price = 'Price must be greater than 0';
+      }
+      if (!form.size || Number(form.size) <= 0) {
+        errors.size = 'Property area / size (in sqft) is required';
+      }
+    }
+
+    setFieldErrors(errors);
+
+    if (Object.keys(errors).length > 0) {
+      const firstErrorMessage = Object.values(errors)[0];
+      toast.error(firstErrorMessage);
+      return false;
+    }
+    return true;
+  };
+
+  const handleNextStep = () => {
+    if (!validateCurrentStep(step)) return;
+    setStep(s => s + 1);
+  };
+
+  const handleStepClick = (targetIndex) => {
+    if (targetIndex <= step) {
+      setStep(targetIndex);
+      return;
+    }
+    if (!validateCurrentStep(step)) return;
+    setStep(targetIndex);
+  };
+
+  const handleLocateMe = () => {
+    if (!navigator.geolocation) {
+      toast.error('Geolocation is not supported by this browser.');
+      return;
+    }
+    toast.loading('Detecting location...', { id: 'locate' });
+    navigator.geolocation.getCurrentPosition(
+      async (position) => {
+        const { latitude, longitude } = position.coords;
+        setForm(f => ({
+          ...f,
+          location: { type: 'Point', coordinates: [longitude, latitude] }
+        }));
+
+        toast.loading('Resolving address from coordinates...', { id: 'locate' });
+        const geoAddr = await reverseGeocode(latitude, longitude);
+        if (geoAddr) {
+          setForm(f => ({
+            ...f,
+            address: {
+              ...f.address,
+              locality: geoAddr.locality || f.address.locality || geoAddr.city,
+              city: geoAddr.city || f.address.city || 'Hyderabad',
+              state: geoAddr.state || f.address.state || 'Telangana',
+              country: geoAddr.country || f.address.country || 'India',
+              pincode: geoAddr.pincode || f.address.pincode
+            }
+          }));
+          setFieldErrors(prev => {
+            const next = { ...prev };
+            delete next['address.locality'];
+            delete next['address.city'];
+            delete next['address.state'];
+            delete next['address.country'];
+            return next;
+          });
+          toast.success(`Location set: ${geoAddr.locality || geoAddr.city}, ${geoAddr.city}`, { id: 'locate' });
+        } else {
+          toast.success('Coordinates updated on map!', { id: 'locate' });
+        }
+      },
+      (error) => toast.error('Unable to retrieve location', { id: 'locate' }),
+      { enableHighAccuracy: true, timeout: 8000 }
+    );
+  };
+
   const handleSubmit = async () => {
     if (!form.listingType) {
       toast.error('Listing type (Sell, Rent, or Lease) is required');
@@ -440,8 +568,10 @@ export default function CreateListingPage() {
       setStep(1);
       return;
     }
-    if (!form.address?.locality) {
+    const resolvedLocality = form.address?.locality?.trim() || form.address?.city?.trim();
+    if (!resolvedLocality) {
       toast.error('Locality is required');
+      setFieldErrors(prev => ({ ...prev, 'address.locality': 'Locality / Area is required' }));
       setStep(2);
       return;
     }
@@ -540,7 +670,7 @@ export default function CreateListingPage() {
 
           return (
           <div key={s} className="flex items-center gap-2">
-            <button onClick={() => setStep(i)} className={`px-4 py-1.5 rounded-full text-xs font-medium whitespace-nowrap transition-colors ${colorClass}`}>
+            <button onClick={() => handleStepClick(i)} className={`px-4 py-1.5 rounded-full text-xs font-medium whitespace-nowrap transition-colors ${colorClass}`}>
               {i + 1}. {s}
             </button>
             {i < steps.length - 1 && <div className="w-6 h-px bg-slate-300 dark:bg-slate-700"></div>}
@@ -706,23 +836,78 @@ export default function CreateListingPage() {
             <div className="grid grid-cols-2 gap-4">
               <div><label className={labelClass}>Street</label><input value={form.address.street} onChange={(e) => updateForm('address.street', e.target.value)} className={inputClass} /></div>
               <div>
-                <label className={labelClass}>Locality <span className="text-red-500">*</span></label>
-                <input value={form.address.locality} onChange={(e) => updateForm('address.locality', e.target.value)} required minLength={1} placeholder="e.g. Gachibowli" className={inputClass} />
+                <div className="flex items-center justify-between mb-1">
+                  <label className={labelClass}>Locality / Area <span className="text-red-500">*</span></label>
+                  {form.address.city && !form.address.locality && (
+                    <button
+                      type="button"
+                      onClick={() => updateForm('address.locality', form.address.city)}
+                      className="text-xs text-brand-600 hover:text-brand-700 font-medium underline mb-1"
+                    >
+                      Use "{form.address.city}" as locality
+                    </button>
+                  )}
+                </div>
+                <input
+                  list="hyd-localities"
+                  value={form.address.locality}
+                  onChange={(e) => updateForm('address.locality', e.target.value)}
+                  required
+                  minLength={1}
+                  placeholder="e.g. Kukatpally, Gachibowli, Banjara Hills"
+                  className={`${inputClass} ${fieldErrors['address.locality'] ? 'border-red-500 focus:ring-red-500 ring-1 ring-red-500' : ''}`}
+                />
+                <datalist id="hyd-localities">
+                  {HYDERABAD_LOCALITIES.map((loc) => <option key={loc} value={loc} />)}
+                </datalist>
+                {fieldErrors['address.locality'] && (
+                  <p className="text-xs text-red-500 mt-1 font-medium">{fieldErrors['address.locality']}</p>
+                )}
               </div>
               <div>
                 <label className={labelClass}>Country <span className="text-red-500">*</span></label>
-                <input list="countries-list" value={form.address.country} onChange={(e) => updateForm('address.country', e.target.value)} required placeholder="e.g. India" className={inputClass} />
+                <input
+                  list="countries-list"
+                  value={form.address.country}
+                  onChange={(e) => updateForm('address.country', e.target.value)}
+                  required
+                  placeholder="e.g. India"
+                  className={`${inputClass} ${fieldErrors['address.country'] ? 'border-red-500 focus:ring-red-500 ring-1 ring-red-500' : ''}`}
+                />
                 <datalist id="countries-list">{countriesList.map(c => <option key={c.isoCode} value={c.name} />)}</datalist>
+                {fieldErrors['address.country'] && (
+                  <p className="text-xs text-red-500 mt-1 font-medium">{fieldErrors['address.country']}</p>
+                )}
               </div>
               <div>
                 <label className={labelClass}>State <span className="text-red-500">*</span></label>
-                <input list="states-list" value={form.address.state} onChange={(e) => updateForm('address.state', e.target.value)} required placeholder="e.g. Telangana" className={inputClass} />
+                <input
+                  list="states-list"
+                  value={form.address.state}
+                  onChange={(e) => updateForm('address.state', e.target.value)}
+                  required
+                  placeholder="e.g. Telangana"
+                  className={`${inputClass} ${fieldErrors['address.state'] ? 'border-red-500 focus:ring-red-500 ring-1 ring-red-500' : ''}`}
+                />
                 <datalist id="states-list">{statesList.map(s => <option key={s.isoCode} value={s.name} />)}</datalist>
+                {fieldErrors['address.state'] && (
+                  <p className="text-xs text-red-500 mt-1 font-medium">{fieldErrors['address.state']}</p>
+                )}
               </div>
               <div>
                 <label className={labelClass}>City <span className="text-red-500">*</span></label>
-                <input list="cities-list" value={form.address.city} onChange={(e) => updateForm('address.city', e.target.value)} required placeholder="e.g. Hyderabad" className={inputClass} />
+                <input
+                  list="cities-list"
+                  value={form.address.city}
+                  onChange={(e) => updateForm('address.city', e.target.value)}
+                  required
+                  placeholder="e.g. Hyderabad"
+                  className={`${inputClass} ${fieldErrors['address.city'] ? 'border-red-500 focus:ring-red-500 ring-1 ring-red-500' : ''}`}
+                />
                 <datalist id="cities-list">{citiesList.map(c => <option key={c.name} value={c.name} />)}</datalist>
+                {fieldErrors['address.city'] && (
+                  <p className="text-xs text-red-500 mt-1 font-medium">{fieldErrors['address.city']}</p>
+                )}
               </div>
               <div><label className={labelClass}>Pincode</label><input value={form.address.pincode} onChange={(e) => updateForm('address.pincode', e.target.value)} className={inputClass} /></div>
             <div><label className={labelClass}>Landmark</label><input value={form.address.landmark} onChange={(e) => updateForm('address.landmark', e.target.value)} className={inputClass} /></div>
@@ -732,28 +917,39 @@ export default function CreateListingPage() {
               <div className="flex items-center justify-between mb-3">
                 <div>
                   <label className={labelClass}>Property Boundary & Location (Optional)</label>
-                  <p className="text-xs text-slate-500 dark:text-[#B4BFBA]">Draw the boundary of your property on the map, or use your current location.</p>
+                  <p className="text-xs text-slate-500 dark:text-[#B4BFBA]">Draw the boundary of your property on the map, or use your current location to auto-detect your area.</p>
                 </div>
-                <button type="button" onClick={() => {
-                  if (navigator.geolocation) {
-                    toast.loading('Locating...', { id: 'locate' });
-                    navigator.geolocation.getCurrentPosition(
-                      (position) => {
-                        const { latitude, longitude } = position.coords;
-                        setForm(f => ({...f, location: { type: 'Point', coordinates: [longitude, latitude] }}));
-                        toast.success('Location found!', { id: 'locate' });
-                      },
-                      (error) => toast.error('Unable to retrieve location', { id: 'locate' })
-                    );
-                  } else {
-                    toast.error('Geolocation is not supported by this browser.');
-                  }
-                }} className="text-xs font-semibold px-3 py-1.5 bg-brand-50 text-brand-700 rounded hover:bg-brand-100 flex items-center gap-1"><MapPin size={12} /> Locate Me</button>
+                <button
+                  type="button"
+                  onClick={handleLocateMe}
+                  className="text-xs font-semibold px-3 py-1.5 bg-brand-50 text-brand-700 rounded hover:bg-brand-100 flex items-center gap-1 cursor-pointer transition-colors"
+                >
+                  <MapPin size={12} /> Locate Me
+                </button>
               </div>
               <MapPolygonDrawer 
                 initialPoints={form.rawPolygonPoints}
                 onChange={(points) => updateForm('rawPolygonPoints', points)}
-                onPointChange={(latlng) => setForm(f => ({...f, location: { type: 'Point', coordinates: [latlng[1], latlng[0]] }}))}
+                onPointChange={(latlng) => {
+                  setForm(f => ({...f, location: { type: 'Point', coordinates: [latlng[1], latlng[0]] }}));
+                  if (!form.address.locality) {
+                    reverseGeocode(latlng[0], latlng[1]).then(geo => {
+                      if (geo && geo.locality) {
+                        setForm(f => ({
+                          ...f,
+                          address: {
+                            ...f.address,
+                            locality: f.address.locality || geo.locality,
+                            city: f.address.city || geo.city,
+                            state: f.address.state || geo.state,
+                            country: f.address.country || geo.country || 'India',
+                            pincode: f.address.pincode || geo.pincode
+                          }
+                        }));
+                      }
+                    });
+                  }
+                }}
               />
             </div>
             <div><label className={labelClass}>RERA Number</label><input value={form.reraNumber} onChange={(e) => updateForm('reraNumber', e.target.value)} placeholder="Optional" className={inputClass} /></div>
@@ -969,7 +1165,7 @@ export default function CreateListingPage() {
               </button>
             )}
             {step < steps.length - 1 ? (
-              <button onClick={() => setStep(step + 1)} className="flex items-center gap-2 px-6 py-2 bg-brand-600 text-white rounded-lg text-sm font-medium hover:bg-brand-700">
+              <button onClick={handleNextStep} className="flex items-center gap-2 px-6 py-2 bg-brand-600 text-white rounded-lg text-sm font-medium hover:bg-brand-700 cursor-pointer">
                 Next <ArrowRight size={16} />
               </button>
             ) : (
