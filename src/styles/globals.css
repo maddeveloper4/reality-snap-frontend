@@ -67,6 +67,48 @@
   /* Soft navy-tinted shadows */
   --shadow-soft: 0 1px 2px rgba(11, 32, 71, 0.04), 0 6px 20px rgba(11, 32, 71, 0.06);
   --shadow-lift: 0 14px 38px rgba(11, 32, 71, 0.12);
+
+  /* HDFC Bank Official Dark Theme Tokens (from .darkscreen) */
+  --color-hdfc-canvas:          #0d0d0d;
+  --color-hdfc-base:            #000000;
+  --color-hdfc-surface-1:       #121212;
+  --color-hdfc-surface-2:       #15161a;
+  --color-hdfc-card:            #1b1b1b;
+  --color-hdfc-card-alt:        #1d1d1d;
+  --color-hdfc-elevated:        #252525;
+  --color-hdfc-interactive:     #292929;
+  --color-hdfc-dropdown:        #414141;
+  --color-hdfc-midnight:        #062841;
+
+  --color-hdfc-accent:           #a3baf9;
+  --color-hdfc-accent-secondary: #4ba1eb;
+  --color-hdfc-accent-hover:     #4d6dc6;
+  --color-hdfc-brand-navy:       #004c8f;
+  --color-hdfc-brand-navy-dark:  #004083;
+  --color-hdfc-brand-navy-deep:  #003462;
+
+  --color-hdfc-text-primary:    #ffffff;
+  --color-hdfc-text-secondary:  #f9fafb;
+  --color-hdfc-text-body:       hsla(0, 0%, 100%, 0.8);
+  --color-hdfc-text-muted:      hsla(0, 0%, 100%, 0.6);
+  --color-hdfc-text-disabled:   #6b7280;
+  --color-hdfc-text-inverse:    #292929;
+
+  --color-hdfc-alert:           #ed232a;
+  --color-hdfc-alert-light:     #f33737;
+  --color-hdfc-alert-alt:       #e7131a;
+  --color-hdfc-success:         #00b947;
+  --color-hdfc-success-alt:     #66cc00;
+
+  --color-hdfc-badge-peach:     #feecdc;
+  --color-hdfc-badge-lavender:  #f1effe;
+  --color-hdfc-badge-ice:       #e2effa;
+
+  --color-hdfc-border-subtle:   hsla(0, 0%, 100%, 0.12);
+  --color-hdfc-border-accent:   #a3baf9;
+  --color-hdfc-border-focus:    #ffffff;
+
+  --shadow-hdfc-card:           0 17px 90.4px 0 rgba(0, 0, 0, 0.16);
 }
 
 /* Fonts */
@@ -164,6 +206,62 @@
   --muted:           var(--rt-bg-section);
   --muted-foreground:var(--rt-text-secondary);
   --border:          var(--rt-border);
+}
+
+/* ============================================================
+   HDFC Bank Official Dark Theme System (.darkscreen / [data-theme="hdfc-dark"])
+   ============================================================ */
+:root {
+  --hdfc-bg-canvas: #0d0d0d;
+  --hdfc-bg-base: #000000;
+  --hdfc-bg-surface-1: #121212;
+  --hdfc-bg-surface-2: #15161a;
+  --hdfc-bg-card: #1b1b1b;
+  --hdfc-bg-card-alt: #1d1d1d;
+  --hdfc-bg-elevated: #252525;
+  --hdfc-bg-interactive: #292929;
+  --hdfc-bg-dropdown: #414141;
+  --hdfc-bg-midnight: #062841;
+
+  --hdfc-accent-primary: #a3baf9;
+  --hdfc-accent-primary-alpha: rgba(163, 186, 249, 0.6);
+  --hdfc-accent-secondary: #4ba1eb;
+  --hdfc-accent-hover: #4d6dc6;
+  --hdfc-brand-navy: #004c8f;
+  --hdfc-brand-navy-dark: #004083;
+  --hdfc-brand-navy-deep: #003462;
+
+  --hdfc-text-primary: #ffffff;
+  --hdfc-text-secondary: #f9fafb;
+  --hdfc-text-body: hsla(0, 0%, 100%, 0.8);
+  --hdfc-text-muted: hsla(0, 0%, 100%, 0.6);
+  --hdfc-text-disabled: #6b7280;
+  --hdfc-text-inverse: #292929;
+
+  --hdfc-alert-red: #ed232a;
+  --hdfc-alert-red-light: #f33737;
+  --hdfc-success-green: #00b947;
+
+  --hdfc-border-subtle: hsla(0, 0%, 100%, 0.12);
+  --hdfc-border-accent: #a3baf9;
+  --hdfc-border-focus: #ffffff;
+
+  --hdfc-scrollbar-track: #616161;
+  --hdfc-scrollbar-thumb: #a3baf9;
+}
+
+body.darkscreen,
+.darkscreen {
+  background-color: var(--hdfc-bg-canvas);
+  color: var(--hdfc-text-primary);
+}
+
+.darkscreen ::-webkit-scrollbar-track {
+  background: var(--hdfc-scrollbar-track);
+}
+
+.darkscreen ::-webkit-scrollbar-thumb {
+  background: var(--hdfc-scrollbar-thumb);
 }
 
 @layer base {
