@@ -6,9 +6,8 @@ import { useAuth } from '@/context/AuthContext';
 import { propertyAPI, savedSearchAPI, searchAPI } from '@/services/api';
 import { timeAgo } from '@/utils/cn';
 import toast from 'react-hot-toast';
-import { CITY } from '@/utils/locations';
+import { CITY, HYDERABAD_LOCALITIES } from '@/utils/locations';
 import PropertyCard from '@/components/property/PropertyCard';
-
 import PropertyHero from '@/components/property/PropertyHero';
 import PropertyFiltersPanel from '@/components/property/PropertyFiltersPanel';
 import PropertyMapView from '@/components/property/PropertyMapView';
@@ -35,9 +34,11 @@ export default function PropertiesPage() {
     propertyType: '',
     locality: '',
     search: '',
-    minPrice: '', maxPrice: '', bedrooms: '', furnishing: '',
+    minPrice: '', maxPrice: '', bedrooms: '', bathrooms: '', furnishing: '',
     possessionStatus: '', isVerified: '', sort: 'views', page: 1,
     nearLat: '', nearLng: '', radiusKm: '', city: '',
+    minAreaSqFt: '', maxAreaSqFt: '',
+    reraApproved: false, bhkType: '', furnishingStatus: '',
   });
   const [frequentSearches, setFrequentSearches] = useState(null);
   const [isSearchFocused, setIsSearchFocused] = useState(false);
@@ -105,15 +106,37 @@ export default function PropertiesPage() {
     if (qPropertyType === 'residential') qPropertyType = '';
     else if (qPropertyType === 'land') qPropertyType = 'plot';
 
-    setFilters((f) => ({
-      ...f,
-      listingType: qListingType || (hasLocality ? '' : f.listingType),
-      propertyType: qPropertyType || f.propertyType,
-      locality: router.query.locality || router.query.city || f.locality,
-      sort: qSort || f.sort,
-      search: router.query.search || f.search,
-    }));
+    let qLocality = router.query.locality ? String(router.query.locality).trim() : '';
+    let qCity = router.query.city ? String(router.query.city).trim() : '';
+    if (!qLocality && qCity) {
+      if (qCity.toLowerCase() === CITY.toLowerCase()) {
+        qLocality = '';
+      } else {
+        qLocality = qCity;
+      }
+    }
+
+    const initialFilters = {
+      ...filters,
+      listingType: qListingType || (hasLocality ? '' : filters.listingType),
+      propertyType: qPropertyType || filters.propertyType,
+      locality: qLocality || filters.locality,
+      sort: qSort || filters.sort,
+      search: router.query.search || filters.search,
+      isVerified: router.query.isVerified !== undefined ? router.query.isVerified : filters.isVerified,
+      furnishing: router.query.furnishing || filters.furnishing,
+      possessionStatus: router.query.possessionStatus || filters.possessionStatus,
+      bedrooms: router.query.bedrooms || filters.bedrooms,
+      bathrooms: router.query.bathrooms || filters.bathrooms,
+      minAreaSqFt: router.query.minAreaSqFt || filters.minAreaSqFt,
+      maxAreaSqFt: router.query.maxAreaSqFt || filters.maxAreaSqFt,
+      minPrice: router.query.minPrice || filters.minPrice,
+      maxPrice: router.query.maxPrice || filters.maxPrice,
+      city: qCity || filters.city,
+    };
+    setFilters(initialFilters);
     setReady(true);
+    fetchProperties(initialFilters);
   }, [router.isReady, router.query]);
 
   useEffect(() => {
@@ -128,14 +151,93 @@ export default function PropertiesPage() {
   const fetchProperties = async (currentFilters = filters, currentPolygon = polygonPoints) => {
     setLoading(true);
     try {
-      const { sort, page, city, ...rest } = currentFilters;
-      if (Number(rest.maxPrice) >= 150000000) {
-        delete rest.maxPrice;
+      const { sort, page, city, ...rest } = { ...currentFilters };
+
+      // Map verified filter from reraApproved or isVerified
+      if (rest.reraApproved || rest.isVerified === 'true' || rest.isVerified === true) {
+        rest.isVerified = true;
+      } else if (rest.isVerified === 'false' || rest.isVerified === false) {
+        rest.isVerified = false;
       }
-      const queryCity = city || (rest.locality ? CITY : undefined);
+      delete rest.reraApproved;
+
+      // Map furnishing from furnishingStatus if not already defined
+      if (rest.furnishingStatus && !rest.furnishing) {
+        rest.furnishing = rest.furnishingStatus.toLowerCase();
+      }
+      if (rest.furnishing) {
+        rest.furnishing = rest.furnishing.toLowerCase();
+      }
+      delete rest.furnishingStatus;
+
+      // Map bedrooms from bhkType if not already defined
+      if (rest.bhkType && !rest.bedrooms) {
+        if (rest.bhkType.includes('1')) rest.bedrooms = 1;
+        else if (rest.bhkType.includes('2')) rest.bedrooms = 2;
+        else if (rest.bhkType.includes('3+')) rest.bedrooms = 4;
+        else if (rest.bhkType.includes('3')) rest.bedrooms = 3;
+      }
+      delete rest.bhkType;
+
+      // Strip non-backend schema keys
+      delete rest.saleType;
+      delete rest.propertyAge;
+      delete rest.amenities;
+
+      // Handle area filters
+      if (rest.minAreaSqFt !== undefined && rest.minAreaSqFt !== '') {
+        const minArea = Number(rest.minAreaSqFt);
+        if (minArea > 0) rest.minAreaSqFt = minArea;
+        else delete rest.minAreaSqFt;
+      }
+      if (rest.maxAreaSqFt !== undefined && rest.maxAreaSqFt !== '') {
+        const maxArea = Number(rest.maxAreaSqFt);
+        if (maxArea < 10000 && maxArea > 0) rest.maxAreaSqFt = maxArea;
+        else delete rest.maxAreaSqFt;
+      }
+
+      let searchParam = rest.search ? String(rest.search).trim() : undefined;
+      let localityParam = rest.locality ? String(rest.locality).trim() : undefined;
+      let cityParam = city ? String(city).trim() : undefined;
+
+      // If locality was set to platform city name (Hyderabad), map to city
+      if (localityParam && localityParam.toLowerCase() === CITY.toLowerCase()) {
+        cityParam = CITY;
+        localityParam = undefined;
+      }
+
+      // If search text is the city name, map to city
+      if (searchParam && searchParam.toLowerCase() === CITY.toLowerCase()) {
+        cityParam = CITY;
+        searchParam = undefined;
+      }
+
+      // If search text matches locality, remove redundant search
+      if (searchParam && localityParam && searchParam.toLowerCase() === localityParam.toLowerCase()) {
+        searchParam = undefined;
+      }
+
+      // If search text matches one of the HYDERABAD_LOCALITIES, map it to locality
+      if (searchParam && !localityParam) {
+        const matchedLoc = HYDERABAD_LOCALITIES.find(
+          (loc) => loc.toLowerCase() === searchParam.toLowerCase()
+        );
+        if (matchedLoc) {
+          localityParam = matchedLoc;
+          searchParam = undefined;
+        }
+      }
+
+      const queryCity = cityParam || (localityParam ? CITY : undefined);
       const params = Object.fromEntries(
-        Object.entries({ ...rest, city: queryCity, sort, page })
-          .filter(([_, v]) => v !== undefined && v !== null && v !== '')
+        Object.entries({
+          ...rest,
+          locality: localityParam,
+          search: searchParam,
+          city: queryCity,
+          sort,
+          page,
+        }).filter(([_, v]) => v !== undefined && v !== null && v !== '')
       );
 
       let res;
@@ -198,21 +300,22 @@ export default function PropertiesPage() {
     }
   };
 
-  const handleFilter = (e) => {
-    if (e) e.preventDefault();
-    if (filters.minPrice !== '' && Number(filters.minPrice) < 0) {
+  const handleFilter = (e, override = null) => {
+    if (e && e.preventDefault) e.preventDefault();
+    const activeFilters = override || filters;
+    if (activeFilters.minPrice !== '' && Number(activeFilters.minPrice) < 0) {
       toast.error('Min price cannot be negative.');
       return;
     }
-    if (filters.maxPrice !== '' && Number(filters.maxPrice) < 0) {
+    if (activeFilters.maxPrice !== '' && Number(activeFilters.maxPrice) < 0) {
       toast.error('Max price cannot be negative.');
       return;
     }
-    if (filters.minPrice !== '' && filters.maxPrice !== '' && Number(filters.maxPrice) < Number(filters.minPrice)) {
+    if (activeFilters.minPrice !== '' && activeFilters.maxPrice !== '' && Number(activeFilters.maxPrice) < Number(activeFilters.minPrice)) {
       toast.error('Max price must be greater than or equal to Min price.');
       return;
     }
-    const newFilters = { ...filters, page: 1 };
+    const newFilters = { ...activeFilters, page: 1 };
     setFilters(newFilters);
     fetchProperties(newFilters);
   };

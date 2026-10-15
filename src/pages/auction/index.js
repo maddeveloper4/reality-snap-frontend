@@ -118,8 +118,31 @@ export default function AuctionLandingPage() {
           <form 
             onSubmit={(e) => {
               e.preventDefault();
-              const q = e.target.search.value;
-              window.location.href = `/auction/search${q ? `?q=${encodeURIComponent(q)}` : ''}`;
+              const q = e.target.search?.value?.trim() || '';
+              const type = e.target.type?.value?.trim() || '';
+              const price = e.target.price?.value?.trim() || '';
+              const params = new URLSearchParams();
+              if (q) params.set('q', q);
+              if (type) params.set('type', type);
+              if (price) {
+                if (price === '0-50') {
+                  params.set('minPrice', '0');
+                  params.set('maxPrice', '5000000');
+                } else if (price === '50-100') {
+                  params.set('minPrice', '5000000');
+                  params.set('maxPrice', '10000000');
+                } else if (price === '100-300') {
+                  params.set('minPrice', '10000000');
+                  params.set('maxPrice', '30000000');
+                } else if (price === '300-500') {
+                  params.set('minPrice', '30000000');
+                  params.set('maxPrice', '50000000');
+                } else if (price === '500+') {
+                  params.set('minPrice', '50000000');
+                }
+              }
+              const queryString = params.toString();
+              window.location.href = `/auction/search${queryString ? `?${queryString}` : ''}`;
             }}
             className="w-full max-w-[987px] bg-white dark:bg-[#14223A] rounded-[16px] p-[24px] shadow-lg mt-4 flex flex-col md:flex-row items-center gap-[16px] justify-between"
           >

@@ -235,7 +235,7 @@ export default function MapFiltersSubheader({
       <div className="relative shrink-0">
         <button
           onClick={() => setActiveMapDropdown(activeMapDropdown === 'allFilters' ? null : 'allFilters')}
-          className={`h-[38px] px-4 border rounded-[20px] text-[13px] font-bold flex items-center gap-2 transition-colors ${activeMapDropdown === 'allFilters' || filters.possessionStatus || filters.furnishing || filters.isVerified ? 'bg-[#ECFCE6] border-[#0E9B00] text-[#0E9B00]' : 'border-[#E2E8F0] dark:border-white/5 bg-white dark:bg-[#14223A] text-[#1D293D] dark:text-[#F5F7F6] dark:text-[#F5F7F6] hover:bg-slate-50'}`}
+          className={`h-[38px] px-4 border rounded-[20px] text-[13px] font-bold flex items-center gap-2 transition-colors ${activeMapDropdown === 'allFilters' || filters.possessionStatus || filters.furnishing || filters.isVerified || filters.reraApproved || filters.minAreaSqFt || filters.maxAreaSqFt || filters.bhkType ? 'bg-[#ECFCE6] border-[#0E9B00] text-[#0E9B00]' : 'border-[#E2E8F0] dark:border-white/5 bg-white dark:bg-[#14223A] text-[#1D293D] dark:text-[#F5F7F6] dark:text-[#F5F7F6] hover:bg-slate-50'}`}
         >
           <Filter className="size-3.5 text-[#1D293D] dark:text-[#F5F7F6] dark:text-[#B4BFBA]" /> Filters <ChevronDown className="size-4 text-slate-400" />
         </button>
@@ -279,18 +279,26 @@ export default function MapFiltersSubheader({
             <div>
               <label className="block text-[13px] font-bold text-[#1D293D] dark:text-[#F5F7F6] mb-3">BHK Type</label>
               <div className="flex flex-wrap gap-2">
-                {['1 RK', '1 BHK', '2 BHK', '3 BHK', '3+ BHK'].map(bhk => (
-                  <button
-                    key={bhk}
-                    onClick={() => setFilters({ ...filters, bhkType: filters.bhkType === bhk ? '' : bhk })}
-                    className={`py-1.5 px-3 rounded-full text-[12px] font-bold flex items-center gap-1.5 transition-colors ${filters.bhkType === bhk ? 'bg-[#2E3C8A] text-white' : 'bg-white border border-[#E2E8F0] text-[#1D293D] dark:text-[#F5F7F6] hover:bg-slate-50'}`}
-                  >
-                    {bhk}
-                    <div className={`w-3.5 h-3.5 rounded-full flex items-center justify-center ${filters.bhkType === bhk ? 'bg-white text-[#2E3C8A]' : 'bg-[#D1D5DB] text-slate-500'}`}>
-                      {filters.bhkType === bhk ? <Check size={10} strokeWidth={4} /> : <span className="text-[10px] leading-none mb-[1px]">+</span>}
-                    </div>
-                  </button>
-                ))}
+                {['1 RK', '1 BHK', '2 BHK', '3 BHK', '3+ BHK'].map(bhk => {
+                  const bedNum = bhk.includes('1') ? '1' : bhk.includes('2') ? '2' : bhk.includes('3+') ? '4' : bhk.includes('3') ? '3' : '';
+                  const isSelected = filters.bhkType === bhk || (filters.bedrooms && filters.bedrooms === bedNum);
+                  return (
+                    <button
+                      key={bhk}
+                      onClick={() => setFilters({
+                        ...filters,
+                        bhkType: isSelected ? '' : bhk,
+                        bedrooms: isSelected ? '' : bedNum
+                      })}
+                      className={`py-1.5 px-3 rounded-full text-[12px] font-bold flex items-center gap-1.5 transition-colors ${isSelected ? 'bg-[#2E3C8A] text-white' : 'bg-white border border-[#E2E8F0] text-[#1D293D] dark:text-[#F5F7F6] hover:bg-slate-50'}`}
+                    >
+                      {bhk}
+                      <div className={`w-3.5 h-3.5 rounded-full flex items-center justify-center ${isSelected ? 'bg-white text-[#2E3C8A]' : 'bg-[#D1D5DB] text-slate-500'}`}>
+                        {isSelected ? <Check size={10} strokeWidth={4} /> : <span className="text-[10px] leading-none mb-[1px]">+</span>}
+                      </div>
+                    </button>
+                  );
+                })}
               </div>
             </div>
 
@@ -315,19 +323,44 @@ export default function MapFiltersSubheader({
               <div className="flex justify-between items-center mb-4">
                 <span className="text-[13px] font-bold text-[#1D293D] dark:text-[#F5F7F6]">Square feet</span>
                 <div className="flex items-center gap-1">
-                  <span className="text-[13px] font-bold text-[#1D293D] dark:text-[#F5F7F6]">0 - 4500</span>
-                  <span className="text-[12px] font-bold text-[#1E2B5B] flex items-center cursor-pointer">sqft <ChevronDown className="ml-0.5" /></span>
+                  <span className="text-[13px] font-bold text-[#1D293D] dark:text-[#F5F7F6]">
+                    {filters.minAreaSqFt || 0} - {Number(filters.maxAreaSqFt || 10000) >= 10000 ? '10,000+' : filters.maxAreaSqFt} sqft
+                  </span>
                 </div>
               </div>
               <div className="relative h-10 flex items-center justify-center px-2">
                 <div className="absolute left-2 right-2 h-[3px] bg-[#E5E7EB] rounded-full"></div>
-                <div className="absolute h-[3px] bg-[#1E2B5B] rounded-full left-2 right-2"></div>
-                <div className="absolute left-2 w-[20px] h-[20px] bg-[#1E2B5B] rounded-full text-white flex items-center justify-center shadow-lg border-2 border-white z-10 transform -translate-x-1/2">
-                  <span className="text-[8px] font-bold tracking-tighter">&lt;&gt;</span>
-                </div>
-                <div className="absolute right-2 w-[20px] h-[20px] bg-[#1E2B5B] rounded-full text-white flex items-center justify-center shadow-lg border-2 border-white z-10 transform translate-x-1/2">
-                  <span className="text-[8px] font-bold tracking-tighter">&lt;&gt;</span>
-                </div>
+                <div 
+                  className="absolute h-[3px] bg-[#1E2B5B] rounded-full"
+                  style={{
+                    left: `calc(0.5rem + ${((Number(filters.minAreaSqFt || 0)) / 10000) * 100}%)`,
+                    right: `calc(0.5rem + ${100 - ((Number(filters.maxAreaSqFt || 10000)) / 10000) * 100}%)`
+                  }}
+                ></div>
+                <input 
+                  type="range" 
+                  min="0" 
+                  max="10000" 
+                  step="100"
+                  value={filters.minAreaSqFt || 0} 
+                  onChange={(e) => setFilters({
+                    ...filters, 
+                    minAreaSqFt: Math.min(Number(e.target.value), Number(filters.maxAreaSqFt || 10000) - 100)
+                  })}
+                  className={`absolute left-2 right-2 h-6 w-[calc(100%-1rem)] appearance-none bg-transparent cursor-pointer pointer-events-none ${Number(filters.minAreaSqFt || 0) > 9000 ? 'z-50' : 'z-40'} custom-range-slider`} 
+                />
+                <input 
+                  type="range" 
+                  min="0" 
+                  max="10000" 
+                  step="100"
+                  value={filters.maxAreaSqFt || 10000} 
+                  onChange={(e) => setFilters({
+                    ...filters, 
+                    maxAreaSqFt: Math.max(Number(e.target.value), Number(filters.minAreaSqFt || 0) + 100)
+                  })}
+                  className={`absolute left-2 right-2 h-6 w-[calc(100%-1rem)] appearance-none bg-transparent cursor-pointer pointer-events-none ${Number(filters.minAreaSqFt || 0) > 9000 ? 'z-40' : 'z-30'} custom-range-slider`} 
+                />
               </div>
             </div>
 
@@ -336,19 +369,44 @@ export default function MapFiltersSubheader({
                <div className="flex justify-between items-center mb-4">
                 <span className="text-[13px] font-bold text-[#1D293D] dark:text-[#F5F7F6]">Built-up Area</span>
                 <div className="flex items-center gap-1">
-                  <span className="text-[13px] font-bold text-[#1D293D] dark:text-[#F5F7F6]">600 - 3160</span>
-                  <span className="text-[12px] font-bold text-[#1E2B5B] flex items-center cursor-pointer">sqft <ChevronDown className="ml-0.5" /></span>
+                  <span className="text-[13px] font-bold text-[#1D293D] dark:text-[#F5F7F6]">
+                    {filters.minAreaSqFt || 600} - {filters.maxAreaSqFt ? (Number(filters.maxAreaSqFt) >= 10000 ? '10,000+' : filters.maxAreaSqFt) : '3160'} sqft
+                  </span>
                 </div>
               </div>
               <div className="relative h-10 flex items-center justify-center px-2">
                 <div className="absolute left-2 right-2 h-[3px] bg-[#E5E7EB] rounded-full"></div>
-                <div className="absolute h-[3px] bg-[#1E2B5B] rounded-full" style={{ left: '10%', right: '30%' }}></div>
-                <div className="absolute w-[20px] h-[20px] bg-[#1E2B5B] rounded-full text-white flex items-center justify-center shadow-lg border-2 border-white z-10 transform -translate-x-1/2" style={{ left: '10%' }}>
-                  <span className="text-[8px] font-bold tracking-tighter">&lt;&gt;</span>
-                </div>
-                <div className="absolute w-[20px] h-[20px] bg-[#1E2B5B] rounded-full text-white flex items-center justify-center shadow-lg border-2 border-white z-10 transform translate-x-1/2" style={{ right: '30%' }}>
-                  <span className="text-[8px] font-bold tracking-tighter">&lt;&gt;</span>
-                </div>
+                <div 
+                  className="absolute h-[3px] bg-[#1E2B5B] rounded-full" 
+                  style={{
+                    left: `calc(0.5rem + ${((Number(filters.minAreaSqFt || 600)) / 10000) * 100}%)`,
+                    right: `calc(0.5rem + ${100 - ((Number(filters.maxAreaSqFt || 3160)) / 10000) * 100}%)`
+                  }}
+                ></div>
+                <input 
+                  type="range" 
+                  min="0" 
+                  max="10000" 
+                  step="100"
+                  value={filters.minAreaSqFt || 600} 
+                  onChange={(e) => setFilters({
+                    ...filters, 
+                    minAreaSqFt: Math.min(Number(e.target.value), Number(filters.maxAreaSqFt || 3160) - 100)
+                  })}
+                  className={`absolute left-2 right-2 h-6 w-[calc(100%-1rem)] appearance-none bg-transparent cursor-pointer pointer-events-none ${Number(filters.minAreaSqFt || 0) > 9000 ? 'z-50' : 'z-40'} custom-range-slider`} 
+                />
+                <input 
+                  type="range" 
+                  min="0" 
+                  max="10000" 
+                  step="100"
+                  value={filters.maxAreaSqFt || 3160} 
+                  onChange={(e) => setFilters({
+                    ...filters, 
+                    maxAreaSqFt: Math.max(Number(e.target.value), Number(filters.minAreaSqFt || 600) + 100)
+                  })}
+                  className={`absolute left-2 right-2 h-6 w-[calc(100%-1rem)] appearance-none bg-transparent cursor-pointer pointer-events-none ${Number(filters.minAreaSqFt || 0) > 9000 ? 'z-40' : 'z-30'} custom-range-slider`} 
+                />
               </div>
             </div>
 
@@ -381,18 +439,26 @@ export default function MapFiltersSubheader({
             <div>
               <label className="block text-[13px] font-bold text-[#1D293D] dark:text-[#F5F7F6] mb-3">Furnishing Status</label>
               <div className="flex flex-wrap gap-2">
-                {['Furnished', 'Unfurnished', 'Semi-furnished'].map(furn => (
-                  <button
-                    key={furn}
-                    onClick={() => setFilters({ ...filters, furnishingStatus: filters.furnishingStatus === furn ? '' : furn })}
-                    className={`py-1.5 px-3 rounded-full text-[12px] font-bold flex items-center gap-1.5 transition-colors ${filters.furnishingStatus === furn ? 'bg-[#2E3C8A] text-white' : 'bg-white border border-[#E2E8F0] text-[#1D293D] dark:text-[#F5F7F6] hover:bg-slate-50'}`}
-                  >
-                    {furn}
-                    <div className={`w-3.5 h-3.5 rounded-full flex items-center justify-center ${filters.furnishingStatus === furn ? 'bg-white text-[#2E3C8A]' : 'bg-[#D1D5DB] text-slate-500'}`}>
-                      {filters.furnishingStatus === furn ? <Check size={10} strokeWidth={4} /> : <span className="text-[10px] leading-none mb-[1px]">+</span>}
-                    </div>
-                  </button>
-                ))}
+                {['Furnished', 'Unfurnished', 'Semi-furnished'].map(furn => {
+                  const furnVal = furn.toLowerCase();
+                  const isSelected = (filters.furnishing || filters.furnishingStatus || '').toLowerCase() === furnVal;
+                  return (
+                    <button
+                      key={furn}
+                      onClick={() => setFilters({
+                        ...filters,
+                        furnishingStatus: isSelected ? '' : furn,
+                        furnishing: isSelected ? '' : furnVal
+                      })}
+                      className={`py-1.5 px-3 rounded-full text-[12px] font-bold flex items-center gap-1.5 transition-colors ${isSelected ? 'bg-[#2E3C8A] text-white' : 'bg-white border border-[#E2E8F0] text-[#1D293D] dark:text-[#F5F7F6] hover:bg-slate-50'}`}
+                    >
+                      {furn}
+                      <div className={`w-3.5 h-3.5 rounded-full flex items-center justify-center ${isSelected ? 'bg-white text-[#2E3C8A]' : 'bg-[#D1D5DB] text-slate-500'}`}>
+                        {isSelected ? <Check size={10} strokeWidth={4} /> : <span className="text-[10px] leading-none mb-[1px]">+</span>}
+                      </div>
+                    </button>
+                  );
+                })}
               </div>
             </div>
 
@@ -418,11 +484,20 @@ export default function MapFiltersSubheader({
             {/* RERA Approved */}
             <div>
               <label className="flex items-center gap-2 cursor-pointer w-fit">
-                <div className={`w-4 h-4 rounded flex items-center justify-center transition-colors ${filters.reraApproved ? 'bg-[#0E9B00] border-[#0E9B00]' : 'border border-slate-300'}`}>
-                  {filters.reraApproved && <Check size={12} strokeWidth={4} className="text-white" />}
+                <div className={`w-4 h-4 rounded flex items-center justify-center transition-colors ${(filters.reraApproved || filters.isVerified === 'true' || filters.isVerified === true) ? 'bg-[#0E9B00] border-[#0E9B00]' : 'border border-slate-300'}`}>
+                  {(filters.reraApproved || filters.isVerified === 'true' || filters.isVerified === true) && <Check size={12} strokeWidth={4} className="text-white" />}
                 </div>
                 <span className="text-[13px] font-bold text-[#1D293D] dark:text-[#F5F7F6]">RERA Approved only</span>
-                <input type="checkbox" className="hidden" checked={filters.reraApproved || false} onChange={(e) => setFilters({ ...filters, reraApproved: e.target.checked })} />
+                <input
+                  type="checkbox"
+                  className="hidden"
+                  checked={!!(filters.reraApproved || filters.isVerified === 'true' || filters.isVerified === true)}
+                  onChange={(e) => setFilters({
+                    ...filters,
+                    reraApproved: e.target.checked,
+                    isVerified: e.target.checked ? 'true' : ''
+                  })}
+                />
               </label>
             </div>
 

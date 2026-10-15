@@ -1,5 +1,6 @@
 import { Search, MapPin, Star, ChevronDown, Filter, X, Home, TrendingUp, Gavel } from 'lucide-react';
 import { useState, useEffect, useCallback } from 'react';
+import { useRouter } from 'next/router';
 import Link from 'next/link';
 import Head from 'next/head';
 import { agentAPI } from '@/services/api';
@@ -9,26 +10,38 @@ import { CITY } from '@/utils/locations';
 import FloatingSearchBar from '@/components/common/FloatingSearchBar';
 
 export default function BrokersPage() {
+  const router = useRouter();
   const { t } = useLanguage();
   const { user } = useAuth();
   const [brokers, setBrokers] = useState([]);
   const [loading, setLoading] = useState(true);
   const [search, setSearch] = useState('');
+  const [specialization, setSpecialization] = useState('');
+  const [sort, setSort] = useState('rating');
   const [page, setPage] = useState(1);
   const [totalPages, setTotalPages] = useState(1);
+
+  useEffect(() => {
+    if (!router.isReady) return;
+    if (router.query.search) setSearch(router.query.search);
+    if (router.query.specialization) setSpecialization(router.query.specialization);
+    if (router.query.sort) setSort(router.query.sort);
+  }, [router.isReady]);
 
   const fetchBrokers = useCallback(async () => {
     setLoading(true);
     try {
       const params = { city: CITY, page, limit: 12 };
       if (search) params.search = search;
+      if (specialization) params.specialization = specialization;
+      if (sort) params.sort = sort;
       const { data } = await agentAPI.getAll(params);
       setBrokers(data.data || []);
       setTotalPages(data.meta?.totalPages || 1);
     } catch (err) { console.error(err); } finally { setLoading(false); }
-  }, [search, page]);
+  }, [search, specialization, sort, page]);
 
-  useEffect(() => { setPage(1); }, [search]);
+  useEffect(() => { setPage(1); }, [search, specialization, sort]);
   useEffect(() => { fetchBrokers(); }, [fetchBrokers]);
 
   const onSubmit = (e) => { e.preventDefault(); setPage(1); fetchBrokers(); };
@@ -73,8 +86,12 @@ export default function BrokersPage() {
                 </div>
 
                 <div className="w-full md:w-56 relative px-2 h-[53px] flex items-center">
-                  <select className="w-full appearance-none pl-4 pr-10 py-3 bg-transparent text-sm text-[#1D293D] dark:text-[#F5F7F6] focus:outline-none cursor-pointer">
-                    <option value="" className="bg-white dark:bg-[#14223A] text-slate-900 dark:text-[#F5F7F6]">Property Type</option>
+                  <select 
+                    value={specialization} 
+                    onChange={(e) => setSpecialization(e.target.value)} 
+                    className="w-full appearance-none pl-4 pr-10 py-3 bg-transparent text-sm text-[#1D293D] dark:text-[#F5F7F6] focus:outline-none cursor-pointer"
+                  >
+                    <option value="" className="bg-white dark:bg-[#14223A] text-slate-900 dark:text-[#F5F7F6]">All Specializations</option>
                     <option value="apartment" className="bg-white dark:bg-[#14223A] text-slate-900 dark:text-[#F5F7F6]">Apartments</option>
                     <option value="villa" className="bg-white dark:bg-[#14223A] text-slate-900 dark:text-[#F5F7F6]">House / Villa</option>
                     <option value="builder_floor" className="bg-white dark:bg-[#14223A] text-slate-900 dark:text-[#F5F7F6]">Builder Floor</option>
@@ -86,10 +103,15 @@ export default function BrokersPage() {
                 </div>
 
                 <div className="w-full md:w-48 relative px-2 h-[53px] flex items-center">
-                  <select className="w-full appearance-none pl-4 pr-10 py-3 bg-transparent text-sm text-[#1D293D] dark:text-[#F5F7F6] focus:outline-none cursor-pointer">
-                    <option value="" className="bg-white dark:bg-[#14223A] text-slate-900 dark:text-[#F5F7F6]">Price</option>
-                    <option value="0-50L" className="bg-white dark:bg-[#14223A] text-slate-900 dark:text-[#F5F7F6]">Under 50L</option>
-                    <option value="50L-1Cr" className="bg-white dark:bg-[#14223A] text-slate-900 dark:text-[#F5F7F6]">50L - 1Cr</option>
+                  <select 
+                    value={sort} 
+                    onChange={(e) => setSort(e.target.value)} 
+                    className="w-full appearance-none pl-4 pr-10 py-3 bg-transparent text-sm text-[#1D293D] dark:text-[#F5F7F6] focus:outline-none cursor-pointer"
+                  >
+                    <option value="rating" className="bg-white dark:bg-[#14223A] text-slate-900 dark:text-[#F5F7F6]">Top Rated</option>
+                    <option value="deals" className="bg-white dark:bg-[#14223A] text-slate-900 dark:text-[#F5F7F6]">Most Deals</option>
+                    <option value="experience" className="bg-white dark:bg-[#14223A] text-slate-900 dark:text-[#F5F7F6]">Most Experienced</option>
+                    <option value="newest" className="bg-white dark:bg-[#14223A] text-slate-900 dark:text-[#F5F7F6]">Newest Agents</option>
                   </select>
                   <ChevronDown className="absolute right-4 top-1/2 -translate-y-1/2 text-slate-400 pointer-events-none" />
                 </div>
