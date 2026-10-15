@@ -213,8 +213,17 @@ export default function MainSearchBar() {
               </div>
               {showTypeDropdown && (
                 <>
-                  <div className="fixed inset-0 z-[9999]" onClick={() => setShowTypeDropdown(false)}></div>
-                  <div className="absolute top-[calc(100%+8px)] left-0 w-full bg-white dark:bg-[#192A45] rounded-[12px] shadow-[0_4px_20px_rgba(0,0,0,0.1)] border border-slate-100 dark:border-white/5 py-2 z-50">
+                  <div 
+                    className="fixed inset-0 z-[40]" 
+                    onClick={(e) => {
+                      e.stopPropagation();
+                      setShowTypeDropdown(false);
+                    }}
+                  />
+                  <div 
+                    className="absolute top-[calc(100%+8px)] left-0 w-full bg-white dark:bg-[#192A45] rounded-[12px] shadow-[0_4px_20px_rgba(0,0,0,0.1)] border border-slate-100 dark:border-white/5 py-2 z-[50]"
+                    onClick={(e) => e.stopPropagation()}
+                  >
                     {propertyTypes.map((type) => (
                       <div 
                         key={type.value}

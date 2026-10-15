@@ -126,8 +126,17 @@ export default function PropertyHero({
                     </div>
                     {showTypeDropdown && (
                       <>
-                        <div className="fixed inset-0 z-[9999]" onClick={() => setShowTypeDropdown(false)}></div>
-                        <div className="absolute top-full left-0 mt-2 w-48 bg-white dark:bg-[#14223A] rounded-xl shadow-xl border border-slate-100 dark:border-white/5 py-2 z-50">
+                        <div
+                          className="fixed inset-0 z-[40]"
+                          onClick={(e) => {
+                            e.stopPropagation();
+                            setShowTypeDropdown(false);
+                          }}
+                        />
+                        <div
+                          className="absolute top-full left-0 mt-2 w-48 bg-white dark:bg-[#14223A] rounded-xl shadow-xl border border-slate-100 dark:border-white/5 py-2 z-[50]"
+                          onClick={(e) => e.stopPropagation()}
+                        >
                           {propertyTypes.map((type) => {
                             const isSelected = type.value === 'plot_land'
                               ? (filters.propertyType === 'plot' || filters.propertyType === 'land' || filters.propertyType === 'plot_land')
@@ -139,8 +148,9 @@ export default function PropertyHero({
                                   const val = type.value === 'plot_land' ? 'plot' : type.value;
                                   setFilters({ ...filters, propertyType: val });
                                   setShowTypeDropdown(false);
+                                  if (handleTabClick) handleTabClick({ propertyType: val });
                                 }}
-                                className={`px-4 py-2 text-sm cursor-pointer hover:bg-slate-50 dark:hover:bg-slate-800 ${isSelected ? 'text-[#0E9B00] font-bold bg-[#ECFCE6]' : 'text-slate-700 dark:text-[#B4BFBA]'}`}
+                                className={`px-4 py-2.5 text-sm cursor-pointer transition-colors hover:bg-slate-50 dark:hover:bg-slate-800 ${isSelected ? 'text-[#0E9B00] font-bold bg-[#ECFCE6] dark:bg-[#0E9B00]/10' : 'text-slate-700 dark:text-[#B4BFBA]'}`}
                               >
                                 {type.label}
                               </div>
