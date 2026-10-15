@@ -116,14 +116,14 @@ export default function PostRequirementPage() {
       </Head>
       <div className="max-w-3xl mx-auto py-8 px-4 sm:px-6">
         <div className="mb-8">
-          <h1 className="text-2xl font-bold text-slate-900">Post your Property Requirement</h1>
-          <p className="text-slate-500 mt-2">Let top agents and builders know what you're looking for, and they'll pitch properties directly to your inbox.</p>
+          <h1 className="text-2xl font-bold text-slate-900 dark:text-[#F5F7F6]">Post your Property Requirement</h1>
+          <p className="text-slate-500 dark:text-[#8E9B96] mt-2">Let top agents and builders know what you're looking for, and they'll pitch properties directly to your inbox.</p>
         </div>
 
-        <form onSubmit={handleSubmit} className="bg-white rounded-2xl p-6 md:p-8 shadow-sm border border-slate-200">
+        <form onSubmit={handleSubmit} className="bg-white dark:bg-[#14223A] rounded-2xl p-6 md:p-8 shadow-sm border border-slate-200 dark:border-white/5">
           {/* Purpose Selection */}
           <div className="mb-6">
-            <label className="text-sm font-semibold text-slate-700 block mb-2">1. I am looking to</label>
+            <label className="text-sm font-semibold text-slate-700 dark:text-[#B4BFBA] block mb-2">1. I am looking to</label>
             <div className="grid grid-cols-3 gap-3 max-w-md">
               {[
                 { id: 'buy', label: 'Buy Property' },
@@ -137,7 +137,7 @@ export default function PostRequirementPage() {
                   className={`py-2.5 px-3 rounded-xl text-sm font-bold border transition-all text-center ${
                     form.purpose === item.id
                       ? 'bg-[#0E9B00] text-white border-[#0E9B00] shadow-sm'
-                      : 'bg-slate-50 text-slate-700 border-slate-200 hover:border-[#0E9B00]'
+                      : 'bg-slate-50 dark:bg-[#101D33] text-slate-700 dark:text-[#B4BFBA] border-slate-200 dark:border-white/10 hover:border-[#0E9B00]'
                   }`}
                 >
                   {item.label}
@@ -149,8 +149,8 @@ export default function PostRequirementPage() {
           <div className="grid grid-cols-1 md:grid-cols-2 gap-6 mb-8">
             {/* Property Type */}
             <div className="flex flex-col gap-2">
-              <label className="text-sm font-semibold text-slate-700">Property Type *</label>
-              <select name="propertyType" value={form.propertyType} onChange={handleChange} className="h-12 px-4 rounded-xl border border-slate-200 bg-slate-50 text-slate-900 outline-none focus:border-[#0E9B00] transition-colors" required>
+              <label className="text-sm font-semibold text-slate-700 dark:text-[#B4BFBA]">Property Type *</label>
+              <select name="propertyType" value={form.propertyType} onChange={handleChange} className="h-12 px-4 rounded-xl border border-slate-200 dark:border-white/10 bg-slate-50 dark:bg-[#101D33] text-slate-900 dark:text-[#F5F7F6] outline-none focus:border-[#0E9B00] transition-colors" required>
                 <option value="">Select type...</option>
                 {PROPERTY_TYPES.map(t => <option key={t} value={t}>{t}</option>)}
               </select>
@@ -158,10 +158,10 @@ export default function PostRequirementPage() {
 
             {/* City */}
             <div className="flex flex-col gap-2">
-              <label className="text-sm font-semibold text-slate-700">
+              <label className="text-sm font-semibold text-slate-700 dark:text-[#B4BFBA]">
                 {form.purpose === 'sell' ? 'Property City *' : 'City *'}
               </label>
-              <select name="city" value={form.city} onChange={handleChange} className="h-12 px-4 rounded-xl border border-slate-200 bg-slate-50 text-slate-900 outline-none focus:border-[#0E9B00] transition-colors" required>
+              <select name="city" value={form.city} onChange={handleChange} className="h-12 px-4 rounded-xl border border-slate-200 dark:border-white/10 bg-slate-50 dark:bg-[#101D33] text-slate-900 dark:text-[#F5F7F6] outline-none focus:border-[#0E9B00] transition-colors" required>
                 <option value="">Select city...</option>
                 {CITIES.map(c => <option key={c} value={c}>{c}</option>)}
               </select>
@@ -169,55 +169,55 @@ export default function PostRequirementPage() {
 
             {/* Localities */}
             <div className="flex flex-col gap-2 md:col-span-2">
-              <label className="text-sm font-semibold text-slate-700">
+              <label className="text-sm font-semibold text-slate-700 dark:text-[#B4BFBA]">
                 {form.purpose === 'sell' ? 'Locality / Area' : 'Preferred Localities'}
               </label>
-              <input type="text" name="localities" value={form.localities} onChange={handleChange} placeholder={form.purpose === 'sell' ? 'e.g. Kokapet, Financial District' : 'e.g. Gachibowli, Kondapur, Jubilee Hills'} className="h-12 px-4 rounded-xl border border-slate-200 bg-slate-50 text-slate-900 outline-none focus:border-[#0E9B00] transition-colors" />
-              <p className="text-xs text-slate-500">Comma separated</p>
+              <input type="text" name="localities" value={form.localities} onChange={handleChange} placeholder={form.purpose === 'sell' ? 'e.g. Kokapet, Financial District' : 'e.g. Gachibowli, Kondapur, Jubilee Hills'} className="h-12 px-4 rounded-xl border border-slate-200 dark:border-white/10 bg-slate-50 dark:bg-[#101D33] text-slate-900 dark:text-[#F5F7F6] outline-none focus:border-[#0E9B00] transition-colors" />
+              <p className="text-xs text-slate-500 dark:text-[#8E9B96]">Comma separated</p>
             </div>
 
             {/* Budget Min */}
             <div className="flex flex-col gap-2">
-              <label className="text-sm font-semibold text-slate-700">
+              <label className="text-sm font-semibold text-slate-700 dark:text-[#B4BFBA]">
                 {form.purpose === 'sell' ? 'Min Expected Price (₹)' : form.purpose === 'rent' ? 'Min Rent (₹/mo)' : 'Min Budget (₹)'}
               </label>
-              <input type="number" name="budgetMin" value={form.budgetMin} onChange={handleChange} placeholder={form.purpose === 'rent' ? 'e.g. 25000' : 'e.g. 5000000'} className="h-12 px-4 rounded-xl border border-slate-200 bg-slate-50 text-slate-900 outline-none focus:border-[#0E9B00] transition-colors" />
+              <input type="number" name="budgetMin" value={form.budgetMin} onChange={handleChange} placeholder={form.purpose === 'rent' ? 'e.g. 25000' : 'e.g. 5000000'} className="h-12 px-4 rounded-xl border border-slate-200 dark:border-white/10 bg-slate-50 dark:bg-[#101D33] text-slate-900 dark:text-[#F5F7F6] outline-none focus:border-[#0E9B00] transition-colors" />
             </div>
 
             {/* Budget Max */}
             <div className="flex flex-col gap-2">
-              <label className="text-sm font-semibold text-slate-700">
+              <label className="text-sm font-semibold text-slate-700 dark:text-[#B4BFBA]">
                 {form.purpose === 'sell' ? 'Target Asking Price (₹)' : form.purpose === 'rent' ? 'Max Rent (₹/mo)' : 'Max Budget (₹)'}
               </label>
-              <input type="number" name="budgetMax" value={form.budgetMax} onChange={handleChange} placeholder={form.purpose === 'rent' ? 'e.g. 50000' : 'e.g. 15000000'} className="h-12 px-4 rounded-xl border border-slate-200 bg-slate-50 text-slate-900 outline-none focus:border-[#0E9B00] transition-colors" />
+              <input type="number" name="budgetMax" value={form.budgetMax} onChange={handleChange} placeholder={form.purpose === 'rent' ? 'e.g. 50000' : 'e.g. 15000000'} className="h-12 px-4 rounded-xl border border-slate-200 dark:border-white/10 bg-slate-50 dark:bg-[#101D33] text-slate-900 dark:text-[#F5F7F6] outline-none focus:border-[#0E9B00] transition-colors" />
             </div>
 
             {/* Bedrooms */}
             <div className="flex flex-col gap-2">
-              <label className="text-sm font-semibold text-slate-700">Bedrooms</label>
-              <input type="number" name="bedrooms" value={form.bedrooms} onChange={handleChange} placeholder="e.g. 3" className="h-12 px-4 rounded-xl border border-slate-200 bg-slate-50 text-slate-900 outline-none focus:border-[#0E9B00] transition-colors" />
+              <label className="text-sm font-semibold text-slate-700 dark:text-[#B4BFBA]">Bedrooms</label>
+              <input type="number" name="bedrooms" value={form.bedrooms} onChange={handleChange} placeholder="e.g. 3" className="h-12 px-4 rounded-xl border border-slate-200 dark:border-white/10 bg-slate-50 dark:bg-[#101D33] text-slate-900 dark:text-[#F5F7F6] outline-none focus:border-[#0E9B00] transition-colors" />
             </div>
 
             {/* Bathrooms */}
             <div className="flex flex-col gap-2">
-              <label className="text-sm font-semibold text-slate-700">Bathrooms</label>
-              <input type="number" name="bathrooms" value={form.bathrooms} onChange={handleChange} placeholder="e.g. 3" className="h-12 px-4 rounded-xl border border-slate-200 bg-slate-50 text-slate-900 outline-none focus:border-[#0E9B00] transition-colors" />
+              <label className="text-sm font-semibold text-slate-700 dark:text-[#B4BFBA]">Bathrooms</label>
+              <input type="number" name="bathrooms" value={form.bathrooms} onChange={handleChange} placeholder="e.g. 3" className="h-12 px-4 rounded-xl border border-slate-200 dark:border-white/10 bg-slate-50 dark:bg-[#101D33] text-slate-900 dark:text-[#F5F7F6] outline-none focus:border-[#0E9B00] transition-colors" />
             </div>
 
             {/* Description */}
             <div className="flex flex-col gap-2 md:col-span-2">
-              <label className="text-sm font-semibold text-slate-700">
+              <label className="text-sm font-semibold text-slate-700 dark:text-[#B4BFBA]">
                 {form.purpose === 'sell' ? 'Property Highlights & Details' : 'Additional Details'}
               </label>
-              <textarea name="description" value={form.description} onChange={handleChange} placeholder={form.purpose === 'sell' ? 'e.g. Ready to move 3 BHK, 1850 sq.ft, East facing, OC available, gated community...' : 'e.g. Need a property facing East, preferably in a gated community with a swimming pool...'} className="p-4 rounded-xl border border-slate-200 bg-slate-50 text-slate-900 outline-none focus:border-[#0E9B00] transition-colors min-h-[120px] resize-none" />
+              <textarea name="description" value={form.description} onChange={handleChange} placeholder={form.purpose === 'sell' ? 'e.g. Ready to move 3 BHK, 1850 sq.ft, East facing, OC available, gated community...' : 'e.g. Need a property facing East, preferably in a gated community with a swimming pool...'} className="p-4 rounded-xl border border-slate-200 dark:border-white/10 bg-slate-50 dark:bg-[#101D33] text-slate-900 dark:text-[#F5F7F6] outline-none focus:border-[#0E9B00] transition-colors min-h-[120px] resize-none" />
             </div>
           </div>
 
-          <div className="flex items-center justify-end border-t border-slate-100 pt-6 gap-4">
+          <div className="flex items-center justify-end border-t border-slate-100 dark:border-white/5 pt-6 gap-4">
             <button
               type="button"
               onClick={() => router.push('/dashboard/buyer-requirements')}
-              className="px-6 h-12 rounded-xl font-semibold border border-slate-200 text-slate-700 hover:bg-slate-50 transition-colors"
+              className="px-6 h-12 rounded-xl font-semibold border border-slate-200 dark:border-white/10 text-slate-700 dark:text-[#B4BFBA] hover:bg-slate-50 dark:hover:bg-white/5 transition-colors"
             >
               Cancel
             </button>

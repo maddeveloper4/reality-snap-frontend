@@ -435,9 +435,9 @@ export default function PropertiesPage() {
               {loading ? (
                 <div className="grid sm:grid-cols-2 gap-4">
                   {[...Array(6)].map((_, i) => (
-                    <div key={i} className="bg-white rounded-[20px] overflow-hidden animate-pulse border border-slate-200">
-                      <div className="h-48 bg-slate-200"></div>
-                      <div className="p-4 space-y-3"><div className="h-4 bg-slate-200 rounded w-3/4"></div></div>
+                    <div key={i} className="bg-white dark:bg-[#14223A] rounded-[20px] overflow-hidden animate-pulse border border-slate-200 dark:border-white/5">
+                      <div className="h-48 bg-slate-200 dark:bg-slate-700"></div>
+                      <div className="p-4 space-y-3"><div className="h-4 bg-slate-200 dark:bg-slate-700 rounded w-3/4"></div></div>
                     </div>
                   ))}
                 </div>

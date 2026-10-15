@@ -91,8 +91,8 @@ export default function BuyerRequirementsPage() {
       <div className="max-w-6xl mx-auto py-8 px-4 sm:px-6">
         <div className="mb-8 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4">
           <div>
-            <h1 className="text-2xl font-bold text-slate-900">{isBuyer ? 'My Requirements' : 'Buyer Requirements Board'}</h1>
-            <p className="text-slate-500 mt-2">
+            <h1 className="text-2xl font-bold text-slate-900 dark:text-[#F5F7F6]">{isBuyer ? 'My Requirements' : 'Buyer Requirements Board'}</h1>
+            <p className="text-slate-500 dark:text-[#8E9B96] mt-2">
               {isBuyer ? 'Manage the property requirements you have posted.' : 'Browse active buyers looking for properties and pitch directly to their inbox.'}
             </p>
           </div>
@@ -112,7 +112,7 @@ export default function BuyerRequirementsPage() {
               className={`px-4 py-2 rounded-xl text-xs font-bold transition-all border ${
                 purposeFilter === tab.id
                   ? 'bg-[#0E9B00] text-white border-[#0E9B00] shadow-sm'
-                  : 'bg-white text-slate-600 border-slate-200 hover:border-slate-300'
+                  : 'bg-white dark:bg-[#14223A] text-slate-600 dark:text-[#B4BFBA] border-slate-200 dark:border-white/10 hover:border-slate-300'
               }`}
             >
               {tab.label}
@@ -123,28 +123,28 @@ export default function BuyerRequirementsPage() {
         {loading ? (
           <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
             {[1, 2, 3, 4, 5, 6].map(i => (
-              <div key={i} className="bg-white rounded-2xl h-[280px] shadow-sm border border-slate-100 animate-pulse"></div>
+              <div key={i} className="bg-white dark:bg-[#14223A] rounded-2xl h-[280px] shadow-sm border border-slate-100 dark:border-white/5 animate-pulse"></div>
             ))}
           </div>
         ) : filteredRequirements.length === 0 ? (
-          <div className="bg-white rounded-2xl p-12 text-center border border-slate-100 shadow-sm">
-            <h3 className="text-lg font-semibold text-slate-900">No requirements found</h3>
-            <p className="text-slate-500 mt-2">There are currently no active requirements matching this view.</p>
+          <div className="bg-white dark:bg-[#14223A] rounded-2xl p-12 text-center border border-slate-100 dark:border-white/5 shadow-sm">
+            <h3 className="text-lg font-semibold text-slate-900 dark:text-[#F5F7F6]">No requirements found</h3>
+            <p className="text-slate-500 dark:text-[#8E9B96] mt-2">There are currently no active requirements matching this view.</p>
           </div>
         ) : (
           <div className="grid grid-cols-1 lg:grid-cols-2 gap-6">
             {filteredRequirements.map((req) => {
               const reqPurpose = getRequirementPurpose(req);
               return (
-              <div key={req._id} className="bg-white rounded-2xl p-6 shadow-sm border border-slate-200 flex flex-col relative overflow-hidden transition-all hover:shadow-md">
+              <div key={req._id} className="bg-white dark:bg-[#14223A] rounded-2xl p-6 shadow-sm border border-slate-200 dark:border-white/5 flex flex-col relative overflow-hidden transition-all hover:shadow-md">
                 <div className="flex justify-between items-start mb-4">
                   <div className="flex items-center gap-3">
                     <div className="w-10 h-10 rounded-full bg-brand-100 text-brand-600 flex items-center justify-center font-bold">
                       {req.user?.name ? req.user.name[0].toUpperCase() : 'U'}
                     </div>
                     <div>
-                      <h3 className="font-semibold text-slate-900 text-[15px]">{req.user?.name || (reqPurpose === 'sell' ? 'Anonymous Seller' : 'Anonymous Buyer')}</h3>
-                      <p className="text-xs text-slate-500 flex items-center gap-1">
+                      <h3 className="font-semibold text-slate-900 dark:text-[#F5F7F6] text-[15px]">{req.user?.name || (reqPurpose === 'sell' ? 'Anonymous Seller' : 'Anonymous Buyer')}</h3>
+                      <p className="text-xs text-slate-500 dark:text-[#8E9B96] flex items-center gap-1">
                         <Calendar size={12} /> {new Date(req.createdAt).toLocaleDateString()}
                       </p>
                     </div>
@@ -172,14 +172,14 @@ export default function BuyerRequirementsPage() {
                     <Home size={16} className="text-slate-400 mt-[2px]" />
                     <div className="flex flex-col">
                       <span className="text-[11px] font-semibold text-slate-400 uppercase tracking-wider">Property</span>
-                      <span className="text-sm font-medium text-slate-800">{req.propertyType}</span>
+                      <span className="text-sm font-medium text-slate-800 dark:text-[#F5F7F6]">{req.propertyType}</span>
                     </div>
                   </div>
                   <div className="flex items-start gap-2">
                     <MapPin size={16} className="text-slate-400 mt-[2px]" />
                     <div className="flex flex-col">
                       <span className="text-[11px] font-semibold text-slate-400 uppercase tracking-wider">Location</span>
-                      <span className="text-sm font-medium text-slate-800">{req.city} {req.localities?.length > 0 && `(${req.localities.join(', ')})`}</span>
+                      <span className="text-sm font-medium text-slate-800 dark:text-[#F5F7F6]">{req.city} {req.localities?.length > 0 && `(${req.localities.join(', ')})`}</span>
                     </div>
                   </div>
                   <div className="flex items-start gap-2">
@@ -188,7 +188,7 @@ export default function BuyerRequirementsPage() {
                       <span className="text-[11px] font-semibold text-slate-400 uppercase tracking-wider">
                         {reqPurpose === 'sell' ? 'Expected Price' : reqPurpose === 'rent' ? 'Rent Budget' : 'Budget'}
                       </span>
-                      <span className="text-sm font-medium text-slate-800">
+                      <span className="text-sm font-medium text-slate-800 dark:text-[#F5F7F6]">
                         {req.budgetMin ? formatPrice(req.budgetMin) : 'Any'} - {req.budgetMax ? formatPrice(req.budgetMax) : 'Any'}
                       </span>
                     </div>
@@ -198,7 +198,7 @@ export default function BuyerRequirementsPage() {
                       <BedDouble size={16} className="text-slate-400 mt-[2px]" />
                       <div className="flex flex-col">
                         <span className="text-[11px] font-semibold text-slate-400 uppercase tracking-wider">Beds</span>
-                        <span className="text-sm font-medium text-slate-800">{req.bedrooms} BHK</span>
+                        <span className="text-sm font-medium text-slate-800 dark:text-[#F5F7F6]">{req.bedrooms} BHK</span>
                       </div>
                     </div>
                   )}
@@ -207,14 +207,14 @@ export default function BuyerRequirementsPage() {
                       <Bath size={16} className="text-slate-400 mt-[2px]" />
                       <div className="flex flex-col">
                         <span className="text-[11px] font-semibold text-slate-400 uppercase tracking-wider">Baths</span>
-                        <span className="text-sm font-medium text-slate-800">{req.bathrooms}</span>
+                        <span className="text-sm font-medium text-slate-800 dark:text-[#F5F7F6]">{req.bathrooms}</span>
                       </div>
                     </div>
                   )}
                 </div>
 
                 {req.description && (
-                  <div className="mb-6 p-4 bg-slate-50 rounded-xl text-sm text-slate-600 whitespace-pre-wrap">
+                  <div className="mb-6 p-4 bg-slate-50 dark:bg-[#101D33] rounded-xl text-sm text-slate-600 dark:text-[#B4BFBA] whitespace-pre-wrap">
                     "{req.description}"
                   </div>
                 )}
@@ -233,12 +233,12 @@ export default function BuyerRequirementsPage() {
 
                 {isBuyer && (
                   <div className="flex gap-2">
-                    <Link href={`/dashboard/post-requirement?id=${req._id}`} className="flex-1 h-11 bg-slate-50 hover:bg-slate-100 text-slate-700 font-semibold rounded-xl flex items-center justify-center gap-2 transition-colors">
+                    <Link href={`/dashboard/post-requirement?id=${req._id}`} className="flex-1 h-11 bg-slate-50 dark:bg-[#101D33] hover:bg-slate-100 dark:hover:bg-[#182744] text-slate-700 dark:text-[#F5F7F6] font-semibold rounded-xl flex items-center justify-center gap-2 transition-colors">
                       <Edit2 size={18} /> Edit
                     </Link>
                     <button 
                       onClick={() => handleDeleteRequirement(req._id)}
-                      className="flex-1 h-11 bg-red-50 hover:bg-red-100 text-red-600 font-semibold rounded-xl flex items-center justify-center gap-2 transition-colors"
+                      className="flex-1 h-11 bg-red-50 dark:bg-red-950/30 hover:bg-red-100 text-red-600 dark:text-red-400 font-semibold rounded-xl flex items-center justify-center gap-2 transition-colors"
                     >
                       <Trash2 size={18} /> Delete
                     </button>
@@ -262,34 +262,34 @@ export default function BuyerRequirementsPage() {
         {/* Pitch Modal */}
         {pitchingTo && (
           <div className="fixed inset-0 z-50 flex items-center justify-center bg-slate-900/50 backdrop-blur-sm p-4">
-            <div className="bg-white rounded-2xl w-full max-w-lg shadow-2xl overflow-hidden flex flex-col">
-              <div className="px-6 py-4 border-b border-slate-100 flex justify-between items-center bg-slate-50">
-                <h3 className="font-bold text-slate-900 text-lg">Pitch to {pitchingTo.user?.name}</h3>
-                <button onClick={() => setPitchingTo(null)} className="w-8 h-8 flex items-center justify-center text-slate-400 hover:bg-slate-200 rounded-full transition-colors">&times;</button>
+            <div className="bg-white dark:bg-[#14223A] rounded-2xl w-full max-w-lg shadow-2xl overflow-hidden flex flex-col border border-transparent dark:border-white/10">
+              <div className="px-6 py-4 border-b border-slate-100 dark:border-white/10 flex justify-between items-center bg-slate-50 dark:bg-[#101D33]">
+                <h3 className="font-bold text-slate-900 dark:text-[#F5F7F6] text-lg">Pitch to {pitchingTo.user?.name}</h3>
+                <button onClick={() => setPitchingTo(null)} className="w-8 h-8 flex items-center justify-center text-slate-400 hover:bg-slate-200 dark:hover:bg-white/10 rounded-full transition-colors">&times;</button>
               </div>
               <form onSubmit={handlePitch} className="p-6 flex flex-col gap-5">
                 <div className="flex flex-col gap-2">
-                  <label className="text-sm font-semibold text-slate-700">Property Link / ID (Optional)</label>
+                  <label className="text-sm font-semibold text-slate-700 dark:text-[#B4BFBA]">Property Link / ID (Optional)</label>
                   <input 
                     type="text" 
                     value={pitchPropertyId} 
                     onChange={e => setPitchPropertyId(e.target.value)} 
                     placeholder="Enter property ID from your listings"
-                    className="h-11 px-4 rounded-xl border border-slate-200 bg-slate-50 text-slate-900 outline-none focus:border-brand-500 transition-colors text-sm" 
+                    className="h-11 px-4 rounded-xl border border-slate-200 dark:border-white/10 bg-slate-50 dark:bg-[#101D33] text-slate-900 dark:text-[#F5F7F6] outline-none focus:border-brand-500 transition-colors text-sm" 
                   />
                 </div>
                 <div className="flex flex-col gap-2">
-                  <label className="text-sm font-semibold text-slate-700">Introductory Message *</label>
+                  <label className="text-sm font-semibold text-slate-700 dark:text-[#B4BFBA]">Introductory Message *</label>
                   <textarea 
                     value={pitchMessage} 
                     onChange={e => setPitchMessage(e.target.value)} 
                     placeholder={`Hi ${pitchingTo.user?.name.split(' ')[0]}, I have a great property that matches your criteria...`}
-                    className="p-4 rounded-xl border border-slate-200 bg-slate-50 text-slate-900 outline-none focus:border-brand-500 transition-colors min-h-[120px] resize-none text-sm" 
+                    className="p-4 rounded-xl border border-slate-200 dark:border-white/10 bg-slate-50 dark:bg-[#101D33] text-slate-900 dark:text-[#F5F7F6] outline-none focus:border-brand-500 transition-colors min-h-[120px] resize-none text-sm" 
                     required
                   />
                 </div>
                 <div className="flex justify-end gap-3 pt-2">
-                  <button type="button" onClick={() => setPitchingTo(null)} className="px-5 h-11 text-slate-500 font-semibold hover:bg-slate-100 rounded-xl transition-colors">Cancel</button>
+                  <button type="button" onClick={() => setPitchingTo(null)} className="px-5 h-11 text-slate-500 dark:text-[#B4BFBA] font-semibold hover:bg-slate-100 dark:hover:bg-white/5 rounded-xl transition-colors">Cancel</button>
                   <button type="submit" disabled={pitchLoading} className={`px-6 h-11 bg-brand-600 text-white font-semibold rounded-xl flex items-center justify-center gap-2 transition-all hover:bg-brand-700 ${pitchLoading ? 'opacity-70 cursor-not-allowed' : ''}`}>
                     {pitchLoading ? 'Sending...' : 'Send Pitch'} <MessageSquare size={16} />
                   </button>

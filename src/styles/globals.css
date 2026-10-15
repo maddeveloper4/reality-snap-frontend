@@ -325,6 +325,29 @@ body.darkscreen h6:not([class*="dark:text-"]),
   color: var(--hdfc-text-primary) !important;
 }
 
+/* Safety guardrail: If an element or card container has light background without a dark:bg- override,
+   keep headings dark and readable instead of inverting to white */
+.dark .bg-white:not([class*="dark:bg-"]) h1,
+.dark .bg-white:not([class*="dark:bg-"]) h2,
+.dark .bg-white:not([class*="dark:bg-"]) h3,
+.dark .bg-white:not([class*="dark:bg-"]) h4,
+.dark .bg-white:not([class*="dark:bg-"]) h5,
+.dark .bg-white:not([class*="dark:bg-"]) h6,
+.dark .bg-slate-50:not([class*="dark:bg-"]) h1,
+.dark .bg-slate-50:not([class*="dark:bg-"]) h2,
+.dark .bg-slate-50:not([class*="dark:bg-"]) h3,
+.dark .bg-slate-50:not([class*="dark:bg-"]) h4,
+.dark .bg-slate-50:not([class*="dark:bg-"]) h5,
+.dark .bg-slate-50:not([class*="dark:bg-"]) h6,
+.dark .bg-gray-50:not([class*="dark:bg-"]) h1,
+.dark .bg-gray-50:not([class*="dark:bg-"]) h2,
+.dark .bg-gray-50:not([class*="dark:bg-"]) h3,
+.dark .bg-gray-50:not([class*="dark:bg-"]) h4,
+.dark .bg-gray-50:not([class*="dark:bg-"]) h5,
+.dark .bg-gray-50:not([class*="dark:bg-"]) h6 {
+  color: #0f172a !important;
+}
+
 /* ============================================================
    DARK MODE LEGACY TAILWIND OVERRIDE BRIDGE
    Maps all legacy dark:bg-slate-* classes to our colour tokens

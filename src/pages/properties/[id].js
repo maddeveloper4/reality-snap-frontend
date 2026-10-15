@@ -503,7 +503,7 @@ export default function PropertyDetailPage() {
       )}
 
       {/* AI Recommendations */}
-      <section className="bg-slate-50 dark:bg-slate-900 py-12 border-t border-slate-100 dark:border-white/5">
+      <section className="bg-slate-50 dark:bg-[#0A1324] py-12 border-t border-slate-100 dark:border-white/5">
         <div className="max-w-[1024px] mx-auto px-4 md:px-8">
           <div className="w-full md:w-1/2 mx-auto">
             <AiRecommendedProperties />
