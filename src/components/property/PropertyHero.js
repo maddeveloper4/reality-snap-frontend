@@ -24,6 +24,41 @@ export default function PropertyHero({
     { value: 'plot_land', label: 'Plot/Land' },
   ];
 
+  const handleLocalitySelect = (localityName) => {
+    setIsSearchFocused(false);
+    const updates = { locality: localityName, search: '', page: 1 };
+    setFilters({ ...filters, ...updates });
+    if (handleTabClick) {
+      handleTabClick(updates);
+    } else if (handleFilter) {
+      handleFilter(null, { ...filters, ...updates });
+    }
+  };
+
+  const handlePopularSearchSelect = (cat) => {
+    setIsSearchFocused(false);
+    let updates = { search: '', locality: '', page: 1 };
+    if (cat.type === 'propertyType') {
+      const raw = String(cat.query || cat.label || '').toLowerCase();
+      let pType = raw.replace(/\s+/g, '_');
+      if (pType.includes('apartment')) pType = 'apartment';
+      else if (pType.includes('villa')) pType = 'villa';
+      else if (pType.includes('builder_floor') || pType.includes('builder')) pType = 'builder_floor';
+      else if (pType.includes('plot') || pType.includes('land')) pType = 'plot';
+      else if (pType.includes('commercial')) pType = 'commercial';
+      updates.propertyType = pType;
+    } else {
+      updates.search = cat.query || cat.label;
+      updates.propertyType = '';
+    }
+    setFilters({ ...filters, ...updates });
+    if (handleTabClick) {
+      handleTabClick(updates);
+    } else if (handleFilter) {
+      handleFilter(null, { ...filters, ...updates });
+    }
+  };
+
   return (
     <div className="relative z-20 flex flex-col justify-center w-full min-h-[calc(100vh-72px)]">
       <div className="absolute inset-0 z-0">
@@ -170,11 +205,25 @@ export default function PropertyHero({
                       onChange={(e) => setFilters({ ...filters, search: e.target.value, locality: '' })}
                       onFocus={() => setIsSearchFocused(true)}
                       onBlur={() => setTimeout(() => setIsSearchFocused(false), 200)}
+                      onKeyDown={(e) => {
+                        if (e.key === 'Enter') {
+                          setIsSearchFocused(false);
+                        }
+                      }}
                       placeholder="Search by location, landmark..."
                       className="w-full h-full bg-transparent text-[14px] focus:outline-none text-[#1D293D] dark:text-[#F5F7F6] placeholder-[#999999]"
                     />
                     {(filters.search || filters.locality) && (
-                      <button type="button" onClick={() => setFilters({ ...filters, search: '', locality: '' })} className="absolute right-3 text-slate-400 hover:text-slate-600 focus:outline-none">
+                      <button
+                        type="button"
+                        onClick={() => {
+                          const cleared = { locality: '', search: '', page: 1 };
+                          setFilters({ ...filters, ...cleared });
+                          if (handleTabClick) handleTabClick(cleared);
+                          else if (handleFilter) handleFilter(null, { ...filters, ...cleared });
+                        }}
+                        className="absolute right-3 text-slate-400 hover:text-slate-600 focus:outline-none"
+                      >
                         <X size={16} />
                       </button>
                     )}
@@ -182,14 +231,22 @@ export default function PropertyHero({
 
                   {/* Autocomplete dropdown */}
                   {isSearchFocused && frequentSearches && (
-                    <div className="absolute top-[110%] left-0 w-full bg-white dark:bg-[#14223A] rounded-xl shadow-[0_10px_40px_rgba(0,0,0,0.1)] border border-slate-100 dark:border-white/5 p-4 z-[60] flex flex-col gap-4 text-left max-h-[350px] overflow-y-auto">
+                    <div
+                      onMouseDown={(e) => e.preventDefault()}
+                      className="absolute top-[110%] left-0 w-full bg-white dark:bg-[#14223A] rounded-xl shadow-[0_10px_40px_rgba(0,0,0,0.1)] border border-slate-100 dark:border-white/5 p-4 z-[60] flex flex-col gap-4 text-left max-h-[350px] overflow-y-auto"
+                    >
                       {frequentSearches.trendingLocalities?.length > 0 && (
                         <div>
                           <h4 className="text-xs font-bold text-slate-400 uppercase tracking-wider mb-2">Trending Localities</h4>
                           <div className="flex flex-wrap gap-2">
                             {frequentSearches.trendingLocalities.map((loc, i) => (
-                              <button key={i} type="button" onClick={() => { setFilters({ ...filters, locality: loc.locality }); setIsSearchFocused(false); }} className="px-3 py-1.5 bg-slate-50 hover:bg-slate-100 border border-slate-100 rounded-lg text-sm text-slate-700 transition-colors cursor-pointer">
-                                <MapPin className="inline mr-1 text-slate-400" size={12} /> {loc.locality}
+                              <button
+                                key={i}
+                                type="button"
+                                onClick={() => handleLocalitySelect(loc.locality)}
+                                className="px-3 py-1.5 bg-slate-50 hover:bg-slate-100 dark:bg-slate-800 dark:hover:bg-slate-700 border border-slate-100 dark:border-white/5 rounded-lg text-sm text-slate-700 dark:text-[#F5F7F6] transition-colors cursor-pointer flex items-center gap-1.5 hover:text-[#0E9B00] dark:hover:text-[#22c55e]"
+                              >
+                                <MapPin className="inline text-slate-400" size={12} /> {loc.locality}
                               </button>
                             ))}
                           </div>
@@ -200,7 +257,12 @@ export default function PropertyHero({
                           <h4 className="text-xs font-bold text-slate-400 uppercase tracking-wider mb-2">Popular Searches</h4>
                           <div className="flex flex-col gap-1">
                             {frequentSearches.popularCategories.map((cat, i) => (
-                              <button key={i} type="button" onClick={() => { setFilters({ ...filters, [cat.type]: cat.query }); setIsSearchFocused(false); }} className="px-3 py-2 text-left hover:bg-slate-50 rounded-lg text-sm text-slate-700 transition-colors flex items-center justify-between">
+                              <button
+                                key={i}
+                                type="button"
+                                onClick={() => handlePopularSearchSelect(cat)}
+                                className="px-3 py-2 text-left hover:bg-slate-50 dark:hover:bg-slate-800 rounded-lg text-sm text-slate-700 dark:text-[#F5F7F6] transition-colors flex items-center justify-between cursor-pointer hover:text-[#0E9B00] dark:hover:text-[#22c55e]"
+                              >
                                 <span><Search className="inline mr-2 text-slate-400" size={14} /> {cat.label}</span>
                               </button>
                             ))}

@@ -263,7 +263,10 @@ export default function MainSearchBar() {
 
             {/* Suggestions Dropdown */}
             {showSuggestions && (
-              <div className="absolute top-full left-0 right-0 mt-2 bg-white dark:bg-[#192A45] rounded-xl shadow-xl border border-slate-100 dark:border-white/5 py-3 z-50 max-h-80 overflow-y-auto">
+              <div
+                onMouseDown={(e) => e.preventDefault()}
+                className="absolute top-full left-0 right-0 mt-2 bg-white dark:bg-[#192A45] rounded-xl shadow-xl border border-slate-100 dark:border-white/5 py-3 z-50 max-h-80 overflow-y-auto"
+              >
                 {!searchQuery.trim() ? (
                   <>
                     {user && savedSearches.length > 0 && (
