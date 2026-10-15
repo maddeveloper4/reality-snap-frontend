@@ -304,11 +304,11 @@ export default function VendorsPage() {
       <div className="bg-[#F4F6F9] dark:bg-[#0B162B] min-h-screen pb-20 relative">
 
         {/* Hero Section */}
-        <div className="relative w-full h-[280px] md:h-[320px] overflow-hidden flex flex-col items-center justify-center">
-          <div className="absolute inset-0">
+        <div className="relative w-full min-h-[300px] md:min-h-[340px] py-10 flex flex-col items-center justify-center z-30 overflow-visible">
+          <div className="absolute inset-0 overflow-hidden pointer-events-none">
             <img src="https://real-estate-marketplace-uploads.s3.ap-south-1.amazonaws.com/static-assets/images/banners/vendors-bg.png" alt="Vendors Hero" className="w-full h-full object-cover" onError={(e) => { e.target.onerror = null; e.target.src = 'https://via.placeholder.com/1200x500'; }} />
+            <div className="absolute inset-0" style={{ backgroundColor: 'rgba(0, 44, 27, 0.43)' }}></div>
           </div>
-          <div className="absolute inset-0 pointer-events-none" style={{ backgroundColor: 'rgba(0, 44, 27, 0.43)' }}></div>
 
           <div className="relative z-40 text-center px-4 w-full max-w-5xl flex flex-col items-center">
             <h1 className="text-3xl md:text-5xl font-bold text-white mb-2 drop-shadow-md">Vendors</h1>
@@ -350,7 +350,7 @@ export default function VendorsPage() {
                   </div>
 
                   {isRatingOpen && (
-                    <div className="absolute top-full left-0 mt-2 w-full bg-white dark:bg-[#14223A] border border-[#E6E9ED] dark:border-white/5 shadow-xl rounded-[12px] py-2 z-50">
+                    <div className="absolute top-full left-0 mt-2 w-full min-w-[190px] bg-white dark:bg-[#14223A] border border-[#E6E9ED] dark:border-white/5 shadow-2xl rounded-[12px] py-2 z-[100]">
                       <div className="px-4 py-2 hover:bg-slate-50 dark:hover:bg-slate-800 cursor-pointer flex items-center justify-between" onClick={() => { setRating(''); setIsRatingOpen(false); }}>
                         <span className="text-sm font-bold text-[#1D293D] dark:text-[#F5F7F6]">All Ratings</span>
                       </div>
@@ -381,7 +381,7 @@ export default function VendorsPage() {
                   </div>
 
                   {isSearchSpecOpen && (
-                    <div className="absolute top-full left-0 right-0 mt-2 bg-white dark:bg-[#14223A] border border-[#E6E9ED] dark:border-white/10 rounded-[12px] py-2 z-50 shadow-xl">
+                    <div className="absolute top-full left-0 right-0 min-w-[210px] mt-2 bg-white dark:bg-[#14223A] border border-[#E6E9ED] dark:border-white/10 rounded-[12px] py-2 z-[100] shadow-2xl">
                       <div
                         className="px-4 py-2 hover:bg-slate-50 dark:hover:bg-slate-800 cursor-pointer text-sm font-bold text-[#1D293D] dark:text-[#F5F7F6]"
                         onClick={() => { setSearchSpec(''); setIsSearchSpecOpen(false); }}
