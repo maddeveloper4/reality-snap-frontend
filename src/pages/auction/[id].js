@@ -229,13 +229,13 @@ export default function AuctionDetailPage() {
   images = images.map((img) => (typeof img === 'string' ? { url: img } : img));
 
   return (
-    <div className="bg-white min-h-screen pb-20 relative flex flex-col items-center">
+    <div className="bg-white dark:bg-[var(--rt-bg-page)] min-h-screen pb-20 relative flex flex-col items-center">
       <Head>
         <title>{title} | Realto Auctions</title>
       </Head>
 
       {/* Left Sidebar */}
-      <div className="hidden lg:flex flex-col items-center py-8 gap-8 w-20 bg-white h-screen fixed left-0 top-[64px] z-10">
+      <div className="hidden lg:flex flex-col items-center py-8 gap-8 w-20 bg-white dark:bg-[#14223A] h-screen fixed left-0 top-[64px] z-10 border-r border-slate-100 dark:border-white/5">
         {[
           { icon: <Search size={24} />, label: 'Search' },
           { icon: <TrendingUp size={24} />, label: 'Auction', active: true },
@@ -255,8 +255,8 @@ export default function AuctionDetailPage() {
       <div className="w-full lg:pl-8 lg:pr-[80px] px-4 pt-6 pb-12">
         {/* Breadcrumb */}
         <div className="flex flex-col gap-3 w-full">
-          <div className="text-[17px] font-semibold text-[#091638] flex items-center gap-2 mb-1">
-            <button onClick={() => router.back()} className="flex items-center justify-center text-[#091638] cursor-pointer hover:opacity-80">
+          <div className="text-[17px] font-semibold text-[#091638] dark:text-[#B4BFBA] flex items-center gap-2 mb-1">
+            <button onClick={() => router.back()} className="flex items-center justify-center text-[#091638] dark:text-[#B4BFBA] cursor-pointer hover:opacity-80">
               <ArrowLeft size={18} />
             </button>
             <div className="flex items-center gap-1">
@@ -273,7 +273,7 @@ export default function AuctionDetailPage() {
           <div className="flex flex-col gap-2">
             <div className="flex flex-col md:flex-row md:items-center justify-between gap-4">
               <div className="flex items-center gap-4">
-                <h1 className="text-[40px] font-semibold text-[#000000] leading-tight">{title}</h1>
+                <h1 className="text-[40px] font-semibold text-[#000000] dark:text-[#F5F7F6] leading-tight">{title}</h1>
                 {(() => {
                   const s = auction.status;
                   const config = {
@@ -291,23 +291,23 @@ export default function AuctionDetailPage() {
                   );
                 })()}
               </div>
-              <div className="hidden md:flex items-center gap-2 px-4 py-1.5 bg-[#ECFCE6] rounded-[28px]">
+              <div className="hidden md:flex items-center gap-2 px-4 py-1.5 bg-[#ECFCE6] dark:bg-[#0A2A07] rounded-[28px]">
                 <CheckCircle size={20} className="text-[#0E9B00]" />
-                <span className="text-[16px] font-medium text-[#222222]">Verified</span>
+                <span className="text-[16px] font-medium text-[#222222] dark:text-[#F5F7F6]">Verified</span>
               </div>
             </div>
-            <div className="flex items-center gap-2 text-[20px] font-semibold text-[#222222]">
+            <div className="flex items-center gap-2 text-[20px] font-semibold text-[#222222] dark:text-[#B4BFBA]">
               <MapPin size={24} className="text-[#0E9B00]" /> {location}
             </div>
             <div className="flex items-center gap-6 mt-1">
               <div className="flex items-center gap-2">
                 <University size={20} className="text-[#00AEEF]" />
-                <span className="text-[16px] font-semibold text-[#222222]">{bank}</span>
+                <span className="text-[16px] font-semibold text-[#222222] dark:text-[#B4BFBA]">{bank}</span>
               </div>
               {(auction.auctionId || auction._id) && (
                 <div className="flex items-center gap-2">
-                  <Gavel size={20} className="text-[#222222]" />
-                  <span className="text-[16px] font-semibold text-[#222222]">Auction ID: {auction.auctionId || auction._id}</span>
+                  <Gavel size={20} className="text-[#222222] dark:text-[#B4BFBA]" />
+                  <span className="text-[16px] font-semibold text-[#222222] dark:text-[#B4BFBA]">Auction ID: {auction.auctionId || auction._id}</span>
                 </div>
               )}
             </div>
@@ -330,8 +330,8 @@ export default function AuctionDetailPage() {
             <AuctionBankDetails auction={auction} />
 
             {/* Map */}
-            <div className="bg-white rounded-[16px] p-6 shadow-[0px_8px_24px_rgba(149,157,165,0.2)]">
-              <h2 className="text-[24px] font-semibold text-[#000000] mb-6">Property Location</h2>
+            <div className="bg-white dark:bg-[#14223A] rounded-[16px] p-6 shadow-[0px_8px_24px_rgba(149,157,165,0.2)] dark:shadow-none border border-transparent dark:border-white/5">
+              <h2 className="text-[24px] font-semibold text-[#000000] dark:text-[#F5F7F6] mb-6">Property Location</h2>
               <div className="w-full h-[340px] max-w-full bg-slate-200 rounded-[4px] overflow-hidden relative z-0">
                 <PropertyMap
                   properties={[{ ...auction.property, coords: auction.property?.location?.coordinates ? { lng: auction.property.location.coordinates[0], lat: auction.property.location.coordinates[1] } : { lat: 17.3850, lng: 78.4867 } }]}

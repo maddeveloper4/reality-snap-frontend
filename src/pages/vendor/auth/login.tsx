@@ -99,7 +99,7 @@ export default function VendorLogin() {
         {/* Right Side - Form Area */}
         <div className="w-full lg:w-1/2 flex items-center justify-center p-8 sm:p-16 lg:p-24 bg-white dark:bg-slate-900 relative">
 
-          <Link href="/" className="lg:hidden absolute top-8 left-8 text-2xl font-black tracking-tighter text-[#1D293D] inline-flex items-center gap-2">
+          <Link href="/" className="lg:hidden absolute top-8 left-8 text-2xl font-black tracking-tighter text-[#1D293D] dark:text-[#F5F7F6] inline-flex items-center gap-2">
             <div className="w-8 h-8 bg-[#0E9B00] rounded-lg flex items-center justify-center">
               <span className="text-white text-sm">R</span>
             </div>
@@ -108,24 +108,24 @@ export default function VendorLogin() {
 
           <div className="w-full max-w-md">
             <div className="mb-12">
-              <h2 className="text-3xl font-bold text-[#1D293D] mb-3">Welcome back</h2>
-              <p className="text-[#626A78]">Log in to your vendor dashboard to continue.</p>
+              <h2 className="text-3xl font-bold text-[#1D293D] dark:text-[#F5F7F6] mb-3">Welcome back</h2>
+              <p className="text-[#626A78] dark:text-[#B4BFBA]">Log in to your vendor dashboard to continue.</p>
             </div>
 
             <form onSubmit={handleSubmit} className="space-y-6">
 
               {error && (
-                <div className="p-4 bg-red-50 border border-red-100 rounded-xl flex items-start gap-3">
-                  <div className="w-6 h-6 rounded-full bg-red-100 flex flex-shrink-0 items-center justify-center text-red-600 mt-0.5">
+                <div className="p-4 bg-red-50 dark:bg-red-900/20 border border-red-100 dark:border-red-800/30 rounded-xl flex items-start gap-3">
+                  <div className="w-6 h-6 rounded-full bg-red-100 dark:bg-red-800/40 flex flex-shrink-0 items-center justify-center text-red-600 dark:text-red-400 mt-0.5">
                     !
                   </div>
-                  <p className="text-sm text-red-700 font-medium">{error}</p>
+                  <p className="text-sm text-red-700 dark:text-red-300 font-medium">{error}</p>
                 </div>
               )}
 
               <div className="space-y-5">
                 <div>
-                  <label className="block text-sm font-bold text-[#1D293D] mb-2">Email Address or Role ID</label>
+                  <label className="block text-sm font-bold text-[#1D293D] dark:text-[#F5F7F6] mb-2">Email Address or Role ID</label>
                   <div className="relative group">
                     <div className="absolute inset-y-0 left-0 pl-4 flex items-center pointer-events-none text-[#626A78] group-focus-within:text-[#0E9B00] transition-colors">
                       <Mail size={18} />
@@ -137,14 +137,14 @@ export default function VendorLogin() {
                       value={form.email}
                       onChange={handleChange}
                       placeholder="Enter your email or ID"
-                      className="w-full pl-12 pr-4 py-3.5 bg-[#F4F6F9] border-2 border-transparent focus:border-[#0E9B00]/30 focus:bg-white dark:bg-slate-900 rounded-xl text-sm font-medium text-[#1D293D] outline-none transition-all placeholder:text-[#94A3B8]"
+                      className="w-full pl-12 pr-4 py-3.5 bg-[#F4F6F9] dark:bg-slate-800 border-2 border-transparent focus:border-[#0E9B00]/30 focus:bg-white dark:focus:bg-slate-900 rounded-xl text-sm font-medium text-[#1D293D] dark:text-[#F5F7F6] outline-none transition-all placeholder:text-[#94A3B8]"
                     />
                   </div>
                 </div>
 
                 <div>
                   <div className="flex justify-between items-center mb-2">
-                    <label className="block text-sm font-bold text-[#1D293D]">Password</label>
+                    <label className="block text-sm font-bold text-[#1D293D] dark:text-[#F5F7F6]">Password</label>
                     <Link href="#" className="text-xs font-bold text-[#0E9B00] hover:underline">Forgot password?</Link>
                   </div>
                   <div className="relative group">
@@ -158,7 +158,7 @@ export default function VendorLogin() {
                       value={form.password}
                       onChange={handleChange}
                       placeholder="••••••••"
-                      className="w-full pl-12 pr-4 py-3.5 bg-[#F4F6F9] border-2 border-transparent focus:border-[#0E9B00]/30 focus:bg-white dark:bg-slate-900 rounded-xl text-sm font-medium text-[#1D293D] outline-none transition-all placeholder:text-[#94A3B8]"
+                      className="w-full pl-12 pr-4 py-3.5 bg-[#F4F6F9] dark:bg-slate-800 border-2 border-transparent focus:border-[#0E9B00]/30 focus:bg-white dark:focus:bg-slate-900 rounded-xl text-sm font-medium text-[#1D293D] dark:text-[#F5F7F6] outline-none transition-all placeholder:text-[#94A3B8]"
                     />
                   </div>
                 </div>
@@ -181,26 +181,26 @@ export default function VendorLogin() {
             </form>
 
             <div className="mt-8 pt-8 border-t border-slate-100 dark:border-slate-800/50">
-              <p className="text-center text-sm text-[#626A78] mb-4">Want to try it out first?</p>
+              <p className="text-center text-sm text-[#626A78] dark:text-[#B4BFBA] mb-4">Want to try it out first?</p>
               <button 
                 onClick={handleDemoLogin}
                 type="button"
-                className="w-full py-3 bg-slate-100 dark:bg-slate-800 hover:bg-slate-200 dark:bg-slate-700 text-[#1D293D] rounded-xl font-bold transition-colors text-sm"
+                className="w-full py-3 bg-slate-100 dark:bg-slate-800 hover:bg-slate-200 dark:hover:bg-slate-700 text-[#1D293D] dark:text-[#F5F7F6] rounded-xl font-bold transition-colors text-sm"
               >
                 Login as Demo Vendor
               </button>
             </div>
 
             <div className="mt-8 text-center space-y-3">
-              <p className="text-sm text-[#626A78]">
+              <p className="text-sm text-[#626A78] dark:text-[#B4BFBA]">
                 Don't have a vendor account yet?{' '}
                 <Link href="/vendor/auth/signup" className="font-bold text-[#0E9B00] hover:underline">
                   Apply Now
                 </Link>
               </p>
-              <p className="text-sm text-[#626A78]">
+              <p className="text-sm text-[#626A78] dark:text-[#B4BFBA]">
                 Not a vendor?{' '}
-                <Link href="/auth/login" className="font-bold text-[#1D293D] hover:underline">
+                <Link href="/auth/login" className="font-bold text-[#1D293D] dark:text-[#F5F7F6] hover:underline">
                   Go to General Login
                 </Link>
               </p>

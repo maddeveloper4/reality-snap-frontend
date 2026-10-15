@@ -279,9 +279,9 @@ export default function PropertyDetailPage() {
             <div className="lg:col-span-2 space-y-8">
               {/* Description & Quick Specs */}
               <div className="bg-white dark:bg-[#14223A] rounded-[20px] p-6 shadow-[0_2px_10px_rgba(0,0,0,0.03)] border border-slate-100 dark:border-white/5">
-                <h2 className="text-xl font-bold text-[#1D293D] mb-4">Description</h2>
+                <h2 className="text-xl font-bold text-[#1D293D] dark:text-[#F5F7F6] mb-4">Description</h2>
                 {property.description && (
-                  <div className="text-sm text-[#626A78] leading-relaxed mb-6 space-y-4">
+                  <div className="text-sm text-[#626A78] dark:text-[#B4BFBA] leading-relaxed mb-6 space-y-4">
                     {property.description.split('\n\n').map((paragraph, index) => (
                       <p key={index}>{paragraph}</p>
                     ))}
@@ -421,9 +421,9 @@ export default function PropertyDetailPage() {
 
               {/* Location Section */}
               <div className="pt-4">
-                <h3 className="text-[15px] font-extrabold text-[#1D293D] mb-4">Location:</h3>
+                <h3 className="text-[15px] font-extrabold text-[#1D293D] dark:text-[#F5F7F6] mb-4">Location:</h3>
                 {property.address && (
-                  <p className="text-sm text-[#626A78] leading-relaxed mb-6">
+                  <p className="text-sm text-[#626A78] dark:text-[#B4BFBA] leading-relaxed mb-6">
                     {[property.address.street, property.address.locality, property.address.city, property.address.state, property.address.pincode].filter(Boolean).join(', ')}
                   </p>
                 )}
@@ -515,7 +515,7 @@ export default function PropertyDetailPage() {
       {similarProperties.length > 0 && (
         <section className="bg-white dark:bg-[#14223A] py-20 border-t border-slate-100 dark:border-white/5">
           <div className="pl-6 pr-6">
-            <h2 className="text-3xl font-bold text-[#344186] text-center mb-12">You might be interested in</h2>
+            <h2 className="text-3xl font-bold text-[#344186] dark:text-[#F5F7F6] text-center mb-12">You might be interested in</h2>
             <div className="grid md:grid-cols-3 gap-6">
               {similarProperties.map((prop) => (
                 <PropertyCard key={prop._id} property={{ ...prop, area: prop.area ?? prop.size, approvalLabel: prop.isVerified ? 'RERA' : undefined }} cta="View Property Details" />

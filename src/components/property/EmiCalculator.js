@@ -3,21 +3,21 @@ import React, { useState, useEffect } from 'react';
 const CustomSlider = ({ label, value, min, max, step, onChange, formatDisplay, prefix, suffix }) => (
   <div className="mb-5">
     <div className="flex justify-between items-center mb-2">
-      <label className="text-[13px] font-bold text-[#1D293D]">{label}</label>
-      <div className="flex items-center border border-slate-200 rounded-md overflow-hidden bg-white px-2.5 py-1.5 w-[140px] focus-within:border-[#0E9B00] focus-within:ring-1 focus-within:ring-[#0E9B00] transition-all">
-        {prefix && <span className="text-slate-500 font-bold mr-1 text-[13px]">{prefix}</span>}
+      <label className="text-[13px] font-bold text-[#1D293D] dark:text-[#F5F7F6]">{label}</label>
+      <div className="flex items-center border border-slate-200 dark:border-white/10 rounded-md overflow-hidden bg-white dark:bg-[#101D33] px-2.5 py-1.5 w-[140px] focus-within:border-[#0E9B00] focus-within:ring-1 focus-within:ring-[#0E9B00] transition-all">
+        {prefix && <span className="text-slate-500 dark:text-[#B4BFBA] font-bold mr-1 text-[13px]">{prefix}</span>}
         <input 
           type="number" 
-          className="w-full bg-transparent text-[13px] font-extrabold text-right outline-none text-[#1D293D]" 
+          className="w-full bg-transparent text-[13px] font-extrabold text-right outline-none text-[#1D293D] dark:text-[#F5F7F6]" 
           value={value} 
           onChange={e => onChange(Number(e.target.value))} 
         />
-        {suffix && <span className="text-slate-500 font-bold ml-1 text-[13px]">{suffix}</span>}
+        {suffix && <span className="text-slate-500 dark:text-[#B4BFBA] font-bold ml-1 text-[13px]">{suffix}</span>}
       </div>
     </div>
     
     <div className="relative h-5 flex items-center mb-1">
-      <div className="absolute w-full h-[4px] bg-slate-100 rounded-full inset-x-0"></div>
+      <div className="absolute w-full h-[4px] bg-slate-100 dark:bg-slate-700 rounded-full inset-x-0"></div>
       <div 
         className="absolute h-[4px] bg-[#0E9B00] rounded-full inset-y-auto"
         style={{ width: `${Math.max(0, Math.min(100, ((value - min) / (max - min)) * 100))}%` }}
@@ -30,11 +30,11 @@ const CustomSlider = ({ label, value, min, max, step, onChange, formatDisplay, p
         className="absolute w-full h-full opacity-0 cursor-pointer z-10" 
       />
       <div 
-        className="absolute w-[18px] h-[18px] bg-white border-[4px] border-[#0E9B00] rounded-full shadow-sm pointer-events-none transform -translate-x-1/2 z-0"
+        className="absolute w-[18px] h-[18px] bg-white dark:bg-[#14223A] border-[4px] border-[#0E9B00] rounded-full shadow-sm pointer-events-none transform -translate-x-1/2 z-0"
         style={{ left: `${Math.max(0, Math.min(100, ((value - min) / (max - min)) * 100))}%` }}
       ></div>
     </div>
-    <div className="flex justify-between text-[10px] font-bold text-slate-400">
+    <div className="flex justify-between text-[10px] font-bold text-slate-400 dark:text-slate-500">
       <span>{formatDisplay(min)}</span>
       <span>{formatDisplay(max)}</span>
     </div>

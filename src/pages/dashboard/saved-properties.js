@@ -198,11 +198,11 @@ export default function SavedPage() {
             ))}
           </div>
         ) : properties.length === 0 ? (
-          <div className="text-center py-20 bg-white dark:bg-[#14223A] rounded-xl shadow-sm border border-[#E6E9ED]">
+          <div className="text-center py-20 bg-white dark:bg-[#14223A] rounded-xl shadow-sm border border-[#E6E9ED] dark:border-white/5">
             <div className="w-16 h-16 rounded-full bg-brand-50 text-brand-600 flex items-center justify-center mx-auto mb-4">
               <Heart size={28} />
             </div>
-            <h3 className="text-lg font-medium text-[#1D293D]">No saved properties yet</h3>
+            <h3 className="text-lg font-medium text-[#1D293D] dark:text-[#F5F7F6]">No saved properties yet</h3>
             <p className="text-slate-500 dark:text-[#B4BFBA] mt-1 mb-6">Tap the heart on any listing to save it here for later.</p>
             <Link href="/properties?listingType=sale" className="inline-block px-6 py-3 bg-[#0E9B00] text-white rounded-lg font-medium hover:bg-[#0F7715] transition">Browse Properties</Link>
           </div>
@@ -210,7 +210,7 @@ export default function SavedPage() {
           <>
             <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-6">
               {properties.map((property) => (
-                <Link href={`/properties/${property._id}`} key={property._id} className="block bg-white dark:bg-[#14223A] rounded-[20px] overflow-hidden border border-[#E6E9ED] hover:shadow-lg transition-all duration-300">
+                <Link href={`/properties/${property._id}`} key={property._id} className="block bg-white dark:bg-[#14223A] rounded-[20px] overflow-hidden border border-[#E6E9ED] dark:border-white/5 hover:shadow-lg transition-all duration-300">
                   <div className="relative h-56">
                     {property.media?.[0] ? (
                       <img src={property.media[0].url} alt={property.title} className="w-full h-full object-cover" />
@@ -218,7 +218,7 @@ export default function SavedPage() {
                       <div className="flex items-center justify-center h-full bg-slate-100 dark:bg-[#14223A] text-slate-400"><Home size={32} /></div>
                     )}
                     <div className="absolute top-[16px] left-[16px]">
-                      <span className="w-[60px] h-[33px] px-[14px] py-[6px] bg-[#ECFCE6] text-[#1D293D] text-[12px] font-bold rounded-[28px] shadow-sm flex items-center justify-center">RERA</span>
+                      <span className="w-[60px] h-[33px] px-[14px] py-[6px] bg-[#ECFCE6] dark:bg-[#0A2A07] text-[#1D293D] dark:text-[#F5F7F6] text-[12px] font-bold rounded-[28px] shadow-sm flex items-center justify-center">RERA</span>
                     </div>
                     <button
                       onClick={(e) => handleUnsave(e, property._id)}

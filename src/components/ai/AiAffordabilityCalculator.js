@@ -3,22 +3,22 @@ import React, { useState, useEffect } from 'react';
 const CustomSlider = ({ label, value, min, max, step, onChange, formatDisplay, prefix, suffix }) => (
   <div className="mb-5">
     <div className="flex justify-between items-center mb-2">
-      <label className="text-[13px] font-bold text-[#1D293D]">{label}</label>
-      <div className="flex items-center border border-slate-200 rounded-md overflow-hidden bg-white px-2.5 py-1.5 w-[140px] focus-within:border-[#0E9B00] focus-within:ring-1 focus-within:ring-[#0E9B00] transition-all">
-        {prefix && <span className="text-slate-500 font-bold mr-1 text-[13px]">{prefix}</span>}
+      <label className="text-[13px] font-bold text-[#1D293D] dark:text-[#F5F7F6]">{label}</label>
+      <div className="flex items-center border border-slate-200 dark:border-white/10 rounded-md overflow-hidden bg-white dark:bg-[#101D33] px-2.5 py-1.5 w-[140px] focus-within:border-[#0E9B00] focus-within:ring-1 focus-within:ring-[#0E9B00] transition-all">
+        {prefix && <span className="text-slate-500 dark:text-[#B4BFBA] font-bold mr-1 text-[13px]">{prefix}</span>}
         <input 
           type="number" 
-          className="w-full bg-transparent text-[13px] font-extrabold text-right outline-none text-[#1D293D]" 
+          className="w-full bg-transparent text-[13px] font-extrabold text-right outline-none text-[#1D293D] dark:text-[#F5F7F6]" 
           value={value} 
           onChange={e => onChange(Number(e.target.value))} 
         />
-        {suffix && <span className="text-slate-500 font-bold ml-1 text-[13px]">{suffix}</span>}
+        {suffix && <span className="text-slate-500 dark:text-[#B4BFBA] font-bold ml-1 text-[13px]">{suffix}</span>}
       </div>
     </div>
     
     <div className="relative h-5 flex items-center mb-1">
       {/* Track Background */}
-      <div className="absolute w-full h-[4px] bg-slate-100 rounded-full inset-x-0"></div>
+      <div className="absolute w-full h-[4px] bg-slate-100 dark:bg-slate-700 rounded-full inset-x-0"></div>
       {/* Active Track */}
       <div 
         className="absolute h-[4px] bg-[#0E9B00] rounded-full inset-y-auto"
@@ -34,11 +34,11 @@ const CustomSlider = ({ label, value, min, max, step, onChange, formatDisplay, p
       />
       {/* Custom Thumb */}
       <div 
-        className="absolute w-[18px] h-[18px] bg-white border-[4px] border-[#0E9B00] rounded-full shadow-sm pointer-events-none transform -translate-x-1/2 z-0"
+        className="absolute w-[18px] h-[18px] bg-white dark:bg-[#14223A] border-[4px] border-[#0E9B00] rounded-full shadow-sm pointer-events-none transform -translate-x-1/2 z-0"
         style={{ left: `${Math.max(0, Math.min(100, ((value - min) / (max - min)) * 100))}%` }}
       ></div>
     </div>
-    <div className="flex justify-between text-[10px] font-bold text-slate-400">
+    <div className="flex justify-between text-[10px] font-bold text-slate-400 dark:text-slate-500">
       <span>{formatDisplay(min)}</span>
       <span>{formatDisplay(max)}</span>
     </div>
@@ -94,10 +94,10 @@ export const AiAffordabilityCalculator = () => {
   };
 
   return (
-    <div className="bg-white border border-slate-100 rounded-2xl p-5 md:p-6 flex flex-col w-full shadow-[0_8px_30px_rgba(0,0,0,0.04)]">
+    <div className="bg-white dark:bg-[#14223A] border border-slate-100 dark:border-white/5 rounded-2xl p-5 md:p-6 flex flex-col w-full shadow-[0_8px_30px_rgba(0,0,0,0.04)]">
       <div className="mb-6">
-        <h3 className="text-[20px] font-extrabold text-[#1D293D] leading-tight">Home Loan Affordability Calculator</h3>
-        <p className="text-[13px] text-slate-500 font-medium mt-1">Planning your finances early makes buying a property easier.</p>
+        <h3 className="text-[20px] font-extrabold text-[#1D293D] dark:text-[#F5F7F6] leading-tight">Home Loan Affordability Calculator</h3>
+        <p className="text-[13px] text-slate-500 dark:text-[#B4BFBA] font-medium mt-1">Planning your finances early makes buying a property easier.</p>
       </div>
       
       <div className="mb-6">
@@ -132,21 +132,21 @@ export const AiAffordabilityCalculator = () => {
         />
       </div>
       
-      <div className="grid grid-cols-1 sm:grid-cols-2 gap-4 bg-[#0E9B00]/5 rounded-xl p-5 mb-5 border border-[#0E9B00]/10">
+      <div className="grid grid-cols-1 sm:grid-cols-2 gap-4 bg-[#0E9B00]/5 dark:bg-[#0E9B00]/10 rounded-xl p-5 mb-5 border border-[#0E9B00]/10">
         <div>
-          <p className="text-[11px] font-bold text-slate-500 uppercase tracking-wide mb-1">Maximum Eligible Loan</p>
+          <p className="text-[11px] font-bold text-slate-500 dark:text-[#B4BFBA] uppercase tracking-wide mb-1">Maximum Eligible Loan</p>
           <p className="font-extrabold text-[24px] text-[#0E9B00]">{formatCurrency(maxLoan)}</p>
         </div>
         <div>
-          <p className="text-[11px] font-bold text-slate-500 uppercase tracking-wide mb-1">Maximum Property Budget</p>
-          <p className="font-extrabold text-[24px] text-[#1D293D]">{formatCurrency(maxBudget)}</p>
+          <p className="text-[11px] font-bold text-slate-500 dark:text-[#B4BFBA] uppercase tracking-wide mb-1">Maximum Property Budget</p>
+          <p className="font-extrabold text-[24px] text-[#1D293D] dark:text-[#F5F7F6]">{formatCurrency(maxBudget)}</p>
         </div>
       </div>
       
-      <div className="flex items-center justify-between border-t border-slate-100 pt-5">
+      <div className="flex items-center justify-between border-t border-slate-100 dark:border-white/5 pt-5">
         <div className="flex flex-col">
-          <span className="text-[12px] font-bold text-slate-500">Recommended EMI</span>
-          <span className="text-[16px] font-extrabold text-[#1D293D]">{formatCurrency(recommendedEmi)}</span>
+          <span className="text-[12px] font-bold text-slate-500 dark:text-[#B4BFBA]">Recommended EMI</span>
+          <span className="text-[16px] font-extrabold text-[#1D293D] dark:text-[#F5F7F6]">{formatCurrency(recommendedEmi)}</span>
         </div>
         {isAffordable ? (
           <span className="text-[11px] font-extrabold tracking-widest uppercase bg-[#0E9B00] text-white px-3 py-1.5 rounded-full">Affordable: Yes</span>

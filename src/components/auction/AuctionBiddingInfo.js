@@ -4,8 +4,8 @@ import { formatPrice } from '@/utils/cn';
 export default function AuctionBiddingInfo({ auction }) {
   const bank = auction?.bankDetails?.name || 'Bank/Institution';
   return (
-    <div className="bg-[#FFFFFF] rounded-[20px] p-6 shadow-[0px_8px_24px_rgba(149,157,165,0.2)] flex flex-col gap-6">
-      <h2 className="text-[21.25px] font-semibold text-[#000000] leading-[120%]">Bidding Information</h2>
+    <div className="bg-[#FFFFFF] dark:bg-[#14223A] rounded-[20px] p-6 shadow-[0px_8px_24px_rgba(149,157,165,0.2)] dark:shadow-none border border-transparent dark:border-white/5 flex flex-col gap-6">
+      <h2 className="text-[21.25px] font-semibold text-[#000000] dark:text-[#F5F7F6] leading-[120%]">Bidding Information</h2>
       <div className="flex flex-col gap-4">
         {[
           {
@@ -30,8 +30,8 @@ export default function AuctionBiddingInfo({ auction }) {
           { label: 'Auction Platform', value: "Bank's Official Portal" },
         ].map(({ label, value }) => (
           <div key={label} className="flex items-start justify-between gap-6">
-            <span className="w-[156px] text-[16px] font-semibold text-[#000000]">{label}</span>
-            <span className="flex-1 text-[16px] font-normal text-[#222222] leading-[22px]">{value}</span>
+            <span className="w-[156px] text-[16px] font-semibold text-[#000000] dark:text-[#F5F7F6]">{label}</span>
+            <span className="flex-1 text-[16px] font-normal text-[#222222] dark:text-[#B4BFBA] leading-[22px]">{value}</span>
           </div>
         ))}
       </div>

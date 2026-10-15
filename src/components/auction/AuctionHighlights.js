@@ -24,33 +24,33 @@ export default function AuctionHighlights({
     : 'TBD';
 
   return (
-    <div className="bg-[#FFFFFF] rounded-[20px] p-[24px_20px] border border-[#E2E8F0] shadow-[0px_4px_12px_rgba(0,0,0,0.05)] flex flex-col gap-[24px] w-[420px] h-fit min-h-[518px] shrink-0">
-      <h2 className="text-[20px] font-bold text-[#000000]">Auction Highlights</h2>
+    <div className="bg-[#FFFFFF] dark:bg-[#14223A] rounded-[20px] p-[24px_20px] border border-[#E2E8F0] dark:border-white/5 shadow-[0px_4px_12px_rgba(0,0,0,0.05)] flex flex-col gap-[24px] w-[420px] h-fit min-h-[518px] shrink-0">
+      <h2 className="text-[20px] font-bold text-[#000000] dark:text-[#F5F7F6]">Auction Highlights</h2>
 
       <div className="flex justify-between items-center w-full">
         <div className="flex flex-col gap-2">
-          <span className="text-[13px] font-semibold text-[#626A78]">Reserve Price</span>
-          <span className="text-[16px] font-bold text-[#1D293D]">{formatPrice(auction.reservePrice)}</span>
+          <span className="text-[13px] font-semibold text-[#626A78] dark:text-[#B4BFBA]">Reserve Price</span>
+          <span className="text-[16px] font-bold text-[#1D293D] dark:text-[#F5F7F6]">{formatPrice(auction.reservePrice)}</span>
         </div>
         <div className="flex flex-col gap-2 text-right">
-          <span className="text-[13px] font-semibold text-[#626A78]">EMD Amount</span>
-          <span className="text-[16px] font-bold text-[#1D293D]">{formatPrice(auction.emdAmount || (auction.reservePrice * 0.1) || (auction.startingBid * 0.1))}</span>
+          <span className="text-[13px] font-semibold text-[#626A78] dark:text-[#B4BFBA]">EMD Amount</span>
+          <span className="text-[16px] font-bold text-[#1D293D] dark:text-[#F5F7F6]">{formatPrice(auction.emdAmount || (auction.reservePrice * 0.1) || (auction.startingBid * 0.1))}</span>
         </div>
       </div>
 
       <div className="flex justify-between items-center w-full">
         <div className="flex flex-col gap-2">
-          <span className="text-[13px] font-semibold text-[#626A78]">Auction Date</span>
-          <span className="text-[16px] font-bold text-[#1D293D]">{auctionDate}</span>
+          <span className="text-[13px] font-semibold text-[#626A78] dark:text-[#B4BFBA]">Auction Date</span>
+          <span className="text-[16px] font-bold text-[#1D293D] dark:text-[#F5F7F6]">{auctionDate}</span>
         </div>
         <div className="flex flex-col gap-2 text-right">
-          <span className="text-[13px] font-semibold text-[#626A78]">Auction Time</span>
-          <span className="text-[16px] font-bold text-[#1D293D]">{auctionTime}</span>
+          <span className="text-[13px] font-semibold text-[#626A78] dark:text-[#B4BFBA]">Auction Time</span>
+          <span className="text-[16px] font-bold text-[#1D293D] dark:text-[#F5F7F6]">{auctionTime}</span>
         </div>
       </div>
 
       <div>
-        <span className="text-[13px] font-semibold text-[#626A78] mb-[20px] block">Time Remaining</span>
+        <span className="text-[13px] font-semibold text-[#626A78] dark:text-[#B4BFBA] mb-[20px] block">Time Remaining</span>
         <AuctionTimer startTime={auction.startTime} endTime={auction.endTime} status={auction.status} />
       </div>
 

@@ -40,7 +40,7 @@ export default function ReviewForm({ onSubmit }) {
 
   return (
     <div className="bg-white dark:bg-[#14223A] rounded-xl shadow-lg border border-slate-100 dark:border-white/5 p-6 max-w-2xl mx-auto">
-      <h3 className="text-xl font-bold text-[#1D293D] mb-6">Write a Review</h3>
+      <h3 className="text-xl font-bold text-[#1D293D] dark:text-[#F5F7F6] mb-6">Write a Review</h3>
 
       <form onSubmit={handleSubmit} className="space-y-5">
 
@@ -76,7 +76,7 @@ export default function ReviewForm({ onSubmit }) {
             placeholder="Excellent Experience"
             value={formData.title}
             onChange={handleChange}
-            className="w-full px-4 py-2 border border-slate-200 dark:border-white/5 rounded-lg text-sm text-[#1D293D] focus:outline-none focus:border-[#0E9B00] focus:ring-1 focus:ring-[#0E9B00]"
+            className="w-full px-4 py-2 border border-slate-200 dark:border-white/5 bg-white dark:bg-[#14223A] rounded-lg text-sm text-[#1D293D] dark:text-[#F5F7F6] focus:outline-none focus:border-[#0E9B00] focus:ring-1 focus:ring-[#0E9B00]"
             required
           />
         </div>
@@ -91,7 +91,7 @@ export default function ReviewForm({ onSubmit }) {
             placeholder="Share your experience with this vendor/agent/builder"
             value={formData.review}
             onChange={handleChange}
-            className="w-full px-4 py-3 border border-slate-200 dark:border-white/5 rounded-lg text-sm text-[#1D293D] focus:outline-none focus:border-[#0E9B00] focus:ring-1 focus:ring-[#0E9B00] resize-none"
+            className="w-full px-4 py-3 border border-slate-200 dark:border-white/5 bg-white dark:bg-[#14223A] rounded-lg text-sm text-[#1D293D] dark:text-[#F5F7F6] focus:outline-none focus:border-[#0E9B00] focus:ring-1 focus:ring-[#0E9B00] resize-none"
             required
           ></textarea>
         </div>
@@ -107,7 +107,7 @@ export default function ReviewForm({ onSubmit }) {
               placeholder="Enter Name"
               value={formData.name}
               onChange={handleChange}
-              className="w-full px-4 py-2 border border-slate-200 dark:border-white/5 rounded-lg text-sm text-[#1D293D] focus:outline-none focus:border-[#0E9B00] focus:ring-1 focus:ring-[#0E9B00]"
+              className="w-full px-4 py-2 border border-slate-200 dark:border-white/5 bg-white dark:bg-[#14223A] rounded-lg text-sm text-[#1D293D] dark:text-[#F5F7F6] focus:outline-none focus:border-[#0E9B00] focus:ring-1 focus:ring-[#0E9B00]"
               required
             />
           </div>
@@ -120,7 +120,7 @@ export default function ReviewForm({ onSubmit }) {
               placeholder="Enter Email"
               value={formData.email}
               onChange={handleChange}
-              className="w-full px-4 py-2 border border-slate-200 dark:border-white/5 rounded-lg text-sm text-[#1D293D] focus:outline-none focus:border-[#0E9B00] focus:ring-1 focus:ring-[#0E9B00]"
+              className="w-full px-4 py-2 border border-slate-200 dark:border-white/5 bg-white dark:bg-[#14223A] rounded-lg text-sm text-[#1D293D] dark:text-[#F5F7F6] focus:outline-none focus:border-[#0E9B00] focus:ring-1 focus:ring-[#0E9B00]"
               required
             />
           </div>

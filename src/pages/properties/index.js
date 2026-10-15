@@ -529,8 +529,8 @@ export default function PropertiesPage() {
           ) : properties.length === 0 ? (
             <div className="text-center py-20 bg-white dark:bg-[#14223A] rounded-2xl border border-slate-200 dark:border-white/5">
               <MapPin className="mx-auto text-slate-300 mb-4" size={48} />
-              <h3 className="text-lg font-bold text-[#1D293D]">No properties found</h3>
-              <p className="text-[#626A78] mt-1 text-sm">Try adjusting your filters or search in a different area</p>
+              <h3 className="text-lg font-bold text-[#1D293D] dark:text-[#F5F7F6]">No properties found</h3>
+              <p className="text-[#626A78] dark:text-[#B4BFBA] mt-1 text-sm">Try adjusting your filters or search in a different area</p>
               <button onClick={() => { setFilters({ ...filters, propertyType: '', locality: '', minPrice: '', maxPrice: '', bedrooms: '', furnishing: '', possessionStatus: '', isVerified: '' }); }} className="mt-4 px-6 py-2 border border-[#0E9B00] text-[#0E9B00] rounded-lg text-sm font-bold">Clear All Filters</button>
             </div>
           ) : (

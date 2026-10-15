@@ -9,7 +9,7 @@ export default function ForSaleDropdown() {
     <div className="relative w-[150px]">
       <button 
         onClick={() => setIsOpen(!isOpen)}
-        className="w-full px-4 py-2 bg-white dark:bg-[#14223A] border border-slate-200 dark:border-white/5 rounded-lg text-xs font-bold text-[#1D293D] flex items-center justify-between shadow-sm focus:outline-none focus:border-[#0E9B00]"
+        className="w-full px-4 py-2 bg-white dark:bg-[#14223A] border border-slate-200 dark:border-white/5 rounded-lg text-xs font-bold text-[#1D293D] dark:text-[#F5F7F6] flex items-center justify-between shadow-sm focus:outline-none focus:border-[#0E9B00]"
       >
         {selected}
         <ChevronDown className={`text-slate-400 transition-transform ${isOpen ? 'rotate-180' : ''}`} />
@@ -30,7 +30,7 @@ export default function ForSaleDropdown() {
                 <div className="w-4 h-4 rounded-full border border-slate-300 dark:border-white/5 peer-checked:border-[#0E9B00] transition-colors"></div>
                 <div className="absolute w-2 h-2 rounded-full bg-[#0E9B00] scale-0 peer-checked:scale-100 transition-transform"></div>
               </div>
-              <span className={`text-sm font-bold ${selected === 'For sale' ? 'text-[#1D293D]' : 'text-[#626A78]'}`}>For sale</span>
+              <span className={`text-sm font-bold ${selected === 'For sale' ? 'text-[#1D293D] dark:text-[#F5F7F6]' : 'text-[#626A78] dark:text-[#B4BFBA]'}`}>For sale</span>
             </label>
 
             <label className="flex items-center gap-3 cursor-pointer group">
@@ -45,7 +45,7 @@ export default function ForSaleDropdown() {
                 <div className="w-4 h-4 rounded-full border border-slate-300 dark:border-white/5 peer-checked:border-[#0E9B00] transition-colors"></div>
                 <div className="absolute w-2 h-2 rounded-full bg-[#0E9B00] scale-0 peer-checked:scale-100 transition-transform"></div>
               </div>
-              <span className={`text-sm font-bold ${selected === 'For rent' ? 'text-[#1D293D]' : 'text-[#626A78]'}`}>For rent</span>
+              <span className={`text-sm font-bold ${selected === 'For rent' ? 'text-[#1D293D] dark:text-[#F5F7F6]' : 'text-[#626A78] dark:text-[#B4BFBA]'}`}>For rent</span>
             </label>
           </div>
 

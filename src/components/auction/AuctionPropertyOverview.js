@@ -62,12 +62,12 @@ const CarIcon = () => (
 
 const StatItem = ({ icon, label, value }) => (
   <div className="flex items-center gap-3">
-    <div className="w-[48px] h-[48px] rounded-full bg-[#EAFFE3] text-[#0E9B00] flex items-center justify-center shrink-0">
+    <div className="w-[48px] h-[48px] rounded-full bg-[#EAFFE3] dark:bg-[#0A2A07] text-[#0E9B00] flex items-center justify-center shrink-0">
       {icon}
     </div>
     <div className="flex flex-col">
-      <span className="text-[14px] font-medium text-[#666666]">{label}</span>
-      <span className="font-semibold text-[15px] text-[#222222]">{value}</span>
+      <span className="text-[14px] font-medium text-[#666666] dark:text-[#B4BFBA]">{label}</span>
+      <span className="font-semibold text-[15px] text-[#222222] dark:text-[#F5F7F6]">{value}</span>
     </div>
   </div>
 );
@@ -75,10 +75,10 @@ const StatItem = ({ icon, label, value }) => (
 export default function AuctionPropertyOverview({ auction }) {
   const p = auction?.property || {};
   return (
-    <div className="bg-white rounded-[16px] p-6 pb-5 shadow-[0px_8px_24px_rgba(149,157,165,0.2)]">
-      <h2 className="text-[24px] font-semibold text-[#000000] mb-5">Property Overview</h2>
+    <div className="bg-white dark:bg-[#14223A] rounded-[16px] p-6 pb-5 shadow-[0px_8px_24px_rgba(149,157,165,0.2)] dark:shadow-none border border-transparent dark:border-white/5">
+      <h2 className="text-[24px] font-semibold text-[#000000] dark:text-[#F5F7F6] mb-5">Property Overview</h2>
 
-      <div className="flex flex-col gap-6 pb-6 border-b border-[#E5E5E5]">
+      <div className="flex flex-col gap-6 pb-6 border-b border-[#E5E5E5] dark:border-white/5">
         <div className="grid grid-cols-2 md:grid-cols-4 gap-y-6 gap-x-3">
           <StatItem icon={<HomeIcon />} label="Property Type" value={p.propertyType || 'Villa'} />
           <StatItem icon={<BedIcon />} label="Bedrooms" value={p.bedrooms || '4'} />
@@ -86,7 +86,7 @@ export default function AuctionPropertyOverview({ auction }) {
           <StatItem icon={<AreaIcon />} label="Built-up Area" value={p.area?.superBuiltup ? `${p.area.superBuiltup} Sq. Ft.` : '4200 Sq. Ft.'} />
         </div>
 
-        <div className="w-full h-[1px] bg-[#E5E5E5]" />
+        <div className="w-full h-[1px] bg-[#E5E5E5] dark:bg-white/5" />
 
         <div className="grid grid-cols-2 md:grid-cols-4 gap-y-6 gap-x-3">
           <StatItem icon={<AreaIcon />} label="Plot Area" value={p.area?.plot ? `${p.area.plot} Sq. Yd.` : '500 Sq. Yd.'} />
@@ -96,29 +96,29 @@ export default function AuctionPropertyOverview({ auction }) {
         </div>
       </div>
 
-      <div className="py-6 border-b border-[#E5E5E5]">
-        <h3 className="text-[18px] font-semibold text-[#000000] mb-3">Description</h3>
-        <p className="text-[15px] font-normal text-[#666666] leading-[1.6]">
+      <div className="py-6 border-b border-[#E5E5E5] dark:border-white/5">
+        <h3 className="text-[18px] font-semibold text-[#000000] dark:text-[#F5F7F6] mb-3">Description</h3>
+        <p className="text-[15px] font-normal text-[#666666] dark:text-[#B4BFBA] leading-[1.6]">
           {p.description || 'Spacious 4 BHK villa located in the prime locality. The property is well-constructed with modern architecture, ample ventilation, and premium quality fittings.'}
         </p>
       </div>
 
       <div className="pt-6">
-        <h3 className="text-[18px] font-semibold text-[#000000] mb-3">Property Address</h3>
-        <p className="text-[15px] font-normal text-[#666666] leading-[1.6]">
+        <h3 className="text-[18px] font-semibold text-[#000000] dark:text-[#F5F7F6] mb-3">Property Address</h3>
+        <p className="text-[15px] font-normal text-[#666666] dark:text-[#B4BFBA] leading-[1.6]">
           {p.address?.fullAddress || `${p.address?.street || ''} ${p.address?.city || ''} ${p.address?.state || ''} ${p.address?.zipCode || ''}`.trim() || 'Plot No. 45, Avenue 12, Kokapet, Hyderabad, Telangana - 500075'}
         </p>
       </div>
 
       {/* Property Specs Section */}
       {auction?.propertySpecs?.length > 0 && (
-        <div className="pt-6 border-t border-[#E5E5E5] mt-6">
-          <h3 className="text-[18px] font-semibold text-[#000000] mb-4">Property Specifications</h3>
+        <div className="pt-6 border-t border-[#E5E5E5] dark:border-white/5 mt-6">
+          <h3 className="text-[18px] font-semibold text-[#000000] dark:text-[#F5F7F6] mb-4">Property Specifications</h3>
           <div className="grid grid-cols-1 sm:grid-cols-2 gap-y-4 gap-x-6">
             {auction.propertySpecs.map((spec, index) => (
               <div key={index} className="flex flex-col">
-                <span className="text-[13px] font-medium text-[#888888]">{spec.label}</span>
-                <span className="text-[15px] font-medium text-[#222222]">{spec.value}</span>
+                <span className="text-[13px] font-medium text-[#888888] dark:text-[#B4BFBA]">{spec.label}</span>
+                <span className="text-[15px] font-medium text-[#222222] dark:text-[#F5F7F6]">{spec.value}</span>
               </div>
             ))}
           </div>
@@ -127,22 +127,22 @@ export default function AuctionPropertyOverview({ auction }) {
 
       {/* Inspection Schedule Section */}
       {auction?.inspectionSchedule?.length > 0 && (
-        <div className="pt-6 border-t border-[#E5E5E5] mt-6">
-          <h3 className="text-[18px] font-semibold text-[#000000] mb-4">Inspection Schedule</h3>
+        <div className="pt-6 border-t border-[#E5E5E5] dark:border-white/5 mt-6">
+          <h3 className="text-[18px] font-semibold text-[#000000] dark:text-[#F5F7F6] mb-4">Inspection Schedule</h3>
           <div className="flex flex-col gap-4">
             {auction.inspectionSchedule.map((schedule, index) => {
               const date = schedule.date ? new Date(schedule.date).toLocaleDateString('en-US', { weekday: 'long', year: 'numeric', month: 'long', day: 'numeric' }) : '';
               return (
-                <div key={index} className="bg-[#F9FAFB] border border-[#E5E5E5] rounded-xl p-4 flex flex-col gap-1">
+                <div key={index} className="bg-[#F9FAFB] dark:bg-[#101D33] border border-[#E5E5E5] dark:border-white/5 rounded-xl p-4 flex flex-col gap-1">
                   <div className="flex flex-col md:flex-row md:items-center gap-2">
-                    <span className="font-semibold text-[#222222] text-[15px]">{date}</span>
+                    <span className="font-semibold text-[#222222] dark:text-[#F5F7F6] text-[15px]">{date}</span>
                     {(schedule.startTime || schedule.endTime) && (
-                      <span className="text-[14px] text-[#666666] font-medium">
+                      <span className="text-[14px] text-[#666666] dark:text-[#B4BFBA] font-medium">
                         ({schedule.startTime || ''} {schedule.startTime && schedule.endTime ? '-' : ''} {schedule.endTime || ''})
                       </span>
                     )}
                   </div>
-                  {schedule.notes && <p className="text-[14px] text-[#666666] mt-1">{schedule.notes}</p>}
+                  {schedule.notes && <p className="text-[14px] text-[#666666] dark:text-[#B4BFBA] mt-1">{schedule.notes}</p>}
                 </div>
               )
             })}

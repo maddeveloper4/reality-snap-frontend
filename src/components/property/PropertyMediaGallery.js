@@ -29,7 +29,7 @@ export default function PropertyMediaGallery({ property, activeImageIndex, setAc
             const firstPhoto = property.media?.findIndex(m => m.type === 'image' || !m.url?.match(/\.(mp4|webm|mov|m4v|ogg|mkv)$/i));
             if (firstPhoto !== -1 && firstPhoto !== undefined) setActiveImageIndex(firstPhoto);
           }}
-          className={`flex items-center gap-2 text-[13px] font-extrabold pb-3 cursor-pointer transition-colors ${activeMediaTab === 'photos' ? 'text-[#1D293D] border-b-[3px] border-[#1D293D]' : 'text-[#626A78] hover:text-[#1D293D]'}`}
+          className={`flex items-center gap-2 text-[13px] font-extrabold pb-3 cursor-pointer transition-colors ${activeMediaTab === 'photos' ? 'text-[#1D293D] dark:text-[#F5F7F6] border-b-[3px] border-[#1D293D] dark:border-[#F5F7F6]' : 'text-[#626A78] dark:text-[#B4BFBA] hover:text-[#1D293D] dark:hover:text-[#F5F7F6]'}`}
         >
           <Box size={16} /> Photos ({property.media?.filter(m => m.type === 'image' || !m.url?.match(/\.(mp4|webm|mov|m4v|ogg|mkv)$/i)).length || 0})
         </div>
@@ -39,14 +39,14 @@ export default function PropertyMediaGallery({ property, activeImageIndex, setAc
             const firstVideo = property.media?.findIndex(m => m.type === 'video' || m.url?.match(/\.(mp4|webm|mov|m4v|ogg|mkv)$/i));
             if (firstVideo !== -1 && firstVideo !== undefined) setActiveImageIndex(firstVideo);
           }}
-          className={`flex items-center gap-2 text-[13px] font-extrabold pb-3 cursor-pointer transition-colors ${activeMediaTab === 'videos' ? 'text-[#1D293D] border-b-[3px] border-[#1D293D]' : 'text-[#626A78] hover:text-[#1D293D]'}`}
+          className={`flex items-center gap-2 text-[13px] font-extrabold pb-3 cursor-pointer transition-colors ${activeMediaTab === 'videos' ? 'text-[#1D293D] dark:text-[#F5F7F6] border-b-[3px] border-[#1D293D] dark:border-[#F5F7F6]' : 'text-[#626A78] dark:text-[#B4BFBA] hover:text-[#1D293D] dark:hover:text-[#F5F7F6]'}`}
         >
           <Box size={16} /> Video ({property.media?.filter(m => m.type === 'video' || m.url?.match(/\.(mp4|webm|mov|m4v|ogg|mkv)$/i)).length || 0})
         </div>
         {property.virtualTourUrl && (
           <div
             onClick={() => setActiveMediaTab('3d')}
-            className={`flex items-center gap-2 text-[13px] font-extrabold pb-3 cursor-pointer transition-colors ${activeMediaTab === '3d' ? 'text-[#1D293D] border-b-[3px] border-[#1D293D]' : 'text-[#626A78] hover:text-[#1D293D]'}`}
+            className={`flex items-center gap-2 text-[13px] font-extrabold pb-3 cursor-pointer transition-colors ${activeMediaTab === '3d' ? 'text-[#1D293D] dark:text-[#F5F7F6] border-b-[3px] border-[#1D293D] dark:border-[#F5F7F6]' : 'text-[#626A78] dark:text-[#B4BFBA] hover:text-[#1D293D] dark:hover:text-[#F5F7F6]'}`}
           >
             <Compass size={16} /> 3D Tour
           </div>
@@ -78,7 +78,7 @@ export default function PropertyMediaGallery({ property, activeImageIndex, setAc
                 return (
                   <div
                     key={idx}
-                    className={`shrink-0 w-20 h-20 sm:w-24 sm:h-24 md:w-[160px] md:h-[86px] rounded-[12px] md:rounded-[16px] overflow-hidden relative cursor-pointer shadow-sm group border-[2px] sm:border-[3px] transition-all snap-center ${isActive ? 'border-[#1D293D] scale-105' : 'border-transparent'}`}
+                    className={`shrink-0 w-20 h-20 sm:w-24 sm:h-24 md:w-[160px] md:h-[86px] rounded-[12px] md:rounded-[16px] overflow-hidden relative cursor-pointer shadow-sm group border-[2px] sm:border-[3px] transition-all snap-center ${isActive ? 'border-[#1D293D] dark:border-[#a3baf9] scale-105' : 'border-transparent'}`}
                     onClick={() => { if (originalIdx !== -1) setActiveImageIndex(originalIdx); }}
                   >
                     {img.type === 'video' || img.url?.match(/\.(mp4|webm|mov|m4v|ogg|mkv)$/i) ? (
