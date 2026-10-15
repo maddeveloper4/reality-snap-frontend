@@ -4,6 +4,7 @@ import { useRouter } from 'next/router';
 import Head from 'next/head';
 import { useAuth } from '@/context/AuthContext';
 import { propertyAPI, savedSearchAPI, searchAPI } from '@/services/api';
+import { timeAgo } from '@/utils/cn';
 import toast from 'react-hot-toast';
 import { CITY, HYDERABAD_LOCALITIES } from '@/utils/locations';
 import PropertyCard from '@/components/property/PropertyCard';
