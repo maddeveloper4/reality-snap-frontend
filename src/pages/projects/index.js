@@ -56,7 +56,7 @@ export default function ProjectsPage() {
     if (!router.isReady) return;
     setFilters((f) => ({
       ...f,
-      q: router.query.q || f.q,
+      q: router.query.search || router.query.q || f.q,
       city: router.query.city || f.city,
       locality: router.query.locality || f.locality,
       projectType: router.query.projectType || f.projectType,
@@ -72,7 +72,16 @@ export default function ProjectsPage() {
     setLoading(true);
     try {
       const activeFilters = overrideFilters || filters;
-      const params = Object.fromEntries(Object.entries({ ...activeFilters, page, limit: 12 }).filter(([_, v]) => v));
+      const searchVal = (activeFilters.search || activeFilters.q || '').trim();
+      const { q, search, ...restFilters } = activeFilters;
+      const params = Object.fromEntries(
+        Object.entries({
+          ...restFilters,
+          search: searchVal || undefined,
+          page,
+          limit: 12,
+        }).filter(([_, v]) => v !== undefined && v !== null && v !== '')
+      );
       const { data } = await projectAPI.getAll(params);
       setProjects(data.data);
       setTotalPages(data.meta?.totalPages || 1);
@@ -112,6 +121,7 @@ export default function ProjectsPage() {
                   placeholder="Search by location..." 
                   value={filters.q} 
                   onChange={(e) => setFilters({ ...filters, q: e.target.value })} 
+                  onKeyDown={(e) => { if (e.key === 'Enter') fetchProjects(); }}
                   className="w-full outline-none text-[15px] font-medium text-[#1D293D] dark:text-[#F5F7F6] bg-transparent placeholder-slate-400"
                 />
               </div>

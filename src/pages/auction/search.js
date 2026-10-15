@@ -18,7 +18,19 @@ export default function AuctionSearchPage() {
     const fetchAuctions = async () => {
       setLoading(true);
       try {
-        const params = { ...router.query, page, limit: 12 };
+        const queryParams = { ...router.query };
+        const priceRange = queryParams.priceRange || queryParams.price;
+        if (priceRange && !queryParams.minPrice && !queryParams.maxPrice) {
+          if (priceRange === '0-50') { queryParams.minPrice = 0; queryParams.maxPrice = 5000000; }
+          else if (priceRange === '50-100') { queryParams.minPrice = 5000000; queryParams.maxPrice = 10000000; }
+          else if (priceRange === '100-300') { queryParams.minPrice = 10000000; queryParams.maxPrice = 30000000; }
+          else if (priceRange === '300-500') { queryParams.minPrice = 30000000; queryParams.maxPrice = 50000000; }
+          else if (priceRange === '500+') { queryParams.minPrice = 50000000; }
+        }
+        delete queryParams.priceRange;
+        delete queryParams.price;
+
+        const params = { ...queryParams, page, limit: 12 };
         const res = await auctionAPI.getAll(params);
         let data = Array.isArray(res.data?.data) ? res.data.data : [];
         setTotalPages(res.data?.meta?.totalPages || 1);

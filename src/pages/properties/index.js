@@ -35,9 +35,11 @@ export default function PropertiesPage() {
     propertyType: '',
     locality: '',
     search: '',
-    minPrice: '', maxPrice: '', bedrooms: '', furnishing: '',
+    minPrice: '', maxPrice: '', bedrooms: '', bathrooms: '', furnishing: '',
     possessionStatus: '', isVerified: '', sort: 'views', page: 1,
     nearLat: '', nearLng: '', radiusKm: '', city: '',
+    minAreaSqFt: '', maxAreaSqFt: '',
+    reraApproved: false, bhkType: '', furnishingStatus: '',
   });
   const [frequentSearches, setFrequentSearches] = useState(null);
   const [isSearchFocused, setIsSearchFocused] = useState(false);
@@ -112,6 +114,15 @@ export default function PropertiesPage() {
       locality: router.query.locality || router.query.city || f.locality,
       sort: qSort || f.sort,
       search: router.query.search || f.search,
+      isVerified: router.query.isVerified !== undefined ? router.query.isVerified : f.isVerified,
+      furnishing: router.query.furnishing || f.furnishing,
+      possessionStatus: router.query.possessionStatus || f.possessionStatus,
+      bedrooms: router.query.bedrooms || f.bedrooms,
+      bathrooms: router.query.bathrooms || f.bathrooms,
+      minAreaSqFt: router.query.minAreaSqFt || f.minAreaSqFt,
+      maxAreaSqFt: router.query.maxAreaSqFt || f.maxAreaSqFt,
+      minPrice: router.query.minPrice || f.minPrice,
+      maxPrice: router.query.maxPrice || f.maxPrice,
     }));
     setReady(true);
   }, [router.isReady, router.query]);
@@ -128,7 +139,51 @@ export default function PropertiesPage() {
   const fetchProperties = async (currentFilters = filters, currentPolygon = polygonPoints) => {
     setLoading(true);
     try {
-      const { sort, page, city, ...rest } = currentFilters;
+      const { sort, page, city, ...rest } = { ...currentFilters };
+
+      // Map verified filter from reraApproved or isVerified
+      if (rest.reraApproved || rest.isVerified === 'true' || rest.isVerified === true) {
+        rest.isVerified = true;
+      } else if (rest.isVerified === 'false' || rest.isVerified === false) {
+        rest.isVerified = false;
+      }
+      delete rest.reraApproved;
+
+      // Map furnishing from furnishingStatus if not already defined
+      if (rest.furnishingStatus && !rest.furnishing) {
+        rest.furnishing = rest.furnishingStatus.toLowerCase();
+      }
+      if (rest.furnishing) {
+        rest.furnishing = rest.furnishing.toLowerCase();
+      }
+      delete rest.furnishingStatus;
+
+      // Map bedrooms from bhkType if not already defined
+      if (rest.bhkType && !rest.bedrooms) {
+        if (rest.bhkType.includes('1')) rest.bedrooms = 1;
+        else if (rest.bhkType.includes('2')) rest.bedrooms = 2;
+        else if (rest.bhkType.includes('3+')) rest.bedrooms = 4;
+        else if (rest.bhkType.includes('3')) rest.bedrooms = 3;
+      }
+      delete rest.bhkType;
+
+      // Strip non-backend schema keys
+      delete rest.saleType;
+      delete rest.propertyAge;
+      delete rest.amenities;
+
+      // Handle area filters
+      if (rest.minAreaSqFt !== undefined && rest.minAreaSqFt !== '') {
+        const minArea = Number(rest.minAreaSqFt);
+        if (minArea > 0) rest.minAreaSqFt = minArea;
+        else delete rest.minAreaSqFt;
+      }
+      if (rest.maxAreaSqFt !== undefined && rest.maxAreaSqFt !== '') {
+        const maxArea = Number(rest.maxAreaSqFt);
+        if (maxArea < 10000 && maxArea > 0) rest.maxAreaSqFt = maxArea;
+        else delete rest.maxAreaSqFt;
+      }
+
       if (Number(rest.maxPrice) >= 150000000) {
         delete rest.maxPrice;
       }
