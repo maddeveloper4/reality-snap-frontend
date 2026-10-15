@@ -341,7 +341,10 @@ export default function VendorsPage() {
                 <div className="w-full md:w-44 relative px-2 h-[53px] flex items-center" ref={ratingRef}>
                   <div
                     className="w-full h-full flex items-center justify-between px-3 cursor-pointer"
-                    onClick={() => setIsRatingOpen(!isRatingOpen)}
+                    onClick={() => {
+                      setIsRatingOpen(!isRatingOpen);
+                      setIsSearchSpecOpen(false);
+                    }}
                   >
                     <span className="text-sm font-medium text-[#1D293D] dark:text-[#F5F7F6] truncate">
                       {rating ? `${rating} Stars & Up` : 'Rating'}
@@ -372,7 +375,10 @@ export default function VendorsPage() {
                 <div className="w-full md:w-52 relative px-2 h-[53px] flex items-center" ref={searchSpecRef}>
                   <div
                     className="w-full h-full px-3 flex items-center justify-between cursor-pointer"
-                    onClick={() => setIsSearchSpecOpen(!isSearchSpecOpen)}
+                    onClick={() => {
+                      setIsSearchSpecOpen(!isSearchSpecOpen);
+                      setIsRatingOpen(false);
+                    }}
                   >
                     <span className="text-sm font-medium text-[#1D293D] dark:text-[#F5F7F6] truncate">
                       {searchSpec || 'Specialization'}
