@@ -2,7 +2,9 @@ import { z } from 'zod';
 
 export const VENDOR_CATEGORIES = [
   'interior_design',
+  'interiors',
   'legal_advisory',
+  'legal_analysis',
   'architecture',
   'home_loans',
   'cleaning',
@@ -15,10 +17,13 @@ export const VENDOR_CATEGORIES = [
   'home_vastu',
   'property_management',
   'landscaping',
+  'decor',
+  'flooring_tiles',
   'general_maintenance',
 ] as const;
 
 export const VendorCategoryEnum = z.enum(VENDOR_CATEGORIES);
+
 
 /**
  * Validates vendor account registration (credentials).

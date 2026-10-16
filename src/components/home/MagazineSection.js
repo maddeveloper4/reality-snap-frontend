@@ -2,31 +2,32 @@ import React, { useState, useEffect } from 'react';
 import Link from 'next/link';
 import ImageWithFallback from '@/components/common/ImageWithFallback';
 import { magazineAPI } from '@/services/api';
+import { FALLBACK_ARTICLES } from '@/utils/magazineFallbacks';
 
 const categories = [
   { id: '', name: 'All' },
+  { id: 'magazine_edition', name: 'Magazine WebBook' },
   { id: 'news', name: 'News' },
   { id: 'market_trends', name: 'Market Reports' },
   { id: 'buying_guide', name: 'Buyer Guides' },
-  { id: 'magazine_edition', name: 'Magazine Editions' },
 ];
 
 export default function MagazineSection({ articles: initialArticles = [] }) {
   const [activeCategory, setActiveCategory] = useState('');
-  const [articles, setArticles] = useState(initialArticles);
+  const [articles, setArticles] = useState(initialArticles.length > 0 ? initialArticles : FALLBACK_ARTICLES);
   const [loading, setLoading] = useState(false);
   const [currentPage, setCurrentPage] = useState(0);
 
   // Update articles if initialArticles changes (e.g. from SSR/parent fetch)
   useEffect(() => {
     if (activeCategory === '') {
-      setArticles(initialArticles);
+      setArticles(initialArticles.length > 0 ? initialArticles : FALLBACK_ARTICLES);
     }
   }, [initialArticles]);
 
   useEffect(() => {
     if (activeCategory === '' && initialArticles.length > 0) {
-      setArticles(initialArticles); // Restore initial articles if 'All' is selected again
+      setArticles(initialArticles);
       return;
     }
 
@@ -36,9 +37,18 @@ export default function MagazineSection({ articles: initialArticles = [] }) {
         const params = { limit: 9, status: 'published' };
         if (activeCategory) params.category = activeCategory;
         const res = await magazineAPI.getAll(params);
-        setArticles(res.data?.data || []);
+        if (res.data?.data && res.data.data.length > 0) {
+          setArticles(res.data.data);
+        } else {
+          let filtered = FALLBACK_ARTICLES;
+          if (activeCategory) filtered = filtered.filter(a => a.category === activeCategory);
+          setArticles(filtered.length > 0 ? filtered : FALLBACK_ARTICLES);
+        }
       } catch (err) {
-        console.error(err);
+        console.warn('Using fallback magazine articles');
+        let filtered = FALLBACK_ARTICLES;
+        if (activeCategory) filtered = filtered.filter(a => a.category === activeCategory);
+        setArticles(filtered.length > 0 ? filtered : FALLBACK_ARTICLES);
       } finally {
         setLoading(false);
       }

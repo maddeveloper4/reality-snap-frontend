@@ -53,22 +53,22 @@ export default function BuildersPage() {
       <div className="bg-white dark:bg-[var(--rt-bg-page)] min-h-screen pb-20">
 
         <div className="w-full">
-          {/* Hero Section */}
-          <div className="relative w-full h-[280px] md:h-[320px] overflow-hidden flex flex-col items-center justify-center">
+          {/* Hero Section (Generous screen-covering height) */}
+          <div className="relative w-full min-h-[540px] md:min-h-[580px] py-16 md:py-20 overflow-hidden flex flex-col items-center justify-center">
             <div className="absolute inset-0">
               <img src="https://real-estate-marketplace-uploads.s3.ap-south-1.amazonaws.com/static-assets/images/banners/builders-hero.jpg" alt="Builders Hero" className="w-full h-full object-cover" onError={(e) => { e.target.onerror = null; e.target.src = 'https://placehold.co/1200x500/e2e8f0/64748b?text=Builders'; }} />
             </div>
             <div className="absolute inset-0 pointer-events-none" style={{ backgroundColor: 'rgba(0, 44, 27, 0.43)' }}></div>
 
             <div className="relative z-40 text-center px-4 w-full flex flex-col items-center">
-              <h1 className="text-3xl md:text-5xl font-bold text-white mb-2 drop-shadow-md leading-tight">Builder Directory</h1>
-              <p className="text-sm md:text-base text-white/90 drop-shadow-sm max-w-3xl leading-relaxed mb-4">
+              <h1 className="text-3xl md:text-5xl font-bold text-white mb-3 drop-shadow-md leading-tight">Builder Directory</h1>
+              <p className="text-sm md:text-base text-white/90 drop-shadow-sm max-w-3xl leading-relaxed mb-6">
                 Research verified builder profiles with completed, ongoing, and upcoming projects. Check RERA credentials and buyer reviews before investing.
               </p>
 
               {/* Integrated Search Bar */}
               <FloatingSearchBar>
-              <form onSubmit={(e) => { e.preventDefault(); setPage(1); fetchBuilders(); }} className="bg-white dark:bg-[#14223A] p-[24px] rounded-[16px] shadow-lg w-full max-w-[896px] flex flex-col md:flex-row items-center gap-4 mt-8">
+              <form onSubmit={(e) => { e.preventDefault(); setPage(1); fetchBuilders(); }} className="bg-white dark:bg-[#14223A] p-4 md:p-[20px] rounded-[16px] shadow-lg w-full max-w-[896px] flex flex-col md:flex-row items-center gap-4 mt-2">
 
                 {/* Inputs Container */}
                 <div className="flex-1 flex items-center border border-slate-300 dark:border-white/5 rounded-[8px] h-[54px] w-full">
@@ -117,7 +117,32 @@ export default function BuildersPage() {
         </div>
 
         {/* Top Builders Grid */}
-        <div className="w-full pl-4 md:pl-6 pr-4 md:pr-24 lg:pr-28 mt-12">
+        <div className="w-full pl-4 md:pl-6 pr-4 md:pr-24 lg:pr-28 mt-10">
+
+          {/* Platform Quick Tools Hub */}
+          <div className="mb-8 flex items-center gap-2 overflow-x-auto pb-2 custom-scrollbar">
+            <span className="text-xs font-bold text-slate-400 uppercase tracking-wider shrink-0 mr-1">Platform Tools:</span>
+            <Link href="/ai/valuation" className="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-full text-xs font-bold bg-white dark:bg-[#14223A] border border-slate-200 dark:border-white/10 hover:border-[#0E9B00] text-slate-700 dark:text-slate-200 transition-colors shrink-0 shadow-sm">
+              <span className="w-2 h-2 rounded-full bg-[#0E9B00]"></span>
+              AI Valuation & Scoring
+            </Link>
+            <Link href="/auction" className="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-full text-xs font-bold bg-white dark:bg-[#14223A] border border-slate-200 dark:border-white/10 hover:border-[#0E9B00] text-slate-700 dark:text-slate-200 transition-colors shrink-0 shadow-sm">
+              Bank Auctions
+            </Link>
+            <Link href="/brokers" className="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-full text-xs font-bold bg-white dark:bg-[#14223A] border border-slate-200 dark:border-white/10 hover:border-[#0E9B00] text-slate-700 dark:text-slate-200 transition-colors shrink-0 shadow-sm">
+              Verified Agents
+            </Link>
+            <Link href="/ai/emi-calculator" className="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-full text-xs font-bold bg-white dark:bg-[#14223A] border border-slate-200 dark:border-white/10 hover:border-[#0E9B00] text-slate-700 dark:text-slate-200 transition-colors shrink-0 shadow-sm">
+              Home Loan EMI
+            </Link>
+            <Link href="/compare" className="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-full text-xs font-bold bg-white dark:bg-[#14223A] border border-slate-200 dark:border-white/10 hover:border-[#0E9B00] text-slate-700 dark:text-slate-200 transition-colors shrink-0 shadow-sm">
+              Compare Properties
+            </Link>
+            <Link href="/post-requirement?purpose=sell" className="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-full text-xs font-bold bg-[#ECFCE6] dark:bg-emerald-950/40 border border-[#0E9B00]/30 text-[#0E9B00] dark:text-[#0FB500] hover:bg-[#0E9B00] hover:text-white transition-colors shrink-0 shadow-sm">
+              Sell Property
+            </Link>
+          </div>
+
           <h2 className="text-[22px] font-bold text-[#091638] dark:text-[#F5F7F6] mb-6">Top Builders</h2>
 
           {loading ? (

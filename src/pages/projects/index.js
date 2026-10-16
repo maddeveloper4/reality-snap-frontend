@@ -94,23 +94,23 @@ export default function ProjectsPage() {
 
   return (
     <>
-      {/* Hero */}
-      <div className="relative overflow-hidden mb-12 h-[700px] w-full flex flex-col items-center justify-center text-center p-6 shadow-sm">
+      {/* Hero (Generous screen-covering height) */}
+      <div className="relative overflow-hidden mb-12 min-h-[560px] md:min-h-[600px] py-16 md:py-20 w-full flex flex-col items-center justify-center text-center p-4 md:p-6 shadow-sm">
         <div
           className="absolute inset-0 bg-cover bg-center z-0"
           style={{ backgroundImage: "url('https://real-estate-marketplace-uploads.s3.ap-south-1.amazonaws.com/static-assets/images/projects-hero.jpg')" }}
         />
         <div className="absolute inset-0 bg-slate-900/40 z-10" />
 
-        <div className="relative z-20 w-full mt-4">
-          <h1 className="text-4xl md:text-[64px] leading-[64px] font-bold text-white mb-6 drop-shadow-md">Explore Our Projects</h1>
-          <p className="text-[17px] font-medium leading-[17px] text-white max-w-[823px] mx-auto mb-[42px] drop-shadow-md">
+        <div className="relative z-20 w-full">
+          <h1 className="text-3xl md:text-5xl font-bold text-white mb-3 drop-shadow-md leading-tight">Explore Our Projects</h1>
+          <p className="text-sm md:text-base font-medium text-white/90 max-w-[823px] mx-auto mb-6 drop-shadow-md leading-relaxed">
             Explore under-construction and upcoming residential and commercial developments with RERA details, floor plans, and AI investment reports.
           </p>
 
           {/* Search Bar Container */}
           <FloatingSearchBar>
-            <div className="bg-white dark:bg-[#14223A] rounded-2xl p-6 flex flex-col md:flex-row items-center shadow-[0_8px_30px_rgb(0,0,0,0.12)] w-full max-w-[769px] mx-auto gap-4 h-auto md:h-[102px]">
+            <div className="bg-white dark:bg-[#14223A] rounded-2xl p-3 md:p-4 flex flex-col md:flex-row items-center shadow-[0_8px_30px_rgb(0,0,0,0.12)] w-full max-w-[769px] mx-auto gap-3 md:gap-4 h-auto">
 
               {/* Inputs Group */}
               <div className="flex-1 w-full h-[54px] flex items-center border border-slate-200 dark:border-white/5 rounded-xl overflow-hidden">
@@ -135,6 +135,7 @@ export default function ProjectsPage() {
                     <option value="" className="text-slate-800">Property type</option>
                     <option value="residential" className="text-slate-800">Residential</option>
                     <option value="commercial" className="text-slate-800">Commercial</option>
+                    <option value="builder_floor" className="text-slate-800">Builder Floor</option>
                     <option value="mixed" className="text-slate-800">Mixed</option>
                   </select>
                   <div className="absolute right-4 top-1/2 -translate-y-1/2 pointer-events-none text-[#626A78] dark:text-[#B4BFBA] z-0">
@@ -155,6 +156,30 @@ export default function ProjectsPage() {
       </div>
 
       <div className="w-full pl-6 pr-[78px] pb-8">
+
+        {/* Platform Quick Tools Hub */}
+        <div className="mb-8 flex items-center gap-2 overflow-x-auto pb-2 custom-scrollbar">
+          <span className="text-xs font-bold text-slate-400 uppercase tracking-wider shrink-0 mr-1">Platform Tools:</span>
+          <Link href="/ai/valuation" className="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-full text-xs font-bold bg-white dark:bg-[#14223A] border border-slate-200 dark:border-white/10 hover:border-[#0E9B00] text-slate-700 dark:text-slate-200 transition-colors shrink-0 shadow-sm">
+            <span className="w-2 h-2 rounded-full bg-[#0E9B00]"></span>
+            AI Valuation & Scoring
+          </Link>
+          <Link href="/auction" className="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-full text-xs font-bold bg-white dark:bg-[#14223A] border border-slate-200 dark:border-white/10 hover:border-[#0E9B00] text-slate-700 dark:text-slate-200 transition-colors shrink-0 shadow-sm">
+            Bank Auctions
+          </Link>
+          <Link href="/brokers" className="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-full text-xs font-bold bg-white dark:bg-[#14223A] border border-slate-200 dark:border-white/10 hover:border-[#0E9B00] text-slate-700 dark:text-slate-200 transition-colors shrink-0 shadow-sm">
+            Verified Agents
+          </Link>
+          <Link href="/ai/emi-calculator" className="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-full text-xs font-bold bg-white dark:bg-[#14223A] border border-slate-200 dark:border-white/10 hover:border-[#0E9B00] text-slate-700 dark:text-slate-200 transition-colors shrink-0 shadow-sm">
+            Home Loan EMI
+          </Link>
+          <Link href="/compare" className="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-full text-xs font-bold bg-white dark:bg-[#14223A] border border-slate-200 dark:border-white/10 hover:border-[#0E9B00] text-slate-700 dark:text-slate-200 transition-colors shrink-0 shadow-sm">
+            Compare Properties
+          </Link>
+          <Link href="/post-requirement?purpose=sell" className="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-full text-xs font-bold bg-[#ECFCE6] dark:bg-emerald-950/40 border border-[#0E9B00]/30 text-[#0E9B00] dark:text-[#0FB500] hover:bg-[#0E9B00] hover:text-white transition-colors shrink-0 shadow-sm">
+            Sell Property
+          </Link>
+        </div>
 
         {/* Project Grid */}
         {loading ? (

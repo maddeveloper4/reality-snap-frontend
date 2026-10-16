@@ -4,7 +4,7 @@ import Link from 'next/link';
 
 export default function ExplorePlatformSection() {
   return (
-    <div className="py-20 max-w-[1440px] mx-auto px-4 lg:px-20">
+    <div suppressHydrationWarning className="py-20 max-w-[1440px] mx-auto px-4 lg:px-20">
       <div className="text-center mb-12">
         <h2 className="text-[28px] md:text-[32px] font-extrabold mb-2" style={{ color: 'var(--rt-text-primary)' }}>Explore Our Platform</h2>
       </div>
@@ -39,27 +39,28 @@ export default function ExplorePlatformSection() {
         </Link>
 
         {/* Right Stacked Cards */}
-        <div className="flex-1 flex flex-col gap-4">
+        <div suppressHydrationWarning className="flex-1 flex flex-col gap-4">
           {[
             { href: '/brokers', img: 'explore-brokers.png', title: 'Verified Agents', desc: 'Connect with verified real estate agents, browse active listings, and get expert guidance.' },
             { href: '/auction', img: 'explore-auction.png', title: 'Auction Properties', desc: 'Discover verified bank and DRT auction properties. Find high-value investment opportunities...' },
-            { href: '/ai/affordability', img: 'explore-ai.png', title: 'AI Scoring & Insights', desc: 'Make smarter property decisions with AI insights. Analyze every property with data-driven confidence.' },
+            { href: '/ai/valuation', img: 'explore-ai.png', title: 'AI Scoring & Insights', desc: 'Make smarter property decisions with AI insights. Fair market valuation, investment scoring, and rental forecast.' },
           ].map(item => (
             <Link
               key={item.href}
               href={item.href}
+              suppressHydrationWarning
               className="rounded-[24px] p-3 flex items-center justify-between hover:-translate-y-1 transition-transform group flex-1"
               style={{ background: 'var(--rt-bg-card)', border: '1px solid var(--rt-border)' }}
             >
-              <div className="flex items-center gap-5">
+              <div suppressHydrationWarning className="flex items-center gap-5">
                 <img
                   src={`https://real-estate-marketplace-uploads.s3.ap-south-1.amazonaws.com/static-assets/images/${item.img}`}
                   alt={item.title}
                   className="w-[132px] h-[120px] rounded-[16px] object-cover flex-shrink-0"
                 />
-                <div>
-                  <h3 className="text-[17px] font-bold mb-1" style={{ color: 'var(--rt-text-primary)' }}>{item.title}</h3>
-                  <p className="text-[13px] leading-snug max-w-[280px] line-clamp-2" style={{ color: 'var(--rt-text-secondary)' }}>{item.desc}</p>
+                <div suppressHydrationWarning>
+                  <h3 suppressHydrationWarning className="text-[17px] font-bold mb-1" style={{ color: 'var(--rt-text-primary)' }}>{item.title}</h3>
+                  <p suppressHydrationWarning className="text-[13px] leading-snug max-w-[280px] line-clamp-2" style={{ color: 'var(--rt-text-secondary)' }}>{item.desc}</p>
                 </div>
               </div>
               <span className="hidden md:block text-2xl font-light pr-4 transition-colors" style={{ color: 'var(--rt-text-tertiary)' }}>›</span>
@@ -94,19 +95,42 @@ export default function ExplorePlatformSection() {
       </div>
 
       {/* Quick Tools & Decision Engine Bar */}
-      <div className="mt-14 p-6 sm:p-8 rounded-[24px] bg-slate-50 dark:bg-[#14223A] border border-slate-200 dark:border-white/10 max-w-5xl mx-auto">
+      <div className="mt-14 p-6 sm:p-8 rounded-[24px] bg-slate-50 dark:bg-[#14223A] border border-slate-200 dark:border-white/10 max-w-6xl mx-auto">
         <div className="flex flex-col md:flex-row md:items-center justify-between gap-4 mb-6">
           <div>
-            <h3 className="text-lg font-bold text-slate-900 dark:text-white">Smart Decision Tools</h3>
-            <p className="text-xs text-slate-500 dark:text-[#B4BFBA]">Analyze loans, evaluate market rates, and compare listings with 1-click.</p>
+            <h3 className="text-lg font-bold text-slate-900 dark:text-white">Smart Decision & Market Tools</h3>
+            <p className="text-xs text-slate-500 dark:text-[#B4BFBA]">Analyze loans, run AI valuations, evaluate market growth, and compare listings with 1-click.</p>
           </div>
-          <Link href="/post-requirement" className="inline-flex items-center gap-1.5 px-4 py-2 rounded-xl bg-[#0E9B00] hover:bg-[#0c8500] text-white text-xs font-bold transition-all shadow-sm w-fit">
-            <span>Post Requirement</span>
-            <span>→</span>
-          </Link>
+          <div className="flex items-center gap-2">
+            <Link href="/post-requirement?purpose=sell" className="inline-flex items-center gap-1.5 px-4 py-2 rounded-xl bg-slate-200 dark:bg-white/10 hover:bg-slate-300 dark:hover:bg-white/15 text-slate-800 dark:text-white text-xs font-bold transition-all shadow-sm w-fit">
+              <span>Sell Property</span>
+            </Link>
+            <Link href="/post-requirement" className="inline-flex items-center gap-1.5 px-4 py-2 rounded-xl bg-[#0E9B00] hover:bg-[#0c8500] text-white text-xs font-bold transition-all shadow-sm w-fit">
+              <span>Post Requirement</span>
+              <span>→</span>
+            </Link>
+          </div>
         </div>
 
-        <div className="grid grid-cols-1 sm:grid-cols-3 gap-4">
+        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
+          <Link
+            href="/ai/valuation"
+            className="p-4 rounded-2xl bg-white dark:bg-white/5 border border-slate-200 dark:border-white/10 hover:border-[#0E9B00] transition-all group flex flex-col justify-between"
+          >
+            <div>
+              <span className="text-xs font-bold text-[#0E9B00] uppercase tracking-wider block mb-1">AI Intelligence</span>
+              <h4 className="text-sm font-bold text-slate-900 dark:text-white mb-1 group-hover:text-[#0E9B00] transition-colors">
+                AI Valuation & Scoring
+              </h4>
+              <p className="text-xs text-slate-500 dark:text-[#B4BFBA] leading-relaxed">
+                Fair market value, 0-100 investment score, 5-year growth, and rental yield.
+              </p>
+            </div>
+            <span className="text-xs font-semibold text-[#0E9B00] mt-3 inline-flex items-center gap-1">
+              Run AI Report →
+            </span>
+          </Link>
+
           <Link
             href="/ai/emi-calculator"
             className="p-4 rounded-2xl bg-white dark:bg-white/5 border border-slate-200 dark:border-white/10 hover:border-[#0E9B00] transition-all group flex flex-col justify-between"
@@ -148,7 +172,7 @@ export default function ExplorePlatformSection() {
             className="p-4 rounded-2xl bg-white dark:bg-white/5 border border-slate-200 dark:border-white/10 hover:border-[#0E9B00] transition-all group flex flex-col justify-between"
           >
             <div>
-              <span className="text-xs font-bold text-[#0E9B00] uppercase tracking-wider block mb-1">Design System</span>
+              <span className="text-xs font-bold text-[#0E9B00] uppercase tracking-wider block mb-1">Brand Identity</span>
               <h4 className="text-sm font-bold text-slate-900 dark:text-white mb-1 group-hover:text-[#0E9B00] transition-colors">
                 Reality Snap Logo Options
               </h4>

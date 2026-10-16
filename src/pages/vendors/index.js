@@ -7,6 +7,8 @@ import { useAuth } from '@/context/AuthContext';
 import toast from 'react-hot-toast';
 import { CITY } from '@/utils/locations';
 import FloatingSearchBar from '@/components/common/FloatingSearchBar';
+import { getCategoryName, normalizeVendorCategory } from '@/utils/dashboardNav';
+import { getImageUrl } from '@/utils/media';
 
 const CustomHomeIcon = () => (
   <svg width="60" height="60" viewBox="0 0 60 60" fill="none" xmlns="http://www.w3.org/2000/svg">
@@ -268,7 +270,7 @@ export default function VendorsPage() {
     setLoading(true);
     try {
       const params = { city: CITY, limit: 12, page };
-      if (selectedCategory) params.category = selectedCategory;
+      if (selectedCategory) params.category = normalizeVendorCategory(selectedCategory) || selectedCategory;
       if (search) params.search = search;
       if (rating) params.rating = rating;
       if (selectedLocations.length > 0) {
@@ -280,7 +282,7 @@ export default function VendorsPage() {
       } else if (searchSpec) {
         params.specializations = [searchSpec];
       }
-      if (minPrice !== 50000 || maxPrice !== 1000000) {
+      if (minPrice > 0 || maxPrice < 50000000) {
         params.minPrice = minPrice;
         params.maxPrice = maxPrice;
       }
@@ -303,17 +305,17 @@ export default function VendorsPage() {
 
       <div className="bg-[#F4F6F9] dark:bg-[#0B162B] min-h-screen pb-20 relative">
 
-        {/* Hero Section */}
-        <div className="relative w-full min-h-[300px] md:min-h-[340px] py-10 flex flex-col items-center justify-center z-30 overflow-visible">
+        {/* Hero Section (Generous screen-covering height) */}
+        <div className="relative w-full min-h-[540px] md:min-h-[580px] py-16 md:py-20 flex flex-col items-center justify-center z-30 overflow-hidden">
           <div className="absolute inset-0 overflow-hidden pointer-events-none">
-            <img src="https://real-estate-marketplace-uploads.s3.ap-south-1.amazonaws.com/static-assets/images/banners/vendors-bg.png" alt="Vendors Hero" className="w-full h-full object-cover" onError={(e) => { e.target.onerror = null; e.target.src = 'https://via.placeholder.com/1200x500'; }} />
-            <div className="absolute inset-0" style={{ backgroundColor: 'rgba(0, 44, 27, 0.43)' }}></div>
+            <img src="https://real-estate-marketplace-uploads.s3.ap-south-1.amazonaws.com/static-assets/images/banners/vendors-bg.png" alt="Vendors Hero" className="w-full h-full object-cover" onError={(e) => { e.target.onerror = null; e.target.src = 'https://images.unsplash.com/photo-1581578731548-c64695cc6952?w=1600&q=80'; }} />
+            <div className="absolute inset-0" style={{ backgroundColor: 'rgba(0, 44, 27, 0.45)' }}></div>
           </div>
 
           <div className="relative z-40 text-center px-4 w-full max-w-5xl flex flex-col items-center">
-            <h1 className="text-3xl md:text-5xl font-bold text-white mb-2 drop-shadow-md">Vendors</h1>
+            <h1 className="text-3xl md:text-5xl font-bold text-white mb-3 drop-shadow-md">Vendors & Home Services</h1>
             <p className="text-sm md:text-base text-white/90 drop-shadow mb-6 max-w-2xl leading-relaxed">
-              Connect with trusted property-related vendors in Hyderabad across 7 categories. From interiors to property management, find the right professional for your needs.
+              Connect with verified property-related service providers in Hyderabad. From interiors and legal due diligence to decor and turnkey construction.
             </p>
 
             {/* Integrated Search Bar */}
@@ -327,7 +329,7 @@ export default function VendorsPage() {
                     type="text"
                     value={search}
                     onChange={(e) => setSearch(e.target.value)}
-                    placeholder="Search by location"
+                    placeholder="Search by location, service, or vendor name"
                     className="w-full bg-transparent text-sm focus:outline-none pl-8 pr-10 h-full text-[#1D293D] dark:text-[#F5F7F6] placeholder-slate-400"
                   />
                   {search && (
@@ -409,7 +411,7 @@ export default function VendorsPage() {
 
                 {/* Search Button */}
                 <div className="p-2 w-full md:w-auto shrink-0 flex gap-2">
-                  <button type="submit" className="flex-1 md:w-auto px-8 py-2.5 bg-transparent border-2 border-[#0E9B00] text-[#0E9B00] font-bold rounded-lg hover:bg-[#ECFCE6] dark:hover:bg-[#0E9B00]/20 transition-colors flex items-center justify-center gap-2">
+                  <button type="submit" className="flex-1 md:w-auto px-8 py-2.5 bg-[#0E9B00] text-white font-bold rounded-lg hover:bg-[#0C8500] transition-colors flex items-center justify-center gap-2 shadow">
                     <Search size={18} /> Search
                   </button>
                 </div>
@@ -421,33 +423,33 @@ export default function VendorsPage() {
         {/* Content Wrapper */}
         <div className="relative z-10 w-full flex flex-col">
 
-          {/* Categories Grid */}
-          <div className="w-full bg-[#F4F6F9] dark:bg-[#0B162B] relative z-10 pt-8">
-            <div className="max-w-[1248px] mx-auto px-4 w-full">
+          {/* Categories Grid (Redesigned with sleek modern aesthetics) */}
+          <div className="w-full bg-[#F4F6F9] dark:bg-[#0B162B] relative z-10 pt-8 pb-4">
+            <div className="max-w-[1320px] mx-auto px-4 w-full">
 
-              <div className="w-full mb-12">
-                <div className="grid grid-cols-3 sm:grid-cols-4 md:grid-cols-5 gap-3 sm:gap-4 md:gap-5 w-full">
+              <div className="w-full mb-10">
+                <div className="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-5 gap-3.5 sm:gap-4 w-full">
                   {categories.map((cat, i) => (
                     <button
                       key={cat.id || 'all'}
                       onClick={() => setSelectedCategory(cat.id)}
-                      className={`group flex flex-col items-center justify-center text-center transition-all duration-200 rounded-[22px] p-3 sm:p-4 h-[110px] sm:h-[130px] md:h-[143px] ${
+                      className={`group flex flex-col items-center justify-center text-center transition-all duration-300 rounded-2xl p-4 min-h-[125px] sm:min-h-[135px] relative overflow-hidden ${
                         selectedCategory === cat.id
-                          ? 'bg-[#ECFCE6] dark:bg-[#0E9B00]/15 border-2 border-[#0E9B00] shadow-[0_4px_24px_rgba(14,155,0,0.22)] ring-2 ring-[#0E9B00]/20'
-                          : 'bg-white dark:bg-[#111E36]/90 backdrop-blur-md border border-slate-200 dark:border-white/10 hover:border-[#0E9B00]/60 dark:hover:border-[#0E9B00]/60 shadow-sm hover:shadow-lg dark:hover:shadow-[0_8px_24px_rgba(0,0,0,0.4)] hover:-translate-y-0.5'
+                          ? 'bg-gradient-to-b from-[#ECFCE6] to-white dark:from-[#0E9B00]/25 dark:to-[#15243E] border-2 border-[#0E9B00] shadow-[0_8px_25px_rgba(14,155,0,0.25)] ring-2 ring-[#0E9B00]/20 -translate-y-1'
+                          : 'bg-white dark:bg-[#152238] border border-slate-200/80 dark:border-slate-700/60 hover:border-[#0E9B00] dark:hover:border-[#0E9B00] hover:bg-emerald-50/20 dark:hover:bg-[#1A2C49] shadow-sm hover:shadow-md hover:-translate-y-1'
                       }`}
                     >
-                      <div className={`w-12 h-12 sm:w-14 sm:h-14 md:w-16 md:h-16 rounded-2xl flex items-center justify-center mb-2 sm:mb-2.5 transition-all duration-200 shrink-0 group-hover:scale-105 ${
+                      <div className={`w-13 h-13 sm:w-14 sm:h-14 rounded-2xl flex items-center justify-center mb-2.5 transition-all duration-300 group-hover:scale-110 shadow-sm ${
                         selectedCategory === cat.id 
-                          ? 'bg-white dark:bg-[#0E9B00]/25 shadow-sm' 
-                          : 'bg-slate-50 dark:bg-white/[0.06] border border-slate-100 dark:border-white/5'
+                          ? 'bg-[#0E9B00] text-white shadow-md shadow-[#0E9B00]/30' 
+                          : 'bg-slate-50 dark:bg-slate-800/80 text-slate-700 dark:text-slate-200 group-hover:text-[#0E9B00] group-hover:bg-[#ECFCE6] dark:group-hover:bg-[#0E9B00]/20 border border-slate-100 dark:border-white/5'
                       }`}>
-                        <div className={`${cat.iconColor} [&>svg]:w-7 [&>svg]:h-7 sm:[&>svg]:w-8 sm:[&>svg]:h-8 md:[&>svg]:w-9 md:[&>svg]:h-9`}>
+                        <div className={`${selectedCategory === cat.id ? 'text-white' : cat.iconColor} [&>svg]:w-7 [&>svg]:h-7 sm:[&>svg]:w-8 sm:[&>svg]:h-8 transition-colors`}>
                           {cat.icon}
                         </div>
                       </div>
-                      <span className={`text-[11px] sm:text-[13px] md:text-[14px] font-bold px-1 leading-tight transition-colors ${
-                        selectedCategory === cat.id ? 'text-[#0E9B00] dark:text-[#22c55e]' : 'text-slate-700 dark:text-slate-200 group-hover:text-[#0E9B00]'
+                      <span className={`text-xs sm:text-[13px] font-extrabold px-1 leading-snug transition-colors line-clamp-1 ${
+                        selectedCategory === cat.id ? 'text-[#0E9B00] dark:text-[#34d399]' : 'text-slate-800 dark:text-slate-200 group-hover:text-[#0E9B00] dark:group-hover:text-[#34d399]'
                       }`}>
                         {cat.name}
                       </span>
@@ -675,9 +677,9 @@ export default function VendorsPage() {
 
                             {/* Top Image */}
                             <div className="h-[275px] w-full bg-slate-200 dark:bg-slate-700 relative rounded-[12px] overflow-hidden shrink-0">
-                              <img src={vendor.coverImage || vendor.banner || vendor.image || vendor.logo || `https://via.placeholder.com/600x400?text=${vendor.name}`} alt={vendor.name} className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500" />
+                              <img src={getImageUrl(vendor.coverImage || vendor.banner || vendor.image || vendor.logo) || 'https://images.unsplash.com/photo-1618221195710-dd6b41faaea6?w=600&q=80'} alt={vendor.name} className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500" />
                               <div className="absolute top-3 left-3 bg-[#F0FDF4] px-3 py-1.5 rounded-full shadow-sm flex items-center">
-                                <span className="text-[11px] font-bold text-[#1D293D] capitalize">{vendor.category?.replace(/_/g, ' ') || 'Interiors'}</span>
+                                <span className="text-[11px] font-bold text-[#1D293D]">{getCategoryName(vendor.category)}</span>
                               </div>
                               <button
                                 onClick={(e) => toggleSave(vendor._id, e)}
@@ -700,8 +702,8 @@ export default function VendorsPage() {
 
                               <div className="flex items-center gap-1.5 text-xs text-[#626A78] dark:text-[#B4BFBA] mb-3">
                                 <Star className="text-[#FFB800] fill-[#FFB800]" size={14} />
-                                <span className="font-bold text-[#1D293D] dark:text-[#F5F7F6]">{vendor.rating ? vendor.rating.toFixed(1) : '4.4'}</span>
-                                <span>({vendor.reviewCount || 245} Reviews)</span>
+                                <span className="font-bold text-[#1D293D] dark:text-[#F5F7F6]">{vendor.rating ? vendor.rating.toFixed(1) : 'New'}</span>
+                                <span>({vendor.reviewCount || 0} Reviews)</span>
                               </div>
 
                               <div className="flex items-center gap-1.5 text-[13px] font-bold text-[#1D293D] dark:text-[#F5F7F6] mb-4 truncate">
@@ -709,7 +711,7 @@ export default function VendorsPage() {
                                   <path d="M16 8C16 12.418 8 20 8 20C8 20 0 12.418 0 8C0 5.87827 0.842855 3.84344 2.34315 2.34315C3.84344 0.842855 5.87827 0 8 0C10.1217 0 12.1566 0.842855 13.6569 2.34315C15.1571 3.84344 16 5.87827 16 8Z" fill="#0E9B00"/>
                                   <path d="M8.00078 8.80039C8.31904 8.80039 8.62426 8.67396 8.84931 8.44892C9.07435 8.22388 9.20078 7.91865 9.20078 7.60039C9.20078 7.28213 9.07435 6.97691 8.84931 6.75186C8.62426 6.52682 8.31904 6.40039 8.00078 6.40039C7.68252 6.40039 7.3773 6.52682 7.15225 6.75186C6.92721 6.97691 6.80078 7.28213 6.80078 7.60039C6.80078 7.91865 6.92721 8.22388 7.15225 8.44892C7.3773 8.67396 7.68252 8.80039 8.00078 8.80039Z" fill="white" stroke="white" strokeWidth="1.25" strokeLinecap="round" strokeLinejoin="round"/>
                                 </svg>
-                                {vendor.address?.city || 'Madhapur, Hyderabad'}
+                                {vendor.address?.city || vendor.city || 'Hyderabad'}
                               </div>
 
                               <div className="flex gap-2 text-[11px] text-[#1D293D] font-bold mb-5 min-h-[24px]">
@@ -721,20 +723,28 @@ export default function VendorsPage() {
                                     Verified Vendor
                                   </span>
                                 )}
-                                {true && (
+                                {vendor.projectsCompleted ? (
                                   <span className="pl-1.5 pr-3 py-1.5 bg-[#F0FDF4] rounded-full flex items-center gap-1.5">
                                     <div className="w-[18px] h-[18px] bg-[#1D293D] rounded-full flex items-center justify-center">
                                       <Check className="text-white w-3 h-3" strokeWidth={4} />
                                     </div>
-                                    {vendor.completedProjects || '120+' } Projects
+                                    {vendor.projectsCompleted}+ Projects
                                   </span>
-                                )}
+                                ) : null}
                               </div>
 
                               <div className="mt-auto flex justify-between items-center pt-4 border-t border-dashed border-[#E6E9ED] dark:border-white/5">
                                 <div className="flex flex-col">
                                   <p className="text-[11px] text-[#626A78] dark:text-[#B4BFBA] font-bold">Starting</p>
-                                  <p className="font-bold text-[#1D293D] dark:text-[#F5F7F6] text-[16px]">{vendor.price || (vendor.pricing?.startingPrice ? `₹${vendor.pricing.startingPrice}` : '₹3 Lakhs')}</p>
+                                  <p className="font-bold text-[#1D293D] dark:text-[#F5F7F6] text-[16px]">
+                                    {(() => {
+                                      const p = vendor.pricing?.startingPrice || vendor.price;
+                                      if (!p) return 'On Request';
+                                      if (p >= 10000000) return `₹${(p / 10000000).toFixed(1).replace(/\.0$/, '')} Cr`;
+                                      if (p >= 100000) return `₹${(p / 100000).toFixed(1).replace(/\.0$/, '')} Lakhs`;
+                                      return `₹${p.toLocaleString('en-IN')}`;
+                                    })()}
+                                  </p>
                                 </div>
                                 <Link href={`/vendors/${vendor._id}`} className="px-6 py-2 bg-white dark:bg-[#14223A] border border-[#0E9B00] text-[#0E9B00] font-bold text-[12px] rounded-2xl hover:bg-[#ECFCE6] transition-colors">
                                   View Profile

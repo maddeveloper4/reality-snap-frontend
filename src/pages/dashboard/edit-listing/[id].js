@@ -394,7 +394,7 @@ export default function EditListingPage() {
         };
       }
 
-      const validPropertyTypes = ['apartment', 'villa', 'plot', 'commercial', 'office', 'land', 'house', 'independent_house', 'penthouse', 'studio', 'shop', 'warehouse', 'residential_plot', 'commercial_plot', 'agricultural_land', 'residential', 'factory', 'industrial_plot', 'cold_storage', 'hotel_resort', 'serviced_apartment', 'builder_floor'];
+      const validPropertyTypes = ['apartment', 'villa', 'plot', 'commercial', 'office', 'land', 'house', 'independent_house', 'penthouse', 'studio', 'shop', 'warehouse', 'residential_plot', 'commercial_plot', 'agricultural_land', 'residential', 'factory', 'industrial_plot', 'cold_storage', 'hotel_resort', 'serviced_apartment', 'builder_floor', 'farmhouse', 'farm_land'];
       const resolvedPropertyType = validPropertyTypes.includes(form.propertySubType) 
         ? form.propertySubType 
         : (validPropertyTypes.includes(form.propertyType) ? form.propertyType : 'residential');
@@ -533,8 +533,9 @@ export default function EditListingPage() {
                 <option value="plot">Plot</option><option value="commercial">Commercial</option><option value="land">Land</option>
                 <option value="house">House</option><option value="residential">Residential</option><option value="factory">Factory</option>
                 <option value="industrial_plot">Industrial Plot</option><option value="cold_storage">Cold Storage</option>
-                <option value="hotel_resort">Hotel / Resort</option><option value="serviced_apartment">Serviced Apartment</option>
                 <option value="builder_floor">Builder Floor</option>
+                <option value="farmhouse">Farmhouse</option>
+                <option value="farm_land">Farm Land</option>
               </select>
             </div>
           </div>

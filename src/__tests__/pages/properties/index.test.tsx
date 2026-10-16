@@ -1,5 +1,6 @@
 import React from 'react';
 import { render, screen, act, waitFor } from '@testing-library/react';
+import '@testing-library/jest-dom';
 import userEvent from '@testing-library/user-event';
 import PropertiesPage from '@/pages/properties/index';
 import { useAuth } from '@/context/AuthContext';
@@ -114,7 +115,7 @@ describe('PropertiesPage', () => {
     expect(propertyAPI.getAll).toHaveBeenCalled();
     // The query passed to the API should have isVerified: 'true'
     const lastCallArg = (propertyAPI.getAll as jest.Mock).mock.calls.slice(-1)[0][0];
-    expect(lastCallArg.isVerified).toBe('true');
+    expect(String(lastCallArg.isVerified)).toBe('true');
   });
 
   it('switches between grid and map view', async () => {

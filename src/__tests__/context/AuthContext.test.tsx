@@ -1,5 +1,6 @@
 import React from 'react';
 import { render, screen, act } from '@testing-library/react';
+import '@testing-library/jest-dom';
 import userEvent from '@testing-library/user-event';
 import { AuthProvider, useAuth } from '@/context/AuthContext';
 import { authAPI } from '@/services/api';
@@ -76,6 +77,9 @@ describe('AuthContext', () => {
     const user = userEvent.setup();
     (authAPI.login as jest.Mock).mockResolvedValue({
       data: { data: { accessToken: 'new-token', refreshToken: 'new-refresh', user: { name: 'Jane Doe' } } }
+    });
+    (authAPI.getMe as jest.Mock).mockResolvedValue({
+      data: { data: { user: { name: 'Jane Doe' } } }
     });
 
     await act(async () => {
