@@ -1,11 +1,11 @@
-import { ArrowLeft, ArrowRight, Plus, X, Lock, Shield, Palette, Scale, Home, Landmark, Sparkles, Truck, Package, Compass, Building, Sofa, FileText, Lamp, Zap, Grid } from 'lucide-react';
+import { ArrowLeft, ArrowRight, Plus, X, Lock, Shield, Palette, Scale, Home, Landmark, Sparkles, Truck, Package, Compass, Building, Sofa, FileText, Lamp, Zap, Grid, Check, Upload, Trash2, Wrench, Hammer, Trees } from 'lucide-react';
 import { useState, useEffect } from 'react';
 import Head from 'next/head';
 import { useRouter } from 'next/router';
 import { useAuth } from '@/context/AuthContext';
 import { vendorAPI, userAPI, uploadAPI } from '@/services/api';
 import { getImageUrl } from '@/utils/media';
-import { VENDOR_CATEGORIES, VENDOR_PRICING_TYPES } from '@/utils/dashboardNav';
+import { VENDOR_CATEGORIES, VENDOR_PRICING_TYPES, normalizeVendorCategory, isVendorCategoryMatch, getCategoryName } from '@/utils/dashboardNav';
 import { HYDERABAD_LOCALITIES, CITY, STATE } from '@/utils/locations';
 import toast from 'react-hot-toast';
 
@@ -16,21 +16,26 @@ import PhoneInput from '@/components/common/PhoneInput';
 const steps = ['Business', 'Experience', 'Location & Contact', 'Pricing & Media', 'Review'];
 
 const CATEGORY_ICONS = {
-  interior_design: Palette,
+  interior_design: Sofa,
+  interiors: Sofa,
   legal_advisory: Scale,
+  legal_analysis: Scale,
   architecture: Building,
   home_loans: Landmark,
   cleaning: Sparkles,
   packers_movers: Truck,
   home_essentials: Package,
+  general_maintenance: Package,
   home_vastu: Compass,
+  vastu: Compass,
   property_management: Home,
-  interiors: Sofa,
-  legal_analysis: FileText,
   furniture: Sofa,
   electrical: Zap,
   decor: Lamp,
   flooring_tiles: Grid,
+  plumbing: Wrench,
+  renovation: Hammer,
+  landscaping: Trees,
 };
 
 
@@ -154,15 +159,37 @@ export default function VendorListingPage() {
         if (!v) { toast.error('Listing not found'); router.replace('/dashboard/vendor-listings'); return; }
         setIsDraft(v.status === 'draft');
         setForm({
-          name: v.name || '', category: v.category || 'interior_design', primaryCategory: v.primaryCategory || '', description: v.description || '',
-          yearsInOperation: v.yearsInOperation ?? '', teamSize: v.teamSize ?? '', completedProjects: v.completedProjects ?? '',
+          name: v.name || '',
+          category: v.category || 'interior_design',
+          primaryCategory: v.primaryCategory || '',
+          description: v.description || '',
+          yearsInOperation: v.yearsInOperation ?? '',
+          teamSize: v.teamSize ?? '',
+          completedProjects: v.completedProjects ?? '',
           availability: v.availability !== false,
-          address: { street: v.address ? v.address.split(', ')[0] || '' : '', city: CITY, state: STATE, pincode: v.address ? v.address.split(', ')[1] || '' : '' },
-          contactEmail: v.email || '', contactPhone: v.phone || '',
+          address: {
+            street: v.address ? v.address.split(', ')[0] || '' : '',
+            city: CITY,
+            state: STATE,
+            pincode: v.address ? (v.address.match(/\b\d{6}\b/)?.[0] || v.address.split(', ')[1] || '') : ''
+          },
+          contactEmail: v.email || '',
+          contactPhone: v.phone || '',
           whatsappNumber: v.whatsappNumber || '',
-          pricing: { type: v.pricing?.type || 'per_project', startingPrice: v.pricing?.startingPrice ?? '', currency: v.pricing?.currency || 'INR' },
-          logo: v.logo || '', coverImage: v.coverImage || '',
-          portfolio: (v.portfolio || []).map((p) => ({ title: p.title || '', description: p.description || '', images: p.images || [], videoUrls: p.videoUrls || [], virtualTourUrl: p.virtualTourUrl || '' })),
+          pricing: {
+            type: v.pricing?.type || 'per_project',
+            startingPrice: v.pricing?.startingPrice ?? '',
+            currency: v.pricing?.currency || 'INR'
+          },
+          logo: v.logo || '',
+          coverImage: v.coverImage || '',
+          portfolio: (v.portfolio || []).map((p) => ({
+            title: p.title || '',
+            description: p.description || '',
+            images: p.images || [],
+            videoUrls: p.videoUrls || [],
+            virtualTourUrl: p.virtualTourUrl || ''
+          })),
         });
       })
       .catch(() => { if (id) toast.error('Failed to load listing'); })
@@ -267,43 +294,45 @@ export default function VendorListingPage() {
     } catch (err) {
       toast.error(err.response?.data?.message || 'Upload failed', { id: toastId });
       console.error(err);
+    } finally {
+      if (e.target) e.target.value = '';
     }
   };
 
   const buildPayload = () => ({
-    name: form.name,
-    category: form.category || undefined,
+    name: form.name?.trim(),
+    category: normalizeVendorCategory(form.category) || form.category || undefined,
     primaryCategory: form.primaryCategory || undefined,
     description: form.description?.trim() || undefined,
     phone: form.contactPhone?.trim() || undefined,
     email: form.contactEmail?.trim() || undefined,
     city: CITY,
-    address: [form.address.street, form.address.pincode, form.address.city, form.address.state].filter(Boolean).join(', '),
+    address: [form.address?.street, form.address?.pincode, form.address?.city, form.address?.state].filter(Boolean).join(', '),
     yearsInOperation: form.yearsInOperation === '' ? undefined : Number(form.yearsInOperation),
     teamSize: form.teamSize === '' ? undefined : Number(form.teamSize),
     completedProjects: form.completedProjects === '' ? undefined : Number(form.completedProjects),
     availability: form.availability,
     whatsappNumber: form.whatsappNumber?.trim() || undefined,
     pricing: {
-      type: form.pricing.type || undefined,
-      startingPrice: form.pricing.startingPrice === '' ? undefined : Number(form.pricing.startingPrice),
-      currency: form.pricing.currency || 'INR',
+      type: form.pricing?.type || undefined,
+      startingPrice: form.pricing?.startingPrice === '' ? undefined : Number(form.pricing?.startingPrice),
+      currency: form.pricing?.currency || 'INR',
     },
     logo: form.logo?.trim() || undefined,
     coverImage: form.coverImage?.trim() || undefined,
     portfolio: form.portfolio
       .filter((p) => p.title || (p.images && p.images.length > 0) || (p.videoUrls && p.videoUrls.length > 0) || p.virtualTourUrl)
       .map((p) => ({ 
-        title: p.title, 
-        description: p.description, 
+        title: p.title?.trim() || 'Project', 
+        description: p.description?.trim() || undefined, 
         images: p.images || [], 
         videoUrls: p.videoUrls || [],
-        virtualTourUrl: p.virtualTourUrl || undefined
+        virtualTourUrl: p.virtualTourUrl?.trim() || undefined
       })),
   });
 
   const handleSaveDraft = async () => {
-    if (!form.name.trim()) {
+    if (!form.name?.trim()) {
       toast.error('Company name is required to save draft');
       setStep(0);
       return;
@@ -330,10 +359,11 @@ export default function VendorListingPage() {
   };
 
   const handleSubmit = async () => {
-    if (!form.name.trim()) { toast.error('Company name is required'); setStep(0); return; }
-    if (!form.description.trim()) { toast.error('Description is required'); setStep(0); return; }
-    if (!form.contactPhone.trim()) { toast.error('Contact phone is required'); setStep(2); return; }
-    if (!form.contactEmail.trim()) { toast.error('Contact email is required'); setStep(2); return; }
+    if (!form.name?.trim()) { toast.error('Company name is required'); setStep(0); return; }
+    if (!form.category) { toast.error('Please select a business category'); setStep(0); return; }
+    if (!form.description?.trim()) { toast.error('Description is required'); setStep(0); return; }
+    if (!form.contactPhone?.trim()) { toast.error('Contact phone is required'); setStep(2); return; }
+    if (!form.contactEmail?.trim()) { toast.error('Contact email is required'); setStep(2); return; }
     setLoading(true);
     try {
       const payload = buildPayload();
@@ -459,8 +489,8 @@ export default function VendorListingPage() {
                   <label className={labelClass}>Category <span className="text-red-500">*</span></label>
                   <div className="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-4 mt-2">
                     {VENDOR_CATEGORIES.map((c) => {
-                      const Icon = CATEGORY_ICONS[c.id] || Package;
-                      const isSelected = form.category === c.id;
+                      const Icon = CATEGORY_ICONS[c.id] || CATEGORY_ICONS[c.alias] || Package;
+                      const isSelected = isVendorCategoryMatch(form.category, c.id);
                       return (
                         <button 
                           key={c.id} 
@@ -468,7 +498,7 @@ export default function VendorListingPage() {
                           onClick={() => updateForm('category', c.id)} 
                           className={`group relative flex flex-col items-center justify-center p-5 rounded-2xl border transition-all duration-300 ease-out overflow-hidden ${
                             isSelected 
-                              ? 'border-brand-500 bg-brand-50/50 dark:bg-brand-500/10 shadow-md shadow-brand-500/10' 
+                              ? 'border-brand-500 bg-brand-50/50 dark:bg-brand-500/10 shadow-md shadow-brand-500/10 ring-2 ring-brand-500/20' 
                               : 'border-slate-200 dark:border-white/10 bg-white dark:bg-[#14223A] hover:border-brand-300 dark:hover:border-brand-500/30 hover:shadow-lg hover:shadow-brand-500/5 hover:-translate-y-0.5'
                           }`}
                         >
@@ -492,7 +522,7 @@ export default function VendorListingPage() {
                           </span>
                           
                           {/* Selection Indicator dot */}
-                          <div className={`absolute top-3 right-3 w-2 h-2 rounded-full transition-all duration-300 ${
+                          <div className={`absolute top-3 right-3 w-2.5 h-2.5 rounded-full transition-all duration-300 ${
                             isSelected ? 'bg-brand-500 shadow-[0_0_8px_rgba(34,197,94,0.6)] scale-100' : 'scale-0'
                           }`} />
                         </button>
@@ -504,10 +534,24 @@ export default function VendorListingPage() {
                   <label className={labelClass}>Primary Focus (Optional)</label>
                   <div className="flex gap-4 mt-2">
                     <label className="flex items-center gap-2 text-sm text-slate-700 dark:text-[#B4BFBA] cursor-pointer">
-                      <input type="radio" checked={form.primaryCategory === 'residential'} onChange={() => updateForm('primaryCategory', 'residential')} className="text-brand-600 border-slate-300 dark:border-white/5 focus:ring-brand-500" name="primaryCategory" /> Residential
+                      <input 
+                        type="radio" 
+                        checked={form.primaryCategory === 'residential'} 
+                        onChange={() => updateForm('primaryCategory', form.primaryCategory === 'residential' ? '' : 'residential')} 
+                        onClick={() => { if (form.primaryCategory === 'residential') updateForm('primaryCategory', ''); }}
+                        className="text-brand-600 border-slate-300 dark:border-white/5 focus:ring-brand-500" 
+                        name="primaryCategory" 
+                      /> Residential
                     </label>
                     <label className="flex items-center gap-2 text-sm text-slate-700 dark:text-[#B4BFBA] cursor-pointer">
-                      <input type="radio" checked={form.primaryCategory === 'commercial'} onChange={() => updateForm('primaryCategory', 'commercial')} className="text-brand-600 border-slate-300 dark:border-white/5 focus:ring-brand-500" name="primaryCategory" /> Commercial
+                      <input 
+                        type="radio" 
+                        checked={form.primaryCategory === 'commercial'} 
+                        onChange={() => updateForm('primaryCategory', form.primaryCategory === 'commercial' ? '' : 'commercial')} 
+                        onClick={() => { if (form.primaryCategory === 'commercial') updateForm('primaryCategory', ''); }}
+                        className="text-brand-600 border-slate-300 dark:border-white/5 focus:ring-brand-500" 
+                        name="primaryCategory" 
+                      /> Commercial
                     </label>
                   </div>
                 </div>
@@ -567,29 +611,112 @@ export default function VendorListingPage() {
                   </div>
                   <div><label className={labelClass}>Starting Price (INR)</label><input type="number" min="0" value={form.pricing.startingPrice} onChange={(e) => updateForm('pricing.startingPrice', e.target.value)} className={inputClass} /></div>
                 </div>
-                <div className="grid grid-cols-2 gap-4">
+                <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
+                  {/* Logo Upload Card */}
                   <div>
-                    <label className={labelClass}>Logo</label>
-                    <div className="flex items-center gap-2">
-                      <input 
-                        type="file" 
-                        accept="image/*"
-                        onChange={(e) => handleImageUpload(e, 'logo')}
-                        className="text-xs file:mr-4 file:py-2 file:px-4 file:rounded-full file:border-0 file:text-xs file:font-semibold file:bg-brand-50 file:text-brand-700 hover:file:bg-brand-100 dark:file:bg-brand-900/20 dark:file:text-brand-300 w-full"
-                      />
-                      {form.logo && <span className="text-xs text-green-600 font-medium">Uploaded</span>}
+                    <label className={labelClass}>Company Logo</label>
+                    <div className="mt-1">
+                      {form.logo ? (
+                        <div className="relative flex items-center gap-4 p-3 rounded-xl border border-slate-200 dark:border-white/10 bg-slate-50 dark:bg-[#101D33]">
+                          <img
+                            src={getImageUrl(form.logo)}
+                            alt="Company Logo"
+                            className="w-16 h-16 object-cover rounded-lg border border-slate-200 dark:border-white/5 bg-white dark:bg-[#14223A]"
+                            onError={(e) => { e.target.style.display = 'none'; }}
+                          />
+                          <div className="flex-1 min-w-0">
+                            <span className="inline-flex items-center gap-1 text-xs font-semibold text-emerald-600 dark:text-emerald-400 bg-emerald-50 dark:bg-emerald-950/40 px-2 py-0.5 rounded-full mb-1">
+                              <Check size={12} /> Uploaded
+                            </span>
+                            <p className="text-[11px] text-slate-500 dark:text-[#B4BFBA] truncate">1:1 Square Logo</p>
+                          </div>
+                          <div className="flex items-center gap-2">
+                            <label className="cursor-pointer px-3 py-1.5 bg-brand-50 hover:bg-brand-100 text-brand-700 dark:bg-brand-900/30 dark:text-brand-300 rounded-lg text-xs font-semibold transition-colors">
+                              Change
+                              <input 
+                                type="file" 
+                                accept="image/*" 
+                                className="hidden" 
+                                onChange={(e) => handleImageUpload(e, 'logo')} 
+                              />
+                            </label>
+                            <button
+                              type="button"
+                              onClick={() => updateForm('logo', '')}
+                              className="p-1.5 text-slate-400 hover:text-red-500 rounded-lg transition-colors"
+                              title="Remove logo"
+                            >
+                              <Trash2 size={15} />
+                            </button>
+                          </div>
+                        </div>
+                      ) : (
+                        <label className="flex flex-col items-center justify-center p-6 border-2 border-dashed border-slate-200 dark:border-white/10 hover:border-brand-500 dark:hover:border-brand-500 rounded-xl cursor-pointer bg-slate-50/50 dark:bg-[#101D33]/40 transition-colors group">
+                          <Upload className="text-slate-400 group-hover:text-brand-500 mb-2 transition-colors" size={24} />
+                          <span className="text-xs font-semibold text-brand-600 dark:text-brand-400">Upload Company Logo</span>
+                          <span className="text-[11px] text-slate-400 mt-0.5">1:1 Square • PNG, JPG, WebP</span>
+                          <input 
+                            type="file" 
+                            accept="image/*" 
+                            className="hidden" 
+                            onChange={(e) => handleImageUpload(e, 'logo')} 
+                          />
+                        </label>
+                      )}
                     </div>
                   </div>
+
+                  {/* Cover Image Upload Card */}
                   <div>
-                    <label className={labelClass}>Cover Image</label>
-                    <div className="flex items-center gap-2">
-                      <input 
-                        type="file" 
-                        accept="image/*"
-                        onChange={(e) => handleImageUpload(e, 'coverImage')}
-                        className="text-xs file:mr-4 file:py-2 file:px-4 file:rounded-full file:border-0 file:text-xs file:font-semibold file:bg-brand-50 file:text-brand-700 hover:file:bg-brand-100 dark:file:bg-brand-900/20 dark:file:text-brand-300 w-full"
-                      />
-                      {form.coverImage && <span className="text-xs text-green-600 font-medium">Uploaded</span>}
+                    <label className={labelClass}>Cover Banner Image</label>
+                    <div className="mt-1">
+                      {form.coverImage ? (
+                        <div className="relative flex items-center gap-4 p-3 rounded-xl border border-slate-200 dark:border-white/10 bg-slate-50 dark:bg-[#101D33]">
+                          <img
+                            src={getImageUrl(form.coverImage)}
+                            alt="Cover Banner"
+                            className="w-24 h-16 object-cover rounded-lg border border-slate-200 dark:border-white/5 bg-white dark:bg-[#14223A]"
+                            onError={(e) => { e.target.style.display = 'none'; }}
+                          />
+                          <div className="flex-1 min-w-0">
+                            <span className="inline-flex items-center gap-1 text-xs font-semibold text-emerald-600 dark:text-emerald-400 bg-emerald-50 dark:bg-emerald-950/40 px-2 py-0.5 rounded-full mb-1">
+                              <Check size={12} /> Uploaded
+                            </span>
+                            <p className="text-[11px] text-slate-500 dark:text-[#B4BFBA] truncate">16:9 Banner</p>
+                          </div>
+                          <div className="flex items-center gap-2">
+                            <label className="cursor-pointer px-3 py-1.5 bg-brand-50 hover:bg-brand-100 text-brand-700 dark:bg-brand-900/30 dark:text-brand-300 rounded-lg text-xs font-semibold transition-colors">
+                              Change
+                              <input 
+                                type="file" 
+                                accept="image/*" 
+                                className="hidden" 
+                                onChange={(e) => handleImageUpload(e, 'coverImage')} 
+                              />
+                            </label>
+                            <button
+                              type="button"
+                              onClick={() => updateForm('coverImage', '')}
+                              className="p-1.5 text-slate-400 hover:text-red-500 rounded-lg transition-colors"
+                              title="Remove cover"
+                            >
+                              <Trash2 size={15} />
+                            </button>
+                          </div>
+                        </div>
+                      ) : (
+                        <label className="flex flex-col items-center justify-center p-6 border-2 border-dashed border-slate-200 dark:border-white/10 hover:border-brand-500 dark:hover:border-brand-500 rounded-xl cursor-pointer bg-slate-50/50 dark:bg-[#101D33]/40 transition-colors group">
+                          <Upload className="text-slate-400 group-hover:text-brand-500 mb-2 transition-colors" size={24} />
+                          <span className="text-xs font-semibold text-brand-600 dark:text-brand-400">Upload Cover Banner</span>
+                          <span className="text-[11px] text-slate-400 mt-0.5">16:9 Aspect Ratio • PNG, JPG, WebP</span>
+                          <input 
+                            type="file" 
+                            accept="image/*" 
+                            className="hidden" 
+                            onChange={(e) => handleImageUpload(e, 'coverImage')} 
+                          />
+                        </label>
+                      )}
                     </div>
                   </div>
                 </div>
@@ -634,13 +761,16 @@ export default function VendorListingPage() {
                                 </div>
                               )}
 
-                              <input 
-                                type="file" 
-                                accept="image/*"
-                                multiple
-                                onChange={(e) => handlePortfolioUpload(e, 'image', i)}
-                                className="text-xs file:mr-2 file:py-1 file:px-3 file:rounded-full file:border-0 file:text-[10px] file:font-semibold file:bg-brand-50 file:text-brand-700 w-full cursor-pointer"
-                              />
+                              <label className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-brand-50 hover:bg-brand-100 text-brand-700 dark:bg-brand-900/30 dark:text-brand-300 text-xs font-semibold cursor-pointer transition-colors">
+                                <Upload size={12} /> Add Images
+                                <input 
+                                  type="file" 
+                                  accept="image/*" 
+                                  multiple 
+                                  className="hidden" 
+                                  onChange={(e) => handlePortfolioUpload(e, 'image', i)} 
+                                />
+                              </label>
                             </div>
 
                             {/* Videos Upload */}
@@ -671,13 +801,16 @@ export default function VendorListingPage() {
                                 </div>
                               )}
 
-                              <input 
-                                type="file" 
-                                accept="video/*"
-                                multiple
-                                onChange={(e) => handlePortfolioUpload(e, 'video', i)}
-                                className="text-xs file:mr-2 file:py-1 file:px-3 file:rounded-full file:border-0 file:text-[10px] file:font-semibold file:bg-blue-50 file:text-blue-700 w-full cursor-pointer"
-                              />
+                              <label className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-blue-50 hover:bg-blue-100 text-blue-700 dark:bg-blue-900/30 dark:text-blue-300 text-xs font-semibold cursor-pointer transition-colors">
+                                <Upload size={12} /> Add Videos
+                                <input 
+                                  type="file" 
+                                  accept="video/*" 
+                                  multiple 
+                                  className="hidden" 
+                                  onChange={(e) => handlePortfolioUpload(e, 'video', i)} 
+                                />
+                              </label>
                             </div>
                           </div>
 
@@ -695,13 +828,13 @@ export default function VendorListingPage() {
                 <h3 className="font-semibold text-slate-900 dark:text-[#F5F7F6]">Review Your Listing</h3>
                 <div className="grid grid-cols-2 gap-4 text-sm">
                   <div><span className="text-slate-500 dark:text-[#B4BFBA]">Company:</span> <span className="font-medium text-slate-900 dark:text-[#F5F7F6]">{form.name || '—'}</span></div>
-                  <div><span className="text-slate-500 dark:text-[#B4BFBA]">Category:</span> <span className="font-medium capitalize">{form.category?.replace(/_/g, ' ')}</span></div>
+                  <div><span className="text-slate-500 dark:text-[#B4BFBA]">Category:</span> <span className="font-medium">{getCategoryName(form.category) || '—'}</span></div>
                   <div><span className="text-slate-500 dark:text-[#B4BFBA]">Experience:</span> <span className="font-medium">{form.yearsInOperation ? `${form.yearsInOperation} yrs` : '—'}</span></div>
                   <div><span className="text-slate-500 dark:text-[#B4BFBA]">Team Size:</span> <span className="font-medium">{form.teamSize || '—'}</span></div>
 
-                  <div><span className="text-slate-500 dark:text-[#B4BFBA]">Pricing:</span> <span className="font-medium">{form.pricing.startingPrice ? `₹${Number(form.pricing.startingPrice).toLocaleString('en-IN')} / ${form.pricing.type.replace(/_/g, ' ')}` : '—'}</span></div>
+                  <div><span className="text-slate-500 dark:text-[#B4BFBA]">Pricing:</span> <span className="font-medium">{form.pricing?.startingPrice ? `₹${Number(form.pricing.startingPrice).toLocaleString('en-IN')} / ${(form.pricing?.type || 'project').replace(/_/g, ' ')}` : '—'}</span></div>
                   <div><span className="text-slate-500 dark:text-[#B4BFBA]">Contact:</span> <span className="font-medium">{form.contactPhone || form.contactEmail || '—'}</span></div>
-                  <div><span className="text-slate-500 dark:text-[#B4BFBA]">Projects:</span> <span className="font-medium">{form.portfolio.filter((p) => p.title || p.image).length} project(s)</span></div>
+                  <div><span className="text-slate-500 dark:text-[#B4BFBA]">Projects:</span> <span className="font-medium">{form.portfolio.filter((p) => p.title || (p.images && p.images.length > 0)).length} project(s)</span></div>
                 </div>
                 <p className="text-xs text-slate-400 pt-2 border-t border-slate-100 dark:border-white/5">New listings are submitted for review and go live once approved.</p>
               </div>

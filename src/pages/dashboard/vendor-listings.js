@@ -4,7 +4,7 @@ import { useRouter } from 'next/router';
 import Link from 'next/link';
 import { useAuth } from '@/context/AuthContext';
 import { vendorAPI } from '@/services/api';
-import { VENDOR_CATEGORIES } from '@/utils/dashboardNav';
+import { getCategoryName } from '@/utils/dashboardNav';
 
 import toast from 'react-hot-toast';
 
@@ -132,7 +132,7 @@ export default function VendorListingsPage() {
                       <tr key={listing._id} className="border-b border-slate-100 dark:border-white/5/60">
                         <td className="px-4 py-3 font-medium text-slate-900 dark:text-[#F5F7F6]">{listing.name}</td>
                         <td className="px-4 py-3 text-slate-600 dark:text-[#B4BFBA]">
-                          {VENDOR_CATEGORIES.find((c) => c.id === listing.category)?.name || listing.category}
+                          {getCategoryName(listing.category)}
                         </td>
                         <td className="px-4 py-3 text-slate-600 dark:text-[#B4BFBA] flex items-center gap-1">
                           <Star className="text-amber-400 fill-amber-400" size={14} /> 

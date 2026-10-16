@@ -88,22 +88,60 @@ export function getDashboardLinks(role) {
 }
 
 export const VENDOR_CATEGORIES = [
-  { id: 'interior_design', name: 'Interior Design' },
-  { id: 'legal_advisory', name: 'Legal Advisory' },
-  { id: 'architecture', name: 'Architecture' },
-  { id: 'home_loans', name: 'Home Loans' },
-  { id: 'cleaning', name: 'Cleaning' },
-  { id: 'packers_movers', name: 'Packers & Movers' },
-  { id: 'home_essentials', name: 'Home Essentials' },
-  { id: 'home_vastu', name: 'Home Vastu' },
-  { id: 'property_management', name: 'Property Management' },
-  { id: 'interiors', name: 'Interiors' },
-  { id: 'legal_analysis', name: 'Legal Analysis' },
+  { id: 'interior_design', name: 'Interiors', alias: 'interiors' },
+  { id: 'legal_advisory', name: 'Legal Analysis', alias: 'legal_analysis' },
   { id: 'furniture', name: 'Furniture' },
   { id: 'electrical', name: 'Electrical' },
   { id: 'decor', name: 'Decor' },
   { id: 'flooring_tiles', name: 'Flooring & Tiles' },
+  { id: 'home_vastu', name: 'Home Vastu', alias: 'vastu' },
+  { id: 'property_management', name: 'Property Management' },
+  { id: 'architecture', name: 'Architecture' },
+  { id: 'home_loans', name: 'Home Loans' },
+  { id: 'cleaning', name: 'Cleaning' },
+  { id: 'packers_movers', name: 'Packers & Movers' },
+  { id: 'home_essentials', name: 'Home Essentials', alias: 'general_maintenance' },
+  { id: 'plumbing', name: 'Plumbing' },
+  { id: 'renovation', name: 'Renovation' },
+  { id: 'landscaping', name: 'Landscaping' },
 ];
+
+export const normalizeVendorCategory = (cat) => {
+  if (!cat) return '';
+  const c = String(cat).toLowerCase().trim().replace(/-/g, '_');
+  const aliases = {
+    interiors: 'interior_design',
+    interior: 'interior_design',
+    legal_analysis: 'legal_advisory',
+    legal: 'legal_advisory',
+    vastu: 'home_vastu',
+    vaastu: 'home_vastu',
+    home_vaastu: 'home_vastu',
+    loans: 'home_loans',
+    loan: 'home_loans',
+    maintenance: 'home_essentials',
+    general_maintenance: 'home_essentials',
+    packers: 'packers_movers',
+    electrician: 'electrical',
+    plumber: 'plumbing',
+    tiles: 'flooring_tiles',
+    flooring: 'flooring_tiles',
+  };
+  return aliases[c] || c;
+};
+
+export const isVendorCategoryMatch = (cat1, cat2) => {
+  if (!cat1 || !cat2) return false;
+  return cat1 === cat2 || normalizeVendorCategory(cat1) === normalizeVendorCategory(cat2);
+};
+
+export const getCategoryName = (cat) => {
+  if (!cat) return '';
+  const normalized = normalizeVendorCategory(cat);
+  const found = VENDOR_CATEGORIES.find((c) => c.id === cat || c.id === normalized || c.alias === cat);
+  if (found) return found.name;
+  return String(cat).replace(/_/g, ' ').replace(/\b\w/g, (l) => l.toUpperCase());
+};
 
 export const VENDOR_PRICING_TYPES = [
   { id: 'per_project', name: 'Per Project' },
@@ -112,3 +150,4 @@ export const VENDOR_PRICING_TYPES = [
   { id: 'hourly', name: 'Hourly' },
   { id: 'custom', name: 'Custom' },
 ];
+

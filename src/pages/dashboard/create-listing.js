@@ -726,8 +726,9 @@ export default function CreateListingPage() {
                 <option value="plot">Plot</option><option value="commercial">Commercial</option><option value="land">Land</option>
                 <option value="house">House</option><option value="residential">Residential</option><option value="factory">Factory</option>
                 <option value="industrial_plot">Industrial Plot</option><option value="cold_storage">Cold Storage</option>
-                <option value="hotel_resort">Hotel / Resort</option><option value="serviced_apartment">Serviced Apartment</option>
                 <option value="builder_floor">Builder Floor</option>
+                <option value="farmhouse">Farmhouse</option>
+                <option value="farm_land">Farm Land</option>
               </select>
             </div>
           </div>

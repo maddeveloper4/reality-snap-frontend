@@ -5,6 +5,8 @@ import Link from 'next/link';
 import { useAuth } from '@/context/AuthContext';
 import { userAPI } from '@/services/api';
 import toast from 'react-hot-toast';
+import { getCategoryName } from '@/utils/dashboardNav';
+import { getImageUrl } from '@/utils/media';
 
 export default function SavedVendorsPage() {
   const { user, loading: authLoading, updateUser } = useAuth();
@@ -87,9 +89,9 @@ export default function SavedVendorsPage() {
 
                 {/* Top Image */}
                 <div className="h-[275px] w-full bg-slate-200 dark:bg-slate-700 relative rounded-[12px] overflow-hidden shrink-0">
-                  <img src={vendor.coverImage || vendor.banner || vendor.image || vendor.logo || `https://via.placeholder.com/600x400?text=${vendor.name}`} alt={vendor.name} className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500" />
+                  <img src={getImageUrl(vendor.coverImage || vendor.banner || vendor.image || vendor.logo) || 'https://images.unsplash.com/photo-1618221195710-dd6b41faaea6?w=600&q=80'} alt={vendor.name} className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500" />
                   <div className="absolute top-3 left-3 bg-[#F0FDF4] px-3 py-1.5 rounded-full shadow-sm flex items-center">
-                    <span className="text-[11px] font-bold text-[#1D293D] capitalize">{vendor.category?.replace(/_/g, ' ') || 'Interiors'}</span>
+                    <span className="text-[11px] font-bold text-[#1D293D]">{getCategoryName(vendor.category)}</span>
                   </div>
                   <button 
                     onClick={(e) => handleUnsave(e, vendor._id)}
@@ -108,13 +110,13 @@ export default function SavedVendorsPage() {
 
                   <div className="flex items-center gap-1.5 text-xs text-[#626A78] dark:text-[#B4BFBA] mb-3">
                     <Star className="text-[#FFB800] fill-[#FFB800]" size={14} />
-                    <span className="font-bold text-[#1D293D] dark:text-[#F5F7F6]">{vendor.rating ? vendor.rating.toFixed(1) : '4.4'}</span>
-                    <span>({vendor.reviewCount || 245} Reviews)</span>
+                    <span className="font-bold text-[#1D293D] dark:text-[#F5F7F6]">{vendor.rating ? vendor.rating.toFixed(1) : 'New'}</span>
+                    <span>({vendor.reviewCount || 0} Reviews)</span>
                   </div>
 
                   <div className="flex items-center gap-1.5 text-[13px] font-bold text-[#1D293D] dark:text-[#F5F7F6] mb-4 truncate">
                     <MapPin className="text-[#0E9B00] shrink-0" size={14} />
-                    {vendor.address?.city || 'Hyderabad'}
+                    {vendor.address?.city || vendor.city || 'Hyderabad'}
                   </div>
 
                   <div className="flex gap-2 text-[11px] text-[#1D293D] dark:text-[#F5F7F6] font-bold mb-5 min-h-[24px]">
@@ -126,20 +128,28 @@ export default function SavedVendorsPage() {
                         Verified Vendor
                       </span>
                     )}
-                    {true && (
+                    {vendor.projectsCompleted ? (
                       <span className="pl-1.5 pr-3 py-1.5 bg-[#F0FDF4] dark:bg-[#14223A] rounded-full flex items-center gap-1.5">
                         <div className="w-[18px] h-[18px] bg-[#1D293D] dark:bg-slate-700 rounded-full flex items-center justify-center">
                           <Check className="text-white w-3 h-3" strokeWidth={4} />
                         </div>
-                        {vendor.completedProjects || '120+'} Projects
+                        {vendor.projectsCompleted}+ Projects
                       </span>
-                    )}
+                    ) : null}
                   </div>
 
                   <div className="mt-auto flex justify-between items-center pt-4 border-t border-dashed border-[#E6E9ED] dark:border-white/5">
                     <div className="flex flex-col">
                       <p className="text-[11px] text-[#626A78] font-bold">Starting</p>
-                      <p className="font-bold text-[#1D293D] dark:text-[#F5F7F6] text-[16px]">{vendor.price || (vendor.pricing?.startingPrice ? `₹${vendor.pricing.startingPrice}` : '₹3 Lakhs')}</p>
+                      <p className="font-bold text-[#1D293D] dark:text-[#F5F7F6] text-[16px]">
+                        {(() => {
+                          const p = vendor.pricing?.startingPrice || vendor.price;
+                          if (!p) return 'On Request';
+                          if (p >= 10000000) return `₹${(p / 10000000).toFixed(1).replace(/\.0$/, '')} Cr`;
+                          if (p >= 100000) return `₹${(p / 100000).toFixed(1).replace(/\.0$/, '')} Lakhs`;
+                          return `₹${p.toLocaleString('en-IN')}`;
+                        })()}
+                      </p>
                     </div>
                     <Link href={`/vendors/${vendor._id}`} className="px-6 py-2 bg-white dark:bg-[#14223A] border border-[#0E9B00] text-[#0E9B00] font-bold text-[12px] rounded-2xl hover:bg-[#ECFCE6] transition-colors">
                       View Profile

@@ -146,9 +146,9 @@ export const vendorAPI = {
   getById: (id) => api.get(`/vendors/${id}`),
   create: (data) => api.post('/vendors', data),
   update: (id, data) => api.patch(`/vendors/${id}`, data),
-  saveDraft: (data) => api.post('/vendors', data),
-  updateDraft: (id, data) => api.patch(`/vendors/${id}`, data),
-  publishDraft: (id, data) => api.patch(`/vendors/${id}`, data),
+  saveDraft: (data) => api.post('/vendors/draft', data),
+  updateDraft: (id, data) => api.patch(`/vendors/draft/${id}`, data),
+  publishDraft: (id, data) => api.post(`/vendors/${id}/publish`, data),
   delete: (id) => api.delete(`/vendors/${id}`),
   verify: (id, data) => api.patch(`/vendors/${id}/verify`, data),
   getCategories: () => api.get('/vendors/categories'),
@@ -770,3 +770,4 @@ export const requirementAPI = {
   delete: (id) => api.delete(`/requirements/${id}`),
   pitch: (id, data) => api.post(`/requirements/${id}/pitch`, data),
 };
+

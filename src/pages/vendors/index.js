@@ -7,6 +7,8 @@ import { useAuth } from '@/context/AuthContext';
 import toast from 'react-hot-toast';
 import { CITY } from '@/utils/locations';
 import FloatingSearchBar from '@/components/common/FloatingSearchBar';
+import { getCategoryName, normalizeVendorCategory } from '@/utils/dashboardNav';
+import { getImageUrl } from '@/utils/media';
 
 const CustomHomeIcon = () => (
   <svg width="60" height="60" viewBox="0 0 60 60" fill="none" xmlns="http://www.w3.org/2000/svg">
@@ -268,7 +270,7 @@ export default function VendorsPage() {
     setLoading(true);
     try {
       const params = { city: CITY, limit: 12, page };
-      if (selectedCategory) params.category = selectedCategory;
+      if (selectedCategory) params.category = normalizeVendorCategory(selectedCategory) || selectedCategory;
       if (search) params.search = search;
       if (rating) params.rating = rating;
       if (selectedLocations.length > 0) {
@@ -280,7 +282,7 @@ export default function VendorsPage() {
       } else if (searchSpec) {
         params.specializations = [searchSpec];
       }
-      if (minPrice !== 50000 || maxPrice !== 1000000) {
+      if (minPrice > 0 || maxPrice < 50000000) {
         params.minPrice = minPrice;
         params.maxPrice = maxPrice;
       }
@@ -675,9 +677,9 @@ export default function VendorsPage() {
 
                             {/* Top Image */}
                             <div className="h-[275px] w-full bg-slate-200 dark:bg-slate-700 relative rounded-[12px] overflow-hidden shrink-0">
-                              <img src={vendor.coverImage || vendor.banner || vendor.image || vendor.logo || `https://via.placeholder.com/600x400?text=${vendor.name}`} alt={vendor.name} className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500" />
+                              <img src={getImageUrl(vendor.coverImage || vendor.banner || vendor.image || vendor.logo) || 'https://images.unsplash.com/photo-1618221195710-dd6b41faaea6?w=600&q=80'} alt={vendor.name} className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500" />
                               <div className="absolute top-3 left-3 bg-[#F0FDF4] px-3 py-1.5 rounded-full shadow-sm flex items-center">
-                                <span className="text-[11px] font-bold text-[#1D293D] capitalize">{vendor.category?.replace(/_/g, ' ') || 'Interiors'}</span>
+                                <span className="text-[11px] font-bold text-[#1D293D]">{getCategoryName(vendor.category)}</span>
                               </div>
                               <button
                                 onClick={(e) => toggleSave(vendor._id, e)}
@@ -700,8 +702,8 @@ export default function VendorsPage() {
 
                               <div className="flex items-center gap-1.5 text-xs text-[#626A78] dark:text-[#B4BFBA] mb-3">
                                 <Star className="text-[#FFB800] fill-[#FFB800]" size={14} />
-                                <span className="font-bold text-[#1D293D] dark:text-[#F5F7F6]">{vendor.rating ? vendor.rating.toFixed(1) : '4.4'}</span>
-                                <span>({vendor.reviewCount || 245} Reviews)</span>
+                                <span className="font-bold text-[#1D293D] dark:text-[#F5F7F6]">{vendor.rating ? vendor.rating.toFixed(1) : 'New'}</span>
+                                <span>({vendor.reviewCount || 0} Reviews)</span>
                               </div>
 
                               <div className="flex items-center gap-1.5 text-[13px] font-bold text-[#1D293D] dark:text-[#F5F7F6] mb-4 truncate">
@@ -709,7 +711,7 @@ export default function VendorsPage() {
                                   <path d="M16 8C16 12.418 8 20 8 20C8 20 0 12.418 0 8C0 5.87827 0.842855 3.84344 2.34315 2.34315C3.84344 0.842855 5.87827 0 8 0C10.1217 0 12.1566 0.842855 13.6569 2.34315C15.1571 3.84344 16 5.87827 16 8Z" fill="#0E9B00"/>
                                   <path d="M8.00078 8.80039C8.31904 8.80039 8.62426 8.67396 8.84931 8.44892C9.07435 8.22388 9.20078 7.91865 9.20078 7.60039C9.20078 7.28213 9.07435 6.97691 8.84931 6.75186C8.62426 6.52682 8.31904 6.40039 8.00078 6.40039C7.68252 6.40039 7.3773 6.52682 7.15225 6.75186C6.92721 6.97691 6.80078 7.28213 6.80078 7.60039C6.80078 7.91865 6.92721 8.22388 7.15225 8.44892C7.3773 8.67396 7.68252 8.80039 8.00078 8.80039Z" fill="white" stroke="white" strokeWidth="1.25" strokeLinecap="round" strokeLinejoin="round"/>
                                 </svg>
-                                {vendor.address?.city || 'Madhapur, Hyderabad'}
+                                {vendor.address?.city || vendor.city || 'Hyderabad'}
                               </div>
 
                               <div className="flex gap-2 text-[11px] text-[#1D293D] font-bold mb-5 min-h-[24px]">
@@ -721,20 +723,28 @@ export default function VendorsPage() {
                                     Verified Vendor
                                   </span>
                                 )}
-                                {true && (
+                                {vendor.projectsCompleted ? (
                                   <span className="pl-1.5 pr-3 py-1.5 bg-[#F0FDF4] rounded-full flex items-center gap-1.5">
                                     <div className="w-[18px] h-[18px] bg-[#1D293D] rounded-full flex items-center justify-center">
                                       <Check className="text-white w-3 h-3" strokeWidth={4} />
                                     </div>
-                                    {vendor.completedProjects || '120+' } Projects
+                                    {vendor.projectsCompleted}+ Projects
                                   </span>
-                                )}
+                                ) : null}
                               </div>
 
                               <div className="mt-auto flex justify-between items-center pt-4 border-t border-dashed border-[#E6E9ED] dark:border-white/5">
                                 <div className="flex flex-col">
                                   <p className="text-[11px] text-[#626A78] dark:text-[#B4BFBA] font-bold">Starting</p>
-                                  <p className="font-bold text-[#1D293D] dark:text-[#F5F7F6] text-[16px]">{vendor.price || (vendor.pricing?.startingPrice ? `₹${vendor.pricing.startingPrice}` : '₹3 Lakhs')}</p>
+                                  <p className="font-bold text-[#1D293D] dark:text-[#F5F7F6] text-[16px]">
+                                    {(() => {
+                                      const p = vendor.pricing?.startingPrice || vendor.price;
+                                      if (!p) return 'On Request';
+                                      if (p >= 10000000) return `₹${(p / 10000000).toFixed(1).replace(/\.0$/, '')} Cr`;
+                                      if (p >= 100000) return `₹${(p / 100000).toFixed(1).replace(/\.0$/, '')} Lakhs`;
+                                      return `₹${p.toLocaleString('en-IN')}`;
+                                    })()}
+                                  </p>
                                 </div>
                                 <Link href={`/vendors/${vendor._id}`} className="px-6 py-2 bg-white dark:bg-[#14223A] border border-[#0E9B00] text-[#0E9B00] font-bold text-[12px] rounded-2xl hover:bg-[#ECFCE6] transition-colors">
                                   View Profile

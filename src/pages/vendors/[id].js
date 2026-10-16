@@ -4,7 +4,7 @@ import { useRouter } from 'next/router';
 import { useAuth } from '@/context/AuthContext';
 import Link from 'next/link';
 import Head from 'next/head';
-import { VENDOR_CATEGORIES, VENDOR_PRICING_TYPES } from '@/utils/dashboardNav';
+import { VENDOR_CATEGORIES, VENDOR_PRICING_TYPES, getCategoryName } from '@/utils/dashboardNav';
 import { vendorAPI, reviewAPI, userAPI } from '@/services/api';
 
 import toast from 'react-hot-toast';
@@ -183,14 +183,14 @@ export default function VendorDetailPage() {
                 )}
               </div>
               <p className="text-[13px] text-[#1D293D] dark:text-[#F5F7F6] font-bold flex items-center gap-1.5">
-                <MapPin className="text-[#0E9B00]" size={16} /> {vendor.address?.city || 'Mega Hills, Madhapur, Hyderabad'}
+                <MapPin className="text-[#0E9B00]" size={16} /> {vendor.address?.city || vendor.city || 'Hyderabad'}
               </p>
             </div>
             <div className="flex items-center gap-4 md:pt-1">
               <div className="flex items-center gap-2">
                 <Star className="text-[#FF9900] fill-[#FF9900]" size={20} />
-                <span className="text-lg font-bold text-[#1D293D] dark:text-[#F5F7F6]">{vendor.rating?.toFixed(1) || '4.4'}</span>
-                <span className="text-sm font-medium text-[#626A78] dark:text-[#B4BFBA]">({vendor.reviewCount || 245} Reviews)</span>
+                <span className="text-lg font-bold text-[#1D293D] dark:text-[#F5F7F6]">{vendor.rating ? vendor.rating.toFixed(1) : 'New'}</span>
+                <span className="text-sm font-medium text-[#626A78] dark:text-[#B4BFBA]">({vendor.reviewCount || 0} Reviews)</span>
               </div>
               <button 
                 onClick={toggleSave} 
@@ -212,35 +212,42 @@ export default function VendorDetailPage() {
                 <div>
                   <p className="text-[11px] font-bold text-[#626A78] dark:text-[#B4BFBA] mb-1">Starting from:</p>
                   <p className="text-[22px] font-extrabold text-[#1D293D] dark:text-[#F5F7F6] leading-tight">
-                    ₹{(() => {
+                    {(() => {
                       const p = vendor.pricing?.startingPrice || vendor.price;
-                      if (!p) return '3 Lakhs';
-                      if (p >= 100000) return (p / 100000).toFixed(1).replace(/\.0$/, '') + ' Lakhs';
-                      return p.toLocaleString('en-IN');
+                      if (!p) return 'Price on request';
+                      if (p >= 10000000) return `₹${(p / 10000000).toFixed(1).replace(/\.0$/, '')} Cr`;
+                      if (p >= 100000) return `₹${(p / 100000).toFixed(1).replace(/\.0$/, '')} Lakhs`;
+                      return `₹${p.toLocaleString('en-IN')}`;
                     })()}
                     {vendor.pricing?.type && (
                       <span className="text-sm font-bold text-[#626A78] dark:text-[#B4BFBA] ml-1">
-                        {vendor.pricing.type.replace(/_/g, ' ')}
+                        / {vendor.pricing.type.replace(/_/g, ' ')}
                       </span>
                     )}
                   </p>
                 </div>
-                <a href={`tel:${vendor.phone || '0000000000'}`} className="px-8 py-3 bg-[#0E9B00] hover:bg-[#0F7715] text-white font-bold rounded-full transition-colors text-sm">
-                  Call Now
-                </a>
+                {vendor.phone ? (
+                  <a href={`tel:${vendor.phone}`} className="px-8 py-3 bg-[#0E9B00] hover:bg-[#0F7715] text-white font-bold rounded-full transition-colors text-sm">
+                    Call Now
+                  </a>
+                ) : (
+                  <button onClick={() => setShowQuoteModal(true)} className="px-8 py-3 bg-[#0E9B00] hover:bg-[#0F7715] text-white font-bold rounded-full transition-colors text-sm">
+                    Request Quote
+                  </button>
+                )}
               </div>
 
               {/* About Section */}
               <div className="bg-white dark:bg-[#14223A] rounded-[20px] shadow-[0_2px_10px_rgba(0,0,0,0.03)] border border-slate-100 dark:border-white/5 p-8">
                 <h2 className="text-lg font-bold text-[#1D293D] dark:text-[#F5F7F6] mb-3">About</h2>
                 <p className="text-[13px] text-[#4B566B] dark:text-[#B4BFBA] leading-relaxed mb-6">
-                  {vendor.description || vendor.about || 'Modern Living Interiors is a premier interior design studio based in Hyderabad, specializing in creating beautiful, functional, and timeless spaces.'}
+                  {vendor.description || vendor.about || 'No description provided.'}
                 </p>
                 <div className="flex items-center justify-between border-t border-slate-200 dark:border-white/5 pt-6 divide-x divide-slate-200 dark:divide-slate-700 overflow-x-auto scrollbar-hide">
                   {[
-                    { icon: <CheckCircle size={18} />, value: vendor.projectsCompleted || '150+', label: 'Projects Completed' },
-                    { icon: <Clock size={18} />, value: vendor.yearsInOperation || '7+', label: 'Years Experience' },
-                    { icon: <Shield size={18} />, value: vendor.services?.length || '20+', label: 'Expert Designers' },
+                    { icon: <CheckCircle size={18} />, value: vendor.projectsCompleted != null ? `${vendor.projectsCompleted}` : 'Verified', label: 'Projects Completed' },
+                    { icon: <Clock size={18} />, value: vendor.yearsInOperation != null ? `${vendor.yearsInOperation} Yrs` : 'Active', label: 'Experience' },
+                    { icon: <Shield size={18} />, value: vendor.services?.length ? `${vendor.services.length}` : (vendor.category ? getCategoryName(vendor.category) : 'Services'), label: 'Specialization' },
                   ].map(({ icon, value, label }, i) => (
                     <div key={i} className="flex-1 flex items-center gap-3 px-4 shrink-0 first:pl-0 last:pr-0">
                       <div className="w-10 h-10 rounded-full bg-[#ECFCE6] border border-[#0E9B00]/10 text-[#0E9B00] flex items-center justify-center shrink-0">{icon}</div>
