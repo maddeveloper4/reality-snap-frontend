@@ -72,7 +72,7 @@ export default function LandingPage() {
   }, [user]);
 
   return (
-    <div className="bg-[var(--background)] min-h-screen">
+    <div suppressHydrationWarning className="bg-[var(--background)] min-h-screen">
       <Head>
         <title>Realto - Find Your Dream Property</title>
       </Head>

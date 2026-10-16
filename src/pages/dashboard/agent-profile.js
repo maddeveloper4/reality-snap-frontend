@@ -567,7 +567,7 @@ export default function AgentProfilePage() {
                     value={teamForm.designation}
                     onChange={(e) => setTeamForm({ ...teamForm, designation: e.target.value })}
                     className="w-full px-4 py-2 bg-slate-50 dark:bg-[#14223A] border border-slate-200 dark:border-white/5 rounded-lg focus:outline-none focus:ring-2 focus:ring-brand-500 text-slate-900 dark:text-[#F5F7F6]"
-                    placeholder="e.g. Senior Broker"
+                    placeholder="e.g. Senior Agent"
                   />
                 </div>
                 <div>

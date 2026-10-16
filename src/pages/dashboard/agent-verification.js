@@ -71,7 +71,7 @@ export default function AgentVerificationPage() {
         <main className="flex-1 p-6 md:p-10 border-l border-slate-200 dark:border-white/5">
           <div className="max-w-2xl mx-auto">
             <h1 className="text-3xl font-extrabold text-slate-900 dark:text-[#F5F7F6] mb-2">Agent Verification</h1>
-            <p className="text-slate-600 dark:text-[#B4BFBA] mb-8">Complete your broker profile to list properties and accept leads.</p>
+            <p className="text-slate-600 dark:text-[#B4BFBA] mb-8">Complete your agent profile to list properties and accept leads.</p>
 
             {hasProfile ? (
               <div className="border border-emerald-200 bg-emerald-50 text-emerald-900 p-6 rounded-xl flex items-start gap-4">
@@ -88,7 +88,7 @@ export default function AgentVerificationPage() {
                     <Shield size={24} />
                   </div>
                   <div>
-                    <h2 className="text-lg font-bold text-slate-900 dark:text-[#F5F7F6]">Broker Profile Setup</h2>
+                    <h2 className="text-lg font-bold text-slate-900 dark:text-[#F5F7F6]">Agent Profile Setup</h2>
                     <p className="text-sm text-slate-500 dark:text-[#B4BFBA]">Provide your agency and license details.</p>
                   </div>
                 </div>

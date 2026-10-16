@@ -13,6 +13,7 @@ import ReactMarkdown from 'react-markdown';
 import remarkGfm from 'remark-gfm';
 import rehypeRaw from 'rehype-raw';
 import LikeButton from '@/components/common/LikeButton';
+import { FALLBACK_ARTICLES, FALLBACK_MAGAZINE_EDITION } from '@/utils/magazineFallbacks';
 
 const MagazineFlipBook = dynamic(() => import('@/components/common/MagazineFlipBook'), { ssr: false });
 
@@ -163,10 +164,13 @@ export default function MagazineViewerPage() {
       if (data?.data) {
         setArticle(data.data);
       } else {
-        setArticle(null);
+        const found = FALLBACK_ARTICLES.find(a => a.slug === id || a._id === id) || FALLBACK_MAGAZINE_EDITION;
+        setArticle(found);
       }
     } catch (err) { 
-      console.error(err); 
+      console.warn('API article fetch failed, using fallback webbook');
+      const found = FALLBACK_ARTICLES.find(a => a.slug === id || a._id === id) || FALLBACK_MAGAZINE_EDITION;
+      setArticle(found);
     } finally { 
       setLoading(false); 
     }

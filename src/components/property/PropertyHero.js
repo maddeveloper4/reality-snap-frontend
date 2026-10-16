@@ -60,7 +60,7 @@ export default function PropertyHero({
   };
 
   return (
-    <div className="relative z-20 flex flex-col justify-center w-full min-h-[calc(100vh-72px)]">
+    <div className="relative z-20 flex flex-col justify-center items-center w-full min-h-[70vh] min-h-[580px] md:min-h-[640px] py-18 md:py-24">
       <div className="absolute inset-0 z-0">
         <img
           src={isRent ? "https://real-estate-marketplace-uploads.s3.ap-south-1.amazonaws.com/static-assets/images/rent-hero.jpg" : "https://real-estate-marketplace-uploads.s3.ap-south-1.amazonaws.com/static-assets/images/banners/hero-bg.png"}
@@ -73,10 +73,10 @@ export default function PropertyHero({
       </div>
 
       <div className="relative z-[100] w-full max-w-[1100px] mx-auto px-4 text-white text-center flex flex-col items-center">
-        <h1 suppressHydrationWarning className="text-[40px] md:text-[64px] font-bold text-white mb-8 drop-shadow-md leading-tight">
+        <h1 suppressHydrationWarning className="text-3xl md:text-5xl font-bold text-white mb-3 drop-shadow-md leading-tight">
           {heroData.title}
         </h1>
-        <p suppressHydrationWarning className="text-lg md:text-xl font-medium text-white/90 drop-shadow-md max-w-2xl text-center mb-10">
+        <p suppressHydrationWarning className="text-sm md:text-base font-medium text-white/90 drop-shadow-md max-w-2xl text-center mb-6">
           {heroData.subtitle}
         </p>
 
@@ -87,8 +87,8 @@ export default function PropertyHero({
               className="w-full mx-auto bg-white dark:bg-[#14223A] shadow-[0_8px_30px_rgba(0,0,0,0.12)] rounded-[16px]"
               style={{
                 maxWidth: '896px',
-                padding: isFloating ? '16px 24px' : '40px 24px 24px 24px',
-                gap: '20px',
+                padding: isFloating ? '14px 20px' : '20px 24px',
+                gap: '14px',
                 display: 'flex',
                 flexDirection: 'column',
               }}

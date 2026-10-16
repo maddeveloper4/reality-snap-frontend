@@ -303,17 +303,17 @@ export default function VendorsPage() {
 
       <div className="bg-[#F4F6F9] dark:bg-[#0B162B] min-h-screen pb-20 relative">
 
-        {/* Hero Section */}
-        <div className="relative w-full min-h-[300px] md:min-h-[340px] py-10 flex flex-col items-center justify-center z-30 overflow-visible">
+        {/* Hero Section (Generous screen-covering height) */}
+        <div className="relative w-full min-h-[540px] md:min-h-[580px] py-16 md:py-20 flex flex-col items-center justify-center z-30 overflow-hidden">
           <div className="absolute inset-0 overflow-hidden pointer-events-none">
-            <img src="https://real-estate-marketplace-uploads.s3.ap-south-1.amazonaws.com/static-assets/images/banners/vendors-bg.png" alt="Vendors Hero" className="w-full h-full object-cover" onError={(e) => { e.target.onerror = null; e.target.src = 'https://via.placeholder.com/1200x500'; }} />
-            <div className="absolute inset-0" style={{ backgroundColor: 'rgba(0, 44, 27, 0.43)' }}></div>
+            <img src="https://real-estate-marketplace-uploads.s3.ap-south-1.amazonaws.com/static-assets/images/banners/vendors-bg.png" alt="Vendors Hero" className="w-full h-full object-cover" onError={(e) => { e.target.onerror = null; e.target.src = 'https://images.unsplash.com/photo-1581578731548-c64695cc6952?w=1600&q=80'; }} />
+            <div className="absolute inset-0" style={{ backgroundColor: 'rgba(0, 44, 27, 0.45)' }}></div>
           </div>
 
           <div className="relative z-40 text-center px-4 w-full max-w-5xl flex flex-col items-center">
-            <h1 className="text-3xl md:text-5xl font-bold text-white mb-2 drop-shadow-md">Vendors</h1>
+            <h1 className="text-3xl md:text-5xl font-bold text-white mb-3 drop-shadow-md">Vendors & Home Services</h1>
             <p className="text-sm md:text-base text-white/90 drop-shadow mb-6 max-w-2xl leading-relaxed">
-              Connect with trusted property-related vendors in Hyderabad across 7 categories. From interiors to property management, find the right professional for your needs.
+              Connect with verified property-related service providers in Hyderabad. From interiors and legal due diligence to decor and turnkey construction.
             </p>
 
             {/* Integrated Search Bar */}
@@ -327,7 +327,7 @@ export default function VendorsPage() {
                     type="text"
                     value={search}
                     onChange={(e) => setSearch(e.target.value)}
-                    placeholder="Search by location"
+                    placeholder="Search by location, service, or vendor name"
                     className="w-full bg-transparent text-sm focus:outline-none pl-8 pr-10 h-full text-[#1D293D] dark:text-[#F5F7F6] placeholder-slate-400"
                   />
                   {search && (
@@ -409,7 +409,7 @@ export default function VendorsPage() {
 
                 {/* Search Button */}
                 <div className="p-2 w-full md:w-auto shrink-0 flex gap-2">
-                  <button type="submit" className="flex-1 md:w-auto px-8 py-2.5 bg-transparent border-2 border-[#0E9B00] text-[#0E9B00] font-bold rounded-lg hover:bg-[#ECFCE6] dark:hover:bg-[#0E9B00]/20 transition-colors flex items-center justify-center gap-2">
+                  <button type="submit" className="flex-1 md:w-auto px-8 py-2.5 bg-[#0E9B00] text-white font-bold rounded-lg hover:bg-[#0C8500] transition-colors flex items-center justify-center gap-2 shadow">
                     <Search size={18} /> Search
                   </button>
                 </div>
@@ -421,33 +421,33 @@ export default function VendorsPage() {
         {/* Content Wrapper */}
         <div className="relative z-10 w-full flex flex-col">
 
-          {/* Categories Grid */}
-          <div className="w-full bg-[#F4F6F9] dark:bg-[#0B162B] relative z-10 pt-8">
-            <div className="max-w-[1248px] mx-auto px-4 w-full">
+          {/* Categories Grid (Redesigned with sleek modern aesthetics) */}
+          <div className="w-full bg-[#F4F6F9] dark:bg-[#0B162B] relative z-10 pt-8 pb-4">
+            <div className="max-w-[1320px] mx-auto px-4 w-full">
 
-              <div className="w-full mb-12">
-                <div className="grid grid-cols-3 sm:grid-cols-4 md:grid-cols-5 gap-3 sm:gap-4 md:gap-5 w-full">
+              <div className="w-full mb-10">
+                <div className="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-5 gap-3.5 sm:gap-4 w-full">
                   {categories.map((cat, i) => (
                     <button
                       key={cat.id || 'all'}
                       onClick={() => setSelectedCategory(cat.id)}
-                      className={`group flex flex-col items-center justify-center text-center transition-all duration-200 rounded-[22px] p-3 sm:p-4 h-[110px] sm:h-[130px] md:h-[143px] ${
+                      className={`group flex flex-col items-center justify-center text-center transition-all duration-300 rounded-2xl p-4 min-h-[125px] sm:min-h-[135px] relative overflow-hidden ${
                         selectedCategory === cat.id
-                          ? 'bg-[#ECFCE6] dark:bg-[#0E9B00]/15 border-2 border-[#0E9B00] shadow-[0_4px_24px_rgba(14,155,0,0.22)] ring-2 ring-[#0E9B00]/20'
-                          : 'bg-white dark:bg-[#111E36]/90 backdrop-blur-md border border-slate-200 dark:border-white/10 hover:border-[#0E9B00]/60 dark:hover:border-[#0E9B00]/60 shadow-sm hover:shadow-lg dark:hover:shadow-[0_8px_24px_rgba(0,0,0,0.4)] hover:-translate-y-0.5'
+                          ? 'bg-gradient-to-b from-[#ECFCE6] to-white dark:from-[#0E9B00]/25 dark:to-[#15243E] border-2 border-[#0E9B00] shadow-[0_8px_25px_rgba(14,155,0,0.25)] ring-2 ring-[#0E9B00]/20 -translate-y-1'
+                          : 'bg-white dark:bg-[#152238] border border-slate-200/80 dark:border-slate-700/60 hover:border-[#0E9B00] dark:hover:border-[#0E9B00] hover:bg-emerald-50/20 dark:hover:bg-[#1A2C49] shadow-sm hover:shadow-md hover:-translate-y-1'
                       }`}
                     >
-                      <div className={`w-12 h-12 sm:w-14 sm:h-14 md:w-16 md:h-16 rounded-2xl flex items-center justify-center mb-2 sm:mb-2.5 transition-all duration-200 shrink-0 group-hover:scale-105 ${
+                      <div className={`w-13 h-13 sm:w-14 sm:h-14 rounded-2xl flex items-center justify-center mb-2.5 transition-all duration-300 group-hover:scale-110 shadow-sm ${
                         selectedCategory === cat.id 
-                          ? 'bg-white dark:bg-[#0E9B00]/25 shadow-sm' 
-                          : 'bg-slate-50 dark:bg-white/[0.06] border border-slate-100 dark:border-white/5'
+                          ? 'bg-[#0E9B00] text-white shadow-md shadow-[#0E9B00]/30' 
+                          : 'bg-slate-50 dark:bg-slate-800/80 text-slate-700 dark:text-slate-200 group-hover:text-[#0E9B00] group-hover:bg-[#ECFCE6] dark:group-hover:bg-[#0E9B00]/20 border border-slate-100 dark:border-white/5'
                       }`}>
-                        <div className={`${cat.iconColor} [&>svg]:w-7 [&>svg]:h-7 sm:[&>svg]:w-8 sm:[&>svg]:h-8 md:[&>svg]:w-9 md:[&>svg]:h-9`}>
+                        <div className={`${selectedCategory === cat.id ? 'text-white' : cat.iconColor} [&>svg]:w-7 [&>svg]:h-7 sm:[&>svg]:w-8 sm:[&>svg]:h-8 transition-colors`}>
                           {cat.icon}
                         </div>
                       </div>
-                      <span className={`text-[11px] sm:text-[13px] md:text-[14px] font-bold px-1 leading-tight transition-colors ${
-                        selectedCategory === cat.id ? 'text-[#0E9B00] dark:text-[#22c55e]' : 'text-slate-700 dark:text-slate-200 group-hover:text-[#0E9B00]'
+                      <span className={`text-xs sm:text-[13px] font-extrabold px-1 leading-snug transition-colors line-clamp-1 ${
+                        selectedCategory === cat.id ? 'text-[#0E9B00] dark:text-[#34d399]' : 'text-slate-800 dark:text-slate-200 group-hover:text-[#0E9B00] dark:group-hover:text-[#34d399]'
                       }`}>
                         {cat.name}
                       </span>

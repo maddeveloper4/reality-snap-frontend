@@ -95,20 +95,20 @@ export default function AuctionLandingPage() {
         <title>Realto - Bank & DRT Auctions</title>
       </Head>
 
-      {/* Hero Section */}
+      {/* Hero Section (Generous screen-covering height) */}
       <div 
-        className="relative w-full h-[700px] flex flex-col justify-center items-center px-4 lg:px-[80px]"
+        className="relative w-full min-h-[560px] md:min-h-[600px] py-16 md:py-20 flex flex-col justify-center items-center px-4 lg:px-[80px]"
         style={{
           background: 'linear-gradient(0deg, rgba(0, 44, 27, 0.4), rgba(0, 44, 27, 0.4)), url("https://real-estate-marketplace-uploads.s3.ap-south-1.amazonaws.com/static-assets/images/auction-hero-bg.png") center/cover no-repeat'
         }}
       >
-        <div className="flex flex-col items-center gap-[32px] w-full max-w-[1280px]">
+        <div className="flex flex-col items-center gap-[20px] md:gap-[24px] w-full max-w-[1280px]">
           
           <div className="flex flex-col items-center gap-[12px] w-full max-w-[823px]">
-            <h1 className="text-[40px] md:text-[64px] font-bold text-white text-center leading-none tracking-[1px]" style={{ textShadow: '0px 4px 4px rgba(0, 0, 0, 0.25)' }}>
+            <h1 className="text-3xl md:text-5xl font-bold text-white text-center leading-tight tracking-[0.5px]" style={{ textShadow: '0px 4px 4px rgba(0, 0, 0, 0.25)' }}>
               Find Great Properties at Best Prices
             </h1>
-            <p className="text-[17px] font-medium text-white text-center leading-[1.2]">
+            <p className="text-sm md:text-base font-medium text-white/90 text-center leading-relaxed">
               Explore bank, DRT and private auction properties. Verified listings. Transparent process.
             </p>
           </div>
@@ -144,7 +144,7 @@ export default function AuctionLandingPage() {
               const queryString = params.toString();
               window.location.href = `/auction/search${queryString ? `?${queryString}` : ''}`;
             }}
-            className="w-full max-w-[987px] bg-white dark:bg-[#14223A] rounded-[16px] p-[24px] shadow-lg mt-4 flex flex-col md:flex-row items-center gap-[16px] justify-between"
+            className="w-full max-w-[987px] bg-white dark:bg-[#14223A] rounded-[16px] p-3 md:p-4 shadow-lg mt-1 flex flex-col md:flex-row items-center gap-[12px] md:gap-[16px] justify-between"
           >
             
             {/* Input Group (Search + Type + Price) */}
@@ -214,12 +214,28 @@ export default function AuctionLandingPage() {
         </div>
       </div>
 
-      <div className="w-full px-4 lg:px-[80px] py-16">
+      <div className="w-full px-4 lg:px-[80px] py-12">
 
-        {/* Buy Ability Calculator */}
-        {/* <section className="mb-20">
-          <BuyAbilityCalculator />
-        </section> */}
+        {/* Interconnected Platform Tools Bar */}
+        <div className="mb-12 flex items-center gap-2 overflow-x-auto pb-2 custom-scrollbar">
+          <span className="text-xs font-bold text-slate-400 uppercase tracking-wider shrink-0 mr-1">Platform Tools:</span>
+          <Link href="/ai/valuation" className="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-full text-xs font-bold bg-white dark:bg-[#14223A] border border-slate-200 dark:border-white/10 hover:border-[#0E9B00] text-slate-700 dark:text-slate-200 transition-colors shrink-0 shadow-sm">
+            <span className="w-2 h-2 rounded-full bg-[#0E9B00]"></span>
+            AI Valuation & Scoring
+          </Link>
+          <Link href="/brokers" className="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-full text-xs font-bold bg-white dark:bg-[#14223A] border border-slate-200 dark:border-white/10 hover:border-[#0E9B00] text-slate-700 dark:text-slate-200 transition-colors shrink-0 shadow-sm">
+            Verified Agents
+          </Link>
+          <Link href="/ai/emi-calculator" className="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-full text-xs font-bold bg-white dark:bg-[#14223A] border border-slate-200 dark:border-white/10 hover:border-[#0E9B00] text-slate-700 dark:text-slate-200 transition-colors shrink-0 shadow-sm">
+            Home Loan EMI Calculator
+          </Link>
+          <Link href="/compare" className="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-full text-xs font-bold bg-white dark:bg-[#14223A] border border-slate-200 dark:border-white/10 hover:border-[#0E9B00] text-slate-700 dark:text-slate-200 transition-colors shrink-0 shadow-sm">
+            Compare Properties
+          </Link>
+          <Link href="/post-requirement?purpose=sell" className="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-full text-xs font-bold bg-[#ECFCE6] dark:bg-emerald-950/40 border border-[#0E9B00]/30 text-[#0E9B00] dark:text-[#0FB500] hover:bg-[#0E9B00] hover:text-white transition-colors shrink-0 shadow-sm">
+            Sell Property
+          </Link>
+        </div>
 
         {/* Live & Upcoming Auctions */}
         <section className="mb-20">

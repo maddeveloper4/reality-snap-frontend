@@ -3,18 +3,25 @@ import { useState, useEffect } from 'react';
 import Link from 'next/link';
 import Head from 'next/head';
 import { magazineAPI } from '@/services/api';
+import { FALLBACK_ARTICLES, FALLBACK_MAGAZINE_EDITION } from '@/utils/magazineFallbacks';
 
 // Categories fetched dynamically from backend
 
 export default function MagazinePage() {
-  const [categories, setCategories] = useState([{ id: '', name: 'All' }]);
-  const [articles, setArticles] = useState([]);
-  const [loading, setLoading] = useState(true);
+  const [categories, setCategories] = useState([
+    { id: '', name: 'All' },
+    { id: 'magazine_edition', name: 'Magazine Edition' },
+    { id: 'buying_guide', name: 'Buyer Guides' },
+    { id: 'market_trends', name: 'Market Reports' },
+    { id: 'news', name: 'News' }
+  ]);
+  const [articles, setArticles] = useState(FALLBACK_ARTICLES);
+  const [loading, setLoading] = useState(false);
   const [activeCategory, setActiveCategory] = useState('');
   const [searchQuery, setSearchQuery] = useState('');
 
-  const [buyerGuides, setBuyerGuides] = useState([]);
-  const [buyerGuidesLoading, setBuyerGuidesLoading] = useState(true);
+  const [buyerGuides, setBuyerGuides] = useState(FALLBACK_ARTICLES.filter(a => a.category === 'buying_guide'));
+  const [buyerGuidesLoading, setBuyerGuidesLoading] = useState(false);
 
   useEffect(() => {
     fetchArticles();
@@ -28,14 +35,14 @@ export default function MagazinePage() {
   const fetchCategories = async () => {
     try {
       const { data } = await magazineAPI.getCategories();
-      if (data?.data) {
+      if (data?.data && data.data.length > 0) {
         setCategories([
           { id: '', name: 'All' },
           ...data.data.map(c => ({ id: c.slug || c.key, name: c.name || c.label }))
         ]);
       }
     } catch (err) {
-      console.error(err);
+      console.warn('Using default magazine categories');
     }
   };
 
@@ -43,9 +50,11 @@ export default function MagazinePage() {
     setBuyerGuidesLoading(true);
     try {
       const { data } = await magazineAPI.getAll({ category: 'buying_guide', limit: 3 });
-      setBuyerGuides(data.data);
+      if (data?.data && data.data.length > 0) {
+        setBuyerGuides(data.data);
+      }
     } catch (err) {
-      console.error(err);
+      console.warn('Using fallback buyer guides');
     } finally {
       setBuyerGuidesLoading(false);
     }
@@ -59,9 +68,21 @@ export default function MagazinePage() {
       if (searchStr) params.search = searchStr;
 
       const { data } = await magazineAPI.getAll(params);
-      setArticles(data.data);
+      if (data?.data && data.data.length > 0) {
+        setArticles(data.data);
+      } else {
+        // Filter fallback articles according to category/search
+        let filtered = FALLBACK_ARTICLES;
+        if (activeCategory) filtered = filtered.filter(a => a.category === activeCategory);
+        if (searchStr) {
+          const s = searchStr.toLowerCase();
+          filtered = filtered.filter(a => a.title.toLowerCase().includes(s) || a.excerpt?.toLowerCase().includes(s));
+        }
+        setArticles(filtered.length > 0 ? filtered : FALLBACK_ARTICLES);
+      }
     } catch (err) {
-      console.error(err);
+      console.warn('Using fallback articles');
+      setArticles(FALLBACK_ARTICLES);
     } finally {
       setLoading(false);
     }
@@ -72,7 +93,7 @@ export default function MagazinePage() {
     fetchArticles(searchQuery);
   };
 
-  const featuredArticle = articles?.[0];
+  const featuredArticle = articles?.[0] || FALLBACK_MAGAZINE_EDITION;
 
   return (
     <div className="bg-white dark:bg-[#14223A] min-h-screen pb-20 relative w-full">
@@ -80,28 +101,34 @@ export default function MagazinePage() {
         <title>Magazine & Digital WebBook · Reality Snap</title>
       </Head>
 
-      {/* Dynamic Hero Section */}
-      <div className="absolute top-0 left-0 right-0 h-[340px] md:h-[380px] z-0 overflow-hidden">
-        <img
-          src="https://real-estate-marketplace-uploads.s3.ap-south-1.amazonaws.com/static-assets/images/magazine-hero.png"
-          alt="Magazine Hero"
-          className="w-full h-full object-cover"
-          onError={(e) => { e.target.onerror = null; e.target.src = 'https://via.placeholder.com/1440x700'; }}
-        />
-        <div className="absolute inset-0" style={{ backgroundColor: 'rgba(0, 44, 27, 0.43)' }}></div>
-      </div>
+      {/* Standardized Hero Section (Consistent across all pages) */}
+      <div className="relative w-full min-h-[520px] md:min-h-[560px] py-16 md:py-20 overflow-hidden flex flex-col items-center justify-center">
+        <div className="absolute inset-0">
+          <img
+            src="https://real-estate-marketplace-uploads.s3.ap-south-1.amazonaws.com/static-assets/images/magazine-hero.png"
+            alt="Magazine Hero"
+            className="w-full h-full object-cover"
+            onError={(e) => { e.target.onerror = null; e.target.src = 'https://images.unsplash.com/photo-1560518883-ce09059eeffa?w=1600&q=80'; }}
+          />
+        </div>
+        <div className="absolute inset-0" style={{ backgroundColor: 'rgba(0, 44, 27, 0.45)' }}></div>
 
-      {/* Content Wrapper */}
-      <div className="relative z-10 w-full flex flex-col pt-8">
         {/* Hero Text */}
-        <div className="pt-8 pb-4 flex flex-col items-center justify-center px-4 lg:px-8 xl:px-12 text-center">
-          <h1 className="text-3xl md:text-5xl font-bold text-white mb-2 drop-shadow-md">
+        <div className="relative z-10 w-full flex flex-col items-center justify-center px-4 lg:px-8 text-center max-w-4xl">
+          <div className="inline-flex items-center gap-1.5 px-3 py-1 bg-[#0E9B00]/30 border border-[#0E9B00]/40 text-emerald-200 rounded-full text-xs font-bold uppercase tracking-wider mb-2.5 backdrop-blur-sm">
+            <Sparkles size={14} className="text-[#0E9B00]" /> 3D Interactive WebBook
+          </div>
+          <h1 className="text-3xl md:text-5xl font-bold text-white mb-2 drop-shadow-md leading-tight">
             Magazine & WebBook
           </h1>
           <p className="text-sm md:text-base text-white/90 drop-shadow max-w-2xl leading-relaxed mb-4">
-            Interactive digital flipbooks, market reports, buyer guides, and Hyderabad real estate intelligence.
+            Interactive digital flipbooks, quarterly market reports, buyer guides, and Hyderabad real estate intelligence.
           </p>
         </div>
+      </div>
+
+      {/* Content Wrapper */}
+      <div className="relative z-10 w-full flex flex-col pt-6">
 
         {/* Integrated Tabs & Search Widget */}
         <div className="w-full flex justify-center px-4 lg:px-8 xl:px-12 relative z-50">

@@ -2,6 +2,7 @@ import { Grid, Map, Filter, ChevronDown, MapPin, X } from 'lucide-react';
 import { useState, useEffect, useMemo } from 'react';
 import { useRouter } from 'next/router';
 import Head from 'next/head';
+import Link from 'next/link';
 import { useAuth } from '@/context/AuthContext';
 import { propertyAPI, savedSearchAPI, searchAPI } from '@/services/api';
 import { timeAgo } from '@/utils/cn';
@@ -102,9 +103,10 @@ export default function PropertiesPage() {
     else if (qSort === 'price') qSort = 'price_asc';
     else if (qSort === '-price') qSort = 'price_desc';
     else if (qSort === '-views') qSort = 'views';
-    let qPropertyType = router.query.propertyType;
+    let qPropertyType = router.query.propertyType || router.query.type;
     if (qPropertyType === 'residential') qPropertyType = '';
     else if (qPropertyType === 'land') qPropertyType = 'plot';
+    else if (qPropertyType === 'builder_floor' || qPropertyType === 'builder-floor' || qPropertyType === 'builderfloor') qPropertyType = 'builder_floor';
 
     let qLocality = router.query.locality ? String(router.query.locality).trim() : '';
     let qCity = router.query.city ? String(router.query.city).trim() : '';
@@ -116,16 +118,19 @@ export default function PropertiesPage() {
       }
     }
 
+    const initialListingType = qListingType || (hasLocality ? '' : filters.listingType);
+    const initialPossession = initialListingType === 'rent' ? '' : (router.query.possessionStatus || filters.possessionStatus);
+
     const initialFilters = {
       ...filters,
-      listingType: qListingType || (hasLocality ? '' : filters.listingType),
+      listingType: initialListingType,
       propertyType: qPropertyType || filters.propertyType,
       locality: qLocality || filters.locality,
       sort: qSort || filters.sort,
       search: router.query.search || filters.search,
       isVerified: router.query.isVerified !== undefined ? router.query.isVerified : filters.isVerified,
       furnishing: router.query.furnishing || filters.furnishing,
-      possessionStatus: router.query.possessionStatus || filters.possessionStatus,
+      possessionStatus: initialPossession,
       bedrooms: router.query.bedrooms || filters.bedrooms,
       bathrooms: router.query.bathrooms || filters.bathrooms,
       minAreaSqFt: router.query.minAreaSqFt || filters.minAreaSqFt,
@@ -183,6 +188,11 @@ export default function PropertiesPage() {
       delete rest.saleType;
       delete rest.propertyAge;
       delete rest.amenities;
+
+      // Never filter rent by possessionStatus / New Homes
+      if (rest.listingType === 'rent') {
+        delete rest.possessionStatus;
+      }
 
       // Handle area filters
       if (rest.minAreaSqFt !== undefined && rest.minAreaSqFt !== '') {
@@ -347,11 +357,40 @@ export default function PropertiesPage() {
 
   const isRent = filters.listingType === 'rent';
   const getHeroText = () => {
-    if (filters.propertyType === 'commercial') return { title: 'Commercial Properties', subtitle: 'Find top commercial spaces, offices, and retail locations for your business.' };
-    if (filters.propertyType === 'land' || filters.propertyType === 'plot' || filters.propertyType === 'plot_land') return { title: 'Plots & Land', subtitle: 'Find the perfect plot to build your dream home or for secure investment.' };
-    if (filters.possessionStatus === 'ready_to_move') return { title: 'New Homes', subtitle: 'Discover newly built, ready-to-move homes with modern amenities.' };
-    if (isRent) return { title: 'Properties for Rent', subtitle: 'Find rental housing that suits you.' };
-    return { title: 'Properties for Sale', subtitle: 'Fulfill your dream home, step in the achievement of the city center and luxury housing to the fullest.' };
+    if (filters.propertyType === 'builder_floor') {
+      return { 
+        title: isRent ? 'Builder Floors for Rent' : 'Builder Floors for Sale', 
+        subtitle: 'Browse exclusive independent builder floors with dedicated parking and private access.' 
+      };
+    }
+    if (filters.propertyType === 'commercial') {
+      return { 
+        title: isRent ? 'Commercial Properties for Rent' : 'Commercial Properties for Sale', 
+        subtitle: 'Find top commercial spaces, offices, and retail locations for your business.' 
+      };
+    }
+    if (filters.propertyType === 'land' || filters.propertyType === 'plot' || filters.propertyType === 'plot_land') {
+      return { 
+        title: 'Plots & Land', 
+        subtitle: 'Find the perfect plot to build your dream home or for secure investment.' 
+      };
+    }
+    if (!isRent && filters.possessionStatus === 'ready_to_move') {
+      return { 
+        title: 'New Homes', 
+        subtitle: 'Discover newly built, ready-to-move homes with modern amenities.' 
+      };
+    }
+    if (isRent) {
+      return { 
+        title: 'Properties for Rent', 
+        subtitle: 'Find rental housing, apartments, villas, and independent floors that suit you.' 
+      };
+    }
+    return { 
+      title: 'Properties for Sale', 
+      subtitle: 'Fulfill your dream home, step in the achievement of the city center and luxury housing to the fullest.' 
+    };
   };
   const heroData = getHeroText();
   const searchLoc = filters.locality || filters.city || '';
@@ -477,13 +516,37 @@ export default function PropertiesPage() {
 
       <div className="relative z-10 bg-slate-50 dark:bg-[var(--background)] w-full pt-12 pb-20">
         <div className="w-full mx-auto px-4 lg:px-6 xl:px-8">
-          <div className="w-full mb-8">
+          <div className="w-full mb-6">
             <AdvertisementBlock placement="hero_banner" sponsoredType="banner" />
             {filters.locality && (
               <div className="mt-6">
                 <AdvertisementBlock placement="locality_top" sponsoredType="banner" />
               </div>
             )}
+          </div>
+
+          {/* Quick Hub Links: AI Scoring, Auction, Agents, EMI, Compare & Sell */}
+          <div className="mb-6 flex items-center gap-2 overflow-x-auto pb-2 custom-scrollbar">
+            <span className="text-xs font-bold text-slate-400 uppercase tracking-wider shrink-0 mr-1">Quick Tools:</span>
+            <Link href="/ai/valuation" className="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-full text-xs font-bold bg-white dark:bg-[#14223A] border border-slate-200 dark:border-white/10 hover:border-[#0E9B00] text-slate-700 dark:text-slate-200 transition-colors shrink-0 shadow-sm">
+              <span className="w-2 h-2 rounded-full bg-[#0E9B00]"></span>
+              AI Scoring & Valuation
+            </Link>
+            <Link href="/auction" className="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-full text-xs font-bold bg-white dark:bg-[#14223A] border border-slate-200 dark:border-white/10 hover:border-[#0E9B00] text-slate-700 dark:text-slate-200 transition-colors shrink-0 shadow-sm">
+              Bank Auctions
+            </Link>
+            <Link href="/brokers" className="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-full text-xs font-bold bg-white dark:bg-[#14223A] border border-slate-200 dark:border-white/10 hover:border-[#0E9B00] text-slate-700 dark:text-slate-200 transition-colors shrink-0 shadow-sm">
+              Verified Agents
+            </Link>
+            <Link href="/ai/emi-calculator" className="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-full text-xs font-bold bg-white dark:bg-[#14223A] border border-slate-200 dark:border-white/10 hover:border-[#0E9B00] text-slate-700 dark:text-slate-200 transition-colors shrink-0 shadow-sm">
+              Home Loan EMI
+            </Link>
+            <Link href="/compare" className="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-full text-xs font-bold bg-white dark:bg-[#14223A] border border-slate-200 dark:border-white/10 hover:border-[#0E9B00] text-slate-700 dark:text-slate-200 transition-colors shrink-0 shadow-sm">
+              Compare Properties
+            </Link>
+            <Link href="/post-requirement?purpose=sell" className="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-full text-xs font-bold bg-[#ECFCE6] dark:bg-emerald-950/40 border border-[#0E9B00]/30 text-[#0E9B00] dark:text-[#0FB500] hover:bg-[#0E9B00] hover:text-white transition-colors shrink-0 shadow-sm">
+              Sell Property
+            </Link>
           </div>
           <div className="flex flex-wrap items-center justify-between gap-3 mb-6">
             <div>
