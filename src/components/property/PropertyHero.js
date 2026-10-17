@@ -15,14 +15,50 @@ export default function PropertyHero({
   setShowFilters
 }) {
   const [showTypeDropdown, setShowTypeDropdown] = useState(false);
-  const propertyTypes = [
+
+  const residentialTypes = [
+    { value: '', label: 'All Residential' },
     { value: 'apartment', label: 'Apartment' },
     { value: 'villa', label: 'Villa' },
     { value: 'house', label: 'House' },
     { value: 'builder_floor', label: 'Builder Floor' },
-    { value: 'commercial', label: 'Commercial' },
-    { value: 'plot_land', label: 'Plot/Land' },
+    { value: 'farmhouse', label: 'Farmhouse' },
+    { value: 'penthouse', label: 'Penthouse' },
+    { value: 'studio', label: 'Studio' },
   ];
+
+  const commercialTypes = [
+    { value: 'commercial', label: 'All Commercial' },
+    { value: 'office', label: 'Offices' },
+    { value: 'shop', label: 'Shop & Retail' },
+    { value: 'warehouse', label: 'Warehouses' },
+    { value: 'factory', label: 'Factory & Industrial' },
+  ];
+
+  const plotTypes = [
+    { value: 'plot', label: 'All Plot/Land' },
+    { value: 'residential_plot', label: 'Residential Plot' },
+    { value: 'commercial_plot', label: 'Commercial Land/Plot' },
+    { value: 'agricultural_land', label: 'Agricultural / Farm Land' },
+    { value: 'industrial_plot', label: 'Industrial Plot' },
+  ];
+
+  const isCommercialTab = filters.propertyType === 'commercial' || ['office', 'shop', 'warehouse', 'factory'].includes(filters.propertyType);
+  const isPlotTab = filters.propertyType === 'plot' || filters.propertyType === 'land' || filters.propertyType === 'plot_land' || ['residential_plot', 'commercial_plot', 'agricultural_land', 'industrial_plot'].includes(filters.propertyType);
+
+  const currentPropertyTypes = isCommercialTab 
+    ? commercialTypes 
+    : isPlotTab 
+      ? plotTypes 
+      : residentialTypes;
+
+  const selectedTypeLabel = (() => {
+    const current = currentPropertyTypes.find(t => t.value === filters.propertyType);
+    if (current) return current.label;
+    if (isCommercialTab) return 'Commercial';
+    if (isPlotTab) return 'Plot/Land';
+    return 'Property Types';
+  })();
 
   const handleLocalitySelect = (localityName) => {
     setIsSearchFocused(false);
@@ -152,11 +188,7 @@ export default function PropertyHero({
                       onClick={() => setShowTypeDropdown(!showTypeDropdown)}
                       className="flex items-center gap-2 pl-[44px] pr-4 h-full border-r border-slate-300 dark:border-white/5 text-[14px] font-bold text-[#1D293D] dark:text-[#F5F7F6] shrink-0 cursor-pointer hover:bg-slate-50 dark:hover:bg-slate-700/50 rounded-l-[12px] select-none"
                     >
-                      <span>
-                        {filters.propertyType === 'plot' || filters.propertyType === 'land' || filters.propertyType === 'plot_land'
-                          ? 'Plot/Land'
-                          : propertyTypes.find(t => t.value === filters.propertyType)?.label || 'Property Types'}
-                      </span>
+                      <span>{selectedTypeLabel}</span>
                       <svg className={`transition-transform duration-200 ${showTypeDropdown ? 'rotate-180' : ''}`} width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round"><path d="m6 9 6 6 6-6" /></svg>
                     </div>
                     {showTypeDropdown && (
@@ -169,21 +201,18 @@ export default function PropertyHero({
                           }}
                         />
                         <div
-                          className="absolute top-full left-0 mt-2 w-48 bg-white dark:bg-[#14223A] rounded-xl shadow-xl border border-slate-100 dark:border-white/5 py-2 z-[50]"
+                          className="absolute top-full left-0 mt-2 w-52 bg-white dark:bg-[#14223A] rounded-xl shadow-xl border border-slate-100 dark:border-white/5 py-2 z-[50]"
                           onClick={(e) => e.stopPropagation()}
                         >
-                          {propertyTypes.map((type) => {
-                            const isSelected = type.value === 'plot_land'
-                              ? (filters.propertyType === 'plot' || filters.propertyType === 'land' || filters.propertyType === 'plot_land')
-                              : filters.propertyType === type.value;
+                          {currentPropertyTypes.map((type) => {
+                            const isSelected = filters.propertyType === type.value || (!filters.propertyType && type.value === '');
                             return (
                               <div
                                 key={type.value}
                                 onClick={() => {
-                                  const val = type.value === 'plot_land' ? 'plot' : type.value;
-                                  setFilters({ ...filters, propertyType: val });
+                                  setFilters({ ...filters, propertyType: type.value });
                                   setShowTypeDropdown(false);
-                                  if (handleTabClick) handleTabClick({ propertyType: val });
+                                  if (handleTabClick) handleTabClick({ propertyType: type.value });
                                 }}
                                 className={`px-4 py-2.5 text-sm cursor-pointer transition-colors hover:bg-slate-50 dark:hover:bg-slate-800 ${isSelected ? 'text-[#0E9B00] font-bold bg-[#ECFCE6] dark:bg-[#0E9B00]/10' : 'text-slate-700 dark:text-[#B4BFBA]'}`}
                               >

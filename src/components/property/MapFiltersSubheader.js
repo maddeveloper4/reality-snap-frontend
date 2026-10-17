@@ -161,7 +161,7 @@ export default function MapFiltersSubheader({
                   <button 
                     key={b} 
                     onClick={() => setFilters({ ...filters, bedrooms: filters.bedrooms === b ? '' : b })}
-                    className={`flex-1 py-2 px-1 rounded-2xl text-[12px] font-bold flex justify-center items-center gap-1.5 transition-colors ${filters.bedrooms === b ? 'bg-[#2E3C8A] text-white' : 'bg-[#F3F4F6] text-[#1D293D] dark:text-[#F5F7F6] hover:bg-[#e5e7eb]'}`}
+                    className={`flex-1 py-2 px-1 rounded-2xl text-[12px] font-bold flex justify-center items-center gap-1.5 transition-colors ${filters.bedrooms === b ? 'bg-[#2E3C8A] text-white' : 'bg-[#F3F4F6] dark:bg-slate-800 text-[#1D293D] dark:text-[#F5F7F6] hover:bg-[#e5e7eb] dark:hover:bg-slate-700'}`}
                   >
                     {b}
                     <div className={`w-3.5 h-3.5 rounded-full flex items-center justify-center ${filters.bedrooms === b ? 'bg-white text-[#2E3C8A]' : 'bg-[#D1D5DB] text-slate-500'}`}>
@@ -179,7 +179,7 @@ export default function MapFiltersSubheader({
                   <button 
                     key={b} 
                     onClick={() => setFilters({ ...filters, bathrooms: filters.bathrooms === b ? '' : b })}
-                    className={`flex-1 py-2 px-1 rounded-2xl text-[12px] font-bold flex justify-center items-center gap-1.5 transition-colors ${filters.bathrooms === b ? 'bg-[#2E3C8A] text-white' : 'bg-[#F3F4F6] text-[#1D293D] dark:text-[#F5F7F6] hover:bg-[#e5e7eb]'}`}
+                    className={`flex-1 py-2 px-1 rounded-2xl text-[12px] font-bold flex justify-center items-center gap-1.5 transition-colors ${filters.bathrooms === b ? 'bg-[#2E3C8A] text-white' : 'bg-[#F3F4F6] dark:bg-slate-800 text-[#1D293D] dark:text-[#F5F7F6] hover:bg-[#e5e7eb] dark:hover:bg-slate-700'}`}
                   >
                     {b}
                     <div className={`w-3.5 h-3.5 rounded-full flex items-center justify-center ${filters.bathrooms === b ? 'bg-white text-[#2E3C8A]' : 'bg-[#D1D5DB] text-slate-500'}`}>
@@ -251,7 +251,7 @@ export default function MapFiltersSubheader({
                   <button
                     key={st}
                     onClick={() => setFilters({ ...filters, saleType: filters.saleType === st ? '' : st })}
-                    className={`py-1.5 px-4 rounded-full text-[12px] font-bold transition-colors ${filters.saleType === st ? 'bg-[#2E3C8A] text-white' : 'bg-white border border-[#E2E8F0] text-[#1D293D] dark:text-[#F5F7F6] hover:bg-slate-50'}`}
+                    className={`py-1.5 px-4 rounded-full text-[12px] font-bold transition-colors ${filters.saleType === st ? 'bg-[#2E3C8A] text-white' : 'bg-white dark:bg-[#14223A] border border-[#E2E8F0] dark:border-white/10 text-[#1D293D] dark:text-[#F5F7F6] hover:bg-slate-50 dark:hover:bg-slate-800'}`}
                   >
                     {st}
                   </button>
@@ -267,7 +267,7 @@ export default function MapFiltersSubheader({
                   <button
                     key={pos}
                     onClick={() => setFilters({ ...filters, possessionStatus: filters.possessionStatus === pos ? '' : pos })}
-                    className={`py-1.5 px-4 rounded-full text-[12px] font-bold transition-colors ${filters.possessionStatus === pos ? 'bg-[#2E3C8A] text-white' : 'bg-white border border-[#E2E8F0] text-[#1D293D] dark:text-[#F5F7F6] hover:bg-slate-50'}`}
+                    className={`py-1.5 px-4 rounded-full text-[12px] font-bold transition-colors ${filters.possessionStatus === pos ? 'bg-[#2E3C8A] text-white' : 'bg-white dark:bg-[#14223A] border border-[#E2E8F0] dark:border-white/10 text-[#1D293D] dark:text-[#F5F7F6] hover:bg-slate-50 dark:hover:bg-slate-800'}`}
                   >
                     {pos}
                   </button>
@@ -290,7 +290,7 @@ export default function MapFiltersSubheader({
                         bhkType: isSelected ? '' : bhk,
                         bedrooms: isSelected ? '' : bedNum
                       })}
-                      className={`py-1.5 px-3 rounded-full text-[12px] font-bold flex items-center gap-1.5 transition-colors ${isSelected ? 'bg-[#2E3C8A] text-white' : 'bg-white border border-[#E2E8F0] text-[#1D293D] dark:text-[#F5F7F6] hover:bg-slate-50'}`}
+                      className={`py-1.5 px-3 rounded-full text-[12px] font-bold flex items-center gap-1.5 transition-colors ${isSelected ? 'bg-[#2E3C8A] text-white' : 'bg-white dark:bg-[#14223A] border border-[#E2E8F0] dark:border-white/10 text-[#1D293D] dark:text-[#F5F7F6] hover:bg-slate-50 dark:hover:bg-slate-800'}`}
                     >
                       {bhk}
                       <div className={`w-3.5 h-3.5 rounded-full flex items-center justify-center ${isSelected ? 'bg-white text-[#2E3C8A]' : 'bg-[#D1D5DB] text-slate-500'}`}>
@@ -310,7 +310,7 @@ export default function MapFiltersSubheader({
                   <button
                     key={age}
                     onClick={() => setFilters({ ...filters, propertyAge: filters.propertyAge === age ? '' : age })}
-                    className={`py-1.5 px-4 rounded-full text-[12px] font-bold transition-colors ${filters.propertyAge === age ? 'bg-[#2E3C8A] text-white' : 'bg-white border border-[#E2E8F0] text-[#1D293D] dark:text-[#F5F7F6] hover:bg-slate-50'}`}
+                    className={`py-1.5 px-4 rounded-full text-[12px] font-bold transition-colors ${filters.propertyAge === age ? 'bg-[#2E3C8A] text-white' : 'bg-white dark:bg-[#14223A] border border-[#E2E8F0] dark:border-white/10 text-[#1D293D] dark:text-[#F5F7F6] hover:bg-slate-50 dark:hover:bg-slate-800'}`}
                   >
                     {age}
                   </button>
@@ -424,7 +424,7 @@ export default function MapFiltersSubheader({
                         amenities: amns.includes(amn) ? amns.filter(a => a !== amn) : [...amns, amn] 
                       });
                     }}
-                    className={`py-1.5 px-3 rounded-full text-[12px] font-bold flex items-center gap-1.5 transition-colors ${(filters.amenities || []).includes(amn) ? 'bg-[#2E3C8A] text-white' : 'bg-white border border-[#E2E8F0] text-[#1D293D] dark:text-[#F5F7F6] hover:bg-slate-50'}`}
+                    className={`py-1.5 px-3 rounded-full text-[12px] font-bold flex items-center gap-1.5 transition-colors ${(filters.amenities || []).includes(amn) ? 'bg-[#2E3C8A] text-white' : 'bg-white dark:bg-[#14223A] border border-[#E2E8F0] dark:border-white/10 text-[#1D293D] dark:text-[#F5F7F6] hover:bg-slate-50 dark:hover:bg-slate-800'}`}
                   >
                     {amn}
                     <div className={`w-3.5 h-3.5 rounded-full flex items-center justify-center ${(filters.amenities || []).includes(amn) ? 'bg-white text-[#2E3C8A]' : 'bg-[#D1D5DB] text-slate-500'}`}>
@@ -450,7 +450,7 @@ export default function MapFiltersSubheader({
                         furnishingStatus: isSelected ? '' : furn,
                         furnishing: isSelected ? '' : furnVal
                       })}
-                      className={`py-1.5 px-3 rounded-full text-[12px] font-bold flex items-center gap-1.5 transition-colors ${isSelected ? 'bg-[#2E3C8A] text-white' : 'bg-white border border-[#E2E8F0] text-[#1D293D] dark:text-[#F5F7F6] hover:bg-slate-50'}`}
+                      className={`py-1.5 px-3 rounded-full text-[12px] font-bold flex items-center gap-1.5 transition-colors ${isSelected ? 'bg-[#2E3C8A] text-white' : 'bg-white dark:bg-[#14223A] border border-[#E2E8F0] dark:border-white/10 text-[#1D293D] dark:text-[#F5F7F6] hover:bg-slate-50 dark:hover:bg-slate-800'}`}
                     >
                       {furn}
                       <div className={`w-3.5 h-3.5 rounded-full flex items-center justify-center ${isSelected ? 'bg-white text-[#2E3C8A]' : 'bg-[#D1D5DB] text-slate-500'}`}>
@@ -470,7 +470,7 @@ export default function MapFiltersSubheader({
                   <button
                     key={lb}
                     onClick={() => setFilters({ ...filters, listedBy: filters.listedBy === lb ? '' : lb })}
-                    className={`py-1.5 px-3 rounded-full text-[12px] font-bold flex items-center gap-1.5 transition-colors ${filters.listedBy === lb ? 'bg-[#2E3C8A] text-white' : 'bg-white border border-[#E2E8F0] text-[#1D293D] dark:text-[#F5F7F6] hover:bg-slate-50'}`}
+                    className={`py-1.5 px-3 rounded-full text-[12px] font-bold flex items-center gap-1.5 transition-colors ${filters.listedBy === lb ? 'bg-[#2E3C8A] text-white' : 'bg-white dark:bg-[#14223A] border border-[#E2E8F0] dark:border-white/10 text-[#1D293D] dark:text-[#F5F7F6] hover:bg-slate-50 dark:hover:bg-slate-800'}`}
                   >
                     {lb}
                     <div className={`w-3.5 h-3.5 rounded-full flex items-center justify-center ${filters.listedBy === lb ? 'bg-white text-[#2E3C8A]' : 'bg-[#D1D5DB] text-slate-500'}`}>

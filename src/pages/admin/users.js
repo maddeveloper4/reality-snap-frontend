@@ -13,6 +13,26 @@ import Skeleton from '@/components/common/Skeleton';
 import EmptyState from '@/components/common/EmptyState';
 import { isStaffRole } from '@/utils/rbac';
 
+const VENDOR_SUB_CATEGORIES = [
+  { value: 'interior_design', label: 'Interior Design' },
+  { value: 'legal_advisory', label: 'Legal Advisory' },
+  { value: 'architecture', label: 'Architecture' },
+  { value: 'home_loans', label: 'Home Loans' },
+  { value: 'cleaning', label: 'Cleaning' },
+  { value: 'packers_movers', label: 'Packers & Movers' },
+  { value: 'decor', label: 'Decor' },
+  { value: 'flooring_tiles', label: 'Flooring & Tiles' },
+  { value: 'general_maintenance', label: 'General Maintenance' },
+  { value: 'home_essentials', label: 'Home Essentials' },
+  { value: 'electrical', label: 'Electrical' },
+  { value: 'plumbing', label: 'Plumbing' },
+  { value: 'furniture', label: 'Furniture' },
+  { value: 'renovation', label: 'Renovation' },
+  { value: 'home_vastu', label: 'Home Vastu' },
+  { value: 'property_management', label: 'Property Management' },
+  { value: 'landscaping', label: 'Landscaping' },
+];
+
 export default function AdminUsers() {
   const { user, loading: authLoading, logout } = useAuth();
   const router = useRouter();
@@ -27,7 +47,7 @@ export default function AdminUsers() {
   // Modal State
   const [showModal, setShowModal] = useState(false);
   const [editingUser, setEditingUser] = useState(null);
-  const [userForm, setUserForm] = useState({ name: '', email: '', password: '', role: 'buyer' });
+  const [userForm, setUserForm] = useState({ name: '', email: '', password: '', role: 'buyer', category: '' });
   const [formLoading, setFormLoading] = useState(false);
   const [showPassword, setShowPassword] = useState(false);
 
@@ -136,10 +156,10 @@ export default function AdminUsers() {
       const validRoles = ['buyer', 'agent', 'owner', 'vendor', 'builder', 'admin'];
       let roleVal = user.role?.name || user.role?._id || user.role;
       if (!validRoles.includes(roleVal?.toLowerCase?.())) roleVal = 'buyer';
-      setUserForm({ name: user.name, email: user.email, password: '', role: roleVal.toLowerCase() });
+      setUserForm({ name: user.name, email: user.email, password: '', role: roleVal.toLowerCase(), category: user.category || '' });
     } else {
       setEditingUser(null);
-      setUserForm({ name: '', email: '', password: '', role: 'buyer' });
+      setUserForm({ name: '', email: '', password: '', role: 'buyer', category: '' });
     }
     setShowPassword(false);
     setShowModal(true);
@@ -324,6 +344,24 @@ export default function AdminUsers() {
                       </select>
                     </div>
                   </div>
+                  {userForm.role === 'vendor' && (
+                    <div>
+                      <label className="block text-sm font-medium text-slate-700 dark:text-[#B4BFBA] mb-1">
+                        Vendor Sub-Category
+                      </label>
+                      <select 
+                        required
+                        value={userForm.category} 
+                        onChange={e => setUserForm({...userForm, category: e.target.value})} 
+                        className="w-full px-3 py-2 rounded-lg border border-slate-200 dark:border-white/5 bg-white dark:bg-[#14223A] text-sm focus:outline-none focus:border-brand-500"
+                      >
+                        <option value="">Select Sub-Category</option>
+                        {VENDOR_SUB_CATEGORIES.map(cat => (
+                          <option key={cat.value} value={cat.value}>{cat.label}</option>
+                        ))}
+                      </select>
+                    </div>
+                  )}
                   <button type="submit" disabled={formLoading} className="w-full py-2.5 bg-brand-600 text-white rounded-lg font-medium hover:bg-brand-700 disabled:opacity-50 flex items-center justify-center gap-2 transition-all">
                     {formLoading ? (
                       <>

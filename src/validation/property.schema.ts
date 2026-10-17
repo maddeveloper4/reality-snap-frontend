@@ -32,7 +32,7 @@ export const LISTING_TYPES = ['sale', 'rent', 'lease', 'buy', 'sell'] as const;
 export const propertyAddressSchema = z.object({
   locality: z.string().trim().min(1, 'Locality is required'),
   city: z.string().trim().min(1, 'City is required'),
-  state: z.string().trim().min(1, 'State is required'),
+  state: z.preprocess((val: any) => (!val || typeof val !== 'string' || !val.trim() ? 'Telangana' : val.trim()), z.string()).default('Telangana'),
   line1: z.string().trim().optional(),
   landmark: z.string().trim().optional(),
   pincode: z.string().trim().optional(),

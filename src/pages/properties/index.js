@@ -555,15 +555,15 @@ export default function PropertiesPage() {
               </p>
             </div>
             <div className="flex flex-wrap gap-2">
-              <div className="inline-flex rounded-lg border border-slate-200 dark:border-white/5 p-0.5" role="group">
-                <button onClick={() => changeView('grid')} className={`inline-flex items-center gap-1.5 px-3 py-1.5 rounded-md text-sm font-medium transition ${view === 'grid' ? 'bg-[#0E9B00] text-white shadow-sm' : 'text-[#626A78] hover:bg-slate-50 dark:bg-[#14223A]/50'}`}><Grid size={15} /> Grid</button>
-                <button onClick={() => changeView('split')} className={`inline-flex items-center gap-1.5 px-3 py-1.5 rounded-md text-sm font-medium transition ${view === 'split' ? 'bg-[#0E9B00] text-white shadow-sm' : 'text-[#626A78] hover:bg-slate-50 dark:bg-[#14223A]/50'}`}><Grid size={15} /> Split</button>
-                <button onClick={() => changeView('map')} className={`inline-flex items-center gap-1.5 px-3 py-1.5 rounded-md text-sm font-medium transition ${view === 'map' ? 'bg-[#0E9B00] text-white shadow-sm' : 'text-[#626A78] hover:bg-slate-50 dark:bg-[#14223A]/50'}`}><Map size={15} /> Map</button>
+              <div className="inline-flex rounded-lg border border-slate-200 dark:border-white/10 p-0.5 bg-slate-50 dark:bg-[#14223A]" role="group">
+                <button onClick={() => changeView('grid')} className={`inline-flex items-center gap-1.5 px-3 py-1.5 rounded-md text-sm font-semibold transition ${view === 'grid' ? 'bg-[#0E9B00] text-white shadow-sm' : 'text-[#626A78] dark:text-[#B4BFBA] hover:bg-slate-100 dark:hover:bg-slate-800'}`}><Grid size={15} /> Grid</button>
+                <button onClick={() => changeView('split')} className={`inline-flex items-center gap-1.5 px-3 py-1.5 rounded-md text-sm font-semibold transition ${view === 'split' ? 'bg-[#0E9B00] text-white shadow-sm' : 'text-[#626A78] dark:text-[#B4BFBA] hover:bg-slate-100 dark:hover:bg-slate-800'}`}><Grid size={15} /> Split</button>
+                <button onClick={() => changeView('map')} className={`inline-flex items-center gap-1.5 px-3 py-1.5 rounded-md text-sm font-semibold transition ${view === 'map' ? 'bg-[#0E9B00] text-white shadow-sm' : 'text-[#626A78] dark:text-[#B4BFBA] hover:bg-slate-100 dark:hover:bg-slate-800'}`}><Map size={15} /> Map</button>
               </div>
-              <button onClick={() => setShowFilters(!showFilters)} className={`flex items-center gap-2 px-4 py-1.5 border rounded-lg text-sm font-bold transition-colors ${showFilters ? 'bg-[#ECFCE6] border-[#0E9B00]/30 text-[#0E9B00]' : 'border-slate-200 dark:border-white/5 bg-white dark:bg-[#14223A] text-[#4B566B] hover:bg-slate-50 dark:bg-[#14223A]/50'}`}><Filter size={16} /> Filters</button>
-              <div className="relative border border-slate-200 dark:border-white/5 rounded-lg bg-white dark:bg-[#14223A]">
-                <select value={filters.sort} onChange={(e) => { const newFilters = { ...filters, sort: e.target.value, page: 1 }; setFilters(newFilters); fetchProperties(newFilters); }} className="appearance-none pl-4 pr-9 py-1.5 bg-transparent text-sm font-bold text-[#4B566B] focus:outline-none cursor-pointer">
-                  {filterOptions.sort.map((opt) => <option key={opt.value} value={opt.value}>{opt.label}</option>)}
+              <button onClick={() => setShowFilters(!showFilters)} className={`flex items-center gap-2 px-4 py-1.5 border rounded-lg text-sm font-bold transition-colors ${showFilters ? 'bg-[#ECFCE6] border-[#0E9B00]/30 text-[#0E9B00] dark:bg-[#0E9B00]/15 dark:text-[#0FB500]' : 'border-slate-200 dark:border-white/10 bg-white dark:bg-[#14223A] text-[#4B566B] dark:text-[#B4BFBA] hover:bg-slate-50 dark:hover:bg-slate-800'}`}><Filter size={16} /> Filters</button>
+              <div className="relative border border-slate-200 dark:border-white/10 rounded-lg bg-white dark:bg-[#14223A]">
+                <select value={filters.sort} onChange={(e) => { const newFilters = { ...filters, sort: e.target.value, page: 1 }; setFilters(newFilters); fetchProperties(newFilters); }} className="appearance-none pl-4 pr-9 py-1.5 bg-transparent text-sm font-bold text-[#4B566B] dark:text-[#F5F7F6] focus:outline-none cursor-pointer">
+                  {filterOptions.sort.map((opt) => <option key={opt.value} value={opt.value} className="bg-white dark:bg-[#14223A] text-slate-900 dark:text-[#F5F7F6]">{opt.label}</option>)}
                 </select>
                 <ChevronDown className="absolute right-3 top-1/2 -translate-y-1/2 text-slate-400 pointer-events-none" />
               </div>

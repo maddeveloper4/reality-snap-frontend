@@ -128,13 +128,13 @@ export default function AuctionCard({ auction }) {
         <div className="w-full h-[1px] bg-[#E6E9ED] dark:bg-[#14223A] my-2"></div>
 
         {/* Countdown & Button */}
-        <div className="flex justify-between items-center mt-auto pt-2">
-          <span className={`font-bold text-[16px] leading-[24px] ${isCompleted ? 'text-slate-500' : isLive ? 'text-[#FF1F2A]' : 'text-[#0E9B00]'}`}>
+        <div className="flex flex-wrap items-center justify-between gap-2 mt-auto pt-2">
+          <span className={`font-bold text-[14px] sm:text-[15px] leading-tight shrink-0 ${isCompleted ? 'text-slate-500 dark:text-slate-400' : isLive ? 'text-[#FF1F2A]' : 'text-[#0E9B00]'}`}>
             {isCompleted ? 'Completed' : isLive ? '02 Days : 14 Hrs : 32 Mins' : '13 Days : 11 Hrs : 20 Mins'}
           </span>
           <button 
             onClick={(e) => { e.preventDefault(); router.push(`/auction/${id}`); }}
-            className="px-[25px] py-[12px] h-[45px] flex items-center justify-center rounded-[16px] border border-[#0E9B00] text-[#0E9B00] hover:bg-[#0E9B00] hover:text-white text-[14px] font-bold transition-colors relative z-20 shrink-0"
+            className="px-4 py-2 sm:px-5 sm:py-2.5 h-[40px] sm:h-[44px] flex items-center justify-center rounded-[14px] sm:rounded-[16px] border border-[#0E9B00] text-[#0E9B00] hover:bg-[#0E9B00] hover:text-white text-[13px] sm:text-[14px] font-bold transition-colors relative z-20 shrink-0 whitespace-nowrap ml-auto"
           >
             View Details
           </button>

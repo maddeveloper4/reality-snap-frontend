@@ -77,7 +77,7 @@ export default function CreateListingPage() {
     listingType: '', price: '', size: '', sizeUnit: '', bedrooms: '', bathrooms: '',
     balconies: '', floor: '', totalFloors: '', facing: '', age: '', possessionStatus: '',
     furnishing: '', parking: { covered: 0, open: 0 }, amenities: [], highlights: [],
-    address: { street: '', locality: '', city: '', state: '', country: '', pincode: '', landmark: '' },
+    address: { street: '', locality: '', city: 'Hyderabad', state: 'Telangana', country: 'India', pincode: '', landmark: '' },
     location: { coordinates: [0, 0] }, rawPolygonPoints: [], media: [], reraNumber: '', virtualTourUrl: '', ownershipDocument: '', priceSheet: '', priceSheetName: '', maintenanceFee: '', maintenancePeriod: ''
   });
 
@@ -299,21 +299,31 @@ export default function CreateListingPage() {
     }
 
     if (validImages.length > 0) {
-      const toastId = toast.loading('Uploading images...');
+      const toastId = toast.loading(`Uploading ${validImages.length} images...`);
       try {
-        const formData = new FormData();
-        validImages.forEach(f => formData.append('images', f));
-        const res = await uploadAPI.propertyImages(formData, {
-          onUploadProgress: (progressEvent) => {
-            const percentCompleted = Math.round((progressEvent.loaded * 100) / progressEvent.total);
-            setUploadProgress(percentCompleted);
-          }
-        });
-        const uploadedUrls = res.data.data.map(d => ({ url: d.url, caption: '', isPrimary: false, type: 'image' }));
-        setForm(f => ({ ...f, media: [...f.media, ...uploadedUrls] }));
+        const BATCH_SIZE = 3;
+        const allUploadedUrls = [];
+        for (let i = 0; i < validImages.length; i += BATCH_SIZE) {
+          const batch = validImages.slice(i, i + BATCH_SIZE);
+          const formData = new FormData();
+          batch.forEach(f => formData.append('images', f));
+          const res = await uploadAPI.propertyImages(formData, {
+            onUploadProgress: (progressEvent) => {
+              const currentChunkLoaded = progressEvent.loaded / (progressEvent.total || 1);
+              const overallPercent = Math.round(((i + currentChunkLoaded * batch.length) / validImages.length) * 100);
+              setUploadProgress(Math.min(100, overallPercent));
+            }
+          });
+          const urls = (res.data?.data || []).map(d => ({ url: d.url, caption: '', isPrimary: false, type: 'image' }));
+          allUploadedUrls.push(...urls);
+        }
+        setForm(f => ({ ...f, media: [...f.media, ...allUploadedUrls] }));
         toast.success('Images uploaded successfully', { id: toastId });
       } catch (err) {
-        toast.error(err.response?.data?.message || 'Failed to upload images', { id: toastId });
+        const errorMsg = err.response?.status === 413 
+          ? 'Upload exceeds server limit. Please upload images in smaller sizes or batches.' 
+          : err.response?.data?.message || err.message || 'Failed to upload images';
+        toast.error(errorMsg, { id: toastId, duration: 6000 });
       }
     }
 
@@ -372,8 +382,8 @@ export default function CreateListingPage() {
         street: form.address.street?.trim() || undefined,
         landmark: form.address.landmark?.trim() || undefined,
         locality: form.address.locality?.trim() || form.address.city?.trim() || undefined,
-        city: form.address.city?.trim() || undefined,
-        state: form.address.state?.trim() || undefined,
+        city: form.address.city?.trim() || 'Hyderabad',
+        state: form.address.state?.trim() || 'Telangana',
         pincode: form.address.pincode?.trim() || undefined,
         country: form.address.country?.trim() || 'India'
       },
@@ -1024,7 +1034,10 @@ export default function CreateListingPage() {
                       toast.error('Upload succeeded but no file URL returned', { id: toastId });
                     }
                   } catch (err) {
-                    toast.error('Failed to upload document', { id: toastId });
+                    const errMsg = err.response?.status === 413 
+                      ? 'Document exceeds file size limit (max 10MB).' 
+                      : err.response?.data?.message || err.message || 'Failed to upload document';
+                    toast.error(errMsg, { id: toastId, duration: 5000 });
                   }
                   e.target.value = '';
                 }} />
@@ -1103,7 +1116,10 @@ export default function CreateListingPage() {
                       updateForm('priceSheetName', file.name);
                       toast.success('Price sheet uploaded!', { id: toastId });
                     } catch (err) {
-                      toast.error('Failed to upload price sheet', { id: toastId });
+                      const errMsg = err.response?.status === 413 
+                        ? 'Price sheet exceeds file size limit (max 10MB).' 
+                        : err.response?.data?.message || err.message || 'Failed to upload price sheet';
+                      toast.error(errMsg, { id: toastId, duration: 5000 });
                     }
                     e.target.value = '';
                   }} />
