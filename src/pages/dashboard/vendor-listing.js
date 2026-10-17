@@ -265,14 +265,26 @@ export default function VendorListingPage() {
     const files = Array.from(e.target.files);
     if (!files.length) return;
 
+    const MAX_IMG = 10 * 1024 * 1024;
+    const MAX_VID = 50 * 1024 * 1024;
+
     const toastId = toast.loading(`Uploading ${files.length} ${type}(s)...`);
     try {
       const newUrls = [];
       for (const file of files) {
+        if (type === 'video' && file.size > MAX_VID) {
+          toast.error(`Video "${file.name}" exceeds 50MB limit. Please upload a smaller video.`, { id: toastId });
+          return;
+        }
+        if (type !== 'video' && file.size > MAX_IMG) {
+          toast.error(`Image "${file.name}" exceeds 10MB limit.`, { id: toastId });
+          return;
+        }
+
         const formData = new FormData();
         let res;
         if (type === 'video') {
-          formData.append('videos', file); // Adjust to whatever backend expects for videos
+          formData.append('videos', file);
           res = await uploadAPI.propertyVideos(formData);
         } else {
           formData.append('images', file);
@@ -292,7 +304,11 @@ export default function VendorListingPage() {
       }));
       toast.success('Upload complete', { id: toastId });
     } catch (err) {
-      toast.error(err.response?.data?.message || 'Upload failed', { id: toastId });
+      const is413 = err.response?.status === 413 || (!err.response && err.message?.toLowerCase().includes('network'));
+      const errorMsg = is413
+        ? 'Upload failed: file size exceeds server proxy limit (HTTP 413). Check Nginx client_max_body_size or upload a smaller file.'
+        : err.response?.data?.message || 'Upload failed';
+      toast.error(errorMsg, { id: toastId, duration: 6000 });
       console.error(err);
     } finally {
       if (e.target) e.target.value = '';
