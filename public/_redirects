@@ -1,30 +1,30 @@
-# Specific dynamic routes in Next.js static export for Cloudflare Pages
-/brokers/:id/reviews        /brokers/[id]/reviews.html       200
-/vendor/listings/:id/edit   /vendor/listings/[id]/edit.html  200
+# Specific dynamic routes in Next.js static export for Cloudflare Pages (Clean URLs without .html)
+/brokers/:id/reviews        /brokers/[id]/reviews       200
+/vendor/listings/:id/edit   /vendor/listings/[id]/edit  200
 
-/admin/roles/:id            /admin/roles/[id].html           200
-/auction/:id                /auction/[id].html               200
-/brokers/:id                /brokers/[id].html               200
-/builders/:id               /builders/[id].html              200
-/dashboard/edit-auction/:id /dashboard/edit-auction/[id].html 200
-/dashboard/edit-listing/:id /dashboard/edit-listing/[id].html 200
-/dashboard/magazine/:id     /dashboard/magazine/[id].html    200
-/dashboard/support/:id      /dashboard/support/[id].html     200
-/magazine/:id               /magazine/[id].html              200
-/projects/:id               /projects/[id].html              200
-/properties/:id             /properties/[id].html            200
-/vendors/:id                /vendors/[id].html               200
+/admin/roles/:id            /admin/roles/[id]           200
+/auction/:id                /auction/[id]               200
+/brokers/:id                /brokers/[id]               200
+/builders/:id               /builders/[id]              200
+/dashboard/edit-auction/:id /dashboard/edit-auction/[id] 200
+/dashboard/edit-listing/:id /dashboard/edit-listing/[id] 200
+/dashboard/magazine/:id     /dashboard/magazine/[id]    200
+/dashboard/support/:id      /dashboard/support/[id]     200
+/magazine/:id               /magazine/[id]              200
+/projects/:id               /projects/[id]              200
+/properties/:id             /properties/[id]            200
+/vendors/:id                /vendors/[id]               200
 
 # Wildcard fallbacks for dynamic subroutes
-/admin/roles/*              /admin/roles/[id].html           200
-/auction/*                  /auction/[id].html               200
-/brokers/*                  /brokers/[id].html               200
-/builders/*                 /builders/[id].html              200
-/dashboard/edit-auction/*   /dashboard/edit-auction/[id].html 200
-/dashboard/edit-listing/*   /dashboard/edit-listing/[id].html 200
-/dashboard/magazine/*       /dashboard/magazine/[id].html    200
-/dashboard/support/*        /dashboard/support/[id].html     200
-/magazine/*                 /magazine/[id].html              200
-/projects/*                 /projects/[id].html              200
-/properties/*               /properties/[id].html            200
-/vendors/*                  /vendors/[id].html               200
+/admin/roles/*              /admin/roles/[id]           200
+/auction/*                  /auction/[id]               200
+/brokers/*                  /brokers/[id]               200
+/builders/*                 /builders/[id]              200
+/dashboard/edit-auction/*   /dashboard/edit-auction/[id] 200
+/dashboard/edit-listing/*   /dashboard/edit-listing/[id] 200
+/dashboard/magazine/*       /dashboard/magazine/[id]    200
+/dashboard/support/*        /dashboard/support/[id]     200
+/magazine/*                 /magazine/[id]              200
+/projects/*                 /projects/[id]              200
+/properties/*               /properties/[id]            200
+/vendors/*                  /vendors/[id]               200

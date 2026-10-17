@@ -120,6 +120,7 @@ export default function EditListingPage() {
         address: {
           street: p.address?.street || p.address?.line1 || '',
           locality: p.address?.locality || '',
+          country: p.address?.country || 'India',
           city: p.address?.city || CITY || '',
           state: p.address?.state || STATE || '',
           pincode: p.address?.pincode || '',
@@ -477,6 +478,7 @@ export default function EditListingPage() {
           locality: form.address.locality?.trim() || form.address.city?.trim() || undefined,
           city: form.address.city?.trim() || undefined,
           state: form.address.state?.trim() || undefined,
+          country: form.address.country?.trim() || 'India',
           pincode: form.address.pincode?.trim() || undefined
         },
         location: form.location,

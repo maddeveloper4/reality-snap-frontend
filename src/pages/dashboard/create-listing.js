@@ -142,6 +142,7 @@ export default function CreateListingPage() {
           address: {
             street: property.address?.street || property.address?.line1 || '',
             locality: property.address?.locality || '',
+            country: property.address?.country || 'India',
             city: property.address?.city || CITY || '',
             state: property.address?.state || STATE || '',
             pincode: property.address?.pincode || '',
