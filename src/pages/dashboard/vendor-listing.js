@@ -281,16 +281,15 @@ export default function VendorListingPage() {
           return;
         }
 
-        const formData = new FormData();
-        let res;
+        let fileUrl;
         if (type === 'video') {
-          formData.append('videos', file);
-          res = await uploadAPI.propertyVideos(formData);
+          fileUrl = await uploadAPI.uploadVideo(file);
         } else {
+          const formData = new FormData();
           formData.append('images', file);
-          res = await uploadAPI.propertyImages(formData);
+          const res = await uploadAPI.propertyImages(formData);
+          fileUrl = res.data?.data?.[0]?.url;
         }
-        const fileUrl = res.data?.data?.[0]?.url;
         if (fileUrl) newUrls.push(fileUrl);
       }
 

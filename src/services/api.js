@@ -569,6 +569,40 @@ export const uploadAPI = {
   getPresignedUrl: (data) => api.post('/uploads/presigned-url', data),
   uploadDocumentSecure: (formData) => api.post('/uploads/document-secure', formData, { headers: { 'Content-Type': 'multipart/form-data' } }),
   deleteFile: (key) => api.delete(`/uploads/${key}`),
+  uploadVideo: async (file, onProgress) => {
+    // 1. Direct-to-S3 Presigned Upload (Option 1: Bypasses Nginx proxy limits & 413 completely)
+    try {
+      const presignedRes = await api.post('/uploads/presigned-url', {
+        filename: file.name,
+        contentType: file.type || 'video/mp4',
+        targetFolder: 'property-videos',
+        fileSize: file.size,
+      });
+
+      const data = presignedRes.data?.data;
+      if (data?.uploadUrl && (data.method === 'PUT' || data.uploadUrl.includes('amazonaws.com') || data.uploadUrl.includes('s3'))) {
+        await axios.put(data.uploadUrl, file, {
+          headers: {
+            'Content-Type': file.type || 'video/mp4',
+            ...(data.headers || {}),
+          },
+          onUploadProgress: onProgress,
+        });
+        return data.publicUrl;
+      }
+    } catch (presignedErr) {
+      console.warn('Direct-to-S3 presigned upload attempt failed, falling back to server route:', presignedErr);
+    }
+
+    // 2. Fallback to multipart endpoint if direct presigned URL is unavailable
+    const formData = new FormData();
+    formData.append('videos', file);
+    const res = await api.post('/uploads/property-videos', formData, {
+      headers: { 'Content-Type': 'multipart/form-data' },
+      onUploadProgress: onProgress,
+    });
+    return res.data?.data?.[0]?.url;
+  },
 };
 
 

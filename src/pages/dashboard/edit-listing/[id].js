@@ -195,19 +195,20 @@ export default function EditListingPage() {
       setUploadProgress(0); // Reset for videos
       const toastId = toast.loading('Uploading videos...');
       try {
-        const formData = new FormData();
-        validVideos.forEach(f => formData.append('videos', f));
-        const res = await uploadAPI.propertyVideos(formData, {
-          onUploadProgress: (progressEvent) => {
-            const percentCompleted = Math.round((progressEvent.loaded * 100) / progressEvent.total);
-            setUploadProgress(percentCompleted);
-          }
-        });
-        const uploadedUrls = res.data.data.map(d => ({ url: d.url, caption: '', isPrimary: false, type: 'video' }));
+        const uploadedUrls = [];
+        for (const videoFile of validVideos) {
+          const url = await uploadAPI.uploadVideo(videoFile, (progressEvent) => {
+            if (progressEvent.total) {
+              const percentCompleted = Math.round((progressEvent.loaded * 100) / progressEvent.total);
+              setUploadProgress(percentCompleted);
+            }
+          });
+          if (url) uploadedUrls.push({ url, caption: '', isPrimary: false, type: 'video' });
+        }
         setForm(f => ({ ...f, media: [...f.media, ...uploadedUrls] }));
         toast.success('Videos uploaded successfully', { id: toastId });
       } catch (err) {
-        toast.error(err.response?.data?.message || 'Failed to upload videos', { id: toastId });
+        toast.error(err.response?.data?.message || err.message || 'Failed to upload videos', { id: toastId });
       }
     }
 
