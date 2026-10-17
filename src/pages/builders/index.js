@@ -4,42 +4,44 @@ import Link from 'next/link';
 import Head from 'next/head';
 import FloatingSearchBar from '@/components/common/FloatingSearchBar';
 import AdvertisementBlock from '@/components/ad/AdvertisementBlock';
-import { builderAPI, contentAPI, adAPI } from '@/services/api';
+import { builderAPI, adAPI } from '@/services/api';
 
 export default function BuildersPage() {
   const [builders, setBuilders] = useState([]);
   const [loading, setLoading] = useState(true);
   const [search, setSearch] = useState('');
-  const [selectedCity, setSelectedCity] = useState('');
-  const [citySuggestions, setCitySuggestions] = useState([]);
+  const [submittedSearch, setSubmittedSearch] = useState('');
   const [page, setPage] = useState(1);
   const [totalPages, setTotalPages] = useState(1);
 
-  useEffect(() => { setPage(1); }, [search, selectedCity]);
-  useEffect(() => { fetchBuilders(); }, [search, selectedCity, page]);
-
-  // Fetch dynamic city suggestions on mount
+  // Only trigger API fetch on initial load, when search is submitted, or when page changes
   useEffect(() => {
-    contentAPI.getCities()
-      .then(res => {
-        const uniqueCities = res.data?.data || [];
-        setCitySuggestions(uniqueCities);
-      })
-      .catch(err => console.error(err));
-  }, []);
+    fetchBuilders();
+  }, [submittedSearch, page]);
 
   const fetchBuilders = async () => {
     setLoading(true);
     try {
       const params = { page, limit: 12 };
-      if (selectedCity) params.city = selectedCity;
-      if (search) params.search = search;
+      if (submittedSearch) params.search = submittedSearch;
       
       const buildersRes = await builderAPI.getAll(params);
       
       setBuilders(buildersRes.data?.data || []);
       setTotalPages(buildersRes.data?.meta?.totalPages || 1);
     } catch (err) { console.error(err); } finally { setLoading(false); }
+  };
+
+  const handleSearchSubmit = (e) => {
+    e?.preventDefault();
+    setPage(1);
+    setSubmittedSearch(search.trim());
+  };
+
+  const handleClear = () => {
+    setSearch('');
+    setPage(1);
+    setSubmittedSearch('');
   };
 
   const displayBuilders = builders;
@@ -68,45 +70,27 @@ export default function BuildersPage() {
 
               {/* Integrated Search Bar */}
               <FloatingSearchBar>
-              <form onSubmit={(e) => { e.preventDefault(); setPage(1); fetchBuilders(); }} className="bg-white dark:bg-[#14223A] p-4 md:p-[20px] rounded-[16px] shadow-lg w-full max-w-[896px] flex flex-col md:flex-row items-center gap-4 mt-2">
+              <form onSubmit={handleSearchSubmit} className="bg-white dark:bg-[#14223A] p-4 md:p-[20px] rounded-[16px] shadow-lg w-full max-w-[896px] flex flex-col md:flex-row items-center gap-4 mt-2">
 
-                {/* Inputs Container */}
-                <div className="flex-1 flex items-center border border-slate-300 dark:border-white/5 rounded-[8px] h-[54px] w-full">
-                  {/* City Dropdown (Dynamic) */}
-                  <div className="w-[140px] h-full relative border-r border-slate-300 dark:border-white/5 shrink-0">
-                    <select
-                      value={selectedCity}
-                      onChange={(e) => setSelectedCity(e.target.value)}
-                      className="w-full h-full appearance-none pl-6 pr-8 bg-transparent text-[16px] text-[#4B566B] dark:text-[#B4BFBA] font-bold focus:outline-none cursor-pointer"
-                    >
-                      <option value="" className="bg-white dark:bg-[#14223A] text-slate-900 dark:text-[#F5F7F6]">City</option>
-                      {citySuggestions.map((city, idx) => (
-                        <option key={idx} value={city} className="bg-white dark:bg-[#14223A] text-slate-900 dark:text-[#F5F7F6]">{city}</option>
-                      ))}
-                    </select>
-                    <ChevronDown className="absolute right-4 top-1/2 -translate-y-1/2 text-[#4B566B] dark:text-[#B4BFBA] pointer-events-none" size={20} />
-                  </div>
-
-                  {/* Search Input */}
-                  <div className="flex-1 flex items-center px-4 relative h-full">
-                    <MapPin className="text-[#999999] mr-3 shrink-0" size={20} />
-                    <input
-                      type="text"
-                      value={search}
-                      onChange={(e) => setSearch(e.target.value)}
-                      placeholder="Search by locality, landmark or project..."
-                      className="w-full h-full bg-transparent text-[16px] focus:outline-none text-[#1D293D] dark:text-[#F5F7F6] placeholder-[#999999]"
-                    />
-                    {search && (
-                      <button type="button" onClick={() => setSearch('')} className="absolute right-4 text-slate-400 hover:text-slate-600 focus:outline-none">
-                        <X size={20} />
-                      </button>
-                    )}
-                  </div>
+                {/* Search Input Container */}
+                <div className="flex-1 flex items-center border border-slate-300 dark:border-white/10 rounded-[8px] h-[54px] w-full px-4 relative">
+                  <MapPin className="text-[#999999] mr-3 shrink-0" size={20} />
+                  <input
+                    type="text"
+                    value={search}
+                    onChange={(e) => setSearch(e.target.value)}
+                    placeholder="Search by builder name, locality, landmark or project..."
+                    className="w-full h-full bg-transparent text-[16px] focus:outline-none text-[#1D293D] dark:text-[#F5F7F6] placeholder-[#999999] pr-8"
+                  />
+                  {search && (
+                    <button type="button" onClick={handleClear} className="absolute right-4 text-slate-400 hover:text-slate-600 focus:outline-none flex items-center justify-center p-1 cursor-pointer">
+                      <X size={20} />
+                    </button>
+                  )}
                 </div>
 
                 {/* Search Button */}
-                <button type="submit" className="px-8 h-[54px] bg-[#0E9B00] text-white text-[16px] font-bold rounded-[8px] hover:bg-[#0F7715] transition-colors flex items-center justify-center gap-2 shrink-0 w-full md:w-auto">
+                <button type="submit" className="px-8 h-[54px] bg-[#0E9B00] text-white text-[16px] font-bold rounded-[8px] hover:bg-[#0F7715] transition-colors flex items-center justify-center gap-2 shrink-0 w-full md:w-auto cursor-pointer">
                   <Search size={20} strokeWidth={2.5} /> Search
                 </button>
 
