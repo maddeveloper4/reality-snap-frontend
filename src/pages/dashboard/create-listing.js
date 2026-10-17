@@ -1,4 +1,4 @@
-import { ArrowLeft, ArrowRight, Upload, X, Lock, MapPin, Command, Star, CheckCircle, Shield, Zap, Check, UploadCloud } from 'lucide-react';
+import { ArrowLeft, ArrowRight, Upload, X, Lock, MapPin, Command, Star, CheckCircle, Shield, Zap, Check, UploadCloud, FileText, ExternalLink, Trash2 } from 'lucide-react';
 import { useState, useEffect } from 'react';
 import { useRouter } from 'next/router';
 import dynamic from 'next/dynamic';
@@ -32,6 +32,8 @@ export default function CreateListingPage() {
   const [loading, setLoading] = useState(false);
   const [uploadProgress, setUploadProgress] = useState(0);
   const [isUploading, setIsUploading] = useState(false);
+  const [mediaUploadError, setMediaUploadError] = useState('');
+  const [docUploadError, setDocUploadError] = useState('');
 
   // Quota state
   const [quota, setQuota] = useState({ loaded: false, limit: 2, current: 0, plan: 'free' });
@@ -270,36 +272,50 @@ export default function CreateListingPage() {
     const MAX_IMAGE_SIZE = Number(process.env.NEXT_PUBLIC_MAX_FILE_SIZE_MB || 10) * 1024 * 1024;
     const MAX_VIDEO_SIZE = Number(process.env.NEXT_PUBLIC_MAX_VIDEO_SIZE_MB || 100) * 1024 * 1024;
 
+    setMediaUploadError('');
+
     for (const file of files) {
       if (allowedImageTypes.includes(file.type)) {
         if (file.size > MAX_IMAGE_SIZE) {
-          toast.error(`Image ${file.name} exceeds the ${process.env.NEXT_PUBLIC_MAX_FILE_SIZE_MB || 10}MB limit.`);
+          const msg = `Image "${file.name}" exceeds the ${process.env.NEXT_PUBLIC_MAX_FILE_SIZE_MB || 10}MB size limit.`;
+          setMediaUploadError(msg);
+          toast.error(msg, { duration: 6000 });
         } else {
           validImages.push(file);
         }
       }
       else if (allowedVideoTypes.includes(file.type)) {
         if (file.size > MAX_VIDEO_SIZE) {
-          toast.error(`Video ${file.name} exceeds the ${process.env.NEXT_PUBLIC_MAX_VIDEO_SIZE_MB || 100}MB limit.`);
+          const msg = `Video "${file.name}" exceeds the ${process.env.NEXT_PUBLIC_MAX_VIDEO_SIZE_MB || 100}MB size limit.`;
+          setMediaUploadError(msg);
+          toast.error(msg, { duration: 6000 });
         } else {
           validVideos.push(file);
         }
       }
-      else toast.error(`File ${file.name} has an unsupported format and was skipped.`);
+      else {
+        const msg = `File "${file.name}" has an unsupported format (${file.type || 'unknown'}). Only JPG, PNG, WEBP, and MP4 are accepted.`;
+        setMediaUploadError(msg);
+        toast.error(msg, { duration: 6000 });
+      }
     }
+
+    if (validImages.length === 0 && validVideos.length === 0) return;
 
     setIsUploading(true);
     setUploadProgress(0);
 
     const totalNewMedia = validImages.length + validVideos.length;
     if (form.media.length + totalNewMedia > 20) {
-      toast.error('You can only upload up to 20 media items.');
+      const msg = 'Maximum 20 media items allowed per property.';
+      setMediaUploadError(msg);
+      toast.error(msg);
       setIsUploading(false);
       return;
     }
 
     if (validImages.length > 0) {
-      const toastId = toast.loading(`Uploading ${validImages.length} images...`);
+      const toastId = toast.loading(`Uploading ${validImages.length} image(s)...`);
       try {
         const BATCH_SIZE = 3;
         const allUploadedUrls = [];
@@ -318,18 +334,20 @@ export default function CreateListingPage() {
           allUploadedUrls.push(...urls);
         }
         setForm(f => ({ ...f, media: [...f.media, ...allUploadedUrls] }));
+        setMediaUploadError('');
         toast.success('Images uploaded successfully', { id: toastId });
       } catch (err) {
         const errorMsg = err.response?.status === 413 
           ? 'Upload exceeds server limit. Please upload images in smaller sizes or batches.' 
           : err.response?.data?.message || err.message || 'Failed to upload images';
-        toast.error(errorMsg, { id: toastId, duration: 6000 });
+        setMediaUploadError(errorMsg);
+        toast.error(errorMsg, { id: toastId, duration: 8000 });
       }
     }
 
     if (validVideos.length > 0) {
       setUploadProgress(0); // Reset for videos
-      const toastId = toast.loading('Uploading videos...');
+      const toastId = toast.loading('Uploading video...');
       try {
         const uploadedUrls = [];
         for (const videoFile of validVideos) {
@@ -342,13 +360,46 @@ export default function CreateListingPage() {
           if (url) uploadedUrls.push({ url, caption: '', isPrimary: false, type: 'video' });
         }
         setForm(f => ({ ...f, media: [...f.media, ...uploadedUrls] }));
+        setMediaUploadError('');
         toast.success('Videos uploaded successfully', { id: toastId });
       } catch (err) {
-        toast.error(err.response?.data?.message || err.message || 'Failed to upload videos', { id: toastId });
+        const errorMsg = err.response?.status === 413
+          ? 'Video exceeds server limit (100MB).'
+          : err.response?.data?.message || err.message || 'Failed to upload videos';
+        setMediaUploadError(errorMsg);
+        toast.error(errorMsg, { id: toastId, duration: 8000 });
       }
     }
 
     setIsUploading(false);
+  };
+
+  const handleDocumentUpload = async (e) => {
+    const file = e.target.files?.[0];
+    if (!file) return;
+    const toastId = toast.loading('Uploading ownership document...');
+    setDocUploadError('');
+    try {
+      const formData = new FormData();
+      formData.append('documents', file);
+      const res = await uploadAPI.documents(formData);
+      const docUrl = res.data?.url || res.data?.urls?.[0] || res.data?.data?.[0]?.url || res.data?.data?.url;
+      if (docUrl) {
+        updateForm('ownershipDocument', docUrl);
+        setDocUploadError('');
+        toast.success('Ownership document uploaded successfully!', { id: toastId });
+      } else {
+        throw new Error('Upload completed but no document URL was returned');
+      }
+    } catch (err) {
+      const errMsg = err.response?.status === 413
+        ? 'Document exceeds file size limit (25MB).'
+        : err.response?.data?.message || err.message || 'Failed to upload document';
+      setDocUploadError(errMsg);
+      toast.error(errMsg, { id: toastId, duration: 8000 });
+    } finally {
+      e.target.value = '';
+    }
   };
 
   const buildPayload = () => {
@@ -1008,42 +1059,93 @@ export default function CreateListingPage() {
                   </div>
                 </div>
               )}
+
+              {mediaUploadError && (
+                <div className="mt-4 p-3.5 bg-red-50 dark:bg-red-950/40 border border-red-200 dark:border-red-900/50 rounded-xl text-xs text-red-600 dark:text-red-400 flex items-start gap-2 text-left">
+                  <span className="font-bold shrink-0">Upload Error:</span>
+                  <span className="flex-1">{mediaUploadError}</span>
+                  <button type="button" onClick={() => setMediaUploadError('')} className="text-red-400 hover:text-red-600 shrink-0">✕</button>
+                </div>
+              )}
             </div>
 
-            <div className="border-2 border-dashed border-slate-300 dark:border-slate-600 rounded-xl p-8 text-center mt-6">
-              <Upload className="mx-auto text-slate-400 mb-3" size={32} />
-              <p className="text-sm font-medium text-slate-700 dark:text-[#B4BFBA] mb-1">Upload Ownership Document (Optional)</p>
-              <p className="text-xs text-slate-500 dark:text-[#B4BFBA] mb-6">Sale Deed, EC, or Property Tax Receipt (PDF/Image)</p>
+            {/* Ownership Document Card / Dropzone */}
+            {form.ownershipDocument ? (
+              <div className="border border-emerald-200 dark:border-emerald-800/40 bg-emerald-50/50 dark:bg-emerald-950/20 rounded-xl p-5 mt-6 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+                <div className="flex items-center gap-3.5 min-w-0">
+                  <div className="w-12 h-12 rounded-xl bg-emerald-100 dark:bg-emerald-900/40 text-emerald-600 dark:text-emerald-400 flex items-center justify-center shrink-0">
+                    <FileText size={24} />
+                  </div>
+                  <div className="min-w-0 text-left">
+                    <div className="flex items-center gap-2">
+                      <p className="text-sm font-bold text-slate-800 dark:text-[#F5F7F6] truncate">
+                        Ownership Document
+                      </p>
+                      <span className="px-2 py-0.5 text-[11px] font-semibold bg-emerald-100 text-emerald-800 dark:bg-emerald-900/60 dark:text-emerald-300 rounded-full">
+                        Attached
+                      </span>
+                    </div>
+                    <p className="text-xs text-slate-500 dark:text-[#B4BFBA] truncate max-w-md mt-0.5">
+                      {form.ownershipDocument.split('/').pop()}
+                    </p>
+                  </div>
+                </div>
 
-              <div className="relative inline-block">
-                <button type="button" className="px-6 py-2.5 bg-slate-100 dark:bg-[#14223A] hover:bg-slate-200 dark:hover:bg-slate-700 text-slate-700 dark:text-[#B4BFBA] font-semibold text-sm rounded-lg transition-colors cursor-pointer">
-                  {form.ownershipDocument ? 'Document Uploaded (Click to Change)' : 'Choose Document'}
-                </button>
-                <input type="file" accept="image/*,application/pdf" className="absolute inset-0 w-full h-full opacity-0 cursor-pointer" onChange={async (e) => {
-                  const file = e.target.files?.[0];
-                  if (!file) return;
-                  const toastId = toast.loading('Uploading document...');
-                  try {
-                    const formData = new FormData();
-                    formData.append('documents', file);
-                    const res = await uploadAPI.documents(formData);
-                    const docUrl = res.data?.url || res.data?.urls?.[0] || res.data?.data?.[0]?.url || res.data?.data?.url;
-                    if (docUrl) {
-                      updateForm('ownershipDocument', docUrl);
-                      toast.success('Ownership document uploaded!', { id: toastId });
-                    } else {
-                      toast.error('Upload succeeded but no file URL returned', { id: toastId });
-                    }
-                  } catch (err) {
-                    const errMsg = err.response?.status === 413 
-                      ? 'Document exceeds file size limit (max 10MB).' 
-                      : err.response?.data?.message || err.message || 'Failed to upload document';
-                    toast.error(errMsg, { id: toastId, duration: 5000 });
-                  }
-                  e.target.value = '';
-                }} />
+                <div className="flex items-center gap-2 shrink-0">
+                  <a
+                    href={form.ownershipDocument}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="px-3.5 py-2 bg-white dark:bg-[#14223A] border border-slate-200 dark:border-white/10 hover:border-emerald-500 text-slate-700 dark:text-white text-xs font-semibold rounded-lg flex items-center gap-1.5 transition-colors shadow-sm cursor-pointer"
+                  >
+                    <ExternalLink size={14} /> View Document
+                  </a>
+                  <div className="relative inline-block">
+                    <button
+                      type="button"
+                      className="px-3.5 py-2 bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-semibold rounded-lg transition-colors cursor-pointer"
+                    >
+                      Replace
+                    </button>
+                    <input
+                      type="file"
+                      accept="image/*,application/pdf"
+                      className="absolute inset-0 w-full h-full opacity-0 cursor-pointer"
+                      onChange={handleDocumentUpload}
+                    />
+                  </div>
+                  <button
+                    type="button"
+                    onClick={() => updateForm('ownershipDocument', '')}
+                    className="p-2 text-slate-400 hover:text-red-500 hover:bg-red-50 dark:hover:bg-red-900/20 rounded-lg transition-colors cursor-pointer"
+                    title="Remove Document"
+                  >
+                    <Trash2 size={16} />
+                  </button>
+                </div>
               </div>
-            </div>
+            ) : (
+              <div className="border-2 border-dashed border-slate-300 dark:border-slate-600 rounded-xl p-8 text-center mt-6">
+                <Upload className="mx-auto text-slate-400 mb-3" size={32} />
+                <p className="text-sm font-medium text-slate-700 dark:text-[#B4BFBA] mb-1">Upload Ownership Document (Optional)</p>
+                <p className="text-xs text-slate-500 dark:text-[#B4BFBA] mb-4">Sale Deed, EC, or Property Tax Receipt (PDF, JPEG, PNG • Max 25MB)</p>
+
+                <div className="relative inline-block">
+                  <button type="button" className="px-6 py-2.5 bg-slate-100 dark:bg-[#14223A] hover:bg-slate-200 dark:hover:bg-slate-700 text-slate-700 dark:text-[#B4BFBA] font-semibold text-sm rounded-lg transition-colors cursor-pointer">
+                    Choose Document
+                  </button>
+                  <input type="file" accept="image/*,application/pdf" className="absolute inset-0 w-full h-full opacity-0 cursor-pointer" onChange={handleDocumentUpload} />
+                </div>
+              </div>
+            )}
+
+            {docUploadError && (
+              <div className="mt-3 p-3.5 bg-red-50 dark:bg-red-950/40 border border-red-200 dark:border-red-900/50 rounded-xl text-xs text-red-600 dark:text-red-400 flex items-start gap-2 text-left">
+                <span className="font-bold shrink-0">Document Error:</span>
+                <span className="flex-1">{docUploadError}</span>
+                <button type="button" onClick={() => setDocUploadError('')} className="text-red-400 hover:text-red-600 shrink-0">✕</button>
+              </div>
+            )}
 
             <div className="mt-6">
               <label className={labelClass}>Virtual 3D Tour URL (Optional)</label>

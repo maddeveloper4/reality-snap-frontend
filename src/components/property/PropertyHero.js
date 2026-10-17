@@ -29,10 +29,11 @@ export default function PropertyHero({
 
   const commercialTypes = [
     { value: 'commercial', label: 'All Commercial' },
-    { value: 'office', label: 'Offices' },
-    { value: 'shop', label: 'Shop & Retail' },
+    { value: 'builder_floor', label: 'Builder Floor' },
+    { value: 'office', label: 'Offices / Retail' },
     { value: 'warehouse', label: 'Warehouses' },
-    { value: 'factory', label: 'Factory & Industrial' },
+    { value: 'shop', label: 'Showrooms' },
+    { value: 'coworking', label: 'Coworking Spaces' },
   ];
 
   const plotTypes = [
