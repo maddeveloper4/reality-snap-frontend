@@ -91,21 +91,6 @@ export default function MainSearchBar() {
           console.warn('Failed to fetch search history:', err);
         }
       }
-
-      // Fetch dynamic builders list for Property by Builder dropdown
-      try {
-        const bRes = await builderAPI.getAll({ limit: 25 });
-        const list = bRes.data?.data || [];
-        if (list.length > 0) {
-          const apiBuilders = list.map(b => ({ value: b.name, label: b.name }));
-          const existing = new Set(POPULAR_BUILDERS.map(b => b.value));
-          const merged = [...POPULAR_BUILDERS];
-          apiBuilders.forEach(b => {
-            if (b.value && !existing.has(b.value)) merged.push(b);
-          });
-          setBuildersList(merged);
-        }
-      } catch (err) { }
     } catch (err) {
       console.warn('Failed to fetch initial search data:', err);
     }
@@ -136,12 +121,8 @@ export default function MainSearchBar() {
     e?.preventDefault();
     setShowSuggestions(false);
     setShowTypeDropdown(false);
-    setShowAreaDropdown(false);
-    setShowBuilderDropdown(false);
     const query = new URLSearchParams();
     if (searchQuery.trim()) query.append('search', searchQuery.trim());
-    if (selectedArea) query.append('locality', selectedArea);
-    if (selectedBuilder) query.append('builder', selectedBuilder);
 
     if (activeTab === 'rent') {
       query.append('listingType', 'rent');
@@ -152,7 +133,12 @@ export default function MainSearchBar() {
     }
 
     if (propertyType) {
-      query.set('propertyType', propertyType);
+      if (propertyType === 'coworking') {
+        query.set('propertyType', 'commercial');
+        if (!searchQuery.trim()) query.set('search', 'coworking');
+      } else {
+        query.set('propertyType', propertyType);
+      }
     } else if (activeTab === 'commercial') {
       query.append('propertyType', 'commercial');
     } else if (activeTab === 'plot_land') {
