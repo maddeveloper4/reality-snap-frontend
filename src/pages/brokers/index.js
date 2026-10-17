@@ -1,4 +1,4 @@
-import { Search, MapPin, Star, ChevronDown, Filter, X, Home, TrendingUp, Gavel } from 'lucide-react';
+import { Search, MapPin, Star, ChevronDown, Filter, X, Home, TrendingUp, Gavel, ArrowRight } from 'lucide-react';
 import { useState, useEffect, useCallback } from 'react';
 import { useRouter } from 'next/router';
 import Link from 'next/link';
@@ -68,7 +68,7 @@ export default function BrokersPage() {
 
             {/* Integrated Search Bar */}
             <FloatingSearchBar>
-              <form onSubmit={onSubmit} className="bg-white dark:bg-[#14223A] p-2 rounded-xl shadow-2xl w-full max-w-4xl flex flex-col md:flex-row items-center divide-y md:divide-y-0 md:divide-x divide-slate-200 mt-2">
+              <form onSubmit={onSubmit} className="bg-white dark:bg-[#14223A] p-2 rounded-xl shadow-2xl w-full max-w-4xl flex flex-col md:flex-row items-center divide-y md:divide-y-0 md:divide-x divide-slate-200 dark:divide-white/10 mt-2">
                 <div className="flex-1 w-full flex items-center px-4 relative h-[53px] min-h-[53px]">
                   <MapPin className="text-slate-400 absolute left-4" />
                   <input
@@ -76,7 +76,7 @@ export default function BrokersPage() {
                     placeholder="Search by locality or agent name"
                     value={search}
                     onChange={(e) => setSearch(e.target.value)}
-                    className="w-full bg-transparent text-sm focus:outline-none pl-8 pr-10 h-full text-[#1D293D] placeholder-slate-400"
+                    className="w-full bg-transparent text-sm focus:outline-none pl-8 pr-10 h-full text-[#1D293D] dark:text-[#F5F7F6] placeholder-slate-400 dark:placeholder-slate-400"
                   />
                   {search && (
                     <button type="button" onClick={() => setSearch('')} className="absolute right-4 text-slate-400 hover:text-slate-600 dark:text-[#B4BFBA] focus:outline-none flex items-center justify-center p-1">
@@ -200,8 +200,8 @@ export default function BrokersPage() {
             </div>
           ) : brokers.length === 0 ? (
             <div className="text-center py-20 bg-white dark:bg-[#14223A] rounded-2xl border border-slate-100 dark:border-white/5 shadow-sm">
-              <p className="text-lg font-bold text-[#1D293D] mb-2">No agents found</p>
-              <p className="text-sm text-[#626A78]">Try adjusting your search filters or try a different location.</p>
+              <p className="text-lg font-bold text-[#1D293D] dark:text-[#F5F7F6] mb-2">No agents found</p>
+              <p className="text-sm text-[#626A78] dark:text-[#B4BFBA]">Try adjusting your search filters or try a different location.</p>
             </div>
           ) : (
             <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6 md:gap-8 w-full">
