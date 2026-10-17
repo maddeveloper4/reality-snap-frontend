@@ -206,16 +206,34 @@ export default function MapFiltersSubheader({
         {activeMapDropdown === 'type' && (
           <div className="absolute top-full left-0 mt-2 w-[240px] bg-white dark:bg-[#14223A] rounded-xl shadow-2xl border border-slate-100 dark:border-white/5 p-5 z-[500]">
             <div className="space-y-4 mb-6">
-              {[
-                { label: 'House/Villa', value: 'villa' },
-                { label: 'Apartments', value: 'apartment' },
-                { label: 'Builder Floor', value: 'builder_floor' },
-                { label: 'Farm House', value: 'farmhouse' },
-                { label: 'Farm Land', value: 'farm_land' },
-                { label: 'Studio', value: 'studio' },
-                { label: 'Plot', value: 'plot' },
-                { label: 'Land', value: 'land' }
-              ].map((pt, i) => {
+              {(
+                filters.propertyType === 'commercial' || ['office', 'shop', 'warehouse', 'showroom', 'coworking'].includes(filters.propertyType)
+                  ? [
+                      { label: 'Offices', value: 'office' },
+                      { label: 'Shop / Retail', value: 'shop' },
+                      { label: 'Warehouses', value: 'warehouse' },
+                      { label: 'Showrooms', value: 'showroom' },
+                      { label: 'All Commercial', value: 'commercial' },
+                    ]
+                  : ['plot', 'land', 'residential_plot', 'commercial_plot', 'agricultural_land', 'industrial_plot'].includes(filters.propertyType)
+                    ? [
+                        { label: 'Residential Plot', value: 'residential_plot' },
+                        { label: 'Commercial Plot', value: 'commercial_plot' },
+                        { label: 'Agricultural Land', value: 'agricultural_land' },
+                        { label: 'Industrial Plot', value: 'industrial_plot' },
+                        { label: 'All Plot/Land', value: 'plot' },
+                      ]
+                    : [
+                        { label: 'House/Villa', value: 'villa' },
+                        { label: 'Apartments', value: 'apartment' },
+                        { label: 'Builder Floor', value: 'builder_floor' },
+                        { label: 'Studio', value: 'studio' },
+                        { label: 'Penthouse', value: 'penthouse' },
+                        { label: 'Farm House', value: 'farmhouse' },
+                        { label: 'Commercial', value: 'commercial' },
+                        { label: 'Plot/Land', value: 'plot' },
+                      ]
+              ).map((pt, i) => {
                 const isChecked = filters.propertyType === pt.value;
                 return (
                 <label key={i} className="flex items-center gap-3 cursor-pointer group" onClick={() => setFilters({ ...filters, propertyType: isChecked ? '' : pt.value })}>
@@ -224,7 +242,7 @@ export default function MapFiltersSubheader({
                   </div>
                   <span className="text-[14px] text-[#1D293D] dark:text-[#F5F7F6] font-bold">{pt.label}</span>
                 </label>
-              )})}
+              );})}
             </div>
             <button onClick={() => { setActiveMapDropdown(null); handleFilter(); }} className="w-full py-2.5 bg-[#0E9B00] text-white rounded-lg text-[13px] font-bold hover:bg-[#0F7715]">Apply</button>
           </div>

@@ -5,7 +5,20 @@ import { HYDERABAD_LOCALITIES } from '@/utils/locations';
 
 const filterOptions = {
   listingType: [{ value: 'sale', label: 'Buy / Sale' }, { value: 'rent', label: 'Rent' }, { value: 'lease', label: 'Lease' }],
-  propertyType: [{ value: 'apartment', label: 'Apartment' }, { value: 'villa', label: 'Villa' }, { value: 'house', label: 'House' }, { value: 'builder_floor', label: 'Builder Floor' }, { value: 'commercial', label: 'Commercial' }, { value: 'office', label: 'Office' }, { value: 'plot', label: 'Plot/Land' }, { value: 'farmhouse', label: 'Farmhouse' }, { value: 'farm_land', label: 'Farm Land' }],
+  propertyType: [
+    { value: 'apartment', label: 'Apartment' },
+    { value: 'villa', label: 'Villa' },
+    { value: 'house', label: 'House' },
+    { value: 'builder_floor', label: 'Builder Floor' },
+    { value: 'commercial', label: 'Commercial' },
+    { value: 'office', label: 'Office' },
+    { value: 'shop', label: 'Shop / Retail' },
+    { value: 'warehouse', label: 'Warehouse' },
+    { value: 'showroom', label: 'Showroom' },
+    { value: 'plot', label: 'Plot/Land' },
+    { value: 'farmhouse', label: 'Farmhouse' },
+    { value: 'farm_land', label: 'Farm Land' }
+  ],
   bedrooms: [{ value: '1', label: '1 BHK' }, { value: '2', label: '2 BHK' }, { value: '3', label: '3 BHK' }, { value: '4', label: '4 BHK' }, { value: '5', label: '5+ BHK' }],
   furnishing: [{ value: 'furnished', label: 'Furnished' }, { value: 'fully-furnished', label: 'Fully Furnished' }, { value: 'semi-furnished', label: 'Semi Furnished' }, { value: 'unfurnished', label: 'Unfurnished' }],
   possessionStatus: [{ value: 'ready_to_move', label: 'Ready to Move' }, { value: 'under_construction', label: 'Under Construction' }]
