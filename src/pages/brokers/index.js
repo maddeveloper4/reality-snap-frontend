@@ -16,21 +16,13 @@ export default function BrokersPage() {
   const [brokers, setBrokers] = useState([]);
   const [loading, setLoading] = useState(true);
   const [search, setSearch] = useState('');
-  const [debouncedSearch, setDebouncedSearch] = useState('');
+  const [submittedSearch, setSubmittedSearch] = useState('');
   const [showSuggestions, setShowSuggestions] = useState(false);
   const [specialization, setSpecialization] = useState('');
   const [sort, setSort] = useState('rating');
   const [page, setPage] = useState(1);
   const [totalPages, setTotalPages] = useState(1);
   const suggestionsRef = useRef(null);
-
-  // Debounce free-text typing to prevent network race conditions
-  useEffect(() => {
-    const timer = setTimeout(() => {
-      setDebouncedSearch(search);
-    }, 300);
-    return () => clearTimeout(timer);
-  }, [search]);
 
   // Close suggestions dropdown when clicking outside
   useEffect(() => {
@@ -47,34 +39,40 @@ export default function BrokersPage() {
     if (!router.isReady) return;
     if (router.query.search) {
       setSearch(router.query.search);
-      setDebouncedSearch(router.query.search);
+      setSubmittedSearch(router.query.search);
     }
     if (router.query.specialization) setSpecialization(router.query.specialization);
     if (router.query.sort) setSort(router.query.sort);
   }, [router.isReady]);
 
-  const fetchBrokers = useCallback(async (forcedSearch) => {
+  const fetchBrokers = useCallback(async () => {
     setLoading(true);
     try {
-      const activeSearch = typeof forcedSearch === 'string' ? forcedSearch : debouncedSearch;
       const params = { city: CITY, page, limit: 12 };
-      if (activeSearch && activeSearch.trim()) params.search = activeSearch.trim();
+      if (submittedSearch && submittedSearch.trim()) params.search = submittedSearch.trim();
       if (specialization) params.specialization = specialization;
       if (sort) params.sort = sort;
       const { data } = await agentAPI.getAll(params);
       setBrokers(data.data || []);
       setTotalPages(data.meta?.totalPages || 1);
     } catch (err) { console.error(err); } finally { setLoading(false); }
-  }, [debouncedSearch, specialization, sort, page]);
+  }, [submittedSearch, specialization, sort, page]);
 
-  useEffect(() => { setPage(1); }, [debouncedSearch, specialization, sort]);
+  useEffect(() => { setPage(1); }, [submittedSearch, specialization, sort]);
   useEffect(() => { fetchBrokers(); }, [fetchBrokers]);
 
   const onSubmit = (e) => { 
     e.preventDefault(); 
     setShowSuggestions(false);
     setPage(1); 
-    fetchBrokers(search); 
+    setSubmittedSearch(search.trim()); 
+  };
+
+  const handleClear = () => {
+    setSearch('');
+    setShowSuggestions(false);
+    setPage(1);
+    setSubmittedSearch('');
   };
 
   const matchingLocalities = (HYDERABAD_LOCALITIES || []).filter(loc => 
@@ -120,11 +118,8 @@ export default function BrokersPage() {
                   {search && (
                     <button 
                       type="button" 
-                      onClick={() => {
-                        setSearch('');
-                        setShowSuggestions(false);
-                      }} 
-                      className="absolute right-4 text-slate-400 hover:text-slate-600 dark:text-[#B4BFBA] focus:outline-none flex items-center justify-center p-1"
+                      onClick={handleClear} 
+                      className="absolute right-4 text-slate-400 hover:text-slate-600 dark:text-[#B4BFBA] focus:outline-none flex items-center justify-center p-1 cursor-pointer"
                     >
                       <X size={16} />
                     </button>
@@ -143,7 +138,8 @@ export default function BrokersPage() {
                           onClick={() => {
                             setSearch(loc);
                             setShowSuggestions(false);
-                            fetchBrokers(loc);
+                            setPage(1);
+                            setSubmittedSearch(loc);
                           }}
                           className="w-full text-left px-3 py-2 text-sm text-[#1D293D] dark:text-[#F5F7F6] hover:bg-slate-50 dark:hover:bg-white/5 flex items-center gap-2 transition-colors cursor-pointer"
                         >
