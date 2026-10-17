@@ -19,9 +19,11 @@ function getNavLinks(user) {
   // Admins get management links
   if (isStaffRole(user)) {
     return [
-      { href: '/builders', key: 'nav.builders' },
+      { href: '/properties?listingType=sale', key: 'nav.buy', label: 'Buy' },
+      { href: '/properties?listingType=rent', key: 'nav.rent', label: 'Rent' },
+      { href: '/builders', key: 'nav.builders', label: 'Builders' },
       { href: '/brokers', key: 'nav.brokers', label: 'Agents' },
-      { href: '/vendors', key: 'nav.vendors' },
+      { href: '/vendors', key: 'nav.vendors', label: 'Vendors' },
       { href: '/auction', key: 'nav.auction', label: 'Auction' },
     ];
   }
@@ -189,7 +191,7 @@ export default function Navbar() {
 
           {/* Center — logo (Reality green / Snap dark, per draft) */}
           <Link href="/" aria-label="Reality Snap home" className="justify-self-center">
-            <Logo height={36} />
+            <Logo height={40} />
           </Link>
 
           {/* Right â€” actions */}

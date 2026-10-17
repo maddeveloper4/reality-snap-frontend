@@ -38,21 +38,21 @@ export default function Logo({
   }, [propVariant]);
 
   if (!mounted) {
-    return <span style={{ display: 'inline-block', height, width: 140 }} />;
+    return <span style={{ display: 'inline-block', height, width: 190 }} />;
   }
 
   const isDark = resolvedTheme === 'dark';
   const textColor = isDark ? '#FFFFFF' : '#0B2047';
   const brandEmerald = '#0E9B00';
-  const scale = height / 36;
+  const scale = height / 40;
 
   // Variant 1: Modern Geometric Hybrid (Aperture + Roofline)
   if (activeVariant === 1) {
     return (
       <div className={`inline-flex items-center gap-2.5 select-none ${className}`} style={{ height }}>
         <svg
-          width={Math.round(36 * scale)}
-          height={Math.round(36 * scale)}
+          width={Math.round(38 * scale)}
+          height={Math.round(38 * scale)}
           viewBox="0 0 36 36"
           fill="none"
           xmlns="http://www.w3.org/2000/svg"
@@ -67,12 +67,12 @@ export default function Logo({
           <circle cx="22" cy="14" r="1.5" fill="#FFB800" />
         </svg>
         <div className="flex flex-col justify-center leading-none">
-          <div className="flex items-baseline tracking-tight font-black" style={{ fontSize: `${Math.round(20 * scale)}px` }}>
+          <div className="flex items-baseline tracking-tight font-black" style={{ fontSize: `${Math.round(30 * scale)}px` }}>
             <span style={{ color: textColor }}>Reality</span>
             <span style={{ color: brandEmerald }} className="ml-1">Snap</span>
           </div>
           {showTagline && (
-            <span className="text-[9px] font-bold tracking-widest uppercase mt-0.5" style={{ color: isDark ? '#94A3B8' : '#626A78' }}>
+            <span className="text-[10px] font-bold tracking-widest uppercase mt-0.5" style={{ color: isDark ? '#94A3B8' : '#626A78' }}>
               Real Estate Intelligence
             </span>
           )}
@@ -84,10 +84,10 @@ export default function Logo({
   // Variant 2: Minimal Horizon Wordmark (Contemporary Typographic)
   if (activeVariant === 2) {
     return (
-      <div className={`inline-flex items-center gap-2 select-none ${className}`} style={{ height }}>
+      <div className={`inline-flex items-center gap-2.5 select-none ${className}`} style={{ height }}>
         <svg
-          width={Math.round(32 * scale)}
-          height={Math.round(32 * scale)}
+          width={Math.round(34 * scale)}
+          height={Math.round(34 * scale)}
           viewBox="0 0 32 32"
           fill="none"
           xmlns="http://www.w3.org/2000/svg"
@@ -98,7 +98,7 @@ export default function Logo({
           <path d="M12 20L16 14L20 20H12Z" fill={isDark ? '#14223A' : '#FFFFFF'} />
           <circle cx="16" cy="22" r="1.5" fill={brandEmerald} />
         </svg>
-        <div className="flex items-center font-extrabold tracking-tight" style={{ fontSize: `${Math.round(21 * scale)}px` }}>
+        <div className="flex items-center font-extrabold tracking-tight" style={{ fontSize: `${Math.round(30 * scale)}px` }}>
           <span style={{ color: textColor }}>Reality</span>
           <span style={{ color: brandEmerald }} className="font-black ml-1">Snap</span>
         </div>
@@ -111,8 +111,8 @@ export default function Logo({
     return (
       <div className={`inline-flex items-center gap-2.5 select-none ${className}`} style={{ height }}>
         <svg
-          width={Math.round(34 * scale)}
-          height={Math.round(34 * scale)}
+          width={Math.round(36 * scale)}
+          height={Math.round(36 * scale)}
           viewBox="0 0 41 41"
           fill="none"
           xmlns="http://www.w3.org/2000/svg"
@@ -125,7 +125,7 @@ export default function Logo({
           <path d="M12 37L22 17L30 39L22 34L12 37Z" fill={brandEmerald} />
         </svg>
         <div className="flex flex-col justify-center leading-none">
-          <div className="flex items-baseline tracking-widest font-black uppercase" style={{ fontSize: `${Math.round(18 * scale)}px` }}>
+          <div className="flex items-baseline tracking-widest font-black uppercase" style={{ fontSize: `${Math.round(28 * scale)}px` }}>
             <span style={{ color: textColor }}>REALITY</span>
             <span style={{ color: brandEmerald }} className="ml-1.5">SNAP</span>
           </div>
@@ -138,8 +138,8 @@ export default function Logo({
   return (
     <div className={`inline-flex items-center gap-2.5 select-none ${className}`} style={{ height }}>
       <svg
-        width={Math.round(34 * scale)}
-        height={Math.round(34 * scale)}
+        width={Math.round(36 * scale)}
+        height={Math.round(36 * scale)}
         viewBox="0 0 36 36"
         fill="none"
         xmlns="http://www.w3.org/2000/svg"
@@ -150,7 +150,7 @@ export default function Logo({
         <path d="M14 18V24" stroke={brandEmerald} strokeWidth="2" strokeLinecap="round" />
         <path d="M18.5 18L22 24" stroke={brandEmerald} strokeWidth="2" strokeLinecap="round" />
       </svg>
-      <div className="flex items-baseline font-serif font-black tracking-tight" style={{ fontSize: `${Math.round(20 * scale)}px` }}>
+      <div className="flex items-baseline font-serif font-black tracking-tight" style={{ fontSize: `${Math.round(30 * scale)}px` }}>
         <span style={{ color: textColor }}>Reality</span>
         <span style={{ color: brandEmerald }} className="ml-1 font-sans">Snap</span>
       </div>
