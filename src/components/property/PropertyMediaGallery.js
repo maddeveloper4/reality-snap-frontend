@@ -1,18 +1,31 @@
 import { ArrowLeft, ArrowRight, Box, Compass, Home } from 'lucide-react';
 import React from 'react';
+import { getImageUrl } from '@/utils/media';
 
 export default function PropertyMediaGallery({ property, activeImageIndex, setActiveImageIndex, activeMediaTab, setActiveMediaTab }) {
+  const currentItem = property?.media?.[activeImageIndex];
+  const currentUrl = getImageUrl(typeof currentItem === 'string' ? currentItem : currentItem?.url);
+  const isCurrentVideo = currentItem?.type === 'video' || (currentUrl && currentUrl.match(/\.(mp4|webm|mov|m4v|ogg|mkv)$/i));
+
   return (
     <div className="mb-8">
       {/* Main image/video/3D */}
-      <div className="w-full h-[400px] md:h-[500px] rounded-[24px] overflow-hidden relative cursor-pointer shadow-sm mb-6">
+      <div className="w-full h-[400px] md:h-[500px] rounded-[24px] overflow-hidden relative cursor-pointer shadow-sm mb-6 bg-slate-100 dark:bg-[#14223A]">
         {activeMediaTab === '3d' && property.virtualTourUrl ? (
           <iframe src={property.virtualTourUrl} className="w-full h-full border-0" allowFullScreen allow="vr" />
         ) : property.media?.length > 0 ? (
-          property.media[activeImageIndex]?.type === 'video' || property.media[activeImageIndex]?.url?.match(/\.(mp4|webm|mov|m4v|ogg|mkv)$/i) ? (
-            <video src={property.media[activeImageIndex]?.url} controls className="w-full h-full object-cover bg-black" />
+          isCurrentVideo ? (
+            <video src={currentUrl} controls className="w-full h-full object-cover bg-black" />
           ) : (
-            <img src={property.media[activeImageIndex]?.url} className="w-full h-full object-cover" />
+            <img
+              src={currentUrl}
+              className="w-full h-full object-cover"
+              alt={property.title || 'Property image'}
+              onError={(e) => {
+                e.target.onerror = null;
+                e.target.src = 'https://images.unsplash.com/photo-1600585154340-be6161a56a0c?w=1200&q=80';
+              }}
+            />
           )
         ) : (
           <div className="w-full h-full bg-slate-100 dark:bg-[#14223A] flex items-center justify-center text-slate-300">
@@ -73,17 +86,19 @@ export default function PropertyMediaGallery({ property, activeImageIndex, setAc
             )}
             <div className="flex-1 flex overflow-x-auto gap-2 sm:gap-4 scrollbar-hide py-2 px-6 sm:px-8 snap-x">
               {tabMedia.map((img, idx) => {
-                const originalIdx = property.media.findIndex(m => m.url === img.url);
+                const imgUrl = getImageUrl(typeof img === 'string' ? img : img?.url);
+                const originalIdx = property.media.findIndex(m => (m?.url || m) === (img?.url || img));
                 const isActive = originalIdx === activeImageIndex;
+                const isVideo = img?.type === 'video' || (imgUrl && imgUrl.match(/\.(mp4|webm|mov|m4v|ogg|mkv)$/i));
                 return (
                   <div
                     key={idx}
                     className={`shrink-0 w-20 h-20 sm:w-24 sm:h-24 md:w-[160px] md:h-[86px] rounded-[12px] md:rounded-[16px] overflow-hidden relative cursor-pointer shadow-sm group border-[2px] sm:border-[3px] transition-all snap-center ${isActive ? 'border-[#1D293D] dark:border-[#a3baf9] scale-105' : 'border-transparent'}`}
                     onClick={() => { if (originalIdx !== -1) setActiveImageIndex(originalIdx); }}
                   >
-                    {img.type === 'video' || img.url?.match(/\.(mp4|webm|mov|m4v|ogg|mkv)$/i) ? (
+                    {isVideo ? (
                       <>
-                        <video src={img.url} className={`w-full h-full object-cover ${isActive ? 'opacity-100' : 'opacity-80 group-hover:opacity-100'}`} />
+                        <video src={imgUrl} className={`w-full h-full object-cover ${isActive ? 'opacity-100' : 'opacity-80 group-hover:opacity-100'}`} />
                         <div className="absolute inset-0 flex items-center justify-center bg-black/20">
                           <div className="w-6 h-6 sm:w-8 sm:h-8 rounded-full bg-white flex items-center justify-center text-[#1D293D] shadow-sm">
                             <svg className="w-3 h-3 sm:w-4 sm:h-4 ml-0.5" fill="currentColor" viewBox="0 0 24 24"><path d="M8 5v14l11-7z" /></svg>
@@ -91,7 +106,15 @@ export default function PropertyMediaGallery({ property, activeImageIndex, setAc
                         </div>
                       </>
                     ) : (
-                      <img src={img.url} className={`w-full h-full object-cover ${isActive ? 'opacity-100' : 'opacity-80 group-hover:opacity-100 group-hover:scale-105 transition-transform duration-500'}`} />
+                      <img
+                        src={imgUrl}
+                        alt={`Property thumbnail ${idx + 1}`}
+                        className={`w-full h-full object-cover ${isActive ? 'opacity-100' : 'opacity-80 group-hover:opacity-100 group-hover:scale-105 transition-transform duration-500'}`}
+                        onError={(e) => {
+                          e.target.onerror = null;
+                          e.target.src = 'https://images.unsplash.com/photo-1600585154340-be6161a56a0c?w=300&q=80';
+                        }}
+                      />
                     )}
                   </div>
                 );

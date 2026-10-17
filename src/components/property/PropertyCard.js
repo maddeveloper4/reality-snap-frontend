@@ -4,6 +4,7 @@ import Link from 'next/link';
 import { useAuth } from '@/context/AuthContext';
 
 import { formatPrice } from '@/utils/cn';
+import { getImageUrl } from '@/utils/media';
 import { propertyAPI } from '@/services/api';
 import toast from 'react-hot-toast';
 
@@ -110,7 +111,8 @@ export default function PropertyCard({
   const area = property.features?.areaSqFt || property.area;
 
   const link = href || `/properties/${propId}`;
-  const cover = media?.[0]?.url || media?.[0];
+  const rawCover = media?.[0]?.url || media?.[0];
+  const cover = getImageUrl(rawCover);
   const locality = [address?.locality, address?.city].filter(Boolean).join(', ');
   const isLand = propertyType === 'land' || propertyType === 'plot';
 
@@ -124,6 +126,10 @@ export default function PropertyCard({
               alt={title || 'Property'}
               loading="lazy"
               className="h-full w-full object-cover transition-transform duration-700 ease-out group-hover:scale-110"
+              onError={(e) => {
+                e.target.onerror = null;
+                e.target.src = 'https://images.unsplash.com/photo-1600585154340-be6161a56a0c?w=800&q=80';
+              }}
             />
           ) : (
             <span className="grid h-full w-full place-items-center text-ink-300">

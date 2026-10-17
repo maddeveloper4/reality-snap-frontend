@@ -1,5 +1,6 @@
 import { Image } from 'lucide-react';
 import React, { useState } from 'react';
+import { getImageUrl } from '@/utils/media';
 
 export default function ImageWithFallback({ 
   src, 
@@ -10,13 +11,13 @@ export default function ImageWithFallback({
   fallbackClassName = "bg-slate-100 dark:bg-[#14223A] text-slate-400 flex flex-col items-center justify-center",
   ...props 
 }) {
-  const [imgSrc, setImgSrc] = useState(src);
+  const [imgSrc, setImgSrc] = useState(getImageUrl(src));
   const [hasError, setHasError] = useState(false);
   const [isLoaded, setIsLoaded] = useState(false);
 
   // If the src changes from outside, reset the error state
   React.useEffect(() => {
-    setImgSrc(src);
+    setImgSrc(getImageUrl(src));
     setHasError(false);
   }, [src]);
 

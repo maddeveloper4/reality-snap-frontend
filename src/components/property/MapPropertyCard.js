@@ -3,6 +3,7 @@ import React from 'react';
 import Link from 'next/link';
 
 import { formatPrice } from '@/utils/cn';
+import { getImageUrl } from '@/utils/media';
 
 const BedIcon = () => (
   <svg width="16" height="16" viewBox="0 0 16 16" fill="none" xmlns="http://www.w3.org/2000/svg">
@@ -63,7 +64,8 @@ export default function MapPropertyCard({ property }) {
   const isLand = propertyType === 'land' || propertyType === 'plot';
 
   const link = `/properties/${property.slug || propId}`;
-  const cover = media?.[0]?.url || media?.[0];
+  const rawCover = media?.[0]?.url || media?.[0];
+  const cover = getImageUrl(rawCover);
   const locality = [address?.locality, address?.city].filter(Boolean).join(', ');
 
   const shortDesc = description 
@@ -79,6 +81,10 @@ export default function MapPropertyCard({ property }) {
             alt={title || 'Property'}
             loading="lazy"
             className="h-full w-full object-cover transition-transform duration-700 ease-out group-hover:scale-105"
+            onError={(e) => {
+              e.target.onerror = null;
+              e.target.src = 'https://images.unsplash.com/photo-1600585154340-be6161a56a0c?w=800&q=80';
+            }}
           />
         ) : (
           <span className="grid h-full w-full place-items-center text-slate-300">

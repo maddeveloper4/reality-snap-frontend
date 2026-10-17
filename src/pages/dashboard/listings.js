@@ -5,6 +5,7 @@ import { useRouter } from 'next/router';
 import { useAuth } from '@/context/AuthContext';
 import { propertyAPI, aiAPI, paymentAPI, uploadAPI } from '@/services/api';
 import { formatPrice } from '@/utils/cn';
+import { getImageUrl } from '@/utils/media';
 
 import toast from 'react-hot-toast';
 
@@ -252,9 +253,24 @@ export default function DashboardListings() {
                       <td className="p-4">
                         <div className="flex items-center gap-4">
                           <div className="w-16 h-16 rounded-xl bg-slate-100 dark:bg-[#14223A] overflow-hidden shrink-0">
-                            {property.media?.images?.[0] ? (
-                              <img src={property.media.images[0].url} alt="" className="w-full h-full object-cover" />
-                            ) : <div className="w-full h-full flex items-center justify-center text-slate-400"><Home /></div>}
+                            {(() => {
+                              const first = property.media?.[0] || property.media?.images?.[0] || property.images?.[0];
+                              const rawUrl = typeof first === 'string' ? first : first?.url;
+                              const coverUrl = getImageUrl(rawUrl);
+                              return coverUrl ? (
+                                <img
+                                  src={coverUrl}
+                                  alt=""
+                                  className="w-full h-full object-cover"
+                                  onError={(e) => {
+                                    e.target.onerror = null;
+                                    e.target.src = 'https://images.unsplash.com/photo-1600585154340-be6161a56a0c?w=200&q=80';
+                                  }}
+                                />
+                              ) : (
+                                <div className="w-full h-full flex items-center justify-center text-slate-400"><Home /></div>
+                              );
+                            })()}
                           </div>
                           <div>
                             <p className="font-bold text-slate-900 dark:text-[#F5F7F6] line-clamp-1">{property.title}</p>

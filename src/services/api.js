@@ -1,5 +1,6 @@
 import axios from 'axios';
 import Router from 'next/router';
+import { normalizeToS3Url } from '@/utils/media';
 
 const API_URL = process.env.NEXT_PUBLIC_API_URL || 'http://localhost:5001/api/v1';
 
@@ -11,6 +12,28 @@ const api = axios.create({
   headers: { 'Content-Type': 'application/json' },
 });
 
+// Deeply rewrite any CloudFront or placeholder URLs in backend responses to direct AWS S3 URLs
+const sanitizeCloudFrontDeep = (obj) => {
+  if (!obj) return obj;
+  if (typeof obj === 'string') {
+    if (obj.includes('cloudfront.net') || obj.includes('your-production-cloudfront-id')) {
+      return normalizeToS3Url(obj);
+    }
+    return obj;
+  }
+  if (Array.isArray(obj)) {
+    return obj.map(sanitizeCloudFrontDeep);
+  }
+  if (typeof obj === 'object') {
+    const res = {};
+    for (const k of Object.keys(obj)) {
+      res[k] = sanitizeCloudFrontDeep(obj[k]);
+    }
+    return res;
+  }
+  return obj;
+};
+
 api.interceptors.request.use((config) => {
   const token = typeof window !== 'undefined' ? localStorage.getItem('token') : null;
   if (token) config.headers.Authorization = `Bearer ${token}`;
@@ -18,7 +41,12 @@ api.interceptors.request.use((config) => {
 });
 
 api.interceptors.response.use(
-  (response) => response,
+  (response) => {
+    if (response?.data) {
+      response.data = sanitizeCloudFrontDeep(response.data);
+    }
+    return response;
+  },
   async (error) => {
     if (error.response?.status === 429) {
       if (typeof window !== 'undefined') {
@@ -586,8 +614,14 @@ export const uploadAPI = {
         onUploadProgress: onProgress,
       });
 
+      // Always construct real S3 URL directly from uploadUrl or key (never trust placeholder cloudfrontUrl)
+      const cleanKey = (data.key || '').replace(/^\/+/, '');
+      const s3Url = data.uploadUrl && data.uploadUrl.startsWith('https://') && data.uploadUrl.includes('amazonaws.com')
+        ? data.uploadUrl.split('?')[0]
+        : `https://real-estate-marketplace-uploads.s3.ap-south-1.amazonaws.com/${cleanKey}`;
+
       return {
-        url: data.publicUrl,
+        url: s3Url,
         key: data.key,
         originalname: file.name,
         size: file.size,
@@ -634,10 +668,27 @@ export const uploadAPI = {
     }
 
     // Server fallback
-    return api.post(serverEndpoint, formData, {
+    const serverRes = await api.post(serverEndpoint, formData, {
       headers: { 'Content-Type': 'multipart/form-data' },
       ...config,
     });
+
+    if (serverRes.data?.data && Array.isArray(serverRes.data.data)) {
+      serverRes.data.data = serverRes.data.data.map((item) => {
+        let u = item.url;
+        if (u && (u.includes('cloudfront.net') || u.includes('your-production-cloudfront-id') || u.startsWith('/uploads'))) {
+          const key = u.includes('/uploads/') ? 'uploads/' + u.split('/uploads/')[1] : u.replace(/^https?:\/\/[^\/]+\//, '');
+          u = `https://real-estate-marketplace-uploads.s3.ap-south-1.amazonaws.com/${key.replace(/^\/+/, '')}`;
+        }
+        return { ...item, url: u };
+      });
+      if (serverRes.data.urls) {
+        serverRes.data.urls = serverRes.data.data.map((i) => i.url);
+        serverRes.data.url = serverRes.data.urls[0];
+      }
+    }
+
+    return serverRes;
   },
 
   deleteKey: (key) => api.delete(`/uploads/${key}`),

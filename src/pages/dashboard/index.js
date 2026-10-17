@@ -205,7 +205,14 @@ export default function DashboardPage() {
                   <div key={listing._id} className="flex items-center justify-between p-3 rounded-lg hover:bg-slate-50 dark:hover:bg-slate-700/50 dark:bg-[var(--rt-bg-page)]">
                     <div className="flex items-center gap-3">
                       <div className="w-16 h-12 rounded-lg bg-slate-200 dark:bg-slate-700 overflow-hidden">
-                        {listing.media?.[0] && <img src={listing.media[0].url} alt="" className="w-full h-full object-cover" />}
+                        {(() => {
+                          const first = listing.media?.[0] || listing.images?.[0];
+                          const rawUrl = typeof first === 'string' ? first : first?.url;
+                          const coverUrl = getImageUrl(rawUrl);
+                          return coverUrl ? (
+                            <img src={coverUrl} alt="" className="w-full h-full object-cover" />
+                          ) : null;
+                        })()}
                       </div>
                       <div>
                         <Link href={`/properties/${listing._id}`} className="text-sm font-medium text-slate-900 dark:text-[#F5F7F6] hover:text-brand-600">{listing.title}</Link>

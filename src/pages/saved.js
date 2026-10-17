@@ -5,6 +5,7 @@ import Link from 'next/link';
 import { useAuth } from '@/context/AuthContext';
 import { propertyAPI } from '@/services/api';
 import { formatPrice, timeAgo } from '@/utils/cn';
+import { getImageUrl } from '@/utils/media';
 import toast from 'react-hot-toast';
 
 export default function SavedPage() {
@@ -211,11 +212,24 @@ export default function SavedPage() {
               {properties.map((property) => (
                 <Link href={`/properties/${property._id}`} key={property._id} className="block bg-white dark:bg-[#14223A] rounded-[20px] overflow-hidden border border-[#E6E9ED] dark:border-white/5 hover:shadow-lg transition-all duration-300">
                   <div className="relative h-56">
-                    {property.media?.[0] ? (
-                      <img src={property.media[0].url} alt={property.title} className="w-full h-full object-cover" />
-                    ) : (
-                      <div className="flex items-center justify-center h-full bg-slate-100 dark:bg-[#14223A] text-slate-400"><Home size={32} /></div>
-                    )}
+                    {(() => {
+                      const first = property.media?.[0] || property.images?.[0];
+                      const rawUrl = typeof first === 'string' ? first : first?.url;
+                      const coverUrl = getImageUrl(rawUrl);
+                      return coverUrl ? (
+                        <img
+                          src={coverUrl}
+                          alt={property.title}
+                          className="w-full h-full object-cover"
+                          onError={(e) => {
+                            e.target.onerror = null;
+                            e.target.src = 'https://images.unsplash.com/photo-1600585154340-be6161a56a0c?w=600&q=80';
+                          }}
+                        />
+                      ) : (
+                        <div className="flex items-center justify-center h-full bg-slate-100 dark:bg-[#14223A] text-slate-400"><Home size={32} /></div>
+                      );
+                    })()}
                     <div className="absolute top-[16px] left-[16px]">
                       <span className="w-[60px] h-[33px] px-[14px] py-[6px] bg-[#ECFCE6] dark:bg-[#0A2A07] text-[#1D293D] dark:text-[#F5F7F6] text-[12px] font-bold rounded-[28px] shadow-sm flex items-center justify-center">RERA</span>
                     </div>

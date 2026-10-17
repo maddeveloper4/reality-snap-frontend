@@ -12,7 +12,7 @@ import { HighlightLocationIcon, HighlightLayoutIcon, HighlightLuxuryIcon, Highli
 import ImageTermsModal from '@/components/common/ImageTermsModal';
 
 import { formatPrice } from '@/utils/cn';
-import { formatS3DocUrl } from '@/utils/media';
+import { formatS3DocUrl, getImageUrl, normalizeToS3Url, SUB_TYPES_BY_PROPERTY_TYPE, resolvePropertyTypes } from '@/utils/media';
 
 const steps = ['Property Type', 'Details', 'Location', 'Media', 'Pricing', 'Review'];
 const amenitiesList = ['Gym', 'Swimming Pool', 'Parking', 'Security', 'Power Backup', 'Lift', 'Garden', 'Club House', 'Children Play Area', 'Sports Facility', 'Rain Water Harvesting', 'Fire Safety', 'Intercom', 'Gas Pipeline', 'Visitor Parking', 'Jogging Track'];
@@ -96,12 +96,15 @@ export default function EditListingPage() {
       setIsFetching(true);
       const { data } = await propertyAPI.getOne(id);
       const p = data.data;
+
+      const { propertyType: resolvedType, propertySubType: resolvedSub } = resolvePropertyTypes(p.propertyType, p.propertySubType);
+
       setForm({
         title: p.title || '',
         description: p.description || '',
         briefing: p.briefing || '',
-        propertyType: p.propertyType || 'residential',
-        propertySubType: p.propertySubType || 'apartment',
+        propertyType: resolvedType,
+        propertySubType: resolvedSub,
         listingType: p.listingType === 'buy' || p.listingType === 'sell' ? 'sale' : (p.listingType || 'sale'),
         price: p.price || '',
         size: p.features?.areaSqFt || '',
@@ -129,7 +132,11 @@ export default function EditListingPage() {
         },
         location: p.location || { coordinates: [0, 0] },
         rawPolygonPoints: p.parcelPolygon?.coordinates?.[0]?.map(coord => [coord[1], coord[0]]) || [],
-        media: p.media || [],
+        media: (p.media || []).map(m => ({
+          ...(typeof m === 'object' ? m : {}),
+          url: getImageUrl(typeof m === 'string' ? m : m?.url),
+          type: (typeof m === 'object' && m?.type) ? m.type : ((typeof m === 'string' ? m : m?.url || '').match(/\.(mp4|webm)$/i) ? 'video' : 'image')
+        })),
         reraNumber: p.reraNumber || '',
         virtualTourUrl: p.virtualTourUrl || '',
         ownershipDocument: formatS3DocUrl(p.ownershipDocument || ''),
@@ -206,7 +213,12 @@ export default function EditListingPage() {
             setUploadProgress(percentCompleted);
           }
         });
-        const uploadedUrls = (res.data?.data || []).map(d => ({ url: d.url, caption: '', isPrimary: false, type: 'image' }));
+        const uploadedUrls = (res.data?.data || []).map(d => ({
+          url: getImageUrl(d.url),
+          caption: '',
+          isPrimary: false,
+          type: 'image'
+        }));
         setForm(f => ({ ...f, media: [...f.media, ...uploadedUrls] }));
         setMediaUploadError('');
         toast.success('Images uploaded successfully', { id: toastId });
@@ -231,7 +243,7 @@ export default function EditListingPage() {
               setUploadProgress(percentCompleted);
             }
           });
-          if (url) uploadedUrls.push({ url, caption: '', isPrimary: false, type: 'video' });
+          if (url) uploadedUrls.push({ url: getImageUrl(url), caption: '', isPrimary: false, type: 'video' });
         }
         setForm(f => ({ ...f, media: [...f.media, ...uploadedUrls] }));
         setMediaUploadError('');
@@ -457,17 +469,12 @@ export default function EditListingPage() {
         };
       }
 
-      const validPropertyTypes = ['apartment', 'villa', 'plot', 'commercial', 'office', 'land', 'house', 'independent_house', 'penthouse', 'studio', 'shop', 'warehouse', 'residential_plot', 'commercial_plot', 'agricultural_land', 'residential', 'factory', 'industrial_plot', 'cold_storage', 'hotel_resort', 'serviced_apartment', 'builder_floor', 'farmhouse', 'farm_land'];
-      const resolvedPropertyType = validPropertyTypes.includes(form.propertySubType) 
-        ? form.propertySubType 
-        : (validPropertyTypes.includes(form.propertyType) ? form.propertyType : 'residential');
-
       const payload = {
         title: form.title,
         description: form.description,
         briefing: form.briefing,
-        propertyType: resolvedPropertyType,
-        propertySubType: form.propertySubType,
+        propertyType: form.propertyType || 'residential',
+        propertySubType: form.propertySubType || undefined,
         listingType: form.listingType === 'buy' || form.listingType === 'sell' ? 'sale' : form.listingType,
         price: Number(form.price),
         deposit: Number(form.deposit) || undefined,
@@ -485,8 +492,13 @@ export default function EditListingPage() {
         },
         location: form.location,
         parcelPolygon,
-        media: form.media,
-        ownershipDocument: form.ownershipDocument || undefined,
+        media: (form.media || []).map((m, idx) => ({
+          url: normalizeToS3Url(typeof m === 'string' ? m : m?.url),
+          caption: m?.caption || '',
+          isPrimary: idx === 0,
+          type: m?.type || ((typeof m === 'string' ? m : m?.url || '').match(/\.(mp4|webm)$/i) ? 'video' : 'image')
+        })),
+        ownershipDocument: form.ownershipDocument ? normalizeToS3Url(form.ownershipDocument) : undefined,
         virtualTourUrl: form.virtualTourUrl || undefined,
         amenities: form.amenities,
         highlights: form.highlights,
@@ -581,7 +593,25 @@ export default function EditListingPage() {
               <label className={labelClass}>Property Type <span className="text-red-500">*</span></label>
               <div className="grid grid-cols-2 md:grid-cols-3 gap-2">
                 {['residential', 'commercial', 'land', 'plot', 'farmhouse', 'farm_land'].map((t) => (
-                  <button key={t} onClick={() => updateForm('propertyType', t)} className={`px-4 py-3 rounded-lg text-sm font-medium border capitalize ${form.propertyType === t ? 'border-brand-500 bg-brand-50 dark:bg-brand-900/20 text-brand-600' : 'border-slate-200 dark:border-white/5 text-slate-600 dark:text-[#B4BFBA]'}`}>
+                  <button
+                    type="button"
+                    key={t}
+                    onClick={() => {
+                      const list = SUB_TYPES_BY_PROPERTY_TYPE[t] || SUB_TYPES_BY_PROPERTY_TYPE.residential;
+                      const currentValid = list.some(opt => opt.value === form.propertySubType);
+                      const defaultSub = currentValid ? form.propertySubType : list[0].value;
+                      setForm(prev => ({
+                        ...prev,
+                        propertyType: t,
+                        propertySubType: defaultSub
+                      }));
+                    }}
+                    className={`px-4 py-3 rounded-lg text-sm font-medium border capitalize ${
+                      form.propertyType === t
+                        ? 'border-brand-500 bg-brand-50 dark:bg-brand-900/20 text-brand-600'
+                        : 'border-slate-200 dark:border-white/5 text-slate-600 dark:text-[#B4BFBA]'
+                    }`}
+                  >
                     {t.replace('_', ' ')}
                   </button>
                 ))}
@@ -589,17 +619,16 @@ export default function EditListingPage() {
             </div>
             <div>
               <label className={labelClass}>Sub Type</label>
-              <select value={form.propertySubType} onChange={(e) => updateForm('propertySubType', e.target.value)} className={inputClass}>
-                <option value="apartment">Apartment</option><option value="villa">Villa</option><option value="independent_house">Independent House</option>
-                <option value="penthouse">Penthouse</option><option value="studio">Studio</option><option value="office">Office</option>
-                <option value="shop">Shop</option><option value="warehouse">Warehouse</option><option value="residential_plot">Residential Plot</option>
-                <option value="commercial_plot">Commercial Plot</option><option value="agricultural_land">Agricultural Land</option>
-                <option value="plot">Plot</option><option value="commercial">Commercial</option><option value="land">Land</option>
-                <option value="house">House</option><option value="residential">Residential</option><option value="factory">Factory</option>
-                <option value="industrial_plot">Industrial Plot</option><option value="cold_storage">Cold Storage</option>
-                <option value="builder_floor">Builder Floor</option>
-                <option value="farmhouse">Farmhouse</option>
-                <option value="farm_land">Farm Land</option>
+              <select
+                value={form.propertySubType}
+                onChange={(e) => updateForm('propertySubType', e.target.value)}
+                className={inputClass}
+              >
+                {(SUB_TYPES_BY_PROPERTY_TYPE[form.propertyType] || SUB_TYPES_BY_PROPERTY_TYPE.residential).map((opt) => (
+                  <option key={opt.value} value={opt.value}>
+                    {opt.label}
+                  </option>
+                ))}
               </select>
             </div>
           </div>
@@ -1002,26 +1031,37 @@ export default function EditListingPage() {
 
             {form.media.length > 0 && (
               <div className="grid grid-cols-4 gap-2">
-                {form.media.map((item, i) => (
-                  <div key={i} className="relative rounded-lg overflow-hidden h-24 bg-slate-100 dark:bg-[#14223A] group">
-                    {item.type === 'video' || item.url.match(/\.(mp4|webm)$/i) ? (
-                      <video src={item.url} className="w-full h-full object-cover" muted />
-                    ) : (
-                      <img src={item.url} alt="" className="w-full h-full object-cover" />
-                    )}
-                    <button onClick={() => setForm({ ...form, media: form.media.filter((_, j) => j !== i) })} className="absolute top-1 right-1 p-1 bg-red-500 text-white rounded-full z-10 opacity-0 group-hover:opacity-100 transition-opacity"><X size={12} /></button>
-                    {i === 0 ? (
-                      <span className="absolute bottom-1 left-1 px-2 py-0.5 bg-brand-600 text-white text-[10px] font-bold rounded shadow-sm">Cover</span>
-                    ) : (
-                      <button type="button" onClick={() => {
-                        const newMedia = [...form.media];
-                        const [moved] = newMedia.splice(i, 1);
-                        newMedia.unshift(moved);
-                        setForm({...form, media: newMedia});
-                      }} className="absolute bottom-1 left-1 px-2 py-0.5 bg-slate-900/60 hover:bg-brand-600 text-white text-[10px] rounded opacity-0 group-hover:opacity-100 transition-all shadow-sm">Make Cover</button>
-                    )}
-                  </div>
-                ))}
+                {form.media.map((item, i) => {
+                  const itemUrl = getImageUrl(typeof item === 'string' ? item : item?.url);
+                  const isVideo = item?.type === 'video' || (itemUrl && itemUrl.match(/\.(mp4|webm)$/i));
+                  return (
+                    <div key={i} className="relative rounded-lg overflow-hidden h-24 bg-slate-100 dark:bg-[#14223A] group">
+                      {isVideo ? (
+                        <video src={itemUrl} className="w-full h-full object-cover" muted />
+                      ) : (
+                        <img
+                          src={itemUrl}
+                          alt=""
+                          className="w-full h-full object-cover"
+                          onError={(e) => {
+                            console.warn('Failed to load image thumbnail:', itemUrl);
+                          }}
+                        />
+                      )}
+                      <button onClick={() => setForm({ ...form, media: form.media.filter((_, j) => j !== i) })} className="absolute top-1 right-1 p-1 bg-red-500 text-white rounded-full z-10 opacity-0 group-hover:opacity-100 transition-opacity"><X size={12} /></button>
+                      {i === 0 ? (
+                        <span className="absolute bottom-1 left-1 px-2 py-0.5 bg-brand-600 text-white text-[10px] font-bold rounded shadow-sm">Cover</span>
+                      ) : (
+                        <button type="button" onClick={() => {
+                          const newMedia = [...form.media];
+                          const [moved] = newMedia.splice(i, 1);
+                          newMedia.unshift(moved);
+                          setForm({...form, media: newMedia});
+                        }} className="absolute bottom-1 left-1 px-2 py-0.5 bg-slate-900/60 hover:bg-brand-600 text-white text-[10px] rounded opacity-0 group-hover:opacity-100 transition-all shadow-sm">Make Cover</button>
+                      )}
+                    </div>
+                  );
+                })}
               </div>
             )}
           </div>
