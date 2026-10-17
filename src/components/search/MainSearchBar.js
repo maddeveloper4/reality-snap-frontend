@@ -19,10 +19,11 @@ const RESIDENTIAL_TYPES = [
 
 const COMMERCIAL_TYPES = [
   { value: 'commercial', label: 'All Commercial' },
-  { value: 'office', label: 'Offices' },
-  { value: 'shop', label: 'Shop & Retail' },
+  { value: 'builder_floor', label: 'Builder Floor' },
+  { value: 'office', label: 'Offices / Retail' },
   { value: 'warehouse', label: 'Warehouses' },
-  { value: 'factory', label: 'Factory & Manufacturing' },
+  { value: 'shop', label: 'Showrooms' },
+  { value: 'coworking', label: 'Coworking Spaces' },
 ];
 
 const PLOT_TYPES = [
@@ -33,34 +34,6 @@ const PLOT_TYPES = [
   { value: 'industrial_plot', label: 'Industrial Plot' },
 ];
 
-const HYDERABAD_AREAS = [
-  { value: '', label: 'All Areas' },
-  { value: 'Gachibowli', label: 'Gachibowli' },
-  { value: 'Hitec City', label: 'Hitec City' },
-  { value: 'Madhapur', label: 'Madhapur' },
-  { value: 'Kondapur', label: 'Kondapur' },
-  { value: 'Banjara Hills', label: 'Banjara Hills' },
-  { value: 'Jubilee Hills', label: 'Jubilee Hills' },
-  { value: 'Kokapet', label: 'Kokapet' },
-  { value: 'Financial District', label: 'Financial District' },
-  { value: 'Tellapur', label: 'Tellapur' },
-  { value: 'Manikonda', label: 'Manikonda' },
-  { value: 'Kukatpally', label: 'Kukatpally' },
-  { value: 'Miyapur', label: 'Miyapur' },
-  { value: 'Nanakramguda', label: 'Nanakramguda' },
-];
-
-const POPULAR_BUILDERS = [
-  { value: '', label: 'All Builders' },
-  { value: 'Prestige Group', label: 'Prestige Group' },
-  { value: 'Aparna Constructions', label: 'Aparna Constructions' },
-  { value: 'My Home Group', label: 'My Home Group' },
-  { value: 'Brigade Group', label: 'Brigade Group' },
-  { value: 'Godrej Properties', label: 'Godrej Properties' },
-  { value: 'Sobha Limited', label: 'Sobha Limited' },
-  { value: 'Rajapushpa Properties', label: 'Rajapushpa Properties' },
-];
-
 export default function MainSearchBar() {
   const { performSearch, results, loading, error } = useSearch();
   const { user } = useAuth();
@@ -68,13 +41,6 @@ export default function MainSearchBar() {
   const [propertyType, setPropertyType] = useState('');
   const [showTypeDropdown, setShowTypeDropdown] = useState(false);
   const [searchQuery, setSearchQuery] = useState('');
-
-  // Area and Builder filter states (Issue #6)
-  const [selectedArea, setSelectedArea] = useState('');
-  const [showAreaDropdown, setShowAreaDropdown] = useState(false);
-  const [selectedBuilder, setSelectedBuilder] = useState('');
-  const [showBuilderDropdown, setShowBuilderDropdown] = useState(false);
-  const [buildersList, setBuildersList] = useState(POPULAR_BUILDERS);
 
   // Search suggestions state
   const [showSuggestions, setShowSuggestions] = useState(false);
@@ -260,98 +226,19 @@ export default function MainSearchBar() {
           </button>
         </div>
 
-        {/* Quick Area & Builder Selector Badges for Responsive Access (Issue #6) */}
-        <div className="flex xl:hidden flex-wrap items-center gap-2 mt-4">
-          <div className="relative">
-            <button
-              type="button"
-              onClick={() => { setShowAreaDropdown(!showAreaDropdown); setShowBuilderDropdown(false); setShowTypeDropdown(false); }}
-              className={`px-3 py-1.5 rounded-lg text-xs font-semibold flex items-center gap-1.5 border transition-all ${selectedArea
-                ? 'bg-[#ECFCE6] text-[#0E9B00] border-[#0E9B00]/40 font-bold dark:bg-[#0E9B00]/15 dark:text-[#0FB500]'
-                : 'bg-slate-50 dark:bg-slate-800 text-slate-700 dark:text-[#B4BFBA] border-slate-200 dark:border-white/10 hover:border-slate-300'
-                }`}
-            >
-              <MapPin size={13} className="text-[#0E9B00]" />
-              <span>{selectedArea ? `Area: ${selectedArea}` : 'Property by Area'}</span>
-              <ChevronDown size={14} />
-            </button>
-            {showAreaDropdown && (
-              <>
-                <div className="fixed inset-0 z-[40]" onClick={() => setShowAreaDropdown(false)} />
-                <div className="absolute top-full left-0 mt-1 w-52 max-h-60 overflow-y-auto bg-white dark:bg-[#192A45] rounded-xl shadow-xl border border-slate-100 dark:border-white/10 py-1.5 z-[50]">
-                  {HYDERABAD_AREAS.map(area => (
-                    <div
-                      key={area.value}
-                      onClick={() => { setSelectedArea(area.value); setShowAreaDropdown(false); }}
-                      className={`px-3.5 py-1.5 text-xs cursor-pointer hover:bg-slate-50 dark:hover:bg-slate-800 ${selectedArea === area.value ? 'text-[#0E9B00] font-bold bg-[#ECFCE6] dark:bg-[#0E9B00]/10' : 'text-slate-700 dark:text-[#B4BFBA]'}`}
-                    >
-                      {area.label}
-                    </div>
-                  ))}
-                </div>
-              </>
-            )}
-          </div>
-
-          <div className="relative">
-            <button
-              type="button"
-              onClick={() => { setShowBuilderDropdown(!showBuilderDropdown); setShowAreaDropdown(false); setShowTypeDropdown(false); }}
-              className={`px-3 py-1.5 rounded-lg text-xs font-semibold flex items-center gap-1.5 border transition-all ${selectedBuilder
-                ? 'bg-[#ECFCE6] text-[#0E9B00] border-[#0E9B00]/40 font-bold dark:bg-[#0E9B00]/15 dark:text-[#0FB500]'
-                : 'bg-slate-50 dark:bg-slate-800 text-slate-700 dark:text-[#B4BFBA] border-slate-200 dark:border-white/10 hover:border-slate-300'
-                }`}
-            >
-              <Building2 size={13} className="text-[#0E9B00]" />
-              <span>{selectedBuilder ? `Builder: ${selectedBuilder}` : 'Property by Builder'}</span>
-              <ChevronDown size={14} />
-            </button>
-            {showBuilderDropdown && (
-              <>
-                <div className="fixed inset-0 z-[40]" onClick={() => setShowBuilderDropdown(false)} />
-                <div className="absolute top-full left-0 mt-1 w-56 max-h-60 overflow-y-auto bg-white dark:bg-[#192A45] rounded-xl shadow-xl border border-slate-100 dark:border-white/10 py-1.5 z-[50]">
-                  {buildersList.map(b => (
-                    <div
-                      key={b.value}
-                      onClick={() => { setSelectedBuilder(b.value); setShowBuilderDropdown(false); }}
-                      className={`px-3.5 py-1.5 text-xs cursor-pointer hover:bg-slate-50 dark:hover:bg-slate-800 ${selectedBuilder === b.value ? 'text-[#0E9B00] font-bold bg-[#ECFCE6] dark:bg-[#0E9B00]/10' : 'text-slate-700 dark:text-[#B4BFBA]'}`}
-                    >
-                      {b.label}
-                    </div>
-                  ))}
-                </div>
-              </>
-            )}
-          </div>
-
-          {(selectedArea || selectedBuilder) && (
-            <button
-              type="button"
-              onClick={() => { setSelectedArea(''); setSelectedBuilder(''); }}
-              className="text-xs text-slate-400 hover:text-slate-600 dark:hover:text-slate-200 underline ml-1"
-            >
-              Reset filters
-            </button>
-          )}
-        </div>
-
         <form onSubmit={handleSearchClick} className="flex flex-col md:flex-row gap-4 relative z-20 mt-6">
           <div className="flex-1 w-full flex items-center h-[53px] min-h-[53px] border border-slate-200 dark:border-white/5 rounded-[12px] bg-white dark:bg-[#101D33] relative shadow-sm">
 
-            {/* Property Types Dropdown (Context-Aware for Residential, Commercial, Plot/Land) */}
-            <div className="relative hidden md:flex h-full w-[170px] shrink-0">
+            {/* Single Property Types Filter Dropdown */}
+            <div className="relative hidden md:flex h-full w-[200px] shrink-0">
               <div
-                onClick={() => {
-                  setShowTypeDropdown(!showTypeDropdown);
-                  setShowAreaDropdown(false);
-                  setShowBuilderDropdown(false);
-                }}
+                onClick={() => setShowTypeDropdown(!showTypeDropdown)}
                 className="flex items-center justify-between px-4 gap-2 h-full w-full border-r border-slate-200 dark:border-white/5 text-[15px] font-semibold text-[#626A78] dark:text-[#B4BFBA] cursor-pointer hover:bg-slate-50 dark:hover:bg-slate-700/50 rounded-l-[12px]"
               >
                 <span className="truncate text-left w-full">
                   {propertyType
-                    ? currentPropertyTypes.find(t => t.value === propertyType)?.label || (activeTab === 'commercial' ? 'Commercial' : activeTab === 'plot_land' ? 'Plot/Land' : 'Property Types')
-                    : (activeTab === 'commercial' ? 'Commercial' : activeTab === 'plot_land' ? 'Plot/Land' : 'Property Types')}
+                    ? [...RESIDENTIAL_TYPES, ...COMMERCIAL_TYPES, ...PLOT_TYPES].find(t => t.value === propertyType)?.label || 'Property Type'
+                    : (activeTab === 'commercial' ? 'All Commercial' : activeTab === 'plot_land' ? 'All Plot/Land' : 'Property Type')}
                 </span>
                 <ChevronDown className="text-slate-500 shrink-0" size={18} />
               </div>
@@ -365,113 +252,102 @@ export default function MainSearchBar() {
                     }}
                   />
                   <div
-                    className="absolute top-[calc(100%+8px)] left-0 w-52 max-h-64 overflow-y-auto bg-white dark:bg-[#192A45] rounded-[12px] shadow-[0_4px_20px_rgba(0,0,0,0.15)] border border-slate-100 dark:border-white/5 py-2 z-[50]"
+                    className="absolute top-[calc(100%+8px)] left-0 w-64 max-h-80 overflow-y-auto bg-white dark:bg-[#192A45] rounded-[12px] shadow-[0_4px_20px_rgba(0,0,0,0.15)] border border-slate-100 dark:border-white/5 py-2 z-[50]"
                     onClick={(e) => e.stopPropagation()}
                   >
-                    {currentPropertyTypes.map((type) => (
-                      <div
-                        key={type.value}
-                        onClick={() => {
-                          setPropertyType(type.value);
-                          setShowTypeDropdown(false);
-                        }}
-                        className={`px-4 py-2.5 text-sm cursor-pointer hover:bg-slate-50 dark:hover:bg-slate-800 ${propertyType === type.value ? 'text-[#0E9B00] font-bold bg-[#ECFCE6] dark:bg-[#0E9B00]/10' : 'text-slate-700 dark:text-[#B4BFBA]'}`}
-                      >
-                        {type.label}
+                    {activeTab === 'commercial' ? (
+                      <div>
+                        <div className="px-3.5 py-1 text-[11px] font-bold text-slate-400 uppercase tracking-wider">
+                          Commercial Properties
+                        </div>
+                        {COMMERCIAL_TYPES.map((type) => (
+                          <div
+                            key={type.value}
+                            onClick={() => {
+                              setPropertyType(type.value);
+                              setShowTypeDropdown(false);
+                            }}
+                            className={`px-4 py-2 text-sm cursor-pointer hover:bg-slate-50 dark:hover:bg-slate-800 ${propertyType === type.value ? 'text-[#0E9B00] font-bold bg-[#ECFCE6] dark:bg-[#0E9B00]/10' : 'text-slate-700 dark:text-[#B4BFBA]'}`}
+                          >
+                            {type.label}
+                          </div>
+                        ))}
                       </div>
-                    ))}
-                  </div>
-                </>
-              )}
-            </div>
+                    ) : activeTab === 'plot_land' ? (
+                      <div>
+                        <div className="px-3.5 py-1 text-[11px] font-bold text-slate-400 uppercase tracking-wider">
+                          Plot & Land
+                        </div>
+                        {PLOT_TYPES.map((type) => (
+                          <div
+                            key={type.value}
+                            onClick={() => {
+                              setPropertyType(type.value);
+                              setShowTypeDropdown(false);
+                            }}
+                            className={`px-4 py-2 text-sm cursor-pointer hover:bg-slate-50 dark:hover:bg-slate-800 ${propertyType === type.value ? 'text-[#0E9B00] font-bold bg-[#ECFCE6] dark:bg-[#0E9B00]/10' : 'text-slate-700 dark:text-[#B4BFBA]'}`}
+                          >
+                            {type.label}
+                          </div>
+                        ))}
+                      </div>
+                    ) : (
+                      <div className="divide-y divide-slate-100 dark:divide-white/5">
+                        <div className="pb-2">
+                          <div className="px-3.5 py-1 text-[11px] font-bold text-slate-400 uppercase tracking-wider">
+                            Residential
+                          </div>
+                          {RESIDENTIAL_TYPES.map((type) => (
+                            <div
+                              key={type.value || 'all-res'}
+                              onClick={() => {
+                                setPropertyType(type.value);
+                                setShowTypeDropdown(false);
+                              }}
+                              className={`px-4 py-1.5 text-sm cursor-pointer hover:bg-slate-50 dark:hover:bg-slate-800 ${propertyType === type.value ? 'text-[#0E9B00] font-bold bg-[#ECFCE6] dark:bg-[#0E9B00]/10' : 'text-slate-700 dark:text-[#B4BFBA]'}`}
+                            >
+                              {type.label}
+                            </div>
+                          ))}
+                        </div>
 
-            {/* Property by Area Dropdown (Issue #6) */}
-            <div className="relative hidden lg:flex h-full w-[170px] shrink-0">
-              <div
-                onClick={() => {
-                  setShowAreaDropdown(!showAreaDropdown);
-                  setShowTypeDropdown(false);
-                  setShowBuilderDropdown(false);
-                }}
-                className="flex items-center justify-between px-3.5 gap-1.5 h-full w-full border-r border-slate-200 dark:border-white/5 text-[15px] font-semibold text-[#626A78] dark:text-[#B4BFBA] cursor-pointer hover:bg-slate-50 dark:hover:bg-slate-700/50"
-              >
-                <div className="flex items-center gap-1.5 truncate">
-                  <MapPin size={15} className="text-[#0E9B00] shrink-0" />
-                  <span className="truncate">{selectedArea || 'Property by Area'}</span>
-                </div>
-                <ChevronDown className="text-slate-500 shrink-0" size={18} />
-              </div>
-              {showAreaDropdown && (
-                <>
-                  <div
-                    className="fixed inset-0 z-[40]"
-                    onClick={(e) => {
-                      e.stopPropagation();
-                      setShowAreaDropdown(false);
-                    }}
-                  />
-                  <div
-                    className="absolute top-[calc(100%+8px)] left-0 w-52 max-h-64 overflow-y-auto bg-white dark:bg-[#192A45] rounded-[12px] shadow-[0_4px_20px_rgba(0,0,0,0.15)] border border-slate-100 dark:border-white/5 py-2 z-[50]"
-                    onClick={(e) => e.stopPropagation()}
-                  >
-                    {HYDERABAD_AREAS.map((area) => (
-                      <div
-                        key={area.value}
-                        onClick={() => {
-                          setSelectedArea(area.value);
-                          setShowAreaDropdown(false);
-                        }}
-                        className={`px-4 py-2.5 text-sm cursor-pointer hover:bg-slate-50 dark:hover:bg-slate-800 ${selectedArea === area.value ? 'text-[#0E9B00] font-bold bg-[#ECFCE6] dark:bg-[#0E9B00]/10' : 'text-slate-700 dark:text-[#B4BFBA]'}`}
-                      >
-                        {area.label}
-                      </div>
-                    ))}
-                  </div>
-                </>
-              )}
-            </div>
+                        <div className="py-2">
+                          <div className="px-3.5 py-1 text-[11px] font-bold text-[#0E9B00] uppercase tracking-wider flex items-center justify-between">
+                            <span>Commercial Properties</span>
+                          </div>
+                          {COMMERCIAL_TYPES.map((type) => (
+                            <div
+                              key={type.value}
+                              onClick={() => {
+                                setPropertyType(type.value);
+                                setShowTypeDropdown(false);
+                              }}
+                              className={`px-4 py-1.5 text-sm cursor-pointer hover:bg-slate-50 dark:hover:bg-slate-800 ${propertyType === type.value ? 'text-[#0E9B00] font-bold bg-[#ECFCE6] dark:bg-[#0E9B00]/10' : 'text-slate-700 dark:text-[#B4BFBA]'}`}
+                            >
+                              {type.label}
+                            </div>
+                          ))}
+                        </div>
 
-            {/* Property by Builder Dropdown (Issue #6) */}
-            <div className="relative hidden xl:flex h-full w-[175px] shrink-0">
-              <div
-                onClick={() => {
-                  setShowBuilderDropdown(!showBuilderDropdown);
-                  setShowTypeDropdown(false);
-                  setShowAreaDropdown(false);
-                }}
-                className="flex items-center justify-between px-3.5 gap-1.5 h-full w-full border-r border-slate-200 dark:border-white/5 text-[15px] font-semibold text-[#626A78] dark:text-[#B4BFBA] cursor-pointer hover:bg-slate-50 dark:hover:bg-slate-700/50"
-              >
-                <div className="flex items-center gap-1.5 truncate">
-                  <Building2 size={15} className="text-[#0E9B00] shrink-0" />
-                  <span className="truncate">{selectedBuilder || 'Property by Builder'}</span>
-                </div>
-                <ChevronDown className="text-slate-500 shrink-0" size={18} />
-              </div>
-              {showBuilderDropdown && (
-                <>
-                  <div
-                    className="fixed inset-0 z-[40]"
-                    onClick={(e) => {
-                      e.stopPropagation();
-                      setShowBuilderDropdown(false);
-                    }}
-                  />
-                  <div
-                    className="absolute top-[calc(100%+8px)] left-0 w-56 max-h-64 overflow-y-auto bg-white dark:bg-[#192A45] rounded-[12px] shadow-[0_4px_20px_rgba(0,0,0,0.15)] border border-slate-100 dark:border-white/5 py-2 z-[50]"
-                    onClick={(e) => e.stopPropagation()}
-                  >
-                    {buildersList.map((b) => (
-                      <div
-                        key={b.value}
-                        onClick={() => {
-                          setSelectedBuilder(b.value);
-                          setShowBuilderDropdown(false);
-                        }}
-                        className={`px-4 py-2.5 text-sm cursor-pointer hover:bg-slate-50 dark:hover:bg-slate-800 ${selectedBuilder === b.value ? 'text-[#0E9B00] font-bold bg-[#ECFCE6] dark:bg-[#0E9B00]/10' : 'text-slate-700 dark:text-[#B4BFBA]'}`}
-                      >
-                        {b.label}
+                        <div className="pt-2">
+                          <div className="px-3.5 py-1 text-[11px] font-bold text-slate-400 uppercase tracking-wider">
+                            Plot / Land
+                          </div>
+                          {PLOT_TYPES.map((type) => (
+                            <div
+                              key={type.value}
+                              onClick={() => {
+                                setPropertyType(type.value);
+                                setShowTypeDropdown(false);
+                              }}
+                              className={`px-4 py-1.5 text-sm cursor-pointer hover:bg-slate-50 dark:hover:bg-slate-800 ${propertyType === type.value ? 'text-[#0E9B00] font-bold bg-[#ECFCE6] dark:bg-[#0E9B00]/10' : 'text-slate-700 dark:text-[#B4BFBA]'}`}
+                            >
+                              {type.label}
+                            </div>
+                          ))}
+                        </div>
                       </div>
-                    ))}
+                    )}
                   </div>
                 </>
               )}
