@@ -552,56 +552,114 @@ export const supportAPI = {
 };
 
 export const uploadAPI = {
+  uploadDirectFile: async (file, targetFolder = 'property-images', onProgress) => {
+    // 1. Client-side size guard
+    const MAX_IMG_BYTES = Number(process.env.NEXT_PUBLIC_MAX_FILE_SIZE_MB || 10) * 1024 * 1024;
+    const MAX_VID_BYTES = Number(process.env.NEXT_PUBLIC_MAX_VIDEO_SIZE_MB || 100) * 1024 * 1024;
+    const MAX_DOC_BYTES = 25 * 1024 * 1024;
+
+    let limitBytes = MAX_IMG_BYTES;
+    if (targetFolder === 'property-videos') limitBytes = MAX_VID_BYTES;
+    else if (targetFolder === 'documents' || targetFolder === 'brochures') limitBytes = MAX_DOC_BYTES;
+
+    if (file.size > limitBytes) {
+      const limitMb = Math.round(limitBytes / (1024 * 1024));
+      throw new Error(`File "${file.name}" exceeds maximum allowed limit of ${limitMb}MB`);
+    }
+
+    // 2. Request Presigned URL from Backend (Backend also verifies file size against env limits)
+    const presignedRes = await api.post('/uploads/presigned-url', {
+      filename: file.name,
+      contentType: file.type || 'application/octet-stream',
+      targetFolder,
+      fileSize: file.size,
+    });
+
+    const data = presignedRes.data?.data;
+    if (data?.uploadUrl && (data.method === 'PUT' || data.uploadUrl.includes('amazonaws.com') || data.uploadUrl.includes('s3'))) {
+      // 3. Upload binary directly to S3 via PUT (Bypasses Nginx proxy limits completely)
+      await axios.put(data.uploadUrl, file, {
+        headers: {
+          'Content-Type': file.type || 'application/octet-stream',
+          ...(data.headers || {}),
+        },
+        onUploadProgress: onProgress,
+      });
+
+      return {
+        url: data.publicUrl,
+        key: data.key,
+        originalname: file.name,
+        size: file.size,
+        mimetype: file.type,
+      };
+    }
+
+    throw new Error('Direct upload URL unavailable');
+  },
+
+  uploadWithPresignedFallback: async (formData, targetFolder, serverEndpoint, config) => {
+    // Extract files from formData
+    const files = [];
+    if (formData && typeof formData.entries === 'function') {
+      for (const [_, val] of formData.entries()) {
+        if (val && typeof val === 'object' && val.name && typeof val.slice === 'function') {
+          files.push(val);
+        }
+      }
+    }
+
+    if (files.length > 0) {
+      try {
+        const results = [];
+        for (const file of files) {
+          const item = await uploadAPI.uploadDirectFile(file, targetFolder, config?.onUploadProgress);
+          results.push(item);
+        }
+        const urls = results.map(r => r.url);
+        return {
+          data: {
+            success: true,
+            data: results,
+            urls,
+            url: urls[0],
+          },
+        };
+      } catch (err) {
+        if (err.message && err.message.includes('exceeds maximum allowed limit')) {
+          throw err;
+        }
+        console.warn(`Direct presigned upload for ${targetFolder} failed, falling back to server route:`, err);
+      }
+    }
+
+    // Server fallback
+    return api.post(serverEndpoint, formData, {
+      headers: { 'Content-Type': 'multipart/form-data' },
+      ...config,
+    });
+  },
+
   deleteKey: (key) => api.delete(`/uploads/${key}`),
   deleteAll: (data) => api.delete('/uploads', { data }),
-  uploadSingle: (formData) => api.post('/uploads/single', formData, { headers: { 'Content-Type': 'multipart/form-data' } }),
-  uploadMultiple: (formData) => api.post('/uploads/multiple', formData, { headers: { 'Content-Type': 'multipart/form-data' } }),
-  propertyImages: (formData, config) => api.post('/uploads/property-images', formData, { headers: { 'Content-Type': 'multipart/form-data' }, ...config }),
-  propertyVideos: (formData, config) => api.post('/uploads/property-videos', formData, { headers: { 'Content-Type': 'multipart/form-data' }, ...config }),
-  documents: (formData, config) => api.post('/uploads/documents', formData, { headers: { 'Content-Type': 'multipart/form-data' }, ...config }),
-  profileImage: (formData) => api.post('/uploads/profile-image', formData, { headers: { 'Content-Type': 'multipart/form-data' } }),
-  uploadPropertyImages: (formData) => api.post('/uploads/property-images', formData, { headers: { 'Content-Type': 'multipart/form-data' } }),
-  uploadProfileImage: (formData) => api.post('/uploads/profile-image', formData, { headers: { 'Content-Type': 'multipart/form-data' } }),
-  uploadDocuments: (formData) => api.post('/uploads/documents', formData, { headers: { 'Content-Type': 'multipart/form-data' } }),
-  uploadBrochures: (formData) => api.post('/uploads/brochures', formData, { headers: { 'Content-Type': 'multipart/form-data' } }),
-  uploadPropertyVideos: (formData) => api.post('/uploads/property-videos', formData, { headers: { 'Content-Type': 'multipart/form-data' } }),
-  uploadPriceSheet: (formData) => api.post('/uploads/price-sheet', formData, { headers: { 'Content-Type': 'multipart/form-data' } }),
+  uploadSingle: (formData) => uploadAPI.uploadWithPresignedFallback(formData, 'documents', '/uploads/single'),
+  uploadMultiple: (formData) => uploadAPI.uploadWithPresignedFallback(formData, 'documents', '/uploads/multiple'),
+  propertyImages: (formData, config) => uploadAPI.uploadWithPresignedFallback(formData, 'property-images', '/uploads/property-images', config),
+  propertyVideos: (formData, config) => uploadAPI.uploadWithPresignedFallback(formData, 'property-videos', '/uploads/property-videos', config),
+  documents: (formData, config) => uploadAPI.uploadWithPresignedFallback(formData, 'documents', '/uploads/documents', config),
+  profileImage: (formData) => uploadAPI.uploadWithPresignedFallback(formData, 'profile-image', '/uploads/profile-image'),
+  uploadPropertyImages: (formData) => uploadAPI.uploadWithPresignedFallback(formData, 'property-images', '/uploads/property-images'),
+  uploadProfileImage: (formData) => uploadAPI.uploadWithPresignedFallback(formData, 'profile-image', '/uploads/profile-image'),
+  uploadDocuments: (formData) => uploadAPI.uploadWithPresignedFallback(formData, 'documents', '/uploads/documents'),
+  uploadBrochures: (formData) => uploadAPI.uploadWithPresignedFallback(formData, 'brochures', '/uploads/brochures'),
+  uploadPropertyVideos: (formData) => uploadAPI.uploadWithPresignedFallback(formData, 'property-videos', '/uploads/property-videos'),
+  uploadPriceSheet: (formData) => uploadAPI.uploadWithPresignedFallback(formData, 'documents', '/uploads/price-sheet'),
   getPresignedUrl: (data) => api.post('/uploads/presigned-url', data),
   uploadDocumentSecure: (formData) => api.post('/uploads/document-secure', formData, { headers: { 'Content-Type': 'multipart/form-data' } }),
   deleteFile: (key) => api.delete(`/uploads/${key}`),
   uploadVideo: async (file, onProgress) => {
-    // 1. Direct-to-S3 Presigned Upload (Option 1: Bypasses Nginx proxy limits & 413 completely)
-    try {
-      const presignedRes = await api.post('/uploads/presigned-url', {
-        filename: file.name,
-        contentType: file.type || 'video/mp4',
-        targetFolder: 'property-videos',
-        fileSize: file.size,
-      });
-
-      const data = presignedRes.data?.data;
-      if (data?.uploadUrl && (data.method === 'PUT' || data.uploadUrl.includes('amazonaws.com') || data.uploadUrl.includes('s3'))) {
-        await axios.put(data.uploadUrl, file, {
-          headers: {
-            'Content-Type': file.type || 'video/mp4',
-            ...(data.headers || {}),
-          },
-          onUploadProgress: onProgress,
-        });
-        return data.publicUrl;
-      }
-    } catch (presignedErr) {
-      console.warn('Direct-to-S3 presigned upload attempt failed, falling back to server route:', presignedErr);
-    }
-
-    // 2. Fallback to multipart endpoint if direct presigned URL is unavailable
-    const formData = new FormData();
-    formData.append('videos', file);
-    const res = await api.post('/uploads/property-videos', formData, {
-      headers: { 'Content-Type': 'multipart/form-data' },
-      onUploadProgress: onProgress,
-    });
-    return res.data?.data?.[0]?.url;
+    const item = await uploadAPI.uploadDirectFile(file, 'property-videos', onProgress);
+    return item.url;
   },
 };
 
