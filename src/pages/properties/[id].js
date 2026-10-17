@@ -205,7 +205,7 @@ export default function PropertyDetailPage() {
 
   const getHighlightIcon = (iconName) => {
     const props = { className: "w-full h-full" };
-    switch(iconName) {
+    switch (iconName) {
       case 'FiMapPin': return <HighlightLocationIcon {...props} />;
       case 'FiCommand': return <HighlightLayoutIcon {...props} />;
       case 'FiStar': return <HighlightLuxuryIcon {...props} />;
@@ -246,7 +246,7 @@ export default function PropertyDetailPage() {
         <div className="w-full px-6 pt-8">
           {/* Header */}
           <div className="mb-6">
-            <button onClick={() => router.back()} className="flex items-center gap-2 text-sm font-bold text-[#1D293D] dark:text-[#B4BFBA] hover:text-[#0E9B00] dark:hover:text-[#0E9B00] transition-colors mb-4">
+            <button onClick={() => router.back()} className="flex items-center gap-2 text-sm font-bold text-[#1D293D] dark:text-slate-200 hover:text-[#0E9B00] dark:hover:text-[#0E9B00] transition-colors mb-4">
               <ArrowLeft size={16} /> Back
             </button>
             <div className="flex flex-col md:flex-row justify-between items-start md:items-center gap-4">
@@ -281,7 +281,7 @@ export default function PropertyDetailPage() {
               <div className="bg-white dark:bg-[#14223A] rounded-[20px] p-6 shadow-[0_2px_10px_rgba(0,0,0,0.03)] border border-slate-100 dark:border-white/5">
                 <h2 className="text-xl font-bold text-[#1D293D] dark:text-[#F5F7F6] mb-4">Description</h2>
                 {property.description && (
-                  <div className="text-sm text-[#626A78] dark:text-[#B4BFBA] leading-relaxed mb-6 space-y-4">
+                  <div className="text-sm text-[#626A78] dark:text-slate-200 leading-relaxed mb-6 space-y-4">
                     {property.description.split('\n\n').map((paragraph, index) => (
                       <p key={index}>{paragraph}</p>
                     ))}
@@ -321,8 +321,8 @@ export default function PropertyDetailPage() {
               {/* Price & Call CTA */}
               <div className="bg-[#F6FCF6] dark:bg-[#0E9B00]/10 rounded-[20px] px-6 py-5 flex items-center justify-between shadow-[0_4px_20px_rgba(0,0,0,0.05)] border border-[#0E9B00]/10">
                 <div>
-                  <p className="text-[11px] font-bold text-[#626A78] dark:text-[#B4BFBA] mb-0.5">Price:</p>
-                  <p className="text-[22px] font-extrabold text-[#1D293D] dark:text-[#F5F7F6] leading-tight">{formatPrice(property.price)}</p>
+                  <p className="text-[11px] font-bold text-[#626A78] dark:text-slate-300 mb-0.5">Price:</p>
+                  <p className="text-[22px] font-extrabold text-[#1D293D] dark:text-white leading-tight">{formatPrice(property.price)}</p>
                 </div>
                 {user?.role !== 'vendor' && user?.role !== 'admin' && (
                   property.owner?.phone ? (
@@ -349,7 +349,7 @@ export default function PropertyDetailPage() {
                           </div>
                           <div className="flex-1 pt-0.5">
                             <h4 className="text-[16px] font-bold text-[#1D293D] dark:text-[#F5F7F6] mb-1.5">{h.title}</h4>
-                            <p className="text-[14px] text-[#626A78] dark:text-[#B4BFBA] leading-[1.6]">{h.description}</p>
+                            <p className="text-[14px] text-[#626A78] dark:text-slate-200 leading-[1.6]">{h.description}</p>
                           </div>
                         </div>
                       ))}
@@ -361,7 +361,7 @@ export default function PropertyDetailPage() {
                       {property.highlights && property.highlights.length > 0 && (
                         <hr className="border-slate-200 dark:border-white/5 my-8" />
                       )}
-                      <div className="text-[14.5px] text-[#626A78] dark:text-[#B4BFBA] leading-relaxed space-y-4">
+                      <div className="text-[14.5px] text-[#626A78] dark:text-slate-200 leading-relaxed space-y-4">
                         {property.briefing.split('\n\n').map((paragraph, index) => (
                           <p key={index}>{paragraph}</p>
                         ))}
@@ -392,8 +392,8 @@ export default function PropertyDetailPage() {
                     { label: 'RERA ID', value: property.reraNumber },
                   ].filter(({ value }) => value != null).map(({ label, value }) => (
                     <div key={label} className="flex items-center py-4 border-b border-slate-200 dark:border-white/5">
-                      <span className="flex-1 text-[14px] text-[#1D293D] dark:text-[#B4BFBA]">{label}</span>
-                      <span className="flex-1 text-[14px] font-bold text-[#1D293D] dark:text-[#F5F7F6] capitalize">{value}</span>
+                      <span className="flex-1 text-[14px] text-[#1D293D] dark:text-slate-300">{label}</span>
+                      <span className="flex-1 text-[14px] font-bold text-[#1D293D] dark:text-white capitalize">{value}</span>
                     </div>
                   ))}
                 </div>
@@ -434,8 +434,8 @@ export default function PropertyDetailPage() {
                   <div className="mt-4">
                     <button onClick={() => setShowMapModal(true)} className="w-full py-3.5 bg-[#0E9B00] text-white font-bold text-sm rounded-xl shadow-[0_4px_14px_rgba(14,155,0,0.25)] hover:bg-[#0c8a00] transition-colors flex items-center justify-center gap-2">
                       <svg width="24" height="24" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
-                        <path d="M15.7511 1.5C12.0011 1.5 9.00109 4.5 9.00109 8.25C9.00109 9.45 9.37609 10.725 10.0511 12H8.25109C8.17609 12 8.02609 12 7.95109 12.075C7.87609 12.15 7.80109 12.15 7.72609 12.225L1.72609 18.225C1.50109 18.45 1.42609 18.75 1.57609 19.05C1.72609 19.35 1.95109 19.5 2.25109 19.5H7.20109L9.97609 22.275C10.1261 22.425 10.2761 22.5 10.5011 22.5H15.7511C15.8261 22.5 15.9761 22.5 16.0511 22.425C16.1261 22.35 16.2011 22.35 16.2761 22.275L22.2761 16.275C22.3511 16.2 22.4261 16.125 22.4261 16.05C22.5011 15.9 22.5011 15.675 22.4261 15.45C22.3511 15.3 22.2011 15.15 22.0511 15.075C21.9761 15 21.8261 15 21.7511 15H19.2761C20.9261 13.125 22.5011 10.725 22.5011 8.25C22.5011 4.5 19.5011 1.5 15.7511 1.5ZM15.7511 3C18.6761 3 21.0011 5.325 21.0011 8.25C21.0011 10.95 18.4511 13.8 16.9511 15.225C16.5011 15.675 16.0511 16.05 15.7511 16.275C14.9261 15.6 13.2761 14.1 12.0761 12.3C11.0261 10.8 10.5011 9.45 10.5011 8.25C10.5011 5.325 12.8261 3 15.7511 3ZM8.02609 18.225C7.87609 18.075 7.72609 18 7.50109 18H4.05109L8.55109 13.5H11.0261C12.8261 15.975 15.1511 17.775 15.3011 17.85C15.4511 17.925 15.6011 18 15.7511 18C15.9011 18 16.0511 17.925 16.2011 17.85C16.2011 17.85 16.8761 17.325 17.7761 16.5H19.9511L15.4511 21H10.8011L8.02609 18.225Z" fill="white"/>
-                        <path d="M15.75 11.8501C17.85 11.8501 19.5 10.2001 19.5 8.1001C19.5 6.0001 17.85 4.3501 15.75 4.3501C13.65 4.3501 12 6.0001 12 8.1001C12 10.2001 13.65 11.8501 15.75 11.8501ZM15.75 5.8501C17.025 5.8501 18 6.8251 18 8.1001C18 9.3751 17.025 10.3501 15.75 10.3501C14.475 10.3501 13.5 9.3751 13.5 8.1001C13.5 6.8251 14.475 5.8501 15.75 5.8501Z" fill="white"/>
+                        <path d="M15.7511 1.5C12.0011 1.5 9.00109 4.5 9.00109 8.25C9.00109 9.45 9.37609 10.725 10.0511 12H8.25109C8.17609 12 8.02609 12 7.95109 12.075C7.87609 12.15 7.80109 12.15 7.72609 12.225L1.72609 18.225C1.50109 18.45 1.42609 18.75 1.57609 19.05C1.72609 19.35 1.95109 19.5 2.25109 19.5H7.20109L9.97609 22.275C10.1261 22.425 10.2761 22.5 10.5011 22.5H15.7511C15.8261 22.5 15.9761 22.5 16.0511 22.425C16.1261 22.35 16.2011 22.35 16.2761 22.275L22.2761 16.275C22.3511 16.2 22.4261 16.125 22.4261 16.05C22.5011 15.9 22.5011 15.675 22.4261 15.45C22.3511 15.3 22.2011 15.15 22.0511 15.075C21.9761 15 21.8261 15 21.7511 15H19.2761C20.9261 13.125 22.5011 10.725 22.5011 8.25C22.5011 4.5 19.5011 1.5 15.7511 1.5ZM15.7511 3C18.6761 3 21.0011 5.325 21.0011 8.25C21.0011 10.95 18.4511 13.8 16.9511 15.225C16.5011 15.675 16.0511 16.05 15.7511 16.275C14.9261 15.6 13.2761 14.1 12.0761 12.3C11.0261 10.8 10.5011 9.45 10.5011 8.25C10.5011 5.325 12.8261 3 15.7511 3ZM8.02609 18.225C7.87609 18.075 7.72609 18 7.50109 18H4.05109L8.55109 13.5H11.0261C12.8261 15.975 15.1511 17.775 15.3011 17.85C15.4511 17.925 15.6011 18 15.7511 18C15.9011 18 16.0511 17.925 16.2011 17.85C16.2011 17.85 16.8761 17.325 17.7761 16.5H19.9511L15.4511 21H10.8011L8.02609 18.225Z" fill="white" />
+                        <path d="M15.75 11.8501C17.85 11.8501 19.5 10.2001 19.5 8.1001C19.5 6.0001 17.85 4.3501 15.75 4.3501C13.65 4.3501 12 6.0001 12 8.1001C12 10.2001 13.65 11.8501 15.75 11.8501ZM15.75 5.8501C17.025 5.8501 18 6.8251 18 8.1001C18 9.3751 17.025 10.3501 15.75 10.3501C14.475 10.3501 13.5 9.3751 13.5 8.1001C13.5 6.8251 14.475 5.8501 15.75 5.8501Z" fill="white" />
                       </svg> Open full map
                     </button>
                   </div>
@@ -457,11 +457,11 @@ export default function PropertyDetailPage() {
                   sending={sending}
                 />
               )}
-              
+
               <AiChatAssistant propertyId={property._id} />
-              
+
               {!isLand && <PropertyAmenities amenities={property.amenities} />}
-              
+
               <AiEmiCalculator />
               <AiAffordabilityCalculator />
 

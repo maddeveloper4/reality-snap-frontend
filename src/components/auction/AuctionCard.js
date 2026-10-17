@@ -52,7 +52,7 @@ export default function AuctionCard({ auction }) {
   const router = useRouter();
 
   return (
-    <div className="bg-white dark:bg-[#14223A] border border-[#E6E9ED] dark:border-white/5 rounded-[16px] p-4 flex flex-col shadow-[0px_1px_2px_rgba(11,32,71,0.04),_0px_5px_16px_rgba(11,32,71,0.06)] hover:shadow-xl transition-shadow w-full h-full relative cursor-pointer group">
+    <div className="bg-white dark:bg-[#14223A] border border-[#E6E9ED] dark:border-white/5 rounded-[16px] p-4 flex flex-col shadow-[0px_1px_2px_rgba(11,32,71,0.04),_0px_5px_16px_rgba(11,32,71,0.06)] hover:shadow-xl transition-shadow w-full h-full relative cursor-pointer group overflow-hidden">
       <Link href={`/auction/${id}`} className="absolute inset-0 z-10" aria-label="View auction details"></Link>
       
       {/* Image Container */}
@@ -128,13 +128,13 @@ export default function AuctionCard({ auction }) {
         <div className="w-full h-[1px] bg-[#E6E9ED] dark:bg-[#14223A] my-2"></div>
 
         {/* Countdown & Button */}
-        <div className="flex flex-wrap items-center justify-between gap-2 mt-auto pt-2">
-          <span className={`font-bold text-[14px] sm:text-[15px] leading-tight shrink-0 ${isCompleted ? 'text-slate-500 dark:text-slate-400' : isLive ? 'text-[#FF1F2A]' : 'text-[#0E9B00]'}`}>
+        <div className="flex flex-wrap items-center justify-between gap-1.5 sm:gap-2 mt-auto pt-2 overflow-hidden">
+          <span className={`font-bold text-[12px] sm:text-[14px] leading-tight truncate shrink min-w-0 ${isCompleted ? 'text-slate-500 dark:text-slate-400' : isLive ? 'text-[#FF1F2A]' : 'text-[#0E9B00]'}`}>
             {isCompleted ? 'Completed' : isLive ? '02 Days : 14 Hrs : 32 Mins' : '13 Days : 11 Hrs : 20 Mins'}
           </span>
           <button 
             onClick={(e) => { e.preventDefault(); router.push(`/auction/${id}`); }}
-            className="px-4 py-2 sm:px-5 sm:py-2.5 h-[40px] sm:h-[44px] flex items-center justify-center rounded-[14px] sm:rounded-[16px] border border-[#0E9B00] text-[#0E9B00] hover:bg-[#0E9B00] hover:text-white text-[13px] sm:text-[14px] font-bold transition-colors relative z-20 shrink-0 whitespace-nowrap ml-auto"
+            className="px-3 py-1.5 sm:px-4 sm:py-2 h-[34px] sm:h-[38px] flex items-center justify-center rounded-[12px] border border-[#0E9B00] text-[#0E9B00] hover:bg-[#0E9B00] hover:text-white text-[12px] sm:text-[13px] font-bold transition-colors relative z-20 shrink-0 whitespace-nowrap ml-auto"
           >
             View Details
           </button>
