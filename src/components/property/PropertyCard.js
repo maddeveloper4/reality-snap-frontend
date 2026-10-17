@@ -117,7 +117,7 @@ export default function PropertyCard({
   return (
     <article className="group flex flex-col w-full rounded-[20px] border border-[#E6E9ED] dark:border-white/10 bg-white dark:bg-[var(--card)] p-[20px] gap-[12px] shadow-[0px_2px_8px_rgba(0,0,0,0.06)] transition-all duration-300 hover:-translate-y-1.5 hover:shadow-lg">
       <div className="relative overflow-hidden rounded-xl">
-        <Link href={link} className="block aspect-[4/3] bg-ink-50 dark:bg-white dark:bg-[#101D33]">
+        <Link href={link} className="block aspect-[4/3] bg-ink-50 dark:bg-white/5">
           {cover ? (
             <img
               src={cover}

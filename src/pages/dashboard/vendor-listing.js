@@ -434,7 +434,7 @@ export default function VendorListingPage() {
                 <button
                   type="button"
                   onClick={() => router.push('/dashboard')}
-                  className="inline-flex items-center gap-2 rounded-full border border-ink-200 px-5 py-3 text-sm font-semibold text-ink-700 transition hover:bg-slate-50 dark:border-white/10 dark:text-[#F5F7F6] dark:hover:bg-white dark:bg-[#101D33]"
+                  className="inline-flex items-center gap-2 rounded-full border border-ink-200 px-5 py-3 text-sm font-semibold text-ink-700 transition hover:bg-slate-50 dark:border-white/10 dark:text-[#F5F7F6] dark:hover:bg-white/5"
                 >
                   <ArrowLeft size={16} /> Back to Dashboard
                 </button>

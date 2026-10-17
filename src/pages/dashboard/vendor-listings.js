@@ -151,10 +151,10 @@ export default function VendorListingsPage() {
                             <button onClick={() => handleOpenSlots(listing._id)} className="p-2 rounded-lg text-brand-600 hover:bg-brand-50 dark:hover:bg-brand-900/20" title="Manage Slots">
                               <Calendar size={14} />
                             </button>
-                            <Link href={`/vendors/${listing._id}`} target="_blank" rel="noopener noreferrer" className="p-2 rounded-lg text-slate-500 dark:text-[#B4BFBA] hover:bg-slate-100 dark:hover:bg-white dark:bg-[#101D33]" title="View public listing">
+                            <Link href={`/vendors/${listing._id}`} target="_blank" rel="noopener noreferrer" className="p-2 rounded-lg text-slate-500 dark:text-[#B4BFBA] hover:bg-slate-100 dark:hover:bg-white/5" title="View public listing">
                               <Eye size={14} />
                             </Link>
-                            <Link href={`/dashboard/vendor-listing?id=${listing._id}`} className="p-2 rounded-lg text-slate-500 dark:text-[#B4BFBA] hover:bg-slate-100 dark:hover:bg-white dark:bg-[#101D33]" title="Edit">
+                            <Link href={`/dashboard/vendor-listing?id=${listing._id}`} className="p-2 rounded-lg text-slate-500 dark:text-[#B4BFBA] hover:bg-slate-100 dark:hover:bg-white/5" title="Edit">
                               <Edit2 size={14} />
                             </Link>
                             <button className="p-2 rounded-lg text-red-500 hover:bg-red-50 dark:hover:bg-red-500/10" title="Delete" disabled>

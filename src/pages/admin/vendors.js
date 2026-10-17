@@ -98,17 +98,17 @@ export default function AdminVendors() {
               <div className="overflow-x-auto">
                 <table className="w-full text-sm">
                   <thead>
-                    <tr className="border-b border-ink-100 dark:border-white/10 bg-ink-50/70 dark:bg-white dark:bg-[#101D33]">
-                      <th className="text-left px-4 py-3 font-medium text-ink-400">Business</th>
-                      <th className="text-left px-4 py-3 font-medium text-ink-400">Category</th>
-                      <th className="text-left px-4 py-3 font-medium text-ink-400">Status</th>
-                      <th className="text-left px-4 py-3 font-medium text-ink-400">Verified</th>
-                      <th className="text-right px-4 py-3 font-medium text-ink-400">Actions</th>
+                    <tr className="border-b border-ink-100 dark:border-white/10 bg-ink-50/70 dark:bg-[#101D33]">
+                      <th className="text-left px-4 py-3 font-semibold text-ink-500 dark:text-[#B4BFBA]">Business</th>
+                      <th className="text-left px-4 py-3 font-semibold text-ink-500 dark:text-[#B4BFBA]">Category</th>
+                      <th className="text-left px-4 py-3 font-semibold text-ink-500 dark:text-[#B4BFBA]">Status</th>
+                      <th className="text-left px-4 py-3 font-semibold text-ink-500 dark:text-[#B4BFBA]">Verified</th>
+                      <th className="text-right px-4 py-3 font-semibold text-ink-500 dark:text-[#B4BFBA]">Actions</th>
                     </tr>
                   </thead>
                   <tbody>
                     {vendors.map((v) => (
-                      <tr key={v._id} className="border-b border-ink-100/70 dark:border-white/5 hover:bg-ink-50/60 dark:hover:bg-white dark:bg-[#101D33]">
+                      <tr key={v._id} className="border-b border-ink-100/70 dark:border-white/5 hover:bg-ink-50/60 dark:hover:bg-white/5 transition-colors">
                         <td className="px-4 py-3">
                           <div className="font-medium text-ink-900 dark:text-[#F5F7F6]">{v.name}</div>
                           <div className="text-xs text-ink-400">{v.email || v.contactEmail || v.phone || v.contactPhone || '—'}</div>
@@ -120,7 +120,7 @@ export default function AdminVendors() {
                           </span>
                         </td>
                         <td className="px-4 py-3">
-                          <span className={`inline-flex items-center gap-1 rounded-full px-2.5 py-1 text-[11px] font-semibold ${v.isVerified ? 'bg-brand-50 text-brand-700 dark:bg-brand-500/15 dark:text-brand-300' : 'bg-ink-100 text-ink-500 dark:bg-white dark:bg-[#101D33] dark:text-[#B4BFBA]'}`}>
+                          <span className={`inline-flex items-center gap-1 rounded-full px-2.5 py-1 text-[11px] font-semibold ${v.isVerified ? 'bg-brand-50 text-brand-700 dark:bg-brand-500/15 dark:text-brand-300' : 'bg-ink-100 text-ink-500 dark:bg-white/10 dark:text-[#B4BFBA]'}`}>
                             {v.isVerified ? <Check size={12} /> : <Clock size={12} />}
                             {v.isVerified ? 'Verified' : 'Unverified'}
                           </span>
@@ -129,11 +129,11 @@ export default function AdminVendors() {
                           <button onClick={() => toggleVerify(v._id, v.isVerified)} className={`inline-flex items-center gap-1 rounded-lg px-3 py-2 mr-2 transition-colors ${
                               v.isVerified 
                                 ? 'text-red-600 hover:bg-red-50 dark:hover:bg-red-500/10' 
-                                : 'text-ink-500 hover:bg-ink-100 dark:hover:bg-white dark:bg-[#101D33]'
+                                : 'text-ink-500 hover:bg-ink-100 dark:text-[#B4BFBA] dark:hover:bg-white/5 dark:hover:text-white'
                             }`}>
                             {v.isVerified ? 'Unverify' : 'Verify'}
                           </button>
-                          <Link href={`/vendors/${v._id}`} className="inline-flex items-center gap-1 rounded-lg px-3 py-2 text-ink-500 hover:bg-ink-100 dark:hover:bg-white dark:bg-[#101D33]">
+                          <Link href={`/vendors/${v._id}`} className="inline-flex items-center gap-1 rounded-lg px-3 py-2 text-ink-500 hover:bg-ink-100 dark:text-[#B4BFBA] dark:hover:bg-white/5 dark:hover:text-white">
                             <ExternalLink size={14} /> View
                           </Link>
                         </td>
@@ -162,7 +162,7 @@ export default function AdminVendors() {
                         <div className="mt-2 text-sm text-ink-600 dark:text-[#B4BFBA]">Document: {item.docNumberMasked || '—'}</div>
                       </div>
                       <div className="flex flex-wrap gap-2">
-                        <button onClick={() => setSelectedKycItem(item)} className="inline-flex items-center gap-2 rounded-lg bg-ink-100 px-4 py-2 text-sm font-semibold text-ink-900 hover:bg-ink-200 dark:bg-white dark:bg-[#101D33] dark:text-[#F5F7F6] dark:hover:bg-white dark:bg-[#101D33]">
+                        <button onClick={() => setSelectedKycItem(item)} className="inline-flex items-center gap-2 rounded-lg bg-ink-100 px-4 py-2 text-sm font-semibold text-ink-900 hover:bg-ink-200 dark:bg-white/10 dark:text-[#F5F7F6] dark:hover:bg-white/15">
                           View
                         </button>
                       </div>
@@ -243,7 +243,7 @@ export default function AdminVendors() {
               </div>
             </div>
 
-            <div className="p-6 bg-ink-50/50 dark:bg-white dark:bg-[#101D33] border-t border-ink-100 dark:border-white/10 shrink-0 flex justify-end gap-3">
+            <div className="p-6 bg-ink-50/50 dark:bg-[#101D33] border-t border-ink-100 dark:border-white/10 shrink-0 flex justify-end gap-3">
               <button onClick={() => setIsRejectDialogOpen(true)} className="px-6 py-2 rounded-xl border border-orange-200 bg-orange-50 text-orange-700 font-semibold hover:bg-orange-100 dark:bg-orange-900/20 dark:border-orange-900/40 dark:text-orange-300 dark:hover:bg-orange-900/40">
                 Reject
               </button>
@@ -269,7 +269,7 @@ export default function AdminVendors() {
               onChange={(e) => setRejectReason(e.target.value)}
             />
             <div className="flex justify-end gap-3">
-              <button onClick={() => setIsRejectDialogOpen(false)} className="px-4 py-2 font-medium text-ink-600 dark:text-[#B4BFBA] hover:bg-ink-50 dark:hover:bg-white dark:bg-[#101D33] rounded-xl">
+              <button onClick={() => setIsRejectDialogOpen(false)} className="px-4 py-2 font-medium text-ink-600 dark:text-[#B4BFBA] hover:bg-ink-50 dark:hover:bg-white/5 rounded-xl">
                 Cancel
               </button>
               <button 

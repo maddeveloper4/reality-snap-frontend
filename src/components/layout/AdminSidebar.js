@@ -105,7 +105,7 @@ export default function AdminSidebar() {
               } ${
                 isActive(href.split('?')[0]) && (!isSubItem || router.asPath === href)
                   ? 'bg-brand-50 dark:bg-brand-500/15 text-brand-600 dark:text-brand-400'
-                  : 'text-ink-600 dark:text-[#B4BFBA] hover:bg-ink-50 dark:hover:bg-white dark:bg-[#101D33]'
+                  : 'text-ink-600 dark:text-[#B4BFBA] hover:bg-ink-50 dark:hover:bg-white/5 dark:hover:text-white'
               }`}
             >
               <div className="flex items-center flex-1">
@@ -153,7 +153,7 @@ export default function AdminSidebar() {
             } ${
               isActive(href.split('?')[0]) && (!isSubItem || router.asPath === href)
                 ? 'bg-brand-500 text-white'
-                : 'bg-ink-50 dark:bg-white dark:bg-[#101D33] text-ink-600 dark:text-[#B4BFBA]'
+                : 'bg-ink-50 dark:bg-white/10 text-ink-600 dark:text-[#B4BFBA]'
             }`}
           >
             {!isSubItem && <Icon size={13} />}

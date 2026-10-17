@@ -70,7 +70,7 @@ export default function AdminAuditLogs() {
             <button 
               onClick={handleExport}
               disabled={exporting}
-              className="px-4 py-2 bg-slate-900 text-white dark:bg-white dark:text-slate-900 dark:text-[#F5F7F6] rounded-lg text-sm font-bold flex items-center gap-2 hover:bg-slate-800 disabled:opacity-70 transition-colors"
+              className="px-4 py-2 bg-slate-900 text-white dark:bg-brand-600 dark:hover:bg-brand-700 rounded-lg text-sm font-bold flex items-center gap-2 hover:bg-slate-800 disabled:opacity-70 transition-colors"
             >
               <Download /> {exporting ? 'Exporting...' : 'Export Logs'}
             </button>

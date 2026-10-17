@@ -46,7 +46,7 @@ const inputClass =
   'w-full px-3 py-2.5 rounded-lg border border-ink-200 dark:border-white/15 bg-white dark:bg-[#14223A] text-sm outline-none focus:ring-2 focus:ring-brand-500';
 const labelClass = 'block text-sm font-medium text-ink-700 dark:text-[#B4BFBA] mb-1.5';
 const lockedClass =
-  'w-full px-3 py-2.5 rounded-lg border border-ink-200 dark:border-white/15 bg-ink-50 dark:bg-white dark:bg-[#101D33] text-sm text-ink-400 flex items-center gap-2 cursor-not-allowed';
+  'w-full px-3 py-2.5 rounded-lg border border-ink-200 dark:border-white/15 bg-ink-50 dark:bg-white/5 text-sm text-ink-400 flex items-center gap-2 cursor-not-allowed';
 
 export default function DashboardProject() {
   const { user, loading: authLoading } = useAuth();
@@ -523,14 +523,14 @@ export default function DashboardProject() {
             {step === 3 && (
               <div className="space-y-6">
                 {!editId ? (
-                  <div className="p-8 text-center text-ink-500 bg-ink-50 dark:bg-white dark:bg-[#101D33] rounded-xl border border-ink-100 dark:border-white/10">
+                  <div className="p-8 text-center text-ink-500 bg-ink-50 dark:bg-[#101D33] rounded-xl border border-ink-100 dark:border-white/10">
                     <Lock className="mx-auto mb-3" size={32} />
                     <p className="font-medium">Save Project First</p>
                     <p className="text-sm mt-1">Advanced assets (Milestones, Floor Plans, Bank Partners) can only be added to an existing, saved project.</p>
                   </div>
                 ) : (
                   <>
-                    <div className="p-5 bg-ink-50 dark:bg-white dark:bg-[#101D33] rounded-xl border border-ink-100 dark:border-white/10 mb-6">
+                    <div className="p-5 bg-ink-50 dark:bg-[#101D33] rounded-xl border border-ink-100 dark:border-white/10 mb-6">
                       <h3 className="font-semibold text-ink-900 dark:text-[#F5F7F6] mb-3">Project Images</h3>
                       <div className="mb-4">
                         <label className="inline-flex items-center gap-2 px-4 py-2 bg-brand-500 text-white rounded-lg cursor-pointer hover:bg-brand-600">
@@ -551,7 +551,7 @@ export default function DashboardProject() {
                       )}
                     </div>
 
-                    <div className="p-5 bg-ink-50 dark:bg-white dark:bg-[#101D33] rounded-xl border border-ink-100 dark:border-white/10 mb-6">
+                    <div className="p-5 bg-ink-50 dark:bg-[#101D33] rounded-xl border border-ink-100 dark:border-white/10 mb-6">
                       <h3 className="font-semibold text-ink-900 dark:text-[#F5F7F6] mb-3">Project Milestones</h3>
                       <div className="flex gap-2 mb-4">
                         <input type="text" placeholder="Title (e.g. Foundation Complete)" className={inputClass} value={newMilestone.title} onChange={e => setNewMilestone({...newMilestone, title: e.target.value})} />
@@ -569,7 +569,7 @@ export default function DashboardProject() {
                       </div>
                     </div>
 
-                    <div className="p-5 bg-ink-50 dark:bg-white dark:bg-[#101D33] rounded-xl border border-ink-100 dark:border-white/10">
+                    <div className="p-5 bg-ink-50 dark:bg-[#101D33] rounded-xl border border-ink-100 dark:border-white/10">
                       <h3 className="font-semibold text-ink-900 dark:text-[#F5F7F6] mb-3">Floor Plans</h3>
                       <div className="flex gap-2 mb-4">
                         <input type="text" placeholder="Plan Name (e.g. 2BHK Layout)" className={inputClass} value={newFloorPlanName} onChange={e => setNewFloorPlanName(e.target.value)} />
@@ -588,7 +588,7 @@ export default function DashboardProject() {
                       </div>
                     </div>
 
-                    <div className="p-5 bg-ink-50 dark:bg-white dark:bg-[#101D33] rounded-xl border border-ink-100 dark:border-white/10">
+                    <div className="p-5 bg-ink-50 dark:bg-[#101D33] rounded-xl border border-ink-100 dark:border-white/10">
                       <h3 className="font-semibold text-ink-900 dark:text-[#F5F7F6] mb-3">Bank Partners</h3>
                       <div className="flex gap-2 mb-4">
                         <input type="text" placeholder="Bank Name (e.g. HDFC)" className={inputClass} value={newBankPartner.name} onChange={e => setNewBankPartner({...newBankPartner, name: e.target.value})} />

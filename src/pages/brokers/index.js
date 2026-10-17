@@ -1,12 +1,12 @@
 import { Search, MapPin, Star, ChevronDown, Filter, X, Home, TrendingUp, Gavel, ArrowRight } from 'lucide-react';
-import { useState, useEffect, useCallback } from 'react';
+import { useState, useEffect, useCallback, useRef } from 'react';
 import { useRouter } from 'next/router';
 import Link from 'next/link';
 import Head from 'next/head';
 import { agentAPI } from '@/services/api';
 import { useLanguage } from '@/context/LanguageContext';
 import { useAuth } from '@/context/AuthContext';
-import { CITY } from '@/utils/locations';
+import { CITY, HYDERABAD_LOCALITIES } from '@/utils/locations';
 import FloatingSearchBar from '@/components/common/FloatingSearchBar';
 
 export default function BrokersPage() {
@@ -16,35 +16,70 @@ export default function BrokersPage() {
   const [brokers, setBrokers] = useState([]);
   const [loading, setLoading] = useState(true);
   const [search, setSearch] = useState('');
+  const [debouncedSearch, setDebouncedSearch] = useState('');
+  const [showSuggestions, setShowSuggestions] = useState(false);
   const [specialization, setSpecialization] = useState('');
   const [sort, setSort] = useState('rating');
   const [page, setPage] = useState(1);
   const [totalPages, setTotalPages] = useState(1);
+  const suggestionsRef = useRef(null);
+
+  // Debounce free-text typing to prevent network race conditions
+  useEffect(() => {
+    const timer = setTimeout(() => {
+      setDebouncedSearch(search);
+    }, 300);
+    return () => clearTimeout(timer);
+  }, [search]);
+
+  // Close suggestions dropdown when clicking outside
+  useEffect(() => {
+    function handleClickOutside(event) {
+      if (suggestionsRef.current && !suggestionsRef.current.contains(event.target)) {
+        setShowSuggestions(false);
+      }
+    }
+    document.addEventListener('mousedown', handleClickOutside);
+    return () => document.removeEventListener('mousedown', handleClickOutside);
+  }, []);
 
   useEffect(() => {
     if (!router.isReady) return;
-    if (router.query.search) setSearch(router.query.search);
+    if (router.query.search) {
+      setSearch(router.query.search);
+      setDebouncedSearch(router.query.search);
+    }
     if (router.query.specialization) setSpecialization(router.query.specialization);
     if (router.query.sort) setSort(router.query.sort);
   }, [router.isReady]);
 
-  const fetchBrokers = useCallback(async () => {
+  const fetchBrokers = useCallback(async (forcedSearch) => {
     setLoading(true);
     try {
+      const activeSearch = typeof forcedSearch === 'string' ? forcedSearch : debouncedSearch;
       const params = { city: CITY, page, limit: 12 };
-      if (search) params.search = search;
+      if (activeSearch && activeSearch.trim()) params.search = activeSearch.trim();
       if (specialization) params.specialization = specialization;
       if (sort) params.sort = sort;
       const { data } = await agentAPI.getAll(params);
       setBrokers(data.data || []);
       setTotalPages(data.meta?.totalPages || 1);
     } catch (err) { console.error(err); } finally { setLoading(false); }
-  }, [search, specialization, sort, page]);
+  }, [debouncedSearch, specialization, sort, page]);
 
-  useEffect(() => { setPage(1); }, [search, specialization, sort]);
+  useEffect(() => { setPage(1); }, [debouncedSearch, specialization, sort]);
   useEffect(() => { fetchBrokers(); }, [fetchBrokers]);
 
-  const onSubmit = (e) => { e.preventDefault(); setPage(1); fetchBrokers(); };
+  const onSubmit = (e) => { 
+    e.preventDefault(); 
+    setShowSuggestions(false);
+    setPage(1); 
+    fetchBrokers(search); 
+  };
+
+  const matchingLocalities = (HYDERABAD_LOCALITIES || []).filter(loc => 
+    !search || loc.toLowerCase().includes(search.toLowerCase().trim())
+  ).slice(0, 8);
 
   return (
     <>
@@ -69,19 +104,55 @@ export default function BrokersPage() {
             {/* Integrated Search Bar */}
             <FloatingSearchBar>
               <form onSubmit={onSubmit} className="bg-white dark:bg-[#14223A] p-2 rounded-xl shadow-2xl w-full max-w-4xl flex flex-col md:flex-row items-center divide-y md:divide-y-0 md:divide-x divide-slate-200 dark:divide-white/10 mt-2">
-                <div className="flex-1 w-full flex items-center px-4 relative h-[53px] min-h-[53px]">
+                <div ref={suggestionsRef} className="flex-1 w-full flex items-center px-4 relative h-[53px] min-h-[53px]">
                   <MapPin className="text-slate-400 absolute left-4" />
                   <input
                     type="text"
                     placeholder="Search by locality or agent name"
                     value={search}
-                    onChange={(e) => setSearch(e.target.value)}
+                    onChange={(e) => {
+                      setSearch(e.target.value);
+                      setShowSuggestions(true);
+                    }}
+                    onFocus={() => setShowSuggestions(true)}
                     className="w-full bg-transparent text-sm focus:outline-none pl-8 pr-10 h-full text-[#1D293D] dark:text-[#F5F7F6] placeholder-slate-400 dark:placeholder-slate-400"
                   />
                   {search && (
-                    <button type="button" onClick={() => setSearch('')} className="absolute right-4 text-slate-400 hover:text-slate-600 dark:text-[#B4BFBA] focus:outline-none flex items-center justify-center p-1">
+                    <button 
+                      type="button" 
+                      onClick={() => {
+                        setSearch('');
+                        setShowSuggestions(false);
+                      }} 
+                      className="absolute right-4 text-slate-400 hover:text-slate-600 dark:text-[#B4BFBA] focus:outline-none flex items-center justify-center p-1"
+                    >
                       <X size={16} />
                     </button>
+                  )}
+
+                  {/* Locality Autocomplete Dropdown */}
+                  {showSuggestions && matchingLocalities.length > 0 && (
+                    <div className="absolute top-[58px] left-0 w-full bg-white dark:bg-[#14223A] rounded-xl shadow-2xl border border-slate-200 dark:border-white/10 z-50 max-h-60 overflow-y-auto py-1 text-left">
+                      <div className="px-3 py-1.5 text-[11px] font-bold text-slate-400 uppercase tracking-wider">
+                        Hyderabad Localities
+                      </div>
+                      {matchingLocalities.map((loc) => (
+                        <button
+                          key={loc}
+                          type="button"
+                          onClick={() => {
+                            setSearch(loc);
+                            setShowSuggestions(false);
+                            fetchBrokers(loc);
+                          }}
+                          className="w-full text-left px-3 py-2 text-sm text-[#1D293D] dark:text-[#F5F7F6] hover:bg-slate-50 dark:hover:bg-white/5 flex items-center gap-2 transition-colors cursor-pointer"
+                        >
+                          <MapPin size={14} className="text-[#0E9B00] shrink-0" />
+                          <span className="font-medium">{loc}</span>
+                          <span className="text-xs text-slate-400 ml-auto">Hyderabad</span>
+                        </button>
+                      ))}
+                    </div>
                   )}
                 </div>
 
@@ -250,6 +321,25 @@ export default function BrokersPage() {
                           <span>{(agent.reviewCount || 0) > 0 ? agent.rating?.toFixed(1) || '4.8' : '4.8'}</span>
                         </div>
                       </div>
+
+                      {/* Operating Localities Badges */}
+                      {agent.operatingLocalities && agent.operatingLocalities.length > 0 && (
+                        <div className="flex flex-wrap gap-1 mt-1">
+                          {agent.operatingLocalities.slice(0, 3).map((loc, idx) => (
+                            <span 
+                              key={idx} 
+                              className="text-[11px] px-2 py-0.5 rounded-md bg-slate-100 dark:bg-white/5 text-slate-600 dark:text-[#B4BFBA] font-medium"
+                            >
+                              {loc}
+                            </span>
+                          ))}
+                          {agent.operatingLocalities.length > 3 && (
+                            <span className="text-[11px] px-1 py-0.5 text-slate-400 font-medium">
+                              +{agent.operatingLocalities.length - 3} more
+                            </span>
+                          )}
+                        </div>
+                      )}
 
                       <div className="pt-3 border-t border-slate-100 dark:border-white/5 grid grid-cols-2 gap-2 text-xs">
                         <div>
