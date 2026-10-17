@@ -1,4 +1,4 @@
-import { ArrowLeft, ArrowRight, Upload, X, Lock, MapPin, Command, Star, CheckCircle, Shield, Zap, Check, UploadCloud, FileText, ExternalLink, Trash2 } from 'lucide-react';
+import { ArrowLeft, ArrowRight, Upload, X, Lock, MapPin, Command, Star, CheckCircle, Shield, Zap, Check, UploadCloud, FileText, ExternalLink, Trash2, Copy } from 'lucide-react';
 import { useState, useEffect } from 'react';
 import { useRouter } from 'next/router';
 import dynamic from 'next/dynamic';
@@ -16,6 +16,7 @@ import ImageTermsModal from '@/components/common/ImageTermsModal';
 
 import { formatPrice } from '@/utils/cn';
 import { HYDERABAD_LOCALITIES, CITY, STATE, reverseGeocode } from '@/utils/locations';
+import { formatS3DocUrl } from '@/utils/media';
 
 const steps = ['Property Type', 'Details', 'Location', 'Media', 'Pricing', 'Review'];
 const amenitiesList = ['Gym', 'Swimming Pool', 'Parking', 'Security', 'Power Backup', 'Lift', 'Garden', 'Club House', 'Children Play Area', 'Sports Facility', 'Rain Water Harvesting', 'Fire Safety', 'Intercom', 'Gas Pipeline', 'Visitor Parking', 'Jogging Track'];
@@ -386,9 +387,10 @@ export default function CreateListingPage() {
       const res = await uploadAPI.documents(formData);
       const docUrl = res.data?.url || res.data?.urls?.[0] || res.data?.data?.[0]?.url || res.data?.data?.url;
       if (docUrl) {
-        updateForm('ownershipDocument', docUrl);
+        const fullS3Url = formatS3DocUrl(docUrl);
+        updateForm('ownershipDocument', fullS3Url);
         setDocUploadError('');
-        toast.success('Ownership document uploaded successfully!', { id: toastId });
+        toast.success('Ownership document uploaded to S3 successfully!', { id: toastId });
       } else {
         throw new Error('Upload completed but no document URL was returned');
       }
@@ -1072,57 +1074,87 @@ export default function CreateListingPage() {
 
             {/* Ownership Document Card / Dropzone */}
             {form.ownershipDocument ? (
-              <div className="border border-emerald-200 dark:border-emerald-800/40 bg-emerald-50/50 dark:bg-emerald-950/20 rounded-xl p-5 mt-6 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
-                <div className="flex items-center gap-3.5 min-w-0">
-                  <div className="w-12 h-12 rounded-xl bg-emerald-100 dark:bg-emerald-900/40 text-emerald-600 dark:text-emerald-400 flex items-center justify-center shrink-0">
-                    <FileText size={24} />
-                  </div>
-                  <div className="min-w-0 text-left">
-                    <div className="flex items-center gap-2">
-                      <p className="text-sm font-bold text-slate-800 dark:text-[#F5F7F6] truncate">
-                        Ownership Document
-                      </p>
-                      <span className="px-2 py-0.5 text-[11px] font-semibold bg-emerald-100 text-emerald-800 dark:bg-emerald-900/60 dark:text-emerald-300 rounded-full">
-                        Attached
-                      </span>
+              <div className="border border-emerald-200 dark:border-emerald-800/40 bg-emerald-50/50 dark:bg-emerald-950/20 rounded-xl p-5 mt-6 flex flex-col gap-3">
+                <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+                  <div className="flex items-center gap-3.5 min-w-0">
+                    <div className="w-12 h-12 rounded-xl bg-emerald-100 dark:bg-emerald-900/40 text-emerald-600 dark:text-emerald-400 flex items-center justify-center shrink-0">
+                      <FileText size={24} />
                     </div>
-                    <p className="text-xs text-slate-500 dark:text-[#B4BFBA] truncate max-w-md mt-0.5">
-                      {form.ownershipDocument.split('/').pop()}
-                    </p>
+                    <div className="min-w-0 text-left">
+                      <div className="flex items-center gap-2">
+                        <p className="text-sm font-bold text-slate-800 dark:text-[#F5F7F6] truncate">
+                          Ownership Document
+                        </p>
+                        <span className="px-2 py-0.5 text-[11px] font-semibold bg-emerald-100 text-emerald-800 dark:bg-emerald-900/60 dark:text-emerald-300 rounded-full shrink-0">
+                          AWS S3 Verified
+                        </span>
+                      </div>
+                      <p className="text-xs text-slate-500 dark:text-[#B4BFBA] truncate max-w-md mt-0.5 font-medium">
+                        {form.ownershipDocument.split('/').pop()}
+                      </p>
+                    </div>
+                  </div>
+
+                  <div className="flex items-center gap-2 shrink-0 self-end sm:self-center">
+                    <button
+                      type="button"
+                      onClick={() => {
+                        const s3Link = formatS3DocUrl(form.ownershipDocument);
+                        navigator.clipboard.writeText(s3Link);
+                        toast.success('AWS S3 link copied to clipboard!');
+                      }}
+                      className="px-3 py-2 bg-white dark:bg-[#14223A] border border-slate-200 dark:border-white/10 hover:border-emerald-500 text-slate-700 dark:text-white text-xs font-semibold rounded-lg flex items-center gap-1.5 transition-colors shadow-sm cursor-pointer"
+                      title="Copy full AWS S3 link"
+                    >
+                      <Copy size={13} /> Copy S3 Link
+                    </button>
+                    <a
+                      href={formatS3DocUrl(form.ownershipDocument)}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="px-3.5 py-2 bg-white dark:bg-[#14223A] border border-slate-200 dark:border-white/10 hover:border-emerald-500 text-slate-700 dark:text-white text-xs font-semibold rounded-lg flex items-center gap-1.5 transition-colors shadow-sm cursor-pointer"
+                    >
+                      <ExternalLink size={14} /> View Document
+                    </a>
+                    <div className="relative inline-block">
+                      <button
+                        type="button"
+                        className="px-3.5 py-2 bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-semibold rounded-lg transition-colors cursor-pointer"
+                      >
+                        Replace
+                      </button>
+                      <input
+                        type="file"
+                        accept="image/*,application/pdf"
+                        className="absolute inset-0 w-full h-full opacity-0 cursor-pointer"
+                        onChange={handleDocumentUpload}
+                      />
+                    </div>
+                    <button
+                      type="button"
+                      onClick={() => updateForm('ownershipDocument', '')}
+                      className="p-2 text-slate-400 hover:text-red-500 hover:bg-red-50 dark:hover:bg-red-900/20 rounded-lg transition-colors cursor-pointer"
+                      title="Remove Document"
+                    >
+                      <Trash2 size={16} />
+                    </button>
                   </div>
                 </div>
 
-                <div className="flex items-center gap-2 shrink-0">
+                {/* Direct AWS S3 URL display */}
+                <div className="pt-2.5 border-t border-emerald-100 dark:border-emerald-800/30 flex items-center gap-2 overflow-hidden">
+                  <span className="text-[11px] font-semibold text-emerald-800 dark:text-emerald-300 uppercase tracking-wider shrink-0">
+                    S3 Link:
+                  </span>
                   <a
-                    href={form.ownershipDocument}
+                    href={formatS3DocUrl(form.ownershipDocument)}
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="px-3.5 py-2 bg-white dark:bg-[#14223A] border border-slate-200 dark:border-white/10 hover:border-emerald-500 text-slate-700 dark:text-white text-xs font-semibold rounded-lg flex items-center gap-1.5 transition-colors shadow-sm cursor-pointer"
+                    className="text-xs text-blue-600 dark:text-blue-400 hover:text-blue-800 dark:hover:text-blue-300 underline font-mono truncate hover:break-all transition-colors"
+                    title={formatS3DocUrl(form.ownershipDocument)}
                   >
-                    <ExternalLink size={14} /> View Document
+                    {formatS3DocUrl(form.ownershipDocument)}
                   </a>
-                  <div className="relative inline-block">
-                    <button
-                      type="button"
-                      className="px-3.5 py-2 bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-semibold rounded-lg transition-colors cursor-pointer"
-                    >
-                      Replace
-                    </button>
-                    <input
-                      type="file"
-                      accept="image/*,application/pdf"
-                      className="absolute inset-0 w-full h-full opacity-0 cursor-pointer"
-                      onChange={handleDocumentUpload}
-                    />
-                  </div>
-                  <button
-                    type="button"
-                    onClick={() => updateForm('ownershipDocument', '')}
-                    className="p-2 text-slate-400 hover:text-red-500 hover:bg-red-50 dark:hover:bg-red-900/20 rounded-lg transition-colors cursor-pointer"
-                    title="Remove Document"
-                  >
-                    <Trash2 size={16} />
-                  </button>
                 </div>
               </div>
             ) : (
