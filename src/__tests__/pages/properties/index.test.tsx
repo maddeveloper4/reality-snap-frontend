@@ -54,13 +54,14 @@ jest.mock('@/components/property/PropertyCard', () => {
 
 describe('PropertiesPage', () => {
   const mockPush = jest.fn();
+  const mockReplace = jest.fn();
   const mockCheckAuth = jest.fn();
 
   beforeEach(() => {
     jest.clearAllMocks();
     (useRouter as jest.Mock).mockReturnValue({
       push: mockPush,
-      replace: jest.fn(),
+      replace: mockReplace,
       query: {},
       isReady: true,
       pathname: '/properties'
@@ -134,5 +135,43 @@ describe('PropertiesPage', () => {
     const gridBtns = screen.getAllByRole('button', { name: /Grid/i });
     await user.click(gridBtns[0]);
     expect(screen.queryByTestId('map-placeholder')).not.toBeInTheDocument();
+  });
+
+  it('selects a Property Type from dropdown, syncs router.query shallowly and fetches matching properties', async () => {
+    (useRouter as jest.Mock).mockReturnValue({
+      push: mockPush,
+      replace: mockReplace,
+      query: { listingType: 'rent' },
+      isReady: true,
+      pathname: '/properties'
+    });
+
+    const user = userEvent.setup();
+    await act(async () => {
+      render(<PropertiesPage />);
+    });
+
+    // Dropdown trigger displays All Residential
+    const dropdownTrigger = screen.getByText('All Residential');
+    await user.click(dropdownTrigger);
+
+    // Click Apartment option
+    const apartmentOption = screen.getByRole('option', { name: 'Apartment' });
+    await user.click(apartmentOption);
+
+    // Verify router.replace was called with shallow query
+    expect(mockReplace).toHaveBeenCalledWith(
+      {
+        pathname: '/properties',
+        query: { listingType: 'rent', propertyType: 'apartment' }
+      },
+      undefined,
+      { shallow: true }
+    );
+
+    // Verify propertyAPI.getAll was called with propertyType: 'apartment'
+    const lastCallArg = (propertyAPI.getAll as jest.Mock).mock.calls.slice(-1)[0][0];
+    expect(lastCallArg.propertyType).toBe('apartment');
+    expect(lastCallArg.listingType).toBe('rent');
   });
 });

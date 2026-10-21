@@ -25,6 +25,7 @@ export const PROPERTY_TYPES = [
   'builder_floor',
   'farmhouse',
   'farm_land',
+  'coworking',
 ] as const;
 
 export const LISTING_TYPES = ['sale', 'rent', 'lease', 'buy', 'sell'] as const;

@@ -1,5 +1,5 @@
 import { Grid, Map, Filter, ChevronDown, MapPin, X } from 'lucide-react';
-import { useState, useEffect, useMemo } from 'react';
+import { useState, useEffect, useMemo, useRef } from 'react';
 import { useRouter } from 'next/router';
 import Head from 'next/head';
 import Link from 'next/link';
@@ -43,6 +43,8 @@ export default function PropertiesPage() {
   });
   const [frequentSearches, setFrequentSearches] = useState(null);
   const [isSearchFocused, setIsSearchFocused] = useState(false);
+  const lastQueriedRef = useRef(null);
+  const hasMountedSortPageRef = useRef(false);
 
   const [polygonPoints, setPolygonPoints] = useState([]);
   const [isDrawingMode, setIsDrawingMode] = useState(false);
@@ -93,6 +95,14 @@ export default function PropertiesPage() {
 
   useEffect(() => {
     if (!router.isReady) return;
+
+    // Skip duplicate fetch if this router.query update was already triggered and fetched by handleTabClick
+    const currentQueryStr = JSON.stringify(router.query);
+    if (lastQueriedRef.current && lastQueriedRef.current === currentQueryStr) {
+      return;
+    }
+    lastQueriedRef.current = currentQueryStr;
+
     const hasLocality = !!(router.query.locality || router.query.city);
     if (router.query.view === 'map') setView('map');
 
@@ -103,7 +113,7 @@ export default function PropertiesPage() {
     else if (qSort === 'price') qSort = 'price_asc';
     else if (qSort === '-price') qSort = 'price_desc';
     else if (qSort === '-views') qSort = 'views';
-    let qPropertyType = router.query.propertyType || router.query.type;
+    let qPropertyType = router.query.propertyType || router.query.type || '';
     if (qPropertyType === 'residential') qPropertyType = '';
     else if (qPropertyType === 'land') qPropertyType = 'plot';
     else if (qPropertyType === 'builder_floor' || qPropertyType === 'builder-floor' || qPropertyType === 'builderfloor') qPropertyType = 'builder_floor';
@@ -118,26 +128,27 @@ export default function PropertiesPage() {
       }
     }
 
-    const initialListingType = qListingType || (hasLocality ? '' : filters.listingType);
-    const initialPossession = initialListingType === 'rent' ? '' : (router.query.possessionStatus || filters.possessionStatus);
+    const initialListingType = qListingType || (hasLocality ? '' : (filters.listingType || 'sale'));
+    const initialPossession = initialListingType === 'rent' ? '' : (router.query.possessionStatus || '');
 
     const initialFilters = {
       ...filters,
       listingType: initialListingType,
-      propertyType: qPropertyType || filters.propertyType,
-      locality: qLocality || filters.locality,
-      sort: qSort || filters.sort,
-      search: router.query.search || filters.search,
-      isVerified: router.query.isVerified !== undefined ? router.query.isVerified : filters.isVerified,
-      furnishing: router.query.furnishing || filters.furnishing,
+      propertyType: qPropertyType,
+      locality: qLocality,
+      sort: qSort || filters.sort || 'views',
+      search: router.query.search || '',
+      isVerified: router.query.isVerified !== undefined ? router.query.isVerified : '',
+      furnishing: router.query.furnishing || '',
       possessionStatus: initialPossession,
-      bedrooms: router.query.bedrooms || filters.bedrooms,
-      bathrooms: router.query.bathrooms || filters.bathrooms,
-      minAreaSqFt: router.query.minAreaSqFt || filters.minAreaSqFt,
-      maxAreaSqFt: router.query.maxAreaSqFt || filters.maxAreaSqFt,
-      minPrice: router.query.minPrice || filters.minPrice,
-      maxPrice: router.query.maxPrice || filters.maxPrice,
-      city: qCity || filters.city,
+      bedrooms: router.query.bedrooms || '',
+      bathrooms: router.query.bathrooms || '',
+      minAreaSqFt: router.query.minAreaSqFt || '',
+      maxAreaSqFt: router.query.maxAreaSqFt || '',
+      minPrice: router.query.minPrice || '',
+      maxPrice: router.query.maxPrice || '',
+      city: qCity || '',
+      page: 1,
     };
     setFilters(initialFilters);
     setReady(true);
@@ -150,6 +161,10 @@ export default function PropertiesPage() {
 
   useEffect(() => {
     if (!ready) return;
+    if (!hasMountedSortPageRef.current) {
+      hasMountedSortPageRef.current = true;
+      return;
+    }
     fetchProperties();
   }, [ready, filters.page, filters.sort]);
 
@@ -333,6 +348,33 @@ export default function PropertiesPage() {
   const handleTabClick = (updates) => {
     const newFilters = { ...filters, ...updates, page: 1 };
     setFilters(newFilters);
+
+    const nextQuery = { ...router.query };
+    Object.entries(updates).forEach(([key, val]) => {
+      if (val !== undefined && val !== null && val !== '') {
+        nextQuery[key] = val;
+      } else {
+        delete nextQuery[key];
+      }
+    });
+
+    if (!newFilters.propertyType) {
+      delete nextQuery.propertyType;
+      delete nextQuery.type;
+    }
+    if (newFilters.listingType) {
+      nextQuery.listingType = newFilters.listingType;
+    }
+    delete nextQuery.page;
+
+    lastQueriedRef.current = JSON.stringify(nextQuery);
+
+    router.replace(
+      { pathname: router.pathname, query: nextQuery },
+      undefined,
+      { shallow: true }
+    );
+
     fetchProperties(newFilters);
   };
 
