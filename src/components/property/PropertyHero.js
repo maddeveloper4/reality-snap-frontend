@@ -1,5 +1,5 @@
 import { MapPin, Search, X } from 'lucide-react';
-import { useState } from 'react';
+import { useState, useEffect, useRef } from 'react';
 import FloatingSearchBar from '@/components/common/FloatingSearchBar';
 
 export default function PropertyHero({
@@ -15,6 +15,22 @@ export default function PropertyHero({
   setShowFilters
 }) {
   const [showTypeDropdown, setShowTypeDropdown] = useState(false);
+  const dropdownRef = useRef(null);
+
+  useEffect(() => {
+    if (!showTypeDropdown) return;
+    const handleClickOutside = (event) => {
+      if (dropdownRef.current && !dropdownRef.current.contains(event.target)) {
+        setShowTypeDropdown(false);
+      }
+    };
+    document.addEventListener('mousedown', handleClickOutside);
+    document.addEventListener('touchstart', handleClickOutside);
+    return () => {
+      document.removeEventListener('mousedown', handleClickOutside);
+      document.removeEventListener('touchstart', handleClickOutside);
+    };
+  }, [showTypeDropdown]);
 
   const residentialTypes = [
     { value: '', label: 'All Residential' },
@@ -142,7 +158,7 @@ export default function PropertyHero({
                       Rent
                     </button>
                     <button
-                      onClick={() => handleTabClick({ propertyType: 'commercial', possessionStatus: '' })}
+                      onClick={() => handleTabClick({ listingType: 'rent', propertyType: 'commercial', possessionStatus: '' })}
                       className={`px-5 py-2 text-sm font-bold rounded-full transition-colors ${filters.propertyType === 'commercial' ? 'bg-[#0E9B00] text-white shadow-sm' : 'bg-slate-100 dark:bg-slate-700 hover:bg-slate-200 text-slate-700 dark:text-[#F5F7F6]'}`}
                     >
                       Commercial
@@ -158,7 +174,7 @@ export default function PropertyHero({
                       Buy
                     </button>
                     <button
-                      onClick={() => handleTabClick({ propertyType: 'commercial', possessionStatus: '' })}
+                      onClick={() => handleTabClick({ listingType: 'sale', propertyType: 'commercial', possessionStatus: '' })}
                       className={`px-5 py-2 text-sm font-bold rounded-full transition-colors ${filters.propertyType === 'commercial' ? 'bg-[#0E9B00] text-white shadow-sm' : 'bg-slate-100 dark:bg-slate-700 hover:bg-slate-200 text-slate-700 dark:text-[#F5F7F6]'}`}
                     >
                       Commercial
@@ -170,7 +186,7 @@ export default function PropertyHero({
                       New Homes
                     </button> */}
                     <button
-                      onClick={() => handleTabClick({ propertyType: 'plot', possessionStatus: '' })}
+                      onClick={() => handleTabClick({ listingType: 'sale', propertyType: 'plot', possessionStatus: '' })}
                       className={`px-5 py-2 text-sm font-bold rounded-full transition-colors ${filters.propertyType === 'plot' || filters.propertyType === 'land' ? 'bg-[#0E9B00] text-white shadow-sm' : 'bg-slate-100 dark:bg-slate-700 hover:bg-slate-200 text-slate-700 dark:text-[#F5F7F6]'}`}
                     >
                       Plot/Land
@@ -184,7 +200,7 @@ export default function PropertyHero({
                 <div className="flex-1 flex items-center border border-slate-300 dark:border-white/5 rounded-[12px] h-[53px] relative">
 
                   {/* Property Types Dropdown */}
-                  <div className="relative h-full">
+                  <div ref={dropdownRef} className="relative h-full">
                     <div
                       onClick={() => setShowTypeDropdown(!showTypeDropdown)}
                       className="flex items-center gap-2 pl-[44px] pr-4 h-full border-r border-slate-300 dark:border-white/5 text-[14px] font-bold text-[#1D293D] dark:text-[#F5F7F6] shrink-0 cursor-pointer hover:bg-slate-50 dark:hover:bg-slate-700/50 rounded-l-[12px] select-none"
@@ -193,36 +209,31 @@ export default function PropertyHero({
                       <svg className={`transition-transform duration-200 ${showTypeDropdown ? 'rotate-180' : ''}`} width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round"><path d="m6 9 6 6 6-6" /></svg>
                     </div>
                     {showTypeDropdown && (
-                      <>
-                        <div
-                          className="fixed inset-0 z-[40]"
-                          onClick={(e) => {
-                            e.stopPropagation();
-                            setShowTypeDropdown(false);
-                          }}
-                        />
-                        <div
-                          className="absolute top-full left-0 mt-2 w-52 bg-white dark:bg-[#14223A] rounded-xl shadow-xl border border-slate-100 dark:border-white/5 py-2 z-[50]"
-                          onClick={(e) => e.stopPropagation()}
-                        >
-                          {currentPropertyTypes.map((type) => {
-                            const isSelected = filters.propertyType === type.value || (!filters.propertyType && type.value === '');
-                            return (
-                              <div
-                                key={type.value}
-                                onClick={() => {
-                                  setFilters({ ...filters, propertyType: type.value });
-                                  setShowTypeDropdown(false);
-                                  if (handleTabClick) handleTabClick({ propertyType: type.value });
-                                }}
-                                className={`px-4 py-2.5 text-sm cursor-pointer transition-colors hover:bg-slate-50 dark:hover:bg-slate-800 ${isSelected ? 'text-[#0E9B00] font-bold bg-[#ECFCE6] dark:bg-[#0E9B00]/10' : 'text-slate-700 dark:text-[#B4BFBA]'}`}
-                              >
-                                {type.label}
-                              </div>
-                            );
-                          })}
-                        </div>
-                      </>
+                      <div
+                        className="absolute top-full left-0 mt-2 w-52 bg-white dark:bg-[#14223A] rounded-xl shadow-xl border border-slate-100 dark:border-white/5 py-2 z-[50]"
+                        role="listbox"
+                        aria-label="Property Types"
+                      >
+                        {currentPropertyTypes.map((type) => {
+                          const isSelected = filters.propertyType === type.value || (!filters.propertyType && type.value === '');
+                          return (
+                            <button
+                              type="button"
+                              role="option"
+                              aria-selected={isSelected}
+                              key={type.value}
+                              onClick={() => {
+                                setFilters({ ...filters, propertyType: type.value });
+                                setShowTypeDropdown(false);
+                                if (handleTabClick) handleTabClick({ propertyType: type.value });
+                              }}
+                              className={`w-full text-left px-4 py-2.5 text-sm cursor-pointer transition-colors hover:bg-slate-50 dark:hover:bg-slate-800 ${isSelected ? 'text-[#0E9B00] font-bold bg-[#ECFCE6] dark:bg-[#0E9B00]/10' : 'text-slate-700 dark:text-[#B4BFBA]'}`}
+                            >
+                              {type.label}
+                            </button>
+                          );
+                        })}
+                      </div>
                     )}
                   </div>
 
