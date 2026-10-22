@@ -16,12 +16,15 @@ export default function PropertyHero({
 }) {
   const [showTypeDropdown, setShowTypeDropdown] = useState(false);
   const dropdownRef = useRef(null);
+  const searchContainerRef = useRef(null);
 
   useEffect(() => {
-    if (!showTypeDropdown) return;
     const handleClickOutside = (event) => {
       if (dropdownRef.current && !dropdownRef.current.contains(event.target)) {
         setShowTypeDropdown(false);
+      }
+      if (searchContainerRef.current && !searchContainerRef.current.contains(event.target)) {
+        setIsSearchFocused(false);
       }
     };
     document.addEventListener('mousedown', handleClickOutside);
@@ -30,7 +33,7 @@ export default function PropertyHero({
       document.removeEventListener('mousedown', handleClickOutside);
       document.removeEventListener('touchstart', handleClickOutside);
     };
-  }, [showTypeDropdown]);
+  }, [showTypeDropdown, setIsSearchFocused]);
 
   const residentialTypes = [
     { value: '', label: 'All Residential' },
@@ -111,6 +114,31 @@ export default function PropertyHero({
       handleFilter(null, { ...filters, ...updates });
     }
   };
+
+  const defaultLocalities = [
+    { locality: 'Hitec City' },
+    { locality: 'Gachibowli' },
+    { locality: 'Madhapur' },
+    { locality: 'Jubilee Hills' },
+    { locality: 'Banjara Hills' },
+    { locality: 'Kondapur' },
+  ];
+
+  const defaultPopularCategories = [
+    { label: 'Apartments in Hyderabad', query: 'Apartment', type: 'propertyType' },
+    { label: 'Luxury Villas', query: 'Villa', type: 'propertyType' },
+    { label: 'Independent Builder Floors', query: 'Builder Floor', type: 'propertyType' },
+    { label: 'Residential Plots & Lands', query: 'Plot', type: 'propertyType' },
+    { label: 'Commercial Spaces & Offices', query: 'Commercial', type: 'propertyType' },
+  ];
+
+  const activeLocalities = (frequentSearches?.trendingLocalities?.length > 0)
+    ? frequentSearches.trendingLocalities
+    : (Array.isArray(frequentSearches) && frequentSearches.length > 0 ? frequentSearches : defaultLocalities);
+
+  const activePopularCategories = (frequentSearches?.popularCategories?.length > 0)
+    ? frequentSearches.popularCategories
+    : defaultPopularCategories;
 
   return (
     <div className="relative z-20 flex flex-col justify-center items-center w-full min-h-[70vh] min-h-[580px] md:min-h-[640px] py-18 md:py-24">
@@ -238,14 +266,13 @@ export default function PropertyHero({
                   </div>
 
                   {/* Search Input */}
-                  <div className="flex-1 flex items-center px-4 relative h-full">
+                  <div ref={searchContainerRef} className="flex-1 flex items-center px-4 relative h-full">
                     <MapPin className="text-[#999999] mr-3 shrink-0" size={18} />
                     <input
                       type="text"
                       value={filters.search || filters.locality || ''}
                       onChange={(e) => setFilters({ ...filters, search: e.target.value, locality: '' })}
                       onFocus={() => setIsSearchFocused(true)}
-                      onBlur={() => setTimeout(() => setIsSearchFocused(false), 200)}
                       onKeyDown={(e) => {
                         if (e.key === 'Enter') {
                           setIsSearchFocused(false);
@@ -271,33 +298,37 @@ export default function PropertyHero({
                   </div>
 
                   {/* Autocomplete dropdown */}
-                  {isSearchFocused && frequentSearches && (
+                  {isSearchFocused && (
                     <div
                       onMouseDown={(e) => e.preventDefault()}
                       className="absolute top-[110%] left-0 w-full bg-white dark:bg-[#14223A] rounded-xl shadow-[0_10px_40px_rgba(0,0,0,0.1)] border border-slate-100 dark:border-white/5 p-4 z-[60] flex flex-col gap-4 text-left max-h-[350px] overflow-y-auto"
                     >
-                      {frequentSearches.trendingLocalities?.length > 0 && (
+                      {activeLocalities.length > 0 && (
                         <div>
                           <h4 className="text-xs font-bold text-slate-400 uppercase tracking-wider mb-2">Trending Localities</h4>
                           <div className="flex flex-wrap gap-2">
-                            {frequentSearches.trendingLocalities.map((loc, i) => (
-                              <button
-                                key={i}
-                                type="button"
-                                onClick={() => handleLocalitySelect(loc.locality)}
-                                className="px-3 py-1.5 bg-slate-50 hover:bg-slate-100 dark:bg-slate-800 dark:hover:bg-slate-700 border border-slate-100 dark:border-white/5 rounded-lg text-sm text-slate-700 dark:text-[#F5F7F6] transition-colors cursor-pointer flex items-center gap-1.5 hover:text-[#0E9B00] dark:hover:text-[#22c55e]"
-                              >
-                                <MapPin className="inline text-slate-400" size={12} /> {loc.locality}
-                              </button>
-                            ))}
+                            {activeLocalities.map((loc, i) => {
+                              const locName = typeof loc === 'string' ? loc : (loc.locality || loc.name || loc.label);
+                              if (!locName) return null;
+                              return (
+                                <button
+                                  key={i}
+                                  type="button"
+                                  onClick={() => handleLocalitySelect(locName)}
+                                  className="px-3 py-1.5 bg-slate-50 hover:bg-slate-100 dark:bg-slate-800 dark:hover:bg-slate-700 border border-slate-100 dark:border-white/5 rounded-lg text-sm text-slate-700 dark:text-[#F5F7F6] transition-colors cursor-pointer flex items-center gap-1.5 hover:text-[#0E9B00] dark:hover:text-[#22c55e]"
+                                >
+                                  <MapPin className="inline text-slate-400" size={12} /> {locName}
+                                </button>
+                              );
+                            })}
                           </div>
                         </div>
                       )}
-                      {frequentSearches.popularCategories?.length > 0 && (
+                      {activePopularCategories.length > 0 && (
                         <div>
                           <h4 className="text-xs font-bold text-slate-400 uppercase tracking-wider mb-2">Popular Searches</h4>
                           <div className="flex flex-col gap-1">
-                            {frequentSearches.popularCategories.map((cat, i) => (
+                            {activePopularCategories.map((cat, i) => (
                               <button
                                 key={i}
                                 type="button"
