@@ -153,10 +153,8 @@ export default function AdminUsers() {
   const openModal = (user = null) => {
     if (user) {
       setEditingUser(user);
-      const validRoles = ['buyer', 'agent', 'owner', 'vendor', 'builder', 'admin'];
-      let roleVal = user.role?.name || user.role?._id || user.role;
-      if (!validRoles.includes(roleVal?.toLowerCase?.())) roleVal = 'buyer';
-      setUserForm({ name: user.name, email: user.email, password: '', role: roleVal.toLowerCase(), category: user.category || '' });
+      const roleSlug = user.role?.slug || (typeof user.role === 'string' ? user.role : user.role?.name?.toLowerCase() || 'buyer');
+      setUserForm({ name: user.name, email: user.email, password: '', role: roleSlug.toLowerCase(), category: user.category || '' });
     } else {
       setEditingUser(null);
       setUserForm({ name: '', email: '', password: '', role: 'buyer', category: '' });
@@ -216,7 +214,7 @@ export default function AdminUsers() {
             >
               <option value="">All Roles</option>
               {adminRoles.length > 0 
-                ? adminRoles.map(r => <option key={r._id} value={r.name?.toLowerCase() || r._id}>{r.name}</option>)
+                ? adminRoles.map(r => <option key={r._id} value={r.slug || (r.name?.toLowerCase() === 'administrator' ? 'admin' : r.name?.toLowerCase()) || r._id}>{r.name}</option>)
                 : ['buyer', 'agent', 'owner', 'vendor', 'builder', 'admin'].map(r => <option key={r} value={r}>{r}</option>)
               }
             </select>
@@ -264,9 +262,13 @@ export default function AdminUsers() {
                       </td>
                       <td className="px-4 py-3">
                         <div className="flex flex-col gap-2">
-                          <select value={u.role?.name?.toLowerCase() || u.role?._id || u.role} onChange={(e) => updateRole(u._id, e.target.value)} className="px-2 py-1 text-xs rounded border border-slate-200 dark:border-white/5 bg-white dark:bg-[#14223A] capitalize w-full">
+                          <select 
+                            value={u.role?.slug || (typeof u.role === 'string' ? u.role : (u.role?.name?.toLowerCase() === 'administrator' ? 'admin' : u.role?.name?.toLowerCase())) || 'buyer'} 
+                            onChange={(e) => updateRole(u._id, e.target.value)} 
+                            className="px-2 py-1 text-xs rounded border border-slate-200 dark:border-white/5 bg-white dark:bg-[#14223A] capitalize w-full"
+                          >
                             {adminRoles.length > 0 
-                              ? adminRoles.map(r => <option key={r._id} value={r.name?.toLowerCase() || r._id}>{r.name}</option>)
+                              ? adminRoles.map(r => <option key={r._id} value={r.slug || (r.name?.toLowerCase() === 'administrator' ? 'admin' : r.name?.toLowerCase()) || r._id}>{r.name}</option>)
                               : ['buyer', 'agent', 'owner', 'vendor', 'builder', 'admin'].map(r => <option key={r} value={r}>{r}</option>)
                             }
                           </select>
@@ -338,7 +340,7 @@ export default function AdminUsers() {
                     <div className="space-y-2">
                       <select value={userForm.role} onChange={e => setUserForm({...userForm, role: e.target.value})} className="w-full px-3 py-2 rounded-lg border border-slate-200 dark:border-white/5 bg-white dark:bg-[#14223A] text-sm focus:outline-none focus:border-brand-500 capitalize">
                         {adminRoles.length > 0 
-                          ? adminRoles.map(r => <option key={r._id} value={r.name?.toLowerCase() || r._id}>{r.name}</option>)
+                          ? adminRoles.map(r => <option key={r._id} value={r.slug || (r.name?.toLowerCase() === 'administrator' ? 'admin' : r.name?.toLowerCase()) || r._id}>{r.name}</option>)
                           : ['buyer', 'agent', 'owner', 'vendor', 'builder', 'admin'].map(r => <option key={r} value={r}>{r}</option>)
                         }
                       </select>

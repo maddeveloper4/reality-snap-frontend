@@ -171,14 +171,17 @@ const AppStorePlayStoreIcon = ({ className }) => (
 
 export default function MobileAppCTASection() {
   return (
-    <div className="relative min-h-[calc(100vh-64px)] xl:h-[754px] flex pb-40 pr-16 flex-col justify-center overflow-hidden bg-cover bg-center" style={{ backgroundImage: "url('https://real-estate-marketplace-uploads.s3.ap-south-1.amazonaws.com/static-assets/images/app-cta-bg.png')" }}>
+    <div className="relative min-h-[calc(100vh-64px)] xl:h-[754px] flex pb-40 pr-16 flex-col justify-center overflow-hidden bg-cover bg-center dark:bg-[#070D18]" style={{ backgroundImage: "url('https://real-estate-marketplace-uploads.s3.ap-south-1.amazonaws.com/static-assets/images/app-cta-bg.png')" }}>
+      {/* Dark mode overlay to ensure high contrast over the light green/white background image */}
+      <div className="hidden dark:block absolute inset-0 bg-gradient-to-r from-[#070D18]/95 via-[#0B162B]/90 to-[#070D18]/80 pointer-events-none" />
+
       {/* Desktop / Large Screen layout */}
-      <div className="hidden xl:flex max-w-[1050px] mx-auto w-full relative  z-10 items-start justify-between" style={{ marginTop: '151.5px', height: '406px' }}>
+      <div className="hidden xl:flex max-w-[1050px] mx-auto w-full relative z-10 items-start justify-between" style={{ marginTop: '151.5px', height: '406px' }}>
         <div className="w-[674px] pt-0">
-          <h2 className="text-[80px] font-[700] text-[#000000] mb-6 leading-none tracking-[-3px]">
+          <h2 className="text-[80px] font-[700] text-[#000000] dark:text-[#F5F7F6] mb-6 leading-none tracking-[-3px]">
             Take Realto<br />Wherever You Go
           </h2>
-          <p className="text-[20px] font-[500] mb-[74px] max-w-[548px] leading-[26px] text-[#1a1a1a] dark:text-[#F5F7F6]">
+          <p className="text-[20px] font-[500] mb-[74px] max-w-[548px] leading-[26px] text-[#1a1a1a] dark:text-[#B4BFBA]">
             Search properties, connect with owners and manage everything on the go.
           </p>
 
@@ -202,10 +205,10 @@ export default function MobileAppCTASection() {
       {/* Mobile / Tablet flex layout container */}
       <div className="xl:hidden max-w-6xl mx-auto flex flex-col md:flex-row items-center gap-12 relative z-10 px-4">
         <div className="flex-1 w-full text-center md:text-left pt-10 md:pt-0">
-          <h2 className="text-[80px] font-[700] text-[#000000] mb-6 leading-none tracking-[-1px]">
+          <h2 className="text-[80px] font-[700] text-[#000000] dark:text-[#F5F7F6] mb-6 leading-none tracking-[-1px]">
             Take Realto<br />Wherever You Go
           </h2>
-          <p className="text-[20px] font-[500] mb-10 max-w-[548px] mx-auto md:mx-0 leading-[26px] text-[#1a1a1a] dark:text-[#F5F7F6]">
+          <p className="text-[20px] font-[500] mb-10 max-w-[548px] mx-auto md:mx-0 leading-[26px] text-[#1a1a1a] dark:text-[#B4BFBA]">
             Search properties, connect with owners and manage everything on the go.
           </p>
 
@@ -218,7 +221,7 @@ export default function MobileAppCTASection() {
           </div>
         </div>
 
-        <div className="hidden  md:block relative self-end md:mb-[80px] ">
+        <div className="hidden md:block relative self-end md:mb-[80px]">
           <img
             src="https://real-estate-marketplace-uploads.s3.ap-south-1.amazonaws.com/static-assets/images/iphone-mockup.png"
             alt="Realto Mobile App"
