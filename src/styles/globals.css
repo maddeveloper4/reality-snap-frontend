@@ -123,6 +123,7 @@
    Light ↔ Dark switching is automatic via .dark class.
    ============================================================ */
 :root {
+  color-scheme: light;
   /* ── Legacy compat (still used in a few places) ── */
   --primary: #0e9a00;
   --primary-dark: #0b7d00;
@@ -171,6 +172,7 @@
 }
 
 .dark {
+  color-scheme: dark;
   /* ── Backgrounds ── */
   --rt-bg-page:     #0B162B;    /* Page Background */
   --rt-bg-section:  #0E1A30;    /* Section Background */
@@ -252,6 +254,7 @@
 
 body.darkscreen,
 .darkscreen {
+  color-scheme: dark;
   background-color: var(--hdfc-bg-canvas);
   color: var(--hdfc-text-primary);
 }
@@ -289,6 +292,48 @@ body.darkscreen,
     background-color: var(--rt-bg-input);
     color: var(--rt-text-primary);
     border-color: var(--rt-border);
+  }
+
+  select {
+    color-scheme: light;
+  }
+
+  .dark select,
+  .darkscreen select {
+    color-scheme: dark;
+    background-color: var(--rt-bg-card);
+    color: var(--rt-text-primary);
+  }
+
+  /* Form dropdown options contrast guarantee across all browsers */
+  option,
+  optgroup {
+    background-color: #ffffff !important;
+    color: #0f172a !important;
+  }
+
+  .dark option,
+  .dark optgroup,
+  .dark select option,
+  .dark select optgroup,
+  body.darkscreen option,
+  body.darkscreen optgroup,
+  .darkscreen option,
+  .darkscreen optgroup {
+    background-color: #14223A !important;
+    color: #F5F7F6 !important;
+  }
+
+  .dark option:disabled,
+  .dark select option:disabled {
+    background-color: #101D33 !important;
+    color: #8E9B96 !important;
+  }
+
+  .dark option:checked,
+  .dark select option:checked {
+    background-color: #0E9B00 !important;
+    color: #ffffff !important;
   }
 
   input::placeholder, textarea::placeholder {

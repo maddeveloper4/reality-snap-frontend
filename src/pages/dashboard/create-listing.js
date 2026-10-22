@@ -438,7 +438,15 @@ export default function CreateListingPage() {
       operatingExpense: Number(form.operatingExpense) || undefined,
       maintenanceFee: Number(form.maintenanceFee) || undefined,
       maintenancePeriod: form.maintenancePeriod || undefined,
-      priceSheetUrl: form.priceSheet || undefined,
+      priceSheetUrl: (() => {
+        let ps = form.priceSheet;
+        if (Array.isArray(ps) && ps.length > 0) {
+          ps = ps[0]?.url || ps[0];
+        } else if (ps && typeof ps === 'object' && ps.url) {
+          ps = ps.url;
+        }
+        return (typeof ps === 'string' && ps.trim()) ? normalizeToS3Url(ps.trim()) : undefined;
+      })(),
       priceSheetName: form.priceSheetName || undefined,
       address: {
         line1: form.address.street?.trim() || undefined,
@@ -896,13 +904,13 @@ export default function CreateListingPage() {
                           <div className="w-10 h-10 shrink-0 flex items-center justify-center">
                             {getHighlightIcon(highlight.icon)}
                           </div>
-                          <select value={highlight.icon} onChange={(e) => updateHighlight(index, 'icon', e.target.value)} className="flex-1 rounded-lg border border-slate-200 dark:border-white/5 bg-transparent px-3 py-2 text-sm outline-none focus:border-brand-500 min-w-0">
-                            <option value="FiMapPin">Location (Map Pin)</option>
-                            <option value="FiCommand">Layout (Command)</option>
-                            <option value="FiStar">Luxury (Star)</option>
-                            <option value="FiCheckCircle">Verified (Check)</option>
-                            <option value="FiShield">Secure (Shield)</option>
-                            <option value="FiZap">Quick (Zap)</option>
+                          <select value={highlight.icon} onChange={(e) => updateHighlight(index, 'icon', e.target.value)} className="flex-1 rounded-lg border border-slate-200 dark:border-white/5 bg-white dark:bg-[#14223A] text-slate-900 dark:text-[#F5F7F6] px-3 py-2 text-sm outline-none focus:border-brand-500 min-w-0">
+                            <option value="FiMapPin" className="bg-white dark:bg-[#14223A] text-slate-900 dark:text-[#F5F7F6]">Location (Map Pin)</option>
+                            <option value="FiCommand" className="bg-white dark:bg-[#14223A] text-slate-900 dark:text-[#F5F7F6]">Layout (Command)</option>
+                            <option value="FiStar" className="bg-white dark:bg-[#14223A] text-slate-900 dark:text-[#F5F7F6]">Luxury (Star)</option>
+                            <option value="FiCheckCircle" className="bg-white dark:bg-[#14223A] text-slate-900 dark:text-[#F5F7F6]">Verified (Check)</option>
+                            <option value="FiShield" className="bg-white dark:bg-[#14223A] text-slate-900 dark:text-[#F5F7F6]">Secure (Shield)</option>
+                            <option value="FiZap" className="bg-white dark:bg-[#14223A] text-slate-900 dark:text-[#F5F7F6]">Quick (Zap)</option>
                           </select>
                         </div>
                       </div>
@@ -1287,7 +1295,9 @@ export default function CreateListingPage() {
                       const formData = new FormData();
                       formData.append('file', file);
                       const res = await uploadAPI.uploadPriceSheet(formData);
-                      const url = res.data.data?.url || res.data.data;
+                      const rawUrl = res.data?.url || res.data?.urls?.[0] || res.data?.data?.[0]?.url || res.data?.data?.url || (typeof res.data?.data === 'string' ? res.data?.data : undefined);
+                      const url = rawUrl ? normalizeToS3Url(rawUrl) : '';
+                      if (!url) throw new Error('No valid price sheet URL returned from upload');
                       updateForm('priceSheet', url);
                       updateForm('priceSheetName', file.name);
                       toast.success('Price sheet uploaded!', { id: toastId });

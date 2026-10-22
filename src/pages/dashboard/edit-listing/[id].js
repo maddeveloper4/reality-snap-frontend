@@ -44,7 +44,8 @@ export default function EditListingPage() {
     balconies: '', floor: '', totalFloors: '', facing: '', age: '', possessionStatus: 'ready_to_move',
     furnishing: 'semi_furnished', parking: { covered: 0, open: 0 }, amenities: [], highlights: [],
     address: { street: '', locality: '', city: '', state: '', country: '', pincode: '', landmark: '' },
-    location: { coordinates: [0, 0] }, rawPolygonPoints: [], media: [], reraNumber: '', virtualTourUrl: '', ownershipDocument: ''
+    location: { coordinates: [0, 0] }, rawPolygonPoints: [], media: [], reraNumber: '', virtualTourUrl: '', ownershipDocument: '',
+    priceSheet: '', priceSheetName: '', maintenanceFee: '', maintenancePeriod: ''
   });
 
   const selectedCountryCode = Country.getAllCountries().find(c => c.name.toLowerCase() === form.address.country?.toLowerCase())?.isoCode;
@@ -140,9 +141,12 @@ export default function EditListingPage() {
         reraNumber: p.reraNumber || '',
         virtualTourUrl: p.virtualTourUrl || '',
         ownershipDocument: formatS3DocUrl(p.ownershipDocument || ''),
+        priceSheet: formatS3DocUrl(p.priceSheetUrl || ''),
+        priceSheetName: p.priceSheetName || '',
         deposit: p.deposit || '',
         operatingExpense: p.operatingExpense || '',
         maintenanceFee: p.maintenanceFee || '',
+        maintenancePeriod: p.maintenancePeriod || '',
       });
     } catch (err) {
       toast.error('Failed to load property details');
@@ -480,6 +484,17 @@ export default function EditListingPage() {
         deposit: Number(form.deposit) || undefined,
         operatingExpense: Number(form.operatingExpense) || undefined,
         maintenanceFee: Number(form.maintenanceFee) || undefined,
+        maintenancePeriod: form.maintenancePeriod || undefined,
+        priceSheetUrl: (() => {
+          let ps = form.priceSheet;
+          if (Array.isArray(ps) && ps.length > 0) {
+            ps = ps[0]?.url || ps[0];
+          } else if (ps && typeof ps === 'object' && ps.url) {
+            ps = ps.url;
+          }
+          return (typeof ps === 'string' && ps.trim()) ? normalizeToS3Url(ps.trim()) : undefined;
+        })(),
+        priceSheetName: form.priceSheetName || undefined,
         address: {
           line1: form.address.street?.trim() || undefined,
           street: form.address.street?.trim() || undefined,
@@ -702,13 +717,13 @@ export default function EditListingPage() {
                           <div className="w-10 h-10 shrink-0 flex items-center justify-center">
                             {getHighlightIcon(highlight.icon)}
                           </div>
-                          <select value={highlight.icon} onChange={(e) => updateHighlight(index, 'icon', e.target.value)} className="flex-1 rounded-lg border border-slate-200 dark:border-white/5 bg-transparent px-3 py-2 text-sm outline-none focus:border-brand-500 min-w-0">
-                            <option value="FiMapPin">Location (Map Pin)</option>
-                            <option value="FiCommand">Layout (Command)</option>
-                            <option value="FiStar">Luxury (Star)</option>
-                            <option value="FiCheckCircle">Verified (Check)</option>
-                            <option value="FiShield">Secure (Shield)</option>
-                            <option value="FiZap">Quick (Zap)</option>
+                          <select value={highlight.icon} onChange={(e) => updateHighlight(index, 'icon', e.target.value)} className="flex-1 rounded-lg border border-slate-200 dark:border-white/5 bg-white dark:bg-[#14223A] text-slate-900 dark:text-[#F5F7F6] px-3 py-2 text-sm outline-none focus:border-brand-500 min-w-0">
+                            <option value="FiMapPin" className="bg-white dark:bg-[#14223A] text-slate-900 dark:text-[#F5F7F6]">Location (Map Pin)</option>
+                            <option value="FiCommand" className="bg-white dark:bg-[#14223A] text-slate-900 dark:text-[#F5F7F6]">Layout (Command)</option>
+                            <option value="FiStar" className="bg-white dark:bg-[#14223A] text-slate-900 dark:text-[#F5F7F6]">Luxury (Star)</option>
+                            <option value="FiCheckCircle" className="bg-white dark:bg-[#14223A] text-slate-900 dark:text-[#F5F7F6]">Verified (Check)</option>
+                            <option value="FiShield" className="bg-white dark:bg-[#14223A] text-slate-900 dark:text-[#F5F7F6]">Secure (Shield)</option>
+                            <option value="FiZap" className="bg-white dark:bg-[#14223A] text-slate-900 dark:text-[#F5F7F6]">Quick (Zap)</option>
                           </select>
                         </div>
                       </div>
@@ -1079,6 +1094,63 @@ export default function EditListingPage() {
               )}
               <div><label className={labelClass}>Operating Expense (INR)</label><input type="number" min={0} value={form.operatingExpense} onChange={(e) => updateForm('operatingExpense', e.target.value)} className={inputClass} placeholder="Optional" /></div>
               <div><label className={labelClass}>Size <span className="text-red-500">*</span></label><div className="flex gap-2"><input type="number" min={1} value={form.size} onChange={(e) => updateForm('size', e.target.value)} required className={inputClass} /><select value={form.sizeUnit} onChange={(e) => updateForm('sizeUnit', e.target.value)} className="px-3 py-2 rounded-lg border border-slate-200 dark:border-white/5 bg-white dark:bg-[#14223A] text-sm"><option value="sqft">sqft</option><option value="sqm">sqm</option><option value="acres">acres</option></select></div></div>
+            </div>
+            <div>
+              <label className={labelClass}>Price Sheet (PDF)</label>
+              <div className="flex items-center gap-4 mt-1">
+                <button type="button" className="px-4 py-2 bg-slate-100 dark:bg-[#14223A] hover:bg-slate-200 dark:hover:bg-slate-700 text-slate-700 dark:text-[#B4BFBA] font-semibold text-sm rounded-lg transition-colors cursor-pointer relative">
+                  {form.priceSheet ? 'Change Price Sheet' : 'Upload Price Sheet'}
+                  <input type="file" accept="application/pdf" className="absolute inset-0 w-full h-full opacity-0 cursor-pointer" onChange={async (e) => {
+                    const file = e.target.files?.[0];
+                    if (!file) return;
+                    if (file.size > 10 * 1024 * 1024) { toast.error('Price sheet must be under 10MB'); return; }
+                    const toastId = toast.loading('Uploading price sheet...');
+                    try {
+                      const formData = new FormData();
+                      formData.append('file', file);
+                      const res = await uploadAPI.uploadPriceSheet(formData);
+                      const rawUrl = res.data?.url || res.data?.urls?.[0] || res.data?.data?.[0]?.url || res.data?.data?.url || (typeof res.data?.data === 'string' ? res.data?.data : undefined);
+                      const url = rawUrl ? normalizeToS3Url(rawUrl) : '';
+                      if (!url) throw new Error('No valid price sheet URL returned from upload');
+                      updateForm('priceSheet', url);
+                      updateForm('priceSheetName', file.name);
+                      toast.success('Price sheet uploaded!', { id: toastId });
+                    } catch (err) {
+                      const errMsg = err.response?.status === 413 
+                        ? 'Price sheet exceeds file size limit (max 10MB).' 
+                        : err.response?.data?.message || err.message || 'Failed to upload price sheet';
+                      toast.error(errMsg, { id: toastId, duration: 5000 });
+                    }
+                    e.target.value = '';
+                  }} />
+                </button>
+                {form.priceSheet && (
+                  <div className="flex items-center gap-2">
+                    <a
+                      href={formatS3DocUrl(form.priceSheet)}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="text-sm text-green-600 hover:text-green-700 font-medium flex items-center gap-1 underline underline-offset-2"
+                    >
+                      <CheckCircle size={15} /> {form.priceSheetName || 'View Price Sheet'}
+                    </a>
+                    <button type="button" onClick={() => { updateForm('priceSheet', ''); updateForm('priceSheetName', ''); }} className="text-xs text-red-500 hover:underline">Remove</button>
+                  </div>
+                )}
+              </div>
+            </div>
+            <div className="grid grid-cols-2 gap-4">
+              <div><label className={labelClass}>Maintenance Fee (INR)</label><input type="number" min={0} value={form.maintenanceFee} onChange={(e) => updateForm('maintenanceFee', e.target.value)} className={inputClass} placeholder="Optional" /></div>
+              <div>
+                <label className={labelClass}>Maintenance Period</label>
+                <select value={form.maintenancePeriod} onChange={(e) => updateForm('maintenancePeriod', e.target.value)} className={inputClass}>
+                  <option value="" disabled>Select Period</option>
+                  <option value="monthly">Monthly</option>
+                  <option value="quarterly">Quarterly</option>
+                  <option value="yearly">Yearly</option>
+                  <option value="one-time">One-time</option>
+                </select>
+              </div>
             </div>
             <div className="grid grid-cols-2 gap-4">
               <div><label className={labelClass}>Covered Parking</label><input type="number" value={form.parking.covered} onChange={(e) => setForm({ ...form, parking: { ...form.parking, covered: e.target.value } })} className={inputClass} /></div>

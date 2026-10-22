@@ -4,7 +4,7 @@ import { requirementAPI } from '@/services/api';
 import { useAuth } from '@/context/AuthContext';
 import toast from 'react-hot-toast';
 
-import { MapPin, Home, IndianRupee, BedDouble, Bath, Calendar, MessageSquare, Trash2, Edit2, MessageCircle } from 'lucide-react';
+import { MapPin, Home, IndianRupee, BedDouble, Bath, Calendar, MessageSquare, Trash2, Edit2, MessageCircle, Plus } from 'lucide-react';
 import { formatPrice } from '@/utils/cn';
 import Link from 'next/link';
 
@@ -96,6 +96,17 @@ export default function BuyerRequirementsPage() {
               {isBuyer ? 'Manage the property requirements you have posted.' : 'Browse active buyers looking for properties and pitch directly to their inbox.'}
             </p>
           </div>
+          {isBuyer && (
+            <div>
+              <Link
+                href="/dashboard/post-requirement"
+                className="inline-flex items-center gap-2 px-5 py-2.5 bg-[#0E9B00] hover:bg-[#0B7D00] text-white text-sm font-semibold rounded-xl shadow-sm transition-all hover:shadow-md cursor-pointer shrink-0"
+              >
+                <Plus size={18} />
+                <span>Post Requirement</span>
+              </Link>
+            </div>
+          )}
         </div>
 
         {/* Filter Tabs */}
@@ -129,7 +140,16 @@ export default function BuyerRequirementsPage() {
         ) : filteredRequirements.length === 0 ? (
           <div className="bg-white dark:bg-[#14223A] rounded-2xl p-12 text-center border border-slate-100 dark:border-white/5 shadow-sm">
             <h3 className="text-lg font-semibold text-slate-900 dark:text-[#F5F7F6]">No requirements found</h3>
-            <p className="text-slate-500 dark:text-[#8E9B96] mt-2">There are currently no active requirements matching this view.</p>
+            <p className="text-slate-500 dark:text-[#8E9B96] mt-2 mb-6">There are currently no active requirements matching this view.</p>
+            {isBuyer && (
+              <Link
+                href="/dashboard/post-requirement"
+                className="inline-flex items-center gap-2 px-5 py-2.5 bg-[#0E9B00] hover:bg-[#0B7D00] text-white text-sm font-semibold rounded-xl shadow-sm transition-all"
+              >
+                <Plus size={18} />
+                <span>Post Requirement</span>
+              </Link>
+            )}
           </div>
         ) : (
           <div className="grid grid-cols-1 lg:grid-cols-2 gap-6">
