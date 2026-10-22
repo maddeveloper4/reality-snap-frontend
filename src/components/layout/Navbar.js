@@ -163,7 +163,7 @@ export default function Navbar() {
                             { label: 'Projects', href: '/projects' },
                             { label: 'Auction', href: '/auction' },
                             { label: 'Digital Magazine', href: '/magazine' },
-                            { label: 'Logo Options', href: '/design/logos' }
+                            // { label: 'Logo Options', href: '/design/logos' }
                           ].map(item => (
                             <Link key={item.label} href={item.href} className={`px-3 py-2 text-sm font-medium rounded-lg transition-colors flex items-center justify-between ${
                               item.highlight 
@@ -364,7 +364,7 @@ export default function Navbar() {
                       { label: 'Projects', href: '/projects' },
                       { label: 'Auction', href: '/auction' },
                       { label: 'Digital Magazine', href: '/magazine' },
-                      { label: 'Logo Options', href: '/design/logos' }
+                      // { label: 'Logo Options', href: '/design/logos' }
                     ].map(item => (
                       <Link key={item.label} href={item.href} onClick={() => setMobileOpen(false)} className="block px-3 py-1.5 text-xs font-medium text-ink-500 dark:text-[#B4BFBA] hover:text-brand-600 dark:hover:text-brand-400 hover:bg-sand-50 dark:hover:bg-slate-800 rounded-lg transition-colors">
                         {item.label}
