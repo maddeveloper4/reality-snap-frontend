@@ -15,12 +15,24 @@ export default function LoginPage() {
   const router = useRouter();
   const { login } = useAuth();
 
+  // Role selection state
+  const [selectedRole, setSelectedRole] = useState('buyer');
+
   // Email/ID state
   const [email, setEmail] = useState('');
   const [password, setPassword] = useState('');
   const [showPassword, setShowPassword] = useState(false);
 
   const [loading, setLoading] = useState(false);
+
+  const ROLES = [
+    { id: 'buyer', label: 'Buyer' },
+    { id: 'agent', label: 'Agent' },
+    { id: 'owner', label: 'Owner' },
+    { id: 'builder', label: 'Builder' },
+    { id: 'vendor', label: 'Vendor' },
+    { id: 'admin', label: 'Admin' },
+  ];
 
   const getSafeRedirect = () => {
     let redirect = router.query.redirect;
@@ -54,10 +66,19 @@ export default function LoginPage() {
     setLoading(true);
 
     try {
-      const data = await login(email, password);
+      const isVendor = selectedRole === 'vendor';
+      const data = await login(email, password, isVendor);
+
+      const userRole = data?.user?.role || data?.role;
+      // If user logs in with a specific role selected and role differs, alert them
+      if (selectedRole && userRole && selectedRole !== 'admin' && userRole !== selectedRole) {
+        if (!(['admin', 'moderator', 'content_manager'].includes(userRole) && selectedRole === 'admin')) {
+          console.warn(`Account registered as ${userRole}, selected role was ${selectedRole}`);
+        }
+      }
 
       toast.success('Login successful!');
-      routeUser(data.user.role);
+      routeUser(userRole || selectedRole);
     } catch (err) {
       toast.error(err.response?.data?.message || 'Login failed');
     } finally {
@@ -137,10 +158,36 @@ export default function LoginPage() {
             Enter your credentials to access your account
           </p>
 
+          {/* Role selector */}
+          <div className="mb-5">
+            <label className="block text-xs font-semibold text-slate-500 dark:text-[#B4BFBA] uppercase tracking-wider mb-2">
+              Select Role
+            </label>
+            <div className="grid grid-cols-3 sm:grid-cols-6 gap-1.5 p-1 bg-slate-100 dark:bg-slate-800 rounded-xl">
+              {ROLES.map((r) => {
+                const isSelected = selectedRole === r.id;
+                return (
+                  <button
+                    key={r.id}
+                    type="button"
+                    onClick={() => setSelectedRole(r.id)}
+                    className={`py-2 text-xs font-bold rounded-lg transition-all ${
+                      isSelected
+                        ? 'bg-white dark:bg-[#14223A] text-brand-600 dark:text-[#22c55e] shadow-sm'
+                        : 'text-slate-600 dark:text-[#B4BFBA] hover:text-slate-900 dark:hover:text-white'
+                    }`}
+                  >
+                    {r.label}
+                  </button>
+                );
+              })}
+            </div>
+          </div>
+
           <form onSubmit={handleEmailLogin} className="space-y-4">
             <div>
               <label className="block text-sm font-medium text-slate-700 dark:text-[#B4BFBA] mb-1">
-                Email or Role ID <span className="text-red-500">*</span>
+                Email or {ROLES.find(r => r.id === selectedRole)?.label || ''} ID <span className="text-red-500">*</span>
               </label>
 
               <div className="relative">
@@ -210,7 +257,7 @@ export default function LoginPage() {
               disabled={loading}
               className="w-full py-3 bg-brand-600 text-white rounded-xl font-semibold hover:bg-brand-700 transition disabled:opacity-50"
             >
-              {loading ? 'Signing in...' : 'Sign In with Email or ID'}
+              {loading ? 'Signing in...' : `Sign In as ${ROLES.find(r => r.id === selectedRole)?.label || 'User'}`}
             </button>
           </form>
 

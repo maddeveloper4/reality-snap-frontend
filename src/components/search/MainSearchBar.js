@@ -51,6 +51,7 @@ const PLOT_TYPES = [
 ];
 
 export default function MainSearchBar() {
+  const router = useRouter();
   const { performSearch, results, loading, error } = useSearch();
   const { user } = useAuth();
   const [activeTab, setActiveTab] = useState('buy');
@@ -148,6 +149,14 @@ export default function MainSearchBar() {
     const query = new URLSearchParams();
     if (searchQuery.trim()) query.append('search', searchQuery.trim());
 
+    if (activeTab === 'projects') {
+      const pQuery = new URLSearchParams();
+      if (searchQuery.trim()) pQuery.append('search', searchQuery.trim());
+      if (selectedArea) pQuery.append('locality', selectedArea);
+      router.push(`/projects?${pQuery.toString()}`);
+      return;
+    }
+
     if (activeTab === 'rent') {
       query.append('listingType', 'rent');
     } else if (activeTab === 'lease') {
@@ -231,8 +240,6 @@ export default function MainSearchBar() {
     b.toLowerCase().includes(builderSearchText.toLowerCase())
   );
 
-  const router = useRouter();
-
   const handleClearHistory = async (e) => {
     e.stopPropagation();
     try {
@@ -249,6 +256,12 @@ export default function MainSearchBar() {
     // Since state updates are async, we can just push directly
     const query = new URLSearchParams();
     query.append('search', text);
+    if (activeTab === 'projects') {
+      const pQuery = new URLSearchParams();
+      pQuery.append('search', text);
+      router.push(`/projects?${pQuery.toString()}`);
+      return;
+    }
     if (activeTab === 'rent') query.append('listingType', 'rent');
     else if (activeTab === 'lease') query.append('listingType', 'lease');
     else query.append('listingType', 'sale');
@@ -260,37 +273,37 @@ export default function MainSearchBar() {
   };
 
   return (
-    <div className="w-full max-w-[880px]">
-      <div className="bg-white dark:bg-[#14223A] transition-all duration-300 shadow-[0_8px_30px_rgba(0,0,0,0.12)] p-6 md:p-8 rounded-2xl w-[95%] sm:w-full">
+    <div className="w-full max-w-[880px] mx-auto flex justify-center">
+      <div className="bg-white dark:bg-[#14223A] transition-all duration-300 shadow-[0_8px_30px_rgba(0,0,0,0.12)] p-6 md:p-8 rounded-2xl w-full">
         <div className="flex flex-wrap gap-3">
           <button
             onClick={() => { setActiveTab('buy'); setPropertyType(''); }}
-            className={`px-6 py-2 text-base font-semibold rounded-full transition-colors ${activeTab === 'buy' ? 'bg-[#0E9B00] text-white shadow-sm' : 'bg-slate-100 dark:bg-slate-700 hover:bg-slate-200 dark:hover:bg-slate-600 text-slate-700 dark:text-white'}`}>
+            className={`px-6 py-2 text-base font-bold rounded-full transition-colors ${activeTab === 'buy' ? 'bg-[#0E9B00] text-white shadow-sm' : 'bg-slate-100 dark:bg-slate-700 hover:bg-slate-200 dark:hover:bg-slate-600 text-slate-700 dark:text-white'}`}>
             Buy
           </button>
           <button
             onClick={() => { setActiveTab('rent'); setPropertyType(''); }}
-            className={`px-6 py-2 text-base font-semibold rounded-full transition-colors ${activeTab === 'rent' ? 'bg-[#0E9B00] text-white shadow-sm' : 'bg-slate-100 dark:bg-slate-700 hover:bg-slate-200 dark:hover:bg-slate-600 text-slate-700 dark:text-white'}`}>
+            className={`px-6 py-2 text-base font-bold rounded-full transition-colors ${activeTab === 'rent' ? 'bg-[#0E9B00] text-white shadow-sm' : 'bg-slate-100 dark:bg-slate-700 hover:bg-slate-200 dark:hover:bg-slate-600 text-slate-700 dark:text-white'}`}>
             Rent
           </button>
           <button
             onClick={() => { setActiveTab('lease'); setPropertyType(''); }}
-            className={`px-6 py-2 text-base font-semibold rounded-full transition-colors ${activeTab === 'lease' ? 'bg-[#0E9B00] text-white shadow-sm' : 'bg-slate-100 dark:bg-slate-700 hover:bg-slate-200 dark:hover:bg-slate-600 text-slate-700 dark:text-white'}`}>
+            className={`px-6 py-2 text-base font-bold rounded-full transition-colors ${activeTab === 'lease' ? 'bg-[#0E9B00] text-white shadow-sm' : 'bg-slate-100 dark:bg-slate-700 hover:bg-slate-200 dark:hover:bg-slate-600 text-slate-700 dark:text-white'}`}>
             Lease
           </button>
           <button
             onClick={() => { setActiveTab('commercial'); setPropertyType('commercial'); }}
-            className={`px-6 py-2 text-base font-semibold rounded-full transition-colors ${activeTab === 'commercial' ? 'bg-[#0E9B00] text-white shadow-sm' : 'bg-slate-100 dark:bg-slate-700 hover:bg-slate-200 dark:hover:bg-slate-600 text-slate-700 dark:text-white'}`}>
+            className={`px-6 py-2 text-base font-bold rounded-full transition-colors ${activeTab === 'commercial' ? 'bg-[#0E9B00] text-white shadow-sm' : 'bg-slate-100 dark:bg-slate-700 hover:bg-slate-200 dark:hover:bg-slate-600 text-slate-700 dark:text-white'}`}>
             Commercial
           </button>
-          {/* <button
-            onClick={() => { setActiveTab('new_homes'); setPropertyType(''); }}
-            className={`px-6 py-2 text-base font-semibold rounded-full transition-colors ${activeTab === 'new_homes' ? 'bg-[#0E9B00] text-white shadow-sm' : 'bg-slate-100 dark:bg-slate-700 hover:bg-slate-200 dark:hover:bg-slate-600 text-slate-700 dark:text-white'}`}>
-            New Homes
-          </button> */}
+          <button
+            onClick={() => { setActiveTab('projects'); setPropertyType(''); }}
+            className={`px-6 py-2 text-base font-bold rounded-full transition-colors ${activeTab === 'projects' ? 'bg-[#0E9B00] text-white shadow-sm' : 'bg-slate-100 dark:bg-slate-700 hover:bg-slate-200 dark:hover:bg-slate-600 text-slate-700 dark:text-white'}`}>
+            Projects
+          </button>
           <button
             onClick={() => { setActiveTab('plot_land'); setPropertyType('plot'); }}
-            className={`px-6 py-2 text-base font-semibold rounded-full transition-colors ${activeTab === 'plot_land' ? 'bg-[#0E9B00] text-white shadow-sm' : 'bg-slate-100 dark:bg-slate-700 hover:bg-slate-200 dark:hover:bg-slate-600 text-slate-700 dark:text-white'}`}>
+            className={`px-6 py-2 text-base font-bold rounded-full transition-colors ${activeTab === 'plot_land' ? 'bg-[#0E9B00] text-white shadow-sm' : 'bg-slate-100 dark:bg-slate-700 hover:bg-slate-200 dark:hover:bg-slate-600 text-slate-700 dark:text-white'}`}>
             Plot/Land
           </button>
         </div>

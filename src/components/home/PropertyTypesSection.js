@@ -15,8 +15,8 @@ export default function PropertyTypesSection() {
   ];
 
   return (
-    <div className="py-24 max-w-[1440px] mx-auto px-4 lg:px-20">
-      <div className="mb-12 text-left">
+    <div className="py-10 max-w-[1440px] mx-auto px-4 lg:px-20">
+      <div className="mb-8 text-left">
         <h2 className="text-[36px] font-extrabold leading-[40px] tracking-tight" style={{ color: 'var(--rt-text-primary)' }}>Discover Properties by Type</h2>
       </div>
       

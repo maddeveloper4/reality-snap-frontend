@@ -29,9 +29,9 @@ export default function PopularLocalitiesSection({ hotspots = [] }) {
   });
 
   return (
-    <div className="py-20 px-4" style={{ background: 'var(--rt-bg-page)' }}>
+    <div className="pt-8 pb-14 px-4" style={{ background: 'var(--rt-bg-page)' }}>
       <div className="max-w-[1440px] mx-auto px-4 lg:px-20">
-        <div className="text-left mb-12">
+        <div className="text-left mb-8">
           <h2 className="text-[36px] font-extrabold leading-[40px] tracking-tight" style={{ color: 'var(--rt-text-primary)' }}>Properties by Area</h2>
           <p className="mt-2" style={{ color: 'var(--rt-text-secondary)' }}>Find properties in your preferred areas of Hyderabad</p>
         </div>

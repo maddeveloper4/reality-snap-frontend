@@ -199,7 +199,7 @@ export default function PropertyHero({
                       onClick={() => handleTabClick({ listingType: 'sale', propertyType: '', possessionStatus: '' })}
                       className={`px-5 py-2 text-sm font-bold rounded-full transition-colors ${!isRent && !filters.propertyType && !filters.possessionStatus ? 'bg-[#0E9B00] text-white shadow-sm' : 'bg-slate-100 dark:bg-slate-700 hover:bg-slate-200 text-slate-700 dark:text-[#F5F7F6]'}`}
                     >
-                      Buy
+                      Residential
                     </button>
                     <button
                       onClick={() => handleTabClick({ listingType: 'sale', propertyType: 'commercial', possessionStatus: '' })}
@@ -207,17 +207,17 @@ export default function PropertyHero({
                     >
                       Commercial
                     </button>
-                    {/* <button
-                      onClick={() => handleTabClick({ propertyType: '', possessionStatus: 'ready_to_move' })}
-                      className={`px-5 py-2 text-sm font-bold rounded-full transition-colors ${filters.possessionStatus === 'ready_to_move' ? 'bg-[#0E9B00] text-white shadow-sm' : 'bg-slate-100 dark:bg-slate-700 hover:bg-slate-200 text-slate-700 dark:text-[#F5F7F6]'}`}
-                    >
-                      New Homes
-                    </button> */}
                     <button
                       onClick={() => handleTabClick({ listingType: 'sale', propertyType: 'plot', possessionStatus: '' })}
                       className={`px-5 py-2 text-sm font-bold rounded-full transition-colors ${filters.propertyType === 'plot' || filters.propertyType === 'land' ? 'bg-[#0E9B00] text-white shadow-sm' : 'bg-slate-100 dark:bg-slate-700 hover:bg-slate-200 text-slate-700 dark:text-[#F5F7F6]'}`}
                     >
                       Plot/Land
+                    </button>
+                    <button
+                      onClick={() => handleTabClick({ listingType: 'sale', propertyType: '', possessionStatus: 'new_projects' })}
+                      className={`px-5 py-2 text-sm font-bold rounded-full transition-colors ${!isRent && (filters.possessionStatus === 'new_projects' || filters.possessionStatus === 'under_construction') ? 'bg-[#0E9B00] text-white shadow-sm' : 'bg-slate-100 dark:bg-slate-700 hover:bg-slate-200 text-slate-700 dark:text-[#F5F7F6]'}`}
+                    >
+                      New Projects
                     </button>
                   </>
                 )}

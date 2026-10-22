@@ -146,7 +146,9 @@ export default function VendorVerificationPage() {
                 <form onSubmit={handleSubmit} className="space-y-6">
                   <div className="grid gap-4 md:grid-cols-2">
                     <div>
-                      <label className="mb-2 block text-sm font-medium text-ink-700 dark:text-[#B4BFBA]">Document Type</label>
+                      <label className="mb-2 block text-sm font-medium text-ink-700 dark:text-[#B4BFBA]">
+                        Document Type <span className="text-red-500">*</span>
+                      </label>
                       <select value={docType} onChange={(e) => setDocType(e.target.value)} className="w-full rounded-xl border border-ink-200 bg-white dark:bg-[#14223A] px-4 py-3 text-ink-900 outline-none transition focus:border-brand-500 focus:ring-2 focus:ring-brand-100 dark:border-white/10 dark:bg-[#14223A] dark:text-[#F5F7F6] dark:focus:ring-brand-500/20">
                         <option value="business_registration">Business Registration</option>
                         <option value="aadhaar">Aadhaar</option>
@@ -155,13 +157,17 @@ export default function VendorVerificationPage() {
                       </select>
                     </div>
                     <div>
-                      <label className="mb-2 block text-sm font-medium text-ink-700 dark:text-[#B4BFBA]">Document Number</label>
+                      <label className="mb-2 block text-sm font-medium text-ink-700 dark:text-[#B4BFBA]">
+                        Document Number <span className="text-red-500">*</span>
+                      </label>
                       <input value={docNumberMasked} onChange={(e) => setDocNumberMasked(e.target.value)} placeholder="e.g. XXXX-XXXX-1234" className="w-full rounded-xl border border-ink-200 bg-white dark:bg-[#14223A] px-4 py-3 text-ink-900 outline-none transition placeholder:text-slate-400 focus:border-brand-500 focus:ring-2 focus:ring-brand-100 dark:border-white/10 dark:bg-[#14223A] dark:text-[#F5F7F6] dark:focus:ring-brand-500/20" />
                     </div>
                   </div>
                   <div className="grid gap-4 md:grid-cols-2">
                     <div className="rounded-2xl border border-dashed border-ink-200 bg-slate-50 dark:bg-[#14223A]/50 p-4 dark:border-white/10 dark:bg-[#14223A]/50">
-                      <div className="mb-3 flex items-center gap-2 text-sm font-medium text-ink-700 dark:text-[#B4BFBA]"><FileText size={16} /> Front Document</div>
+                      <div className="mb-3 flex items-center gap-2 text-sm font-medium text-ink-700 dark:text-[#B4BFBA]">
+                        <FileText size={16} /> Front Document <span className="text-red-500">*</span>
+                      </div>
                       <input type="file" accept="image/*,.pdf" onChange={(e) => setFrontFile(e.target.files?.[0] || null)} className="block w-full cursor-pointer text-sm text-ink-600 file:mr-4 file:rounded-full file:border-0 file:bg-brand-600 file:px-4 file:py-2 file:text-sm file:font-semibold file:text-white hover:file:bg-brand-700 dark:text-[#B4BFBA]" />
                       <p className="mt-2 text-xs leading-5 text-slate-500 dark:text-[#B4BFBA]">PNG, JPG or PDF. This is required.</p>
                     </div>

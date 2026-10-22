@@ -133,7 +133,9 @@ export default function BuyerVerificationPage() {
 
                     <div className="grid md:grid-cols-2 gap-6">
                       <div>
-                        <label className="block text-sm font-medium text-slate-700 dark:text-[#B4BFBA] mb-2">ID Type</label>
+                        <label className="block text-sm font-medium text-slate-700 dark:text-[#B4BFBA] mb-2">
+                          ID Type <span className="text-red-500">*</span>
+                        </label>
                         <select 
                           value={form.idType}
                           onChange={(e) => setForm({...form, idType: e.target.value})}
@@ -147,7 +149,9 @@ export default function BuyerVerificationPage() {
                       </div>
 
                       <div>
-                        <label className="block text-sm font-medium text-slate-700 dark:text-[#B4BFBA] mb-2">ID Number</label>
+                        <label className="block text-sm font-medium text-slate-700 dark:text-[#B4BFBA] mb-2">
+                          ID Number <span className="text-red-500">*</span>
+                        </label>
                         <input 
                           type="text" 
                           placeholder="Enter your ID number"
@@ -159,7 +163,9 @@ export default function BuyerVerificationPage() {
                     </div>
 
                     <div>
-                      <label className="block text-sm font-medium text-slate-700 dark:text-[#B4BFBA] mb-2">Upload ID Document (Front & Back)</label>
+                      <label className="block text-sm font-medium text-slate-700 dark:text-[#B4BFBA] mb-2">
+                        Upload ID Document (Front & Back) <span className="text-red-500">*</span>
+                      </label>
                       <div className="border-2 border-dashed border-slate-300 dark:border-white/5 rounded-xl p-8 text-center hover:bg-slate-50 dark:bg-[#14223A]/50 transition-colors">
                         <UploadCloud className="mx-auto h-12 w-12 text-slate-400 mb-3" />
                         <div className="text-sm text-slate-600 dark:text-[#B4BFBA]">

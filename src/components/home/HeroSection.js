@@ -9,9 +9,9 @@ export default function HeroSection() {
         <div className="absolute inset-0 bg-gradient-to-b from-transparent to-slate-900/60"></div>
       </div>
 
-      <div suppressHydrationWarning className="relative z-10 w-full max-w-[1440px] mx-auto px-4 lg:px-[80px] text-white text-left">
-        <h1 suppressHydrationWarning className="text-4xl md:text-[54px] lg:text-[60px] font-black mb-8 drop-shadow-md text-white text-left tracking-tight leading-[1.12]">Find Your Dream Property</h1>
-        <div className="w-full">
+      <div suppressHydrationWarning className="relative z-10 w-full max-w-[1440px] mx-auto px-4 lg:px-[80px] text-white flex flex-col items-center text-center">
+        <h1 suppressHydrationWarning className="text-4xl md:text-[58px] lg:text-[68px] font-black mb-8 drop-shadow-md text-white text-center tracking-tight leading-[1.12]">Find Your Dream Property</h1>
+        <div className="w-full flex justify-center">
           <MainSearchBar />
         </div>
       </div>

@@ -79,7 +79,7 @@ export default function LandingPage() {
       
       <HeroSection />
       {recommendations.length > 0 && <RecommendedForYouSection recommendations={recommendations} />}
-      <MapPreviewSection properties={mapProperties} />
+      {/* <MapPreviewSection properties={mapProperties} /> */}
       <NewDevelopmentsSection properties={newProperties} />
       <PropertyTypesSection />
       <PopularLocalitiesSection hotspots={hotspots} />

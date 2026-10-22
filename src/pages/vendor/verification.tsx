@@ -142,7 +142,9 @@ export default function VendorVerificationPage() {
             <form onSubmit={handleSubmit} className="space-y-6">
               <div className="grid gap-4 md:grid-cols-2">
                 <div>
-                  <label className="mb-2 block text-sm font-medium text-ink-700 dark:text-slate-300">Document Type</label>
+                  <label className="mb-2 block text-sm font-medium text-ink-700 dark:text-slate-300">
+                    Document Type <span className="text-red-500">*</span>
+                  </label>
                   <select
                     value={docType}
                     onChange={(e) => setDocType(e.target.value as KycDocType)}
@@ -156,7 +158,9 @@ export default function VendorVerificationPage() {
                 </div>
 
                 <div>
-                  <label className="mb-2 block text-sm font-medium text-ink-700 dark:text-slate-300">Masked Document Number</label>
+                  <label className="mb-2 block text-sm font-medium text-ink-700 dark:text-slate-300">
+                    Masked Document Number <span className="text-red-500">*</span>
+                  </label>
                   <input
                     value={docNumberMasked}
                     onChange={(e) => setDocNumberMasked(e.target.value)}
@@ -169,7 +173,7 @@ export default function VendorVerificationPage() {
               <div className="grid gap-4 md:grid-cols-2">
                 <div className="rounded-2xl border border-dashed border-ink-200 bg-slate-50 dark:bg-slate-800/50 p-4 dark:border-white/10 dark:bg-ink-900/40">
                   <div className="mb-3 flex items-center gap-2 text-sm font-medium text-ink-700 dark:text-slate-300">
-                    <FileText size={16} /> Front Document
+                    <FileText size={16} /> Front Document <span className="text-red-500">*</span>
                   </div>
                   <input
                     type="file"

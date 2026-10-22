@@ -129,7 +129,10 @@ export default function PropertiesPage() {
     }
 
     const initialListingType = qListingType || (hasLocality ? '' : (filters.listingType || 'sale'));
-    const initialPossession = initialListingType === 'rent' ? '' : (router.query.possessionStatus || '');
+    let initialPossession = initialListingType === 'rent' ? '' : (router.query.possessionStatus || '');
+    if (router.query.tab === 'new_projects' || router.query.tab === 'projects' || router.query.newProjects === 'true') {
+      initialPossession = 'new_projects';
+    }
 
     const initialFilters = {
       ...filters,
@@ -415,6 +418,12 @@ export default function PropertiesPage() {
       return { 
         title: 'Plots & Land', 
         subtitle: 'Find the perfect plot to build your dream home or for secure investment.' 
+      };
+    }
+    if (!isRent && (filters.possessionStatus === 'new_projects' || filters.possessionStatus === 'under_construction')) {
+      return { 
+        title: 'New Projects & Developments', 
+        subtitle: 'Explore newly launched gated communities, luxury projects, and high-growth developments.' 
       };
     }
     if (!isRent && filters.possessionStatus === 'ready_to_move') {

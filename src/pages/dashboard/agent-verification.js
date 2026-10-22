@@ -95,7 +95,9 @@ export default function AgentVerificationPage() {
 
                 <form onSubmit={handleSubmit} className="space-y-5">
                   <div>
-                    <label className="block text-sm font-semibold text-slate-700 dark:text-[#B4BFBA] mb-1.5">Agency Name</label>
+                    <label className="block text-sm font-semibold text-slate-700 dark:text-[#B4BFBA] mb-1.5">
+                      Agency Name <span className="text-red-500">*</span>
+                    </label>
                     <input 
                       type="text" 
                       required
@@ -107,7 +109,9 @@ export default function AgentVerificationPage() {
                   </div>
 
                   <div>
-                    <label className="block text-sm font-semibold text-slate-700 dark:text-[#B4BFBA] mb-1.5">Real Estate License Number (RERA)</label>
+                    <label className="block text-sm font-semibold text-slate-700 dark:text-[#B4BFBA] mb-1.5">
+                      Real Estate License Number (RERA) <span className="text-red-500">*</span>
+                    </label>
                     <input 
                       type="text" 
                       required
@@ -120,7 +124,9 @@ export default function AgentVerificationPage() {
 
                   <div className="grid grid-cols-2 gap-4">
                     <div>
-                      <label className="block text-sm font-semibold text-slate-700 dark:text-[#B4BFBA] mb-1.5">Years of Experience</label>
+                      <label className="block text-sm font-semibold text-slate-700 dark:text-[#B4BFBA] mb-1.5">
+                        Years of Experience <span className="text-red-500">*</span>
+                      </label>
                       <input 
                         type="number" 
                         required
@@ -132,7 +138,9 @@ export default function AgentVerificationPage() {
                       />
                     </div>
                     <div>
-                      <label className="block text-sm font-semibold text-slate-700 dark:text-[#B4BFBA] mb-1.5">Primary City</label>
+                      <label className="block text-sm font-semibold text-slate-700 dark:text-[#B4BFBA] mb-1.5">
+                        Primary City <span className="text-red-500">*</span>
+                      </label>
                       <input 
                         type="text" 
                         required
@@ -145,7 +153,9 @@ export default function AgentVerificationPage() {
                   </div>
 
                   <div>
-                    <label className="block text-sm font-semibold text-slate-700 dark:text-[#B4BFBA] mb-1.5">Operating Localities</label>
+                    <label className="block text-sm font-semibold text-slate-700 dark:text-[#B4BFBA] mb-1.5">
+                      Operating Localities <span className="text-red-500">*</span>
+                    </label>
                     <textarea 
                       required
                       value={form.operatingLocalities} 

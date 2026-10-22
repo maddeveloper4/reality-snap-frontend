@@ -3,6 +3,7 @@ import { Menu, X, Sun, Moon, Bell, User, ChevronDown, LogOut, Settings, Layout, 
 import { useState, useEffect } from 'react';
 
 import Link from 'next/link';
+import { useRouter } from 'next/router';
 import { useAuth } from '@/context/AuthContext';
 import { useLanguage } from '@/context/LanguageContext';
 import { isStaffRole } from '@/utils/rbac';
@@ -54,6 +55,7 @@ function getNavCTA(user) {
 const langLabels = { en: 'EN', te: 'తెలుగు' };
 
 export default function Navbar() {
+  const router = useRouter();
   const { user, logout } = useAuth();
   const { lang, setLang, t } = useLanguage();
   const { theme, setTheme } = useTheme();
@@ -74,6 +76,42 @@ export default function Navbar() {
       fetchNotifications();
     }
   }, [user]);
+
+  const isLinkActive = (href) => {
+    if (!router || !href || href === '#') return false;
+    const currentPath = router.pathname;
+    const currentAsPath = router.asPath || '';
+
+    if (href.includes('?')) {
+      const [base, queryStr] = href.split('?');
+      if (currentPath !== base && !currentAsPath.startsWith(base)) return false;
+      const targetParams = new URLSearchParams(queryStr);
+      let matches = true;
+      targetParams.forEach((val, key) => {
+        if (router.query[key] !== val) matches = false;
+      });
+      return matches;
+    }
+
+    if (href === '/') {
+      return currentPath === '/';
+    }
+
+    return currentPath === href || currentPath.startsWith(`${href}/`);
+  };
+
+  const isExploreActive = () => {
+    const explorePaths = [
+      '/post-requirement',
+      '/compare',
+      '/ai/emi-calculator',
+      '/dashboard/create-listing',
+      '/projects',
+      '/auction',
+      '/magazine',
+    ];
+    return explorePaths.some((p) => isLinkActive(p));
+  };
 
   useEffect(() => {
     if (!socket || !user) return;
@@ -146,9 +184,14 @@ export default function Navbar() {
             <div className="hidden lg:flex items-center gap-1">
               {getNavLinks(user).map((link) => {
                 if (link.key === 'nav.explore') {
+                  const exploreActive = isExploreActive();
                   return (
                     <div key={link.key} className="group relative">
-                      <button className="px-3 py-2 text-sm font-medium text-ink-500 dark:text-[#B4BFBA] hover:text-brand-600 dark:hover:text-brand-400 rounded-lg hover:bg-sand-50 dark:hover:bg-slate-800 transition-colors inline-flex items-center gap-1">
+                      <button className={`px-3 py-2 text-sm font-semibold rounded-lg transition-colors inline-flex items-center gap-1 ${
+                        exploreActive
+                          ? 'text-[#0E9B00] dark:text-[#22c55e] bg-[#ECFCE6] dark:bg-[#0E9B00]/15'
+                          : 'text-ink-500 dark:text-[#B4BFBA] hover:text-[#0E9B00] dark:hover:text-[#22c55e] hover:bg-sand-50 dark:hover:bg-slate-800'
+                      }`}>
                         {link.label || t(link.key)}
                         <ChevronDown size={14} className="group-hover:rotate-180 transition-transform duration-200" />
                       </button>
@@ -160,28 +203,42 @@ export default function Navbar() {
                             { label: 'Compare Properties', href: '/compare' },
                             { label: 'EMI Calculator', href: '/ai/emi-calculator' },
                             { label: 'Sell Property', href: '/dashboard/create-listing' },
-                            { label: 'Projects', href: '/projects' },
+                            { label: 'New Projects', href: '/properties?listingType=sale&possessionStatus=new_projects' },
                             { label: 'Auction', href: '/auction' },
                             { label: 'Digital Magazine', href: '/magazine' },
                             // { label: 'Logo Options', href: '/design/logos' }
-                          ].map(item => (
-                            <Link key={item.label} href={item.href} className={`px-3 py-2 text-sm font-medium rounded-lg transition-colors flex items-center justify-between ${
-                              item.highlight 
-                                ? 'text-[#0E9B00] dark:text-[#0FB500] hover:bg-[#0E9B00]/10 font-semibold' 
-                                : 'text-ink-600 dark:text-[#B4BFBA] hover:text-brand-600 dark:hover:text-[#0FB500] hover:bg-sand-50 dark:hover:bg-[#14223A]'
-                            }`}>
-                              <span>{item.label}</span>
-                              {item.highlight && <span className="text-[10px] uppercase tracking-wider bg-[#0E9B00]/15 text-[#0E9B00] dark:text-[#0FB500] px-1.5 py-0.5 rounded font-bold">New</span>}
-                            </Link>
-                          ))}
+                          ].map(item => {
+                            const activeSub = isLinkActive(item.href);
+                            return (
+                              <Link key={item.label} href={item.href} className={`px-3 py-2 text-sm font-semibold rounded-lg transition-colors flex items-center justify-between ${
+                                activeSub
+                                  ? 'text-[#0E9B00] dark:text-[#22c55e] bg-[#ECFCE6] dark:bg-[#0E9B00]/15'
+                                  : item.highlight 
+                                    ? 'text-[#0E9B00] dark:text-[#0FB500] hover:bg-[#0E9B00]/10' 
+                                    : 'text-ink-600 dark:text-[#B4BFBA] hover:text-[#0E9B00] dark:hover:text-[#22c55e] hover:bg-sand-50 dark:hover:bg-[#14223A]'
+                              }`}>
+                                <span>{item.label}</span>
+                                {item.highlight && <span className="text-[10px] uppercase tracking-wider bg-[#0E9B00]/15 text-[#0E9B00] dark:text-[#0FB500] px-1.5 py-0.5 rounded font-bold">New</span>}
+                              </Link>
+                            );
+                          })}
                         </div>
                       </div>
                     </div>
                   );
                 }
 
+                const active = isLinkActive(link.href);
                 return (
-                  <Link key={link.href} href={link.href} className="px-3 py-2 text-sm font-medium text-ink-500 dark:text-[#B4BFBA] hover:text-brand-600 dark:hover:text-brand-400 rounded-lg hover:bg-sand-50 dark:hover:bg-slate-800 transition-colors">
+                  <Link
+                    key={link.href}
+                    href={link.href}
+                    className={`px-3 py-2 text-sm font-semibold rounded-lg transition-colors ${
+                      active
+                        ? 'text-[#0E9B00] dark:text-[#22c55e] bg-[#ECFCE6] dark:bg-[#0E9B00]/15'
+                        : 'text-ink-500 dark:text-[#B4BFBA] hover:text-[#0E9B00] dark:hover:text-[#22c55e] hover:bg-sand-50 dark:hover:bg-slate-800'
+                    }`}
+                  >
                     {link.label || t(link.key)}
                   </Link>
                 );
@@ -350,9 +407,12 @@ export default function Navbar() {
         <div className="lg:hidden border-t border-[var(--border)] bg-white dark:bg-[#14223A] px-4 py-3 space-y-1">
           {getNavLinks(user).map((link) => {
             if (link.key === 'nav.explore') {
+              const exploreActive = isExploreActive();
               return (
                 <div key={link.key} className="block">
-                  <div className="block px-3 py-2 text-sm font-medium text-ink-500 dark:text-[#B4BFBA]">
+                  <div className={`block px-3 py-2 text-sm font-semibold rounded-lg ${
+                    exploreActive ? 'text-[#0E9B00] dark:text-[#22c55e] bg-[#ECFCE6] dark:bg-[#0E9B00]/15' : 'text-ink-500 dark:text-[#B4BFBA]'
+                  }`}>
                     {link.label || t(link.key)}
                   </div>
                   <div className="pl-6 py-1 space-y-1">
@@ -361,22 +421,44 @@ export default function Navbar() {
                       { label: 'Compare Properties', href: '/compare' },
                       { label: 'EMI Calculator', href: '/ai/emi-calculator' },
                       { label: 'Sell Property', href: '/dashboard/create-listing' },
-                      { label: 'Projects', href: '/projects' },
+                      { label: 'New Projects', href: '/properties?listingType=sale&possessionStatus=new_projects' },
                       { label: 'Auction', href: '/auction' },
                       { label: 'Digital Magazine', href: '/magazine' },
                       // { label: 'Logo Options', href: '/design/logos' }
-                    ].map(item => (
-                      <Link key={item.label} href={item.href} onClick={() => setMobileOpen(false)} className="block px-3 py-1.5 text-xs font-medium text-ink-500 dark:text-[#B4BFBA] hover:text-brand-600 dark:hover:text-brand-400 hover:bg-sand-50 dark:hover:bg-slate-800 rounded-lg transition-colors">
-                        {item.label}
-                      </Link>
-                    ))}
+                    ].map(item => {
+                      const activeSub = isLinkActive(item.href);
+                      return (
+                        <Link
+                          key={item.label}
+                          href={item.href}
+                          onClick={() => setMobileOpen(false)}
+                          className={`block px-3 py-1.5 text-xs font-semibold rounded-lg transition-colors ${
+                            activeSub
+                              ? 'text-[#0E9B00] dark:text-[#22c55e] bg-[#ECFCE6] dark:bg-[#0E9B00]/15'
+                              : 'text-ink-500 dark:text-[#B4BFBA] hover:text-[#0E9B00] dark:hover:text-[#22c55e] hover:bg-sand-50 dark:hover:bg-slate-800'
+                          }`}
+                        >
+                          {item.label}
+                        </Link>
+                      );
+                    })}
                   </div>
                 </div>
               );
             }
 
+            const active = isLinkActive(link.href);
             return (
-              <Link key={link.href} href={link.href} className="block px-3 py-2 text-sm font-medium text-ink-500 dark:text-[#B4BFBA] hover:bg-sand-50 dark:hover:bg-slate-800 rounded-lg" onClick={() => setMobileOpen(false)}>
+              <Link
+                key={link.href}
+                href={link.href}
+                className={`block px-3 py-2 text-sm font-semibold rounded-lg transition-colors ${
+                  active
+                    ? 'text-[#0E9B00] dark:text-[#22c55e] bg-[#ECFCE6] dark:bg-[#0E9B00]/15'
+                    : 'text-ink-500 dark:text-[#B4BFBA] hover:text-[#0E9B00] dark:hover:text-[#22c55e] hover:bg-sand-50 dark:hover:bg-slate-800'
+                }`}
+                onClick={() => setMobileOpen(false)}
+              >
                 {link.label || t(link.key)}
               </Link>
             );
