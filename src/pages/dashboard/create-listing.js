@@ -1310,8 +1310,20 @@ export default function CreateListingPage() {
                     e.target.value = '';
                   }} />
                 </button>
-                {form.priceSheet && <span className="text-sm text-green-600 font-medium flex items-center gap-1"><CheckCircle /> {form.priceSheetName || 'Uploaded'}</span>}
-                {form.priceSheet && <button type="button" onClick={() => { updateForm('priceSheet', ''); updateForm('priceSheetName', ''); }} className="text-xs text-red-500 hover:underline">Remove</button>}
+                {form.priceSheet && (
+                  <div className="flex items-center gap-2">
+                    <span className="text-xs font-semibold text-slate-500 dark:text-[#B4BFBA]">Price Sheet:</span>
+                    <a
+                      href={formatS3DocUrl(form.priceSheet)}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="text-sm text-green-600 hover:text-green-700 font-medium flex items-center gap-1 underline underline-offset-2"
+                    >
+                      <CheckCircle size={15} /> {form.priceSheetName || 'View Price Sheet'}
+                    </a>
+                    <button type="button" onClick={() => { updateForm('priceSheet', ''); updateForm('priceSheetName', ''); }} className="text-xs text-red-500 hover:underline">Remove</button>
+                  </div>
+                )}
               </div>
             </div>
             <div className="grid grid-cols-2 gap-4">
@@ -1352,6 +1364,14 @@ export default function CreateListingPage() {
                 </span>
               </div>
               <div><span className="text-slate-500 dark:text-[#B4BFBA]">Amenities:</span> <span className="font-medium">{form.amenities.length} selected</span></div>
+              {form.priceSheet && (
+                <div>
+                  <span className="text-slate-500 dark:text-[#B4BFBA]">Price Sheet:</span>{' '}
+                  <a href={formatS3DocUrl(form.priceSheet)} target="_blank" rel="noopener noreferrer" className="font-medium text-brand-600 hover:underline">
+                    {form.priceSheetName || 'Attached PDF'}
+                  </a>
+                </div>
+              )}
             </div>
           </div>
         )}

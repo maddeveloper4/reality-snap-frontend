@@ -1126,6 +1126,7 @@ export default function EditListingPage() {
                 </button>
                 {form.priceSheet && (
                   <div className="flex items-center gap-2">
+                    <span className="text-xs font-semibold text-slate-500 dark:text-[#B4BFBA]">Price Sheet:</span>
                     <a
                       href={formatS3DocUrl(form.priceSheet)}
                       target="_blank"
@@ -1177,6 +1178,14 @@ export default function EditListingPage() {
                 </span>
               </div>
               <div><span className="text-slate-500 dark:text-[#B4BFBA]">Amenities:</span> <span className="font-medium">{form.amenities.length} selected</span></div>
+              {form.priceSheet && (
+                <div>
+                  <span className="text-slate-500 dark:text-[#B4BFBA]">Price Sheet:</span>{' '}
+                  <a href={formatS3DocUrl(form.priceSheet)} target="_blank" rel="noopener noreferrer" className="font-medium text-brand-600 hover:underline">
+                    {form.priceSheetName || 'Attached PDF'}
+                  </a>
+                </div>
+              )}
             </div>
           </div>
         )}

@@ -8,6 +8,7 @@ import { propertyAPI, aiAPI, leadAPI, analyticsAPI } from '@/services/api';
 import { useAuth } from '@/context/AuthContext';
 import { formatPrice, formatArea } from '@/utils/cn';
 import toast from 'react-hot-toast';
+import { formatS3DocUrl } from '@/utils/media';
 
 import { HighlightLocationIcon, HighlightLayoutIcon, HighlightLuxuryIcon, HighlightCheckIcon, HighlightShieldIcon, HighlightZapIcon } from '@/components/property/HighlightIcons';
 
@@ -319,22 +320,41 @@ export default function PropertyDetailPage() {
               </div>
 
               {/* Price & Call CTA */}
-              <div className="bg-[#F6FCF6] dark:bg-[#0E9B00]/10 rounded-[20px] px-6 py-5 flex items-center justify-between shadow-[0_4px_20px_rgba(0,0,0,0.05)] border border-[#0E9B00]/10">
+              <div className="bg-[#F6FCF6] dark:bg-[#0E9B00]/10 rounded-[20px] px-6 py-5 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4 shadow-[0_4px_20px_rgba(0,0,0,0.05)] border border-[#0E9B00]/10">
                 <div>
                   <p className="text-[11px] font-bold text-[#626A78] dark:text-slate-300 mb-0.5">Price:</p>
                   <p className="text-[22px] font-extrabold text-[#1D293D] dark:text-white leading-tight">{formatPrice(property.price)}</p>
                 </div>
-                {user?.role !== 'vendor' && user?.role !== 'admin' && (
-                  property.owner?.phone ? (
-                    <a href={`tel:${property.owner.phone}`} className="px-8 py-3.5 bg-[#0E9B00] text-white font-bold text-sm rounded-full shadow-[0_4px_14px_rgba(14,155,0,0.25)] hover:bg-[#0c8a00] transition-colors inline-block">
-                      Call Owner
-                    </a>
-                  ) : (
-                    <button disabled className="px-8 py-3.5 bg-[#0E9B00] opacity-50 text-white font-bold text-sm rounded-full cursor-not-allowed">
-                      Call Owner
-                    </button>
-                  )
-                )}
+                <div className="flex flex-wrap items-center gap-3 w-full sm:w-auto">
+                  {property.priceSheetUrl && (
+                    <div className="flex items-center gap-2">
+                      <span className="text-xs font-bold text-[#626A78] dark:text-slate-300 uppercase tracking-wider whitespace-nowrap">
+                        Price Sheet:
+                      </span>
+                      <a
+                        href={formatS3DocUrl(property.priceSheetUrl)}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        className="px-4 py-2.5 bg-white dark:bg-[#14223A] border-2 border-[#0E9B00] text-[#0E9B00] hover:bg-[#ECFCE6] dark:hover:bg-[#0E9B00]/20 font-bold text-sm rounded-full transition-colors flex items-center gap-2 shadow-sm"
+                        title={property.priceSheetName || 'View Price Sheet PDF'}
+                      >
+                        <FileText size={16} className="shrink-0" />
+                        <span className="truncate max-w-[220px]">{property.priceSheetName || 'View PDF'}</span>
+                      </a>
+                    </div>
+                  )}
+                  {user?.role !== 'vendor' && user?.role !== 'admin' && (
+                    property.owner?.phone ? (
+                      <a href={`tel:${property.owner.phone}`} className="px-8 py-3.5 bg-[#0E9B00] text-white font-bold text-sm rounded-full shadow-[0_4px_14px_rgba(14,155,0,0.25)] hover:bg-[#0c8a00] transition-colors inline-block text-center flex-1 sm:flex-initial">
+                        Call Owner
+                      </a>
+                    ) : (
+                      <button disabled className="px-8 py-3.5 bg-[#0E9B00] opacity-50 text-white font-bold text-sm rounded-full cursor-not-allowed flex-1 sm:flex-initial">
+                        Call Owner
+                      </button>
+                    )
+                  )}
+                </div>
               </div>
 
               {/* Property Highlights & Briefing */}
@@ -390,10 +410,22 @@ export default function PropertyDetailPage() {
                     { label: 'Property Type', value: property.propertyType },
                     { label: 'Listed By', value: property.owner?.role },
                     { label: 'RERA ID', value: property.reraNumber },
-                  ].filter(({ value }) => value != null).map(({ label, value }) => (
-                    <div key={label} className="flex items-center py-4 border-b border-slate-200 dark:border-white/5">
-                      <span className="flex-1 text-[14px] text-[#1D293D] dark:text-slate-300">{label}</span>
-                      <span className="flex-1 text-[14px] font-bold text-[#1D293D] dark:text-white capitalize">{value}</span>
+                    { label: 'Price Sheet', value: property.priceSheetUrl ? (property.priceSheetName || 'Download PDF') : null, isPriceSheet: true, url: property.priceSheetUrl },
+                  ].filter(({ value }) => value != null).map((item) => (
+                    <div key={item.label} className="flex items-center py-4 border-b border-slate-200 dark:border-white/5">
+                      <span className="flex-1 text-[14px] text-[#1D293D] dark:text-slate-300">{item.label}</span>
+                      {item.isPriceSheet ? (
+                        <a
+                          href={formatS3DocUrl(item.url)}
+                          target="_blank"
+                          rel="noopener noreferrer"
+                          className="flex-1 text-[14px] font-bold text-[#0E9B00] hover:underline flex items-center gap-1.5"
+                        >
+                          <FileText size={15} /> {item.value}
+                        </a>
+                      ) : (
+                        <span className="flex-1 text-[14px] font-bold text-[#1D293D] dark:text-white capitalize">{item.value}</span>
+                      )}
                     </div>
                   ))}
                 </div>
@@ -464,6 +496,31 @@ export default function PropertyDetailPage() {
 
               <AiEmiCalculator />
               <AiAffordabilityCalculator />
+
+              {/* Price Sheet PDF Download Card in Sidebar */}
+              {property.priceSheetUrl && (
+                <div className="bg-white dark:bg-[#14223A] rounded-2xl p-4 border border-slate-200 dark:border-white/10 shadow-sm flex items-center justify-between gap-3">
+                  <div className="flex items-center gap-3 overflow-hidden">
+                    <div className="w-10 h-10 rounded-xl bg-emerald-50 dark:bg-emerald-950/40 text-[#0E9B00] flex items-center justify-center shrink-0">
+                      <FileText size={20} />
+                    </div>
+                    <div className="truncate">
+                      <h4 className="text-sm font-bold text-[#1D293D] dark:text-[#F5F7F6] truncate">
+                        {property.priceSheetName || 'Price Sheet'}
+                      </h4>
+                      <p className="text-xs text-[#626A78] dark:text-[#B4BFBA]">Official PDF breakdown</p>
+                    </div>
+                  </div>
+                  <a
+                    href={formatS3DocUrl(property.priceSheetUrl)}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="px-4 py-2 bg-[#0E9B00] hover:bg-[#0c8a00] text-white text-xs font-bold rounded-lg shrink-0 flex items-center gap-1.5 transition-colors shadow-sm"
+                  >
+                    <Download size={14} /> View PDF
+                  </a>
+                </div>
+              )}
 
               {/* Download Brochure Button */}
               <button
