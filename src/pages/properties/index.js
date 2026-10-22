@@ -345,6 +345,24 @@ export default function PropertiesPage() {
     }
     const newFilters = { ...activeFilters, page: 1 };
     setFilters(newFilters);
+
+    // Sync router query with search and filters
+    const nextQuery = { ...router.query };
+    ['search', 'locality', 'propertyType', 'listingType'].forEach((k) => {
+      if (newFilters[k]) {
+        nextQuery[k] = newFilters[k];
+      } else {
+        delete nextQuery[k];
+      }
+    });
+    delete nextQuery.page;
+    lastQueriedRef.current = JSON.stringify(nextQuery);
+    router.replace(
+      { pathname: router.pathname, query: nextQuery },
+      undefined,
+      { shallow: true }
+    );
+
     fetchProperties(newFilters);
   };
 

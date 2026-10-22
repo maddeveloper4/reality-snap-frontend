@@ -224,21 +224,37 @@ export default function PropertyHero({
               </div>
 
               {/* Search row */}
-              <form onSubmit={handleFilter} className="flex flex-col md:flex-row gap-4 relative z-20">
-                <div className="flex-1 flex items-center border border-slate-300 dark:border-white/5 rounded-[12px] h-[53px] relative">
-
+              <form
+                onSubmit={(e) => {
+                  e.preventDefault();
+                  setIsSearchFocused(false);
+                  if (handleFilter) {
+                    handleFilter(e);
+                  }
+                }}
+                className="flex flex-col md:flex-row gap-4 relative z-20"
+              >
+                <div
+                  ref={searchContainerRef}
+                  className={`flex-1 flex items-center border rounded-[12px] h-[53px] relative transition-all duration-200 bg-white dark:bg-[#14223A] ${
+                    isSearchFocused
+                      ? 'border-[#0E9B00] ring-2 ring-[#0E9B00]/30 shadow-sm'
+                      : 'border-slate-300 dark:border-white/10 hover:border-slate-400 dark:hover:border-white/20'
+                  }`}
+                >
                   {/* Property Types Dropdown */}
                   <div ref={dropdownRef} className="relative h-full">
-                    <div
+                    <button
+                      type="button"
                       onClick={() => setShowTypeDropdown(!showTypeDropdown)}
-                      className="flex items-center gap-2 pl-[44px] pr-4 h-full border-r border-slate-300 dark:border-white/5 text-[14px] font-bold text-[#1D293D] dark:text-[#F5F7F6] shrink-0 cursor-pointer hover:bg-slate-50 dark:hover:bg-slate-700/50 rounded-l-[12px] select-none"
+                      className="flex items-center gap-2 pl-4 pr-3.5 h-full border-r border-slate-300 dark:border-white/10 text-[14px] font-bold text-[#1D293D] dark:text-[#F5F7F6] shrink-0 cursor-pointer hover:bg-slate-50 dark:hover:bg-slate-700/50 rounded-l-[11px] select-none transition-colors focus:outline-none"
                     >
-                      <span>{selectedTypeLabel}</span>
-                      <svg className={`transition-transform duration-200 ${showTypeDropdown ? 'rotate-180' : ''}`} width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round"><path d="m6 9 6 6 6-6" /></svg>
-                    </div>
+                      <span className="whitespace-nowrap">{selectedTypeLabel}</span>
+                      <svg className={`transition-transform duration-200 text-slate-500 ${showTypeDropdown ? 'rotate-180' : ''}`} width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round"><path d="m6 9 6 6 6-6" /></svg>
+                    </button>
                     {showTypeDropdown && (
                       <div
-                        className="absolute top-full left-0 mt-2 w-52 bg-white dark:bg-[#14223A] rounded-xl shadow-xl border border-slate-100 dark:border-white/5 py-2 z-[50]"
+                        className="absolute top-full left-0 mt-2 w-56 bg-white dark:bg-[#14223A] rounded-xl shadow-xl border border-slate-200 dark:border-white/10 py-2 z-[60] animate-in fade-in zoom-in-95 duration-100"
                         role="listbox"
                         aria-label="Property Types"
                       >
@@ -251,9 +267,14 @@ export default function PropertyHero({
                               aria-selected={isSelected}
                               key={type.value}
                               onClick={() => {
-                                setFilters({ ...filters, propertyType: type.value });
+                                const newPropertyType = type.value;
+                                setFilters({ ...filters, propertyType: newPropertyType });
                                 setShowTypeDropdown(false);
-                                if (handleTabClick) handleTabClick({ propertyType: type.value });
+                                if (handleTabClick) {
+                                  handleTabClick({ propertyType: newPropertyType });
+                                } else if (handleFilter) {
+                                  handleFilter(null, { ...filters, propertyType: newPropertyType });
+                                }
                               }}
                               className={`w-full text-left px-4 py-2.5 text-sm cursor-pointer transition-colors hover:bg-slate-50 dark:hover:bg-slate-800 ${isSelected ? 'text-[#0E9B00] font-bold bg-[#ECFCE6] dark:bg-[#0E9B00]/10' : 'text-slate-700 dark:text-[#B4BFBA]'}`}
                             >
@@ -266,8 +287,8 @@ export default function PropertyHero({
                   </div>
 
                   {/* Search Input */}
-                  <div ref={searchContainerRef} className="flex-1 flex items-center px-4 relative h-full">
-                    <MapPin className="text-[#999999] mr-3 shrink-0" size={18} />
+                  <div className="flex-1 flex items-center px-4 relative h-full">
+                    <MapPin className="text-[#999999] mr-2.5 shrink-0" size={18} />
                     <input
                       type="text"
                       value={filters.search || filters.locality || ''}
@@ -279,7 +300,7 @@ export default function PropertyHero({
                         }
                       }}
                       placeholder="Search by location, landmark..."
-                      className="w-full h-full bg-transparent text-[14px] focus:outline-none text-[#1D293D] dark:text-[#F5F7F6] placeholder-[#999999]"
+                      className="w-full h-full bg-transparent text-[14px] outline-none border-none focus:outline-none focus:ring-0 text-[#1D293D] dark:text-[#F5F7F6] placeholder-[#999999]"
                     />
                     {(filters.search || filters.locality) && (
                       <button
@@ -290,7 +311,8 @@ export default function PropertyHero({
                           if (handleTabClick) handleTabClick(cleared);
                           else if (handleFilter) handleFilter(null, { ...filters, ...cleared });
                         }}
-                        className="absolute right-3 text-slate-400 hover:text-slate-600 focus:outline-none"
+                        className="absolute right-3 text-slate-400 hover:text-slate-600 focus:outline-none cursor-pointer p-1"
+                        aria-label="Clear search"
                       >
                         <X size={16} />
                       </button>
