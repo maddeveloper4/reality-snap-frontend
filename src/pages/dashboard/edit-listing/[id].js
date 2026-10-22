@@ -492,9 +492,9 @@ export default function EditListingPage() {
           } else if (ps && typeof ps === 'object' && ps.url) {
             ps = ps.url;
           }
-          return (typeof ps === 'string' && ps.trim()) ? normalizeToS3Url(ps.trim()) : undefined;
+          return (typeof ps === 'string' && ps.trim()) ? normalizeToS3Url(ps.trim()) : '';
         })(),
-        priceSheetName: form.priceSheetName || undefined,
+        priceSheetName: form.priceSheet ? (form.priceSheetName || '') : '',
         address: {
           line1: form.address.street?.trim() || undefined,
           street: form.address.street?.trim() || undefined,
