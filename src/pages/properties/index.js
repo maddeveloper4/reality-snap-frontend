@@ -256,6 +256,20 @@ export default function PropertiesPage() {
         }
       }
 
+      // If propertyType is already explicitly filtered and search text is purely a popular category label (e.g. "Apartments in Hyderabad", "Luxury Villas"), clear searchParam so it doesn't overly restrict property title matching
+      if (rest.propertyType && searchParam) {
+        const lowerSearch = searchParam.toLowerCase();
+        if (
+          lowerSearch.includes('apartment') ||
+          lowerSearch.includes('villa') ||
+          lowerSearch.includes('builder floor') ||
+          lowerSearch.includes('plot') ||
+          lowerSearch.includes('commercial')
+        ) {
+          searchParam = undefined;
+        }
+      }
+
       const queryCity = cityParam || (localityParam ? CITY : undefined);
       const params = Object.fromEntries(
         Object.entries({

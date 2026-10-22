@@ -93,7 +93,8 @@ export default function PropertyHero({
 
   const handlePopularSearchSelect = (cat) => {
     setIsSearchFocused(false);
-    let updates = { search: '', locality: '', page: 1 };
+    const labelText = cat.label || cat.query || '';
+    let updates = { search: labelText, locality: '', page: 1 };
     if (cat.type === 'propertyType') {
       const raw = String(cat.query || cat.label || '').toLowerCase();
       let pType = raw.replace(/\s+/g, '_');
@@ -104,7 +105,6 @@ export default function PropertyHero({
       else if (pType.includes('commercial')) pType = 'commercial';
       updates.propertyType = pType;
     } else {
-      updates.search = cat.query || cat.label;
       updates.propertyType = '';
     }
     setFilters({ ...filters, ...updates });
