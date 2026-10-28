@@ -106,16 +106,16 @@ export default function SavedPage() {
   return (
     <div className="bg-white dark:bg-[#14223A] min-h-screen pb-12">
       {/* Hero Section */}
-      <div className="w-full overflow-hidden">
+      <div className="w-full overflow-hidden flex items-center justify-center bg-slate-900">
         <img 
           src="https://real-estate-marketplace-uploads.s3.ap-south-1.amazonaws.com/static-assets/images/banners/hero-banner.png" 
           alt="Skyline Residences - Live Elevated. Life Redefined." 
-          className="w-full h-[700px] object-cover"
+          className="w-full h-auto max-h-[480px] object-cover object-center"
         />
       </div>
 
       {/* Filter Tabs and Main Content */}
-      <div className="w-full px-4 lg:pl-0 lg:pr-[80px] mt-10">
+      <div className="w-full px-4 lg:px-8 mt-10">
         <div className="flex flex-wrap items-center justify-between mb-6 gap-4">
           <div className="flex flex-wrap items-center gap-2">
             {tabs.map(tab => (

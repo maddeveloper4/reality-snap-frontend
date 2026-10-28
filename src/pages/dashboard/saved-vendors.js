@@ -50,15 +50,15 @@ export default function SavedVendorsPage() {
   return (
     <div className="bg-white dark:bg-[#14223A] min-h-screen pb-12">
       {/* Hero Section */}
-      <div className="w-full overflow-hidden">
+      <div className="w-full overflow-hidden flex items-center justify-center bg-slate-900">
         <img 
           src="https://real-estate-marketplace-uploads.s3.ap-south-1.amazonaws.com/static-assets/images/banners/vendors-bg.png" 
           alt="Saved Vendors Banner" 
-          className="w-full h-[300px] md:h-[400px] object-cover"
+          className="w-full h-auto max-h-[360px] object-cover object-center"
         />
       </div>
 
-      <div className="w-full px-4 lg:pl-0 lg:pr-[80px] mt-10">
+      <div className="w-full px-4 lg:px-8 mt-10">
         <h2 className="text-xl font-semibold text-[#1D293D] dark:text-[#F5F7F6] mb-6">{vendors.length} Saved Vendors</h2>
 
         {loading && vendors.length === 0 ? (

@@ -1,5 +1,5 @@
 'use client';
-import { X, GitMerge } from 'lucide-react';
+import { X, Scale } from 'lucide-react';
 import React, { useEffect, useState } from 'react';
 import Link from 'next/link';
 import { useCompare } from '@/context/CompareContext';
@@ -49,7 +49,7 @@ export default function CompareFloatingBar() {
             href={`/compare?ids=${compareIds.join(',')}`}
             className="flex items-center gap-2 px-4 py-2 bg-brand-600 hover:bg-brand-700 text-white rounded-full transition-colors"
           >
-            <GitMerge />
+            <Scale size={16} />
             Compare
           </Link>
           <button

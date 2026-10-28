@@ -484,18 +484,27 @@ export default function VendorsPage() {
 
                     {/* Subcategory */}
                     <div className="border-b border-slate-200 dark:border-white/5 pb-6">
-                      <h3 className="text-[13px] font-bold text-[#1D293D] dark:text-[#F5F7F6] mb-4">Subcategory</h3>
-                      <div className="flex flex-wrap gap-2">
+                      <h3 className="text-[13px] font-bold text-[#1D293D] dark:text-[#F5F7F6] mb-3">Subcategory</h3>
+                      <div className="flex flex-col gap-2">
                         {['Electrical Installation', 'Lighting Installation', 'Solar Solutions', 'CCTV Installation', 'EV Charging Station', 'Generator & Inverter', 'Electrical Maintenance', 'Smart Home Automation'].map(sub => {
                           const isSelected = selectedSubcategories.includes(sub);
                           return (
-                            <span
+                            <label
                               key={sub}
                               onClick={() => setSelectedSubcategories(prev => isSelected ? prev.filter(s => s !== sub) : [...prev, sub])}
-                              className={`px-3 py-1.5 rounded-full text-[10px] font-bold cursor-pointer transition-colors ${isSelected ? 'bg-[#0E9B00] text-white border border-[#0E9B00]' : 'bg-[#F8F9FA] dark:bg-[#14223A] text-[#4B566B] dark:text-[#B4BFBA] border border-[#E6E9ED] dark:border-white/5 hover:border-[#0E9B00]'}`}
+                              className="flex items-center gap-2.5 cursor-pointer group py-0.5 select-none"
                             >
-                              {sub}
-                            </span>
+                              <div className={`w-4 h-4 rounded border-[2px] flex items-center justify-center transition-colors shrink-0 ${isSelected ? 'bg-[#0E9B00] border-[#0E9B00]' : 'border-slate-300 dark:border-slate-600 group-hover:border-[#0E9B00]'}`}>
+                                {isSelected && (
+                                  <svg className="w-2.5 h-2.5 text-white" viewBox="0 0 12 12" fill="none" stroke="currentColor" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round">
+                                    <polyline points="2 6 5 9 10 3" />
+                                  </svg>
+                                )}
+                              </div>
+                              <span className={`text-[12px] font-medium transition-colors ${isSelected ? 'text-[#0E9B00] font-semibold' : 'text-[#4B566B] dark:text-[#B4BFBA] group-hover:text-slate-900 dark:group-hover:text-white'}`}>
+                                {sub}
+                              </span>
+                            </label>
                           );
                         })}
                       </div>

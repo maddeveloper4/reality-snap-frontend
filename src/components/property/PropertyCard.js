@@ -1,4 +1,4 @@
-import { MapPin, Heart, Edit2, Trash2, CheckCircle, GitMerge, Building2 } from 'lucide-react';
+import { MapPin, Heart, Edit2, Trash2, CheckCircle, Scale, Building2 } from 'lucide-react';
 import { useState, useEffect } from 'react';
 import Link from 'next/link';
 import { useAuth } from '@/context/AuthContext';
@@ -222,7 +222,7 @@ export default function PropertyCard({
               title="Compare Property"
               className="grid h-9 w-9 place-items-center rounded-full bg-white dark:bg-[#101D33] text-ink-600 shadow-sm backdrop-blur transition hover:scale-105 hover:text-brand-600 active:scale-95"
             >
-              <GitMerge size={17} className={isCompared ? 'text-brand-500' : ''} />
+              <Scale size={17} className={isCompared ? 'text-brand-500' : ''} />
             </button>
           )}
         </div>

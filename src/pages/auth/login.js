@@ -158,36 +158,10 @@ export default function LoginPage() {
             Enter your credentials to access your account
           </p>
 
-          {/* Role selector */}
-          <div className="mb-5">
-            <label className="block text-xs font-semibold text-slate-500 dark:text-[#B4BFBA] uppercase tracking-wider mb-2">
-              Select Role
-            </label>
-            <div className="grid grid-cols-3 sm:grid-cols-6 gap-1.5 p-1 bg-slate-100 dark:bg-slate-800 rounded-xl">
-              {ROLES.map((r) => {
-                const isSelected = selectedRole === r.id;
-                return (
-                  <button
-                    key={r.id}
-                    type="button"
-                    onClick={() => setSelectedRole(r.id)}
-                    className={`py-2 text-xs font-bold rounded-lg transition-all ${
-                      isSelected
-                        ? 'bg-white dark:bg-[#14223A] text-brand-600 dark:text-[#22c55e] shadow-sm'
-                        : 'text-slate-600 dark:text-[#B4BFBA] hover:text-slate-900 dark:hover:text-white'
-                    }`}
-                  >
-                    {r.label}
-                  </button>
-                );
-              })}
-            </div>
-          </div>
-
           <form onSubmit={handleEmailLogin} className="space-y-4">
             <div>
               <label className="block text-sm font-medium text-slate-700 dark:text-[#B4BFBA] mb-1">
-                Email or {ROLES.find(r => r.id === selectedRole)?.label || ''} ID <span className="text-red-500">*</span>
+                Email or User ID <span className="text-red-500">*</span>
               </label>
 
               <div className="relative">
@@ -198,7 +172,7 @@ export default function LoginPage() {
                   value={email}
                   onChange={(e) => setEmail(e.target.value)}
                   required
-                  placeholder="your@email.com or ID"
+                  placeholder="your@email.com or Account ID"
                   className="w-full pl-10 pr-4 py-3 rounded-xl border border-slate-200 dark:border-white/5 bg-white dark:bg-[var(--card)] text-slate-900 dark:text-[#F5F7F6] focus:ring-2 focus:ring-brand-500 outline-none"
                 />
               </div>
@@ -257,7 +231,7 @@ export default function LoginPage() {
               disabled={loading}
               className="w-full py-3 bg-brand-600 text-white rounded-xl font-semibold hover:bg-brand-700 transition disabled:opacity-50"
             >
-              {loading ? 'Signing in...' : `Sign In as ${ROLES.find(r => r.id === selectedRole)?.label || 'User'}`}
+              {loading ? 'Signing in...' : 'Sign In'}
             </button>
           </form>
 

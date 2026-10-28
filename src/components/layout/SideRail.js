@@ -8,7 +8,6 @@ import { useLanguage } from '@/context/LanguageContext';
 
 import AuctionIcon from '@/components/icons/AuctionIcon';
 import FavoritesIcon from '@/components/icons/FavoritesIcon';
-import MapsIcon from '@/components/icons/MapsIcon';
 import MagazineIcon from '@/components/icons/MagazineIcon';
 
 /**
@@ -21,19 +20,15 @@ export function getRailItems(user) {
 
   const defaultItems = [
     { href: '/properties', key: 'common.search', label: 'Search', icon: Search },
-
     { href: '/auction', key: 'nav.auction', label: 'Auction', icon: AuctionIcon },
     { href: '/saved', key: 'nav.favorites', label: 'Favorites', icon: FavoritesIcon },
-    { href: '/properties?view=map', key: 'nav.maps', label: 'Maps', icon: MapsIcon },
     { href: '/magazine', key: 'nav.magazine', label: 'Magazine', icon: MagazineIcon },
   ];
 
   if (['admin', 'moderator', 'content_manager'].includes(role)) {
     return [
       { href: '/properties', key: 'common.search', label: 'Search', icon: Search },
-
       { href: '/auction', key: 'nav.auction', label: 'Auction', icon: AuctionIcon },
-      { href: '/properties?view=map', key: 'nav.maps', label: 'Maps', icon: MapsIcon },
       { href: '/magazine', key: 'nav.magazine', label: 'Magazine', icon: MagazineIcon },
       { href: '/admin', key: 'nav.adminPanel', label: 'Admin', icon: Shield },
     ];
@@ -44,7 +39,6 @@ export function getRailItems(user) {
       { href: '/dashboard', key: 'nav.dashboard', label: 'Dashboard', icon: Search },
       { href: '/dashboard/listings', key: 'nav.myProperties', label: 'Properties', icon: Compass },
       { href: '/dashboard/leads', key: 'nav.leads', label: 'Leads', icon: FavoritesIcon },
-      { href: '/properties?view=map', key: 'nav.maps', label: 'Maps', icon: MapsIcon },
       { href: '/magazine', key: 'nav.magazine', label: 'Magazine', icon: MagazineIcon },
       { href: '/auction', key: 'nav.auction', label: 'Auction', icon: AuctionIcon },
     ];
@@ -53,9 +47,7 @@ export function getRailItems(user) {
   if (role === 'builder') {
     return [
       { href: '/dashboard', key: 'nav.dashboard', label: 'Dashboard', icon: Search },
-
       { href: '/dashboard/leads', key: 'nav.leads', label: 'Leads', icon: FavoritesIcon },
-      { href: '/properties?view=map', key: 'nav.maps', label: 'Maps', icon: MapsIcon },
       { href: '/magazine', key: 'nav.magazine', label: 'Magazine', icon: MagazineIcon },
       { href: '/auction', key: 'nav.auction', label: 'Auction', icon: AuctionIcon },
     ];

@@ -183,13 +183,19 @@ export default function PropertyHero({
                       onClick={() => handleTabClick({ listingType: 'rent', propertyType: '', possessionStatus: '' })}
                       className={`px-5 py-2 text-sm font-bold rounded-full transition-colors ${isRent && !filters.propertyType && !filters.possessionStatus ? 'bg-[#0E9B00] text-white shadow-sm' : 'bg-slate-100 dark:bg-slate-700 hover:bg-slate-200 text-slate-700 dark:text-[#F5F7F6]'}`}
                     >
-                      Rent
+                      Residential
                     </button>
                     <button
                       onClick={() => handleTabClick({ listingType: 'rent', propertyType: 'commercial', possessionStatus: '' })}
                       className={`px-5 py-2 text-sm font-bold rounded-full transition-colors ${filters.propertyType === 'commercial' ? 'bg-[#0E9B00] text-white shadow-sm' : 'bg-slate-100 dark:bg-slate-700 hover:bg-slate-200 text-slate-700 dark:text-[#F5F7F6]'}`}
                     >
                       Commercial
+                    </button>
+                    <button
+                      onClick={() => handleTabClick({ listingType: 'rent', propertyType: 'plot', possessionStatus: '' })}
+                      className={`px-5 py-2 text-sm font-bold rounded-full transition-colors ${filters.propertyType === 'plot' || filters.propertyType === 'land' ? 'bg-[#0E9B00] text-white shadow-sm' : 'bg-slate-100 dark:bg-slate-700 hover:bg-slate-200 text-slate-700 dark:text-[#F5F7F6]'}`}
+                    >
+                      Plot/Land
                     </button>
                   </>
                 ) : (

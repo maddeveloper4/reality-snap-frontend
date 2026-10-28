@@ -13,25 +13,8 @@ import { notificationAPI } from '@/services/api';
 
 import Logo from '@/components/layout/Logo';
 
-// Dynamic Top-bar links based on role (per the 05 Jun design draft and roles.md).
+// Top-bar links (consistent for all users with Explore dropdown containing Auction, New Projects, etc.)
 function getNavLinks(user) {
-  const role = user?.role || 'buyer';
-
-  // Admins get management links
-  if (isStaffRole(user)) {
-    return [
-      { href: '/properties?listingType=sale', key: 'nav.buy', label: 'Buy' },
-      { href: '/properties?listingType=rent', key: 'nav.rent', label: 'Rent' },
-      { href: '/builders', key: 'nav.builders', label: 'Builders' },
-      { href: '/brokers', key: 'nav.brokers', label: 'Agents' },
-      { href: '/vendors', key: 'nav.vendors', label: 'Vendors' },
-      { href: '/auction', key: 'nav.auction', label: 'Auction' },
-    ];
-  }
-
-  // All other roles (buyer, seller, vendor, builder) use the DashboardSidebar 
-  // for their specific management tools. The top navbar should remain consistent 
-  // and strictly serve as global marketplace navigation.
   return [
     { href: '/properties?listingType=sale', key: 'nav.buy', label: 'Buy' },
     { href: '/properties?listingType=rent', key: 'nav.rent', label: 'Rent' },

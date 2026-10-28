@@ -1,4 +1,4 @@
-import { Home, X, Check, GitMerge } from 'lucide-react';
+import { Home, X, Check, Scale } from 'lucide-react';
 import { useState, useEffect, useMemo } from 'react';
 import { useRouter } from 'next/router';
 import Link from 'next/link';
@@ -101,7 +101,7 @@ export default function ComparePage() {
   return (
     <div className="max-w-6xl mx-auto px-4 py-8">
       <div className="flex items-center gap-2 mb-1">
-        <GitMerge className="text-brand-600" />
+        <Scale className="text-brand-600" />
         <h1 className="text-2xl font-bold text-slate-900 dark:text-[#F5F7F6]">Property Comparison</h1>
       </div>
       <p className="text-slate-500 dark:text-[#B4BFBA] text-sm mb-6">Select up to 3 properties to compare side by side.</p>
@@ -111,7 +111,7 @@ export default function ComparePage() {
       ) : pool.length === 0 ? (
         <div className="text-center py-20">
           <div className="w-16 h-16 rounded-full bg-brand-50 dark:bg-brand-900/30 text-brand-600 flex items-center justify-center mx-auto mb-4">
-            <GitMerge size={28} />
+            <Scale size={28} />
           </div>
           <h3 className="text-lg font-medium text-slate-700 dark:text-[#B4BFBA]">Nothing to compare yet</h3>
           <p className="text-slate-500 dark:text-[#B4BFBA] mt-1 mb-6">Save a few properties, then come back to compare them here.</p>

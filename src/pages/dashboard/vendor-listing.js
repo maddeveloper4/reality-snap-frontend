@@ -406,46 +406,6 @@ export default function VendorListingPage() {
 
   if (authLoading || !user || user.role !== 'vendor') return null;
 
-  if (kycStatus !== 'approved') {
-    return (
-      <div className="min-h-screen bg-slate-50 dark:bg-[var(--background)]">
-        <div className="flex flex-col lg:flex-row gap-8 px-4 lg:px-8 py-8 max-w-7xl mx-auto">
-
-          <main className="flex-1 min-w-0">
-            <div className="max-w-3xl mx-auto bg-white dark:bg-[#14223A] rounded-xl border border-slate-200 dark:border-white/5 p-8">
-              <h1 className="text-2xl font-bold text-slate-900 dark:text-[#F5F7F6] mb-3">Vendor KYC Required</h1>
-              <p className="text-slate-600 dark:text-[#B4BFBA] mb-6">
-                You need an approved verification record before creating vendor listings.
-              </p>
-              <div className="rounded-lg border border-amber-200 bg-amber-50 dark:border-amber-900/40 dark:bg-amber-900/20 p-4 text-sm text-amber-900 dark:text-amber-100 mb-6">
-                Current status: <span className="font-semibold capitalize">{kycStatus}</span>
-              </div>
-              <p className="text-sm text-slate-500 dark:text-[#B4BFBA]">
-                Submit your verification documents from the verification flow, then return here once approved.
-              </p>
-              <div className="mt-6 flex flex-wrap gap-3">
-                <button
-                  type="button"
-                  onClick={() => router.push('/dashboard/vendor-verification')}
-                  className="inline-flex items-center gap-2 rounded-full bg-brand-600 px-5 py-3 text-sm font-semibold text-white shadow-sm transition hover:bg-brand-700"
-                >
-                  <Shield size={16} /> Go to Verification
-                </button>
-                <button
-                  type="button"
-                  onClick={() => router.push('/dashboard')}
-                  className="inline-flex items-center gap-2 rounded-full border border-ink-200 px-5 py-3 text-sm font-semibold text-ink-700 transition hover:bg-slate-50 dark:border-white/10 dark:text-[#F5F7F6] dark:hover:bg-white/5"
-                >
-                  <ArrowLeft size={16} /> Back to Dashboard
-                </button>
-              </div>
-            </div>
-          </main>
-        </div>
-      </div>
-    );
-  }
-
   return (
     <div className="min-h-screen bg-slate-50 dark:bg-[var(--background)]">
       <div className="flex flex-col lg:flex-row gap-8 px-4 lg:px-8 py-8 max-w-7xl mx-auto">

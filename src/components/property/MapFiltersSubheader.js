@@ -84,7 +84,7 @@ export default function MapFiltersSubheader({
             <div className="flex justify-between items-center mb-8">
               <span className="text-[14px] font-bold text-[#1D293D] dark:text-[#F5F7F6]">Price</span>
               <span className="text-[15px] font-bold text-[#1D293D] dark:text-[#F5F7F6]">
-                ₹{(Number(filters.minPrice || 0) / 100000).toFixed(1)} L - {Number(filters.maxPrice || 150000000) >= 150000000 ? '₹15.0 Cr+' : `₹${(Number(filters.maxPrice) / 10000000).toFixed(1)} Cr`}
+                ₹{(Number(filters.minPrice || 0) / 100000).toFixed(1)} L - {Number(filters.maxPrice || 200000000) >= 200000000 ? '₹20.0 Cr+' : `₹${(Number(filters.maxPrice) / 10000000).toFixed(1)} Cr`}
               </span>
             </div>
 
@@ -95,34 +95,34 @@ export default function MapFiltersSubheader({
               <div 
                 className="absolute h-[3px] bg-[#1E2B5B] rounded-full"
                 style={{
-                  left: `calc(0.5rem + ${((Number(filters.minPrice || 0)) / 150000000) * 100}%)`,
-                  right: `calc(0.5rem + ${100 - ((Number(filters.maxPrice || 150000000)) / 150000000) * 100}%)`
+                  left: `calc(0.5rem + ${((Number(filters.minPrice || 0)) / 200000000) * 100}%)`,
+                  right: `calc(0.5rem + ${100 - ((Number(filters.maxPrice || 200000000)) / 200000000) * 100}%)`
                 }}
               ></div>
 
               <input 
                 type="range" 
                 min="0" 
-                max="150000000" 
+                max="200000000" 
                 step="1000000"
                 value={filters.minPrice || 0} 
-                onChange={(e) => setFilters({...filters, minPrice: Math.min(Number(e.target.value), Number(filters.maxPrice || 150000000) - 1000000)})}
-                className={`absolute left-2 right-2 h-6 w-[calc(100%-1rem)] appearance-none bg-transparent cursor-pointer pointer-events-none ${Number(filters.minPrice || 0) > 140000000 ? 'z-50' : 'z-40'} custom-range-slider`} 
+                onChange={(e) => setFilters({...filters, minPrice: Math.min(Number(e.target.value), Number(filters.maxPrice || 200000000) - 1000000)})}
+                className={`absolute left-2 right-2 h-6 w-[calc(100%-1rem)] appearance-none bg-transparent cursor-pointer pointer-events-none ${Number(filters.minPrice || 0) > 190000000 ? 'z-50' : 'z-40'} custom-range-slider`} 
               />
               <input 
                 type="range" 
                 min="0" 
-                max="150000000" 
+                max="200000000" 
                 step="1000000"
-                value={filters.maxPrice || 150000000} 
+                value={filters.maxPrice || 200000000} 
                 onChange={(e) => setFilters({...filters, maxPrice: Math.max(Number(e.target.value), Number(filters.minPrice || 0) + 1000000)})}
-                className={`absolute left-2 right-2 h-6 w-[calc(100%-1rem)] appearance-none bg-transparent cursor-pointer pointer-events-none ${Number(filters.minPrice || 0) > 140000000 ? 'z-40' : 'z-30'} custom-range-slider`} 
+                className={`absolute left-2 right-2 h-6 w-[calc(100%-1rem)] appearance-none bg-transparent cursor-pointer pointer-events-none ${Number(filters.minPrice || 0) > 190000000 ? 'z-40' : 'z-30'} custom-range-slider`} 
               />
 
               {/* Min price handle */}
               <div 
                 className="absolute w-[24px] h-[24px] bg-[#1E2B5B] rounded-full text-white flex items-center justify-center shadow-lg border-2 border-white pointer-events-none z-10 transform -translate-x-1/2"
-                style={{ left: `calc(0.5rem + ${((Number(filters.minPrice || 0)) / 150000000) * 100}%)` }}
+                style={{ left: `calc(0.5rem + ${((Number(filters.minPrice || 0)) / 200000000) * 100}%)` }}
               >
                 <span className="text-[10px] font-bold tracking-tighter">&lt;&gt;</span>
               </div>
@@ -130,7 +130,7 @@ export default function MapFiltersSubheader({
               {/* Max price handle */}
               <div 
                 className="absolute w-[24px] h-[24px] bg-[#1E2B5B] rounded-full text-white flex items-center justify-center shadow-lg border-2 border-white pointer-events-none z-10 transform translate-x-1/2"
-                style={{ right: `calc(0.5rem + ${100 - ((Number(filters.maxPrice || 150000000)) / 150000000) * 100}%)` }}
+                style={{ right: `calc(0.5rem + ${100 - ((Number(filters.maxPrice || 200000000)) / 200000000) * 100}%)` }}
               >
                 <span className="text-[10px] font-bold tracking-tighter">&lt;&gt;</span>
               </div>

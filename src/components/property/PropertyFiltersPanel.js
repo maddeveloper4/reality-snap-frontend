@@ -128,8 +128,62 @@ export default function PropertyFiltersPanel({ filters, setFilters, handleFilter
 
         {/* Price Range */}
         <div className="px-5 py-4 border-b border-slate-100 dark:border-white/5">
-          <p className="text-[11px] font-extrabold text-[#1D293D] dark:text-[#B4BFBA] uppercase tracking-wider mb-3">Price Range</p>
-          <div className="flex gap-2">
+          <div className="flex justify-between items-center mb-3">
+            <p className="text-[11px] font-extrabold text-[#1D293D] dark:text-[#B4BFBA] uppercase tracking-wider">Price Range</p>
+            <span className="text-[11px] font-bold text-[#0E9B00]">
+              {Number(filters.minPrice || 0) === 0 && (!filters.maxPrice || Number(filters.maxPrice) >= 200000000)
+                ? 'Any Price'
+                : `₹${(Number(filters.minPrice || 0) / 100000).toFixed(1)}L - ${Number(filters.maxPrice || 200000000) >= 200000000 ? '₹20Cr+' : `₹${(Number(filters.maxPrice) / 10000000).toFixed(1)}Cr`}`}
+            </span>
+          </div>
+
+          <div className="relative h-8 flex items-center justify-center my-3 px-1">
+            <div className="absolute left-1 right-1 h-[3px] bg-[#E5E7EB] dark:bg-white/10 rounded-full"></div>
+            <div 
+              className="absolute h-[3px] bg-[#0E9B00] rounded-full"
+              style={{
+                left: `calc(0.25rem + ${((Number(filters.minPrice || 0)) / 200000000) * 100}%)`,
+                right: `calc(0.25rem + ${100 - ((Number(filters.maxPrice || 200000000)) / 200000000) * 100}%)`
+              }}
+            ></div>
+
+            <input 
+              type="range" 
+              min="0" 
+              max="200000000" 
+              step="500000"
+              value={filters.minPrice || 0} 
+              onChange={(e) => setFilters({...filters, minPrice: Math.min(Number(e.target.value), Number(filters.maxPrice || 200000000) - 500000)})}
+              className={`absolute left-1 right-1 h-5 w-[calc(100%-0.5rem)] appearance-none bg-transparent cursor-pointer pointer-events-none ${Number(filters.minPrice || 0) > 190000000 ? 'z-50' : 'z-40'} custom-range-slider`} 
+            />
+            <input 
+              type="range" 
+              min="0" 
+              max="200000000" 
+              step="500000"
+              value={filters.maxPrice || 200000000} 
+              onChange={(e) => setFilters({...filters, maxPrice: Math.max(Number(e.target.value), Number(filters.minPrice || 0) + 500000)})}
+              className={`absolute left-1 right-1 h-5 w-[calc(100%-0.5rem)] appearance-none bg-transparent cursor-pointer pointer-events-none ${Number(filters.minPrice || 0) > 190000000 ? 'z-40' : 'z-30'} custom-range-slider`} 
+            />
+
+            {/* Min Price Handle Icon */}
+            <div 
+              className="absolute w-4 h-4 bg-white border-2 border-[#0E9B00] rounded-full shadow-md pointer-events-none z-30 transform -translate-x-1/2 flex items-center justify-center"
+              style={{ left: `calc(0.25rem + ${((Number(filters.minPrice || 0)) / 200000000) * 100}%)` }}
+            >
+              <div className="w-1.5 h-1.5 rounded-full bg-[#0E9B00]"></div>
+            </div>
+
+            {/* Max Price Handle Icon */}
+            <div 
+              className="absolute w-4 h-4 bg-white border-2 border-[#0E9B00] rounded-full shadow-md pointer-events-none z-30 transform translate-x-1/2 flex items-center justify-center"
+              style={{ right: `calc(0.25rem + ${100 - ((Number(filters.maxPrice || 200000000)) / 200000000) * 100}%)` }}
+            >
+              <div className="w-1.5 h-1.5 rounded-full bg-[#0E9B00]"></div>
+            </div>
+          </div>
+
+          <div className="flex gap-2 mt-2">
             <input
               type="number"
               min="0"
@@ -139,8 +193,8 @@ export default function PropertyFiltersPanel({ filters, setFilters, handleFilter
                 if (val !== '' && Number(val) < 0) return;
                 setFilters({ ...filters, minPrice: val });
               }}
-              placeholder="Min"
-              className="w-1/2 px-3 py-2 rounded-lg border border-slate-200 dark:border-white/5 bg-slate-50 dark:bg-[#14223A] text-[12px] focus:outline-none focus:border-[#0E9B00]"
+              placeholder="Min ₹"
+              className="w-1/2 px-2.5 py-1.5 rounded-lg border border-slate-200 dark:border-white/5 bg-slate-50 dark:bg-[#14223A] text-[11px] focus:outline-none focus:border-[#0E9B00]"
             />
             <input
               type="number"
@@ -151,12 +205,8 @@ export default function PropertyFiltersPanel({ filters, setFilters, handleFilter
                 if (val !== '' && Number(val) < 0) return;
                 setFilters({ ...filters, maxPrice: val });
               }}
-              placeholder="Max"
-              className={`w-1/2 px-3 py-2 rounded-lg border bg-slate-50 dark:bg-[#14223A] text-[12px] focus:outline-none ${
-                filters.minPrice !== '' && filters.maxPrice !== '' && Number(filters.maxPrice) < Number(filters.minPrice)
-                  ? 'border-red-500 focus:border-red-500'
-                  : 'border-slate-200 dark:border-white/5 focus:border-[#0E9B00]'
-              }`}
+              placeholder="Max ₹"
+              className="w-1/2 px-2.5 py-1.5 rounded-lg border border-slate-200 dark:border-white/5 bg-slate-50 dark:bg-[#14223A] text-[11px] focus:outline-none focus:border-[#0E9B00]"
             />
           </div>
           {filters.minPrice !== '' && filters.maxPrice !== '' && Number(filters.maxPrice) < Number(filters.minPrice) && (
