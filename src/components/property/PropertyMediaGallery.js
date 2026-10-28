@@ -1,4 +1,4 @@
-import { ArrowLeft, ArrowRight, Box, Compass, Home } from 'lucide-react';
+import { ArrowLeft, ArrowRight, Box, Compass, Home, FileText, ExternalLink } from 'lucide-react';
 import React from 'react';
 import { getImageUrl } from '@/utils/media';
 
@@ -6,15 +6,38 @@ export default function PropertyMediaGallery({ property, activeImageIndex, setAc
   const currentItem = property?.media?.[activeImageIndex];
   const currentUrl = getImageUrl(typeof currentItem === 'string' ? currentItem : currentItem?.url);
   const isCurrentVideo = currentItem?.type === 'video' || (currentUrl && currentUrl.match(/\.(mp4|webm|mov|m4v|ogg|mkv)$/i));
+  const isCurrentPdf = currentItem?.type === 'document' || (currentUrl && currentUrl.match(/\.pdf$/i));
+
+  const pdfDocs = property?.media?.filter(m => m.type === 'document' || (getImageUrl(typeof m === 'string' ? m : m?.url) || '').match(/\.pdf$/i)) || [];
 
   return (
     <div className="mb-8">
-      {/* Main image/video/3D */}
+      {/* Main image/video/3D/PDF */}
       <div className="w-full h-[400px] md:h-[500px] rounded-[24px] overflow-hidden relative cursor-pointer shadow-sm mb-6 bg-slate-100 dark:bg-[#14223A]">
         {activeMediaTab === '3d' && property.virtualTourUrl ? (
           <iframe src={property.virtualTourUrl} className="w-full h-full border-0" allowFullScreen allow="vr" />
         ) : property.media?.length > 0 ? (
-          isCurrentVideo ? (
+          isCurrentPdf ? (
+            <div className="w-full h-full flex flex-col items-center justify-center p-8 bg-slate-50 dark:bg-[#14223A] border border-slate-100 dark:border-white/5 text-center transition-colors">
+              <div className="w-20 h-20 rounded-2xl bg-emerald-50 dark:bg-emerald-950/40 border border-emerald-100 dark:border-emerald-800/30 text-[#0E9B00] flex items-center justify-center mb-4 shadow-sm">
+                <FileText size={40} />
+              </div>
+              <h3 className="text-lg md:text-xl font-extrabold text-[#1D293D] dark:text-[#F5F7F6] mb-1.5 truncate max-w-lg">
+                {currentItem?.caption || 'Property PDF Document'}
+              </h3>
+              <p className="text-xs md:text-sm text-[#626A78] dark:text-[#B4BFBA] mb-6 max-w-md">
+                Official uploaded property brochure / document. You can open and view it in a new tab.
+              </p>
+              <a
+                href={currentUrl}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="inline-flex items-center gap-2 px-6 py-3 bg-[#0E9B00] hover:bg-[#0c8a00] text-white rounded-xl font-bold text-xs md:text-sm transition-all shadow-sm hover:shadow-md cursor-pointer"
+              >
+                <ExternalLink size={16} /> Open & View PDF in New Tab
+              </a>
+            </div>
+          ) : isCurrentVideo ? (
             <video src={currentUrl} controls className="w-full h-full object-cover bg-black" />
           ) : (
             <img
@@ -39,12 +62,12 @@ export default function PropertyMediaGallery({ property, activeImageIndex, setAc
         <div
           onClick={() => {
             setActiveMediaTab('photos');
-            const firstPhoto = property.media?.findIndex(m => m.type === 'image' || !m.url?.match(/\.(mp4|webm|mov|m4v|ogg|mkv)$/i));
+            const firstPhoto = property.media?.findIndex(m => m.type !== 'video' && m.type !== 'document' && !m.url?.match(/\.(mp4|webm|mov|m4v|ogg|mkv|pdf)$/i));
             if (firstPhoto !== -1 && firstPhoto !== undefined) setActiveImageIndex(firstPhoto);
           }}
           className={`flex items-center gap-2 text-[13px] font-extrabold pb-3 cursor-pointer transition-colors ${activeMediaTab === 'photos' ? 'text-[#1D293D] dark:text-[#F5F7F6] border-b-[3px] border-[#1D293D] dark:border-[#F5F7F6]' : 'text-[#626A78] dark:text-[#B4BFBA] hover:text-[#1D293D] dark:hover:text-[#F5F7F6]'}`}
         >
-          <Box size={16} /> Photos ({property.media?.filter(m => m.type === 'image' || !m.url?.match(/\.(mp4|webm|mov|m4v|ogg|mkv)$/i)).length || 0})
+          <Box size={16} /> Photos ({property.media?.filter(m => m.type !== 'video' && m.type !== 'document' && !m.url?.match(/\.(mp4|webm|mov|m4v|ogg|mkv|pdf)$/i)).length || 0})
         </div>
         <div
           onClick={() => {
@@ -56,6 +79,18 @@ export default function PropertyMediaGallery({ property, activeImageIndex, setAc
         >
           <Box size={16} /> Video ({property.media?.filter(m => m.type === 'video' || m.url?.match(/\.(mp4|webm|mov|m4v|ogg|mkv)$/i)).length || 0})
         </div>
+        {pdfDocs.length > 0 && (
+          <div
+            onClick={() => {
+              setActiveMediaTab('documents');
+              const firstPdf = property.media?.findIndex(m => m.type === 'document' || m.url?.match(/\.pdf$/i));
+              if (firstPdf !== -1 && firstPdf !== undefined) setActiveImageIndex(firstPdf);
+            }}
+            className={`flex items-center gap-2 text-[13px] font-extrabold pb-3 cursor-pointer transition-colors ${activeMediaTab === 'documents' ? 'text-[#1D293D] dark:text-[#F5F7F6] border-b-[3px] border-[#1D293D] dark:border-[#F5F7F6]' : 'text-[#626A78] dark:text-[#B4BFBA] hover:text-[#1D293D] dark:hover:text-[#F5F7F6]'}`}
+          >
+            <FileText size={16} /> Documents ({pdfDocs.length})
+          </div>
+        )}
         {property.virtualTourUrl && (
           <div
             onClick={() => setActiveMediaTab('3d')}
@@ -68,11 +103,12 @@ export default function PropertyMediaGallery({ property, activeImageIndex, setAc
 
       {/* Thumbnail Carousel */}
       {(() => {
-        const tabMedia = property.media?.filter((img) =>
-          activeMediaTab === 'photos'
-            ? img.type === 'image' || !img.url?.match(/\.(mp4|webm|mov|m4v|ogg|mkv)$/i)
-            : img.type === 'video' || img.url?.match(/\.(mp4|webm|mov|m4v|ogg|mkv)$/i)
-        ) || [];
+        const tabMedia = property.media?.filter((img) => {
+          const imgUrl = getImageUrl(typeof img === 'string' ? img : img?.url) || '';
+          if (activeMediaTab === 'documents') return img.type === 'document' || imgUrl.match(/\.pdf$/i);
+          if (activeMediaTab === 'videos') return img.type === 'video' || imgUrl.match(/\.(mp4|webm|mov|m4v|ogg|mkv)$/i);
+          return img.type !== 'video' && img.type !== 'document' && !imgUrl.match(/\.(mp4|webm|mov|m4v|ogg|mkv|pdf)$/i);
+        }) || [];
         if (tabMedia.length === 0) return null;
         return (
           <div className="relative flex items-center">
@@ -90,13 +126,19 @@ export default function PropertyMediaGallery({ property, activeImageIndex, setAc
                 const originalIdx = property.media.findIndex(m => (m?.url || m) === (img?.url || img));
                 const isActive = originalIdx === activeImageIndex;
                 const isVideo = img?.type === 'video' || (imgUrl && imgUrl.match(/\.(mp4|webm|mov|m4v|ogg|mkv)$/i));
+                const isPdf = img?.type === 'document' || (imgUrl && imgUrl.match(/\.pdf$/i));
                 return (
                   <div
                     key={idx}
                     className={`shrink-0 w-20 h-20 sm:w-24 sm:h-24 md:w-[160px] md:h-[86px] rounded-[12px] md:rounded-[16px] overflow-hidden relative cursor-pointer shadow-sm group border-[2px] sm:border-[3px] transition-all snap-center ${isActive ? 'border-[#1D293D] dark:border-[#a3baf9] scale-105' : 'border-transparent'}`}
                     onClick={() => { if (originalIdx !== -1) setActiveImageIndex(originalIdx); }}
                   >
-                    {isVideo ? (
+                    {isPdf ? (
+                      <div className="w-full h-full flex flex-col items-center justify-center p-2 bg-emerald-50 dark:bg-emerald-950/40 text-[#0E9B00] border border-emerald-100 dark:border-emerald-900/30">
+                        <FileText size={24} />
+                        <span className="text-[10px] font-bold mt-1 truncate max-w-[90px] text-[#1D293D] dark:text-[#F5F7F6]">{img.caption || 'PDF Document'}</span>
+                      </div>
+                    ) : isVideo ? (
                       <>
                         <video src={imgUrl} className={`w-full h-full object-cover ${isActive ? 'opacity-100' : 'opacity-80 group-hover:opacity-100'}`} />
                         <div className="absolute inset-0 flex items-center justify-center bg-black/20">
