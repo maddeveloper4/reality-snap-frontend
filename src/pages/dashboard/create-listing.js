@@ -273,7 +273,7 @@ export default function CreateListingPage() {
   const handleFileUpload = async (files) => {
     const validImages = [];
     const validVideos = [];
-    const allowedImageTypes = ['image/jpeg', 'image/png', 'image/webp'];
+    const allowedImageTypes = ['image/jpeg', 'image/png', 'image/webp', 'application/pdf'];
     const allowedVideoTypes = ['video/mp4'];
 
     const MAX_IMAGE_SIZE = Number(process.env.NEXT_PUBLIC_MAX_FILE_SIZE_MB || 10) * 1024 * 1024;
@@ -284,7 +284,7 @@ export default function CreateListingPage() {
     for (const file of files) {
       if (allowedImageTypes.includes(file.type)) {
         if (file.size > MAX_IMAGE_SIZE) {
-          const msg = `Image "${file.name}" exceeds the ${process.env.NEXT_PUBLIC_MAX_FILE_SIZE_MB || 10}MB size limit.`;
+          const msg = `File "${file.name}" exceeds the ${process.env.NEXT_PUBLIC_MAX_FILE_SIZE_MB || 10}MB size limit.`;
           setMediaUploadError(msg);
           toast.error(msg, { duration: 6000 });
         } else {
@@ -301,7 +301,7 @@ export default function CreateListingPage() {
         }
       }
       else {
-        const msg = `File "${file.name}" has an unsupported format (${file.type || 'unknown'}). Only JPG, PNG, WEBP, and MP4 are accepted.`;
+        const msg = `File "${file.name}" has an unsupported format (${file.type || 'unknown'}). JPG, PNG, WEBP, PDF, and MP4 are accepted.`;
         setMediaUploadError(msg);
         toast.error(msg, { duration: 6000 });
       }
@@ -322,7 +322,7 @@ export default function CreateListingPage() {
     }
 
     if (validImages.length > 0) {
-      const toastId = toast.loading(`Uploading ${validImages.length} image(s)...`);
+      const toastId = toast.loading(`Uploading ${validImages.length} file(s)...`);
       try {
         const BATCH_SIZE = 3;
         const allUploadedUrls = [];
@@ -337,21 +337,25 @@ export default function CreateListingPage() {
               setUploadProgress(Math.min(100, overallPercent));
             }
           });
-          const urls = (res.data?.data || []).map(d => ({
-            url: getImageUrl(d.url),
-            caption: '',
-            isPrimary: false,
-            type: 'image'
-          }));
+          const urls = (res.data?.data || []).map(d => {
+            const uploadedUrl = getImageUrl(d.url);
+            const isPdf = uploadedUrl.match(/\.pdf$/i) || d.mimetype === 'application/pdf';
+            return {
+              url: uploadedUrl,
+              caption: d.originalname || '',
+              isPrimary: false,
+              type: isPdf ? 'document' : 'image'
+            };
+          });
           allUploadedUrls.push(...urls);
         }
         setForm(f => ({ ...f, media: [...f.media, ...allUploadedUrls] }));
         setMediaUploadError('');
-        toast.success('Images uploaded successfully', { id: toastId });
+        toast.success('Files uploaded successfully', { id: toastId });
       } catch (err) {
         const errorMsg = err.response?.status === 413 
-          ? 'Upload exceeds server limit. Please upload images in smaller sizes or batches.' 
-          : err.response?.data?.message || err.message || 'Failed to upload images';
+          ? 'Upload exceeds server limit. Please upload files in smaller sizes or batches.' 
+          : err.response?.data?.message || err.message || 'Failed to upload files';
         setMediaUploadError(errorMsg);
         toast.error(errorMsg, { id: toastId, duration: 8000 });
       }
@@ -1063,14 +1067,14 @@ export default function CreateListingPage() {
           <div className="space-y-4">
             <div className="border-2 border-dashed border-slate-300 dark:border-slate-600 rounded-xl p-8 text-center">
               <Upload className="mx-auto text-slate-400 mb-3" size={32} />
-              <p className="text-sm font-medium text-slate-700 dark:text-[#B4BFBA] mb-1">Upload Property Media</p>
-              <p className="text-xs text-slate-500 dark:text-[#B4BFBA] mb-2">Up to 20 photos and video shorts (up to 30 seconds)<br />JPEG, PNG, WebP (Max 10MB) • MP4 (Max 100MB)</p>
+              <p className="text-sm font-medium text-slate-700 dark:text-[#B4BFBA] mb-1">Upload Property Media & Documents</p>
+              <p className="text-xs text-slate-500 dark:text-[#B4BFBA] mb-2">Up to 20 photos, brochures, and video shorts (up to 30 seconds)<br />JPEG, PNG, WebP, PDF (Max 10MB) • MP4 (Max 100MB)</p>
 
               <div className="relative inline-block mb-3">
                 <button type="button" disabled={isUploading} className="px-6 py-2.5 bg-brand-50 hover:bg-brand-100 border border-brand-200 text-brand-700 font-semibold text-sm rounded-lg transition-colors cursor-pointer disabled:opacity-50 disabled:cursor-not-allowed">
                   {isUploading ? 'Uploading...' : 'Choose Files'}
                 </button>
-                <input type="file" multiple accept="image/*,video/mp4" disabled={isUploading} className="absolute inset-0 w-full h-full opacity-0 cursor-pointer disabled:cursor-not-allowed" onChange={(e) => {
+                <input type="file" multiple accept="image/*,video/mp4,application/pdf" disabled={isUploading} className="absolute inset-0 w-full h-full opacity-0 cursor-pointer disabled:cursor-not-allowed" onChange={(e) => {
                   if (e.target.files?.length) {
                     handleFileUpload(Array.from(e.target.files));
                     e.target.value = '';
@@ -1234,10 +1238,16 @@ export default function CreateListingPage() {
                 {form.media.map((item, i) => {
                   const itemUrl = getImageUrl(typeof item === 'string' ? item : item?.url);
                   const isVideo = item?.type === 'video' || (itemUrl && itemUrl.match(/\.(mp4|webm)$/i));
+                  const isPdf = item?.type === 'document' || (itemUrl && itemUrl.match(/\.pdf$/i));
                   return (
                     <div key={i} className="relative rounded-lg overflow-hidden h-24 bg-slate-100 dark:bg-[#14223A] group">
                       {isVideo ? (
                         <video src={itemUrl} className="w-full h-full object-cover" muted />
+                      ) : isPdf ? (
+                        <div className="w-full h-full flex flex-col items-center justify-center p-2 text-center bg-red-50 dark:bg-red-950/20 text-red-600">
+                          <FileText size={28} />
+                          <span className="text-[10px] font-bold mt-1 truncate max-w-[90px]">{item.caption || 'PDF Document'}</span>
+                        </div>
                       ) : (
                         <img
                           src={itemUrl}
